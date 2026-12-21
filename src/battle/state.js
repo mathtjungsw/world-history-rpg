@@ -54,6 +54,7 @@ export function createBattle(data, officers) {
       defense: officer.defense,
       intellect: officer.intellect,
       tactics: { ...officer.tactics },
+      ai: place.ai ?? 'advance', // hold: 적이 닿을 거리에 올 때까지 자리를 지킨다
       confused: false,
       movedFrom: null,
       acted: false,

@@ -1,0 +1,394 @@
+import { decide, nextToAct } from '../ai/decide.js';
+import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
+import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
+import { reachable } from '../battle/movement.js';
+import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
+import { createBattle, getUnit, inBattle, terrainAt, unitAt } from '../battle/state.js';
+import { ZOOM_CLOSE, ZOOM_TURN } from '../render/camera.js';
+import { drawMap } from '../render/map-view.js';
+import { createStage } from '../render/stage.js';
+import { attachMapInput } from './map-input.js';
+import { createPanel } from './panel.js';
+
+const STEP_MS = 110;
+const LUNGE_MS = 220;
+const POPUP_MS = 750;
+const BANNER_MS = 900;
+
+// 한 판의 화면 흐름. 규칙은 battle/, 적의 판단은 ai/가 맡는다.
+//
+// mode.name
+//   idle     유닛을 고르기 전 (mode.look: 살펴보는 칸)
+//   unit     내 유닛을 골라 이동이나 행동을 정하는 중
+//   target   공격이나 책략의 상대를 고르는 중
+//   confirm  예상 결과를 보고 확정하는 중
+//   ending   행동하지 않은 부대가 있는데 턴을 끝낼지 묻는 중
+//   busy     연출 중이거나 적의 차례
+//   over     승패가 정해짐
+export function startBattleScreen({ data, officers, elements }) {
+  const { canvas, turnLabel, zoomLabel, zoomIn, zoomOut, autoZoom, banner, result } = elements;
+  const panel = createPanel(elements);
+  const player = data.sides[0];
+
+  let state = createBattle(data, officers);
+  let mode = { name: 'busy' };
+  let follow = true;
+  const view = { marks: [], selection: null, places: new Map(), troops: new Map(), popups: [] };
+
+  const stage = createStage({
+    canvas,
+    cols: state.rows[0].length,
+    rows: state.rows.length,
+    paint: (ctx, camera, ratio) => drawMap(ctx, camera, state, view, ratio),
+    onZoom: (text, zoom) => {
+      zoomLabel.textContent = text;
+      zoomOut.disabled = zoom === 0;
+      zoomIn.disabled = zoom === ZOOM_CLOSE;
+    },
+  });
+
+  // ---- 카메라: 자동 확대를 끄면 배율은 그대로 두고, 안 보이는 칸으로만 옮긴다.
+
+  function lookAt(cell, zoom = ZOOM_CLOSE) {
+    if (follow) return stage.focus(cell, zoom);
+    return stage.shows(cell) ? Promise.resolve() : stage.focus(cell);
+  }
+
+  // ---- 화면 표시
+
+  const describe = (unit) => {
+    const notes = [
+      `${unit.name} (${SIDES[unit.side].name} ${TYPES[unit.type].name})`,
+      `병력 ${unit.troops}/${unit.maxTroops}`,
+      terrainAt(state, unit).name,
+    ];
+    if (unit.confused) notes.push('혼란');
+    return notes.join(' · ');
+  };
+
+  const targetsOf = (id, action) =>
+    action === 'attack' ? attackTargets(state, id) : tacticTargets(state, id, action);
+  const actionName = (action) => (action === 'attack' ? '공격' : TACTICS[action].name);
+
+  function forecastText({ unit: id, action, target: targetId }) {
+    const unit = getUnit(state, id);
+    const target = getUnit(state, targetId);
+    const left = (count) => (count > 0 ? `남은 병력 ${count}` : '퇴각');
+    if (action === 'attack') {
+      const { advantage, damage, defenderLeft, counter, attackerLeft } = forecastAttack(state, id, targetId);
+      const edge = { [COMBAT.strong]: ' · 상성 유리', [COMBAT.weak]: ' · 상성 불리' }[advantage] ?? '';
+      const back = counter ? `반격 피해 ${counter} (${left(attackerLeft)})` : '반격 없음';
+      return `${unit.name} → ${target.name}: 피해 ${damage} (${left(defenderLeft)})${edge} · ${back}`;
+    }
+    const { change, confuse } = forecastTactic(state, id, action, targetId);
+    const effect = confuse ? '다음 차례를 쉬게 함'
+      : change < 0 ? `피해 ${-change} (${left(target.troops + change)})` : `병력 ${change} 회복`;
+    return `${unit.name} → ${target.name}: ${actionName(action)} · ${effect}`;
+  }
+
+  const moveMarks = (unit, kind) =>
+    [...reachable(state, unit.id).values()].filter(({ stop }) => stop).map(({ x, y }) => ({ x, y, kind }));
+
+  function unitButtons(unit) {
+    const button = (action, label) => ({
+      label,
+      disabled: targetsOf(unit.id, action).length === 0,
+      run: () => setMode({ name: 'target', unit: unit.id, action }),
+    });
+    return [
+      button('attack', '공격'),
+      ...Object.entries(unit.tactics).map(([name, left]) => button(name, `${TACTICS[name].name} ${left}`)),
+      { label: '대기', run: () => act(unit.id, { type: 'wait' }) },
+      { label: unit.movedFrom ? '이동 취소' : '취소', run: cancel },
+    ];
+  }
+
+  const waiting = () => state.units.filter((unit) => canAct(state, unit));
+
+  const SHOW = {
+    idle: ({ look }) => {
+      const unit = look && unitAt(state, look.x, look.y);
+      view.selection = look ?? null;
+      view.marks = unit && unit.side !== player ? moveMarks(unit, 'danger') : [];
+      const left = waiting().length;
+      let text = left ? data.goal : '모든 부대가 행동했어요. 턴을 종료하세요.';
+      if (unit) text = describe(unit);
+      else if (look) text = `${terrainAt(state, look).name} (${look.x + 1}, ${look.y + 1})`;
+      panel.show(text, [
+        { label: `다음 부대 (${left})`, disabled: !left, run: selectNext },
+        { label: '턴 종료', primary: !left, run: askEnd },
+      ]);
+    },
+    unit: ({ unit: id }) => {
+      const unit = getUnit(state, id);
+      view.selection = unit;
+      view.marks = unit.movedFrom ? [] : moveMarks(unit, 'move');
+      const guide = unit.movedFrom ? '행동을 고르세요.' : '파란 칸을 눌러 이동하거나 행동을 고르세요.';
+      panel.show(`${describe(unit)}\n${guide}`, unitButtons(unit));
+    },
+    target: ({ unit: id, action }) => {
+      const kind = action === 'heal' ? 'help' : 'attack';
+      view.selection = getUnit(state, id);
+      view.marks = targetsOf(id, action).map(({ x, y }) => ({ x, y, kind }));
+      panel.show(`${actionName(action)}할 상대를 누르세요.`, [{ label: '뒤로', run: cancel }]);
+    },
+    confirm: (now) => {
+      const { x, y } = getUnit(state, now.target);
+      view.selection = getUnit(state, now.unit);
+      view.marks = [{ x, y, kind: now.action === 'heal' ? 'help' : 'attack' }];
+      const type = now.action === 'attack' ? 'attack' : 'tactic';
+      panel.show(forecastText(now), [
+        { label: `${actionName(now.action)} 확정`, primary: true, run: () => act(now.unit, { type, name: now.action, target: now.target }) },
+        { label: '뒤로', run: cancel },
+      ]);
+    },
+    ending: () => {
+      panel.show(`아직 행동하지 않은 부대가 ${waiting().length}개 있어요. 턴을 끝낼까요?`, [
+        { label: '턴 종료', primary: true, run: passTurn },
+        { label: '계속하기', run: cancel },
+      ]);
+    },
+    busy: ({ text = '' }) => {
+      view.selection = null;
+      view.marks = [];
+      panel.show(text, []);
+    },
+    over: () => panel.show(state.result === 'win' ? '승리' : '패배', []),
+  };
+
+  function setMode(next) {
+    mode = next;
+    SHOW[mode.name](mode);
+    turnLabel.textContent = `${state.turn}턴 · ${state.side === player ? '아군' : '적군'} 차례`;
+    stage.redraw();
+  }
+
+  // ---- 플레이어 조작
+
+  function select(unit) {
+    setMode({ name: 'unit', unit: unit.id });
+    lookAt(unit);
+  }
+
+  function selectNext() {
+    const list = waiting();
+    if (list.length) select(list[0]);
+  }
+
+  function cancel() {
+    if (mode.name === 'confirm' && mode.from === 'target') setMode({ name: 'target', unit: mode.unit, action: mode.action });
+    else if (mode.name === 'confirm' || mode.name === 'target') setMode({ name: 'unit', unit: mode.unit });
+    else if (mode.name === 'unit') {
+      if (undoMove(state, mode.unit)) select(getUnit(state, mode.unit));
+      else setMode({ name: 'idle' });
+    } else if (mode.name === 'ending' || mode.name === 'idle') setMode({ name: 'idle' });
+  }
+
+  const TAP = {
+    idle: (cell) => {
+      const unit = unitAt(state, cell.x, cell.y);
+      if (unit && canAct(state, unit)) return select(unit);
+      setMode({ name: 'idle', look: cell });
+      if (unit) lookAt(unit);
+      return undefined;
+    },
+    unit: (cell) => {
+      const unit = getUnit(state, mode.unit);
+      const other = unitAt(state, cell.x, cell.y);
+      if (other && attackTargets(state, unit.id).includes(other)) {
+        return setMode({ name: 'confirm', unit: unit.id, action: 'attack', target: other.id });
+      }
+      // 이동한 뒤에는 행동이나 취소를 골라야 다른 부대로 넘어간다.
+      if (unit.movedFrom || other === unit) return undefined;
+      if (view.marks.some(({ x, y }) => x === cell.x && y === cell.y)) return walk(unit, cell);
+      return TAP.idle(cell);
+    },
+    target: (cell) => {
+      const target = targetsOf(mode.unit, mode.action).find(({ x, y }) => x === cell.x && y === cell.y);
+      if (target) setMode({ ...mode, name: 'confirm', target: target.id, from: 'target' });
+    },
+  };
+
+  async function walk(unit, cell) {
+    setMode({ name: 'busy' });
+    await playMove(unit, cell);
+    setMode({ name: 'unit', unit: unit.id });
+  }
+
+  async function act(id, action) {
+    setMode({ name: 'busy' });
+    await playAction(id, action);
+    if (!finishIfOver()) setMode({ name: 'idle' });
+  }
+
+  function askEnd() {
+    if (waiting().length) setMode({ name: 'ending' });
+    else passTurn();
+  }
+
+  // ---- 연출
+
+  async function playMove(unit, cell) {
+    const path = moveUnit(state, unit.id, cell.x, cell.y);
+    if (path.length < 2) return;
+    view.places.set(unit.id, path[0]);
+    const camera = lookAt(cell);
+    await stage.motion(STEP_MS * (path.length - 1), (t) => {
+      const at = t * (path.length - 1);
+      const index = Math.min(path.length - 2, Math.floor(at));
+      const [a, b] = [path[index], path[index + 1]];
+      view.places.set(unit.id, { x: a.x + (b.x - a.x) * (at - index), y: a.y + (b.y - a.y) * (at - index) });
+    });
+    view.places.delete(unit.id);
+    await camera;
+  }
+
+  // 상대 쪽으로 몸을 내밀었다가 돌아온다.
+  async function lunge(unit, target) {
+    const size = Math.max(1, Math.abs(target.x - unit.x) + Math.abs(target.y - unit.y));
+    await stage.motion(LUNGE_MS, (t) => {
+      const push = (Math.sin(t * Math.PI) * 0.4) / size;
+      view.places.set(unit.id, {
+        x: unit.x + (target.x - unit.x) * push,
+        y: unit.y + (target.y - unit.y) * push,
+      });
+    });
+    view.places.delete(unit.id);
+  }
+
+  async function popup({ x, y }, text, kind) {
+    const one = { x, y, text, kind, t: 0 };
+    view.popups.push(one);
+    // 글자는 내용을 전하므로 움직임을 줄인 기기에서도 같은 시간 동안 보여 준다.
+    const started = performance.now();
+    const rising = stage.motion(POPUP_MS, (t) => { one.t = t; });
+    await rising;
+    await stage.pause(Math.max(1, POPUP_MS - (performance.now() - started)));
+    view.popups.splice(view.popups.indexOf(one), 1);
+  }
+
+  const hit = (unit, damage) => popup(unit, inBattle(unit) ? `-${damage}` : `-${damage} 퇴각`, 'damage');
+
+  async function playAction(id, action) {
+    const unit = getUnit(state, id);
+    if (action.type === 'wait') {
+      wait(state, id);
+      return;
+    }
+    const target = getUnit(state, action.target);
+    await lookAt({ x: (unit.x + target.x) / 2, y: (unit.y + target.y) / 2 });
+    if (action.type === 'attack') {
+      await lunge(unit, target);
+      const before = unit.troops;
+      const { damage, counter } = attack(state, id, target.id);
+      view.troops.set(id, before);
+      await hit(target, damage);
+      if (counter) await lunge(target, unit);
+      view.troops.delete(id);
+      if (counter) await hit(unit, counter);
+      return;
+    }
+    await popup(unit, TACTICS[action.name].name, 'note');
+    const { change, confuse } = useTactic(state, id, action.name, target.id);
+    if (confuse) await popup(target, '혼란', 'note');
+    else if (change < 0) await hit(target, -change);
+    else await popup(target, `+${change}`, 'heal');
+  }
+
+  async function announce(side) {
+    banner.textContent = `${SIDES[side].name}군 차례`;
+    banner.hidden = false;
+    await stage.pause(BANNER_MS);
+    banner.hidden = true;
+  }
+
+  // ---- 턴 진행
+
+  async function openTurn(healed) {
+    const own = state.side === player;
+    setMode({ name: 'busy', text: own ? '' : '적군이 움직이고 있어요.' });
+    const lead = state.units.find((unit) => unit.id === data.focus && inBattle(unit));
+    if (own && lead) lookAt(lead, ZOOM_TURN);
+    await announce(state.side);
+    await Promise.all(healed.map(({ id, amount }) => popup(getUnit(state, id), `+${amount}`, 'heal')));
+  }
+
+  async function passTurn() {
+    let healed = endTurn(state);
+    if (finishIfOver()) return;
+    await openTurn(healed);
+    for (let unit = nextToAct(state); unit; unit = nextToAct(state)) {
+      const plan = decide(state, unit.id);
+      await lookAt(unit);
+      await playMove(unit, plan.move);
+      await playAction(unit.id, plan.action);
+      if (finishIfOver()) return;
+    }
+    healed = endTurn(state);
+    if (finishIfOver()) return;
+    await openTurn(healed);
+    setMode({ name: 'idle' });
+  }
+
+  function finishIfOver() {
+    if (!state.result) return false;
+    setMode({ name: 'over' });
+    const won = state.result === 'win';
+    result.title.textContent = won ? '승리' : '패배';
+    result.text.textContent = won
+      ? `${state.turn}턴 만에 이겼어요. 퇴각한 부대는 다음 전투에 돌아와요.`
+      : '전투를 처음부터 다시 시작해요.';
+    result.dialog.showModal();
+    return true;
+  }
+
+  async function begin() {
+    state = createBattle(data, officers);
+    await openTurn([]);
+    setMode({ name: 'idle' });
+  }
+
+  // ---- 입력 연결
+
+  attachMapInput(canvas, {
+    onStart: stage.stopGlide,
+    onPan: stage.pan,
+    onZoom: stage.zoomBy,
+    onTap: (point) => {
+      const cell = stage.cellAt(point);
+      if (cell) TAP[mode.name]?.(cell);
+      else if (mode.name === 'idle') cancel();
+    },
+  });
+  canvas.addEventListener('contextmenu', (event) => {
+    event.preventDefault();
+    // 휴대폰에서 길게 누를 때는 취소하지 않는다.
+    if (event.pointerType === 'mouse') cancel();
+  });
+  zoomIn.addEventListener('click', () => stage.zoomBy(1));
+  zoomOut.addEventListener('click', () => stage.zoomBy(-1));
+  autoZoom.addEventListener('click', () => {
+    follow = !follow;
+    autoZoom.setAttribute('aria-pressed', String(follow));
+  });
+  window.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || result.dialog.open) return;
+    const pan = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
+    if (pan) {
+      stage.stopGlide();
+      stage.pan(pan[0] * 48, pan[1] * 48);
+    } else if (event.key === '+' || event.key === '=') stage.zoomBy(1);
+    else if (event.key === '-') stage.zoomBy(-1);
+    else if (event.key === 'Escape') cancel();
+    else return;
+    event.preventDefault();
+  });
+  result.dialog.addEventListener('cancel', (event) => event.preventDefault());
+  result.again.addEventListener('click', () => {
+    result.dialog.close();
+    begin();
+  });
+
+  stage.start();
+  begin();
+}

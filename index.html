@@ -8,20 +8,30 @@
 </head>
 <body>
 <header>
-  <h1>세계사 열전: 유방</h1>
-  <p>1단계 시험 맵 · 임시 그림</p>
-</header>
-<main id="stage">
-  <canvas id="map" tabindex="0" role="application" aria-label="전투 맵. 화살표 키로 이동하고 더하기, 빼기 키로 확대·축소합니다."></canvas>
-</main>
-<footer>
-  <p id="info" role="status">유닛이나 땅을 눌러 보세요.</p>
+  <div>
+    <h1>세계사 열전: 유방</h1>
+    <p id="turn" role="status"></p>
+  </div>
   <div id="zoom" role="group" aria-label="확대·축소">
+    <button id="auto-zoom" type="button" aria-pressed="true">자동<br>확대</button>
     <button id="zoom-out" type="button" aria-label="축소">－</button>
     <output id="zoom-level">50%</output>
     <button id="zoom-in" type="button" aria-label="확대">＋</button>
   </div>
+</header>
+<main id="stage">
+  <canvas id="map" tabindex="0" role="application" aria-label="전투 맵"></canvas>
+  <p id="banner" role="status" hidden></p>
+</main>
+<footer>
+  <p id="info" role="status"></p>
+  <div id="actions" role="group" aria-label="행동"></div>
 </footer>
+<dialog id="result" aria-labelledby="result-title">
+  <h2 id="result-title"></h2>
+  <p id="result-text"></p>
+  <button id="again" type="button" class="primary">다시 하기</button>
+</dialog>
 <noscript>이 게임을 하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
 <script type="module" src="src/main.js"></script>
 </body>

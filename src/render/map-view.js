@@ -1,21 +1,51 @@
 import { drawArt } from '../art/placeholder.js';
-import { inBattle } from '../battle/state.js';
 import { ZOOM_MAP } from './camera.js';
 
-function outline(ctx, camera, cell, color) {
-  const { tile, originX, originY } = camera;
-  const width = Math.max(2, Math.round(tile / 24));
+const MARKS = {
+  move: ['rgba(60, 130, 255, 0.38)', 'rgba(190, 220, 255, 0.9)'],
+  danger: ['rgba(235, 120, 40, 0.34)', 'rgba(255, 210, 160, 0.9)'],
+  attack: ['rgba(225, 40, 30, 0.45)', 'rgba(255, 190, 180, 1)'],
+  help: ['rgba(40, 190, 110, 0.45)', 'rgba(190, 255, 215, 1)'],
+};
+const POPUP_COLORS = { damage: '#ffffff', heal: '#9dffb8', note: '#ffe27a' };
+
+function outline(ctx, x, y, tile, color, share = 24) {
+  const width = Math.max(1, Math.round(tile / share));
   ctx.strokeStyle = color;
   ctx.lineWidth = width;
-  ctx.strokeRect(
-    originX + cell.x * tile + width / 2,
-    originY + cell.y * tile + width / 2,
-    tile - width,
-    tile - width,
-  );
+  ctx.strokeRect(x + width / 2, y + width / 2, tile - width, tile - width);
 }
 
-export function drawMap(ctx, camera, battle, selection) {
+function troopBar(ctx, x, y, tile, share) {
+  const height = Math.max(3, Math.round(tile / 14));
+  const width = Math.round(tile * 0.8);
+  const left = x + Math.round((tile - width) / 2);
+  const top = y + tile - height - Math.max(1, Math.round(tile / 48));
+  ctx.fillStyle = '#1b1210';
+  ctx.fillRect(left - 1, top - 1, width + 2, height + 2);
+  ctx.fillStyle = share > 0.5 ? '#7ddc5a' : share > 0.25 ? '#ffc93c' : '#ff5a43';
+  ctx.fillRect(left, top, Math.max(1, Math.round(width * share)), height);
+}
+
+function label(ctx, text, x, y, size, color) {
+  ctx.font = `700 ${size}px system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = Math.max(3, size / 4);
+  ctx.strokeStyle = '#1b1210';
+  ctx.strokeText(text, x, y);
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
+
+// view
+//   marks     [{ x, y, kind }]           칸 표시
+//   selection { x, y } | null            노란 테두리
+//   places    Map(유닛 → { x, y })       움직이는 중인 위치
+//   troops    Map(유닛 → 수)             아직 화면에 반영하지 않은 병력
+//   popups    [{ x, y, text, kind, t }]  떠오르는 글자
+export function drawMap(ctx, camera, battle, view, pixelRatio) {
   const { tile, originX, originY, viewW, viewH, cols, rows } = camera;
   ctx.fillStyle = '#14100e';
   ctx.fillRect(0, 0, viewW, viewH);
@@ -25,7 +55,8 @@ export function drawMap(ctx, camera, battle, selection) {
   const top = Math.max(0, Math.floor(-originY / tile));
   const right = Math.min(cols, Math.ceil((viewW - originX) / tile));
   const bottom = Math.min(rows, Math.ceil((viewH - originY) / tile));
-  const visible = (cell) => cell.x >= left && cell.x < right && cell.y >= top && cell.y < bottom;
+  const px = (cell) => originX + Math.round(cell.x * tile);
+  const py = (cell) => originY + Math.round(cell.y * tile);
 
   for (let y = top; y < bottom; y += 1) {
     for (let x = left; x < right; x += 1) {
@@ -42,11 +73,34 @@ export function drawMap(ctx, camera, battle, selection) {
     ctx.fillRect(originX + left * tile, originY + y * tile, (right - left) * tile, line);
   }
 
-  const kind = camera.zoom === ZOOM_MAP ? 'badge' : 'unit';
-  for (const unit of battle.units) {
-    if (!inBattle(unit) || !visible(unit)) continue;
-    drawArt(ctx, `${kind}:${unit.side}:${unit.type}`, originX + unit.x * tile, originY + unit.y * tile, tile);
+  for (const mark of view.marks) {
+    const [fill, edge] = MARKS[mark.kind];
+    ctx.fillStyle = fill;
+    ctx.fillRect(px(mark), py(mark), tile, tile);
+    outline(ctx, px(mark), py(mark), tile, edge, 64);
   }
 
-  if (selection && visible(selection)) outline(ctx, camera, selection, '#ffd45e');
+  const kind = camera.zoom === ZOOM_MAP ? 'badge' : 'unit';
+  for (const unit of battle.units) {
+    const troops = view.troops.get(unit.id) ?? unit.troops;
+    if (troops <= 0) continue;
+    const place = view.places.get(unit.id) ?? unit;
+    const x = px(place);
+    const y = py(place);
+    if (x + tile < 0 || y + tile < 0 || x > viewW || y > viewH) continue;
+    // 이번 차례에 행동을 마친 유닛은 흐리게 보인다.
+    ctx.globalAlpha = unit.side === battle.side && unit.acted ? 0.5 : 1;
+    drawArt(ctx, `${kind}:${unit.side}:${unit.type}`, x, y, tile);
+    ctx.globalAlpha = 1;
+    troopBar(ctx, x, y, tile, troops / unit.maxTroops);
+    if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.2, Math.round(tile * 0.36), POPUP_COLORS.note);
+  }
+
+  if (view.selection) outline(ctx, px(view.selection), py(view.selection), tile, '#ffd45e');
+
+  for (const popup of view.popups) {
+    const size = Math.round(Math.max(18 * pixelRatio, tile * 0.28));
+    const rise = Math.min(1, popup.t * 2) * tile * 0.35;
+    label(ctx, popup.text, px(popup) + tile / 2, py(popup) + tile * 0.35 - rise, size, POPUP_COLORS[popup.kind]);
+  }
 }

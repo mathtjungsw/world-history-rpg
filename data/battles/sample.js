@@ -23,9 +23,10 @@ export const sampleBattle = {
     { officer: 'zhangliang', side: 'han', x: 2, y: 5 },
     { officer: 'xiangyu', side: 'chu', x: 10, y: 5 },
     { id: 'chu-infantry', officer: 'soldierInfantry', side: 'chu', x: 8, y: 6 },
-    { id: 'chu-archer', officer: 'soldierArcher', side: 'chu', x: 11, y: 4 },
+    { id: 'chu-archer', officer: 'soldierArcher', side: 'chu', x: 11, y: 4, ai: 'hold' },
   ],
   win: [{ type: 'rout', side: 'chu' }],
   lose: [{ type: 'defeat', unit: 'liubang' }],
+  goal: '목표: 초군을 모두 물리치기 · 유방이 퇴각하면 패배',
   focus: 'liubang',
 };
