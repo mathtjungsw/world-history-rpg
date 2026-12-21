@@ -38,8 +38,16 @@ export function createSave(storage) {
 export function usableBattle(saved, fresh) {
   const shape = ({ rows, units }) => JSON.stringify([rows, units.map(({ id, type, maxTroops }) => [id, type, maxTroops])]);
   try {
-    return saved && !saved.result && shape(saved) === shape(fresh) ? saved : null;
+    return saved && !saved.result && shape(saved) === shape(fresh) ? { ...fresh, ...saved } : null;
   } catch {
     return null;
   }
+}
+
+// 예전 판에서 끝까지 본 저장이면 새로 생긴 이야기부터 잇는다.
+export function catchUp(saved, steps) {
+  if (saved?.step !== 'end') return saved;
+  const at = steps.findIndex(({ id, battle }) => battle && !saved.records?.[id]);
+  if (at < 0) return saved;
+  return { ...saved, step: steps[steps[at - 1]?.lines ? at - 1 : at].id, battle: null };
 }

@@ -1,5 +1,6 @@
 import { drawArt, portraitName } from './art/index.js';
-import { createSave } from './save.js';
+import { describeReport } from './battle/events.js';
+import { catchUp, createSave } from './save.js';
 import { createBattleScreen } from './ui/battle-screen.js';
 import { createStoryScreen } from './ui/story-screen.js';
 
@@ -11,6 +12,8 @@ export function startApp({ steps, officers, people, elements, storage }) {
   const battle = createBattleScreen({ officers, story, elements: elements.battle });
   let progress = null;
 
+  const summary = (records = {}) =>
+    steps.filter(({ id, battle: data }) => data && records[id]).map(({ id, battle: data }) => describeReport(data, records[id]));
   const showScreen = (name) => { body.dataset.screen = name; };
 
   async function run() {
@@ -31,7 +34,8 @@ export function startApp({ steps, officers, people, elements, storage }) {
         progress = { ...progress, battle: null, records: { ...progress.records, [step.id]: report } };
       } else {
         showScreen('story');
-        await story.play(step.lines);
+        const { lines } = step;
+        await story.play(typeof lines === 'function' ? lines(progress.records, summary(progress.records)) : lines);
       }
     }
     progress = { ...progress, step: 'end' };
@@ -46,16 +50,13 @@ export function startApp({ steps, officers, people, elements, storage }) {
 
   function showTitle() {
     showScreen('title');
-    const saved = save.load() ?? progress;
+    const saved = catchUp(save.load() ?? progress, steps);
     const finished = saved?.step === 'end';
     const step = steps.find(({ id }) => id === saved?.step);
     const again = Boolean(step);
 
     title.note.textContent = finished
-      ? ['지금 만든 곳까지 모두 봤어요. 다음은 팽성 전투예요.', ...steps.filter(({ id }) => saved.records?.[id]).map(({ id, name }) => {
-        const { turns, bonus } = saved.records[id];
-        return `${name}: ${turns}턴 만에 승리${bonus.map(({ text, done }) => ` · ${text} ${done ? '달성' : '실패'}`).join('')}`;
-      })].join('\n')
+      ? ['유방 편을 끝까지 봤어요.', ...summary(saved.records)].join('\n')
       : step ? `이어서 할 곳: ${step.name}${saved.battle ? ` ${saved.battle.turn}턴` : ''}` : '기원전 207년, 진나라의 마지막 관문 앞에 선 패공 유방의 이야기';
 
     if (!save.available()) title.note.textContent += '\n이 브라우저에서는 진행이 저장되지 않아요. 창을 닫으면 처음부터 시작해요.';

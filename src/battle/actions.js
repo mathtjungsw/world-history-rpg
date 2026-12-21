@@ -97,6 +97,9 @@ export function endTurn(state) {
 function finish(state, unit) {
   unit.movedFrom = null;
   unit.acted = true;
+  if (inBattle(unit)) {
+    for (const one of state.pickups) if (one.by === unit.id && one.x === unit.x && one.y === unit.y) one.taken = true;
+  }
   judge(state);
 }
 

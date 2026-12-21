@@ -5,6 +5,7 @@ const MARKS = {
   move: ['rgba(60, 130, 255, 0.38)', 'rgba(190, 220, 255, 0.9)'],
   danger: ['rgba(235, 120, 40, 0.34)', 'rgba(255, 210, 160, 0.9)'],
   attack: ['rgba(225, 40, 30, 0.45)', 'rgba(255, 190, 180, 1)'],
+  goal: ['rgba(255, 212, 94, 0.3)', 'rgba(255, 226, 122, 1)'],
   help: ['rgba(40, 190, 110, 0.45)', 'rgba(190, 255, 215, 1)'],
 };
 const POPUP_COLORS = { damage: '#ffffff', heal: '#9dffb8', note: '#ffe27a' };
@@ -76,7 +77,11 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
 
   for (const flag of battle.flags) drawArt(ctx, `flag:${flag.side}`, px(flag), py(flag), tile);
 
-  for (const mark of view.marks) {
+  // 탈출하는 칸은 늘 보인다.
+  const goals = battle.win.flatMap(({ type, cells }) => (type === 'reach' ? cells : [])).map(([x, y]) => ({ x, y, kind: 'goal' }));
+  for (const one of battle.pickups) if (!one.taken) drawArt(ctx, `person:${one.id}`, px(one), py(one), tile);
+
+  for (const mark of [...goals, ...view.marks]) {
     const [fill, edge] = MARKS[mark.kind];
     ctx.fillStyle = fill;
     ctx.fillRect(px(mark), py(mark), tile, tile);

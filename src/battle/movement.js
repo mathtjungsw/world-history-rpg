@@ -41,15 +41,20 @@ export function pathTo(cells, x, y) {
   return path;
 }
 
-// 모든 칸에서 goal까지 가는 데 드는 이동 비용. 유닛이 길을 막는 것은 따지지 않는다.
-export function travelCosts(state, unit, goal) {
+// 모든 칸에서 goal까지 가는 데 드는 이동 비용. 유닛이 길을 막는 것은 따지지 않고,
+// foeCost를 주면 적이 있는 칸에 그만큼 더한다.
+export function travelCosts(state, unit, goal, foeCost = 0) {
+  const blocked = (cell) => {
+    const other = foeCost && unitAt(state, cell.x, cell.y);
+    return other && other.side !== unit.side ? foeCost : 0;
+  };
   const costs = new Map([[key(goal.x, goal.y), 0]]);
   const open = [{ x: goal.x, y: goal.y, cost: 0 }];
   while (open.length) {
     open.sort((a, b) => a.cost - b.cost);
     const cell = open.shift();
     if (cell.cost > costs.get(key(cell.x, cell.y))) continue;
-    const cost = cell.cost + terrainAt(state, cell).cost;
+    const cost = cell.cost + terrainAt(state, cell).cost + blocked(cell);
     for (const [dx, dy] of STEPS) {
       const from = { x: cell.x + dx, y: cell.y + dy };
       if (!canEnter(state, unit, from) || cost >= (costs.get(key(from.x, from.y)) ?? Infinity)) continue;

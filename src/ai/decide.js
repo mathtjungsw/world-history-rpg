@@ -1,9 +1,10 @@
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
 import { reachable, travelCosts } from '../battle/movement.js';
 import { canAct } from '../battle/actions.js';
+import { TYPES } from '../battle/rules.js';
 import { distance, getUnit, inBattle, terrainAt } from '../battle/state.js';
 
-// 적의 행동을 정한다. 상태를 바꾸지 않고 무작위도 쓰지 않아 같은 상황에서는 늘 같은 행동을 한다.
+// 부대의 행동을 정한다. 적의 차례와 자동 전투에 함께 쓴다. 상태를 바꾸지 않고 무작위도 쓰지 않아 같은 상황에서는 늘 같은 행동을 한다.
 
 const WEIGHT = {
   retreat: 400, // 상대를 퇴각시킬 때 더하는 점수
@@ -12,13 +13,36 @@ const WEIGHT = {
   cover: 100, // 방어에 좋은 지형을 고르는 정도
   heal: 0.8,
   confuse: 0.25,
+  danger: 0.5, // 퇴각하면 지는 장수가 다음 차례에 받을 피해를 꺼리는 정도
+  errand: 120, // 맡은 일이 있는 부대가 이동 비용 1만큼 가까워질 때의 점수
 };
+
+// 길을 막은 적이 있는 칸은 돌아가는 편이 낫다고 본다.
+const FOE_COST = 4;
 
 const foesOf = (state, unit) => state.units.filter((one) => inBattle(one) && one.side !== unit.side);
 
 // 퇴각하면 승패가 갈리는 유닛인가
 const isLeader = (state, unit) =>
   [...state.win, ...state.lose].some((one) => one.type === 'defeat' && one.unit === unit.id);
+
+// 퇴각하면 그 진영이 지는 유닛인가
+const isPrecious = (state, unit) => state.lose.some((one) => one.type === 'defeat' && one.unit === unit.id);
+
+// 싸움보다 먼저 가야 할 칸. 없으면 빈 배열
+function errandCells(state, unit) {
+  const rescue = state.pickups.filter((one) => one.by === unit.id && !one.taken);
+  if (rescue.length) return rescue.map(({ x, y }) => ({ x, y }));
+  return state.win.filter((one) => one.type === 'reach' && one.unit === unit.id)
+    .flatMap(({ cells }) => cells.map(([x, y]) => ({ x, y })));
+}
+
+// 지금 자리에 있으면 다음 차례에 받을 수 있는 피해
+function dangerHere(state, unit) {
+  return foesOf(state, unit)
+    .filter((foe) => !foe.confused && distance(foe, unit) <= TYPES[foe.type].move + TYPES[foe.type].range)
+    .reduce((sum, foe) => sum + forecastAttack(state, foe.id, unit.id).damage, 0);
+}
 
 function damageScore(state, target, damage) {
   const score = damage + (damage >= target.troops ? WEIGHT.retreat : 0);
@@ -55,13 +79,29 @@ export function decide(state, id) {
   const cells = [...reachable(state, id).values()].filter(({ stop }) => stop);
   const cover = (cell) => terrainAt(state, cell).cover * WEIGHT.cover;
 
+  const errands = errandCells(state, unit).map((goal) => travelCosts(state, unit, goal, FOE_COST));
+  const farFrom = (cell) => Math.min(...errands.map((costs) => costs.get(`${cell.x},${cell.y}`) ?? Infinity));
+  const precious = isPrecious(state, unit);
+
   let best = null;
+  const dangers = new Map();
   try {
     for (const cell of cells) {
       // 그 칸에 있다고 치고 계산한 뒤 제자리로 돌려놓는다.
       Object.assign(unit, { x: cell.x, y: cell.y });
+      const danger = precious ? dangerHere(state, unit) * WEIGHT.danger : 0;
+      dangers.set(cell, danger);
+      if (errands.length) {
+        // 맡은 일이 있으면 그쪽으로 가면서, 도착한 자리에서 할 수 있는 가장 좋은 행동을 한다.
+        const far = farFrom(cell);
+        const here = optionsHere(state, id).filter(({ score }) => score > 0)
+          .reduce((a, b) => (b.score > a.score ? b : a), { action: { type: 'wait' }, score: 0 });
+        const total = here.score + cover(cell) - danger - (far === Infinity ? 1e6 : far * WEIGHT.errand) + (far === 0 ? 1e6 : 0);
+        if (!best || total > best.total) best = { total, move: { x: cell.x, y: cell.y }, action: here.action };
+        continue;
+      }
       for (const { action, score } of optionsHere(state, id)) {
-        const total = score + cover(cell) - cell.cost;
+        const total = score + cover(cell) - cell.cost - danger;
         if (!best || total > best.total) best = { total, move: { x: cell.x, y: cell.y }, action };
       }
     }
@@ -82,7 +122,7 @@ export function decide(state, id) {
     if (!goal || far < goal.far) goal = { far, costs };
   }
   if (goal.far === Infinity) return stay;
-  const rank = (cell) => (goal.costs.get(`${cell.x},${cell.y}`) ?? Infinity) - cover(cell) / 1000;
+  const rank = (cell) => (goal.costs.get(`${cell.x},${cell.y}`) ?? Infinity) - cover(cell) / 1000 + dangers.get(cell) / 100;
   const next = cells.reduce((a, b) => (rank(b) < rank(a) ? b : a));
   return { move: { x: next.x, y: next.y }, action: { type: 'wait' } };
 }

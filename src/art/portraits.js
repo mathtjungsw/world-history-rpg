@@ -164,6 +164,27 @@ const DRAW = {
     hairline(p, 34);
     p.paint(limb(28, 25, 3.4, 68, 25, 3.4), INK.bronze, { tone: 0.3 });
   },
+  hanxin(p, team) {
+    armor(p, team, INK.bronze);
+    head(p, INK.skin, { wide: 19, chin: 73, jaw: 9 });
+    p.paint(curve([[43, 66], [48, 65], [53, 66], [52, 80], [48, 87], [44, 80]]), INK.hair, { tone: 0.6, detail: strands });
+    features(p, INK.skin, { brow: 1.8, thick: 2, mouth: 'smile', nose: 12 });
+    moustache(p, 3);
+    p.paint(curve([[43, 8], [30, -2], [48, -6], [66, -2], [53, 8]]), team, { tone: 0.5, detail: strands });
+    warHelmet(p, team, INK.bronze);
+    p.paint(shape([[48, 12], [55, 26], [48, 34], [41, 26]], { round: 0.6 }), team, { tone: 0.8 });
+  },
+  guanying(p, team) {
+    p.paint(limb(12, 20, 2.6, 26, 100, 3), INK.leather, { tone: 0.6 });
+    p.paint(shape([[8, 2], [17, 18], [11, 24], [4, 18]], { round: 0.6 }), INK.steel);
+    armor(p, team, INK.leather);
+    head(p, INK.tan, { wide: 20, chin: 72, jaw: 11 });
+    features(p, INK.tan, { brow: 2, thick: 3, mouth: 'calm' });
+    p.paint(ellipse(48, 10, 7, 8), INK.hair, { tone: 0.5 });
+    hairline(p, 34);
+    p.paint(curve([[69, 28], [82, 30], [90, 44], [82, 42], [76, 36], [68, 34]]), team, { tone: 0.2 });
+    p.paint(limb(27, 30, 3.8, 69, 30, 3.8), team, { tone: 0.6 });
+  },
   // 일흔 살의 책사
   fanzeng(p, team) {
     robe(p, team);

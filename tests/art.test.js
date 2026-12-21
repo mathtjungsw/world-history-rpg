@@ -7,7 +7,7 @@ import { SIZE } from '../src/art/pixels.js';
 import { PORTRAITS, drawPortrait } from '../src/art/portraits.js';
 import { SCENES, drawScene } from '../src/art/scenes.js';
 import { drawTerrain, terrainName } from '../src/art/terrain.js';
-import { drawFlag, drawUnit } from '../src/art/units.js';
+import { drawFlag, drawPerson, drawUnit } from '../src/art/units.js';
 import { SIDES, TERRAIN, TYPES } from '../src/battle/rules.js';
 
 const filled = (art) => {
@@ -71,4 +71,6 @@ test('이야기 배경은 화면을 빈틈없이 채우고 깃발은 배경이 �
   for (const name of SCENES) assert.equal(filled(drawScene(name).toRGBA()), SIZE * SIZE, name);
   const flag = filled(drawFlag('han').toRGBA());
   assert.ok(flag > 500 && flag < SIZE * SIZE / 2);
+  const children = filled(drawPerson('children').toRGBA());
+  assert.ok(children > 1000 && children < SIZE * SIZE * 0.7);
 });

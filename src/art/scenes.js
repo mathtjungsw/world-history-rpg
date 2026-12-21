@@ -65,6 +65,34 @@ const DRAW = {
     for (const x of [34, 48, 61]) p.paint(ellipse(x, 63, 4, 3.4), INK.bronze, { tone: 0.4 });
     return p;
   },
+  // 바람 부는 강가
+  river() {
+    const p = sky(INK.far, (y) => 0.6 + y / 26);
+    ridge(p, INK.far, 44, 16, 5, -0.4);
+    p.paint(flat(0, 44, SIZE, 34), INK.water, { tone: -0.2, detail: (x, y) => (cloud(x * 0.35, y * 2.4, 8, 5) - 0.5) * 3 - (y - 44) * 0.02 });
+    p.paint(curve([[-4, 100], [-4, 80], [18, 76], [40, 80], [62, 77], [100, 74], [100, 100]]), INK.sand, { tone: -0.6, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.4 });
+    p.paint(curve([[34, 62], [48, 66], [66, 62], [62, 70], [48, 72], [38, 70]]), INK.leather, { tone: 0.3 });
+    p.paint(limb(50, 66, 1.2, 58, 48, 1), INK.leather, { tone: 0.8 });
+    for (const [x, y] of [[8, 82], [14, 84], [80, 80], [87, 82], [92, 79]]) p.paint(limb(x, y, 1.2, x + 5, y - 20, 0.8), INK.grass, { tone: -0.4 });
+    return p;
+  },
+  // 밤에 에워싼 진영의 불빛
+  siege() {
+    const p = sky(INK.night, (y) => y / 30);
+    for (let i = 0; i < 20; i += 1) p.dot(INK.cream, 3, Math.floor(noise(i, 1, 9) * SIZE), Math.floor(noise(i, 2, 9) * 30));
+    ridge(p, INK.night, 54, 22, 7, 0.8);
+    for (let i = 0; i < 9; i += 1) {
+      const x = 6 + i * 10.5;
+      const y = 48 + Math.sin(i * 1.9) * 3;
+      p.paint(ellipse(x, y, 2, 3), INK.dawn, { tone: 2.2 });
+    }
+    p.paint(flat(0, 56, SIZE, 40), INK.night, { tone: 0.2, detail: (x, y) => (cloud(x, y, 9, 3) - 0.5) * 2 });
+    for (const [x, y, size] of [[26, 58, 0.8], [70, 58, 0.8], [48, 60, 1.25]]) {
+      p.paint(shape([[x, y - 14 * size], [x + 17 * size, y + 10 * size], [x - 17 * size, y + 10 * size]], { round: 0.4 }), INK.chu, { tone: -0.9, detail: (px) => (Math.floor(px) % 7 < 1 ? -0.8 : 0) });
+      p.paint(shape([[x, y - 5 * size], [x + 5 * size, y + 10 * size], [x - 5 * size, y + 10 * size]], { round: 0.3 }), INK.dawn, { tone: 1.6 });
+    }
+    return p;
+  },
   // 여산 아래 샛길의 밤
   night() {
     const p = sky(INK.night, (y) => y / 34);

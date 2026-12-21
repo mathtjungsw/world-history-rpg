@@ -3,7 +3,7 @@ import { SIZE } from './pixels.js';
 import { drawPortrait } from './portraits.js';
 import { drawScene } from './scenes.js';
 import { drawTerrain, terrainName } from './terrain.js';
-import { drawFlag, drawUnit } from './units.js';
+import { drawFlag, drawPerson, drawUnit } from './units.js';
 
 // 다른 코드는 이름으로만 그림을 부른다. 나중에 사람이 그린 그림으로 바꿀 때는
 // source()가 그 이미지를 돌려주게 하면 된다.
@@ -13,6 +13,7 @@ import { drawFlag, drawUnit } from './units.js';
 //   badge:진영:병과              맵 전체 배율의 점과 아이콘
 //   portrait:장수:진영           초상화
 //   flag:진영                    깃발
+//   person:이름                  맵에 있는 사람
 //   scene:이름                   이야기 배경
 
 // 11×11 병과 아이콘
@@ -55,6 +56,7 @@ function pixelsOf(name) {
   if (kind === 'terrain') return drawTerrain(a, b);
   if (kind === 'unit') return drawUnit(a, b, c === 'general');
   if (kind === 'flag') return drawFlag(a);
+  if (kind === 'person') return drawPerson(a);
   if (kind === 'scene') return drawScene(a);
   return drawPortrait(a, b);
 }

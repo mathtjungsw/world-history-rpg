@@ -32,6 +32,8 @@ export function createBattle(data, officers) {
     lose: structuredClone(data.lose),
     units: [],
     flags: [],
+    // 정해진 부대가 그 칸에서 행동을 마치면 태우는 사람
+    pickups: (data.pickups ?? []).map(({ id, x, y, by }) => ({ id, x, y, by, taken: false })),
   };
   if (state.sides.length !== 2 || state.sides.some((side) => !SIDES[side])) {
     throw new Error('진영은 두 개여야 한다');
@@ -44,7 +46,7 @@ export function createBattle(data, officers) {
     const unit = {
       id: place.id ?? place.officer,
       officer: place.officer,
-      name: officer.name,
+      name: place.name ?? officer.name,
       general: !officer.soldier,
       type: officer.type,
       side: place.side,
@@ -73,5 +75,6 @@ export function createBattle(data, officers) {
   for (const condition of [...state.win, ...state.lose]) {
     if (condition.unit) getUnit(state, condition.unit);
   }
+  for (const { by } of state.pickups) getUnit(state, by);
   return state;
 }

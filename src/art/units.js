@@ -173,3 +173,31 @@ export function drawFlag(side) {
   }
   return p.finish(1);
 }
+
+// 부대가 아닌 사람
+const PEOPLE = {
+  // 훗날의 혜제와 노원공주
+  children(p) {
+    const child = (x, y, size, ink) => {
+      const at = (dx, dy) => [x + dx * size, y + dy * size];
+      p.paint(curve([at(-9, 22), at(9, 22), at(14, 46), at(0, 49), at(-14, 46)]), ink, { detail: (px) => (Math.floor(px) % 7 === 0 ? -1 : 0) });
+      for (const side of [-1, 1]) {
+        p.paint(limb(...at(side * 9, 26), 4 * size, ...at(side * 13, 37), 3.4 * size), ink, { tone: 0.3 });
+        p.paint(ellipse(...at(side * 10, -9), 5.5 * size, 5 * size), INK.hair, { tone: 0.5 });
+      }
+      p.paint(ellipse(...at(0, 7), 15 * size, 14 * size), INK.skin, { tone: 0.8 });
+      p.paint(ellipse(...at(0, 1), 15.5 * size, 12 * size), INK.hair, { clip: (px, py) => py < y + 1 * size, tone: 0.4 });
+      for (const side of [-1, 1]) p.dot(INK.hair, -1, Math.round(x + side * 6 * size) - 1, Math.round(y + 7 * size), 3, 4);
+      p.dot(INK.skin, 0, Math.round(x) - 2, Math.round(y + 15 * size), 4, 1);
+      p.paint(limb(...at(-8, 31), 2 * size, ...at(8, 31), 2 * size), INK.bronze);
+    };
+    child(32, 26, 1.1, INK.han);
+    child(65, 36, 0.95, INK.cream);
+  },
+};
+
+export function drawPerson(name) {
+  const p = new Pixels();
+  PEOPLE[name](p);
+  return p.finish(1).shadow(48, 82, 34, 5, INK.black);
+}

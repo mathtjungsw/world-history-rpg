@@ -5,18 +5,24 @@ import { yaoguan } from '../data/battles/yaoguan.js';
 import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
 import { steps } from '../data/scenario.js';
+import { gaixia } from '../data/battles/gaixia.js';
+import { pengcheng } from '../data/battles/pengcheng.js';
 import { decide, nextToAct } from '../src/ai/decide.js';
 import { attack, canAct, endTurn, moveUnit, useTactic, wait } from '../src/battle/actions.js';
-import { checkBonus, startEvents } from '../src/battle/events.js';
+import { checkBonus, describeReport, startEvents } from '../src/battle/events.js';
 import { createBattle, getUnit } from '../src/battle/state.js';
 import { PORTRAITS } from '../src/art/portraits.js';
 import { SCENES } from '../src/art/scenes.js';
-import { createSave, usableBattle } from '../src/save.js';
+import { catchUp, createSave, usableBattle } from '../src/save.js';
 
 const battles = steps.filter(({ battle }) => battle).map(({ battle }) => battle);
 const everyLine = (lines) => lines.flatMap((line) => [line, ...(line.choices ?? []).flatMap(({ reply }) => everyLine(reply))]);
-const allLines = steps.flatMap(({ lines, battle }) =>
-  everyLine(lines ?? battle.turns.flatMap(({ talk }) => talk ?? [])));
+const report = (done) => ({ turns: 5, bonus: [{ text: '도전', done }] });
+const linesOf = ({ lines }) => (typeof lines !== 'function' ? lines
+  : [true, false].flatMap((done) => lines({ pengcheng: report(done) }, ['요약'])));
+const allLines = steps.flatMap((step) => everyLine(step.battle
+  ? [...step.battle.turns, ...(step.battle.pickups ?? [])].flatMap(({ talk }) => talk ?? [])
+  : linesOf(step)));
 
 test('모든 대사에 출처 표시가 있고, 기록에는 편명이 있다', () => {
   for (const { text, from } of allLines) {
@@ -30,7 +36,7 @@ test('말하는 사람은 모두 초상화가 있고, 배경도 준비되어 있
     if (by) assert.ok(people[by] && PORTRAITS.includes(by), by);
     if (scene) assert.ok(SCENES.includes(scene), scene);
   }
-  for (const { lines } of steps) if (lines) assert.ok(lines[0].scene, '첫 줄에 배경이 있어야 한다');
+  for (const step of steps) if (!step.battle) assert.ok(linesOf(step)[0].scene, '첫 줄에 배경이 있어야 한다');
 });
 
 test('선택지는 각색이고 그 반응도 각색이다', () => {
@@ -67,9 +73,10 @@ test('요관: 셋째 턴에 깃발이 오르면 진군은 한 차례 쉬고, 다
   assert.equal(getUnit(state, 'qinCaptain').ai, 'hold');
 });
 
-test('요관: 양쪽을 모두 맡겨도 끝까지 진행되고 이길 수 있다', () => {
-  const state = createBattle(yaoguan, officers);
-  startEvents(state, yaoguan);
+// 자동 전투와 같은 방법으로 한 판을 끝까지 한다.
+function autoplay(data) {
+  const state = createBattle(data, officers);
+  startEvents(state, data);
   while (!state.result) {
     assert.ok(state.turn <= 30, '30턴이 지나도 끝나지 않았다');
     for (let unit = nextToAct(state); unit; unit = nextToAct(state)) {
@@ -81,9 +88,61 @@ test('요관: 양쪽을 모두 맡겨도 끝까지 진행되고 이길 수 있�
     }
     if (state.result) break;
     endTurn(state);
-    if (!state.result && state.side === 'han') startEvents(state, yaoguan);
+    if (!state.result && state.side === 'han') startEvents(state, data);
   }
-  assert.equal(state.result, 'win');
+  return state;
+}
+
+test('모든 전투는 자동 전투로 이길 수 있다', () => {
+  for (const data of battles) assert.equal(autoplay(data).result, 'win', data.title);
+});
+
+test('팽성: 자동 전투는 두 아이를 태우고 유방을 탈출시킨다', () => {
+  const state = autoplay(pengcheng);
+  assert.equal(state.pickups[0].taken, true);
+  assert.equal(getUnit(state, 'liubang').x, 0);
+});
+
+test('팽성: 하후영이 아이들 칸에서 행동을 마쳐야 태운다', () => {
+  const state = createBattle(pengcheng, officers);
+  const { x, y } = state.pickups[0];
+  Object.assign(getUnit(state, 'guanying'), { x, y });
+  wait(state, 'guanying');
+  assert.equal(state.pickups[0].taken, false, '다른 부대는 태우지 못한다');
+  Object.assign(getUnit(state, 'guanying'), { x: 0, y: 5 });
+  Object.assign(getUnit(state, 'xiahouying'), { x: x + 1, y });
+  moveUnit(state, 'xiahouying', x, y);
+  assert.equal(state.pickups[0].taken, false, '이동만으로는 태우지 않는다');
+  wait(state, 'xiahouying');
+  assert.equal(checkBonus(state, pengcheng)[0].done, true);
+  getUnit(state, 'xiahouying').troops = 0;
+  assert.equal(checkBonus(state, pengcheng)[0].done, false, '하후영이 퇴각하면 실패다');
+});
+
+test('해하: 셋째 턴에 초군의 힘이 떨어지고 넷째 턴에 모두 나온다', () => {
+  const state = createBattle(gaixia, officers);
+  const before = getUnit(state, 'xiangyu').attack;
+  state.turn = 3;
+  startEvents(state, gaixia);
+  assert.equal(getUnit(state, 'xiangyu').attack, Math.round(before * 0.8));
+  assert.equal(getUnit(state, 'hanxin').attack, officers.hanxin.attack);
+  state.turn = 4;
+  startEvents(state, gaixia);
+  assert.ok(state.units.every(({ side, ai }) => side === 'han' || ai === 'advance'));
+  state.turn = 7;
+  assert.equal(checkBonus(state, gaixia)[0].done, true);
+  state.turn = 8;
+  assert.equal(checkBonus(state, gaixia)[0].done, false);
+});
+
+test('예전 판에서 끝까지 본 저장은 새로 생긴 이야기부터 잇는다', () => {
+  const old = { step: 'end', battle: null, records: { yaoguan: report(true) } };
+  assert.equal(catchUp(old, steps).step, 'pengcheng-before');
+  const all = { step: 'end', records: { yaoguan: report(true), pengcheng: report(true), gaixia: report(true) } };
+  assert.equal(catchUp(all, steps).step, 'end');
+  assert.equal(catchUp({ step: 'gaixia' }, steps).step, 'gaixia');
+  assert.equal(catchUp(null, steps), null);
+  assert.equal(describeReport(pengcheng, report(false)), '팽성 탈출: 5턴 만에 탈출 · 도전 실패');
 });
 
 test('도전 목표: 한 부대라도 퇴각하면 실패다', () => {
@@ -105,6 +164,8 @@ test('저장: 전투 중간 상태까지 그대로 불러온다', () => {
   const loaded = save.load();
   assert.deepEqual(usableBattle(loaded.battle, createBattle(yaoguan, officers)), state);
   assert.equal(usableBattle(loaded.battle, createBattle(sampleBattle, officers)), null, '다른 전투의 저장은 쓰지 않는다');
+  const { pickups, ...older } = loaded.battle;
+  assert.deepEqual(usableBattle(older, createBattle(yaoguan, officers)).pickups, [], '예전 저장에 없던 항목은 채운다');
   assert.equal(usableBattle({ broken: true }, createBattle(yaoguan, officers)), null);
 });
 

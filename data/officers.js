@@ -7,6 +7,8 @@ export const officers = {
   xiahouying: { name: '하후영', type: 'cavalry', troops: 900, attack: 78, defense: 72, intellect: 60, tactics: {} },
   zhangliang: { name: '장량', type: 'archer', troops: 700, attack: 50, defense: 55, intellect: 98, tactics: { fire: 2, confuse: 1 } },
   zhoubo: { name: '주발', type: 'archer', troops: 850, attack: 80, defense: 65, intellect: 55, tactics: {} },
+  hanxin: { name: '한신', type: 'infantry', troops: 1100, attack: 88, defense: 85, intellect: 95, tactics: { fire: 1, confuse: 1 } },
+  guanying: { name: '관영', type: 'cavalry', troops: 900, attack: 86, defense: 70, intellect: 60, tactics: {} },
   xiangyu: { name: '항우', type: 'cavalry', troops: 1300, attack: 100, defense: 85, intellect: 50, tactics: {} },
   // 『사기』에 이름이 전하지 않는 요관의 수비 장수
   qinCaptain: { name: '진나라 장수', type: 'infantry', troops: 1000, attack: 72, defense: 72, intellect: 40, tactics: {} },

@@ -3,7 +3,7 @@ import { decide, nextToAct } from '../ai/decide.js';
 import { prepareArt } from '../art/index.js';
 import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
-import { checkBonus, startEvents } from '../battle/events.js';
+import { checkBonus, startEvents, victoryOf } from '../battle/events.js';
 import { reachable } from '../battle/movement.js';
 import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
 import { createBattle, getUnit, inBattle, terrainAt, unitAt } from '../battle/state.js';
@@ -17,6 +17,7 @@ const STEP_MS = 110;
 const LUNGE_MS = 220;
 const POPUP_MS = 750;
 const BANNER_MS = 900;
+const AUTO_PACE = 0.5; // 자동 전투의 연출 시간 배율
 
 // 한 판의 화면 흐름. 규칙은 battle/, 적의 판단은 ai/가 맡는다.
 //
@@ -39,7 +40,9 @@ export function createBattleScreen({ officers, story, elements }) {
   let onSave = null;
   let finish = null;
   let mode = { name: 'busy' };
-  let follow = true;
+  // 휴대폰에서는 100%에 이동 범위가 다 보이지 않아 자동 확대를 끄고 시작한다.
+  let follow = !matchMedia('(pointer: coarse)').matches;
+  let auto = false;
   const view = { marks: [], selection: null, places: new Map(), troops: new Map(), popups: [] };
 
   const stage = createStage({
@@ -54,11 +57,16 @@ export function createBattleScreen({ officers, story, elements }) {
     },
   });
 
+  const pace = () => (auto ? AUTO_PACE : 1);
+  const motion = (ms, step) => stage.motion(ms * pace(), step);
+  const pause = (ms) => stage.pause(ms * pace());
+
   // ---- 카메라: 자동 확대를 끄면 배율은 그대로 두고, 안 보이는 칸으로만 옮긴다.
 
-  function lookAt(cell, zoom = ZOOM_CLOSE) {
+  // needed: 함께 보여야 하는 칸
+  function lookAt(cell, zoom = ZOOM_CLOSE, needed = [cell]) {
     if (follow) return stage.focus(cell, zoom);
-    return stage.shows(cell) ? Promise.resolve() : stage.focus(cell);
+    return needed.every(stage.shows) ? Promise.resolve() : stage.focus(cell);
   }
 
   // ---- 화면 표시
@@ -96,6 +104,17 @@ export function createBattleScreen({ officers, story, elements }) {
     return `${unit.name} → ${target.name}: ${actionName(action)} · ${effect}`;
   }
 
+  // 칸을 눌렀을 때 보여 줄 설명
+  function describeCell(cell) {
+    const same = ({ x, y }) => x === cell.x && y === cell.y;
+    const notes = [`${terrainAt(state, cell).name} (${cell.x + 1}, ${cell.y + 1})`];
+    const pickup = state.pickups.find((one) => !one.taken && same(one));
+    if (pickup) notes.push(data.pickups.find(({ id }) => id === pickup.id).text);
+    const exit = state.win.find(({ type, cells }) => type === 'reach' && cells.some(([x, y]) => same({ x, y })));
+    if (exit) notes.push(`${getUnit(state, exit.unit).name}이 이 칸에서 행동을 마치면 탈출`);
+    return notes.join(' · ');
+  }
+
   const moveMarks = (unit, kind) =>
     [...reachable(state, unit.id).values()].filter(({ stop }) => stop).map(({ x, y }) => ({ x, y, kind }));
 
@@ -123,9 +142,10 @@ export function createBattleScreen({ officers, story, elements }) {
       const left = waiting().length;
       let text = left ? data.goal : '모든 부대가 행동했어요. 턴을 종료하세요.';
       if (unit) text = describe(unit);
-      else if (look) text = `${terrainAt(state, look).name} (${look.x + 1}, ${look.y + 1})`;
+      else if (look) text = describeCell(look);
       panel.show(text, [
         { label: `다음 부대 (${left})`, disabled: !left, run: selectNext },
+        { label: '자동 전투', run: startAuto },
         { label: '턴 종료', primary: !left, run: askEnd },
       ], unit);
     },
@@ -161,9 +181,9 @@ export function createBattleScreen({ officers, story, elements }) {
     busy: ({ text = '', unit }) => {
       view.selection = null;
       view.marks = [];
-      panel.show(text, [], unit);
+      panel.show(text, auto ? [{ label: '자동 전투 멈추기', run: stopAuto }] : [], unit);
     },
-    over: () => panel.show(state.result === 'win' ? '승리' : '패배', []),
+    over: () => panel.show(state.result === 'win' ? victoryOf(data).title : '패배', []),
   };
 
   function setMode(next) {
@@ -244,7 +264,7 @@ export function createBattleScreen({ officers, story, elements }) {
     if (path.length < 2) return;
     view.places.set(unit.id, path[0]);
     const camera = lookAt(cell);
-    await stage.motion(STEP_MS * (path.length - 1), (t) => {
+    await motion(STEP_MS * (path.length - 1), (t) => {
       const at = t * (path.length - 1);
       const index = Math.min(path.length - 2, Math.floor(at));
       const [a, b] = [path[index], path[index + 1]];
@@ -257,7 +277,7 @@ export function createBattleScreen({ officers, story, elements }) {
   // 상대 쪽으로 몸을 내밀었다가 돌아온다.
   async function lunge(unit, target) {
     const size = Math.max(1, Math.abs(target.x - unit.x) + Math.abs(target.y - unit.y));
-    await stage.motion(LUNGE_MS, (t) => {
+    await motion(LUNGE_MS, (t) => {
       const push = (Math.sin(t * Math.PI) * 0.4) / size;
       view.places.set(unit.id, {
         x: unit.x + (target.x - unit.x) * push,
@@ -272,22 +292,40 @@ export function createBattleScreen({ officers, story, elements }) {
     view.popups.push(one);
     // 글자는 내용을 전하므로 움직임을 줄인 기기에서도 같은 시간 동안 보여 준다.
     const started = performance.now();
-    const rising = stage.motion(POPUP_MS, (t) => { one.t = t; });
+    const length = POPUP_MS * pace();
+    const rising = stage.motion(length, (t) => { one.t = t; });
     await rising;
-    await stage.pause(Math.max(1, POPUP_MS - (performance.now() - started)));
+    await stage.pause(Math.max(1, length - (performance.now() - started)));
     view.popups.splice(view.popups.indexOf(one), 1);
   }
 
   const hit = (unit, damage) => popup(unit, inBattle(unit) ? `-${damage}` : `-${damage} 퇴각`, 'damage');
 
   async function playAction(id, action) {
+    const found = state.pickups.filter(({ taken }) => !taken);
+    await playEffect(id, action);
+    for (const { id: name, x, y, taken } of found) {
+      if (!taken) continue;
+      const { label, talk } = data.pickups.find((one) => one.id === name);
+      await popup({ x, y }, label, 'note');
+      await tell(talk);
+    }
+  }
+
+  // 자동 전투 중에는 조작 안내를 건너뛴다.
+  async function tell(talk = []) {
+    const lines = auto ? talk.filter(({ from }) => from[0] !== '안내') : talk;
+    if (lines.length) await story.play(lines, { overlay: true });
+  }
+
+  async function playEffect(id, action) {
     const unit = getUnit(state, id);
     if (action.type === 'wait') {
       wait(state, id);
       return;
     }
     const target = getUnit(state, action.target);
-    await lookAt({ x: (unit.x + target.x) / 2, y: (unit.y + target.y) / 2 });
+    await lookAt({ x: (unit.x + target.x) / 2, y: (unit.y + target.y) / 2 }, ZOOM_CLOSE, [unit, target]);
     if (action.type === 'attack') {
       await lunge(unit, target);
       const before = unit.troops;
@@ -309,7 +347,7 @@ export function createBattleScreen({ officers, story, elements }) {
   async function announce(side) {
     banner.textContent = `${armyName(side)} 차례`;
     banner.hidden = false;
-    await stage.pause(BANNER_MS);
+    await pause(BANNER_MS);
     banner.hidden = true;
   }
 
@@ -325,7 +363,42 @@ export function createBattleScreen({ officers, story, elements }) {
     if (!own) return;
     const event = startEvents(state, data);
     stage.redraw();
-    if (event?.talk) await story.play(event.talk, { overlay: true });
+    await tell(event?.talk);
+  }
+
+  // 정해 준 대로 움직인다. 전투가 끝났으면 true
+  async function playPlan(unit) {
+    const plan = decide(state, unit.id);
+    setMode({ name: 'busy', text: `${title(unit)}의 차례`, unit });
+    await lookAt(unit);
+    await playMove(unit, plan.move);
+    await playAction(unit.id, plan.action);
+    return finishIfOver();
+  }
+
+  function startAuto() {
+    auto = true;
+    playAuto();
+  }
+
+  // 지금 움직이는 부대까지만 마치고 멈춘다. 적의 차례면 내 차례가 올 때 멈춘다.
+  function stopAuto() {
+    auto = false;
+    setMode({ ...mode, text: '자동 전투를 멈춰요.' });
+  }
+
+  // 남은 부대를 모두 움직이고 턴을 끝낸다.
+  async function playAuto() {
+    for (let unit = nextToAct(state); unit; unit = nextToAct(state)) {
+      onSave(state);
+      if (await playPlan(unit)) return;
+      if (!auto) {
+        setMode({ name: 'idle' });
+        return;
+      }
+    }
+    onSave(state);
+    passTurn();
   }
 
   async function passTurn() {
@@ -333,27 +406,24 @@ export function createBattleScreen({ officers, story, elements }) {
     if (finishIfOver()) return;
     await openTurn(healed);
     for (let unit = nextToAct(state); unit; unit = nextToAct(state)) {
-      const plan = decide(state, unit.id);
-      setMode({ name: 'busy', text: `${title(unit)}의 차례`, unit });
-      await lookAt(unit);
-      await playMove(unit, plan.move);
-      await playAction(unit.id, plan.action);
-      if (finishIfOver()) return;
+      if (await playPlan(unit)) return;
     }
     healed = endTurn(state);
     if (finishIfOver()) return;
     await openTurn(healed);
-    setMode({ name: 'idle' });
+    if (auto) playAuto();
+    else setMode({ name: 'idle' });
   }
 
   function finishIfOver() {
     if (!state.result) return false;
+    auto = false;
     setMode({ name: 'over' });
     const won = state.result === 'win';
-    result.title.textContent = won ? '승리' : '패배';
+    result.title.textContent = won ? victoryOf(data).title : '패배';
     const bonus = checkBonus(state, data);
     result.text.textContent = won
-      ? [`${state.turn}턴 만에 이겼어요.`, ...bonus.map(({ text, done }) => `도전 ‘${text}’ ${done ? '달성' : '실패'}`)].join('\n')
+      ? [`${state.turn}턴 만에 ${victoryOf(data).verb}했어요.`, ...bonus.map(({ text, done }) => `도전 ‘${text}’ ${done ? '달성' : '실패'}`)].join('\n')
       : '전투를 처음부터 다시 시작해요.';
     result.again.textContent = won ? '계속하기' : '다시 하기';
     result.dialog.showModal();
@@ -361,6 +431,7 @@ export function createBattleScreen({ officers, story, elements }) {
   }
 
   async function begin(saved) {
+    auto = false;
     state = saved ?? createBattle(data, officers);
     stage.open(state.rows[0].length, state.rows.length);
     if (saved) {
@@ -389,6 +460,7 @@ export function createBattleScreen({ officers, story, elements }) {
     // 휴대폰에서 길게 누를 때는 취소하지 않는다.
     if (event.pointerType === 'mouse') cancel();
   });
+  autoZoom.setAttribute('aria-pressed', String(follow));
   zoomIn.addEventListener('click', () => stage.zoomBy(1));
   zoomOut.addEventListener('click', () => stage.zoomBy(-1));
   autoZoom.addEventListener('click', () => {
