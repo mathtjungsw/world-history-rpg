@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세계사 열전: 유방</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>세계사 열전: 유방</h1>
+  <p>1단계 시험 맵 · 임시 그림</p>
+</header>
+<main id="stage">
+  <canvas id="map" tabindex="0" role="application" aria-label="전투 맵. 화살표 키로 이동하고 더하기, 빼기 키로 확대·축소합니다."></canvas>
+</main>
+<footer>
+  <p id="info" role="status">유닛이나 땅을 눌러 보세요.</p>
+  <div id="zoom" role="group" aria-label="확대·축소">
+    <button id="zoom-out" type="button" aria-label="축소">－</button>
+    <output id="zoom-level">50%</output>
+    <button id="zoom-in" type="button" aria-label="확대">＋</button>
+  </div>
+</footer>
+<noscript>이 게임을 하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
