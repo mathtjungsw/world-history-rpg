@@ -1,7 +1,7 @@
 import { INK } from './palette.js';
 import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
 
-const FULL = shape([[0, 0], [SIZE, 0], [SIZE, SIZE], [0, SIZE]], { round: 0 });
+export const FULL = shape([[0, 0], [SIZE, 0], [SIZE, SIZE], [0, SIZE]], { round: 0 });
 
 // 바탕 무늬는 모두 같게 두어 이웃한 칸과 자연스럽게 이어지게 하고, 한 번만 계산한다.
 const lawns = new Map();
@@ -43,7 +43,7 @@ function plain(seed) {
   return p;
 }
 
-function tree(p, x, y, size, seed) {
+export function tree(p, x, y, size, seed) {
   const top = y - 26 * size;
   p.paint(limb(x, y - 14 * size, 2.6 * size, x, y, 3.4 * size), INK.leather);
   const leaves = [[0, 0, 14, 12], [-9, 7, 9, 8], [9, 7, 9, 8], [0, 9, 11, 8], [-4, -5, 8, 7]];
@@ -156,10 +156,10 @@ const layers = (x, y) => {
   return (cloud(x, Math.floor(y / 8) * 13, 12, 12) - 0.5) * 1.3 + (y % 8 < 3 ? 0.35 : 0);
 };
 const tiles = (x) => (Math.floor(x) % 5 === 0 ? -1.2 : 0.2);
-const flat = (x, y, w, h, tilt = 0) => shape([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { round: 0, tilt });
+export const flat = (x, y, w, h, tilt = 0) => shape([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { round: 0, tilt });
 
 // 처마 끝이 들린 기와지붕. y는 용마루 높이다.
-function roof(p, center, y, top, half, height) {
+export function roof(p, center, y, top, half, height) {
   p.paint(curve([
     [center - half, y + height], [center - half * 0.72, y + height * 0.72], [center - top, y],
     [center + top, y], [center + half * 0.72, y + height * 0.72], [center + half, y + height], [center, y + height - 1],

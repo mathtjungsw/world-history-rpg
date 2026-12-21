@@ -74,6 +74,8 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     ctx.fillRect(originX + left * tile, originY + y * tile, (right - left) * tile, line);
   }
 
+  for (const flag of battle.flags) drawArt(ctx, `flag:${flag.side}`, px(flag), py(flag), tile);
+
   for (const mark of view.marks) {
     const [fill, edge] = MARKS[mark.kind];
     ctx.fillStyle = fill;

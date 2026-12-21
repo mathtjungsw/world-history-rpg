@@ -67,13 +67,13 @@ function features(p, ink, { brow = 1, open = 4, thick = 2, mouth = 'calm', nose 
   }
 }
 
-function moustache(p, drop = 4) {
-  p.paint(curve([[47, 57], [40, 57], [35, 60 + drop], [38, 60 + drop], [43, 60], [47, 60]]), INK.hair, { tone: 0.5 });
-  p.paint(curve([[49, 57], [56, 57], [61, 60 + drop], [58, 60 + drop], [53, 60], [49, 60]]), INK.hair, { tone: 0.2 });
+function moustache(p, drop = 4, hair = INK.hair) {
+  p.paint(curve([[47, 57], [40, 57], [35, 60 + drop], [38, 60 + drop], [43, 60], [47, 60]]), hair, { tone: 0.5 });
+  p.paint(curve([[49, 57], [56, 57], [61, 60 + drop], [58, 60 + drop], [53, 60], [49, 60]]), hair, { tone: 0.2 });
 }
 
-function hairline(p, y = 34) {
-  p.paint(curve([[25, 46], [25, 28], [34, 16], [48, 12], [62, 16], [71, 28], [71, 46], [67, 40], [62, y - 2], [48, y - 5], [34, y - 2], [29, 40]]), INK.hair, {
+function hairline(p, y = 34, hair = INK.hair) {
+  p.paint(curve([[25, 46], [25, 28], [34, 16], [48, 12], [62, 16], [71, 28], [71, 46], [67, 40], [62, y - 2], [48, y - 5], [34, y - 2], [29, 40]]), hair, {
     tone: 0.5, detail: strands,
   });
 }
@@ -144,6 +144,66 @@ const DRAW = {
     warHelmet(p, team, INK.black);
     p.paint(shape([[48, 6], [57, 24], [52, 34], [44, 34], [39, 24]], { round: 0.8 }), INK.bronze, { tone: 0.7 });
   },
+  zhoubo(p, team) {
+    p.paint(limb(80, 28, 3, 66, 98, 3), INK.bronze).line(INK.cream, 4, 86, 30, 74, 96);
+    armor(p, team, INK.leather);
+    head(p, INK.tan, { wide: 21, chin: 73, jaw: 13 });
+    p.paint(curve([[29, 56], [32, 68], [40, 77], [48, 80], [56, 77], [64, 68], [67, 56], [60, 65], [48, 67], [36, 65]]), INK.hair, { tone: 0.6, detail: strands });
+    features(p, INK.tan, { brow: 0.8, thick: 3, mouth: 'frown' });
+    p.paint(ellipse(48, 9, 8, 7), INK.hair, { tone: 0.5 });
+    hairline(p, 34);
+    p.paint(limb(27, 30, 4.6, 69, 30, 4.6), team, { tone: 0.4 });
+    p.paint(ellipse(48, 30, 4.5, 4.5), INK.bronze, { tone: 0.6 });
+  },
+  qinCaptain(p, team) {
+    armor(p, team, INK.iron);
+    head(p, INK.tan, { wide: 22, chin: 74, jaw: 14 });
+    features(p, INK.tan, { brow: -0.6, thick: 3, mouth: 'smile', nose: 10 });
+    moustache(p, 5);
+    p.paint(curve([[30, 24], [28, 6], [40, 10], [48, 2], [56, 10], [68, 6], [66, 24]]), team, { tone: 0.6, detail: strands });
+    hairline(p, 34);
+    p.paint(limb(28, 25, 3.4, 68, 25, 3.4), INK.bronze, { tone: 0.3 });
+  },
+  // 일흔 살의 책사
+  fanzeng(p, team) {
+    robe(p, team);
+    head(p, INK.pale, { wide: 18, chin: 72, jaw: 8 });
+    p.paint(curve([[31, 56], [33, 68], [37, 86], [48, 99], [59, 86], [63, 68], [65, 56], [58, 65], [48, 66], [38, 65]]), INK.silver, { detail: strands });
+    features(p, INK.pale, { brow: 2, open: 3, thick: 2, mouth: 'frown', nose: 12 });
+    for (const x of [33, 53]) p.line(INK.silver, 3, x, x < 48 ? 39 : 41, x + 11, x < 48 ? 42 : 38, 2);
+    for (const x of [36, 55]) p.line(INK.pale, 1, x, 52, x + 6, 53);
+    moustache(p, 8, INK.silver);
+    hairline(p, 33, INK.silver);
+    p.paint(curve([[33, 24], [36, 8], [48, 5], [60, 8], [63, 24], [48, 21]]), INK.black, { tone: 0.6 });
+    p.paint(limb(32, 24, 2.4, 64, 24, 2.4), INK.bronze);
+  },
+  xiangzhuang(p, team) {
+    armor(p, team, INK.iron);
+    head(p, INK.skin, { wide: 19, chin: 71, jaw: 8 });
+    features(p, INK.skin, { brow: 2.6, thick: 2, mouth: 'frown' });
+    p.paint(curve([[54, 10], [70, 8], [82, 20], [84, 40], [77, 34], [70, 22], [56, 18]]), INK.hair, { tone: 0.6, detail: strands });
+    p.paint(ellipse(49, 11, 8, 7), INK.hair, { tone: 0.5 });
+    hairline(p, 34);
+    p.paint(limb(27, 30, 3.6, 69, 30, 3.6), team, { tone: 0.6 });
+    p.paint(limb(12, 34, 2.8, 24, 98, 3.4), INK.steel).paint(limb(14, 74, 2.6, 27, 71, 2.6), INK.bronze);
+  },
+  xiangbo(p, team) {
+    robe(p, team);
+    head(p, INK.skin, { wide: 20, chin: 72 });
+    p.paint(curve([[40, 65], [48, 64], [56, 65], [54, 80], [48, 86], [42, 80]]), INK.hair, { tone: 0.7, detail: strands });
+    features(p, INK.skin, { brow: -1, thick: 2, mouth: 'calm' });
+    moustache(p, 4);
+    hairline(p, 34);
+    p.paint(shape([[34, 24], [38, 8], [58, 8], [62, 24]], { round: 0.6 }), INK.black, { tone: 0.6 });
+    p.paint(limb(32, 24, 2.6, 64, 24, 2.6), team, { tone: 0.7 });
+  },
+  soldierCavalry(p, team) {
+    armor(p, team, INK.iron);
+    head(p, INK.tan, { wide: 19, chin: 71 });
+    features(p, INK.tan, { brow: 1, thick: 2 });
+    p.paint(curve([[46, 12], [34, 0], [20, 2], [12, 14], [22, 12], [36, 18]]), team, { tone: 0.3, detail: strands });
+    warHelmet(p, team, INK.iron);
+  },
   soldierInfantry(p, team) {
     armor(p, team, INK.iron);
     head(p, INK.skin, { wide: 19, chin: 71 });
@@ -168,8 +228,8 @@ const DRAW = {
 export const PORTRAITS = Object.keys(DRAW);
 
 export function drawPortrait(officer, side) {
-  const p = new Pixels({ mirror: side === 'chu' });
-  const bust = new Pixels({ mirror: side === 'chu' });
+  const p = new Pixels({ mirror: side !== 'han' });
+  const bust = new Pixels({ mirror: side !== 'han' });
   background(p, INK[side]);
   DRAW[officer](bust, INK[side]);
   return p.over(bust.finish(1));

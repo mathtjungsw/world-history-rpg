@@ -6,32 +6,58 @@
 <title>세계사 열전: 유방</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header>
-  <div>
-    <h1>세계사 열전: 유방</h1>
-    <p id="turn" role="status"></p>
+<body data-screen="title">
+<section id="title" aria-labelledby="title-name">
+  <canvas id="title-scene" class="backdrop" aria-hidden="true"></canvas>
+  <div class="card">
+    <canvas id="title-art" role="img" aria-label="유방 초상화"></canvas>
+    <h1 id="title-name">세계사 열전: 유방</h1>
+    <p id="title-note"></p>
+    <button id="resume" type="button" class="primary" hidden>이어서 하기</button>
+    <button id="fresh" type="button">시작하기</button>
   </div>
-  <div id="zoom" role="group" aria-label="확대·축소">
-    <button id="auto-zoom" type="button" aria-pressed="true">자동<br>확대</button>
-    <button id="zoom-out" type="button" aria-label="축소">－</button>
-    <output id="zoom-level">50%</output>
-    <button id="zoom-in" type="button" aria-label="확대">＋</button>
+</section>
+
+<section id="battle" aria-labelledby="heading">
+  <header>
+    <div>
+      <h1 id="heading"></h1>
+      <p id="turn" role="status"></p>
+    </div>
+    <div id="zoom" role="group" aria-label="확대·축소">
+      <button id="auto-zoom" type="button" aria-pressed="true">자동<br>확대</button>
+      <button id="zoom-out" type="button" aria-label="축소">－</button>
+      <output id="zoom-level">50%</output>
+      <button id="zoom-in" type="button" aria-label="확대">＋</button>
+    </div>
+  </header>
+  <main id="stage">
+    <canvas id="map" tabindex="0" role="application" aria-label="전투 맵"></canvas>
+    <p id="banner" role="status" hidden></p>
+  </main>
+  <footer>
+    <canvas id="portrait" role="img" hidden></canvas>
+    <p id="info" role="status"></p>
+    <div id="actions" role="group" aria-label="행동"></div>
+  </footer>
+</section>
+
+<section id="story" aria-label="이야기" hidden>
+  <canvas id="scene" class="backdrop" aria-hidden="true"></canvas>
+  <div id="talk">
+    <canvas id="speaker" role="img" hidden></canvas>
+    <div id="talk-head"><strong id="speaker-name"></strong><span id="source"></span></div>
+    <p id="line" aria-live="polite"></p>
+    <div id="choices" role="group" aria-label="선택"></div>
+    <button id="skip" type="button">건너뛰기</button>
+    <button id="next" type="button" class="primary">다음</button>
   </div>
-</header>
-<main id="stage">
-  <canvas id="map" tabindex="0" role="application" aria-label="전투 맵"></canvas>
-  <p id="banner" role="status" hidden></p>
-</main>
-<footer>
-  <canvas id="portrait" role="img" hidden></canvas>
-  <p id="info" role="status"></p>
-  <div id="actions" role="group" aria-label="행동"></div>
-</footer>
+</section>
+
 <dialog id="result" aria-labelledby="result-title">
   <h2 id="result-title"></h2>
   <p id="result-text"></p>
-  <button id="again" type="button" class="primary">다시 하기</button>
+  <button id="again" type="button" class="primary"></button>
 </dialog>
 <noscript>이 게임을 하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
 <script type="module" src="src/main.js"></script>

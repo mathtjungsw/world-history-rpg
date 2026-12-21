@@ -1,6 +1,7 @@
 // 규칙과 화면을 확인하는 임시 맵이다. 실제 전투의 지형이나 배치가 아니다.
 // . 평지  f 숲  m 산  r 강  c 성
 export const sampleBattle = {
+  title: '시험 전투',
   rows: [
     'mmmf....r.fmmm',
     'mmf.....r..fmm',

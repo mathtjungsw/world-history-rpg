@@ -4,10 +4,12 @@ const ramp = (text) => text.split(' ').map((hex) => [0, 2, 4].map((at) => parseI
 export const INK = {
   han: ramp('3d0b10 6a1218 96201f c0342b de5a40 f58d66'),
   chu: ramp('06282c 0b4246 13605f 1d8580 3fb0a3 82dac8'),
+  qin: ramp('0c0a14 1f1b31 332e4d 4f4970 756f99 aaa5c8'),
   skin: ramp('5a2e22 8e4f38 b87350 d99a6c efbd8c fbdcb0'),
   pale: ramp('6b3f35 a3695a cc9279 e8b99c f8d7bd ffeedd'),
   tan: ramp('4a2219 74402b 9c5f3d bf8353 dba673 f0c998'),
   hair: ramp('0d0b12 1a1720 29242f 3c3542 554c59 786c78'),
+  silver: ramp('4a4a55 777883 9a9ba6 bdbec7 dcdde3 f7f7fa'),
   iron: ramp('1b1f2a 343b4a 4f596b 727e90 9ca8b5 d3dbe0'),
   steel: ramp('2a303c 5d6878 8794a3 b3bec8 d9e1e6 ffffff'),
   bronze: ramp('3a2310 63401a 8f6126 bb8836 dfb556 f9e08f'),
@@ -22,5 +24,8 @@ export const INK = {
   water: ramp('14304f 24588c 2f6ea6 3f87bf 62a6d4 a1d3ec'),
   roof: ramp('15181f 2a303c 3e4757 566173 748093 99a5b5'),
   sand: ramp('4d3f28 80693f a3884f c0a566 d8c184 eddba6'),
+  dawn: ramp('3a2338 6b3a4a a0564e d07f55 eeb26c fbe0a0'),
+  night: ramp('05070f 0b1124 131c38 1e2b50 2f4170 4e659a'),
+  far: ramp('1d2436 2c364d 414e68 5a6985 7988a3 a0aec4'),
   bamboo: ramp('3b3216 665a24 8d7f37 b3a44e d1c46f ebe19c'),
 };

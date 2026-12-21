@@ -4,9 +4,9 @@ import { Camera, ZOOM_LEVELS } from './camera.js';
 const GLIDE_MS = 260;
 
 // 캔버스 크기, 카메라 이동, 움직임의 시간을 맡는다. 무엇을 그릴지는 paint가 정한다.
-export function createStage({ canvas, cols, rows, paint, onZoom }) {
+export function createStage({ canvas, paint, onZoom }) {
   const ctx = canvas.getContext('2d');
-  const camera = new Camera(cols, rows);
+  const camera = new Camera(1, 1);
   const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const tweens = new Set();
   let glide = null;
@@ -95,16 +95,20 @@ export function createStage({ canvas, cols, rows, paint, onZoom }) {
     paint(ctx, camera, pixelRatio);
   }
 
-  function start() {
+  // 새 맵을 연다. 캔버스가 화면에 보이는 상태에서 불러야 한다.
+  function open(cols, rows) {
+    stopGlide();
+    Object.assign(camera, { cols, rows });
     resize();
+    camera.moveTo(cols / 2, rows / 2);
     onZoom(ZOOM_LEVELS[camera.zoom].label, camera.zoom);
-    new ResizeObserver(resize).observe(canvas);
-    window.addEventListener('resize', resize);
   }
+  new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('resize', resize);
 
   return {
     camera,
-    start,
+    open,
     redraw,
     motion,
     pause,

@@ -5,8 +5,9 @@ import { officers } from '../data/officers.js';
 import { INK } from '../src/art/palette.js';
 import { SIZE } from '../src/art/pixels.js';
 import { PORTRAITS, drawPortrait } from '../src/art/portraits.js';
+import { SCENES, drawScene } from '../src/art/scenes.js';
 import { drawTerrain, terrainName } from '../src/art/terrain.js';
-import { drawUnit } from '../src/art/units.js';
+import { drawFlag, drawUnit } from '../src/art/units.js';
 import { SIDES, TERRAIN, TYPES } from '../src/battle/rules.js';
 
 const filled = (art) => {
@@ -64,4 +65,10 @@ test('같은 이름은 언제나 같은 그림이다', () => {
   for (const mark of ['.', 'f', 'm']) {
     assert.deepEqual(drawTerrain(mark, '1').toRGBA(), drawTerrain(mark, '1').toRGBA());
   }
+});
+
+test('이야기 배경은 화면을 빈틈없이 채우고 깃발은 배경이 비어 있다', () => {
+  for (const name of SCENES) assert.equal(filled(drawScene(name).toRGBA()), SIZE * SIZE, name);
+  const flag = filled(drawFlag('han').toRGBA());
+  assert.ok(flag > 500 && flag < SIZE * SIZE / 2);
 });

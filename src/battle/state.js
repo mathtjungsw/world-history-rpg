@@ -31,6 +31,7 @@ export function createBattle(data, officers) {
     win: structuredClone(data.win),
     lose: structuredClone(data.lose),
     units: [],
+    flags: [],
   };
   if (state.sides.length !== 2 || state.sides.some((side) => !SIDES[side])) {
     throw new Error('진영은 두 개여야 한다');
@@ -49,8 +50,8 @@ export function createBattle(data, officers) {
       side: place.side,
       x: place.x,
       y: place.y,
-      troops: officer.troops,
-      maxTroops: officer.troops,
+      troops: place.troops ?? officer.troops,
+      maxTroops: place.troops ?? officer.troops,
       attack: officer.attack,
       defense: officer.defense,
       intellect: officer.intellect,

@@ -1,7 +1,9 @@
+import { usableBattle } from '../save.js';
 import { decide, nextToAct } from '../ai/decide.js';
 import { prepareArt } from '../art/index.js';
 import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
+import { checkBonus, startEvents } from '../battle/events.js';
 import { reachable } from '../battle/movement.js';
 import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
 import { createBattle, getUnit, inBattle, terrainAt, unitAt } from '../battle/state.js';
@@ -26,21 +28,25 @@ const BANNER_MS = 900;
 //   ending   행동하지 않은 부대가 있는데 턴을 끝낼지 묻는 중
 //   busy     연출 중이거나 적의 차례
 //   over     승패가 정해짐
-export function startBattleScreen({ data, officers, elements }) {
-  const { canvas, turnLabel, zoomLabel, zoomIn, zoomOut, autoZoom, banner, result } = elements;
+export function createBattleScreen({ officers, story, elements }) {
+  const { canvas, heading, turnLabel, zoomLabel, zoomIn, zoomOut, autoZoom, banner, result } = elements;
   const panel = createPanel(elements);
-  const player = data.sides[0];
 
-  let state = createBattle(data, officers);
+  // play()로 전투를 시작할 때 정해진다.
+  let data = null;
+  let player = null;
+  let state = null;
+  let onSave = null;
+  let finish = null;
   let mode = { name: 'busy' };
   let follow = true;
   const view = { marks: [], selection: null, places: new Map(), troops: new Map(), popups: [] };
 
   const stage = createStage({
     canvas,
-    cols: state.rows[0].length,
-    rows: state.rows.length,
-    paint: (ctx, camera, ratio) => drawMap(ctx, camera, state, view, ratio),
+    paint: (ctx, camera, ratio) => {
+      if (state) drawMap(ctx, camera, state, view, ratio);
+    },
     onZoom: (text, zoom) => {
       zoomLabel.textContent = text;
       zoomOut.disabled = zoom === 0;
@@ -57,9 +63,12 @@ export function startBattleScreen({ data, officers, elements }) {
 
   // ---- 화면 표시
 
+  const armyName = (side) => data.sideNames?.[side] ?? `${SIDES[side].name}군`;
+  const title = (unit) => `${unit.name} (${armyName(unit.side)} ${TYPES[unit.type].name})`;
+
   const describe = (unit) => {
     const notes = [
-      `${unit.name} (${SIDES[unit.side].name} ${TYPES[unit.type].name})`,
+      title(unit),
       `병력 ${unit.troops}/${unit.maxTroops}`,
       terrainAt(state, unit).name,
     ];
@@ -162,6 +171,7 @@ export function startBattleScreen({ data, officers, elements }) {
     SHOW[mode.name](mode);
     turnLabel.textContent = `${state.turn}턴 · ${state.side === player ? '아군' : '적군'} 차례`;
     stage.redraw();
+    if (mode.name === 'idle') onSave(state);
   }
 
   // ---- 플레이어 조작
@@ -297,7 +307,7 @@ export function startBattleScreen({ data, officers, elements }) {
   }
 
   async function announce(side) {
-    banner.textContent = `${SIDES[side].name}군 차례`;
+    banner.textContent = `${armyName(side)} 차례`;
     banner.hidden = false;
     await stage.pause(BANNER_MS);
     banner.hidden = true;
@@ -312,6 +322,10 @@ export function startBattleScreen({ data, officers, elements }) {
     if (own && lead) lookAt(lead, ZOOM_TURN);
     await announce(state.side);
     await Promise.all(healed.map(({ id, amount }) => popup(getUnit(state, id), `+${amount}`, 'heal')));
+    if (!own) return;
+    const event = startEvents(state, data);
+    stage.redraw();
+    if (event?.talk) await story.play(event.talk, { overlay: true });
   }
 
   async function passTurn() {
@@ -320,7 +334,7 @@ export function startBattleScreen({ data, officers, elements }) {
     await openTurn(healed);
     for (let unit = nextToAct(state); unit; unit = nextToAct(state)) {
       const plan = decide(state, unit.id);
-      setMode({ name: 'busy', text: `${unit.name} (${SIDES[unit.side].name} ${TYPES[unit.type].name})의 차례`, unit });
+      setMode({ name: 'busy', text: `${title(unit)}의 차례`, unit });
       await lookAt(unit);
       await playMove(unit, plan.move);
       await playAction(unit.id, plan.action);
@@ -337,16 +351,24 @@ export function startBattleScreen({ data, officers, elements }) {
     setMode({ name: 'over' });
     const won = state.result === 'win';
     result.title.textContent = won ? '승리' : '패배';
+    const bonus = checkBonus(state, data);
     result.text.textContent = won
-      ? `${state.turn}턴 만에 이겼어요. 퇴각한 부대는 다음 전투에 돌아와요.`
+      ? [`${state.turn}턴 만에 이겼어요.`, ...bonus.map(({ text, done }) => `도전 ‘${text}’ ${done ? '달성' : '실패'}`)].join('\n')
       : '전투를 처음부터 다시 시작해요.';
+    result.again.textContent = won ? '계속하기' : '다시 하기';
     result.dialog.showModal();
     return true;
   }
 
-  async function begin() {
-    state = createBattle(data, officers);
-    await openTurn([]);
+  async function begin(saved) {
+    state = saved ?? createBattle(data, officers);
+    stage.open(state.rows[0].length, state.rows.length);
+    if (saved) {
+      const lead = getUnit(state, data.focus);
+      stage.focus(lead, follow ? ZOOM_TURN : undefined);
+    } else {
+      await openTurn([]);
+    }
     setMode({ name: 'idle' });
   }
 
@@ -374,7 +396,8 @@ export function startBattleScreen({ data, officers, elements }) {
     autoZoom.setAttribute('aria-pressed', String(follow));
   });
   window.addEventListener('keydown', (event) => {
-    if (event.ctrlKey || event.metaKey || event.altKey || result.dialog.open) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (!finish || result.dialog.open || story.isOpen()) return;
     const pan = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
     if (pan) {
       stage.stopGlide();
@@ -388,12 +411,32 @@ export function startBattleScreen({ data, officers, elements }) {
   result.dialog.addEventListener('cancel', (event) => event.preventDefault());
   result.again.addEventListener('click', () => {
     result.dialog.close();
-    begin();
+    if (state.result === 'lose') {
+      begin();
+      return;
+    }
+    const report = { turns: state.turn, bonus: checkBonus(state, data) };
+    const done = finish;
+    finish = null;
+    done(report);
   });
 
-  panel.show('그림을 준비하고 있어요.', []);
-  prepareArt(state).then(() => {
-    stage.start();
-    begin();
-  });
+  // 전투를 시작하고, 이기면 결과를 돌려준다. 지면 이길 때까지 다시 한다.
+  async function play(nextData, { saved = null, onSave: save = () => {} } = {}) {
+    data = nextData;
+    player = data.sides[0];
+    onSave = save;
+    state = null;
+    heading.textContent = data.title;
+    turnLabel.textContent = '';
+    panel.show('그림을 준비하고 있어요.', []);
+    const fresh = createBattle(data, officers);
+    await prepareArt(fresh);
+    return new Promise((resolve) => {
+      finish = resolve;
+      begin(usableBattle(saved, fresh));
+    });
+  }
+
+  return { play };
 }

@@ -1,7 +1,7 @@
 import { INK } from './palette.js';
 import { Pixels, curve, ellipse, limb, shape } from './pixels.js';
 
-// 유닛은 오른쪽을 보도록 그리고, 초나라는 좌우를 뒤집는다.
+// 유닛은 오른쪽을 보도록 그리고, 상대 진영은 좌우를 뒤집는다.
 // 발끝은 y=85 근처에 맞춰 아래쪽 병력 막대와 겹치지 않게 한다.
 
 // 갑옷 미늘 무늬
@@ -156,7 +156,20 @@ function cavalry(p, team, general) {
 const DRAW = { infantry, archer, cavalry };
 
 export function drawUnit(side, type, general) {
-  const p = new Pixels({ mirror: side === 'chu' });
+  const p = new Pixels({ mirror: side !== 'han' });
   DRAW[type](p, INK[side], general);
   return p.finish(1).shadow(46, 85, type === 'cavalry' ? 40 : 30, 5, INK.black);
+}
+
+// 산 위에 세운 깃발
+export function drawFlag(side) {
+  const p = new Pixels();
+  for (const [x, y] of [[62, 14], [22, 24], [42, 6]]) {
+    p.paint(limb(x, y, 1.8, x, y + 58, 1.8), INK.leather, { tone: 0.8 });
+    p.paint(curve([[x + 2, y + 3], [x + 14, y + 1], [x + 27, y + 5], [x + 24, y + 14], [x + 27, y + 24], [x + 14, y + 21], [x + 2, y + 24]], { round: 0.5 }), INK[side], {
+      detail: (px) => (Math.floor(px) % 8 < 2 ? -0.9 : 0),
+    });
+    p.paint(ellipse(x, y - 1, 3, 3), INK.bronze, { tone: 0.6 });
+  }
+  return p.finish(1);
 }

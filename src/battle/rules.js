@@ -3,6 +3,7 @@
 export const SIDES = {
   han: { name: '한' },
   chu: { name: '초' },
+  qin: { name: '진' },
 };
 
 // strong: 이 병과가 유리한 상대
