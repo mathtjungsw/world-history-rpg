@@ -1,4 +1,4 @@
-import { clearArtCache } from '../art/placeholder.js';
+import { clearArtCache } from '../art/index.js';
 import { Camera, ZOOM_LEVELS } from './camera.js';
 
 const GLIDE_MS = 260;

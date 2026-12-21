@@ -9,6 +9,7 @@ startBattleScreen({
   officers,
   elements: {
     canvas: $('map'),
+    portrait: $('portrait'),
     info: $('info'),
     actions: $('actions'),
     turnLabel: $('turn'),

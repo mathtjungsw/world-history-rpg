@@ -1,4 +1,4 @@
-import { drawArt } from '../art/placeholder.js';
+import { badgeName, drawArt, terrainNames, unitName } from '../art/index.js';
 import { ZOOM_MAP } from './camera.js';
 
 const MARKS = {
@@ -58,9 +58,10 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   const px = (cell) => originX + Math.round(cell.x * tile);
   const py = (cell) => originY + Math.round(cell.y * tile);
 
+  const terrain = terrainNames(battle.rows);
   for (let y = top; y < bottom; y += 1) {
     for (let x = left; x < right; x += 1) {
-      drawArt(ctx, `terrain:${battle.rows[y][x]}`, originX + x * tile, originY + y * tile, tile);
+      drawArt(ctx, terrain[y][x], originX + x * tile, originY + y * tile, tile);
     }
   }
 
@@ -80,7 +81,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     outline(ctx, px(mark), py(mark), tile, edge, 64);
   }
 
-  const kind = camera.zoom === ZOOM_MAP ? 'badge' : 'unit';
+  const nameOf = camera.zoom === ZOOM_MAP ? badgeName : unitName;
   for (const unit of battle.units) {
     const troops = view.troops.get(unit.id) ?? unit.troops;
     if (troops <= 0) continue;
@@ -90,7 +91,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     if (x + tile < 0 || y + tile < 0 || x > viewW || y > viewH) continue;
     // 이번 차례에 행동을 마친 유닛은 흐리게 보인다.
     ctx.globalAlpha = unit.side === battle.side && unit.acted ? 0.5 : 1;
-    drawArt(ctx, `${kind}:${unit.side}:${unit.type}`, x, y, tile);
+    drawArt(ctx, nameOf(unit), x, y, tile);
     ctx.globalAlpha = 1;
     troopBar(ctx, x, y, tile, troops / unit.maxTroops);
     if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.2, Math.round(tile * 0.36), POPUP_COLORS.note);

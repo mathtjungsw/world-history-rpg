@@ -1,4 +1,5 @@
 import { decide, nextToAct } from '../ai/decide.js';
+import { prepareArt } from '../art/index.js';
 import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
 import { reachable } from '../battle/movement.js';
@@ -117,20 +118,20 @@ export function startBattleScreen({ data, officers, elements }) {
       panel.show(text, [
         { label: `다음 부대 (${left})`, disabled: !left, run: selectNext },
         { label: '턴 종료', primary: !left, run: askEnd },
-      ]);
+      ], unit);
     },
     unit: ({ unit: id }) => {
       const unit = getUnit(state, id);
       view.selection = unit;
       view.marks = unit.movedFrom ? [] : moveMarks(unit, 'move');
       const guide = unit.movedFrom ? '행동을 고르세요.' : '파란 칸을 눌러 이동하거나 행동을 고르세요.';
-      panel.show(`${describe(unit)}\n${guide}`, unitButtons(unit));
+      panel.show(`${describe(unit)}\n${guide}`, unitButtons(unit), unit);
     },
     target: ({ unit: id, action }) => {
       const kind = action === 'heal' ? 'help' : 'attack';
       view.selection = getUnit(state, id);
       view.marks = targetsOf(id, action).map(({ x, y }) => ({ x, y, kind }));
-      panel.show(`${actionName(action)}할 상대를 누르세요.`, [{ label: '뒤로', run: cancel }]);
+      panel.show(`${actionName(action)}할 상대를 누르세요.`, [{ label: '뒤로', run: cancel }], view.selection);
     },
     confirm: (now) => {
       const { x, y } = getUnit(state, now.target);
@@ -140,7 +141,7 @@ export function startBattleScreen({ data, officers, elements }) {
       panel.show(forecastText(now), [
         { label: `${actionName(now.action)} 확정`, primary: true, run: () => act(now.unit, { type, name: now.action, target: now.target }) },
         { label: '뒤로', run: cancel },
-      ]);
+      ], view.selection);
     },
     ending: () => {
       panel.show(`아직 행동하지 않은 부대가 ${waiting().length}개 있어요. 턴을 끝낼까요?`, [
@@ -148,10 +149,10 @@ export function startBattleScreen({ data, officers, elements }) {
         { label: '계속하기', run: cancel },
       ]);
     },
-    busy: ({ text = '' }) => {
+    busy: ({ text = '', unit }) => {
       view.selection = null;
       view.marks = [];
-      panel.show(text, []);
+      panel.show(text, [], unit);
     },
     over: () => panel.show(state.result === 'win' ? '승리' : '패배', []),
   };
@@ -319,6 +320,7 @@ export function startBattleScreen({ data, officers, elements }) {
     await openTurn(healed);
     for (let unit = nextToAct(state); unit; unit = nextToAct(state)) {
       const plan = decide(state, unit.id);
+      setMode({ name: 'busy', text: `${unit.name} (${SIDES[unit.side].name} ${TYPES[unit.type].name})의 차례`, unit });
       await lookAt(unit);
       await playMove(unit, plan.move);
       await playAction(unit.id, plan.action);
@@ -389,6 +391,9 @@ export function startBattleScreen({ data, officers, elements }) {
     begin();
   });
 
-  stage.start();
-  begin();
+  panel.show('그림을 준비하고 있어요.', []);
+  prepareArt(state).then(() => {
+    stage.start();
+    begin();
+  });
 }

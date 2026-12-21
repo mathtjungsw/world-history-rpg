@@ -44,6 +44,7 @@ export function createBattle(data, officers) {
       id: place.id ?? place.officer,
       officer: place.officer,
       name: officer.name,
+      general: !officer.soldier,
       type: officer.type,
       side: place.side,
       x: place.x,
