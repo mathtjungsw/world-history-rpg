@@ -1,0 +1,11 @@
+// 능력치와 병력 수는 모두 게임용 각색이며 역사 기록의 수치가 아니다.
+// tactics는 전투마다 쓸 수 있는 횟수다.
+export const officers = {
+  liubang: { name: '유방', type: 'infantry', troops: 1000, attack: 70, defense: 75, intellect: 75, tactics: { heal: 2 } },
+  fankuai: { name: '번쾌', type: 'infantry', troops: 1100, attack: 90, defense: 80, intellect: 45, tactics: {} },
+  xiahouying: { name: '하후영', type: 'cavalry', troops: 900, attack: 78, defense: 72, intellect: 60, tactics: {} },
+  zhangliang: { name: '장량', type: 'archer', troops: 700, attack: 50, defense: 55, intellect: 98, tactics: { fire: 2, confuse: 1 } },
+  xiangyu: { name: '항우', type: 'cavalry', troops: 1300, attack: 100, defense: 85, intellect: 50, tactics: {} },
+  soldierInfantry: { name: '보병대', type: 'infantry', troops: 800, attack: 65, defense: 65, intellect: 45, tactics: {} },
+  soldierArcher: { name: '궁병대', type: 'archer', troops: 700, attack: 65, defense: 55, intellect: 45, tactics: {} },
+};

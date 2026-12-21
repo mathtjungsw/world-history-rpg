@@ -1,0 +1,37 @@
+// 전투 수치를 모아 둔다. 난이도를 조정할 때는 이 파일만 바꾼다.
+
+export const SIDES = {
+  han: { name: '한' },
+  chu: { name: '초' },
+};
+
+// strong: 이 병과가 유리한 상대
+export const TYPES = {
+  infantry: { name: '보병', move: 4, range: 1, strong: 'cavalry' },
+  cavalry: { name: '기병', move: 6, range: 1, strong: 'archer' },
+  archer: { name: '궁병', move: 4, range: 2, strong: 'infantry' },
+};
+
+// cost: 이동 비용, cover: 지형 방어율, guard: 방어력 배율,
+// fire: 화계 피해 배율, heal: 턴마다 회복하는 비율, blocks: 들어갈 수 없는 병과
+export const TERRAIN = {
+  '.': { name: '평지', cost: 1, cover: 0, guard: 1, fire: 1, heal: 0, blocks: [] },
+  f: { name: '숲', cost: 2, cover: 0.2, guard: 1, fire: 1.5, heal: 0, blocks: [] },
+  m: { name: '산', cost: 3, cover: 0.3, guard: 1, fire: 1, heal: 0, blocks: ['cavalry'] },
+  r: { name: '강', cost: 3, cover: 0, guard: 0.8, fire: 1, heal: 0, blocks: [] },
+  c: { name: '성', cost: 1, cover: 0.4, guard: 1, fire: 1, heal: 0.05, blocks: [] },
+};
+
+export const COMBAT = {
+  power: 0.3,
+  strong: 1.25,
+  weak: 0.8,
+  counter: 0.7,
+};
+
+// target: 책략을 쓸 수 있는 상대
+export const TACTICS = {
+  fire: { name: '화계', target: 'enemy', range: 3, power: 0.2 },
+  heal: { name: '회복', target: 'ally', range: 2, power: 0.3 },
+  confuse: { name: '혼란', target: 'enemy', range: 3 },
+};

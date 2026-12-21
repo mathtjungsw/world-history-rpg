@@ -1,0 +1,123 @@
+import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from './combat.js';
+import { pathTo, reachable } from './movement.js';
+import { getUnit, inBattle, terrainAt } from './state.js';
+
+// 상태를 바꾸는 행동이다. 한 유닛은 한 턴에 이동 한 번과 행동 한 번을 한다.
+// 규칙에 어긋난 행동은 상태를 바꾸기 전에 오류를 낸다.
+
+function ready(state, id) {
+  const unit = getUnit(state, id);
+  if (state.result) throw new Error('이미 끝난 전투다');
+  if (unit.side !== state.side) throw new Error(`${unit.name}의 차례가 아니다`);
+  if (!inBattle(unit)) throw new Error(`${unit.name}은(는) 퇴각했다`);
+  if (unit.acted) throw new Error(`${unit.name}은(는) 이미 행동했다`);
+  return unit;
+}
+
+export const canAct = (state, unit) =>
+  !state.result && unit.side === state.side && inBattle(unit) && !unit.acted;
+
+// 지나간 길을 돌려준다.
+export function moveUnit(state, id, x, y) {
+  const unit = ready(state, id);
+  if (unit.movedFrom) throw new Error(`${unit.name}은(는) 이미 이동했다`);
+  const path = pathTo(reachable(state, id), x, y);
+  if (!path) throw new Error(`${unit.name}이(가) 갈 수 없는 칸이다`);
+  if (path.length > 1) {
+    unit.movedFrom = { x: unit.x, y: unit.y };
+    Object.assign(unit, { x, y });
+  }
+  return path;
+}
+
+// 공격, 책략, 대기를 하기 전에는 이동을 취소할 수 있다.
+export function undoMove(state, id) {
+  const unit = ready(state, id);
+  if (!unit.movedFrom) return false;
+  Object.assign(unit, unit.movedFrom, { movedFrom: null });
+  return true;
+}
+
+export function attack(state, attackerId, defenderId) {
+  const attacker = ready(state, attackerId);
+  const defender = getUnit(state, defenderId);
+  if (!attackTargets(state, attackerId).includes(defender)) throw new Error('공격할 수 없는 상대다');
+  const outcome = forecastAttack(state, attackerId, defenderId);
+  defender.troops = outcome.defenderLeft;
+  attacker.troops = outcome.attackerLeft;
+  finish(state, attacker);
+  return outcome;
+}
+
+export function useTactic(state, casterId, name, targetId) {
+  const caster = ready(state, casterId);
+  const target = getUnit(state, targetId);
+  if (!tacticTargets(state, casterId, name).includes(target)) throw new Error('책략을 쓸 수 없는 상대다');
+  const outcome = forecastTactic(state, casterId, name, targetId);
+  target.troops += outcome.change;
+  if (outcome.confuse) target.confused = true;
+  caster.tactics[name] -= 1;
+  finish(state, caster);
+  return outcome;
+}
+
+export function wait(state, id) {
+  finish(state, ready(state, id));
+}
+
+// 차례를 상대에게 넘긴다. 새 차례에 회복한 유닛 목록을 돌려준다.
+export function endTurn(state) {
+  if (state.result) throw new Error('이미 끝난 전투다');
+  for (const unit of state.units) {
+    if (unit.side !== state.side) continue;
+    // 혼란은 당한 쪽의 차례가 한 번 지나면 풀린다.
+    Object.assign(unit, { confused: false, movedFrom: null, acted: false });
+  }
+  state.side = state.sides.find((side) => side !== state.side);
+  if (state.side === state.sides[0]) state.turn += 1;
+
+  judge(state);
+  const healed = [];
+  if (state.result) return healed;
+  for (const unit of state.units) {
+    if (unit.side !== state.side || !inBattle(unit)) continue;
+    unit.acted = unit.confused;
+    const amount = Math.min(
+      unit.maxTroops - unit.troops,
+      Math.round(unit.maxTroops * terrainAt(state, unit).heal),
+    );
+    if (amount > 0) {
+      unit.troops += amount;
+      healed.push({ id: unit.id, amount });
+    }
+  }
+  return healed;
+}
+
+function finish(state, unit) {
+  unit.movedFrom = null;
+  unit.acted = true;
+  judge(state);
+}
+
+// 승패 조건
+// { type: 'rout', side }          그 진영 전멸
+// { type: 'defeat', unit }        그 유닛 퇴각
+// { type: 'reach', unit, cells }  그 유닛이 정해진 칸에서 행동을 마침
+// { type: 'after', turn }         그 턴이 끝날 때까지 결판이 나지 않음
+const CONDITIONS = {
+  rout: (state, { side }) => state.units.every((unit) => unit.side !== side || !inBattle(unit)),
+  defeat: (state, { unit }) => !inBattle(getUnit(state, unit)),
+  reach: (state, { unit, cells }) => {
+    const one = getUnit(state, unit);
+    return inBattle(one) && one.movedFrom === null && cells.some(([x, y]) => x === one.x && y === one.y);
+  },
+  after: (state, { turn }) => state.turn > turn,
+};
+
+// 이기는 조건과 지는 조건이 함께 맞으면 진 것으로 본다.
+function judge(state) {
+  const met = (condition) => CONDITIONS[condition.type](state, condition);
+  if (state.lose.some(met)) state.result = 'lose';
+  else if (state.win.some(met)) state.result = 'win';
+}

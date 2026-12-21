@@ -1,4 +1,5 @@
 import { drawArt } from '../art/placeholder.js';
+import { inBattle } from '../battle/state.js';
 import { ZOOM_MAP } from './camera.js';
 
 function outline(ctx, camera, cell, color) {
@@ -42,7 +43,8 @@ export function drawMap(ctx, camera, battle, selection) {
   }
 
   const kind = camera.zoom === ZOOM_MAP ? 'badge' : 'unit';
-  for (const unit of battle.units.filter(visible)) {
+  for (const unit of battle.units) {
+    if (!inBattle(unit) || !visible(unit)) continue;
     drawArt(ctx, `${kind}:${unit.side}:${unit.type}`, originX + unit.x * tile, originY + unit.y * tile, tile);
   }
 

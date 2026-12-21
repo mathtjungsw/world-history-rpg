@@ -1,4 +1,4 @@
-// 1단계 확인용 임시 맵이다. 실제 전투의 지형이나 배치가 아니다.
+// 규칙과 화면을 확인하는 임시 맵이다. 실제 전투의 지형이나 배치가 아니다.
 // . 평지  f 숲  m 산  r 강  c 성
 export const sampleBattle = {
   rows: [
@@ -15,14 +15,17 @@ export const sampleBattle = {
     'cc.ff..rr..fmm',
     'f......r..fmmm',
   ],
+  sides: ['han', 'chu'],
   units: [
-    { id: 'liubang', name: '유방', side: 'han', type: 'infantry', x: 3, y: 7 },
-    { id: 'fankuai', name: '번쾌', side: 'han', type: 'infantry', x: 5, y: 6 },
-    { id: 'xiahouying', name: '하후영', side: 'han', type: 'cavalry', x: 4, y: 8 },
-    { id: 'han-archer', name: '궁병대', side: 'han', type: 'archer', x: 2, y: 5 },
-    { id: 'xiangyu', name: '항우', side: 'chu', type: 'cavalry', x: 10, y: 5 },
-    { id: 'chu-infantry', name: '보병대', side: 'chu', type: 'infantry', x: 8, y: 6 },
-    { id: 'chu-archer', name: '궁병대', side: 'chu', type: 'archer', x: 11, y: 4 },
+    { officer: 'liubang', side: 'han', x: 3, y: 7 },
+    { officer: 'fankuai', side: 'han', x: 5, y: 6 },
+    { officer: 'xiahouying', side: 'han', x: 4, y: 8 },
+    { officer: 'zhangliang', side: 'han', x: 2, y: 5 },
+    { officer: 'xiangyu', side: 'chu', x: 10, y: 5 },
+    { id: 'chu-infantry', officer: 'soldierInfantry', side: 'chu', x: 8, y: 6 },
+    { id: 'chu-archer', officer: 'soldierArcher', side: 'chu', x: 11, y: 4 },
   ],
+  win: [{ type: 'rout', side: 'chu' }],
+  lose: [{ type: 'defeat', unit: 'liubang' }],
   focus: 'liubang',
 };

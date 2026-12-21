@@ -1,0 +1,244 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { sampleBattle } from '../data/battles/sample.js';
+import { officers } from '../data/officers.js';
+import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../src/battle/actions.js';
+import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../src/battle/combat.js';
+import { pathTo, reachable } from '../src/battle/movement.js';
+import { TACTICS } from '../src/battle/rules.js';
+import { createBattle, distance, getUnit, inBattle, terrainAt, unitAt } from '../src/battle/state.js';
+
+const base = { troops: 1000, attack: 50, defense: 50, intellect: 50, tactics: {} };
+const crew = {
+  inf: { ...base, name: '보병', type: 'infantry' },
+  cav: { ...base, name: '기병', type: 'cavalry' },
+  arc: { ...base, name: '궁병', type: 'archer' },
+  sage: { ...base, name: '책사', type: 'infantry', tactics: { fire: 1, heal: 1, confuse: 1 } },
+};
+
+// units: [이름, 장수, 진영, x, y]
+function make(rows, units, extra = {}) {
+  return createBattle({
+    rows,
+    sides: ['han', 'chu'],
+    units: units.map(([id, officer, side, x, y]) => ({ id, officer, side, x, y })),
+    win: [{ type: 'rout', side: 'chu' }],
+    lose: [{ type: 'rout', side: 'han' }],
+    ...extra,
+  }, crew);
+}
+
+const canStop = (state, id, x, y) => pathTo(reachable(state, id), x, y) !== null;
+
+test('이동: 병과별 이동력과 지형 비용을 따른다', () => {
+  const rows = ['........', 'fff.....', 'm.......'];
+  const state = make(rows, [['a', 'inf', 'han', 0, 0], ['e', 'inf', 'chu', 7, 2]]);
+  assert.ok(canStop(state, 'a', 4, 0));
+  assert.ok(!canStop(state, 'a', 5, 0));
+  assert.equal(reachable(state, 'a').get('0,1').cost, 2);
+  assert.ok(!canStop(state, 'a', 0, 2), '숲 2 + 산 3은 이동력 4를 넘는다');
+  const riders = make(rows, [['a', 'cav', 'han', 1, 2], ['e', 'inf', 'chu', 7, 2]]);
+  assert.ok(!canStop(riders, 'a', 0, 2), '기병은 산에 들어갈 수 없다');
+  assert.ok(canStop(riders, 'a', 6, 1));
+});
+
+test('이동: 아군은 지나가고 적은 지나가지 못한다', () => {
+  const ally = make(['.....'], [['a', 'inf', 'han', 0, 0], ['b', 'inf', 'han', 1, 0], ['e', 'inf', 'chu', 4, 0]]);
+  assert.ok(!canStop(ally, 'a', 1, 0));
+  assert.deepEqual(moveUnit(ally, 'a', 2, 0), [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 0 }]);
+  const enemy = make(['.....'], [['a', 'inf', 'han', 0, 0], ['e', 'inf', 'chu', 1, 0]]);
+  assert.ok(!canStop(enemy, 'a', 2, 0));
+});
+
+test('이동: 행동하기 전에만 취소할 수 있고 한 번만 움직인다', () => {
+  const state = make(['......'], [['a', 'inf', 'han', 0, 0], ['e', 'inf', 'chu', 5, 0]]);
+  moveUnit(state, 'a', 2, 0);
+  assert.throws(() => moveUnit(state, 'a', 3, 0), /이미 이동/);
+  assert.equal(undoMove(state, 'a'), true);
+  assert.equal(getUnit(state, 'a').x, 0);
+  assert.equal(undoMove(state, 'a'), false);
+  moveUnit(state, 'a', 2, 0);
+  wait(state, 'a');
+  assert.throws(() => undoMove(state, 'a'), /이미 행동/);
+  assert.throws(() => wait(state, 'e'), /차례가 아니다/);
+});
+
+test('공격: 상성, 지형, 반격을 계산한다', () => {
+  const duel = (attacker, defender, ground = '.') =>
+    forecastAttack(make([`.${ground}`], [['a', attacker, 'han', 0, 0], ['e', defender, 'chu', 1, 0]]), 'a', 'e');
+  assert.equal(duel('inf', 'inf').damage, 300);
+  for (const [strong, weak] of [['cav', 'arc'], ['arc', 'inf'], ['inf', 'cav']]) {
+    assert.equal(duel(strong, weak).damage, 375, `${strong} > ${weak}`);
+    assert.equal(duel(weak, strong).damage, 240, `${weak} < ${strong}`);
+  }
+  assert.equal(duel('inf', 'inf', 'f').damage, 240);
+  assert.equal(duel('inf', 'inf', 'm').damage, 210);
+  assert.equal(duel('inf', 'inf', 'r').damage, 375);
+  assert.equal(duel('inf', 'inf', 'c').damage, 180);
+  // 남은 병력 700 × 0.3 × 70%
+  assert.equal(duel('inf', 'inf').counter, 147);
+});
+
+test('공격: 사거리 밖의 상대는 반격하지 못한다', () => {
+  const state = make(['...'], [['a', 'arc', 'han', 0, 0], ['e', 'inf', 'chu', 2, 0]]);
+  assert.deepEqual(attackTargets(state, 'a').map(({ id }) => id), ['e']);
+  assert.equal(attack(state, 'a', 'e').counter, 0);
+  endTurn(state);
+  assert.throws(() => attack(state, 'e', 'a'), /공격할 수 없는/);
+});
+
+test('퇴각: 병력이 0이 되면 맵에서 빠지고 반격하지 않으며 다음 전투에 복귀한다', () => {
+  const units = [['a', 'inf', 'han', 0, 0], ['e', 'inf', 'chu', 1, 0], ['e2', 'inf', 'chu', 2, 0]];
+  const state = make(['...'], units);
+  getUnit(state, 'e').troops = 200;
+  const outcome = attack(state, 'a', 'e');
+  assert.deepEqual([outcome.damage, outcome.defenderLeft, outcome.counter], [200, 0, 0]);
+  assert.equal(unitAt(state, 1, 0), null);
+  assert.equal(state.result, null);
+  endTurn(state);
+  assert.throws(() => wait(state, 'e'), /퇴각/);
+  assert.equal(getUnit(make(['...'], units), 'e').troops, 1000);
+});
+
+test('책략: 화계는 숲에서 강하고 지형 방어율을 무시한다', () => {
+  const fire = (ground) => {
+    const state = make([`..${ground}`], [['a', 'sage', 'han', 0, 0], ['e', 'inf', 'chu', 2, 0]]);
+    return forecastTactic(state, 'a', 'fire', 'e').change;
+  };
+  assert.equal(fire('.'), -200);
+  assert.equal(fire('f'), -300);
+  assert.equal(fire('c'), -200);
+});
+
+test('책략: 회복은 최대 병력을 넘지 않고 사용 횟수가 줄어든다', () => {
+  const state = make(['....'], [['a', 'sage', 'han', 0, 0], ['b', 'inf', 'han', 1, 0], ['e', 'inf', 'chu', 3, 0]]);
+  assert.deepEqual(tacticTargets(state, 'a', 'heal'), []);
+  getUnit(state, 'b').troops = 900;
+  assert.equal(useTactic(state, 'a', 'heal', 'b').change, 100);
+  assert.equal(getUnit(state, 'b').troops, 1000);
+  getUnit(state, 'b').troops = 500;
+  endTurn(state);
+  endTurn(state);
+  assert.throws(() => useTactic(state, 'a', 'heal', 'b'), /책략을 쓸 수 없는/);
+  assert.throws(() => useTactic(state, 'a', 'fire', 'b'), /책략을 쓸 수 없는/);
+});
+
+test('책략: 혼란에 빠지면 다음 차례를 쉬고 반격하지 못한다', () => {
+  const state = make(['...'], [['a', 'sage', 'han', 0, 0], ['b', 'inf', 'han', 1, 0], ['e', 'inf', 'chu', 2, 0]]);
+  useTactic(state, 'a', 'confuse', 'e');
+  assert.equal(attack(state, 'b', 'e').counter, 0);
+  endTurn(state);
+  assert.equal(canAct(state, getUnit(state, 'e')), false);
+  endTurn(state);
+  assert.equal(getUnit(state, 'e').confused, false);
+  endTurn(state);
+  assert.equal(canAct(state, getUnit(state, 'e')), true);
+});
+
+test('턴: 진영이 번갈아 움직이고 성에서는 자기 차례에 회복한다', () => {
+  const state = make(['c...'], [['a', 'inf', 'han', 0, 0], ['e', 'inf', 'chu', 3, 0]]);
+  getUnit(state, 'a').troops = 500;
+  assert.deepEqual(endTurn(state), []);
+  assert.deepEqual([state.side, state.turn], ['chu', 1]);
+  assert.deepEqual(endTurn(state), [{ id: 'a', amount: 50 }]);
+  assert.deepEqual([state.side, state.turn], ['han', 2]);
+});
+
+test('승패: 전멸, 지정 유닛 퇴각, 탈출, 턴 제한', () => {
+  const units = [['a', 'inf', 'han', 0, 0], ['b', 'inf', 'han', 0, 1], ['e', 'inf', 'chu', 1, 0], ['e2', 'inf', 'chu', 3, 1]];
+  const rows = ['....', '....'];
+
+  const rout = make(rows, units);
+  getUnit(rout, 'e').troops = 1;
+  attack(rout, 'a', 'e');
+  assert.equal(rout.result, null);
+  getUnit(rout, 'e2').troops = 1;
+  moveUnit(rout, 'b', 2, 1);
+  attack(rout, 'b', 'e2');
+  assert.equal(rout.result, 'win');
+  assert.throws(() => endTurn(rout), /끝난 전투/);
+
+  const captain = make(rows, units, { lose: [{ type: 'defeat', unit: 'a' }] });
+  getUnit(captain, 'a').troops = 1;
+  endTurn(captain);
+  attack(captain, 'e', 'a');
+  assert.equal(captain.result, 'lose');
+
+  const escape = make(rows, units, { win: [{ type: 'reach', unit: 'b', cells: [[2, 1]] }] });
+  moveUnit(escape, 'b', 2, 1);
+  wait(escape, 'a');
+  assert.equal(escape.result, null, '이동을 확정하기 전에는 이기지 않는다');
+  wait(escape, 'b');
+  assert.equal(escape.result, 'win');
+
+  const limit = make(rows, units, { lose: [{ type: 'after', turn: 1 }] });
+  endTurn(limit);
+  assert.equal(limit.result, null);
+  endTurn(limit);
+  assert.equal(limit.result, 'lose');
+});
+
+test('잘못된 전투 자료는 시작할 때 알려 준다', () => {
+  assert.throws(() => make(['m.'], [['a', 'cav', 'han', 0, 0]]), /들어갈 수 없는/);
+  assert.throws(() => make(['..'], [['a', 'inf', 'han', 0, 0], ['b', 'inf', 'han', 0, 0]]), /다른 유닛/);
+  assert.throws(() => make(['..'], [['a', 'none', 'han', 0, 0]]), /없는 장수/);
+  assert.throws(() => make(['..'], [['a', 'inf', 'han', 5, 0]]), /들어갈 수 없는/);
+});
+
+// 시드가 같으면 항상 같은 순서로 무작위 행동을 한다.
+function random(seed) {
+  let value = seed;
+  return (count) => {
+    value = (Math.imul(value, 1664525) + 1013904223) >>> 0;
+    return Math.floor((value / 2 ** 32) * count);
+  };
+}
+
+test('임시 맵에서 무작위로 200판을 해도 상태가 깨지지 않는다', () => {
+  const results = { win: 0, lose: 0 };
+  for (let seed = 1; seed <= 200; seed += 1) {
+    const pick = random(seed);
+    let state = createBattle(sampleBattle, officers);
+    while (!state.result && state.turn <= 60) {
+      for (const { id } of state.units) {
+        if (!canAct(state, getUnit(state, id))) continue;
+        const cells = [...reachable(state, id).values()].filter(({ stop }) => stop);
+        // 절반은 적에게 다가가고 절반은 아무 데나 간다.
+        const enemies = state.units.filter((one) => inBattle(one) && one.side !== state.side);
+        const gap = (cell) => Math.min(...enemies.map((enemy) => distance(cell, enemy)));
+        const goal = pick(2)
+          ? cells.reduce((best, cell) => (gap(cell) < gap(best) ? cell : best))
+          : cells[pick(cells.length)];
+        moveUnit(state, id, goal.x, goal.y);
+        if (pick(5) === 0) undoMove(state, id);
+        const tactics = Object.keys(TACTICS).flatMap((name) =>
+          tacticTargets(state, id, name).map((target) => [name, target.id]));
+        const targets = attackTargets(state, id);
+        if (tactics.length && pick(2)) {
+          useTactic(state, id, ...tactics[pick(tactics.length)]);
+        } else if (targets.length) {
+          const target = targets[pick(targets.length)];
+          const expected = forecastAttack(state, id, target.id);
+          attack(state, id, target.id);
+          assert.equal(target.troops, expected.defenderLeft);
+          assert.equal(getUnit(state, id).troops, expected.attackerLeft);
+        } else {
+          wait(state, id);
+        }
+      }
+      const alive = state.units.filter(inBattle);
+      assert.equal(new Set(alive.map(({ x, y }) => `${x},${y}`)).size, alive.length);
+      for (const unit of state.units) {
+        assert.ok(Number.isInteger(unit.troops) && unit.troops >= 0 && unit.troops <= unit.maxTroops);
+        assert.ok(Object.values(unit.tactics).every((left) => left >= 0));
+        assert.ok(!terrainAt(state, unit).blocks.includes(unit.type));
+      }
+      // 저장했다가 불러와도 이어서 진행된다.
+      state = JSON.parse(JSON.stringify(state));
+      if (!state.result) endTurn(state);
+    }
+    if (state.result) results[state.result] += 1;
+  }
+  assert.equal(results.win + results.lose, 200, JSON.stringify(results));
+  assert.ok(results.win > 0 && results.lose > 0, JSON.stringify(results));
+});

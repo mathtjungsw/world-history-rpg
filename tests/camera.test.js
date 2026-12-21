@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Camera, ZOOM_CLOSE, ZOOM_MAP, ZOOM_TURN } from '../src/render/camera.js';
-import { sampleBattle } from '../data/battles/sample.js';
 
 function make(width = 390, height = 640, ratio = 1) {
   const camera = new Camera(14, 12);
@@ -70,12 +69,4 @@ test('360픽셀 폭 휴대폰에서 임시 맵 전체가 25%에 들어간다', (
   const camera = make(360, 560, 3);
   camera.setZoom(ZOOM_MAP);
   assert.ok(camera.originX >= 0 && camera.originY >= 0);
-});
-
-test('임시 맵의 줄 길이와 유닛 위치가 올바르다', () => {
-  const { rows, units, focus } = sampleBattle;
-  assert.ok(rows.every((row) => row.length === rows[0].length && /^[.fmrc]+$/.test(row)));
-  assert.ok(units.every(({ x, y }) => rows[y]?.[x] !== undefined));
-  assert.equal(new Set(units.map(({ x, y }) => `${x},${y}`)).size, units.length);
-  assert.ok(units.some(({ id }) => id === focus));
 });

@@ -1,15 +1,15 @@
 import { sampleBattle } from '../data/battles/sample.js';
+import { officers } from '../data/officers.js';
 import { clearArtCache } from './art/placeholder.js';
+import { SIDES, TYPES } from './battle/rules.js';
+import { createBattle, getUnit, terrainAt, unitAt } from './battle/state.js';
 import { Camera, ZOOM_CLOSE, ZOOM_LEVELS, ZOOM_TURN } from './render/camera.js';
 import { drawMap } from './render/map-view.js';
 import { attachMapInput } from './ui/map-input.js';
 
-const TERRAIN_NAMES = { '.': '평지', f: '숲', m: '산', r: '강', c: '성' };
-const SIDE_NAMES = { han: '한', chu: '초' };
-const TYPE_NAMES = { infantry: '보병', cavalry: '기병', archer: '궁병' };
 const MOVE_MS = 260;
 
-const battle = sampleBattle;
+const battle = createBattle(sampleBattle, officers);
 const canvas = document.querySelector('#map');
 const ctx = canvas.getContext('2d');
 const info = document.querySelector('#info');
@@ -74,13 +74,13 @@ function tap(point) {
     info.textContent = '유닛이나 땅을 눌러 보세요.';
     return;
   }
-  const terrain = TERRAIN_NAMES[battle.rows[cell.y][cell.x]];
-  const unit = battle.units.find((one) => one.x === cell.x && one.y === cell.y);
+  const terrain = terrainAt(battle, cell).name;
+  const unit = unitAt(battle, cell.x, cell.y);
   if (!unit) {
     info.textContent = `${terrain} (${cell.x + 1}, ${cell.y + 1})`;
     return;
   }
-  info.textContent = `${unit.name} · ${SIDE_NAMES[unit.side]} ${TYPE_NAMES[unit.type]} · ${terrain}`;
+  info.textContent = `${unit.name} · ${SIDES[unit.side].name} ${TYPES[unit.type].name} · 병력 ${unit.troops} · ${terrain}`;
   changeZoom(ZOOM_CLOSE, point.x * pixelRatio, point.y * pixelRatio);
   glideTo(cell);
 }
@@ -133,7 +133,7 @@ canvas.addEventListener('keydown', (event) => {
 
 // 턴 시작 화면: 50%에서 주인공을 가운데에 둔다.
 resize();
-const hero = battle.units.find((unit) => unit.id === battle.focus);
+const hero = getUnit(battle, sampleBattle.focus);
 camera.setZoom(ZOOM_TURN);
 camera.moveTo(hero.x + 0.5, hero.y + 0.5);
 showZoom();
