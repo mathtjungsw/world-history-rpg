@@ -1,0 +1,6 @@
+Start-Claude.cmd
+.env
+.env.*
+.claude/settings.local.json
+node_modules/
+dist/
