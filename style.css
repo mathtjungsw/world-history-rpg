@@ -53,6 +53,43 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 .choices .wide:disabled { opacity: 0.6; }
 .choices .wide:disabled canvas { filter: grayscale(1); }
 
+/* 열전을 고르는 세 가지 보기 */
+#title-views { display: flex; width: 100%; }
+#title-views button { flex: 1; min-width: 0; padding: 0 4px; border-radius: 0; font-size: 15px; }
+#title-views button:first-child { border-radius: 4px 0 0 4px; }
+#title-views button:last-child { border-radius: 0 4px 4px 0; }
+#title-views [aria-pressed="true"] { background: #ffd45e; color: #2b1a15; font-weight: 700; }
+#title .card.broad { width: min(960px, 100%); padding: 16px 10px; }
+#title .broad .choices { max-width: 360px; }
+#title-atlas { width: 100%; min-width: 0; }
+.world { overflow: auto hidden; border: 2px solid #ffd45e; border-radius: 4px; background: #17283f; }
+.world > div, .timeline { position: relative; }
+.world canvas, .world svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.world canvas { image-rendering: pixelated; }
+.world line { stroke: #ffd45e; }
+.world circle { fill: #d6392b; stroke: #fff3d0; stroke-width: 1.5; }
+#title-atlas button {
+  position: absolute;
+  height: 28px;
+  min-width: 0;
+  padding: 0 7px;
+  border: 1px solid #ffd45e;
+  border-radius: 4px;
+  background: rgba(40, 18, 15, 0.92);
+  color: #fff3d0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+#title-atlas .small button { height: 24px; padding: 0 4px; font-size: 13px; }
+#title-atlas button:is(:hover, :focus-visible) { background: #ffd45e; color: #2b1a15; }
+#title-atlas button:disabled { opacity: 0.6; }
+.timeline { width: 100%; max-width: 420px; margin: 8px auto; }
+.timeline p { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(217, 191, 148, 0.25); }
+.timeline p span { position: absolute; top: -9px; left: 0; padding-right: 6px; background: #28120f; font-size: 12px; color: #d9bf94; }
+.timeline i { position: absolute; width: 6px; border-radius: 3px; background: #ffd45e; }
+
 /* 출전 장수 고르기 */
 #muster { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 #muster .scroll { overflow-y: auto; padding: 14px max(12px, calc(50% - 430px)); }

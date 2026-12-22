@@ -3,6 +3,7 @@
 // 병과의 이름만 적으면 이름 없는 부대다.
 const SOLDIERS = {
   infantry: 'soldierInfantry', spear: 'soldierSpear', cavalry: 'soldierCavalry', horsearcher: 'soldierHorsearcher', archer: 'soldierArcher',
+  musket: 'soldierMusket', cannon: 'soldierCannon',
   elephant: 'soldierElephant', trireme: 'soldierTrireme', quinquereme: 'soldierQuinquereme', seki: 'soldierSeki', atake: 'soldierAtake',
 };
 

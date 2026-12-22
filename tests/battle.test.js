@@ -16,6 +16,8 @@ const crew = {
   arc: { ...base, name: '궁병', type: 'archer' },
   ride: { ...base, name: '궁기병', type: 'horsearcher' },
   ele: { ...base, name: '코끼리', type: 'elephant' },
+  gun: { ...base, name: '총병', type: 'musket' },
+  can: { ...base, name: '포병', type: 'cannon' },
   sage: { ...base, name: '책사', type: 'infantry', tactics: { fire: 1, heal: 1, confuse: 1 } },
 };
 
@@ -66,6 +68,19 @@ test('궁기병: 멀리 달리며 두 칸 밖에서 쏘고, 보병에게 강하�
   assert.deepEqual([shot('cav', 'ride').damage, shot('ride', 'cav').damage], [375, 240]);
   assert.deepEqual([shot('ride', 'arc').damage, shot('arc', 'ride').damage], [300, 300]);
   assert.equal(shot('ride', 'inf', 2).counter, 0, '두 칸 밖의 보병은 반격하지 못한다');
+});
+
+test('총병과 포병: 멀리서 쏘고 보병에게 강하며 기병에게 약하다. 포병은 산과 강에 들어가지 못한다', () => {
+  const shot = (attacker, defender, x = 1) =>
+    forecastAttack(make(['....'], [['a', attacker, 'han', 0, 0], ['e', defender, 'chu', x, 0]]), 'a', 'e');
+  for (const one of ['gun', 'can']) assert.deepEqual([shot(one, 'inf').damage, shot('cav', one).damage, shot(one, 'cav').damage], [375, 375, 240], one);
+  assert.deepEqual([shot('can', 'gun', 2).damage, shot('gun', 'can', 2).damage], [375, 240]);
+  assert.deepEqual([shot('gun', 'inf', 2).counter, shot('can', 'gun', 3).counter], [0, 0], '닿지 않는 적은 반격하지 못한다');
+  const targets = (type, x) => attackTargets(make(['....'], [['a', type, 'han', 0, 0], ['e', 'inf', 'chu', x, 0]]), 'a').length;
+  assert.deepEqual([targets('gun', 2), targets('gun', 3), targets('can', 3)], [1, 0, 1]);
+  const state = make(['.rm.....', '........'], [['a', 'can', 'han', 0, 0], ['e', 'inf', 'chu', 7, 1]]);
+  assert.ok(!canStop(state, 'a', 1, 0) && !canStop(state, 'a', 2, 0));
+  assert.ok(canStop(state, 'a', 2, 1) && !canStop(state, 'a', 3, 1));
 });
 
 test('이동: 아군은 지나가고 적은 지나가지 못한다', () => {

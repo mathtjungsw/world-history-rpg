@@ -29,7 +29,7 @@ startApp({
   updater,
   elements: {
     body: document.body,
-    title: { scene: $('title-scene'), art: $('title-art'), heading: $('title-name'), note: $('title-note'), officers: $('title-officers'), choices: $('title-choices') },
+    title: { scene: $('title-scene'), art: $('title-art'), heading: $('title-name'), note: $('title-note'), views: $('title-views'), atlas: $('title-atlas'), officers: $('title-officers'), choices: $('title-choices') },
     menu: { dialog: $('menu'), title: $('menu-title'), text: $('menu-text'), choices: $('menu-choices') },
     story: {
       root: $('story'), scene: $('scene'), speaker: $('speaker'), name: $('speaker-name'), source: $('source'),
