@@ -20,16 +20,14 @@ export const yongqiu = {
   ],
   sides: ['chu', 'qin'],
   units: [
-    { officer: 'xiangyu', side: 'chu', x: 1, y: 4, level: 4 },
+    { officer: 'xiangyu', side: 'chu', x: 1, y: 4, level: 1 },
     { officer: 'huanchu', side: 'chu', x: 2, y: 5, level: 1 },
-    { id: 'peigong', name: '패공 부대', officer: 'soldierInfantry', side: 'chu', x: 3, y: 7, level: 3 },
-    { id: 'chu-infantry', officer: 'soldierInfantry', side: 'chu', x: 3, y: 3, level: 2 },
-    { officer: 'liyou', side: 'qin', x: 10, y: 4, level: 2, ai: 'hold' },
-    { id: 'qin-infantry-1', officer: 'soldierInfantry', side: 'qin', x: 7, y: 3, level: 2 },
-    { id: 'qin-infantry-2', officer: 'soldierInfantry', side: 'qin', x: 7, y: 5, level: 2, ai: 'hold' },
+    { officer: 'liyou', side: 'qin', x: 10, y: 4, level: 3, ai: 'hold' },
+    { id: 'qin-infantry-1', officer: 'soldierInfantry', side: 'qin', x: 7, y: 3, level: 3 },
+    { id: 'qin-infantry-2', officer: 'soldierInfantry', side: 'qin', x: 7, y: 5, level: 3, ai: 'hold' },
     { id: 'qin-cavalry', officer: 'soldierCavalry', side: 'qin', x: 8, y: 6, level: 1, ai: 'hold' },
-    { id: 'qin-archer-1', officer: 'soldierArcher', side: 'qin', x: 9, y: 4, level: 1, ai: 'hold' },
-    { id: 'qin-infantry-3', officer: 'soldierInfantry', side: 'qin', x: 10, y: 3, level: 1, ai: 'hold' },
+    { id: 'qin-archer-1', officer: 'soldierArcher', side: 'qin', x: 9, y: 4, level: 2, ai: 'hold' },
+    { id: 'qin-infantry-3', officer: 'soldierInfantry', side: 'qin', x: 10, y: 3, level: 2, ai: 'hold' },
   ],
   muster: {
     size: [3, 4],
@@ -45,7 +43,7 @@ export const yongqiu = {
       turn: 1,
       talk: [
         guide('장군의 기병은 멀리 달리고 궁병에게 강합니다. 다만 앞장서다 홀로 에워싸이지 않게 하십시오.'),
-        guide('남쪽에는 패공의 부대가 함께 있습니다. 이 전투에서 우리 뜻대로 움직여 줄 것입니다.'),
+        guide('적의 수가 우리보다 많습니다. 지더라도 얻은 경험치는 남으니, 힘을 길러 다시 싸우면 됩니다.'),
       ],
     },
     {

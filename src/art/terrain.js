@@ -238,7 +238,8 @@ export function drawTerrain(mark, look, theme) {
 // 칸의 그림 이름. 강과 성은 이웃 칸에 따라, 나머지는 위치에 따라 모양이 달라진다.
 export function terrainName(rows, x, y, theme = '') {
   const mark = rows[y][x];
-  const tail = theme && `:${theme}`;
+  const tail = theme === 'snow' ? ':snow' : ''; // 밤과 안개는 맵을 그릴 때 위에 덮는다
+
   if (!'rc'.includes(mark)) return `terrain:${mark}:${Math.floor(noise(x, y, 11) * (mark === '.' ? 8 : 4))}${tail}`;
   // 맵 밖으로 이어지는 강은 그대로 흐르고, 성은 맵 끝에서 성벽으로 막힌다.
   const outside = mark === 'r' ? '1' : '0';

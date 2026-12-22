@@ -4,6 +4,7 @@
 //   spots: [[x, y], ...],          고른 장수가 설 자리. 앞쪽 자리부터 적는다
 //   level, ai,                     고른 장수에게 함께 쓰는 값
 //   choose: [{ officer, level }],  고를 수 있는 장수. 추천하는 순서로 적는다. guest는 다른 열전에서 온 장수
+//   suggest: [장수],              추천하는 장수. 없으면 choose의 앞에서부터 고를 수 있는 만큼
 // }
 
 const SCALES = [[4, '작은 전투'], [6, '중간 전투'], [Infinity, '큰 전투']];
@@ -33,10 +34,11 @@ export function withGuests(data, officers, owned) {
   return { ...data, muster: { ...data.muster, choose: [...data.muster.choose, ...guests] } };
 }
 
-// 고를 수 있는 만큼 앞에서부터 고른 것
+// 추천하는 장수
 export function recommended(data, officers) {
   const muster = musterOf(data, officers);
-  return muster ? muster.choose.slice(0, muster.max).map(({ officer }) => officer) : [];
+  if (!muster) return [];
+  return [...data.muster.suggest ?? muster.choose.slice(0, muster.max).map(({ officer }) => officer)];
 }
 
 // 고른 장수까지 자리를 정한 부대 목록. 누른 순서와 관계없이 같은 자리에 선다.

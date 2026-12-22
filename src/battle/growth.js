@@ -1,11 +1,11 @@
-// 레벨과 경험치. 플레이어의 장수만 경험치를 얻고, 이름 없는 부대와 적은 정해진 레벨로 싸운다.
+// 레벨과 경험치. 플레이어의 장수만 경험치를 얻고, 적은 정해진 레벨로 싸운다.
 export const EXP = {
-  level: 100, // 레벨 하나에 필요한 경험치
-  hit: 20, // 공격, 화계, 혼란, 회복
-  counter: 5, // 반격
-  defeat: 30, // 상대를 퇴각시켰을 때 더함
-  higher: 0.15, // 상대 레벨이 1 높을 때마다 더 받는 비율
-  highest: 1.6,
+  level: 300, // 레벨 하나에 필요한 경험치
+  hit: 10, // 공격, 화계, 혼란, 회복
+  counter: 3, // 반격
+  defeat: 15, // 상대를 퇴각시켰을 때 더함
+  higher: 0.1, // 상대 레벨이 1 높을 때마다 더 받는 비율
+  highest: 1.5,
   lower: 0.2, // 상대 레벨이 1 낮을 때마다 덜 받는 비율
   lowest: 0.1,
 };
@@ -52,6 +52,15 @@ export function gainExp(unit, exp) {
 export const rosterOf = (state) => Object.fromEntries(
   state.units.filter((unit) => canLearn(state, unit)).map(({ officer, level, exp }) => [officer, { level, exp }]),
 );
+
+// 이번 전투에서 얻은 경험치. roster는 전투를 시작할 때의 장수들이다.
+export const expGained = (state, roster = {}) => state.units.filter((unit) => canLearn(state, unit))
+  .map(({ id, officer, name, level, exp }) => {
+    const from = state.start.find((one) => one.id === id).level;
+    const before = roster[officer]?.level === from ? roster[officer].exp : 0;
+    return { name, exp: (level - from) * EXP.level + exp - before };
+  })
+  .filter(({ exp }) => exp > 0);
 
 // 이번 전투에서 오른 레벨
 export const levelUps = (state) => state.units

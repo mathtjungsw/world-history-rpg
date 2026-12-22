@@ -5,7 +5,7 @@ import { prepareArt } from '../art/index.js';
 import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
 import { checkBonus, outcomeOf, startEvents, victoryOf } from '../battle/events.js';
-import { canLearn, expFor, levelUps, rosterOf } from '../battle/growth.js';
+import { canLearn, EXP, expFor, expGained, levelUps, rosterOf } from '../battle/growth.js';
 import { reachable } from '../battle/movement.js';
 import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
 import { createBattle, getUnit, inBattle, terrainAt, unitAt } from '../battle/state.js';
@@ -88,7 +88,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   const describe = (unit) => {
     const notes = [
       `${canLearn(state, unit) ? `${unit.name} (${TYPES[unit.type].name})` : title(unit)} 레벨 ${unit.level}`,
-      ...(canLearn(state, unit) ? [`경험치 ${unit.exp}`] : []),
+      ...(canLearn(state, unit) ? [`경험치 ${unit.exp}/${EXP.level}`] : []),
       `병력 ${unit.troops}/${unit.maxTroops}`,
       terrainAt(state, unit).name,
     ];
@@ -399,7 +399,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
 
   // 정해 준 대로 움직인다. 전투가 끝났으면 true
   async function playPlan(unit) {
-    const plan = decide(state, unit.id);
+    const plan = decide(state, unit.id, { rash: unit.side === data.sides[0] });
     setMode({ name: 'busy', text: `${title(unit)}의 차례`, unit });
     await lookAt(unit);
     await playMove(unit, plan.move);
@@ -454,6 +454,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     result.title.textContent = won ? victoryOf(data).title : '패배';
     const bonus = checkBonus(state, data);
     const ups = levelUps(state).map(({ name, from, to }) => `${name}\u00a0${from}→${to}`);
+    const gained = expGained(state, roster).map(({ name, exp }) => `${name}\u00a0+${exp}`);
     if (!won) {
       // 져도 이 전투에서 얻은 경험치는 남는다.
       roster = { ...roster, ...rosterOf(state) };
@@ -462,6 +463,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     result.text.textContent = [
       ...(won ? [`${outcomeOf(data, state.turn)}했어요.`, ...bonus.map(({ text, done }) => `도전 ‘${text}’ ${done ? '달성' : '실패'}`)]
         : ['전투를 처음부터 다시 시작해요. 이 전투에서 얻은 경험치는 그대로 남아요.']),
+      ...(gained.length ? [`경험치: ${gained.join(', ')}`] : []),
       ...(ups.length ? [`레벨 업: ${ups.join(', ')}`] : []),
     ].join('\n');
     result.again.textContent = won ? '계속하기' : '다시 하기';

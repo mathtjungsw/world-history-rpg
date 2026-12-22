@@ -47,7 +47,7 @@ test('모든 장수에게 초상화가 있고 서로 다르다', () => {
 
 test('임시 맵의 모든 지형을 빈틈없이 그린다', () => {
   const { rows } = sampleBattle;
-  const names = new Set(['', 'snow'].flatMap((theme) => rows.flatMap((row, y) => [...row].map((mark, x) => terrainName(rows, x, y, theme)))));
+  const names = new Set(['', 'snow', 'fog', 'night'].flatMap((theme) => rows.flatMap((row, y) => [...row].map((mark, x) => terrainName(rows, x, y, theme)))));
   assert.deepEqual(new Set([...names].map((name) => name.split(':')[1])), new Set(Object.keys(TERRAIN)));
   for (const name of names) {
     const [, mark, look, theme] = name.split(':');
@@ -77,6 +77,8 @@ test('이야기 배경은 화면을 빈틈없이 채우고 깃발은 배경이 �
   for (const name of SCENES) assert.equal(filled(drawScene(name).toRGBA()), SIZE * SIZE, name);
   const flag = filled(drawFlag('han').toRGBA());
   assert.ok(flag > 500 && flag < SIZE * SIZE / 2);
-  const children = filled(drawPerson('children').toRGBA());
-  assert.ok(children > 1000 && children < SIZE * SIZE * 0.7);
+  for (const person of ['children', 'oxen']) {
+    const size = filled(drawPerson(person).toRGBA());
+    assert.ok(size > 1000 && size < SIZE * SIZE * 0.7, person);
+  }
 });

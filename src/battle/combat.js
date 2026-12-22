@@ -5,9 +5,15 @@ import { distance, getUnit, inBattle, terrainAt } from './state.js';
 // 실제 공격도 같은 계산을 쓰므로 예상 피해와 실제 피해가 항상 같다.
 
 export function advantage(attacker, defender) {
-  if (TYPES[attacker.type].strong === defender.type) return COMBAT.strong;
-  if (TYPES[defender.type].strong === attacker.type) return COMBAT.weak;
+  if (TYPES[attacker.type].strong?.includes(defender.type)) return COMBAT.strong;
+  if (TYPES[defender.type].strong?.includes(attacker.type)) return COMBAT.weak;
   return 1;
+}
+
+// 레벨 차이에 따른 피해 배율. 레벨을 올리면 주는 피해는 늘고 받는 피해는 준다.
+export function levelEdge(attacker, defender) {
+  const edge = (attacker.level - defender.level) * COMBAT.level;
+  return 1 + Math.max(-COMBAT.levelMost, Math.min(COMBAT.levelMost, edge));
 }
 
 const limitDamage = (raw, target) => Math.min(target.troops, Math.max(1, Math.round(raw)));
@@ -15,7 +21,7 @@ const limitDamage = (raw, target) => Math.min(target.troops, Math.max(1, Math.ro
 function strike(state, attacker, defender, troops, scale) {
   const terrain = terrainAt(state, defender);
   return limitDamage(
-    troops * COMBAT.power * scale * advantage(attacker, defender)
+    troops * COMBAT.power * scale * advantage(attacker, defender) * levelEdge(attacker, defender)
       * (attacker.attack / (defender.defense * terrain.guard)) * (1 - terrain.cover),
     defender,
   );
@@ -64,7 +70,7 @@ export function forecastTactic(state, casterId, name, targetId) {
   const target = getUnit(state, targetId);
   if (name === 'fire') {
     // 불은 지형 방어율을 무시한다.
-    const raw = caster.troops * TACTICS.fire.power * (caster.intellect / target.intellect)
+    const raw = caster.troops * TACTICS.fire.power * (caster.intellect / target.intellect) * levelEdge(caster, target)
       * terrainAt(state, target).fire;
     return { change: -limitDamage(raw, target) };
   }
