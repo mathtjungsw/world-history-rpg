@@ -1,7 +1,8 @@
 import { getUnit, inBattle } from './state.js';
 
-// 그 진영 전부, 또는 units에 적은 부대만
-const chosen = (state, { side, units }) => state.units.filter((unit) => (units ? units.includes(unit.id) : unit.side === side));
+// 그 진영 전부, 또는 units에 적은 부대만. except에 적은 부대는 뺀다.
+const chosen = (state, { side, units, except = [] }) =>
+  state.units.filter((unit) => (units ? units.includes(unit.id) : unit.side === side) && !except.includes(unit.id));
 
 // 전투마다 정해 둔 사건. 플레이어의 차례가 시작될 때 일어난다.
 // data.turns: [{ turn, effects: [...], talk: [...] }]

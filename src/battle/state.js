@@ -1,6 +1,6 @@
 import { statsAt } from './growth.js';
 import { deploy, recommended } from './muster.js';
-import { SIDES, TACTICS, TERRAIN, TYPES } from './rules.js';
+import { SIDES, TACTICS, TERRAIN, TYPES, shipOf } from './rules.js';
 
 // 전투 상태는 함수가 없는 단순한 자료라서 그대로 저장하고 불러올 수 있다.
 
@@ -18,11 +18,14 @@ export function getUnit(state, id) {
 
 export const canEnter = (state, unit, cell) => {
   const terrain = terrainAt(state, cell);
-  return terrain !== null && !terrain.blocks.includes(unit.type);
+  return terrain !== null && Boolean(terrain.water) === Boolean(unit.afloat) && !terrain.blocks.includes(unit.type);
 };
 
-// 전투 자료의 한 줄로 부대를 만든다. roster는 createBattle과 같다.
-export function createUnit(place, officers, roster = {}) {
+// 바다 전투(data.sea)에서는 ashore로 적은 부대만 땅에 있고 나머지는 배를 탄다.
+export const isAfloat = (data, place) => Boolean(data.sea && !place.ashore);
+
+// 전투 자료의 한 줄로 부대를 만든다. roster는 createBattle과 같다. afloat: 배를 탔는지
+export function createUnit(place, officers, roster = {}, afloat = false) {
   const officer = officers[place.officer];
   if (!officer) throw new Error(`없는 장수: ${place.officer}`);
   const least = place.level ?? officer.level ?? 1;
@@ -36,7 +39,8 @@ export function createUnit(place, officers, roster = {}) {
     officer: place.officer,
     name: place.name ?? officer.name,
     general: !officer.soldier,
-    type: officer.type,
+    type: afloat ? shipOf(officer) : officer.type,
+    ...(afloat && { afloat }),
     side: place.side,
     x: place.x,
     y: place.y,
@@ -81,7 +85,7 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
   if (state.rows.some((row) => row.length !== state.rows[0].length)) throw new Error('맵의 줄 길이가 다르다');
 
   for (const place of deploy(data, officers, picked)) {
-    const unit = createUnit(place, officers, place.side === data.sides[0] ? roster : {});
+    const unit = createUnit(place, officers, place.side === data.sides[0] ? roster : {}, isAfloat(data, place));
     if (!TYPES[unit.type]) throw new Error(`${unit.id}: 없는 병과`);
     if (!state.sides.includes(unit.side)) throw new Error(`${unit.id}: 없는 진영`);
     if (Object.keys(unit.tactics).some((name) => !TACTICS[name])) throw new Error(`${unit.id}: 없는 책략`);

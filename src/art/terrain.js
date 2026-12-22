@@ -100,8 +100,8 @@ function mountain(seed) {
   return ground.over(rocks.finish(1));
 }
 
-// 이웃 여덟 칸: 위부터 시계 방향. 강이 아닌 쪽에 강기슭을 만든다.
-function river(sides) {
+// 이웃 여덟 칸: 위부터 시계 방향. 물이 아닌 쪽에 기슭을 만든다.
+function river(sides, ink = INK.water, rough = false) {
   const [n, ne, e, se, s, sw, w, nw] = [...sides].map((mark) => mark === '1');
   const p = grass(3);
   const wide = 11;
@@ -131,12 +131,21 @@ function river(sides) {
   };
   const area = (from) => ({ box: FULL.box, at: (x, y) => (depth(x, y) > from ? [0, 0, 1] : null) });
   p.paint(area(-6), INK.sand, { detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 0.9 });
-  water.paint(area(0), INK.water, {
+  water.paint(area(0), ink, {
     edge: false,
     detail: (x, y) => {
       const gap = depth(x, y);
       const ripple = cloud(x * 0.5 + 48, y * 2, 8, 6) - 0.5;
       if (gap < 2) return 2.4;
+      if (rough && gap > 6) {
+        // 거센 물살은 굽이치는 흰 물결로 보인다. 96칸마다 되풀이되어 이웃 칸과 이어진다.
+        const turn = Math.PI / 48;
+        const row = y + Math.sin(x * turn * 2) * 5 + Math.sin(x * turn * 5) * 1.5;
+        const at = ((row % 16) + 16) % 16;
+        const long = Math.sin(x * turn * 3 + Math.floor(row / 16) * 2.1);
+        if (at < 2.6 * long) return 2.3;
+        if (at < 5) return -1.1 + long * 0.4;
+      }
       return (gap < 7 ? 0.5 : -0.45) + ripple * 1.5;
     },
   });
@@ -144,7 +153,7 @@ function river(sides) {
     const x = 4 + Math.floor(noise(i, 3, 8) * 76);
     const y = 5 + i * 10;
     if (depth(x - 2, y) > 6 && depth(x + 13, y) > 6) {
-      water.line(INK.water, 4, x, y, x + 8, y).line(INK.water, 3, x + 3, y + 1, x + 12, y + 1);
+      water.line(ink, 4, x, y, x + 8, y).line(ink, 3, x + 3, y + 1, x + 12, y + 1);
     }
   }
   return p.over(water);
@@ -223,29 +232,32 @@ function castle(sides) {
   return p.over(wall);
 }
 
-const DRAW = { '.': plain, f: forest, m: mountain, r: river, c: castle };
+const DRAW = { '.': plain, f: forest, m: mountain, r: river, c: castle, s: (look) => river(look, INK.sea), w: (look) => river(look, INK.sea, true) };
+
+// 이웃 칸에 따라 모양이 달라지는 지형과, 서로 이어지는 지형
+const JOINED = { r: 'rsw', s: 'rsw', w: 'rsw', c: 'c' };
 const AROUND = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
 
 // 눈 덮인 땅. 풀은 눈으로 바꾸고, 나무와 바위는 빛을 받는 윗면에만 눈을 얹는다.
 const SNOW = new Map([[INK.grass, 0], [INK.leaf, 3], [INK.rock, 3]]);
 
 export function drawTerrain(mark, look, theme) {
-  const art = DRAW[mark]('rc'.includes(mark) ? look : Number(look));
+  const art = DRAW[mark](JOINED[mark] ? look : Number(look));
   if (theme === 'snow') art.recolor((ink, tone) => (tone >= SNOW.get(ink) ? INK.snow : ink));
   return art;
 }
 
-// 칸의 그림 이름. 강과 성은 이웃 칸에 따라, 나머지는 위치에 따라 모양이 달라진다.
+// 칸의 그림 이름. 물과 성은 이웃 칸에 따라, 나머지는 위치에 따라 모양이 달라진다.
 export function terrainName(rows, x, y, theme = '') {
   const mark = rows[y][x];
   const tail = theme === 'snow' ? ':snow' : ''; // 밤과 안개는 맵을 그릴 때 위에 덮는다
 
-  if (!'rc'.includes(mark)) return `terrain:${mark}:${Math.floor(noise(x, y, 11) * (mark === '.' ? 8 : 4))}${tail}`;
-  // 맵 밖으로 이어지는 강은 그대로 흐르고, 성은 맵 끝에서 성벽으로 막힌다.
-  const outside = mark === 'r' ? '1' : '0';
+  if (!JOINED[mark]) return `terrain:${mark}:${Math.floor(noise(x, y, 11) * (mark === '.' ? 8 : 4))}${tail}`;
+  // 맵 밖으로 이어지는 물은 그대로 흐르고, 성은 맵 끝에서 성벽으로 막힌다.
+  const outside = mark === 'c' ? '0' : '1';
   const look = AROUND.map(([dx, dy]) => {
     const near = rows[y + dy]?.[x + dx];
-    return near === undefined ? outside : near === mark ? '1' : '0';
+    return near === undefined ? outside : JOINED[mark].includes(near) ? '1' : '0';
   });
   return `terrain:${mark}:${look.join('')}${tail}`;
 }

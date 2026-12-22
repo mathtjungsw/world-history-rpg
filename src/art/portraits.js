@@ -1,11 +1,12 @@
 import { INK } from './palette.js';
 import { Pixels, curve, ellipse, limb, shape } from './pixels.js';
 import { strands, tuft, background, robe, armor, head, features, moustache, hairline, warHelmet } from './portrait-parts.js';
+import { JOSEON } from './portraits-joseon.js';
 import { WEST } from './portraits-west.js';
 import { flat } from './terrain.js';
 
 // 장수 초상화. 생김새는 게임용 각색이며, 참고한 기록은 DEVELOPMENT_PLAN.md에 적는다.
-// 지중해 쪽 인물은 portraits-west.js에 있다.
+// 지중해 쪽 인물은 portraits-west.js, 이순신 편의 인물은 portraits-joseon.js에 있다.
 
 const DRAW = {
   // 높은 코와 멋진 수염, 대나무 껍질로 만든 관
@@ -491,7 +492,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...WEST };
+const ALL = { ...DRAW, ...WEST, ...JOSEON };
 
 export const PORTRAITS = Object.keys(ALL);
 

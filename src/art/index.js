@@ -3,13 +3,13 @@ import { SIZE } from './pixels.js';
 import { drawPortrait } from './portraits.js';
 import { drawScene } from './scenes.js';
 import { drawTerrain, terrainName } from './terrain.js';
-import { drawFlag, drawPerson, drawUnit } from './units.js';
+import { drawFlag, drawPerson, drawUnit, heroes } from './units.js';
 
 // 다른 코드는 이름으로만 그림을 부른다. 나중에 사람이 그린 그림으로 바꿀 때는
 // source()가 그 이미지를 돌려주게 하면 된다.
 //
 //   terrain:기호:모양[:snow]     지형
-//   unit:진영:병과:general|soldier:own|foe  유닛. foe는 왼쪽을 본다
+//   unit:진영:병과:general|soldier:own|foe:land|sea[:장수]  유닛. foe는 왼쪽을 본다. sea는 배를 탄 모습, 장수는 열전의 주인공
 //   badge:진영:병과              맵 전체 배율의 점과 아이콘
 //   portrait:장수:진영           초상화
 //   flag:진영                    깃발
@@ -39,6 +39,23 @@ const ICONS = {
     '.....#.....', '.....##....', '....###....', '...####.#..', '..#####.##.', '.##########',
     '.##########', '.####.#####', '..##...###.', '..##...###.', '....###....',
   ],
+  // 배는 모두 옆모습이고, 갑판 위가 다르다.
+  panok: [
+    '....##.....', '....###....', '....####...', '....#......', '..######...', '..######...',
+    '###########', '#.#.#.#.#.#', '###########', '.#########.', '..#######..',
+  ],
+  turtle: [
+    '..#..#..#..', '..#..#..#..', '.########..', '#########.#', '###########', '#########.#',
+    '#.#.#.#.#..', '##########.', '.########..', '.#.#.#.#...', '...........',
+  ],
+  seki: [
+    '.....#.....', '...####....', '...####....', '...####....', '...####....', '.....#....#',
+    '#....#...##', '##########.', '.########..', '#.#.#.#....', '...........',
+  ],
+  atake: [
+    '....###....', '...#####...', '....###....', '..#######..', '..#.#.#.#..', '..#######..',
+    '###########', '##.#.#.#.##', '###########', '.#########.', '..#######..',
+  ],
   healer: [
     '....###....', '....###....', '....###....', '....###....', '###########', '###########',
     '###########', '....###....', '....###....', '....###....', '....###....',
@@ -46,7 +63,8 @@ const ICONS = {
 };
 
 export const unitName = (unit, { sides }) =>
-  `unit:${unit.side}:${unit.type}:${unit.general ? 'general' : 'soldier'}:${unit.side === sides[0] ? 'own' : 'foe'}`;
+  ['unit', unit.side, unit.type, unit.general ? 'general' : 'soldier', unit.side === sides[0] ? 'own' : 'foe', unit.afloat ? 'sea' : 'land',
+    ...(heroes.includes(unit.officer) ? [unit.officer] : [])].join(':');
 export const badgeName = (unit) => `badge:${unit.side}:${unit.type}`;
 export const portraitName = (unit) => `portrait:${unit.officer}:${unit.side}`;
 
@@ -66,9 +84,9 @@ function blank(size) {
 }
 
 function pixelsOf(name) {
-  const [kind, a, b, c, d] = name.split(':');
+  const [kind, a, b, c, d, e, f] = name.split(':');
   if (kind === 'terrain') return drawTerrain(a, b, c);
-  if (kind === 'unit') return drawUnit(a, b, c === 'general', d === 'foe');
+  if (kind === 'unit') return drawUnit(a, b, c === 'general', d === 'foe', e === 'sea', f);
   if (kind === 'flag') return drawFlag(a);
   if (kind === 'person') return drawPerson(a);
   if (kind === 'scene') return drawScene(a);
