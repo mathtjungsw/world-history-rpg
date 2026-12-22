@@ -4,6 +4,7 @@ import { prepareArt } from '../art/index.js';
 import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
 import { checkBonus, startEvents, victoryOf } from '../battle/events.js';
+import { canLearn, expFor, levelUps, rosterOf } from '../battle/growth.js';
 import { reachable } from '../battle/movement.js';
 import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
 import { createBattle, getUnit, inBattle, terrainAt, unitAt } from '../battle/state.js';
@@ -37,6 +38,7 @@ export function createBattleScreen({ officers, story, elements }) {
   let data = null;
   let player = null;
   let state = null;
+  let roster = {};
   let onSave = null;
   let finish = null;
   let mode = { name: 'busy' };
@@ -76,7 +78,8 @@ export function createBattleScreen({ officers, story, elements }) {
 
   const describe = (unit) => {
     const notes = [
-      title(unit),
+      `${canLearn(state, unit) ? `${unit.name} (${TYPES[unit.type].name})` : title(unit)} 레벨 ${unit.level}`,
+      ...(canLearn(state, unit) ? [`경험치 ${unit.exp}`] : []),
       `병력 ${unit.troops}/${unit.maxTroops}`,
       terrainAt(state, unit).name,
     ];
@@ -91,17 +94,18 @@ export function createBattleScreen({ officers, story, elements }) {
   function forecastText({ unit: id, action, target: targetId }) {
     const unit = getUnit(state, id);
     const target = getUnit(state, targetId);
+    const learned = (defeated) => (canLearn(state, unit) ? ` · 경험치 +${expFor(state, unit, target, 'hit', defeated)}` : '');
     const left = (count) => (count > 0 ? `남은 병력 ${count}` : '퇴각');
     if (action === 'attack') {
       const { advantage, damage, defenderLeft, counter, attackerLeft } = forecastAttack(state, id, targetId);
       const edge = { [COMBAT.strong]: ' · 상성 유리', [COMBAT.weak]: ' · 상성 불리' }[advantage] ?? '';
       const back = counter ? `반격 피해 ${counter} (${left(attackerLeft)})` : '반격 없음';
-      return `${unit.name} → ${target.name}: 피해 ${damage} (${left(defenderLeft)})${edge} · ${back}`;
+      return `${unit.name} → ${target.name}: 피해 ${damage} (${left(defenderLeft)})${edge} · ${back}${learned(!defenderLeft)}`;
     }
     const { change, confuse } = forecastTactic(state, id, action, targetId);
     const effect = confuse ? '다음 차례를 쉬게 함'
       : change < 0 ? `피해 ${-change} (${left(target.troops + change)})` : `병력 ${change} 회복`;
-    return `${unit.name} → ${target.name}: ${actionName(action)} · ${effect}`;
+    return `${unit.name} → ${target.name}: ${actionName(action)} · ${effect}${learned(target.troops + change <= 0)}`;
   }
 
   // 칸을 눌렀을 때 보여 줄 설명
@@ -153,7 +157,7 @@ export function createBattleScreen({ officers, story, elements }) {
       const unit = getUnit(state, id);
       view.selection = unit;
       view.marks = unit.movedFrom ? [] : moveMarks(unit, 'move');
-      const guide = unit.movedFrom ? '행동을 고르세요.' : '파란 칸을 눌러 이동하거나 행동을 고르세요.';
+      const guide = unit.movedFrom ? '행동을 고르세요.' : '파란 칸으로 옮기거나 행동하세요.';
       panel.show(`${describe(unit)}\n${guide}`, unitButtons(unit), unit);
     },
     target: ({ unit: id, action }) => {
@@ -301,6 +305,15 @@ export function createBattleScreen({ officers, story, elements }) {
 
   const hit = (unit, damage) => popup(unit, inBattle(unit) ? `-${damage}` : `-${damage} 퇴각`, 'damage');
 
+  const showExp = ({ id, exp }) => popup(getUnit(state, id), `경험치 +${exp}`, 'note');
+
+  async function showLevels(gains) {
+    for (const { id, levels } of gains) {
+      const unit = getUnit(state, id);
+      if (levels) await popup(unit, `레벨 ${unit.level}!`, 'note');
+    }
+  }
+
   async function playAction(id, action) {
     const found = state.pickups.filter(({ taken }) => !taken);
     await playEffect(id, action);
@@ -329,19 +342,26 @@ export function createBattleScreen({ officers, story, elements }) {
     if (action.type === 'attack') {
       await lunge(unit, target);
       const before = unit.troops;
-      const { damage, counter } = attack(state, id, target.id);
+      const { damage, counter, gains, defenderLeft } = attack(state, id, target.id);
+      const own = gains.filter((gain) => gain.id === id);
+      const back = gains.filter((gain) => gain.id === target.id);
       view.troops.set(id, before);
-      await hit(target, damage);
+      // 반격으로 레벨이 오르면 늘어난 병력은 반격한 뒤에 보여 준다.
+      view.troops.set(target.id, defenderLeft);
+      await Promise.all([hit(target, damage), ...own.map(showExp)]);
       if (counter) await lunge(target, unit);
-      view.troops.delete(id);
-      if (counter) await hit(unit, counter);
+      view.troops.clear();
+      if (counter) await Promise.all([hit(unit, counter), ...back.map(showExp)]);
+      await showLevels(gains);
       return;
     }
     await popup(unit, TACTICS[action.name].name, 'note');
-    const { change, confuse } = useTactic(state, id, action.name, target.id);
-    if (confuse) await popup(target, '혼란', 'note');
-    else if (change < 0) await hit(target, -change);
-    else await popup(target, `+${change}`, 'heal');
+    const { change, confuse, gains } = useTactic(state, id, action.name, target.id);
+    const effect = confuse ? popup(target, '혼란', 'note') : change < 0 ? hit(target, -change) : popup(target, `+${change}`, 'heal');
+    // 자신을 회복하면 글자가 겹치므로 차례로 보여 준다.
+    if (target === unit) await effect;
+    await Promise.all([effect, ...gains.map(showExp)]);
+    await showLevels(gains);
   }
 
   async function announce(side) {
@@ -422,9 +442,10 @@ export function createBattleScreen({ officers, story, elements }) {
     const won = state.result === 'win';
     result.title.textContent = won ? victoryOf(data).title : '패배';
     const bonus = checkBonus(state, data);
+    const ups = levelUps(state).map(({ name, from, to }) => `${name}\u00a0${from}→${to}`);
     result.text.textContent = won
-      ? [`${state.turn}턴 만에 ${victoryOf(data).verb}했어요.`, ...bonus.map(({ text, done }) => `도전 ‘${text}’ ${done ? '달성' : '실패'}`)].join('\n')
-      : '전투를 처음부터 다시 시작해요.';
+      ? [`${state.turn}턴 만에 ${victoryOf(data).verb}했어요.`, ...bonus.map(({ text, done }) => `도전 ‘${text}’ ${done ? '달성' : '실패'}`), ...(ups.length ? [`레벨 업: ${ups.join(', ')}`] : [])].join('\n')
+      : '전투를 처음부터 다시 시작해요. 이 전투에서 얻은 경험치는 사라져요.';
     result.again.textContent = won ? '계속하기' : '다시 하기';
     result.dialog.showModal();
     return true;
@@ -432,7 +453,7 @@ export function createBattleScreen({ officers, story, elements }) {
 
   async function begin(saved) {
     auto = false;
-    state = saved ?? createBattle(data, officers);
+    state = saved ?? createBattle(data, officers, roster);
     stage.open(state.rows[0].length, state.rows.length);
     if (saved) {
       const lead = getUnit(state, data.focus);
@@ -487,22 +508,23 @@ export function createBattleScreen({ officers, story, elements }) {
       begin();
       return;
     }
-    const report = { turns: state.turn, bonus: checkBonus(state, data) };
+    const report = { turns: state.turn, bonus: checkBonus(state, data), roster: rosterOf(state) };
     const done = finish;
     finish = null;
     done(report);
   });
 
   // 전투를 시작하고, 이기면 결과를 돌려준다. 지면 이길 때까지 다시 한다.
-  async function play(nextData, { saved = null, onSave: save = () => {} } = {}) {
+  async function play(nextData, { saved = null, roster: grown = {}, onSave: save = () => {} } = {}) {
     data = nextData;
+    roster = grown;
     player = data.sides[0];
     onSave = save;
     state = null;
     heading.textContent = data.title;
     turnLabel.textContent = '';
     panel.show('그림을 준비하고 있어요.', []);
-    const fresh = createBattle(data, officers);
+    const fresh = createBattle(data, officers, roster);
     await prepareArt(fresh);
     return new Promise((resolve) => {
       finish = resolve;

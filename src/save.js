@@ -14,7 +14,7 @@ export function createSave(storage) {
         return false;
       }
     },
-    // { step, battle, records } 또는 null
+    // { step, battle, records, roster } 또는 null
     load() {
       try {
         const saved = JSON.parse(storage.getItem(KEY));
@@ -34,11 +34,11 @@ export function createSave(storage) {
   };
 }
 
-// 전투 자료가 바뀌었으면 예전 전투 상태는 쓰지 않고 처음부터 한다.
+// 전투 자료나 규칙이 바뀌었으면 예전 전투 상태는 쓰지 않고 처음부터 한다.
 export function usableBattle(saved, fresh) {
-  const shape = ({ rows, units }) => JSON.stringify([rows, units.map(({ id, type, maxTroops }) => [id, type, maxTroops])]);
+  const shape = ({ rows, start }) => JSON.stringify([rows, start]);
   try {
-    return saved && !saved.result && shape(saved) === shape(fresh) ? { ...fresh, ...saved } : null;
+    return saved?.start && !saved.result && shape(saved) === shape(fresh) ? { ...fresh, ...saved } : null;
   } catch {
     return null;
   }

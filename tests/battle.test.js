@@ -219,9 +219,10 @@ test('임시 맵에서 무작위로 200판을 해도 상태가 깨지지 않는�
         } else if (targets.length) {
           const target = targets[pick(targets.length)];
           const expected = forecastAttack(state, id, target.id);
-          attack(state, id, target.id);
-          assert.equal(target.troops, expected.defenderLeft);
-          assert.equal(getUnit(state, id).troops, expected.attackerLeft);
+          const { gains } = attack(state, id, target.id);
+          const grown = (one) => gains.find((gain) => gain.id === one)?.troops ?? 0;
+          assert.equal(target.troops, expected.defenderLeft + grown(target.id));
+          assert.equal(getUnit(state, id).troops, expected.attackerLeft + grown(id));
         } else {
           wait(state, id);
         }

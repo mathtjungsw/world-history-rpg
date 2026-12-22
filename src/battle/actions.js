@@ -1,4 +1,5 @@
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from './combat.js';
+import { canLearn, expFor, gainExp } from './growth.js';
 import { pathTo, reachable } from './movement.js';
 import { getUnit, inBattle, terrainAt } from './state.js';
 
@@ -45,8 +46,10 @@ export function attack(state, attackerId, defenderId) {
   const outcome = forecastAttack(state, attackerId, defenderId);
   defender.troops = outcome.defenderLeft;
   attacker.troops = outcome.attackerLeft;
+  const gains = [learn(state, attacker, defender, 'hit')];
+  if (outcome.counter) gains.push(learn(state, defender, attacker, 'counter'));
   finish(state, attacker);
-  return outcome;
+  return { ...outcome, gains: gains.filter(Boolean) };
 }
 
 export function useTactic(state, casterId, name, targetId) {
@@ -57,8 +60,13 @@ export function useTactic(state, casterId, name, targetId) {
   target.troops += outcome.change;
   if (outcome.confuse) target.confused = true;
   caster.tactics[name] -= 1;
+  const gain = learn(state, caster, target, 'hit');
   finish(state, caster);
-  return outcome;
+  return { ...outcome, gains: gain ? [gain] : [] };
+}
+
+function learn(state, unit, target, kind) {
+  return canLearn(state, unit) ? gainExp(unit, expFor(state, unit, target, kind, !inBattle(target))) : null;
 }
 
 export function wait(state, id) {

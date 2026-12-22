@@ -1,3 +1,4 @@
+import { statsAt } from './growth.js';
 import { SIDES, TACTICS, TERRAIN, TYPES } from './rules.js';
 
 // 전투 상태는 함수가 없는 단순한 자료라서 그대로 저장하고 불러올 수 있다.
@@ -21,7 +22,8 @@ export const canEnter = (state, unit, cell) => {
 
 // 전투 자료와 장수 자료로 새 전투를 만든다.
 // 병력은 항상 최대로 시작하므로 지난 전투에서 퇴각한 장수도 복귀한다.
-export function createBattle(data, officers) {
+// roster: 지난 전투까지 키운 장수 { 장수: { level, exp } }
+export function createBattle(data, officers, roster = {}) {
   const state = {
     rows: [...data.rows],
     sides: [...data.sides],
@@ -43,6 +45,12 @@ export function createBattle(data, officers) {
   for (const place of data.units) {
     const officer = officers[place.officer];
     if (!officer) throw new Error(`없는 장수: ${place.officer}`);
+    const least = place.level ?? officer.level ?? 1;
+    const grown = place.side === data.sides[0] && !officer.soldier ? roster[place.officer] : null;
+    // 자료에 적은 레벨보다 낮으면 그 레벨로 올려 준다.
+    const kept = grown && grown.level >= least;
+    const level = kept ? grown.level : least;
+    const stats = statsAt(officer, level);
     const unit = {
       id: place.id ?? place.officer,
       officer: place.officer,
@@ -52,11 +60,14 @@ export function createBattle(data, officers) {
       side: place.side,
       x: place.x,
       y: place.y,
-      troops: place.troops ?? officer.troops,
-      maxTroops: place.troops ?? officer.troops,
-      attack: officer.attack,
-      defense: officer.defense,
-      intellect: officer.intellect,
+      level,
+      exp: kept ? grown.exp : 0,
+      growth: officer.growth ? { ...officer.growth } : null,
+      troops: place.troops ?? stats.troops,
+      maxTroops: place.troops ?? stats.troops,
+      attack: stats.attack,
+      defense: stats.defense,
+      intellect: stats.intellect,
       tactics: { ...officer.tactics },
       ai: place.ai ?? 'advance', // hold: 적이 닿을 거리에 올 때까지 자리를 지킨다
       confused: false,
@@ -75,6 +86,8 @@ export function createBattle(data, officers) {
   for (const condition of [...state.win, ...state.lose]) {
     if (condition.unit) getUnit(state, condition.unit);
   }
+  // 시작할 때의 모습. 레벨이 얼마나 올랐는지, 저장이 이 자료와 맞는지 볼 때 쓴다.
+  state.start = state.units.map(({ id, type, level, maxTroops }) => ({ id, type, level, maxTroops }));
   for (const { by } of state.pickups) getUnit(state, by);
   return state;
 }

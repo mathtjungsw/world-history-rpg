@@ -26,14 +26,17 @@ const foesOf = (state, unit) => state.units.filter((one) => inBattle(one) && one
 const isLeader = (state, unit) =>
   [...state.win, ...state.lose].some((one) => one.type === 'defeat' && one.unit === unit.id);
 
-// 퇴각하면 그 진영이 지는 유닛인가
-const isPrecious = (state, unit) => state.lose.some((one) => one.type === 'defeat' && one.unit === unit.id);
+// 퇴각하면 그 진영이 지는 유닛이거나 구한 사람을 태운 유닛인가
+const isPrecious = (state, unit) => state.lose.some((one) => one.type === 'defeat' && one.unit === unit.id)
+  || state.pickups.some((one) => one.taken && one.by === unit.id);
 
 // 싸움보다 먼저 가야 할 칸. 없으면 빈 배열
 function errandCells(state, unit) {
   const rescue = state.pickups.filter((one) => one.by === unit.id && !one.taken);
   if (rescue.length) return rescue.map(({ x, y }) => ({ x, y }));
-  return state.win.filter((one) => one.type === 'reach' && one.unit === unit.id)
+  // 구한 사람을 태운 부대도 탈출하는 칸으로 달아난다.
+  const carrying = state.pickups.some((one) => one.taken && one.by === unit.id);
+  return state.win.filter((one) => one.type === 'reach' && (carrying || one.unit === unit.id))
     .flatMap(({ cells }) => cells.map(([x, y]) => ({ x, y })));
 }
 

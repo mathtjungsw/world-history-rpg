@@ -24,14 +24,15 @@ export function startApp({ steps, officers, people, elements, storage }) {
       save.store(progress);
       if (step.battle) {
         showScreen('battle');
-        const report = await battle.play(step.battle, {
+        const { roster, ...report } = await battle.play(step.battle, {
           saved: progress.battle,
+          roster: progress.roster,
           onSave: (state) => {
             progress = { ...progress, battle: state };
             save.store(progress);
           },
         });
-        progress = { ...progress, battle: null, records: { ...progress.records, [step.id]: report } };
+        progress = { ...progress, battle: null, roster: { ...progress.roster, ...roster }, records: { ...progress.records, [step.id]: report } };
       } else {
         showScreen('story');
         const { lines } = step;
@@ -73,7 +74,7 @@ export function startApp({ steps, officers, people, elements, storage }) {
         return;
       }
       delete title.fresh.dataset.sure;
-      begin({ step: steps[0].id, battle: null, records: {} });
+      begin({ step: steps[0].id, battle: null, records: {}, roster: {} });
     };
   }
 

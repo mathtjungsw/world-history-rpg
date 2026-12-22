@@ -10,6 +10,7 @@ import { pengcheng } from '../data/battles/pengcheng.js';
 import { decide, nextToAct } from '../src/ai/decide.js';
 import { attack, canAct, endTurn, moveUnit, useTactic, wait } from '../src/battle/actions.js';
 import { checkBonus, describeReport, startEvents } from '../src/battle/events.js';
+import { levelUps, rosterOf } from '../src/battle/growth.js';
 import { createBattle, getUnit } from '../src/battle/state.js';
 import { PORTRAITS } from '../src/art/portraits.js';
 import { SCENES } from '../src/art/scenes.js';
@@ -74,8 +75,8 @@ test('요관: 셋째 턴에 깃발이 오르면 진군은 한 차례 쉬고, 다
 });
 
 // 자동 전투와 같은 방법으로 한 판을 끝까지 한다.
-function autoplay(data) {
-  const state = createBattle(data, officers);
+function autoplay(data, roster) {
+  const state = createBattle(data, officers, roster);
   startEvents(state, data);
   while (!state.result) {
     assert.ok(state.turn <= 30, '30턴이 지나도 끝나지 않았다');
@@ -93,8 +94,16 @@ function autoplay(data) {
   return state;
 }
 
-test('모든 전투는 자동 전투로 이길 수 있다', () => {
-  for (const data of battles) assert.equal(autoplay(data).result, 'win', data.title);
+test('모든 전투는 처음부터 이어서 해도, 레벨 기록이 없는 저장으로 해도 자동 전투로 이길 수 있다', () => {
+  let roster = {};
+  for (const data of battles) {
+    assert.equal(autoplay(data).result, 'win', data.title);
+    const state = autoplay(data, roster);
+    assert.equal(state.result, 'win', data.title);
+    assert.ok(checkBonus(state, data)[0].done, `${data.title}: 도전 목표`);
+    assert.ok(levelUps(state).length > 0, `${data.title}: 오른 레벨이 없다`);
+    roster = { ...roster, ...rosterOf(state) };
+  }
 });
 
 test('팽성: 자동 전투는 두 아이를 태우고 유방을 탈출시킨다', () => {
@@ -164,6 +173,9 @@ test('저장: 전투 중간 상태까지 그대로 불러온다', () => {
   const loaded = save.load();
   assert.deepEqual(usableBattle(loaded.battle, createBattle(yaoguan, officers)), state);
   assert.equal(usableBattle(loaded.battle, createBattle(sampleBattle, officers)), null, '다른 전투의 저장은 쓰지 않는다');
+  const { start, ...ancient } = loaded.battle;
+  assert.equal(usableBattle(ancient, createBattle(yaoguan, officers)), null, '레벨이 없던 때의 전투는 처음부터 한다');
+  assert.equal(usableBattle(loaded.battle, createBattle(yaoguan, officers, { liubang: { level: 3, exp: 0 } })), null);
   const { pickups, ...older } = loaded.battle;
   assert.deepEqual(usableBattle(older, createBattle(yaoguan, officers)).pickups, [], '예전 저장에 없던 항목은 채운다');
   assert.equal(usableBattle({ broken: true }, createBattle(yaoguan, officers)), null);
