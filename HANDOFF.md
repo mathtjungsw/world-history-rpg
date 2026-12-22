@@ -14,14 +14,14 @@
 
 ### 2026-12-22 Claude: 카이사르 편
 
-- 브랜치: `claude/caesar` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/caesar` (PR #12로 main에 병합했고(aff5c35) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 변경 파일: data/(scenario-caesar.js, battles/caesar/, stories/caesar/, chronicles.js, officers.js, people.js), src/art/(portraits-caesar.js, scenes-rome.js, portraits.js, scenes.js, scenes-hellas.js, heroes.js, headgear.js, palette.js, units.js), src/battle/rules.js, sw.js, tests/scenario.test.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md
 - 사용자 요청: 다음 열전으로 카이사르를 만든다. 기록된 전투를 되도록 모두 넣고 난이도 기준은 앞 편과 같다.
 - 내용: 전투 42개와 이야기 64개, 초상화 114종, 배경 21종, 진영 셋(갈리아, 폼페이우스 편, 이집트), 카이사르 전용 전투 그림. 앞 여섯 열전의 전투 자료와 난이도는 그대로다.
 - Claude 제안: 장면과 전투 구성, 병과, 생김새(DEVELOPMENT_PLAN.md 5절과 7절)
 - 난이도: 추천 구성의 자동 전투는 전투마다 10~29번 지고 이긴다. 맞출 때 고를 수 있는 모든 구성이 10번 이상 지는 것을 확인했다. 직접 조작을 흉내 낸 가상 플레이어는 대부분 0~12번 지고 이겼다. 파로스 둑길만 흉내 방식에 따라 2~15번으로 갈렸다. 사람이 해 본 난이도는 아직 모른다.
 - 검증: `npm test` 116개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기로 모든 이야기가 화면에 들어가고, 마흔두 전투를 이긴 뒤 다음 단계로 이어지며, 끝에 카이사르를 얻는 것을 확인했다. 실제 휴대폰에서는 아직 확인하지 않았다.
-- 남은 일: 배포, 실제 휴대폰 확인, 난이도 의견
+- 남은 일: 실제 휴대폰 확인, 난이도 의견
 
 ### 2026-12-22 Claude: 지배 영역(zone of control)과 난이도 다시 맞추기
 
