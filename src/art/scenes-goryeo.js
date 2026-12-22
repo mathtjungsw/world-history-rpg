@@ -44,12 +44,12 @@ export const GORYEO = {
   hamheung() {
     const p = sky(INK.far, (y) => 1.6 + y / 34);
     ridge(p, INK.far, 50, 34, 8, 0.5);
-    ridge(p, INK.leaf, 62, 14, 5, -0.4);
-    field(p, 60, INK.grass, -0.3);
-    hut(p, 26, 70, 0.9);
-    hut(p, 62, 67, 0.7);
-    p.paint(flat(4, 74, 88, 11), INK.stone, { tone: -0.3, detail: (x, y) => (cloud(x * 1.6, y * 1.6, 5, 4) - 0.5) * 2.4 }).paint(flat(2, 71, 92, 4), INK.roof, { tone: 0.3, detail: (x) => (Math.floor(x) % 5 === 0 ? -1 : 0) });
-    for (const x of [30, 38, 46, 54, 62]) p.paint(ellipse(x, 68, 3.4, 2.4, -20), INK.black, { tone: 0.7 }).paint(ellipse(x + 3, 65, 1.8, 1.8), INK.black, { tone: 0.8 }).dot(INK.bronze, 2, x + 5, 65, 2, 1);
+    ridge(p, INK.leaf, 52, 14, 5, -0.4);
+    field(p, 50, INK.grass, -0.3);
+    hut(p, 24, 58, 0.8);
+    hut(p, 68, 56, 0.65);
+    p.paint(flat(4, 63, 88, 11), INK.stone, { tone: -0.3, detail: (x, y) => (cloud(x * 1.6, y * 1.6, 5, 4) - 0.5) * 2.4 }).paint(flat(2, 60, 92, 4), INK.roof, { tone: 0.3, detail: (x) => (Math.floor(x) % 5 === 0 ? -1 : 0) });
+    for (const x of [30, 38, 46, 54, 62]) p.paint(ellipse(x, 57, 3.4, 2.4, -20), INK.black, { tone: 0.7 }).paint(ellipse(x + 3, 54, 1.8, 1.8), INK.black, { tone: 0.8 }).dot(INK.bronze, 2, x + 5, 54, 2, 1);
     return p;
   },
   // 노루가 달아나는 산기슭
