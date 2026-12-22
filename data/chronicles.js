@@ -1,4 +1,5 @@
 import { steps } from './scenario.js';
+import { steps as hannibalSteps } from './scenario-hannibal.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -19,5 +20,13 @@ export const chronicles = [
     note: '강동의 8천 명에서 서초패왕까지, 그리고 오강에 이르는 항우의 여덟 해',
     saveKey: 'yeoljeon-xiangyu',
     steps: xiangyuSteps,
+  },
+  {
+    id: 'hannibal',
+    name: '한니발',
+    side: 'carthage',
+    note: '코끼리와 함께 알프스를 넘어 로마를 뒤흔든 카르타고의 장군, 한니발의 한평생',
+    saveKey: 'yeoljeon-hannibal',
+    steps: hannibalSteps,
   },
 ];

@@ -9,6 +9,12 @@ import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
 import { steps } from '../data/scenario.js';
+import { alps } from '../data/battles/hannibal/alps.js';
+import { cannae } from '../data/battles/hannibal/cannae.js';
+import { falernus } from '../data/battles/hannibal/falernus.js';
+import { rhone } from '../data/battles/hannibal/rhone.js';
+import { trebia } from '../data/battles/hannibal/trebia.js';
+import { zama } from '../data/battles/hannibal/zama.js';
 import { dongcheng } from '../data/battles/xiangyu/dongcheng.js';
 import { gaixia as breakout } from '../data/battles/xiangyu/gaixia.js';
 import { julu } from '../data/battles/xiangyu/julu.js';
@@ -324,7 +330,7 @@ test('저장 칸: 저절로 저장되는 자리와 열전이 다른 저장에 �
 test('열전 목록: 이름과 초상화가 있고, 이미 올린 저장 이름을 그대로 쓴다', () => {
   for (const { id, name } of chronicles) assert.equal(officers[id].name, name);
   const ready = chronicles.filter((one) => one.steps);
-  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang'], ['xiangyu', 'yeoljeon-xiangyu']]);
+  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang'], ['xiangyu', 'yeoljeon-xiangyu'], ['hannibal', 'yeoljeon-hannibal']]);
   assert.equal(ready[0].steps, steps);
   // 끝까지 보면 id의 장수를 얻는다.
   for (const { id } of ready) assert.ok(officers[id] && !officers[id].soldier && people[id], id);
@@ -364,6 +370,70 @@ test('동성: 한군 장수와 도위를 모두 물리쳐야 이긴다', () => {
   assert.equal(state.result, 'win');
   const broken = { ...dongcheng, win: [{ type: 'defeatAll', units: ['nobody'] }] };
   assert.throws(() => createBattle(broken, officers), /없는 유닛/);
+});
+
+// 그 턴까지 아무도 움직이지 않고 사건만 일으킨다.
+const waitUntil = (data, turn) => {
+  const state = createBattle(data, officers);
+  startEvents(state, data);
+  while (state.turn < turn) {
+    endTurn(state);
+    endTurn(state);
+    startEvents(state, data);
+  }
+  return state;
+};
+const ready = (state, side) => state.units.filter((unit) => unit.side === side && !unit.confused).map(({ id }) => id);
+
+test('론강, 트레비아: 등 뒤에서 나타난 아군에 적은 한 차례 쉬고, 숨은 군사가 움직이기 시작한다', () => {
+  for (const [data, turn, side, hidden] of [[rhone, 2, 'tribe', 'hanno'], [trebia, 3, 'rome', 'mago']]) {
+    assert.notEqual(getUnit(waitUntil(data, turn - 1), hidden).ai, 'advance');
+    const state = waitUntil(data, turn);
+    assert.equal(getUnit(state, hidden).ai, 'advance');
+    assert.deepEqual(ready(state, side), []);
+    endTurn(state);
+    assert.ok(state.units.every((unit) => !canAct(state, unit)), data.title);
+  }
+});
+
+test('알프스: 도전은 짐 나르는 부대만 따진다', () => {
+  const state = createBattle(alps, officers);
+  getUnit(state, 'magilus').troops = 0;
+  assert.equal(checkBonus(state, alps)[0].done, true);
+  getUnit(state, 'baggage').troops = 0;
+  assert.equal(checkBonus(state, alps)[0].done, false);
+});
+
+test('불붙은 소 떼: 소 떼가 나타나고, 셋째 턴에는 고개를 지키던 적만 약해진다', () => {
+  const before = createBattle(falernus, officers);
+  const state = waitUntil(falernus, 3);
+  assert.ok(state.flags.length > 0 && state.flags.every(({ art }) => art === 'person:oxen'));
+  assert.ok(getUnit(state, 'pass-archer').attack < getUnit(before, 'pass-archer').attack);
+  assert.equal(getUnit(state, 'fabius').attack, getUnit(before, 'fabius').attack);
+  Object.assign(getUnit(state, 'hannibal'), { x: 12, y: 1 });
+  moveUnit(state, 'hannibal', 12, 0);
+  wait(state, 'hannibal');
+  assert.equal(state.result, 'win');
+});
+
+test('칸나이: 두 집정관을 모두 물리쳐야 이긴다', () => {
+  const state = createBattle(cannae, officers);
+  getUnit(state, 'paullus').troops = 0;
+  wait(state, 'hannibal');
+  assert.equal(state.result, null);
+  getUnit(state, 'varro').troops = 0;
+  wait(state, 'mago');
+  assert.equal(state.result, 'win');
+});
+
+test('자마: 나팔에 놀란 코끼리만 한 차례 쉬고, 그다음 턴에 기병이 돌아온다', () => {
+  const state = waitUntil(zama, 2);
+  const own = state.units.filter(({ side }) => side === 'carthage');
+  assert.deepEqual(own.filter((unit) => !canAct(state, unit)).map(({ id }) => id), ['elephant-1', 'elephant-3']);
+  assert.equal(getUnit(state, 'masinissa').ai, 'guard');
+  const later = waitUntil(zama, 3);
+  assert.equal(getUnit(later, 'masinissa').ai, 'advance');
+  assert.ok(canAct(later, getUnit(later, 'elephant-1')));
 });
 
 test('내 장수: 모든 열전의 모든 전투에 키운 레벨 그대로 데려갈 수 있고, 그 전투의 적은 데려갈 수 없다', () => {

@@ -5,8 +5,8 @@ import { distance, getUnit, inBattle, terrainAt } from './state.js';
 // 실제 공격도 같은 계산을 쓰므로 예상 피해와 실제 피해가 항상 같다.
 
 export function advantage(attacker, defender) {
-  if (TYPES[attacker.type].strong === defender.type) return COMBAT.strong;
-  if (TYPES[defender.type].strong === attacker.type) return COMBAT.weak;
+  if (TYPES[attacker.type].strong?.includes(defender.type)) return COMBAT.strong;
+  if (TYPES[defender.type].strong?.includes(attacker.type)) return COMBAT.weak;
   return 1;
 }
 

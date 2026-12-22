@@ -6,14 +6,18 @@ export const SIDES = {
   qin: { name: '진' },
   xiongnu: { name: '흉노' },
   qi: { name: '제' },
+  carthage: { name: '카르타고' },
+  rome: { name: '로마' },
+  tribe: { name: '부족' },
 };
 
-// strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없다.
+// strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
 // reach: 책략이 더 멀리 닿는 칸 수
 export const TYPES = {
-  infantry: { name: '보병', move: 4, range: 1, strong: 'cavalry' },
-  cavalry: { name: '기병', move: 6, range: 1, strong: 'archer' },
-  archer: { name: '궁병', move: 4, range: 2, strong: 'infantry' },
+  infantry: { name: '보병', move: 4, range: 1, strong: ['cavalry'] },
+  cavalry: { name: '기병', move: 6, range: 1, strong: ['archer'] },
+  archer: { name: '궁병', move: 4, range: 2, strong: ['infantry', 'elephant'] },
+  elephant: { name: '코끼리', move: 4, range: 1, strong: ['cavalry'] },
   strategist: { name: '책략가', move: 4, range: 2, reach: 1 },
   healer: { name: '치료사', move: 4, range: 1, reach: 1 },
 };
@@ -23,8 +27,8 @@ export const TYPES = {
 export const TERRAIN = {
   '.': { name: '평지', cost: 1, cover: 0, guard: 1, fire: 1, heal: 0, blocks: [] },
   f: { name: '숲', cost: 2, cover: 0.2, guard: 1, fire: 1.5, heal: 0, blocks: [] },
-  m: { name: '산', cost: 3, cover: 0.3, guard: 1, fire: 1, heal: 0, blocks: ['cavalry'] },
-  r: { name: '강', cost: 3, cover: 0, guard: 0.8, fire: 1, heal: 0, blocks: [] },
+  m: { name: '산', cost: 3, cover: 0.3, guard: 1, fire: 1, heal: 0, blocks: ['cavalry', 'elephant'] },
+  r: { name: '강', cost: 3, cover: 0, guard: 0.8, fire: 1, heal: 0, blocks: ['elephant'] },
   c: { name: '성', cost: 1, cover: 0.4, guard: 1, fire: 1, heal: 0.05, blocks: [] },
 };
 

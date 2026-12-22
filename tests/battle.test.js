@@ -13,6 +13,7 @@ const crew = {
   inf: { ...base, name: '보병', type: 'infantry' },
   cav: { ...base, name: '기병', type: 'cavalry' },
   arc: { ...base, name: '궁병', type: 'archer' },
+  ele: { ...base, name: '코끼리', type: 'elephant' },
   sage: { ...base, name: '책사', type: 'infantry', tactics: { fire: 1, heal: 1, confuse: 1 } },
 };
 
@@ -40,6 +41,17 @@ test('이동: 병과별 이동력과 지형 비용을 따른다', () => {
   const riders = make(rows, [['a', 'cav', 'han', 1, 2], ['e', 'inf', 'chu', 7, 2]]);
   assert.ok(!canStop(riders, 'a', 0, 2), '기병은 산에 들어갈 수 없다');
   assert.ok(canStop(riders, 'a', 6, 1));
+});
+
+test('코끼리: 기병에게 강하고 궁병에게 약하며, 산과 강에 들어가지 못한다', () => {
+  const duel = (attacker, defender) =>
+    forecastAttack(make(['..'], [['a', attacker, 'han', 0, 0], ['e', defender, 'chu', 1, 0]]), 'a', 'e').damage;
+  assert.deepEqual([duel('ele', 'cav'), duel('cav', 'ele')], [375, 240]);
+  assert.deepEqual([duel('arc', 'ele'), duel('ele', 'arc')], [375, 240]);
+  assert.deepEqual([duel('ele', 'inf'), duel('inf', 'ele')], [300, 300]);
+  const state = make(['.rm.....', '........'], [['a', 'ele', 'han', 0, 0], ['e', 'inf', 'chu', 7, 1]]);
+  assert.ok(!canStop(state, 'a', 1, 0) && !canStop(state, 'a', 2, 0));
+  assert.ok(canStop(state, 'a', 2, 1));
 });
 
 test('이동: 아군은 지나가고 적은 지나가지 못한다', () => {

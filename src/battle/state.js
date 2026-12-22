@@ -63,7 +63,7 @@ export function createUnit(place, officers, roster = {}) {
 export function createBattle(data, officers, roster = {}, picked = recommended(data, officers)) {
   const state = {
     rows: [...data.rows],
-    theme: data.theme ?? '', // 'snow'면 눈 덮인 땅으로 그린다
+    theme: data.theme ?? '', // 'snow'면 눈 덮인 땅, 'night'면 밤, 'fog'면 안개 낀 땅으로 그린다
     sides: [...data.sides],
     side: data.sides[0],
     turn: 1,

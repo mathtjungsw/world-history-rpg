@@ -7,6 +7,9 @@ export const INK = {
   qin: ramp('0c0a14 1f1b31 332e4d 4f4970 756f99 aaa5c8'),
   xiongnu: ramp('2e1a08 57340f 80531a ac7a2a d1a247 f0d083'),
   qi: ramp('0b1230 16235a 22398a 3558b4 5c84d6 9abcf0'),
+  carthage: ramp('210a2c 431456 672384 8d3bb0 b667d2 dfa8ee'),
+  rome: ramp('3a0a0a 6b130f 9c1f16 c93422 e8603c f8a06c'),
+  tribe: ramp('361604 632c08 93470f c1661a e59140 f9c284'),
   skin: ramp('5a2e22 8e4f38 b87350 d99a6c efbd8c fbdcb0'),
   pale: ramp('6b3f35 a3695a cc9279 e8b99c f8d7bd ffeedd'),
   tan: ramp('4a2219 74402b 9c5f3d bf8353 dba673 f0c998'),
@@ -30,5 +33,7 @@ export const INK = {
   dawn: ramp('3a2338 6b3a4a a0564e d07f55 eeb26c fbe0a0'),
   night: ramp('05070f 0b1124 131c38 1e2b50 2f4170 4e659a'),
   far: ramp('1d2436 2c364d 414e68 5a6985 7988a3 a0aec4'),
+  hide: ramp('1f1d22 3f3b42 5c5760 7b7580 9d97a1 c5c0c6'),
+  ginger: ramp('2c1408 5a2d10 8a4b1a b56f2a d99a48 f2c983'),
   bamboo: ramp('3b3216 665a24 8d7f37 b3a44e d1c46f ebe19c'),
 };

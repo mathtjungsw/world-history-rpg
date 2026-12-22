@@ -8,6 +8,8 @@ const MARKS = {
   goal: ['rgba(255, 212, 94, 0.3)', 'rgba(255, 226, 122, 1)'],
   help: ['rgba(40, 190, 110, 0.45)', 'rgba(190, 255, 215, 1)'],
 };
+// 땅 위에 덮는 색. 부대와 표시는 그 위에 그려 잘 보이게 한다.
+const AIR = { night: 'rgba(12, 18, 62, 0.5)', fog: 'rgba(222, 230, 236, 0.42)' };
 const POPUP_COLORS = { damage: '#ffffff', heal: '#9dffb8', note: '#ffe27a' };
 
 function outline(ctx, x, y, tile, color, share = 24) {
@@ -66,6 +68,11 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     }
   }
 
+  if (AIR[battle.theme]) {
+    ctx.fillStyle = AIR[battle.theme];
+    ctx.fillRect(originX + left * tile, originY + top * tile, (right - left) * tile, (bottom - top) * tile);
+  }
+
   ctx.fillStyle = 'rgba(30, 20, 10, 0.22)';
   const line = Math.max(1, Math.round(tile / 96));
   for (let x = left; x <= right; x += 1) {
@@ -75,7 +82,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     ctx.fillRect(originX + left * tile, originY + y * tile, (right - left) * tile, line);
   }
 
-  for (const flag of battle.flags) drawArt(ctx, `flag:${flag.side}`, px(flag), py(flag), tile);
+  for (const flag of battle.flags) drawArt(ctx, flag.art ?? `flag:${flag.side}`, px(flag), py(flag), tile);
 
   // 탈출하는 칸은 늘 보인다.
   const goals = battle.win.flatMap(({ type, cells }) => (type === 'reach' ? cells : [])).map(([x, y]) => ({ x, y, kind: 'goal' }));

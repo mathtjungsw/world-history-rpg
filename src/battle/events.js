@@ -1,20 +1,25 @@
 import { getUnit, inBattle } from './state.js';
 
+// 그 진영 전부, 또는 units에 적은 부대만
+const chosen = (state, { side, units }) => state.units.filter((unit) => (units ? units.includes(unit.id) : unit.side === side));
+
 // 전투마다 정해 둔 사건. 플레이어의 차례가 시작될 때 일어난다.
 // data.turns: [{ turn, effects: [...], talk: [...] }]
 const EFFECTS = {
-  // 산 위에 깃발을 세운다. 규칙에는 영향이 없다.
-  flags: (state, { side, cells }) => {
-    state.flags = cells.map(([x, y]) => ({ x, y, side }));
+  // 산 위에 깃발을 세운다. art를 적으면 깃발 대신 그 그림을 둔다. 규칙에는 영향이 없다.
+  flags: (state, { side, cells, art }) => {
+    state.flags = cells.map(([x, y]) => ({ x, y, side, ...(art && { art }) }));
   },
-  // 그 진영이 다음 차례를 쉰다.
-  confuse: (state, { side }) => {
-    for (const unit of state.units) if (unit.side === side && inBattle(unit)) unit.confused = true;
+  // 한 차례를 쉰다. 지금 차례인 쪽은 이번 차례를, 상대는 다음 차례를 쉰다.
+  confuse: (state, target) => {
+    for (const unit of chosen(state, target).filter(inBattle)) {
+      unit.confused = true;
+      if (unit.side === state.side) unit.acted = true;
+    }
   },
   // 사기가 떨어져 공격력과 방어력이 줄어든다.
-  weaken: (state, { side, rate }) => {
-    for (const unit of state.units) {
-      if (unit.side !== side) continue;
+  weaken: (state, { rate, ...target }) => {
+    for (const unit of chosen(state, target)) {
       unit.attack = Math.round(unit.attack * rate);
       unit.defense = Math.round(unit.defense * rate);
     }
@@ -39,8 +44,8 @@ export function startEvents(state, data) {
 
 // 이긴 뒤에 따지는 도전 목표
 const BONUS = {
-  // generals: 이름 없는 부대는 따지지 않는다.
-  survive: (state, { side, generals }) => state.units.every((unit) => unit.side !== side || (generals && !unit.general) || inBattle(unit)),
+  // generals: 이름 없는 부대는 따지지 않는다. units: 적은 부대만 따진다.
+  survive: (state, { generals, ...target }) => chosen(state, target).every((unit) => (generals && !unit.general) || inBattle(unit)),
   rescue: (state, { pickup }) => state.pickups.some((one) => one.id === pickup && one.taken && inBattle(getUnit(state, one.by))),
   within: (state, { turn }) => state.turn <= turn,
 };
