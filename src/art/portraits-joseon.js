@@ -1,6 +1,6 @@
 import { INK } from './palette.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
-import { features, hairline, head, moustache, robe, scales, strands, tuft } from './portrait-parts.js';
+import { features, fullBeard, furCoat, furHat, goatee, hairline, head, moustache, robe, scales, strands } from './portrait-parts.js';
 
 // 이순신 편의 인물. 생김새는 거의 모두 게임용 각색이다.
 
@@ -53,14 +53,6 @@ function samo(p) {
   p.line(INK.black, 4, 28, 31, 68, 31);
 }
 
-function goatee(p, hair = INK.hair, long = 12) {
-  p.paint(curve([[42, 67], [48, 65], [54, 67], [52, 72 + long * 0.6], [48, 74 + long], [44, 72 + long * 0.6]]), hair, { tone: 0.6, detail: strands });
-}
-
-function fullBeard(p, hair = INK.hair, long = 8) {
-  p.paint(curve([[28, 54], [30, 66], [38, 76], [44, 78 + long], [48, 80 + long], [52, 78 + long], [58, 76], [66, 66], [68, 54], [60, 64], [48, 66], [36, 64]]), hair, { tone: 0.6, detail: strands });
-}
-
 // ---- 왜
 
 function laced(p, team, metal = INK.black) {
@@ -87,19 +79,6 @@ const horns = (p) => {
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 5, 26], [48 + side * 12, 12], [48 + side * 24, -4], [48 + side * 30, -2], [48 + side * 20, 14], [48 + side * 10, 28]], { round: 0.6 }), INK.bronze, { tone: 0.8 });
   p.paint(ellipse(48, 22, 5, 5), INK.bronze, { tone: 1 });
 };
-
-// ---- 여진
-
-function furHat(p, team) {
-  p.paint(curve([[26, 30], [30, 10], [48, 2], [66, 10], [70, 30], [48, 26]]), team, { tone: 0.3, detail: (x) => (Math.floor(x) % 12 === 0 ? -1 : 0) });
-  p.paint(curve([[18, 38], [20, 24], [34, 18], [62, 18], [76, 24], [78, 38], [48, 32]]), INK.leather, { tone: 0.5, detail: (x, y) => (tuft(x, y) ? -1.2 : 0.5) });
-  p.paint(ellipse(48, 3, 5, 4), INK.rome, { tone: 0.6 });
-}
-
-function furCoat(p, team) {
-  p.paint(curve([[2, 104], [6, 84], [22, 75], [40, 72], [56, 72], [74, 75], [90, 84], [94, 104]]), team, { tone: -0.2 });
-  p.paint(curve([[26, 74], [48, 80], [70, 74], [78, 82], [58, 98], [48, 100], [38, 98], [18, 82]]), INK.leather, { tone: 0.6, detail: (x, y) => (tuft(x, y) ? -1.2 : 0.5) });
-}
 
 // 삭발한 승려
 function monk(p, team) {

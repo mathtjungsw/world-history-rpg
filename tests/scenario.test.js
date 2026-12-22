@@ -9,6 +9,12 @@ import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
 import { steps } from '../data/scenario.js';
+import { dalan } from '../data/battles/genghis/dalan.js';
+import { indus } from '../data/battles/genghis/indus.js';
+import { jejeer } from '../data/battles/genghis/jejeer.js';
+import { juyong } from '../data/battles/genghis/juyong.js';
+import { koiten } from '../data/battles/genghis/koiten.js';
+import { naqu } from '../data/battles/genghis/naqu.js';
 import { cannae } from '../data/battles/hannibal/cannae.js';
 import { falernus } from '../data/battles/hannibal/falernus.js';
 import { rhone } from '../data/battles/hannibal/rhone.js';
@@ -319,7 +325,7 @@ test('저장 칸: 저절로 저장되는 자리와 열전이 다른 저장에 �
 test('열전 목록: 이름과 초상화가 있고, 이미 올린 저장 이름을 그대로 쓴다', () => {
   for (const { id, name } of chronicles) assert.equal(officers[id].name, name);
   const ready = chronicles.filter((one) => one.steps);
-  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang'], ['xiangyu', 'yeoljeon-xiangyu'], ['hannibal', 'yeoljeon-hannibal'], ['yisunsin', 'yeoljeon-yisunsin']]);
+  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang'], ['xiangyu', 'yeoljeon-xiangyu'], ['hannibal', 'yeoljeon-hannibal'], ['yisunsin', 'yeoljeon-yisunsin'], ['genghis', 'yeoljeon-genghis']]);
   assert.equal(ready[0].steps, steps);
   // 끝까지 보면 id의 장수를 얻는다.
   for (const { id } of ready) assert.ok(officers[id] && !officers[id].soldier && people[id], id);
@@ -511,4 +517,62 @@ test('이순신 편: 다른 열전의 장수도 바다에서는 배를 탄다', 
   const guests = [{ officer: 'xiangyu', level: 40 }, { officer: 'hannibal', level: 40 }];
   const state = createBattle({ ...hansando, units: [...hansando.units, ...guests.map((one, x) => ({ ...one, side: 'joseon', x, y: 9 }))] }, officers);
   for (const { officer } of guests) assert.deepEqual([getUnit(state, officer).type, getUnit(state, officer).afloat], ['panok', true]);
+});
+
+test('달란 발주트: 셋째 턴에 자무카가 쫓아오고, 골짜기로 빠져나가면 이긴다', () => {
+  assert.equal(getUnit(waitUntil(dalan, 2), 'jamukha').ai, 'hold');
+  const state = waitUntil(dalan, 3);
+  assert.equal(getUnit(state, 'jamukha').ai, 'advance');
+  for (const id of ['pass-infantry-1', 'pass-infantry-2']) getUnit(state, id).troops = 0;
+  Object.assign(getUnit(state, 'genghis'), { x: 4, y: 1 });
+  moveUnit(state, 'genghis', 4, 0);
+  wait(state, 'genghis');
+  assert.equal(state.result, 'win');
+});
+
+test('쿠이텐: 셋째 턴에 폭풍이 거꾸로 돌아 적이 쉬고 약해지며, 두 우두머리를 모두 물리쳐야 이긴다', () => {
+  const before = getUnit(createBattle(koiten, officers), 'jamukha').attack;
+  const state = waitUntil(koiten, 3);
+  assert.ok(getUnit(state, 'jamukha').attack < before);
+  getUnit(state, 'jamukha').troops = 0;
+  wait(state, 'jelme');
+  assert.equal(state.result, null);
+  endTurn(state);
+  assert.ok(state.units.every((unit) => !canAct(state, unit)));
+  endTurn(state);
+  getUnit(state, 'auchu').troops = 0;
+  wait(state, 'jelme');
+  assert.equal(state.result, 'win');
+});
+
+test('제제에르 산: 잔치를 벌이던 적은 첫 차례를 쉰다', () => {
+  const state = createBattle(jejeer, officers);
+  startEvents(state, jejeer);
+  endTurn(state);
+  assert.ok(state.units.every((unit) => !canAct(state, unit)));
+});
+
+test('나쿠 절벽: 셋째 턴에 나이만이 겁을 먹고, 다섯째 턴에 산 위의 군사까지 내려온다', () => {
+  const before = getUnit(createBattle(naqu, officers), 'tayang').defense;
+  const state = waitUntil(naqu, 3);
+  assert.ok(getUnit(state, 'tayang').defense < before);
+  assert.equal(getUnit(state, 'tayang').ai, 'hold');
+  assert.equal(getUnit(waitUntil(naqu, 5), 'tayang').ai, 'advance');
+});
+
+test('거용관: 성문을 열고 쫓아 나온 적은 넷째 턴에 약해지고, 안에 있던 적은 그대로다', () => {
+  const start = createBattle(juyong, officers);
+  assert.equal(getUnit(start, 'jin-cavalry-1').ai, 'hold');
+  const state = waitUntil(juyong, 4);
+  assert.equal(getUnit(state, 'jin-cavalry-1').ai, 'advance');
+  assert.ok(getUnit(state, 'jin-cavalry-1').attack < getUnit(start, 'jin-cavalry-1').attack);
+  assert.equal(getUnit(state, 'jinGeneral').attack, getUnit(start, 'jinGeneral').attack);
+});
+
+test('인더스강: 셋째 턴에 양쪽 날개만 약해지고, 다섯째 턴에 잘랄 웃딘이 포위를 뚫으려 한다', () => {
+  const start = createBattle(indus, officers);
+  const state = waitUntil(indus, 5);
+  assert.ok(getUnit(state, 'melik').attack < getUnit(start, 'melik').attack);
+  assert.equal(getUnit(state, 'jalal').attack, getUnit(start, 'jalal').attack);
+  assert.equal(getUnit(state, 'jalal').ai, 'advance');
 });

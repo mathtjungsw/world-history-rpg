@@ -75,7 +75,7 @@ test('모든 장수에게 초상화가 있고 서로 다르다', () => {
 
 test('임시 맵의 모든 지형을 빈틈없이 그린다', () => {
   const rows = [...sampleBattle.rows, 'sssssswwssssss', 'swwsssssssssws'];
-  const names = new Set(['', 'snow', 'fog', 'night'].flatMap((theme) => rows.flatMap((row, y) => [...row].map((mark, x) => terrainName(rows, x, y, theme)))));
+  const names = new Set(['', 'snow', 'sand', 'fog', 'night'].flatMap((theme) => rows.flatMap((row, y) => [...row].map((mark, x) => terrainName(rows, x, y, theme)))));
   assert.deepEqual(new Set([...names].map((name) => name.split(':')[1])), new Set(Object.keys(TERRAIN)));
   for (const name of names) {
     const [, mark, look, theme] = name.split(':');
@@ -85,7 +85,7 @@ test('임시 맵의 모든 지형을 빈틈없이 그린다', () => {
 
 test('눈 덮인 땅은 풀밭과 다른 그림이고, 풀밭을 바꾸지 않는다', () => {
   const before = drawTerrain('.', '1').toRGBA();
-  assert.notDeepEqual(drawTerrain('.', '1', 'snow').toRGBA(), before);
+  for (const theme of ['snow', 'sand']) assert.notDeepEqual(drawTerrain('.', '1', theme).toRGBA(), before);
   assert.deepEqual(drawTerrain('.', '1').toRGBA(), before);
 });
 

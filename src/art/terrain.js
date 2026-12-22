@@ -240,17 +240,23 @@ const AROUND = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1,
 
 // 눈 덮인 땅. 풀은 눈으로 바꾸고, 나무와 바위는 빛을 받는 윗면에만 눈을 얹는다.
 const SNOW = new Map([[INK.grass, 0], [INK.leaf, 3], [INK.rock, 3]]);
+// 사막. 풀은 모래로, 나무는 마른 떨기나무로 바꾼다.
+const DRY = new Map([[INK.grass, INK.sand], [INK.leaf, INK.bamboo]]);
+const COVER = {
+  snow: (ink, tone) => (tone >= SNOW.get(ink) ? INK.snow : ink),
+  sand: (ink) => DRY.get(ink) ?? ink,
+};
 
 export function drawTerrain(mark, look, theme) {
   const art = DRAW[mark](JOINED[mark] ? look : Number(look));
-  if (theme === 'snow') art.recolor((ink, tone) => (tone >= SNOW.get(ink) ? INK.snow : ink));
+  if (COVER[theme]) art.recolor(COVER[theme]);
   return art;
 }
 
 // 칸의 그림 이름. 물과 성은 이웃 칸에 따라, 나머지는 위치에 따라 모양이 달라진다.
 export function terrainName(rows, x, y, theme = '') {
   const mark = rows[y][x];
-  const tail = theme === 'snow' ? ':snow' : ''; // 밤과 안개는 맵을 그릴 때 위에 덮는다
+  const tail = COVER[theme] ? `:${theme}` : ''; // 밤과 안개는 맵을 그릴 때 위에 덮는다
 
   if (!JOINED[mark]) return `terrain:${mark}:${Math.floor(noise(x, y, 11) * (mark === '.' ? 8 : 4))}${tail}`;
   // 맵 밖으로 이어지는 물은 그대로 흐르고, 성은 맵 끝에서 성벽으로 막힌다.

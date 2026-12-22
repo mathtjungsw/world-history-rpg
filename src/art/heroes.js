@@ -1,6 +1,6 @@
 import { INK } from './palette.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
-import { arm, body, cape, face, horse, legs } from './unit-parts.js';
+import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-parts.js';
 
 // 열전의 주인공은 병과가 같아도 전투에서 한눈에 알아보게 따로 그린다. 초상화의 차림새를 따르고, 생김새는 게임용 각색이다.
 // draw: 땅에서 싸우는 모습, bust: 배 위에 올라선 윗몸, flag: 대장선에 다는 깃발
@@ -184,6 +184,51 @@ function yisunsin(p, team) {
   p.place();
 }
 
+// ---- 칭기즈 칸: 흰 털을 두른 금빛 투구, 땋아 내린 머리와 긴 수염, 흰 말, 등 뒤에 세운 아홉 꼬리의 흰 깃발, 힘껏 당긴 각궁
+
+const fleece = (x, y) => (Math.floor(x * 1.7 + y) % 4 === 0 ? -1.2 : 0.4);
+
+function genghisHead(p) {
+  p.paint(curve([[31, 32], [23, 42], [21, 56], [28, 63], [35, 54], [37, 36]]), INK.hair, { tone: 0.6, detail: (x, y) => (Math.floor(y) % 5 === 0 ? -1 : 0.2) });
+  p.paint(limb(22, 60, 2.4, 29, 61, 2.4), INK.rome, { tone: 0.8 });
+  face(p);
+  beard(p, [[43, 44], [50, 46], [60, 45], [66, 40], [65, 53], [60, 66], [54, 72], [49, 62]]);
+  p.paint(limb(52, 42, 1.7, 43, 46, 1.2), INK.hair).paint(limb(57, 42, 1.7, 67, 45, 1.2), INK.hair);
+  p.paint(shape([[29, 24], [35, 11], [45, 2], [50, 2], [59, 11], [66, 24]], { round: 0.8 }), INK.bronze, { tone: 0.7, detail: (x) => (Math.floor(x) % 9 === 0 ? -1.2 : 0) });
+  p.paint(limb(47, 5, 2.2, 47, -2, 1.4), INK.bronze, { tone: 1 }).paint(ellipse(56, 16, 4, 4.4), INK.rome, { tone: 0.9 });
+  p.paint(limb(27, 26, 5.4, 68, 25, 5.4), INK.snow, { tone: 0.3, detail: fleece });
+}
+
+function genghisBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [69, 77], [58, 80], [48, 77], [38, 80], [27, 77]]), team, { detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0) });
+  p.paint(limb(28, 77, 1.8, 48, 77, 1.8), INK.bronze, { tone: 0.8 }).paint(limb(48, 77, 1.8, 68, 77, 1.8), INK.bronze, { tone: 0.8 });
+  p.paint(curve([[36, 47], [60, 47], [64, 57], [62, 67], [34, 67], [32, 57]]), INK.bronze, { tone: 0.5, detail: scales });
+  p.paint(curve([[38, 47], [48, 48], [62, 60], [58, 65], [44, 55]]), team, { tone: 0.6 });
+  p.paint(limb(33, 66, 2.8, 63, 66, 2.8), INK.rome, { tone: 0.4 }).paint(ellipse(48, 66, 3.8, 3.4), INK.bronze, { tone: 1.1 });
+  p.paint(limb(35, 48, 4.6, 61, 48, 4.6), INK.snow, { tone: 0.2, detail: fleece });
+}
+
+function genghis(p, team) {
+  // 등 뒤의 흰 깃발. 둥근 테에 말총 술이 늘어진다.
+  p.paint(limb(15, 74, 1.7, 15, 3, 1.7), INK.leather, { tone: 0.8 }).paint(shape([[15, -3], [19, 5], [15, 10], [11, 5]], { round: 0.8 }), INK.bronze, { tone: 1 });
+  for (const x of [3, 7, 11, 15, 19, 23, 27]) p.paint(limb(15 + (x - 15) * 0.75, 15, 2.2, x - 2, 33 + (x % 4), 1.4), INK.snow, { tone: x % 3 ? 0.5 : -0.4 });
+  p.paint(limb(6, 14, 2.6, 24, 14, 2.6), INK.bronze, { tone: 0.8 });
+  horse(p, team, INK.cream, { mane: INK.snow, cloth: team });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.4, 2.4), INK.rome, { tone: 1 });
+  p.paint(limb(27, 44, 4.6, 33, 59, 4), INK.rome, { tone: 0.2 }).paint(limb(26, 43, 4.6, 29, 42, 4.6), INK.bronze, { tone: 0.8 });
+  for (const [x, y] of [[23, 32], [27, 30], [31, 32]]) p.line(INK.leather, 3, x, y, x + 1, y + 9, 1).paint(ellipse(x, y, 2, 3.4), INK.mongol, { tone: 0.8 });
+  p.place(0.76, 4, 1);
+  genghisBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.leather).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.6 }).paint(limb(47, 62, 3.6, 50, 65, 3.6), INK.bronze, { tone: 0.6 });
+  p.place(0.76, 4, 1);
+  genghisHead(p);
+  p.place();
+  const [x, y] = drawnBow(p, 81, 32, -12, { wood: INK.black, tips: INK.bronze });
+  p.paint(limb(36, 43, 4.6, x, y, 3.8), team, { tone: -0.1 }).paint(ellipse(x, y, 3.4, 3.2), INK.skin, { tone: 0.4 });
+  p.paint(limb(53, 43, 4.4, 76, 34, 3.6), team, { tone: 0.3 }).paint(limb(70, 36.4, 3.8, 73, 35.2, 3.7), INK.bronze, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
+}
+
 export const HEROES = {
   liubang: {
     draw: liubang,
@@ -220,5 +265,14 @@ export const HEROES = {
     },
     // 帥
     flag: { ink: INK.bamboo, edge: INK.rome, mark: ['..#...#..', '.####.#..', '.#..#####', '.####.#.#', '.#..#.#.#', '.####.#.#', '.#..#.#.#', '.#..#.#.#', '.####.#.#', '.#..#.#.#', '......#..'] },
+  },
+  genghis: {
+    draw: genghis,
+    bust(p, team) {
+      genghisBody(p, team);
+      genghisHead(p);
+    },
+    // 말총 술을 늘어뜨린 흰 깃발
+    flag: { ink: INK.snow, edge: INK.mongol, mark: ['....#....', '...###...', '....#....', '.#######.', '#########', '#.#.#.#.#', '#.#.#.#.#', '#.#.#.#.#', '..#.#.#..', '....#....', '....#....'] },
   },
 };

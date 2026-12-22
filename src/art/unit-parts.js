@@ -72,3 +72,15 @@ export function horse(p, team, coat, { mane = INK.hair, socks, cloth = team } = 
   p.paint(curve([[28, 48], [54, 48], [56, 63], [50, 71], [32, 71], [26, 63]]), cloth, { tone: 0.1 });
   p.line(INK.bronze, 4, 30, 68, 52, 68, 2);
 }
+
+// 양 끝이 바깥으로 휜 활에 화살을 메겨 힘껏 당긴 모습. (x, y)는 활을 쥔 자리, turn은 겨눈 각도다.
+export function drawnBow(p, x, y, turn, { size = 1, wood = INK.bronze, tips = wood } = {}) {
+  const angle = (turn * Math.PI) / 180;
+  const at = (along, across) => [x + (along * Math.cos(angle) - across * Math.sin(angle)) * size, y + (along * Math.sin(angle) + across * Math.cos(angle)) * size];
+  const hand = at(-25, 0);
+  const bow = [[-5, -24], [-8, -18], [-3, -9], [0, 0], [-3, 9], [-8, 18], [-5, 24]].map(([along, across]) => at(along, across));
+  p.line(INK.cream, 4, ...bow[1], ...hand).line(INK.cream, 4, ...hand, ...bow[5]);
+  bow.slice(1).forEach((to, i) => p.paint(limb(...bow[i], 2.4 * size, ...to, 2.4 * size), i === 0 || i === 5 ? tips : wood, { edge: false, tone: 0.6 }));
+  p.line(INK.cream, 3, ...at(-27, 0), ...at(8, 0), 2).paint(shape([at(14, 0), at(6, -4), at(6, 4)], { round: 0 }), INK.steel, { tone: 0.6 });
+  return hand;
+}
