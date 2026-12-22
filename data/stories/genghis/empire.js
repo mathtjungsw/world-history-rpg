@@ -1,11 +1,22 @@
-import { adapted, note, record } from '../lines.js';
+import { adapted, record, results } from '../lines.js';
 
 const secret = (by, text, more) => record('원조비사', by, text, more);
 const chucai = (by, text, more) => record('원사 야율초재전', by, text, more);
 
 // 자무카의 마지막부터 칭기즈 칸의 마지막까지. 『원조비사』 권8~14, 『원사』, 『장춘진인서유기』, 『몽달비록』, 『신원사』를 줄여 옮겼다. 선택지와 그 반응은 각색이다.
-export const anda = [
+export const cliff = [
   secret(null, '밤사이 달아나려던 나이만 군사들은 절벽에서 떨어져 무수히 죽었다. 타양 칸도 붙잡혔다. 초원의 부족은 이제 거의 모두 칭기즈 칸을 따르게 되었다.', { scene: 'steppe' }),
+  secret(null, '자무카는 싸움이 시작되기도 전에 빠져나갔고, 메르키트의 톡토아도 달아났다. 칭기즈 칸은 쉬지 않고 뒤를 쫓았다.'),
+];
+
+export const naya = [
+  secret(null, '메르키트의 다이르 우순이 딸 쿨란을 바치러 오다가 장수 나야아를 만났다. 나야아는 길에 군사들이 많아 위험하다며 사흘을 함께 머물렀다.', { scene: 'steppe' }),
+  secret(null, '칭기즈 칸은 왜 사흘이나 붙잡아 두었느냐며 크게 화를 냈다. 나야아가 대답했다. “저는 칸 한 분만을 섬깁니다. 좋은 것이 생기면 모두 칸께 가져왔습니다. 다른 마음이 있었다면 죽여 주십시오.”', { scene: 'mongolCamp' }),
+  secret('genghis', '거짓이 없는 사람이다. 앞으로 큰일을 맡기겠다.'),
+  secret(null, '그해 겨울, 칭기즈 칸은 메르키트의 남은 무리와 나이만의 왕자 쿠출루크를 쫓아 알타이산 아래에서 겨울을 났다.', { scene: 'steppeSnow' }),
+];
+
+export const anda = [
   secret(null, '부하 다섯 명만 남은 자무카는 산에서 양을 잡아 구워 먹고 있었다. 그 다섯이 자무카를 묶어 칭기즈 칸에게 끌고 왔다.', { scene: 'burkhan' }),
   secret('jamukha', '까마귀가 오리를 잡고, 종이 주인을 잡았습니다. 나의 안다인 칸이라면 틀림없이 옳게 헤아리실 것입니다.', { scene: 'mongolCamp' }),
   secret('genghis', '제 주인에게 손을 댄 자를 어찌 살려 두겠느냐? 그 다섯을 자무카 앞에서 베어라.'),
@@ -37,12 +48,33 @@ export const greatKhan = [
   }),
 ];
 
+export const goldenBuddha = [
+  record('원사', null, '초원의 남쪽에는 사막을 낀 불교의 나라 서하가 있었다. 칭기즈 칸은 원수를 숨겨 주었다는 까닭으로 몇 차례 군사를 냈고, 1209년에는 스스로 나섰다.', { scene: 'mongolCamp' }),
+  adapted('khubilai', '저들은 성을 쌓고 물길을 내어 삽니다. 말 위에서 밥을 먹는 우리와는 싸우는 법이 다를 겁니다.'),
+  adapted(null, '모래바람 너머로 높은 산줄기가 보인다. 그 너머가 서하의 도읍이다.', {
+    choices: [
+      { text: '성을 치는 법을 배울 때가 되었다', reply: [adapted('jafar', '서쪽 나라에는 돌을 날리는 기계가 있습니다. 만들 줄 아는 사람을 찾아보지요.')] },
+      { text: '먼저 물과 풀이 있는 곳을 찾아라', reply: [adapted('dodai', '우물 자리를 모래 위에 그려 두었습니다. 하루 거리마다 하나씩 있습니다.')] },
+    ],
+  }),
+];
+
 export const wildFox = [
+  record('원사', null, '서하의 도읍 앞에서 칭기즈 칸은 강물을 끌어들여 성을 물에 잠기게 하려 했다. 그러나 둑이 터져 오히려 몽골군의 진영이 물에 잠겼다. 서하 임금은 딸을 보내 화해했다.', { scene: 'greatRiver' }),
   record('원사', null, '1211년, 칭기즈 칸은 대군을 이끌고 남쪽의 금나라로 향했다. 금나라는 오래전 몽골의 칸 암바가이를 붙잡아 죽인 원수였다.', { scene: 'mongolCamp' }),
   record('원사 목화려전', null, '금나라는 야호령 북쪽에 군사를 늘어세우고 사십만이라고 일컬었다.', { scene: 'greatWall' }),
-  record('원사 목화려전', 'mukhali', '저들은 많고 우리는 적습니다. 죽을힘을 다해 싸우지 않고는 깨뜨리기 어렵습니다.'),
-  record('원사 목화려전', null, '무칼리가 죽기를 각오한 군사들을 이끌고, 창을 비껴든 채 크게 외치며 적진에 뛰어들었다. 칭기즈 칸이 모든 군대를 휘몰아 뒤따르자 금나라 군대는 크게 무너졌다.'),
-  adapted('tolui', '아버지, 저 성벽 좀 보십시오. 산등성이를 따라 끝이 보이지 않습니다. 말을 탄 채로는 넘을 수 없겠습니다.'),
+  adapted('jebe', '사십만이라. 화살을 넉넉히 챙겨야겠습니다.'),
+];
+
+export const arrowWound = [
+  record('원사', null, '이듬해 가을 칭기즈 칸은 금나라의 서경을 에워쌌다가 날아온 화살에 맞아 군사를 돌렸다.', { scene: 'mongolCamp' }),
+  record('원사', null, '1213년, 상처가 나은 그는 다시 남쪽으로 내려왔다. 큰 군대가 장성을 넘어 선덕과 덕흥으로 나아갔다.', { scene: 'greatWall' }),
+  adapted('boorchu', '칸께서도 이제 앞줄은 젊은이들에게 맡기시지요.'),
+  adapted('genghis', '앞에 서지 않는 칸을 누가 따르겠느냐? 다만 방패는 조금 더 큰 것으로 바꾸마.'),
+];
+
+export const ironGate = [
+  adapted('tolui', '아버지, 저 성벽 좀 보십시오. 산등성이를 따라 끝이 보이지 않습니다. 말을 탄 채로는 넘을 수 없겠습니다.', { scene: 'greatWall' }),
   record('원사 찰팔아화자전', null, '금나라는 거용관을 굳게 믿었다. 쇳물을 부어 관문을 막고, 쇠 마름을 백 리 넘게 깔아 놓고, 날랜 군사에게 지키게 했다.'),
   adapted('jebe', '성은 움직이지 않지만 사람은 움직입니다. 저에게 맡겨 주십시오. 저들이 제 발로 걸어 나오게 하겠습니다.'),
 ];
@@ -75,9 +107,19 @@ export const heirs = [
 ];
 
 export const westward = [
-  record('원사', null, '몽골군은 넓은 사막을 건너 오트라르, 부하라, 사마르칸트를 잇달아 빼앗았다. 호라즘의 술탄은 달아나다 섬에서 숨을 거두었다.', { scene: 'silkCity' }),
+  record('신원사 3권', null, '칭기즈 칸은 군대를 네 길로 나누었다. 두 아들에게 오트라르를 맡기고, 자신은 툴루이와 함께 사막을 가로질러 부하라로 곧장 나아갔다.', { scene: 'desert' }),
+  adapted('jafar', '부하라는 배움의 도시입니다. 저 푸른 탑 아래에서 사람들이 별을 헤아리고 책을 베낍니다.', { scene: 'silkCity' }),
+  adapted('genghis', '그런 도시의 임금이 어찌 사신을 죽였단 말이냐.'),
+];
+
+export const ashes = [
+  record('신원사 3권', null, '제베와 수부타이가 술탄의 뒤를 쫓았다. 넓은 땅을 다스리던 술탄은 쫓기고 쫓기다 카스피해의 작은 섬에서 숨을 거두었다.', { scene: 'silkCity' }),
   adapted('chucai', '푸른 지붕이 아름답던 도시들이 며칠 만에 잿더미가 되었습니다. 이 땅에 다시 사람이 살기까지 얼마나 걸릴지…….'),
-  record('신원사 3권', null, '술탄의 아들 잘랄 웃딘은 굽히지 않고 군사를 모았다. 그는 바미안 남쪽 파르완에서 시기 쿠투쿠의 몽골군을 크게 이겼다.'),
+  adapted('genghis', '성문을 여는 도시는 살려 주어라. 등 뒤에서 다시 칼을 드는 도시는 용서하지 않는다.'),
+];
+
+export const parwan = [
+  record('신원사 3권', null, '술탄의 아들 잘랄 웃딘은 굽히지 않고 군사를 모았다. 그는 바미안 남쪽 파르완에서 시기 쿠투쿠의 몽골군을 크게 이겼다.', { scene: 'desert' }),
   adapted('jalal', '몽골군도 사람이다. 보아라, 저들도 등을 보이고 달아나지 않느냐!', { scene: 'desert' }),
   record('신원사 3권', null, '칭기즈 칸은 소식을 듣고 밥 지을 틈도 없이 달렸다. 군사들은 생쌀을 씹었다. 그는 파르완의 싸움터를 둘러보고, 땅의 생김새를 살피지 않은 장수들을 꾸짖었다.', { scene: 'mongolCamp' }),
   adapted(null, '고개를 숙인 시기 쿠투쿠에게 칭기즈 칸이 무슨 말을 할까?', {
@@ -129,6 +171,9 @@ export const lastRide = [
       { text: '벗이 있어서 여기까지 왔네', reply: [adapted('boorchu', '저야말로 그날 말젖을 짜고 있기를 잘했습니다.')] },
     ],
   }),
+];
+
+export const farewell = [
   record('원사', null, '서하는 무너졌고 수많은 사람이 목숨을 잃었다. 그러나 칭기즈 칸도 다시 일어나지 못했다. 1227년 가을, 그는 금나라를 칠 방법을 남기고 숨을 거두었다. 예순여섯 살이었다고 한다.', { scene: 'steppeSnow' }),
   record('원사', null, '사람들은 그를 기련곡이라는 골짜기에 묻었다. 그곳이 어디인지는 오늘날까지 아무도 모른다.', { scene: 'burkhan' }),
 ];
@@ -140,6 +185,5 @@ export const epilogue = (records, summary) => [
   adapted(null, '흩어져 싸우던 초원은 하나가 되었고, 그의 자손은 동쪽 바다에서 서쪽 끝까지 길을 이었다. 그 길로 사람과 물건과 생각이 오갔다.', { scene: 'steppe' }),
   adapted(null, '그러나 그 길가에는 불타 버린 도시와 돌아오지 못한 사람들도 있었다. 그래서 어떤 사람은 그를 영웅으로, 어떤 사람은 무서운 정복자로 기억한다.', { scene: 'silkCity' }),
   adapted(null, '바람 부는 초원에 흰 깃발이 펄럭인다. 멀리서 두 소년이 말 여덟 마리를 몰고 달려오는 듯하다.', { scene: 'steppe' }),
-  // 여덟 전투를 두 번에 나눠 보여 준다.
-  ...[summary.slice(0, 4), summary.slice(4)].filter(({ length }) => length).map((part) => note(part.join('\n'))),
+  ...results(summary),
 ];

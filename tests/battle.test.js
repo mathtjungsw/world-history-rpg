@@ -328,6 +328,18 @@ test('배의 상성: 거북선은 세키부네에, 세키부네는 판옥선에,
   assert.equal(advantage({ type: 'turtle' }, { type: 'atake' }), 1);
 });
 
+test('창병은 보병과 기병에 강하고 궁병, 궁기병, 코끼리에 약하다. 삼단노선은 오단노선에 강하다', () => {
+  for (const [strong, weak] of [['spear', 'infantry'], ['spear', 'cavalry'], ['archer', 'spear'], ['horsearcher', 'spear'], ['elephant', 'spear'], ['trireme', 'quinquereme']]) {
+    assert.ok(advantage({ type: strong }, { type: weak }) > 1, `${strong}→${weak}`);
+    assert.ok(advantage({ type: weak }, { type: strong }) < 1, `${weak}→${strong}`);
+  }
+});
+
+test('전투 자료에 ship을 적으면 배가 정해지지 않은 장수는 그 배를 탄다', () => {
+  const data = { rows: ['ss'], sides: ['macedon', 'persia'], sea: true, ship: 'trireme', win: [], lose: [], units: [{ officer: 'nikanor', side: 'macedon', x: 0, y: 0 }, { officer: 'yieonryang', side: 'persia', x: 1, y: 0 }] };
+  assert.deepEqual(createBattle(data, officers).units.map(({ type }) => type), ['trireme', 'turtle']);
+});
+
 test('다가가 공격: 닿는 적은 제자리에서, 먼 적은 반격이 적고 지형이 좋은 칸으로 옮겨 친다', () => {
   const rows = ['.........', '....f....', '.........'];
   const near = make(rows, [['a', 'inf', 'han', 0, 0], ['b', 'inf', 'chu', 1, 0], ['c', 'inf', 'chu', 8, 2]]);

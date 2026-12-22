@@ -1,6 +1,6 @@
 import { musterOf, recommended } from '../battle/muster.js';
 import { TYPES } from '../battle/rules.js';
-import { createUnit, isAfloat } from '../battle/state.js';
+import { createUnit, shipIn } from '../battle/state.js';
 import { makeCard } from './officer-card.js';
 
 // 전투 전에 출전 장수를 고르는 화면
@@ -12,7 +12,7 @@ export function createMusterScreen({ officers, elements, onMenu }) {
   function listUnits(data, units) {
     const counts = new Map();
     for (const place of units) {
-      const { name, type: kind } = createUnit(place, officers, {}, isAfloat(data, place));
+      const { name, type: kind } = createUnit(place, officers, {}, shipIn(data, place));
       const type = TYPES[kind].name;
       const label = name.startsWith(type) ? name : `${name}(${type})`;
       counts.set(label, (counts.get(label) ?? 0) + 1);
@@ -60,9 +60,9 @@ export function createMusterScreen({ officers, elements, onMenu }) {
       const levels = foes.map((place) => createUnit(place, officers).level);
       enemy.textContent = `적 (레벨 ${Math.min(...levels)}~${Math.max(...levels)}): ${listUnits(data, foes)}`;
       chooseTitle.textContent = `선택 장수 · ${muster.min}~${muster.max}명 고르기`;
-      must.replaceChildren(...muster.must.map((place) => makeCard('div', createUnit(place, officers, roster, isAfloat(data, place)), '필수')));
+      must.replaceChildren(...muster.must.map((place) => makeCard('div', createUnit(place, officers, roster, shipIn(data, place)), '필수')));
       const cards = new Map(muster.choose.map((place) => {
-        const card = makeCard('button', createUnit(place, officers, roster, isAfloat(data, place)), '');
+        const card = makeCard('button', createUnit(place, officers, roster, shipIn(data, place)), '');
         card.type = 'button';
         card.addEventListener('click', () => toggle(place.officer));
         return [place.officer, card];

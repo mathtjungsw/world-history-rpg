@@ -1,4 +1,4 @@
-import { adapted, note, record } from '../lines.js';
+import { adapted, record, results } from '../lines.js';
 
 const life = (by, text, more) => record('이충무공전서 행록', by, text, more);
 const diary = (by, text, more) => record('난중일기', by, text, more);
@@ -36,9 +36,14 @@ export const ally = [
   life('yisunsin', '우리 군사와 백성은 하늘 같은 장수가 온다 하여 부모처럼 기다렸습니다. 그런데 이제 빼앗기만 하니 모두 달아나려 합니다. 대장인 나 혼자 남을 수 없어 함께 떠나려는 것입니다.'),
   life('jinrin', '가지 마시오! 공의 말을 모두 따르겠소.'),
   life(null, '그때부터 죄를 지은 명나라 군사도 이순신이 법대로 다스렸다. 명나라 군사들은 도독보다 그를 더 무서워했고, 군영은 조용해졌다.'),
-  life(null, '녹도만호 송여종이 적선 여섯 척과 머리 예순아홉을 얻어 왔다. 바람 때문에 싸우지 못한 명나라 군사들을 보고 진린이 술잔을 집어 던졌다. 이순신은 공을 모두 그에게 주었다.'),
+];
+
+export const cup = [
+  life(null, '녹도만호 송여종이 적선 여섯 척과 머리 예순아홉을 얻어 왔다. 바람 때문에 싸우지 못한 명나라 군사들을 보고 진린이 술잔을 집어 던졌다. 이순신은 공을 모두 그에게 주었다.', { scene: 'joseonHall' }),
   record('징비록', 'jinrin', '통제사는 하늘과 땅을 다스릴 재주와, 무너진 나라를 바로 세운 공이 있습니다.', { scene: 'joseonHall' }),
   life(null, '진린은 그를 꼭 “이야(이 어르신)”라고 불렀고, 싸울 때마다 우리 판옥선에 올라 이순신의 지휘를 받았다.'),
+  life(null, '9월, 두 사람은 함께 배를 띄워 순천 왜교성 앞바다로 나아갔다. 고니시 유키나가가 그 안에 있었다. 명나라 장수 유정은 군사 만 오천을 이끌고 성의 북쪽에 진을 쳤다.', { scene: 'joseonSea' }),
+  adapted('yisunsin', '땅과 바다에서 한꺼번에 치면 저 성은 하루도 못 버팁니다. 다만 이곳은 물이 빨리 빠지니, 썰물을 조심하셔야 합니다.'),
 ];
 
 export const lastNight = [
@@ -77,6 +82,5 @@ export const epilogue = (records, summary) => [
   record('징비록', 'yuseongryong', '이순신은 말과 웃음이 적고 얼굴이 단아하여 몸가짐을 닦는 선비 같았으나, 속에는 담력과 기운이 있었다. 재주는 있었으나 운수가 없어 백 가지 가운데 하나도 다 펴지 못하고 죽었으니, 아 애석하다.'),
   record('이충무공전서 행록', null, '나라에서는 그를 으뜸가는 공신으로 삼았다. 뒷날 충무라는 시호가 내려져, 사람들은 그를 충무공이라 부른다.', { scene: 'joseonPort' }),
   adapted(null, '달 밝은 밤 한산도의 바다는 고요하다. 어디선가 피리 소리가 들려오는 듯하다.', { scene: 'moonSea' }),
-  // 여덟 전투를 두 번에 나눠 보여 준다.
-  ...[summary.slice(0, 4), summary.slice(4)].filter(({ length }) => length).map((part) => note(part.join('\n'))),
+  ...results(summary),
 ];

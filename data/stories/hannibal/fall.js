@@ -1,7 +1,8 @@
-import { adapted, note, record } from '../lines.js';
+import { adapted, record, results } from '../lines.js';
 
 const poly = (by, text, more) => record('폴리비오스 역사 15권', by, text, more);
 const livy = (book, by, text, more) => record(`리비우스 로마사 ${book}권`, by, text, more);
+const nepos = (by, text, more) => record('네포스 한니발전', by, text, more);
 
 // 소환부터 마지막 날까지
 export const recall = [
@@ -48,15 +49,21 @@ export const exile = [
   livy(35, 'hannibal', '그랬다면 알렉산드로스보다도, 피로스보다도, 다른 모든 장군보다도 나를 위에 놓았을 것이오.'),
 ];
 
+export const bithynia = [
+  nepos(null, '안티오코스 왕이 로마에 지자 한니발은 크레타섬으로 갔다. 섬사람들이 자기 보물을 탐낸다는 것을 안 그는, 항아리에 납을 채우고 위에만 금을 덮어 신전에 맡겼다.', { scene: 'temple' }),
+  nepos(null, '진짜 금은 속이 빈 청동 인형에 넣어 마당에 아무렇게나 세워 두었다. 섬사람들이 신전의 항아리를 지키는 동안, 한니발은 인형을 배에 싣고 떠났다.', { scene: 'sea' }),
+  nepos(null, '그는 비티니아의 왕 프루시아스에게 몸을 맡겼다. 왕은 로마의 벗인 페르가몬의 에우메네스 왕과 싸우고 있었고, 배도 군사도 모자랐다.', { scene: 'punicTent' }),
+  adapted('hannibal', '뱀을 잡아 오너라. 살아 있는 독한 놈으로, 많을수록 좋다. 항아리도 넉넉히 준비해라.'),
+];
+
 // summary: 전투 결과를 적은 문장들
 export const epilogue = (records, summary) => [
-  livy(39, null, '안티오코스 왕이 로마에 지자 한니발은 비티니아의 왕 프루시아스에게 몸을 맡겼다. 로마의 사절 플라미니누스가 그곳까지 찾아왔다.', { scene: 'sea' }),
+  livy(39, null, '비티니아의 왕 프루시아스가 한니발을 데리고 있다는 말이 로마에 닿았다. 로마의 사절 플라미니누스가 그곳까지 찾아왔다.', { scene: 'sea' }),
   livy(39, null, '한니발은 늘 이런 날을 생각하여 집에 나가는 길을 일곱 개나 만들어 두었다. 그러나 왕의 군사들이 모든 길을 막고 있었다.', { scene: 'night' }),
   livy(39, 'hannibal', '로마 사람들의 오랜 걱정을 덜어 주자. 늙은이 하나가 죽기를 기다리는 것도 그들에게는 너무 긴 모양이니.'),
   livy(39, null, '한니발은 오래 지니고 있던 독을 마셨다.'),
   adapted(null, '카르타고에서 태어나 제단 앞에서 맹세한 소년은, 끝까지 그 맹세를 지켰다.', { scene: 'temple' }),
   record('폴리비오스 역사 11권', null, '폴리비오스는 이렇게 적었다. 한니발은 열여섯 해 동안 이탈리아에서 쉬지 않고 싸우면서도 여러 민족이 섞인 군대를 한 번도 흩뜨리지 않았고, 군사들은 한 번도 그에게 맞서 일어나지 않았다.', { scene: 'punicCamp' }),
   adapted(null, '눈 덮인 고개에는 코끼리의 발자국이 남아 있지 않다. 하지만 사람들은 지금도 그 길이 어디였는지 찾고 있다.', { scene: 'alps' }),
-  // 여덟 전투를 두 번에 나눠 보여 준다.
-  ...[summary.slice(0, 4), summary.slice(4)].filter(({ length }) => length).map((part) => note(part.join('\n'))),
+  ...results(summary),
 ];

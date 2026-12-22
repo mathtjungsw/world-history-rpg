@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편을 구현했다. 칭기즈 칸 편은 아직 main에 없다(아래 기록). 편마다 전투 8개와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편을 구현했다. 알렉산드로스 편과 앞 다섯 열전에 늘린 전투는 아직 main에 없다(아래 기록). 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 맵 타일, 유닛, 초상화 모두 96×96 코드 생성 도트로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,9 +12,42 @@
 
 ## 작업 기록
 
+### 2026-12-22 Claude: 행동 메뉴를 빈 곳에 띄우기
+
+- 브랜치: `claude/alexander`
+- 변경 파일: src/ui/command.js, tests/command.test.js(새 파일), README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md
+- 사용자 요청: 해 본 사람의 의견을 반영한다. 메뉴가 바로 앞의 칸을 가려 한 칸 앞으로 가기 어렵고, 적이 가려질 때도 있다.
+- 내용: 부대의 네 옆에서만 고르던 자리를 화면 전체에서 찾는다. 바로 앞의 칸과 공격할 수 있는 적을 가장 먼저 비워 둔다.
+- 검증: 자리 고르기 시험 3개. Chromium에서 360×780, 360×640, 844×390, 1280×800 크기와 50%·100% 배율로 확인했다. 실제 휴대폰에서는 아직 모른다.
+
+### 2026-12-22 Claude: 앞 다섯 열전의 전투 늘리기
+
+- 브랜치: `claude/alexander` (main에는 아직 병합하지 않았다)
+- 변경 파일: data/(battles/liubang/(rise, war, empire), battles/xiangyu/more, battles/hannibal/(young, italy, exile), battles/yisunsin/(north, imjin, later), battles/genghis/(tribes, empires) 새 파일, battles/army.js, stories/, scenario.js와 scenario-*.js, officers.js, people.js), src/art/(portraits-chuhan.js, portraits-rome.js 새 파일, portraits-joseon.js, portraits-mongol.js, 나머지는 등록), sw.js, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md
+- 사용자 요청: 앞에 만든 열전도 전투 챕터를 최대한 늘리고, 기록된 전투는 모두 넣는다.
+- 내용: 새 전투 90개(유방 17, 항우 11, 한니발 25, 이순신 17, 칭기즈 칸 20). 다섯 편은 모두 130개, 알렉산드로스 편까지 160개다. 긴 이야기는 전투 사이로 나누고 모자란 이야기를 더했다.
+- 저장: 이미 배포한 단계의 id는 그대로라 하던 저장을 이어서 할 수 있다. 다만 앞쪽에 전투가 늘어 뒤쪽 전투의 적 레벨이 전보다 많이 높다. 뒤쪽까지 진행한 저장은 전투에 정한 레벨까지 장수를 올려 준다.
+- Claude 제안: 어떤 전투를 넣고 뺄지, 묶은 전투, 구성과 목표(DEVELOPMENT_PLAN.md 5절)
+- 원문 대조: 위키문헌의 『사기』, 『이충무공전서』, 『원조비사』, 『원사』, 『신원사』와 영어로 옮긴 폴리비오스, 리비우스, 네포스. 각색한 부분은 전투 파일의 주석에 있다.
+- 난이도: 추천 구성의 자동 전투는 전투마다 10번 이상 지고 이긴다. 맞출 때 고를 수 있는 모든 구성이 10번 이상 지는 것을 확인했다. 장수와 적의 레벨은 편마다 끝으로 갈수록 100을 넘기도 한다. 사람이 해 본 난이도는 아직 모른다.
+- 검증: `npm test` 113개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기로 다섯 편의 130개 전투를 이긴 뒤 다음 이야기로 이어지고, 이야기가 화면에 들어가며, 끝에 주인공을 얻는 것을 확인했다. 실제 기기에서는 아직 확인하지 않았다.
+- 남은 일: 병합과 공개 주소 확인, 실제 휴대폰 확인, 난이도 의견
+
+### 2026-12-22 Claude: 알렉산드로스 편, 창병과 지중해의 배
+
+- 브랜치: `claude/alexander` (main에는 아직 병합하지 않았다)
+- 변경 파일: data/(battles/alexander/, battles/army.js, stories/alexander/, scenario-alexander.js 새 파일, chronicles.js, officers.js, people.js), src/battle/(rules.js, state.js), src/ui/muster-screen.js, src/art/(portraits-alexander.js, scenes-hellas.js, headgear.js 새 파일, 나머지 그림 파일), sw.js, tests/(art, battle, scenario), README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 다음 열전으로 알렉산드로스를 만든다. 앞 열전까지 전투 챕터를 최대한 늘리고, 기록된 전투는 모두 넣는다.
+- 내용: 전투 30개와 이야기 51개, 초상화 79종, 배경 37종, 창병 병과, 삼단노선과 오단노선, 진영마다 다른 투구, 알렉산드로스 전용 전투 그림. 앞 다섯 열전의 전투 자료와 난이도는 그대로다.
+- Claude 제안: 장면과 전투 구성, 창병과 배의 규칙(DEVELOPMENT_PLAN.md 4절), 알렉산드로스의 생김새(7절)
+- 원문 대조: 아리아노스와 플루타르코스의 영어 번역. 각색한 부분은 DEVELOPMENT_PLAN.md 5절과 전투 파일의 주석에 있다.
+- 난이도: 추천 구성의 자동 전투는 전투마다 10~41번 지고 이긴다. 맞출 때 고를 수 있는 모든 구성이 10번 이상 지는 것을 확인했다. 전투가 많아 끝의 레벨은 100쯤이다. 사람이 해 본 난이도는 아직 모른다.
+- 검증: `npm test` 110개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기로 모든 이야기가 화면에 들어가고, 서른 전투를 이긴 뒤 다음 이야기로 이어지며, 끝에 알렉산드로스를 얻는 것을 확인했다. 실제 기기와 Safari에서는 확인하지 않았다.
+- 남은 일: 병합과 공개 주소 확인, 실제 휴대폰 확인, 난이도 의견
+
 ### 2026-12-22 Claude: 칭기즈 칸 편과 궁기병
 
-- 브랜치: `claude/genghis-khan` (`claude/tap-actions` 위에 만들었고, main에는 아직 병합하지 않았다)
+- 브랜치: `claude/genghis-khan` (PR #9로 main에 병합했고(88ade63) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 변경 파일: data/(battles/genghis/, stories/genghis/, scenario-genghis.js 새 파일, chronicles.js, officers.js, people.js), src/battle/(rules.js, muster.js, state.js), src/art/(portraits-mongol.js, scene-parts.js, scenes-steppe.js 새 파일, 나머지 그림 파일), sw.js, tests/(art, battle, scenario), README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 다음 열전으로 칭기즈 칸을 만든다.
 - 내용: 전투 8개와 이야기 24개, 초상화 36종, 배경 14종, 모래 맵, 궁기병 병과, 칭기즈 칸 전용 전투 그림. 앞 네 열전의 전투 자료와 난이도는 그대로다.
@@ -22,17 +55,17 @@
 - 원문 대조: 위키문헌의 『원조비사』, 『원사』, 『신원사』, 『장춘진인서유기』, 『몽달비록』, 『성무친정록』. 각색한 부분과 기록이 다른 곳은 DEVELOPMENT_PLAN.md 5절에 있다.
 - 난이도: 추천 구성의 자동 전투는 전투마다 10~24번 지고 이긴다. 고를 수 있는 모든 구성이 10번 이상 진다. 직접 조작을 흉내 내면 0~12번 지고 이긴다. 사람이 해 본 난이도는 아직 모른다.
 - 검증: `npm test` 107개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기로 모든 이야기가 화면에 들어가고, 여덟 전투를 이긴 뒤 다음 이야기로 이어지며, 끝에 칭기즈 칸을 얻는 것을 확인했다. 실제 기기와 Safari에서는 확인하지 않았다.
-- 남은 일: 병합과 공개 주소 확인, 실제 휴대폰 확인, 난이도 의견
+- 남은 일: 실제 휴대폰 확인, 난이도 의견
 
 ### 2026-12-22 Claude: 캐릭터를 눌러 행동하기, 버튼이 안 보이는 버그
 
-- 브랜치: `claude/tap-actions` (main에는 아직 병합하지 않았다)
+- 브랜치: `claude/tap-actions` (PR #9로 main에 병합했다)
 - 변경 파일: src/(viewport.js, battle/approach.js, ui/command.js 새 파일, main.js, ui/battle-screen.js, render/map-view.js), index.html, style.css, sw.js, data/battles/feng.js(조작 안내), tests/(battle, pwa), README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 설치한 앱의 전투 화면에 “행동을 고르세요”만 나오고 버튼이 없다. 캐릭터를 누르면 행동과 대기가 뜨고, 공격할 수 있는 상대를 눌러 공격하게 한다.
 - 원인: 사진을 재 보니 화면이 상태 표시줄 높이(약 42픽셀)만큼 아래로 넘쳐 버튼 줄이 잘렸다. 설치한 앱에서 브라우저가 알려 준 화면 높이가 실제로 보이는 높이보다 길었던 것으로 보인다.
 - 내용: 높이가 화면 전체와 같게 나오면 상태 표시줄 몫을 빼고, 버튼 줄을 안내문 위로 올렸다. 부대 옆 행동 메뉴, 붉은 적 표시, 적을 눌러 다가가 공격하기를 넣었다. 규칙, 난이도, 저장은 그대로다.
 - 검증: `npm test` 99개 통과. Chromium에서 411×960(설치한 앱처럼), 360×640, 844×390, 1280×800 크기로 부대 고르기, 이동, 대기, 적을 눌러 다가가기, 한 번 더 눌러 공격하기를 확인했다. 실제 휴대폰에서는 확인하지 않았다.
-- 남은 일: 병합과 공개 주소 확인, 버튼이 보이는지 사용자의 휴대폰에서 확인
+- 남은 일: 버튼이 보이는지 사용자의 휴대폰에서 확인
 
 ### 2026-12-22 Claude: 이순신 편, 바다 전투, 주인공 전용 모습
 

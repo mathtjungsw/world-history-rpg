@@ -236,6 +236,69 @@ export const JOSEON = {
     joseonHelmet(p, INK.rome, INK.steel, team);
     p.line(INK.cream, 4, 26, 45, 32, 40, 2);
   },
+  // 바다 한가운데서 왜선을 통째로 잡은 사도첨사
+  gimwan(p, team) {
+    p.paint(curve([[80, 8], [94, 26], [90, 54], [94, 80], [82, 98], [87, 76], [84, 54], [88, 28]]), INK.leather, { tone: 0.6 });
+    studded(p, INK.leaf);
+    head(p, INK.tan, { wide: 21, chin: 73, jaw: 12 });
+    fullBeard(p, INK.hair, -2);
+    features(p, INK.tan, { brow: 2.2, open: 4, thick: 4, mouth: 'smile', nose: 11 });
+    moustache(p, 2);
+    felt(p, team, INK.rome);
+  },
+  sinho(p, team) {
+    studded(p, INK.stone, INK.steel);
+    head(p, INK.pale, { wide: 20, chin: 74, jaw: 9 });
+    features(p, INK.pale, { brow: 0.8, open: 3, thick: 2, mouth: 'calm', nose: 13 });
+    goatee(p, INK.silver, 9);
+    moustache(p, 5, INK.silver);
+    joseonHelmet(p, team, INK.bronze, INK.cream);
+  },
+  yimonggu(p, team) {
+    studded(p, team, INK.steel);
+    head(p, INK.tan, { wide: 22, chin: 73, jaw: 14 });
+    features(p, INK.tan, { brow: 1.8, open: 5, thick: 3, mouth: 'shout', nose: 11 });
+    moustache(p, -1);
+    joseonHelmet(p, INK.leather, INK.iron, INK.leaf);
+  },
+  // 일흔이 넘은 조방장
+  jeonggeol(p, team) {
+    studded(p, INK.leather, INK.bronze);
+    head(p, INK.tan, { wide: 19, chin: 74, jaw: 8 });
+    fullBeard(p, INK.silver, 18);
+    features(p, INK.tan, { brow: 0.4, open: 3, thick: 2, mouth: 'smile', nose: 12 });
+    for (const x of [33, 53]) p.line(INK.silver, 3, x, 40, x + 10, 40, 3);
+    for (const x of [33, 56]) p.line(INK.tan, 1, x, 54, x + 7, 56);
+    moustache(p, 9, INK.silver);
+    felt(p, team, INK.silver);
+  },
+  // 붉은 옷을 입은 의병장
+  gwakjaeu(p, team) {
+    p.paint(curve([[2, 104], [6, 72], [20, 62], [76, 62], [90, 72], [94, 104]]), INK.rome, { tone: -0.6, detail: (x) => (Math.floor(x) % 9 === 0 ? -0.8 : 0) });
+    robe(p, INK.rome);
+    p.paint(limb(30, 78, 3.4, 66, 78, 3.4), team, { tone: 0.6 });
+    head(p, INK.skin, { wide: 20, chin: 73, jaw: 10 });
+    features(p, INK.skin, { brow: 2, open: 5, thick: 3, mouth: 'smile', nose: 12 });
+    goatee(p, INK.hair, 10);
+    moustache(p, 5);
+    felt(p, INK.rome, INK.cream);
+  },
+  gimdeongnyeong(p, team) {
+    p.paint(limb(14, 6, 3, 22, 100, 3), INK.leather, { tone: 0.5 }).paint(ellipse(13, 8, 8, 10), INK.iron, { tone: 0.6 });
+    studded(p, INK.iron, INK.silver);
+    head(p, INK.tan, { wide: 23, chin: 75, jaw: 15 });
+    features(p, INK.tan, { brow: 2.8, open: 5, thick: 5, mouth: 'frown', nose: 11 });
+    hairline(p, 33);
+    p.paint(ellipse(48, 8, 8, 8), INK.hair, { tone: 0.5 }).paint(limb(25, 30, 4.2, 71, 30, 4.2), team, { tone: 0.6 }).paint(ellipse(48, 30, 4, 4), INK.bronze, { tone: 0.9 });
+  },
+  hwangsedeuk(p, team) {
+    studded(p, INK.sea, INK.bronze);
+    head(p, INK.skin, { wide: 21, chin: 74, jaw: 12 });
+    fullBeard(p, INK.hair, 5);
+    features(p, INK.skin, { brow: 0.4, open: 4, thick: 3, mouth: 'calm', nose: 12 });
+    moustache(p, 5);
+    joseonHelmet(p, INK.sea, INK.steel, team);
+  },
   // 명나라 수군 도독
   jinrin(p, team) {
     p.paint(curve([[2, 104], [6, 72], [22, 62], [74, 62], [90, 72], [94, 104]]), INK.rome, { tone: -0.6 });
@@ -294,6 +357,53 @@ export const JOSEON = {
     features(p, INK.tan, { brow: 2.8, open: 4, thick: 4, mouth: 'shout', nose: 10 });
     moustache(p, 6);
     furHat(p, team);
+  },
+  // 변방을 괴롭힌 여진 추장
+  ulginae(p, team) {
+    furCoat(p, INK.leather);
+    head(p, INK.tan, { wide: 20, chin: 75, jaw: 10 });
+    features(p, INK.tan, { brow: 2.4, open: 3, thick: 3, mouth: 'smile', nose: 13 });
+    moustache(p, 9);
+    goatee(p, INK.hair, 5);
+    p.line(INK.tan, 0, 60, 50, 66, 60, 2).line(INK.tan, 4, 62, 50, 68, 60);
+    furHat(p, INK.black);
+    p.paint(ellipse(48, 24, 5, 5), team, { tone: 0.9 });
+  },
+  sijeonChief(p, team) {
+    furCoat(p, INK.stone);
+    for (let i = 0; i < 7; i += 1) p.paint(ellipse(30 + i * 6, 80 + Math.sin((i / 6) * Math.PI) * 10, 3, 3.4), i % 2 ? INK.cream : team, { tone: 0.8 });
+    head(p, INK.tan, { wide: 23, chin: 74, jaw: 15 });
+    fullBeard(p, INK.silver, 4);
+    features(p, INK.tan, { brow: 1.6, open: 3, thick: 4, mouth: 'frown', nose: 12 });
+    moustache(p, 6, INK.silver);
+    furHat(p, INK.leather);
+  },
+  // 금관을 쓰고 누런 비단옷을 입은 당포의 왜장 (장계)
+  dangpoCaptain(p, team) {
+    laced(p, INK.bronze, INK.bronze);
+    head(p, INK.pale, { wide: 20, chin: 74, jaw: 11 });
+    features(p, INK.pale, { brow: 0.4, open: 3, thick: 2, mouth: 'smile', nose: 12 });
+    moustache(p, 3);
+    hairline(p, 35);
+    p.paint(shape([[25, 32], [24, 8], [35, 18], [48, 2], [61, 18], [72, 8], [71, 32]], { round: 0.5 }), INK.bronze, { tone: 0.8, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0) });
+    p.paint(limb(25, 32, 3, 71, 32, 3), INK.bronze, { tone: 1 }).paint(ellipse(48, 20, 4.4, 5), team, { tone: 0.9 });
+  },
+  // 검은 휘장을 두른 삼층 누각의 왜장
+  danghangCaptain(p, team) {
+    laced(p, INK.black, INK.iron);
+    head(p, INK.skin, { wide: 22, chin: 75, jaw: 13 });
+    fullBeard(p, INK.hair, 1);
+    features(p, INK.skin, { brow: 2, open: 3, thick: 4, mouth: 'frown', nose: 12 });
+    moustache(p, 6);
+    kabuto(p, team, INK.black, (q) => { for (const side of [-1, 1]) q.paint(curve([[48 + side * 4, 28], [48 + side * 8, 4], [48 + side * 16, -8], [48 + side * 18, 6], [48 + side * 12, 28]], { round: 0.6 }), INK.cream, { tone: 0.7 }); q.paint(ellipse(48, 22, 5, 5), team, { tone: 0.8 }); });
+  },
+  // 금투구에 붉은 갑옷 (장계)
+  ungpoCaptain(p) {
+    laced(p, INK.rome, INK.rome);
+    head(p, INK.tan, { wide: 21, chin: 73, jaw: 13 });
+    features(p, INK.tan, { brow: 3, open: 5, thick: 4, mouth: 'shout', nose: 11 });
+    moustache(p, 0);
+    kabuto(p, INK.rome, INK.bronze, (q) => q.paint(ellipse(48, 10, 12, 12), INK.bronze, { tone: 1 }).paint(ellipse(48, 10, 7, 7), INK.rome, { tone: 0.6 }));
   },
   // 이름이 전하지 않는 포구의 왜장
   waCaptain(p, team) {

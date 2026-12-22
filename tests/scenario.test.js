@@ -325,7 +325,7 @@ test('저장 칸: 저절로 저장되는 자리와 열전이 다른 저장에 �
 test('열전 목록: 이름과 초상화가 있고, 이미 올린 저장 이름을 그대로 쓴다', () => {
   for (const { id, name } of chronicles) assert.equal(officers[id].name, name);
   const ready = chronicles.filter((one) => one.steps);
-  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang'], ['xiangyu', 'yeoljeon-xiangyu'], ['hannibal', 'yeoljeon-hannibal'], ['yisunsin', 'yeoljeon-yisunsin'], ['genghis', 'yeoljeon-genghis']]);
+  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang'], ['xiangyu', 'yeoljeon-xiangyu'], ['hannibal', 'yeoljeon-hannibal'], ['yisunsin', 'yeoljeon-yisunsin'], ['genghis', 'yeoljeon-genghis'], ['alexander', 'yeoljeon-alexander']]);
   assert.equal(ready[0].steps, steps);
   // 끝까지 보면 id의 장수를 얻는다.
   for (const { id } of ready) assert.ok(officers[id] && !officers[id].soldier && people[id], id);
@@ -430,7 +430,7 @@ test('자마: 셋째 턴에 적의 기병이 돌아온다', () => {
 test('내 장수: 모든 열전의 모든 전투에 키운 레벨 그대로 데려갈 수 있고, 그 전투의 적은 데려갈 수 없다', () => {
   // 주인공이 많아졌을 때도 되도록 이름 있는 장수를 모두 가진 것으로 해 본다.
   const everyone = Object.keys(officers).filter((id) => !officers[id].soldier && officers[id].growth);
-  const owned = Object.fromEntries(everyone.map((id) => [id, { level: 60, exp: 30 }]));
+  const owned = Object.fromEntries(everyone.map((id) => [id, { level: 400, exp: 30 }]));
   for (const data of battles) {
     const joined = withGuests(data, officers, owned);
     const { choose, min } = musterOf(joined, officers);
@@ -441,7 +441,7 @@ test('내 장수: 모든 열전의 모든 전투에 키운 레벨 그대로 데�
     for (const id of guests) {
       const picked = [id, ...guests.filter((one) => one !== id)].slice(0, min);
       const state = createBattle(joined, officers, owned, picked);
-      assert.deepEqual([getUnit(state, id).level, getUnit(state, id).exp], [60, 30]);
+      assert.deepEqual([getUnit(state, id).level, getUnit(state, id).exp], [400, 30]);
       assert.deepEqual(new Set(pickedIn(joined, officers, state)), new Set(picked));
     }
     assert.deepEqual(recommended(joined, officers), recommended(data, officers), '추천은 그 열전의 장수로 한다');

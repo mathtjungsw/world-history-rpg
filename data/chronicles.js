@@ -1,4 +1,5 @@
 import { steps } from './scenario.js';
+import { steps as alexanderSteps } from './scenario-alexander.js';
 import { steps as genghisSteps } from './scenario-genghis.js';
 import { steps as hannibalSteps } from './scenario-hannibal.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
@@ -46,5 +47,13 @@ export const chronicles = [
     note: '그림자밖에 벗이 없던 소년에서 온 초원의 대칸까지, 말과 활로 세상을 달린 칭기즈 칸의 한평생',
     saveKey: 'yeoljeon-genghis',
     steps: genghisSteps,
+  },
+  {
+    id: 'alexander',
+    name: '알렉산드로스',
+    side: 'macedon',
+    note: '그림자를 무서워한 말을 길들인 소년에서 온 세상 끝을 꿈꾼 왕까지, 알렉산드로스의 짧고 눈부신 한평생',
+    saveKey: 'yeoljeon-alexander',
+    steps: alexanderSteps,
   },
 ];
