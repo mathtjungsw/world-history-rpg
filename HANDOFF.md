@@ -12,6 +12,17 @@
 
 ## 작업 기록
 
+### 2026-12-22 Claude: 출전 장수 고르기
+
+- 변경 파일: src/battle/(muster.js, state.js), src/ui/(muster-screen.js, battle-screen.js), src/app.js, src/main.js, src/save.js, src/art/portraits.js, data/battles/, data/officers.js, data/people.js, data/stories/youth.js, index.html, style.css, sw.js, tests/scenario.test.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 내용: 전투 규모에 따라 출전 장수 수가 다르고, 필수 장수와 고르는 장수를 나눴다(사용자 요청). 규모별 인원, 필수 장수, 추천 순서는 Claude 제안이다. 고를 사람을 늘리려고 노관과 역상을 장수로 더했다. 해하와 백등산은 규모에 맞게 적을 늘렸다. 구성은 DEVELOPMENT_PLAN.md 5절에 있다.
+- 앞으로: 사용자가 소유한 장수를 모든 열전에 참전시키겠다고 정했다. 아직 구현하지 않았고 IMPROVEMENTS.md에 적었다.
+- 예전 저장: 끝낸 진행과 레벨은 유지된다. 전투 도중의 저장은 요관만 이어지고, 다른 전투는 출전 장수를 고르는 데서 다시 시작한다.
+- 검증: `npm test` 71개 통과. 전투마다 가능한 구성을 모두 자동 전투로 돌려 이어서 하는 경우 전부 이겼다. Chromium에서 휴대폰 세로·가로와 PC 크기로 고르기, 다시 고르기, 저장 후 이어 하기, 전투 8개 완주를 확인했다. 실제 기기와 Safari에서는 확인하지 않았다.
+- 난이도 참고: 아군 행동의 20%를 아무렇게나 움직이면 승률이 가장 많은 인원으로 95% 이상, 가장 적은 인원으로 82~97%다. 사람이 해 본 난이도는 아직 모른다.
+- 배포 확인: PR #3을 main에 병합했고(6c5548e), 공개 주소의 파일이 main과 같으며 설치 조건을 만족하는 것을 Chromium으로 확인했다. 이번 변경은 아직 병합하지 않았다.
+- 남은 일: 병합, 실제 휴대폰에서 설치와 화면 확인, 난이도 의견
+
 ### 2026-12-22 Claude: 앱 설치와 유방의 일생 에피소드
 
 - 변경 파일: data/(battles/, stories/, scenario.js, officers.js, people.js, chronicles.js), src/(app.js, main.js, install.js, save.js), src/ai/decide.js, src/battle/(events.js, rules.js, state.js), src/art/, src/render/map-view.js, src/ui/battle-screen.js, sw.js, manifest.webmanifest, icons/, tools/make-icons.mjs, index.html, style.css, package.json, tests/, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md

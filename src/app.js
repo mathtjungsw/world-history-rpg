@@ -3,6 +3,7 @@ import { describeReport } from './battle/events.js';
 import { SLOTS, catchUp, createSave, isWon } from './save.js';
 import { createBattleScreen } from './ui/battle-screen.js';
 import { showChoices } from './ui/choices.js';
+import { createMusterScreen } from './ui/muster-screen.js';
 import { createStoryScreen } from './ui/story-screen.js';
 
 const NO_STORAGE = '이 브라우저에서는 진행이 저장되지 않아요. 창을 닫으면 처음부터 시작해요.';
@@ -12,6 +13,7 @@ const savedTime = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeri
 export function startApp({ chronicles, officers, people, elements, storage, installer }) {
   const { body, title, menu } = elements;
   const story = createStoryScreen({ people, elements: elements.story, onMenu: () => openMenu() });
+  const muster = createMusterScreen({ officers, elements: elements.muster, onMenu: () => openMenu() });
   const battle = createBattleScreen({ officers, story, elements: elements.battle, onMenu: () => openMenu() });
 
   // 고른 열전과 그 진행. 저장할 수 없는 브라우저에서는 books에만 남는다.
@@ -44,10 +46,14 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
       keep(book.progress.step === step.id ? {} : { step: step.id, battle: null });
       const { records, roster: grown } = book.progress;
       if (step.battle) {
-        showScreen('battle');
         const { roster, ...report } = await battle.play(step.battle, {
           saved: book.progress.battle,
           roster: grown,
+          onOpen: () => showScreen('battle'),
+          choose: (before) => {
+            showScreen('muster');
+            return muster.pick(step.battle, grown, before);
+          },
           onSave: (state) => keep({ battle: state }),
         });
         book.progress = { ...book.progress, battle: null, roster: { ...grown, ...roster }, records: { ...records, [step.id]: report } };

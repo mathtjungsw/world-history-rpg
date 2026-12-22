@@ -52,6 +52,7 @@ const FILES = [
   'src/battle/events.js',
   'src/battle/growth.js',
   'src/battle/movement.js',
+  'src/battle/muster.js',
   'src/battle/rules.js',
   'src/battle/state.js',
   'src/install.js',
@@ -63,6 +64,7 @@ const FILES = [
   'src/ui/battle-screen.js',
   'src/ui/choices.js',
   'src/ui/map-input.js',
+  'src/ui/muster-screen.js',
   'src/ui/panel.js',
   'src/ui/story-screen.js',
 ];

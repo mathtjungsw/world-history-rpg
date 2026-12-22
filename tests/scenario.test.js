@@ -16,6 +16,7 @@ import { attack, canAct, endTurn, moveUnit, useTactic, wait } from '../src/battl
 import { checkBonus, describeReport, startEvents } from '../src/battle/events.js';
 import { levelUps, rosterOf } from '../src/battle/growth.js';
 import { createBattle, getUnit } from '../src/battle/state.js';
+import { musterOf, pickedIn, recommended } from '../src/battle/muster.js';
 import { PORTRAITS } from '../src/art/portraits.js';
 import { SCENES } from '../src/art/scenes.js';
 import { SLOTS, catchUp, createSave, isWon, usableBattle } from '../src/save.js';
@@ -79,8 +80,8 @@ test('요관: 셋째 턴에 깃발이 오르면 진군은 한 차례 쉬고, 다
 });
 
 // 자동 전투와 같은 방법으로 한 판을 끝까지 한다.
-function autoplay(data, roster) {
-  const state = createBattle(data, officers, roster);
+function autoplay(data, roster, picked) {
+  const state = createBattle(data, officers, roster, picked);
   startEvents(state, data);
   while (!state.result) {
     assert.ok(state.turn <= 30, '30턴이 지나도 끝나지 않았다');
@@ -107,6 +108,58 @@ test('모든 전투는 처음부터 이어서 해도, 레벨 기록이 없는 �
     assert.ok(checkBonus(state, data)[0].done, `${data.title}: 도전 목표`);
     assert.ok(levelUps(state).length > 0, `${data.title}: 오른 레벨이 없다`);
     roster = { ...roster, ...rosterOf(state) };
+  }
+});
+
+// list에서 count개를 고르는 모든 방법
+const choices = (list, count) => (count === 0 ? [[]] : list.flatMap((one, index) =>
+  choices(list.slice(index + 1), count - 1).map((rest) => [one, ...rest])));
+
+test('출전 장수: 유방은 늘 필수이고, 범위 안에서 고를 여지가 있으며, 큰 전투일수록 많이 나간다', () => {
+  const order = ['작은 전투', '중간 전투', '큰 전투'];
+  const sizes = battles.map((data) => {
+    const muster = musterOf(data, officers);
+    assert.ok(muster.must.some(({ officer }) => officer === 'liubang'), data.title);
+    assert.ok(muster.min >= 1 && muster.min < muster.max && muster.max < muster.choose.length, data.title);
+    assert.ok(data.muster.spots.length >= muster.max, data.title);
+    return [order.indexOf(muster.scale), muster.most];
+  });
+  assert.deepEqual(new Set(sizes.map(([scale]) => scale)), new Set([0, 1, 2]));
+  for (const [scale, most] of sizes) for (const [other, more] of sizes) if (scale < other) assert.ok(most < more);
+});
+
+test('출전 장수: 어떤 구성으로도 시작할 수 있고, 가장 적은 인원으로도 자동 전투로 이길 수 있다', () => {
+  let roster = {};
+  for (const data of battles) {
+    const { must, choose, min, max } = musterOf(data, officers);
+    const names = choose.map(({ officer }) => officer);
+    for (let count = min; count <= max; count += 1) {
+      for (const picked of choices(names, count)) {
+        const state = createBattle(data, officers, roster, picked);
+        const own = state.units.filter(({ side, general }) => side === 'han' && general);
+        assert.deepEqual(own.map(({ id }) => id).sort(), [...must.map(({ officer }) => officer), ...picked].sort());
+        assert.deepEqual(pickedIn(data, officers, state), picked);
+        // 누른 순서가 달라도 같은 전투다.
+        assert.deepEqual(createBattle(data, officers, roster, [...picked].reverse()), state);
+      }
+    }
+    for (const picked of [names.slice(0, min), names.slice(-min)]) assert.equal(autoplay(data, roster, picked).result, 'win', `${data.title}: ${picked}`);
+    roster = { ...roster, ...rosterOf(autoplay(data, roster)) };
+  }
+});
+
+test('출전 장수: 범위를 벗어나거나 고를 수 없는 장수는 받지 않는다', () => {
+  assert.throws(() => createBattle(yaoguan, officers, {}, []), /장수 수/);
+  assert.throws(() => createBattle(yaoguan, officers, {}, ['fankuai', 'zhoubo', 'caocan', 'xiahouying']), /장수 수/);
+  assert.throws(() => createBattle(yaoguan, officers, {}, ['fankuai', 'hanxin']), /고를 수 없는/);
+  assert.equal(pickedIn(yaoguan, officers, null), null);
+  assert.deepEqual(recommended(sampleBattle, officers), []);
+});
+
+test('전투 중에 말하는 아군 장수는 꼭 나가는 장수다', () => {
+  for (const data of battles) {
+    const optional = musterOf(data, officers).choose.map(({ officer }) => officer);
+    for (const { by } of [...data.turns, ...(data.pickups ?? [])].flatMap(({ talk }) => talk ?? [])) assert.ok(!optional.includes(by), `${data.title}: ${by}`);
   }
 });
 
@@ -202,7 +255,7 @@ test('백등산: 일곱째 턴이 끝날 때까지 버티면 이기고, 산에�
   assert.equal(checkBonus(lost, baideng)[0].done, true, '이름 없는 부대는 따지지 않는다');
   getUnit(lost, 'zhoubo').troops = 0;
   assert.equal(checkBonus(lost, baideng)[0].done, false);
-  assert.throws(() => createBattle({ ...baideng, units: [{ officer: 'modu', side: 'xiongnu', x: 4, y: 3 }] }, officers), /들어갈 수 없는/);
+  assert.throws(() => createBattle({ ...baideng, muster: undefined, units: [{ officer: 'modu', side: 'xiongnu', x: 4, y: 3 }] }, officers), /들어갈 수 없는/);
 });
 
 test('회추: 유방이 화살에 맞지만 그 때문에 퇴각하지는 않는다', () => {
@@ -240,6 +293,8 @@ test('저장: 전투 중간 상태까지 그대로 불러온다', () => {
   assert.equal(usableBattle(loaded.battle, createBattle(yaoguan, officers, { liubang: { level: 3, exp: 0 } })), null);
   const { pickups, ...older } = loaded.battle;
   assert.deepEqual(usableBattle(older, createBattle(yaoguan, officers)).pickups, [], '예전 저장에 없던 항목은 채운다');
+  const moved = { ...loaded.battle, start: [...loaded.battle.start].reverse() };
+  assert.ok(usableBattle(moved, createBattle(yaoguan, officers)), '장수를 늘어놓은 순서가 달라도 이어서 한다');
   assert.equal(usableBattle({ broken: true }, createBattle(yaoguan, officers)), null);
 });
 

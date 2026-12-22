@@ -7,6 +7,7 @@ export const people = {
   ...Object.fromEntries([
     from('liubang', 'han'), from('zhangliang', 'han'), from('fankuai', 'han'), from('xiahouying', 'han'), from('zhoubo', 'han'),
     from('hanxin', 'han'), from('guanying', 'han'), from('caocan', 'han'), from('chenping', 'han'),
+    from('luwan', 'han'), from('lishang', 'han'),
     from('xiangyu', 'chu'), from('qinCaptain', 'qin'), from('sishuiPing', 'qin'), from('zhanghan', 'qin'),
     from('modu', 'xiongnu'), from('yingbu', 'chu'),
   ]),

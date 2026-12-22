@@ -27,8 +27,6 @@ export const yingbu = {
   units: [
     { officer: 'liubang', side: 'han', x: 2, y: 4, level: 6 },
     { officer: 'caocan', side: 'han', x: 4, y: 4, level: 6 },
-    { officer: 'guanying', side: 'han', x: 4, y: 7, level: 6 },
-    { officer: 'xiahouying', side: 'han', x: 4, y: 2, level: 6 },
     { id: 'han-infantry', officer: 'soldierInfantry', side: 'han', x: 4, y: 5, level: 8 },
     { id: 'han-archer', officer: 'soldierArcher', side: 'han', x: 3, y: 4, level: 8 },
     { officer: 'yingbu', side: 'chu', x: 12, y: 5, level: 8, ai: 'hold' },
@@ -39,6 +37,12 @@ export const yingbu = {
     { id: 'huai-cavalry-1', officer: 'soldierCavalry', side: 'chu', x: 11, y: 2, level: 5, ai: 'hold' },
     { id: 'huai-cavalry-2', officer: 'soldierCavalry', side: 'chu', x: 12, y: 8, level: 5, ai: 'hold' },
   ],
+  muster: {
+    size: [4, 5],
+    level: 6,
+    spots: [[4, 7], [4, 2], [3, 6]],
+    choose: ['guanying', 'xiahouying', 'lishang', 'chenping'].map((officer) => ({ officer })),
+  },
   win: [{ type: 'defeat', unit: 'yingbu' }],
   lose: [{ type: 'defeat', unit: 'liubang' }],
   bonus: [{ type: 'within', turn: 8, text: '8턴 안에 승리' }],

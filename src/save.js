@@ -40,7 +40,8 @@ export function createSave(storage, key) {
 
 // 전투 자료나 규칙이 바뀌었으면 예전 전투 상태는 쓰지 않고 처음부터 한다.
 export function usableBattle(saved, fresh) {
-  const shape = ({ rows, start }) => JSON.stringify([rows, start]);
+  // 장수를 늘어놓은 순서는 따지지 않는다.
+  const shape = ({ rows, start }) => JSON.stringify([rows, [...start].sort((a, b) => (a.id < b.id ? -1 : 1))]);
   try {
     return saved?.start && !saved.result && shape(saved) === shape(fresh) ? { ...fresh, ...saved } : null;
   } catch {

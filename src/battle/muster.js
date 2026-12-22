@@ -1,0 +1,57 @@
+// 출전 장수. 꼭 나가는 장수는 전투 자료의 units에, 고르는 장수는 muster에 적는다.
+// data.muster: {
+//   size: [최소, 최대],            꼭 나가는 장수까지 더한 출전 장수 수. 이름 없는 부대는 세지 않는다
+//   spots: [[x, y], ...],          고른 장수가 설 자리. 앞쪽 자리부터 적는다
+//   level, ai,                     고른 장수에게 함께 쓰는 값
+//   choose: [{ officer, level }],  고를 수 있는 장수. 추천하는 순서로 적는다
+// }
+
+const SCALES = [[4, '작은 전투'], [6, '중간 전투'], [Infinity, '큰 전투']];
+
+// 출전 장수를 고르는 데 필요한 것. 고를 장수가 없는 전투면 null
+export function musterOf(data, officers) {
+  if (!data.muster) return null;
+  const { size: [least, most], choose, level, ai } = data.muster;
+  const must = data.units.filter(({ officer, side }) => side === data.sides[0] && !officers[officer].soldier);
+  return {
+    scale: SCALES.find(([limit]) => most <= limit)[1],
+    least,
+    most,
+    must,
+    choose: choose.map((one) => ({ level, ai, side: data.sides[0], ...one })),
+    // 골라야 하는 수
+    min: least - must.length,
+    max: most - must.length,
+  };
+}
+
+// 고를 수 있는 만큼 앞에서부터 고른 것
+export function recommended(data, officers) {
+  const muster = musterOf(data, officers);
+  return muster ? muster.choose.slice(0, muster.max).map(({ officer }) => officer) : [];
+}
+
+// 고른 장수까지 자리를 정한 부대 목록. 누른 순서와 관계없이 같은 자리에 선다.
+export function deploy(data, officers, picked) {
+  const muster = musterOf(data, officers);
+  if (!muster) return data.units;
+  const chosen = muster.choose.filter(({ officer }) => picked.includes(officer));
+  if (chosen.length !== picked.length) throw new Error('고를 수 없는 장수가 있다');
+  if (chosen.length < muster.min || chosen.length > muster.max) throw new Error('출전 장수 수가 맞지 않는다');
+  // 궁병은 뒤쪽 자리에 세운다.
+  const back = ({ officer }) => Number(officers[officer].type === 'archer');
+  const placed = chosen.sort((a, b) => back(a) - back(b))
+    .map((one, index) => ({ ...one, x: data.muster.spots[index][0], y: data.muster.spots[index][1] }));
+  // 장수, 이름 없는 부대, 적 순서로 둔다.
+  const last = data.units.lastIndexOf(muster.must.at(-1)) + 1;
+  return [...data.units.slice(0, last), ...placed, ...data.units.slice(last)];
+}
+
+// 하던 전투에 나와 있는 고른 장수. 지금 자료로 고를 수 없는 구성이면 null
+export function pickedIn(data, officers, saved) {
+  const muster = musterOf(data, officers);
+  if (!muster) return [];
+  if (!Array.isArray(saved?.start)) return null;
+  const picked = muster.choose.map(({ officer }) => officer).filter((officer) => saved.start.some((one) => one?.id === officer));
+  return picked.length >= muster.min && picked.length <= muster.max ? picked : null;
+}

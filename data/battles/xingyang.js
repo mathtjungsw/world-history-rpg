@@ -26,9 +26,7 @@ export const xingyang = {
   sides: ['han', 'chu'],
   units: [
     { officer: 'liubang', side: 'han', x: 10, y: 5, level: 4 },
-    { officer: 'xiahouying', side: 'han', x: 9, y: 5, level: 4 },
     { officer: 'chenping', side: 'han', x: 10, y: 6 },
-    { officer: 'fankuai', side: 'han', x: 9, y: 4, level: 4 },
     { id: 'han-infantry', officer: 'soldierInfantry', side: 'han', x: 9, y: 6, level: 5 },
     { id: 'han-archer', officer: 'soldierArcher', side: 'han', x: 10, y: 4, level: 5 },
     { officer: 'xiangyu', side: 'chu', x: 14, y: 5, level: 7, ai: 'hold' },
@@ -39,6 +37,12 @@ export const xingyang = {
     { id: 'chu-infantry-3', officer: 'soldierInfantry', side: 'chu', x: 3, y: 5, level: 3, ai: 'hold' },
     { id: 'chu-archer-1', officer: 'soldierArcher', side: 'chu', x: 2, y: 3, level: 4, ai: 'hold' },
   ],
+  muster: {
+    size: [3, 4],
+    level: 4,
+    spots: [[9, 5], [9, 4]],
+    choose: ['xiahouying', 'fankuai', 'zhangliang', 'luwan'].map((officer) => ({ officer })),
+  },
   win: [{ type: 'reach', unit: 'liubang', cells: [[0, 4], [0, 5], [0, 6]] }],
   lose: [{ type: 'defeat', unit: 'liubang' }],
   bonus: [{ type: 'within', turn: 7, text: '7턴 안에 탈출' }],

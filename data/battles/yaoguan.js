@@ -24,9 +24,6 @@ export const yaoguan = {
   sides: ['han', 'qin'],
   units: [
     { officer: 'liubang', side: 'han', x: 1, y: 5 },
-    { officer: 'fankuai', side: 'han', x: 3, y: 5 },
-    { officer: 'xiahouying', side: 'han', x: 2, y: 6 },
-    { officer: 'zhoubo', side: 'han', x: 2, y: 4 },
     { officer: 'zhangliang', side: 'han', x: 1, y: 4 },
     { officer: 'qinCaptain', side: 'qin', x: 12, y: 5, ai: 'hold' },
     { id: 'qin-infantry-1', officer: 'soldierInfantry', side: 'qin', x: 8, y: 4, troops: 650, ai: 'hold' },
@@ -35,6 +32,11 @@ export const yaoguan = {
     { id: 'qin-archer-2', officer: 'soldierArcher', side: 'qin', x: 10, y: 6, troops: 600, ai: 'hold' },
     { id: 'qin-cavalry', officer: 'soldierCavalry', side: 'qin', x: 11, y: 5, troops: 700, ai: 'hold' },
   ],
+  muster: {
+    size: [4, 5],
+    spots: [[3, 5], [2, 6], [2, 4]],
+    choose: [{ officer: 'fankuai' }, { officer: 'xiahouying' }, { officer: 'zhoubo' }, { officer: 'caocan' }, { officer: 'guanying', level: 1 }],
+  },
   win: [{ type: 'defeat', unit: 'qinCaptain' }],
   lose: [{ type: 'defeat', unit: 'liubang' }],
   bonus: [{ type: 'survive', side: 'han', text: '아군 전원 생존' }],

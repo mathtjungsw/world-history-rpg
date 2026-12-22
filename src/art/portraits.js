@@ -214,6 +214,33 @@ const DRAW = {
     p.paint(flat(28, 5, 40, 4), INK.black, { tone: 1.2 });
     p.paint(limb(32, 25, 2.4, 64, 25, 2.4), team, { tone: 0.6 });
   },
+  // 유방과 한날에 태어난 고향 친구
+  luwan(p, team) {
+    p.paint(curve([[4, 102], [8, 74], [24, 64], [72, 64], [88, 74], [92, 102]]), team, { tone: -0.6, detail: strands });
+    armor(p, team, INK.bronze);
+    head(p, INK.skin, { wide: 22, chin: 74, jaw: 14 });
+    p.paint(curve([[30, 58], [34, 70], [42, 77], [48, 79], [54, 77], [62, 70], [66, 58], [58, 65], [48, 66], [38, 65]]), INK.hair, { tone: 0.7, detail: strands });
+    features(p, INK.skin, { brow: -0.5, open: 4, thick: 2, mouth: 'smile', nose: 10 });
+    moustache(p, 1);
+    p.paint(ellipse(48, 9, 9, 8), INK.hair, { tone: 0.5 });
+    hairline(p, 34);
+    p.paint(limb(39, 12, 2.4, 57, 12, 2.4), team, { tone: 0.6 });
+    p.paint(limb(29, 6, 1.4, 67, 10, 1.4), INK.bamboo, { tone: 0.6 });
+  },
+  // 가장 먼저 성에 오른 장수
+  lishang(p, team) {
+    p.paint(limb(84, 14, 2.4, 74, 100, 2.8), INK.leather, { tone: 0.5 });
+    p.paint(curve([[82, 14], [70, 10], [60, 18], [70, 20], [82, 24]]), team, { tone: 0.5, detail: strands });
+    armor(p, team, INK.steel);
+    head(p, INK.tan, { wide: 20, chin: 72, jaw: 12 });
+    p.paint(curve([[36, 66], [48, 68], [60, 66], [57, 75], [48, 79], [39, 75]]), INK.hair, { tone: 0.6, detail: strands });
+    features(p, INK.tan, { brow: 2.2, open: 4, thick: 3, mouth: 'calm', nose: 12 });
+    moustache(p, 5);
+    p.paint(limb(48, 14, 3, 48, 0, 1.6), INK.bronze, { tone: 0.6 });
+    p.paint(ellipse(48, 1, 7, 4), team, { tone: 0.6, detail: strands });
+    warHelmet(p, team, INK.bronze);
+    p.paint(limb(30, 27, 1.8, 66, 27, 1.8), team, { tone: 0.8 });
+  },
   // 유방의 옷을 입고 나선 장수
   jixin(p, team) {
     robe(p, INK.bronze);
