@@ -71,6 +71,7 @@ export const sijeon = {
   turns: [
     { turn: 1, talk: [record('선조실록', null, '1588년 정월, 북병사 이일은 밤을 틈타 군사를 여러 길로 나누어 얼어붙은 두만강을 건넜다. 녹둔도를 친 무리 가운데 시전부락이 있었다.'), adapted('yigyeongrok', '우리 둘 다 흰옷 신세구려. 오늘 저들에게 잡힌 백성의 몫까지 갚읍시다.')] },
     { turn: 4, effects: [come('archer-1', 'archer-2', 'infantry-1', 'infantry-2')], talk: [record('선조실록', null, '군사들이 집 이백여 채에 불을 놓았다. 연기 속에서 시전의 군사들이 뛰쳐나왔다.')] },
+    { turn: 8, effects: [come('sijeonChief')], talk: [adapted('sijeonChief', '집이 다 타는구나! 더 숨을 곳이 없다. 나가서 싸워라!')] },
   ],
   focus: 'yisunsin',
 };

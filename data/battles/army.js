@@ -32,6 +32,7 @@ export const fall = (...units) => units.map((unit) => ({ type: 'defeat', unit })
 export const alive = (side) => [{ type: 'survive', side, generals: true, text: '장수 전원 생존' }];
 export const within = (turn) => [{ type: 'within', turn, text: `${turn}턴 안에 승리` }];
 export const come = (...units) => ({ type: 'order', units, ai: 'advance' });
+// rate는 남는 비율이다. 0.9면 공격력과 방어력이 열에 하나만큼 줄어든다.
 export const weaken = (rate, ...units) => ({ type: 'weaken', units, rate });
 export const startle = (side) => ({ type: 'confuse', side });
 

@@ -42,7 +42,7 @@ export const ungpo = {
   bonus: alive('joseon'),
   turns: [
     { turn: 1, talk: [report(null, '웅천의 적은 포구 깊숙이 배를 감추고 동쪽과 서쪽 산기슭에 진을 쌓았다. 날마다 꾀어내도 겁을 먹고 나오지 않고, 가벼운 배로 어귀를 엿보다가 쫓으면 도로 들어갔다.'), adapted('yieonryang', '그러면 저희가 들어가지요. 거북 등은 이럴 때 쓰라고 있는 것 아닙니까!')] },
-    { turn: 4, effects: [weaken(0.25, 'archer-1', 'archer-2', 'archer-3', 'archer-4')], talk: [report(null, '이순신은 의승병과 용맹한 활잡이들을 배 열 척 남짓에 태워 동쪽 안골포와 서쪽 제포에 내리게 했다. 적은 물과 뭍에서 함께 치는 줄 알고 동서로 허둥댔다.')] },
+    { turn: 4, effects: [weaken(0.75, 'archer-1', 'archer-2', 'archer-3', 'archer-4')], talk: [report(null, '이순신은 의승병과 용맹한 활잡이들을 배 열 척 남짓에 태워 동쪽 안골포와 서쪽 제포에 내리게 했다. 적은 물과 뭍에서 함께 치는 줄 알고 동서로 허둥댔다.')] },
     { turn: 6, effects: [come('ungpoCaptain')], talk: [report(null, '금투구를 쓰고 붉은 갑옷을 입은 자가 크게 외치며 노를 재촉했다. 그도 끝내 화살에 맞아 배 안에 쓰러졌다.')] },
   ],
   focus: 'yisunsin',
@@ -78,7 +78,7 @@ export const gyeonnaeryang = {
   bonus: alive('joseon'),
   turns: [
     { turn: 1, talk: [report(null, '6월 23일 밤, 웅포의 적선이 셀 수 없이 거제로 옮겨 왔다. 우리 수군은 한산도와 견내량을 굳게 지켰다. 적은 감히 배로 덤비지 못하고 뭍길로 견내량 물가까지 와서 진을 치고 위세를 보였다.'), guideBy('yieokgi')('뭍에 있는 적은 우리 배에 오르지 못하지만 조총은 닿습니다. 대포로 먼저 잠재우시지요.')] },
-    { turn: 3, effects: [weaken(0.15, 'archer-1', 'archer-2', 'archer-3', 'infantry-1', 'infantry-2'), come('waCaptain')], talk: [report(null, '배들이 그 앞으로 바싹 다가가 비처럼 화살을 쏘고 우박처럼 포를 쏘았다. 적은 흩어져 달아났다.')] },
+    { turn: 3, effects: [weaken(0.85, 'archer-1', 'archer-2', 'archer-3', 'infantry-1', 'infantry-2'), come('waCaptain')], talk: [report(null, '배들이 그 앞으로 바싹 다가가 비처럼 화살을 쏘고 우박처럼 포를 쏘았다. 적은 흩어져 달아났다.')] },
   ],
   focus: 'yisunsin',
 };
@@ -86,7 +86,7 @@ export const gyeonnaeryang = {
 // 1594년 3월 4일. 조방장 어영담에게 장수 서른한 명을 주어 치게 하고, 큰 군대는 바다를 가로막았다.
 export const danghangAgain = {
   title: '두 번째 당항포 해전',
-  goal: '목표: 큰 왜선 다섯 척을 모두 격파 · 이순신이나 어영담이 퇴각하면 패배 · 도전: 장수 전원 생존',
+  goal: '목표: 큰 왜선 다섯 척을 모두 격파 · 이순신이 퇴각하면 패배 · 도전: 장수 전원 생존',
   sea: true,
   rows: [
     'mmmfmmmmmmfmmmm',
@@ -102,15 +102,15 @@ export const danghangAgain = {
   ],
   sides: ['joseon', 'wa'],
   units: [
-    ...own('joseon', 1, ['yisunsin', 12, 7], ['eoyeongdam', 10, 7]),
+    ...own('joseon', 1, ['yisunsin', 12, 8], ['eoyeongdam', 10, 8]),
     ...foes('wa', 1, WA, [
       ['atake', 10, 2, 1, 'guard'], ['atake', 11, 3, 1, 'hold'], ['atake', 3, 2, 1, 'guard'], ['atake', 2, 3, 1, 'hold'], ['atake', 4, 4, 1, 'hold'],
       ['seki', 8, 4], ['seki', 9, 5], ['seki', 6, 5], ['seki', 5, 6], ['seki', 1, 4, 0, 'hold'],
     ]),
   ],
-  muster: { size: [7, 8], level: 1, spots: [[11, 7], [11, 8], [10, 8], [9, 7], [9, 8], [12, 8]], choose: pick('gimwan yieonryang songyeojong yieokgi yiunryong gwonjun songhuirip nadaeyong') },
+  muster: { size: [7, 8], level: 1, spots: [[11, 7], [11, 8], [10, 7], [9, 7], [9, 8], [12, 7]], choose: pick('gimwan yieonryang songyeojong yieokgi yiunryong gwonjun songhuirip nadaeyong') },
   win: beat('atake-1', 'atake-2', 'atake-3', 'atake-4', 'atake-5'),
-  lose: fall('yisunsin', 'eoyeongdam'),
+  lose: fall('yisunsin'),
   bonus: alive('joseon'),
   turns: [
     { turn: 1, talk: [report(null, '3월 3일, 벽방산의 망군 제한국이 왜선 서른한 척이 당항포와 오리량, 저도로 간다고 알려 왔다. 그날 밤 삼도의 수군이 몰래 한산도를 떠났다.'), report(null, '이순신은 큰 군대로 학익진을 펴 바다를 가로막고, 조방장 어영담에게 가볍고 빠른 배를 이끌고 들어가게 했다.'), adapted('eoyeongdam', '두 해 전에 드나든 물길입니다. 눈을 감고도 갈 수 있지요.')] },
@@ -151,7 +151,7 @@ export const jangmunpo = {
   bonus: alive('joseon'),
   turns: [
     { turn: 1, talk: [diary(null, '9월 29일. 맑음. 배를 띄워 장문포 앞바다로 쳐들어갔다. 적은 험한 곳에 기대어 나오지 않았다. 누각을 높이 세우고 봉우리 두 곳에 진을 쌓아 놓았다.'), adapted('gwakjaeu', '붉은 옷이 눈에 잘 띌 거요. 저들이 나를 쏘는 동안 통제사께서는 포를 쏘시오.')] },
-    { turn: 3, effects: [weaken(0.25, 'archer-1', 'archer-2', 'archer-3'), come('waCaptain', 'infantry-3')], talk: [diary(null, '10월 4일. 맑음. 곽재우, 김덕령과 약속하고 군사 수백 명을 뽑아 뭍에 올라 산으로 오르게 했다. 물과 뭍에서 서로 호응하자 적은 놀라 기세를 잃고 동서로 뛰어다녔다.'), adapted('gimdeongnyeong', '성문을 열 배짱이 없다면 우리가 두드려 주지!')] },
+    { turn: 3, effects: [weaken(0.75, 'archer-1', 'archer-2', 'archer-3'), come('waCaptain', 'infantry-3')], talk: [diary(null, '10월 4일. 맑음. 곽재우, 김덕령과 약속하고 군사 수백 명을 뽑아 뭍에 올라 산으로 오르게 했다. 물과 뭍에서 서로 호응하자 적은 놀라 기세를 잃고 동서로 뛰어다녔다.'), adapted('gimdeongnyeong', '성문을 열 배짱이 없다면 우리가 두드려 주지!')] },
   ],
   focus: 'yisunsin',
 };

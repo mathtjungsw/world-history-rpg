@@ -35,7 +35,7 @@ export const ulja = {
   bonus: alive('mongol'),
   turns: [
     { turn: 1, talk: [secret(null, '금나라 승상 왕경이 말을 듣지 않는 타타르를 치러 왔다. 메구진 세울투는 울자강을 거슬러 달아나, 쿠수투 시투엔이라는 솔숲에 나무로 울타리를 세웠다.'), secret('genghis', '타타르는 우리 할아버지들과 아버지를 죽게 한 원수다. 이 틈에 양쪽에서 칩시다.'), secret('toghril', '내 아들의 말이 옳다. 사흘 만에 군사를 모아 왔으니 어서 가자.')] },
-    { turn: 4, effects: [come('infantry-1', 'infantry-2', 'cavalry-3'), weaken(0.15, 'megujin')], talk: [guideBy('toghril')('울타리가 흔들린다. 숲에 기댄 궁병부터 몰아내라!')] },
+    { turn: 4, effects: [come('infantry-1', 'infantry-2', 'cavalry-3'), weaken(0.85, 'megujin')], talk: [guideBy('toghril')('울타리가 흔들린다. 숲에 기댄 궁병부터 몰아내라!')] },
   ],
   focus: 'genghis',
 };

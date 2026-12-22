@@ -1,10 +1,15 @@
 import { TYPES } from './rules.js';
-import { canEnter, getUnit, terrainAt, unitAt } from './state.js';
+import { canEnter, distance, getUnit, inBattle, terrainAt, unitAt } from './state.js';
 
 const STEPS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const key = (x, y) => `${x},${y}`;
 
+// 적의 바로 옆이라 들어서면 멈춰야 하는 칸인가(지배 영역). 그 칸에 들어올 수 없는 적은 막지 못한다.
+export const guarded = (state, unit, cell) =>
+  state.units.some((foe) => foe.side !== unit.side && inBattle(foe) && distance(foe, cell) === 1 && canEnter(state, foe, cell));
+
 // 갈 수 있는 칸을 찾는다. 아군은 지나갈 수 있지만 적은 지나갈 수 없다.
+// 적의 바로 옆 칸에 들어서면 그 턴에는 더 나아가지 못한다. 처음부터 적 옆에 있던 부대는 떠날 수 있다.
 // stop이 false인 칸은 아군이 있어 지나가기만 할 수 있다.
 export function reachable(state, id) {
   const unit = getUnit(state, id);
@@ -16,6 +21,7 @@ export function reachable(state, id) {
     open.sort((a, b) => a.cost - b.cost);
     const cell = open.shift();
     if (cells.get(key(cell.x, cell.y)) !== cell) continue;
+    if (cell.from && guarded(state, unit, cell)) continue;
     for (const [dx, dy] of STEPS) {
       const next = { x: cell.x + dx, y: cell.y + dy };
       if (!canEnter(state, unit, next)) continue;

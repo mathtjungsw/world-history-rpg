@@ -576,3 +576,14 @@ test('인더스강: 셋째 턴에 양쪽 날개만 약해지고, 다섯째 턴�
   assert.equal(getUnit(state, 'jalal').attack, getUnit(start, 'jalal').attack);
   assert.equal(getUnit(state, 'jalal').ai, 'advance');
 });
+
+// weaken의 rate는 남는 비율이다. 줄어드는 비율로 잘못 적으면 적이 허수아비가 된다.
+test('약해지는 부대도 힘의 절반은 남는다', () => {
+  for (const { steps } of chronicles.filter((book) => book.steps)) {
+    for (const { battle } of steps.filter((step) => step.battle)) {
+      for (const { effects = [] } of battle.turns ?? []) {
+        for (const { type, rate } of effects) if (type === 'weaken') assert.ok(rate >= 0.5 && rate < 1, `${battle.title}: ${rate}`);
+      }
+    }
+  }
+});
