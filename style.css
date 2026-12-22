@@ -46,7 +46,10 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 .choices canvas { width: 56px; height: 56px; border: 2px solid #ffd45e; border-radius: 4px; }
 .choices canvas + span { flex: 1; font-size: 18px; text-align: left; }
 .choices small { display: block; margin-top: 3px; font-size: 13px; opacity: 0.85; }
+.choices b { display: inline-block; font-size: 13px; font-weight: 400; color: #ffd45e; }
 .choices canvas ~ span { font-weight: 700; }
+.choices canvas ~ span small { font-weight: 400; line-height: 1.35; opacity: 1; color: #d9bf94; }
+.choices canvas ~ span small:last-child:not(:only-of-type) { color: inherit; }
 .choices .wide:disabled { opacity: 0.6; }
 .choices .wide:disabled canvas { filter: grayscale(1); }
 

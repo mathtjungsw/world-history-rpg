@@ -160,7 +160,8 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
       items: [
         ...chronicles.map((one) => ({
           label: one.name,
-          detail: one.steps ? '선택하기' : '준비 중',
+          tag: one.years,
+          detail: [`시대: ${one.era}`, `배경: ${one.place}`, one.steps ? one.about : '준비 중'],
           art: portrait(one),
           disabled: !one.steps,
           run: () => showBook(books.find(({ id }) => id === one.id)),
@@ -177,7 +178,7 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
     const goals = Object.values(saved?.records ?? {}).flatMap(({ bonus }) => bonus);
     const note = finished ? [`${one.name} 편을 끝까지 봤어요.`, `도전 목표 ${goals.length}개 가운데 ${goals.filter(({ done }) => done).length}개를 이뤘어요.`,
       `얻은 장수: ${one.name} · 레벨 ${collection.all()[one.id].level}`]
-      : [going ? `이어서 할 곳: ${placeOf(one, saved)}` : one.note];
+      : [`${one.years}`, `시대: ${one.era}`, `배경: ${one.place}`, '', going ? `이어서 할 곳: ${placeOf(one, saved)}` : one.note];
     if (!one.save.available()) note.push(NO_STORAGE);
     showTitle({
       heading: `${one.name} 편`,

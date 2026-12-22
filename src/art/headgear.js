@@ -48,4 +48,24 @@ function india(p, team, general) {
   p.paint(limb(29, 27, 2.2, 67, 26, 2.2), general ? team : INK.bronze, { tone: 0.8 }).paint(ellipse(28, 42, 2.4, 3), INK.bronze, { tone: 1 });
 }
 
-export const HEADGEAR = new Map([[INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek]]);
+// 고려 병사는 챙이 짧은 쇠투구에 술을 달고, 장수는 깃을 꽂고 목에 비늘 드림을 늘어뜨린다.
+function goryeo(p, team, general) {
+  if (general) {
+    p.paint(curve([[46, 6], [36, -3], [24, -2], [13, 8], [9, 22], [18, 16], [30, 11], [44, 12]], { round: 0.5 }), team, { tone: 0.6, detail: plume });
+    p.paint(curve([[29, 26], [21, 38], [21, 52], [33, 57], [39, 47], [40, 28]]), INK.iron, { tone: 0.2, detail: (x, y) => (Math.floor(y) % 5 === 0 ? -1.2 : 0.2) });
+  } else cheeks(p, INK.leather);
+  p.paint(ellipse(47, 25, 20, 18), INK.iron, { clip: (x, y) => y < 27, tone: 0.4, detail: (x) => (Math.floor(x) % 10 === 0 ? -1 : 0) });
+  p.paint(limb(47, 9, 1.8, 47, 0, 1.4), INK.bronze, { tone: 0.9 });
+  if (!general) p.paint(ellipse(47, 3, 3.4, 4.4), team, { tone: 0.8 });
+  p.paint(limb(27, 27, 2.8, 69, 26, 2.8), general ? INK.bronze : team, { tone: 0.7 }).paint(ellipse(57, 19, 3, 3.8), INK.bronze, { tone: 1 });
+}
+
+// 홍건적은 붉은 천을 머리에 동여맨다.
+function redCloth(p, team, general) {
+  p.paint(curve([[31, 26], [20, 30], [10, 42], [17, 42], [24, 37], [32, 33]]), team, { tone: 0.2 });
+  p.paint(ellipse(40, 8, 8, 7, -20), team, { tone: 0.3 });
+  p.paint(curve([[26, 29], [27, 16], [37, 8], [55, 8], [67, 16], [69, 28], [56, 26], [40, 29]]), team, { tone: 0.6, detail: wrap });
+  if (general) p.paint(limb(28, 26, 2.6, 68, 24, 2.6), INK.bronze, { tone: 0.8 }).paint(ellipse(58, 20, 4, 4.4), INK.bronze, { tone: 1 });
+}
+
+export const HEADGEAR = new Map([[INK.goryeo, goryeo], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek]]);

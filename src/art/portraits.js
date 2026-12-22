@@ -4,6 +4,7 @@ import { strands, tuft, background, robe, armor, head, features, moustache, hair
 import { ALEXANDER } from './portraits-alexander.js';
 import { CAESAR } from './portraits-caesar.js';
 import { CHUHAN } from './portraits-chuhan.js';
+import { GORYEO } from './portraits-goryeo.js';
 import { JOSEON } from './portraits-joseon.js';
 import { MONGOL } from './portraits-mongol.js';
 import { ROME } from './portraits-rome.js';
@@ -497,7 +498,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR };
+const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO };
 
 export const PORTRAITS = Object.keys(ALL);
 

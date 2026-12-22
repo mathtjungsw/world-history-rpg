@@ -36,7 +36,7 @@ function westHelmet(p, team, general) {
 }
 
 // 초원의 군사는 털을 두른 모자와 뾰족한 투구를 쓰고 머리를 땋아 내린다.
-const RIDERS = new Set([INK.mongol, INK.steppe]);
+const RIDERS = new Set([INK.mongol, INK.steppe, INK.yuan]);
 const fur = (x, y) => (Math.floor(x * 1.7 + y) % 4 === 0 ? -1.1 : 0.4);
 
 function riderHelmet(p, team, general) {
@@ -85,7 +85,7 @@ function helmet(p, team, general) {
     turban(p, team, general);
     return;
   }
-  if ([INK.jurchen, INK.joseon, INK.wa].includes(team) && !general) {
+  if ([INK.jurchen, INK.joseon, INK.wa, INK.waegu].includes(team) && !general) {
     hat(p, team);
     return;
   }
