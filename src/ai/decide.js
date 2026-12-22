@@ -14,8 +14,12 @@ const WEIGHT = {
   heal: 0.8,
   confuse: 0.25,
   danger: 0.5, // 퇴각하면 지는 장수가 다음 차례에 받을 피해를 꺼리는 정도
+  fatal: 700, // 다음 차례에 쓰러질 만큼 위험한 자리에서 빼는 점수. 함께 싸울 아군이 있을 때만 따진다
   errand: 120, // 맡은 일이 있는 부대가 이동 비용 1만큼 가까워질 때의 점수
 };
+
+// 병력의 이만큼을 잃는 것까지는 견딜 만하다고 본다.
+const SAFE = 0.8;
 
 // 길을 막은 적이 있는 칸은 돌아가는 편이 낫다고 본다.
 const FOE_COST = 4;
@@ -24,7 +28,8 @@ const foesOf = (state, unit) => state.units.filter((one) => inBattle(one) && one
 
 // 퇴각하면 승패가 갈리는 유닛인가
 const isLeader = (state, unit) =>
-  [...state.win, ...state.lose].some((one) => one.type === 'defeat' && one.unit === unit.id);
+  [...state.win, ...state.lose].some((one) => (one.type === 'defeat' && one.unit === unit.id)
+    || (one.type === 'defeatAll' && one.units.includes(unit.id)));
 
 // 퇴각하면 그 진영이 지는 유닛이거나 구한 사람을 태운 유닛인가
 const isPrecious = (state, unit) => state.lose.some((one) => one.type === 'defeat' && one.unit === unit.id)
@@ -40,11 +45,13 @@ function errandCells(state, unit) {
     .flatMap(({ cells }) => cells.map(([x, y]) => ({ x, y })));
 }
 
-// 지금 자리에 있으면 다음 차례에 받을 수 있는 피해
+// 지금 자리에 있으면 다음 차례에 받을 수 있는 피해를 점수로 바꾼 것
 function dangerHere(state, unit) {
-  return foesOf(state, unit)
+  const damage = foesOf(state, unit)
     .filter((foe) => !foe.confused && distance(foe, unit) <= TYPES[foe.type].move + TYPES[foe.type].range)
     .reduce((sum, foe) => sum + forecastAttack(state, foe.id, unit.id).damage, 0);
+  const helped = state.units.some((one) => one !== unit && one.side === unit.side && inBattle(one));
+  return damage * WEIGHT.danger + (helped && damage > unit.troops * SAFE ? WEIGHT.fatal : 0);
 }
 
 function damageScore(state, target, damage) {
@@ -94,7 +101,7 @@ export function decide(state, id) {
     for (const cell of cells) {
       // 그 칸에 있다고 치고 계산한 뒤 제자리로 돌려놓는다.
       Object.assign(unit, { x: cell.x, y: cell.y });
-      const danger = precious ? dangerHere(state, unit) * WEIGHT.danger : 0;
+      const danger = precious ? dangerHere(state, unit) : 0;
       dangers.set(cell, danger);
       if (errands.length) {
         // 맡은 일이 있으면 그쪽으로 가면서, 도착한 자리에서 할 수 있는 가장 좋은 행동을 한다.
@@ -113,7 +120,8 @@ export function decide(state, id) {
   } finally {
     Object.assign(unit, home);
   }
-  if (best) return { move: best.move, action: best.action };
+  // 퇴각하면 안 되는 부대는 잃는 것이 더 큰 공격을 하지 않고 자리를 고른다.
+  if (best && (!precious || errands.length || unit.ai === 'guard' || best.total > 0)) return { move: best.move, action: best.action };
 
   const stay = { move: home, action: { type: 'wait' } };
   const foes = foesOf(state, unit);

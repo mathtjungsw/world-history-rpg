@@ -5,13 +5,17 @@ export const SIDES = {
   chu: { name: '초' },
   qin: { name: '진' },
   xiongnu: { name: '흉노' },
+  qi: { name: '제' },
 };
 
-// strong: 이 병과가 유리한 상대
+// strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없다.
+// reach: 책략이 더 멀리 닿는 칸 수
 export const TYPES = {
   infantry: { name: '보병', move: 4, range: 1, strong: 'cavalry' },
   cavalry: { name: '기병', move: 6, range: 1, strong: 'archer' },
   archer: { name: '궁병', move: 4, range: 2, strong: 'infantry' },
+  strategist: { name: '책략가', move: 4, range: 2, reach: 1 },
+  healer: { name: '치료사', move: 4, range: 1, reach: 1 },
 };
 
 // cost: 이동 비용, cover: 지형 방어율, guard: 방어력 배율,

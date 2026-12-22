@@ -49,8 +49,9 @@ export function tacticTargets(state, id, name) {
   const unit = getUnit(state, id);
   const tactic = TACTICS[name];
   if (!tactic || !unit.tactics[name]) return [];
+  const range = tactic.range + (TYPES[unit.type].reach ?? 0);
   return state.units.filter((one) => {
-    if (!inBattle(one) || distance(unit, one) > tactic.range) return false;
+    if (!inBattle(one) || distance(unit, one) > range) return false;
     if ((one.side === unit.side) !== (tactic.target === 'ally')) return false;
     if (name === 'heal') return one.troops < one.maxTroops;
     if (name === 'confuse') return !one.confused;

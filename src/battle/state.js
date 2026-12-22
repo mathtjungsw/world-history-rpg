@@ -92,7 +92,7 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
   }
 
   for (const condition of [...state.win, ...state.lose]) {
-    if (condition.unit) getUnit(state, condition.unit);
+    for (const id of condition.units ?? (condition.unit ? [condition.unit] : [])) getUnit(state, id);
   }
   // 시작할 때의 모습. 레벨이 얼마나 올랐는지, 저장이 이 자료와 맞는지 볼 때 쓴다.
   state.start = state.units.map(({ id, type, level, maxTroops }) => ({ id, type, level, maxTroops }));

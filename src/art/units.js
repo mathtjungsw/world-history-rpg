@@ -1,7 +1,7 @@
 import { INK } from './palette.js';
 import { Pixels, curve, ellipse, limb, shape } from './pixels.js';
 
-// 유닛은 오른쪽을 보도록 그리고, 상대 진영은 좌우를 뒤집는다.
+// 유닛은 오른쪽을 보도록 그리고, 플레이어의 상대는 좌우를 뒤집는다.
 // 발끝은 y=85 근처에 맞춰 아래쪽 병력 막대와 겹치지 않게 한다.
 
 // 갑옷 미늘 무늬
@@ -112,6 +112,53 @@ function archer(p, team, general) {
   arm(p, team, [62, 53], [83, 52]);
 }
 
+// 발끝까지 내려오는 옷
+function gown(p, ink, team) {
+  p.paint(ellipse(41, 83, 7, 3.4), INK.black).paint(ellipse(56, 83, 7, 3.4), INK.black, { tone: 0.4 });
+  p.paint(curve([[37, 47], [59, 47], [65, 62], [69, 80], [58, 82], [48, 80], [38, 82], [27, 80], [31, 62]]), ink, {
+    detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0),
+  });
+  p.paint(shape([[42, 47], [48, 60], [54, 47]], { round: 0.3 }), INK.cream);
+  p.paint(limb(33, 65, 2.8, 63, 65, 2.8), team, { tone: 0.4 }).paint(limb(48, 66, 2.4, 46, 78, 2), team, { tone: 0.6 });
+}
+
+// 깃털 부채를 든 책사
+function strategist(p, team, general) {
+  gown(p, team, INK.bronze);
+  p.paint(limb(36, 54, 6, 29, 65, 4.6), team, { tone: -0.2 });
+  // 허리에 낀 죽간
+  p.paint(shape([[22, 60], [35, 57], [37, 69], [24, 72]], { round: 0.5 }), INK.bamboo, { detail: (x) => (Math.floor(x) % 3 === 0 ? -1.2 : 0) });
+  face(p);
+  p.paint(ellipse(46, 25, 20, 16), INK.hair, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 34, tone: 0.3 });
+  p.paint(shape([[30, 18], [33, 2], [58, 2], [62, 18]], { round: 0.6 }), INK.black, { tone: 0.8 });
+  p.paint(limb(28, 19, 2.6, 64, 19, 2.6), general ? INK.bronze : team, { tone: 0.6 });
+  p.paint(curve([[56, 45], [61, 46], [60, 56], [56, 60], [54, 53]]), INK.hair, { tone: 0.4 });
+  p.paint(limb(76, 62, 1.8, 78, 46, 1.8), INK.leather);
+  for (const [x, y, turn] of [[66, 34, -38], [73, 28, -14], [82, 28, 12], [89, 34, 36]]) p.paint(ellipse(x, y, 4.8, 13, turn), INK.cream, { tone: 0.5 });
+  p.paint(ellipse(78, 45, 5, 4), general ? INK.bronze : team, { tone: 0.6 });
+  arm(p, team, [61, 54], [75, 60]);
+}
+
+// 약초와 약을 지닌 의원
+function healer(p, team, general) {
+  // 등에 진 약상자
+  p.paint(shape([[14, 44], [34, 42], [35, 68], [15, 70]], { round: 0.7 }), INK.leather, { tone: 0.3 });
+  p.line(INK.bronze, 3, 15, 53, 34, 51, 2).line(INK.bronze, 3, 15, 61, 34, 59, 2);
+  gown(p, INK.cream, team);
+  p.paint(limb(37, 48, 3.4, 59, 48, 3.4), team, { tone: 0.5 });
+  face(p);
+  p.paint(ellipse(46, 24, 20, 16.5), INK.cream, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 32, tone: 0.2 });
+  p.paint(limb(28, 27, 3, 66, 26, 3), team, { tone: 0.6 });
+  p.paint(ellipse(33, 9, 6, 5), general ? INK.bronze : team, { tone: 0.5 });
+  // 허리에 찬 호리병
+  p.paint(ellipse(35, 71, 5.4, 5.6), INK.bamboo, { tone: 0.6 }).paint(ellipse(35, 63.5, 3.4, 3.6), INK.bamboo, { tone: 0.8 });
+  // 약초를 묶은 지팡이
+  p.paint(limb(77, 24, 1.9, 77, 84, 1.9), INK.leather, { tone: 0.8 });
+  for (const [x, y, turn] of [[69, 20, -50], [77, 12, 0], [85, 20, 50]]) p.paint(ellipse(x, y, 5, 10, turn), INK.leaf, { tone: 0.9 });
+  p.paint(limb(73, 28, 2.4, 81, 28, 2.4), team, { tone: 0.8 });
+  arm(p, INK.cream, [62, 53], [76, 60]);
+}
+
 function cavalry(p, team, general) {
   const coat = general ? INK.black : INK.horse;
   const leg = (x1, y1, x2, y2, tone) => {
@@ -153,10 +200,11 @@ function cavalry(p, team, general) {
   p.place();
 }
 
-const DRAW = { infantry, archer, cavalry };
+const DRAW = { infantry, archer, cavalry, strategist, healer };
 
-export function drawUnit(side, type, general) {
-  const p = new Pixels({ mirror: side !== 'han' });
+// flip: 왼쪽을 보게 그린다.
+export function drawUnit(side, type, general, flip = false) {
+  const p = new Pixels({ mirror: flip });
   DRAW[type](p, INK[side], general);
   return p.finish(1).shadow(46, 85, type === 'cavalry' ? 40 : 30, 5, INK.black);
 }

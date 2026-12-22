@@ -1,9 +1,13 @@
 import { fillArt, portraitName } from './art/index.js';
 import { describeReport } from './battle/events.js';
+import { withGuests } from './battle/muster.js';
+import { createUnit } from './battle/state.js';
+import { createCollection, finalRoster, strongest } from './collection.js';
 import { SLOTS, catchUp, createSave, isWon } from './save.js';
 import { createBattleScreen } from './ui/battle-screen.js';
 import { showChoices } from './ui/choices.js';
 import { createMusterScreen } from './ui/muster-screen.js';
+import { makeCard } from './ui/officer-card.js';
 import { createStoryScreen } from './ui/story-screen.js';
 
 const NO_STORAGE = '이 브라우저에서는 진행이 저장되지 않아요. 창을 닫으면 처음부터 시작해요.';
@@ -20,6 +24,15 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
   const books = chronicles.filter(({ steps }) => steps)
     .map((chronicle) => ({ ...chronicle, save: createSave(storage, chronicle.saveKey), progress: null }));
   let book = null;
+
+  // 예전 판에서 끝까지 본 열전의 장수도 얻는다.
+  const collection = createCollection(storage);
+  for (const { save, ...one } of books) {
+    for (const slot of [undefined, ...SLOTS]) {
+      const saved = save.load(slot);
+      if (saved?.step === 'end') collection.add(finalRoster(one, officers, saved.roster));
+    }
+  }
   let atHome = false; // 처음 화면이 보이는 중인지
 
   const portrait = ({ id, side }) => portraitName({ officer: id, side });
@@ -44,19 +57,28 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
       const step = steps[at];
       if (isWon(book.progress, step)) continue;
       keep(book.progress.step === step.id ? {} : { step: step.id, battle: null });
-      const { records, roster: grown } = book.progress;
+      const { records } = book.progress;
       if (step.battle) {
-        const { roster, ...report } = await battle.play(step.battle, {
+        // 하던 전투를 이어서 할 때는 그 전투를 시작할 때의 내 장수를 그대로 쓴다.
+        if (!book.progress.battle) keep({ owned: collection.all() });
+        const { owned = {} } = book.progress;
+        const data = withGuests(step.battle, officers, owned);
+        const learn = (roster) => {
+          collection.grow(roster);
+          return { battle: null, roster: { ...book.progress.roster, ...roster } };
+        };
+        const { roster, ...report } = await battle.play(data, {
           saved: book.progress.battle,
-          roster: grown,
+          roster: strongest(book.progress.roster, owned),
           onOpen: () => showScreen('battle'),
           choose: (before) => {
             showScreen('muster');
-            return muster.pick(step.battle, grown, before);
+            return muster.pick(data, strongest(book.progress.roster, owned), owned, before);
           },
           onSave: (state) => keep({ battle: state }),
+          onLose: (gained) => keep(learn(gained)),
         });
-        book.progress = { ...book.progress, battle: null, roster: { ...grown, ...roster }, records: { ...records, [step.id]: report } };
+        book.progress = { ...book.progress, ...learn(roster), records: { ...records, [step.id]: report } };
       } else {
         showScreen('story');
         const { lines } = step;
@@ -64,6 +86,7 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
       }
     }
     keep({ step: 'end' });
+    collection.add(finalRoster(book, officers, book.progress.roster));
     showBook(book);
   }
 
@@ -75,18 +98,25 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
 
   // ---- 처음 화면
 
-  function showTitle({ home = false, heading, note = '', art = '', items }) {
+  // cards: 보여 줄 장수 카드
+  function showTitle({ home = false, heading, note = '', art = '', cards = [], items }) {
     showScreen('title');
     atHome = home;
     title.heading.textContent = heading;
     title.note.textContent = note;
     title.art.hidden = !art;
     if (art) fillArt(title.art, art, title.art.clientWidth);
+    title.officers.hidden = !cards.length;
+    title.officers.replaceChildren(...cards);
     showChoices(title.choices, items);
+    title.heading.closest('section').scrollTop = 0;
   }
 
   function showHome() {
-    const going = books.find((one) => stepOf(one, latest(one)));
+    // 하던 열전이 여럿이면 가장 최근에 한 것을 잇는다.
+    const [going] = books.filter((one) => stepOf(one, latest(one)))
+      .sort((a, b) => (latest(b).savedAt ?? 0) - (latest(a).savedAt ?? 0));
+    const count = Object.keys(collection.all()).length;
     showTitle({
       home: true,
       heading: '세계사 열전',
@@ -94,8 +124,20 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: () => begin(going, latest(going)) }] : []),
         { label: '열전 선택', primary: !going, run: showBooks },
+        ...(count ? [{ label: `내 장수 ${count}명`, run: showOfficers }] : []),
         ...(installer.ready() ? [{ label: '앱으로 설치', run: installer.install }] : []),
       ],
+    });
+  }
+
+  function showOfficers() {
+    const owned = collection.all();
+    showTitle({
+      heading: '내 장수',
+      note: '열전을 끝까지 보면 그 열전의 장수를 얻어요. 어느 열전의 전투에든 선택 장수로 데려갈 수 있어요.',
+      cards: Object.keys(owned).filter((officer) => officers[officer])
+        .map((officer) => makeCard('div', createUnit({ officer, side: people[officer].side, level: 1 }, officers, owned), `경험치\n${owned[officer].exp}`)),
+      items: [{ label: '뒤로', run: showHome }],
     });
   }
 
@@ -120,7 +162,8 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
     const finished = saved?.step === 'end';
     const going = Boolean(stepOf(one, saved));
     const goals = Object.values(saved?.records ?? {}).flatMap(({ bonus }) => bonus);
-    const note = finished ? [`${one.name} 편을 끝까지 봤어요.`, `도전 목표 ${goals.length}개 가운데 ${goals.filter(({ done }) => done).length}개를 이뤘어요.`]
+    const note = finished ? [`${one.name} 편을 끝까지 봤어요.`, `도전 목표 ${goals.length}개 가운데 ${goals.filter(({ done }) => done).length}개를 이뤘어요.`,
+      `장수 ${one.rewards.length}명을 얻었어요: ${one.rewards.map((id) => officers[id].name).join(', ')}`]
       : [going ? `이어서 할 곳: ${placeOf(one, saved)}` : one.note];
     if (!one.save.available()) note.push(NO_STORAGE);
     showTitle({

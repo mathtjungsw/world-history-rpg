@@ -45,7 +45,7 @@ export const baideng = {
     level: 5,
     ai: 'guard',
     spots: [[6, 6], [5, 4], [7, 5], [6, 4], [4, 6]],
-    choose: ['xiahouying', 'guanying', 'zhoubo', 'fankuai', 'lishang', 'zhangliang'].map((officer) => ({ officer })),
+    choose: ['xiahouying', 'guanying', 'zhoubo', 'fankuai', 'zhangliang', 'lishang'].map((officer) => ({ officer })),
   },
   win: [{ type: 'after', turn: 7 }, { type: 'rout', side: 'xiongnu' }],
   lose: [{ type: 'defeat', unit: 'liubang' }],

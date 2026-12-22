@@ -21,6 +21,9 @@ const POPUP_MS = 750;
 const BANNER_MS = 900;
 const AUTO_PACE = 0.5; // 자동 전투의 연출 시간 배율
 
+// 받침이 있으면 ‘이’, 없으면 ‘가’를 붙인다.
+const withSubject = (name) => `${name}${(name.charCodeAt(name.length - 1) - 0xac00) % 28 ? '이' : '가'}`;
+
 // 한 판의 화면 흐름. 규칙은 battle/, 적의 판단은 ai/가 맡는다.
 //
 // mode.name
@@ -45,6 +48,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   let onOpen = null;
   let choosing = false;
   let onSave = null;
+  let onLose = null;
   let finish = null;
   let mode = { name: 'busy' };
   // 휴대폰에서는 100%에 이동 범위가 다 보이지 않아 자동 확대를 끄고 시작한다.
@@ -120,7 +124,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     const pickup = state.pickups.find((one) => !one.taken && same(one));
     if (pickup) notes.push(data.pickups.find(({ id }) => id === pickup.id).text);
     const exit = state.win.find(({ type, cells }) => type === 'reach' && cells.some(([x, y]) => same({ x, y })));
-    if (exit) notes.push(`${getUnit(state, exit.unit).name}이 이 칸에서 행동을 마치면 탈출`);
+    if (exit) notes.push(`${withSubject(getUnit(state, exit.unit).name)} 이 칸에서 행동을 마치면 탈출`);
     return notes.join(' · ');
   }
 
@@ -450,9 +454,16 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     result.title.textContent = won ? victoryOf(data).title : '패배';
     const bonus = checkBonus(state, data);
     const ups = levelUps(state).map(({ name, from, to }) => `${name}\u00a0${from}→${to}`);
-    result.text.textContent = won
-      ? [`${outcomeOf(data, state.turn)}했어요.`, ...bonus.map(({ text, done }) => `도전 ‘${text}’ ${done ? '달성' : '실패'}`), ...(ups.length ? [`레벨 업: ${ups.join(', ')}`] : [])].join('\n')
-      : '전투를 처음부터 다시 시작해요. 이 전투에서 얻은 경험치는 사라져요.';
+    if (!won) {
+      // 져도 이 전투에서 얻은 경험치는 남는다.
+      roster = { ...roster, ...rosterOf(state) };
+      onLose(rosterOf(state));
+    }
+    result.text.textContent = [
+      ...(won ? [`${outcomeOf(data, state.turn)}했어요.`, ...bonus.map(({ text, done }) => `도전 ‘${text}’ ${done ? '달성' : '실패'}`)]
+        : ['전투를 처음부터 다시 시작해요. 이 전투에서 얻은 경험치는 그대로 남아요.']),
+      ...(ups.length ? [`레벨 업: ${ups.join(', ')}`] : []),
+    ].join('\n');
     result.again.textContent = won ? '계속하기' : '다시 하기';
     result.dialog.showModal();
     return true;
@@ -541,11 +552,13 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
 
   // 전투를 시작하고, 이기면 결과를 돌려준다. 지면 이길 때까지 다시 한다.
   // choose(전에 고른 장수)는 출전 장수를 고르게 하고, onOpen은 전투 화면을 연다.
-  function play(nextData, { saved = null, roster: grown = {}, choose: ask, onOpen: show, onSave: save = () => {} }) {
+  // onLose(장수들의 레벨과 경험치)는 질 때마다 부른다.
+  function play(nextData, { saved = null, roster: grown = {}, choose: ask, onOpen: show, onSave: save = () => {}, onLose: lose = () => {} }) {
     data = nextData;
     roster = grown;
     player = data.sides[0];
     onSave = save;
+    onLose = lose;
     choose = ask;
     onOpen = show;
     heading.textContent = data.title;

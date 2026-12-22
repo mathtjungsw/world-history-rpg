@@ -56,7 +56,9 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 #muster h1 { font-size: 22px; color: #ffd45e; }
 #muster h2 { margin: 14px 0 6px; font-size: 16px; color: #ffd45e; }
 #muster-rule, #muster-enemy { margin-top: 6px; font-size: 15px; white-space: pre-line; }
-#muster-enemy { color: #d9bf94; }
+#muster h2 small { font-size: 13px; font-weight: 400; color: #d9bf94; }
+#muster-enemy, #muster-foes { color: #d9bf94; }
+#muster-foes { margin-top: 12px; font-size: 14px; }
 .officers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 8px; }
 .officer {
   display: flex;
@@ -77,7 +79,7 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 .officer span { flex: 1; min-width: 0; }
 .officer strong { font-size: 17px; }
 .officer small { display: block; font-size: 13px; line-height: 1.35; }
-.officer em { flex: none; padding: 2px 8px; border: 1px solid; border-radius: 4px; font-size: 13px; font-style: normal; color: #d9bf94; }
+.officer em { flex: none; padding: 2px 8px; border: 1px solid; border-radius: 4px; font-size: 13px; font-style: normal; color: #d9bf94; text-align: center; white-space: pre-line; }
 .officer[aria-pressed="true"] { border-color: #ffd45e; background: #6d2a1e; }
 .officer[aria-pressed="true"] em { border-color: #ffd45e; background: #ffd45e; color: #2a1512; font-weight: 700; }
 #muster .bar {

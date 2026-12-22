@@ -3,9 +3,9 @@ import { test } from 'node:test';
 import { sampleBattle } from '../data/battles/sample.js';
 import { officers } from '../data/officers.js';
 import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../src/battle/actions.js';
-import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../src/battle/combat.js';
+import { advantage, attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../src/battle/combat.js';
 import { pathTo, reachable } from '../src/battle/movement.js';
-import { TACTICS } from '../src/battle/rules.js';
+import { TACTICS, TYPES } from '../src/battle/rules.js';
 import { createBattle, distance, getUnit, inBattle, terrainAt, unitAt } from '../src/battle/state.js';
 
 const base = { troops: 1000, attack: 50, defense: 50, intellect: 50, tactics: {} };
@@ -242,4 +242,29 @@ test('임시 맵에서 무작위로 200판을 해도 상태가 깨지지 않는�
   }
   assert.equal(results.win + results.lose, 200, JSON.stringify(results));
   assert.ok(results.win > 0 && results.lose > 0, JSON.stringify(results));
+});
+
+test('책략가와 치료사: 책략이 한 칸 더 멀리 닿고, 상성이 없다', () => {
+  for (const [officer, name, foe] of [['zhangliang', 'fire', true], ['xiangbo', 'heal', false]]) {
+    const { type, tactics } = officers[officer];
+    const reach = TACTICS[name].range + 1;
+    assert.ok(tactics[name] >= 3);
+    const at = (gap) => {
+      const state = createBattle({
+        rows: ['.......'],
+        sides: ['han', 'chu'],
+        units: [
+          { officer, side: 'han', x: 0, y: 0 },
+          { id: 'other', officer: 'soldierInfantry', side: foe ? 'chu' : 'han', x: gap, y: 0 },
+          { id: 'far', officer: 'soldierInfantry', side: 'chu', x: 6, y: 0 },
+        ],
+        win: [], lose: [],
+      }, officers);
+      getUnit(state, 'other').troops -= 300;
+      return tacticTargets(state, officer, name).map(({ id }) => id);
+    };
+    assert.ok(at(reach).includes('other'), type);
+    assert.ok(!at(reach + 1).includes('other'), type);
+    for (const other of Object.keys(TYPES)) assert.equal(advantage({ type }, { type: other }), 1);
+  }
 });

@@ -3,7 +3,7 @@
 //   size: [최소, 최대],            꼭 나가는 장수까지 더한 출전 장수 수. 이름 없는 부대는 세지 않는다
 //   spots: [[x, y], ...],          고른 장수가 설 자리. 앞쪽 자리부터 적는다
 //   level, ai,                     고른 장수에게 함께 쓰는 값
-//   choose: [{ officer, level }],  고를 수 있는 장수. 추천하는 순서로 적는다
+//   choose: [{ officer, level }],  고를 수 있는 장수. 추천하는 순서로 적는다. guest는 다른 열전에서 온 장수
 // }
 
 const SCALES = [[4, '작은 전투'], [6, '중간 전투'], [Infinity, '큰 전투']];
@@ -25,6 +25,14 @@ export function musterOf(data, officers) {
   };
 }
 
+// 내 장수를 고를 수 있는 장수에 더한 전투 자료. 이미 나오는 사람은 아군이든 적이든 더하지 않는다.
+export function withGuests(data, officers, owned) {
+  if (!data.muster) return data;
+  const there = new Set([...data.units, ...data.muster.choose].map(({ officer }) => officer));
+  const guests = Object.keys(owned).filter((id) => officers[id] && !there.has(id)).map((officer) => ({ officer, guest: true }));
+  return { ...data, muster: { ...data.muster, choose: [...data.muster.choose, ...guests] } };
+}
+
 // 고를 수 있는 만큼 앞에서부터 고른 것
 export function recommended(data, officers) {
   const muster = musterOf(data, officers);
@@ -38,8 +46,8 @@ export function deploy(data, officers, picked) {
   const chosen = muster.choose.filter(({ officer }) => picked.includes(officer));
   if (chosen.length !== picked.length) throw new Error('고를 수 없는 장수가 있다');
   if (chosen.length < muster.min || chosen.length > muster.max) throw new Error('출전 장수 수가 맞지 않는다');
-  // 궁병은 뒤쪽 자리에 세운다.
-  const back = ({ officer }) => Number(officers[officer].type === 'archer');
+  // 앞에서 맞서지 않는 병과는 뒤쪽 자리에 세운다.
+  const back = ({ officer }) => Number(['archer', 'strategist', 'healer'].includes(officers[officer].type));
   const placed = chosen.sort((a, b) => back(a) - back(b))
     .map((one, index) => ({ ...one, x: data.muster.spots[index][0], y: data.muster.spots[index][1] }));
   // 장수, 이름 없는 부대, 적 순서로 둔다.

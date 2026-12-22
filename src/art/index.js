@@ -9,7 +9,7 @@ import { drawFlag, drawPerson, drawUnit } from './units.js';
 // source()가 그 이미지를 돌려주게 하면 된다.
 //
 //   terrain:기호:모양[:snow]     지형
-//   unit:진영:병과:general|soldier  유닛
+//   unit:진영:병과:general|soldier:own|foe  유닛. foe는 왼쪽을 본다
 //   badge:진영:병과              맵 전체 배율의 점과 아이콘
 //   portrait:장수:진영           초상화
 //   flag:진영                    깃발
@@ -30,9 +30,19 @@ const ICONS = {
     '..###......', '..#..##....', '..#....#...', '..#.....#.#', '..#.....###', '###########',
     '..#.....###', '..#.....#.#', '..#....#...', '..#..##....', '..###......',
   ],
+  // 불꽃
+  strategist: [
+    '.....#.....', '.....##....', '....###....', '...####.#..', '..#####.##.', '.##########',
+    '.##########', '.####.#####', '..##...###.', '..##...###.', '....###....',
+  ],
+  healer: [
+    '....###....', '....###....', '....###....', '....###....', '###########', '###########',
+    '###########', '....###....', '....###....', '....###....', '....###....',
+  ],
 };
 
-export const unitName = (unit) => `unit:${unit.side}:${unit.type}:${unit.general ? 'general' : 'soldier'}`;
+export const unitName = (unit, { sides }) =>
+  `unit:${unit.side}:${unit.type}:${unit.general ? 'general' : 'soldier'}:${unit.side === sides[0] ? 'own' : 'foe'}`;
 export const badgeName = (unit) => `badge:${unit.side}:${unit.type}`;
 export const portraitName = (unit) => `portrait:${unit.officer}:${unit.side}`;
 
@@ -52,9 +62,9 @@ function blank(size) {
 }
 
 function pixelsOf(name) {
-  const [kind, a, b, c] = name.split(':');
+  const [kind, a, b, c, d] = name.split(':');
   if (kind === 'terrain') return drawTerrain(a, b, c);
-  if (kind === 'unit') return drawUnit(a, b, c === 'general');
+  if (kind === 'unit') return drawUnit(a, b, c === 'general', d === 'foe');
   if (kind === 'flag') return drawFlag(a);
   if (kind === 'person') return drawPerson(a);
   if (kind === 'scene') return drawScene(a);
@@ -138,7 +148,7 @@ export function clearArtCache() {
 export async function prepareArt(state) {
   const names = new Set([
     ...terrainNames(state).flat(),
-    ...state.units.flatMap((unit) => [unitName(unit), portraitName(unit)]),
+    ...state.units.flatMap((unit) => [unitName(unit, state), portraitName(unit)]),
   ]);
   let rested = performance.now();
   for (const name of names) {
