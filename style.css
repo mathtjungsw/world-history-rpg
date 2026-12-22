@@ -185,6 +185,18 @@ footer {
 #actions button { flex: 1 1 0; max-width: 200px; min-width: 0; }
 
 #battle-menu { flex: none; width: 48px; margin-left: auto; }
+/* 새 판이 나오면 메뉴 버튼에 점을 찍는다. */
+[data-update] :is(#battle-menu, #story-menu, #muster-menu) { position: relative; }
+[data-update] :is(#battle-menu, #story-menu, #muster-menu)::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 9px;
+  height: 9px;
+  background: #ffd45e;
+  border-radius: 50%;
+}
 #zoom { display: flex; flex: none; align-items: center; gap: 4px; }
 #zoom button { width: 44px; font-size: 22px; }
 #zoom #auto-zoom { width: 48px; font-size: 12px; line-height: 1.2; }
