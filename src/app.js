@@ -25,8 +25,8 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
     .map((chronicle) => ({ ...chronicle, save: createSave(storage, chronicle.saveKey), progress: null }));
   let book = null;
 
-  // 예전 판에서 끝까지 본 열전의 장수도 얻는다.
-  const collection = createCollection(storage);
+  // 예전 판에서 끝까지 본 열전의 주인공도 얻는다.
+  const collection = createCollection(storage, books.map(({ id }) => id));
   for (const { save, ...one } of books) {
     for (const slot of [undefined, ...SLOTS]) {
       const saved = save.load(slot);
@@ -134,7 +134,7 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
     const owned = collection.all();
     showTitle({
       heading: '내 장수',
-      note: '열전을 끝까지 보면 그 열전의 장수를 얻어요. 어느 열전의 전투에든 선택 장수로 데려갈 수 있어요.',
+      note: '열전을 끝까지 보면 그 주인공을 얻어요. 어느 열전의 전투에든 선택 장수로 데려갈 수 있어요.',
       cards: Object.keys(owned).filter((officer) => officers[officer])
         .map((officer) => makeCard('div', createUnit({ officer, side: people[officer].side, level: 1 }, officers, owned), `경험치\n${owned[officer].exp}`)),
       items: [{ label: '뒤로', run: showHome }],
@@ -163,7 +163,7 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
     const going = Boolean(stepOf(one, saved));
     const goals = Object.values(saved?.records ?? {}).flatMap(({ bonus }) => bonus);
     const note = finished ? [`${one.name} 편을 끝까지 봤어요.`, `도전 목표 ${goals.length}개 가운데 ${goals.filter(({ done }) => done).length}개를 이뤘어요.`,
-      `장수 ${one.rewards.length}명을 얻었어요: ${one.rewards.map((id) => officers[id].name).join(', ')}`]
+      `얻은 장수: ${one.name} · 레벨 ${collection.all()[one.id].level}`]
       : [going ? `이어서 할 곳: ${placeOf(one, saved)}` : one.note];
     if (!one.save.available()) note.push(NO_STORAGE);
     showTitle({
