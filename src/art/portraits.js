@@ -3,6 +3,7 @@ import { Pixels, curve, ellipse, limb, shape } from './pixels.js';
 import { strands, tuft, background, robe, armor, head, features, moustache, hairline, warHelmet } from './portrait-parts.js';
 import { ALEXANDER } from './portraits-alexander.js';
 import { CAESAR } from './portraits-caesar.js';
+import { CAOCAO } from './portraits-caocao.js';
 import { CHUHAN } from './portraits-chuhan.js';
 import { GORYEO } from './portraits-goryeo.js';
 import { JOSEON } from './portraits-joseon.js';
@@ -498,7 +499,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO };
+const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO };
 
 export const PORTRAITS = Object.keys(ALL);
 

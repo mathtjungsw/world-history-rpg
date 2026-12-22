@@ -4,7 +4,7 @@ import { armor, features, furCoat, goatee, hairline, head, moustache, robe, stra
 
 // 유방 편과 항우 편에 늘린 전투의 적장. 한왕 신의 큰 키(『사기』 한신노관열전) 말고는 생김새가 모두 게임용 각색이다.
 
-const HAT = {
+export const HAT = {
   helmet(p, team, metal) { p.paint(curve([[43, 12], [35, 2], [48, -5], [61, 2], [53, 12]]), team, { tone: 0.4, detail: strands }); warHelmet(p, team, metal); },
   // 꿩 깃을 꽂은 투구
   pheasant(p, team, metal) {

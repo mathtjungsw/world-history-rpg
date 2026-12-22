@@ -1,6 +1,7 @@
 import { steps } from './scenario.js';
 import { steps as alexanderSteps } from './scenario-alexander.js';
 import { steps as caesarSteps } from './scenario-caesar.js';
+import { steps as caocaoSteps } from './scenario-caocao.js';
 import { steps as genghisSteps } from './scenario-genghis.js';
 import { steps as hannibalSteps } from './scenario-hannibal.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
@@ -106,5 +107,17 @@ export const chronicles = [
     note: '까마귀 다섯 마리를 떨어뜨린 북쪽 소년에서 위화도의 장군, 그리고 조선의 첫 임금까지, 이성계의 한평생',
     saveKey: 'yeoljeon-yiseonggye',
     steps: yiseonggyeSteps,
+  },
+  {
+    id: 'caocao',
+    name: '조조',
+    years: '155~220년',
+    era: '후한 말~삼국의 시작',
+    place: '중국 허도와 관도, 적벽, 업성',
+    about: '흩어진 북중국을 하나로 묶은 재상이자 시인. 위나라의 터를 닦았다.',
+    side: 'wei',
+    note: '풍 맞은 척하던 장난꾸러기에서 관도의 승리와 적벽의 패배를 지나 위왕에 이르기까지, 난세를 산 조조의 한평생',
+    saveKey: 'yeoljeon-caocao',
+    steps: caocaoSteps,
   },
 ];

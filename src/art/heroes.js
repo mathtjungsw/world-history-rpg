@@ -357,7 +357,53 @@ function yiseonggye(p, team) {
   p.paint(limb(53, 43, 4.4, 76, 34, 3.6), team, { tone: 0.5 }).paint(limb(69, 36.8, 3.8, 73, 35.2, 3.7), INK.black, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
 }
 
+// ---- 조조: 금빛 비녀를 꽂은 비단 관, 긴 수염, 바람에 날리는 붉은 겉옷, 흰 안장의 검은 말 절영, 비껴든 긴 삭
+
+function caocaoHead(p, team) {
+  face(p);
+  beard(p, [[43, 44], [51, 46], [61, 43], [62, 53], [58, 66], [53, 74], [49, 62]]);
+  p.paint(limb(51, 42, 1.6, 42, 46, 1.2), INK.hair).paint(limb(57, 42, 1.6, 66, 45, 1.2), INK.hair);
+  p.paint(ellipse(46, 25, 20, 16), INK.hair, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 33, tone: 0.3 });
+  p.paint(shape([[28, 19], [31, 3], [46, -5], [62, 3], [65, 18]], { round: 0.6 }), team, { tone: 0.5, detail: (x) => (Math.floor(x) % 6 === 0 ? -1.2 : 0.2) });
+  p.paint(limb(27, 20, 3, 67, 19, 3), INK.bronze, { tone: 0.6 }).paint(limb(18, 11, 1.7, 76, 9, 1.7), INK.bronze, { tone: 1 });
+  p.paint(shape([[55, -1], [61, 9], [56, 18], [50, 9]], { round: 0.8 }), INK.bronze, { tone: 1 }).paint(ellipse(56, 9, 2.4, 3), INK.rome, { tone: 1 });
+}
+
+function caocaoBody(p, team) {
+  body(p, team, INK.black);
+  p.paint(limb(33, 67, 2.8, 63, 67, 2.8), INK.bronze, { tone: 0.7 }).paint(ellipse(48, 67, 4, 3.4), INK.leaf, { tone: 1 });
+  p.paint(curve([[31, 46], [48, 45], [65, 47], [63, 53], [49, 52], [33, 58]]), INK.rome, { tone: 0.7, detail: (x, y) => (Math.floor(x - y * 0.6) % 7 === 0 ? -1 : 0.1) }).paint(ellipse(59, 50, 3.2, 3.2), INK.bronze, { tone: 1.1 });
+}
+
+function caocao(p, team) {
+  // 말 뒤로 날리는 붉은 겉옷
+  p.paint(curve([[34, 38], [20, 36], [8, 44], [-2, 40], [2, 54], [-2, 66], [12, 62], [24, 64], [38, 58]]), INK.rome, { tone: 0.5, detail: (x, y) => (Math.floor(y + x * 0.3) % 7 < 1.4 ? -1 : 0.1) });
+  horse(p, team, INK.black, { mane: INK.hair, cloth: INK.snow });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.6, 2.6), INK.bronze, { tone: 1 });
+  p.paint(curve([[76, 22], [70, 14], [76, 8], [82, 14], [80, 23]]), INK.rome, { tone: 0.6 });
+  p.place(0.76, 4, 1);
+  caocaoBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.leather).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.6 });
+  p.place(0.76, 4, 1);
+  caocaoHead(p, team);
+  p.place();
+  // 비껴든 긴 삭과 붉은 술
+  p.paint(limb(20, 74, 1.7, 86, 22, 1.7), INK.leather, { tone: 0.8 }).paint(shape([[98, 11], [92, 24], [84, 27], [86, 18]], { round: 0.7 }), INK.steel, { tone: 0.9 });
+  p.paint(curve([[84, 23], [88, 27], [87, 37], [82, 33], [79, 27]]), INK.rome, { tone: 0.7 }).paint(limb(82, 23, 2.4, 86, 27, 2.4), INK.bronze, { tone: 1 });
+  p.paint(limb(51, 43, 4.6, 60, 42, 3.8), team, { tone: 0.4 }).paint(ellipse(62, 41, 3.6, 3.4), INK.skin, { tone: 0.5 });
+}
+
 export const HEROES = {
+  caocao: {
+    draw: caocao,
+    bust(p, team) {
+      caocaoBody(p, team);
+      caocaoHead(p, team);
+    },
+    // 曹
+    flag: { ink: INK.wei, edge: INK.rome, mark: ['..#...#..', '#########', '..#...#..', '.#######.', '.#.#.#.#.', '.#######.', '.........', '..#####..', '..#...#..', '..#####..', '..#####..'] },
+  },
   liubang: {
     draw: liubang,
     bust(p, team) {

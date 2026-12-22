@@ -8,7 +8,7 @@ import { flat, roof } from './terrain.js';
 // 이성계 편의 배경. 개경과 한양의 모습은 모두 게임용 각색이다.
 
 // 붉은 기둥과 흰 벽, 기와지붕을 올린 집. (x, y)는 바닥의 가운데다.
-function hall(p, x, y, size, tone = 0) {
+export function hall(p, x, y, size, tone = 0) {
   const w = 26 * size;
   p.paint(flat(x - w - 3, y - 3 * size, w * 2 + 6, 4 * size), INK.stone, { tone: 0.2 + tone });
   p.paint(flat(x - w, y - 20 * size, w * 2, 17 * size), INK.cream, { tone: -0.6 + tone, detail: (px, py) => (Math.floor(px) % 5 === 0 || Math.floor(py) % 6 === 0 ? -0.8 : 0.1) });
@@ -16,7 +16,7 @@ function hall(p, x, y, size, tone = 0) {
   p.paint(flat(x - w - 2, y - 23 * size, w * 2 + 4, 3.4 * size), INK.leaf, { tone: 0.4 + tone });
   roof(p, x, y - 39 * size, w * 0.55, w * 1.32, 17 * size);
 }
-const pine = (p, x, y, size) => {
+export const pine = (p, x, y, size) => {
   p.paint(limb(x, y, 2.4 * size, x + 4 * size, y - 20 * size, 1.8 * size), INK.leather, { tone: 0.2 }).paint(limb(x + 4 * size, y - 20 * size, 1.8 * size, x - 1 * size, y - 34 * size, 1.4 * size), INK.leather, { tone: 0.4 });
   for (const [dx, dy, rx] of [[-4, -23, 10], [12, -27, 11], [-4, -34, 11], [4, -41, 9]]) p.paint(ellipse(x + dx * size, y + dy * size, rx * size, 4.6 * size), INK.leaf, { tone: -0.2, detail: (px, py) => (noise(Math.floor(px), Math.floor(py / 2), 7) - 0.5) * 2 });
 };
