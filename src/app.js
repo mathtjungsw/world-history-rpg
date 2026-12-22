@@ -1,6 +1,6 @@
 import { fillArt, portraitName } from './art/index.js';
 import { describeReport } from './battle/events.js';
-import { SLOTS, catchUp, createSave } from './save.js';
+import { SLOTS, catchUp, createSave, isWon } from './save.js';
 import { createBattleScreen } from './ui/battle-screen.js';
 import { showChoices } from './ui/choices.js';
 import { createStoryScreen } from './ui/story-screen.js';
@@ -9,7 +9,7 @@ const NO_STORAGE = '이 브라우저에서는 진행이 저장되지 않아요. 
 const savedTime = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
 // 처음 화면에서 열전을 고르고, 정해진 순서대로 이야기와 전투를 잇는다.
-export function startApp({ chronicles, officers, people, elements, storage }) {
+export function startApp({ chronicles, officers, people, elements, storage, installer }) {
   const { body, title, menu } = elements;
   const story = createStoryScreen({ people, elements: elements.story, onMenu: () => openMenu() });
   const battle = createBattleScreen({ officers, story, elements: elements.battle, onMenu: () => openMenu() });
@@ -18,6 +18,7 @@ export function startApp({ chronicles, officers, people, elements, storage }) {
   const books = chronicles.filter(({ steps }) => steps)
     .map((chronicle) => ({ ...chronicle, save: createSave(storage, chronicle.saveKey), progress: null }));
   let book = null;
+  let atHome = false; // 처음 화면이 보이는 중인지
 
   const portrait = ({ id, side }) => portraitName({ officer: id, side });
   const stepOf = ({ steps }, saved) => steps.find(({ id }) => id === saved?.step);
@@ -25,7 +26,10 @@ export function startApp({ chronicles, officers, people, elements, storage }) {
   const latest = (one) => catchUp(one.save.load() ?? one.progress, one.steps);
   const summary = ({ steps }, records = {}) =>
     steps.filter(({ id, battle: data }) => data && records[id]).map(({ id, battle: data }) => describeReport(data, records[id]));
-  const showScreen = (name) => { body.dataset.screen = name; };
+  const showScreen = (name) => {
+    body.dataset.screen = name;
+    atHome = false;
+  };
 
   async function run() {
     const { steps, save } = book;
@@ -36,6 +40,7 @@ export function startApp({ chronicles, officers, people, elements, storage }) {
     let at = Math.max(0, steps.findIndex(({ id }) => id === book.progress.step));
     for (; at < steps.length; at += 1) {
       const step = steps[at];
+      if (isWon(book.progress, step)) continue;
       keep(book.progress.step === step.id ? {} : { step: step.id, battle: null });
       const { records, roster: grown } = book.progress;
       if (step.battle) {
@@ -64,8 +69,9 @@ export function startApp({ chronicles, officers, people, elements, storage }) {
 
   // ---- 처음 화면
 
-  function showTitle({ heading, note = '', art = '', items }) {
+  function showTitle({ home = false, heading, note = '', art = '', items }) {
     showScreen('title');
+    atHome = home;
     title.heading.textContent = heading;
     title.note.textContent = note;
     title.art.hidden = !art;
@@ -76,11 +82,13 @@ export function startApp({ chronicles, officers, people, elements, storage }) {
   function showHome() {
     const going = books.find((one) => stepOf(one, latest(one)));
     showTitle({
+      home: true,
       heading: '세계사 열전',
       note: going ? `${going.name} 편 · ${placeOf(going, latest(going))}` : '역사 속 인물의 삶을 따라가는 이야기',
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: () => begin(going, latest(going)) }] : []),
         { label: '열전 선택', primary: !going, run: showBooks },
+        ...(installer.ready() ? [{ label: '앱으로 설치', run: installer.install }] : []),
       ],
     });
   }
@@ -105,7 +113,8 @@ export function startApp({ chronicles, officers, people, elements, storage }) {
     const saved = latest(one);
     const finished = saved?.step === 'end';
     const going = Boolean(stepOf(one, saved));
-    const note = finished ? [`${one.name} 편을 끝까지 봤어요.`, ...summary(one, saved.records)]
+    const goals = Object.values(saved?.records ?? {}).flatMap(({ bonus }) => bonus);
+    const note = finished ? [`${one.name} 편을 끝까지 봤어요.`, `도전 목표 ${goals.length}개 가운데 ${goals.filter(({ done }) => done).length}개를 이뤘어요.`]
       : [going ? `이어서 할 곳: ${placeOf(one, saved)}` : one.note];
     if (!one.save.available()) note.push(NO_STORAGE);
     showTitle({
@@ -190,5 +199,6 @@ export function startApp({ chronicles, officers, people, elements, storage }) {
   }
 
   fillArt(title.scene, 'scene:camp', 96, 1);
+  installer.onChange = () => { if (atHome) showHome(); };
   showHome();
 }

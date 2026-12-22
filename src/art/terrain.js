@@ -226,17 +226,25 @@ function castle(sides) {
 const DRAW = { '.': plain, f: forest, m: mountain, r: river, c: castle };
 const AROUND = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
 
-export const drawTerrain = (mark, look) => DRAW[mark]('rc'.includes(mark) ? look : Number(look));
+// 눈 덮인 땅. 풀은 눈으로 바꾸고, 나무와 바위는 빛을 받는 윗면에만 눈을 얹는다.
+const SNOW = new Map([[INK.grass, 0], [INK.leaf, 3], [INK.rock, 3]]);
+
+export function drawTerrain(mark, look, theme) {
+  const art = DRAW[mark]('rc'.includes(mark) ? look : Number(look));
+  if (theme === 'snow') art.recolor((ink, tone) => (tone >= SNOW.get(ink) ? INK.snow : ink));
+  return art;
+}
 
 // 칸의 그림 이름. 강과 성은 이웃 칸에 따라, 나머지는 위치에 따라 모양이 달라진다.
-export function terrainName(rows, x, y) {
+export function terrainName(rows, x, y, theme = '') {
   const mark = rows[y][x];
-  if (!'rc'.includes(mark)) return `terrain:${mark}:${Math.floor(noise(x, y, 11) * (mark === '.' ? 8 : 4))}`;
+  const tail = theme && `:${theme}`;
+  if (!'rc'.includes(mark)) return `terrain:${mark}:${Math.floor(noise(x, y, 11) * (mark === '.' ? 8 : 4))}${tail}`;
   // 맵 밖으로 이어지는 강은 그대로 흐르고, 성은 맵 끝에서 성벽으로 막힌다.
   const outside = mark === 'r' ? '1' : '0';
   const look = AROUND.map(([dx, dy]) => {
     const near = rows[y + dy]?.[x + dx];
     return near === undefined ? outside : near === mark ? '1' : '0';
   });
-  return `terrain:${mark}:${look.join('')}`;
+  return `terrain:${mark}:${look.join('')}${tail}`;
 }

@@ -49,9 +49,14 @@ export function usableBattle(saved, fresh) {
 }
 
 // 예전 판에서 끝까지 본 저장이면 새로 생긴 이야기부터 잇는다.
+// 아직 하지 않은 첫 전투를 찾아, 그 전투로 이어지는 이야기의 처음으로 간다.
 export function catchUp(saved, steps) {
   if (saved?.step !== 'end') return saved;
-  const at = steps.findIndex(({ id, battle }) => battle && !saved.records?.[id]);
+  let at = steps.findIndex((step) => step.battle && !isWon(saved, step));
   if (at < 0) return saved;
-  return { ...saved, step: steps[steps[at - 1]?.lines ? at - 1 : at].id, battle: null };
+  while (steps[at - 1]?.lines) at -= 1;
+  return { ...saved, step: steps[at].id, battle: null };
 }
+
+// 이미 이긴 전투. 새로 생긴 이야기를 따라잡을 때는 다시 하지 않는다.
+export const isWon = (saved, { id, battle }) => Boolean(battle && saved.records?.[id]);

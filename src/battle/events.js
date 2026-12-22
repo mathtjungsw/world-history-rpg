@@ -19,6 +19,11 @@ const EFFECTS = {
       unit.defense = Math.round(unit.defense * rate);
     }
   },
+  // 화살에 맞는 것처럼 병력을 잃는다. 이것만으로 퇴각하지는 않는다.
+  hurt: (state, { unit: id, rate }) => {
+    const unit = getUnit(state, id);
+    if (inBattle(unit)) unit.troops = Math.max(1, unit.troops - Math.round(unit.maxTroops * rate));
+  },
   // 자리를 지키던 부대를 움직이게 하거나 그 반대로 바꾼다.
   order: (state, { units, ai }) => {
     for (const id of units) getUnit(state, id).ai = ai;
@@ -34,7 +39,8 @@ export function startEvents(state, data) {
 
 // 이긴 뒤에 따지는 도전 목표
 const BONUS = {
-  survive: (state, { side }) => state.units.every((unit) => unit.side !== side || inBattle(unit)),
+  // generals: 이름 없는 부대는 따지지 않는다.
+  survive: (state, { side, generals }) => state.units.every((unit) => unit.side !== side || (generals && !unit.general) || inBattle(unit)),
   rescue: (state, { pickup }) => state.pickups.some((one) => one.id === pickup && one.taken && inBattle(getUnit(state, one.by))),
   within: (state, { turn }) => state.turn <= turn,
 };
@@ -45,5 +51,8 @@ export const checkBonus = (state, data) =>
 // 이긴 전투를 부르는 말. 팽성처럼 이기는 것이 목표가 아닌 전투는 자료에 따로 적는다.
 export const victoryOf = (data) => ({ title: '승리', verb: '승리', ...data.victory });
 
+// 버티는 전투는 걸린 턴이 뜻이 없으므로 report에 적은 말을 쓴다.
+export const outcomeOf = (data, turns) => victoryOf(data).report ?? `${turns}턴 만에 ${victoryOf(data).verb}`;
+
 export const describeReport = (data, { turns, bonus }) =>
-  [`${data.title}: ${turns}턴 만에 ${victoryOf(data).verb}`, ...bonus.map(({ text, done }) => `${text} ${done ? '달성' : '실패'}`)].join(' · ');
+  [`${data.title}: ${outcomeOf(data, turns)}`, ...bonus.map(({ text, done }) => `${text} ${done ? '달성' : '실패'}`)].join(' · ');

@@ -1,5 +1,4 @@
-const record = (book, by, text, more) => ({ by, text, from: ['기록', book], ...more });
-const adapted = (by, text, more) => ({ by, text, from: ['각색'], ...more });
+import { adapted, record } from './lines.js';
 
 export const gaixiaBefore = [
   record('항우본기', null, '몇 해를 맞선 끝에 두 나라는 천하를 나누어 홍구 서쪽은 한나라, 동쪽은 초나라로 하기로 약속했다. 항우는 유방의 가족을 돌려보내고 동쪽으로 돌아갔다.', { scene: 'river' }),

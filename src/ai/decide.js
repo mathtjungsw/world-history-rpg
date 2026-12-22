@@ -79,7 +79,9 @@ function optionsHere(state, id) {
 export function decide(state, id) {
   const unit = getUnit(state, id);
   const home = { x: unit.x, y: unit.y };
-  const cells = [...reachable(state, id).values()].filter(({ stop }) => stop);
+  // guard는 자리를 떠나지 않고 닿는 적만 친다.
+  const cells = [...reachable(state, id).values()]
+    .filter((cell) => cell.stop && (unit.ai !== 'guard' || (cell.x === home.x && cell.y === home.y)));
   const cover = (cell) => terrainAt(state, cell).cover * WEIGHT.cover;
 
   const errands = errandCells(state, unit).map((goal) => travelCosts(state, unit, goal, FOE_COST));
@@ -115,7 +117,7 @@ export function decide(state, id) {
 
   const stay = { move: home, action: { type: 'wait' } };
   const foes = foesOf(state, unit);
-  if (unit.ai === 'hold' || !foes.length) return stay;
+  if (unit.ai !== 'advance' || !foes.length) return stay;
 
   // 칠 상대가 없으면 가장 빨리 닿는 적에게 다가간다.
   let goal = null;

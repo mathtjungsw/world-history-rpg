@@ -6,9 +6,15 @@ const from = (id, side) => [id, { name: officers[id].name, side }];
 export const people = {
   ...Object.fromEntries([
     from('liubang', 'han'), from('zhangliang', 'han'), from('fankuai', 'han'), from('xiahouying', 'han'), from('zhoubo', 'han'),
-    from('hanxin', 'han'), from('guanying', 'han'),
-    from('xiangyu', 'chu'), from('qinCaptain', 'qin'),
+    from('hanxin', 'han'), from('guanying', 'han'), from('caocan', 'han'), from('chenping', 'han'),
+    from('xiangyu', 'chu'), from('qinCaptain', 'qin'), from('sishuiPing', 'qin'), from('zhanghan', 'qin'),
+    from('modu', 'xiongnu'), from('yingbu', 'chu'),
   ]),
+  xiaohe: { name: '소하', side: 'han' },
+  jixin: { name: '기신', side: 'han' },
+  liyiji: { name: '역이기', side: 'han' },
+  liujing: { name: '유경', side: 'han' },
+  lvhou: { name: '여후', side: 'han' },
   xiangbo: { name: '항백', side: 'chu' },
   xiangzhuang: { name: '항장', side: 'chu' },
   fanzeng: { name: '범증', side: 'chu' },

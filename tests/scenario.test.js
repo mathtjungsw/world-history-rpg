@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { sampleBattle } from '../data/battles/sample.js';
+import { baideng } from '../data/battles/baideng.js';
+import { xingyang } from '../data/battles/xingyang.js';
 import { yaoguan } from '../data/battles/yaoguan.js';
+import { yingbu } from '../data/battles/yingbu.js';
 import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
@@ -15,7 +18,7 @@ import { levelUps, rosterOf } from '../src/battle/growth.js';
 import { createBattle, getUnit } from '../src/battle/state.js';
 import { PORTRAITS } from '../src/art/portraits.js';
 import { SCENES } from '../src/art/scenes.js';
-import { SLOTS, catchUp, createSave, usableBattle } from '../src/save.js';
+import { SLOTS, catchUp, createSave, isWon, usableBattle } from '../src/save.js';
 
 const battles = steps.filter(({ battle }) => battle).map(({ battle }) => battle);
 const everyLine = (lines) => lines.flatMap((line) => [line, ...(line.choices ?? []).flatMap(({ reply }) => everyLine(reply))]);
@@ -61,7 +64,7 @@ test('요관: 셋째 턴에 깃발이 오르면 진군은 한 차례 쉬고, 다
     return startEvents(state, yaoguan);
   };
   assert.equal(startEvents(state, yaoguan).turn, 1);
-  assert.equal(next().turn, 2);
+  assert.equal(next(), null);
   assert.equal(next().turn, 3);
   assert.equal(state.flags.length, 5);
   for (const { x, y } of state.flags) assert.equal(state.rows[y][x], 'm');
@@ -145,14 +148,72 @@ test('해하: 셋째 턴에 초군의 힘이 떨어지고 넷째 턴에 모두 �
   assert.equal(checkBonus(state, gaixia)[0].done, false);
 });
 
-test('예전 판에서 끝까지 본 저장은 새로 생긴 이야기부터 잇는다', () => {
-  const old = { step: 'end', battle: null, records: { yaoguan: report(true) } };
-  assert.equal(catchUp(old, steps).step, 'pengcheng-before');
-  const all = { step: 'end', records: { yaoguan: report(true), pengcheng: report(true), gaixia: report(true) } };
+test('예전 판에서 끝까지 본 저장은 새로 생긴 이야기부터 잇고, 이미 이긴 전투는 건너뛴다', () => {
+  const won = (...ids) => Object.fromEntries(ids.map((id) => [id, report(true)]));
+  const roster = { liubang: { level: 6, exp: 10 } };
+  const old = { step: 'end', battle: null, records: won('yaoguan', 'pengcheng', 'gaixia'), roster };
+  const next = catchUp(old, steps);
+  assert.equal(next.step, 'youth');
+  assert.equal(next.roster, roster);
+  assert.deepEqual(steps.filter((step) => isWon(next, step)).map(({ id }) => id), ['yaoguan', 'pengcheng', 'gaixia']);
+  // 첫 전투만 이겼으면 그다음 전투로 이어지는 이야기부터 본다.
+  assert.equal(catchUp({ step: 'end', records: won('feng') }, steps).step, 'feng-after');
+  const all = { step: 'end', records: won(...steps.filter(({ battle }) => battle).map(({ id }) => id)) };
   assert.equal(catchUp(all, steps).step, 'end');
   assert.equal(catchUp({ step: 'gaixia' }, steps).step, 'gaixia');
   assert.equal(catchUp(null, steps), null);
+});
+
+test('전투 결과를 한 줄로 적는다. 버티는 전투는 턴을 적지 않는다', () => {
   assert.equal(describeReport(pengcheng, report(false)), '팽성 탈출: 5턴 만에 탈출 · 도전 실패');
+  assert.equal(describeReport(baideng, report(true)), '백등산 포위: 끝까지 버티고 탈출 · 도전 달성');
+});
+
+test('이미 올린 판의 순서 이름은 그대로 있다', () => {
+  const ids = steps.map(({ id }) => id);
+  for (const id of ['yaoguan-before', 'yaoguan', 'yaoguan-after', 'hongmen', 'pengcheng-before', 'pengcheng', 'pengcheng-after',
+    'gaixia-before', 'gaixia', 'gaixia-after', 'epilogue']) assert.ok(ids.includes(id), id);
+});
+
+test('형양: 초군은 첫 차례를 쉬고, 넷째 턴에 모두 쫓아온다', () => {
+  const state = createBattle(xingyang, officers);
+  startEvents(state, xingyang);
+  endTurn(state);
+  assert.ok(state.units.every((unit) => !canAct(state, unit)));
+  state.turn = 4;
+  startEvents(state, xingyang);
+  assert.ok(state.units.every(({ side, ai }) => side === 'han' || ai === 'advance'));
+});
+
+test('백등산: 일곱째 턴이 끝날 때까지 버티면 이기고, 산에는 기병이 오르지 못한다', () => {
+  const state = createBattle(baideng, officers);
+  for (let turn = 1; turn < 7; turn += 1) {
+    endTurn(state);
+    endTurn(state);
+  }
+  assert.equal(state.turn, 7);
+  assert.equal(state.result, null);
+  endTurn(state);
+  assert.equal(state.result, null, '적의 차례까지 버텨야 한다');
+  endTurn(state);
+  assert.equal(state.result, 'win');
+  const lost = createBattle(baideng, officers);
+  getUnit(lost, 'han-infantry-1').troops = 0;
+  assert.equal(checkBonus(lost, baideng)[0].done, true, '이름 없는 부대는 따지지 않는다');
+  getUnit(lost, 'zhoubo').troops = 0;
+  assert.equal(checkBonus(lost, baideng)[0].done, false);
+  assert.throws(() => createBattle({ ...baideng, units: [{ officer: 'modu', side: 'xiongnu', x: 4, y: 3 }] }, officers), /들어갈 수 없는/);
+});
+
+test('회추: 유방이 화살에 맞지만 그 때문에 퇴각하지는 않는다', () => {
+  for (const left of [1000, 30]) {
+    const state = createBattle(yingbu, officers);
+    const unit = getUnit(state, 'liubang');
+    unit.troops = left;
+    state.turn = 3;
+    startEvents(state, yingbu);
+    assert.equal(unit.troops, Math.max(1, left - Math.round(unit.maxTroops * 0.15)));
+  }
 });
 
 test('도전 목표: 한 부대라도 퇴각하면 실패다', () => {

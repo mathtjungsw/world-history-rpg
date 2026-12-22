@@ -1,5 +1,4 @@
-const record = (book, by, text, more) => ({ by, text, from: ['기록', book], ...more });
-const adapted = (by, text, more) => ({ by, text, from: ['각색'], ...more });
+import { adapted, record } from './lines.js';
 
 export const yaoguanBefore = [
   record('고조본기', null, '기원전 207년, 패공 유방의 군대가 무관을 지나 진나라의 수도 함양으로 향했다.', { scene: 'camp' }),

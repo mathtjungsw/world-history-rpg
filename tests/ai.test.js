@@ -76,3 +76,10 @@ test('양쪽을 모두 맡겨도 규칙을 어기지 않고 결판이 난다', (
     if (!state.result) endTurn(state);
   }
 });
+
+test('자리를 떠나지 않는 부대는 닿는 적만 친다', () => {
+  const near = make(['....'], [['a', 'inf', 'chu', 0, 0, 'guard'], ['b', 'inf', 'han', 1, 0]]);
+  assert.deepEqual(decide(near, 'a'), { move: { x: 0, y: 0 }, action: { type: 'attack', target: 'b' } });
+  const far = make(['....'], [['a', 'inf', 'chu', 0, 0, 'guard'], ['b', 'inf', 'han', 2, 0]]);
+  assert.deepEqual(decide(far, 'a'), { move: { x: 0, y: 0 }, action: { type: 'wait' } });
+});

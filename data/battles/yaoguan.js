@@ -1,6 +1,7 @@
+import { adapted, guideBy } from './lines.js';
+
 // 요관 전투. 장량의 계책은 『사기』 유후세가를 따르고, 맵과 배치, 병력, 턴은 게임용 각색이다.
-const guide = (text) => ({ by: 'zhangliang', text, from: ['안내'] });
-const adapted = (by, text) => ({ by, text, from: ['각색'] });
+const guide = guideBy('zhangliang');
 
 export const yaoguan = {
   title: '요관 전투',
@@ -42,14 +43,6 @@ export const yaoguan = {
       turn: 1,
       talk: [
         guide('진나라 군대는 뇌물에 마음이 풀려 자리를 지키고만 있습니다. 천천히 다가가십시오.'),
-        guide('부대를 누르고 파란 칸을 누르면 이동합니다. 다 움직였으면 ‘턴 종료’를 누르십시오.'),
-      ],
-    },
-    {
-      turn: 2,
-      talk: [
-        guide('기병은 궁병에게, 궁병은 보병에게, 보병은 기병에게 강합니다. 숲에 있으면 피해가 줄어듭니다.'),
-        guide('적을 누르면 그 부대가 움직일 수 있는 범위가 보입니다. 주발의 활은 두 칸 떨어진 적도 쏠 수 있습니다.'),
       ],
     },
     {

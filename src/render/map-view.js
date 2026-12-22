@@ -59,7 +59,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   const px = (cell) => originX + Math.round(cell.x * tile);
   const py = (cell) => originY + Math.round(cell.y * tile);
 
-  const terrain = terrainNames(battle.rows);
+  const terrain = terrainNames(battle);
   for (let y = top; y < bottom; y += 1) {
     for (let x = left; x < right; x += 1) {
       drawArt(ctx, terrain[y][x], originX + x * tile, originY + y * tile, tile);

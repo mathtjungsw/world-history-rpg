@@ -7,7 +7,7 @@ export const chronicles = [
     id: 'liubang',
     name: '유방',
     side: 'han',
-    note: '기원전 207년, 진나라의 마지막 관문 앞에 선 패공 유방의 이야기',
+    note: '작은 고을의 정장에서 한나라의 첫 황제까지, 유방의 한평생',
     saveKey: 'yeoljeon-liubang',
     steps,
   },
