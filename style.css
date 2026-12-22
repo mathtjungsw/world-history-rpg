@@ -36,7 +36,19 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 #title h1 { font-size: 26px; color: #ffd45e; }
 #title-art { width: 128px; height: 128px; border: 2px solid #ffd45e; border-radius: 4px; }
 #title-note { white-space: pre-line; }
-#title button { width: 100%; }
+#title-note:empty, #menu-text:empty { display: none; }
+#menu-text:empty + .choices { margin-top: 14px; }
+
+/* 처음 화면과 메뉴의 버튼 목록 */
+.choices { display: grid; gap: 8px; width: 100%; }
+.choices button { width: 100%; }
+.choices .wide { display: flex; align-items: center; justify-content: center; gap: 12px; height: auto; min-height: 48px; padding: 6px 12px; }
+.choices canvas { width: 56px; height: 56px; border: 2px solid #ffd45e; border-radius: 4px; }
+.choices canvas + span { flex: 1; font-size: 18px; text-align: left; }
+.choices small { display: block; margin-top: 3px; font-size: 13px; opacity: 0.85; }
+.choices canvas ~ span { font-weight: 700; }
+.choices .wide:disabled { opacity: 0.6; }
+.choices .wide:disabled canvas { filter: grayscale(1); }
 
 /* 이야기 */
 #story { background: #14100e; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -66,8 +78,10 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 #source[data-kind="소설"] { color: #a9cdf5; }
 #line { grid-column: 2; font-size: 17px; line-height: 1.6; }
 #choices { grid-column: 1 / 3; display: grid; gap: 8px; }
-#skip { grid-column: 1; justify-self: start; min-width: 100px; }
-#next { grid-column: 2; justify-self: end; min-width: 120px; }
+#talk-buttons { grid-column: 1 / 3; display: flex; gap: 8px; }
+#skip { min-width: 100px; }
+#story-menu { min-width: 64px; }
+#next { min-width: 120px; margin-left: auto; }
 
 header, footer { padding: 8px 12px; background: #3a1c17; }
 header {
@@ -125,6 +139,7 @@ footer {
 }
 #actions button { flex: 1 1 0; max-width: 200px; min-width: 0; }
 
+#battle-menu { flex: none; width: 48px; margin-left: auto; }
 #zoom { display: flex; flex: none; align-items: center; gap: 4px; }
 #zoom button { width: 44px; font-size: 22px; }
 #zoom #auto-zoom { width: 48px; font-size: 12px; line-height: 1.2; }
@@ -164,15 +179,28 @@ dialog h2 { font-size: 30px; color: #ffd45e; }
 dialog p { margin: 8px 0 18px; white-space: pre-line; }
 dialog button { width: 100%; }
 
+/* 좁은 휴대폰에서 메뉴 버튼 자리를 낸다. */
+@media (max-width: 420px) {
+  header { gap: 6px; padding-inline: 8px; }
+  #zoom { gap: 2px; }
+  #zoom button { width: 40px; }
+  #zoom #auto-zoom { width: 44px; }
+  #zoom-level { width: 36px; }
+  #battle-menu { width: 44px; }
+}
+
 /* 휴대폰 가로 화면: 맵 높이를 확보하려고 메뉴를 오른쪽에 둔다. */
 @media (orientation: landscape) and (max-height: 500px) {
   #battle { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 216px; }
   #title .card { grid-template-columns: auto minmax(0, 1fr); width: min(560px, 100%); padding: 16px; }
-  #title-art { grid-row: 1 / 5; }
+  #title-art { grid-row: 1 / 4; }
+  #title-art[hidden] ~ * { grid-column: 1 / 3; }
   #stage { grid-area: 1 / 1 / 3 / 2; }
   header, footer { border: 0; }
-  header { flex-direction: column; align-items: stretch; padding-bottom: 0; }
-  #zoom { justify-content: space-between; }
+  header { flex-wrap: wrap; align-content: start; padding-bottom: 0; }
+  #zoom { flex: 1 0 100%; justify-content: space-between; }
+  .choices { grid-template-columns: 1fr 1fr; }
+  dialog { width: min(480px, calc(100vw - 32px)); padding: 16px 24px; }
   footer { grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr); min-height: 0; }
   #portrait { width: 52px; height: 52px; }
   #info { font-size: 14px; }

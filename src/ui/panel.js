@@ -1,15 +1,12 @@
-import { drawArt, portraitName } from '../art/index.js';
+import { fillArt, portraitName } from '../art/index.js';
 
 // 초상화, 안내문, 행동 버튼
 export function createPanel({ portrait, info, actions }) {
   function showPortrait(unit) {
     portrait.hidden = !unit;
     if (!unit) return;
-    const size = Math.round(portrait.clientWidth * (window.devicePixelRatio || 1));
-    portrait.width = size;
-    portrait.height = size;
     portrait.setAttribute('aria-label', `${unit.name} 초상화`);
-    drawArt(portrait.getContext('2d'), portraitName(unit), 0, 0, size);
+    fillArt(portrait, portraitName(unit), portrait.clientWidth);
   }
 
   let runs = [];

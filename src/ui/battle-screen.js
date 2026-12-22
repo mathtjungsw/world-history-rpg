@@ -30,8 +30,8 @@ const AUTO_PACE = 0.5; // 자동 전투의 연출 시간 배율
 //   ending   행동하지 않은 부대가 있는데 턴을 끝낼지 묻는 중
 //   busy     연출 중이거나 적의 차례
 //   over     승패가 정해짐
-export function createBattleScreen({ officers, story, elements }) {
-  const { canvas, heading, turnLabel, zoomLabel, zoomIn, zoomOut, autoZoom, banner, result } = elements;
+export function createBattleScreen({ officers, story, elements, onMenu }) {
+  const { canvas, heading, turnLabel, zoomLabel, zoomIn, zoomOut, autoZoom, menu, banner, result } = elements;
   const panel = createPanel(elements);
 
   // play()로 전투를 시작할 때 정해진다.
@@ -194,6 +194,8 @@ export function createBattleScreen({ officers, story, elements }) {
     mode = next;
     SHOW[mode.name](mode);
     turnLabel.textContent = `${state.turn}턴 · ${state.side === player ? '아군' : '적군'} 차례`;
+    // 연출 중에 떠나면 그 연출이 다음 화면에서 이어지므로 내가 고를 차례에만 연다.
+    menu.disabled = mode.name === 'busy' || mode.name === 'over';
     stage.redraw();
     if (mode.name === 'idle') onSave(state);
   }
@@ -482,6 +484,7 @@ export function createBattleScreen({ officers, story, elements }) {
     if (event.pointerType === 'mouse') cancel();
   });
   autoZoom.setAttribute('aria-pressed', String(follow));
+  menu.addEventListener('click', () => onMenu());
   zoomIn.addEventListener('click', () => stage.zoomBy(1));
   zoomOut.addEventListener('click', () => stage.zoomBy(-1));
   autoZoom.addEventListener('click', () => {
@@ -490,7 +493,7 @@ export function createBattleScreen({ officers, story, elements }) {
   });
   window.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    if (!finish || result.dialog.open || story.isOpen()) return;
+    if (!finish || document.querySelector('dialog[open]') || story.isOpen()) return;
     const pan = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
     if (pan) {
       stage.stopGlide();
@@ -521,6 +524,7 @@ export function createBattleScreen({ officers, story, elements }) {
     player = data.sides[0];
     onSave = save;
     state = null;
+    menu.disabled = true;
     heading.textContent = data.title;
     turnLabel.textContent = '';
     panel.show('그림을 준비하고 있어요.', []);
@@ -532,5 +536,12 @@ export function createBattleScreen({ officers, story, elements }) {
     });
   }
 
-  return { play };
+  // 끝내지 않고 떠난다. 내가 고를 차례에만 부르므로 이어지는 연출이 없고, play()는 끝나지 않은 채로 버려진다.
+  function leave() {
+    finish = null;
+    mode = { name: 'busy' };
+    menu.disabled = true;
+  }
+
+  return { play, leave };
 }

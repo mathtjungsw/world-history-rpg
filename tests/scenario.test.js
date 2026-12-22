@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { sampleBattle } from '../data/battles/sample.js';
 import { yaoguan } from '../data/battles/yaoguan.js';
+import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
 import { steps } from '../data/scenario.js';
@@ -14,7 +15,7 @@ import { levelUps, rosterOf } from '../src/battle/growth.js';
 import { createBattle, getUnit } from '../src/battle/state.js';
 import { PORTRAITS } from '../src/art/portraits.js';
 import { SCENES } from '../src/art/scenes.js';
-import { catchUp, createSave, usableBattle } from '../src/save.js';
+import { SLOTS, catchUp, createSave, usableBattle } from '../src/save.js';
 
 const battles = steps.filter(({ battle }) => battle).map(({ battle }) => battle);
 const everyLine = (lines) => lines.flatMap((line) => [line, ...(line.choices ?? []).flatMap(({ reply }) => everyLine(reply))]);
@@ -164,7 +165,7 @@ test('도전 목표: 한 부대라도 퇴각하면 실패다', () => {
 
 test('저장: 전투 중간 상태까지 그대로 불러온다', () => {
   const box = new Map();
-  const save = createSave({ getItem: (key) => box.get(key) ?? null, setItem: (key, value) => box.set(key, value) });
+  const save = createSave({ getItem: (key) => box.get(key) ?? null, setItem: (key, value) => box.set(key, value) }, 'yeoljeon-liubang');
   assert.equal(save.load(), null);
   const state = createBattle(yaoguan, officers);
   moveUnit(state, 'liubang', 2, 5);
@@ -179,6 +180,25 @@ test('저장: 전투 중간 상태까지 그대로 불러온다', () => {
   const { pickups, ...older } = loaded.battle;
   assert.deepEqual(usableBattle(older, createBattle(yaoguan, officers)).pickups, [], '예전 저장에 없던 항목은 채운다');
   assert.equal(usableBattle({ broken: true }, createBattle(yaoguan, officers)), null);
+});
+
+test('저장 칸: 저절로 저장되는 자리와 열전이 다른 저장에 섞이지 않는다', () => {
+  const box = new Map();
+  const storage = { getItem: (key) => box.get(key) ?? null, setItem: (key, value) => box.set(key, value) };
+  const save = createSave(storage, 'yeoljeon-liubang');
+  save.store({ step: 'yaoguan', battle: null, records: {} });
+  assert.equal(save.store(save.load(), 2), true);
+  save.store({ step: 'hongmen', battle: null, records: {} });
+  assert.deepEqual([undefined, ...SLOTS].map((slot) => save.load(slot)?.step), ['hongmen', undefined, 'yaoguan', undefined]);
+  assert.ok(Math.abs(Date.now() - save.load(2).savedAt) < 5000);
+  assert.equal(createSave(storage, 'yeoljeon-xiangyu').load(2), null);
+});
+
+test('열전 목록: 이름과 초상화가 있고, 이미 올린 저장 이름을 그대로 쓴다', () => {
+  for (const { id, name } of chronicles) assert.equal(officers[id].name, name);
+  const ready = chronicles.filter((one) => one.steps);
+  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang']]);
+  assert.equal(ready[0].steps, steps);
 });
 
 test('저장할 수 없거나 저장이 깨졌어도 오류가 나지 않는다', () => {
