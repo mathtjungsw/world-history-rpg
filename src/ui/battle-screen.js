@@ -1,3 +1,4 @@
+import { musterOf, pickedIn } from '../battle/muster.js';
 import { usableBattle } from '../save.js';
 import { decide, nextToAct } from '../ai/decide.js';
 import { prepareArt } from '../art/index.js';
@@ -39,6 +40,10 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   let player = null;
   let state = null;
   let roster = {};
+  let picked = []; // 플레이어가 고른 장수
+  let choose = null;
+  let onOpen = null;
+  let choosing = false;
   let onSave = null;
   let finish = null;
   let mode = { name: 'busy' };
@@ -453,11 +458,28 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     return true;
   }
 
-  async function begin(saved) {
+  // 출전 장수를 고르고 전투를 처음부터 시작한다.
+  async function muster() {
+    if (musterOf(data, officers)) {
+      choosing = true;
+      onSave(null);
+      picked = await choose(picked);
+      choosing = false;
+    }
+    open(createBattle(data, officers, roster, picked));
+  }
+
+  async function open(next, resumed = false) {
+    onOpen();
     auto = false;
-    state = saved ?? createBattle(data, officers, roster);
+    state = null;
+    menu.disabled = true;
+    turnLabel.textContent = '';
+    panel.show('그림을 준비하고 있어요.', []);
+    await prepareArt(next);
+    state = next;
     stage.open(state.rows[0].length, state.rows.length);
-    if (saved) {
+    if (resumed) {
       const lead = getUnit(state, data.focus);
       stage.focus(lead, follow ? ZOOM_TURN : undefined);
     } else {
@@ -493,7 +515,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   });
   window.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    if (!finish || document.querySelector('dialog[open]') || story.isOpen()) return;
+    if (!finish || choosing || document.querySelector('dialog[open]') || story.isOpen()) return;
     const pan = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[event.key];
     if (pan) {
       stage.stopGlide();
@@ -508,7 +530,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   result.again.addEventListener('click', () => {
     result.dialog.close();
     if (state.result === 'lose') {
-      begin();
+      muster();
       return;
     }
     const report = { turns: state.turn, bonus: checkBonus(state, data), roster: rosterOf(state) };
@@ -518,27 +540,29 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   });
 
   // 전투를 시작하고, 이기면 결과를 돌려준다. 지면 이길 때까지 다시 한다.
-  async function play(nextData, { saved = null, roster: grown = {}, onSave: save = () => {} } = {}) {
+  // choose(전에 고른 장수)는 출전 장수를 고르게 하고, onOpen은 전투 화면을 연다.
+  function play(nextData, { saved = null, roster: grown = {}, choose: ask, onOpen: show, onSave: save = () => {} }) {
     data = nextData;
     roster = grown;
     player = data.sides[0];
     onSave = save;
-    state = null;
-    menu.disabled = true;
+    choose = ask;
+    onOpen = show;
     heading.textContent = data.title;
-    turnLabel.textContent = '';
-    panel.show('그림을 준비하고 있어요.', []);
-    const fresh = createBattle(data, officers, roster);
-    await prepareArt(fresh);
+    const kept = pickedIn(data, officers, saved);
+    const resumed = kept && usableBattle(saved, createBattle(data, officers, roster, kept));
+    picked = kept ?? [];
     return new Promise((resolve) => {
       finish = resolve;
-      begin(usableBattle(saved, fresh));
+      if (resumed) open(resumed, true);
+      else muster();
     });
   }
 
   // 끝내지 않고 떠난다. 내가 고를 차례에만 부르므로 이어지는 연출이 없고, play()는 끝나지 않은 채로 버려진다.
   function leave() {
     finish = null;
+    choosing = false;
     mode = { name: 'busy' };
     menu.disabled = true;
   }

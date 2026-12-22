@@ -3,7 +3,7 @@ import { adapted, guideBy, record } from './lines.js';
 // 해하 전투. 한신과 공장군, 비장군, 유방, 주발의 자리는 『사기』 고조본기를, 초나라 노래는 항우본기를 따른다.
 // 맵과 병력, 턴은 게임용 각색이다. 기록에서 노래는 싸움에 진 뒤의 밤에 들린다.
 const guide = guideBy('hanxin');
-const guards = ['chu-infantry-1', 'chu-infantry-2', 'chu-infantry-3', 'chu-archer-1', 'chu-archer-2', 'chu-cavalry'];
+const guards = ['chu-infantry-1', 'chu-infantry-2', 'chu-infantry-3', 'chu-archer-1', 'chu-archer-2', 'chu-cavalry', 'chu-cavalry-2', 'chu-cavalry-3', 'chu-infantry-4'];
 
 export const gaixia = {
   title: '해하 전투',
@@ -27,17 +27,25 @@ export const gaixia = {
     { officer: 'hanxin', side: 'han', x: 4, y: 5 },
     { id: 'kong', name: '공장군', officer: 'soldierInfantry', side: 'han', x: 4, y: 3, level: 4, troops: 1200 },
     { id: 'fei', name: '비장군', officer: 'soldierInfantry', side: 'han', x: 4, y: 8, level: 4, troops: 1200 },
-    { officer: 'liubang', side: 'han', x: 2, y: 5, level: 3 },
-    { officer: 'zhoubo', side: 'han', x: 1, y: 6, level: 3 },
-    { officer: 'guanying', side: 'han', x: 2, y: 7, level: 4 },
+    { officer: 'liubang', side: 'han', x: 2, y: 5, level: 5 },
+    { officer: 'zhoubo', side: 'han', x: 1, y: 6, level: 4 },
     { officer: 'xiangyu', side: 'chu', x: 11, y: 5, level: 8, ai: 'hold' },
-    { id: 'chu-infantry-1', officer: 'soldierInfantry', side: 'chu', x: 8, y: 4, level: 3, ai: 'hold' },
-    { id: 'chu-infantry-2', officer: 'soldierInfantry', side: 'chu', x: 8, y: 7, level: 3, ai: 'hold' },
-    { id: 'chu-infantry-3', officer: 'soldierInfantry', side: 'chu', x: 9, y: 5, level: 3, ai: 'hold' },
-    { id: 'chu-archer-1', officer: 'soldierArcher', side: 'chu', x: 10, y: 4, level: 3, ai: 'hold' },
-    { id: 'chu-archer-2', officer: 'soldierArcher', side: 'chu', x: 10, y: 7, level: 3, ai: 'hold' },
-    { id: 'chu-cavalry', officer: 'soldierCavalry', side: 'chu', x: 11, y: 6, level: 4, ai: 'hold' },
+    { id: 'chu-infantry-1', officer: 'soldierInfantry', side: 'chu', x: 8, y: 4, level: 4, ai: 'hold' },
+    { id: 'chu-infantry-2', officer: 'soldierInfantry', side: 'chu', x: 8, y: 7, level: 4, ai: 'hold' },
+    { id: 'chu-infantry-3', officer: 'soldierInfantry', side: 'chu', x: 9, y: 5, level: 4, ai: 'hold' },
+    { id: 'chu-archer-1', officer: 'soldierArcher', side: 'chu', x: 10, y: 4, level: 4, ai: 'hold' },
+    { id: 'chu-archer-2', officer: 'soldierArcher', side: 'chu', x: 10, y: 7, level: 4, ai: 'hold' },
+    { id: 'chu-cavalry', officer: 'soldierCavalry', side: 'chu', x: 11, y: 6, level: 5, ai: 'hold' },
+    { id: 'chu-cavalry-2', officer: 'soldierCavalry', side: 'chu', x: 10, y: 3, level: 5, ai: 'hold' },
+    { id: 'chu-cavalry-3', officer: 'soldierCavalry', side: 'chu', x: 10, y: 8, level: 5, ai: 'hold' },
+    { id: 'chu-infantry-4', officer: 'soldierInfantry', side: 'chu', x: 9, y: 6, level: 4, ai: 'hold' },
   ],
+  muster: {
+    size: [6, 8],
+    level: 4,
+    spots: [[2, 7], [2, 4], [3, 6], [1, 4], [1, 5]],
+    choose: ['guanying', 'fankuai', 'xiahouying', 'zhangliang', 'chenping', 'lishang', 'luwan'].map((officer) => ({ officer })),
+  },
   win: [{ type: 'defeat', unit: 'xiangyu' }],
   lose: [{ type: 'defeat', unit: 'liubang' }],
   bonus: [{ type: 'within', turn: 7, text: '7턴 안에 승리' }],

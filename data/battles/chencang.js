@@ -27,10 +27,6 @@ export const chencang = {
   units: [
     { officer: 'liubang', side: 'han', x: 3, y: 9, level: 2 },
     { officer: 'hanxin', side: 'han', x: 3, y: 7 },
-    { officer: 'fankuai', side: 'han', x: 4, y: 7, level: 2 },
-    { officer: 'caocan', side: 'han', x: 4, y: 8, level: 2 },
-    { officer: 'zhoubo', side: 'han', x: 3, y: 8, level: 2 },
-    { officer: 'xiahouying', side: 'han', x: 3, y: 10, level: 2 },
     { officer: 'zhanghan', side: 'qin', x: 12, y: 4, level: 5, ai: 'hold' },
     { id: 'yong-infantry-1', officer: 'soldierInfantry', side: 'qin', x: 7, y: 3, level: 2, ai: 'hold' },
     { id: 'yong-infantry-2', officer: 'soldierInfantry', side: 'qin', x: 8, y: 6, level: 2, ai: 'hold' },
@@ -39,6 +35,12 @@ export const chencang = {
     { id: 'yong-archer-2', officer: 'soldierArcher', side: 'qin', x: 12, y: 5, level: 2, ai: 'hold' },
     { id: 'yong-cavalry', officer: 'soldierCavalry', side: 'qin', x: 11, y: 3, level: 2, ai: 'hold' },
   ],
+  muster: {
+    size: [5, 6],
+    level: 2,
+    spots: [[4, 7], [4, 8], [3, 10], [3, 8]],
+    choose: ['fankuai', 'caocan', 'xiahouying', 'zhoubo', 'guanying', 'luwan'].map((officer) => ({ officer })),
+  },
   win: [{ type: 'defeat', unit: 'zhanghan' }],
   lose: [{ type: 'defeat', unit: 'liubang' }],
   bonus: [{ type: 'survive', side: 'han', text: '아군 전원 생존' }],

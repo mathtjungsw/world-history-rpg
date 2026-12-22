@@ -29,6 +29,10 @@ startApp({
       root: $('story'), scene: $('scene'), speaker: $('speaker'), name: $('speaker-name'), source: $('source'),
       line: $('line'), choices: $('choices'), next: $('next'), skip: $('skip'), menu: $('story-menu'),
     },
+    muster: {
+      heading: $('muster-name'), rule: $('muster-rule'), enemy: $('muster-enemy'), must: $('muster-must'), choose: $('muster-choose'),
+      chooseTitle: $('muster-choose-title'), status: $('muster-status'), suggest: $('muster-suggest'), go: $('muster-go'), menu: $('muster-menu'),
+    },
     battle: {
       canvas: $('map'), portrait: $('portrait'), info: $('info'), actions: $('actions'),
       heading: $('heading'), turnLabel: $('turn'), zoomLabel: $('zoom-level'), zoomIn: $('zoom-in'), zoomOut: $('zoom-out'),

@@ -24,15 +24,17 @@ export const feng = {
   units: [
     { officer: 'liubang', side: 'han', x: 2, y: 4 },
     { officer: 'fankuai', side: 'han', x: 3, y: 4 },
-    { officer: 'caocan', side: 'han', x: 3, y: 5 },
-    { officer: 'xiahouying', side: 'han', x: 3, y: 6 },
-    { officer: 'zhoubo', side: 'han', x: 2, y: 3 },
     { officer: 'sishuiPing', side: 'qin', x: 12, y: 4, level: 2, ai: 'hold' },
     { id: 'qin-infantry-1', officer: 'soldierInfantry', side: 'qin', x: 7, y: 3, troops: 620, ai: 'hold' },
     { id: 'qin-infantry-2', officer: 'soldierInfantry', side: 'qin', x: 7, y: 6, troops: 620, ai: 'hold' },
     { id: 'qin-archer', officer: 'soldierArcher', side: 'qin', x: 9, y: 5, troops: 580, ai: 'hold' },
     { id: 'qin-cavalry', officer: 'soldierCavalry', side: 'qin', x: 10, y: 3, troops: 620, ai: 'hold' },
   ],
+  muster: {
+    size: [3, 4],
+    spots: [[3, 5], [2, 3]],
+    choose: [{ officer: 'caocan' }, { officer: 'zhoubo' }, { officer: 'xiahouying' }, { officer: 'luwan' }],
+  },
   win: [{ type: 'defeat', unit: 'sishuiPing' }],
   lose: [{ type: 'defeat', unit: 'liubang' }],
   bonus: [{ type: 'within', turn: 5, text: '5턴 안에 승리' }],
@@ -48,7 +50,7 @@ export const feng = {
       turn: 2,
       talk: [
         guide('기병은 궁병에게, 궁병은 보병에게, 보병은 기병에게 강합니다. 숲이나 성에 있으면 피해가 줄어듭니다.'),
-        guide('적을 누르면 그 부대가 움직일 수 있는 범위가 보입니다. 주발의 활은 두 칸 떨어진 적도 쏠 수 있습니다.'),
+        guide('적을 누르면 그 부대가 움직일 수 있는 범위가 보입니다. 궁병은 두 칸 떨어진 적도 쏠 수 있습니다.'),
       ],
     },
     {
