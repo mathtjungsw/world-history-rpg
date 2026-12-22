@@ -12,13 +12,19 @@ export const SIDES = {
   joseon: { name: '조선' },
   wa: { name: '왜' },
   jurchen: { name: '여진' },
+  mongol: { name: '몽골' },
+  steppe: { name: '초원 부족' }, // 전투마다 sideNames에 부족 이름을 적는다
+  jin: { name: '금' },
+  khwarezm: { name: '호라즘' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
 // reach: 책략이 더 멀리 닿는 칸 수
 export const TYPES = {
   infantry: { name: '보병', move: 4, range: 1, strong: ['cavalry'] },
-  cavalry: { name: '기병', move: 6, range: 1, strong: ['archer'] },
+  cavalry: { name: '기병', move: 6, range: 1, strong: ['archer', 'horsearcher'] },
+  // 말을 달리며 활을 쏜다. 기병처럼 산에 들어가지 못하고, 바짝 붙어 싸우는 기병에게 약하다.
+  horsearcher: { name: '궁기병', move: 5, range: 2, strong: ['infantry'] },
   archer: { name: '궁병', move: 4, range: 2, strong: ['infantry', 'elephant'] },
   elephant: { name: '코끼리', move: 4, range: 1, strong: ['cavalry'] },
   strategist: { name: '책략가', move: 4, range: 2, reach: 1 },
@@ -38,7 +44,7 @@ export const shipOf = ({ type, sea }) => sea ?? (['strategist', 'healer'].includ
 export const TERRAIN = {
   '.': { name: '평지', cost: 1, cover: 0, guard: 1, fire: 1, heal: 0, blocks: [] },
   f: { name: '숲', cost: 2, cover: 0.2, guard: 1, fire: 1.5, heal: 0, blocks: [] },
-  m: { name: '산', cost: 3, cover: 0.3, guard: 1, fire: 1, heal: 0, blocks: ['cavalry', 'elephant'] },
+  m: { name: '산', cost: 3, cover: 0.3, guard: 1, fire: 1, heal: 0, blocks: ['cavalry', 'horsearcher', 'elephant'] },
   r: { name: '강', cost: 3, cover: 0, guard: 0.8, fire: 1, heal: 0, blocks: ['elephant'] },
   c: { name: '성', cost: 1, cover: 0.4, guard: 1, fire: 1, heal: 0.05, blocks: [] },
   s: { name: '바다', cost: 1, cover: 0, guard: 1, fire: 1, heal: 0, blocks: [], water: true },

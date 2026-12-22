@@ -1,4 +1,5 @@
 import { steps } from './scenario.js';
+import { steps as genghisSteps } from './scenario-genghis.js';
 import { steps as hannibalSteps } from './scenario-hannibal.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
@@ -37,5 +38,13 @@ export const chronicles = [
     note: '북쪽 끝의 만호에서 삼도수군통제사까지, 거북선과 함께 바다를 지킨 이순신의 한평생',
     saveKey: 'yeoljeon-yisunsin',
     steps: yisunsinSteps,
+  },
+  {
+    id: 'genghis',
+    name: '칭기즈 칸',
+    side: 'mongol',
+    note: '그림자밖에 벗이 없던 소년에서 온 초원의 대칸까지, 말과 활로 세상을 달린 칭기즈 칸의 한평생',
+    saveKey: 'yeoljeon-genghis',
+    steps: genghisSteps,
   },
 ];

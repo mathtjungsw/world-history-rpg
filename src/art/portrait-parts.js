@@ -87,3 +87,23 @@ export function warHelmet(p, team, metal) {
   p.paint(ellipse(48, 34, 27, 25), metal, { clip: (x, y) => y < 36, detail: (x) => (Math.floor(x - 48) % 11 === 0 ? -1.2 : 0) });
   p.paint(limb(22, 36, 3.6, 74, 36, 3.6), INK.bronze, { tone: 0.2 });
 }
+
+export function goatee(p, hair = INK.hair, long = 12) {
+  p.paint(curve([[42, 67], [48, 65], [54, 67], [52, 72 + long * 0.6], [48, 74 + long], [44, 72 + long * 0.6]]), hair, { tone: 0.6, detail: strands });
+}
+
+export function fullBeard(p, hair = INK.hair, long = 8) {
+  p.paint(curve([[28, 54], [30, 66], [38, 76], [44, 78 + long], [48, 80 + long], [52, 78 + long], [58, 76], [66, 66], [68, 54], [60, 64], [48, 66], [36, 64]]), hair, { tone: 0.6, detail: strands });
+}
+
+// 털을 두른 모자와 털옷
+export function furHat(p, team) {
+  p.paint(curve([[26, 30], [30, 10], [48, 2], [66, 10], [70, 30], [48, 26]]), team, { tone: 0.3, detail: (x) => (Math.floor(x) % 12 === 0 ? -1 : 0) });
+  p.paint(curve([[18, 38], [20, 24], [34, 18], [62, 18], [76, 24], [78, 38], [48, 32]]), INK.leather, { tone: 0.5, detail: (x, y) => (tuft(x, y) ? -1.2 : 0.5) });
+  p.paint(ellipse(48, 3, 5, 4), INK.rome, { tone: 0.6 });
+}
+
+export function furCoat(p, team) {
+  p.paint(curve([[2, 104], [6, 84], [22, 75], [40, 72], [56, 72], [74, 75], [90, 84], [94, 104]]), team, { tone: -0.2 });
+  p.paint(curve([[26, 74], [48, 80], [70, 74], [78, 82], [58, 98], [48, 100], [38, 98], [18, 82]]), INK.leather, { tone: 0.6, detail: (x, y) => (tuft(x, y) ? -1.2 : 0.5) });
+}

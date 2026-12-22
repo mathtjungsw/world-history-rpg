@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { sampleBattle } from '../data/battles/sample.js';
 import { officers } from '../data/officers.js';
+import { approaches } from '../src/battle/approach.js';
 import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../src/battle/actions.js';
 import { advantage, attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../src/battle/combat.js';
 import { pathTo, reachable } from '../src/battle/movement.js';
@@ -13,6 +14,7 @@ const crew = {
   inf: { ...base, name: '보병', type: 'infantry' },
   cav: { ...base, name: '기병', type: 'cavalry' },
   arc: { ...base, name: '궁병', type: 'archer' },
+  ride: { ...base, name: '궁기병', type: 'horsearcher' },
   ele: { ...base, name: '코끼리', type: 'elephant' },
   sage: { ...base, name: '책사', type: 'infantry', tactics: { fire: 1, heal: 1, confuse: 1 } },
 };
@@ -52,6 +54,18 @@ test('코끼리: 기병에게 강하고 궁병에게 약하며, 산과 강에 �
   const state = make(['.rm.....', '........'], [['a', 'ele', 'han', 0, 0], ['e', 'inf', 'chu', 7, 1]]);
   assert.ok(!canStop(state, 'a', 1, 0) && !canStop(state, 'a', 2, 0));
   assert.ok(canStop(state, 'a', 2, 1));
+});
+
+test('궁기병: 멀리 달리며 두 칸 밖에서 쏘고, 보병에게 강하고 기병에게 약하며, 산에 들어가지 못한다', () => {
+  const state = make(['.m......', '........'], [['a', 'ride', 'han', 0, 0], ['e', 'inf', 'chu', 7, 1]]);
+  assert.ok(!canStop(state, 'a', 1, 0));
+  assert.ok(canStop(state, 'a', 5, 0) === false && canStop(state, 'a', 4, 1) && !canStop(state, 'a', 5, 1));
+  const shot = (attacker, defender, x = 1) =>
+    forecastAttack(make(['...'], [['a', attacker, 'han', 0, 0], ['e', defender, 'chu', x, 0]]), 'a', 'e');
+  assert.deepEqual([shot('ride', 'inf').damage, shot('inf', 'ride').damage], [375, 240]);
+  assert.deepEqual([shot('cav', 'ride').damage, shot('ride', 'cav').damage], [375, 240]);
+  assert.deepEqual([shot('ride', 'arc').damage, shot('arc', 'ride').damage], [300, 300]);
+  assert.equal(shot('ride', 'inf', 2).counter, 0, '두 칸 밖의 보병은 반격하지 못한다');
 });
 
 test('이동: 아군은 지나가고 적은 지나가지 못한다', () => {
@@ -312,4 +326,24 @@ test('배의 상성: 거북선은 세키부네에, 세키부네는 판옥선에,
     assert.ok(advantage({ type: weak }, { type: strong }) < 1);
   }
   assert.equal(advantage({ type: 'turtle' }, { type: 'atake' }), 1);
+});
+
+test('다가가 공격: 닿는 적은 제자리에서, 먼 적은 반격이 적고 지형이 좋은 칸으로 옮겨 친다', () => {
+  const rows = ['.........', '....f....', '.........'];
+  const near = make(rows, [['a', 'inf', 'han', 0, 0], ['b', 'inf', 'chu', 1, 0], ['c', 'inf', 'chu', 8, 2]]);
+  const before = JSON.stringify(near);
+  assert.deepEqual([...approaches(near, 'a')], [['b', { x: 0, y: 0 }]], '너무 먼 적은 넣지 않는다');
+  assert.equal(JSON.stringify(near), before, '계산만 하고 상태를 바꾸지 않는다');
+
+  const wood = make(rows, [['a', 'inf', 'han', 2, 1], ['b', 'inf', 'chu', 5, 1]]);
+  assert.deepEqual(approaches(wood, 'a').get('b'), { x: 4, y: 1 }, '숲에 서면 반격을 덜 받는다');
+  const bow = make(rows, [['a', 'arc', 'han', 1, 0], ['b', 'inf', 'chu', 5, 0]]);
+  const spot = approaches(bow, 'a').get('b');
+  assert.equal(distance(spot, { x: 5, y: 0 }), 2, '궁병은 반격이 닿지 않는 곳에서 쏜다');
+
+  moveUnit(wood, 'a', 3, 1);
+  assert.equal(approaches(wood, 'a').size, 0, '이미 옮긴 부대는 다시 다가가지 못한다');
+  // 고른 칸에서는 정말로 칠 수 있다.
+  moveUnit(bow, 'a', spot.x, spot.y);
+  assert.ok(attack(bow, 'a', 'b').damage > 0);
 });

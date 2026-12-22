@@ -111,6 +111,9 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.2, Math.round(tile * 0.36), POPUP_COLORS.note);
   }
 
+  // 공격할 수 있는 적은 부대 위에도 붉은 테두리를 둘러 멀리서도 보이게 한다.
+  for (const mark of view.marks) if (mark.kind === 'attack') outline(ctx, px(mark), py(mark), tile, '#ff3b2a', 12);
+
   if (view.selection) outline(ctx, px(view.selection), py(view.selection), tile, '#ffd45e');
 
   for (const popup of view.popups) {

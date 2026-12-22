@@ -2,7 +2,7 @@ import { INK } from './palette.js';
 import { Pixels, curve, ellipse, limb, shape } from './pixels.js';
 import { HEROES } from './heroes.js';
 import { SHIPS } from './ships.js';
-import { arm, body, cape, face, horse, legs, scales } from './unit-parts.js';
+import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-parts.js';
 
 // 유닛은 오른쪽을 보도록 그리고, 플레이어의 상대는 좌우를 뒤집는다.
 // 발끝은 y=85 근처에 맞춰 아래쪽 병력 막대와 겹치지 않게 한다.
@@ -30,6 +30,30 @@ function westHelmet(p, team, general) {
   p.paint(limb(28, 28, 2.6, 68, 27, 2.6), team === INK.tribe ? INK.bronze : team, { tone: 0.6 });
 }
 
+// 초원의 군사는 털을 두른 모자와 뾰족한 투구를 쓰고 머리를 땋아 내린다.
+const RIDERS = new Set([INK.mongol, INK.steppe]);
+const fur = (x, y) => (Math.floor(x * 1.7 + y) % 4 === 0 ? -1.1 : 0.4);
+
+function riderHelmet(p, team, general) {
+  p.paint(curve([[31, 30], [24, 40], [23, 52], [30, 57], [36, 49], [37, 34]]), INK.hair, { tone: 0.5, detail: (x, y) => (Math.floor(y) % 5 === 0 ? -1 : 0.2) });
+  if (general) {
+    p.paint(curve([[46, 4], [36, -1], [22, 3], [14, 16], [18, 25], [24, 15], [34, 9], [46, 10]]), INK.cream, { tone: 0.3, detail: (x, y) => (Math.floor(x + y) % 5 === 0 ? -1.2 : 0.2) });
+    p.paint(shape([[29, 24], [35, 12], [45, 3], [50, 3], [59, 12], [66, 24]], { round: 0.8 }), INK.iron, { tone: 0.4, detail: (x) => (Math.floor(x) % 9 === 0 ? -1 : 0) });
+    p.paint(limb(47, 6, 2, 47, -1, 1.4), INK.bronze, { tone: 0.8 }).paint(ellipse(55, 17, 3.4, 3.4), INK.bronze, { tone: 0.9 });
+  } else {
+    p.paint(shape([[29, 24], [36, 11], [47, 3], [58, 11], [66, 24]], { round: 0.8 }), team, { tone: 0.4, detail: (x) => (Math.floor(x) % 9 === 0 ? -1 : 0) }).paint(ellipse(47, 4, 3, 3), INK.bronze, { tone: 0.8 });
+  }
+  p.paint(limb(28, 26, 5, 67, 25, 5), team === INK.mongol ? INK.hide : INK.leather, { tone: 0.5, detail: fur });
+}
+
+// 호라즘은 터번을 두르고, 장수는 그 위로 투구 끝이 솟는다.
+function turban(p, team, general) {
+  if (general) p.paint(shape([[34, 16], [47, -1], [60, 16]], { round: 0.8 }), INK.bronze, { tone: 0.6 }).paint(limb(47, 3, 1.6, 47, -2, 1.4), INK.bronze, { tone: 1 });
+  p.paint(curve([[30, 28], [22, 36], [18, 50], [24, 52], [32, 42], [36, 30]]), INK.cream, { tone: -0.2 });
+  p.paint(curve([[25, 26], [27, 14], [38, 8], [56, 8], [68, 15], [70, 26], [58, 30], [36, 30]]), INK.cream, { tone: 0.4, detail: (x, y) => (Math.floor(y + x * 0.35) % 6 === 0 ? -1.4 : 0.1) });
+  p.paint(limb(30, 27, 2.4, 67, 26, 2.4), team, { tone: 0.6 }).paint(ellipse(59, 17, 3.4, 4), team, { tone: 0.8 });
+}
+
 // 여진은 털모자, 조선 병사는 챙 넓은 전립, 왜군 병사는 삿갓처럼 생긴 진가사를 쓴다.
 function hat(p, team) {
   if (team === INK.jurchen) {
@@ -44,6 +68,14 @@ function hat(p, team) {
 }
 
 function helmet(p, team, general) {
+  if (RIDERS.has(team)) {
+    riderHelmet(p, team, general);
+    return;
+  }
+  if (team === INK.khwarezm) {
+    turban(p, team, general);
+    return;
+  }
   if ([INK.jurchen, INK.joseon, INK.wa].includes(team) && !general) {
     hat(p, team);
     return;
@@ -69,6 +101,10 @@ function helmet(p, team, general) {
 }
 
 function headband(p, team, general) {
+  if (RIDERS.has(team) || team === INK.khwarezm) {
+    helmet(p, team, false);
+    return;
+  }
   const west = WEST.has(team);
   const hair = team === INK.tribe ? INK.ginger : INK.hair;
   if (!west) p.paint(ellipse(45, 8, 6.5, 6), INK.hair);
@@ -166,8 +202,26 @@ function engineer(p, team, general) {
   arm(p, INK.cream, [61, 54], [76, 60]);
 }
 
+// 모닥불 계책을 낸 초원의 책사. 횃불을 든다.
+function firekeeper(p, team, general) {
+  gown(p, team, INK.bronze);
+  p.paint(limb(37, 49, 4.4, 59, 49, 4.4), INK.hide, { tone: 0.5, detail: fur }).paint(limb(36, 54, 6, 29, 65, 4.6), team, { tone: -0.2 });
+  p.paint(ellipse(28, 66, 4.4, 4.2), INK.skin, { tone: 0.2 });
+  face(p);
+  p.paint(curve([[52, 45], [58, 46], [58, 55], [54, 59], [51, 52]]), INK.hair, { tone: 0.4 });
+  riderHelmet(p, team, general);
+  p.paint(limb(77, 80, 2.4, 77, 36, 3.2), INK.leather, { tone: 0.6 }).paint(limb(73, 36, 2.2, 82, 36, 2.2), general ? INK.bronze : team, { tone: 0.6 });
+  p.paint(curve([[69, 34], [67, 24], [73, 19], [76, 5], [82, 16], [88, 23], [85, 34]]), INK.dawn, { tone: 0.9 });
+  p.paint(curve([[73, 34], [73, 27], [77, 17], [81, 27], [81, 34]]), INK.dawn, { tone: 2.6, edge: false });
+  arm(p, team, [61, 54], [76, 60]);
+}
+
 // 깃털 부채를 든 책사
 function strategist(p, team, general) {
+  if (RIDERS.has(team)) {
+    firekeeper(p, team, general);
+    return;
+  }
   if (WEST.has(team)) {
     engineer(p, team, general);
     return;
@@ -195,9 +249,13 @@ function healer(p, team, general) {
   gown(p, INK.cream, team);
   p.paint(limb(37, 48, 3.4, 59, 48, 3.4), team, { tone: 0.5 });
   face(p);
-  p.paint(ellipse(46, 24, 20, 16.5), INK.cream, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 32, tone: 0.2 });
-  p.paint(limb(28, 27, 3, 66, 26, 3), team, { tone: 0.6 });
-  if (!WEST.has(team)) p.paint(ellipse(33, 9, 6, 5), general ? INK.bronze : team, { tone: 0.5 });
+  if (RIDERS.has(team)) riderHelmet(p, team, false);
+  else {
+    p.paint(ellipse(46, 24, 20, 16.5), INK.cream, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 32, tone: 0.2 });
+    p.paint(limb(28, 27, 3, 66, 26, 3), team, { tone: 0.6 });
+  }
+  if (RIDERS.has(team)) p.paint(ellipse(56, 16, 3.6, 3.6), general ? INK.bronze : INK.cream, { tone: 0.9 });
+  else if (!WEST.has(team)) p.paint(ellipse(33, 9, 6, 5), general ? INK.bronze : team, { tone: 0.5 });
   else if (general) p.paint(ellipse(48, 18, 4.5, 4.5), INK.bronze, { tone: 0.8 });
   // 허리에 찬 호리병
   p.paint(ellipse(35, 71, 5.4, 5.6), INK.bamboo, { tone: 0.6 }).paint(ellipse(35, 63.5, 3.4, 3.6), INK.bamboo, { tone: 0.8 });
@@ -225,6 +283,26 @@ function cavalry(p, team, general) {
   p.paint(shape([[95, 13], [90, 23], [84, 21], [87, 15]], { round: 0.8 }), INK.steel);
   arm(p.place(0.74, 5, 0), team, [58, 53], [66, 60]);
   p.place();
+}
+
+// 달리는 말 위에서 활을 당긴다.
+function horsearcher(p, team, general) {
+  horse(p, team, general ? INK.hide : INK.ginger, { mane: general ? INK.black : INK.hair });
+  // 안장에 찬 화살통
+  p.paint(limb(27, 42, 4.6, 33, 58, 4), INK.leather, { tone: 0.5 });
+  for (const [x, y] of [[21, 31], [25, 29], [29, 30]]) p.line(INK.leather, 3, x, y, x + 2, y + 10, 1).paint(ellipse(x, y, 2, 3.4), INK.cream);
+  p.place(0.74, 5, 0);
+  if (general) cape(p, team);
+  body(p, team, general ? INK.bronze : INK.leather);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.leather).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.5 });
+  p.place(0.74, 5, 0);
+  face(p);
+  helmet(p, team, general);
+  p.place();
+  const [x, y] = drawnBow(p, 79, 32, -12, { size: 0.9 });
+  p.paint(limb(37, 42, 4.4, x, y, 3.6), team, { tone: -0.2 }).paint(ellipse(x, y, 3.2, 3.1), INK.skin, { tone: 0.4 });
+  p.paint(limb(52, 43, 4.2, 75, 34, 3.4), team, { tone: 0.2 }).paint(ellipse(78, 33, 3.3, 3.2), INK.skin, { tone: 0.5 });
 }
 
 // 몰이꾼을 태운 전투 코끼리. 장수로 나오는 수루스는 엄니 하나가 부러졌다.
@@ -272,7 +350,7 @@ function elephant(p, team, general) {
   p.place();
 }
 
-const DRAW = { infantry, archer, cavalry, elephant, strategist, healer };
+const DRAW = { infantry, archer, cavalry, horsearcher, elephant, strategist, healer };
 
 // 전용 모습이 있는 장수. 열전의 주인공은 병과가 같아도 다르게 그린다.
 export const heroes = Object.keys(HEROES);
@@ -285,7 +363,7 @@ export function drawUnit(side, type, general, flip = false, sea = !DRAW[type], h
     return p.finish(1).shadow(48, 84, 46, 4, INK.black);
   }
   (HEROES[hero]?.draw ?? DRAW[type])(p, INK[side], general);
-  return p.finish(1).shadow(46, 85, { cavalry: 40, elephant: 42 }[type] ?? 30, 5, INK.black);
+  return p.finish(1).shadow(46, 85, { cavalry: 40, horsearcher: 40, elephant: 42 }[type] ?? 30, 5, INK.black);
 }
 
 // 산 위에 세운 깃발
