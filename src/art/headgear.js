@@ -48,4 +48,4 @@ function india(p, team, general) {
   p.paint(limb(29, 27, 2.2, 67, 26, 2.2), general ? team : INK.bronze, { tone: 0.8 }).paint(ellipse(28, 42, 2.4, 3), INK.bronze, { tone: 1 });
 }
 
-export const HEADGEAR = new Map([[INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india]]);
+export const HEADGEAR = new Map([[INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek]]);

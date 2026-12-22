@@ -1,5 +1,6 @@
 import { steps } from './scenario.js';
 import { steps as alexanderSteps } from './scenario-alexander.js';
+import { steps as caesarSteps } from './scenario-caesar.js';
 import { steps as genghisSteps } from './scenario-genghis.js';
 import { steps as hannibalSteps } from './scenario-hannibal.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
@@ -55,5 +56,13 @@ export const chronicles = [
     note: '그림자를 무서워한 말을 길들인 소년에서 온 세상 끝을 꿈꾼 왕까지, 알렉산드로스의 짧고 눈부신 한평생',
     saveKey: 'yeoljeon-alexander',
     steps: alexanderSteps,
+  },
+  {
+    id: 'caesar',
+    name: '카이사르',
+    side: 'rome',
+    note: '해적에게 몸값을 올려 부른 청년에서 루비콘강을 건넌 독재관까지, 그리고 3월의 이두스에 이르는 카이사르의 한평생',
+    saveKey: 'yeoljeon-caesar',
+    steps: caesarSteps,
   },
 ];
