@@ -315,6 +315,48 @@ function caesar(p, team) {
   arm(p, INK.cream, [61, 54], [70, 57]);
 }
 
+// ---- 이성계: 붉은 술과 금빛 이마 장식의 투구, 흰 털깃, 이마와 네 발이 흰 붉은 말, 안장의 소라 나팔, 붉은 활과 흰 깃 화살
+
+function yiseonggyeHead(p) {
+  p.paint(curve([[28, 26], [20, 38], [20, 54], [32, 58], [39, 48], [40, 28]]), INK.steel, { tone: 0.1, detail: scales });
+  face(p);
+  beard(p, [[47, 45], [55, 46], [62, 43], [61, 53], [55, 61], [50, 54]]);
+  p.paint(limb(51, 42, 1.5, 44, 45, 1.1), INK.hair).paint(limb(57, 42, 1.5, 64, 44, 1.1), INK.hair);
+  p.paint(curve([[46, 5], [34, -5], [20, -3], [9, 9], [6, 24], [16, 16], [28, 10], [44, 12]], { round: 0.5 }), INK.rome, { tone: 0.6, detail: (x, y) => (Math.floor(x + y) % 5 === 0 ? -1.1 : 0.2) });
+  p.paint(ellipse(47, 24, 20.5, 18), INK.steel, { clip: (x, y) => y < 27, tone: 0.5 });
+  p.paint(limb(47, 8, 1.8, 47, -2, 1.5), INK.bronze, { tone: 1 }).paint(limb(26, 27, 3, 70, 26, 3), INK.bronze, { tone: 0.6 });
+  for (const side of [-1, 1]) p.paint(curve([[56, 22], [56 + side * 6, 12], [56 + side * 13, 11], [56 + side * 9, 22]]), INK.bronze, { tone: 1.1 });
+}
+
+function yiseonggyeBody(p, team) {
+  p.paint(curve([[36, 47], [60, 47], [66, 60], [70, 78], [58, 81], [48, 77], [38, 81], [26, 78], [30, 60]]), team, { tone: 0.3 });
+  for (let y = 57; y < 78; y += 7) for (let x = 35 - (y - 57) / 6; x < 65; x += 8) if (Math.abs(x - 48) > 3) p.paint(ellipse(x, y, 1.7, 1.7), INK.bronze, { tone: 1.2 });
+  p.paint(limb(27, 78, 1.8, 48, 77, 1.8), INK.rome, { tone: 0.6 }).paint(limb(48, 77, 1.8, 69, 78, 1.8), INK.rome, { tone: 0.6 });
+  p.paint(limb(32, 66, 2.8, 64, 66, 2.8), INK.leather, { tone: 0.6 }).paint(ellipse(48, 66, 3.8, 3.2), INK.bronze, { tone: 1.1 });
+  p.paint(limb(35, 49, 4.6, 61, 49, 4.6), INK.snow, { tone: 0.2, detail: fleece });
+}
+
+function yiseonggye(p, team) {
+  horse(p, team, INK.ginger, { mane: INK.black, socks: INK.snow, cloth: INK.bronze });
+  p.paint(ellipse(82, 36, 2.2, 5, 40), INK.snow, { tone: 0.9 });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.4, 2.4), INK.rome, { tone: 1 });
+  // 등에 멘 화살집과 흰 깃 화살
+  p.paint(limb(27, 44, 4.6, 33, 59, 4), INK.black, { tone: 0.8 }).paint(limb(26, 43, 4.6, 29, 42, 4.6), INK.bronze, { tone: 0.8 });
+  for (const [x, y] of [[22, 31], [26, 29], [30, 31]]) p.line(INK.leather, 3, x, y, x + 1, y + 10, 1).paint(ellipse(x, y, 2.2, 4), INK.snow, { tone: 0.8 });
+  p.place(0.76, 4, 1);
+  yiseonggyeBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.leather).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.6 });
+  // 안장에 매단 소라 나팔
+  p.paint(curve([[24, 58], [33, 56], [38, 62], [34, 69], [25, 68], [18, 74], [20, 65]]), INK.cream, { tone: 0.6, detail: (x, y) => (Math.floor(x + y * 0.5) % 4 === 0 ? -1 : 0.2) }).paint(ellipse(35, 63, 2.4, 3.6), INK.rome, { tone: 0.6 });
+  p.place(0.76, 4, 1);
+  yiseonggyeHead(p);
+  p.place();
+  const [x, y] = drawnBow(p, 81, 32, -12, { wood: INK.rome, tips: INK.snow });
+  p.paint(limb(36, 43, 4.6, x, y, 3.8), team, { tone: 0.1 }).paint(ellipse(x, y, 3.4, 3.2), INK.skin, { tone: 0.4 });
+  p.paint(limb(53, 43, 4.4, 76, 34, 3.6), team, { tone: 0.5 }).paint(limb(69, 36.8, 3.8, 73, 35.2, 3.7), INK.black, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
+}
+
 export const HEROES = {
   liubang: {
     draw: liubang,
@@ -378,5 +420,14 @@ export const HEROES = {
     },
     // 군단의 독수리
     flag: { ink: INK.rome, edge: INK.bronze, mark: ['#.......#', '##..#..##', '###.##.##', '#########', '.#######.', '..#####..', '...###...', '..#.#.#..', '.#######.', '....#....', '....#....'] },
+  },
+  yiseonggye: {
+    draw: yiseonggye,
+    bust(p, team) {
+      yiseonggyeBody(p, team);
+      yiseonggyeHead(p);
+    },
+    // 李
+    flag: { ink: INK.royal, edge: INK.goryeo, mark: ['....#....', '#########', '...###...', '..#.#.#..', '##..#..##', '.#######.', '.....##..', '....#....', '#########', '....#....', '..##.....'] },
   },
 };

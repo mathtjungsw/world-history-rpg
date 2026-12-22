@@ -4,10 +4,10 @@ import { armor, features, fullBeard, furCoat, goatee, hairline, head, moustache,
 
 // 칭기즈 칸 편의 인물. 칭기즈 칸(『몽달비록』)과 야율초재(『원사』)의 긴 수염 말고는 생김새가 거의 모두 게임용 각색이다.
 
-const fleece = (x, y) => (tuft(x, y) ? -1.2 : 0.5);
+export const fleece = (x, y) => (tuft(x, y) ? -1.2 : 0.5);
 
 // 귀 옆으로 둥글게 말아 묶은 머리
-function braids(p, tie = INK.rome) {
+export function braids(p, tie = INK.rome) {
   for (const side of [-1, 1]) {
     p.paint(curve([[48 + side * 20, 38], [48 + side * 29, 44], [48 + side * 31, 60], [48 + side * 27, 72], [48 + side * 21, 68], [48 + side * 23, 54]]), INK.hair, { tone: side < 0 ? 0.6 : 0.2, detail: (x, y) => (Math.floor(y + side * x * 0.5) % 6 < 1 ? -1.2 : 0.2) });
     p.paint(limb(48 + side * 22, 70, 2.2, 48 + side * 28, 71, 2.2), tie, { tone: 0.7 });
@@ -15,7 +15,7 @@ function braids(p, tie = INK.rome) {
 }
 
 // 오른쪽으로 여미는 몽골 옷
-function deel(p, team, trim = INK.bronze, collar = null) {
+export function deel(p, team, trim = INK.bronze, collar = null) {
   p.paint(curve([[2, 104], [6, 84], [22, 75], [40, 71], [56, 71], [74, 75], [90, 84], [94, 104]]), team, { detail: (x) => (Math.floor(x) % 14 === 0 ? -0.8 : 0) });
   p.paint(limb(40, 74, 2.6, 66, 88, 2.6), trim, { tone: 0.5 }).paint(limb(66, 88, 2.6, 72, 104, 2.6), trim, { tone: 0.3 });
   if (collar) p.paint(curve([[24, 76], [48, 83], [72, 76], [77, 84], [48, 95], [19, 84]]), collar, { tone: 0.5, detail: fleece });
@@ -23,27 +23,27 @@ function deel(p, team, trim = INK.bronze, collar = null) {
 }
 
 // 가죽끈으로 엮은 미늘 갑옷에 털깃을 두른다.
-function lamellar(p, team, metal, collar = INK.hide) {
+export function lamellar(p, team, metal, collar = INK.hide) {
   armor(p, team, metal);
   p.paint(curve([[24, 77], [48, 82], [72, 77], [76, 85], [48, 92], [20, 85]]), collar, { tone: 0.5, detail: fleece });
 }
 
 // 털을 두른 뾰족 모자
-function cap(p, crown, fur = INK.hide, knob = INK.rome) {
+export function cap(p, crown, fur = INK.hide, knob = INK.rome) {
   p.paint(curve([[25, 32], [31, 13], [44, 1], [52, 1], [65, 13], [71, 32], [48, 28]], { round: 0.8 }), crown, { tone: 0.4, detail: (x) => (Math.floor(Math.abs(x - 48)) % 11 === 0 ? -1 : 0) });
   p.paint(curve([[18, 39], [20, 26], [34, 20], [62, 20], [76, 26], [78, 39], [48, 34]]), fur, { tone: 0.5, detail: fleece });
   p.paint(ellipse(48, 1, 4.4, 4), knob, { tone: 0.8 });
 }
 
 // 귀 덮개까지 늘어뜨린 큰 털모자
-function flaps(p, crown, fur = INK.leather) {
+export function flaps(p, crown, fur = INK.leather) {
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 20, 28], [48 + side * 31, 34], [48 + side * 34, 58], [48 + side * 27, 70], [48 + side * 22, 58]]), fur, { tone: side < 0 ? 0.4 : 0, detail: fleece });
   p.paint(curve([[25, 30], [29, 12], [48, 5], [67, 12], [71, 30], [48, 28]]), crown, { tone: 0.4 });
   p.paint(curve([[20, 38], [23, 22], [36, 17], [60, 17], [73, 22], [76, 38], [48, 33]]), fur, { tone: 0.6, detail: fleece });
 }
 
 // 말총을 단 뾰족 투구
-function spike(p, metal, plume, fur = INK.hide) {
+export function spike(p, metal, plume, fur = INK.hide) {
   p.paint(curve([[47, -4], [32, -6], [16, 4], [9, 24], [16, 32], [23, 18], [34, 8], [48, 6]]), plume, { tone: 0.3, detail: strands });
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 22, 32], [48 + side * 30, 44], [48 + side * 28, 66], [48 + side * 18, 68], [48 + side * 20, 50]]), metal, { tone: side < 0 ? 0 : -0.4, detail: scales });
   p.paint(shape([[23, 34], [30, 15], [45, 1], [51, 1], [66, 15], [73, 34]], { round: 0.8 }), metal, { tone: 0.3, detail: (x) => (Math.floor(Math.abs(x - 48)) % 10 === 0 ? -1.2 : 0) });
@@ -52,13 +52,13 @@ function spike(p, metal, plume, fur = INK.hide) {
 }
 
 // 이마에 묶은 띠
-function bandana(p, team, hair = INK.hair) {
+export function bandana(p, team, hair = INK.hair) {
   hairline(p, 34, hair);
   p.paint(limb(25, 31, 3.6, 71, 31, 3.6), team, { tone: 0.6 }).paint(ellipse(48, 31, 3.6, 3.8), INK.bronze, { tone: 0.8 });
 }
 
 // 혼인한 부인이 쓰는 높은 모자
-function boqta(p, team, bead = INK.cream) {
+export function boqta(p, team, bead = INK.cream) {
   hairline(p, 36);
   p.paint(shape([[39, 26], [36, 4], [32, -8], [64, -8], [60, 4], [57, 26]], { round: 0.5 }), team, { tone: 0.5, detail: (x, y) => ((Math.floor(x / 4) + Math.floor(y / 4)) % 4 === 0 ? 1.2 : 0) });
   p.paint(curve([[24, 34], [28, 22], [48, 17], [68, 22], [72, 34], [48, 28]]), INK.rome, { tone: 0.5 });
@@ -72,7 +72,7 @@ function turban(p, cloth, jewel, spikeTop = false) {
   p.paint(ellipse(48, 22, 5, 6), INK.bronze, { tone: 0.8 }).paint(ellipse(48, 22, 2.8, 3.6), jewel, { tone: 0.9 });
 }
 
-const scar = (p, ink, x, y) => p.line(ink, 0, x, y, x + 6, y + 9).line(ink, 4, x + 1, y, x + 7, y + 9);
+export const scar = (p, ink, x, y) => p.line(ink, 0, x, y, x + 6, y + 9).line(ink, 4, x + 1, y, x + 7, y + 9);
 
 export const MONGOL = {
   // 몸집이 크고 이마가 넓고 수염이 길다. (『몽달비록』)

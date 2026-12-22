@@ -4,6 +4,7 @@ import { steps as caesarSteps } from './scenario-caesar.js';
 import { steps as genghisSteps } from './scenario-genghis.js';
 import { steps as hannibalSteps } from './scenario-hannibal.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
+import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -93,5 +94,17 @@ export const chronicles = [
     note: '해적에게 몸값을 올려 부른 청년에서 루비콘강을 건넌 독재관까지, 그리고 3월의 이두스에 이르는 카이사르의 한평생',
     saveKey: 'yeoljeon-caesar',
     steps: caesarSteps,
+  },
+  {
+    id: 'yiseonggye',
+    name: '이성계',
+    years: '1335~1408년',
+    era: '고려 말~조선 초',
+    place: '고려 동북면과 개경, 지리산, 한양',
+    about: '왜구와 원나라 군대를 막아 내고 조선을 세운 활의 명수.',
+    side: 'goryeo',
+    note: '까마귀 다섯 마리를 떨어뜨린 북쪽 소년에서 위화도의 장군, 그리고 조선의 첫 임금까지, 이성계의 한평생',
+    saveKey: 'yeoljeon-yiseonggye',
+    steps: yiseonggyeSteps,
   },
 ];

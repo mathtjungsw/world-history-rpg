@@ -7,7 +7,7 @@ import { features, fullBeard, furCoat, furHat, goatee, hairline, head, moustache
 // ---- 조선
 
 // 놋쇠 못을 박은 두정갑
-function studded(p, coat, trim = INK.bronze) {
+export function studded(p, coat, trim = INK.bronze) {
   p.paint(curve([[4, 104], [8, 84], [24, 75], [40, 72], [56, 72], [72, 75], [88, 84], [92, 104]]), coat, { tone: 0.1 });
   p.paint(shape([[42, 72], [54, 72], [52, 104], [44, 104]], { round: 0.3 }), coat, { tone: 0.8 });
   for (let y = 80; y < 100; y += 8) for (let x = 10 + ((y / 8) % 2) * 5; x < 90; x += 10) if (Math.abs(x - 48) > 7 && y > 72 + Math.abs(x - 48) * 0.28) p.paint(ellipse(x, y, 2, 2), trim, { tone: 1 });
@@ -16,7 +16,7 @@ function studded(p, coat, trim = INK.bronze) {
 }
 
 // 관복과 흉배
-function court(p, coat) {
+export function court(p, coat) {
   p.paint(curve([[2, 104], [6, 84], [22, 75], [40, 71], [56, 71], [74, 75], [90, 84], [94, 104]]), coat, { detail: (x) => (Math.floor(x) % 15 === 0 ? -0.7 : 0) });
   p.paint(ellipse(48, 73, 15, 6), INK.cream, { tone: 0.5 }).paint(ellipse(48, 72, 11, 5), coat, { tone: -0.6 });
   p.paint(shape([[33, 86], [63, 86], [64, 106], [32, 106]], { round: 0.2 }), INK.bronze, { tone: -0.2, detail: (x, y) => ((Math.floor(x / 3) + Math.floor(y / 3)) % 3 === 0 ? 1.4 : -0.5) });
@@ -55,7 +55,7 @@ function samo(p) {
 
 // ---- 왜
 
-function laced(p, team, metal = INK.black) {
+export function laced(p, team, metal = INK.black) {
   p.paint(curve([[8, 104], [14, 82], [36, 73], [60, 73], [82, 82], [88, 104]]), metal, { tone: 0.6, detail: (x, y) => (Math.floor(y) % 7 < 2 ? 1.2 : 0) });
   for (const side of [-1, 1]) {
     p.paint(shape([[48 + side * 26, 76], [48 + side * 44, 80], [48 + side * 48, 104], [48 + side * 26, 104]], { round: 0.5 }), team, { tone: side < 0 ? 0.3 : -0.2, detail: (x, y) => (Math.floor(y) % 6 < 1 ? -1.4 : Math.floor(x) % 4 === 0 ? -0.5 : 0.2) });
@@ -64,7 +64,7 @@ function laced(p, team, metal = INK.black) {
 }
 
 // front: 이마에 단 장식을 그리는 함수
-function kabuto(p, team, metal, front) {
+export function kabuto(p, team, metal, front) {
   for (const [side, tone] of [[-1, 0.2], [1, -0.4]]) {
     p.paint(curve([[48 + side * 22, 30], [48 + side * 36, 34], [48 + side * 41, 58], [48 + side * 29, 64], [48 + side * 25, 46]]), metal, { tone, detail: (x, y) => (Math.floor(y) % 6 < 1 ? -1.4 : 0.2) });
     p.paint(curve([[48 + side * 26, 32], [48 + side * 40, 24], [48 + side * 43, 34], [48 + side * 30, 40]]), team, { tone: tone + 0.3 });
@@ -74,14 +74,14 @@ function kabuto(p, team, metal, front) {
   p.paint(curve([[21, 35], [48, 29], [75, 35], [72, 41], [48, 36], [24, 41]], { round: 0.6 }), metal, { tone: 0.9 });
 }
 
-const crescent = (p) => p.paint(curve([[20, -2], [27, 14], [40, 24], [56, 24], [69, 14], [76, -2], [66, 8], [48, 15], [30, 8]], { round: 0.6 }), INK.bronze, { tone: 0.9 });
-const horns = (p) => {
+export const crescent = (p) => p.paint(curve([[20, -2], [27, 14], [40, 24], [56, 24], [69, 14], [76, -2], [66, 8], [48, 15], [30, 8]], { round: 0.6 }), INK.bronze, { tone: 0.9 });
+export const horns = (p) => {
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 5, 26], [48 + side * 12, 12], [48 + side * 24, -4], [48 + side * 30, -2], [48 + side * 20, 14], [48 + side * 10, 28]], { round: 0.6 }), INK.bronze, { tone: 0.8 });
   p.paint(ellipse(48, 22, 5, 5), INK.bronze, { tone: 1 });
 };
 
 // 삭발한 승려
-function monk(p, team) {
+export function monk(p, team) {
   robe(p, INK.stone);
   p.paint(curve([[12, 104], [18, 82], [32, 74], [72, 98], [70, 104]]), team, { tone: 0.2, detail: (x, y) => (Math.floor(x + y) % 12 === 0 ? -1 : 0) });
   for (let i = 0; i < 9; i += 1) p.paint(ellipse(28 + i * 5, 78 + Math.sin((i / 8) * Math.PI) * 18, 3, 3), INK.leather, { tone: 0.8 });
