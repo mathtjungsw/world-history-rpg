@@ -9,7 +9,7 @@ import { armor, features, fullBeard, furCoat, goatee, hairline, head, moustache,
 // ---- 모자와 투구
 
 // 둥근 쇠투구. 목은 비늘 드림으로 가리고 꼭대기에 깃을 꽂는다.
-function helm(p, metal, plume, trim = INK.bronze) {
+export function helm(p, metal, plume, trim = INK.bronze) {
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 21, 32], [48 + side * 31, 42], [48 + side * 32, 68], [48 + side * 21, 74], [48 + side * 22, 52]]), metal, { tone: side < 0 ? 0 : -0.4, detail: scales });
   p.paint(curve([[46, 6], [40, -4], [30, -6], [20, 0], [14, 12], [24, 8], [36, 8], [46, 12]]), plume, { tone: 0.5, detail: strands });
   p.paint(curve([[23, 35], [24, 20], [34, 9], [48, 5], [62, 9], [72, 20], [73, 35], [48, 32]], { round: 0.9 }), metal, { tone: 0.3, detail: (x) => (Math.floor(Math.abs(x - 48)) % 12 === 0 ? -1.1 : 0) });
@@ -43,7 +43,7 @@ function wrapCap(p, cloth) {
 }
 
 // 상투와 망건
-function topknot(p, hair = INK.hair) {
+export function topknot(p, hair = INK.hair) {
   hairline(p, 33, hair);
   p.paint(ellipse(48, 7, 7, 8), hair, { tone: 0.5 }).paint(limb(27, 30, 2.4, 69, 30, 2.4), INK.black, { tone: 0.8 });
 }
@@ -71,7 +71,7 @@ const quiver = (p, tip = INK.cream) => {
 const spear = (p, ink = INK.steel) => p.paint(limb(84, 14, 1.8, 80, 100, 1.8), INK.leather, { tone: 0.6 }).paint(shape([[85, -4], [90, 8], [85, 20], [80, 8]], { round: 0.8 }), ink, { tone: 0.6 });
 
 // ---- 얼굴 한 줄. 살갗, 얼굴 틀 [너비, 턱, 턱 너비], 눈썹 기울기, 눈 크기, 눈썹 굵기, 입, 코, 나머지
-function person({ skin = INK.skin, frame = [20, 73, 10], brow = 1, open = 4, thick = 2, mouth = 'calm', nose = 11, hair = INK.hair, beard = null, chin = null, lip = null, lash = false, under = null, wear, hat, over = null }) {
+export function person({ skin = INK.skin, frame = [20, 73, 10], brow = 1, open = 4, thick = 2, mouth = 'calm', nose = 11, hair = INK.hair, beard = null, chin = null, lip = null, lash = false, under = null, wear, hat, over = null }) {
   return (p, team) => {
     under?.(p, team);
     wear(p, team);
@@ -101,7 +101,7 @@ const spiked = (metal, plume, trim) => (p, team) => spike(p, metal, plume ?? tea
 const kabutos = (metal, front) => (p, team) => kabuto(p, team, metal, front);
 const scarAt = (x, y) => (p, team, skin) => scar(p, skin, x, y);
 
-const lady = (p, team) => {
+export const lady = (p, team) => {
   p.paint(curve([[22, 48], [18, 26], [30, 10], [48, 4], [66, 10], [78, 26], [74, 48], [68, 36], [58, 26], [48, 23], [38, 26], [28, 36]]), INK.hair, { tone: 0.6, detail: strands });
   p.paint(ellipse(36, 5, 12, 8, -14), INK.hair, { tone: 0.8 }).paint(ellipse(61, 5, 12, 8, 14), INK.hair, { tone: 0.6 });
   p.paint(limb(24, 4, 1.8, 73, 2, 1.8), INK.bronze, { tone: 1 }).paint(ellipse(48, 12, 4, 4), team, { tone: 1 }).paint(ellipse(74, 2, 3, 3), INK.rome, { tone: 0.8 });

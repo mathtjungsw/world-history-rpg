@@ -28,6 +28,16 @@ export const SIDES = {
   redturban: { name: '홍건적' },
   waegu: { name: '왜구' },
   royal: { name: '우왕 편' },
+  wei: { name: '조조' },
+  yellow: { name: '황건' },
+  dong: { name: '동탁' },
+  warlord: { name: '군벌' }, // 전투마다 sideNames에 이름을 적는다
+  lu: { name: '여포' },
+  hebei: { name: '원소' },
+  shu: { name: '유비' },
+  wu: { name: '손권' },
+  wuhuan: { name: '오환' },
+  guanzhong: { name: '관서' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
