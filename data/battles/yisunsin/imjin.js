@@ -37,7 +37,7 @@ export const happo = {
   bonus: within(7),
   turns: [
     { turn: 1, talk: [report(null, '같은 날 오후 네 시 무렵, 물을 긷고 나무를 하며 밤을 지낼 채비를 하는데 큰 왜선 다섯 척이 멀지 않은 바다를 지나간다는 급한 소식이 왔다. 뒤쫓으니 적은 합포에 배를 버리고 뭍으로 올랐다.'), adapted('eoyeongdam', '노 젓는 군사들이 지쳤습니다. 해가 지기 전에 끝내시지요.')] },
-    { turn: 4, effects: [weaken(0.15, 'atake-1', 'atake-2', 'atake-3')], talk: [report(null, '장수들이 힘을 모아 활을 쏘고 배를 들이받았다. 큰 배에 불이 옮겨붙었다.')] },
+    { turn: 4, effects: [weaken(0.85, 'atake-1', 'atake-2', 'atake-3')], talk: [report(null, '장수들이 힘을 모아 활을 쏘고 배를 들이받았다. 큰 배에 불이 옮겨붙었다.')] },
   ],
   focus: 'yisunsin',
 };
@@ -73,7 +73,7 @@ export const jeokjinpo = {
   bonus: alive('joseon'),
   turns: [
     { turn: 1, talk: [report(null, '8일 이른 아침, 진해 땅 고리량에 왜선이 머문다는 말을 듣고 곧 배를 띄웠다. 고성 땅 적진포에 크고 작은 왜선 열세 척이 바다 어귀에 늘어서 있었다.'), report(null, '적은 포구의 집들을 불태운 뒤였다. 우리 군사를 보고 겁을 먹어 산으로 올라갔다.')] },
-    { turn: 4, effects: [come('seki-3'), weaken(0.12, 'atake-1', 'atake-2', 'atake-3', 'atake-4')], talk: [report(null, '산에서 이신동이라는 백성이 아이를 업고 울며 내려왔다. 어제 온 적이 빼앗은 재물과 소를 배에 싣고, 밤새 술을 마시며 피리를 불었다고 했다.'), adapted('jeongun', '그 피리 소리, 오늘로 그치게 해 주마!')] },
+    { turn: 4, effects: [come('seki-3'), weaken(0.88, 'atake-1', 'atake-2', 'atake-3', 'atake-4')], talk: [report(null, '산에서 이신동이라는 백성이 아이를 업고 울며 내려왔다. 어제 온 적이 빼앗은 재물과 소를 배에 싣고, 밤새 술을 마시며 피리를 불었다고 했다.'), adapted('jeongun', '그 피리 소리, 오늘로 그치게 해 주마!')] },
   ],
   focus: 'yisunsin',
 };
@@ -146,7 +146,7 @@ export const danghangpo = {
   turns: [
     { turn: 1, talk: [report(null, '당항포 어귀에 배 네 척을 숨겨 두고 노를 재촉해 들어갔다. 양쪽 산기슭 사이로 이십 리 남짓, 큰 배 아홉 척과 작은 배들이 기슭에 매여 있었다.'), report(null, '가장 큰 배에는 삼층 누각이 있어 마치 절의 법당 같았고, 검은 물을 들인 휘장 안에 군사들이 줄지어 서 있었다.')] },
     { turn: 4, effects: [{ type: 'order', units: ['danghangCaptain', 'atake-1', 'atake-2', 'atake-3', 'atake-4', 'seki-4'], ai: 'advance' }], talk: [report('yisunsin', '적이 막다르면 배를 버리고 뭍에 오를 것이다. 물러나는 척 한쪽을 열어 주어라. 바다로 나오거든 양쪽에서 쳐라!'), report(null, '층각의 배는 과연 열린 길로 나왔다. 검은 돛을 두 개 달고, 다른 배들이 날개처럼 옆을 지켰다.')] },
-    { turn: 6, effects: [weaken(0.15, 'danghangCaptain')], talk: [report(null, '거북선이 누각 아래를 들이받고, 장수들이 쏜 불화살이 휘장과 돛에 옮겨붙었다.')] },
+    { turn: 6, effects: [weaken(0.85, 'danghangCaptain')], talk: [report(null, '거북선이 누각 아래를 들이받고, 장수들이 쏜 불화살이 휘장과 돛에 옮겨붙었다.')] },
   ],
   focus: 'yisunsin',
 };

@@ -76,6 +76,29 @@ test('이동: 아군은 지나가고 적은 지나가지 못한다', () => {
   assert.ok(!canStop(enemy, 'a', 2, 0));
 });
 
+test('이동: 적의 바로 옆 칸에 들어서면 멈춘다', () => {
+  const gap = make(['..e..', '.....', '..e..'].map((row) => row.replaceAll('e', '.')), [
+    ['a', 'cav', 'han', 0, 1], ['e', 'inf', 'chu', 2, 0], ['e2', 'inf', 'chu', 2, 2],
+  ]);
+  assert.ok(canStop(gap, 'a', 2, 1), '적 사이의 빈 칸에 설 수는 있다');
+  assert.ok(!canStop(gap, 'a', 3, 1), '그 칸을 지나 뒤로 갈 수는 없다');
+  // 처음부터 적 옆에 있던 부대는 떠날 수 있다.
+  Object.assign(getUnit(gap, 'a'), { x: 2, y: 1 });
+  assert.ok(canStop(gap, 'a', 3, 1));
+  assert.ok(canStop(gap, 'a', 4, 1));
+  // 퇴각한 적은 막지 못한다.
+  Object.assign(getUnit(gap, 'a'), { x: 0, y: 1 });
+  for (const id of ['e', 'e2']) getUnit(gap, id).troops = 0;
+  assert.ok(canStop(gap, 'a', 3, 1));
+  // 뭍의 적은 바다에 들어오지 못하므로 배를 막지 못한다.
+  const shore = createBattle({
+    rows: ['sssss', '.....'], sides: ['han', 'chu'], sea: true,
+    units: [{ id: 'a', officer: 'inf', side: 'han', x: 0, y: 0 }, { id: 'e', officer: 'inf', side: 'chu', x: 2, y: 1, ashore: true }],
+    win: [{ type: 'rout', side: 'chu' }], lose: [{ type: 'rout', side: 'han' }],
+  }, crew);
+  assert.ok(canStop(shore, 'a', 4, 0));
+});
+
 test('이동: 행동하기 전에만 취소할 수 있고 한 번만 움직인다', () => {
   const state = make(['......'], [['a', 'inf', 'han', 0, 0], ['e', 'inf', 'chu', 5, 0]]);
   moveUnit(state, 'a', 2, 0);
@@ -171,15 +194,15 @@ test('턴: 진영이 번갈아 움직이고 성에서는 자기 차례에 회복
 });
 
 test('승패: 전멸, 지정 유닛 퇴각, 탈출, 턴 제한', () => {
-  const units = [['a', 'inf', 'han', 0, 0], ['b', 'inf', 'han', 0, 1], ['e', 'inf', 'chu', 1, 0], ['e2', 'inf', 'chu', 3, 1]];
-  const rows = ['....', '....'];
+  const units = [['a', 'inf', 'han', 0, 0], ['b', 'inf', 'han', 0, 2], ['e', 'inf', 'chu', 1, 0], ['e2', 'inf', 'chu', 3, 2]];
+  const rows = ['....', '....', '....'];
 
   const rout = make(rows, units);
   getUnit(rout, 'e').troops = 1;
   attack(rout, 'a', 'e');
   assert.equal(rout.result, null);
   getUnit(rout, 'e2').troops = 1;
-  moveUnit(rout, 'b', 2, 1);
+  moveUnit(rout, 'b', 2, 2);
   attack(rout, 'b', 'e2');
   assert.equal(rout.result, 'win');
   assert.throws(() => endTurn(rout), /끝난 전투/);
@@ -190,8 +213,8 @@ test('승패: 전멸, 지정 유닛 퇴각, 탈출, 턴 제한', () => {
   attack(captain, 'e', 'a');
   assert.equal(captain.result, 'lose');
 
-  const escape = make(rows, units, { win: [{ type: 'reach', unit: 'b', cells: [[2, 1]] }] });
-  moveUnit(escape, 'b', 2, 1);
+  const escape = make(rows, units, { win: [{ type: 'reach', unit: 'b', cells: [[2, 2]] }] });
+  moveUnit(escape, 'b', 2, 2);
   wait(escape, 'a');
   assert.equal(escape.result, null, '이동을 확정하기 전에는 이기지 않는다');
   wait(escape, 'b');

@@ -112,7 +112,7 @@ export const huihepu = {
   bonus: within(7),
   turns: [
     { turn: 1, talk: [shin(null, '야호령의 뒤를 받치던 완안호사는 싸우지도 않고 선평으로 물러났다. 몽골군이 뒤쫓아 회하보에서 따라잡았다.'), adapted('jebe', '강을 건넌 지 얼마 안 되어 줄이 흐트러졌습니다. 숨 돌릴 틈을 주지 마십시오.')] },
-    { turn: 4, effects: [come('infantry-2', 'spear-2', 'archer-1', 'archer-2'), weaken(0.12, 'husha')], talk: [shin(null, '금나라 군대는 다시 크게 졌다. 호사는 겨우 몸만 빠져나갔다.')] },
+    { turn: 4, effects: [come('infantry-2', 'spear-2', 'archer-1', 'archer-2'), weaken(0.88, 'husha')], talk: [shin(null, '금나라 군대는 다시 크게 졌다. 호사는 겨우 몸만 빠져나갔다.')] },
   ],
   focus: 'genghis',
 };
@@ -183,7 +183,7 @@ export const otrar = {
   bonus: alive('mongol'),
   turns: [
     { turn: 1, talk: [yuan(null, '서역이 사신을 죽이자 칭기즈 칸이 군사를 이끌고 친히 나섰다. 먼저 오트라르성을 에워쌌다. 상인과 사신들이 목숨을 잃은 바로 그 성이었다.'), adapted('ogedei', '저 성주가 상인들의 물건을 탐내지 않았다면, 우리는 지금쯤 비단값을 흥정하고 있었을 텐데요.')] },
-    { turn: 5, effects: [weaken(0.2, 'archer-1', 'archer-2', 'archer-3', 'archer-4'), come('infantry-1', 'infantry-2', 'infantry-3')], talk: [shin(null, '성은 여러 달을 버텼다. 마침내 차가타이와 우구데이가 성을 빼앗고 성주 이날추크를 사로잡아 칭기즈 칸에게 보냈다.')] },
+    { turn: 5, effects: [weaken(0.8, 'archer-1', 'archer-2', 'archer-3', 'archer-4'), come('infantry-1', 'infantry-2', 'infantry-3')], talk: [shin(null, '성은 여러 달을 버텼다. 마침내 차가타이와 우구데이가 성을 빼앗고 성주 이날추크를 사로잡아 칭기즈 칸에게 보냈다.')] },
   ],
   focus: 'genghis',
 };
@@ -290,7 +290,7 @@ export const termez = {
   bonus: alive('mongol'),
   turns: [
     { turn: 1, talk: [shin(null, '세 아들이 우르겐치를 치러 간 사이, 칭기즈 칸은 스스로 큰 군대를 이끌고 테르메즈성을 쳤다.'), adapted('boorchu', '강을 등진 단단한 성입니다. 하지만 강을 등졌다는 건 뒷문이 없다는 말이지요.')] },
-    { turn: 4, effects: [weaken(0.2, 'archer-1', 'archer-2'), come('infantry-1', 'infantry-2')], talk: [shin(null, '성이 떨어지고, 아무다리야강 북쪽 땅이 모두 가라앉았다. 칭기즈 칸은 강을 건너 발흐로 나아갔다.')] },
+    { turn: 4, effects: [weaken(0.8, 'archer-1', 'archer-2'), come('infantry-1', 'infantry-2')], talk: [shin(null, '성이 떨어지고, 아무다리야강 북쪽 땅이 모두 가라앉았다. 칭기즈 칸은 강을 건너 발흐로 나아갔다.')] },
   ],
   focus: 'genghis',
 };
@@ -325,7 +325,7 @@ export const taliqan = {
   bonus: alive('mongol'),
   turns: [
     { turn: 1, talk: [shin(null, '칭기즈 칸은 동쪽 탈레칸의 산으로 들어가 누스라트 쿠흐라는 산성을 에워쌌다. ‘승리의 산’이라는 뜻이다. 가을에 시작한 싸움이 이듬해 봄까지 이어졌다.'), adapted('tolui', '멀리서 부르셔서 달려왔더니, 이런 바위 꼭대기입니까? 흙이라도 쌓아 올려야겠습니다.')] },
-    { turn: 4, effects: [weaken(0.25, 'archer-1', 'archer-2', 'archer-3', 'archer-4')], talk: [adapted('genghis', '나무와 흙을 겹겹이 쌓아라. 산이 높으면 우리도 산을 만들면 된다.')] },
+    { turn: 4, effects: [weaken(0.75, 'archer-1', 'archer-2', 'archer-3', 'archer-4')], talk: [adapted('genghis', '나무와 흙을 겹겹이 쌓아라. 산이 높으면 우리도 산을 만들면 된다.')] },
   ],
   focus: 'genghis',
 };
@@ -359,7 +359,7 @@ export const bamiyan = {
   bonus: alive('mongol'),
   turns: [
     { turn: 1, talk: [shin(null, '칭기즈 칸은 힌두쿠시산맥을 넘어 바미안에 이르렀다. 차가타이의 아들 무투겐이 성벽 아래에서 날아온 화살에 맞아 숨졌다. 할아버지가 몹시 아끼던 손자였다.'), adapted('chagatai', '……무투겐이 보이지 않습니다. 아버지, 왜 아무 말씀도 없으십니까?')] },
-    { turn: 4, effects: [weaken(0.15, 'archer-1', 'archer-2', 'fortLord'), come('infantry-1', 'archer-3')], talk: [adapted(null, '칭기즈 칸은 슬픔을 말하지 않았다. 대신 투구를 벗고 맨 앞으로 나아갔다.')] },
+    { turn: 4, effects: [weaken(0.85, 'archer-1', 'archer-2', 'fortLord'), come('infantry-1', 'archer-3')], talk: [adapted(null, '칭기즈 칸은 슬픔을 말하지 않았다. 대신 투구를 벗고 맨 앞으로 나아갔다.')] },
   ],
   focus: 'genghis',
 };
