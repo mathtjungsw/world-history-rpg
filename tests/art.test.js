@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { sampleBattle } from '../data/battles/sample.js';
+import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { INK } from '../src/art/palette.js';
 import { SIZE } from '../src/art/pixels.js';
 import { PORTRAITS, drawPortrait } from '../src/art/portraits.js';
 import { SCENES, drawScene } from '../src/art/scenes.js';
 import { drawTerrain, terrainName } from '../src/art/terrain.js';
-import { drawFlag, drawPerson, drawUnit } from '../src/art/units.js';
+import { drawFlag, drawPerson, drawUnit, heroes } from '../src/art/units.js';
 import { SIDES, TERRAIN, TYPES } from '../src/battle/rules.js';
 
 const filled = (art) => {
@@ -38,6 +39,33 @@ test('모든 병과와 진영의 유닛을 그리고, 병력 막대 자리는 �
   }
 });
 
+const key = (art) => Buffer.from(art.toRGBA()).toString('base64');
+
+test('바다에서는 모든 병과가 배로 나오고, 책략가와 치료사의 배도 서로 다르다', () => {
+  const arts = ['panok', 'turtle', 'seki', 'atake', 'strategist', 'healer'].map((type) => {
+    const art = drawUnit('joseon', type, true, false, true);
+    assert.equal(filled(art.toRGBA().slice(SIZE * 89 * 4)), 0, type);
+    return key(art);
+  });
+  assert.equal(new Set(arts).size, arts.length);
+  assert.notEqual(key(drawUnit('joseon', 'healer', true, false, true)), key(drawUnit('joseon', 'healer', true)));
+});
+
+test('열전의 주인공은 병과가 같은 다른 장수와 다른 모습이다. 땅에서도 배에서도 마찬가지다', () => {
+  assert.deepEqual([...heroes].sort(), chronicles.filter(({ steps }) => steps).map(({ id }) => id).sort());
+  for (const side of ['han', 'joseon']) {
+    const ships = heroes.map((id) => key(drawUnit(side, 'panok', true, false, true, id)));
+    assert.equal(new Set([...ships, key(drawUnit(side, 'panok', true, false, true))]).size, heroes.length + 1);
+    for (const id of heroes) {
+      const { type } = officers[id];
+      const art = drawUnit(side, type, true, false, false, id);
+      assert.notEqual(key(art), key(drawUnit(side, type, true)), id);
+      assert.notEqual(key(art), key(drawUnit(side, type, true, true, false, id)), `${id}: 왼쪽을 볼 때`);
+      for (const one of [art, drawUnit(side, 'panok', true, false, true, id)]) assert.equal(filled(one.toRGBA().slice(SIZE * 89 * 4)), 0, `${id}: 발이 너무 낮다`);
+    }
+  }
+});
+
 test('모든 장수에게 초상화가 있고 서로 다르다', () => {
   assert.deepEqual(Object.keys(officers).filter((id) => !PORTRAITS.includes(id)), []);
   const arts = PORTRAITS.map((id) => drawPortrait(id, 'han').toRGBA());
@@ -46,7 +74,7 @@ test('모든 장수에게 초상화가 있고 서로 다르다', () => {
 });
 
 test('임시 맵의 모든 지형을 빈틈없이 그린다', () => {
-  const { rows } = sampleBattle;
+  const rows = [...sampleBattle.rows, 'sssssswwssssss', 'swwsssssssssws'];
   const names = new Set(['', 'snow', 'fog', 'night'].flatMap((theme) => rows.flatMap((row, y) => [...row].map((mark, x) => terrainName(rows, x, y, theme)))));
   assert.deepEqual(new Set([...names].map((name) => name.split(':')[1])), new Set(Object.keys(TERRAIN)));
   for (const name of names) {

@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편을 구현했다. 편마다 전투 8개와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편을 구현했다. 이순신 편은 아직 main에 없다(아래 기록). 편마다 전투 8개와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 맵 타일, 유닛, 초상화 모두 96×96 코드 생성 도트로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,14 +12,26 @@
 
 ## 작업 기록
 
+### 2026-12-22 Claude: 이순신 편, 바다 전투, 주인공 전용 모습
+
+- 브랜치: `claude/yi-sunsin` (main에는 아직 병합하지 않았다)
+- 변경 파일: data/(battles/yisunsin/, stories/yisunsin/, scenario-yisunsin.js, chronicles.js, officers.js, people.js), src/battle/(rules.js, state.js, events.js), src/ui/muster-screen.js, src/art/(ships.js, heroes.js, unit-parts.js, portraits-joseon.js 새 파일, units.js, scenes.js, terrain.js, portraits.js, palette.js, index.js), sw.js, tests/(art, battle, scenario), README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 다음 열전으로 이순신을 만든다. 열전 주인공은 병종이 같아도 전투 캐릭터가 달라 보이게 하고 앞 열전에도 반영한다.
+- 내용: 전투 8개(땅 1, 바다 7)와 이야기 22개, 초상화 34종, 배경 9종, 배 그림. 유방·항우·한니발·이순신의 전투 그림을 땅과 배 모두 따로 그렸다. 앞 세 열전은 이 그림만 바뀌고 능력치, 전투 자료, 난이도, 저장은 그대로다.
+- Claude 제안: 장면과 전투 구성, 바다 전투와 배의 규칙(DEVELOPMENT_PLAN.md 4절), 주인공의 생김새(7절)
+- 원문 대조: 위키문헌 『이충무공전서』와 대조했다. 각색한 부분은 DEVELOPMENT_PLAN.md 5절에 있다.
+- 난이도: 추천 구성의 자동 전투는 전투마다 14~23번 지고 이긴다. 고를 수 있는 모든 구성이 10번 이상 진다. 직접 조작을 흉내 내면 0~7번 지고 이긴다. 사람이 해 본 난이도는 아직 모른다.
+- 검증: `npm test` 97개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기로 출전 화면, 자동 전투, 도중에 다시 열기, 다른 열전의 장수를 배에 태우기를 확인했다. 모든 이야기가 화면에 들어가고, 여덟 전투를 이긴 뒤 다음 이야기로 이어지며, 끝에 이순신을 얻는 것도 확인했다. 실제 기기와 Safari에서는 확인하지 않았다.
+- 남은 일: 병합과 공개 주소 확인, 실제 휴대폰 확인, 난이도 의견
+
 ### 2026-12-22 Claude: 새로고침 버튼과 새 판 알림
 
-- 브랜치: `claude/refresh-button` (main에는 아직 병합하지 않았다)
+- 브랜치: `claude/refresh-button` (PR #7로 main에 병합했고(7297c2f) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 변경 파일: src/(update.js 새 파일, app.js, main.js), style.css, sw.js, tests/pwa.test.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 설치형이라 업데이트되면 새로고침할 버튼이 있어야 한다.
 - 내용: 처음 화면과 메뉴에 ‘새로고침’을 두었다. 새 판이 나오면 ‘새 판으로 바꾸기’로 바뀌고 메뉴 버튼에 점이 생긴다. 저절로 새로고침하지는 않는다. 저장할 수 없는 브라우저에서는 한 번 더 묻는다.
 - 검증: `npm test` 88개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기로, 전투 중에 새 판을 올려 알림, 바꾸기, 진행 이어 하기, 인터넷이 끊긴 채 누르기를 확인했다.
-- 남은 일: 병합과 공개 주소 확인, 실제로 설치한 앱에서 확인
+- 남은 일: 실제로 설치한 앱에서 확인
 
 ### 2026-12-22 Claude: 난이도 올리기
 

@@ -1,6 +1,7 @@
 import { steps } from './scenario.js';
 import { steps as hannibalSteps } from './scenario-hannibal.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
+import { steps as yisunsinSteps } from './scenario-yisunsin.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // saveKey는 저장에 쓰므로 바꾸지 않는다. id는 주인공의 장수 이름이고, 끝까지 보면 그 장수를 얻는다.
@@ -28,5 +29,13 @@ export const chronicles = [
     note: '코끼리와 함께 알프스를 넘어 로마를 뒤흔든 카르타고의 장군, 한니발의 한평생',
     saveKey: 'yeoljeon-hannibal',
     steps: hannibalSteps,
+  },
+  {
+    id: 'yisunsin',
+    name: '이순신',
+    side: 'joseon',
+    note: '북쪽 끝의 만호에서 삼도수군통제사까지, 거북선과 함께 바다를 지킨 이순신의 한평생',
+    saveKey: 'yeoljeon-yisunsin',
+    steps: yisunsinSteps,
   },
 ];

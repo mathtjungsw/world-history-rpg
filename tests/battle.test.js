@@ -280,3 +280,36 @@ test('책략가와 치료사: 책략이 한 칸 더 멀리 닿고, 상성이 없
     for (const other of Object.keys(TYPES)) assert.equal(advantage({ type }, { type: other }), 1);
   }
 });
+
+test('바다: 배는 물에서만, 땅에 있는 부대는 땅에서만 움직이고, 거센 물살에서는 느려진다', () => {
+  const state = createBattle({
+    rows: ['....r', 'sswss', 'sssss'],
+    sides: ['joseon', 'wa'],
+    sea: true,
+    units: [
+      { officer: 'jeongun', side: 'joseon', x: 0, y: 1 },
+      { officer: 'yieonryang', side: 'joseon', x: 0, y: 2 },
+      { officer: 'uineung', side: 'joseon', x: 1, y: 2 },
+      { id: 'hill', officer: 'soldierArcher', side: 'wa', x: 1, y: 0, ashore: true },
+      { id: 'ship', officer: 'soldierSeki', side: 'wa', x: 4, y: 2 },
+    ],
+    win: [], lose: [],
+  }, officers);
+  assert.deepEqual(state.units.map(({ type }) => type), ['panok', 'turtle', 'healer', 'archer', 'seki']);
+  for (const { x, y } of reachable(state, 'jeongun').values()) assert.ok(y > 0, `${x},${y}`);
+  for (const { x, y } of reachable(state, 'hill').values()) assert.equal(y, 0, `${x},${y}`);
+  assert.equal(reachable(state, 'jeongun').get('2,1').cost, 3);
+  assert.ok(attackTargets(state, 'jeongun').some(({ id }) => id === 'hill'), '판옥선은 두 칸 떨어진 기슭도 친다');
+  assert.ok(attackTargets(state, 'hill').some(({ id }) => id === 'jeongun'));
+  const place = (x, y) => ({ rows: ['..', 'ss'], sides: ['joseon', 'wa'], sea: true, units: [{ officer: 'jeongun', side: 'joseon', x, y }], win: [], lose: [] });
+  assert.throws(() => createBattle(place(0, 0), officers));
+  assert.throws(() => createBattle({ ...place(0, 1), sea: false }, officers), '배가 없으면 바다에 설 수 없다');
+});
+
+test('배의 상성: 거북선은 세키부네에, 세키부네는 판옥선에, 판옥선은 아타케부네에 강하다', () => {
+  for (const [strong, weak] of [['turtle', 'seki'], ['seki', 'panok'], ['panok', 'atake']]) {
+    assert.ok(advantage({ type: strong }, { type: weak }) > 1);
+    assert.ok(advantage({ type: weak }, { type: strong }) < 1);
+  }
+  assert.equal(advantage({ type: 'turtle' }, { type: 'atake' }), 1);
+});

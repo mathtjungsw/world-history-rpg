@@ -1,5 +1,6 @@
 import { INK } from './palette.js';
 import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
+import { SHIPS } from './ships.js';
 import { FULL, flat, roof, tree } from './terrain.js';
 
 // 이야기 배경. 화면 모양에 따라 가장자리가 잘리므로 중요한 것은 가운데에 둔다.
@@ -83,6 +84,31 @@ function siege(team) {
     p.paint(shape([[x, y - 5 * size], [x + 5 * size, y + 10 * size], [x - 5 * size, y + 10 * size]], { round: 0.3 }), INK.dawn, { tone: 1.6 });
   }
   return p;
+}
+
+// 배 한 척. (x, y)는 물에 닿는 자리의 가운데다.
+function ship(p, type, team, x, y, size, general = false) {
+  const one = new Pixels().place(size, x - 48 * size, y - 84 * size);
+  SHIPS[type](one, team, general);
+  return p.over(one.finish(1));
+}
+
+const waves = (p, ink, top, tone = 0) => p.paint(flat(0, top, SIZE, SIZE - top), ink, {
+  tone, detail: (x, y) => (cloud(x * 0.4, y * 2.6, 8, 5) - 0.5) * 2.8 - (y - top) * 0.01,
+});
+
+function starry() {
+  const p = sky(INK.night, (y) => y / 34);
+  for (let i = 0; i < 26; i += 1) p.dot(INK.cream, 3, Math.floor(noise(i, 1, 6) * SIZE), Math.floor(noise(i, 2, 6) * 40));
+  return p;
+}
+
+// 달빛이 비친 물결
+function glitter(p, x, top) {
+  for (let i = 0; i < 26; i += 1) {
+    const y = top + i * 1.7;
+    p.dot(INK.cream, 2 + (i % 3), Math.round(x + (noise(i, 3, 9) - 0.5) * (10 + i)), Math.round(y), 3 + (i % 4), 1);
+  }
 }
 
 const DRAW = {
@@ -242,6 +268,130 @@ const DRAW = {
     p.paint(ellipse(48, 54, 11, 6), INK.carthage, { tone: 0.3 }).paint(ellipse(62, 56, 5, 7), INK.hide, { tone: 0.8 });
     p.paint(limb(48, 40, 3.6, 48, 50, 4.6), INK.carthage, { tone: 0.5 }).paint(ellipse(48, 35, 4, 4), INK.skin, { tone: 0.4 }).paint(ellipse(47.5, 32.6, 4.4, 3), INK.bronze, { tone: 0.8 });
     p.paint(flat(32, 74, 48, 5), INK.water, { tone: -0.6, detail: (x, y) => (cloud(x * 0.5, y * 2, 12, 5) - 0.5) * 2.6, edge: false });
+    return p;
+  },
+  joseonCamp: () => camp(INK.joseon),
+  // 배가 늘어선 좌수영 포구
+  joseonPort() {
+    const p = sky(INK.far, (y) => 1.6 + y / 34);
+    ridge(p, INK.far, 44, 24, 5, 0.6);
+    ridge(p, INK.leaf, 56, 14, 9, -0.4);
+    p.paint(flat(16, 46, 40, 9), INK.stone, { tone: -0.2, detail: (x, y) => (x % 7 < 1 || y % 4 < 1 ? -0.8 : 0) });
+    p.paint(flat(24, 36, 24, 11), INK.cream, { tone: -0.8 });
+    for (const x of [25, 32, 40, 47]) p.paint(limb(x, 37, 1.3, x, 46, 1.3), INK.rome, { tone: -0.2 });
+    roof(p, 36, 27, 13, 20, 9);
+    for (const x of [18, 54, 62]) banner(p, INK.joseon, x, 32, 20);
+    waves(p, INK.water, 56, -0.2);
+    ship(p, 'panok', INK.joseon, 70, 74, 0.5);
+    ship(p, 'panok', INK.joseon, 32, 86, 0.62, true);
+    return p;
+  },
+  // 지붕을 덮고 용머리를 단 거북선
+  turtleShip() {
+    const p = sky(INK.dawn, (y) => 1 + y / 20);
+    p.paint(ellipse(24, 30, 7, 7), INK.dawn, { tone: 3 });
+    ridge(p, INK.far, 54, 14, 7, 0.5);
+    waves(p, INK.water, 54, -0.3);
+    ship(p, 'panok', INK.joseon, 78, 62, 0.28);
+    ship(p, 'panok', INK.joseon, 18, 64, 0.32);
+    return ship(p, 'turtle', INK.joseon, 48, 86, 0.82, true);
+  },
+  // 섬 사이를 지나는 판옥선들
+  joseonSea() {
+    const p = sky(INK.far, (y) => 2 + y / 40);
+    ridge(p, INK.far, 44, 18, 4, 0.8);
+    p.paint(curve([[62, 48], [70, 38], [80, 33], [92, 37], [104, 46], [104, 52], [60, 52]]), INK.leaf, { tone: -0.3, detail: (x, y) => (cloud(x, y, 8, 3) - 0.5) * 2 });
+    p.paint(curve([[-6, 50], [2, 42], [12, 41], [20, 50]]), INK.leaf, { tone: -0.5, detail: (x, y) => (cloud(x, y, 8, 4) - 0.5) * 2 });
+    waves(p, INK.water, 49, 0);
+    ship(p, 'panok', INK.joseon, 28, 62, 0.34);
+    ship(p, 'panok', INK.joseon, 74, 66, 0.4);
+    return ship(p, 'panok', INK.joseon, 46, 88, 0.7, true);
+  },
+  // 한산도의 달밤과 수루
+  moonSea() {
+    const p = starry();
+    p.paint(ellipse(64, 20, 9, 9), INK.cream, { tone: 1.4 });
+    ridge(p, INK.night, 52, 18, 6, 1);
+    waves(p, INK.night, 50, 0.6);
+    glitter(p, 64, 51);
+    p.paint(curve([[-4, 100], [-4, 60], [16, 58], [36, 64], [48, 76], [54, 100]]), INK.rock, { tone: -1.6, detail: (x, y) => (cloud(x, y, 8, 3) - 0.5) * 2 });
+    for (const x of [14, 24, 34]) p.paint(limb(x, 40, 1.5, x, 64, 1.7), INK.rome, { tone: -1.2 });
+    p.paint(flat(10, 53, 28, 3), INK.leather, { tone: -0.6 }).paint(limb(10, 48, 1, 38, 48, 1), INK.leather, { tone: -0.4 });
+    p.paint(limb(25, 43, 3, 25, 53, 4), INK.joseon, { tone: 0.2 }).paint(ellipse(25, 39, 3, 3), INK.skin, { tone: 0.2 }).paint(limb(31, 36, 0.8, 30, 54, 0.8), INK.steel);
+    roof(p, 24, 28, 11, 20, 9);
+    return p;
+  },
+  // 의금부의 옥
+  jail() {
+    const p = new Pixels();
+    p.paint(FULL, INK.stone, { tone: -1.9, detail: (x, y) => (y % 14 < 1 || (x + Math.floor(y / 14) * 9) % 19 < 1 ? -0.8 : 1.6 - Math.hypot(x - 60, y - 24) / 30) });
+    p.paint(flat(0, 74, SIZE, 22), INK.sand, { tone: -1.7, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.4 });
+    p.paint(flat(52, 16, 18, 14), INK.night, { tone: 0.6 });
+    p.paint(ellipse(63, 22, 3.6, 3.6), INK.cream, { tone: 1 });
+    p.paint(shape([[52, 30], [70, 30], [58, 82], [18, 82]], { round: 0 }), INK.stone, { tone: -0.5, edge: false, clip: (x, y) => y > 74 || (Math.floor(x) + Math.floor(y)) % 2 });
+    // 흰옷을 입고 앉은 사람
+    p.paint(curve([[30, 84], [32, 68], [39, 61], [49, 61], [56, 68], [58, 84], [44, 88]]), INK.cream, { tone: 0.3 });
+    p.paint(ellipse(44, 53, 6.5, 7.5), INK.skin).paint(curve([[37, 53], [37, 45], [44, 42], [51, 45], [51, 52], [44, 47]]), INK.hair).paint(ellipse(44, 41, 3, 3), INK.hair);
+    p.paint(curve([[40, 57], [48, 57], [46, 66], [42, 66]]), INK.hair, { tone: 0.4 });
+    for (let x = 4; x < SIZE; x += 13) p.paint(limb(x, -2, 2.4, x, 98, 2.4), INK.leather, { tone: -0.3 });
+    for (const y of [10, 78]) p.paint(limb(-2, y, 2.4, 98, y, 2.4), INK.leather, { tone: -0.1 });
+    return p;
+  },
+  // 관아의 마당
+  joseonHall() {
+    const p = sky(INK.far, (y) => 1.8 + y / 40);
+    ridge(p, INK.leaf, 48, 22, 6, 0);
+    p.paint(flat(0, 70, SIZE, 26), INK.sand, { tone: -0.5, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.2 });
+    p.paint(flat(10, 64, 76, 8), INK.stone, { tone: 0.2, detail: (x) => (Math.floor(x) % 11 === 0 ? -0.9 : 0) });
+    p.paint(flat(14, 42, 68, 23), INK.cream, { tone: -0.4 });
+    for (const x of [27, 58]) p.paint(flat(x - 9, 46, 18, 18), INK.cream, { tone: 0.5, detail: (px, py) => (Math.floor(px) % 4 === 0 || Math.floor(py) % 5 === 0 ? -1.6 : 0) });
+    p.paint(flat(39, 44, 11, 21), INK.leather, { tone: -1.1 });
+    for (const x of [15, 37, 51, 81, 69]) p.paint(limb(x, 42, 1.9, x, 65, 1.9), INK.rome, { tone: -0.2 });
+    p.paint(flat(12, 39, 72, 4), INK.leaf, { tone: 0.4 });
+    roof(p, 48, 20, 28, 48, 21);
+    for (const x of [22, 74]) banner(p, INK.joseon, x, 54, 26);
+    return p;
+  },
+  // 두만강가의 목책
+  frontier() {
+    const p = sky(INK.far, (y) => 1 + y / 30);
+    ridge(p, INK.far, 46, 22, 8, 0.3);
+    waves(p, INK.water, 44, -0.6);
+    p.paint(curve([[-4, 100], [-4, 60], [24, 55], [60, 57], [100, 53], [100, 100]]), INK.grass, { tone: -0.8, detail: (x, y) => (cloud(x, y, 8, 2) - 0.5) * 1.8 });
+    p.paint(flat(4, 76, 88, 20), INK.bamboo, { tone: -0.3, detail: (x, y) => (Math.floor(x + y * 0.4) % 4 === 0 ? -1.2 : (Math.floor(y) % 6) * 0.15) });
+    hut(p, 34, 72, 0.7);
+    hut(p, 60, 70, 0.6);
+    banner(p, INK.joseon, 48, 34, 34);
+    for (let x = 6; x < 94; x += 5) p.paint(shape([[x - 2, 90], [x - 2, 70], [x, 65], [x + 2, 70], [x + 2, 90]], { round: 0.7 }), INK.leather, { tone: 0.2 });
+    p.paint(limb(4, 77, 1.3, 92, 77, 1.3), INK.leather, { tone: 0.8 });
+    return p;
+  },
+  // 물살이 소용돌이치는 명량의 좁은 물목
+  strait() {
+    const p = sky(INK.far, (y) => 1 + y / 34);
+    ridge(p, INK.far, 44, 14, 5, 0.4);
+    waves(p, INK.water, 42, -0.5);
+    for (const [x, size] of [[34, 0.16], [44, 0.18], [54, 0.16], [64, 0.18]]) ship(p, x === 44 ? 'atake' : 'seki', INK.wa, x, 47 + (x % 3), size);
+    p.paint(curve([[-6, 30], [8, 28], [18, 40], [26, 54], [16, 70], [22, 100], [-6, 100]]), INK.rock, { tone: -0.5, detail: (x, y) => (cloud(x * 1.4, y * 0.7, 8, 8) - 0.5) * 2.4 });
+    p.paint(curve([[102, 26], [88, 28], [80, 40], [72, 52], [82, 68], [78, 100], [102, 100]]), INK.rock, { tone: -0.9, detail: (x, y) => (cloud(x * 1.4, y * 0.7, 8, 9) - 0.5) * 2.4 });
+    for (const [x, y, r] of [[36, 60, 9], [62, 66, 8], [30, 84, 7], [66, 88, 10]]) {
+      p.paint(ellipse(x, y, r, r * 0.4), INK.snow, { tone: -0.2, edge: false, detail: (px, py) => (Math.sin(Math.hypot(px - x, (py - y) * 2.4) * 1.5) > 0 ? -2.2 : 0.8) });
+    }
+    return ship(p, 'panok', INK.joseon, 49, 84, 0.52, true);
+  },
+  // 불타는 배로 붉게 물든 밤바다
+  fireSea() {
+    const p = starry();
+    ridge(p, INK.night, 46, 16, 6, 0.8);
+    waves(p, INK.night, 46, 0.5);
+    for (const [type, x, y, size] of [['seki', 22, 58, 0.36], ['atake', 72, 62, 0.46], ['seki', 46, 52, 0.24]]) {
+      ship(p, type, INK.wa, x, y, size);
+      const h = 60 * size;
+      p.paint(curve([[x - h * 0.5, y - 4], [x - h * 0.6, y - h * 0.6], [x - h * 0.2, y - h * 0.8], [x, y - h * 1.5], [x + h * 0.25, y - h * 0.8], [x + h * 0.6, y - h * 0.7], [x + h * 0.5, y - 4]]), INK.dawn, { tone: 1.2, detail: (px, py) => (cloud(px * 2, py, 8, 3) - 0.5) * 2.4 });
+      for (let i = 0; i < 9; i += 1) p.dot(INK.dawn, 3, Math.round(x + (noise(i, x, 2) - 0.5) * h * 1.5), Math.round(y + 2 + i * 2), 4, 1);
+      p.paint(ellipse(x + 4, y - h * 1.8, h * 0.4, h * 0.26), INK.iron, { tone: -0.8, edge: false });
+    }
+    ship(p, 'panok', INK.joseon, 26, 90, 0.5, true);
     return p;
   },
 };

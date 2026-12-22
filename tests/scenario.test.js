@@ -17,6 +17,9 @@ import { zama } from '../data/battles/hannibal/zama.js';
 import { dongcheng } from '../data/battles/xiangyu/dongcheng.js';
 import { gaixia as breakout } from '../data/battles/xiangyu/gaixia.js';
 import { julu } from '../data/battles/xiangyu/julu.js';
+import { hansando } from '../data/battles/yisunsin/hansando.js';
+import { myeongnyang } from '../data/battles/yisunsin/myeongnyang.js';
+import { noryang } from '../data/battles/yisunsin/noryang.js';
 import { gaixia } from '../data/battles/gaixia.js';
 import { pengcheng } from '../data/battles/pengcheng.js';
 import { decide, nextToAct } from '../src/ai/decide.js';
@@ -316,7 +319,7 @@ test('저장 칸: 저절로 저장되는 자리와 열전이 다른 저장에 �
 test('열전 목록: 이름과 초상화가 있고, 이미 올린 저장 이름을 그대로 쓴다', () => {
   for (const { id, name } of chronicles) assert.equal(officers[id].name, name);
   const ready = chronicles.filter((one) => one.steps);
-  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang'], ['xiangyu', 'yeoljeon-xiangyu'], ['hannibal', 'yeoljeon-hannibal']]);
+  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang'], ['xiangyu', 'yeoljeon-xiangyu'], ['hannibal', 'yeoljeon-hannibal'], ['yisunsin', 'yeoljeon-yisunsin']]);
   assert.equal(ready[0].steps, steps);
   // 끝까지 보면 id의 장수를 얻는다.
   for (const { id } of ready) assert.ok(officers[id] && !officers[id].soldier && people[id], id);
@@ -470,4 +473,42 @@ test('내 장수: 저장할 수 없거나 저장이 깨졌어도 오류가 나�
   for (const text of ['{깨짐', '{"version":9}', '{"version":1}', '{"version":1,"officers":{"liubang":null}}']) {
     assert.deepEqual(createCollection({ getItem: () => text }, ['liubang']).all(), {});
   }
+});
+
+test('한산도: 둘째 턴에 학익진을 펴면 왜군은 한 차례 움직이지 못한다', () => {
+  const state = createBattle(hansando, officers);
+  startEvents(state, hansando);
+  endTurn(state);
+  assert.ok(state.units.some((unit) => canAct(state, unit)));
+  endTurn(state);
+  startEvents(state, hansando);
+  endTurn(state);
+  assert.ok(state.units.every((unit) => !canAct(state, unit)));
+});
+
+test('명량: 첫 차례에는 이순신만 움직이고, 넷째 턴에 물살이 바뀌어 왜군의 힘이 떨어진다', () => {
+  const state = createBattle(myeongnyang, officers);
+  startEvents(state, myeongnyang);
+  assert.deepEqual(state.units.filter((unit) => canAct(state, unit)).map(({ id }) => id), ['yisunsin']);
+  const power = getUnit(state, 'kurushima').attack;
+  for (let turn = 2; turn <= 4; turn += 1) {
+    endTurn(state);
+    endTurn(state);
+    startEvents(state, myeongnyang);
+    assert.ok(canAct(state, getUnit(state, 'anwi')), `${turn}턴부터 안위도 싸운다`);
+  }
+  assert.ok(getUnit(state, 'kurushima').attack < power);
+});
+
+test('노량: 밤에 기습하여 왜군은 첫 차례를 쉰다', () => {
+  const state = createBattle(noryang, officers);
+  startEvents(state, noryang);
+  endTurn(state);
+  assert.ok(state.units.every((unit) => !canAct(state, unit)));
+});
+
+test('이순신 편: 다른 열전의 장수도 바다에서는 배를 탄다', () => {
+  const guests = [{ officer: 'xiangyu', level: 40 }, { officer: 'hannibal', level: 40 }];
+  const state = createBattle({ ...hansando, units: [...hansando.units, ...guests.map((one, x) => ({ ...one, side: 'joseon', x, y: 9 }))] }, officers);
+  for (const { officer } of guests) assert.deepEqual([getUnit(state, officer).type, getUnit(state, officer).afloat], ['panok', true]);
 });
