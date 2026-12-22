@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
 import { createInstaller } from '../src/install.js';
+import { appHeight } from '../src/viewport.js';
 import { createUpdater } from '../src/update.js';
 
 const root = new URL('../', import.meta.url);
@@ -147,4 +148,12 @@ test('새 판: 열린 화면보다 늦게 배포한 것이 있을 때만 한 번
   assert.equal(updater.ready(), true);
   await look();
   assert.deepEqual([asks, told], [4, 1]);
+});
+
+const SCREEN = 960;
+test('설치한 앱: 휴대폰이 화면 높이를 상태 표시줄까지 넣어 알려 주면 그만큼 뺀다', () => {
+  assert.ok(appHeight({ inner: SCREEN, screen: SCREEN, installed: true }) <= SCREEN - 42);
+  assert.equal(appHeight({ inner: 894, screen: SCREEN, installed: true }), 894, '맞게 알려 주면 그대로 쓴다');
+  assert.equal(appHeight({ inner: SCREEN, visual: 918, screen: SCREEN, installed: true }), 918);
+  assert.equal(appHeight({ inner: SCREEN, screen: SCREEN, installed: false }), SCREEN, '브라우저에서는 그대로 쓴다');
 });

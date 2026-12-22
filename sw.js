@@ -93,6 +93,7 @@ const FILES = [
   'src/art/unit-parts.js',
   'src/art/units.js',
   'src/battle/actions.js',
+  'src/battle/approach.js',
   'src/battle/combat.js',
   'src/battle/events.js',
   'src/battle/growth.js',
@@ -109,12 +110,14 @@ const FILES = [
   'src/save.js',
   'src/ui/battle-screen.js',
   'src/ui/choices.js',
+  'src/ui/command.js',
   'src/ui/map-input.js',
   'src/ui/muster-screen.js',
   'src/ui/officer-card.js',
   'src/ui/panel.js',
   'src/ui/story-screen.js',
   'src/update.js',
+  'src/viewport.js',
 ];
 
 self.addEventListener('install', (event) => {

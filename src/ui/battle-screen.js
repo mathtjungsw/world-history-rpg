@@ -2,8 +2,9 @@ import { musterOf, pickedIn } from '../battle/muster.js';
 import { usableBattle } from '../save.js';
 import { decide, nextToAct } from '../ai/decide.js';
 import { prepareArt } from '../art/index.js';
+import { approaches } from '../battle/approach.js';
 import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
-import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
+import { forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
 import { checkBonus, outcomeOf, startEvents, victoryOf } from '../battle/events.js';
 import { canLearn, EXP, expFor, expGained, levelUps, rosterOf } from '../battle/growth.js';
 import { reachable } from '../battle/movement.js';
@@ -12,6 +13,7 @@ import { createBattle, getUnit, inBattle, terrainAt, unitAt } from '../battle/st
 import { ZOOM_CLOSE, ZOOM_TURN } from '../render/camera.js';
 import { drawMap } from '../render/map-view.js';
 import { createStage } from '../render/stage.js';
+import { createCommand } from './command.js';
 import { attachMapInput } from './map-input.js';
 import { createPanel } from './panel.js';
 
@@ -37,6 +39,7 @@ const withSubject = (name) => `${name}${(name.charCodeAt(name.length - 1) - 0xac
 export function createBattleScreen({ officers, story, elements, onMenu }) {
   const { canvas, heading, turnLabel, zoomLabel, zoomIn, zoomOut, autoZoom, menu, banner, result } = elements;
   const panel = createPanel(elements);
+  const command = createCommand(elements.command);
 
   // play()로 전투를 시작할 때 정해진다.
   let data = null;
@@ -60,6 +63,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     canvas,
     paint: (ctx, camera, ratio) => {
       if (state) drawMap(ctx, camera, state, view, ratio);
+      command.place(camera, ratio);
     },
     onZoom: (text, zoom) => {
       zoomLabel.textContent = text;
@@ -96,8 +100,9 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     return notes.join(' · ');
   };
 
+  // 옮겨 가서 칠 수 있는 적도 공격할 상대에 넣는다.
   const targetsOf = (id, action) =>
-    action === 'attack' ? attackTargets(state, id) : tacticTargets(state, id, action);
+    action === 'attack' ? [...approaches(state, id).keys()].map((foe) => getUnit(state, foe)) : tacticTargets(state, id, action);
   const actionName = (action) => (action === 'attack' ? '공격' : TACTICS[action].name);
 
   function forecastText({ unit: id, action, target: targetId }) {
@@ -131,19 +136,26 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   const moveMarks = (unit, kind) =>
     [...reachable(state, unit.id).values()].filter(({ stop }) => stop).map(({ x, y }) => ({ x, y, kind }));
 
+  // 고른 부대 옆에 뜨는 메뉴
   function unitButtons(unit) {
-    const button = (action, label) => ({
-      label,
-      disabled: targetsOf(unit.id, action).length === 0,
-      run: () => setMode({ name: 'target', unit: unit.id, action }),
-    });
+    // 칠 상대가 하나뿐이면 고르지 않고 바로 예상 결과를 보여 준다.
+    const button = (action, label) => {
+      const targets = targetsOf(unit.id, action);
+      const run = () => (targets.length === 1
+        ? aim(unit, action, targets[0])
+        : setMode({ name: 'target', unit: unit.id, action }));
+      return { label, disabled: !targets.length, run };
+    };
     return [
       button('attack', '공격'),
-      ...Object.entries(unit.tactics).map(([name, left]) => button(name, `${TACTICS[name].name} ${left}`)),
+      ...Object.entries(unit.tactics).filter(([, left]) => left).map(([name, left]) => button(name, `${TACTICS[name].name} ${left}`)),
       { label: '대기', run: () => act(unit.id, { type: 'wait' }) },
-      { label: unit.movedFrom ? '이동 취소' : '취소', run: cancel },
+      ...(unit.movedFrom ? [{ label: '이동 취소', run: cancel }] : []),
     ];
   }
+
+  // 메뉴로 되도록 가리지 않을 다른 부대
+  const others = (id) => state.units.filter((unit) => inBattle(unit) && unit.id !== id).map(({ x, y }) => ({ x, y, kind: 'unit' }));
 
   const waiting = () => state.units.filter((unit) => canAct(state, unit));
 
@@ -165,9 +177,15 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     unit: ({ unit: id }) => {
       const unit = getUnit(state, id);
       view.selection = unit;
-      view.marks = unit.movedFrom ? [] : moveMarks(unit, 'move');
-      const guide = unit.movedFrom ? '행동을 고르세요.' : '파란 칸으로 옮기거나 행동하세요.';
-      panel.show(`${describe(unit)}\n${guide}`, unitButtons(unit), unit);
+      const foes = targetsOf(id, 'attack').map(({ x, y }) => ({ x, y, kind: 'attack' }));
+      view.marks = [...(unit.movedFrom ? [] : moveMarks(unit, 'move')), ...foes];
+      const guide = [...(unit.movedFrom ? [] : ['파란 칸: 이동']), ...(foes.length ? ['붉은 적: 공격'] : [])].join(' · ')
+        || '메뉴에서 행동을 고르세요.';
+      panel.show(`${describe(unit)}\n${guide}`, [
+        { label: `다음 부대 (${waiting().length})`, disabled: Boolean(unit.movedFrom) || waiting().length < 2, run: selectNext },
+        { label: unit.movedFrom ? '이동 취소' : '취소', run: cancel },
+      ], unit);
+      command.show({ at: { x: unit.x, y: unit.y }, avoid: [...view.marks, ...others(id)], buttons: unitButtons(unit) });
     },
     target: ({ unit: id, action }) => {
       const kind = action === 'heal' ? 'help' : 'attack';
@@ -180,10 +198,19 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
       view.selection = getUnit(state, now.unit);
       view.marks = [{ x, y, kind: now.action === 'heal' ? 'help' : 'attack' }];
       const type = now.action === 'attack' ? 'attack' : 'tactic';
-      panel.show(forecastText(now), [
-        { label: `${actionName(now.action)} 확정`, primary: true, run: () => act(now.unit, { type, name: now.action, target: now.target }) },
+      const buttons = [
+        { label: actionName(now.action), primary: true, run: () => act(now.unit, { type, name: now.action, target: now.target }) },
         { label: '뒤로', run: cancel },
-      ], view.selection);
+      ];
+      const { name, side } = view.selection;
+      const again = getUnit(state, now.target).side === side ? '회복할 부대' : '붉은 적';
+      panel.show(`${name}의 ${actionName(now.action)}\n${again}을 한 번 더 눌러도 돼요.`, buttons, view.selection);
+      command.show({
+        at: { x, y },
+        note: forecastText(now).replace(': ', '\n').replaceAll(' · ', '\n'),
+        avoid: [{ x: view.selection.x, y: view.selection.y, kind: 'attack' }, ...others(now.unit)],
+        buttons,
+      });
     },
     ending: () => {
       panel.show(`아직 행동하지 않은 부대가 ${waiting().length}개 있어요. 턴을 끝낼까요?`, [
@@ -201,6 +228,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
 
   function setMode(next) {
     mode = next;
+    command.hide();
     SHOW[mode.name](mode);
     turnLabel.textContent = `${state.turn}턴 · ${state.side === player ? '아군' : '적군'} 차례`;
     // 연출 중에 떠나면 그 연출이 다음 화면에서 이어지므로 내가 고를 차례에만 연다.
@@ -217,8 +245,10 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   }
 
   function selectNext() {
+    // 고른 부대가 있으면 그다음 부대로 넘어간다.
     const list = waiting();
-    if (list.length) select(list[0]);
+    const at = mode.name === 'unit' ? list.findIndex(({ id }) => id === mode.unit) : -1;
+    if (list.length) select(list[(at + 1) % list.length]);
   }
 
   function cancel() {
@@ -241,17 +271,22 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     unit: (cell) => {
       const unit = getUnit(state, mode.unit);
       const other = unitAt(state, cell.x, cell.y);
-      if (other && attackTargets(state, unit.id).includes(other)) {
-        return setMode({ name: 'confirm', unit: unit.id, action: 'attack', target: other.id });
-      }
+      if (other && targetsOf(unit.id, 'attack').includes(other)) return aim(unit, 'attack', other);
       // 이동한 뒤에는 행동이나 취소를 골라야 다른 부대로 넘어간다.
       if (unit.movedFrom || other === unit) return undefined;
-      if (view.marks.some(({ x, y }) => x === cell.x && y === cell.y)) return walk(unit, cell);
+      if (view.marks.some(({ x, y, kind }) => kind === 'move' && x === cell.x && y === cell.y)) return walk(unit, cell);
       return TAP.idle(cell);
     },
     target: (cell) => {
       const target = targetsOf(mode.unit, mode.action).find(({ x, y }) => x === cell.x && y === cell.y);
-      if (target) setMode({ ...mode, name: 'confirm', target: target.id, from: 'target' });
+      if (target) aim(getUnit(state, mode.unit), mode.action, target, 'target');
+    },
+    // 같은 상대를 한 번 더 누르면 확정하고, 다른 상대를 누르면 바꾼다.
+    confirm: (cell) => {
+      const target = targetsOf(mode.unit, mode.action).find(({ x, y }) => x === cell.x && y === cell.y);
+      if (!target) return cancel();
+      if (target.id !== mode.target) return aim(getUnit(state, mode.unit), mode.action, target, mode.from);
+      return act(mode.unit, { type: mode.action === 'attack' ? 'attack' : 'tactic', name: mode.action, target: target.id });
     },
   };
 
@@ -259,6 +294,16 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     setMode({ name: 'busy' });
     await playMove(unit, cell);
     setMode({ name: 'unit', unit: unit.id });
+  }
+
+  // 상대를 골라 예상 결과를 보여 준다. 닿지 않는 적이면 칠 수 있는 칸으로 먼저 옮기며, 이동은 취소할 수 있다.
+  async function aim(unit, action, target, from) {
+    const spot = action === 'attack' ? approaches(state, unit.id).get(target.id) : unit;
+    if (spot.x !== unit.x || spot.y !== unit.y) {
+      setMode({ name: 'busy' });
+      await playMove(unit, spot);
+    }
+    setMode({ name: 'confirm', unit: unit.id, action, target: target.id, from });
   }
 
   async function act(id, action) {

@@ -4,6 +4,7 @@ import { people } from '../data/people.js';
 import { startApp } from './app.js';
 import { createInstaller, startOffline } from './install.js';
 import { createUpdater } from './update.js';
+import { fitViewport } from './viewport.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -16,6 +17,7 @@ function browserStorage() {
   }
 }
 
+fitViewport();
 const updater = createUpdater();
 
 startApp({
@@ -38,7 +40,7 @@ startApp({
       chooseTitle: $('muster-choose-title'), guests: $('muster-guests'), guestTitle: $('muster-guest-title'), foeNote: $('muster-foes'), status: $('muster-status'), suggest: $('muster-suggest'), go: $('muster-go'), menu: $('muster-menu'),
     },
     battle: {
-      canvas: $('map'), portrait: $('portrait'), info: $('info'), actions: $('actions'),
+      canvas: $('map'), command: $('command'), portrait: $('portrait'), info: $('info'), actions: $('actions'),
       heading: $('heading'), turnLabel: $('turn'), zoomLabel: $('zoom-level'), zoomIn: $('zoom-in'), zoomOut: $('zoom-out'),
       autoZoom: $('auto-zoom'), menu: $('battle-menu'), banner: $('banner'),
       result: { dialog: $('result'), title: $('result-title'), text: $('result-text'), again: $('again') },
