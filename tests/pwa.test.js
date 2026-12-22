@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { test } from 'node:test';
+import vm from 'node:vm';
+import { createInstaller } from '../src/install.js';
+
+const root = new URL('../', import.meta.url);
+const read = (path) => readFileSync(new URL(path, root));
+
+// sw.js를 가짜 브라우저에서 실행한다.
+function worker({ online = true, kept = {}, status = 200 } = {}) {
+  const on = {};
+  const stores = new Map([['world-history-rpg-0', new Map()], ['other-game-1', new Map()]]);
+  const store = (name) => {
+    if (!stores.has(name)) stores.set(name, new Map(Object.entries(kept)));
+    const map = stores.get(name);
+    return {
+      addAll: async (list) => list.forEach(({ url }) => map.set(url, 'new')),
+      put: async ({ url }, body) => map.set(url, body),
+      match: async (request) => map.get(request.url ?? request),
+    };
+  };
+  const context = {
+    URL,
+    Request: class { constructor(url) { this.url = url; } },
+    caches: { open: async (name) => store(name), keys: async () => [...stores.keys()], delete: async (name) => stores.delete(name) },
+    fetch: async () => {
+      if (!online) throw new Error('인터넷 없음');
+      return { ok: status === 200, status, clone: () => 'new' };
+    },
+    self: {
+      addEventListener: (name, run) => { on[name] = run; },
+      skipWaiting: async () => {},
+      clients: { claim: async () => {} },
+      registration: { scope: 'https://example.com/game/' },
+    },
+  };
+  vm.runInNewContext(read('sw.js').toString(), context);
+  const fire = async (name, event = {}) => {
+    let done;
+    on[name]({ ...event, waitUntil: (one) => { done = one; }, respondWith: (one) => { done = one; } });
+    return done && { value: await done };
+  };
+  return { fire, stores };
+}
+
+const page = (path, more) => ({ request: { method: 'GET', url: `https://example.com/game/${path}`, ...more } });
+
+test('오프라인용 파일 목록은 실제 파일과 같다', async () => {
+  const { fire, stores } = worker();
+  await fire('install');
+  const listed = [...stores.get('world-history-rpg-1').keys()].sort();
+  const code = ['src', 'data'].flatMap((folder) => readdirSync(new URL(folder, root), { recursive: true, withFileTypes: true })
+    .filter((one) => one.isFile())
+    .map((one) => `${one.parentPath ?? one.path}/${one.name}`.replaceAll('\\', '/'))
+    .map((path) => path.slice(path.lastIndexOf(`/${folder}/`) + 1)))
+    .filter((path) => path !== 'data/battles/sample.js'); // 시험에만 쓴다.
+  const icons = readdirSync(new URL('icons', root)).map((name) => `icons/${name}`);
+  assert.deepEqual(listed, ['./', 'manifest.webmanifest', 'style.css', ...icons, ...code].sort());
+  for (const path of listed) assert.ok(existsSync(new URL(path, root)), path);
+});
+
+test('예전 판의 저장 파일만 지우고 다른 사이트의 것은 그대로 둔다', async () => {
+  const { fire, stores } = worker();
+  await fire('install');
+  await fire('activate');
+  assert.deepEqual([...stores.keys()].sort(), ['other-game-1', 'world-history-rpg-1']);
+});
+
+test('인터넷이 있으면 새 파일을 받아 담고, 없으면 담아 둔 파일을 쓴다', async () => {
+  const url = 'https://example.com/game/src/main.js';
+  const live = worker({ kept: { [url]: 'old' } });
+  assert.equal((await live.fire('fetch', page('src/main.js'))).value.ok, true);
+  assert.equal(live.stores.get('world-history-rpg-1').get(url), 'new');
+  const missing = worker({ kept: { [url]: 'old' }, status: 404 });
+  await missing.fire('fetch', page('src/main.js'));
+  assert.equal(missing.stores.get('world-history-rpg-1').get(url), 'old', '오류 화면은 담지 않는다');
+  const off = worker({ online: false, kept: { [url]: 'old', './': 'home' } });
+  assert.equal((await off.fire('fetch', page('src/main.js'))).value, 'old');
+  assert.equal((await off.fire('fetch', page('?a=1', { mode: 'navigate' }))).value, 'home');
+  await assert.rejects(off.fire('fetch', page('none.js')));
+  assert.equal(await live.fire('fetch', { request: { method: 'GET', url: 'https://example.com/other/' } }), undefined);
+});
+
+test('설치 정보의 아이콘은 적힌 크기 그대로다', () => {
+  const manifest = JSON.parse(read('manifest.webmanifest'));
+  assert.equal(manifest.start_url, './');
+  assert.equal(manifest.display, 'standalone');
+  assert.deepEqual(new Set(manifest.icons.map(({ sizes }) => sizes)), new Set(['192x192', '512x512']));
+  assert.ok(manifest.icons.some(({ purpose }) => purpose === 'maskable'));
+  for (const { src, sizes } of manifest.icons) {
+    const image = read(src);
+    assert.equal(`${image.readUInt32BE(16)}x${image.readUInt32BE(20)}`, sizes, src);
+  }
+});
+
+test('설치 버튼은 브라우저가 설치를 제안할 때만 쓸 수 있다', async () => {
+  const target = new EventTarget();
+  const installer = createInstaller(target);
+  let changed = 0;
+  installer.onChange = () => { changed += 1; };
+  assert.equal(installer.ready(), false);
+  const offer = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), { prompt: async () => { offer.shown = true; } });
+  target.dispatchEvent(offer);
+  assert.ok(offer.defaultPrevented && installer.ready());
+  await installer.install();
+  assert.equal(offer.shown, true);
+  assert.equal(installer.ready(), false);
+  assert.equal(changed, 2);
+});

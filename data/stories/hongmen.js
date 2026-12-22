@@ -1,5 +1,6 @@
-const record = (by, text, more) => ({ by, text, from: ['기록', '항우본기'], ...more });
-const adapted = (by, text, more) => ({ by, text, from: ['각색'], ...more });
+import { adapted, record as recordOf } from './lines.js';
+
+const record = (by, text, more) => recordOf('항우본기', by, text, more);
 
 // 큰 흐름과 주요 대사는 『사기』 항우본기를 줄여 옮겼다. 선택지와 그 반응은 각색이며 결과를 바꾸지 않는다.
 export const hongmen = [

@@ -1,7 +1,8 @@
+import { adapted, guideBy, record } from './lines.js';
+
 // 팽성에서 탈출하는 전투. 큰 바람과 두 아이, 하후영의 구출은 『사기』 항우본기를 따르고,
 // 맵과 배치, 병력, 턴, 탈출하는 칸은 게임용 각색이다.
-const guide = (text) => ({ by: 'zhangliang', text, from: ['안내'] });
-const adapted = (by, text) => ({ by, text, from: ['각색'] });
+const guide = guideBy('zhangliang');
 
 export const pengcheng = {
   title: '팽성 탈출',
@@ -60,7 +61,7 @@ export const pengcheng = {
       turn: 3,
       effects: [{ type: 'confuse', side: 'chu' }],
       talk: [
-        { by: null, text: '큰 바람이 서북쪽에서 일어나 나무를 꺾고 지붕을 날렸다. 모래와 돌이 날려 낮인데도 캄캄했고, 바람은 초나라 군대를 마주 덮쳤다.', from: ['기록', '항우본기'] },
+        record('항우본기', null, '큰 바람이 서북쪽에서 일어나 나무를 꺾고 지붕을 날렸다. 모래와 돌이 날려 낮인데도 캄캄했고, 바람은 초나라 군대를 마주 덮쳤다.'),
         guide('초군은 이번에 반격하지 못하고 다음 차례도 쉽니다. 지금 서쪽으로 달리십시오!'),
       ],
     },

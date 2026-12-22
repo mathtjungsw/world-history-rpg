@@ -1,8 +1,8 @@
+import { adapted, guideBy, record } from './lines.js';
+
 // 해하 전투. 한신과 공장군, 비장군, 유방, 주발의 자리는 『사기』 고조본기를, 초나라 노래는 항우본기를 따른다.
 // 맵과 병력, 턴은 게임용 각색이다. 기록에서 노래는 싸움에 진 뒤의 밤에 들린다.
-const guide = (text) => ({ by: 'hanxin', text, from: ['안내'] });
-const adapted = (by, text) => ({ by, text, from: ['각색'] });
-const record = (by, text) => ({ by, text, from: ['기록', '항우본기'] });
+const guide = guideBy('hanxin');
 const guards = ['chu-infantry-1', 'chu-infantry-2', 'chu-infantry-3', 'chu-archer-1', 'chu-archer-2', 'chu-cavalry'];
 
 export const gaixia = {
@@ -50,8 +50,8 @@ export const gaixia = {
       turn: 3,
       effects: [{ type: 'weaken', side: 'chu', rate: 0.8 }],
       talk: [
-        record(null, '밤에 한나라 군대가 사방에서 부르는 초나라 노래가 들렸다.'),
-        record('xiangyu', '한나라가 벌써 초나라 땅을 다 얻었단 말인가? 어찌 초나라 사람이 이리도 많은가!'),
+        record('항우본기', null, '밤에 한나라 군대가 사방에서 부르는 초나라 노래가 들렸다.'),
+        record('항우본기', 'xiangyu', '한나라가 벌써 초나라 땅을 다 얻었단 말인가? 어찌 초나라 사람이 이리도 많은가!'),
         guide('초군의 사기가 꺾여 공격력과 방어력이 떨어졌습니다. 지금 조여 들어가십시오.'),
       ],
     },

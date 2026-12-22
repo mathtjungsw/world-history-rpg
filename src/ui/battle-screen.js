@@ -3,7 +3,7 @@ import { decide, nextToAct } from '../ai/decide.js';
 import { prepareArt } from '../art/index.js';
 import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
-import { checkBonus, startEvents, victoryOf } from '../battle/events.js';
+import { checkBonus, outcomeOf, startEvents, victoryOf } from '../battle/events.js';
 import { canLearn, expFor, levelUps, rosterOf } from '../battle/growth.js';
 import { reachable } from '../battle/movement.js';
 import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
@@ -446,7 +446,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     const bonus = checkBonus(state, data);
     const ups = levelUps(state).map(({ name, from, to }) => `${name}\u00a0${from}→${to}`);
     result.text.textContent = won
-      ? [`${state.turn}턴 만에 ${victoryOf(data).verb}했어요.`, ...bonus.map(({ text, done }) => `도전 ‘${text}’ ${done ? '달성' : '실패'}`), ...(ups.length ? [`레벨 업: ${ups.join(', ')}`] : [])].join('\n')
+      ? [`${outcomeOf(data, state.turn)}했어요.`, ...bonus.map(({ text, done }) => `도전 ‘${text}’ ${done ? '달성' : '실패'}`), ...(ups.length ? [`레벨 업: ${ups.join(', ')}`] : [])].join('\n')
       : '전투를 처음부터 다시 시작해요. 이 전투에서 얻은 경험치는 사라져요.';
     result.again.textContent = won ? '계속하기' : '다시 하기';
     result.dialog.showModal();

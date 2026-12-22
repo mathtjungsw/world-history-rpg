@@ -251,6 +251,12 @@ export class Pixels {
     return this;
   }
 
+  // 색 묶음을 바꾼다. pick(색 묶음, 밝기)는 새 색 묶음을 돌려준다.
+  recolor(pick) {
+    this.ink = this.ink.map((ink, index) => ink && pick(ink, this.tone[index]));
+    return this;
+  }
+
   // 다른 그림을 위에 겹친다.
   over(other) {
     other.ink.forEach((ink, index) => {

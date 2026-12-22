@@ -1,5 +1,6 @@
 import { INK } from './palette.js';
-import { Pixels, SIZE, curve, ellipse, limb, shape } from './pixels.js';
+import { Pixels, SIZE, curve, ellipse, limb, noise, shape } from './pixels.js';
+import { flat } from './terrain.js';
 
 // 장수 초상화. 생김새는 게임용 각색이며, 참고한 기록은 DEVELOPMENT_PLAN.md에 적는다.
 
@@ -9,6 +10,9 @@ const scales = (x, y) => {
   return (x + (row % 2) * 4) % 8 < 1 ? -1 : 0.25;
 };
 const strands = (x, y) => (Math.floor(x + y * 0.25) % 4 === 0 ? -1 : 0.2);
+
+// 털과 가죽
+const tuft = (x, y) => noise(Math.floor(x / 2), Math.floor(y / 2), 5) < 0.3;
 
 function background(p, team) {
   p.paint(shape([[0, 0], [SIZE, 0], [SIZE, SIZE], [0, SIZE]], { round: 0 }), team, {
@@ -184,6 +188,143 @@ const DRAW = {
     hairline(p, 34);
     p.paint(curve([[69, 28], [82, 30], [90, 44], [82, 42], [76, 36], [68, 34]]), team, { tone: 0.2 });
     p.paint(limb(27, 30, 3.8, 69, 30, 3.8), team, { tone: 0.6 });
+  },
+  // 온몸에 상처를 입으며 싸운 장수
+  caocan(p, team) {
+    armor(p, team, INK.iron);
+    head(p, INK.tan, { wide: 21, chin: 74, jaw: 13 });
+    p.paint(curve([[28, 54], [31, 67], [40, 78], [48, 82], [56, 78], [65, 67], [68, 54], [60, 64], [48, 66], [36, 64]]), INK.hair, { tone: 0.7, detail: strands });
+    features(p, INK.tan, { brow: 1.4, thick: 3, mouth: 'calm', nose: 11 });
+    moustache(p, 3);
+    p.line(INK.tan, 0, 62, 50, 67, 58).line(INK.tan, 4, 63, 50, 68, 58);
+    p.paint(ellipse(48, 6, 6, 9), team, { tone: 0.4, detail: strands });
+    warHelmet(p, team, INK.leather);
+    p.paint(limb(37, 24, 2.2, 59, 24, 2.2), INK.bronze, { tone: 0.5 });
+  },
+  // 키가 크고 잘생긴 책사
+  chenping(p, team) {
+    robe(p, INK.far);
+    p.paint(shape([[38, 71], [47, 90], [44, 100], [30, 76]], { round: 0.3 }), team, { tone: 0.3 });
+    head(p, INK.pale, { wide: 19, chin: 73, jaw: 8 });
+    p.paint(curve([[45, 67], [48, 66], [51, 67], [50, 78], [48, 84], [46, 78]]), INK.hair, { tone: 0.6, detail: strands });
+    features(p, INK.pale, { brow: 1.6, open: 3, thick: 2, mouth: 'smile', nose: 12 });
+    moustache(p, 1);
+    hairline(p, 34);
+    p.paint(shape([[32, 25], [30, 7], [66, 7], [64, 25]], { round: 0.6 }), INK.black, { tone: 0.6 });
+    p.paint(flat(28, 5, 40, 4), INK.black, { tone: 1.2 });
+    p.paint(limb(32, 25, 2.4, 64, 25, 2.4), team, { tone: 0.6 });
+  },
+  // 유방의 옷을 입고 나선 장수
+  jixin(p, team) {
+    robe(p, INK.bronze);
+    head(p, INK.skin, { wide: 20, chin: 72, jaw: 11 });
+    features(p, INK.skin, { brow: 1.4, thick: 3, mouth: 'calm', nose: 12 });
+    p.paint(curve([[37, 65], [48, 64], [59, 65], [55, 77], [48, 84], [41, 77]]), INK.hair, { tone: 0.6, detail: strands });
+    p.line(INK.skin, -1, 43, 61, 53, 61);
+    moustache(p, 3);
+    hairline(p, 35);
+    p.paint(shape([[35, 24], [36, 11], [60, 11], [61, 24]], { round: 0.6 }), INK.black, { tone: 0.6 });
+    p.paint(shape([[24, 11], [30, 6], [66, 6], [72, 11]], { round: 0.2 }), INK.black, { tone: 1 });
+    for (const x of [26, 32, 64, 70]) p.line(INK.cream, 3, x, 12, x, 22).dot(team, 3, x - 1, 15, 3, 2).dot(team, 3, x - 1, 20, 3, 2);
+    p.paint(limb(32, 25, 2.4, 64, 25, 2.4), INK.bronze, { tone: 0.6 });
+  },
+  // 고을 관리 출신의 재상
+  xiaohe(p, team) {
+    robe(p, team);
+    head(p, INK.skin, { wide: 20, chin: 73, jaw: 10 });
+    p.paint(curve([[34, 62], [38, 74], [44, 90], [48, 94], [52, 90], [58, 74], [62, 62], [56, 66], [48, 67], [40, 66]]), INK.iron, { tone: -0.3, detail: strands });
+    features(p, INK.skin, { brow: -0.4, open: 3, thick: 2, mouth: 'calm', nose: 11 });
+    moustache(p, 6, INK.iron);
+    hairline(p, 34);
+    p.paint(shape([[33, 25], [37, 6], [59, 6], [63, 25]], { round: 0.6 }), INK.black, { tone: 0.6, detail: (x) => (Math.floor(x) % 7 === 0 ? 0.8 : 0) });
+    p.paint(limb(31, 25, 2.6, 65, 25, 2.6), INK.black, { tone: 1 });
+    // 귀에 꽂은 붓
+    p.paint(limb(70, 24, 1.5, 78, 50, 1.5), INK.bamboo).paint(ellipse(69, 21, 2, 4, -15), INK.hair, { tone: 0.6 });
+  },
+  lvhou(p, team) {
+    robe(p, team);
+    p.paint(curve([[27, 34], [23, 54], [27, 70], [34, 68], [32, 50], [32, 40]]), INK.hair, { tone: 0.5, detail: strands });
+    p.paint(curve([[69, 34], [73, 54], [69, 70], [62, 68], [64, 50], [64, 40]]), INK.hair, { tone: 0.2, detail: strands });
+    head(p, INK.pale, { wide: 18, chin: 71, jaw: 8 });
+    features(p, INK.pale, { brow: 1.6, open: 4, thick: 1, mouth: 'calm', nose: 10, lash: true });
+    p.dot(INK.han, 2, 44, 60, 8, 3).dot(INK.han, 0, 44, 61, 8, 1);
+    p.paint(curve([[30, 22], [22, 8], [36, -2], [48, 4], [60, -2], [74, 8], [66, 22], [48, 18]]), INK.hair, { tone: 0.6, detail: strands });
+    hairline(p, 33);
+    p.paint(limb(18, 12, 1.4, 78, 12, 1.4), INK.bronze, { tone: 0.8 });
+    for (const x of [19, 77]) p.line(INK.bronze, 4, x, 14, x, 26).paint(ellipse(x, 28, 2.4, 3), INK.chu, { tone: 1 });
+    p.paint(ellipse(48, 14, 7, 6), INK.bronze, { tone: 0.6 }).paint(ellipse(48, 14, 2.6, 2.6), team, { tone: 1 });
+  },
+  // 예순이 넘은 유학자
+  liyiji(p, team) {
+    robe(p, INK.leather);
+    head(p, INK.tan, { wide: 19, chin: 73, jaw: 11 });
+    p.paint(curve([[28, 56], [30, 70], [38, 84], [48, 92], [58, 84], [66, 70], [68, 56], [59, 64], [48, 65], [37, 64]]), INK.silver, { tone: -0.3, detail: strands });
+    features(p, INK.tan, { brow: 2, open: 5, thick: 2, mouth: 'shout', nose: 12 });
+    for (const x of [33, 53]) p.line(INK.silver, 2, x, x < 48 ? 38 : 41, x + 11, x < 48 ? 41 : 37, 3);
+    moustache(p, 3, INK.silver);
+    hairline(p, 33, INK.silver);
+    p.paint(curve([[29, 24], [31, 8], [40, 3], [56, 3], [65, 8], [67, 24], [48, 20]]), INK.black, { tone: 0.9 });
+    p.paint(limb(28, 24, 3, 68, 24, 3), team, { tone: 0.2 });
+  },
+  liujing(p, team) {
+    // 양가죽 옷
+    robe(p, INK.cream);
+    p.paint(curve([[20, 78], [36, 70], [46, 92], [40, 100], [26, 98]]), INK.sand, { tone: 0.2, detail: (x, y) => (tuft(x, y) ? -0.9 : 0.3) });
+    p.paint(curve([[76, 78], [60, 70], [50, 92], [56, 100], [70, 98]]), INK.sand, { detail: (x, y) => (tuft(x, y) ? -0.9 : 0.3) });
+    head(p, INK.tan, { wide: 19, chin: 71, jaw: 10 });
+    features(p, INK.tan, { brow: 0.2, open: 5, thick: 2, mouth: 'frown', nose: 10 });
+    p.paint(curve([[43, 65], [48, 64], [53, 65], [51, 73], [48, 76], [45, 73]]), INK.hair, { tone: 0.6, detail: strands });
+    p.paint(ellipse(48, 9, 7, 7), INK.hair, { tone: 0.5 });
+    hairline(p, 34);
+    p.paint(limb(28, 30, 3, 68, 30, 3), team, { tone: 0.4 });
+  },
+  // 사수를 맡은 진나라 관리
+  sishuiPing(p, team) {
+    armor(p, team, INK.black);
+    head(p, INK.pale, { wide: 20, chin: 72, jaw: 11 });
+    features(p, INK.pale, { brow: 1, open: 3, thick: 2, mouth: 'frown', nose: 11 });
+    moustache(p, 7);
+    hairline(p, 35);
+    p.paint(shape([[32, 26], [28, 6], [68, 10], [64, 26]], { round: 0.6 }), INK.black, { tone: 0.9 });
+    p.paint(limb(30, 26, 2.8, 66, 26, 2.8), team, { tone: 0.8 });
+    for (const x of [27, 69]) p.line(team, 3, x, 28, x === 27 ? 36 : 60, 72);
+  },
+  // 진나라의 마지막 명장
+  zhanghan(p, team) {
+    p.paint(curve([[6, 100], [10, 68], [22, 60], [74, 60], [86, 68], [90, 100]]), INK.black, { tone: -0.4, detail: strands });
+    armor(p, team, INK.iron);
+    head(p, INK.tan, { wide: 21, chin: 74, jaw: 13 });
+    p.paint(curve([[30, 58], [33, 70], [42, 84], [48, 89], [54, 84], [63, 70], [66, 58], [58, 65], [48, 66], [38, 65]]), INK.iron, { tone: -0.2, detail: strands });
+    features(p, INK.tan, { brow: 1.8, open: 3, thick: 4, mouth: 'frown', nose: 12 });
+    moustache(p, 5, INK.iron);
+    p.paint(curve([[40, 12], [28, 2], [40, 0], [48, -6], [56, 0], [68, 2], [56, 12]]), team, { tone: 0.6, detail: strands });
+    warHelmet(p, team, INK.iron);
+    p.paint(shape([[40, 18], [56, 18], [53, 32], [43, 32]], { round: 0.6 }), INK.bronze, { tone: 0.5 });
+  },
+  // 털모자를 쓴 흉노의 선우
+  modu(p, team) {
+    p.paint(curve([[2, 104], [6, 78], [24, 68], [72, 68], [90, 78], [94, 104]]), INK.leather, { tone: 0.2, detail: (x, y) => (tuft(x, y) ? -0.9 : 0.3) });
+    p.paint(shape([[34, 72], [62, 72], [54, 100], [42, 100]], { round: 0.4 }), team, { tone: 0.2 });
+    for (const x of [26, 70]) p.paint(curve([[x - 4, 50], [x + 4, 50], [x + 3, 82], [x, 90], [x - 3, 82]]), INK.hair, { tone: 0.6, detail: (px, y) => (Math.floor(y) % 7 < 1 ? -1.3 : 0.2) });
+    head(p, INK.tan, { wide: 22, chin: 73, jaw: 13 });
+    features(p, INK.tan, { brow: 2.6, open: 3, thick: 3, mouth: 'smile', nose: 11 });
+    p.paint(curve([[43, 66], [48, 65], [53, 66], [51, 76], [48, 81], [45, 76]]), INK.hair, { tone: 0.6, detail: strands });
+    moustache(p, 6);
+    p.paint(curve([[28, 26], [32, 8], [48, 0], [64, 8], [68, 26]]), team, { tone: 0.2, detail: (x) => (Math.floor(x - 48) % 10 === 0 ? -1.1 : 0) });
+    p.paint(curve([[20, 36], [22, 24], [48, 18], [74, 24], [76, 36], [48, 32]]), INK.cream, { tone: -0.6, detail: (x, y) => (tuft(x, y) ? -1 : 0.3) });
+    p.paint(ellipse(48, 13, 5, 6), INK.bronze, { tone: 0.8 });
+  },
+  // 얼굴에 먹물로 새기는 형벌을 받았던 장수
+  yingbu(p, team) {
+    armor(p, team, INK.black);
+    head(p, INK.tan, { wide: 23, chin: 75, jaw: 15 });
+    p.paint(curve([[25, 54], [28, 68], [38, 79], [48, 82], [58, 79], [68, 68], [71, 54], [62, 65], [48, 67], [34, 65]]), INK.hair, { tone: 0.6, detail: strands });
+    features(p, INK.tan, { brow: 2.4, thick: 4, mouth: 'shout', nose: 11 });
+    p.line(INK.night, 2, 60, 53, 67, 53, 2).line(INK.night, 2, 63, 50, 63, 57, 2).line(INK.night, 2, 30, 53, 36, 53, 2).line(INK.night, 2, 31, 56, 35, 56);
+    p.paint(ellipse(48, 9, 8, 8), INK.hair, { tone: 0.5 });
+    hairline(p, 34);
+    p.paint(limb(26, 29, 4.6, 70, 29, 4.6), INK.bronze, { tone: 0.2 });
+    p.paint(shape([[48, 16], [55, 30], [41, 30]], { round: 0.6 }), team, { tone: 0.7 });
   },
   // 일흔 살의 책사
   fanzeng(p, team) {

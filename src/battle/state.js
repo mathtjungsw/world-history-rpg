@@ -26,6 +26,7 @@ export const canEnter = (state, unit, cell) => {
 export function createBattle(data, officers, roster = {}) {
   const state = {
     rows: [...data.rows],
+    theme: data.theme ?? '', // 'snow'면 눈 덮인 땅으로 그린다
     sides: [...data.sides],
     side: data.sides[0],
     turn: 1,
@@ -69,7 +70,7 @@ export function createBattle(data, officers, roster = {}) {
       defense: stats.defense,
       intellect: stats.intellect,
       tactics: { ...officer.tactics },
-      ai: place.ai ?? 'advance', // hold: 적이 닿을 거리에 올 때까지 자리를 지킨다
+      ai: place.ai ?? 'advance', // hold: 적이 닿을 거리에 올 때까지 자리를 지킨다. guard: 자리를 떠나지 않는다
       confused: false,
       movedFrom: null,
       acted: false,

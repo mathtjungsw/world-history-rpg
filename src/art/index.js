@@ -8,7 +8,7 @@ import { drawFlag, drawPerson, drawUnit } from './units.js';
 // 다른 코드는 이름으로만 그림을 부른다. 나중에 사람이 그린 그림으로 바꿀 때는
 // source()가 그 이미지를 돌려주게 하면 된다.
 //
-//   terrain:기호:모양            지형
+//   terrain:기호:모양[:snow]     지형
 //   unit:진영:병과:general|soldier  유닛
 //   badge:진영:병과              맵 전체 배율의 점과 아이콘
 //   portrait:장수:진영           초상화
@@ -37,9 +37,9 @@ export const badgeName = (unit) => `badge:${unit.side}:${unit.type}`;
 export const portraitName = (unit) => `portrait:${unit.officer}:${unit.side}`;
 
 const terrainGrids = new WeakMap();
-export function terrainNames(rows) {
+export function terrainNames({ rows, theme }) {
   if (!terrainGrids.has(rows)) {
-    terrainGrids.set(rows, rows.map((row, y) => [...row].map((mark, x) => terrainName(rows, x, y))));
+    terrainGrids.set(rows, rows.map((row, y) => [...row].map((mark, x) => terrainName(rows, x, y, theme))));
   }
   return terrainGrids.get(rows);
 }
@@ -53,7 +53,7 @@ function blank(size) {
 
 function pixelsOf(name) {
   const [kind, a, b, c] = name.split(':');
-  if (kind === 'terrain') return drawTerrain(a, b);
+  if (kind === 'terrain') return drawTerrain(a, b, c);
   if (kind === 'unit') return drawUnit(a, b, c === 'general');
   if (kind === 'flag') return drawFlag(a);
   if (kind === 'person') return drawPerson(a);
@@ -137,7 +137,7 @@ export function clearArtCache() {
 // 전투에 나오는 그림을 미리 그린다. 화면이 멈추지 않게 조금씩 나눠 한다.
 export async function prepareArt(state) {
   const names = new Set([
-    ...terrainNames(state.rows).flat(),
+    ...terrainNames(state).flat(),
     ...state.units.flatMap((unit) => [unitName(unit), portraitName(unit)]),
   ]);
   let rested = performance.now();

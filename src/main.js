@@ -2,6 +2,7 @@ import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
 import { startApp } from './app.js';
+import { createInstaller, startOffline } from './install.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -19,6 +20,7 @@ startApp({
   officers,
   people,
   storage: browserStorage(),
+  installer: createInstaller(),
   elements: {
     body: document.body,
     title: { scene: $('title-scene'), art: $('title-art'), heading: $('title-name'), note: $('title-note'), choices: $('title-choices') },
@@ -35,3 +37,5 @@ startApp({
     },
   },
 });
+
+startOffline();

@@ -1,0 +1,103 @@
+// 인터넷이 없어도 게임을 열 수 있게 파일을 담아 둔다.
+// 늘 새 파일을 먼저 받고, 받지 못할 때만 담아 둔 파일을 쓴다. 그래서 새 판이 나오면 바로 바뀐다.
+//
+// 파일을 더하거나 지우면 FILES도 고친다. 빠뜨리면 tests/pwa.test.js가 알려 준다.
+
+// 같은 주소(github.io)를 다른 저장소의 사이트와 함께 쓰므로 이름 앞에 이 게임의 이름을 붙인다.
+const PREFIX = 'world-history-rpg-';
+const CACHE = `${PREFIX}1`;
+
+const FILES = [
+  './',
+  'style.css',
+  'manifest.webmanifest',
+  'icons/icon-180.png',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-maskable-512.png',
+  'data/battles/baideng.js',
+  'data/battles/chencang.js',
+  'data/battles/feng.js',
+  'data/battles/gaixia.js',
+  'data/battles/lines.js',
+  'data/battles/pengcheng.js',
+  'data/battles/xingyang.js',
+  'data/battles/yaoguan.js',
+  'data/battles/yingbu.js',
+  'data/chronicles.js',
+  'data/officers.js',
+  'data/people.js',
+  'data/scenario.js',
+  'data/stories/empire.js',
+  'data/stories/epilogue.js',
+  'data/stories/gaixia.js',
+  'data/stories/hanzhong.js',
+  'data/stories/hongmen.js',
+  'data/stories/lines.js',
+  'data/stories/pengcheng.js',
+  'data/stories/xingyang.js',
+  'data/stories/yaoguan.js',
+  'data/stories/youth.js',
+  'src/ai/decide.js',
+  'src/app.js',
+  'src/art/index.js',
+  'src/art/palette.js',
+  'src/art/pixels.js',
+  'src/art/portraits.js',
+  'src/art/scenes.js',
+  'src/art/terrain.js',
+  'src/art/units.js',
+  'src/battle/actions.js',
+  'src/battle/combat.js',
+  'src/battle/events.js',
+  'src/battle/growth.js',
+  'src/battle/movement.js',
+  'src/battle/rules.js',
+  'src/battle/state.js',
+  'src/install.js',
+  'src/main.js',
+  'src/render/camera.js',
+  'src/render/map-view.js',
+  'src/render/stage.js',
+  'src/save.js',
+  'src/ui/battle-screen.js',
+  'src/ui/choices.js',
+  'src/ui/map-input.js',
+  'src/ui/panel.js',
+  'src/ui/story-screen.js',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(FILES.map((file) => new Request(file, { cache: 'no-cache' })));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const old = (await caches.keys()).filter((name) => name.startsWith(PREFIX) && name !== CACHE);
+    await Promise.all(old.map((name) => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+async function answer(request) {
+  const cache = await caches.open(CACHE);
+  try {
+    const response = await fetch(request, { cache: 'no-cache' });
+    if (response.ok) await cache.put(request, response.clone());
+    return response;
+  } catch (error) {
+    const kept = await cache.match(request, { ignoreSearch: true })
+      ?? (request.mode === 'navigate' ? await cache.match('./') : null);
+    if (kept) return kept;
+    throw error;
+  }
+}
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method === 'GET' && request.url.startsWith(self.registration.scope)) event.respondWith(answer(request));
+});
