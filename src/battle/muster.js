@@ -49,7 +49,7 @@ export function deploy(data, officers, picked) {
   if (chosen.length !== picked.length) throw new Error('고를 수 없는 장수가 있다');
   if (chosen.length < muster.min || chosen.length > muster.max) throw new Error('출전 장수 수가 맞지 않는다');
   // 앞에서 맞서지 않는 병과는 뒤쪽 자리에 세운다.
-  const back = ({ officer }) => Number(['archer', 'horsearcher', 'strategist', 'healer'].includes(officers[officer].type));
+  const back = ({ officer }) => Number(['archer', 'horsearcher', 'musket', 'cannon', 'strategist', 'healer'].includes(officers[officer].type));
   const placed = chosen.sort((a, b) => back(a) - back(b))
     .map((one, index) => ({ ...one, x: data.muster.spots[index][0], y: data.muster.spots[index][1] }));
   // 장수, 이름 없는 부대, 적 순서로 둔다.

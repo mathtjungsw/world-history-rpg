@@ -38,18 +38,32 @@ export const SIDES = {
   wu: { name: '손권' },
   wuhuan: { name: '오환' },
   guanzhong: { name: '관서' },
+  france: { name: '프랑스' },
+  britain: { name: '영국' },
+  austria: { name: '오스트리아' },
+  russia: { name: '러시아' },
+  prussia: { name: '프로이센' },
+  sardinia: { name: '사르데냐' },
+  royalist: { name: '왕당파' },
+  mamluk: { name: '맘루크' },
+  ottoman: { name: '오스만' },
+  spain: { name: '에스파냐' },
+  allied: { name: '연합군' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
 // reach: 책략이 더 멀리 닿는 칸 수
 export const TYPES = {
   infantry: { name: '보병', move: 4, range: 1, strong: ['cavalry'] },
-  cavalry: { name: '기병', move: 6, range: 1, strong: ['archer', 'horsearcher'] },
+  cavalry: { name: '기병', move: 6, range: 1, strong: ['archer', 'horsearcher', 'musket', 'cannon'] },
   // 긴 창을 두 손으로 쥔 밀집대. 맞붙으면 가장 강하지만 느리고, 화살과 코끼리에 약하다.
   spear: { name: '창병', move: 3, range: 1, strong: ['infantry', 'cavalry'] },
   // 말을 달리며 활을 쏜다. 기병처럼 산에 들어가지 못하고, 바짝 붙어 싸우는 기병에게 약하다.
   horsearcher: { name: '궁기병', move: 5, range: 2, strong: ['infantry', 'spear'] },
   archer: { name: '궁병', move: 4, range: 2, strong: ['infantry', 'elephant', 'spear'] },
+  // 총과 대포. 보병을 멀리서 무너뜨리지만 달려드는 기병에게 약하다. 포병은 세 칸까지 치는 대신 느리고, 산과 강에 대포를 끌고 갈 수 없다.
+  musket: { name: '총병', move: 4, range: 2, strong: ['infantry', 'spear', 'archer', 'elephant'] },
+  cannon: { name: '포병', move: 3, range: 3, strong: ['infantry', 'musket', 'spear', 'elephant'] },
   elephant: { name: '코끼리', move: 4, range: 1, strong: ['cavalry', 'spear'] },
   strategist: { name: '책략가', move: 4, range: 2, reach: 1 },
   healer: { name: '치료사', move: 4, range: 1, reach: 1 },
@@ -72,8 +86,8 @@ export const shipOf = ({ type, sea }, usual) => sea ?? (['strategist', 'healer']
 export const TERRAIN = {
   '.': { name: '평지', cost: 1, cover: 0, guard: 1, fire: 1, heal: 0, blocks: [] },
   f: { name: '숲', cost: 2, cover: 0.2, guard: 1, fire: 1.5, heal: 0, blocks: [] },
-  m: { name: '산', cost: 3, cover: 0.3, guard: 1, fire: 1, heal: 0, blocks: ['cavalry', 'horsearcher', 'elephant'] },
-  r: { name: '강', cost: 3, cover: 0, guard: 0.8, fire: 1, heal: 0, blocks: ['elephant'] },
+  m: { name: '산', cost: 3, cover: 0.3, guard: 1, fire: 1, heal: 0, blocks: ['cavalry', 'horsearcher', 'elephant', 'cannon'] },
+  r: { name: '강', cost: 3, cover: 0, guard: 0.8, fire: 1, heal: 0, blocks: ['elephant', 'cannon'] },
   c: { name: '성', cost: 1, cover: 0.4, guard: 1, fire: 1, heal: 0.05, blocks: [] },
   s: { name: '바다', cost: 1, cover: 0, guard: 1, fire: 1, heal: 0, blocks: [], water: true },
   w: { name: '거센 물살', cost: 2, cover: 0, guard: 0.8, fire: 1, heal: 0, blocks: [], water: true },

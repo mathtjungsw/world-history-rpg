@@ -6,6 +6,7 @@ import { createUnit } from './battle/state.js';
 import { createCollection, finalRoster, strongest } from './collection.js';
 import { SLOTS, catchUp, createSave, isWon } from './save.js';
 import { createBattleScreen } from './ui/battle-screen.js';
+import { showMap, showTimeline } from './ui/atlas.js';
 import { showChoices } from './ui/choices.js';
 import { createMusterScreen } from './ui/muster-screen.js';
 import { makeCard } from './ui/officer-card.js';
@@ -107,14 +108,30 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
 
   // ---- 처음 화면
 
-  // cards: 보여 줄 장수 카드
-  function showTitle({ home = false, heading, note = '', art = '', cards = [], items }) {
+  // cards: 보여 줄 장수 카드, views: 위에 나란히 놓는 보기 버튼 [{ label, on, run }], atlas: 지도나 연대표를 그리는 함수
+  function showTitle({ home = false, heading, note = '', art = '', cards = [], views = [], atlas = null, items }) {
     showScreen('title');
     atHome = home;
     title.heading.textContent = heading;
     title.note.textContent = note;
     title.art.hidden = !art;
     if (art) fillArt(title.art, art, title.art.clientWidth);
+    title.views.hidden = !views.length;
+    title.views.replaceChildren(...views.map(({ label, on, run }) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.setAttribute('aria-pressed', String(on));
+      button.addEventListener('click', () => {
+        run();
+        title.views.querySelector('[aria-pressed="true"]').focus();
+      });
+      return button;
+    }));
+    title.heading.parentElement.classList.toggle('broad', Boolean(atlas));
+    title.atlas.hidden = !atlas;
+    title.atlas.replaceChildren();
+    atlas?.(title.atlas);
     title.officers.hidden = !cards.length;
     title.officers.replaceChildren(...cards);
     showChoices(title.choices, items);
@@ -135,7 +152,7 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
       ].join('\n'),
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: () => begin(going, latest(going)) }] : []),
-        { label: '열전 선택', primary: !going, run: showBooks },
+        { label: '열전 선택', primary: !going, run: () => showBooks() },
         ...(count ? [{ label: `내 장수 ${count}명`, run: showOfficers }] : []),
         ...(installer.ready() ? [{ label: '앱으로 설치', run: installer.install }] : []),
         refresh(!going || going.save.available()),
@@ -154,21 +171,37 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
     });
   }
 
-  function showBooks() {
+  let view = 'list'; // 열전을 고르는 방법: 목록, 지도, 연대표
+
+  // seen: 방금 보고 온 열전. 그 이름이 보이는 곳으로 되돌린다.
+  function showBooks(seen) {
+    const open = (one) => showBook(books.find(({ id }) => id === one.id));
+    const pick = (next) => () => {
+      view = next;
+      showBooks();
+    };
     showTitle({
       heading: '열전 선택',
+      note: { map: '이름을 누르면 자세히 볼 수 있어요.', years: '이름을 누르면 자세히 볼 수 있어요. 노란 줄의 길이가 산 햇수예요.' }[view],
+      views: [['list', '목록보기'], ['map', '지도보기'], ['years', '연대보기']]
+        .map(([id, label]) => ({ label, on: view === id, run: pick(id) })),
+      atlas: { map: (root) => showMap(root, chronicles, open), years: (root) => showTimeline(root, chronicles, open) }[view],
       items: [
-        ...chronicles.map((one) => ({
+        ...(view === 'list' ? chronicles : []).map((one) => ({
           label: one.name,
           tag: one.years,
           detail: [`시대: ${one.era}`, `배경: ${one.place}`, one.steps ? one.about : '준비 중'],
           art: portrait(one),
           disabled: !one.steps,
-          run: () => showBook(books.find(({ id }) => id === one.id)),
+          run: () => open(one),
         })),
         { label: '뒤로', run: showHome },
       ],
     });
+    if (!seen) return;
+    const back = view === 'list' ? title.choices.children[chronicles.findIndex(({ id }) => id === seen)] : title.atlas.querySelector(`[data-id="${seen}"]`);
+    back?.scrollIntoView({ block: 'center', inline: 'nearest' });
+    back?.focus({ preventScroll: true });
   }
 
   function showBook(one) {
@@ -193,7 +226,7 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
           run: () => begin(one, { step: one.steps[0].id, battle: null, records: {}, roster: {} }),
         },
         { label: '불러오기', disabled: !SLOTS.some((slot) => one.save.load(slot)), run: () => showLoad(one, () => menu.dialog.close()) },
-        { label: '뒤로', run: showBooks },
+        { label: '뒤로', run: () => showBooks(one.id) },
       ],
     });
   }

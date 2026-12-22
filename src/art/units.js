@@ -3,6 +3,7 @@ import { Pixels, curve, ellipse, limb, shape } from './pixels.js';
 import { HEADGEAR } from './headgear.js';
 import { HEROES } from './heroes.js';
 import { SHIPS } from './ships.js';
+import * as modern from './units-modern.js';
 import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-parts.js';
 
 // 유닛은 오른쪽을 보도록 그리고, 플레이어의 상대는 좌우를 뒤집는다.
@@ -73,6 +74,10 @@ function hat(p, team) {
 }
 
 function helmet(p, team, general) {
+  if (modern.MODERN.has(team)) {
+    modern.modernHat(p, team, general);
+    return;
+  }
   if (HEADGEAR.has(team)) {
     HEADGEAR.get(team)(p, team, general);
     return;
@@ -110,7 +115,7 @@ function helmet(p, team, general) {
 }
 
 function headband(p, team, general) {
-  if (RIDERS.has(team) || [INK.khwarezm, INK.persia, INK.india].includes(team)) {
+  if (RIDERS.has(team) || [INK.khwarezm, INK.persia, INK.india].includes(team) || modern.MODERN.has(team)) {
     helmet(p, team, false);
     return;
   }
@@ -375,7 +380,32 @@ function elephant(p, team, general) {
   p.place();
 }
 
-const DRAW = { infantry, spear, archer, cavalry, horsearcher, elephant, strategist, healer };
+// 총과 대포는 어느 진영이나 그 진영의 투구를 쓰고 다룬다.
+function musket(p, team, general) {
+  if (general) cape(p, team);
+  legs(p);
+  body(p, team, INK.leather);
+  arm(p, team, [36, 54], [57, 59]);
+  face(p);
+  helmet(p, team, general);
+  p.paint(limb(54, 60, 3.6, 70, 55, 2.8), INK.leather, { tone: 0.5 }).paint(limb(66, 55, 2, 93, 48, 1.8), INK.iron, { tone: 0.5 });
+  p.paint(ellipse(72, 50, 2.4, 2.4), INK.dawn, { tone: 2 });
+  arm(p, team, [62, 53], [76, 56]);
+}
+
+function cannon(p, team, general) {
+  modern.crew(p, () => {
+    legs(p);
+    body(p, team, general ? INK.bronze : INK.leather);
+    face(p);
+    helmet(p, team, general);
+    arm(p, team, [62, 53], [79, 56]);
+  });
+}
+
+const DRAW = { musket, cannon, infantry, spear, archer, cavalry, horsearcher, elephant, strategist, healer };
+
+const drawing = (team, type) => (modern.MODERN.has(team) && modern[type]) || DRAW[type];
 
 // 전용 모습이 있는 장수. 열전의 주인공은 병과가 같아도 다르게 그린다.
 export const heroes = Object.keys(HEROES);
@@ -387,8 +417,8 @@ export function drawUnit(side, type, general, flip = false, sea = !DRAW[type], h
     SHIPS[type](p, INK[side], general, HEROES[hero]);
     return p.finish(1).shadow(48, 84, 46, 4, INK.black);
   }
-  (HEROES[hero]?.draw ?? DRAW[type])(p, INK[side], general);
-  return p.finish(1).shadow(46, 85, { cavalry: 40, horsearcher: 40, elephant: 42 }[type] ?? 30, 5, INK.black);
+  (HEROES[hero]?.draw ?? drawing(INK[side], type))(p, INK[side], general);
+  return p.finish(1).shadow(46, 85, { cavalry: 40, horsearcher: 40, elephant: 42, cannon: 40 }[type] ?? 30, 5, INK.black);
 }
 
 // 산 위에 세운 깃발

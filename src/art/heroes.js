@@ -1,5 +1,6 @@
 import { INK } from './palette.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
+import { gun } from './units-modern.js';
 import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-parts.js';
 
 // 열전의 주인공은 병과가 같아도 전투에서 한눈에 알아보게 따로 그린다. 초상화의 차림새를 따르고, 생김새는 게임용 각색이다.
@@ -394,6 +395,49 @@ function caocao(p, team) {
   p.paint(limb(51, 43, 4.6, 60, 42, 3.8), team, { tone: 0.4 }).paint(ellipse(62, 41, 3.6, 3.4), INK.skin, { tone: 0.5 });
 }
 
+// ---- 나폴레옹: 옆으로 쓴 이각모, 회색 외투, 조끼에 넣은 손, 별이 달린 훈장, 곁에 끌고 다니는 작은 대포
+
+function napoleonHead(p) {
+  face(p);
+  p.paint(curve([[29, 38], [27, 24], [38, 17], [58, 18], [66, 26], [58, 27], [52, 31], [44, 27], [36, 31], [34, 40]]), INK.leather, { tone: -0.2 });
+  p.paint(curve([[10, 24], [20, 12], [36, 2], [54, 0], [70, 8], [88, 22], [70, 25], [48, 21], [28, 26]]), INK.black, { tone: 1 });
+  p.line(INK.black, 1, 24, 20, 46, 12, 1).line(INK.black, 1, 46, 12, 74, 19, 1);
+  p.paint(ellipse(58, 13, 5.4, 5.4), INK.rome, { tone: 0.8 }).paint(ellipse(58, 13, 3.6, 3.6), INK.snow, { tone: 0.8 }).paint(ellipse(58, 13, 1.8, 1.8), INK.water, { tone: 0.4 });
+}
+
+function napoleonBody(p, team) {
+  p.paint(curve([[36, 47], [60, 47], [64, 57], [63, 70], [33, 70], [32, 57]]), INK.snow, { tone: 0.4 });
+  p.paint(curve([[36, 47], [45, 47], [42, 58], [41, 70], [32, 70], [32, 56]]), INK.russia, { tone: 0 }).paint(curve([[60, 47], [53, 47], [56, 58], [57, 70], [64, 70], [64, 56]]), INK.russia, { tone: 0.3 });
+  p.paint(limb(41, 49, 2.4, 57, 66, 2.4), team, { tone: 0.8 });
+  for (const y of [54, 60, 66]) p.dot(INK.bronze, 4, 48, y, 2, 2);
+  p.paint(ellipse(59, 57, 3.2, 3.2), INK.steel, { tone: 1 }).dot(INK.rome, 3, 58, 56, 2, 2);
+}
+
+// 앞을 풀어 헤친 회색 외투
+function greatcoat(p) {
+  p.paint(curve([[36, 46], [28, 52], [22, 66], [18, 82], [32, 83], [40, 80], [41, 62], [43, 47]]), INK.hide, { tone: 0.7, detail: (x) => (Math.floor(x) % 9 === 0 ? -1 : 0.1) });
+  p.paint(curve([[58, 46], [66, 52], [69, 66], [71, 81], [60, 82], [58, 64], [55, 47]]), INK.hide, { tone: 1, detail: (x) => (Math.floor(x) % 9 === 0 ? -1 : 0.1) });
+  p.paint(limb(37, 47, 3.6, 44, 50, 3), INK.hide, { tone: 1.4 }).paint(limb(60, 47, 3.6, 54, 50, 3), INK.hide, { tone: 1.4 });
+}
+
+function napoleon(p, team) {
+  // 뒤에 선 연대의 깃발과 독수리
+  p.paint(limb(14, 84, 1.7, 14, 10, 1.7), INK.leather, { tone: 0.8 });
+  p.paint(curve([[15, 17], [2, 15], [-10, 19], [-8, 34], [-10, 48], [3, 45], [15, 48]], { round: 0.5 }), team, { tone: 0.4, detail: (x) => (Math.floor(x) % 8 < 2 ? -0.8 : 0.1) });
+  p.paint(curve([[14, 8], [7, 7], [2, 0], [9, 2], [13, 3], [14, -2], [17, 3], [21, 2], [27, 0], [22, 7]]), INK.bronze, { tone: 1 });
+  p.place(0.92, 0, 7);
+  p.paint(limb(40, 68, 5.4, 39, 76, 4.8), INK.snow, { tone: 0.2 }).paint(limb(55, 68, 5.4, 56, 76, 4.8), INK.snow, { tone: 0.5 });
+  p.paint(limb(39, 73, 5.4, 39, 81, 4.8), INK.black, { tone: 0.6 }).paint(limb(56, 73, 5.4, 56, 81, 4.8), INK.black, { tone: 0.9 });
+  p.paint(ellipse(41, 83, 7, 3.4), INK.black).paint(ellipse(58, 83, 7, 3.4), INK.black, { tone: 0.4 });
+  napoleonBody(p, team);
+  greatcoat(p);
+  napoleonHead(p);
+  // 조끼 안에 넣은 손
+  p.paint(limb(63, 54, 5.6, 64, 63, 5), INK.hide, { tone: 1 }).paint(limb(64, 63, 5, 54, 60, 4), INK.hide, { tone: 1.2 }).paint(ellipse(52, 59.5, 3, 3.2), INK.skin, { tone: 0.8 });
+  p.place();
+  gun(p, 74, 73, 0.72, 1);
+}
+
 export const HEROES = {
   caocao: {
     draw: caocao,
@@ -475,5 +519,15 @@ export const HEROES = {
     },
     // 李
     flag: { ink: INK.royal, edge: INK.goryeo, mark: ['....#....', '#########', '...###...', '..#.#.#..', '##..#..##', '.#######.', '.....##..', '....#....', '#########', '....#....', '..##.....'] },
+  },
+  napoleon: {
+    draw: napoleon,
+    bust(p, team) {
+      napoleonBody(p, team);
+      greatcoat(p);
+      napoleonHead(p);
+      p.paint(limb(63, 54, 5.6, 64, 63, 5), INK.hide, { tone: 1 }).paint(limb(64, 63, 5, 54, 60, 4), INK.hide, { tone: 1.2 }).paint(ellipse(52, 59.5, 3, 3.2), INK.skin, { tone: 0.8 });
+    },
+    flag: { ink: INK.france, edge: INK.bronze, mark: ['#.#.#.#.#', '.#######.', '.........', '##.....##', '###....##', '####...##', '##.##..##', '##..##.##', '##...####', '##....###', '##.....##'] },
   },
 };

@@ -4,18 +4,22 @@ import { steps as caesarSteps } from './scenario-caesar.js';
 import { steps as caocaoSteps } from './scenario-caocao.js';
 import { steps as genghisSteps } from './scenario-genghis.js';
 import { steps as hannibalSteps } from './scenario-hannibal.js';
+import { steps as napoleonSteps } from './scenario-napoleon.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
+// life는 연대보기에 쓰는 태어나고 죽은 해(기원전은 음수), home은 지도보기에서 이름을 놓는 곳(동경과 북위)이다.
 // saveKey는 저장에 쓰므로 바꾸지 않는다. id는 주인공의 장수 이름이고, 끝까지 보면 그 장수를 얻는다.
 export const chronicles = [
   {
     id: 'liubang',
     name: '유방',
     years: '기원전 256?~195년',
+    life: [-256, -195],
+    home: { name: '패현', lon: 116.9, lat: 34.7 },
     era: '진나라 말~한나라 초',
     place: '중국 패현, 관중, 해하',
     about: '사람을 잘 쓰는 재주로 천하를 얻은 시골 정장. 한나라를 세웠다.',
@@ -28,6 +32,8 @@ export const chronicles = [
     id: 'xiangyu',
     name: '항우',
     years: '기원전 232~202년',
+    life: [-232, -202],
+    home: { name: '강동', lon: 120.6, lat: 31.3 },
     era: '진나라 말, 초한전쟁',
     place: '중국 강동, 거록, 팽성, 해하',
     about: '싸움마다 이겨 서초패왕이 된 천하장사. 마지막에 유방에게 졌다.',
@@ -40,6 +46,8 @@ export const chronicles = [
     id: 'hannibal',
     name: '한니발',
     years: '기원전 247~183년 무렵',
+    life: [-247, -183],
+    home: { name: '카르타고', lon: 10.3, lat: 36.9 },
     era: '제2차 포에니 전쟁',
     place: '에스파냐, 알프스, 이탈리아, 카르타고',
     about: '코끼리와 알프스를 넘어 로마를 뒤흔든 카르타고 장군.',
@@ -52,6 +60,8 @@ export const chronicles = [
     id: 'yisunsin',
     name: '이순신',
     years: '1545~1598년',
+    life: [1545, 1598],
+    home: { name: '한산도', lon: 128.5, lat: 34.8 },
     era: '조선 선조 때, 임진왜란',
     place: '조선 북쪽 국경과 남해 바다',
     about: '모함과 백의종군을 견디고 바다를 지킨 조선의 수군 장수.',
@@ -64,6 +74,8 @@ export const chronicles = [
     id: 'genghis',
     name: '칭기즈 칸',
     years: '1162?~1227년',
+    life: [1162, 1227],
+    home: { name: '몽골 초원', lon: 109, lat: 48.8 },
     era: '몽골 제국의 시작',
     place: '몽골 초원, 금나라, 중앙아시아',
     about: '버려진 소년에서 온 초원을 하나로 묶은 몽골의 대칸.',
@@ -76,6 +88,8 @@ export const chronicles = [
     id: 'alexander',
     name: '알렉산드로스',
     years: '기원전 356~323년',
+    life: [-356, -323],
+    home: { name: '펠라', lon: 22.5, lat: 40.8 },
     era: '마케도니아의 동방 원정',
     place: '그리스, 페르시아, 이집트, 인도',
     about: '스무 살에 왕이 되어 페르시아 제국을 무너뜨린 정복자.',
@@ -88,6 +102,8 @@ export const chronicles = [
     id: 'caesar',
     name: '카이사르',
     years: '기원전 100~44년',
+    life: [-100, -44],
+    home: { name: '로마', lon: 12.5, lat: 41.9 },
     era: '로마 공화정 말기',
     place: '갈리아, 이탈리아, 그리스, 이집트',
     about: '루비콘강을 건너 내전에서 이긴 로마의 장군이자 정치가.',
@@ -100,6 +116,8 @@ export const chronicles = [
     id: 'yiseonggye',
     name: '이성계',
     years: '1335~1408년',
+    life: [1335, 1408],
+    home: { name: '함흥', lon: 127.5, lat: 39.9 },
     era: '고려 말~조선 초',
     place: '고려 동북면과 개경, 지리산, 한양',
     about: '왜구와 원나라 군대를 막아 내고 조선을 세운 활의 명수.',
@@ -112,6 +130,8 @@ export const chronicles = [
     id: 'caocao',
     name: '조조',
     years: '155~220년',
+    life: [155, 220],
+    home: { name: '허도', lon: 113.8, lat: 34 },
     era: '후한 말~삼국의 시작',
     place: '중국 허도와 관도, 적벽, 업성',
     about: '흩어진 북중국을 하나로 묶은 재상이자 시인. 위나라의 터를 닦았다.',
@@ -119,5 +139,19 @@ export const chronicles = [
     note: '풍 맞은 척하던 장난꾸러기에서 관도의 승리와 적벽의 패배를 지나 위왕에 이르기까지, 난세를 산 조조의 한평생',
     saveKey: 'yeoljeon-caocao',
     steps: caocaoSteps,
+  },
+  {
+    id: 'napoleon',
+    name: '나폴레옹',
+    years: '1769~1821년',
+    life: [1769, 1821],
+    home: { name: '파리', lon: 2.35, lat: 48.9 },
+    era: '프랑스 혁명과 제국',
+    place: '유럽과 이집트, 러시아, 워털루',
+    about: '코르시카의 포병 장교에서 프랑스 황제가 되어 온 유럽과 싸운 사람.',
+    side: 'france',
+    note: '브리엔의 눈 요새에서 아우스터리츠의 해와 모스크바의 불길을 지나 워털루와 세인트헬레나까지, 황제가 된 포병 장교의 한평생',
+    saveKey: 'yeoljeon-napoleon',
+    steps: napoleonSteps,
   },
 ];
