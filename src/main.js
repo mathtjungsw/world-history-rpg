@@ -3,6 +3,7 @@ import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
 import { startApp } from './app.js';
 import { createInstaller, startOffline } from './install.js';
+import { createUpdater } from './update.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -15,12 +16,15 @@ function browserStorage() {
   }
 }
 
+const updater = createUpdater();
+
 startApp({
   chronicles,
   officers,
   people,
   storage: browserStorage(),
   installer: createInstaller(),
+  updater,
   elements: {
     body: document.body,
     title: { scene: $('title-scene'), art: $('title-art'), heading: $('title-name'), note: $('title-note'), officers: $('title-officers'), choices: $('title-choices') },
@@ -43,3 +47,4 @@ startApp({
 });
 
 startOffline();
+updater.check();

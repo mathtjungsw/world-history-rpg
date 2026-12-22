@@ -97,6 +97,7 @@ const FILES = [
   'src/ui/officer-card.js',
   'src/ui/panel.js',
   'src/ui/story-screen.js',
+  'src/update.js',
 ];
 
 self.addEventListener('install', (event) => {

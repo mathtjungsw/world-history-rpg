@@ -12,10 +12,11 @@ import { makeCard } from './ui/officer-card.js';
 import { createStoryScreen } from './ui/story-screen.js';
 
 const NO_STORAGE = '이 브라우저에서는 진행이 저장되지 않아요. 창을 닫으면 처음부터 시작해요.';
+const NEW_VERSION = '새 판이 나왔어요. 바꿔도 진행과 레벨은 그대로 이어져요.';
 const savedTime = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
 // 처음 화면에서 열전을 고르고, 정해진 순서대로 이야기와 전투를 잇는다.
-export function startApp({ chronicles, officers, people, elements, storage, installer }) {
+export function startApp({ chronicles, officers, people, elements, storage, installer, updater }) {
   const { body, title, menu } = elements;
   const story = createStoryScreen({ people, elements: elements.story, onMenu: () => openMenu() });
   const muster = createMusterScreen({ officers, elements: elements.muster, onMenu: () => openMenu() });
@@ -97,6 +98,13 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
     run();
   }
 
+  // 진행은 저절로 저장되므로 새로고침해도 이어진다. 저장할 수 없는 브라우저에서만 한 번 더 묻는다.
+  const refresh = (able) => ({
+    label: updater.ready() ? '새 판으로 바꾸기' : '새로고침',
+    sure: able ? '' : '진행이 사라져요. 그래도 새로고침',
+    run: updater.reload,
+  });
+
   // ---- 처음 화면
 
   // cards: 보여 줄 장수 카드
@@ -121,12 +129,16 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
     showTitle({
       home: true,
       heading: '세계사 열전',
-      note: going ? `${going.name} 편 · ${placeOf(going, latest(going))}` : '역사 속 인물의 삶을 따라가는 이야기',
+      note: [
+        going ? `${going.name} 편 · ${placeOf(going, latest(going))}` : '역사 속 인물의 삶을 따라가는 이야기',
+        ...(updater.ready() ? [NEW_VERSION] : []),
+      ].join('\n'),
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: () => begin(going, latest(going)) }] : []),
         { label: '열전 선택', primary: !going, run: showBooks },
         ...(count ? [{ label: `내 장수 ${count}명`, run: showOfficers }] : []),
         ...(installer.ready() ? [{ label: '앱으로 설치', run: installer.install }] : []),
+        refresh(!going || going.save.available()),
       ],
     });
   }
@@ -203,10 +215,11 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
 
   function openMenu(text = '') {
     const able = book.save.available();
-    showMenu('메뉴', able ? text : NO_STORAGE, [
+    showMenu('메뉴', able ? text || (updater.ready() ? NEW_VERSION : '') : NO_STORAGE, [
       { label: '저장하기', disabled: !able, run: showSave },
       { label: '불러오기', disabled: !SLOTS.some((slot) => book.save.load(slot)), run: () => showLoad(book, () => openMenu()) },
       { label: '처음 화면으로', run: () => { leave(); showHome(); } },
+      refresh(able),
       { label: '닫기', primary: true, run: () => menu.dialog.close() },
     ]);
   }
@@ -250,5 +263,9 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
 
   fillArt(title.scene, 'scene:camp', 96, 1);
   installer.onChange = () => { if (atHome) showHome(); };
+  updater.onChange = () => {
+    body.dataset.update = 'ready';
+    if (atHome) showHome();
+  };
   showHome();
 }

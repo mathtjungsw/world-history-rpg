@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
 import { createInstaller } from '../src/install.js';
+import { createUpdater } from '../src/update.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root));
@@ -107,4 +108,43 @@ test('설치 버튼은 브라우저가 설치를 제안할 때만 쓸 수 있다
   assert.equal(offer.shown, true);
   assert.equal(installer.ready(), false);
   assert.equal(changed, 2);
+});
+
+test('새 판: 열린 화면보다 늦게 배포한 것이 있을 때만 한 번 알린다', async () => {
+  const page = Object.assign(new EventTarget(), { lastModified: '12/22/2026 10:00:00', visibilityState: 'visible' });
+  let served = '12/22/2026 10:00:00';
+  let time = 0;
+  let asks = 0;
+  const updater = createUpdater({
+    page,
+    now: () => time,
+    reload: () => {},
+    ask: async () => {
+      asks += 1;
+      if (served === 'offline') throw new Error('인터넷 없음');
+      return { ok: true, headers: new Headers(served ? { 'last-modified': served } : {}) };
+    },
+  });
+  let told = 0;
+  updater.onChange = () => { told += 1; };
+  const look = async () => {
+    time += 5 * 60 * 1000;
+    await updater.check();
+    return updater.ready();
+  };
+  assert.equal(await look(), false, '같은 판');
+  served = '';
+  assert.equal(await look(), false, '시각을 알려 주지 않는 곳');
+  served = 'offline';
+  assert.equal(await look(), false);
+  served = '12/22/2026 11:00:00';
+  await updater.check();
+  assert.equal(asks, 3, '방금 찾아봤으면 다시 묻지 않는다');
+  // 앱을 다시 꺼내 볼 때 저절로 찾아본다.
+  time += 5 * 60 * 1000;
+  page.dispatchEvent(new Event('visibilitychange'));
+  await new Promise(setImmediate);
+  assert.equal(updater.ready(), true);
+  await look();
+  assert.deepEqual([asks, told], [4, 1]);
 });
