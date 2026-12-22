@@ -9,7 +9,6 @@ const secret = (by, text) => record('원조비사', by, text);
 const JIN = { infantry: '금나라 보병', cavalry: '금나라 기병', archer: '금나라 궁병', spear: '금나라 창병' };
 const XIA = { infantry: '서하 보병', cavalry: '서하 철기병', archer: '서하 궁병', spear: '서하 창병' };
 const KHW = { infantry: '호라즘 보병', cavalry: '호라즘 기병', archer: '호라즘 궁병', horsearcher: '캉글리 궁기병', elephant: '호라즘 전투 코끼리', spear: '호라즘 창병' };
-const late = 'boorchu jurchedei khubilai chilaun jelme jochi chagatai ogedei shigi jafar chucai dodai';
 
 // 1209년. 도읍 중흥부로 들어가는 산의 관문
 export const keyimen = {
@@ -72,7 +71,7 @@ export const yehuling = {
       ['jiujin', 13, 5, 2, 'hold'], ['spear', 8, 3], ['spear', 8, 5], ['spear', 8, 7], ['cavalry', 7, 2], ['cavalry', 7, 9], ['infantry', 10, 4, 0, 'hold'], ['infantry', 10, 6, 0, 'hold'], ['archer', 12, 4, 0, 'hold'], ['archer', 12, 6, 0, 'hold'], ['infantry', 11, 8, 0, 'hold'], ['cavalry', 12, 2, 0, 'hold'],
     ]),
   ],
-  muster: { size: [7, 8], level: 1, spots: [[2, 6], [2, 5], [2, 7], [1, 5], [1, 7], [1, 4]], choose: pick('jebe jurchedei boorchu khubilai subutai khasar chilaun jelme borokhul tolui jafar dodai') },
+  muster: { size: [7, 8], level: 1, spots: [[2, 6], [2, 5], [2, 7], [1, 5], [1, 7], [1, 4]], choose: pick('jebe jurchedei boorchu khubilai subutai khasar chilaun borokhul tolui jafar') },
   win: beat('jiujin'),
   lose: fall('genghis'),
   bonus: alive('mongol'),
@@ -142,7 +141,7 @@ export const huailai = {
       ['gaoqi', 12, 5, 2, 'hold'], ['cavalry', 7, 3], ['cavalry', 7, 7], ['spear', 8, 4], ['spear', 8, 6], ['infantry', 9, 5], ['archer', 10, 3, 0, 'hold'], ['archer', 10, 7, 0, 'hold'], ['infantry', 12, 3, 0, 'hold'], ['infantry', 12, 7, 0, 'hold'], ['cavalry', 13, 5, 0, 'hold'],
     ]),
   ],
-  muster: { size: [7, 8], level: 1, spots: [[2, 5], [2, 6], [1, 4], [1, 6], [2, 3], [2, 7]], choose: pick('jebe mukhali jurchedei subutai boorchu khubilai khasar chilaun jelme jafar dodai') },
+  muster: { size: [7, 8], level: 1, spots: [[2, 5], [2, 6], [1, 4], [1, 6], [2, 3], [2, 7]], choose: pick('jebe mukhali jurchedei subutai boorchu khubilai khasar chilaun jelme jafar') },
   win: beat('gaoqi'),
   lose: fall('genghis'),
   bonus: alive('mongol'),
@@ -178,7 +177,7 @@ export const otrar = {
       ['inalchuq', 12, 5, 2, 'guard'], ['cavalry', 4, 3], ['cavalry', 4, 7], ['spear', 6, 5], ['archer', 5, 4, 0, 'guard'], ['archer', 5, 6, 0, 'guard'], ['infantry', 8, 4, 0, 'hold'], ['infantry', 8, 6, 0, 'hold'], ['archer', 9, 4, 0, 'hold'], ['archer', 9, 6, 0, 'hold'], ['infantry', 10, 5, 0, 'hold'],
     ]),
   ],
-  muster: { size: [7, 8], level: 1, spots: [[2, 5], [2, 6], [1, 4], [1, 6], [1, 3], [1, 7]], choose: pick('chagatai jochi tolui jebe subutai boorchu jurchedei khubilai chilaun jelme jafar chucai dodai') },
+  muster: { size: [7, 8], level: 1, spots: [[2, 5], [2, 6], [1, 4], [1, 6], [1, 3], [1, 7]], choose: pick('chagatai jochi tolui jebe subutai boorchu jurchedei khubilai jafar chucai') },
   win: beat('inalchuq'),
   lose: fall('genghis'),
   bonus: alive('mongol'),
@@ -213,7 +212,7 @@ export const bukhara = {
       ['kokKhan', 11, 4, 2, 'hold'], ['horsearcher', 6, 3], ['horsearcher', 7, 7], ['cavalry', 7, 5], ['cavalry', 9, 3, 0, 'hold'], ['cavalry', 9, 6, 0, 'hold'], ['spear', 11, 6, 0, 'hold'], ['archer', 11, 2, 0, 'hold'],
     ]),
   ],
-  muster: { size: [5, 6], level: 1, spots: [[2, 5], [2, 6], [1, 4], [2, 7]], choose: pick(`subutai jebe ${late}`) },
+  muster: { size: [5, 6], level: 1, spots: [[2, 5], [2, 6], [1, 4], [2, 7]], choose: pick('subutai jebe boorchu jurchedei khubilai chilaun jelme shigi jafar chucai') },
   win: beat('kokKhan'),
   lose: fall('genghis'),
   bonus: alive('mongol'),
@@ -249,7 +248,7 @@ export const samarkand = {
       ['alpKhan', 13, 5, 2, 'hold'], ['elephant', 7, 4], ['elephant', 7, 6], ['spear', 6, 5], ['infantry', 6, 3], ['infantry', 6, 7], ['horsearcher', 10, 3, 0, 'hold'], ['horsearcher', 10, 7, 0, 'hold'], ['archer', 9, 4, 0, 'hold'], ['archer', 9, 6, 0, 'hold'], ['cavalry', 11, 5, 0, 'hold'],
     ]),
   ],
-  muster: { size: [7, 8], level: 1, spots: [[2, 5], [2, 6], [1, 4], [1, 6], [1, 3], [1, 7]], choose: pick('chagatai ogedei tolui jebe subutai boorchu jurchedei khubilai chilaun jelme jafar chucai dodai') },
+  muster: { size: [7, 8], level: 1, spots: [[2, 5], [2, 6], [1, 4], [1, 6], [1, 3], [1, 7]], choose: pick('chagatai ogedei tolui jebe subutai boorchu jurchedei khubilai jafar chucai') },
   win: beat('alpKhan'),
   lose: fall('genghis'),
   bonus: alive('mongol'),
@@ -402,7 +401,7 @@ export const alashai = {
   focus: 'genghis',
 };
 
-// 1226년 11월. 얼어붙은 황하를 건너 구원군을 쳤다.
+// 1226년 11월. 황하를 건너 구원군을 쳤다.
 export const lingzhou = {
   title: '영주 전투',
   goal: '목표: 외명령공 격파 · 칭기즈 칸이 퇴각하면 패배 · 도전: 장수 전원 생존',
@@ -433,7 +432,7 @@ export const lingzhou = {
   lose: fall('genghis'),
   bonus: alive('mongol'),
   turns: [
-    { turn: 1, talk: [yuan(null, '11월, 칭기즈 칸이 영주를 에워싸자 서하는 외명령공을 보내 구하게 했다. 열일곱 해 전 극이문에서 사로잡혔던 장수와 같은 이름이다.'), yuan(null, '칭기즈 칸은 황하를 건너 서하군을 쳤다.'), adapted('ogedei', '강이 꽁꽁 얼었습니다. 미끄러운 데만 조심하면 다리가 따로 없습니다.')] },
+    { turn: 1, talk: [yuan(null, '11월, 칭기즈 칸이 영주를 에워싸자 서하는 외명령공을 보내 구하게 했다. 열일곱 해 전 극이문에서 사로잡혔던 장수와 같은 이름이다.'), yuan(null, '칭기즈 칸은 황하를 건너 서하군을 쳤다.'), adapted('ogedei', '물가부터 살얼음이 끼었습니다. 물살이 센 곳을 피해 건너시지요.')] },
     { turn: 4, effects: [come('weiming', 'infantry-1', 'infantry-2', 'archer-1', 'archer-2', 'cavalry-3')], talk: [yuan(null, '서하군이 무너졌다. 며칠 뒤 다섯 별이 남서쪽 하늘에 모이자, 칭기즈 칸은 함부로 죽이고 빼앗지 말라고 일렀다.')] },
   ],
   focus: 'genghis',
