@@ -4,10 +4,10 @@ import { armor, features, hairline, head, moustache, robe, scales, strands, tuft
 
 // 한니발 편의 인물. 생김새는 거의 모두 게임용 각색이다.
 
-const folds = (x, y) => (Math.floor(x - y * 0.6) % 11 === 0 ? -1 : 0);
+export const folds = (x, y) => (Math.floor(x - y * 0.6) % 11 === 0 ? -1 : 0);
 
 // 가슴 근육을 본뜬 청동 갑옷과 한쪽 어깨에 두른 망토
-function cuirass(p, team, metal = INK.bronze) {
+export function cuirass(p, team, metal = INK.bronze) {
   p.paint(curve([[12, 104], [16, 84], [36, 73], [60, 73], [80, 84], [84, 104]]), metal);
   p.paint(ellipse(36, 97, 13, 11), metal, { tone: 0.5 }).paint(ellipse(60, 97, 13, 11), metal, { tone: 0.2 });
   p.paint(ellipse(82, 91, 13, 13), metal, { tone: -0.2, detail: scales });
@@ -16,14 +16,14 @@ function cuirass(p, team, metal = INK.bronze) {
 }
 
 // 어깨에 걸친 토가
-function toga(p, team) {
+export function toga(p, team) {
   p.paint(curve([[2, 104], [6, 84], [24, 74], [40, 71], [56, 71], [74, 75], [90, 84], [94, 104]]), INK.cream, { detail: (x) => (Math.floor(x) % 12 === 0 ? -0.8 : 0) });
   p.paint(curve([[60, 71], [80, 74], [94, 86], [96, 104], [30, 104], [48, 90]]), INK.cream, { tone: 0.4, detail: folds });
   p.line(team, 3, 62, 72, 46, 92, 3).line(team, 3, 46, 92, 30, 103, 3);
 }
 
 // 곱슬머리
-function curls(p, hair = INK.hair, { top = 12, side = true } = {}) {
+export function curls(p, hair = INK.hair, { top = 12, side = true } = {}) {
   hairline(p, 35, hair);
   for (const [x, y] of [[27, 31], [31, 22], [39, 16], [48, 14], [57, 16], [65, 22], [69, 31]]) p.paint(ellipse(x, y + top - 12, 6.5, 6), hair, { tone: 0.6 });
   for (const [x, y] of [[36, 28], [44, 25], [52, 25], [60, 28]]) p.paint(ellipse(x, y, 5, 4.6), hair, { tone: 0.7 });
@@ -31,21 +31,21 @@ function curls(p, hair = INK.hair, { top = 12, side = true } = {}) {
 }
 
 // 턱을 두른 수염. long은 턱 아래로 늘어진 길이다.
-function beard(p, hair = INK.hair, long = 6, curly = false) {
+export function beard(p, hair = INK.hair, long = 6, curly = false) {
   p.paint(curve([[27, 53], [29, 66], [37, 76], [43, 76 + long], [48, 78 + long], [53, 76 + long], [59, 76], [67, 66], [69, 53], [61, 63], [48, 65], [35, 63]]), hair, {
     tone: 0.6, detail: curly ? (x, y) => ((Math.floor(x / 3) + Math.floor(y / 3)) % 2 ? -0.9 : 0.4) : strands,
   });
 }
 
 // 볼 가리개가 달린 둥근 투구
-function domeHelmet(p, metal, band) {
+export function domeHelmet(p, metal, band) {
   p.paint(curve([[23, 38], [22, 54], [27, 68], [34, 66], [32, 52], [33, 40]]), metal, { tone: 0.1 });
   p.paint(curve([[73, 38], [74, 54], [69, 68], [62, 66], [64, 52], [63, 40]]), metal, { tone: -0.4 });
   p.paint(ellipse(48, 34, 27, 25), metal, { clip: (x, y) => y < 35 });
   p.paint(limb(21, 36, 3.4, 75, 36, 3.4), band, { tone: 0.4 });
 }
 
-const crest = (p, ink, points, tone = 0.4) => p.paint(curve(points, { round: 0.6 }), ink, { tone, detail: (x, y) => (Math.floor(x + y * 0.4) % 5 === 0 ? -1 : 0.2) });
+export const crest = (p, ink, points, tone = 0.4) => p.paint(curve(points, { round: 0.6 }), ink, { tone, detail: (x, y) => (Math.floor(x + y * 0.4) % 5 === 0 ? -1 : 0.2) });
 
 // 앞뒤로 긴 솔을 단 로마 장군의 투구
 function romanHelmet(p, team, metal = INK.bronze) {
@@ -56,14 +56,14 @@ function romanHelmet(p, team, metal = INK.bronze) {
 }
 
 // 깃을 양옆에 꽂은 투구
-function plumedHelmet(p, team, metal = INK.bronze) {
+export function plumedHelmet(p, team, metal = INK.bronze) {
   domeHelmet(p, metal, metal);
   for (const [x, turn] of [[26, -18], [70, 18]]) p.paint(ellipse(x, 8, 5, 16, turn), team, { tone: 0.5, detail: (px, py) => (Math.floor(py) % 5 === 0 ? -1 : 0.2) });
   p.paint(ellipse(48, 8, 5, 4), metal, { tone: 0.8 });
 }
 
 // 목에 두르는 갈리아 목걸이
-function torque(p) {
+export function torque(p) {
   p.paint(limb(32, 75, 3.4, 42, 83, 3.4), INK.bronze, { tone: 0.7, detail: (x) => (Math.floor(x) % 3 === 0 ? -1 : 0) });
   p.paint(limb(64, 75, 3.4, 54, 83, 3.4), INK.bronze, { tone: 0.5, detail: (x) => (Math.floor(x) % 3 === 0 ? -1 : 0) });
   p.paint(ellipse(42, 84, 4, 4), INK.bronze, { tone: 1 }).paint(ellipse(54, 84, 4, 4), INK.bronze, { tone: 0.8 });
@@ -76,12 +76,12 @@ function plaid(p, team) {
   });
 }
 
-function longHair(p, hair) {
+export function longHair(p, hair) {
   p.paint(curve([[27, 30], [18, 50], [19, 78], [30, 84], [33, 60], [31, 40]]), hair, { tone: 0.4, detail: strands });
   p.paint(curve([[69, 30], [78, 50], [77, 78], [66, 84], [63, 60], [65, 40]]), hair, { tone: 0.1, detail: strands });
 }
 
-function wings(p) {
+export function wings(p) {
   p.paint(curve([[26, 26], [10, 20], [2, 2], [16, 6], [32, 14]]), INK.cream, { tone: 0.3, detail: strands });
   p.paint(curve([[70, 26], [86, 20], [94, 2], [80, 6], [64, 14]]), INK.cream, { detail: strands });
 }

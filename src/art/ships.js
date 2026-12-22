@@ -156,7 +156,63 @@ function atake(p, team, general) {
   oars(p, 20, 78, 8, 71);
 }
 
+// 고물이 물고기 꼬리처럼 말려 올라간 지중해의 노선. 뱃머리에 눈을 그리고 청동 충각을 단다.
+function galley(p, team, rows) {
+  foam(p, 12, 84);
+  p.paint(curve([[14, 62], [6, 54], [2, 40], [6, 26], [16, 20], [22, 26], [14, 32], [12, 44], [20, 54]]), INK.horse, { tone: 0.4, detail: planks });
+  p.paint(curve([[8, 26], [18, 16], [26, 18], [18, 24]]), INK.bronze, { tone: 0.6 });
+  p.paint(curve([[8, 58], [80, 58], [84, 46], [88, 47], [88, 66], [82, 78], [72, 84], [22, 84], [11, 76]], { round: 0.6 }), INK.horse, { detail: planks });
+  for (let i = 0; i < rows; i += 1) oars(p, 22 + i * 3, 70, 8, 66 + i * 2);
+  p.paint(limb(9, 60, 2.2, 84, 59, 2.2), team, { tone: 0.5 }).line(INK.bronze, 4, 12, 65, 82, 64, 1);
+  // 눈과 충각
+  p.paint(ellipse(81, 64, 4.6, 3.4), INK.cream, { tone: 1 }).paint(ellipse(82, 64, 2, 2), INK.black);
+  p.paint(shape([[82, 72], [96, 76], [82, 81]], { round: 0.4 }), INK.bronze, { tone: 0.8 }).line(INK.bronze, 0, 83, 76, 92, 76, 1);
+}
+
+// 돛대에 가로로 단 네모돛
+function squareSail(p, x, team, mark) {
+  p.paint(limb(x, 2, 1.7, x, 58, 1.9), INK.leather, { tone: 0.5 }).paint(limb(x - 21, 6, 1.6, x + 21, 6, 1.6), INK.leather, { tone: 0.8 });
+  p.paint(curve([[x - 20, 7], [x + 20, 7], [x + 23, 22], [x + 18, 37], [x, 40], [x - 18, 37], [x - 15, 22]], { round: 0.5 }), INK.cream, { tone: 0.2, detail: (px, py) => (Math.floor(px - x) % 10 === 0 || Math.floor(py) % 10 === 0 ? -0.8 : 0.1) });
+  p.paint(limb(x - 19, 10, 2, x + 20, 10, 2), team, { tone: 0.5 });
+  mark(p, x + 1, 24);
+}
+
+const star = (team) => (p, x, y) => {
+  for (let i = 0; i < 4; i += 1) p.paint(ellipse(x, y, 1.8, 9, i * 45), team, { tone: 0.4, edge: false });
+  p.paint(ellipse(x, y, 3.6, 3.6), INK.bronze, { tone: 0.9 });
+};
+
+function sailors(p, team, places) {
+  for (const x of places) p.paint(ellipse(x, 54, 3.4, 3.6), INK.skin, { tone: 0.6 }).paint(ellipse(x, 51, 4, 3), INK.bronze, { tone: 0.6 }).paint(ellipse(x + 1, 59, 4.4, 4.4), team, { tone: 0.6 });
+}
+
+function trireme(p, team, general, hero) {
+  if (hero) flagship(p, hero, team);
+  else squareSail(p, 45, team, star(team));
+  if (general && !hero) pennant(p, team, 80, 14, 40, 0.9);
+  sailors(p, team, hero ? [22, 74] : [26, 58, 70]);
+  galley(p, team, 2);
+}
+
+// 갑판에 나무 탑과 쇠뇌를 올린 큰 노선
+function quinquereme(p, team, general, hero) {
+  if (hero) flagship(p, hero, team);
+  else {
+    squareSail(p, 31, team, disc(team));
+    p.paint(flat(56, 24, 20, 32), INK.leather, { tone: 0.5, detail: planks });
+    for (const x of [55, 63, 71]) p.paint(flat(x, 18, 6, 8), INK.leather, { tone: 0.7 });
+    p.paint(flat(56, 30, 20, 4), team, { tone: 0.5 }).dot(INK.black, 0, 63, 40, 5, 7);
+    p.paint(limb(60, 17, 1.8, 82, 11, 1.4), INK.leather, { tone: 0.8 }).paint(limb(68, 7, 1.6, 73, 22, 1.6), INK.bronze, { tone: 0.6 });
+  }
+  if (general && !hero) pennant(p, team, 84, 20, 34, 0.9);
+  sailors(p, team, hero ? [20, 74] : [22, 46]);
+  galley(p, team, 3);
+  for (let x = 16; x < 78; x += 10) p.paint(ellipse(x, 59, 4.6, 4.6), INK.bronze, { tone: 0.2 }).paint(ellipse(x, 59, 3, 3), team, { tone: 0.5 });
+}
+
 export const SHIPS = {
+  trireme,
+  quinquereme,
   panok,
   turtle,
   seki,

@@ -16,6 +16,10 @@ export const SIDES = {
   steppe: { name: '초원 부족' }, // 전투마다 sideNames에 부족 이름을 적는다
   jin: { name: '금' },
   khwarezm: { name: '호라즘' },
+  macedon: { name: '마케도니아' },
+  greek: { name: '그리스' },
+  persia: { name: '페르시아' },
+  india: { name: '인도' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
@@ -23,10 +27,12 @@ export const SIDES = {
 export const TYPES = {
   infantry: { name: '보병', move: 4, range: 1, strong: ['cavalry'] },
   cavalry: { name: '기병', move: 6, range: 1, strong: ['archer', 'horsearcher'] },
+  // 긴 창을 두 손으로 쥔 밀집대. 맞붙으면 가장 강하지만 느리고, 화살과 코끼리에 약하다.
+  spear: { name: '창병', move: 3, range: 1, strong: ['infantry', 'cavalry'] },
   // 말을 달리며 활을 쏜다. 기병처럼 산에 들어가지 못하고, 바짝 붙어 싸우는 기병에게 약하다.
-  horsearcher: { name: '궁기병', move: 5, range: 2, strong: ['infantry'] },
-  archer: { name: '궁병', move: 4, range: 2, strong: ['infantry', 'elephant'] },
-  elephant: { name: '코끼리', move: 4, range: 1, strong: ['cavalry'] },
+  horsearcher: { name: '궁기병', move: 5, range: 2, strong: ['infantry', 'spear'] },
+  archer: { name: '궁병', move: 4, range: 2, strong: ['infantry', 'elephant', 'spear'] },
+  elephant: { name: '코끼리', move: 4, range: 1, strong: ['cavalry', 'spear'] },
   strategist: { name: '책략가', move: 4, range: 2, reach: 1 },
   healer: { name: '치료사', move: 4, range: 1, reach: 1 },
   // 배. 바다에서만 쓴다. 판옥선은 대포로 두 칸까지 치고, 거북선과 세키부네는 바로 옆에서 싸운다.
@@ -34,10 +40,14 @@ export const TYPES = {
   turtle: { name: '거북선', move: 5, range: 1, strong: ['seki'] },
   seki: { name: '세키부네', move: 5, range: 1, strong: ['panok'] },
   atake: { name: '아타케부네', move: 4, range: 2 },
+  // 지중해의 배. 삼단노선은 뱃머리로 들이받고, 오단노선은 갑판에 얹은 투석기로 두 칸까지 친다.
+  trireme: { name: '삼단노선', move: 5, range: 1, strong: ['quinquereme'] },
+  quinquereme: { name: '오단노선', move: 4, range: 2 },
 };
 
 // 바다에 나온 장수가 타는 배. 장수 자료의 sea가 있으면 그 배를 타고, 책략가와 치료사는 배 위에서도 맡은 일이 같다.
-export const shipOf = ({ type, sea }) => sea ?? (['strategist', 'healer'].includes(type) ? type : 'panok');
+// 그 밖에는 그 전투의 배(usual)를 탄다.
+export const shipOf = ({ type, sea }, usual) => sea ?? (['strategist', 'healer'].includes(type) ? type : usual);
 
 // cost: 이동 비용, cover: 지형 방어율, guard: 방어력 배율,
 // fire: 화계 피해 배율, heal: 턴마다 회복하는 비율, blocks: 들어갈 수 없는 병과, water: 배만 다니는 곳

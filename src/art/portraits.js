@@ -1,6 +1,7 @@
 import { INK } from './palette.js';
 import { Pixels, curve, ellipse, limb, shape } from './pixels.js';
 import { strands, tuft, background, robe, armor, head, features, moustache, hairline, warHelmet } from './portrait-parts.js';
+import { ALEXANDER } from './portraits-alexander.js';
 import { JOSEON } from './portraits-joseon.js';
 import { MONGOL } from './portraits-mongol.js';
 import { WEST } from './portraits-west.js';
@@ -493,7 +494,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...WEST, ...JOSEON, ...MONGOL };
+const ALL = { ...DRAW, ...WEST, ...JOSEON, ...MONGOL, ...ALEXANDER };
 
 export const PORTRAITS = Object.keys(ALL);
 

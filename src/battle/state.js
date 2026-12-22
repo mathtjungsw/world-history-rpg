@@ -22,10 +22,11 @@ export const canEnter = (state, unit, cell) => {
 };
 
 // 바다 전투(data.sea)에서는 ashore로 적은 부대만 땅에 있고 나머지는 배를 탄다.
-export const isAfloat = (data, place) => Boolean(data.sea && !place.ashore);
+// 배를 탄 부대면 그 전투에서 흔히 타는 배(data.ship)를, 땅에 있으면 null을 돌려준다.
+export const shipIn = (data, place) => (data.sea && !place.ashore ? data.ship ?? 'panok' : null);
 
-// 전투 자료의 한 줄로 부대를 만든다. roster는 createBattle과 같다. afloat: 배를 탔는지
-export function createUnit(place, officers, roster = {}, afloat = false) {
+// 전투 자료의 한 줄로 부대를 만든다. roster는 createBattle과 같다. ship: 배를 탔으면 흔히 타는 배
+export function createUnit(place, officers, roster = {}, ship = null) {
   const officer = officers[place.officer];
   if (!officer) throw new Error(`없는 장수: ${place.officer}`);
   const least = place.level ?? officer.level ?? 1;
@@ -39,8 +40,8 @@ export function createUnit(place, officers, roster = {}, afloat = false) {
     officer: place.officer,
     name: place.name ?? officer.name,
     general: !officer.soldier,
-    type: afloat ? shipOf(officer) : officer.type,
-    ...(afloat && { afloat }),
+    type: ship ? shipOf(officer, ship) : officer.type,
+    ...(ship && { afloat: true }),
     side: place.side,
     x: place.x,
     y: place.y,
@@ -85,7 +86,7 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
   if (state.rows.some((row) => row.length !== state.rows[0].length)) throw new Error('맵의 줄 길이가 다르다');
 
   for (const place of deploy(data, officers, picked)) {
-    const unit = createUnit(place, officers, place.side === data.sides[0] ? roster : {}, isAfloat(data, place));
+    const unit = createUnit(place, officers, place.side === data.sides[0] ? roster : {}, shipIn(data, place));
     if (!TYPES[unit.type]) throw new Error(`${unit.id}: 없는 병과`);
     if (!state.sides.includes(unit.side)) throw new Error(`${unit.id}: 없는 진영`);
     if (Object.keys(unit.tactics).some((name) => !TACTICS[name])) throw new Error(`${unit.id}: 없는 책략`);

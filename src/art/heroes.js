@@ -229,6 +229,56 @@ function genghis(p, team) {
   p.paint(limb(53, 43, 4.4, 76, 34, 3.6), team, { tone: 0.3 }).paint(limb(70, 36.4, 3.8, 73, 35.2, 3.7), INK.bronze, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
 }
 
+// ---- 알렉산드로스: 흰 깃 두 개를 꽂은 사자 머리 투구, 흰 아마 갑옷의 별 무늬, 자줏빛 망토, 이마가 흰 검은 말 부케팔로스, 앞으로 겨눈 긴 창
+
+function alexanderHead(p) {
+  const feather = (x, y) => (Math.floor(x + y * 0.8) % 5 === 0 ? -1 : 0.3);
+  p.paint(curve([[33, 22], [22, 17], [12, 6], [3, 3], [3, 10], [11, 21], [22, 28], [32, 28]]), INK.snow, { tone: -0.2, detail: feather });
+  p.paint(curve([[27, 27], [24, 40], [28, 52], [36, 50], [38, 38], [40, 28]]), INK.ginger, { tone: 0.5, detail: (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.2) });
+  face(p);
+  // 이마 위로 솟은 머리카락
+  for (const [x, y, turn] of [[41, 27, 20], [49, 26, -10], [57, 26, -30], [64, 28, -50]]) p.paint(ellipse(x, y, 4.4, 6, turn), INK.ginger, { tone: 0.8 });
+  // 사자 머리를 본뜬 투구
+  p.paint(ellipse(47, 22, 20, 17), INK.steel, { clip: (x, y) => y < 24, tone: 0.3 });
+  p.paint(curve([[50, 24], [52, 12], [60, 8], [70, 14], [74, 22], [68, 25], [60, 22]]), INK.bronze, { tone: 0.6 });
+  p.dot(INK.black, 0, 63, 14, 3, 3).line(INK.bronze, 0, 66, 21, 73, 20, 1).paint(ellipse(56, 9, 3.4, 3.4), INK.bronze, { tone: 0.8 });
+  for (const [x, y] of [[68, 24], [72, 23]]) p.paint(shape([[x - 1, y], [x + 2, y], [x + 1, y + 5]], { round: 0.2 }), INK.cream, { tone: 1, edge: false });
+  p.paint(limb(28, 24, 2.4, 52, 24, 2.4), INK.bronze, { tone: 0.8 });
+  p.paint(curve([[46, 10], [44, -2], [50, -6], [56, -2], [54, 8]]), INK.macedon, { tone: 0.8 });
+  p.paint(curve([[39, 20], [34, 7], [27, -3], [17, -6], [18, 1], [24, 10], [32, 23]]), INK.snow, { tone: 0.8, detail: feather });
+}
+
+function alexanderBody(p, team) {
+  p.paint(curve([[33, 65], [63, 65], [68, 78], [58, 80], [48, 78], [38, 80], [28, 78]]), INK.cream, { detail: (x) => (Math.floor(x) % 6 === 0 ? -1.6 : 0.2) });
+  p.paint(curve([[36, 47], [60, 47], [64, 57], [62, 68], [34, 68], [32, 57]]), INK.cream, { tone: 0.6 });
+  p.paint(limb(37, 48, 4, 41, 58, 3.4), team, { tone: 0.7 }).paint(limb(59, 48, 4, 56, 58, 3.4), team, { tone: 0.5 });
+  // 베르기나의 별
+  for (let i = 0; i < 4; i += 1) p.paint(ellipse(48, 58, 1.3, 6.4, i * 45), INK.bronze, { tone: 0.9, edge: false });
+  p.paint(ellipse(48, 58, 2.6, 2.6), INK.bronze, { tone: 1.2 });
+  p.paint(limb(33, 67, 2.8, 63, 67, 2.8), INK.bronze, { tone: 0.6 }).paint(ellipse(48, 67, 3.4, 3.2), INK.rome, { tone: 0.8 });
+}
+
+export function alexanderHorse(p, team) {
+  p.paint(curve([[36, 38], [22, 36], [6, 28], [0, 40], [6, 50], [1, 60], [16, 64], [34, 60], [46, 46]]), team, { tone: 0.2, detail: (x, y) => (Math.floor(x * 0.4 + y) % 8 < 2 ? -1 : 0.1) });
+  p.line(INK.bronze, 4, 1, 41, 6, 50, 2).line(INK.bronze, 4, 6, 50, 2, 60, 2);
+  horse(p, team, INK.black, { mane: INK.black, cloth: INK.sand });
+  // 부케팔로스의 이마에 난 흰 별
+  p.paint(ellipse(82, 36, 2.6, 5, 40), INK.snow, { tone: 0.8 });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.6, 2.6), INK.bronze, { tone: 1 });
+  p.place(0.76, 4, 1);
+  alexanderBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.skin, { tone: -0.2 }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.bronze).paint(ellipse(51, 68, 5.6, 3.4), INK.leather, { tone: 0.5 });
+  p.place(0.76, 4, 1);
+  alexanderHead(p);
+  p.place();
+  p.paint(limb(18, 60, 1.8, 86, 25, 1.7), INK.leather, { tone: 0.9 }).paint(limb(16, 61, 2.4, 22, 58, 2.2), INK.bronze, { tone: 0.8 });
+  p.paint(shape([[96, 18], [90, 28], [83, 30], [85, 22]], { round: 0.8 }), INK.steel, { tone: 0.8 }).paint(ellipse(81, 28, 3, 3), INK.bronze, { tone: 1 });
+  p.place(0.76, 4, 1);
+  arm(p, INK.cream, [59, 53], [68, 56]);
+  p.place();
+}
+
 export const HEROES = {
   liubang: {
     draw: liubang,
@@ -274,5 +324,14 @@ export const HEROES = {
     },
     // 말총 술을 늘어뜨린 흰 깃발
     flag: { ink: INK.snow, edge: INK.mongol, mark: ['....#....', '...###...', '....#....', '.#######.', '#########', '#.#.#.#.#', '#.#.#.#.#', '#.#.#.#.#', '..#.#.#..', '....#....', '....#....'] },
+  },
+  alexander: {
+    draw: alexanderHorse,
+    bust(p, team) {
+      alexanderBody(p, team);
+      alexanderHead(p);
+    },
+    // 베르기나의 별
+    flag: { ink: INK.macedon, edge: INK.bronze, mark: ['....#....', '#...#...#', '.#..#..#.', '..#.#.#..', '...###...', '#########', '...###...', '..#.#.#..', '.#..#..#.', '#...#...#', '....#....'] },
   },
 };

@@ -26,7 +26,7 @@ function grazing(p, x, y, size, coat, tone = 0) {
 }
 
 // 달리는 기마병
-function rider(p, x, y, size, team, coat = INK.horse) {
+export function rider(p, x, y, size, team, coat = INK.horse) {
   const at = (dx, dy) => [x + dx * size, y + dy * size];
   for (const [a, b] of [[-7, -13], [-4, -8], [6, 12], [8, 15]]) p.paint(limb(...at(a, -6), 1.5 * size, ...at(b, 0), 1.1 * size), coat, { tone: -0.3 });
   p.paint(ellipse(...at(0, -8), 10 * size, 4.4 * size), coat).paint(limb(...at(8, -10), 2.8 * size, ...at(15, -15), 2.2 * size), coat, { tone: 0.3 });
