@@ -1,4 +1,4 @@
-import { adapted, note, record } from './lines.js';
+import { adapted, record, results } from './lines.js';
 
 // records: 전투별 결과, summary: 결과를 적은 문장들
 export const epilogue = (records, summary) => [
@@ -14,6 +14,5 @@ export const epilogue = (records, summary) => [
     ? '그날 강가에서 두 분을 태운 일은 지금 생각해도 잘한 일입니다.'
     : '그날 강가에서는 두 분을 놓쳤지만, 뒤쫓아 가 길에서 끝내 모시고 왔습니다.'),
   adapted('xiahouying', '사수의 정장 시절, 해가 기우는 줄도 모르고 떠들던 때가 엊그제 같습니다.', { scene: 'village' }),
-  // 여덟 전투를 두 번에 나눠 보여 준다.
-  ...[summary.slice(0, 4), summary.slice(4)].filter(({ length }) => length).map((part) => note(part.join('\n'))),
+  ...results(summary),
 ];

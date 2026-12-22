@@ -135,6 +135,34 @@ export const MONGOL = {
     moustache(p, 2);
     cap(p, INK.cream, INK.sand);
   },
+  // 칭기즈 칸의 맏아들
+  jochi(p, team) {
+    lamellar(p, team, INK.steel, INK.stone);
+    braids(p, INK.sea);
+    head(p, INK.tan, { wide: 20, chin: 73, jaw: 10 });
+    features(p, INK.tan, { brow: 0.4, open: 4, thick: 3, mouth: 'calm', nose: 12 });
+    moustache(p, 3);
+    cap(p, INK.sea, INK.stone, INK.bronze);
+  },
+  chagatai(p, team) {
+    lamellar(p, team, INK.bronze, INK.black);
+    braids(p, INK.bronze);
+    head(p, INK.tan, { wide: 22, chin: 74, jaw: 14 });
+    features(p, INK.tan, { brow: 3, open: 4, thick: 4, mouth: 'frown', nose: 11 });
+    moustache(p, 5);
+    goatee(p, INK.hair, 6);
+    spike(p, INK.bronze, INK.black, INK.black);
+  },
+  // 타타르의 진영에서 금고리를 코에 달고 있던 아이
+  shigi(p, team) {
+    deel(p, INK.sea, INK.bronze, INK.black);
+    braids(p, team);
+    head(p, INK.pale, { wide: 19, chin: 72, jaw: 9 });
+    features(p, INK.pale, { brow: 0.2, open: 4, thick: 2, mouth: 'calm', nose: 12 });
+    moustache(p, 1);
+    goatee(p, INK.hair, 3);
+    flaps(p, team, INK.black);
+  },
   boorchu(p, team) {
     lamellar(p, team, INK.iron, INK.leather);
     braids(p, team);
@@ -389,6 +417,147 @@ export const MONGOL = {
     features(p, INK.tan, { brow: 2, open: 4, thick: 4, mouth: 'shout', nose: 13 });
     moustache(p, 4, INK.ginger);
     turban(p, team, INK.leaf);
+  },
+  // 늘린 전투의 적장
+  megujin(p, team) {
+    furCoat(p, team);
+    head(p, INK.tan, { wide: 22, chin: 75, jaw: 13 });
+    fullBeard(p, INK.hair, 6);
+    features(p, INK.tan, { brow: 1.6, open: 3, thick: 4, mouth: 'frown', nose: 12 });
+    moustache(p, 7);
+    cap(p, INK.leather, INK.stone, INK.bronze);
+    for (const side of [-1, 1]) p.paint(ellipse(48 + side * 24, 62, 3, 3.6), INK.bronze, { tone: 1 });
+  },
+  sachabeki(p, team) {
+    lamellar(p, team, INK.iron, INK.hide);
+    head(p, INK.tan, { wide: 24, chin: 75, jaw: 16 });
+    features(p, INK.tan, { brow: 2.6, open: 4, thick: 5, mouth: 'smile', nose: 11 });
+    moustache(p, 2);
+    braids(p, INK.leaf);
+    bandana(p, team);
+  },
+  khodun(p, team) {
+    lamellar(p, INK.stone, INK.iron, INK.black);
+    head(p, INK.tan, { wide: 20, chin: 75, jaw: 10 });
+    features(p, INK.tan, { brow: 2, open: 3, thick: 3, mouth: 'smile', nose: 14 });
+    moustache(p, 10);
+    goatee(p, INK.hair, 7);
+    flaps(p, team, INK.black);
+  },
+  tatarChief(p, team) {
+    deel(p, team, INK.bronze, INK.hide);
+    head(p, INK.tan, { wide: 23, chin: 74, jaw: 14 });
+    features(p, INK.tan, { brow: 2.4, open: 5, thick: 4, mouth: 'shout', nose: 11 });
+    moustache(p, 6);
+    p.line(INK.rome, 3, 29, 56, 36, 58, 2).line(INK.rome, 3, 60, 58, 67, 56, 2);
+    cap(p, INK.rome, INK.leather, INK.cream);
+  },
+  buyirukKhan(p, team) {
+    deel(p, INK.qi, INK.bronze, INK.snow);
+    head(p, INK.skin, { wide: 22, chin: 76, jaw: 12 });
+    fullBeard(p, INK.stone, 10);
+    features(p, INK.skin, { brow: 0.4, open: 4, thick: 3, mouth: 'frown', nose: 13 });
+    moustache(p, 8, INK.stone);
+    cap(p, team, INK.snow, INK.bronze);
+  },
+  kokseu(p, team) {
+    lamellar(p, team, INK.steel, INK.snow);
+    head(p, INK.tan, { wide: 21, chin: 75, jaw: 12 });
+    features(p, INK.tan, { brow: 2.2, open: 3, thick: 4, mouth: 'calm', nose: 13 });
+    moustache(p, 8, INK.silver);
+    goatee(p, INK.silver, 10);
+    scar(p, INK.tan, 32, 50);
+    spike(p, INK.steel, INK.snow, INK.snow);
+  },
+  kuchlug(p, team) {
+    lamellar(p, INK.leaf, INK.bronze, INK.hide);
+    head(p, INK.skin, { wide: 20, chin: 73, jaw: 10 });
+    features(p, INK.skin, { brow: 2.6, open: 5, thick: 3, mouth: 'smile', nose: 12 });
+    moustache(p, 0);
+    braids(p, INK.bronze);
+    spike(p, INK.bronze, team, INK.leather);
+  },
+  // 서하의 장수
+  weiming(p, team) {
+    armor(p, INK.cream, INK.steel);
+    head(p, INK.skin, { wide: 21, chin: 74, jaw: 12 });
+    fullBeard(p, INK.hair, 2);
+    features(p, INK.skin, { brow: 1.4, open: 4, thick: 3, mouth: 'calm', nose: 13 });
+    moustache(p, 6);
+    p.paint(shape([[26, 34], [30, 14], [40, 2], [56, 2], [66, 14], [70, 34], [48, 29]], { round: 0.5 }), INK.bronze, { tone: 0.6, detail: (x, y) => ((Math.floor(x / 5) + Math.floor(y / 5)) % 2 ? 0.8 : -0.4) });
+    p.paint(limb(25, 34, 3.4, 71, 34, 3.4), team, { tone: 0.6 }).paint(ellipse(48, 22, 4, 5), INK.rome, { tone: 0.9 });
+  },
+  ashagambu(p, team) {
+    furCoat(p, INK.bronze);
+    head(p, INK.tan, { wide: 24, chin: 76, jaw: 16 });
+    features(p, INK.tan, { brow: 3, open: 5, thick: 5, mouth: 'shout', nose: 11 });
+    fullBeard(p, INK.ginger, 4);
+    features(p, INK.tan, { brow: 3, open: 5, thick: 5, mouth: 'shout', nose: 11 });
+    for (const side of [-1, 1]) p.paint(ellipse(48 + side * 25, 63, 4, 4.6), INK.bronze, { tone: 1 });
+    p.paint(limb(25, 34, 3.6, 71, 34, 3.6), team, { tone: 0.7 });
+    p.paint(ellipse(28, 26, 6, 9, 20), INK.hair, { tone: 0.5 }).paint(ellipse(68, 26, 6, 9, -20), INK.hair, { tone: 0.3 });
+  },
+  jiujin(p, team) {
+    armor(p, team, INK.bronze);
+    head(p, INK.skin, { wide: 23, chin: 75, jaw: 14 });
+    fullBeard(p, INK.hair, 13);
+    features(p, INK.skin, { brow: 0.8, open: 3, thick: 4, mouth: 'frown', nose: 12 });
+    moustache(p, 9);
+    p.paint(curve([[43, 10], [38, -6], [48, -12], [58, -6], [53, 10]]), INK.bronze, { tone: 0.6, detail: strands });
+    warHelmet(p, INK.rome, INK.bronze);
+  },
+  husha(p, team) {
+    armor(p, INK.sea, INK.iron);
+    head(p, INK.pale, { wide: 20, chin: 72, jaw: 9 });
+    features(p, INK.pale, { brow: -1.2, open: 6, thick: 2, mouth: 'shout', nose: 11 });
+    moustache(p, 4);
+    goatee(p, INK.hair, 3);
+    warHelmet(p, team, INK.stone);
+  },
+  gaoqi(p, team) {
+    armor(p, team, INK.black);
+    head(p, INK.tan, { wide: 21, chin: 74, jaw: 13 });
+    features(p, INK.tan, { brow: 2.6, open: 3, thick: 4, mouth: 'smile', nose: 13 });
+    moustache(p, 7);
+    goatee(p, INK.hair, 9);
+    p.paint(curve([[47, 6], [40, -6], [48, -12], [58, -6], [49, 6]]), INK.snow, { tone: 0.6, detail: strands });
+    warHelmet(p, INK.black, INK.steel);
+  },
+  // 호라즘의 장수
+  inalchuq(p, team) {
+    armor(p, INK.rome, INK.bronze);
+    head(p, INK.tan, { wide: 22, chin: 75, jaw: 13 });
+    fullBeard(p, INK.hair, 9);
+    features(p, INK.tan, { brow: 1.8, open: 3, thick: 4, mouth: 'smile', nose: 15 });
+    moustache(p, 6);
+    for (const y of [80, 86]) p.paint(limb(34, y, 2, 62, y, 2), INK.bronze, { tone: 1 });
+    turban(p, team, INK.sea);
+  },
+  kokKhan(p, team) {
+    lamellar(p, INK.sea, INK.steel, INK.black);
+    head(p, INK.tan, { wide: 20, chin: 74, jaw: 11 });
+    features(p, INK.tan, { brow: 2.4, open: 4, thick: 3, mouth: 'frown', nose: 12 });
+    moustache(p, 9);
+    braids(p, INK.sea);
+    spike(p, INK.steel, INK.sea, INK.black);
+    p.paint(ellipse(48, 24, 4, 4), team, { tone: 0.9 });
+  },
+  alpKhan(p, team) {
+    armor(p, team, INK.bronze);
+    head(p, INK.tan, { wide: 23, chin: 76, jaw: 15 });
+    fullBeard(p, INK.hair, 4);
+    features(p, INK.tan, { brow: 2.8, open: 5, thick: 5, mouth: 'shout', nose: 13 });
+    moustache(p, 3);
+    turban(p, INK.sand, INK.sea, true);
+  },
+  fortLord(p, team) {
+    robe(p, INK.stone);
+    p.paint(limb(30, 78, 3.4, 66, 78, 3.4), team, { tone: 0.6 });
+    head(p, INK.tan, { wide: 20, chin: 74, jaw: 10 });
+    fullBeard(p, INK.silver, 12);
+    features(p, INK.tan, { brow: 1, open: 4, thick: 3, mouth: 'calm', nose: 15 });
+    moustache(p, 6, INK.silver);
+    turban(p, INK.cream, INK.leaf);
   },
   // 이름 없는 궁기병
   soldierHorsearcher(p, team) {

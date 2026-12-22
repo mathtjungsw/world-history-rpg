@@ -1,4 +1,4 @@
-import { adapted, note, record as recordOf } from '../lines.js';
+import { adapted, record as recordOf, results } from '../lines.js';
 
 const record = (by, text, more) => recordOf('항우본기', by, text, more);
 
@@ -15,9 +15,12 @@ export const gaixiaBefore = [
   adapted('yuji', '대왕, 돌아보지 마십시오. 대왕께서 가시는 길이 제가 바라는 길입니다.'),
 ];
 
-export const dongchengBefore = [
+export const huai = [
   record(null, '날이 밝아서야 이를 안 한군은 관영에게 기병 5천 명을 주어 뒤쫓게 했다. 항우가 회수를 건넜을 때 따르는 기병은 백여 명뿐이었다.', { scene: 'river' }),
-  record(null, '음릉에서 길을 잃은 항우가 한 농부에게 길을 물었다. 농부는 속여서 말했다. “왼쪽이오.” 왼쪽으로 가자 큰 늪에 빠졌고, 그 때문에 한군이 따라붙었다.', { scene: 'night' }),
+];
+
+export const dongchengBefore = [
+  record(null, '큰 늪에서 겨우 빠져나온 항우는 다시 군사를 이끌고 동쪽으로 갔다. 한군은 그 뒤를 바짝 따라붙었다.', { scene: 'night' }),
   record(null, '항우가 동성에 이르니 남은 기병은 스물여덟이었다. 뒤쫓는 한나라 기병은 수천 명이었다.', { scene: 'camp' }),
   record('xiangyu', '내가 군사를 일으킨 지 여덟 해, 몸소 일흔 번 넘게 싸워 진 적이 없었다. 지금 여기서 곤경에 빠진 것은 하늘이 나를 망하게 하는 것이지, 싸움을 잘못한 죄가 아니다.'),
   adapted(null, '기병들이 항우를 바라본다. 항우는 무엇이라 말할까?', {
@@ -35,7 +38,10 @@ export const wujiang = [
   record(null, '항우는 오강에 이르렀다. 정장이 배를 대고 기다리고 있었다. “강동이 비록 작지만 땅이 사방 천 리이고 백성이 수십만이니, 왕 노릇 하기에 넉넉합니다. 어서 건너십시오. 배는 저에게만 있습니다.”', { scene: 'river' }),
   record('xiangyu', '강동의 젊은이 8천 명과 함께 강을 건너 서쪽으로 갔는데, 지금 한 사람도 돌아오지 못했소. 강동의 어른들이 나를 가엾게 여겨 왕으로 삼아 준다 해도, 내가 무슨 낯으로 그들을 보겠소?'),
   record('xiangyu', '이 말을 다섯 해 동안 탔는데 맞설 상대가 없었고, 하루에 천 리를 달렸소. 차마 죽일 수 없으니 그대에게 주겠소.'),
-  record(null, '항우는 기병들과 함께 말에서 내려 짧은 무기를 들고 싸웠다. 몸에 십여 군데 상처를 입었을 때, 한군 속에서 낯익은 얼굴을 보았다. 기병 장수 여마동이었다.'),
+];
+
+export const last = [
+  record(null, '몸에 십여 군데 상처를 입었을 때, 항우는 한군 속에서 낯익은 얼굴을 보았다. 기병 장수 여마동이었다.', { scene: 'river' }),
   record('xiangyu', '너는 내 옛 친구가 아니냐? 한나라가 내 목에 천 금과 만 호를 걸었다고 들었다. 내가 너에게 은혜를 베풀겠다.'),
   record(null, '항우는 그곳에서 최후를 맞았다. 스물넷에 군사를 일으킨 지 여덟 해 만이었다.', { scene: 'night' }),
 ];
@@ -49,6 +55,5 @@ export const epilogue = (records, summary) => [
   record(null, '사마천은 이렇게 적었다. “항우는 세 해 만에 다섯 제후를 이끌고 진나라를 무너뜨려, 천하를 나누고 스스로 패왕이라 불렀다. 그 자리를 끝까지 지키지는 못했으나, 가까운 옛날에 이런 일은 없었다.”', { scene: 'palace' }),
   record(null, '“그러나 자기 공을 자랑하고 자기 지혜만 믿어 옛일을 본받지 않았다. 힘으로 천하를 다스리려다 다섯 해 만에 나라를 잃었다. 그러고도 깨닫지 못하고 ‘하늘이 나를 망하게 했다’고 했으니, 어찌 잘못이 아니겠는가!”'),
   adapted(null, '강을 건너던 강동 젊은이들의 노랫소리가 아직 물결 위에 남아 있는 듯하다.', { scene: 'river' }),
-  // 여덟 전투를 두 번에 나눠 보여 준다.
-  ...[summary.slice(0, 4), summary.slice(4)].filter(({ length }) => length).map((part) => note(part.join('\n'))),
+  ...results(summary),
 ];

@@ -1,4 +1,4 @@
-import { adapted, note, record } from '../lines.js';
+import { adapted, record, results } from '../lines.js';
 
 const secret = (by, text, more) => record('원조비사', by, text, more);
 const chucai = (by, text, more) => record('원사 야율초재전', by, text, more);
@@ -140,6 +140,5 @@ export const epilogue = (records, summary) => [
   adapted(null, '흩어져 싸우던 초원은 하나가 되었고, 그의 자손은 동쪽 바다에서 서쪽 끝까지 길을 이었다. 그 길로 사람과 물건과 생각이 오갔다.', { scene: 'steppe' }),
   adapted(null, '그러나 그 길가에는 불타 버린 도시와 돌아오지 못한 사람들도 있었다. 그래서 어떤 사람은 그를 영웅으로, 어떤 사람은 무서운 정복자로 기억한다.', { scene: 'silkCity' }),
   adapted(null, '바람 부는 초원에 흰 깃발이 펄럭인다. 멀리서 두 소년이 말 여덟 마리를 몰고 달려오는 듯하다.', { scene: 'steppe' }),
-  // 여덟 전투를 두 번에 나눠 보여 준다.
-  ...[summary.slice(0, 4), summary.slice(4)].filter(({ length }) => length).map((part) => note(part.join('\n'))),
+  ...results(summary),
 ];

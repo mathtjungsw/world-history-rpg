@@ -197,11 +197,11 @@ const EXTRA = {
   drops(p) { p.paint(ellipse(48, 37, 2.6, 2.6), INK.rome, { tone: 0.9, edge: false }); },
 };
 
-// 인물 하나를 그리는 함수를 만든다.
-function make({ body = 'linen', skin = INK.skin, hair = INK.hair, style = 'short', whisker, long = 3, curly = true, hat = 'none', metal, face, look, extra = [], behind = [] }) {
+// 인물 하나를 그리는 함수를 만든다. body와 hat에는 그리는 함수를 그대로 넣어도 된다.
+export function make({ body = 'linen', skin = INK.skin, hair = INK.hair, style = 'short', whisker, long = 3, curly = true, hat = 'none', metal, face, look, extra = [], behind = [] }) {
   return (p, team) => {
     for (const name of behind) EXTRA[name](p, team, skin);
-    BODY[body](p, team);
+    (typeof body === 'function' ? body : BODY[body])(p, team);
     if (style === 'long') longHair(p, hair);
     head(p, skin, { wide: 20, chin: 73, jaw: 11, ...face });
     if (whisker === 'full') beard(p, hair, long, curly);
@@ -213,7 +213,7 @@ function make({ body = 'linen', skin = INK.skin, hair = INK.hair, style = 'short
     if (style === 'short' || style === 'long') hairline(p, 34, hair);
     if (style === 'curls') curls(p, hair);
     if (style === 'crop') hairline(p, 30, hair);
-    HAT[hat](p, team, metal);
+    (typeof hat === 'function' ? hat : HAT[hat])(p, team, metal);
     for (const name of extra) EXTRA[name](p, team, skin);
   };
 }

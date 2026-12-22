@@ -45,7 +45,15 @@ export const twelve = [
   life(null, '조정에서는 수군이 너무 적으니 땅에 올라 싸우라고 했다. 이순신이 글을 올렸다.', { scene: 'joseonHall' }),
   life('yisunsin', '임진년부터 대여섯 해 동안 적이 충청도와 전라도로 바로 쳐들어오지 못한 것은 수군이 그 길을 막았기 때문입니다. 지금 신에게는 아직 전선 열두 척이 있습니다. 죽을힘을 다해 막아 싸우면 오히려 할 수 있습니다.'),
   life('yisunsin', '전선이 비록 적으나, 보잘것없는 신이 죽지 않은 한 적은 감히 우리를 업신여기지 못할 것입니다.'),
+  diary(null, '8월 24일. 어란 앞바다에 이르렀다. 가는 곳마다 이미 텅 비어 있었다. 바다 가운데서 잤다.', { scene: 'joseonSea' }),
+];
+
+export const baeseol = [
+  diary(null, '8월 29일. 맑음. 벽파진으로 건너갔다.', { scene: 'joseonSea' }),
   diary(null, '9월 2일. 이날 새벽, 경상우수사 배설이 달아났다.', { scene: 'moonSea' }),
+  diary(null, '9월 4일. 된바람이 크게 불었다. 배들을 겨우 지켜 냈다.'),
+  adapted('songhuirip', '배설을 따라 떠난 군사는 없습니다. 열두 척 그대로입니다.'),
+  diary(null, '9월 7일. 정탐 나갔던 군관 임중형이 와서 알렸다. “적선 쉰다섯 척 가운데 열세 척이 벌써 어란 앞바다에 왔습니다. 우리 수군을 노리는 것 같습니다.”', { scene: 'joseonSea' }),
 ];
 
 export const eve = [

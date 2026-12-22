@@ -48,7 +48,7 @@ export function domeHelmet(p, metal, band) {
 export const crest = (p, ink, points, tone = 0.4) => p.paint(curve(points, { round: 0.6 }), ink, { tone, detail: (x, y) => (Math.floor(x + y * 0.4) % 5 === 0 ? -1 : 0.2) });
 
 // 앞뒤로 긴 솔을 단 로마 장군의 투구
-function romanHelmet(p, team, metal = INK.bronze) {
+export function romanHelmet(p, team, metal = INK.bronze) {
   crest(p, team, [[36, 16], [38, 2], [48, -4], [58, 2], [60, 16]]);
   crest(p, team, [[62, 8], [80, 10], [90, 28], [88, 48], [80, 40], [74, 24], [62, 18]], 0.1);
   domeHelmet(p, metal, metal);
@@ -70,7 +70,7 @@ export function torque(p) {
 }
 
 // 체크무늬 망토
-function plaid(p, team) {
+export function plaid(p, team) {
   p.paint(curve([[2, 104], [6, 84], [22, 75], [40, 71], [56, 71], [74, 75], [90, 84], [94, 104]]), team, {
     detail: (x, y) => (Math.floor(x) % 12 < 3 ? -0.9 : 0) + (Math.floor(y) % 10 < 3 ? -0.7 : 0.2),
   });
