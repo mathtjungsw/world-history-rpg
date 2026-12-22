@@ -1,0 +1,93 @@
+import { statsAt } from './growth.js';
+import { SIDES, TACTICS, TERRAIN, TYPES } from './rules.js';
+
+// 전투 상태는 함수가 없는 단순한 자료라서 그대로 저장하고 불러올 수 있다.
+
+export const distance = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+export const terrainAt = (state, { x, y }) => TERRAIN[state.rows[y]?.[x]] ?? null;
+export const inBattle = (unit) => unit.troops > 0;
+export const unitAt = (state, x, y) =>
+  state.units.find((unit) => inBattle(unit) && unit.x === x && unit.y === y) ?? null;
+
+export function getUnit(state, id) {
+  const unit = state.units.find((one) => one.id === id);
+  if (!unit) throw new Error(`없는 유닛: ${id}`);
+  return unit;
+}
+
+export const canEnter = (state, unit, cell) => {
+  const terrain = terrainAt(state, cell);
+  return terrain !== null && !terrain.blocks.includes(unit.type);
+};
+
+// 전투 자료와 장수 자료로 새 전투를 만든다.
+// 병력은 항상 최대로 시작하므로 지난 전투에서 퇴각한 장수도 복귀한다.
+// roster: 지난 전투까지 키운 장수 { 장수: { level, exp } }
+export function createBattle(data, officers, roster = {}) {
+  const state = {
+    rows: [...data.rows],
+    sides: [...data.sides],
+    side: data.sides[0],
+    turn: 1,
+    result: null,
+    win: structuredClone(data.win),
+    lose: structuredClone(data.lose),
+    units: [],
+    flags: [],
+    // 정해진 부대가 그 칸에서 행동을 마치면 태우는 사람
+    pickups: (data.pickups ?? []).map(({ id, x, y, by }) => ({ id, x, y, by, taken: false })),
+  };
+  if (state.sides.length !== 2 || state.sides.some((side) => !SIDES[side])) {
+    throw new Error('진영은 두 개여야 한다');
+  }
+  if (state.rows.some((row) => row.length !== state.rows[0].length)) throw new Error('맵의 줄 길이가 다르다');
+
+  for (const place of data.units) {
+    const officer = officers[place.officer];
+    if (!officer) throw new Error(`없는 장수: ${place.officer}`);
+    const least = place.level ?? officer.level ?? 1;
+    const grown = place.side === data.sides[0] && !officer.soldier ? roster[place.officer] : null;
+    // 자료에 적은 레벨보다 낮으면 그 레벨로 올려 준다.
+    const kept = grown && grown.level >= least;
+    const level = kept ? grown.level : least;
+    const stats = statsAt(officer, level);
+    const unit = {
+      id: place.id ?? place.officer,
+      officer: place.officer,
+      name: place.name ?? officer.name,
+      general: !officer.soldier,
+      type: officer.type,
+      side: place.side,
+      x: place.x,
+      y: place.y,
+      level,
+      exp: kept ? grown.exp : 0,
+      growth: officer.growth ? { ...officer.growth } : null,
+      troops: place.troops ?? stats.troops,
+      maxTroops: place.troops ?? stats.troops,
+      attack: stats.attack,
+      defense: stats.defense,
+      intellect: stats.intellect,
+      tactics: { ...officer.tactics },
+      ai: place.ai ?? 'advance', // hold: 적이 닿을 거리에 올 때까지 자리를 지킨다
+      confused: false,
+      movedFrom: null,
+      acted: false,
+    };
+    if (!TYPES[unit.type]) throw new Error(`${unit.id}: 없는 병과`);
+    if (!state.sides.includes(unit.side)) throw new Error(`${unit.id}: 없는 진영`);
+    if (Object.keys(unit.tactics).some((name) => !TACTICS[name])) throw new Error(`${unit.id}: 없는 책략`);
+    if (!canEnter(state, unit, unit)) throw new Error(`${unit.id}: 들어갈 수 없는 자리`);
+    if (unitAt(state, unit.x, unit.y)) throw new Error(`${unit.id}: 이미 다른 유닛이 있는 자리`);
+    if (state.units.some(({ id }) => id === unit.id)) throw new Error(`${unit.id}: 중복된 이름`);
+    state.units.push(unit);
+  }
+
+  for (const condition of [...state.win, ...state.lose]) {
+    if (condition.unit) getUnit(state, condition.unit);
+  }
+  // 시작할 때의 모습. 레벨이 얼마나 올랐는지, 저장이 이 자료와 맞는지 볼 때 쓴다.
+  state.start = state.units.map(({ id, type, level, maxTroops }) => ({ id, type, level, maxTroops }));
+  for (const { by } of state.pickups) getUnit(state, by);
+  return state;
+}

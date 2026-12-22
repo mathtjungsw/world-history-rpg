@@ -1,0 +1,242 @@
+import { INK } from './palette.js';
+import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
+
+export const FULL = shape([[0, 0], [SIZE, 0], [SIZE, SIZE], [0, SIZE]], { round: 0 });
+
+// 바탕 무늬는 모두 같게 두어 이웃한 칸과 자연스럽게 이어지게 하고, 한 번만 계산한다.
+const lawns = new Map();
+function lawn(tone) {
+  if (!lawns.has(tone)) {
+    lawns.set(tone, new Pixels().paint(FULL, INK.grass, {
+      tone: tone - 0.35,
+      detail: (x, y) => (cloud(x, y, 24, 1) - 0.5) * 1.6 + (cloud(x, y, 8, 2) - 0.5) * 0.9,
+    }));
+  }
+  return lawns.get(tone);
+}
+
+function grass(seed, tone = 0) {
+  const p = new Pixels().over(lawn(tone));
+  for (let i = 0; i < 9; i += 1) {
+    const x = 6 + Math.floor(noise(i, 1, seed) * 82);
+    const y = 8 + Math.floor(noise(i, 2, seed) * 80);
+    p.line(INK.grass, 0, x, y, x - 2, y - 4).line(INK.grass, 0, x + 1, y, x + 1, y - 5);
+    p.line(INK.grass, 4, x + 2, y, x + 4, y - 4);
+  }
+  return p;
+}
+
+function plain(seed) {
+  const p = grass(seed);
+  const x = 14 + Math.floor(noise(1, 7, seed) * 64);
+  const y = 16 + Math.floor(noise(2, 7, seed) * 62);
+  if (seed % 4 === 1) {
+    for (const [dx, dy] of [[0, 0], [7, 4], [-4, 7]]) {
+      p.dot(INK.cream, 4, x + dx, y + dy, 3, 1).dot(INK.cream, 4, x + dx + 1, y + dy - 1, 1, 3);
+      p.dot(INK.bronze, 3, x + dx + 1, y + dy);
+    }
+  } else if (seed === 2) {
+    const stones = new Pixels();
+    stones.paint(ellipse(x, y, 5, 3.5), INK.rock).paint(ellipse(x + 6, y + 2, 3, 2.2), INK.rock).finish(1);
+    p.darken(ellipse(x + 3, y + 4, 9, 3)).over(stones);
+  }
+  return p;
+}
+
+export function tree(p, x, y, size, seed) {
+  const top = y - 26 * size;
+  p.paint(limb(x, y - 14 * size, 2.6 * size, x, y, 3.4 * size), INK.leather);
+  const leaves = [[0, 0, 14, 12], [-9, 7, 9, 8], [9, 7, 9, 8], [0, 9, 11, 8], [-4, -5, 8, 7]];
+  for (const [dx, dy, rx, ry] of leaves) {
+    p.paint(ellipse(x + dx * size, top + dy * size, rx * size, ry * size), INK.leaf, {
+      edge: false,
+      detail: (px, py) => (noise(Math.floor(px / 2), Math.floor(py / 2), seed) - 0.5) * 1.5,
+    });
+  }
+}
+
+function forest(seed) {
+  const ground = grass(seed, -0.7);
+  const spots = seed % 2
+    ? [[27, 38, 0.92], [70, 44, 1], [20, 80, 0.95], [50, 89, 1.05], [79, 88, 0.85]]
+    : [[24, 45, 1], [62, 36, 0.9], [79, 66, 0.86], [44, 74, 1.05], [18, 90, 0.85], [72, 91, 0.96]];
+  for (const [x, y, size] of spots) {
+    ground.darken(ellipse(x + 4, y, 17 * size, 5 * size));
+    const one = new Pixels();
+    tree(one, x, y, size, seed + x);
+    ground.over(one.finish(1));
+  }
+  return ground;
+}
+
+// 능선 왼쪽은 빛을 받고 오른쪽은 그늘지는 봉우리
+function peak(points, ridge, seed) {
+  const outline = shape(points, { round: 0 });
+  return {
+    box: outline.box,
+    at(x, y) {
+      if (!outline.at(x, y)) return null;
+      const t = (y - ridge[1]) / (outline.box[3] - ridge[1]);
+      const line = ridge[0] + (ridge[2] - ridge[0]) * t + (cloud(y * 2, seed * 9, 8, seed) - 0.5) * 14 * Math.min(1, t * 2);
+      const rough = cloud(x + y * 0.6, y - x * 0.35, 12, seed) - 0.5;
+      const nx = (x < line ? -0.42 : 0.72) + rough * 1.1;
+      const ny = -0.25 + rough * 0.5;
+      const size = Math.hypot(nx, ny, 0.6);
+      return [nx / size, ny / size, 0.6 / size];
+    },
+  };
+}
+
+function mountain(seed) {
+  const ground = grass(seed, -0.4);
+  ground.darken(ellipse(52, 86, 44, 8));
+  const rocks = new Pixels();
+  const flip = seed % 2 ? 1 : 0;
+  rocks.mirror = Boolean(flip);
+  rocks.paint(peak([[40, 84], [50, 52], [58, 36], [66, 24], [72, 30], [80, 46], [92, 84]], [66, 24, 72], seed + 3), INK.rock);
+  rocks.paint(peak([[4, 88], [12, 66], [20, 50], [28, 28], [36, 8], [42, 12], [50, 32], [62, 54], [76, 88]], [37, 8, 44], seed), INK.rock);
+  rocks.paint(peak([[44, 91], [54, 74], [62, 64], [70, 72], [86, 91]], [62, 64, 66], seed + 5), INK.rock);
+  for (const [x, y, r] of [[12, 88, 5], [30, 90, 4], [88, 88, 4]]) rocks.paint(ellipse(x, y, r + 2, r), INK.leaf);
+  return ground.over(rocks.finish(1));
+}
+
+// 이웃 여덟 칸: 위부터 시계 방향. 강이 아닌 쪽에 강기슭을 만든다.
+function river(sides) {
+  const [n, ne, e, se, s, sw, w, nw] = [...sides].map((mark) => mark === '1');
+  const p = grass(3);
+  const wide = 11;
+  const water = new Pixels();
+  const depth = (x, y) => {
+    const wave = (cloud(x, y, 16, 5) - 0.5) * 7;
+    const gaps = [Infinity];
+    if (!n) gaps.push(y);
+    if (!s) gaps.push(SIZE - y);
+    if (!w) gaps.push(x);
+    if (!e) gaps.push(SIZE - x);
+    // 양쪽이 모두 땅인 모서리는 둥글게 깎는다.
+    const round = (a, b) => {
+      const reach = 30;
+      return a < reach && b < reach ? reach - Math.hypot(reach - a, reach - b) : Infinity;
+    };
+    if (!n && !w) gaps.push(round(x, y));
+    if (!n && !e) gaps.push(round(SIZE - x, y));
+    if (!s && !w) gaps.push(round(x, SIZE - y));
+    if (!s && !e) gaps.push(round(SIZE - x, SIZE - y));
+    // 대각선만 땅이면 그 모서리에만 기슭이 보인다.
+    if (n && w && !nw) gaps.push(Math.hypot(x, y));
+    if (n && e && !ne) gaps.push(Math.hypot(SIZE - x, y));
+    if (s && w && !sw) gaps.push(Math.hypot(x, SIZE - y));
+    if (s && e && !se) gaps.push(Math.hypot(SIZE - x, SIZE - y));
+    return Math.min(...gaps) - wide - wave;
+  };
+  const area = (from) => ({ box: FULL.box, at: (x, y) => (depth(x, y) > from ? [0, 0, 1] : null) });
+  p.paint(area(-6), INK.sand, { detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 0.9 });
+  water.paint(area(0), INK.water, {
+    edge: false,
+    detail: (x, y) => {
+      const gap = depth(x, y);
+      const ripple = cloud(x * 0.5 + 48, y * 2, 8, 6) - 0.5;
+      if (gap < 2) return 2.4;
+      return (gap < 7 ? 0.5 : -0.45) + ripple * 1.5;
+    },
+  });
+  for (let i = 0; i < 9; i += 1) {
+    const x = 4 + Math.floor(noise(i, 3, 8) * 76);
+    const y = 5 + i * 10;
+    if (depth(x - 2, y) > 6 && depth(x + 13, y) > 6) {
+      water.line(INK.water, 4, x, y, x + 8, y).line(INK.water, 3, x + 3, y + 1, x + 12, y + 1);
+    }
+  }
+  return p.over(water);
+}
+
+// 흙을 층층이 다져 쌓은 벽
+const layers = (x, y) => {
+  if (y % 8 < 1) return -1.2;
+  return (cloud(x, Math.floor(y / 8) * 13, 12, 12) - 0.5) * 1.3 + (y % 8 < 3 ? 0.35 : 0);
+};
+const tiles = (x) => (Math.floor(x) % 5 === 0 ? -1.2 : 0.2);
+export const flat = (x, y, w, h, tilt = 0) => shape([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { round: 0, tilt });
+
+// 처마 끝이 들린 기와지붕. y는 용마루 높이다.
+export function roof(p, center, y, top, half, height) {
+  p.paint(curve([
+    [center - half, y + height], [center - half * 0.72, y + height * 0.72], [center - top, y],
+    [center + top, y], [center + half * 0.72, y + height * 0.72], [center + half, y + height], [center, y + height - 1],
+  ], { round: 0.3, tilt: -0.35 }), INK.roof, { detail: tiles });
+  p.paint(limb(center - top, y, 2.2, center + top, y, 2.2), INK.roof, { tone: 0.9 });
+}
+
+function tower(p, x) {
+  p.paint(shape([[x + 2, 24], [x + 24, 24], [x + 26, 90], [x, 90]], { round: 0.45 }), INK.stone, { detail: layers });
+  p.paint(flat(x + 3, 14, 20, 11), INK.leather, { detail: (px) => (Math.floor(px) % 5 === 0 ? -1 : 0) });
+  p.dot(INK.black, 0, x + 10, 17, 6, 6);
+  roof(p, x + 13, 3, 7, 15, 13);
+}
+
+// 아래쪽 칸은 성문이 있는 성벽, 위쪽 칸은 성 안의 누각이다.
+function castle(sides) {
+  const [n, , e, , s, , w] = [...sides].map((mark) => mark === '1');
+  const p = new Pixels();
+  p.paint(FULL, INK.stone, {
+    tone: 0.5,
+    detail: (x, y) => (cloud(x, y, 12, 9) - 0.5) * 1.3 + (noise(Math.floor(x), Math.floor(y), 9) - 0.5) * 0.6,
+  });
+  if (s) {
+    const hall = new Pixels();
+    hall.paint(flat(20, 54, 56, 28), INK.cream, { tone: -0.5 });
+    for (const x of [20, 35, 57, 72]) hall.paint(limb(x + 2, 54, 2.6, x + 2, 82, 2.6), INK.leather, { tone: 0.5 });
+    hall.paint(flat(41, 60, 14, 22), INK.leather, { tone: -0.4, detail: (x) => (Math.floor(x) % 5 === 0 ? -1 : 0) });
+    hall.paint(flat(14, 82, 68, 6, -0.3), INK.stone, { tone: 0.6 });
+    roof(hall, 48, 34, 18, 42, 21);
+    hall.paint(flat(32, 24, 32, 11), INK.cream, { tone: -0.8 });
+    roof(hall, 48, 9, 12, 32, 18);
+    p.darken(ellipse(50, 87, 42, 6)).over(hall.finish(1));
+    // 성의 바깥쪽 가장자리에는 낮은 담을 두른다.
+    if (!n) p.paint(flat(0, 0, SIZE, 6, -0.3), INK.stone, { detail: layers });
+    if (!w) p.paint(flat(0, 0, 6, SIZE), INK.stone, { detail: layers });
+    if (!e) p.paint(flat(SIZE - 6, 0, 6, SIZE), INK.stone, { detail: layers });
+    return p;
+  }
+  const wall = new Pixels();
+  wall.paint(flat(0, 30, SIZE, 60), INK.stone, { detail: layers });
+  wall.paint(flat(0, 26, SIZE, 5, -0.5), INK.stone, { tone: 0.4 });
+  for (let x = 2; x < SIZE; x += 12) wall.paint(flat(x, 21, 7, 6), INK.stone, { tone: 0.3 });
+  wall.paint(flat(0, 88, SIZE, 8), INK.sand, { tone: -0.6, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.2 });
+  // 성문은 성벽의 왼쪽 끝 칸이나 홀로 선 칸에 둔다.
+  const door = w ? null : e ? 62 : 48;
+  if (door) {
+    wall.paint(shape([[door - 21, 30], [door + 21, 30], [door + 24, 90], [door - 24, 90]], { round: 0.35 }), INK.stone, { tone: 0.6, detail: layers });
+    wall.paint(shape([[door - 11, 53], [door + 11, 53], [door + 14, 90], [door - 14, 90]], { round: 0.2 }), INK.leather, {
+      detail: (x) => (Math.floor(x - door + 14) % 6 === 0 ? -1.4 : 0),
+    });
+    wall.paint(flat(door - 15, 48, 30, 6, -0.2), INK.leather, { tone: 0.7 });
+    wall.line(INK.leather, -1, door, 54, door, 89);
+    for (const y of [64, 78]) for (const dx of [-8, -4, 3, 7]) wall.dot(INK.bronze, 4, door + dx, y, 2, 2);
+    // 문루
+    wall.paint(flat(door - 17, 17, 34, 14), INK.cream, { tone: -0.5 });
+    for (const dx of [-16, -6, 6, 16]) wall.paint(limb(door + dx, 17, 1.8, door + dx, 30, 1.8), INK.leather, { tone: 0.5 });
+    roof(wall, door, 4, 13, 26, 15);
+  }
+  if (!w) tower(wall, 1);
+  if (!e) tower(wall, SIZE - 27);
+  return p.over(wall);
+}
+
+const DRAW = { '.': plain, f: forest, m: mountain, r: river, c: castle };
+const AROUND = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+
+export const drawTerrain = (mark, look) => DRAW[mark]('rc'.includes(mark) ? look : Number(look));
+
+// 칸의 그림 이름. 강과 성은 이웃 칸에 따라, 나머지는 위치에 따라 모양이 달라진다.
+export function terrainName(rows, x, y) {
+  const mark = rows[y][x];
+  if (!'rc'.includes(mark)) return `terrain:${mark}:${Math.floor(noise(x, y, 11) * (mark === '.' ? 8 : 4))}`;
+  // 맵 밖으로 이어지는 강은 그대로 흐르고, 성은 맵 끝에서 성벽으로 막힌다.
+  const outside = mark === 'r' ? '1' : '0';
+  const look = AROUND.map(([dx, dy]) => {
+    const near = rows[y + dy]?.[x + dx];
+    return near === undefined ? outside : near === mark ? '1' : '0';
+  });
+  return `terrain:${mark}:${look.join('')}`;
+}

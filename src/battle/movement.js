@@ -1,0 +1,66 @@
+import { TYPES } from './rules.js';
+import { canEnter, getUnit, terrainAt, unitAt } from './state.js';
+
+const STEPS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+const key = (x, y) => `${x},${y}`;
+
+// 갈 수 있는 칸을 찾는다. 아군은 지나갈 수 있지만 적은 지나갈 수 없다.
+// stop이 false인 칸은 아군이 있어 지나가기만 할 수 있다.
+export function reachable(state, id) {
+  const unit = getUnit(state, id);
+  const limit = TYPES[unit.type].move;
+  const cells = new Map([[key(unit.x, unit.y), { x: unit.x, y: unit.y, cost: 0, from: null, stop: true }]]);
+  const open = [cells.get(key(unit.x, unit.y))];
+
+  while (open.length) {
+    open.sort((a, b) => a.cost - b.cost);
+    const cell = open.shift();
+    if (cells.get(key(cell.x, cell.y)) !== cell) continue;
+    for (const [dx, dy] of STEPS) {
+      const next = { x: cell.x + dx, y: cell.y + dy };
+      if (!canEnter(state, unit, next)) continue;
+      const other = unitAt(state, next.x, next.y);
+      if (other && other.side !== unit.side) continue;
+      const cost = cell.cost + terrainAt(state, next).cost;
+      const known = cells.get(key(next.x, next.y));
+      if (cost > limit || (known && known.cost <= cost)) continue;
+      const found = { ...next, cost, from: cell, stop: !other || other === unit };
+      cells.set(key(next.x, next.y), found);
+      open.push(found);
+    }
+  }
+  return cells;
+}
+
+// 출발 칸부터 도착 칸까지의 길. 갈 수 없으면 null
+export function pathTo(cells, x, y) {
+  let cell = cells.get(key(x, y));
+  if (!cell?.stop) return null;
+  const path = [];
+  for (; cell; cell = cell.from) path.unshift({ x: cell.x, y: cell.y });
+  return path;
+}
+
+// 모든 칸에서 goal까지 가는 데 드는 이동 비용. 유닛이 길을 막는 것은 따지지 않고,
+// foeCost를 주면 적이 있는 칸에 그만큼 더한다.
+export function travelCosts(state, unit, goal, foeCost = 0) {
+  const blocked = (cell) => {
+    const other = foeCost && unitAt(state, cell.x, cell.y);
+    return other && other.side !== unit.side ? foeCost : 0;
+  };
+  const costs = new Map([[key(goal.x, goal.y), 0]]);
+  const open = [{ x: goal.x, y: goal.y, cost: 0 }];
+  while (open.length) {
+    open.sort((a, b) => a.cost - b.cost);
+    const cell = open.shift();
+    if (cell.cost > costs.get(key(cell.x, cell.y))) continue;
+    const cost = cell.cost + terrainAt(state, cell).cost + blocked(cell);
+    for (const [dx, dy] of STEPS) {
+      const from = { x: cell.x + dx, y: cell.y + dy };
+      if (!canEnter(state, unit, from) || cost >= (costs.get(key(from.x, from.y)) ?? Infinity)) continue;
+      costs.set(key(from.x, from.y), cost);
+      open.push({ ...from, cost });
+    }
+  }
+  return costs;
+}

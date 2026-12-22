@@ -2,9 +2,113 @@
 
 ## 현재 상태
 
-- 기획 수집 단계다. 확정 방향은 IMPROVEMENTS.md에 있다. 첫 인물은 미정이며 구현과 배포는 시작하지 않았다.
-- Codex가 공동 지침과 기획 메모를 독립 저장소에 정리했다. Claude Code 웹에서 이 저장소의 접근 권한을 확인하고 아래 요청으로 인수인계를 점검할 수 있다.
+- 개발 계획의 1~6단계(맵, 전투 규칙, 조작 화면과 적 행동, 도트 그림, 장면 전부)를 구현했다. 요관 전투부터 에필로그까지 이어서 하고 저장할 수 있으며, 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. 배포 준비는 마쳤고 GitHub 설정 두 가지가 남았다.
+- 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방 테스트판(전투 3개와 홍문연 이야기 장면)으로 확정했다.
+- 그래픽은 맵 타일, 유닛, 초상화 모두 96×96 코드 생성 도트로 확정했다.
+- 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
+- 순수 JavaScript로 만들고 공개 배포하기로 확정했다. 개발 계획은 DEVELOPMENT_PLAN.md에 있다.
+- 다음 단계는 계획서의 7단계(난이도 조정과 배포)다. 사용자가 저장소를 공개로 바꾸고 Settings → Pages에서 main 브랜치의 / (root)를 고르면 https://mathtjungsw.github.io/world-history-rpg/ 로 배포된다. 그 뒤로는 main에 병합할 때마다 자동으로 다시 배포된다.
+- 저장소는 모두 공개하기로 확정했다. Claude 작업 환경에서는 저장소 설정을 바꿀 수 없어 사용자가 GitHub 설정에서 직접 전환해야 한다. 2026-12-22 확인 시점에는 비공개다.
 
-## 첫 협업 확인용 요청 예시
+## 작업 기록
 
-파일을 수정하지 말고 이 폴더의 공동작업 지침과 기획 메모를 읽어 줘. 역사 기준과 부대 전멸 규칙을 요약하고, 첫 열전에서 주의할 점 한 가지를 제안해 줘.
+### 2026-12-22 Claude: 배포 준비
+
+- 변경 파일: .nojekyll, HANDOFF.md
+- 내용: 사용자가 배포를 요청했다. GitHub Pages가 파일을 그대로 내보내도록 .nojekyll을 넣었다. 저장소 공개 전환과 Pages 설정은 Claude 작업 환경에서 막혀 있어 사용자가 직접 해야 한다.
+- 검증: 커밋한 파일만 꺼내 /world-history-rpg/ 하위 주소에서 열어 첫 화면, 이야기, 요관 전투가 뜨고 빠진 파일이 없는지 Chromium으로 확인했다. 실제 공개 주소에서는 아직 확인하지 않았다.
+- 남은 일: 저장소 공개 전환, Pages 설정, 공개 주소에서 PC와 휴대폰 확인, 난이도 의견
+
+### 2026-12-22 Claude: 경험치와 레벨 구현
+
+- 변경 파일: src/battle/(growth.js, state.js, actions.js), src/ai/decide.js, src/app.js, src/save.js, src/ui/battle-screen.js, data/officers.js, data/battles/(pengcheng.js, gaixia.js), tests/(growth.test.js, battle.test.js, scenario.test.js), README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 내용: 장수가 경험치를 얻어 레벨이 오르고 다음 전투로 이어진다(사용자 요청, 세부 수치는 Claude 제안). 팽성과 해하의 적 레벨을 높이고 난이도를 다시 맞췄다. 규칙은 DEVELOPMENT_PLAN.md 4절에 있다.
+- 검증: `npm test` 53개 통과. Chromium에서 PC와 휴대폰 세로·가로 크기로 요관을 직접 조작으로, 세 전투를 자동 전투로 진행해 저장된 레벨과 경험치가 규칙 계산과 같은지 확인했다. 실제 기기와 Safari에서는 확인하지 않았다.
+- 난이도 참고: 아군 행동의 20%를 아무렇게나 움직이면 승률이 요관 100%, 팽성 95%, 해하 90%쯤이다. 한 전투에 장수마다 1레벨 안팎이 오른다. 사람이 해 본 난이도는 아직 모른다.
+- 참고: 레벨이 생기기 전에 전투 도중 저장한 것은 그 전투의 처음부터 다시 한다. 끝낸 전투와 이야기 진행은 유지된다. 장수를 추가하면 data/officers.js에 growth도 적어야 한다.
+- 남은 일: 난이도 의견, 실제 휴대폰 확인, 저장소 공개 전환, 7단계 배포
+
+### 2026-12-22 Claude: 자동 전투와 6단계(팽성, 해하, 에필로그) 구현
+
+- 변경 파일: data/(battles/pengcheng.js, battles/gaixia.js, stories/pengcheng.js, stories/gaixia.js, stories/epilogue.js, officers.js, people.js, scenario.js), src/ai/decide.js, src/battle/(state.js, actions.js, events.js, movement.js), src/ui/(battle-screen.js, panel.js), src/app.js, src/save.js, src/render/map-view.js, src/art/, style.css, tests/, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 내용: 자동 전투와 멈추기, 휴대폰에서 자동 확대 끄고 시작(둘 다 사용자 요청), 팽성 탈출(두 아이 구출, 큰 바람), 해하 전투(사면초가), 에필로그(전투별 결과)를 만들었다. 한신과 관영의 초상화, 두 아이, 배경 2종을 그렸다.
+- 원문 대조: 새 장면의 기록 대사와 출전 장수를 위키문헌 『사기』와 대조했다. 각색한 부분은 DEVELOPMENT_PLAN.md 5절에 있다.
+- 검증: `npm test` 46개 통과. Chromium에서 PC와 휴대폰 세로·가로 크기로 자동 전투를 켜고, 도중에 멈추고, 새로 고침한 뒤 이어서 에필로그까지 진행했다. 요관은 직접 조작으로도 다시 끝까지 했다. 팽성과 해하는 화면에서 자동 전투로만 끝까지 해 보았다. 실제 기기와 Safari에서는 확인하지 않았다.
+- 난이도 참고: 자동 전투는 요관 5턴, 팽성 5턴, 해하 4턴에 이긴다. 아군 행동의 20%를 아무렇게나 움직이면 60판 가운데 요관 60판, 팽성 59판, 해하 52판을 이긴다. 사람이 해 본 난이도는 아직 모른다.
+- 참고: 5단계까지 끝낸 예전 저장은 팽성 앞 이야기부터 이어진다. 전투를 추가하면 예전에 끝까지 본 저장도 같은 방법으로 이어진다(src/save.js의 catchUp).
+- 남은 일: 난이도 의견, 실제 휴대폰 확인, 저장소 공개 전환, 7단계 배포
+
+### 2026-12-22 Claude: 5단계 요관과 홍문연 구현
+
+- 변경 파일: data/(battles/yaoguan.js, stories/, people.js, scenario.js, officers.js, battles/sample.js), src/app.js, src/save.js, src/main.js, src/battle/(events.js, state.js, rules.js), src/ui/(story-screen.js, battle-screen.js), src/render/, src/art/, index.html, style.css, tests/scenario.test.js, tests/art.test.js, README.md, DEVELOPMENT_PLAN.md, HANDOFF.md
+- 내용: 처음 화면, 요관 앞 이야기, 요관 전투(장량의 안내, 깃발 계책, 도전 목표), 함양 이야기, 홍문연(선택지 두 번)을 이었다. 진행 상황은 브라우저에 저장된다. 진나라 진영, 초상화 6종, 배경 4종, 깃발을 그렸다.
+- 원문 대조: 위키문헌 『사기』로 요관과 홍문연의 기록 대사, 초상화 구절 세 개, 출전 장수를 확인했다. 자세한 내용은 DEVELOPMENT_PLAN.md 5절과 7절에 있다.
+- 검증: `npm test` 42개 통과. Chromium에서 PC, 360픽셀 휴대폰, 휴대폰 가로 화면으로 처음부터 홍문연 끝까지 버튼을 눌러 진행했고, 전투 중 새로 고침한 뒤 이어 했으며, 다른 휴대폰 크기로 패배와 다시 하기를 확인했다. 매 턴 모든 부대의 병력이 규칙 계산과 같았다. 실제 기기와 Safari에서는 확인하지 않았다.
+- 난이도 참고: 양쪽을 컴퓨터에게 맡기면 5턴에 전원 생존으로 이긴다. 아군 행동의 20%를 아무렇게나 움직이면 60판 모두 이기고 42판이 전원 생존, 50%면 52판을 이기고 11판이 전원 생존이다. 사람이 해 본 난이도는 아직 모른다.
+- 참고: data/scenario.js의 장면 id는 저장에 쓰므로 바꾸지 않는다. 전투의 맵이나 배치를 바꾸면 그 전투의 중간 저장은 버리고 처음부터 시작한다. data/battles/sample.js는 이제 테스트에서만 쓴다.
+- 남은 일: 6단계, 자동 확대 기본값 결정, 난이도 의견, 실제 휴대폰 확인, 저장소 공개 전환
+
+### 2026-12-22 Claude: 4단계 도트 그림 구현
+
+- 변경 파일: src/art/, src/render/, src/ui/, src/battle/state.js, src/main.js, data/officers.js, index.html, style.css, tests/art.test.js, README.md, DEVELOPMENT_PLAN.md, HANDOFF.md
+- 내용: 지형 5종, 병과 3종(진영별, 장수와 일반 부대 구분), 초상화 7종을 96×96 코드 도트로 그리고 임시 그림을 없앴다. 부대를 고르거나 적이 움직일 때 초상화가 보인다.
+- 검증: `npm test` 32개 통과. Chromium에서 PC와 휴대폰 크기로 세 배율의 화면을 눈으로 확인하고, 승리와 패배까지 다시 진행했다. 실제 기기와 Safari에서는 확인하지 않았다.
+- 참고: 새 장수를 추가하면 src/art/portraits.js에 같은 이름의 초상화가 있어야 한다. 없으면 테스트가 실패한다.
+- 남은 일: 『사기』 구절 세 개 원문 확인(zh.wikisource.org와 ctext.org가 Claude 작업 환경에서 막혀 있음), 자동 확대 기본값 결정, 실제 휴대폰 확인, 5단계, 저장소 공개 전환
+
+### 2026-12-22 Claude: 3단계 조작 화면과 적 행동 구현
+
+- 변경 파일: src/ai/decide.js, src/ui/, src/render/, src/battle/movement.js, src/battle/state.js, src/main.js, index.html, style.css, data/battles/sample.js, tests/ai.test.js, README.md, DEVELOPMENT_PLAN.md, HANDOFF.md
+- 내용: 부대 선택, 이동과 취소, 공격과 책략, 예상 피해 확인, 턴 종료, 적의 차례, 이동·공격 연출, 승패 화면과 다시 하기를 만들었다. 적은 점수를 따져 스스로 움직인다.
+- 검증: `npm test` 26개 통과. Chromium에서 PC, 360픽셀 휴대폰, 휴대폰 가로 화면으로 승리까지, 다른 휴대폰 크기로 패배까지 실제 버튼과 맵을 눌러 진행했다. 매 턴 모든 부대의 병력이 규칙 계산과 같았다. 끌기, 집기, 휠도 다시 확인했다. 실제 기기와 Safari에서는 확인하지 않았다.
+- 참고: 화면 흐름은 src/ui/battle-screen.js, 적의 판단은 src/ai/decide.js에 있다. 진행 중 저장은 5단계에서 만든다. 난이도는 조정하지 않았고, 임시 맵은 양쪽을 모두 컴퓨터에게 맡기면 4턴에 한군이 이긴다.
+- 남은 일: 자동 확대 기본값 결정, 실제 휴대폰 확인, 4단계 도트 그림, 저장소 공개 전환
+
+### 2026-12-22 Claude: 2단계 전투 규칙 구현
+
+- 변경 파일: src/battle/, data/officers.js, data/battles/sample.js, src/main.js, src/render/map-view.js, tests/, README.md, DEVELOPMENT_PLAN.md, HANDOFF.md
+- 내용: 이동 범위, 공격과 반격, 상성과 지형, 책략 세 가지, 퇴각, 턴, 승패 판정을 만들었다. 유닛을 누르면 병력도 보인다. 장수 능력치와 세부 규칙은 Claude 제안이다.
+- 검증: `npm test` 20개 통과. 임시 맵에서 무작위 행동으로 200판을 끝까지 진행하며 병력 범위, 유닛 겹침, 예상 피해와 실제 피해의 일치, 저장 후 이어 하기를 검사했다. 1단계 화면 조작도 Chromium에서 다시 확인했다.
+- 참고: 화면에서는 `src/battle/actions.js`의 함수로만 상태를 바꾼다. 난이도 균형은 조정하지 않았다.
+- 남은 일: 3단계 조작 화면과 적 행동, 실제 휴대폰 확인, 저장소 공개 전환
+
+### 2026-12-22 Claude: 1단계 맵과 확대·축소 구현
+
+- 변경 파일: index.html, style.css, package.json, src/, data/battles/sample.js, tests/camera.test.js, README.md, DEVELOPMENT_PLAN.md, HANDOFF.md
+- 내용: 임시 맵(14×12칸)과 임시 그림으로 세 배율, 끌기, 휠, 두 손가락 집기, ＋/－ 버튼, 키보드 조작을 만들었다. 유닛을 누르면 100%로 확대되고 25%에서는 진영 색 점과 병과 아이콘으로 보인다.
+- 검증: `npm test` 8개 통과. Chromium에서 PC(1280×800)와 휴대폰 세로·가로 크기로 모든 조작을 확인했다. 휴대폰 확인은 흉내 낸 화면이며 실제 기기와 Safari에서는 확인하지 않았다.
+- 참고: 지형과 유닛 배치는 시험용이고 실제 전투와 관계없다. 임시 그림은 4단계에서 교체했다.
+- 남은 일: 실제 휴대폰 확인, 2단계 전투 규칙, 저장소 공개 전환
+
+### 2026-12-22 Claude: 개발 계획서 작성
+
+- 변경 파일: DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 내용: 순수 JavaScript 사용과 공개 배포 결정을 기록하고 유방 편 테스트판 개발 계획을 작성했다. 전투 수치, 파일 구조, 출전 장수는 Claude 제안이다.
+- 검증: 문서만 변경했고 실행할 코드는 없다. 계획을 IMPROVEMENTS.md의 확정 사항과 대조했다. 출전 장수와 일화는 『사기』 원문과 아직 대조하지 않았다.
+- 공개 전 점검: 전체 커밋과 PR에서 비밀번호나 키는 발견되지 않았다. 커밋 작성자 정보에 이메일이 있으며, 사용자가 확인하고 공개에 동의했다.
+- 남은 일: 저장소 공개 전환, 1단계 구현, 장면별 원문 대조
+
+### 2026-12-22 Claude: 확대·축소 규칙과 개발 환경 기록
+
+- 변경 파일: IMPROVEMENTS.md, HANDOFF.md
+- 내용: 확대·축소 3단계 규칙과 웹 브라우저(HTML/JavaScript, GitHub Pages) 개발 환경을 기록했다. 게임 라이브러리 선택과 비공개 저장소 배포 문제는 Claude 제안으로 표시했다.
+- 검증: 문서만 변경했고 실행할 코드는 없다. GitHub 공식 문서에서 무료 요금제는 공개 저장소에서만 GitHub Pages를 쓸 수 있음을 확인했다.
+- 남은 일: DEVELOPMENT_PLAN.md 작성, 게임 라이브러리 결정, 배포 방법 결정
+
+### 2026-12-22 Claude: 그래픽 규격 기록
+
+- 변경 파일: IMPROVEMENTS.md, HANDOFF.md
+- 내용: 대화에서 16·32·48·96 픽셀 견본을 비교한 뒤 사용자가 고른 96×96 규격과 표현 기준, 진영 색을 기록했다. 맵 크기 재검토와 그림 데이터 분리는 Claude 제안으로 표시했다. 견본 코드는 대화 안에서만 그렸고 저장소에는 넣지 않았다.
+- 검증: 문서만 변경했고 실행할 코드는 없다. 기록 내용을 대화의 확정 사항과 대조했다.
+- 남은 일: 개발 환경 결정, 96 픽셀 기준 맵 크기와 화면 스크롤 결정, DEVELOPMENT_PLAN.md 작성
+
+### 2026-12-21 Claude: 전투 방식과 첫 열전 확정 내용 기록
+
+- 변경 파일: IMPROVEMENTS.md, HANDOFF.md
+- 내용: 사용자가 대화에서 확정한 전투 방식, 첫 주인공 유방, 테스트판 구성, 초한 편 출처 기준을 기록했다. Claude 제안은 미확정으로 표시했다.
+- 검증: 문서만 변경했고 실행할 코드는 없다. 기록 내용을 대화의 확정 사항과 대조했다.
+- 남은 일: 도트 그래픽 조달 방법 결정(2026-12-22 완료), 개발 환경 결정, DEVELOPMENT_PLAN.md 작성
+
+## 이전 기록
+
+- Codex가 공동 지침과 기획 메모를 독립 저장소에 정리했다.
