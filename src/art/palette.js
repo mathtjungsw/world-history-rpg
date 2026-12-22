@@ -6,6 +6,7 @@ export const INK = {
   chu: ramp('06282c 0b4246 13605f 1d8580 3fb0a3 82dac8'),
   qin: ramp('0c0a14 1f1b31 332e4d 4f4970 756f99 aaa5c8'),
   xiongnu: ramp('2e1a08 57340f 80531a ac7a2a d1a247 f0d083'),
+  qi: ramp('0b1230 16235a 22398a 3558b4 5c84d6 9abcf0'),
   skin: ramp('5a2e22 8e4f38 b87350 d99a6c efbd8c fbdcb0'),
   pale: ramp('6b3f35 a3695a cc9279 e8b99c f8d7bd ffeedd'),
   tan: ramp('4a2219 74402b 9c5f3d bf8353 dba673 f0c998'),

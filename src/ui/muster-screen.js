@@ -1,41 +1,12 @@
-import { fillArt, portraitName } from '../art/index.js';
 import { musterOf, recommended } from '../battle/muster.js';
-import { TACTICS, TYPES } from '../battle/rules.js';
+import { TYPES } from '../battle/rules.js';
 import { createUnit } from '../battle/state.js';
-
-const ART_SIZE = 56;
+import { makeCard } from './officer-card.js';
 
 // 전투 전에 출전 장수를 고르는 화면
 export function createMusterScreen({ officers, elements, onMenu }) {
-  const { heading, rule, enemy, must, choose, chooseTitle, status, suggest, go, menu } = elements;
+  const { heading, rule, enemy, must, choose, chooseTitle, guests, guestTitle, foeNote, status, suggest, go, menu } = elements;
   let current = null;
-
-  function makeCard(tag, unit, badge) {
-    const card = document.createElement(tag);
-    card.className = 'officer';
-    const canvas = document.createElement('canvas');
-    canvas.setAttribute('aria-hidden', 'true');
-    fillArt(canvas, portraitName(unit), ART_SIZE);
-    const text = document.createElement('span');
-    const name = document.createElement('strong');
-    name.textContent = unit.name;
-    const tactics = Object.entries(unit.tactics).map(([id, count]) => `${TACTICS[id].name} ${count}`);
-    // 이름과 숫자가 다른 줄로 갈라지지 않게 줄바꿈 없는 빈칸을 쓴다.
-    const notes = [
-      `${TYPES[unit.type].name} · 레벨\u00a0${unit.level} · 병력\u00a0${unit.maxTroops}`,
-      `공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
-      ...(tactics.length ? [`책략 ${tactics.join(', ')}`] : []),
-    ];
-    text.append(name, ...notes.map((note) => {
-      const small = document.createElement('small');
-      small.textContent = note;
-      return small;
-    }));
-    const mark = document.createElement('em');
-    mark.textContent = badge;
-    card.append(canvas, text, mark);
-    return card;
-  }
 
   // 이름이 같은 부대는 묶어서 센다.
   function listUnits(units) {
@@ -78,8 +49,8 @@ export function createMusterScreen({ officers, elements, onMenu }) {
   menu.addEventListener('click', () => onMenu());
 
   return {
-    // 고른 장수를 돌려준다. before: 처음부터 골라 둘 장수
-    pick(data, roster, before = []) {
+    // 고른 장수를 돌려준다. before: 처음부터 골라 둘 장수, owned: 내 장수
+    pick(data, roster, owned, before = []) {
       const muster = musterOf(data, officers);
       const own = data.sides[0];
       const troops = data.units.filter(({ officer, side }) => side === own && officers[officer].soldier);
@@ -97,7 +68,15 @@ export function createMusterScreen({ officers, elements, onMenu }) {
         card.addEventListener('click', () => toggle(place.officer));
         return [place.officer, card];
       }));
-      choose.replaceChildren(...cards.values());
+      const [here, away] = [false, true].map((guest) =>
+        muster.choose.filter((place) => Boolean(place.guest) === guest).map(({ officer }) => cards.get(officer)));
+      choose.replaceChildren(...here);
+      guests.replaceChildren(...away);
+      const foes = Object.keys(owned).filter((id) => data.units.some(({ officer, side }) => officer === id && side !== own));
+      guestTitle.hidden = !away.length;
+      guests.hidden = !away.length;
+      foeNote.hidden = !foes.length;
+      foeNote.textContent = `내 장수 가운데 이 전투에서 적으로 나와 데려갈 수 없는 장수: ${foes.map((id) => officers[id].name).join(', ')}`;
       return new Promise((done) => {
         current = { data, muster, cards, picked: new Set(before), done };
         update();

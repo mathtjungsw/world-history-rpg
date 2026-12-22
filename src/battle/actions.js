@@ -114,11 +114,13 @@ function finish(state, unit) {
 // 승패 조건
 // { type: 'rout', side }          그 진영 전멸
 // { type: 'defeat', unit }        그 유닛 퇴각
+// { type: 'defeatAll', units }     그 유닛들이 모두 퇴각
 // { type: 'reach', unit, cells }  그 유닛이 정해진 칸에서 행동을 마침
 // { type: 'after', turn }         그 턴이 끝날 때까지 결판이 나지 않음
 const CONDITIONS = {
   rout: (state, { side }) => state.units.every((unit) => unit.side !== side || !inBattle(unit)),
   defeat: (state, { unit }) => !inBattle(getUnit(state, unit)),
+  defeatAll: (state, { units }) => units.every((id) => !inBattle(getUnit(state, id))),
   reach: (state, { unit, cells }) => {
     const one = getUnit(state, unit);
     return inBattle(one) && one.movedFrom === null && cells.some(([x, y]) => x === one.x && y === one.y);

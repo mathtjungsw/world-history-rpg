@@ -27,12 +27,12 @@ export const chencang = {
   units: [
     { officer: 'liubang', side: 'han', x: 3, y: 9, level: 2 },
     { officer: 'hanxin', side: 'han', x: 3, y: 7 },
-    { officer: 'zhanghan', side: 'qin', x: 12, y: 4, level: 5, ai: 'hold' },
+    { officer: 'zhanghan', side: 'qin', x: 12, y: 4, level: 4, ai: 'hold' },
     { id: 'yong-infantry-1', officer: 'soldierInfantry', side: 'qin', x: 7, y: 3, level: 2, ai: 'hold' },
     { id: 'yong-infantry-2', officer: 'soldierInfantry', side: 'qin', x: 8, y: 6, level: 2, ai: 'hold' },
-    { id: 'yong-infantry-3', officer: 'soldierInfantry', side: 'qin', x: 10, y: 4, level: 2, ai: 'hold' },
-    { id: 'yong-archer-1', officer: 'soldierArcher', side: 'qin', x: 9, y: 4, level: 2, ai: 'hold' },
-    { id: 'yong-archer-2', officer: 'soldierArcher', side: 'qin', x: 12, y: 5, level: 2, ai: 'hold' },
+    { id: 'yong-infantry-3', officer: 'soldierInfantry', side: 'qin', x: 10, y: 4, level: 1, ai: 'hold' },
+    { id: 'yong-archer-1', officer: 'soldierArcher', side: 'qin', x: 9, y: 4, level: 1, ai: 'hold' },
+    { id: 'yong-archer-2', officer: 'soldierArcher', side: 'qin', x: 12, y: 5, level: 1, ai: 'hold' },
     { id: 'yong-cavalry', officer: 'soldierCavalry', side: 'qin', x: 11, y: 3, level: 2, ai: 'hold' },
   ],
   muster: {

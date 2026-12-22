@@ -1,7 +1,8 @@
 import { steps } from './scenario.js';
+import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
-// saveKey는 저장에 쓰므로 바꾸지 않는다.
+// saveKey는 저장에 쓰므로 바꾸지 않는다. id는 주인공의 장수 이름이고, 끝까지 보면 그 장수를 얻는다.
 export const chronicles = [
   {
     id: 'liubang',
@@ -11,5 +12,12 @@ export const chronicles = [
     saveKey: 'yeoljeon-liubang',
     steps,
   },
-  { id: 'xiangyu', name: '항우', side: 'chu' },
+  {
+    id: 'xiangyu',
+    name: '항우',
+    side: 'chu',
+    note: '강동의 8천 명에서 서초패왕까지, 그리고 오강에 이르는 항우의 여덟 해',
+    saveKey: 'yeoljeon-xiangyu',
+    steps: xiangyuSteps,
+  },
 ];

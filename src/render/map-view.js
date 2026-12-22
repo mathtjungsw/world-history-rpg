@@ -98,7 +98,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     if (x + tile < 0 || y + tile < 0 || x > viewW || y > viewH) continue;
     // 이번 차례에 행동을 마친 유닛은 흐리게 보인다.
     ctx.globalAlpha = unit.side === battle.side && unit.acted ? 0.5 : 1;
-    drawArt(ctx, nameOf(unit), x, y, tile);
+    drawArt(ctx, nameOf(unit, battle), x, y, tile);
     ctx.globalAlpha = 1;
     troopBar(ctx, x, y, tile, troops / unit.maxTroops);
     if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.2, Math.round(tile * 0.36), POPUP_COLORS.note);
