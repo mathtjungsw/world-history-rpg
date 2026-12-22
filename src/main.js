@@ -1,6 +1,6 @@
+import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
-import { steps } from '../data/scenario.js';
 import { startApp } from './app.js';
 
 const $ = (id) => document.getElementById(id);
@@ -15,21 +15,22 @@ function browserStorage() {
 }
 
 startApp({
-  steps,
+  chronicles,
   officers,
   people,
   storage: browserStorage(),
   elements: {
     body: document.body,
-    title: { scene: $('title-scene'), art: $('title-art'), note: $('title-note'), resume: $('resume'), fresh: $('fresh') },
+    title: { scene: $('title-scene'), art: $('title-art'), heading: $('title-name'), note: $('title-note'), choices: $('title-choices') },
+    menu: { dialog: $('menu'), title: $('menu-title'), text: $('menu-text'), choices: $('menu-choices') },
     story: {
       root: $('story'), scene: $('scene'), speaker: $('speaker'), name: $('speaker-name'), source: $('source'),
-      line: $('line'), choices: $('choices'), next: $('next'), skip: $('skip'),
+      line: $('line'), choices: $('choices'), next: $('next'), skip: $('skip'), menu: $('story-menu'),
     },
     battle: {
       canvas: $('map'), portrait: $('portrait'), info: $('info'), actions: $('actions'),
       heading: $('heading'), turnLabel: $('turn'), zoomLabel: $('zoom-level'), zoomIn: $('zoom-in'), zoomOut: $('zoom-out'),
-      autoZoom: $('auto-zoom'), banner: $('banner'),
+      autoZoom: $('auto-zoom'), menu: $('battle-menu'), banner: $('banner'),
       result: { dialog: $('result'), title: $('result-title'), text: $('result-text'), again: $('again') },
     },
   },

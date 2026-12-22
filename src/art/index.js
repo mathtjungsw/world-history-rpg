@@ -121,6 +121,14 @@ export function drawArt(ctx, name, x, y, size) {
   ctx.drawImage(cache.get(key), x, y);
 }
 
+// 캔버스 하나를 그림 하나로 채운다. size는 CSS 픽셀이다.
+export function fillArt(canvas, name, size, ratio = window.devicePixelRatio || 1) {
+  const pixels = Math.max(1, Math.round(size * ratio));
+  canvas.width = pixels;
+  canvas.height = pixels;
+  drawArt(canvas.getContext('2d'), name, 0, 0, pixels);
+}
+
 // 화면 해상도가 바뀌면 예전 크기의 그림을 버린다. 원본은 남긴다.
 export function clearArtCache() {
   cache.clear();

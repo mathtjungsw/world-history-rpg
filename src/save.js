@@ -1,31 +1,35 @@
 // 진행 상황 저장. 저장할 수 없는 환경에서도 게임은 계속된다.
-const KEY = 'yeoljeon-liubang';
 const VERSION = 1;
 
-export function createSave(storage) {
+// 직접 저장하는 칸
+export const SLOTS = [1, 2, 3];
+
+// slot을 주지 않으면 저절로 저장되는 자리를 쓴다.
+export function createSave(storage, key) {
+  const place = (slot) => (slot ? `${key}-slot${slot}` : key);
   return {
     // 이 브라우저에서 저장할 수 있는지
     available() {
       try {
-        storage.setItem(`${KEY}-test`, '1');
-        storage.removeItem(`${KEY}-test`);
+        storage.setItem(`${key}-test`, '1');
+        storage.removeItem(`${key}-test`);
         return true;
       } catch {
         return false;
       }
     },
-    // { step, battle, records, roster } 또는 null
-    load() {
+    // { step, battle, records, roster, savedAt } 또는 null
+    load(slot) {
       try {
-        const saved = JSON.parse(storage.getItem(KEY));
+        const saved = JSON.parse(storage.getItem(place(slot)));
         return saved?.version === VERSION && typeof saved.step === 'string' ? saved : null;
       } catch {
         return null;
       }
     },
-    store(progress) {
+    store(progress, slot) {
       try {
-        storage.setItem(KEY, JSON.stringify({ ...progress, version: VERSION }));
+        storage.setItem(place(slot), JSON.stringify({ ...progress, version: VERSION, savedAt: Date.now() }));
         return true;
       } catch {
         return false;

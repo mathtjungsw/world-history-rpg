@@ -1,27 +1,19 @@
-import { drawArt, portraitName } from '../art/index.js';
+import { fillArt, portraitName } from '../art/index.js';
 
 // 대화 장면. 전투 중에는 맵 위에 겹쳐 보여 준다.
 // 한 줄: { by, text, from: [종류, 편명], scene, choices: [{ text, reply: [줄...] }] }
-export function createStoryScreen({ people, elements }) {
-  const { root, scene, speaker, name, source, line, choices, next, skip } = elements;
+export function createStoryScreen({ people, elements, onMenu }) {
+  const { root, scene, speaker, name, source, line, choices, next, skip, menu } = elements;
   let current = null;
-
-  function paint(canvas, art, square) {
-    const ratio = window.devicePixelRatio || 1;
-    const size = Math.max(1, Math.round(square * ratio));
-    canvas.width = size;
-    canvas.height = size;
-    drawArt(canvas.getContext('2d'), art, 0, 0, size);
-  }
 
   function show() {
     const now = current.lines[current.at];
-    if (now.scene) paint(scene, `scene:${now.scene}`, 96);
+    if (now.scene) fillArt(scene, `scene:${now.scene}`, 96);
     const person = people[now.by];
     speaker.hidden = !person;
     name.textContent = person?.name ?? '';
     if (person) {
-      paint(speaker, portraitName({ officer: now.by, side: person.side }), speaker.clientWidth);
+      fillArt(speaker, portraitName({ officer: now.by, side: person.side }), speaker.clientWidth);
       speaker.setAttribute('aria-label', `${person.name} 초상화`);
     }
     source.textContent = now.from ? now.from.filter(Boolean).join(' · ') : '';
@@ -63,14 +55,25 @@ export function createStoryScreen({ people, elements }) {
     event.stopPropagation();
     if (current) close();
   });
+  menu.addEventListener('click', (event) => {
+    event.stopPropagation();
+    onMenu();
+  });
 
   return {
     isOpen: () => current !== null,
+    // 끝까지 보지 않고 떠난다. play()는 끝나지 않은 채로 버려진다.
+    leave() {
+      current = null;
+      root.hidden = true;
+    },
     play(lines, { overlay = false } = {}) {
       return new Promise((done) => {
         current = { lines: [...lines], at: 0, done };
         root.hidden = false;
         root.classList.toggle('overlay', overlay);
+        // 전투 중의 대화에서는 전투 화면의 메뉴를 쓴다.
+        menu.hidden = overlay;
         show();
       });
     },
