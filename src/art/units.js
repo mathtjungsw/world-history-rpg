@@ -9,26 +9,30 @@ import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-par
 // 발끝은 y=85 근처에 맞춰 아래쪽 병력 막대와 겹치지 않게 한다.
 
 // 지중해 쪽 진영은 투구와 방패, 옷차림이 다르다.
-const WEST = new Set([INK.carthage, INK.rome, INK.tribe, INK.macedon, INK.greek]);
+const WEST = new Set([INK.carthage, INK.rome, INK.tribe, INK.macedon, INK.greek, INK.gaul, INK.pompey, INK.egypt]);
+
+// 내전에서는 양쪽이 모두 로마 군단이고, 갈리아 사람은 부족과 같은 머리와 방패를 쓴다.
+const ROMAN = new Set([INK.rome, INK.pompey]);
+const TRIBAL = new Set([INK.tribe, INK.gaul]);
 
 // 카르타고는 고깔 투구, 로마는 솔을 단 투구, 부족은 긴 머리와 뿔 투구를 쓴다.
 function westHelmet(p, team, general) {
-  const metal = team === INK.tribe ? INK.iron : INK.bronze;
-  if (team === INK.tribe) p.paint(curve([[28, 24], [22, 38], [20, 54], [30, 56], [38, 48], [40, 28]]), INK.ginger, { tone: 0.3, detail: (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.2) });
-  if (team === INK.rome && general) {
+  const metal = TRIBAL.has(team) ? INK.iron : INK.bronze;
+  if (TRIBAL.has(team)) p.paint(curve([[28, 24], [22, 38], [20, 54], [30, 56], [38, 48], [40, 28]]), INK.ginger, { tone: 0.3, detail: (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.2) });
+  if (ROMAN.has(team) && general) {
     p.paint(curve([[62, 12], [54, 3], [38, 1], [24, 7], [14, 22], [14, 36], [22, 32], [30, 18], [46, 11]], { round: 0.5 }), team, { tone: 0.3, detail: (x, y) => (Math.floor(x * 0.7 + y) % 5 === 0 ? -1 : 0.2) });
-  } else if (team === INK.rome) {
+  } else if (ROMAN.has(team)) {
     for (const [x, turn] of [[39, -16], [46, 0], [53, 16]]) p.paint(ellipse(x, 5, 2.8, 8, turn), team, { tone: 0.4 });
   } else if (team === INK.carthage && general) {
     p.paint(curve([[46, 6], [32, 2], [17, 9], [6, 26], [8, 42], [16, 32], [26, 20], [42, 13]], { round: 0.5 }), team, { tone: 0.4, detail: (x, y) => (Math.floor(x + y) % 6 === 0 ? -1.1 : 0.2) });
   }
-  if (team === INK.tribe) {
+  if (TRIBAL.has(team)) {
     p.paint(curve([[34, 14], [24, 8], [20, 1], [30, 2], [40, 9]]), INK.cream, { tone: 0.2 }).paint(curve([[56, 11], [66, 6], [70, 1], [60, 1], [50, 7]]), INK.cream);
   }
   p.paint(curve([[28, 27], [28, 42], [33, 49], [39, 47], [38, 38], [40, 28]]), metal, { tone: -0.2 });
   p.paint(ellipse(47, 25, 20, 17), metal, { clip: (x, y) => y < 28 });
   if (team === INK.carthage) p.paint(curve([[34, 14], [44, 1], [50, 1], [60, 14]], { round: 0.8 }), metal, { edge: false });
-  p.paint(limb(28, 28, 2.6, 68, 27, 2.6), team === INK.tribe ? INK.bronze : team, { tone: 0.6 });
+  p.paint(limb(28, 28, 2.6, 68, 27, 2.6), TRIBAL.has(team) ? INK.bronze : team, { tone: 0.6 });
 }
 
 // 초원의 군사는 털을 두른 모자와 뾰족한 투구를 쓰고 머리를 땋아 내린다.
@@ -111,7 +115,7 @@ function headband(p, team, general) {
     return;
   }
   const west = WEST.has(team);
-  const hair = team === INK.tribe ? INK.ginger : INK.hair;
+  const hair = TRIBAL.has(team) ? INK.ginger : INK.hair;
   if (!west) p.paint(ellipse(45, 8, 6.5, 6), INK.hair);
   p.paint(ellipse(46, 26, 20, 17), hair, { clip: (x, y) => y < 30 - (x - 46) * 0.12 || x < 35, tone: 0.3 });
   if (!west) p.paint(limb(44, 13, 2.4, 49, 12, 2.4), general ? INK.bronze : team);
@@ -132,13 +136,13 @@ function infantry(p, team, general) {
   helmet(p, team, general);
   arm(p, team, [62, 53], [76, 60]);
   // 방패
-  if (team === INK.rome) {
+  if (ROMAN.has(team)) {
     p.paint(shape([[16, 40], [30, 36], [44, 40], [44, 78], [30, 82], [16, 78]], { round: 0.9 }), INK.bronze);
     p.paint(shape([[19, 43], [30, 39], [41, 43], [41, 75], [30, 79], [19, 75]], { round: 0.9 }), team, { tone: 0.3 });
     p.paint(limb(30, 45, 1.6, 30, 73, 1.6), INK.bronze, { tone: 0.4 }).paint(ellipse(30, 59, 5, 6), INK.bronze, { tone: 0.6 });
     return;
   }
-  if (team === INK.tribe) {
+  if (TRIBAL.has(team)) {
     p.paint(ellipse(30, 60, 13, 22), INK.leather).paint(ellipse(30, 60, 10.5, 19), team, { tone: 0.3 });
     p.paint(limb(30, 46, 2, 30, 74, 2), INK.iron, { tone: 0.5 }).paint(ellipse(30, 60, 4.6, 5), INK.iron, { tone: 0.8 });
     return;
@@ -212,7 +216,7 @@ function engineer(p, team, general) {
   p.paint(limb(36, 54, 6, 29, 65, 4.6), INK.cream, { tone: -0.2 });
   p.paint(limb(22, 60, 4, 38, 68, 4), INK.bamboo, { tone: 0.8 }).paint(ellipse(21, 59.5, 3, 5, 20), INK.bamboo, { tone: -0.6 });
   face(p);
-  const hair = team === INK.tribe ? INK.ginger : INK.hair;
+  const hair = TRIBAL.has(team) ? INK.ginger : INK.hair;
   p.paint(ellipse(46, 25, 20, 16), hair, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 34, tone: 0.3 });
   for (const [x, y] of [[32, 14], [41, 9], [51, 9], [60, 15]]) p.paint(ellipse(x, y, 6, 5), hair, { tone: 0.6 });
   p.paint(limb(28, 25, 2, 65, 23, 2), general ? INK.bronze : team, { tone: 0.8 });

@@ -20,6 +20,9 @@ export const SIDES = {
   greek: { name: '그리스' },
   persia: { name: '페르시아' },
   india: { name: '인도' },
+  gaul: { name: '갈리아' },
+  pompey: { name: '폼페이우스 편' },
+  egypt: { name: '이집트' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

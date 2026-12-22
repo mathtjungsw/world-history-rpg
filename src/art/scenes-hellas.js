@@ -8,13 +8,13 @@ import { horse } from './unit-parts.js';
 
 // 알렉산드로스 편의 배경. 건물의 모양은 남은 유적을 참고했으나 모두 게임용 각색이다.
 
-const field = (p, top, ink = INK.grass, tone = -0.4) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => (cloud(x * 0.7, y * 1.6, 12, 2) - 0.5) * 2 });
-const paving = (p, top, ink = INK.stone, tone = -0.4) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => ((x + Math.floor(y / 7) * 5) % 14 < 1 || y % 7 < 1 ? -0.9 : 0) });
+export const field = (p, top, ink = INK.grass, tone = -0.4) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => (cloud(x * 0.7, y * 1.6, 12, 2) - 0.5) * 2 });
+export const paving = (p, top, ink = INK.stone, tone = -0.4) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => ((x + Math.floor(y / 7) * 5) % 14 < 1 || y % 7 < 1 ? -0.9 : 0) });
 const bricks = (x, y) => (Math.floor(y) % 5 === 0 || Math.floor(x + (Math.floor(y / 5) % 2) * 4) % 9 === 0 ? -0.8 : 0.1);
 const cliff = (x, y) => (cloud(x * 1.4, y * 0.6, 10, 8) - 0.5) * 2.6;
-const sun = (p, x, y, r = 7) => p.paint(ellipse(x, y, r, r), INK.dawn, { tone: 3 });
+export const sun = (p, x, y, r = 7) => p.paint(ellipse(x, y, r, r), INK.dawn, { tone: 3 });
 
-function woods(p, list, dark = 0) {
+export function woods(p, list, dark = 0) {
   for (const [x, y, size] of list) {
     const one = new Pixels();
     tree(one, x, y, size, x);
@@ -22,13 +22,13 @@ function woods(p, list, dark = 0) {
   }
 }
 
-const column = (p, x, y, height, size, ink = INK.cream, tone = 0.2) => {
+export const column = (p, x, y, height, size, ink = INK.cream, tone = 0.2) => {
   p.paint(limb(x, y, 2.6 * size, x, y + height, 3 * size), ink, { tone, detail: (px) => (Math.floor(px) % 3 === 0 ? -0.8 : 0) });
   p.paint(flat(x - 4 * size, y - 2.4 * size, 8 * size, 2.6 * size), ink, { tone: tone + 0.4 }).paint(flat(x - 4 * size, y + height, 8 * size, 2.4 * size), ink, { tone: tone + 0.2 });
 };
 
 // 지붕이 세모난 신전. (x, y)는 바닥의 가운데다.
-function temple(p, x, y, size, team = INK.macedon, tone = 0) {
+export function temple(p, x, y, size, team = INK.macedon, tone = 0) {
   const at = (dx, dy) => [x + dx * size, y + dy * size];
   for (let i = 0; i < 2; i += 1) p.paint(flat(x - (30 + i * 3) * size, y - (6 - i * 3) * size, (60 + i * 6) * size, 3 * size, -0.3), INK.cream, { tone: tone - 0.2 });
   p.paint(flat(x - 25 * size, y - 28 * size, 50 * size, 22 * size), INK.leather, { tone: tone - 1.2 });
@@ -38,13 +38,13 @@ function temple(p, x, y, size, team = INK.macedon, tone = 0) {
 }
 
 // 붉은 기와를 얹은 집
-function house(p, x, y, size, tone = 0) {
+export function house(p, x, y, size, tone = 0) {
   p.paint(flat(x - 8 * size, y - 10 * size, 16 * size, 10 * size), INK.cream, { tone: tone - 0.3 }).paint(flat(x - 2 * size, y - 6 * size, 4 * size, 6 * size), INK.leather, { tone: tone - 1 });
   p.paint(shape([[x - 10 * size, y - 9 * size], [x - 6 * size, y - 15 * size], [x + 6 * size, y - 15 * size], [x + 10 * size, y - 9 * size]], { round: 0.2 }), INK.tribe, { tone: tone - 0.4, detail: (px) => (Math.floor(px) % 3 === 0 ? -0.8 : 0.1) });
 }
 
 // 성벽과 네모난 탑
-function wall(p, y, height, ink = INK.stone, { towers = [10, 34, 62, 86], tone = 0, from = 0, to = SIZE } = {}) {
+export function wall(p, y, height, ink = INK.stone, { towers = [10, 34, 62, 86], tone = 0, from = 0, to = SIZE } = {}) {
   p.paint(flat(from, y, to - from, height), ink, { tone, detail: bricks });
   for (let x = from; x < to; x += 6) p.paint(flat(x, y - 3, 3.4, 3.4), ink, { tone: tone + 0.2 });
   for (const x of towers) {
@@ -54,7 +54,7 @@ function wall(p, y, height, ink = INK.stone, { towers = [10, 34, 62, 86], tone =
   }
 }
 
-function fire(p, x, y, size) {
+export function fire(p, x, y, size) {
   const at = (dx, dy) => [x + dx * size, y + dy * size];
   p.paint(ellipse(...at(3, -30), 8 * size, 5 * size), INK.iron, { tone: -1, edge: false }).paint(ellipse(...at(8, -40), 9 * size, 6 * size), INK.iron, { tone: -1.4, edge: false });
   p.paint(curve([at(-8, 0), at(-9, -9), at(-3, -12), at(0, -25), at(4, -13), at(9, -11), at(8, 0)]), INK.dawn, { tone: 1.2, detail: (px, py) => (cloud(px * 2, py, 8, 3) - 0.5) * 2 });
@@ -62,7 +62,7 @@ function fire(p, x, y, size) {
 }
 
 // 서 있는 사람
-function person(p, x, y, size, ink, { hat = INK.hair, spear = false, skin = INK.skin, tone = 0.3, face = false } = {}) {
+export function person(p, x, y, size, ink, { hat = INK.hair, spear = false, skin = INK.skin, tone = 0.3, face = false } = {}) {
   if (spear) p.paint(limb(x + 5 * size, y - 34 * size, 0.7 * size, x + 5 * size, y, 0.7 * size), INK.leather, { tone: tone + 0.3 }).paint(ellipse(x + 5 * size, y - 35 * size, 1.4 * size, 3 * size), INK.steel);
   p.paint(curve([[x - 3 * size, y - 17 * size], [x + 3 * size, y - 17 * size], [x + 6 * size, y], [x, y + size], [x - 6 * size, y]]), ink, { tone, detail: (px) => (Math.floor(px) % 4 === 0 ? -0.6 : 0.1) });
   p.paint(ellipse(x, y - 20.5 * size, 3.6 * size, 4 * size), skin, { tone: tone + 0.2 }).paint(ellipse(x - 0.4 * size, y - 23 * size, 4 * size, 2.8 * size), hat, { tone: tone + 0.2 });
@@ -80,7 +80,7 @@ function phalanx(p, x, y, team, { rows = 3, files = 7, gap = 6, lean = 0, tone =
 }
 
 // 기둥이 늘어선 궁전 안과 높은 의자
-function court(team, { pillar = INK.cream, floor = INK.stone, rug = team, throne = true } = {}) {
+export function court(team, { pillar = INK.cream, floor = INK.stone, rug = team, throne = true } = {}) {
   const p = new Pixels();
   p.paint(FULL, INK.leather, { tone: -1.6, detail: (x, y) => 1.6 - Math.hypot(x - 48, y - 44) / 26 + bricks(x, y) * 0.4 });
   p.paint(flat(28, 8, 40, 60), rug, { tone: -0.6, detail: (x, y) => (Math.floor(x) % 8 === 0 ? -0.8 : Math.floor(y) % 12 === 0 ? 0.8 : 0) });
@@ -100,7 +100,7 @@ function court(team, { pillar = INK.cream, floor = INK.stone, rug = team, throne
   return p;
 }
 
-const palm = (p, x, y, size, tone = 0) => {
+export const palm = (p, x, y, size, tone = 0) => {
   p.paint(limb(x, y, 2 * size, x + 3 * size, y - 26 * size, 1.4 * size), INK.leather, { tone, detail: (px, py) => (Math.floor(py) % 3 === 0 ? -0.9 : 0) });
   for (const [dx, dy, turn] of [[-9, -26, -20], [-6, -32, 30], [4, -35, 88], [12, -31, -30], [14, -25, 22]]) p.paint(ellipse(x + dx * size, y + dy * size, 9 * size, 2.6 * size, turn), INK.leaf, { tone: tone + 0.6, detail: (px) => (Math.floor(px) % 3 === 0 ? -0.8 : 0) });
 };

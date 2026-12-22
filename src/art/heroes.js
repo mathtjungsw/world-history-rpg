@@ -279,6 +279,42 @@ export function alexanderHorse(p, team) {
   p.place();
 }
 
+// ---- 카이사르: 월계관, 앞으로 빗은 성긴 머리, 사비스강과 알레시아에서 눈에 띄었다는 붉은 망토, 은빛 가슴 갑옷, 군단의 독수리, 짧은 칼
+
+function caesarHead(p) {
+  face(p);
+  p.paint(curve([[29, 36], [28, 22], [36, 13], [48, 10], [59, 13], [66, 22], [65, 27], [58, 24], [50, 26], [42, 24], [36, 30], [33, 38]]), INK.leather, { tone: 0.1, detail: (x) => (Math.floor(x) % 5 === 0 ? -1 : 0.2) });
+  for (const [x, y, turn] of [[29, 31, 10], [30, 24, 30], [34, 17, 48], [41, 12, 66], [49, 10, 90], [57, 12, 114], [63, 17, 132]]) p.paint(ellipse(x, y, 3.2, 6.4, turn), INK.leaf, { tone: 1.1 });
+  p.paint(ellipse(66, 21, 2.6, 2.6), INK.bronze, { tone: 1 });
+}
+
+function caesarBody(p, team) {
+  p.paint(curve([[33, 65], [63, 65], [68, 78], [58, 80], [48, 78], [38, 80], [28, 78]]), INK.cream, { detail: (x) => (Math.floor(x) % 6 === 0 ? -1.6 : 0.3) });
+  for (const x of [34, 41, 48, 55, 62]) p.paint(limb(x, 67, 2, x + (x - 48) * 0.12, 75, 2), team, { tone: 0.4 });
+  p.paint(curve([[36, 47], [60, 47], [64, 57], [62, 68], [34, 68], [32, 57]]), INK.steel, { tone: 0.1 });
+  p.paint(ellipse(42, 54, 6, 5), INK.steel, { tone: 0.8, edge: false }).paint(ellipse(55, 54, 6, 5), INK.steel, { tone: 0.6, edge: false });
+  p.line(INK.steel, 1, 48, 50, 48, 65).paint(ellipse(48, 53, 3, 3), INK.bronze, { tone: 1.1 });
+  p.paint(limb(33, 67, 2.6, 63, 67, 2.6), INK.bronze, { tone: 0.7 });
+  // 한쪽 어깨에서 여민 붉은 망토
+  p.paint(curve([[31, 46], [48, 45], [64, 48], [58, 54], [44, 54], [33, 58]]), INK.rome, { tone: 0.7, detail: (x, y) => (Math.floor(x - y * 0.6) % 7 === 0 ? -1 : 0.1) }).paint(ellipse(59, 50, 3, 3), INK.bronze, { tone: 1.1 });
+}
+
+function caesar(p, team) {
+  // 등 뒤에 세운 군단의 독수리
+  p.paint(limb(14, 84, 1.8, 14, 17, 1.8), INK.leather, { tone: 0.8 });
+  p.paint(curve([[14, 14], [6, 12], [-1, 2], [6, 4], [12, 8], [14, 1], [17, 8], [23, 4], [29, 2], [22, 12]]), INK.bronze, { tone: 1, detail: (x) => (Math.floor(x) % 4 === 0 ? -0.8 : 0.2) }).paint(ellipse(16, 1, 2.8, 2.6), INK.bronze, { tone: 1.2 });
+  p.paint(limb(7, 19, 2.2, 22, 19, 2.2), INK.bronze, { tone: 0.6 }).paint(ellipse(14, 27, 5, 5), INK.bronze, { tone: 0.9 }).paint(ellipse(14, 27, 2.6, 2.6), team, { tone: 0.6 });
+  // 바람에 날리는 긴 망토
+  p.paint(curve([[36, 46], [24, 50], [18, 62], [8, 76], [14, 84], [28, 80], [40, 82], [46, 60]]), INK.rome, { tone: 0.5, detail: (x, y) => (Math.floor(x + y * 0.4) % 8 < 1.4 ? -1 : 0.1) });
+  legs(p);
+  caesarBody(p, team);
+  p.place();
+  caesarHead(p);
+  // 앞을 가리키는 짧은 칼
+  p.paint(shape([[95, 40], [84, 49], [78, 54], [75, 50], [84, 42]], { round: 0.5 }), INK.steel, { tone: 0.8 }).paint(limb(73, 48, 2, 78, 56, 2), INK.bronze, { tone: 1 }).paint(limb(74, 54, 2, 70, 57, 2), INK.leather, { tone: 0.6 });
+  arm(p, INK.cream, [61, 54], [70, 57]);
+}
+
 export const HEROES = {
   liubang: {
     draw: liubang,
@@ -333,5 +369,14 @@ export const HEROES = {
     },
     // 베르기나의 별
     flag: { ink: INK.macedon, edge: INK.bronze, mark: ['....#....', '#...#...#', '.#..#..#.', '..#.#.#..', '...###...', '#########', '...###...', '..#.#.#..', '.#..#..#.', '#...#...#', '....#....'] },
+  },
+  caesar: {
+    draw: caesar,
+    bust(p, team) {
+      caesarBody(p, team);
+      caesarHead(p);
+    },
+    // 군단의 독수리
+    flag: { ink: INK.rome, edge: INK.bronze, mark: ['#.......#', '##..#..##', '###.##.##', '#########', '.#######.', '..#####..', '...###...', '..#.#.#..', '.#######.', '....#....', '....#....'] },
   },
 };

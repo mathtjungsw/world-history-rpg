@@ -2,6 +2,7 @@ import { INK } from './palette.js';
 import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
 import { banner, camp, flakes, glitter, hut, ridge, ship, siege, sky, starry, tent, waves } from './scene-parts.js';
 import { HELLAS } from './scenes-hellas.js';
+import { ROMAN } from './scenes-rome.js';
 import { STEPPE } from './scenes-steppe.js';
 import { FULL, flat, roof, tree } from './terrain.js';
 
@@ -292,7 +293,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...STEPPE, ...HELLAS };
+const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN };
 
 export const SCENES = Object.keys(ALL);
 export const drawScene = (name) => ALL[name]();
