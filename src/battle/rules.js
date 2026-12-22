@@ -37,6 +37,8 @@ export const COMBAT = {
   strong: 1.25,
   weak: 0.8,
   counter: 0.7,
+  level: 0.05, // 상대보다 레벨이 1 높을 때마다 더 주는 피해. 낮으면 그만큼 덜 준다
+  levelMost: 0.5,
 };
 
 // target: 책략을 쓸 수 있는 상대

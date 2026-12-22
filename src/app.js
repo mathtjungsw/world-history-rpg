@@ -1,5 +1,6 @@
 import { fillArt, portraitName } from './art/index.js';
 import { describeReport } from './battle/events.js';
+import { EXP } from './battle/growth.js';
 import { withGuests } from './battle/muster.js';
 import { createUnit } from './battle/state.js';
 import { createCollection, finalRoster, strongest } from './collection.js';
@@ -136,7 +137,7 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
       heading: '내 장수',
       note: '열전을 끝까지 보면 그 주인공을 얻어요. 어느 열전의 전투에든 선택 장수로 데려갈 수 있어요.',
       cards: Object.keys(owned).filter((officer) => officers[officer])
-        .map((officer) => makeCard('div', createUnit({ officer, side: people[officer].side, level: 1 }, officers, owned), `경험치\n${owned[officer].exp}`)),
+        .map((officer) => makeCard('div', createUnit({ officer, side: people[officer].side, level: 1 }, officers, owned), `경험치\n${owned[officer].exp}/${EXP.level}`)),
       items: [{ label: '뒤로', run: showHome }],
     });
   }

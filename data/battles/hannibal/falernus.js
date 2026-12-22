@@ -3,7 +3,7 @@ import { adapted, guideBy, record } from '../lines.js';
 // 팔레르누스 들판에서 빠져나온 밤. 소 2천 마리의 뿔에 불을 붙인 일과 하스드루발의 이름은 폴리비오스 『역사』 3권 93~94장과
 // 리비우스 『로마사』 22권 16~17장을 따른다. 맵과 배치, 병력, 턴은 게임용 각색이다.
 const guide = guideBy('hasdrubal');
-const pass = ['pass-infantry-1', 'pass-infantry-2', 'pass-archer'];
+const pass = ['pass-infantry-1', 'pass-infantry-2', 'pass-infantry-3', 'pass-infantry-4', 'pass-infantry-5', 'pass-archer'];
 
 export const falernus = {
   title: '불붙은 소 떼',
@@ -25,23 +25,24 @@ export const falernus = {
   ],
   sides: ['carthage', 'rome'],
   units: [
-    { officer: 'hannibal', side: 'carthage', x: 1, y: 8, level: 6 },
-    { officer: 'hasdrubal', side: 'carthage', x: 1, y: 6, level: 6 },
-    { id: 'iberian-infantry', name: '이베리아 보병', officer: 'soldierInfantry', side: 'carthage', x: 3, y: 7, level: 5 },
-    { id: 'light-archer', name: '날랜 투창병', officer: 'soldierArcher', side: 'carthage', x: 2, y: 6, level: 5 },
-    { officer: 'fabius', side: 'rome', x: 11, y: 8, level: 7, ai: 'guard' },
-    { id: 'pass-infantry-1', name: '고개를 지키는 보병', officer: 'soldierInfantry', side: 'rome', x: 10, y: 3, level: 5, ai: 'hold' },
-    { id: 'pass-infantry-2', name: '고개를 지키는 보병', officer: 'soldierInfantry', side: 'rome', x: 11, y: 2, level: 5, ai: 'hold' },
-    { id: 'pass-archer', name: '고개를 지키는 투창병', officer: 'soldierArcher', side: 'rome', x: 12, y: 2, level: 5, ai: 'hold' },
-    { id: 'rome-infantry-1', name: '로마 군단병', officer: 'soldierInfantry', side: 'rome', x: 7, y: 6, level: 6, ai: 'hold' },
-    { id: 'rome-infantry-2', name: '로마 군단병', officer: 'soldierInfantry', side: 'rome', x: 9, y: 7, level: 5, ai: 'guard' },
-    { id: 'rome-infantry-3', name: '로마 군단병', officer: 'soldierInfantry', side: 'rome', x: 11, y: 7, level: 5, ai: 'guard' },
-    { id: 'rome-cavalry', name: '로마 기병', officer: 'soldierCavalry', side: 'rome', x: 9, y: 5, level: 6, ai: 'hold' },
-    { id: 'rome-archer', name: '로마 투창병', officer: 'soldierArcher', side: 'rome', x: 12, y: 8, level: 5, ai: 'guard' },
+    { officer: 'hannibal', side: 'carthage', x: 1, y: 8, level: 24 },
+    { officer: 'hasdrubal', side: 'carthage', x: 1, y: 6, level: 24 },
+    { officer: 'fabius', side: 'rome', x: 11, y: 8, level: 32, ai: 'guard' },
+    { id: 'pass-infantry-1', name: '고개를 지키는 보병', officer: 'soldierInfantry', side: 'rome', x: 10, y: 3, level: 30, ai: 'hold' },
+    { id: 'pass-infantry-2', name: '고개를 지키는 보병', officer: 'soldierInfantry', side: 'rome', x: 11, y: 0, level: 30, ai: 'guard' },
+    { id: 'pass-archer', name: '고개를 지키는 투창병', officer: 'soldierArcher', side: 'rome', x: 12, y: 0, level: 30, ai: 'guard' },
+    { id: 'pass-infantry-3', name: '고개를 지키는 보병', officer: 'soldierInfantry', side: 'rome', x: 13, y: 0, level: 30, ai: 'guard' },
+    { id: 'pass-infantry-4', name: '고개를 지키는 보병', officer: 'soldierInfantry', side: 'rome', x: 12, y: 1, level: 30, ai: 'guard' },
+    { id: 'pass-infantry-5', name: '고개를 지키는 보병', officer: 'soldierInfantry', side: 'rome', x: 11, y: 1, level: 30, ai: 'guard' },
+    { id: 'rome-infantry-1', name: '로마 군단병', officer: 'soldierInfantry', side: 'rome', x: 7, y: 6, level: 31, ai: 'hold' },
+    { id: 'rome-infantry-2', name: '로마 군단병', officer: 'soldierInfantry', side: 'rome', x: 9, y: 7, level: 30, ai: 'guard' },
+    { id: 'rome-infantry-3', name: '로마 군단병', officer: 'soldierInfantry', side: 'rome', x: 11, y: 7, level: 30, ai: 'guard' },
+    { id: 'rome-cavalry', name: '로마 기병', officer: 'soldierCavalry', side: 'rome', x: 9, y: 5, level: 31, ai: 'hold' },
+    { id: 'rome-archer', name: '로마 투창병', officer: 'soldierArcher', side: 'rome', x: 12, y: 8, level: 30, ai: 'guard' },
   ],
   muster: {
     size: [4, 5],
-    level: 6,
+    level: 24,
     spots: [[2, 8], [2, 7], [3, 8]],
     choose: ['mago', 'maharbal', 'magilus', 'hanno', 'carthalo', 'himilco', 'synhalus'].map((officer) => ({ officer })),
   },
@@ -78,7 +79,7 @@ export const falernus = {
     },
     {
       turn: 4,
-      effects: [{ type: 'order', units: ['rome-infantry-1', 'rome-infantry-2', 'rome-infantry-3', 'rome-cavalry', 'rome-archer', ...pass], ai: 'advance' }],
+      effects: [{ type: 'order', units: ['rome-infantry-1', 'rome-infantry-2', 'rome-infantry-3', 'rome-cavalry', 'rome-archer'], ai: 'advance' }],
       talk: [guide('날이 밝아 옵니다. 정신을 차린 로마군이 쫓아오니 서두르십시오!')],
     },
   ],

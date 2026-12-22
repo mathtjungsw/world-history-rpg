@@ -3,7 +3,6 @@ import { adapted, guideBy, record } from '../lines.js';
 // 트레비아. 마고의 매복, 아침을 굶고 언 강을 건넌 로마군, 양 날개의 코끼리는 폴리비오스 『역사』 3권 71~74장과
 // 리비우스 『로마사』 21권 54~56장을 따른다. 맵과 배치, 병력, 턴은 게임용 각색이다.
 const guide = guideBy('mago');
-const ambush = ['mago', 'ambush-infantry', 'ambush-cavalry'];
 
 export const trebia = {
   title: '트레비아 전투',
@@ -24,28 +23,25 @@ export const trebia = {
   ],
   sides: ['carthage', 'rome'],
   units: [
-    { officer: 'hannibal', side: 'carthage', x: 1, y: 4, level: 4 },
-    { officer: 'mago', side: 'carthage', x: 7, y: 9, level: 4, ai: 'guard' },
-    { id: 'ambush-infantry', name: '숨은 보병', officer: 'soldierInfantry', side: 'carthage', x: 6, y: 10, level: 3, ai: 'guard' },
-    { id: 'ambush-cavalry', name: '숨은 기병', officer: 'soldierCavalry', side: 'carthage', x: 8, y: 10, level: 3, ai: 'guard' },
-    { id: 'elephant-1', officer: 'soldierElephant', side: 'carthage', x: 3, y: 1, level: 3 },
-    { id: 'elephant-2', officer: 'soldierElephant', side: 'carthage', x: 3, y: 7, level: 3 },
-    { officer: 'sempronius', side: 'rome', x: 13, y: 4, level: 5, ai: 'hold' },
-    { id: 'rome-infantry-1', name: '로마 군단병', officer: 'soldierInfantry', side: 'rome', x: 8, y: 2, level: 3 },
-    { id: 'rome-infantry-2', name: '로마 군단병', officer: 'soldierInfantry', side: 'rome', x: 8, y: 4, level: 3 },
-    { id: 'rome-infantry-3', name: '로마 군단병', officer: 'soldierInfantry', side: 'rome', x: 8, y: 5, level: 3 },
-    { id: 'rome-infantry-4', name: '동맹 보병', officer: 'soldierInfantry', side: 'rome', x: 12, y: 3, level: 4, ai: 'hold' },
-    { id: 'rome-infantry-5', name: '동맹 보병', officer: 'soldierInfantry', side: 'rome', x: 12, y: 5, level: 3, ai: 'hold' },
-    { id: 'rome-archer-1', name: '로마 투창병', officer: 'soldierArcher', side: 'rome', x: 9, y: 3, level: 3 },
-    { id: 'rome-archer-2', name: '로마 투창병', officer: 'soldierArcher', side: 'rome', x: 10, y: 5, level: 3 },
-    { id: 'rome-cavalry-1', name: '로마 기병', officer: 'soldierCavalry', side: 'rome', x: 7, y: 1, level: 3 },
-    { id: 'rome-cavalry-2', name: '로마 기병', officer: 'soldierCavalry', side: 'rome', x: 8, y: 6, level: 3 },
+    { officer: 'hannibal', side: 'carthage', x: 1, y: 4, level: 14 },
+    { officer: 'mago', side: 'carthage', x: 7, y: 9, level: 14, ai: 'guard' },
+    { officer: 'sempronius', side: 'rome', x: 13, y: 4, level: 21, ai: 'hold' },
+    { id: 'rome-infantry-1', name: '로마 군단병', officer: 'soldierInfantry', side: 'rome', x: 8, y: 2, level: 18 },
+    { id: 'rome-infantry-2', name: '로마 군단병', officer: 'soldierInfantry', side: 'rome', x: 8, y: 4, level: 18 },
+    { id: 'rome-infantry-3', name: '로마 군단병', officer: 'soldierInfantry', side: 'rome', x: 8, y: 5, level: 18 },
+    { id: 'rome-infantry-4', name: '동맹 보병', officer: 'soldierInfantry', side: 'rome', x: 12, y: 3, level: 20, ai: 'hold' },
+    { id: 'rome-infantry-5', name: '동맹 보병', officer: 'soldierInfantry', side: 'rome', x: 12, y: 5, level: 18, ai: 'hold' },
+    { id: 'rome-archer-1', name: '로마 투창병', officer: 'soldierArcher', side: 'rome', x: 9, y: 3, level: 18 },
+    { id: 'rome-archer-2', name: '로마 투창병', officer: 'soldierArcher', side: 'rome', x: 10, y: 5, level: 18 },
+    { id: 'rome-cavalry-1', name: '로마 기병', officer: 'soldierCavalry', side: 'rome', x: 7, y: 1, level: 19 },
+    { id: 'rome-cavalry-2', name: '로마 기병', officer: 'soldierCavalry', side: 'rome', x: 8, y: 6, level: 18 },
   ],
   muster: {
     size: [5, 6],
-    level: 4,
+    level: 14,
     spots: [[3, 4], [3, 3], [2, 5], [2, 3]],
     choose: ['maharbal', 'surus', 'hanno', 'himilco', 'magilus', 'hasdrubal', 'synhalus'].map((officer) => ({ officer })),
+    suggest: ['hanno', 'himilco', 'hasdrubal', 'synhalus'],
   },
   win: [{ type: 'defeat', unit: 'sempronius' }],
   lose: [{ type: 'defeat', unit: 'hannibal' }],
@@ -61,7 +57,7 @@ export const trebia = {
     },
     {
       turn: 3,
-      effects: [{ type: 'confuse', side: 'rome' }, { type: 'order', units: ambush, ai: 'advance' }],
+      effects: [{ type: 'confuse', side: 'rome' }, { type: 'order', units: ['mago'], ai: 'advance' }],
       talk: [
         record('폴리비오스 역사 3권', null, '바로 그때 숨어 있던 군사들이 뛰어나와 로마군의 한가운데 뒤쪽을 쳤다. 로마군 전체가 크게 놀라 어지러워졌다.'),
         guide('지금입니다! 로마군이 놀라 이번 차례에는 움직이지 못합니다.'),

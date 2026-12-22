@@ -9,13 +9,14 @@ const grown = (a, b) => (!b || (a && (a.level - b.level || a.exp - b.exp) >= 0) 
 export const strongest = (a = {}, b = {}) =>
   Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((id) => [id, grown(a[id], b[id])]));
 
-// 열전을 끝냈을 때 주인공의 레벨. 기록이 없으면 그 열전의 전투 자료에 적힌 가장 높은 레벨로 친다.
+// 열전을 끝냈을 때 주인공의 레벨 그대로다. 기록이 없는 예전 저장이면 그 열전의 전투 자료에 적힌 가장 높은 레벨로 친다.
 export function finalRoster({ id, steps }, officers, roster = {}) {
+  if (roster[id]) return { [id]: roster[id] };
   const places = steps.flatMap(({ battle }) => (battle
     ? [...battle.units.filter(({ side }) => side === battle.sides[0]), ...(battle.muster?.choose ?? []).map((one) => ({ level: battle.muster.level, ...one }))]
     : []));
   const least = Math.max(1, ...places.filter(({ officer }) => officer === id).map(({ level }) => level ?? officers[id].level ?? 1));
-  return { [id]: grown(roster[id], { level: least, exp: 0 }) };
+  return { [id]: { level: least, exp: 0 } };
 }
 
 // heroes: 얻을 수 있는 장수. 다른 장수가 저장되어 있으면 버린다.

@@ -83,3 +83,16 @@ test('자리를 떠나지 않는 부대는 닿는 적만 친다', () => {
   const far = make(['....'], [['a', 'inf', 'chu', 0, 0, 'guard'], ['b', 'inf', 'han', 2, 0]]);
   assert.deepEqual(decide(far, 'a'), { move: { x: 0, y: 0 }, action: { type: 'wait' } });
 });
+
+test('자동 전투는 단순하게 싸운다: 반격을 따지지 않고 피해가 큰 상대에게 달려든다', () => {
+  const state = make(['......'], [['a', 'arc', 'chu', 1, 0], ['b', 'inf', 'han', 2, 0]]);
+  const before = JSON.stringify(state);
+  const rash = decide(state, 'a', { rash: true });
+  assert.equal(rash.action.type, 'attack');
+  assert.equal(JSON.stringify(state), before);
+  // 거의 쓰러진 상대를 먼저 노리지 않는다.
+  const weak = make(['...'], [['a', 'inf', 'chu', 1, 0], ['b', 'inf', 'han', 0, 0], ['c', 'inf', 'han', 2, 0]]);
+  getUnit(weak, 'c').troops = 100;
+  assert.equal(decide(weak, 'a').action.target, 'c');
+  assert.equal(decide(weak, 'a', { rash: true }).action.target, 'b');
+});

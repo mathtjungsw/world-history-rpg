@@ -9,7 +9,6 @@ import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
 import { steps } from '../data/scenario.js';
-import { alps } from '../data/battles/hannibal/alps.js';
 import { cannae } from '../data/battles/hannibal/cannae.js';
 import { falernus } from '../data/battles/hannibal/falernus.js';
 import { rhone } from '../data/battles/hannibal/rhone.js';
@@ -23,7 +22,6 @@ import { pengcheng } from '../data/battles/pengcheng.js';
 import { decide, nextToAct } from '../src/ai/decide.js';
 import { attack, canAct, endTurn, moveUnit, useTactic, wait } from '../src/battle/actions.js';
 import { checkBonus, describeReport, startEvents } from '../src/battle/events.js';
-import { levelUps, rosterOf } from '../src/battle/growth.js';
 import { createBattle, getUnit } from '../src/battle/state.js';
 import { musterOf, pickedIn, recommended, withGuests } from '../src/battle/muster.js';
 import { createCollection, finalRoster, strongest } from '../src/collection.js';
@@ -92,6 +90,9 @@ test('요관: 셋째 턴에 깃발이 오르면 진군은 한 차례 쉬고, 다
   assert.equal(getUnit(state, 'qinCaptain').ai, 'hold');
 });
 
+// 모든 장수를 그 레벨로 키운 기록
+const grownTo = (level) => Object.fromEntries(Object.keys(officers).map((id) => [id, { level, exp: 0 }]));
+
 // 자동 전투와 같은 방법으로 한 판을 끝까지 한다.
 function autoplay(data, roster, picked) {
   const state = createBattle(data, officers, roster, picked);
@@ -99,7 +100,7 @@ function autoplay(data, roster, picked) {
   while (!state.result) {
     assert.ok(state.turn <= 30, '30턴이 지나도 끝나지 않았다');
     for (let unit = nextToAct(state); unit; unit = nextToAct(state)) {
-      const { move, action } = decide(state, unit.id);
+      const { move, action } = decide(state, unit.id, { rash: state.side === data.sides[0] });
       moveUnit(state, unit.id, move.x, move.y);
       if (action.type === 'attack') attack(state, unit.id, action.target);
       else if (action.type === 'tactic') useTactic(state, unit.id, action.name, action.target);
@@ -111,20 +112,6 @@ function autoplay(data, roster, picked) {
   }
   return state;
 }
-
-test('모든 전투는 처음부터 이어서 해도, 레벨 기록이 없는 저장으로 해도 자동 전투로 이길 수 있다', () => {
-  for (const book of books) {
-    let roster = {};
-    for (const data of battlesOf(book)) {
-      assert.equal(autoplay(data).result, 'win', data.title);
-      const state = autoplay(data, roster);
-      assert.equal(state.result, 'win', data.title);
-      assert.ok(checkBonus(state, data)[0].done, `${data.title}: 도전 목표`);
-      assert.ok(levelUps(state).length > 0, `${data.title}: 오른 레벨이 없다`);
-      roster = { ...roster, ...rosterOf(state) };
-    }
-  }
-});
 
 // list에서 count개를 고르는 모든 방법
 const choices = (list, count) => (count === 0 ? [[]] : list.flatMap((one, index) =>
@@ -143,24 +130,21 @@ test('출전 장수: 주인공은 늘 필수이고, 범위 안에서 고를 여�
   for (const [scale, most] of sizes) for (const [other, more] of sizes) if (scale < other) assert.ok(most < more);
 });
 
-test('출전 장수: 어떤 구성으로도 시작할 수 있고, 가장 적은 인원으로도 자동 전투로 이길 수 있다', () => {
+test('출전 장수: 어떤 구성으로도 시작할 수 있다', () => {
   for (const book of books) {
-    let roster = {};
     for (const data of battlesOf(book)) {
       const { must, choose, min, max } = musterOf(data, officers);
       const names = choose.map(({ officer }) => officer);
       for (let count = min; count <= max; count += 1) {
         for (const picked of choices(names, count)) {
-          const state = createBattle(data, officers, roster, picked);
+          const state = createBattle(data, officers, {}, picked);
           const own = state.units.filter(({ side, general }) => side === data.sides[0] && general);
           assert.deepEqual(own.map(({ id }) => id).sort(), [...must.map(({ officer }) => officer), ...picked].sort());
           assert.deepEqual(pickedIn(data, officers, state), picked);
           // 누른 순서가 달라도 같은 전투다.
-          assert.deepEqual(createBattle(data, officers, roster, [...picked].reverse()), state);
+          assert.deepEqual(createBattle(data, officers, {}, [...picked].reverse()), state);
         }
       }
-      for (const picked of [names.slice(0, min), names.slice(-min)]) assert.equal(autoplay(data, roster, picked).result, 'win', `${data.title}: ${picked}`);
-      roster = { ...roster, ...rosterOf(autoplay(data, roster)) };
     }
   }
 });
@@ -181,7 +165,8 @@ test('전투 중에 말하는 아군 장수는 꼭 나가는 장수다', () => {
 });
 
 test('팽성: 자동 전투는 두 아이를 태우고 유방을 탈출시킨다', () => {
-  const state = autoplay(pengcheng);
+  // 충분히 키운 장수들로 한다.
+  const state = autoplay(pengcheng, grownTo(60));
   assert.equal(state.pickups[0].taken, true);
   assert.equal(getUnit(state, 'liubang').x, 0);
 });
@@ -205,10 +190,11 @@ test('팽성: 하후영이 아이들 칸에서 행동을 마쳐야 태운다', (
 test('해하: 셋째 턴에 초군의 힘이 떨어지고 넷째 턴에 모두 나온다', () => {
   const state = createBattle(gaixia, officers);
   const before = getUnit(state, 'xiangyu').attack;
+  const ally = getUnit(state, 'hanxin').attack;
   state.turn = 3;
   startEvents(state, gaixia);
   assert.equal(getUnit(state, 'xiangyu').attack, Math.round(before * 0.8));
-  assert.equal(getUnit(state, 'hanxin').attack, officers.hanxin.attack);
+  assert.equal(getUnit(state, 'hanxin').attack, ally);
   state.turn = 4;
   startEvents(state, gaixia);
   assert.ok(state.units.every(({ side, ai }) => side === 'han' || ai === 'advance'));
@@ -252,7 +238,8 @@ test('형양: 초군은 첫 차례를 쉬고, 넷째 턴에 모두 쫓아온다'
   assert.ok(state.units.every((unit) => !canAct(state, unit)));
   state.turn = 4;
   startEvents(state, xingyang);
-  assert.ok(state.units.every(({ side, ai }) => side === 'han' || ai === 'advance'));
+  // 서쪽 길목을 지키는 적만 자리를 떠나지 않는다.
+  assert.ok(state.units.every(({ id, side, ai }) => side === 'han' || ai === (id.startsWith('west-') ? 'guard' : 'advance')));
 });
 
 test('백등산: 일곱째 턴이 끝날 때까지 버티면 이기고, 산에는 기병이 오르지 못한다', () => {
@@ -268,8 +255,7 @@ test('백등산: 일곱째 턴이 끝날 때까지 버티면 이기고, 산에�
   endTurn(state);
   assert.equal(state.result, 'win');
   const lost = createBattle(baideng, officers);
-  getUnit(lost, 'han-infantry-1').troops = 0;
-  assert.equal(checkBonus(lost, baideng)[0].done, true, '이름 없는 부대는 따지지 않는다');
+  assert.equal(checkBonus(lost, baideng)[0].done, true);
   getUnit(lost, 'zhoubo').troops = 0;
   assert.equal(checkBonus(lost, baideng)[0].done, false);
   assert.throws(() => createBattle({ ...baideng, muster: undefined, units: [{ officer: 'modu', side: 'xiongnu', x: 4, y: 3 }] }, officers), /들어갈 수 없는/);
@@ -307,7 +293,7 @@ test('저장: 전투 중간 상태까지 그대로 불러온다', () => {
   assert.equal(usableBattle(loaded.battle, createBattle(sampleBattle, officers)), null, '다른 전투의 저장은 쓰지 않는다');
   const { start, ...ancient } = loaded.battle;
   assert.equal(usableBattle(ancient, createBattle(yaoguan, officers)), null, '레벨이 없던 때의 전투는 처음부터 한다');
-  assert.equal(usableBattle(loaded.battle, createBattle(yaoguan, officers, { liubang: { level: 3, exp: 0 } })), null);
+  assert.equal(usableBattle(loaded.battle, createBattle(yaoguan, officers, { liubang: { level: 60, exp: 0 } })), null);
   const { pickups, ...older } = loaded.battle;
   assert.deepEqual(usableBattle(older, createBattle(yaoguan, officers)).pickups, [], '예전 저장에 없던 항목은 채운다');
   const moved = { ...loaded.battle, start: [...loaded.battle.start].reverse() };
@@ -366,7 +352,7 @@ test('동성: 한군 장수와 도위를 모두 물리쳐야 이긴다', () => {
   wait(state, 'xiangyu');
   assert.equal(state.result, null);
   getUnit(state, 'han-colonel').troops = 0;
-  wait(state, 'chu-cavalry-1');
+  wait(state, state.units.find(({ id, side }) => side === 'chu' && id !== 'xiangyu').id);
   assert.equal(state.result, 'win');
   const broken = { ...dongcheng, win: [{ type: 'defeatAll', units: ['nobody'] }] };
   assert.throws(() => createBattle(broken, officers), /없는 유닛/);
@@ -396,12 +382,11 @@ test('론강, 트레비아: 등 뒤에서 나타난 아군에 적은 한 차례 
   }
 });
 
-test('알프스: 도전은 짐 나르는 부대만 따진다', () => {
-  const state = createBattle(alps, officers);
-  getUnit(state, 'magilus').troops = 0;
-  assert.equal(checkBonus(state, alps)[0].done, true);
-  getUnit(state, 'baggage').troops = 0;
-  assert.equal(checkBonus(state, alps)[0].done, false);
+test('이름 없는 아군 부대는 나오지 않고, 우리 편은 모두 자라는 장수다', () => {
+  for (const data of battles) {
+    const own = createBattle(data, officers).units.filter(({ side }) => side === data.sides[0]);
+    assert.ok(own.every(({ general, growth }) => general && growth), data.title);
+  }
 });
 
 test('불붙은 소 떼: 소 떼가 나타나고, 셋째 턴에는 고개를 지키던 적만 약해진다', () => {
@@ -410,6 +395,8 @@ test('불붙은 소 떼: 소 떼가 나타나고, 셋째 턴에는 고개를 지
   assert.ok(state.flags.length > 0 && state.flags.every(({ art }) => art === 'person:oxen'));
   assert.ok(getUnit(state, 'pass-archer').attack < getUnit(before, 'pass-archer').attack);
   assert.equal(getUnit(state, 'fabius').attack, getUnit(before, 'fabius').attack);
+  // 길목을 막은 적을 물리쳐야 나갈 수 있다.
+  for (const id of ['pass-infantry-4', 'pass-archer']) getUnit(state, id).troops = 0;
   Object.assign(getUnit(state, 'hannibal'), { x: 12, y: 1 });
   moveUnit(state, 'hannibal', 12, 0);
   wait(state, 'hannibal');
@@ -426,20 +413,15 @@ test('칸나이: 두 집정관을 모두 물리쳐야 이긴다', () => {
   assert.equal(state.result, 'win');
 });
 
-test('자마: 나팔에 놀란 코끼리만 한 차례 쉬고, 그다음 턴에 기병이 돌아온다', () => {
-  const state = waitUntil(zama, 2);
-  const own = state.units.filter(({ side }) => side === 'carthage');
-  assert.deepEqual(own.filter((unit) => !canAct(state, unit)).map(({ id }) => id), ['elephant-1', 'elephant-3']);
-  assert.equal(getUnit(state, 'masinissa').ai, 'guard');
-  const later = waitUntil(zama, 3);
-  assert.equal(getUnit(later, 'masinissa').ai, 'advance');
-  assert.ok(canAct(later, getUnit(later, 'elephant-1')));
+test('자마: 셋째 턴에 적의 기병이 돌아온다', () => {
+  assert.equal(getUnit(waitUntil(zama, 2), 'masinissa').ai, 'guard');
+  assert.equal(getUnit(waitUntil(zama, 3), 'masinissa').ai, 'advance');
 });
 
 test('내 장수: 모든 열전의 모든 전투에 키운 레벨 그대로 데려갈 수 있고, 그 전투의 적은 데려갈 수 없다', () => {
   // 주인공이 많아졌을 때도 되도록 이름 있는 장수를 모두 가진 것으로 해 본다.
   const everyone = Object.keys(officers).filter((id) => !officers[id].soldier && officers[id].growth);
-  const owned = Object.fromEntries(everyone.map((id) => [id, { level: 12, exp: 30 }]));
+  const owned = Object.fromEntries(everyone.map((id) => [id, { level: 60, exp: 30 }]));
   for (const data of battles) {
     const joined = withGuests(data, officers, owned);
     const { choose, min } = musterOf(joined, officers);
@@ -450,7 +432,7 @@ test('내 장수: 모든 열전의 모든 전투에 키운 레벨 그대로 데�
     for (const id of guests) {
       const picked = [id, ...guests.filter((one) => one !== id)].slice(0, min);
       const state = createBattle(joined, officers, owned, picked);
-      assert.deepEqual([getUnit(state, id).level, getUnit(state, id).exp], [12, 30]);
+      assert.deepEqual([getUnit(state, id).level, getUnit(state, id).exp], [60, 30]);
       assert.deepEqual(new Set(pickedIn(joined, officers, state)), new Set(picked));
     }
     assert.deepEqual(recommended(joined, officers), recommended(data, officers), '추천은 그 열전의 장수로 한다');

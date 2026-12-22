@@ -53,13 +53,11 @@ export function createMusterScreen({ officers, elements, onMenu }) {
     pick(data, roster, owned, before = []) {
       const muster = musterOf(data, officers);
       const own = data.sides[0];
-      const troops = data.units.filter(({ officer, side }) => side === own && officers[officer].soldier);
       heading.textContent = data.title;
       rule.textContent = [`${muster.scale} · 장수 ${muster.least}~${muster.most}명`, data.goal].join('\n');
-      enemy.textContent = [
-        `적: ${listUnits(data.units.filter(({ side }) => side !== own))}`,
-        ...(troops.length ? [`함께 싸우는 부대: ${listUnits(troops)}`] : []),
-      ].join('\n');
+      const foes = data.units.filter(({ side }) => side !== own);
+      const levels = foes.map((place) => createUnit(place, officers).level);
+      enemy.textContent = `적 (레벨 ${Math.min(...levels)}~${Math.max(...levels)}): ${listUnits(foes)}`;
       chooseTitle.textContent = `선택 장수 · ${muster.min}~${muster.max}명 고르기`;
       must.replaceChildren(...muster.must.map((place) => makeCard('div', createUnit(place, officers, roster), '필수')));
       const cards = new Map(muster.choose.map((place) => {
@@ -72,11 +70,11 @@ export function createMusterScreen({ officers, elements, onMenu }) {
         muster.choose.filter((place) => Boolean(place.guest) === guest).map(({ officer }) => cards.get(officer)));
       choose.replaceChildren(...here);
       guests.replaceChildren(...away);
-      const foes = Object.keys(owned).filter((id) => data.units.some(({ officer, side }) => officer === id && side !== own));
+      const against = Object.keys(owned).filter((id) => data.units.some(({ officer, side }) => officer === id && side !== own));
       guestTitle.hidden = !away.length;
       guests.hidden = !away.length;
-      foeNote.hidden = !foes.length;
-      foeNote.textContent = `내 장수 가운데 이 전투에서 적으로 나와 데려갈 수 없는 장수: ${foes.map((id) => officers[id].name).join(', ')}`;
+      foeNote.hidden = !against.length;
+      foeNote.textContent = `내 장수 가운데 이 전투에서 적으로 나와 데려갈 수 없는 장수: ${against.map((id) => officers[id].name).join(', ')}`;
       return new Promise((done) => {
         current = { data, muster, cards, picked: new Set(before), done };
         update();

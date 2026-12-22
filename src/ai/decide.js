@@ -4,7 +4,7 @@ import { canAct } from '../battle/actions.js';
 import { TYPES } from '../battle/rules.js';
 import { distance, getUnit, inBattle, terrainAt } from '../battle/state.js';
 
-// 부대의 행동을 정한다. 적의 차례와 자동 전투에 함께 쓴다. 상태를 바꾸지 않고 무작위도 쓰지 않아 같은 상황에서는 늘 같은 행동을 한다.
+// 부대의 행동을 정한다. 적의 차례와 자동 전투에 함께 쓴다. 자동 전투는 더 단순하게 싸운다(rash). 상태를 바꾸지 않고 무작위도 쓰지 않아 같은 상황에서는 늘 같은 행동을 한다.
 
 const WEIGHT = {
   retreat: 400, // 상대를 퇴각시킬 때 더하는 점수
@@ -17,6 +17,10 @@ const WEIGHT = {
   fatal: 700, // 다음 차례에 쓰러질 만큼 위험한 자리에서 빼는 점수. 함께 싸울 아군이 있을 때만 따진다
   errand: 120, // 맡은 일이 있는 부대가 이동 비용 1만큼 가까워질 때의 점수
 };
+
+// 자동 전투의 싸움법. 눈앞에서 피해를 가장 많이 줄 상대만 보고 반격, 지형, 위험을 따지지 않는다.
+// 직접 조작하는 쪽이 유리하도록 일부러 단순하게 둔다.
+const RASH = { ...WEIGHT, retreat: 0, leader: 1, counter: 0, cover: 0, danger: 0, fatal: 0 };
 
 // 병력의 이만큼을 잃는 것까지는 견딜 만하다고 본다.
 const SAFE = 0.8;
@@ -46,54 +50,56 @@ function errandCells(state, unit) {
 }
 
 // 지금 자리에 있으면 다음 차례에 받을 수 있는 피해를 점수로 바꾼 것
-function dangerHere(state, unit) {
+function dangerHere(state, unit, weight) {
   const damage = foesOf(state, unit)
     .filter((foe) => !foe.confused && distance(foe, unit) <= TYPES[foe.type].move + TYPES[foe.type].range)
     .reduce((sum, foe) => sum + forecastAttack(state, foe.id, unit.id).damage, 0);
   const helped = state.units.some((one) => one !== unit && one.side === unit.side && inBattle(one));
-  return damage * WEIGHT.danger + (helped && damage > unit.troops * SAFE ? WEIGHT.fatal : 0);
+  return damage * weight.danger + (helped && damage > unit.troops * SAFE ? weight.fatal : 0);
 }
 
-function damageScore(state, target, damage) {
-  const score = damage + (damage >= target.troops ? WEIGHT.retreat : 0);
-  return isLeader(state, target) ? score * WEIGHT.leader : score;
+function damageScore(state, target, damage, weight) {
+  const score = damage + (damage >= target.troops ? weight.retreat : 0);
+  return isLeader(state, target) ? score * weight.leader : score;
 }
 
-function tacticScore(state, id, name, target) {
+function tacticScore(state, id, name, target, weight) {
   const { change } = forecastTactic(state, id, name, target.id);
-  if (name === 'fire') return damageScore(state, target, -change);
-  if (name === 'heal') return change * WEIGHT.heal;
-  return target.troops * WEIGHT.confuse;
+  if (name === 'fire') return damageScore(state, target, -change, weight);
+  if (name === 'heal') return change * weight.heal;
+  return target.troops * weight.confuse;
 }
 
-function optionsHere(state, id) {
+function optionsHere(state, id, weight) {
   const attacks = attackTargets(state, id).map((target) => {
     const { damage, counter } = forecastAttack(state, id, target.id);
     return {
       action: { type: 'attack', target: target.id },
-      score: damageScore(state, target, damage) - counter * WEIGHT.counter,
+      score: damageScore(state, target, damage, weight) - counter * weight.counter,
     };
   });
   const tactics = Object.keys(getUnit(state, id).tactics).flatMap((name) =>
     tacticTargets(state, id, name).map((target) => ({
       action: { type: 'tactic', name, target: target.id },
-      score: tacticScore(state, id, name, target),
+      score: tacticScore(state, id, name, target, weight),
     })));
   return [...attacks, ...tactics];
 }
 
 // { move: {x, y}, action: { type: 'attack' | 'tactic' | 'wait', ... } }
-export function decide(state, id) {
+// rash: 자동 전투로 내 부대를 움직일 때 켠다.
+export function decide(state, id, { rash = false } = {}) {
+  const weight = rash ? RASH : WEIGHT;
   const unit = getUnit(state, id);
   const home = { x: unit.x, y: unit.y };
   // guard는 자리를 떠나지 않고 닿는 적만 친다.
   const cells = [...reachable(state, id).values()]
     .filter((cell) => cell.stop && (unit.ai !== 'guard' || (cell.x === home.x && cell.y === home.y)));
-  const cover = (cell) => terrainAt(state, cell).cover * WEIGHT.cover;
+  const cover = (cell) => terrainAt(state, cell).cover * weight.cover;
 
   const errands = errandCells(state, unit).map((goal) => travelCosts(state, unit, goal, FOE_COST));
   const farFrom = (cell) => Math.min(...errands.map((costs) => costs.get(`${cell.x},${cell.y}`) ?? Infinity));
-  const precious = isPrecious(state, unit);
+  const precious = !rash && isPrecious(state, unit);
 
   let best = null;
   const dangers = new Map();
@@ -101,18 +107,18 @@ export function decide(state, id) {
     for (const cell of cells) {
       // 그 칸에 있다고 치고 계산한 뒤 제자리로 돌려놓는다.
       Object.assign(unit, { x: cell.x, y: cell.y });
-      const danger = precious ? dangerHere(state, unit) : 0;
+      const danger = precious ? dangerHere(state, unit, weight) : 0;
       dangers.set(cell, danger);
       if (errands.length) {
         // 맡은 일이 있으면 그쪽으로 가면서, 도착한 자리에서 할 수 있는 가장 좋은 행동을 한다.
         const far = farFrom(cell);
-        const here = optionsHere(state, id).filter(({ score }) => score > 0)
+        const here = optionsHere(state, id, weight).filter(({ score }) => score > 0)
           .reduce((a, b) => (b.score > a.score ? b : a), { action: { type: 'wait' }, score: 0 });
-        const total = here.score + cover(cell) - danger - (far === Infinity ? 1e6 : far * WEIGHT.errand) + (far === 0 ? 1e6 : 0);
+        const total = here.score + cover(cell) - danger - (far === Infinity ? 1e6 : far * weight.errand) + (far === 0 ? 1e6 : 0);
         if (!best || total > best.total) best = { total, move: { x: cell.x, y: cell.y }, action: here.action };
         continue;
       }
-      for (const { action, score } of optionsHere(state, id)) {
+      for (const { action, score } of optionsHere(state, id, weight)) {
         const total = score + cover(cell) - cell.cost - danger;
         if (!best || total > best.total) best = { total, move: { x: cell.x, y: cell.y }, action };
       }
