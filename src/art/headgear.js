@@ -188,7 +188,7 @@ function ikko(p, team, general) {
 }
 
 // 책략가는 천을 감아 늘어뜨린 모자를 쓰고, 의원은 정수리를 민 수도사다.
-export const CLERKS = new Set([INK.valois, INK.england, INK.burgundy]);
+export const CLERKS = new Set([INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina]);
 export function clerk(p, team, general) {
   p.paint(ellipse(46, 25, 20, 16), INK.hair, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 33, tone: 0.3 });
   p.paint(curve([[30, 22], [20, 28], [16, 44], [20, 56], [27, 52], [27, 38], [35, 28]]), team, { tone: -0.1 }).paint(curve([[32, 16], [34, 4], [46, -1], [60, 3], [66, 14], [48, 17]]), team, { tone: 0.3, detail: wrap });
@@ -200,4 +200,4 @@ export function friar(p, general) {
   if (general) p.paint(limb(39, 50, 1.5, 45, 62, 1.5), INK.bronze, { tone: 0.8 }).paint(limb(45, 60, 1.7, 45, 70, 1.7), INK.bronze, { tone: 1 }).paint(limb(41.5, 63.5, 1.6, 48.5, 63.5, 1.6), INK.bronze, { tone: 1 });
 }
 
-export const HEADGEAR = new Map([...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], [INK.goguryeo, goguryeo], [INK.goryeo, goryeo], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek]]);
+export const HEADGEAR = new Map([...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.goryeo, goryeo], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek]]);

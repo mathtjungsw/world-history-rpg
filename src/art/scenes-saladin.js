@@ -7,9 +7,9 @@ import { flat } from './terrain.js';
 
 // 살라딘 편의 배경. 카이로와 다마스쿠스, 예루살렘, 아크레의 모습은 모두 게임용 각색이다.
 
-const dunes = (p, top, tone = 0) => { for (const [dy, dx, t] of [[0, 0, 0.3], [12, 30, 0], [26, -10, -0.2]]) p.paint(curve([[-6, 104], [-6, top + dy + 6], [16 + dx, top + dy - 3], [40 + dx, top + dy + 5], [66 + dx * 0.5, top + dy - 1], [104, top + dy + 6], [104, 104]]), INK.sand, { tone: tone + t, detail: (x, y) => (Math.floor(y + Math.sin(x / 7) * 2) % 6 === 0 ? -0.5 : 0.1) }); };
+export const dunes = (p, top, tone = 0) => { for (const [dy, dx, t] of [[0, 0, 0.3], [12, 30, 0], [26, -10, -0.2]]) p.paint(curve([[-6, 104], [-6, top + dy + 6], [16 + dx, top + dy - 3], [40 + dx, top + dy + 5], [66 + dx * 0.5, top + dy - 1], [104, top + dy + 6], [104, 104]]), INK.sand, { tone: tone + t, detail: (x, y) => (Math.floor(y + Math.sin(x / 7) * 2) % 6 === 0 ? -0.5 : 0.1) }); };
 // 둥근 지붕의 집
-const dome = (p, x, y, size, ink = INK.cream, cap = INK.egypt, tone = 0) => {
+export const dome = (p, x, y, size, ink = INK.cream, cap = INK.egypt, tone = 0) => {
   p.paint(flat(x - 14 * size, y - 16 * size, 28 * size, 16 * size), ink, { tone: tone - 0.2, detail: (px, py) => (Math.floor(py) % 6 === 0 ? -0.5 : 0.1) });
   p.paint(curve([[x - 11 * size, y - 16 * size], [x - 10 * size, y - 27 * size], [x, y - 35 * size], [x + 10 * size, y - 27 * size], [x + 11 * size, y - 16 * size]]), cap, { tone: tone + 0.4 });
   p.paint(limb(x, y - 34 * size, 0.9 * size, x, y - 41 * size, 0.7 * size), INK.bronze, { tone: 0.9 });
@@ -29,7 +29,7 @@ const arcade = (p, ink, { back = INK.night, tone = -0.6, top = 6 } = {}) => {
 };
 const rug = (p, y, half, ink) => p.paint(shape([[48 - half + 6, y], [48 + half - 6, y], [48 + half, y + 14], [48 - half, y + 14]], { round: 0.1 }), ink, { tone: 0.1, detail: (x, py) => ((Math.floor(x / 4) + Math.floor(py / 3)) % 3 === 0 ? 0.9 : -0.1) });
 const lantern = (p, x, y) => p.paint(limb(x, 0, 0.7, x, y - 5, 0.7), INK.bronze).paint(ellipse(x, y, 3.4, 4.4), INK.dawn, { tone: 2.6 }).paint(flat(x - 3, y - 6, 6, 2), INK.bronze, { tone: 0.8 });
-const pavilion = (p, x, y, size, team, tone = 0.2) => p.paint(curve([[x - 14 * size, y], [x - 12 * size, y - 9 * size], [x, y - 20 * size], [x + 12 * size, y - 9 * size], [x + 14 * size, y]]), team, { tone, detail: (px) => (Math.floor(px) % 7 < 2 ? -0.8 : 0.1) }).paint(shape([[x, y - 11 * size], [x + 4 * size, y], [x - 4 * size, y]], { round: 0.3 }), INK.black, { tone: 0.2 }).paint(limb(x, y - 19 * size, 0.8, x, y - 25 * size, 0.7), INK.leather).paint(shape([[x, y - 26 * size], [x + 8 * size, y - 23 * size], [x, y - 20 * size]], { round: 0.3 }), INK.yellow, { tone: 0.6 });
+export const pavilion = (p, x, y, size, team, tone = 0.2) => p.paint(curve([[x - 14 * size, y], [x - 12 * size, y - 9 * size], [x, y - 20 * size], [x + 12 * size, y - 9 * size], [x + 14 * size, y]]), team, { tone, detail: (px) => (Math.floor(px) % 7 < 2 ? -0.8 : 0.1) }).paint(shape([[x, y - 11 * size], [x + 4 * size, y], [x - 4 * size, y]], { round: 0.3 }), INK.black, { tone: 0.2 }).paint(limb(x, y - 19 * size, 0.8, x, y - 25 * size, 0.7), INK.leather).paint(shape([[x, y - 26 * size], [x + 8 * size, y - 23 * size], [x, y - 20 * size]], { round: 0.3 }), INK.yellow, { tone: 0.6 });
 const camel = (p, x, y, size, load = INK.rome) => {
   const at = (dx, dy) => [x + dx * size, y + dy * size];
   for (const dx of [-9, -5, 6, 10]) p.paint(limb(...at(dx, -10), 1.7 * size, ...at(dx, 0), 1.3 * size), INK.xiongnu, { tone: dx % 2 ? 0.4 : -0.3 });
@@ -38,14 +38,14 @@ const camel = (p, x, y, size, load = INK.rome) => {
   p.paint(ellipse(...at(-6, -14), 4.6 * size, 5 * size), load, { tone: 0.4 }).paint(ellipse(...at(5, -13), 4.6 * size, 5 * size), load, { tone: 0.2 }).paint(limb(...at(-8, -18), 0.9 * size, ...at(7, -17), 0.9 * size), INK.leather, { tone: 0.4 });
   p.paint(limb(...at(-13, -13), 0.8 * size, ...at(-16, -7), 0.7 * size), INK.xiongnu);
 };
-const line = (p, from, to, y, size, ink, options) => { for (let x = from; x <= to; x += 9 * size) person(p, x, y, size, ink, options); };
-const sick = (p, ink) => { p.paint(flat(20, 66, 56, 10, -0.2), INK.leather, { tone: 0.5 }).paint(curve([[24, 66], [30, 58], [52, 56], [72, 62], [74, 67], [24, 68]]), ink, { tone: 0.4 }).paint(ellipse(30, 59, 5, 4.6), INK.tan, { tone: 0.5 }).paint(curve([[24, 58], [27, 52], [34, 53], [36, 58], [30, 57]]), INK.snow, { tone: 0.6 }); };
-const city = (p, y, tone = 0) => { dome(p, 48, y - 12, 0.9, INK.stone, INK.bronze, tone + 0.3); minaret(p, 26, y - 12, 0.6, INK.stone, tone); dome(p, 74, y - 12, 0.5, INK.stone, INK.roof, tone); wall(p, y - 14, 16, INK.stone, { tone }); };
-const castle = (p, x, y, size, tone = 0) => {
+export const line = (p, from, to, y, size, ink, options) => { for (let x = from; x <= to; x += 9 * size) person(p, x, y, size, ink, options); };
+export const sick = (p, ink) => { p.paint(flat(20, 66, 56, 10, -0.2), INK.leather, { tone: 0.5 }).paint(curve([[24, 66], [30, 58], [52, 56], [72, 62], [74, 67], [24, 68]]), ink, { tone: 0.4 }).paint(ellipse(30, 59, 5, 4.6), INK.tan, { tone: 0.5 }).paint(curve([[24, 58], [27, 52], [34, 53], [36, 58], [30, 57]]), INK.snow, { tone: 0.6 }); };
+export const city = (p, y, tone = 0) => { dome(p, 48, y - 12, 0.9, INK.stone, INK.bronze, tone + 0.3); minaret(p, 26, y - 12, 0.6, INK.stone, tone); dome(p, 74, y - 12, 0.5, INK.stone, INK.roof, tone); wall(p, y - 14, 16, INK.stone, { tone }); };
+export const castle = (p, x, y, size, tone = 0) => {
   for (const [dx, w, h] of [[-22, 10, 26], [0, 14, 32], [22, 10, 24]]) p.paint(flat(x + (dx - w / 2) * size, y - h * size, w * size, h * size), INK.stone, { tone: tone + 0.2, detail: (px, py) => (Math.floor(py) % 5 === 0 ? -0.7 : 0.1) });
   p.paint(flat(x - 24 * size, y - 16 * size, 48 * size, 16 * size), INK.stone, { tone, detail: (px, py) => (Math.floor(py) % 5 === 0 ? -0.7 : 0.1) });
 };
-const tents = (p, list, team) => { for (const [x, y, size] of list) pavilion(p, x, y, size, team); };
+export const tents = (p, list, team) => { for (const [x, y, size] of list) pavilion(p, x, y, size, team); };
 
 export const SALADIN = {
   // 티그리스강 가의 티크리트 성

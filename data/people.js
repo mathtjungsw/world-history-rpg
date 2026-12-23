@@ -135,6 +135,13 @@ export const people = {
     // 웰링턴 편
     ...['wellington', 'sherbrooke', 'baird', 'purneah', 'stevensonJ', 'campbellC', 'maxwellP', 'fane', 'fergusonR', 'hill', 'uxbridge', 'pagetE', 'mooreJ', 'hopeJ', 'napierC', 'beresford', 'cuesta', 'donkin', 'fitzroy', 'fletcherR', 'beckwith', 'craufurd', 'graham', 'brownJ', 'longR', 'cadogan', 'mackinnon', 'pakenham', 'zayas', 'inglis', 'hardinge', 'cole', 'lumley', 'colville', 'picton', 'dickson', 'colborne', 'gurwood', 'kincaid', 'kempt', 'barnard', 'walkerG', 'harrySmith', 'cotton', 'clinton', 'alava', 'lemarchant', 'urban', 'cocks', 'burgoyneJF', 'halkettC', 'oswald', 'altenC', 'mcgrigor', 'grantC', 'robinsonF', 'cameronJ', 'byng', 'freireM', 'cadoux', 'napierW', 'morillo', 'pringleW', 'stopford', 'vivian', 'ponsonbyF', 'grattan', 'humeJ', 'maitland'].map((id) => from(id, 'britain')),
     ...['tipu', 'dhoondiah'].map((id) => from(id, 'mysore')),
+    // 리처드 편. 리처드는 살라딘 편에서도 자기 깃발의 붉은색으로 나온다
+    ...['richard', 'johnPoitiers', 'chabot', 'mauleonR', 'marshalW', 'alfonsoAragon', 'mercadier', 'longchampW', 'hughBrun', 'hubertW', 'harcourtR', 'duBoisW', 'hughMare', 'barresP', 'garnierN', 'sableR', 'carronB', 'preaux', 'leicesterR', 'pisanCaptain', 'turnhamR', 'glanvilleR', 'brugesR', 'blondelN', 'chesterR', 'davidH', 'sanchoN', 'miloPin', 'welshCaptain', 'baldwinF'].map((id) => from(id, 'angevin')),
+    ...['geoffrey', 'hughBurgundy'].map((id) => from(id, 'crusader')),
+    ...['henry2', 'youngHenry', 'john'].map((id) => from(id, 'plantagenet')),
+    ...['aimarLimoges', 'taillefer', 'bayonneBertrand', 'ponsCaptain', 'rancogne', 'vezian', 'guilhemAngouleme', 'bertranBorn', 'andreVitre', 'basileP'].map((id) => from(id, 'aquitaine')),
+    from('isaac', 'cyprus'),
+    ...['philippe', 'desBarres', 'beaumontLord', 'cadoc', 'danguLord'].map((id) => from(id, 'capet')),
   ]),
   xiaohe: { name: '소하', side: 'han' },
   jixin: { name: '기신', side: 'han' },
@@ -358,4 +365,11 @@ export const people = {
   duchessRichmond: { name: '리치먼드 공작 부인', side: 'britain' },
   winchilsea: { name: '윈칠시 백작', side: 'britain' },
   greyBoy: { name: '그레이', side: 'britain' },
+  eleanor: { name: '아키텐의 엘레오노르', side: 'aquitaine' },
+  hodierna: { name: '유모 호디에르나', side: 'plantagenet' },
+  berengaria: { name: '나바라의 베렌가리아', side: 'angevin' },
+  joanna: { name: '조안', side: 'angevin' },
+  tancred: { name: '시칠리아의 탕크레드', side: 'messina' },
+  leopold: { name: '오스트리아의 레오폴트', side: 'capet' },
+  henryVI: { name: '황제 하인리히 6세', side: 'capet' },
 };
