@@ -41,7 +41,7 @@ export const sevenArmies = sail('물에 잠긴 일곱 군', 'wei', `
   me: [['guanyu', 1, 4]],
   foe: [['yujin', 9, 4, 4, 'hold'], ['pangde', 7, 5, 5], ['kwaeseon', 5, 2], ['kwaeseon', 5, 7], ['kwaeseon', 6, 5], ['kwaeseon', 8, 3], ['kwaeseon', 8, 6]],
   names: { kwaeseon: '뗏목에 오른 병사' },
-  size: [5, 6], spots: [[1, 5], [2, 4], [2, 5], [1, 3], [2, 3]], choose: GUAN,
+  size: [4, 5], spots: [[1, 5], [2, 4], [2, 5], [1, 3], [2, 3]], choose: GUAN,
   win: 'pangde yujin',
   turns: [
     [1, [], S('관우전')(null, '가을에 큰비가 내려 한수가 넘쳤다. 우금이 거느린 일곱 군이 모두 물에 잠겼다.'), S('우금전')(null, '평지의 물이 몇 길이나 되었다. 우금은 높은 곳에 올라 물을 바라보며 피할 데가 없었고, 관우가 큰 배를 타고 와서 쳤다.')],
@@ -66,7 +66,7 @@ export const fancheng = fight('몇 판만 남은 번성', 'wei', `
   rrrrrrrrrrrr.`, {
   me: [['guanyu', 1, 5]],
   foe: [['caoren', 7, 5, 6, 'hold'], ['manchong', 7, 6, 4, 'hold'], ['spear', 4, 5, 0, 'guard'], ['spear', 4, 6, 0, 'guard'], ['infantry', 5, 5], ['archer', 5, 4, 0, 'hold'], ['archer', 5, 7, 0, 'hold'], ['cavalry', 11, 4], ['cavalry', 11, 7]],
-  size: [5, 6], spots: [[2, 5], [2, 6], [1, 6], [1, 4], [1, 7]], choose: GUAN,
+  size: [4, 5], spots: [[2, 5], [2, 6], [1, 6], [1, 4], [1, 7]], choose: GUAN,
   win: { hold: 9 },
   turns: [
     [1, [], S('조인전')(null, '성은 물에 잠기지 않은 곳이 몇 판뿐이었다. 관우가 배를 타고 성에 다가가 여러 겹으로 에워쌌다.'), S('만총전')('manchong', '산골 물은 빠르니 오래가지 않을 것입니다. 지금 달아나면 황하 남쪽은 다시 나라의 것이 아닙니다.')],
@@ -89,7 +89,7 @@ export const sizhong = fight('네 무덤의 서황', 'wei', `
   ff.....f....ff`, {
   me: [['guanyu', 3, 4]],
   foe: [['xuhuang', 10, 4, 6], ['yinshu', 11, 5, 3], ['zhugai', 11, 3, 3], ['spear', 8, 3], ['spear', 8, 6], ['cavalry', 9, 2], ['cavalry', 9, 7], ['infantry', 9, 5], ['archer', 11, 6]],
-  size: [5, 6], spots: [[3, 5], [4, 4], [4, 5], [2, 4], [2, 5]], choose: GUAN,
+  size: [4, 5], spots: [[3, 5], [4, 4], [4, 5], [2, 4], [2, 5]], choose: GUAN,
   win: { hold: 9 },
   turns: [
     [1, [], S('서황전')(null, '적의 영채가 위두에 있고 따로 사총에 있었다. 서황은 위두를 친다고 소리치고 몰래 사총을 쳤다. 사총이 무너지려 하자 관우가 몸소 보병과 기병 5천을 이끌고 나왔다.')],
@@ -111,9 +111,9 @@ export const maicheng = fight('맥성에서 나가는 길', 'wu', `
   mf...f.....fm
   mmmf.....fmmm
   mmmmf...fmmmm`, {
-  theme: 'night', me: [['guanyu', 7, 4]],
+  theme: 'night', me: [['guanyu', 7, 4], ['guanping', 7, 3]],
   foe: [['panzhang', 3, 6, 5], ['zhuran', 10, 6, 5], ['lvmeng', 11, 4, 5, 'hold'], ['mazhongWu', 5, 8, 3], ['spear', 3, 4], ['cavalry', 9, 7], ['infantry', 5, 6], ['infantry', 9, 5], ['archer', 7, 8]],
-  size: [3, 4], spots: [[7, 3], [7, 5], [6, 5]], choose: 'guanping zhaolei liaohua zhoucang',
+  size: [3, 4], spots: [[7, 5], [6, 5]], choose: 'zhaolei liaohua zhoucang',
   win: { hold: 7 },
   turns: [
     [1, [], S('오주전')(null, '관우는 당양으로 돌아와 서쪽 맥성을 지켰다. 손권이 항복을 권하자 거짓으로 항복하는 척, 성 위에 깃발과 허수아비를 세우고 달아났다. 군사가 흩어져 남은 것은 열 남짓한 기병뿐이었다.')],
@@ -136,7 +136,7 @@ export const shangyongLost = fight('버림받은 상용', 'wei', `
   mmmf.....fmmm`, {
   name: '위', me: [['liufeng', 5, 5]],
   foe: [['mengda', 10, 4, 5], ['xiahoushang', 11, 5, 4, 'hold'], ['xuhuang', 9, 6, 4], ['spear', 8, 3], ['spear', 8, 7], ['cavalry', 9, 2], ['cavalry', 9, 8], ['archer', 11, 3], ['infantry', 0, 5, 0, 'hold']],
-  size: [4, 5], spots: [[5, 4], [5, 6], [4, 5], [3, 5]], choose: 'zhangzhu xiahoulan lifu chendao',
+  size: [3, 4], spots: [[5, 4], [5, 6], [4, 5], [3, 5]], choose: 'zhangzhu xiahoulan lifu chendao',
   win: { hold: 8 },
   turns: [
     [1, [], S('유봉전')(null, '유봉과 사이가 나빠지고 죄를 겁낸 맹달이 위나라에 항복했다. 위는 하후상과 서황을 맹달과 함께 보내 유봉을 쳤다.'), S('유봉전')('mengda', '옛말에 성긴 사람은 가까운 사이를 갈라놓지 못한다 했소. 그대는 한중왕에게 길 가는 사람일 뿐이오.')],
@@ -275,7 +275,7 @@ export const rearguard = fight('한나라 장군이 항복하겠느냐', 'wu', `
   rrrrrrrrrrrrr`, {
   ours: '한', me: [['furong', 5, 4]],
   foe: [['panzhang', 10, 4, 5], ['dingfeng', 11, 5, 4], ['spear', 8, 3], ['spear', 8, 6], ['infantry', 9, 4], ['infantry', 9, 5], ['cavalry', 10, 2], ['cavalry', 10, 6], ['archer', 11, 3]],
-  size: [4, 5], spots: [[5, 5], [5, 3], [4, 4], [4, 5]], choose: 'chengji zhaorong xiangchong chenshi',
+  size: [3, 4], spots: [[5, 5], [5, 3], [4, 4], [4, 5]], choose: 'chengji zhaorong xiangchong chenshi',
   win: { hold: 7 },
   turns: [
     [1, [], S('양희전')(null, '유비가 물러나자 부융이 뒤를 끊고 막아 싸웠다. 군사가 모두 죽자 오나라 장수가 항복하라고 했다.')],
@@ -318,9 +318,9 @@ export const huangyuanRevolt = fight('남안협의 황원', 'bandit', `
   mmf...rrr....
   mmmf...rrr..f
   mmmmf..rrr.fm`, {
-  ours: '한', name: '황원', me: [['chenhu', 1, 4], ['zhengchuo', 1, 5]],
+  ours: '한', name: '황원', me: [['chenhu', 1, 4], ['zhengchuo', 1, 5], ['yanghong', 2, 4]],
   foe: [['huangyuan', 10, 4, 7], ['spear', 6, 4], ['spear', 6, 5], ['infantry', 8, 4], ['infantry', 8, 5], ['cavalry', 9, 2], ['cavalry', 9, 7], ['archer', 11, 5], ['archer', 11, 3]],
-  size: [5, 6], spots: [[2, 4], [2, 5], [2, 3], [2, 6]], choose: 'yanghong zhangyiBogong feiguan zhangyi mazhong',
+  size: [5, 6], spots: [[2, 5], [2, 3], [2, 6]], choose: 'zhangyiBogong feiguan zhangyi mazhong',
   win: 'huangyuan',
   turns: [
     [1, [], S('양홍전')(null, '한가태수 황원은 유비가 앓는다는 말을 듣고 뒷일을 겁내 군을 들어 배반하고 임공성을 불태웠다. 제갈량이 영안에 문병하러 가서 성도는 비어 있었다.'), S('양홍전')('yanghong', '황원은 본디 사납고 은혜와 믿음이 없으니 멀리 가지 못합니다. 물을 타고 동쪽으로 내려갈 테니 남안의 골짜기 어귀에서 막으면 잡힙니다.')],

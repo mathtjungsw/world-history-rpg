@@ -358,7 +358,7 @@ function yiseonggye(p, team) {
   p.paint(limb(53, 43, 4.4, 76, 34, 3.6), team, { tone: 0.5 }).paint(limb(69, 36.8, 3.8, 73, 35.2, 3.7), INK.black, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
 }
 
-// ---- 유비: 푸른 옥을 박은 관과 길게 늘어진 귀, 금빛 겉옷, 두 손에 나누어 든 쌍검과 흰 이마의 말 적로
+// ---- 유비: 푸른 옥을 박은 관과 길게 늘어진 귀, 금빛 겉옷, 두 손에 나누어 든 쌍검
 
 function liubeiHead(p) {
   face(p);
@@ -383,21 +383,15 @@ const twinBlade = (p, [x, y], [tx, ty]) => {
 };
 
 function liubei(p, team) {
-  p.paint(curve([[34, 38], [22, 34], [10, 40], [0, 37], [4, 52], [-1, 63], [14, 61], [26, 64], [38, 58]]), INK.yellow, { tone: 0.6, detail: (x, y) => (Math.floor(y + x * 0.3) % 7 < 1.4 ? -1 : 0.1) });
-  twinBlade(p, [28, 48], [9, 12]);
-  horse(p, team, INK.horse, { mane: INK.hair, cloth: INK.yellow });
-  // 적로의 흰 이마
-  p.paint(limb(80, 33, 2.4, 87, 42, 1.8), INK.snow, { tone: 1 });
-  p.place(0.76, 4, 1);
+  // 뒤로 날리는 노란 겉옷
+  p.paint(curve([[38, 44], [26, 48], [14, 60], [4, 80], [16, 78], [24, 84], [34, 76], [44, 60]]), INK.yellow, { tone: 0.6, detail: (x, y) => (Math.floor(x + y * 0.4) % 7 < 1.4 ? -1 : 0.1) });
+  twinBlade(p, [29, 62], [4, 22]);
+  legs(p);
   liubeiBody(p, team);
-  p.place();
-  p.paint(limb(43, 54, 5, 49, 64, 4), INK.leather).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.6 });
-  p.place(0.76, 4, 1);
+  arm(p, team, [36, 54], [29, 63]);
   liubeiHead(p);
-  p.place();
-  p.paint(limb(33, 42, 4.2, 28, 49, 3.6), team, { tone: 0.1 }).paint(ellipse(28, 49, 3.4, 3.2), INK.skin, { tone: 0.4 });
-  twinBlade(p, [68, 40], [92, 4]);
-  p.paint(limb(51, 43, 4.4, 66, 42, 3.6), team, { tone: 0.5 }).paint(ellipse(68, 41, 3.6, 3.4), INK.skin, { tone: 0.5 });
+  twinBlade(p, [74, 60], [91, 8]);
+  arm(p, team, [62, 54], [74, 61]);
 }
 
 // ---- 조조: 금빛 비녀를 꽂은 비단 관, 긴 수염, 바람에 날리는 붉은 겉옷, 흰 안장의 검은 말 절영, 비껴든 긴 삭

@@ -147,7 +147,7 @@ export const LIUBEI = {
   liubiao: person({ skin: INK.pale, frame: [21, 76, 11], brow: -0.4, open: 3, mouth: 'smile', nose: 13, beard: 9, hair: INK.silver, lip: 6, wear: gown(INK.bronze), hat: cap(INK.black, INK.bronze) }),
   simahui: person({ skin: INK.pale, frame: [20, 74, 10], brow: -0.6, open: 3, mouth: 'smile', chin: 16, hair: INK.snow, lip: 7, wear: gown(INK.cream), hat: bare(INK.snow) }),
   xushu: person({ frame: [20, 74, 10], brow: 1, open: 4, thick: 3, nose: 12, chin: 5, lip: 4, wear: gown(INK.water), hat: folded(INK.black) }),
-  ganFuren: person({ skin: INK.snow, frame: [19, 71, 8], brow: -0.4, open: 4, mouth: 'smile', nose: 10, lash: true, lip: null, wear: gown(INK.shu), hat: lady(INK.cream) }),
+  ganFuren: person({ skin: INK.pale, frame: [19, 71, 8], brow: -0.4, open: 4, mouth: 'smile', nose: 10, lash: true, lip: null, wear: gown(INK.shu), hat: lady(INK.cream) }),
   sunFuren: person({ skin: INK.pale, frame: [19, 72, 8], brow: 0.8, open: 5, mouth: 'smile', nose: 11, lash: true, lip: null, wear: gown(INK.wu), hat: lady(INK.rome) }),
   zhangsong: person({ frame: [20, 70, 11], brow: 0.8, open: 3, mouth: 'smile', nose: 9, chin: 3, lip: 5, wear: gown(INK.leather), hat: cap(INK.black) }),
   liushan: person({ skin: INK.pale, frame: [22, 71, 13], brow: -0.6, open: 5, mouth: 'smile', nose: 9, lip: null, wear: gown(INK.shu), hat: cap(INK.black, INK.bronze) }),

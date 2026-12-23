@@ -14,9 +14,9 @@ export const daxing = fight('대흥산의 누런 두건', 'yellow', `
   mf.........f
   mmf.......mm
   mmmf.....fmm`, {
-  me: [['liubei', 1, 4], ['guanyu', 2, 5]],
+  me: [['liubei', 1, 4], ['guanyu', 2, 5], ['zhangfei', 2, 4]],
   foe: [['chengyuanzhi', 9, 4, 2, 'hold'], ['dengmao', 7, 5, 1], ['infantry', 6, 3], ['infantry', 6, 6], ['spear', 7, 2], ['cavalry', 8, 7]],
-  size: [4, 5], spots: [[2, 4], [1, 5], [2, 3]], choose: 'zhangfei jianyong zouding zhangshiping',
+  size: [4, 5], spots: [[1, 5], [2, 3]], choose: 'jianyong zouding zhangshiping',
   win: 'chengyuanzhi dengmao', bonus: 9,
   turns: [
     [1, [], J(null, '황건이 일어나자 고을마다 의병을 일으켰다. 유비는 무리를 이끌고 교위 추정을 따라 황건을 쳐 공을 세웠다.'), G('liubei')('장수를 누르면 갈 수 있는 곳이 보입니다. 숲에서는 덜 다치고, 산은 말이 오르지 못합니다. 서두르지 말고 함께 나아갑시다.')],
@@ -84,9 +84,9 @@ export const gaotang = fight('고당을 잃던 날', 'bandit', `
   f.............f
   ff....f....f...
   fff...........f`, {
-  name: '도적', me: [['liubei', 7, 3]],
+  name: '도적', me: [['liubei', 7, 3], ['guanyu', 7, 4]],
   foe: [['gaotangBandit', 7, 7, 3], ['infantry', 5, 6], ['infantry', 9, 6], ['spear', 3, 4], ['spear', 11, 4], ['cavalry', 2, 8], ['cavalry', 12, 8], ['archer', 6, 8], ['archer', 8, 8]],
-  size: [5, 6], spots: [[7, 4], [6, 3], [8, 3], [7, 2], [6, 2]], choose: 'zhangfei guanyu jianyong zouding sunqian liuziping',
+  size: [5, 6], spots: [[6, 3], [8, 3], [7, 2], [6, 2]], choose: 'zhangfei jianyong zouding sunqian liuziping',
   win: { hold: 7 },
   turns: [
     [1, [], J(null, '유비는 고당의 위가 되었다가 현령으로 올랐다. 그러나 도적에게 깨져, 함께 노식에게 배우던 중랑장 공손찬에게 달아났다.')],
@@ -108,9 +108,9 @@ export const qizhou = fight('제 땅의 원소군', 'hebei', `
   ......rr......
   .....rr......f
   f....rr.....ff`, {
-  ours: '공손찬 편', me: [['liubei', 2, 5], ['tiankai', 2, 4]],
+  ours: '공손찬 편', me: [['liubei', 2, 5], ['tiankai', 2, 4], ['zhaoyun', 2, 6]],
   foe: [['yuantan', 11, 5, 3, 'hold'], ['spear', 8, 4], ['spear', 8, 6], ['cavalry', 9, 2], ['cavalry', 9, 8], ['archer', 10, 3], ['archer', 10, 7], ['infantry', 11, 4, 0, 'hold']],
-  size: [5, 6], spots: [[2, 6], [1, 4], [1, 6], [3, 5]], choose: 'zhaoyun zhangfei guanyu jianyong gongsunzan zouding',
+  size: [5, 6], spots: [[1, 4], [1, 6], [3, 5]], choose: 'zhangfei guanyu jianyong gongsunzan zouding',
   win: 'yuantan', bonus: 10,
   turns: [
     [1, [], J(null, '공손찬은 유비를 별부사마로 삼아 청주자사 전해와 함께 기주목 원소를 막게 했다. 유비는 여러 번 공을 세워 평원의 상이 되었다.')],

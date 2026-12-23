@@ -87,7 +87,7 @@ export const mamingge = fight('마명각의 잔도', 'wei', `
   mmmmmf.fmmmmm`, {
   me: [['chenshi', 2, 5]],
   foe: [['xuhuang', 10, 5, 5], ['spear', 8, 5], ['infantry', 9, 4], ['infantry', 9, 6], ['cavalry', 11, 5], ['archer', 8, 2], ['archer', 8, 8]],
-  size: [4, 5], spots: [[2, 4], [1, 5], [2, 6], [1, 4]], choose: 'gaoxiang zhuoying liufeng chendao',
+  size: [3, 4], spots: [[2, 4], [1, 5], [2, 6], [1, 4]], choose: 'gaoxiang zhuoying liufeng chendao',
   win: { hold: 7 },
   turns: [
     [1, [], S('서황전')(null, '유비가 진식 등 열 남짓한 영채를 보내 마명각의 길을 끊게 했다. 서황이 따로 쳐서 깨뜨리니, 스스로 산골짜기로 몸을 던져 죽은 이가 많았다.'), G('chenshi')('길은 하나뿐입니다. 저 좁은 목에 버티고 서면 여럿이 한꺼번에 덤비지 못합니다.')],
@@ -107,10 +107,10 @@ export const guangshi = fight('광석의 열 부대', 'wei', `
   mf.........fm
   mmf.......fmm
   mmmf.....fmmm`, {
-  theme: 'night', me: [['liubei', 1, 4]],
+  theme: 'night', me: [['liubei', 1, 4], ['fazheng', 2, 4]],
   foe: [['zhanghe', 9, 4, 6, 'hold'], ['spear', 7, 4], ['spear', 7, 5], ['infantry', 6, 2], ['infantry', 6, 7], ['archer', 9, 3, 0, 'hold'], ['archer', 9, 6, 0, 'hold'], ['cavalry', 10, 5, 0, 'hold']],
   names: { cavalry: '장합의 친위기' },
-  size: [6, 7], spots: [[2, 4], [2, 5], [1, 5], [2, 3], [2, 6], [1, 3]], choose: 'huangzhong weiyan zhaoyun fazheng chendao zhangzhu liufeng gaoxiang',
+  size: [6, 7], spots: [[2, 5], [1, 5], [2, 3], [2, 6], [1, 3]], choose: 'huangzhong weiyan zhaoyun chendao zhangzhu liufeng gaoxiang',
   win: { hold: 9 },
   turns: [
     [1, [], S('장합전')(null, '유비는 양평에, 장합은 광석에 머물렀다. 유비가 날랜 군사 만여 명을 열 부대로 나누어 밤에 급히 장합을 쳤다.')],
@@ -208,7 +208,7 @@ export const fangling = fight('방릉으로 간 맹달', 'wei', `
   mmmf......fmm`, {
   name: '방릉', me: [['mengda', 1, 5]],
   foe: [['kuaiqi', 9, 5, 4, 'hold'], ['spear', 6, 4], ['spear', 6, 6], ['infantry', 8, 5], ['archer', 8, 4, 0, 'hold'], ['archer', 8, 6, 0, 'hold'], ['cavalry', 5, 2]],
-  size: [4, 5], spots: [[2, 5], [2, 4], [2, 6], [1, 4]], choose: 'lifu chendao mifang xiahoulan',
+  size: [3, 4], spots: [[2, 5], [2, 4], [2, 6], [1, 4]], choose: 'lifu chendao mifang xiahoulan',
   win: 'kuaiqi', bonus: 10,
   turns: [
     [1, [], S('유봉전')(null, '건안 24년, 맹달에게 자귀에서 북쪽으로 방릉을 치게 했다. 방릉태수 괴기가 맹달의 군사에게 죽었다.')],
@@ -223,14 +223,14 @@ export const shangyong = fight('상용으로 간 유봉', 'wei', `
   mmf.......fmm
   rrrr...ccc..f
   rrrrr..c.c...
-  ...rr........
+  .............
   ...rr..c.c...
   rrrrr..ccc..f
   rrrr.......fm
   mmf.......fmm`, {
   name: '상용', me: [['liufeng', 1, 5], ['mengda', 2, 6]],
   foe: [['shentan', 10, 5, 4, 'hold'], ['shenyi', 8, 5, 3], ['spear', 6, 4], ['spear', 6, 6], ['infantry', 6, 2], ['infantry', 6, 8], ['archer', 9, 2], ['archer', 9, 8]],
-  size: [5, 6], spots: [[2, 5], [0, 5], [1, 6], [0, 6]], choose: 'lifu chendao xiahoulan zhangzhu',
+  size: [4, 5], spots: [[2, 5], [0, 5], [1, 6], [0, 6]], choose: 'lifu chendao xiahoulan zhangzhu',
   win: 'shenyi shentan',
   turns: [
     [1, [], S('유봉전')(null, '유비는 맹달 혼자 맡기 어려울까 걱정하여, 유봉에게 한중에서 면수를 타고 내려가 맹달의 군사를 거느리게 했다. 상용태수 신탐이 무리를 들어 항복했다.')],

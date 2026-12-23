@@ -19,7 +19,7 @@ export const baimaYan = fight('만 군사 속의 안량', 'hebei', `
   ff.........fff`, {
   ours: '조조군', me: [['guanyu', 1, 4]],
   foe: [['yanliang', 9, 5, 4, 'hold'], ['spear', 6, 3], ['spear', 6, 6], ['cavalry', 7, 1], ['cavalry', 7, 8], ['infantry', 8, 4], ['infantry', 8, 6], ['archer', 9, 2]],
-  size: [5, 6], spots: [[2, 3], [2, 5], [1, 3], [1, 5], [2, 4]], choose: 'zhangliao xuhuang xunyou yujin yuejin',
+  size: [4, 5], spots: [[2, 3], [2, 5], [1, 3], [1, 5], [2, 4]], choose: 'zhangliao xuhuang xunyou yujin yuejin',
   win: 'yanliang', bonus: 9,
   turns: [
     [1, [], S('관우전')(null, '원소가 대장 안량을 보내 백마에서 동군태수 유연을 치게 했다. 조조는 장료와 관우를 앞세워 맞섰다.'), X('guanyu', '형님이 원소의 진영에 계신다는 소문이 있다. 그러나 이 은혜는 갚고 떠나야 한다.')],
@@ -76,9 +76,9 @@ export const caiyangFord = fight('여남의 채양', 'wei', `
   .........rr..
   f.m......rr.f
   ffmm.....rrff`, {
-  me: [['liubei', 1, 4], ['guanyu', 2, 5]],
+  me: [['liubei', 1, 4], ['guanyu', 2, 5], ['zhangfei', 2, 4]],
   foe: [['caiyang', 11, 4, 3, 'hold'], ['spear', 7, 3], ['spear', 7, 6], ['infantry', 8, 4], ['infantry', 8, 5], ['cavalry', 10, 3], ['cavalry', 10, 5], ['archer', 11, 2], ['archer', 11, 7]],
-  size: [6, 7], spots: [[2, 4], [1, 5], [2, 3], [1, 3], [2, 6]], choose: 'zhangfei zhaoyun gongdu chendao sunqian mizhu jianyong',
+  size: [6, 7], spots: [[1, 5], [2, 3], [1, 3], [2, 6]], choose: 'zhaoyun gongdu chendao sunqian mizhu jianyong',
   win: 'caiyang', bonus: 10,
   turns: [
     [1, [], J(null, '원소는 유비를 다시 여남으로 보냈다. 도적 공도 들과 합쳐 무리가 수천이 되었다. 조조가 채양을 보내 쳤으나 유비가 죽였다.')],
@@ -99,9 +99,9 @@ export const runanFlight = fight('조조가 남쪽으로 오다', 'wei', `
   f............
   ff....f.....f
   ffff.......ff`, {
-  me: [['liubei', 9, 3]],
+  me: [['liubei', 9, 3], ['guanyu', 8, 3]],
   foe: [['caocao', 11, 7, 4], ['yujin', 9, 8, 2], ['cavalry', 7, 1], ['cavalry', 7, 8], ['spear', 6, 5], ['cavalry', 11, 5], ['archer', 10, 8], ['infantry', 1, 4, 0, 'guard'], ['infantry', 1, 6, 0, 'guard']],
-  size: [5, 6], spots: [[8, 3], [9, 4], [8, 4], [9, 2], [8, 2]], choose: 'zhangfei guanyu zhaoyun gongdu chendao sunqian mizhu jianyong',
+  size: [5, 6], spots: [[9, 4], [8, 4], [9, 2], [8, 2]], choose: 'zhangfei zhaoyun gongdu chendao sunqian mizhu jianyong',
   win: { reach: [[0, 4], [0, 5], [0, 6]], to: '형주로 가는 길' },
   turns: [
     [1, [], J(null, '조조는 원소를 깨뜨린 뒤 남쪽으로 유비를 쳤다. 유비는 미축과 손건을 유표에게 보내 뜻을 알렸다.'), S('무제기')(null, '유비는 조조가 손수 온다는 말을 듣고 유표에게 달아났고, 공도 들은 모두 흩어졌다.')],
@@ -121,9 +121,9 @@ export const bowang = fight('박망파의 거짓 불', 'wei', `
   ffff.......f.
   fffff......ff
   ffffff....fff`, {
-  me: [['liubei', 3, 4]],
+  me: [['liubei', 3, 4], ['zhaoyun', 3, 5]],
   foe: [['xiahoudun', 9, 4, 4], ['yujin', 9, 5, 2], ['xiahoulan', 7, 3, 1], ['cavalry', 7, 6], ['cavalry', 8, 2], ['spear', 8, 5], ['spear', 10, 3], ['archer', 11, 4], ['lidian', 12, 6, 3, 'guard']],
-  size: [6, 7], spots: [[3, 5], [4, 2], [4, 7], [2, 4], [2, 5], [4, 4]], choose: 'zhaoyun guanyu zhangfei chendao sunqian jianyong mizhu yiji',
+  size: [6, 7], spots: [[4, 2], [4, 7], [2, 4], [2, 5], [4, 4]], choose: 'guanyu zhangfei chendao sunqian jianyong mizhu yiji',
   win: 'xiahoudun yujin',
   turns: [
     [1, [], J(null, '유표가 유비에게 하후돈과 우금을 박망에서 막게 했다. 유비는 오래 버티다 복병을 두고, 어느 날 제 영채를 스스로 태우며 거짓으로 달아났다.')],
@@ -182,9 +182,9 @@ export const redCliff = sail('적벽의 동남풍', 'wei', `
   mssssssssss...
   mmsssssssssf..
   mmmssssssss...`, {
-  theme: 'night', ours: '유비와 손권', me: [['liubei', 1, 5], ['zhouyu', 2, 4]],
+  theme: 'night', ours: '유비와 손권', me: [['liubei', 1, 5], ['zhouyu', 2, 4], ['zhugeliang', 2, 5]],
   foe: [['caocao', 10, 4, 4, 'hold'], ['caimao', 8, 4, 3], ['nuseon', 7, 3], ['nuseon', 7, 6], ['nuseon', 9, 2], ['nuseon', 9, 7], ['kwaeseon', 6, 2], ['kwaeseon', 6, 7], ['nuseon', 9, 4, 0, 'hold'], ['nuseon', 9, 5, 0, 'hold']],
-  size: [7, 8], spots: [[2, 5], [2, 6], [1, 4], [2, 3], [3, 5], [1, 6]], choose: 'huanggai guanyu zhangfei zhugeliang zhaoyun ganning liuqi lusu',
+  size: [7, 8], spots: [[2, 6], [1, 4], [2, 3], [3, 5], [1, 6]], choose: 'huanggai guanyu zhangfei zhaoyun ganning liuqi lusu',
   win: 'caimao', bonus: 9,
   turns: [
     [1, [], J(null, '손권이 주유와 정보 들 수군 수만을 보내 유비와 힘을 합치게 했다. 조조와 적벽에서 싸워 크게 깨뜨리고 그 배를 태웠다.')],
@@ -340,9 +340,9 @@ export const lingling = fight('영릉의 유도', 'warlord', `
   .......f.....
   f....mm......
   ff...mm.....f`, {
-  name: '영릉', me: [['liubei', 1, 5]],
+  name: '영릉', me: [['liubei', 1, 5], ['zhugeliang', 2, 5]],
   foe: [['liudu', 11, 5, 2, 'hold'], ['xingdaorong', 7, 5, 4], ['spear', 6, 4], ['spear', 6, 6], ['infantry', 8, 3], ['infantry', 8, 7], ['cavalry', 9, 1], ['cavalry', 9, 9], ['archer', 11, 4, 0, 'hold'], ['archer', 11, 6, 0, 'hold']],
-  size: [5, 6], spots: [[2, 5], [1, 4], [1, 6], [2, 4], [2, 6]], choose: 'zhangfei zhugeliang zhaoyun huangzhong liufeng weiyan chendao',
+  size: [5, 6], spots: [[1, 4], [1, 6], [2, 4], [2, 6]], choose: 'zhangfei zhaoyun huangzhong liufeng weiyan chendao',
   win: 'xingdaorong liudu', bonus: 11,
   turns: [
     [1, [], J(null, '영릉태수 유도도 항복하니 남쪽의 네 군이 모두 유비의 땅이 되었다.'), N(52)('xingdaorong', '나는 영릉의 상장 형도영이다. 만 명도 당해 내지 못할 도끼가 여기 있다!')],

@@ -138,11 +138,11 @@ export const LIUBEI = {
     ridge(p, INK.night, 58, 34, 4, 0.7);
     p.paint(curve([[40, 78], [48, 52], [60, 42], [80, 40], [100, 46], [100, 82]]), INK.rock, { tone: -1, detail: (x, y) => (noise(Math.floor(x / 3), Math.floor(y / 2), 4) - 0.5) * 2 });
     hall(p, 74, 44, 0.85, -0.7);
-    p.paint(flat(70, 36, 8, 7), INK.dawn, { tone: 1.8, edge: false });
-    banner(p, INK.shu, 54, 24, 24);
+    p.paint(ellipse(74, 38, 4, 3.6), INK.dawn, { tone: 1.8, edge: false });
+    banner(p, INK.shu, 52, 24, 26);
     waves(p, INK.water, 74, -1.7);
     glitter(p, 20, 76);
-    woods(p, [[48, 76, 0.5], [92, 76, 0.5]], -1);
+    woods(p, [[48, 76, 0.5], [92, 76, 0.5]], 0.6);
     return p;
   },
 };

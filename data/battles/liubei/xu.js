@@ -127,9 +127,9 @@ export const yangfengRoad = fight('떠돌이 장군들', 'warlord', `
   .....f......f
   f..........ff
   ff....f...fff`, {
-  name: '양봉', me: [['liubei', 1, 5]],
+  name: '양봉', me: [['liubei', 1, 5], ['zhangfei', 2, 4]],
   foe: [['yangfeng', 9, 4, 3], ['hanxian', 9, 6, 3], ['cavalry', 7, 3], ['cavalry', 7, 7], ['infantry', 7, 5], ['spear', 10, 3], ['spear', 10, 7], ['archer', 11, 5]],
-  size: [5, 6], spots: [[2, 4], [2, 6], [1, 4], [1, 6], [2, 5]], choose: 'zhangfei guanyu mizhu chendao sunqian jianyong xiahoubo',
+  size: [5, 6], spots: [[2, 6], [1, 4], [1, 6], [2, 5]], choose: 'guanyu mizhu chendao sunqian jianyong xiahoubo',
   win: 'yangfeng hanxian', bonus: 10,
   turns: [
     [1, [], J(null, '한때 천자를 지키던 양봉과 한섬이 서주와 양주 사이에서 노략질했다. 유비가 길목에서 맞아 쳤다.')],
@@ -150,9 +150,9 @@ export const xiaopeiWall = fight('여포가 싫어한 만 명', 'lu', `
   .....f....c...
   f.........c...
   fff.......ccc.`, {
-  me: [['liubei', 11, 5]],
+  me: [['liubei', 11, 5], ['guanyu', 10, 4]],
   foe: [['lvbu', 5, 5, 4], ['chenglian', 6, 3, 2], ['cavalry', 7, 4], ['cavalry', 7, 6], ['cavalry', 4, 2], ['cavalry', 4, 8], ['spear', 5, 4], ['archer', 3, 5], ['infantry', 5, 7]],
-  size: [6, 7], spots: [[10, 4], [10, 6], [11, 4], [11, 6], [12, 5], [11, 3]], choose: 'zhangfei guanyu mizhu chendao sunqian jianyong xiahoubo mifang',
+  size: [6, 7], spots: [[10, 6], [11, 4], [11, 6], [12, 5], [11, 3]], choose: 'zhangfei mizhu chendao sunqian jianyong xiahoubo mifang',
   win: { hold: 8 },
   turns: [
     [1, [], J(null, '유비는 소패로 돌아와 다시 만여 명을 모았다. 여포가 이를 싫어하여 손수 군사를 내어 쳤다.'), X('lvbu', '지난번에는 화극을 쏘아 너를 살렸다. 이번에는 네 차례다!')],
@@ -199,9 +199,9 @@ export const xiapiFlood = fight('물에 갇힌 여포', 'lu', `
   r..cccccccc..r
   rr..........rr
   rrrr......rrrr`, {
-  ours: '조조와 유비', me: [['liubei', 0, 5], ['caocao', 0, 6]],
+  ours: '조조와 유비', me: [['liubei', 0, 5], ['caocao', 0, 6], ['guanyu', 1, 5]],
   foe: [['lvbu', 9, 5, 4, 'hold'], ['gaoshun', 5, 5, 3, 'guard'], ['chengong', 9, 6, 2, 'hold'], ['spear', 3, 5, 0, 'guard'], ['spear', 3, 6, 0, 'guard'], ['infantry', 5, 6, 0, 'guard'], ['archer', 4, 4, 0, 'hold'], ['archer', 4, 7, 0, 'hold'], ['cavalry', 7, 1], ['cavalry', 7, 10]],
-  size: [7, 8], spots: [[1, 5], [1, 6], [1, 4], [1, 7], [2, 5], [2, 6]], choose: 'zhangfei guanyu guojia xuchu mizhu xuhuang chendao sunqian xiahoudun chendeng',
+  size: [7, 8], spots: [[1, 6], [1, 4], [1, 7], [2, 5], [2, 6]], choose: 'zhangfei guojia xuchu mizhu xuhuang chendao sunqian xiahoudun chendeng',
   win: 'lvbu chengong gaoshun',
   turns: [
     [1, [], J(null, '조조가 손수 동쪽으로 와서 유비를 도와 하비에서 여포를 에워쌌다.'), S('주 촉기')('guanyu', '여포가 진의록을 보내 구원을 청했습니다. 성을 깨뜨리거든 그 아내를 얻게 해 주십시오.')],
@@ -271,7 +271,7 @@ export const xiaopeiFlag = fight('조조의 깃발', 'wei', mirror(xiaopei), {
 export const xiapiHill = fight('하비에 홀로 남은 관우', 'wei', mirror(xiapiGuan), {
   me: [['guanyu', 4, 4]],
   foe: [['caocao', 10, 4, 4], ['zhangliao', 9, 5, 3], ['xuhuang', 9, 3, 2], ['spear', 7, 3], ['spear', 7, 6], ['cavalry', 1, 1], ['cavalry', 1, 8], ['infantry', 8, 4], ['archer', 10, 3]],
-  size: [4, 5], spots: [[4, 5], [3, 4], [3, 5], [4, 3]], choose: 'mizhu guanping xiahoubo chendeng',
+  size: [3, 4], spots: [[4, 5], [3, 4], [3, 5], [4, 3]], choose: 'mizhu guanping xiahoubo chendeng',
   win: { hold: 8 },
   turns: [
     [1, [], J(null, '조조는 소패를 깨뜨린 뒤 하비의 관우를 에워쌌다.'), X('guanyu', '형님의 두 부인이 성안에 계시다. 내가 쓰러지면 아무도 지키지 못한다.')],

@@ -38,9 +38,9 @@ export const baishui = fight('백수관의 두 장수', 'warlord', `
   mf..cc.cc..f
   mmf......fmm
   mmmm....mmmm`, {
-  name: '유장', me: [['liubei', 1, 5]],
+  name: '유장', me: [['liubei', 1, 5], ['pangtong', 2, 5]],
   foe: [['yanghuai', 8, 5, 3], ['gaopei', 8, 6, 3], ['spear', 5, 5], ['spear', 5, 6], ['infantry', 6, 4], ['infantry', 6, 7], ['archer', 9, 3], ['archer', 9, 8]],
-  size: [5, 6], spots: [[2, 5], [2, 6], [1, 6], [2, 4], [2, 7]], choose: SHU,
+  size: [5, 6], spots: [[2, 6], [1, 6], [2, 4], [2, 7]], choose: 'huangzhong weiyan fazheng zhuoying mengda jianyong',
   win: 'yanghuai gaopei', bonus: 9,
   turns: [
     [1, [], J(null, '장송의 편지가 드러나 유장이 그를 베었다. 유장이 관문마다 유비와 통하지 말라 하자, 유비는 크게 노해 백수군독 양회를 불러 무례함을 꾸짖고 베었다.'), G('pangtong')('양회와 고패는 이름난 장수로 여러 번 글을 올려 장군을 돌려보내라 했습니다. 이 둘을 잡고 나아가는 것이 중간 꾀입니다.')],
@@ -84,9 +84,9 @@ export const mianzhuYan = fight('면죽의 이엄', 'warlord', `
   mf...f....fmm
   mmf......fmmm
   mmmf....fmmmm`, {
-  name: '유장', me: [['liubei', 1, 5], ['huangzhong', 2, 4]],
+  name: '유장', me: [['liubei', 1, 5], ['huangzhong', 2, 4], ['fazheng', 2, 5]],
   foe: [['liyan', 8, 5, 4], ['feiguan', 10, 5, 2, 'hold'], ['spear', 7, 3], ['spear', 7, 7], ['infantry', 7, 5], ['cavalry', 9, 2], ['cavalry', 9, 8], ['archer', 10, 4, 0, 'hold'], ['archer', 10, 6, 0, 'hold']],
-  size: [6, 7], spots: [[2, 5], [2, 6], [1, 4], [1, 6], [3, 5]], choose: 'weiyan fazheng pangtong zhuoying mengda jianyong wuyi',
+  size: [6, 7], spots: [[2, 6], [1, 4], [1, 6], [3, 5]], choose: 'weiyan pangtong zhuoying mengda jianyong wuyi',
   win: 'liyan', bonus: 9,
   turns: [
     [1, [], J(null, '유장이 다시 이엄을 보내 면죽의 군사들을 거느리게 했으나, 이엄은 무리를 이끌고 유비에게 항복했다. 유비의 군사는 더욱 강해졌다.')],
@@ -108,7 +108,7 @@ export const jiameng = fight('곽준의 한 해', 'warlord', `
   rrrrrrrrrrrr`, {
   name: '유장', me: [['huojun', 6, 4]],
   foe: [['fujin', 10, 5, 3, 'hold'], ['xiangcun', 9, 4, 3], ['infantry', 6, 7], ['infantry', 5, 1], ['infantry', 7, 1], ['spear', 10, 4], ['spear', 1, 4], ['archer', 9, 7], ['archer', 2, 7]],
-  size: [3, 4], spots: [[6, 5], [5, 5], [7, 5]], choose: 'zhuoying xiahoulan jianyong',
+  size: [2, 3], spots: [[6, 5], [5, 5], [7, 5]], choose: 'zhuoying xiahoulan jianyong',
   win: 'xiangcun',
   turns: [
     [1, [], S('곽준전')(null, '유장의 장수 부금과 향존이 만여 명을 이끌고 낭수를 거슬러 와서 곽준을 에워쌌으나, 한 해가 되도록 함락하지 못했다. 성안의 군사는 겨우 수백이었다.'), S('곽준전')('huojun', '내 머리는 얻을 수 있어도 성은 얻을 수 없다.')],
@@ -198,7 +198,7 @@ export const jiangyang = sail('조운의 바깥 물길', 'warlord', `
   mmmmssssssmm`, {
   name: '유장', me: [['zhaoyun', 1, 4]],
   foe: [['jiangyangCaptain', 9, 4, 4, 'hold'], ['nuseon', 7, 3], ['nuseon', 7, 6], ['kwaeseon', 5, 2], ['kwaeseon', 5, 7], ['kwaeseon', 6, 4], ['nuseon', 9, 6, 0, 'hold']],
-  size: [4, 5], spots: [[1, 5], [2, 4], [2, 5], [2, 3]], choose: 'liufeng chendao mifang liaohua',
+  size: [3, 4], spots: [[1, 5], [2, 4], [2, 5], [2, 3]], choose: 'liufeng chendao mifang liaohua',
   win: 'jiangyangCaptain', bonus: 10,
   turns: [
     [1, [], S('조운전')(null, '강주에 이르러 조운을 나누어 보내니, 바깥 물길로 강양에 올라가 제갈량과 성도에서 만나게 했다.')],
@@ -219,9 +219,9 @@ export const deyang = fight('덕양 길의 장예', 'warlord', `
   mf....f.....f
   mmf........fm
   mmmf......fmm`, {
-  name: '유장', me: [['zhangfei', 1, 5]],
+  name: '유장', me: [['zhangfei', 1, 5], ['yanyan', 2, 5]],
   foe: [['zhangyi', 10, 5, 4, 'hold'], ['spear', 7, 4], ['spear', 7, 6], ['infantry', 8, 3], ['infantry', 8, 7], ['cavalry', 9, 1], ['cavalry', 9, 9], ['archer', 9, 5], ['archer', 11, 4]],
-  size: [5, 6], spots: [[2, 5], [1, 4], [1, 6], [2, 4], [2, 6]], choose: 'yanyan zhugeliang liufeng chendao leitong mifang',
+  size: [5, 6], spots: [[1, 4], [1, 6], [2, 4], [2, 6]], choose: 'zhugeliang liufeng chendao leitong mifang',
   win: 'zhangyi', bonus: 9,
   turns: [
     [1, [], S('장예전')(null, '장비가 형주에서 점강을 지나 들어오니, 유장이 장예에게 군사를 주어 덕양의 맥 아래에서 막게 했다. 장예는 져서 성도로 돌아갔다.')],
@@ -241,9 +241,9 @@ export const luochengFall = fight('한 해 만의 낙성', 'warlord', `
   .........c...c
   f........c...c
   ff.......ccccc`, {
-  name: '유장', me: [['liubei', 1, 4]],
+  name: '유장', me: [['liubei', 1, 4], ['huangzhong', 2, 4]],
   foe: [['liuxun', 12, 4, 4, 'hold'], ['liugui', 9, 4, 3], ['spear', 8, 3], ['spear', 8, 6], ['infantry', 7, 4], ['infantry', 7, 5], ['archer', 10, 3, 0, 'hold'], ['archer', 10, 6, 0, 'hold'], ['spear', 11, 4, 0, 'hold']],
-  size: [6, 7], spots: [[2, 4], [2, 5], [1, 5], [2, 3], [2, 6], [1, 3]], choose: 'huangzhong weiyan fazheng zhuoying liyan mengda wuyi leitong',
+  size: [6, 7], spots: [[2, 5], [1, 5], [2, 3], [2, 6], [1, 3]], choose: 'weiyan fazheng zhuoying liyan mengda wuyi leitong',
   win: 'liugui liuxun',
   turns: [
     [1, [], J(null, '건안 19년 여름, 낙성을 깨뜨리고 나아가 성도를 에워쌌다.'), X('huangzhong', '사원 선생의 화살 자국이 아직 저 벽에 있습니다. 제가 먼저 오르겠습니다.')],
