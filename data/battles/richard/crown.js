@@ -476,7 +476,7 @@ export const leMans = fight('르망의 불과 마셜', 'plantagenet', `
   .............
   ........f....`, {
   me: [['richard', 2, 5]],
-  foe: [['marshalW', 9, 4, 5], ['henry2', 12, 4, 3, 'hold'], ['desRoches', 7, 5, 2], ['cavalry', 7, 3], ['cavalry', 8, 7], ['spear', 6, 6], ['archer', 9, 3], ['infantry', 6, 2], ['infantry', 11, 5, 0, 'hold']],
+  foe: [['marshalW', 9, 4, 5], ['henry2', 12, 4, 3, 'hold'], ['desRoches', 7, 5, 2], ['cavalry', 7, 3], ['cavalry', 8, 7], ['spear', 6, 6, 0, 'guard'], ['archer', 9, 3, 0, 'guard'], ['infantry', 6, 2, 0, 'guard'], ['infantry', 11, 5, 0, 'hold']],
   name: '헨리 2세',
   size: [4, 5], spots: [[2, 6], [1, 5], [2, 7], [1, 6], [3, 5]], choose: COUNT,
   win: 'marshalW',
