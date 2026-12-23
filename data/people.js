@@ -143,8 +143,9 @@ export const people = {
     from('isaac', 'cyprus'),
     ...['philippe', 'desBarres', 'beaumontLord', 'cadoc', 'danguLord'].map((id) => from(id, 'capet')),
     // 스키피오 편
-    ...['scipioElder', 'gnaeusScipio', 'scipioLucius', 'appius', 'philus', 'silanusM', 'trebellius', 'digitius', 'thermusQ', 'catoQ', 'massiva', 'allucius'].map((id) => from(id, 'rome')),
-    ...['hasdrubalGisgo'].map((id) => from(id, 'carthage')),
+    ...['scipioElder', 'gnaeusScipio', 'scipioLucius', 'appius', 'philus', 'silanusM', 'trebellius', 'digitius', 'thermusQ', 'catoQ', 'massiva', 'allucius',
+      'bibulus', 'massiliaCaptain', 'fonteius', 'marciusL', 'edeco', 'lentulusL', 'sergiusM', 'galaVeteran', 'balbusHerder', 'octaviusG', 'varusP', 'diophanes', 'attalusP', 'domitiusG', 'aemiliusM'].map((id) => from(id, 'rome')),
+    ...['hasdrubalGisgo', 'magoNova', 'hippoCaptain'].map((id) => from(id, 'carthage')),
     from('syphax', 'numidia'), from('mandonius', 'tribe'), from('hasdrubalBarca', 'carthage'), from('antiochus', 'seleucid'),
   ]),
   xiaohe: { name: '소하', side: 'han' },
