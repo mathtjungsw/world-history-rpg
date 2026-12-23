@@ -7,6 +7,7 @@ import { steps as hannibalSteps } from './scenario-hannibal.js';
 import { steps as lishiminSteps } from './scenario-lishimin.js';
 import { steps as napoleonSteps } from './scenario-napoleon.js';
 import { steps as saladinSteps } from './scenario-saladin.js';
+import { steps as jeanneSteps } from './scenario-jeanne.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
@@ -183,5 +184,19 @@ export const chronicles = [
     note: '가기 싫던 이집트 길에서 하틴의 뜨거운 언덕과 예루살렘의 성문을 지나 리처드와의 세 해, 그리고 금화 한 닢까지, 술탄 살라딘의 한평생',
     saveKey: 'yeoljeon-saladin',
     steps: saladinSteps,
+  },
+  {
+    id: 'jeanne',
+    name: '잔 다르크',
+    years: '1412?~1431년',
+    life: [1412, 1431],
+    home: { name: '동레미', lon: 5.7, lat: 48.4 },
+    era: '백년 전쟁 끝 무렵의 프랑스',
+    place: '오를레앙, 파테, 랭스, 파리, 콩피에뉴, 루앙',
+    about: '깃발을 들고 오를레앙을 구하고 왕에게 왕관을 씌운 열일곱 살 농부의 딸.',
+    side: 'valois',
+    note: '동레미의 뜰에서 들은 목소리에서 오를레앙의 다리와 랭스의 왕관, 콩피에뉴의 올라간 다리와 루앙의 재판을 지나 어머니의 청까지, 잔이 실제로 한 말을 따라가는 이야기',
+    saveKey: 'yeoljeon-jeanne',
+    steps: jeanneSteps,
   },
 ];

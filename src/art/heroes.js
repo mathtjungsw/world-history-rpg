@@ -516,7 +516,54 @@ function saladin(p, team) {
   p.paint(ellipse(33, 52, 8.6, 9.6), INK.bronze, { tone: 0.6 }).paint(ellipse(33, 52, 6.6, 7.6), team, { tone: 0.4 }).paint(ellipse(33, 52, 2.6, 2.8), INK.bronze, { tone: 1 });
 }
 
+// ---- 잔 다르크: 투구를 쓰지 않은 짧은 검은 머리, 흰 갑옷과 금빛 겉옷, 백합을 뿌린 흰 깃발, 검은 말
+
+function lily(p, x, y, size = 1) {
+  p.paint(ellipse(x, y, 1.3 * size, 2.8 * size), INK.bronze, { tone: 1 }).paint(ellipse(x - 2.3 * size, y + 0.3 * size, 1.2 * size, 1.7 * size, -30), INK.bronze, { tone: 0.8 }).paint(ellipse(x + 2.3 * size, y + 0.3 * size, 1.2 * size, 1.7 * size, 30), INK.bronze, { tone: 0.8 });
+}
+function jeanneHead(p) {
+  p.paint(ellipse(38, 32, 13, 15), INK.hair, { tone: 0.1 });
+  face(p);
+  // 귀 위에서 둥글게 자른 머리
+  p.paint(shape([[25, 44], [23, 28], [28, 13], [40, 6], [54, 6], [66, 14], [70, 27], [69, 32], [64, 26], [60, 31], [55, 25], [50, 31], [45, 26], [42, 38], [36, 46]], { round: 0.4 }), INK.hair, { tone: 0.6, detail: (x, y) => (y > 13 && y < 18 ? 1 : Math.floor(x + y * 0.2) % 6 === 0 ? -0.8 : 0.1) });
+  // 가리개를 올린 투구 대신 목을 감싼 쇠깃
+  p.paint(limb(37, 47, 3.4, 60, 47, 3.2), INK.silver, { tone: 1 });
+}
+function jeanneBody(p, team) {
+  p.paint(curve([[33, 47], [63, 47], [66, 58], [65, 74], [31, 74], [30, 58]]), INK.silver, { tone: 0.9, detail: (x) => (Math.abs(x - 50) < 1.2 ? 1 : 0) });
+  p.paint(limb(33, 58, 1, 64, 57, 1), INK.steel, { tone: 0.2 });
+  p.paint(ellipse(33, 51, 7, 6), INK.silver, { tone: 1.2 }).paint(ellipse(62, 51, 5.4, 5.4), INK.silver, { tone: 0.8 });
+  p.paint(curve([[31, 66], [65, 66], [68, 76], [28, 76]]), team, { tone: 0.6, detail: (x) => (Math.floor(x) % 6 === 0 ? -0.8 : 0.1) }).paint(limb(31, 66, 2, 65, 66, 2), INK.bronze, { tone: 0.9 });
+  p.paint(limb(58, 52, 1.2, 58, 60, 1.2), INK.bronze, { tone: 1 }).paint(limb(55, 55, 1.2, 61, 55, 1.2), INK.bronze, { tone: 1 });
+}
+function jeanne(p, team) {
+  // 머리 뒤로 길게 날리는 깃발
+  p.paint(curve([[80, 5], [66, 1], [48, 2], [28, 0], [10, 3], [-5, 8], [7, 15], [-4, 25], [14, 27], [34, 25], [56, 28], [77, 25]], { round: 0.35 }), INK.snow, { tone: 0.7, detail: (x) => (Math.floor(x) % 13 < 2 ? -0.8 : 0.1) });
+  p.paint(limb(13, 3.4, 1.1, 30, 1, 1.1), team, { tone: 0.6 }).paint(limb(14, 26, 1.1, 32, 24.4, 1.1), team, { tone: 0.6 }).paint(limb(66, 26, 1.1, 77, 24.4, 1.1), team, { tone: 0.6 });
+  for (const [x, y] of [[11, 10], [20, 19], [73, 9], [69, 19]]) lily(p, x, y, 1.1);
+  p.paint(limb(68, 64, 1.7, 80, 6, 1.7), INK.leather, { tone: 0.9 }).paint(shape([[81, 0], [84, 5], [80, 10], [78, 4]], { round: 0.6 }), INK.steel, { tone: 0.9 });
+  horse(p, team, INK.black, { mane: INK.hair, cloth: INK.snow });
+  p.place(0.74, 4, 4);
+  jeanneBody(p, team);
+  p.place();
+  p.paint(limb(42, 57, 5, 48, 65, 4.2), INK.silver, { tone: 0.8 }).paint(ellipse(50, 69, 5.6, 3.4), INK.silver, { tone: 0.4 });
+  p.place(0.74, 4, 4);
+  jeanneHead(p);
+  p.place();
+  p.paint(limb(70, 54, 1.7, 73, 38, 1.7), INK.leather, { tone: 0.9 });
+  p.paint(limb(52, 46, 4.4, 69, 46, 3.6), INK.silver, { tone: 1 }).paint(ellipse(71, 45, 3.8, 3.6), INK.steel, { tone: 0.9 });
+}
+
 export const HEROES = {
+  jeanne: {
+    draw: jeanne,
+    bust(p, team) {
+      jeanneBody(p, team);
+      jeanneHead(p);
+    },
+    // 흰 바탕의 백합
+    flag: { ink: INK.snow, edge: INK.valois, mark: ['....#....', '...###...', '...###...', '.#.###.#.', '##.###.##', '##.###.##', '.#######.', '...###...', '.#######.', '...###...', '..#.#.#..'] },
+  },
   lishimin: {
     draw: lishimin,
     bust(p, team) {
