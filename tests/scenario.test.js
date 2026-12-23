@@ -330,7 +330,7 @@ test('열전 목록: 이름과 초상화가 있고, 이미 올린 저장 이름�
     for (const line of [era, place, about]) assert.ok(line && line.length <= 45, `${name}: ${line}`);
   }
   const ready = chronicles.filter((one) => one.steps);
-  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang'], ['xiangyu', 'yeoljeon-xiangyu'], ['hannibal', 'yeoljeon-hannibal'], ['yisunsin', 'yeoljeon-yisunsin'], ['genghis', 'yeoljeon-genghis'], ['alexander', 'yeoljeon-alexander'], ['caesar', 'yeoljeon-caesar'], ['yiseonggye', 'yeoljeon-yiseonggye'], ['caocao', 'yeoljeon-caocao'], ['napoleon', 'yeoljeon-napoleon'], ['lishimin', 'yeoljeon-lishimin'], ['saladin', 'yeoljeon-saladin'], ['jeanne', 'yeoljeon-jeanne'], ['wanggeon', 'yeoljeon-wanggeon'], ['nobunaga', 'yeoljeon-nobunaga']]);
+  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang'], ['xiangyu', 'yeoljeon-xiangyu'], ['hannibal', 'yeoljeon-hannibal'], ['yisunsin', 'yeoljeon-yisunsin'], ['genghis', 'yeoljeon-genghis'], ['alexander', 'yeoljeon-alexander'], ['caesar', 'yeoljeon-caesar'], ['yiseonggye', 'yeoljeon-yiseonggye'], ['caocao', 'yeoljeon-caocao'], ['napoleon', 'yeoljeon-napoleon'], ['lishimin', 'yeoljeon-lishimin'], ['saladin', 'yeoljeon-saladin'], ['jeanne', 'yeoljeon-jeanne'], ['wanggeon', 'yeoljeon-wanggeon'], ['nobunaga', 'yeoljeon-nobunaga'], ['washington', 'yeoljeon-washington']]);
   assert.equal(ready[0].steps, steps);
   // 끝까지 보면 id의 장수를 얻는다.
   for (const { id } of ready) assert.ok(officers[id] && !officers[id].soldier && people[id], id);

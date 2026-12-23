@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { chronicles } from '../data/chronicles.js';
 import { LAND, WORLD } from '../data/world.js';
-import { layoutMap, layoutTimeline } from '../src/ui/atlas.js';
+import { awayNames, layoutMap, layoutTimeline } from '../src/ui/atlas.js';
 
 const apart = (a, b) => a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
 const isLand = (lon, lat) => {
@@ -31,16 +31,20 @@ test('열전의 해와 자리: 태어나고 죽은 해가 소개 글과 같고, 
   }
 });
 
-test('지도보기: 이름이 서로 겹치거나 점을 가리지 않고, 폭 360 휴대폰부터는 밀지 않아도 모두 보인다', () => {
+test('지도보기: 이름이 서로 겹치거나 점을 가리지 않고, 처음 화면에 없는 이름은 단추로 알린다', () => {
   for (let width = 260; width <= 940; width += 8) {
     const { boxes, pins, from, size } = layoutMap(chronicles, width);
     boxes.forEach((box, i) => {
       const about = `${chronicles[i].name} ${width}`;
-      if (width >= 296) assert.ok(box.x >= from && box.x + box.w <= from + width, about);
+      if (width >= 480) assert.ok(box.x >= from && box.x + box.w <= from + width, about);
       assert.ok(box.x >= 0 && box.x + box.w <= size.w && box.y >= 0 && box.y + box.h <= size.h, about);
       assert.ok(boxes.every((other, k) => k === i || apart(box, other)), about);
       assert.ok(pins.every(({ x, y }) => apart(box, { x: x - 3, y: y - 3, w: 6, h: 6 })), about);
     });
+    // 휴대폰에서는 아메리카의 이름 하나만 창 밖에 있고, 왼쪽 단추가 그 이름을 가리킨다.
+    const away = awayNames(boxes, from, width);
+    if (width >= 320 && width < 440) assert.deepEqual(away.map(({ toLeft, index }) => [toLeft, chronicles[index].id]), [[true, 'washington']], `${width}`);
+    if (width >= 480) assert.deepEqual(away, []);
   }
 });
 

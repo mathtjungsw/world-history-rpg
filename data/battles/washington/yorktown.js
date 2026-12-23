@@ -177,11 +177,12 @@ export const yorktown = fight('요크타운, 뒤집힌 세상', 'crown', `
   .............
   ..f.......f..
   .............
+  .............
   f...........f`, {
   bonus: 9, name: '콘월리스의 군대',
-  me: [['washington', 6, 9], ['rochambeau', 3, 8], ['lafayette', 9, 8]],
-  foe: [['cornwallis', 6, 3, 6, 'hold'], ['ohara', 6, 5, 3, 'guard'], ['infantry', 5, 5, 0, 'guard'], ['infantry', 7, 5, 0, 'guard'], ['musket', 4, 4, 0, 'hold'], ['musket', 8, 4, 0, 'hold'], ['cannon', 5, 4, 0, 'hold'], ['cannon', 7, 4, 0, 'hold'], ['infantry', 2, 5, 0, 'guard'], ['infantry', 10, 5, 0, 'guard']],
-  size: [8, 9], spots: [[5, 9], [7, 9], [4, 9], [8, 9], [5, 8], [7, 8]], choose: 'craik knox hamiltonA lincolnB steuben wayne laurens viomenil muhlenberg stevensE',
+  me: [['washington', 6, 10], ['rochambeau', 3, 9], ['lafayette', 9, 9]],
+  foe: [['cornwallis', 6, 3, 6, 'hold'], ['ohara', 6, 5, 3, 'guard'], ['infantry', 5, 5, 0, 'guard'], ['infantry', 7, 5, 0, 'guard'], ['musket', 4, 4, 0, 'hold'], ['musket', 8, 4, 0, 'hold'], ['cannon', 6, 1, 0, 'hold'], ['infantry', 2, 5, 0, 'guard'], ['infantry', 10, 5, 0, 'guard']],
+  size: [8, 9], spots: [[5, 10], [7, 10], [4, 10], [8, 10], [5, 9], [7, 9]], choose: 'craik knox hamiltonA lincolnB steuben wayne laurens viomenil muhlenberg stevensE',
   win: 'cornwallis',
   turns: [
     [1, [], I(null, '1781년 10월. 뉴욕에서 온 워싱턴과 뉴포트에서 온 로샹보, 카리브에서 온 드 그라스가 한자리에 모였다. 여섯 해 동안 한 번도 없던 일이었다. 워싱턴이 첫 대포에 손수 불을 붙였다.'), G('washington')('뉴욕에서, 브랜디와인에서, 저먼타운에서 배운 것을 모두 쓴다. 서두르지 마라. 가운데 문을 열고 들어가 끝낸다.')],

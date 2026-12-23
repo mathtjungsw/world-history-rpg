@@ -1308,7 +1308,6 @@ export const officers = {
   willett: { name: '마리너스 윌렛', type: 'musket', troops: 890, attack: 90, defense: 78, intellect: 76, tactics: {}, growth: { troops: 46, attack: 3, defense: 3, intellect: 1 } },
   gansevoort: { name: '피터 간스보트', type: 'infantry', troops: 1070, attack: 84, defense: 86, intellect: 70, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   francisE: { name: '에버니저 프랜시스', type: 'infantry', troops: 1070, attack: 88, defense: 81, intellect: 66, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
-  schuylerP: { name: '필립 스카일러', type: 'strategist', troops: 660, attack: 46, defense: 60, intellect: 84, tactics: { heal: 2, confuse: 1 }, growth: { troops: 35, attack: 2, defense: 2, intellect: 4 } },
   gates: { name: '허레이쇼 게이츠', type: 'strategist', troops: 640, attack: 48, defense: 58, intellect: 78, tactics: { confuse: 2, heal: 1 }, growth: { troops: 35, attack: 2, defense: 2, intellect: 4 } },
   dearborn: { name: '헨리 디어본', type: 'musket', troops: 860, attack: 88, defense: 78, intellect: 68, tactics: {}, growth: { troops: 46, attack: 3, defense: 3, intellect: 1 } },
   poor: { name: '이넉 푸어', type: 'infantry', troops: 1090, attack: 87, defense: 82, intellect: 64, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
@@ -1366,7 +1365,6 @@ export const officers = {
   // 맞선 사람들
   jumonville: { name: '쿨롱 드 주몽빌', type: 'infantry', troops: 1090, attack: 82, defense: 78, intellect: 66, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   villiers: { name: '쿨롱 드 빌리에', type: 'musket', troops: 900, attack: 86, defense: 79, intellect: 74, tactics: {}, growth: { troops: 46, attack: 3, defense: 3, intellect: 1 } },
-  beaujeu: { name: '다니엘 리에나르 드 보죄', type: 'infantry', troops: 1080, attack: 88, defense: 79, intellect: 72, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   dumasJ: { name: '장다니엘 뒤마', type: 'musket', troops: 880, attack: 86, defense: 78, intellect: 76, tactics: { confuse: 1 }, growth: { troops: 46, attack: 3, defense: 3, intellect: 1 } },
   ligneris: { name: '프랑수아마리 드 리녜리', type: 'infantry', troops: 1070, attack: 85, defense: 80, intellect: 72, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   aubry: { name: '샤를 오브리', type: 'infantry', troops: 1080, attack: 86, defense: 79, intellect: 66, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
@@ -1402,7 +1400,6 @@ export const officers = {
   baum: { name: '프리드리히 바움', type: 'infantry', troops: 1070, attack: 85, defense: 83, intellect: 54, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   breymann: { name: '하인리히 브라이만', type: 'infantry', troops: 1060, attack: 87, defense: 84, intellect: 50, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   burgoyne: { name: '존 버고인', type: 'infantry', troops: 1060, attack: 86, defense: 81, intellect: 72, tactics: { confuse: 1 }, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
-  phillipsW: { name: '윌리엄 필립스', type: 'cannon', troops: 830, attack: 86, defense: 74, intellect: 72, tactics: {}, growth: { troops: 43, attack: 3, defense: 2, intellect: 1 } },
   hamiltonJ: { name: '제임스 해밀턴 준장', type: 'infantry', troops: 1100, attack: 84, defense: 82, intellect: 60, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   vaughan: { name: '존 본', type: 'infantry', troops: 1070, attack: 87, defense: 80, intellect: 62, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   campbellA: { name: '아치볼드 캠벨', type: 'infantry', troops: 1080, attack: 86, defense: 80, intellect: 60, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },

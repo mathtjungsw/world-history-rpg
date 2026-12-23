@@ -5,7 +5,7 @@ import { features, fullBeard, head, robe, strands, tuft } from './portrait-parts
 // 나폴레옹 편의 인물. 쿠투조프의 다친 눈, 다부의 안경, 뮈라의 깃털과 곱슬머리, 네의 붉은 머리,
 // 콜리의 붕대, 블뤼허의 콧수염처럼 널리 알려진 특징 말고는 거의 모두 게임용 각색이다.
 
-const HAIR = { hazel: INK.leather, hair: INK.hair, silver: INK.silver, snow: INK.snow, straw: INK.royal, copper: INK.steppe };
+export const HAIR = { hazel: INK.leather, hair: INK.hair, silver: INK.silver, snow: INK.snow, straw: INK.royal, copper: INK.steppe };
 const ink = (name, team) => (name === 'team' ? team : INK[name]);
 
 // ---- 머리 모양. 모자 아래로도 보인다.
@@ -37,7 +37,7 @@ function epaulettes(p, trim = INK.bronze) {
   }
 }
 const body = [[4, 104], [8, 86], [24, 76], [40, 71], [56, 71], [72, 76], [88, 86], [92, 104]];
-const WEAR = {
+export const WEAR = {
   // 견장이 없는 보통 사람의 겉옷
   suit(p, main, trim) { WEAR.coat(p, main, trim, null, true); },
   coat(p, main, trim, _, plain) {
@@ -93,7 +93,7 @@ const WEAR = {
 // ---- 모자
 const cockade = (p, x, y, inks) => inks.forEach((one, i) => p.paint(ellipse(x, y, 5 - i * 1.6, 5 - i * 1.6), one, { tone: 0.8 }));
 const chin = (p) => { for (const side of [-1, 1]) p.paint(limb(48 + side * 24, 34, 1.4, 48 + side * 19, 62, 1.4), INK.bronze, { tone: 0.7 }); };
-const HAT = {
+export const HAT = {
   bare() {},
   bicorne(p, tag, team) {
     p.paint(curve([[4, 32], [12, 20], [28, 6], [48, 0], [68, 6], [84, 20], [92, 32], [74, 30], [48, 24], [22, 30]]), INK.black, { tone: 0.7 });
@@ -170,7 +170,7 @@ const HAT = {
   },
 };
 
-const EXTRA = {
+export const EXTRA = {
   old(p, skin) { for (const side of [-1, 1]) p.line(skin, 1, 48 + side * 15, 55, 48 + side * 8, 58).line(skin, 1, 48 + side * 14, 52, 48 + side * 7, 53); p.line(skin, 1, 40, 35, 56, 35); },
   curls(p, skin, hair) { for (const side of [-1, 1]) for (const [x, y] of [[23, 38], [26, 47], [25, 56], [27, 65]]) p.paint(ellipse(48 + side * x, y, 5, 5.5), hair, { tone: 0.7 }); },
   scar(p, skin) { p.line(skin, 0, 30, 50, 37, 60).line(skin, 4, 31, 50, 38, 60); },
@@ -191,7 +191,7 @@ function whiskers(p, kind, hair) {
   }
 }
 
-function man({ skin = INK.skin, frame, brow, open, thick, nose, mouth, hair, whisker, hat, wear, extra = '', lash }) {
+export function man({ skin = INK.skin, frame, brow, open, thick, nose, mouth, hair, whisker, hat, wear, extra = '', lash }) {
   const [cap, tag] = hat.split(':');
   const [cloth, main, trim] = wear.split(':');
   const locksInk = HAIR[hair];

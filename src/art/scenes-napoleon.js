@@ -27,7 +27,7 @@ function soldier(p, x, y, size, team, { fur = false, gun = true, tone = 0.3 } = 
 }
 const line = (p, team, xs, y, size, more) => xs.forEach((x) => soldier(p, x, y, size, team, more));
 // 옷자락이 넓은 부인
-const dame = (p, x, y, size, ink, hair = INK.leather) => {
+export const dame = (p, x, y, size, ink, hair = INK.leather) => {
   p.paint(curve([[x - 3 * size, y - 16 * size], [x + 3 * size, y - 16 * size], [x + 5 * size, y - 8 * size], [x + 9 * size, y], [x, y + 1.5 * size], [x - 9 * size, y], [x - 5 * size, y - 8 * size]]), ink, { tone: 0.6, detail: (px) => (Math.floor(px) % 4 === 0 ? -0.7 : 0.2) });
   p.paint(ellipse(x, y - 20 * size, 3.4 * size, 3.8 * size), INK.pale, { tone: 0.5 }).paint(ellipse(x - 0.4 * size, y - 23 * size, 3.8 * size, 3 * size), hair, { tone: 0.6 }).paint(ellipse(x + 1.6 * size, y - 26 * size, 2.4 * size, 2 * size), hair, { tone: 0.8 });
 };
@@ -39,7 +39,7 @@ export function gun(p, x, y, size, tone = 0) {
   for (const [dx, dy] of [[5, 0], [0, 5], [3.6, 3.6], [-3.6, 3.6]]) p.paint(limb(x - dx * size, y - (7 + dy) * size, 0.8 * size, x + dx * size, y - (7 - dy) * size, 0.8 * size), INK.leaf, { tone: tone + 0.4 });
 }
 // 높은 돛이 셋인 배
-function sail(p, x, y, size, team = INK.france, tone = 0) {
+export function sail(p, x, y, size, team = INK.france, tone = 0) {
   const at = (dx, dy) => [x + dx * size, y + dy * size];
   for (const [mx, top] of [[-14, -38], [1, -46], [15, -36]]) {
     p.paint(limb(...at(mx, 0), 0.9 * size, ...at(mx, top), 0.7 * size), INK.leather, { tone: 0.3 + tone });
@@ -55,7 +55,7 @@ function sail(p, x, y, size, team = INK.france, tone = 0) {
   p.paint(limb(...at(21, -7), 0.8 * size, ...at(33, -15), 0.6 * size), INK.leather, { tone: 0.3 }).paint(shape([at(-24, -20), at(-17, -21), at(-17, -15), at(-24, -14)], { round: 0.2 }), team, { tone: 0.6 });
 }
 // 높은 창이 늘어선 궁전 방
-function salon({ night = false, wall: paint = INK.sand, drape = INK.france, floor = INK.leather, chandelier = true } = {}) {
+export function salon({ night = false, wall: paint = INK.sand, drape = INK.france, floor = INK.leather, chandelier = true } = {}) {
   const p = new Pixels();
   p.paint(FULL, paint, { tone: night ? -1.3 : 0.1, detail: (x, y) => (Math.floor(x) % 24 < 1 || Math.floor(y) === 58 ? -0.8 : 0) - Math.hypot(x - 48, y - 46) / 60 });
   for (const x of [20, 48, 76]) {
@@ -68,12 +68,12 @@ function salon({ night = false, wall: paint = INK.sand, drape = INK.france, floo
   if (chandelier) { p.paint(limb(34, 0, 0.8, 34, 6, 0.8), INK.bronze).paint(limb(62, 0, 0.8, 62, 6, 0.8), INK.bronze); for (const x of [34, 62]) { p.paint(ellipse(x, 8, 8, 2), INK.bronze, { tone: 0.8 }); for (const dx of [-6, -2, 2, 6]) p.paint(ellipse(x + dx, 5, 1, 2), INK.dawn, { tone: 2.6 }); } }
   return p;
 }
-const desk = (p, x, y, w = 34) => {
+export const desk = (p, x, y, w = 34) => {
   p.paint(flat(x - w / 2, y - 12, w, 4, -0.3), INK.leather, { tone: 0.9 }); for (const side of [-1, 1]) p.paint(limb(x + side * (w / 2 - 3), y - 8, 1.6, x + side * (w / 2 - 4), y, 1.2), INK.leather, { tone: 0.3 });
   p.paint(flat(x - 9, y - 14, 13, 3, -0.3), INK.cream, { tone: 0.8 }).paint(limb(x + 11, y - 20, 1, x + 11, y - 13, 1), INK.cream).paint(ellipse(x + 11, y - 22, 1.5, 2.6), INK.dawn, { tone: 2.8 });
 };
 // 높은 집이 양쪽에 늘어선 거리
-function street(night, { warm = INK.sand } = {}) {
+export function street(night, { warm = INK.sand } = {}) {
   const p = night ? starry() : sky(INK.far, (y) => 1.7 + y / 40);
   for (const [x, w, top] of [[0, 20, 8], [76, 20, 6], [18, 14, 22], [65, 13, 20], [31, 9, 32], [57, 9, 31]]) {
     p.paint(flat(x, top, w, 74 - top), warm, { tone: (night ? -1.5 : 0) + (x > 48 ? -0.4 : 0) }).paint(shape([[x - 1, top], [x + 2, top - 7], [x + w - 2, top - 7], [x + w + 1, top]], { round: 0.2 }), INK.roof, { tone: night ? -1 : 0 });
@@ -83,9 +83,9 @@ function street(night, { warm = INK.sand } = {}) {
   p.paint(shape([[42, 60], [54, 60], [78, 98], [18, 98]], { round: 0 }), INK.stone, { tone: night ? -1 : 0.2, detail: (x, y) => (noise(Math.floor(x / 3), Math.floor(y / 2), 3) - 0.5) * 1.6 });
   return p;
 }
-const snowField = (p, top) => p.paint(flat(0, top, SIZE, SIZE - top), INK.snow, { tone: 0.2, detail: (x, y) => (cloud(x * 0.6, y * 1.8, 12, 4) - 0.5) * 1.8 });
-const winter = (top = 58) => { const p = sky(INK.roof, (y) => 1.2 + y / 40); ridge(p, INK.rock, top - 6, 14, 7, 0.4); snowField(p, top); return p; };
-const seaView = (night, top = 50) => { const p = night ? starry() : sky(INK.far, (y) => 1.6 + y / 34); waves(p, INK.sea, top, night ? -1 : 0.2); return p; };
+export const snowField = (p, top) => p.paint(flat(0, top, SIZE, SIZE - top), INK.snow, { tone: 0.2, detail: (x, y) => (cloud(x * 0.6, y * 1.8, 12, 4) - 0.5) * 1.8 });
+export const winter = (top = 58) => { const p = sky(INK.roof, (y) => 1.2 + y / 40); ridge(p, INK.rock, top - 6, 14, 7, 0.4); snowField(p, top); return p; };
+export const seaView = (night, top = 50) => { const p = night ? starry() : sky(INK.far, (y) => 1.6 + y / 34); waves(p, INK.sea, top, night ? -1 : 0.2); return p; };
 
 export const NAPOLEON = {
   // 눈으로 쌓은 보루와 군사 학교

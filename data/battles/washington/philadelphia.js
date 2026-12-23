@@ -36,7 +36,7 @@ export const chaddsFord = fight('채즈 여울의 안개', 'hessian', `
   f....rr..f....`, {
   theme: 'fog', name: '크니프하우젠의 군사', names: { infantry: '영국·헤센 보병', musket: '헤센 총병', cannon: '영국 포병' },
   me: [['wayne', 9, 4], ['proctor', 11, 4]],
-  foe: [['knyphausen', 1, 4, 3], ['infantry', 2, 3], ['infantry', 2, 5], ['infantry', 1, 2], ['infantry', 1, 6], ['musket', 3, 7], ['cannon', 0, 3, 0, 'hold'], ['cannon', 0, 5, 0, 'hold'], ['musket', 2, 1]],
+  foe: [['knyphausen', 1, 4, 3], ['infantry', 2, 3], ['infantry', 2, 5], ['infantry', 1, 2], ['musket', 3, 7], ['cannon', 0, 3, 0, 'hold'], ['cannon', 0, 5, 0, 'hold'], ['musket', 2, 1]],
   size: [6, 7], spots: [[8, 4], [8, 3], [8, 5], [10, 2], [10, 6], [9, 2]], choose: 'craik maxwell hand knox weedon gistM smallwood pulaski greeneC',
   win: { hold: 9 },
   turns: [
@@ -205,9 +205,9 @@ export const barrenHill = fight('배런힐의 낮은 길', 'crown', `
   ssss........f
   sssss...f..ff`, {
   me: [['lafayette', 9, 5]],
-  foe: [['grantJ', 6, 1, 3, 'guard'], ['greyC', 11, 9, 2], ['clintonH', 12, 5, 3], ['infantry', 9, 2], ['infantry', 9, 8], ['infantry', 5, 2, 0, 'guard'], ['cavalry', 12, 7], ['musket', 4, 7, 0, 'guard'], ['infantry', 5, 6, 0, 'guard']],
+  foe: [['grantJ', 3, 3, 3, 'guard'], ['greyC', 11, 9, 2], ['clintonH', 12, 5, 3], ['infantry', 9, 2], ['infantry', 9, 8], ['infantry', 5, 2, 0, 'guard'], ['cavalry', 12, 7], ['musket', 4, 7, 0, 'guard'], ['infantry', 3, 6, 0, 'guard']],
   size: [5, 6], spots: [[9, 6], [8, 6], [9, 4], [10, 6], [8, 7]], choose: 'craik mclane poor wayne maxwell greeneC hamiltonA laurens gimat',
-  win: { reach: [[0, 4], [0, 5], [1, 4], [1, 5]], to: '맷슨 여울' },
+  win: { reach: [[0, 4], [0, 5]], to: '맷슨 여울' },
   turns: [
     [1, [], I(null, '1778년 5월 20일. 스무 살의 라파예트가 2천 명 남짓으로 배런힐에 나와 있었다. 이 젊은 프랑스 귀족을 사로잡으려고 밤사이 5천 명이 뒤로 돌아왔다. 그랜트가 뒤, 그레이가 강 건너, 클린턴이 앞에서 다가왔다.'), G('lafayette')('셋이 한꺼번에 오는군요. 언덕 아래로 저들에게 보이지 않는 낮은 길이 있습니다. 여울까지 뛰지 말고 빨리 걸읍시다.')],
     [3, [], I(null, '라파예트는 숲에서 부대 머리만 내밀어 싸우려는 척했다. 그랜트는 속아 멈추어 줄을 세웠다.')],

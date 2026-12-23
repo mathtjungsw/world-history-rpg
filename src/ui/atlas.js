@@ -141,6 +141,15 @@ export function layoutMap(chronicles, width) {
   return { small, size, pins, from, boxes };
 }
 
+const isSeen = ({ x, w }, from, width) => x >= from && x + w <= from + width;
+// 처음 보이는 창 밖에 놓인 이름. 왼쪽과 오른쪽마다 창에서 가장 가까운 하나씩만 알린다.
+export function awayNames(boxes, from, width) {
+  const out = boxes.map((box, index) => ({ box, index })).filter(({ box }) => !isSeen(box, from, width));
+  const left = out.filter(({ box }) => box.x < from).sort((a, b) => b.box.x - a.box.x)[0];
+  const right = out.filter(({ box }) => box.x >= from).sort((a, b) => a.box.x - b.box.x)[0];
+  return [left && { toLeft: true, index: left.index }, right && { toLeft: false, index: right.index }].filter(Boolean);
+}
+
 export function showMap(root, chronicles, pick) {
   const scroller = document.createElement('div');
   scroller.className = 'world';
@@ -162,6 +171,18 @@ export function showMap(root, chronicles, pick) {
   sheet.append(drawWorld(), lines, ...chronicles.map((one, i) => makeName(one, boxes[i], pick)));
   scroller.append(sheet);
   scroller.scrollLeft = from;
+  // 좁은 화면에서 처음에 보이지 않는 이름은 가장자리의 단추로 알려 주고, 누르면 그곳으로 지도를 민다.
+  for (const { toLeft, index } of awayNames(boxes, from, scroller.clientWidth)) {
+    const arrow = document.createElement('button');
+    arrow.type = 'button';
+    arrow.className = toLeft ? 'away left' : 'away right';
+    arrow.textContent = toLeft ? `◀ ${chronicles[index].name}` : `${chronicles[index].name} ▶`;
+    arrow.addEventListener('click', () => scroller.scrollTo({ left: pins[index].x - scroller.clientWidth / 2, behavior: 'smooth' }));
+    const update = () => { arrow.hidden = isSeen(boxes[index], scroller.scrollLeft, scroller.clientWidth); };
+    scroller.addEventListener('scroll', update);
+    update();
+    root.append(arrow);
+  }
 }
 
 const yearName = (year) => (year < 0 ? `기원전 ${-year}년` : `${year || 1}년`);

@@ -84,7 +84,7 @@ export const camden = fight('캠던에 남은 사람', 'crown', `
   rrf...f...frr`, {
   theme: 'fog',
   me: [['kalb', 7, 7], ['gistM', 8, 6]],
-  foe: [['cornwallis', 6, 1, 3], ['rawdon', 9, 2, 2], ['webster', 3, 3, 2], ['tarleton', 2, 1, 1], ['infantry', 5, 3], ['infantry', 8, 3], ['infantry', 4, 4], ['musket', 7, 2], ['musket', 10, 3]],
+  foe: [['cornwallis', 6, 1, 3], ['rawdon', 9, 2, 2], ['webster', 3, 3, 2], ['tarleton', 2, 1, 1], ['infantry', 5, 3], ['infantry', 8, 3], ['musket', 7, 2], ['musket', 10, 3]],
   size: [6, 7], spots: [[7, 6], [6, 7], [9, 6], [8, 7], [5, 7]], choose: 'thacher howardJ williamsO kirkwood smallwood stevensE caswell duplessis hugerI',
   win: { hold: 8 },
   turns: [
@@ -134,9 +134,9 @@ export const blackstock = fight('블랙스톡 농장의 통나무 헛간', 'crow
   size: [5, 6], spots: [[4, 2], [3, 3], [5, 4], [4, 4], [5, 2]], choose: 'thacher marion pickens davidsonW thomson shelby sevier hugerI',
   win: { hold: 8 },
   turns: [
-    [1, [], M(null, '1780년 11월 20일. 섬터를 쫓던 탈턴이 보병을 뒤에 두고 기병만 이끌고 달려왔다. 섬터는 강을 등진 농장 언덕의 통나무집에 사람들을 숨겼다.'), G('sumter')('강을 건널 시간이 없다. 여기서 맞는다! 통나무 틈으로 말부터 쏴라.')],
+    [1, [], I(null, '1780년 11월 20일. 섬터를 쫓던 탈턴이 보병을 뒤에 두고 먼저 달려왔다. 섬터는 타이거강을 등진 언덕에 멈춰 커다란 통나무 헛간에 사람들을 숨겼다.'), G('sumter')('강을 건널 시간이 없다. 여기서 맞는다! 통나무 틈으로 말부터 쏴라.')],
     [4, [come('tarleton')], X('tarleton', '저까짓 헛간에 멈추지 마라! 쓸어버려!')],
-    [7, [], M(null, '탈턴이 물러났다. 섬터도 어깨에 깊은 상처를 입어 여러 달 말을 타지 못했다.')],
+    [7, [], I(null, '해 질 무렵 탈턴이 물러났다. 아군은 셋이 죽고 넷이 다쳤다. 섬터도 가슴에 깊은 상처를 입고 말 두 필 사이에 맨 들것에 실려 강을 건넜다.')],
   ],
 });
 
@@ -254,7 +254,7 @@ export const fortMotte = fight('불붙인 화살, 모트 부인의 집', 'crown'
   size: [5, 6], spots: [[8, 7], [8, 6], [10, 5], [6, 7]], choose: 'thacher sumter thomson pickens kirkwood williamsO washingtonW hugerI',
   win: 'rout',
   turns: [
-    [1, [], F(null, '1781년 5월. 캠던과 바다를 잇는 길목마다 영국군의 작은 요새가 있었다. 매리언과 리가 그것을 하나씩 빼앗았다. 모트 요새는 레베카 모트의 새 집을 흙벽으로 두른 곳이었다.'), G('marion')('로던이 오기 전에 끝내야 하오. 집에 불을 붙이는 수밖에 없는데, 그 집이 우리를 재워 주는 분의 것이오.')],
+    [1, [], M(null, '1781년 5월. 캠던과 바다를 잇는 길목마다 영국군의 작은 요새가 있었다. 매리언과 리가 그것을 하나씩 빼앗았다. 모트 요새는 레베카 모트의 새 집을 흙벽으로 두른 곳이었다.'), G('marion')('로던이 오기 전에 끝내야 하오. 집에 불을 붙이는 수밖에 없는데, 그 집이 우리를 재워 주는 분의 것이오.')],
     [3, [startle('crown')], X(null, '집주인은 망설이지 않고 “나라를 위한 일이라면 기쁘게 보겠다”며 활과 화살을 내주었다고 전한다.')],
     [5, [], X(null, '지붕에 불이 붙자 흰 깃발이 올랐다. 양쪽 군사가 함께 불을 껐고, 모트 부인은 두 나라 장교를 한 식탁에 앉혔다고 한다.')],
   ],
