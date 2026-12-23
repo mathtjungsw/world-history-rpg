@@ -228,11 +228,11 @@ export const geumsanEscape = fight('금산사를 빠져나오다', 'hubaekje', `
   mmmmm....mmmmm`, {
   mine: 'goryeo', us: '견훤과 사람들', name: '금산사 파수', names: { infantry: '술 취한 파수꾼', spear: '술 취한 창지기', archer: '술 취한 활꾼' },
   me: [['gyeonhwon', 6, 2], ['neungye', 7, 2]],
-  foe: [['padal', 6, 8, 8, 'guard'], ['spear', 6, 5, 0, 'hold'], ['infantry', 9, 4, 0, 'hold'], ['infantry', 11, 3], ['archer', 3, 3], ['archer', 9, 6], ['infantry', 4, 7], ['spear', 8, 8, 0, 'guard'], ['infantry', 2, 6]],
+  foe: [['padal', 6, 8, 8, 'guard'], ['spear', 6, 5, 0, 'hold'], ['infantry', 9, 4, 0, 'hold'], ['infantry', 11, 3], ['archer', 3, 3], ['archer', 9, 6], ['infantry', 6, 9, 0, 'hold'], ['infantry', 8, 9, 0, 'hold'], ['infantry', 4, 7]],
   size: [4, 5], spots: [[5, 2], [6, 3], [7, 3]], choose: 'gimchong yonggae bogae sogae neungae gongdal minhap',
   win: { reach: [[5, 10], [6, 10], [7, 10], [8, 10]], to: '산문 밖' },
   turns: [
-    [1, [startle('hubaekje'), weaken(0.8, 'infantry-1', 'infantry-2', 'infantry-3', 'infantry-4', 'spear-1', 'spear-2', 'archer-1', 'archer-2')], U(null, '4월이 되어 술을 빚어 지키던 군사 서른 명에게 먹이니 모두 취했다.'),
+    [1, [startle('hubaekje'), weaken(0.8, 'infantry-1', 'infantry-2', 'infantry-3', 'infantry-4', 'infantry-5', 'spear-1', 'archer-1', 'archer-2')], U(null, '4월이 되어 술을 빚어 지키던 군사 서른 명에게 먹이니 모두 취했다.'),
       G('neungye')('아버지, 다들 취해 비틀거립니다. 산문까지만 가면 됩니다. 제가 앞을 살피겠습니다.')],
     [3, [come('padal')], X('padal', '으음…… 누구냐? 대왕마마? 어, 어디 가십니까!')],
     [5, [], X('gyeonhwon', '파달아, 술맛은 좋더냐. 나는 바람 좀 쐬러 간다. 한 스무 해쯤.')],
@@ -253,7 +253,7 @@ export const seaToNorth = sail('나주를 떠나는 배', 'hubaekje', `
   mmmsssssssmmss`, {
   mine: 'goryeo', us: '견훤과 사람들', name: '신검의 추격선',
   me: [['gyeonhwon', 3, 4], ['neungye', 3, 5]],
-  foe: [['chaseCaptain', 0, 5, 9], ['kwaeseon', 1, 3], ['kwaeseon', 1, 6], ['kwaeseon', 5, 1], ['kwaeseon', 7, 6], ['nuseon', 9, 4], ['nuseon', 9, 5], ['kwaeseon', 11, 2], ['kwaeseon', 11, 6]],
+  foe: [['chaseCaptain', 0, 5, 9], ['kwaeseon', 1, 3], ['kwaeseon', 1, 6], ['kwaeseon', 5, 0], ['nuseon', 9, 4], ['nuseon', 9, 5], ['kwaeseon', 11, 2], ['kwaeseon', 11, 6]],
   size: [4, 5], spots: [[4, 4], [4, 5], [2, 4]], choose: 'gimchong yonggae bogae sogae neungae gongdal minhap',
   win: { reach: [[13, 3], [13, 4], [13, 5], [13, 6]], to: '고려의 배' },
   turns: [

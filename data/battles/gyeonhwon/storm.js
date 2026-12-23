@@ -300,12 +300,12 @@ export const oeogok = fight('오어곡성', 'goryeo', `
 export const uiseongStorm = fight('의성부의 네 문', 'goryeo', same(uiseongMap), {
   bonus: 10,
   me: [['gyeonhwon', 6, 9], ['gwanheun', 7, 9]],
-  foe: [['hongsul', 6, 5, 7, 'hold'], ['spear', 6, 7, 0, 'hold'], ['spear', 5, 7, 0, 'hold'], ['infantry', 4, 5, 0, 'hold'], ['infantry', 9, 5, 0, 'hold'], ['infantry', 2, 6], ['infantry', 12, 6], ['archer', 5, 6, 0, 'hold'], ['archer', 8, 6, 0, 'hold'], ['cavalry', 1, 4], ['cavalry', 12, 4]],
+  foe: [['hongsul', 6, 4, 5, 'hold'], ['archer', 6, 6, 0, 'hold'], ['spear', 5, 4, 0, 'hold'], ['infantry', 4, 5, 0, 'hold'], ['infantry', 9, 5, 0, 'hold'], ['infantry', 1, 3], ['infantry', 12, 3], ['archer', 7, 4, 0, 'hold'], ['cavalry', 1, 2], ['cavalry', 12, 2]],
   size: [5, 6], spots: [[5, 9], [8, 9], [6, 8], [7, 8]], choose: STORM,
   win: 'hongsul',
   turns: [
-    [1, [], S(null, '7월. 견훤이 갑옷 입은 군사 5천으로 의성부를 쳤다.'),
-      G('gwanheun')('문이 넷이라 지키는 쪽도 군사가 나뉩니다. 남쪽 문 한 곳에 힘을 모으시지요.')],
+    [1, [startle('goryeo')], S(null, '7월. 견훤이 갑옷 입은 군사 5천으로 의성부를 쳤다.'),
+      G('gwanheun')('성안에서 이제야 북을 칩니다. 문이 넷이라 지키는 쪽도 군사가 나뉩니다. 남쪽 문 한 곳에 힘을 모으시지요.')],
     [4, [come('infantry-3', 'infantry-4')], X('hongsul', '갑옷 5천이라. 송악에 서른 벌을 바친 것이 엊그제 같은데.')],
     [7, [weaken(0.9, 'hongsul')], X('gyeonhwon', '홍술! 문을 열면 이 고을을 그대로 주겠다!'), X('hongsul', '고을은 받을 수 있어도 마음은 두 번 못 줍니다.')],
     [9, [], S(null, '성주 장군 홍술이 전사했다. 태조는 통곡하며 “나는 두 손을 잃었다”고 말했다.')],
