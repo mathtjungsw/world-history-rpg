@@ -1,4 +1,4 @@
-import { at } from './battles/army.js';
+import { at, built } from './battles/army.js';
 import { brundisium, dyrrhachium, dyrrhachiumHill, gomphi, ilerda, pharsalus, sicoris } from './battles/caesar/civil.js';
 import { lusitania, mytilene, pirates } from './battles/caesar/early.js';
 import { alexandria, eunostos, heptastadion, nile, zela } from './battles/caesar/egypt.js';
@@ -11,7 +11,7 @@ import { boat, brothers, calendar, carpet, cato, clemency, cloak, diadem, elepha
 import { cross, pontifex, ransom, statue, sulla, three, village } from './stories/caesar/youth.js';
 
 // 카이사르 편의 순서. id는 저장에 쓰므로 바꾸지 않는다.
-export const steps = [
+export const steps = built('classic', [
   { id: 'sulla', name: '여러 명의 마리우스', lines: sulla },
   { id: 'mytilene', name: '미틸레네 공성전', battle: at(mytilene, 1, 1.5, 'oppius antistius lucullus vatia') },
   { id: 'ransom', name: '오십 탈란톤', lines: ransom },
@@ -118,4 +118,4 @@ export const steps = [
   { id: 'ides', name: '3월의 이두스', lines: ides },
   { id: 'will', name: '유언장', lines: will },
   { id: 'star', name: '꼬리 달린 별', lines: star },
-];
+]);

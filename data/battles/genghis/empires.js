@@ -170,6 +170,7 @@ export const otrar = {
     '.....ccccccccc.',
     '...f......f....',
   ],
+  build: 'islam',
   sides: ['mongol', 'khwarezm'],
   units: [
     ...own('mongol', 1, ['genghis', 1, 5], ['ogedei', 2, 4]),
@@ -205,6 +206,7 @@ export const bukhara = {
     '............rrr',
     'f....f.....rrrr',
   ],
+  build: 'islam',
   sides: ['mongol', 'khwarezm'],
   units: [
     ...own('mongol', 1, ['genghis', 1, 5], ['tolui', 3, 6]),
@@ -241,6 +243,7 @@ export const samarkand = {
     '.........cc...c',
     '..f.......ccccc',
   ],
+  build: 'islam',
   sides: ['mongol', 'khwarezm'],
   units: [
     ...own('mongol', 1, ['genghis', 1, 5], ['jochi', 2, 4]),
@@ -277,6 +280,7 @@ export const termez = {
     '....f..ccccc..',
     '..f.........f.',
   ],
+  build: 'islam',
   sides: ['mongol', 'khwarezm'],
   units: [
     ...own('mongol', 1, ['genghis', 1, 5], ['boorchu', 2, 6]),
@@ -312,6 +316,7 @@ export const taliqan = {
     'mm..f....mmcccm',
     'mmmmf...mmmmmmm',
   ],
+  build: 'islam',
   sides: ['mongol', 'khwarezm'],
   units: [
     ...own('mongol', 1, ['genghis', 1, 5], ['tolui', 2, 4]),
@@ -346,6 +351,7 @@ export const bamiyan = {
     'm..f......f..m',
     'mmm...f...mmmm',
   ],
+  build: 'islam',
   sides: ['mongol', 'khwarezm'],
   units: [
     ...own('mongol', 1, ['genghis', 1, 4], ['chagatai', 2, 5]),

@@ -1,4 +1,4 @@
-import { at } from './battles/army.js';
+import { at, built } from './battles/army.js';
 import { chaeroneia, haimos, istros, lyginos, maidoi, pelion, thebai } from './battles/alexander/greece.js';
 import { granikos, halikarnassos, miletos, sagalassos } from './battles/alexander/ionia.js';
 import { antilibanos, gaza, issos, tyros, tyrosSea } from './battles/alexander/levant.js';
@@ -10,7 +10,7 @@ import { blackRobes, boat, farewell, farthest, hyphasis, kinsmen, likeAKing, mas
 import { crown, decoy, hellespont, horse, longing, regent, rumor, sacredBand, sky, sunlight, teacher, timokleia, wedding } from './stories/alexander/rise.js';
 
 // 알렉산드로스 편의 순서. id는 저장에 쓰므로 바꾸지 않는다.
-export const steps = [
+export const steps = built('classic', [
   { id: 'horse', name: '그림자를 무서워한 말', lines: horse },
   { id: 'teacher', name: '미에자의 숲', lines: teacher },
   { id: 'regent', name: '왕의 인장', lines: regent },
@@ -92,4 +92,4 @@ export const steps = [
   { id: 'kossaioi', name: '코사이오이 겨울 원정', battle: at(kossaioi, 102, 2.75) },
   { id: 'farewell', name: '마지막 인사', lines: farewell },
   { id: 'world-after', name: '그 뒤의 세상', lines: worldAfter },
-];
+]);

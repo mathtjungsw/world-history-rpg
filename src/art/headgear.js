@@ -92,4 +92,41 @@ function goguryeo(p, team, general) {
   p.paint(curve([[29, 25], [36, 12], [44, 1], [51, 1], [60, 11], [66, 23], [48, 21]]), team, { tone: 0.5 }).paint(limb(28, 26, 2.2, 67, 24, 2.2), INK.bronze, { tone: 0.7 });
 }
 
-export const HEADGEAR = new Map([[INK.goguryeo, goguryeo], [INK.goryeo, goryeo], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek]]);
+// 뾰족한 투구에 터번을 두르고, 장수는 목에 쇠그물을 늘어뜨린다. 이집트의 병사는 흰 터번만 쓴다.
+function spired(metal, cloth, soft = false) {
+  return (p, team, general) => {
+    if (general || !soft) {
+      p.paint(curve([[29, 26], [21, 40], [21, 54], [33, 58], [39, 48], [40, 28]]), INK.iron, { tone: 0.2, detail: (x, y) => ((Math.floor(x) + Math.floor(y / 2) * 2) % 4 === 0 ? -1.2 : 0.2) });
+      p.paint(curve([[29, 24], [32, 12], [42, 2], [48, -6], [54, 2], [62, 12], [66, 24], [48, 20]]), general ? INK.bronze : metal, { tone: 0.5, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.1) });
+    }
+    const wound = general ? team : cloth ?? team;
+    p.paint(curve([[25, 30], [26, 20], [36, 14], [58, 13], [69, 19], [70, 28], [56, 27], [40, 30]]), wound, { tone: 0.5, detail: wrap });
+    if (soft && !general) p.paint(curve([[27, 20], [34, 9], [48, 5], [61, 9], [68, 20], [48, 17]]), wound, { tone: 0.7, detail: wrap }).paint(curve([[27, 26], [18, 32], [15, 46], [21, 47], [26, 38], [32, 32]]), wound, { tone: 0 });
+    if (general) p.paint(ellipse(58, 21, 3.4, 4), INK.rome, { tone: 0.9 });
+  };
+}
+
+// 이슬람 쪽의 책략가와 의원은 흰 터번에 진영 색 띠를 두른다.
+export const TURBANS = new Set([INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari]);
+export function scholar(p, team, general) {
+  spired(null, INK.snow, true)(p, team, false);
+  p.paint(limb(27, 28, 2, 68, 26, 2), general ? INK.bronze : team, { tone: 0.7 });
+}
+
+// 프랑크 병사는 코가리개 투구, 장수는 십자를 박은 통투구를 쓴다.
+function frankish(p, team, general) {
+  const rings = (x, y) => ((Math.floor(x) + Math.floor(y / 2) * 2) % 4 === 0 ? -1.2 : 0.2);
+  p.paint(curve([[30, 24], [23, 38], [22, 52], [34, 58], [46, 55], [40, 44], [41, 28]]), INK.steel, { tone: -0.1, detail: rings });
+  if (general) {
+    p.paint(shape([[27, 12], [66, 11], [70, 30], [68, 47], [56, 53], [38, 53], [27, 46], [25, 30]], { round: 0.5 }), INK.steel, { tone: 0.4 });
+    p.paint(shape([[29, 5], [63, 4], [67, 13], [27, 14]], { round: 0.5 }), INK.steel, { tone: 0.9 });
+    p.paint(limb(55, 12, 2.2, 56, 52, 2.2), INK.bronze, { tone: 0.8 }).paint(limb(29, 31, 4.6, 69, 30, 4.6), INK.bronze, { tone: 0.5 });
+    p.paint(limb(43, 31, 1.7, 52, 31, 1.7), INK.black, { tone: -1 }).paint(limb(59, 30.5, 1.7, 67, 30.4, 1.7), INK.black, { tone: -1 });
+    p.paint(curve([[44, 5], [40, -5], [46, -3], [48, -10], [52, -3], [59, -6], [55, 4]]), team, { tone: 0.6 });
+    return;
+  }
+  p.paint(curve([[27, 27], [30, 13], [40, 4], [50, 1], [60, 7], [68, 18], [69, 26], [48, 25]]), INK.iron, { tone: 0.6, detail: (x) => (Math.abs(x - 52) < 1.4 ? 1 : 0) });
+  p.paint(limb(27, 27, 2.6, 69, 26, 2.6), team, { tone: 0.8 }).paint(limb(62, 26, 2, 63, 38, 1.8), INK.iron, { tone: 0.9 });
+}
+
+export const HEADGEAR = new Map([[INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], [INK.goguryeo, goguryeo], [INK.goryeo, goryeo], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek]]);

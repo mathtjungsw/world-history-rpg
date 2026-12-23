@@ -49,6 +49,7 @@ export function fight(title, side, map, { me, foe, size, spots, choose, win, bon
     goal: `목표: ${aim} · 나폴레옹이 퇴각하면 패배 · 도전: ${bonus ? `${bonus}턴 안에 승리` : '장수 전원 생존'}`,
     ...(name && { sideNames: { [side]: name } }),
     rows: map.trim().split('\n').map((row) => row.trim()),
+    ...(['mamluk', 'ottoman'].includes(side) && { build: 'islam' }), // 나머지는 순서표에서 유럽의 성으로 정한다
     sides: ['france', side],
     units: [...own('france', 1, ...me), ...foes(side, 1, name ? named(name, names) : { ...NAMES[side], ...names }, foe)],
     muster: { size, level: 1, spots, choose: pick(choose) },

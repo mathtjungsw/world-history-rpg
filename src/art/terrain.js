@@ -1,7 +1,8 @@
+import { HOUSES, castle as farCastle } from './castles.js';
 import { INK } from './palette.js';
-import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
+import { FULL, Pixels, SIZE, cloud, curve, ellipse, flat, limb, noise, shape } from './pixels.js';
 
-export const FULL = shape([[0, 0], [SIZE, 0], [SIZE, SIZE], [0, SIZE]], { round: 0 });
+export { FULL, flat };
 
 // 바탕 무늬는 모두 같게 두어 이웃한 칸과 자연스럽게 이어지게 하고, 한 번만 계산한다.
 const lawns = new Map();
@@ -165,7 +166,6 @@ const layers = (x, y) => {
   return (cloud(x, Math.floor(y / 8) * 13, 12, 12) - 0.5) * 1.3 + (y % 8 < 3 ? 0.35 : 0);
 };
 const tiles = (x) => (Math.floor(x) % 5 === 0 ? -1.2 : 0.2);
-export const flat = (x, y, w, h, tilt = 0) => shape([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { round: 0, tilt });
 
 // 처마 끝이 들린 기와지붕. y는 용마루 높이다.
 export function roof(p, center, y, top, half, height) {
@@ -247,14 +247,15 @@ const COVER = {
   sand: (ink) => DRY.get(ink) ?? ink,
 };
 
-export function drawTerrain(mark, look, theme) {
-  const art = DRAW[mark](JOINED[mark] ? look : Number(look));
+// build는 성을 짓는 방식과 건물 번호다. 'west0'처럼 적고, 비우면 동아시아의 성이다.
+export function drawTerrain(mark, look, theme, build) {
+  const art = build ? farCastle(look, build.slice(0, -1), Number(build.at(-1))) : DRAW[mark](JOINED[mark] ? look : Number(look));
   if (COVER[theme]) art.recolor(COVER[theme]);
   return art;
 }
 
 // 칸의 그림 이름. 물과 성은 이웃 칸에 따라, 나머지는 위치에 따라 모양이 달라진다.
-export function terrainName(rows, x, y, theme = '') {
+export function terrainName(rows, x, y, theme = '', build = '') {
   const mark = rows[y][x];
   const tail = COVER[theme] ? `:${theme}` : ''; // 밤과 안개는 맵을 그릴 때 위에 덮는다
 
@@ -265,5 +266,8 @@ export function terrainName(rows, x, y, theme = '') {
     const near = rows[y + dy]?.[x + dx];
     return near === undefined ? outside : JOINED[mark].includes(near) ? '1' : '0';
   });
-  return `terrain:${mark}:${look.join('')}${tail}`;
+  if (mark !== 'c' || !build) return `terrain:${mark}:${look.join('')}${tail}`;
+  // 성벽 칸에는 건물이 없으므로 번호를 하나로 둔다.
+  const house = look[4] === '1' ? HOUSES[build][Math.floor(noise(x, y, 23) * HOUSES[build].length)] : 0;
+  return `terrain:c:${look.join('')}:${COVER[theme] ? theme : ''}:${build}${house}`;
 }

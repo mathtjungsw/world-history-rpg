@@ -7,6 +7,7 @@ import { INK } from '../src/art/palette.js';
 import { SIZE } from '../src/art/pixels.js';
 import { PORTRAITS, drawPortrait } from '../src/art/portraits.js';
 import { SCENES, drawScene } from '../src/art/scenes.js';
+import { HOUSES } from '../src/art/castles.js';
 import { drawTerrain, terrainName } from '../src/art/terrain.js';
 import { drawFlag, drawPerson, drawUnit, heroes } from '../src/art/units.js';
 import { SIDES, TERRAIN, TYPES } from '../src/battle/rules.js';
@@ -81,6 +82,36 @@ test('임시 맵의 모든 지형을 빈틈없이 그린다', () => {
     const [, mark, look, theme] = name.split(':');
     assert.equal(filled(drawTerrain(mark, look, theme).toRGBA()), SIZE * SIZE, name);
   }
+});
+
+test('성: 짓는 방식마다 다른 그림이고 빈틈이 없으며, 이웃한 성벽은 돌의 줄이 이어진다', () => {
+  const looks = ['00000000', '00100000', '00000010', '00100010', '00001000', '10101010'];
+  const seen = new Set();
+  const key = (art) => Buffer.from(art.toRGBA()).toString('base64');
+  for (const look of looks) {
+    seen.add(key(drawTerrain('c', look)));
+    for (const [build, houses] of Object.entries(HOUSES)) {
+      for (const house of new Set(look[4] === '1' ? houses : [0])) {
+        const art = drawTerrain('c', look, '', `${build}${house}`);
+        assert.equal(filled(art.toRGBA()), SIZE * SIZE, `${build}${house} ${look}`);
+        seen.add(key(art));
+      }
+    }
+  }
+  assert.equal(seen.size, 4 * 4 + 2 * (1 + 3 + 2 + 2));
+  assert.equal(terrainName(['c'], 0, 0), 'terrain:c:00000000');
+  assert.equal(terrainName(['c'], 0, 0, 'night', 'west'), 'terrain:c:00000000::west0');
+  assert.equal(terrainName(['.'], 0, 0, '', 'west'), terrainName(['.'], 0, 0));
+});
+
+test('성: 열전의 땅에 맞는 방식으로 짓는다', () => {
+  const used = Object.fromEntries(chronicles.map(({ id, steps }) => [id, [...new Set(steps.filter(({ battle }) => battle?.rows.some((row) => row.includes('c')))
+    .map(({ battle }) => battle.build ?? ''))].sort()]));
+  const { hannibal, alexander, caesar, napoleon, genghis, saladin, ...others } = used;
+  for (const one of [hannibal, alexander, caesar]) assert.deepEqual(one, ['classic']);
+  for (const one of [napoleon, saladin]) assert.deepEqual(one, ['islam', 'west']);
+  assert.deepEqual(genghis, ['', 'islam']);
+  for (const [id, one] of Object.entries(others)) assert.deepEqual(one, [''], id);
 });
 
 test('눈 덮인 땅은 풀밭과 다른 그림이고, 풀밭을 바꾸지 않는다', () => {

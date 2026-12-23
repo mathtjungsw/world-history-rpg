@@ -1,0 +1,250 @@
+import { INK } from './palette.js';
+import { FULL, Pixels, SIZE, cloud, curve, ellipse, flat, limb, noise, shape } from './pixels.js';
+
+// 서양과 이슬람의 성. 동아시아의 성은 terrain.js에 있다.
+// 칸을 쓰는 법은 셋이 같다. 아래쪽 칸은 성문이 있는 성벽, 위쪽 칸은 성 안의 건물이다.
+
+// 엇갈려 쌓은 돌이나 벽돌. 가로 96칸에 나누어떨어지는 크기여야 이웃 칸과 이어진다.
+const blocks = (wide, high) => (x, y) => {
+  const row = Math.floor(y / high);
+  const along = x + (row % 2 ? wide / 2 : 0);
+  if (y % high < 1 || along % wide < 1) return -1.1;
+  return (noise(Math.floor((along % SIZE) / wide), row, 17) - 0.5) * 0.9;
+};
+const big = blocks(16, 8);
+const small = blocks(8, 5);
+const rows = (x, y) => (Math.floor(y) % 4 === 0 ? -0.9 : 0.15); // 기와의 줄
+const planks = (x) => (Math.floor(x) % 4 === 0 ? -1.2 : 0);
+
+const poly = (points, options) => shape(points, { round: 0, ...options });
+const hole = (p, x, y, w = 4, h = 7) => p.dot(INK.black, 1, x - w / 2, y + 2, w, h - 2).dot(INK.black, 1, x - w / 2 + 1, y, w - 2, 2);
+
+// 앞이 보이는 맞배지붕
+const gable = (p, x, y, half, height, ink, tone = 0) =>
+  p.paint(poly([[x - half, y + height], [x, y], [x + half, y + height]], { tilt: -0.3 }), ink, { tone });
+// 옆이 보이는 지붕
+const slope = (p, x, y, w, h, ink, inset = 4) =>
+  p.paint(poly([[x + inset, y], [x + w - inset, y], [x + w, y + h], [x, y + h]], { tilt: -0.35 }), ink, { detail: rows });
+const cone = (p, x, y, half, height, ink) =>
+  p.paint(shape([[x - half, y + height], [x, y], [x + half, y + height]], { round: 0.8, tilt: -0.2 }), ink, { detail: rows });
+// 끝이 뾰족한 둥근 지붕
+const dome = (p, x, y, half, height, ink) =>
+  p.paint(curve([[x - half * 0.9, y + height], [x - half, y + height * 0.66], [x - half * 0.6, y + height * 0.25], [x, y],
+    [x + half * 0.6, y + height * 0.25], [x + half, y + height * 0.66], [x + half * 0.9, y + height]], { round: 0.85, tilt: -0.25 }), ink)
+    .paint(limb(x, y - 4, 0.9, x, y + 1, 0.9), INK.bronze, { tone: 1 });
+// 끝이 뾰족한 문. y는 꼭대기 높이다.
+const ogive = (x, y, half, bottom) => poly([[x - half, bottom], [x - half, y + half * 1.1], [x - half * 0.7, y + half * 0.5], [x, y],
+  [x + half * 0.7, y + half * 0.5], [x + half, y + half * 1.1], [x + half, bottom]]);
+
+function minaret(p, x, y, bottom, ink) {
+  p.paint(shape([[x - 4, y + 12], [x + 4, y + 12], [x + 5, bottom], [x - 5, bottom]], { round: 0.8 }), ink, { detail: rows });
+  p.paint(flat(x - 7, y + 24, 14, 4, -0.3), ink, { tone: 0.7 });
+  dome(p, x, y, 5.5, 13, INK.egypt);
+}
+
+function palm(p, x, y) {
+  p.paint(limb(x, y, 1.8, x + 2, y - 20, 1.4), INK.leather, { tone: 0.4 });
+  for (const [dx, dy] of [[-11, 4], [-9, -5], [0, -9], [9, -6], [12, 3]]) p.paint(limb(x + 2, y - 21, 2.2, x + 2 + dx, y - 21 + dy, 0.8), INK.leaf, { edge: false, tone: 0.4 });
+}
+
+const STYLES = {
+  // 유럽의 돌성: 뾰족지붕을 얹은 둥근 탑, 쇠창살 문
+  west: {
+    ink: INK.ashlar,
+    detail: big,
+    merlon: (p, x) => p.paint(flat(x, 19, 7, 8), INK.ashlar, { tone: 0.3 }),
+    tower(p, x) {
+      p.paint(shape([[x + 2, 26], [x + 24, 26], [x + 26, 90], [x, 90]], { round: 0.8 }), INK.ashlar, { detail: big });
+      p.paint(shape([[x - 1, 20], [x + 27, 20], [x + 26, 29], [x, 29]], { round: 0.7 }), INK.ashlar, { tone: 0.4 });
+      cone(p, x + 13, 1, 15, 20, INK.roof);
+      hole(p, x + 13, 42, 4, 10);
+      hole(p, x + 13, 64, 4, 10);
+    },
+    gate(p, x) {
+      p.paint(flat(x - 20, 22, 40, 68), INK.ashlar, { tone: 0.35, detail: big });
+      for (const dx of [-20, -9, 2, 13]) p.paint(flat(x + dx, 14, 7, 9), INK.ashlar, { tone: 0.6 });
+      p.paint(ogive(x, 44, 14, 90), INK.ashlar, { tone: 1 }).paint(ogive(x, 49, 11, 90), INK.black, { tone: -0.4 });
+      for (const dx of [-7, -3, 1, 5]) p.dot(INK.iron, 3, x + dx, 56, 2, 26);
+      for (const y of [60, 67, 74]) p.dot(INK.iron, 3, x - 10, y, 20, 2);
+      p.paint(poly([[x - 5, 26], [x + 5, 26], [x + 5, 36], [x, 41], [x - 5, 36]]), INK.rome).dot(INK.bronze, 4, x - 1, 28, 2, 9).dot(INK.bronze, 4, x - 3, 31, 6, 2);
+    },
+    houses: [
+      // 네모난 큰 탑과 네 귀의 작은 탑
+      (p) => {
+        p.paint(flat(26, 30, 44, 56), INK.ashlar, { tone: 0.3, detail: big });
+        for (let x = 26; x < 70; x += 10) p.paint(flat(x, 24, 6, 7), INK.ashlar, { tone: 0.5 });
+        for (const x of [24, 72]) {
+          p.paint(shape([[x - 8, 28], [x + 8, 28], [x + 8, 87], [x - 8, 87]], { round: 0.8 }), INK.ashlar, { detail: big });
+          cone(p, x, 6, 11, 23, INK.roof);
+          hole(p, x, 40);
+        }
+        for (const x of [40, 56]) hole(p, x, 42, 5, 9);
+        p.paint(ogive(48, 60, 8, 86), INK.leather, { tone: -0.2, detail: planks });
+        p.paint(limb(48, 6, 0.9, 48, 26, 0.9), INK.leather).paint(poly([[49, 6], [63, 10], [49, 15]]), INK.rome);
+      },
+      // 뾰족탑이 있는 교회
+      (p) => {
+        p.paint(flat(38, 52, 46, 34), INK.ashlar, { tone: 0.4, detail: small });
+        slope(p, 34, 34, 54, 20, INK.terracotta);
+        for (const x of [50, 62, 74]) hole(p, x, 62, 5, 12);
+        p.paint(flat(14, 36, 24, 51), INK.ashlar, { tone: 0.6, detail: small });
+        cone(p, 26, 4, 15, 33, INK.roof);
+        p.dot(INK.bronze, 4, 25, 0, 2, 8).dot(INK.bronze, 4, 23, 2, 6, 2);
+        hole(p, 26, 43, 6, 10);
+        p.paint(ogive(26, 64, 7, 87), INK.leather, { detail: planks });
+      },
+      // 붉은 기와를 얹은 집들
+      (p) => {
+        p.paint(flat(46, 28, 34, 26), INK.cream, { tone: -0.5 });
+        slope(p, 42, 12, 42, 18, INK.terracotta);
+        for (const x of [54, 72]) hole(p, x, 36, 6, 8);
+        p.paint(flat(14, 52, 32, 35), INK.cream);
+        gable(p, 30, 26, 21, 27, INK.terracotta);
+        p.line(INK.leather, 1, 15, 66, 45, 66).line(INK.leather, 1, 30, 53, 30, 66);
+        hole(p, 30, 41, 5, 7);
+        hole(p, 22, 55, 5, 8);
+        hole(p, 38, 55, 5, 8);
+        p.paint(flat(26, 71, 9, 16), INK.leather, { detail: planks });
+        p.paint(flat(54, 64, 30, 23), INK.cream, { tone: -0.2 });
+        slope(p, 50, 49, 38, 17, INK.terracotta);
+        hole(p, 62, 71, 6, 8);
+        p.paint(flat(71, 71, 8, 16), INK.leather, { detail: planks });
+      },
+    ],
+  },
+  // 그리스와 로마의 성: 지붕 없는 네모난 탑, 둥근 문
+  classic: {
+    ink: INK.cream,
+    tone: -0.7,
+    detail: big,
+    merlon: (p, x) => p.paint(flat(x, 20, 7, 7), INK.cream, { tone: -0.3 }),
+    tower(p, x) {
+      p.paint(flat(x + 1, 20, 25, 70), INK.cream, { tone: -0.35, detail: big });
+      p.paint(flat(x - 1, 14, 29, 7, -0.3), INK.cream, { tone: -0.2 });
+      for (const dx of [-1, 10, 21]) p.paint(flat(x + dx, 7, 7, 8), INK.cream, { tone: -0.1 });
+      for (const dx of [8, 19]) hole(p, x + dx, 30, 5, 9);
+      p.paint(flat(x + 1, 46, 25, 3, -0.3), INK.terracotta, { tone: 0.2 });
+    },
+    gate(p, x) {
+      p.paint(flat(x - 21, 24, 42, 66), INK.cream, { tone: 0.1, detail: big });
+      p.paint(flat(x - 23, 20, 46, 6, -0.3), INK.cream, { tone: 0.4 });
+      gable(p, x, 6, 24, 15, INK.terracotta);
+      gable(p, x, 11, 14, 9, INK.cream, 0.3);
+      p.paint(ellipse(x, 58, 15, 15), INK.cream, { tone: 0.6 }).paint(flat(x - 15, 58, 30, 32), INK.cream, { tone: 0.3 });
+      p.paint(ellipse(x, 59, 11, 11), INK.leather, { tone: -0.5 }).paint(flat(x - 11, 59, 22, 31), INK.leather, { tone: -0.3, detail: planks, edge: false });
+      p.line(INK.leather, -1, x, 49, x, 89);
+      for (const y of [64, 78]) for (const dx of [-8, -4, 3, 7]) p.dot(INK.bronze, 4, x + dx, y, 2, 2);
+    },
+    houses: [
+      // 기둥이 늘어선 신전
+      (p) => {
+        p.paint(flat(18, 42, 60, 36), INK.cream, { tone: -1.6 });
+        p.paint(flat(41, 50, 14, 28), INK.leather, { detail: planks });
+        for (const x of [20, 33, 63, 76]) {
+          p.paint(limb(x, 44, 3.6, x, 76, 4), INK.cream, { tone: 0.6 });
+          p.paint(flat(x - 6, 40, 12, 4), INK.cream, { tone: 0.5 }).paint(flat(x - 6, 75, 12, 4), INK.cream, { tone: 0.3 });
+        }
+        p.paint(flat(12, 33, 72, 8, -0.2), INK.cream, { tone: 0.3 });
+        gable(p, 48, 8, 43, 26, INK.terracotta);
+        gable(p, 48, 15, 31, 17, INK.cream, 0.1);
+        p.paint(ellipse(48, 26, 4, 4), INK.bronze);
+        p.paint(flat(12, 78, 72, 5, -0.3), INK.cream, { tone: 0.3 }).paint(flat(8, 83, 80, 5, -0.3), INK.cream);
+      },
+      // 가운데 뜰을 두른 붉은 기와집
+      (p) => {
+        slope(p, 12, 12, 72, 18, INK.terracotta, 6);
+        p.paint(flat(16, 30, 64, 16), INK.cream, { tone: -0.9 });
+        p.paint(flat(14, 60, 68, 27), INK.cream, { tone: 0.1 });
+        slope(p, 9, 42, 78, 19, INK.terracotta, 6);
+        for (const x of [24, 72]) hole(p, x, 67, 6, 8);
+        for (const x of [38, 58]) p.paint(limb(x, 63, 2.4, x, 86, 2.6), INK.cream, { tone: 0.7 });
+        p.paint(flat(42, 66, 12, 21), INK.leather, { detail: planks });
+        p.paint(flat(14, 81, 22, 6), INK.terracotta, { tone: -0.3 }).paint(flat(60, 81, 22, 6), INK.terracotta, { tone: -0.3 });
+      },
+    ],
+  },
+  // 이슬람의 성: 햇볕에 바랜 벽돌, 층진 성가퀴, 푸른 타일을 두른 뾰족문
+  islam: {
+    ink: INK.adobe,
+    detail: small,
+    merlon: (p, x) => p.paint(poly([[x - 1, 27], [x - 1, 22], [x + 1.5, 22], [x + 1.5, 17], [x + 6, 17], [x + 6, 22], [x + 8.5, 22], [x + 8.5, 27]]), INK.adobe, { tone: 0.5 }),
+    band: (p) => p.paint(flat(0, 36, SIZE, 4, -0.2), INK.egypt, { tone: -0.2, detail: (x) => (Math.floor(x) % 8 < 2 ? 1.6 : 0) }),
+    tower(p, x) {
+      p.paint(shape([[x + 2, 22], [x + 24, 22], [x + 26, 90], [x, 90]], { round: 0.85 }), INK.adobe, { detail: small });
+      p.paint(shape([[x, 17], [x + 26, 17], [x + 26, 25], [x, 25]], { round: 0.7 }), INK.adobe, { tone: 0.6 });
+      for (const dx of [0, 9.5, 19]) p.paint(poly([[x + dx, 18], [x + dx, 12], [x + dx + 3.5, 8], [x + dx + 7, 12], [x + dx + 7, 18]]), INK.adobe, { tone: 0.6 });
+      p.paint(shape([[x + 2, 36], [x + 24, 36], [x + 24, 41], [x + 2, 41]], { round: 0.85 }), INK.egypt, { tone: 0.2 });
+      p.paint(ogive(x + 13, 50, 4, 64), INK.black, { tone: -0.4 });
+    },
+    gate(p, x) {
+      dome(p, x, 3, 13, 18, INK.egypt);
+      p.paint(flat(x - 22, 20, 44, 70), INK.adobe, { tone: 0.5, detail: small });
+      p.paint(flat(x - 18, 26, 36, 64), INK.egypt, { tone: -0.1, detail: (a, b) => ((Math.floor(a) + Math.floor(b)) % 6 < 2 ? 1.4 : 0) });
+      p.paint(ogive(x, 31, 15, 90), INK.cream, { tone: 0.2 }).paint(ogive(x, 41, 11, 90), INK.leather, { tone: -0.2, detail: planks });
+      p.line(INK.leather, -1, x, 43, x, 89);
+      for (const y of [60, 72, 82]) for (const dx of [-8, -4, 3, 7]) p.dot(INK.bronze, 4, x + dx, y, 2, 2);
+    },
+    houses: [
+      // 큰 둥근 지붕과 첨탑
+      (p) => {
+        dome(p, 50, 10, 23, 32, INK.egypt);
+        p.paint(flat(30, 40, 40, 8), INK.cream, { tone: -0.1, detail: planks });
+        p.paint(flat(20, 47, 64, 40), INK.adobe, { tone: 0.4, detail: small });
+        p.paint(flat(18, 45, 68, 4, -0.3), INK.cream, { tone: 0.2 });
+        p.paint(flat(36, 49, 28, 38), INK.egypt).paint(ogive(50, 53, 11, 87), INK.cream).paint(ogive(50, 60, 8, 87), INK.leather, { detail: planks });
+        for (const x of [28, 73]) p.paint(ogive(x, 60, 4, 76), INK.black, { tone: -0.4 });
+        minaret(p, 14, 4, 88, INK.adobe);
+      },
+      // 지붕이 판판한 집과 대추야자
+      (p) => {
+        p.paint(flat(44, 22, 38, 30), INK.adobe, { tone: 0.1 });
+        p.paint(flat(42, 19, 42, 5, -0.3), INK.adobe, { tone: 0.7 });
+        for (const x of [54, 72]) p.paint(ogive(x, 30, 3.6, 42), INK.black, { tone: -0.4 });
+        p.paint(flat(12, 44, 40, 43), INK.cream, { tone: -0.3 });
+        p.paint(flat(10, 41, 44, 5, -0.3), INK.cream, { tone: 0.3 });
+        dome(p, 31, 26, 10, 15, INK.cream);
+        for (const x of [20, 43]) p.paint(ogive(x, 52, 3.6, 64), INK.black, { tone: -0.4 });
+        p.paint(ogive(32, 63, 6, 87), INK.egypt, { tone: -0.6, detail: planks });
+        p.paint(flat(52, 62, 24, 25), INK.adobe, { tone: 0.3 }).paint(flat(50, 59, 28, 5, -0.3), INK.adobe, { tone: 0.8 });
+        p.paint(ogive(64, 69, 5, 87), INK.leather, { detail: planks });
+        palm(p, 82, 87);
+      },
+    ],
+  },
+};
+
+// 성 안의 자리에 돌려 쓰는 건물 번호. 큰 건물(0)은 드물고 집은 흔하다.
+export const HOUSES = { west: [0, 1, 2, 2], classic: [0, 1, 1, 1], islam: [0, 1, 1] };
+
+// sides는 이웃 여덟 칸(위부터 시계 방향), pick은 건물 번호다.
+export function castle(sides, name, pick = 0) {
+  const { ink, tone = 0, detail, merlon, band, tower, gate, houses } = STYLES[name];
+  const [n, , e, , s, , w] = [...sides].map((mark) => mark === '1');
+  const p = new Pixels();
+  p.paint(FULL, ink, {
+    tone: tone + 0.3,
+    detail: (x, y) => (cloud(x, y, 12, 9) - 0.5) * 1.1 + (noise(Math.floor(x), Math.floor(y), 9) - 0.5) * 0.6,
+  });
+  if (s) {
+    const house = new Pixels();
+    houses[pick](house);
+    p.darken(ellipse(50, 87, 42, 6)).over(house.finish(1));
+    if (!n) p.paint(flat(0, 0, SIZE, 6, -0.3), ink, { tone, detail });
+    if (!w) p.paint(flat(0, 0, 6, SIZE), ink, { tone, detail });
+    if (!e) p.paint(flat(SIZE - 6, 0, 6, SIZE), ink, { tone, detail });
+    return p;
+  }
+  const wall = new Pixels();
+  // 성가퀴가 바닥에 묻히지 않게 그 뒤를 어둡게 한다.
+  wall.paint(flat(0, 15, SIZE, 14), ink, { tone: tone - 1.3, edge: false });
+  wall.paint(flat(0, 30, SIZE, 60), ink, { tone, detail });
+  wall.paint(flat(0, 26, SIZE, 5, -0.5), ink, { tone: tone + 0.4 });
+  for (let x = 2; x < SIZE; x += 12) merlon(wall, x);
+  band?.(wall);
+  wall.paint(flat(0, 88, SIZE, 8), INK.sand, { tone: -0.6, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.2 });
+  // 성문은 성벽의 왼쪽 끝 칸이나 홀로 선 칸에 둔다.
+  if (!w) gate(wall, e ? 62 : 48);
+  if (!w) tower(wall, 1);
+  if (!e) tower(wall, SIZE - 27);
+  return p.over(wall);
+}

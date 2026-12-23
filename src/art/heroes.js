@@ -479,6 +479,43 @@ function lishimin(p, team) {
   p.paint(limb(53, 43, 4.4, 76, 34, 3.6), team, { tone: 0.6 }).paint(limb(69, 36.8, 3.8, 73, 35.2, 3.7), INK.black, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
 }
 
+// ---- 살라딘: 흰 터번을 두른 노란 뾰족 투구, 누비 갑옷 카자간드, 반달칼과 노란 깃발, 흰말
+
+function saladinHead(p, team) {
+  // 등 뒤로 날리는 터번 끝
+  p.paint(curve([[32, 22], [18, 24], [6, 34], [0, 48], [9, 44], [18, 36], [32, 31]]), INK.snow, { tone: 0.1, detail: (x, y) => (Math.floor(x + y) % 6 === 0 ? -1 : 0.2) });
+  p.paint(curve([[29, 28], [22, 42], [23, 55], [36, 59], [42, 48], [40, 30]]), INK.steel, { tone: -0.2, detail: (x, y) => ((Math.floor(x) + Math.floor(y / 2) * 2) % 4 === 0 ? -1.2 : 0.2) });
+  face(p);
+  beard(p, [[38, 40], [46, 45], [54, 43], [66, 38], [64, 50], [57, 59], [50, 57], [42, 51]]);
+  p.paint(limb(51, 42, 1.6, 45, 44, 1.2), INK.hair).paint(limb(57, 42, 1.6, 64, 43, 1.2), INK.hair);
+  p.paint(curve([[31, 20], [35, 7], [44, -2], [49, -9], [54, -2], [62, 7], [65, 19], [48, 16]]), INK.yellow, { tone: 0.4, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.1) }).paint(limb(49, -8, 1.6, 49, -14, 1.1), INK.bronze, { tone: 1 });
+  p.paint(curve([[25, 30], [25, 18], [36, 11], [58, 10], [70, 17], [71, 27], [56, 27], [40, 31]]), INK.snow, { tone: 0.5, detail: (x, y) => (Math.floor(y + x * 0.35) % 6 === 0 ? -1.3 : 0.1) });
+  p.paint(ellipse(58, 19, 4, 4.6), INK.bronze, { tone: 1 }).paint(ellipse(58, 19, 2.2, 2.6), team, { tone: 1 });
+}
+function saladinBody(p, team) {
+  p.paint(curve([[34, 47], [62, 47], [66, 58], [66, 74], [30, 74], [30, 58]]), INK.yellow, { tone: 0.3, detail: (x, y) => ((Math.floor(x + y) % 8 === 0 || Math.floor(x - y + 200) % 8 === 0) ? -1.1 : 0.1) });
+  p.paint(limb(48, 48, 1.8, 48, 74, 1.8), INK.bronze, { tone: 0.7 });
+  for (const y of [52, 58, 64]) for (const x of [39, 57]) p.paint(ellipse(x, y, 1.5, 1.5), INK.bronze, { tone: 1.2 });
+  p.paint(limb(31, 69, 2.8, 65, 69, 2.8), team, { tone: 0.7 }).paint(ellipse(48, 69, 3.6, 3.2), INK.bronze, { tone: 1 });
+}
+function saladin(p, team) {
+  // 뒤에 세운 노란 깃발
+  p.paint(limb(14, 80, 1.6, 14, 4, 1.6), INK.leather, { tone: 0.8 }).paint(ellipse(14, 2, 3, 3.4), INK.bronze, { tone: 1 });
+  p.paint(curve([[13, 7], [2, 5], [-9, 9], [-7, 21], [-10, 34], [1, 31], [13, 35]], { round: 0.5 }), INK.yellow, { tone: 0.4, detail: (x) => (Math.floor(x) % 8 < 2 ? -0.8 : 0.1) }).paint(limb(-7, 20, 2, 12, 21, 2), team, { tone: 0.4 });
+  horse(p, team, INK.snow, { mane: INK.silver, cloth: INK.bronze });
+  p.place(0.76, 4, 1);
+  saladinBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.cream).paint(ellipse(51, 68, 5.6, 3.4), INK.rome, { tone: 0.4 });
+  p.place(0.76, 4, 1);
+  saladinHead(p, team);
+  p.place();
+  // 치켜든 반달칼과 둥근 방패
+  p.paint(curve([[74, 40], [84, 32], [90, 18], [88, 2], [95, 16], [94, 32], [86, 42], [77, 46]]), INK.steel, { tone: 0.8 }).paint(limb(72, 39, 1.8, 79, 47, 1.8), INK.bronze, { tone: 1 });
+  p.paint(limb(53, 43, 4.4, 71, 45, 3.6), INK.yellow, { tone: 0.6 }).paint(ellipse(74, 44, 3.4, 3.3), INK.tan, { tone: 0.5 });
+  p.paint(ellipse(33, 52, 8.6, 9.6), INK.bronze, { tone: 0.6 }).paint(ellipse(33, 52, 6.6, 7.6), team, { tone: 0.4 }).paint(ellipse(33, 52, 2.6, 2.8), INK.bronze, { tone: 1 });
+}
+
 export const HEROES = {
   lishimin: {
     draw: lishimin,
@@ -569,6 +606,15 @@ export const HEROES = {
     },
     // 李
     flag: { ink: INK.royal, edge: INK.goryeo, mark: ['....#....', '#########', '...###...', '..#.#.#..', '##..#..##', '.#######.', '.....##..', '....#....', '#########', '....#....', '..##.....'] },
+  },
+  saladin: {
+    draw: saladin,
+    bust(p, team) {
+      saladinBody(p, team);
+      saladinHead(p, team);
+    },
+    // 노란 바탕의 독수리. 카이로 성벽에 새겨진 독수리를 본떴다.
+    flag: { ink: INK.yellow, edge: INK.ayyubid, mark: ['...##....', '..####...', '....##...', '#..###..#', '##.###.##', '#########', '#########', '##.###.##', '...###...', '..#####..', '.#.#.#.#.'] },
   },
   napoleon: {
     draw: napoleon,

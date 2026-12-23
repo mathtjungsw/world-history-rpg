@@ -6,6 +6,7 @@ import { steps as genghisSteps } from './scenario-genghis.js';
 import { steps as hannibalSteps } from './scenario-hannibal.js';
 import { steps as lishiminSteps } from './scenario-lishimin.js';
 import { steps as napoleonSteps } from './scenario-napoleon.js';
+import { steps as saladinSteps } from './scenario-saladin.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
@@ -168,5 +169,19 @@ export const chronicles = [
     note: '안문의 깃발에서 호뢰관의 큰 승리와 현무문의 새벽을 지나 천카간의 자리와 안시성의 눈길까지, 당 태종 이세민의 한평생',
     saveKey: 'yeoljeon-lishimin',
     steps: lishiminSteps,
+  },
+  {
+    id: 'saladin',
+    name: '살라딘',
+    years: '1137?~1193년',
+    life: [1137, 1193],
+    home: { name: '다마스쿠스', lon: 36.3, lat: 33.5 },
+    era: '십자군 전쟁, 아이유브 왕조의 시작',
+    place: '이집트와 시리아, 하틴, 예루살렘, 아크레',
+    about: '갈라진 이집트와 시리아를 묶고 예루살렘을 되찾은 술탄. 사자심왕 리처드와 맞섰다.',
+    side: 'ayyubid',
+    note: '가기 싫던 이집트 길에서 하틴의 뜨거운 언덕과 예루살렘의 성문을 지나 리처드와의 세 해, 그리고 금화 한 닢까지, 술탄 살라딘의 한평생',
+    saveKey: 'yeoljeon-saladin',
+    steps: saladinSteps,
   },
 ];

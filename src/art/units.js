@@ -1,6 +1,6 @@
 import { INK } from './palette.js';
 import { Pixels, curve, ellipse, limb, shape } from './pixels.js';
-import { HEADGEAR } from './headgear.js';
+import { HEADGEAR, TURBANS, scholar } from './headgear.js';
 import { HEROES } from './heroes.js';
 import { SHIPS } from './ships.js';
 import * as modern from './units-modern.js';
@@ -115,7 +115,7 @@ function helmet(p, team, general) {
 }
 
 function headband(p, team, general) {
-  if (RIDERS.has(team) || [INK.khwarezm, INK.persia, INK.india].includes(team) || modern.MODERN.has(team)) {
+  if (RIDERS.has(team) || [INK.khwarezm, INK.persia, INK.india, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader].includes(team) || modern.MODERN.has(team)) {
     helmet(p, team, false);
     return;
   }
@@ -261,9 +261,12 @@ function strategist(p, team, general) {
   // 허리에 낀 죽간
   p.paint(shape([[22, 60], [35, 57], [37, 69], [24, 72]], { round: 0.5 }), INK.bamboo, { detail: (x) => (Math.floor(x) % 3 === 0 ? -1.2 : 0) });
   face(p);
-  p.paint(ellipse(46, 25, 20, 16), INK.hair, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 34, tone: 0.3 });
-  p.paint(shape([[30, 18], [33, 2], [58, 2], [62, 18]], { round: 0.6 }), INK.black, { tone: 0.8 });
-  p.paint(limb(28, 19, 2.6, 64, 19, 2.6), general ? INK.bronze : team, { tone: 0.6 });
+  if (TURBANS.has(team)) scholar(p, team, general);
+  else {
+    p.paint(ellipse(46, 25, 20, 16), INK.hair, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 34, tone: 0.3 });
+    p.paint(shape([[30, 18], [33, 2], [58, 2], [62, 18]], { round: 0.6 }), INK.black, { tone: 0.8 });
+    p.paint(limb(28, 19, 2.6, 64, 19, 2.6), general ? INK.bronze : team, { tone: 0.6 });
+  }
   p.paint(curve([[56, 45], [61, 46], [60, 56], [56, 60], [54, 53]]), INK.hair, { tone: 0.4 });
   p.paint(limb(76, 62, 1.8, 78, 46, 1.8), INK.leather);
   for (const [x, y, turn] of [[66, 34, -38], [73, 28, -14], [82, 28, 12], [89, 34, 36]]) p.paint(ellipse(x, y, 4.8, 13, turn), INK.cream, { tone: 0.5 });
@@ -280,13 +283,14 @@ function healer(p, team, general) {
   p.paint(limb(37, 48, 3.4, 59, 48, 3.4), team, { tone: 0.5 });
   face(p);
   if (RIDERS.has(team)) riderHelmet(p, team, false);
+  else if (TURBANS.has(team)) scholar(p, team, general);
   else {
     p.paint(ellipse(46, 24, 20, 16.5), INK.cream, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 32, tone: 0.2 });
     p.paint(limb(28, 27, 3, 66, 26, 3), team, { tone: 0.6 });
   }
   if (RIDERS.has(team)) p.paint(ellipse(56, 16, 3.6, 3.6), general ? INK.bronze : INK.cream, { tone: 0.9 });
-  else if (!WEST.has(team)) p.paint(ellipse(33, 9, 6, 5), general ? INK.bronze : team, { tone: 0.5 });
-  else if (general) p.paint(ellipse(48, 18, 4.5, 4.5), INK.bronze, { tone: 0.8 });
+  else if (!WEST.has(team) && !TURBANS.has(team)) p.paint(ellipse(33, 9, 6, 5), general ? INK.bronze : team, { tone: 0.5 });
+  else if (general && WEST.has(team)) p.paint(ellipse(48, 18, 4.5, 4.5), INK.bronze, { tone: 0.8 });
   // 허리에 찬 호리병
   p.paint(ellipse(35, 71, 5.4, 5.6), INK.bamboo, { tone: 0.6 }).paint(ellipse(35, 63.5, 3.4, 3.6), INK.bamboo, { tone: 0.8 });
   // 약초를 묶은 지팡이

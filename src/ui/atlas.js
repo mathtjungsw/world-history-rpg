@@ -8,7 +8,7 @@ const SMALL = 24;
 const GAP = 4;
 const DOT = 5;
 const ROUNDS = 60;
-const MORE = 240; // 겹치는 이름이 남으면 여기까지 더 해 본다.
+const MORE = 900; // 겹치는 이름이 남으면 여기까지 더 해 본다.
 const STUCK = 1000;
 const REACH = 120;
 // 글꼴이 달라도 겹치지 않게 이름표의 너비를 글자 수로 정한다.
