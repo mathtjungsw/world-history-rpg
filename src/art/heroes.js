@@ -358,6 +358,48 @@ function yiseonggye(p, team) {
   p.paint(limb(53, 43, 4.4, 76, 34, 3.6), team, { tone: 0.5 }).paint(limb(69, 36.8, 3.8, 73, 35.2, 3.7), INK.black, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
 }
 
+// ---- 유비: 푸른 옥을 박은 관과 길게 늘어진 귀, 금빛 겉옷, 두 손에 나누어 든 쌍검과 흰 이마의 말 적로
+
+function liubeiHead(p) {
+  face(p);
+  beard(p, [[46, 45], [54, 47], [61, 45], [60, 53], [55, 59], [50, 53]]);
+  p.paint(limb(50, 43, 1.3, 44, 46, 1), INK.hair).paint(limb(57, 43, 1.3, 64, 45, 1), INK.hair);
+  p.paint(ellipse(46, 25, 20, 16), INK.hair, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 33, tone: 0.3 });
+  // 어깨에 닿을 듯 늘어진 귀
+  p.paint(ellipse(33, 39, 4.6, 10), INK.skin, { tone: 0.5 }).paint(ellipse(33.4, 38, 1.6, 5.4), INK.skin, { tone: -1.2 });
+  p.paint(shape([[33, 16], [36, 2], [47, -4], [58, 2], [61, 16]], { round: 0.7 }), INK.leaf, { tone: 0.3, detail: (x) => (Math.floor(x) % 6 === 0 ? -1.2 : 0.2) });
+  p.paint(limb(28, 19, 2.8, 66, 18, 2.8), INK.bronze, { tone: 0.7 }).paint(limb(22, 9, 1.6, 72, 7, 1.6), INK.bronze, { tone: 1 }).paint(ellipse(52, 17, 3.6, 3.4), INK.leaf, { tone: 1.4 });
+}
+
+function liubeiBody(p, team) {
+  body(p, team, INK.bronze);
+  p.paint(curve([[31, 45], [48, 45], [66, 47], [64, 54], [50, 53], [33, 57]]), INK.yellow, { tone: 0.8 }).paint(limb(33, 67, 2.8, 63, 67, 2.8), INK.leaf, { tone: 0.6 }).paint(ellipse(48, 67, 4, 3.4), INK.bronze, { tone: 1.1 });
+}
+
+const twinBlade = (p, [x, y], [tx, ty]) => {
+  const long = Math.hypot(tx - x, ty - y); const nx = -(ty - y) / long; const ny = (tx - x) / long;
+  p.paint(shape([[x + nx * 2.4, y + ny * 2.4], [tx, ty], [x - nx * 2.4, y - ny * 2.4]], { round: 0.5 }), INK.steel, { tone: 1 });
+  p.paint(limb(x + nx * 5, y + ny * 5, 1.7, x - nx * 5, y - ny * 5, 1.7), INK.bronze, { tone: 1 }).paint(limb(x, y, 1.7, x - (tx - x) / long * 7, y - (ty - y) / long * 7, 1.7), INK.rome, { tone: 0.6 });
+};
+
+function liubei(p, team) {
+  p.paint(curve([[34, 38], [22, 34], [10, 40], [0, 37], [4, 52], [-1, 63], [14, 61], [26, 64], [38, 58]]), INK.yellow, { tone: 0.6, detail: (x, y) => (Math.floor(y + x * 0.3) % 7 < 1.4 ? -1 : 0.1) });
+  twinBlade(p, [28, 48], [9, 12]);
+  horse(p, team, INK.horse, { mane: INK.hair, cloth: INK.yellow });
+  // 적로의 흰 이마
+  p.paint(limb(80, 33, 2.4, 87, 42, 1.8), INK.snow, { tone: 1 });
+  p.place(0.76, 4, 1);
+  liubeiBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.leather).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.6 });
+  p.place(0.76, 4, 1);
+  liubeiHead(p);
+  p.place();
+  p.paint(limb(33, 42, 4.2, 28, 49, 3.6), team, { tone: 0.1 }).paint(ellipse(28, 49, 3.4, 3.2), INK.skin, { tone: 0.4 });
+  twinBlade(p, [68, 40], [92, 4]);
+  p.paint(limb(51, 43, 4.4, 66, 42, 3.6), team, { tone: 0.5 }).paint(ellipse(68, 41, 3.6, 3.4), INK.skin, { tone: 0.5 });
+}
+
 // ---- 조조: 금빛 비녀를 꽂은 비단 관, 긴 수염, 바람에 날리는 붉은 겉옷, 흰 안장의 검은 말 절영, 비껴든 긴 삭
 
 function caocaoHead(p, team) {
@@ -721,6 +763,15 @@ export const HEROES = {
     },
     // 唐
     flag: { ink: INK.black, edge: INK.yellow, mark: ['....#....', '.########', '.#..#....', '.#.#####.', '.########', '.#.#####.', '.#..#....', '.#.......', '.#.#####.', '#..#...#.', '#..#####.'] },
+  },
+  liubei: {
+    draw: liubei,
+    bust(p, team) {
+      liubeiBody(p, team);
+      liubeiHead(p);
+    },
+    // 劉
+    flag: { ink: INK.leaf, edge: INK.yellow, mark: ['..#.....#', '#.#.#.#.#', '#.###.#.#', '#.#.#.#.#', '.#...##.#', '..#...#.#', '.###..#.#', '..#...#.#', '#.#.#...#', '..#.....#', '#####..##'] },
   },
   caocao: {
     draw: caocao,

@@ -108,7 +108,7 @@ export const jiameng = fight('곽준의 한 해', 'warlord', `
   rrrrrrrrrrrr`, {
   name: '유장', me: [['huojun', 6, 4]],
   foe: [['fujin', 10, 5, 3, 'hold'], ['xiangcun', 9, 4, 3], ['infantry', 6, 7], ['infantry', 5, 1], ['infantry', 7, 1], ['spear', 10, 4], ['spear', 1, 4], ['archer', 9, 7], ['archer', 2, 7]],
-  size: [3, 4], spots: [[6, 5], [5, 5], [7, 5]], choose: 'huoduo zhuoying xiahoulan',
+  size: [3, 4], spots: [[6, 5], [5, 5], [7, 5]], choose: 'zhuoying xiahoulan jianyong',
   win: 'xiangcun',
   turns: [
     [1, [], S('곽준전')(null, '유장의 장수 부금과 향존이 만여 명을 이끌고 낭수를 거슬러 와서 곽준을 에워쌌으나, 한 해가 되도록 함락하지 못했다. 성안의 군사는 겨우 수백이었다.'), S('곽준전')('huojun', '내 머리는 얻을 수 있어도 성은 얻을 수 없다.')],
@@ -264,9 +264,9 @@ export const chengduSiege = fight('성도에 온 마초', 'warlord', `
   f......f......f
   ff...........ff`, {
   name: '유장', me: [['liubei', 7, 8], ['machao', 3, 8]],
-  foe: [['wuyiShu', 7, 4, 4], ['liuzhang', 7, 1, 2, 'guard'], ['spear', 6, 3, 0, 'hold'], ['spear', 8, 3, 0, 'hold'], ['infantry', 5, 5], ['infantry', 9, 5], ['cavalry', 3, 4], ['cavalry', 11, 4], ['archer', 6, 2, 0, 'hold'], ['archer', 8, 2, 0, 'hold']],
+  foe: [['zhangyi', 7, 4, 4], ['liuzhang', 7, 1, 2, 'guard'], ['spear', 6, 3, 0, 'hold'], ['spear', 8, 3, 0, 'hold'], ['infantry', 5, 5], ['infantry', 9, 5], ['cavalry', 3, 4], ['cavalry', 11, 4], ['archer', 6, 2, 0, 'hold'], ['archer', 8, 2, 0, 'hold']],
   size: [7, 8], spots: [[6, 8], [8, 8], [6, 7], [8, 7], [7, 7], [9, 8]], choose: 'zhangfei zhaoyun zhugeliang huangzhong weiyan fazheng madai yanyan liyan',
-  win: 'wuyiShu',
+  win: 'zhangyi',
   turns: [
     [1, [], S('마초전')(null, '유비가 성도를 에워쌌다는 말을 듣고 마초가 몰래 항복하는 글을 보냈다. 유비가 사람을 보내 맞으니 군사를 이끌고 성 아래에 이르렀다. 성안이 두려워 떨었다.')],
     [4, [startle('warlord')], S('유이목전')(null, '성안에는 날랜 군사가 아직 3만이 있고 곡식과 비단이 한 해를 버틸 만했다. 관리와 백성이 모두 죽기로 싸우려 했다.')],

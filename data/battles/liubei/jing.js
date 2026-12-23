@@ -183,7 +183,7 @@ export const redCliff = sail('적벽의 동남풍', 'wei', `
   mmsssssssssf..
   mmmssssssss...`, {
   theme: 'night', ours: '유비와 손권', me: [['liubei', 1, 5], ['zhouyu', 2, 4]],
-  foe: [['caocao', 12, 4, 4, 'hold'], ['caimao', 8, 4, 3], ['nuseon', 7, 3], ['nuseon', 7, 6], ['nuseon', 9, 2], ['nuseon', 9, 7], ['kwaeseon', 6, 2], ['kwaeseon', 6, 7], ['nuseon', 9, 4, 0, 'hold'], ['nuseon', 9, 5, 0, 'hold']],
+  foe: [['caocao', 10, 4, 4, 'hold'], ['caimao', 8, 4, 3], ['nuseon', 7, 3], ['nuseon', 7, 6], ['nuseon', 9, 2], ['nuseon', 9, 7], ['kwaeseon', 6, 2], ['kwaeseon', 6, 7], ['nuseon', 9, 4, 0, 'hold'], ['nuseon', 9, 5, 0, 'hold']],
   size: [7, 8], spots: [[2, 5], [2, 6], [1, 4], [2, 3], [3, 5], [1, 6]], choose: 'huanggai guanyu zhangfei zhugeliang zhaoyun ganning liuqi lusu',
   win: 'caimao', bonus: 9,
   turns: [
@@ -217,7 +217,7 @@ export const huarongChase = fight('한발 늦은 화용도', 'wei', `
 });
 
 // 강릉의 북쪽 길. 관우가 길을 끊고 이통이 뚫으러 왔다.
-export const northRoad = fight('끊어진 북쪽 길', 'wei', `
+export const cutRoad = fight('끊어진 북쪽 길', 'wei', `
   mmf......fmmm
   mf........fmm
   f..........fm
@@ -277,7 +277,7 @@ export const wuling = fight('무릉의 금선', 'warlord', `
   mmf.....ccc.
   mmmf.....rrr`, {
   name: '무릉', me: [['liubei', 1, 4]],
-  foe: [['jinxuan', 10, 4, 3, 'hold'], ['spear', 7, 5, 0, 'guard'], ['spear', 6, 4], ['infantry', 6, 6], ['archer', 9, 3, 0, 'hold'], ['archer', 9, 7, 0, 'hold'], ['tribe', 4, 1], ['tribe', 4, 8], ['infantry', 9, 5, 0, 'hold']],
+  foe: [['jinxuan', 10, 4, 3, 'hold'], ['spear', 7, 5, 0, 'guard'], ['spear', 6, 4], ['infantry', 6, 6], ['archer', 9, 3, 0, 'hold'], ['archer', 9, 7, 0, 'hold'], ['infantry', 4, 1, 0, 'advance', '무릉 산사람'], ['infantry', 4, 8, 0, 'advance', '무릉 산사람'], ['infantry', 9, 5, 0, 'hold']],
   size: [5, 6], spots: [[2, 4], [1, 5], [2, 5], [2, 3], [2, 6]], choose: 'zhangfei guanyu zhugeliang zhaoyun liufeng mifang chendao',
   win: 'jinxuan', bonus: 11,
   turns: [

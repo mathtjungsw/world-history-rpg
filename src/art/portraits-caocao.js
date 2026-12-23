@@ -23,7 +23,7 @@ function scarf(p, cloth) {
   p.paint(curve([[25, 30], [28, 10], [38, 0], [58, 0], [68, 10], [71, 30], [48, 25]]), cloth, { tone: 0.5, detail: (x) => (Math.floor(Math.abs(x - 48)) % 10 === 0 ? -1.2 : 0.1) });
 }
 // 이마에 질끈 맨 누런 두건
-function yellowCloth(p) {
+export function yellowCloth(p) {
   p.paint(curve([[68, 26], [84, 26], [92, 40], [84, 40], [90, 54], [78, 46], [70, 36]]), INK.yellow, { tone: 0 });
   p.paint(curve([[24, 37], [26, 18], [38, 8], [58, 8], [70, 18], [72, 37], [48, 29]]), INK.yellow, { tone: 0.5, detail: (x, y) => (Math.floor(y + Math.abs(x - 48) * 0.4) % 8 === 0 ? -1.2 : 0.1) });
 }
@@ -47,21 +47,21 @@ function lionHelm(p) {
   for (const side of [-1, 1]) p.paint(ellipse(48 + side * 7, 15, 3, 2.4), INK.black).paint(ellipse(48 + side * 14, 6, 4, 4), INK.bronze, { tone: 0.6 });
   p.paint(ellipse(48, 21, 4, 3), INK.black, { tone: 0.6 });
 }
-const plate = (metal) => (p, team) => armor(p, team, metal);
-const gown = (cloth) => (p, team) => robe(p, cloth ?? team);
-const coat = (p, team) => furCoat(p, team);
-const tribal = (p, team) => deel(p, team, INK.leather, INK.hide);
-const iron = (metal, plume, trim) => (p, team) => helm(p, metal, plume ?? team, trim);
-const worn = (name, metal = INK.iron) => (p, team) => HAT[name](p, team, metal, INK.hair);
-const cap = (cloth, trim) => (p, team) => guan(p, cloth ?? team, trim);
-const folded = (cloth) => (p, team) => scarf(p, cloth ?? team);
-const bare = (hair) => (p) => topknot(p, hair);
-const scarred = (x, y) => (p, team, skin) => scar(p, skin, x, y);
+export const plate = (metal) => (p, team) => armor(p, team, metal);
+export const gown = (cloth) => (p, team) => robe(p, cloth ?? team);
+export const coat = (p, team) => furCoat(p, team);
+export const tribal = (p, team) => deel(p, team, INK.leather, INK.hide);
+export const iron = (metal, plume, trim) => (p, team) => helm(p, metal, plume ?? team, trim);
+export const worn = (name, metal = INK.iron) => (p, team) => HAT[name](p, team, metal, INK.hair);
+export const cap = (cloth, trim) => (p, team) => guan(p, cloth ?? team, trim);
+export const folded = (cloth) => (p, team) => scarf(p, cloth ?? team);
+export const bare = (hair) => (p) => topknot(p, hair);
+export const scarred = (x, y) => (p, team, skin) => scar(p, skin, x, y);
 const patch = (p) => { p.line(INK.black, 1, 24, 36, 70, 54, 2); p.paint(ellipse(38, 47, 6.5, 5.5), INK.black, { tone: 0.6 }); };
-const pole = (p) => p.paint(limb(84, 14, 1.8, 80, 100, 1.8), INK.leather, { tone: 0.6 }).paint(shape([[85, -4], [90, 8], [85, 20], [80, 8]], { round: 0.8 }), INK.steel, { tone: 0.6 });
-const twin = (p) => { for (const side of [-1, 1]) p.paint(limb(48 + side * 40, 16, 1.8, 48 + side * 30, 100, 1.8), INK.leather, { tone: 0.6 }).paint(shape([[48 + side * 41, -4], [48 + side * 46, 10], [48 + side * 40, 20], [48 + side * 35, 10]], { round: 0.7 }), INK.steel, { tone: 0.7 }).paint(curve([[48 + side * 40, 20], [48 + side * 48, 14], [48 + side * 49, 26], [48 + side * 40, 28]]), INK.steel, { tone: 0.3 }); };
-const bow = (p) => p.paint(curve([[82, 6], [95, 26], [91, 54], [95, 80], [83, 98], [88, 76], [85, 54], [89, 28]]), INK.leather, { tone: 0.6 });
-const fan = (p) => p.paint(limb(76, 98, 1.8, 80, 76, 1.8), INK.leather).paint(curve([[80, 80], [68, 68], [70, 52], [82, 46], [93, 54], [93, 70]]), INK.snow, { tone: 0.4, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.2 : 0.2) });
+export const pole = (p) => p.paint(limb(84, 14, 1.8, 80, 100, 1.8), INK.leather, { tone: 0.6 }).paint(shape([[85, -4], [90, 8], [85, 20], [80, 8]], { round: 0.8 }), INK.steel, { tone: 0.6 });
+export const twin = (p) => { for (const side of [-1, 1]) p.paint(limb(48 + side * 40, 16, 1.8, 48 + side * 30, 100, 1.8), INK.leather, { tone: 0.6 }).paint(shape([[48 + side * 41, -4], [48 + side * 46, 10], [48 + side * 40, 20], [48 + side * 35, 10]], { round: 0.7 }), INK.steel, { tone: 0.7 }).paint(curve([[48 + side * 40, 20], [48 + side * 48, 14], [48 + side * 49, 26], [48 + side * 40, 28]]), INK.steel, { tone: 0.3 }); };
+export const bow = (p) => p.paint(curve([[82, 6], [95, 26], [91, 54], [95, 80], [83, 98], [88, 76], [85, 54], [89, 28]]), INK.leather, { tone: 0.6 });
+export const fan = (p) => p.paint(limb(76, 98, 1.8, 80, 76, 1.8), INK.leather).paint(curve([[80, 80], [68, 68], [70, 52], [82, 46], [93, 54], [93, 70]]), INK.snow, { tone: 0.4, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.2 : 0.2) });
 const bells = (p) => { for (const x of [34, 48, 62]) p.paint(ellipse(x, 84, 3.6, 4), INK.bronze, { tone: 1 }).dot(INK.black, 0, x - 1, 85, 2, 2); };
 const beads = (p) => { for (const [x, y] of [[33, 78], [38, 84], [45, 88], [53, 88], [60, 84], [65, 78]]) p.paint(ellipse(x, y, 2.6, 2.6), INK.leather, { tone: 1 }); };
 
