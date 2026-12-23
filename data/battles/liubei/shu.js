@@ -107,7 +107,7 @@ export const jiameng = fight('곽준의 한 해', 'warlord', `
   rrrr....rrrr
   rrrrrrrrrrrr`, {
   name: '유장', me: [['huojun', 6, 4]],
-  foe: [['fujin', 10, 5, 3, 'hold'], ['xiangcun', 9, 4, 3], ['infantry', 6, 7], ['infantry', 5, 1], ['infantry', 7, 1], ['spear', 10, 4], ['spear', 1, 4], ['archer', 9, 7], ['archer', 2, 7]],
+  foe: [['fujin', 10, 5, 3, 'hold'], ['xiangcun', 9, 4, 3], ['infantry', 5, 1], ['infantry', 7, 1], ['spear', 10, 4]],
   size: [2, 3], spots: [[6, 5], [5, 5], [7, 5]], choose: 'zhuoying xiahoulan jianyong',
   win: 'xiangcun',
   turns: [
@@ -175,7 +175,7 @@ export const jiangzhou = fight('강주의 엄안', 'warlord', `
   mf......rrrr
   mmf....rrrrr`, {
   name: '유장', me: [['zhangfei', 1, 5]],
-  foe: [['yanyan', 6, 5, 5, 'hold'], ['spear', 4, 5], ['spear', 4, 6], ['infantry', 3, 3], ['infantry', 3, 8], ['archer', 5, 4, 0, 'hold'], ['archer', 5, 7, 0, 'hold'], ['cavalry', 9, 4], ['cavalry', 9, 7]],
+  foe: [['yanyan', 6, 5, 5, 'hold'], ['spear', 4, 5], ['spear', 4, 6], ['infantry', 3, 3], ['archer', 5, 4, 0, 'hold'], ['archer', 5, 7, 0, 'hold'], ['cavalry', 9, 4]],
   size: [4, 5], spots: [[2, 5], [2, 6], [1, 6], [1, 4]], choose: 'liufeng zhugeliang chendao mifang leitong',
   win: 'yanyan', bonus: 10,
   turns: [
@@ -220,7 +220,7 @@ export const deyang = fight('덕양 길의 장예', 'warlord', `
   mmf........fm
   mmmf......fmm`, {
   name: '유장', me: [['zhangfei', 1, 5], ['yanyan', 2, 5]],
-  foe: [['zhangyi', 10, 5, 4, 'hold'], ['spear', 7, 4], ['spear', 7, 6], ['infantry', 8, 3], ['infantry', 8, 7], ['cavalry', 9, 1], ['cavalry', 9, 9], ['archer', 9, 5], ['archer', 11, 4]],
+  foe: [['zhangyi', 10, 5, 4, 'hold'], ['spear', 7, 4], ['spear', 7, 6], ['infantry', 8, 3], ['cavalry', 9, 1], ['archer', 9, 5], ['archer', 11, 4]],
   size: [5, 6], spots: [[1, 4], [1, 6], [2, 4], [2, 6]], choose: 'zhugeliang liufeng chendao leitong mifang',
   win: 'zhangyi', bonus: 9,
   turns: [
@@ -287,12 +287,12 @@ export const guanyuShallows = fight('관우의 여울', 'wu', `
   f.....rrr....f
   ff....rrr...ff`, {
   theme: 'night', me: [['guanyu', 2, 4]],
-  foe: [['ganning', 9, 4, 4, 'hold'], ['lusu', 12, 5, 3, 'hold'], ['spear', 9, 3], ['spear', 9, 6], ['infantry', 10, 4], ['archer', 10, 3], ['archer', 10, 6], ['cavalry', 11, 1], ['cavalry', 11, 8]],
+  foe: [['ganning', 11, 4, 4], ['lusu', 12, 5, 3], ['spear', 9, 3], ['spear', 9, 6], ['archer', 10, 3], ['cavalry', 11, 1]],
   size: [5, 6], spots: [[2, 5], [3, 4], [1, 4], [1, 5], [3, 5]], choose: 'guanping zhoucang liaohua mifang liufeng xiahoulan',
   win: 'ganning',
   turns: [
     [1, [], S('감녕전')(null, '관우는 날랜 군사 5천을 골라 상류 십여 리의 얕은 여울로 밤에 건너려 했다. 감녕은 3백 명이 있었는데 5백을 더 얻어 막겠다고 했다.')],
-    [4, [come('ganning')], S('감녕전')('ganning', '내 기침 소리만 들어도 관우는 건너지 못할 것이오. 건너면 바로 내게 잡히리다.')],
+    [4, [], S('감녕전')('ganning', '내 기침 소리만 들어도 관우는 건너지 못할 것이오. 건너면 바로 내게 잡히리다.')],
     [7, [], S('감녕전')(null, '관우는 듣고 건너지 않고 나무를 엮어 영채를 만들었다. 지금도 이곳을 관우뢰라 부른다.')],
   ],
 });

@@ -63,7 +63,7 @@ export const xiabian = fight('돌아오지 못한 하변', 'wei', `
   mmf........fm
   mmmf......fmm`, {
   me: [['wulan', 2, 4], ['machao', 1, 5]],
-  foe: [['caohong', 10, 4, 4], ['caoxiu', 9, 5, 4], ['cavalry', 8, 2], ['cavalry', 8, 7], ['spear', 7, 4], ['spear', 7, 5], ['infantry', 9, 3], ['archer', 11, 4], ['archer', 11, 5]],
+  foe: [['caohong', 10, 4, 4], ['caoxiu', 9, 5, 4], ['cavalry', 8, 2], ['spear', 7, 4], ['spear', 7, 5], ['archer', 11, 4], ['archer', 11, 5]],
   size: [5, 6], spots: [[2, 5], [1, 4], [2, 3], [2, 6]], choose: 'leitong madai zhangfei chendao leiding',
   win: { hold: 8 },
   turns: [
@@ -158,7 +158,7 @@ export const dingjun = fight('정군산의 황충', 'wei', `
 // 한수. 조운의 빈 영채. 조조 편의 싸움을 맞은편에서 본다.
 export const emptyCamp = fight('온몸이 담력', 'wei', mirror(hanshui), {
   me: [['zhaoyun', 4, 4], ['huangzhong', 5, 6]],
-  foe: [['caocao', 12, 5, 5, 'hold'], ['xuhuang', 10, 4, 3], ['xuchu', 10, 5, 3], ['cavalry', 9, 2], ['cavalry', 9, 7], ['cavalry', 8, 4], ['spear', 11, 3], ['spear', 11, 6], ['archer', 12, 4], ['cavalry', 13, 4]],
+  foe: [['caocao', 12, 5, 5, 'hold'], ['xuhuang', 10, 4, 3], ['xuchu', 10, 5, 3], ['cavalry', 9, 2], ['cavalry', 9, 7], ['spear', 11, 3], ['archer', 12, 4]],
   size: [5, 6], spots: [[3, 4], [3, 5], [4, 5], [4, 6]], choose: 'zhangzhu zhangyiBogong chendao weiyan liufeng',
   win: { hold: 9 },
   turns: [
@@ -228,9 +228,9 @@ export const shangyong = fight('상용으로 간 유봉', 'wei', `
   rrrrr..ccc..f
   rrrr.......fm
   mmf.......fmm`, {
-  name: '상용', me: [['liufeng', 1, 5], ['mengda', 2, 6]],
-  foe: [['shentan', 10, 5, 4, 'hold'], ['shenyi', 8, 5, 3], ['spear', 6, 4], ['spear', 6, 6], ['infantry', 6, 2], ['infantry', 6, 8], ['archer', 9, 2], ['archer', 9, 8]],
-  size: [4, 5], spots: [[2, 5], [0, 5], [1, 6], [0, 6]], choose: 'lifu chendao xiahoulan zhangzhu',
+  name: '상용', me: [['liufeng', 0, 6], ['mengda', 2, 6]],
+  foe: [['shentan', 10, 5, 4, 'hold'], ['shenyi', 8, 5, 3], ['spear', 6, 4], ['infantry', 6, 2]],
+  size: [4, 5], spots: [[2, 5], [0, 5], [1, 6], [1, 5]], choose: 'lifu chendao xiahoulan zhangzhu',
   win: 'shenyi shentan',
   turns: [
     [1, [], S('유봉전')(null, '유비는 맹달 혼자 맡기 어려울까 걱정하여, 유봉에게 한중에서 면수를 타고 내려가 맹달의 군사를 거느리게 했다. 상용태수 신탐이 무리를 들어 항복했다.')],

@@ -88,7 +88,7 @@ export const sizhong = fight('네 무덤의 서황', 'wei', `
   f..m......m..f
   ff.....f....ff`, {
   me: [['guanyu', 3, 4]],
-  foe: [['xuhuang', 10, 4, 6], ['yinshu', 11, 5, 3], ['zhugai', 11, 3, 3], ['spear', 8, 3], ['spear', 8, 6], ['cavalry', 9, 2], ['cavalry', 9, 7], ['infantry', 9, 5], ['archer', 11, 6]],
+  foe: [['xuhuang', 10, 4, 6], ['yinshu', 11, 5, 3], ['zhugai', 11, 3, 3], ['spear', 8, 3], ['spear', 8, 6], ['cavalry', 9, 2], ['archer', 11, 6]],
   size: [4, 5], spots: [[3, 5], [4, 4], [4, 5], [2, 4], [2, 5]], choose: GUAN,
   win: { hold: 9 },
   turns: [
@@ -112,7 +112,7 @@ export const maicheng = fight('맥성에서 나가는 길', 'wu', `
   mmmf.....fmmm
   mmmmf...fmmmm`, {
   theme: 'night', me: [['guanyu', 7, 4], ['guanping', 7, 3]],
-  foe: [['panzhang', 3, 6, 5], ['zhuran', 10, 6, 5], ['lvmeng', 11, 4, 5, 'hold'], ['mazhongWu', 5, 8, 3], ['spear', 3, 4], ['cavalry', 9, 7], ['infantry', 5, 6], ['infantry', 9, 5], ['archer', 7, 8]],
+  foe: [['panzhang', 3, 6, 5], ['zhuran', 10, 6, 5], ['lvmeng', 11, 4, 5, 'hold'], ['mazhongWu', 5, 8, 3], ['spear', 3, 4], ['cavalry', 9, 7], ['infantry', 5, 6], ['archer', 7, 8]],
   size: [3, 4], spots: [[7, 5], [6, 5]], choose: 'zhaolei liaohua zhoucang',
   win: { hold: 7 },
   turns: [
@@ -135,13 +135,13 @@ export const shangyongLost = fight('버림받은 상용', 'wei', `
   mf.........fm
   mmmf.....fmmm`, {
   name: '위', me: [['liufeng', 5, 5]],
-  foe: [['mengda', 10, 4, 5], ['xiahoushang', 11, 5, 4, 'hold'], ['xuhuang', 9, 6, 4], ['spear', 8, 3], ['spear', 8, 7], ['cavalry', 9, 2], ['cavalry', 9, 8], ['archer', 11, 3], ['infantry', 0, 5, 0, 'hold']],
+  foe: [['mengda', 10, 4, 5], ['xiahoushang', 11, 5, 4, 'hold'], ['xuhuang', 9, 6, 4], ['spear', 8, 3], ['cavalry', 9, 2], ['infantry', 0, 5, 0, 'hold']],
   size: [3, 4], spots: [[5, 4], [5, 6], [4, 5], [3, 5]], choose: 'zhangzhu xiahoulan lifu chendao',
-  win: { hold: 8 },
+  win: { hold: 7 },
   turns: [
     [1, [], S('유봉전')(null, '유봉과 사이가 나빠지고 죄를 겁낸 맹달이 위나라에 항복했다. 위는 하후상과 서황을 맹달과 함께 보내 유봉을 쳤다.'), S('유봉전')('mengda', '옛말에 성긴 사람은 가까운 사이를 갈라놓지 못한다 했소. 그대는 한중왕에게 길 가는 사람일 뿐이오.')],
     [5, [], X('liufeng', '나는 구씨의 아들로 났으나 유씨의 아들로 살았다. 답장은 없다.')],
-    [8, [], S('유봉전')(null, '신의가 배반하여 유봉은 깨져 성도로 돌아왔다. 유비는 맹달을 핍박하고 관우를 돕지 않은 것을 꾸짖었다. 제갈량의 권고로 죽음을 내리니, 유비가 그를 위해 눈물을 흘렸다.')],
+    [7, [], S('유봉전')(null, '신의가 배반하여 유봉은 깨져 성도로 돌아왔다. 유비는 맹달을 핍박하고 관우를 돕지 않은 것을 꾸짖었다. 제갈량의 권고로 죽음을 내리니, 유비가 그를 위해 눈물을 흘렸다.')],
   ],
 });
 
@@ -230,7 +230,7 @@ export const yiling = fight('마흔 영채의 불', 'wu', `
   mmmmf...c...ff
   rrrrrrrrrrrrrr`, {
   ours: '한', theme: 'night', me: [['liubei', 9, 5]],
-  foe: [['luxun', 13, 5, 6], ['handang', 11, 2, 4], ['xusheng', 11, 9, 4], ['panzhang', 11, 6, 4], ['spear', 6, 3], ['spear', 6, 8], ['cavalry', 8, 2], ['cavalry', 8, 9], ['archer', 12, 4], ['infantry', 2, 5, 0, 'guard'], ['infantry', 2, 6, 0, 'guard']],
+  foe: [['luxun', 13, 5, 6], ['handang', 11, 2, 4], ['xusheng', 11, 9, 4], ['panzhang', 11, 6, 4], ['spear', 6, 3], ['cavalry', 8, 2], ['archer', 12, 4], ['infantry', 2, 5, 0, 'guard'], ['infantry', 2, 6, 0, 'guard']],
   size: [6, 7], spots: [[8, 5], [9, 6], [8, 6], [7, 5], [7, 6], [9, 7]], choose: 'fengxi zhangnan shamoke furong chenshi maliang xiangchong zhaorong wuban',
   win: { reach: [[0, 4], [0, 5], [0, 6], [0, 7]], to: '마안산으로 가는 길' },
   turns: [

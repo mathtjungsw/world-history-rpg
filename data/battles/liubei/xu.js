@@ -270,7 +270,7 @@ export const xiaopeiFlag = fight('조조의 깃발', 'wei', mirror(xiaopei), {
 // 하비. 관우가 홀로 남았다. 조조 편의 ‘하비의 관우’를 맞은편에서 본다.
 export const xiapiHill = fight('하비에 홀로 남은 관우', 'wei', mirror(xiapiGuan), {
   me: [['guanyu', 4, 4]],
-  foe: [['caocao', 10, 4, 4], ['zhangliao', 9, 5, 3], ['xuhuang', 9, 3, 2], ['spear', 7, 3], ['spear', 7, 6], ['cavalry', 1, 1], ['cavalry', 1, 8], ['infantry', 8, 4], ['archer', 10, 3]],
+  foe: [['caocao', 10, 4, 4], ['zhangliao', 9, 5, 3], ['xuhuang', 9, 3, 2], ['spear', 7, 3], ['spear', 7, 6], ['cavalry', 1, 1], ['cavalry', 1, 8], ['archer', 10, 3]],
   size: [3, 4], spots: [[4, 5], [3, 4], [3, 5], [4, 3]], choose: 'mizhu guanping xiahoubo chendeng',
   win: { hold: 8 },
   turns: [
