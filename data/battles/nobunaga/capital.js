@@ -1,4 +1,4 @@
-import { G, K, X, come, fight, startle, weaken } from './kit.js';
+import { G, K, X, come, fight, weaken } from './kit.js';
 
 // 1568년부터 1570년까지. 교토로 올라간 뒤 사방이 적이 되기까지. 『신장공기』 권1~권3을 따른다.
 const ARMY = 'murai shibata sakumaN niwa hashiba takigawa moriY maeda sassa ikeda';

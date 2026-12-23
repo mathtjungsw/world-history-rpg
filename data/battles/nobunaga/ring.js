@@ -1,7 +1,6 @@
 import { G, K, X, come, fight, sail, startle, weaken } from './kit.js';
 
 // 1571년부터 1573년까지. 사방에서 조여 오던 때부터 오다니까지. 『신장공기』 권4~권6을 따른다.
-const HOST = 'murai hanbei shibata sakumaN niwa hashiba takigawa akechi sassa inaba';
 
 // 1571년 5월 6일. 미노우라. 100여 기로 산 뒤를 돌아온 도키치로
 export const minoura = fight('미노우라로 달린 백 기', 'azai', `

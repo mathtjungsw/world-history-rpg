@@ -1,4 +1,4 @@
-import { G, K, X, come, fight, sail, startle, weaken } from './kit.js';
+import { G, K, X, come, fight, sail, weaken } from './kit.js';
 
 // 1578년부터 1582년까지. 철갑선에서 혼노지까지. 『신장공기』 권11~권15를 따른다.
 

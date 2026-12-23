@@ -3,7 +3,6 @@ import { G, K, X, come, fight, startle, weaken } from './kit.js';
 // 1552년부터 1567년까지. 오와리의 바보라 불리던 때부터 이나바산까지. 『신장공기』 수권을 따른다.
 // 『신장공기』 수권의 해 이름은 다른 자료와 한두 해씩 어긋난다. 여기서는 많이 쓰는 해를 따랐다.
 const FIRST = 'murai yanada sakumaN moriY maeda sassa ikeda otaG kawajiri iwamuro';
-const MINO = 'murai shibata niwa hashiba moriY maeda sassa ikeda otaG kawajiri';
 
 // 1552년 4월 17일. 아카쓰카. 『신장공기』는 1553년이라 적었다.
 export const akatsuka = fight('아카쓰카의 말들', 'imagawa', `
