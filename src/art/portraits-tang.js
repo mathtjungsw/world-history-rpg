@@ -11,7 +11,7 @@ import { armor, furCoat, hairline, robe, strands } from './portrait-parts.js';
 // ---- 모자와 투구
 
 // 당나라 사람이 두루 쓴 복두. 검은 천으로 머리를 싸고 끝을 뒤로 늘어뜨린다.
-function putou(p, cloth = INK.black, band = null) {
+export function putou(p, cloth = INK.black, band = null) {
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 18, 28], [48 + side * 32, 32], [48 + side * 37, 46], [48 + side * 34, 62], [48 + side * 29, 50], [48 + side * 24, 38]]), cloth, { tone: side < 0 ? 0.4 : 0 });
   hairline(p, 35);
   p.paint(curve([[25, 32], [27, 17], [37, 11], [59, 11], [69, 17], [71, 32], [48, 27]]), cloth, { tone: 0.8 });
@@ -20,7 +20,7 @@ function putou(p, cloth = INK.black, band = null) {
   if (band) p.paint(limb(26, 29, 2.2, 70, 29, 2.2), band, { tone: 0.8 });
 }
 // 투구 옆으로 넓게 뻗은 귀 덮개와 꼭대기의 술. 당나라 명광개의 투구를 본떴다.
-function wingHelm(p, metal, plume, trim = INK.bronze) {
+export function wingHelm(p, metal, plume, trim = INK.bronze) {
   p.paint(curve([[45, 4], [40, -4], [48, -9], [56, -4], [51, 4]]), plume, { tone: 0.7, detail: strands });
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 20, 30], [48 + side * 38, 20], [48 + side * 40, 32], [48 + side * 31, 44], [48 + side * 29, 64], [48 + side * 22, 62], [48 + side * 21, 46]]), metal, { tone: side < 0 ? 0.1 : -0.4, detail: (x, y) => (Math.floor(y) % 6 === 0 ? -1.1 : 0.1) });
   p.paint(ellipse(48, 31, 25, 25), metal, { clip: (x, y) => y < 33, tone: 0.4, detail: (x) => (Math.abs(x - 48) < 1.2 ? -1.4 : 0.1) });
@@ -34,7 +34,7 @@ function feathered(p, cloth, plume = INK.snow, trim = INK.bronze) {
   p.paint(limb(27, 30, 2.6, 69, 30, 2.6), trim, { tone: 0.7 });
 }
 // 세로로 긴 쇳조각을 이은 고구려 장수의 투구
-function strapHelm(p, metal, plume) {
+export function strapHelm(p, metal, plume) {
   p.paint(limb(48, 6, 2, 48, -4, 1.6), INK.bronze, { tone: 0.9 }).paint(curve([[48, -6], [58, -9], [70, -3], [76, 10], [66, 4], [56, 0], [48, 1]]), plume, { tone: 0.6, detail: strands });
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 24, 34], [48 + side * 29, 48], [48 + side * 25, 68], [48 + side * 16, 72], [48 + side * 20, 52], [48 + side * 18, 36]]), metal, { tone: side < 0 ? 0 : -0.4, detail: (x, y) => (Math.floor(y) % 5 === 0 ? -1.2 : 0.2) });
   p.paint(curve([[23, 36], [25, 18], [38, 6], [58, 6], [71, 18], [73, 36], [48, 32]]), metal, { tone: 0.4, detail: (x) => (Math.floor(x) % 8 === 0 ? -1.3 : 0.2) }).paint(limb(23, 35, 2.8, 73, 35, 2.8), INK.bronze, { tone: 0.6 });
@@ -47,10 +47,10 @@ function sky(p) {
 }
 const plate = (metal) => (p, team) => armor(p, team, metal);
 // 가슴에 둥근 거울 쇠를 단 명광개
-const mirror = (metal, disc = INK.steel) => (p, team) => { armor(p, team, metal); for (const x of [35, 61]) p.paint(ellipse(x, 92, 9, 8), disc, { tone: 0.8 }).paint(ellipse(x, 92, 5, 4.4), disc, { tone: 1.6 }); p.paint(limb(48, 80, 2, 48, 100, 2), team, { tone: 0.3 }); };
+export const mirror = (metal, disc = INK.steel) => (p, team) => { armor(p, team, metal); for (const x of [35, 61]) p.paint(ellipse(x, 92, 9, 8), disc, { tone: 0.8 }).paint(ellipse(x, 92, 5, 4.4), disc, { tone: 1.6 }); p.paint(limb(48, 80, 2, 48, 100, 2), team, { tone: 0.3 }); };
 const gown = (cloth) => (p, team) => robe(p, cloth ?? team);
 // 깃을 둥글게 여민 당나라 겉옷
-const round = (cloth) => (p, team) => { robe(p, cloth ?? team); p.paint(curve([[30, 74], [48, 84], [66, 74], [76, 80], [70, 104], [26, 104], [20, 80]]), cloth ?? team, { tone: 0.3 }).paint(curve([[33, 72], [48, 82], [63, 72], [66, 77], [48, 88], [30, 77]]), INK.black, { tone: 0.6 }); };
+export const round = (cloth) => (p, team) => { robe(p, cloth ?? team); p.paint(curve([[30, 74], [48, 84], [66, 74], [76, 80], [70, 104], [26, 104], [20, 80]]), cloth ?? team, { tone: 0.3 }).paint(curve([[33, 72], [48, 82], [63, 72], [66, 77], [48, 88], [30, 77]]), INK.black, { tone: 0.6 }); };
 const coat = (p, team) => furCoat(p, team);
 const tribal = (trim, collar) => (p, team) => deel(p, team, trim ?? INK.bronze, collar ?? INK.hide);
 const scaled = (metal) => (p, team) => lamellar(p, team, metal, INK.leather);
@@ -68,7 +68,7 @@ const scarred = (x, y) => (p, team, skin) => scar(p, skin, x, y);
 const pole = (p) => p.paint(limb(84, 14, 1.8, 80, 100, 1.8), INK.leather, { tone: 0.6 }).paint(shape([[85, -6], [90, 8], [85, 22], [80, 8]], { round: 0.8 }), INK.steel, { tone: 0.6 });
 const bow = (p) => p.paint(curve([[82, 6], [95, 26], [91, 54], [95, 80], [83, 98], [88, 76], [85, 54], [89, 28]]), INK.leather, { tone: 0.6 });
 const braidsAnd = (tie, more) => (p) => { more?.(p); braids(p, tie); };
-const scroll = (p) => p.paint(limb(72, 98, 4, 84, 74, 4), INK.cream, { tone: 0.5 }).paint(limb(84, 73, 2, 86, 69, 2), INK.leather);
+export const scroll = (p) => p.paint(limb(72, 98, 4, 84, 74, 4), INK.cream, { tone: 0.5 }).paint(limb(84, 73, 2, 86, 69, 2), INK.leather);
 const cup = (p) => p.paint(shape([[70, 78], [86, 78], [82, 88], [74, 88]], { round: 0.4 }), INK.bronze, { tone: 0.8 }).paint(limb(78, 88, 1.8, 78, 94, 1.8), INK.bronze, { tone: 0.5 });
 const wrinkles = (p, team, skin) => { p.line(skin, 1, 40, 36, 56, 36); for (const x of [33, 56]) p.line(skin, 1, x, 54, x + 7, 55); };
 const pins = (p) => { lady(p, INK.leaf); for (const [x, y] of [[30, 8], [66, 8], [48, 3]]) p.paint(ellipse(x, y, 3.4, 3.4), INK.rome, { tone: 0.9 }).paint(ellipse(x, y, 1.6, 1.6), INK.yellow, { tone: 1.2 }); };

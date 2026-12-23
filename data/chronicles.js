@@ -8,6 +8,7 @@ import { steps as lishiminSteps } from './scenario-lishimin.js';
 import { steps as napoleonSteps } from './scenario-napoleon.js';
 import { steps as saladinSteps } from './scenario-saladin.js';
 import { steps as jeanneSteps } from './scenario-jeanne.js';
+import { steps as wanggeonSteps } from './scenario-wanggeon.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
@@ -198,5 +199,19 @@ export const chronicles = [
     note: '동레미의 뜰에서 들은 목소리에서 오를레앙의 다리와 랭스의 왕관, 콩피에뉴의 올라간 다리와 루앙의 재판을 지나 어머니의 청까지, 잔이 실제로 한 말을 따라가는 이야기',
     saveKey: 'yeoljeon-jeanne',
     steps: jeanneSteps,
+  },
+  {
+    id: 'wanggeon',
+    name: '왕건',
+    years: '877~943년',
+    life: [877, 943],
+    home: { name: '송악', lon: 126.6, lat: 38 },
+    era: '통일신라 끝~고려 초',
+    place: '송악, 나주, 공산, 고창, 일리천',
+    about: '바다에서 이름을 얻고, 궁예를 이어 고려를 세워 후삼국을 하나로 한 임금.',
+    side: 'goryeo',
+    note: '스님이 기장 심을 땅이라 부른 집에서 태어나 나주의 바다와 보리 이삭의 밤, 공산의 패배와 고창의 승리를 지나, 원수였던 견훤과 나란히 일리천에 서고 “덧없는 인생은 예부터 그러하다”며 웃는 날까지',
+    saveKey: 'yeoljeon-wanggeon',
+    steps: wanggeonSteps,
   },
 ];

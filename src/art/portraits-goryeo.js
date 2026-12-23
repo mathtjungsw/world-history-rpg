@@ -18,7 +18,7 @@ export function helm(p, metal, plume, trim = INK.bronze) {
 }
 
 // 양옆으로 곧고 긴 날개가 뻗은 복두
-function bokdu(p) {
+export function bokdu(p) {
   hairline(p, 35);
   for (const side of [-1, 1]) p.paint(limb(48 + side * 20, 28, 2, 48 + side * 47, 25, 2.6), INK.black, { tone: 0.9 });
   p.paint(shape([[27, 14], [69, 14], [72, 34], [24, 34]], { round: 0.6 }), INK.black, { tone: 0.6 });
@@ -27,7 +27,7 @@ function bokdu(p) {
 }
 
 // 둥근 모자에 챙을 두르고 구슬 끈을 드리운 발립
-function brim(p, crown, bead = INK.bronze) {
+export function brim(p, crown, bead = INK.bronze) {
   hairline(p, 35);
   p.paint(ellipse(48, 31, 36, 7), crown, { tone: 0.2 });
   p.paint(curve([[29, 29], [31, 12], [40, 4], [56, 4], [65, 12], [67, 29], [48, 31]]), crown, { tone: 0.6 });
@@ -36,7 +36,7 @@ function brim(p, crown, bead = INK.bronze) {
 }
 
 // 이마에 동여맨 두건. 상투가 뒤로 솟는다.
-function wrapCap(p, cloth) {
+export function wrapCap(p, cloth) {
   p.paint(ellipse(48, 8, 8, 8), cloth, { tone: 0.2 });
   p.paint(curve([[24, 38], [25, 22], [36, 12], [48, 10], [60, 12], [71, 22], [72, 38], [48, 30]]), cloth, { tone: 0.5, detail: (x, y) => (Math.floor(y + Math.abs(x - 48) * 0.4) % 8 === 0 ? -1.2 : 0.1) });
   p.paint(curve([[70, 30], [82, 34], [88, 48], [80, 46], [74, 42]]), cloth, { tone: 0.1 });

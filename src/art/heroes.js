@@ -554,6 +554,50 @@ function jeanne(p, team) {
   p.paint(limb(52, 46, 4.4, 69, 46, 3.6), INK.silver, { tone: 1 }).paint(ellipse(71, 45, 3.8, 3.6), INK.steel, { tone: 0.9 });
 }
 
+// ---- 왕건: 해를 새긴 금빛 투구와 흰 깃, 넓은 얼굴과 짧은 수염, 비늘 갑옷에 흰 망토, 잿빛 말, 끝이 넓은 칼
+
+function wanggeonHead(p, team) {
+  // 뒤로 날리는 흰 깃
+  p.paint(curve([[46, 4], [36, -8], [20, -8], [6, 4], [2, 22], [11, 14], [22, 9], [34, 9], [44, 12]], { round: 0.6 }), INK.snow, { tone: 0.6, detail: (x, y) => (Math.floor(x + y) % 5 === 0 ? -1 : 0.2) });
+  face(p);
+  beard(p, [[33, 40], [42, 45], [50, 46], [60, 44], [66, 38], [64, 48], [57, 54], [47, 54], [38, 49]]);
+  p.dot(INK.skin, 0, 52, 44, 6, 2);
+  p.paint(limb(50, 42, 1.5, 42, 44, 1.1), INK.hair).paint(limb(57, 42, 1.5, 65, 43, 1.1), INK.hair);
+  p.paint(curve([[27, 27], [24, 43], [30, 54], [39, 49], [38, 37], [40, 28]]), INK.bronze, { tone: 0, detail: scales });
+  p.paint(ellipse(47, 25, 21, 18), INK.bronze, { clip: (x, y) => y < 28, tone: 0.6, detail: (x) => (Math.floor(x) % 9 === 0 ? -1.1 : 0.1) });
+  p.paint(limb(27, 28, 3, 68, 26, 3), team, { tone: 0.6 }).paint(limb(47, 8, 2.2, 47, 0, 1.6), INK.bronze, { tone: 1 });
+  // 이마의 해
+  for (let i = 0; i < 4; i += 1) p.paint(ellipse(57, 17, 1.4, 7.4, i * 45), INK.cream, { tone: 1, edge: false });
+  p.paint(ellipse(57, 17, 3.6, 3.8), INK.rome, { tone: 1 });
+}
+
+function wanggeonBody(p, team) {
+  body(p, team, INK.bronze);
+  p.paint(curve([[34, 45], [48, 53], [62, 45], [66, 51], [57, 58], [48, 60], [38, 58], [30, 51]]), INK.snow, { tone: 0.5 });
+  p.paint(limb(33, 68, 2.8, 64, 68, 2.8), INK.black, { tone: 0.8 }).paint(ellipse(49, 68, 4.4, 3.8), INK.leaf, { tone: 1.1 });
+}
+
+function wanggeon(p, team) {
+  // 바람에 날리는 흰 망토
+  p.paint(curve([[36, 34], [22, 36], [6, 30], [1, 42], [7, 50], [2, 60], [16, 64], [32, 60], [44, 46]]), INK.snow, { tone: 0, detail: (x, y) => (Math.floor(x * 0.4 + y) % 8 < 2 ? -1 : 0.1) });
+  horse(p, team, INK.iron, { mane: INK.snow, socks: INK.snow, cloth: team });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.6, 2.6), INK.bronze, { tone: 1 });
+  p.place(0.76, 4, 1);
+  wanggeonBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.bronze, { tone: -0.2, detail: scales }).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.6 });
+  p.place(0.76, 4, 1);
+  wanggeonHead(p, team);
+  p.place();
+  // 자루가 길고 끝이 넓은 칼
+  p.paint(limb(24, 68, 1.8, 74, 27, 1.8), INK.rome, { tone: 0.3 }).paint(ellipse(24, 68, 2.8, 2.8), INK.bronze, { tone: 1 });
+  p.paint(curve([[70, 28], [76, 20], [82, 8], [93, -2], [94, 10], [89, 22], [78, 31]]), INK.steel, { tone: 0.7 }).line(INK.steel, 1, 77, 26, 90, 6, 1);
+  p.paint(ellipse(73, 28, 3.6, 3.6), INK.bronze, { tone: 1 }).paint(curve([[71, 30], [76, 34], [74, 43], [69, 37]]), INK.snow, { tone: 0.4 });
+  p.place(0.76, 4, 1);
+  arm(p, team, [58, 53], [66, 60]);
+  p.place();
+}
+
 export const HEROES = {
   jeanne: {
     draw: jeanne,
@@ -653,6 +697,15 @@ export const HEROES = {
     },
     // 李
     flag: { ink: INK.royal, edge: INK.goryeo, mark: ['....#....', '#########', '...###...', '..#.#.#..', '##..#..##', '.#######.', '.....##..', '....#....', '#########', '....#....', '..##.....'] },
+  },
+  wanggeon: {
+    draw: wanggeon,
+    bust(p, team) {
+      wanggeonBody(p, team);
+      wanggeonHead(p, team);
+    },
+    // 王
+    flag: { ink: INK.goryeo, edge: INK.bronze, mark: ['.........', '#########', '#########', '....#....', '....#....', '.#######.', '....#....', '....#....', '#########', '#########', '.........'] },
   },
   saladin: {
     draw: saladin,

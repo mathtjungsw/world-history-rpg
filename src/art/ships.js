@@ -210,7 +210,50 @@ function quinquereme(p, team, general, hero) {
   for (let x = 16; x < 78; x += 10) p.paint(ellipse(x, 59, 4.6, 4.6), INK.bronze, { tone: 0.2 }).paint(ellipse(x, 59, 3, 3), team, { tone: 0.5 });
 }
 
+// 갑판 위에 난간을 두른 누각을 올린 고려의 큰 배. 『고려사』의 "누각을 올려 말을 달릴 만했다"는 배를 본떴다.
+function nuseon(p, team, general, hero) {
+  foam(p, 8, 88);
+  if (hero) flagship(p, hero, team);
+  else {
+    sail(p, 20, 4, 24, 32, team);
+    if (general) pennant(p, team, 88, 0, 44, 0.9);
+    p.paint(flat(42, 22, 34, 24), INK.cream, { tone: 0.1, detail: posts(8) });
+    for (const x of [46, 55, 64]) p.dot(INK.black, 0, x, 29, 5, 7);
+    p.paint(flat(39, 39, 40, 3), INK.rome, { tone: 0.5 });
+    roof(p, 59, 10, 14, 26, 12);
+    if (general) for (const x of [46, 72]) p.paint(ellipse(x, 10, 2, 2.4), INK.bronze, { tone: 1 });
+  }
+  // 아래층의 활 쏘는 자리
+  p.paint(flat(9, 46, 78, 15), INK.leather, { tone: 0.6, detail: posts(13) });
+  for (let x = 12; x < 82; x += 13) p.dot(INK.black, 0, x + 2, 50, 7, 5).paint(ellipse(x + 5.5, 53, 2.8, 3), INK.skin, { tone: 0.6, clip: (px, py) => py < 55 });
+  for (const y of [45, 60]) p.paint(limb(7, y, 1.8, 89, y, 1.8), y < 50 ? INK.rome : team, { tone: 0.6 });
+  p.paint(curve([[2, 56], [9, 62], [86, 61], [95, 52], [93, 66], [84, 80], [74, 85], [20, 85], [9, 79]], { round: 0.6 }), INK.horse, { tone: 0.2, detail: planks });
+  p.paint(ellipse(86, 66, 4, 3.4), INK.cream, { tone: 1 }).paint(ellipse(87, 66, 1.8, 2), INK.black);
+  oars(p, 22, 72, 10, 71);
+}
+
+// 돛 하나를 달고 노를 저어 빠르게 다가가는 작은 배
+function kwaeseon(p, team, general, hero) {
+  foam(p, 16, 80);
+  if (hero) {
+    flagship(p, hero, team);
+    p.paint(flat(36, 44, 34, 22), INK.leather, { tone: 0.5, detail: posts(8) }).paint(limb(35, 45, 1.8, 71, 45, 1.8), INK.rome, { tone: 0.6 });
+  }
+  else {
+    p.paint(limb(42, 4, 1.6, 42, 62, 1.8), INK.leather, { tone: 0.5 });
+    p.paint(curve([[43, 7], [58, 12], [70, 26], [74, 42], [58, 46], [43, 45]], { round: 0.4 }), team, { tone: 0.3, detail: (x, y) => (Math.floor(y + (x - 43) * 0.25) % 8 === 0 ? -1.1 : 0.1) });
+    p.paint(curve([[41, 14], [30, 24], [24, 42], [41, 45]], { round: 0.4 }), INK.cream, { tone: 0.2, detail: (x, y) => (Math.floor(y) % 8 === 0 ? -0.9 : 0.1) });
+    if (general) pennant(p, INK.black, 16, 20, 38, 0.8);
+  }
+  for (const x of hero ? [20, 76] : [22, 34, 52, 66]) p.paint(ellipse(x, 57, 3.4, 3.6), INK.skin, { tone: 0.5 }).paint(ellipse(x, 54, 4.2, 2.6), INK.cream, { tone: 0.4 }).paint(limb(x + 6, 46, 0.9, x + 4, 64, 0.9), INK.leather, { tone: 0.8 });
+  p.paint(curve([[2, 54], [12, 64], [74, 65], [94, 48], [90, 62], [78, 76], [64, 84], [26, 84], [12, 76]], { round: 0.7 }), INK.leather, { tone: 0.2, detail: planks });
+  p.paint(limb(12, 67, 1.8, 80, 65, 1.8), team, { tone: 0.6 });
+  oars(p, 24, 68, 8, 70);
+}
+
 export const SHIPS = {
+  nuseon,
+  kwaeseon,
   trireme,
   quinquereme,
   panok,
