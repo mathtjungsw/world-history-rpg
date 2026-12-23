@@ -45,6 +45,17 @@ export const guestsIn = (data, roster) => Object.fromEntries(
   (data.muster?.choose ?? []).filter(({ officer, guest }) => guest && roster[officer]).map(({ officer }) => [officer, roster[officer]]),
 );
 
+// 끝낸 열전의 전투를 골라 다시 할 때의 자료. 주인공도 하한 레벨로 올려 주지 않고 내가 키운 레벨로 싸운다.
+export function asMine(data, hero) {
+  const lower = (place) => (place.officer === hero ? { ...place, level: 1 } : place);
+  const [ours] = data.sides;
+  return {
+    ...data,
+    units: data.units.map((place) => (place.side === ours ? lower(place) : place)),
+    ...(data.muster && { muster: { ...data.muster, choose: data.muster.choose.map(lower) } }),
+  };
+}
+
 // 추천하는 장수
 export function recommended(data, officers) {
   const muster = musterOf(data, officers);

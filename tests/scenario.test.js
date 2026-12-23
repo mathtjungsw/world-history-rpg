@@ -32,11 +32,11 @@ import { decide, nextToAct } from '../src/ai/decide.js';
 import { attack, canAct, endTurn, moveUnit, useTactic, wait } from '../src/battle/actions.js';
 import { checkBonus, describeReport, startEvents } from '../src/battle/events.js';
 import { createBattle, getUnit } from '../src/battle/state.js';
-import { guestsIn, musterOf, pickedIn, recommended, withGuests } from '../src/battle/muster.js';
+import { asMine, guestsIn, musterOf, pickedIn, recommended, withGuests } from '../src/battle/muster.js';
 import { createCollection } from '../src/collection.js';
 import { PORTRAITS } from '../src/art/portraits.js';
 import { SCENES } from '../src/art/scenes.js';
-import { SLOTS, catchUp, createSave, isWon, usableBattle } from '../src/save.js';
+import { SLOTS, bestRecords, catchUp, createSave, isWon, usableBattle } from '../src/save.js';
 
 const books = chronicles.filter((one) => one.steps);
 const battlesOf = (book) => book.steps.filter(({ battle }) => battle).map(({ battle }) => battle);
@@ -470,6 +470,34 @@ test('내 장수: 얻은 장수는 레벨 1부터 싸우고, 전투의 하한 �
     const native = [...data.units, ...data.muster.choose].map(({ officer }) => officer);
     assert.ok(guests.every((id) => !native.includes(id)), data.title);
   }
+});
+
+test('전투 골라 하기: 주인공은 키운 레벨로, 다른 장수는 그 전투의 레벨로 싸운다', () => {
+  for (const { id: hero, steps } of books) {
+    for (const { battle } of steps.filter((step) => step.battle)) {
+      const before = JSON.stringify(battle.units);
+      const mine = { [hero]: { level: 2, exp: 7 } };
+      const data = withGuests(asMine(battle, hero), officers, mine);
+      const state = createBattle(data, officers, mine);
+      const usual = createBattle(battle, officers);
+      for (const unit of state.units) {
+        const same = getUnit(usual, unit.id);
+        if (unit.officer === hero && unit.side === data.sides[0]) assert.ok(unit.level === 2 && unit.exp === 7, battle.title);
+        else assert.equal(unit.level, same.level, `${battle.title} ${unit.id}`);
+      }
+      assert.equal(JSON.stringify(battle.units), before, '본래 자료는 바뀌지 않는다');
+      // 주인공이 나오지 않는 전투에는 선택 장수로 데려갈 수 있다.
+      const there = data.units.some(({ officer }) => officer === hero) || data.muster.choose.some(({ officer }) => officer === hero);
+      assert.ok(there, battle.title);
+    }
+  }
+});
+
+test('전투 골라 하기: 전투마다 더 잘한 기록이 남는다', () => {
+  const made = (turns, done) => ({ turns, bonus: [{ text: '', done }] });
+  assert.deepEqual(bestRecords({ a: made(9, true), b: made(5, false), c: made(8, true) }, { a: made(3, false), b: made(9, true), c: made(6, true), d: made(4, false) }),
+    { a: made(9, true), b: made(9, true), c: made(6, true), d: made(4, false) });
+  assert.deepEqual(bestRecords(), {});
 });
 
 test('내 장수: 레벨 1로 얻고, 키우면 따라 오르며 내려가지 않는다', () => {
