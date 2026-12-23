@@ -147,6 +147,10 @@ export const people = {
       'bibulus', 'massiliaCaptain', 'fonteius', 'marciusL', 'edeco', 'lentulusL', 'sergiusM', 'galaVeteran', 'balbusHerder', 'octaviusG', 'varusP', 'diophanes', 'attalusP', 'domitiusG', 'aemiliusM'].map((id) => from(id, 'rome')),
     ...['hasdrubalGisgo', 'magoNova', 'hippoCaptain'].map((id) => from(id, 'carthage')),
     from('syphax', 'numidia'), from('mandonius', 'tribe'), from('hasdrubalBarca', 'carthage'), from('antiochus', 'seleucid'),
+    // 베르킨게토릭스 편
+    ...['critognatus', 'lucterius', 'drappes', 'cotuatus', 'litaviccus', 'viridomarus', 'eporedorixYoung', 'arvernianDruid', 'gaulArcher', 'avaricumSurvivor', 'mandubianChief'].map((id) => from(id, 'gaul')),
+    ...['germanCaptain', 'forageTribune', 'campCenturion', 'centurionFabius', 'centurionPetronius', 'redoubtCaptain'].map((id) => from(id, 'rome')),
+    ...['gobannitio', 'boiiChief'].map((id) => from(id, 'tribe')),
     // 견훤 편
     ...['neungae', 'yonggae', 'sogae', 'gimchong', 'jihwon', 'yeonggyu', 'geumgang', 'neungye', 'gongdal', 'minhap', 'choigyeon', 'heungjong', 'choipil', 'jonghun', 'hungyeom', 'yonggeom', 'hwangung', 'aesik', 'gimak', 'padal', 'chaseCaptain'].map((id) => from(id, 'hubaekje')),
     from('seohaePirate', 'bandit'), from('coastChief', 'warlord'),
@@ -197,7 +201,6 @@ export const people = {
   octavius: { name: '옥타비우스', side: 'rome' },
   cleopatra: { name: '클레오파트라', side: 'egypt' },
   theodotus: { name: '테오도토스', side: 'egypt' },
-  critognatus: { name: '크리토그나투스', side: 'gaul' },
   pullo: { name: '풀로', side: 'rome' },
   vorenus: { name: '보레누스', side: 'rome' },
   spurinna: { name: '점쟁이 스푸린나', side: 'rome' },
@@ -392,4 +395,7 @@ export const people = {
   eunham: { name: '최은함', side: 'silla' },
   gobi: { name: '고비', side: 'hubaekje' },
   wansanBoy: { name: '완산 아이', side: 'hubaekje' },
+  convictolitavis: { name: '콘빅톨리타비스', side: 'gaul' },
+  avaricumWoman: { name: '아바리쿰의 여인', side: 'gaul' },
+  jailer: { name: '로마의 간수', side: 'rome' },
 };

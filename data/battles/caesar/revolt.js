@@ -110,7 +110,7 @@ export const gergovia = {
   bonus: alive('rome'),
   turns: [
     { turn: 1, talk: [seven(null, '카이사르가 물러나라는 나팔을 불게 했으나, 골짜기 건너의 군단들은 듣지 못했다. 그들은 달아나는 적을 쫓아 성문까지 올라갔다.'), guideBy('sextius')('밀려 내려오는 군사들을 이 언덕에서 받아야 합니다. 흙벽에 붙어 버티면 됩니다!')] },
-    { turn: 3, talk: [seven(null, '성문 앞에 갇힌 백인대장 페트레이우스가 부하들에게 외쳤다. “나는 살아 돌아갈 수 없다. 너희라도 살아라!” 그는 적 한가운데로 뛰어들어 길을 열었다.')] },
+    { turn: 3, talk: [seven(null, '성문 앞에 갇힌 백인대장 페트로니우스가 부하들에게 외쳤다. “나는 살아 돌아갈 수 없다. 너희라도 살아라!” 그는 적 한가운데로 뛰어들어 길을 열었다.')] },
     { turn: 5, effects: [come('vercingetorix', 'archer-3')], talk: [adapted('vercingetorix', '카이사르가 물러난다! 온 갈리아에 이 소식을 전하라!')] },
   ],
   focus: 'caesar',

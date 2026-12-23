@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 맵 타일, 유닛, 초상화 모두 96×96 코드 생성 도트로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,9 +12,21 @@
 
 ## 작업 기록
 
+### 2026-12-23 Claude: 베르킨게토릭스 편
+
+- 브랜치: `claude/vercingetorix` (아직 main에 병합하지 않았다)
+- 새 파일: data/scenario-vercingetorix.js, data/battles/vercingetorix/, data/stories/vercingetorix/, data/bios/vercingetorix.js, src/art/portraits-vercingetorix.js, src/art/scenes-vercingetorix.js
+- 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, data/battles/caesar/revolt.js(백인대장 이름 표기), src/art/의 heroes.js, portraits.js, scenes.js, scenes-rome.js(도구 내보내기), tests/scenario.test.js, tests/art.test.js, sw.js, AGENTS.md, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 베르킨게토릭스가 참여하거나 지휘한 전투만으로 만들고, 열전은 짧아도 된다는 기준을 지침에 적는다. AGENTS.md와 IMPROVEMENTS.md에 적었다.
+- 내용: 전투 18개(모두 본인이 이끔)와 이야기 20개, 새 장수 19명, 초상화 21종, 배경 11종, 소개 21명, 전용 전투 그림과 깃발.
+- 카이사르 편 게르고비아 전투의 대사 한 곳에서 백인대장 ‘페트레이우스’를 라틴어 원문의 이름인 ‘페트로니우스’로 고쳤다. 그 밖에 앞의 스물한 열전은 순서와 전투 자료가 main과 같은 것을 비교해 확인했다.
+- 난이도: 자동 전투로 11~22번 만에 이긴다(기준 10~45번). 직접 조작은 사용자 결정에 따라 점검하지 않았다. 사람이 해 본 값은 아니다.
+- 검증: `npm test` 150개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 모든 이야기가 화면에 들어가고, 전투 18개를 이긴 뒤 다음 단계로 이어지며, 끝에 베르킨게토릭스를 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감도 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
+- 남은 일: 배포 승인, 앞 열전에서 주인공이 없는 전투를 줄일지 결정, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+
 ### 2026-12-23 Claude: 견훤 편
 
-- 브랜치: `claude/gyeonhwon` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/gyeonhwon` (PR #27로 main에 병합했고(f5a1357) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-gyeonhwon.js, data/battles/gyeonhwon/, data/stories/gyeonhwon/, data/bios/gyeonhwon.js, src/art/portraits-gyeonhwon.js, src/art/scenes-gyeonhwon.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, data/bios/wanggeon.js(견훤과 박영규 소개), src/art/의 heroes.js, portraits.js, scenes.js, 함께 쓰는 도구를 내보낸 portraits-wanggeon.js, scenes-wanggeon.js, tests/scenario.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 왕건의 반대편으로 견훤 편을 만든다.
@@ -24,7 +36,7 @@
 - 소개는 위의 책들과 널리 알려진 역사 지식으로 썼다. 김총의 기록은 원문을 확인하지 못했다. 틀린 곳이 보이면 `data/bios/gyeonhwon.js`에서 고친다.
 - 난이도: 추천 구성으로 자동 전투를 돌려 74개 모두 10~39번 진 뒤 이긴다. 가장 많이 진 것은 사화진에서 돌아가는 길(39번), 진도의 물길(32번), 저수봉을 지키다(31번)이다. 맞출 때 가장 많이 데려가는 모든 구성이 10번 이상 지는 것을 확인했다. 직접 조작은 사용자 결정에 따라 점검하지 않았다. 사람이 해 본 값은 아니다.
 - 검증: `npm test` 149개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 견훤 편의 모든 이야기가 화면에 들어가고, 전투 74개를 이긴 뒤 다음 단계로 이어지며, 끝에 견훤을 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감도 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
 
 ### 2026-12-23 Claude: 스키피오 편
 
