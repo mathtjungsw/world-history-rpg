@@ -59,6 +59,12 @@ export const SIDES = {
   turk: { name: '돌궐' },
   donggong: { name: '태자 편' },
   goguryeo: { name: '고구려' },
+  ayyubid: { name: '아이유브' },
+  fatimid: { name: '파티마' },
+  frank: { name: '프랑크' },
+  zengid: { name: '장기 왕조' },
+  nizari: { name: '암살단' },
+  crusader: { name: '십자군' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

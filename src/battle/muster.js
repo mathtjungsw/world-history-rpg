@@ -9,21 +9,26 @@
 
 const SCALES = [[4, '작은 전투'], [6, '중간 전투'], [Infinity, '큰 전투']];
 
-// 출전 장수를 고르는 데 필요한 것. 고를 장수가 없는 전투면 null
-export function musterOf(data, officers) {
-  if (!data.muster) return null;
-  const { size: [least, most], choose, level, ai } = data.muster;
+// 출전 장수 수와 꼭 나가는 장수
+function sizeOf(data, officers) {
+  const { size: [least, most] } = data.muster;
   const must = data.units.filter(({ officer, side }) => side === data.sides[0] && !officers[officer].soldier);
   return {
     scale: SCALES.find(([limit]) => most <= limit)[1],
     least,
     most,
     must,
-    choose: choose.map((one) => ({ level, ai, side: data.sides[0], ...one })),
     // 골라야 하는 수
     min: least - must.length,
     max: most - must.length,
   };
+}
+
+const chosenAs = (data) => (one) => ({ level: data.muster.level, ai: data.muster.ai, side: data.sides[0], ...one });
+
+// 출전 장수를 고르는 데 필요한 것. 고를 장수가 없는 전투면 null
+export function musterOf(data, officers) {
+  return data.muster ? { ...sizeOf(data, officers), choose: data.muster.choose.map(chosenAs(data)) } : null;
 }
 
 // 내 장수를 고를 수 있는 장수에 더한 전투 자료. 이미 나오는 사람은 아군이든 적이든 더하지 않는다.
@@ -43,9 +48,10 @@ export function recommended(data, officers) {
 
 // 고른 장수까지 자리를 정한 부대 목록. 누른 순서와 관계없이 같은 자리에 선다.
 export function deploy(data, officers, picked) {
-  const muster = musterOf(data, officers);
-  if (!muster) return data.units;
-  const chosen = muster.choose.filter(({ officer }) => picked.includes(officer));
+  if (!data.muster) return data.units;
+  const muster = sizeOf(data, officers);
+  // 내 장수까지 더하면 고를 장수가 아주 많으므로 고른 장수만 만든다.
+  const chosen = data.muster.choose.filter(({ officer }) => picked.includes(officer)).map(chosenAs(data));
   if (chosen.length !== picked.length) throw new Error('고를 수 없는 장수가 있다');
   if (chosen.length < muster.min || chosen.length > muster.max) throw new Error('출전 장수 수가 맞지 않는다');
   // 앞에서 맞서지 않는 병과는 뒤쪽 자리에 세운다.
@@ -59,9 +65,10 @@ export function deploy(data, officers, picked) {
 
 // 하던 전투에 나와 있는 고른 장수. 지금 자료로 고를 수 없는 구성이면 null
 export function pickedIn(data, officers, saved) {
-  const muster = musterOf(data, officers);
-  if (!muster) return [];
+  if (!data.muster) return [];
   if (!Array.isArray(saved?.start)) return null;
-  const picked = muster.choose.map(({ officer }) => officer).filter((officer) => saved.start.some((one) => one?.id === officer));
+  const muster = sizeOf(data, officers);
+  const started = new Set(saved.start.map((one) => one?.id));
+  const picked = data.muster.choose.map(({ officer }) => officer).filter((officer) => started.has(officer));
   return picked.length >= muster.min && picked.length <= muster.max ? picked : null;
 }
