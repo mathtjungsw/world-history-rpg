@@ -13,6 +13,7 @@ import { steps as nobunagaSteps } from './scenario-nobunaga.js';
 import { steps as washingtonSteps } from './scenario-washington.js';
 import { steps as liubeiSteps } from './scenario-liubei.js';
 import { steps as wellingtonSteps } from './scenario-wellington.js';
+import { steps as richardSteps } from './scenario-richard.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
@@ -273,5 +274,19 @@ export const chronicles = [
     note: '바이올린을 버린 아일랜드의 넷째 아들이 인도의 여덟 해와 이베리아반도의 여섯 해를 지나 워털루에서 나폴레옹과 마주 서는 이야기. 나폴레옹 편의 싸움을 반대편에서 다시 만난다. 병사의 짐을 저울에 달아 본 마음과 바다호스의 부끄러운 사흘, 이긴 밤의 눈물을 함께 본다',
     saveKey: 'yeoljeon-wellington',
     steps: wellingtonSteps,
+  },
+  {
+    id: 'richard',
+    name: '리처드',
+    years: '1157~1199년',
+    life: [1157, 1199],
+    home: { name: '푸아티에', lon: 0.34, lat: 46.58 },
+    era: '제3차 십자군',
+    place: '아키텐, 메시나, 키프로스, 아크레, 야파, 노르망디',
+    about: '노래를 짓고 도끼를 휘두른 잉글랜드의 왕. 살라딘의 맞수였다.',
+    side: 'angevin',
+    note: '열다섯 살에 아키텐의 주인이 된 소년이 형제와 아버지와 싸우고, 바다를 건너 살라딘과 마주 서고, 감옥에서 돌아와 노르망디를 되찾는 이야기. 살라딘 편의 싸움을 반대편에서 다시 만난다. 아크레의 포로와 유대인에게 벌어진 일, 끝내 보지 않은 예루살렘과 샬뤼의 용서를 함께 본다',
+    saveKey: 'yeoljeon-richard',
+    steps: richardSteps,
   },
 ];

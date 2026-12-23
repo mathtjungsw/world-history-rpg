@@ -63,7 +63,7 @@ export function veil(p, cloth) {
 // ---- 옷과 갑옷
 
 // 비단 속에 쇠그물을 누빈 카자간드
-const quilt = (cloth, trim = INK.bronze) => (p, team) => {
+export const quilt = (cloth, trim = INK.bronze) => (p, team) => {
   p.paint(curve([[6, 104], [11, 83], [30, 74], [48, 72], [66, 74], [85, 83], [90, 104]]), cloth ?? team, { tone: 0.3, detail: (x, y) => ((Math.floor(x + y) % 11 === 0 || Math.floor(x - y + 200) % 11 === 0) ? -1 : 0.1) });
   for (const [x, y] of [[20, 86], [31, 86], [65, 86], [76, 86], [25, 96], [36, 96], [60, 96], [71, 96]]) p.paint(ellipse(x, y, 1.7, 1.7), trim, { tone: 1.2 });
   p.paint(limb(33, 75, 3.4, 48, 86, 3.4), trim, { tone: 0.6 }).paint(limb(63, 75, 3.4, 48, 86, 3.4), trim, { tone: 0.3 }).paint(limb(48, 88, 1.8, 48, 104, 1.8), trim, { tone: 0.8 });
@@ -80,8 +80,8 @@ const lion = (p, team) => {
   p.paint(curve([[59, 88], [63, 83], [70, 85], [76, 82], [79, 86], [77, 90], [78, 96], [74, 93], [66, 93], [62, 97], [61, 91]]), INK.bronze, { tone: 1.2 }).paint(limb(60, 88, 1.3, 57, 82, 1.2), INK.bronze, { tone: 1 });
   p.paint(curve([[18, 88], [22, 83], [29, 85], [35, 82], [38, 86], [36, 90], [37, 96], [33, 93], [25, 93], [21, 97], [20, 91]]), INK.bronze, { tone: 1 }).paint(limb(19, 88, 1.3, 16, 82, 1.2), INK.bronze, { tone: 0.8 });
 };
-const plate = (metal) => (p, team) => armor(p, team, metal);
-const scaled = (metal) => (p, team) => lamellar(p, team, metal, INK.leather);
+export const plate = (metal) => (p, team) => armor(p, team, metal);
+export const scaled = (metal) => (p, team) => lamellar(p, team, metal, INK.leather);
 export const gown = (cloth) => (p, team) => robe(p, cloth ?? team);
 // 금띠 글씨를 두른 겉옷
 export const sleeve = (cloth, band = INK.bronze) => (p, team) => {
@@ -90,10 +90,10 @@ export const sleeve = (cloth, band = INK.bronze) => (p, team) => {
 };
 export const mail = (p) => p.paint(curve([[8, 104], [12, 84], [32, 73], [64, 73], [84, 84], [88, 104]]), INK.steel, { detail: rings });
 
-const winds = (cloth, more) => (p, team) => wind(p, cloth ?? team, more);
-const spires = (metal, cloth) => (p, team) => spired(p, metal, cloth ?? team);
-const nasals = (metal, band) => (p, team) => nasal(p, metal, band ?? team);
-const greats = (metal, mark) => (p, team) => great(p, metal, mark ?? team);
+export const winds = (cloth, more) => (p, team) => wind(p, cloth ?? team, more);
+export const spires = (metal, cloth) => (p, team) => spired(p, metal, cloth ?? team);
+export const nasals = (metal, band) => (p, team) => nasal(p, metal, band ?? team);
+export const greats = (metal, mark) => (p, team) => great(p, metal, mark ?? team);
 export const mailed = (metal) => (p) => coif(p, metal);
 export const hairs = (ink) => (p) => locks(p, ink);
 export const crowned = (ink, gem) => (p) => { locks(p, ink); coronet(p, 22, gem); };
@@ -108,7 +108,7 @@ export const book = (p) => p.paint(shape([[70, 76], [90, 72], [93, 94], [73, 98]
 export const cross0 = (p) => p.paint(limb(84, 26, 2.2, 82, 100, 2.2), INK.bronze, { tone: 0.8 }).paint(limb(74, 40, 2.2, 94, 41, 2.2), INK.bronze, { tone: 1 }).paint(ellipse(84, 41, 3, 3), INK.rome, { tone: 1 });
 const jar = (p) => { p.paint(curve([[84, 48], [79, 36], [84, 22], [87, 32], [92, 26], [94, 40], [90, 50]]), INK.xiongnu, { tone: 1 }).paint(curve([[85, 48], [83, 40], [87, 34], [90, 42], [89, 49]]), INK.yellow, { tone: 1.2 }); p.paint(curve([[80, 52], [96, 52], [97, 70], [91, 80], [83, 80], [78, 68]]), INK.stone, { tone: 0.5 }).paint(limb(80, 51, 2.4, 96, 51, 2.4), INK.bronze, { tone: 0.8 }); };
 export const sword = (p) => p.paint(limb(10, 6, 2.6, 22, 94, 3.2), INK.steel, { tone: 0.8 }).paint(limb(10, 70, 2.4, 28, 67, 2.4), INK.bronze, { tone: 0.9 });
-const scimitar = (p) => p.paint(curve([[92, 2], [86, 24], [84, 50], [88, 76], [82, 78], [77, 50], [80, 24]]), INK.steel, { tone: 0.8 }).paint(limb(76, 78, 2.2, 92, 76, 2.2), INK.bronze, { tone: 0.9 });
+export const scimitar = (p) => p.paint(curve([[92, 2], [86, 24], [84, 50], [88, 76], [82, 78], [77, 50], [80, 24]]), INK.steel, { tone: 0.8 }).paint(limb(76, 78, 2.2, 92, 76, 2.2), INK.bronze, { tone: 0.9 });
 
 export const SALADIN = {
   // 노란 터번 밑의 쇠그물, 누비 갑옷, 차분하고 슬픈 눈

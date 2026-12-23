@@ -18,5 +18,6 @@ import nobunaga from './bios/nobunaga.js';
 import washington from './bios/washington.js';
 import liubei from './bios/liubei.js';
 import wellington from './bios/wellington.js';
+import richard from './bios/richard.js';
 
-export const bios = { ...liubang, ...xiangyu, ...hannibal, ...yisunsin, ...genghis, ...alexander, ...caesar, ...yiseonggye, ...caocao, ...napoleon, ...lishimin, ...saladin, ...jeanne, ...wanggeon, ...nobunaga, ...washington, ...liubei, ...wellington };
+export const bios = { ...liubang, ...xiangyu, ...hannibal, ...yisunsin, ...genghis, ...alexander, ...caesar, ...yiseonggye, ...caocao, ...napoleon, ...lishimin, ...saladin, ...jeanne, ...wanggeon, ...nobunaga, ...washington, ...liubei, ...wellington, ...richard };

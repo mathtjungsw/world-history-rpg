@@ -760,7 +760,66 @@ function wellington(p, team) {
   p.place();
 }
 
+// ---- 리처드: 관을 두른 투구 아래 붉은 금발과 수염, 금사자 셋을 놓은 붉은 겉옷과 방패, 치켜든 덴마크 도끼, 밤색 말 포벨
+
+// 걸어가는 사자
+function lion(p, x, y, size = 1) {
+  const at = (dx, dy) => [x + dx * size, y + dy * size];
+  p.paint(limb(...at(-4, 0), 1.5 * size, ...at(2.4, -0.3), 1.7 * size), INK.bronze, { tone: 1 }).paint(ellipse(...at(4, -1.7), 2 * size, 1.9 * size), INK.bronze, { tone: 1.3 });
+  for (const dx of [-4, 1.6]) p.paint(limb(...at(dx, 1), 0.7 * size, ...at(dx + 0.8, 3.4), 0.6 * size), INK.bronze, { tone: 0.8 });
+  p.paint(limb(...at(-5, -0.6), 0.6 * size, ...at(-6.6, -3.6), 0.6 * size), INK.bronze, { tone: 1 });
+}
+function richardHead(p, team) {
+  p.paint(curve([[30, 26], [22, 40], [23, 54], [35, 60], [42, 50], [41, 30]]), INK.steel, { tone: -0.1, detail: (x, y) => ((Math.floor(x) + Math.floor(y / 2) * 2) % 4 === 0 ? -1.2 : 0.2) });
+  face(p);
+  beard(p, [[37, 38], [45, 45], [54, 43], [66, 37], [65, 50], [58, 60], [50, 58], [41, 51]], INK.ginger);
+  p.paint(limb(50, 41, 1.6, 44, 43, 1.2), INK.ginger, { tone: 0.8 }).paint(limb(57, 41, 1.6, 64, 42, 1.2), INK.ginger, { tone: 0.8 });
+  p.paint(curve([[31, 31], [35, 23], [46, 21], [58, 22], [68, 29], [61, 28], [50, 27], [40, 31], [38, 40], [33, 41]]), INK.ginger, { tone: 0.6, detail: (x) => (Math.floor(x) % 5 === 0 ? -0.9 : 0.1) });
+  // 둥근 쇠투구와 그 위에 두른 금관
+  p.paint(curve([[30, 23], [32, 10], [42, 1], [54, 0], [64, 8], [68, 21], [50, 17]]), INK.steel, { tone: 0.8, detail: (x) => (Math.abs(x - 50) < 1.4 ? 1 : 0) });
+  p.paint(shape([[28, 25], [26, 7], [34, 14], [40, 2], [47, 12], [54, 0], [60, 12], [68, 4], [70, 23], [50, 19]], { round: 0.1 }), INK.bronze, { tone: 0.9 });
+  for (const [x, y] of [[36, 18], [50, 15], [63, 17]]) p.paint(ellipse(x, y, 1.8, 2), x === 50 ? INK.water : team, { tone: 1.4 });
+}
+function richardBody(p, team) {
+  p.paint(curve([[34, 47], [62, 47], [66, 58], [68, 76], [29, 76], [30, 58]]), team, { tone: 0.4, detail: (x, y) => (y > 66 && Math.floor(x) % 7 === 0 ? -1 : 0.1) });
+  p.paint(curve([[36, 46], [48, 54], [61, 46], [56, 44], [42, 44]]), INK.steel, { tone: 0.4 });
+  lion(p, 49, 58, 1.5);
+  p.paint(limb(31, 67, 2.4, 66, 67, 2.4), INK.leather, { tone: 0.5 }).paint(ellipse(49, 67, 3, 2.8), INK.bronze, { tone: 1 });
+}
+// 날이 넓은 덴마크 도끼
+function daneAxe(p, x, y, tx, ty) {
+  p.paint(limb(x, y, 1.7, tx, ty, 1.7), INK.leather, { tone: 0.8 });
+  p.paint(curve([[tx - 1, ty + 3], [tx + 6, ty - 1], [tx + 13, ty - 7], [tx + 16, ty + 5], [tx + 12, ty + 17], [tx + 5, ty + 10], [tx - 2, ty + 8]], { round: 0.3 }), INK.steel, { tone: 1, detail: (px) => (px > tx + 11 ? 1.2 : 0) });
+  p.paint(limb(tx - 3, ty + 4, 2, tx + 2, ty + 5, 2.2), INK.steel, { tone: 0.3 });
+}
+function richard(p, team) {
+  // 어깨 뒤로 날리는 붉은 망토
+  p.paint(curve([[36, 36], [22, 34], [8, 40], [-4, 52], [4, 53], [0, 63], [14, 60], [30, 58]]), team, { tone: -0.3, detail: (x, y) => (Math.floor(x + y) % 8 === 0 ? -0.9 : 0.1) });
+  horse(p, team, INK.horse, { mane: INK.hair, cloth: INK.bronze });
+  p.place(0.76, 4, 1);
+  richardBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.steel, { tone: 0.6 }).paint(ellipse(51, 68, 5.6, 3.4), INK.steel, { tone: 0.3 });
+  p.place(0.76, 4, 1);
+  richardHead(p, team);
+  p.place();
+  daneAxe(p, 68, 58, 79, 5);
+  p.paint(limb(53, 43, 4.4, 70, 45, 3.6), INK.steel, { tone: 0.8 }).paint(ellipse(72, 44, 3.6, 3.5), INK.steel, { tone: 0.4 });
+  // 금사자 셋을 놓은 방패
+  p.paint(shape([[21, 41], [44, 41], [44, 55], [39, 64], [32.5, 70], [26, 64], [21, 55]], { round: 0.35 }), INK.bronze, { tone: 0.7 }).paint(shape([[23, 43], [42, 43], [42, 55], [37.5, 62.5], [32.5, 67], [27.5, 62.5], [23, 55]], { round: 0.35 }), team, { tone: 0.5 });
+  for (const [y, size] of [[48, 1.2], [55, 1.1], [61.6, 0.8]]) lion(p, 33, y, size);
+}
+
 export const HEROES = {
+  richard: {
+    draw: richard,
+    bust(p, team) {
+      richardBody(p, team);
+      richardHead(p, team);
+    },
+    // 붉은 바탕에 걸어가는 금사자 셋
+    flag: { ink: INK.angevin, edge: INK.bronze, dots: INK.bronze, mark: ['#....###.', '.#######.', '..#.#.#..', '.........', '#....###.', '.#######.', '..#.#.#..', '.........', '#....###.', '.#######.', '..#.#.#..'] },
+  },
   wellington: {
     draw: wellington,
     bust(p, team) {
