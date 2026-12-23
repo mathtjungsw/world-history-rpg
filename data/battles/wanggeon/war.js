@@ -117,12 +117,12 @@ export const ungju = fight('이기지 못한 웅주', 'hubaekje', `
   .......rrcccccc
   f......rr....f.
   ...f...rr......`, {
-  me: [['wanggeon', 5, 4]],
-  foe: [['ungjuChief', 11, 4, 4, 'hold'], ['spear', 9, 4], ['spear', 9, 5], ['infantry', 7, 4], ['infantry', 7, 5], ['cavalry', 6, 9], ['cavalry', 5, 9], ['cavalry', 6, 1], ['archer', 9, 3], ['archer', 9, 6], ['cavalry', 5, 0], ['infantry', 10, 4]],
-  size: [5, 6], spots: [[5, 5], [4, 4], [4, 5], [5, 3], [5, 6]], choose: KING,
+  me: [['wanggeon', 8, 4]],
+  foe: [['ungjuChief', 12, 4, 4, 'hold'], ['spear', 11, 4], ['spear', 11, 5], ['archer', 10, 3], ['archer', 10, 6], ['cavalry', 4, 4], ['cavalry', 4, 5], ['infantry', 3, 3], ['infantry', 3, 6], ['infantry', 2, 4], ['cavalry', 5, 2], ['cavalry', 5, 7]],
+  size: [5, 6], spots: [[8, 5], [7, 4], [7, 5], [9, 4], [9, 5]], choose: KING,
   win: { reach: [[0, 3], [0, 4], [0, 5], [0, 6]], to: '서쪽 길' },
   turns: [
-    [1, [], T(null, '을축일에 웅주를 쳤으나 이기지 못했다.'), G('wanggeon')('성벽이 높고 뒤에서 기병까지 돌아 나왔소. 오늘은 물러날 때요. 나를 서쪽 길까지 보내 주시오. 뒤를 막는 사람도 너무 오래 버티지 마시오.')],
+    [1, [], T(null, '을축일에 웅주를 쳤으나 이기지 못했다.'), G('wanggeon')('성벽이 높고 기병이 돌아 나와 서쪽까지 막았소. 오늘은 물러날 때요. 여울 건너 길을 막은 군사만 뚫고 서쪽으로 나갑시다.')],
     [4, [], X('ungjuChief', '제 발로 온 임금이다. 그냥 보내지 마라!')],
     [6, [], X('wanggeon', '물러날 때 줄이 무너지지 않으면 진 것이 아니다.')],
   ],

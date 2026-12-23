@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 맵 타일, 유닛, 초상화 모두 96×96 코드 생성 도트로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,9 +12,22 @@
 
 ## 작업 기록
 
+### 2026-12-23 Claude: 왕건 편
+
+- 브랜치: `claude/wanggeon` (아직 main에 병합하지 않았다)
+- 새 파일: data/scenario-wanggeon.js, data/battles/wanggeon/, data/stories/wanggeon/, src/art/portraits-wanggeon.js, src/art/scenes-wanggeon.js
+- 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/battles/army.js(배 병사), src/battle/rules.js(후백제와 신라, 누선과 쾌선), src/art/의 palette.js, headgear.js, heroes.js, ships.js, index.js, portraits.js, scenes.js, 함께 쓰는 도구를 내보낸 portraits-tang.js·portraits-goryeo.js·scenes-tang.js·scenes-steppe.js, src/ui/album-screen.js(배 병과 목록, 소속), tests/album.test.js, tests/scenario.test.js, tests/art.test.js, tests/battle.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 다음 열전으로 왕건을 만든다. 기준은 앞 편과 같다.
+- 내용: 전투 41개와 이야기 39개, 장수 95명, 초상화 115종, 배경 34종, 왕건 전용 전투 그림과 깃발, 후백제 투구, 새 배 두 가지. 앞 열세 열전의 순서와 전투 자료는 main과 같은 것을 비교해 확인했다. 도감에는 저절로 들어간다.
+- 왕건이 가지 않은 전투 열다섯은 실제로 간 장수가 이끈다. 주인공이 나오지 않는 전투가 있는 열전은 처음이다.
+- 난이도: 추천 구성으로 자동 전투를 돌려 41개 모두 10~24번 진 뒤 이긴다. 맞출 때 가장 많이 데려가는 모든 구성이 10번 이상 지는 것을 확인했다. 직접 조작을 흉내 낸 프로그램은 0~12번 지고 이겼고 22개는 첫 판에 이겼다. 웅주와 강주 바다가 12번으로 가장 많다. 사람이 해 본 값은 아니다.
+- 출처: 『고려사』, 『삼국사기』, 『삼국유사』(위키문헌). 각색한 싸움과 넣지 않은 이야기는 DEVELOPMENT_PLAN.md 5절에 있다.
+- 검증: `npm test` 136개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 왕건 편의 모든 이야기가 화면에 들어가고, 마흔한 전투를 이긴 뒤 다음 단계로 이어지며, 끝에 왕건을 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감도 같은 크기들에서 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견.
+
 ### 2026-12-23 Claude: 잔 다르크 편
 
-- 브랜치: `claude/jeanne` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/jeanne` (PR #18로 main에 병합했고(cc0c662) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-jeanne.js, data/battles/jeanne/, data/stories/jeanne/, src/art/portraits-jeanne.js, src/art/scenes-jeanne.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, src/battle/rules.js(진영 세 개), src/art/의 palette.js, headgear.js, units.js, heroes.js, portraits.js, portraits-saladin.js(함께 쓰는 도구 내보내기), scenes.js, src/ui/atlas.js(이름표 자리), tests/scenario.test.js, tests/art.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 다음 열전으로 잔 다르크를 만든다. 기준은 앞 편과 같다.
@@ -23,7 +36,7 @@
 - 난이도: 추천 구성으로 자동 전투를 돌려 24개 모두 12~31번 진 뒤 이긴다. 맞출 때 가장 많이 데려가는 모든 구성이 10번 이상 지는 것을 확인했다. 직접 조작을 흉내 낸 프로그램은 0~7번 지고 이겼고, 파테의 울타리만 13번 졌다. 사람이 해 본 값은 아니다.
 - 출처: 재판 기록과 복권 재판 증언(머레이 영어판), 카니의 연대기, 아나톨 프랑스의 『잔 다르크의 생애』. 각색한 싸움과 질 드 레를 뺀 까닭은 DEVELOPMENT_PLAN.md 5절에 있다.
 - 검증: `npm test` 134개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 잔 다르크 편의 모든 이야기가 화면에 들어가고, 스물네 전투를 이긴 뒤 다음 단계로 이어지며, 끝에 잔 다르크를 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감은 360×640, 844×390, 1280×800에서 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견.
 
 ### 2026-12-23 Claude: 서양과 이슬람의 성 그림
 
