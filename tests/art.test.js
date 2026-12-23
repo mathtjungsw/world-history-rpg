@@ -43,7 +43,7 @@ test('모든 병과와 진영의 유닛을 그리고, 병력 막대 자리는 �
 const key = (art) => Buffer.from(art.toRGBA()).toString('base64');
 
 test('바다에서는 모든 병과가 배로 나오고, 책략가와 치료사의 배도 서로 다르다', () => {
-  const arts = ['panok', 'turtle', 'seki', 'atake', 'trireme', 'quinquereme', 'nuseon', 'kwaeseon', 'tekko', 'strategist', 'healer'].map((type) => {
+  const arts = ['panok', 'turtle', 'seki', 'atake', 'trireme', 'quinquereme', 'nuseon', 'kwaeseon', 'tekko', 'frigate', 'liner', 'strategist', 'healer'].map((type) => {
     const art = drawUnit('joseon', type, true, false, true);
     assert.equal(filled(art.toRGBA().slice(SIZE * 89 * 4)), 0, type);
     return key(art);

@@ -80,6 +80,12 @@ export const SIDES = {
   mori: { name: '모리' },
   akechi: { name: '아케치' },
   daimyo: { name: '다이묘' }, // 전투마다 sideNames에 집안 이름을 적는다
+  continental: { name: '대륙군' },
+  crown: { name: '영국군' },
+  hessian: { name: '헤센군' },
+  loyalist: { name: '왕당파' },
+  newfrance: { name: '프랑스군' },
+  nations: { name: '원주민 연합' }, // 전투마다 sideNames에 부족의 이름을 적는다
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
@@ -111,6 +117,9 @@ export const TYPES = {
   kwaeseon: { name: '쾌선', move: 5, range: 1, strong: ['nuseon'] },
   // 쇠를 두르고 대포를 실은 큰 배. 불화살에 타지 않지만 느리다.
   tekko: { name: '철갑선', move: 3, range: 2, strong: ['seki', 'atake'] },
+  // 18세기의 돛배. 프리깃은 빠르고, 전열함은 대포를 두 층으로 실어 무겁게 친다.
+  frigate: { name: '프리깃', move: 5, range: 2 },
+  liner: { name: '전열함', move: 4, range: 2, strong: ['frigate'] },
 };
 
 // 바다에 나온 장수가 타는 배. 장수 자료의 sea가 있으면 그 배를 타고, 책략가와 치료사는 배 위에서도 맡은 일이 같다.

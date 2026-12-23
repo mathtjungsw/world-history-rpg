@@ -636,7 +636,65 @@ function nobunaga(p, team) {
   arm(p, team, [62, 53], [77, 55]);
 }
 
+// ---- 조지 워싱턴: 분을 뿌려 뒤로 묶은 머리, 담황색 깃의 푸른 군복과 금빛 견장, 하늘색 어깨띠, 앞발을 든 흰 말, 높이 흔드는 삼각모
+
+const dusted = (x, y) => (Math.floor(x + y * 0.7) % 5 === 0 ? -0.9 : 0.2);
+
+function washingtonHead(p) {
+  // 뒤로 묶어 검은 리본을 맨 머리
+  p.paint(curve([[31, 32], [22, 38], [14, 50], [10, 62], [17, 61], [25, 51], [35, 43]]), INK.silver, { tone: 0.6, detail: dusted });
+  p.paint(ellipse(25, 41, 5, 4), INK.black, { tone: 1 }).paint(curve([[24, 42], [16, 42], [11, 48], [18, 48]]), INK.black, { tone: 0.8 });
+  face(p);
+  p.paint(ellipse(46, 25, 20, 16.5), INK.silver, { clip: (x, y) => y < 25 - (x - 46) * 0.2 || x < 33, tone: 0.7, detail: dusted });
+  for (const [x, y] of [[32, 34], [32, 40]]) p.paint(ellipse(x, y, 5.4, 3.6), INK.silver, { tone: 1, detail: dusted });
+  p.line(INK.hair, 1, 47, 28, 53, 29, 2).line(INK.hair, 1, 58, 29, 63, 28, 2);
+}
+
+function washingtonBody(p, team) {
+  p.paint(curve([[34, 62], [26, 71], [23, 80], [33, 78], [41, 70]]), team, { tone: -0.5 });
+  p.paint(curve([[36, 47], [60, 47], [64, 57], [62, 69], [34, 69], [32, 57]]), team, { tone: 0.2 });
+  p.paint(curve([[42, 48], [56, 48], [58, 58], [54, 69], [42, 69], [39, 58]]), INK.ginger, { tone: 1.9 });
+  p.paint(curve([[45, 47], [53, 47], [52, 55], [48, 58], [45, 54]]), INK.snow, { tone: 0.8 });
+  p.paint(limb(37, 50, 2.6, 59, 67, 2.6), INK.turk, { tone: 1.6 });
+  for (const y of [54, 60, 66]) p.dot(INK.bronze, 4, 41, y, 2, 2).dot(INK.bronze, 4, 56, y, 2, 2);
+  for (const x of [35, 62]) p.paint(ellipse(x, 49, 6.4, 3.6), INK.bronze, { tone: 1.2 }).line(INK.bronze, 2, x - 5, 53, x + 5, 53, 3);
+}
+
+// 손에 든 삼각모
+function heldHat(p, x, y) {
+  p.paint(shape([[x - 16, y + 2], [x - 5, y - 9], [x + 8, y - 8], [x + 17, y + 1], [x + 3, y + 7]], { round: 0.4 }), INK.black, { tone: 1.2 });
+  p.line(INK.snow, 4, x - 14, y + 1, x - 4, y - 7, 1).line(INK.snow, 4, x - 4, y - 7, x + 8, y - 6, 1).line(INK.snow, 3, x + 8, y - 6, x + 15, y + 1, 1);
+  p.paint(ellipse(x + 1, y - 2, 3.4, 3.4), INK.snow, { tone: 1 }).paint(ellipse(x + 1, y - 2, 1.6, 1.6), INK.black, { tone: 0.8 });
+}
+
+function washington(p, team) {
+  horse(p, team, INK.snow, { mane: INK.silver, cloth: INK.leaf });
+  // 금실을 두른 안장 덮개와 표범 가죽을 댄 안장 주머니
+  p.paint(limb(27, 66, 1.8, 47, 69, 1.8), INK.bronze, { tone: 1 });
+  p.place(0.74, 5, 0);
+  washingtonBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.cream, { tone: 1 }).paint(limb(48, 62, 4.4, 50, 67, 4), INK.black, { tone: 0.8 }).paint(ellipse(52, 69, 5.8, 3.2), INK.black, { tone: 0.6 });
+  p.paint(limb(28, 58, 1.3, 13, 70, 1.2), INK.steel, { tone: 0.8 }).paint(ellipse(29, 57, 2.6, 2.6), INK.bronze, { tone: 1 });
+  p.place(0.74, 5, 0);
+  washingtonHead(p);
+  arm(p, team, [60, 53], [79, 36]);
+  heldHat(p, 84, 24);
+  p.place();
+}
+
 export const HEROES = {
+  washington: {
+    draw: washington,
+    bust(p, team) {
+      washingtonBody(p, team);
+      washingtonHead(p);
+      arm(p, team, [61, 53], [78, 36]);
+      heldHat(p, 83, 24);
+    },
+    // 총사령관의 푸른 깃발과 흰 별 열셋
+    flag: { ink: INK.continental, edge: INK.snow, dots: INK.snow, mark: ['....#....', '.#.....#.', '....#....', '#..#.#..#', '.........', '..#...#..', '.........', '#..#.#..#', '.........', '.#.....#.', '.........'] },
+  },
   nobunaga: {
     draw: nobunaga,
     bust(p, team) {
