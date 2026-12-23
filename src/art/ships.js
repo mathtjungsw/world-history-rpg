@@ -1,5 +1,6 @@
 import { INK } from './palette.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
+import { SENGOKU } from './headgear.js';
 import { flat, roof } from './terrain.js';
 
 // 배. 오른쪽을 보도록 옆모습으로 그린다. 물에 잠기는 자리는 y=84 근처다.
@@ -116,12 +117,13 @@ function turtle(p, team, general) {
 }
 
 // 돛에 진영의 무늬를 그린 날렵한 왜선
-function seki(p, team, general) {
+function seki(p, team, general, hero, mark) {
   foam(p, 12, 80);
   p.paint(limb(44, 2, 1.7, 44, 58, 2), INK.leather, { tone: 0.5 });
   p.paint(curve([[25, 7], [44, 9], [63, 7], [66, 24], [62, 41], [44, 44], [26, 41], [23, 24]], { round: 0.6 }), INK.cream, { tone: 0.2, detail: (x) => (Math.floor(x - 25) % 13 < 1 ? -1.1 : 0.1) });
   p.paint(flat(26, 13, 37, 6), team, { tone: 0.3 });
-  p.paint(ellipse(44, 29, 7, 7), team, { tone: 0.4 }).paint(ellipse(44, 29, 3.4, 3.4), INK.cream, { tone: 0.6 });
+  if (mark) mark(p, 44, 31);
+  else p.paint(ellipse(44, 29, 7, 7), team, { tone: 0.4 }).paint(ellipse(44, 29, 3.4, 3.4), INK.cream, { tone: 0.6 });
   p.paint(limb(23, 7, 1.6, 65, 7, 1.6), INK.leather, { tone: 0.8 });
   if (general) pennant(p, team, 14, 16, 42, 0.8);
   for (const x of [24, 34, 56, 66]) p.paint(ellipse(x, 56, 3.4, 3.6), INK.skin, { tone: 0.5 }).paint(shape([[x, 47], [x + 6, 55], [x - 6, 55]], { round: 0.6 }), INK.black, { tone: 0.8 });
@@ -251,7 +253,31 @@ function kwaeseon(p, team, general, hero) {
   oars(p, 24, 68, 8, 70);
 }
 
+// 누각과 뱃전을 쇠판으로 두르고 뱃머리에 대포를 낸 오다의 큰 배. 생김새는 기록이 짧아 게임용 각색이다.
+function tekko(p, team, general, hero) {
+  const plates = (x, y) => (Math.floor(y) % 8 === 0 || Math.floor(x + (Math.floor(y / 8) % 2) * 7) % 14 === 0 ? -1.3 : Math.floor(x) % 7 === 3 && Math.floor(y) % 8 === 4 ? 1.6 : 0.1);
+  foam(p, 6, 90);
+  if (hero) flagship(p, hero, team);
+  else {
+    p.paint(flat(32, 22, 32, 22), INK.iron, { tone: 0.7, detail: plates });
+    for (const x of [37, 46, 55]) p.dot(INK.black, -1, x, 29, 5, 6);
+    roof(p, 48, 9, 13, 26, 12);
+    if (general) for (const x of [34, 62]) p.paint(ellipse(x, 9, 2, 2.4), INK.bronze, { tone: 1 });
+    for (const x of [12, 84]) p.paint(limb(x, 10, 1.3, x, 46, 1.3), INK.leather, { tone: 0.6 }).paint(flat(x - 9, 11, 9, 22), team, { tone: 0.4 }).paint(ellipse(x - 4.5, 18, 2.8, 2.8), INK.black, { tone: 0.8 });
+  }
+  p.paint(flat(8, 42, 80, 20), INK.iron, { tone: 0.4, detail: plates });
+  for (let x = 14; x < 78; x += 13) p.dot(INK.black, -1, x, 48, 6, 4).dot(INK.steel, 4, x + 4, 49, 5, 1);
+  p.paint(limb(6, 42, 1.8, 90, 42, 1.8), team, { tone: 0.7 });
+  p.paint(curve([[2, 60], [88, 60], [95, 52], [94, 64], [86, 78], [76, 85], [18, 85], [7, 77]], { round: 0.7 }), INK.iron, { tone: -0.2, detail: plates });
+  oars(p, 20, 74, 9, 70);
+  for (const y of [53, 58]) p.paint(limb(78, y, 3, 94, y - 1, 2.6), INK.bronze, { tone: 0.5 }).dot(INK.black, -1, 93, y - 2, 2, 3);
+}
+
+// 책략가와 치료사는 전국시대에는 세키부네, 다른 곳에서는 판옥선을 탄다.
+const marked = (mark) => (p, team, general, hero) => (SENGOKU.has(team) ? seki : panok)(p, team, general, hero, mark);
+
 export const SHIPS = {
+  tekko,
   nuseon,
   kwaeseon,
   trireme,
@@ -260,6 +286,6 @@ export const SHIPS = {
   turtle,
   seki,
   atake,
-  strategist: (p, team, general, hero) => panok(p, team, general, hero, flame),
-  healer: (p, team, general, hero) => panok(p, team, general, hero, herb),
+  strategist: marked(flame),
+  healer: marked(herb),
 };

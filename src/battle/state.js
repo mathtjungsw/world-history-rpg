@@ -25,7 +25,7 @@ export const canEnter = (state, unit, cell) => {
 // 배를 탄 부대면 그 전투에서 흔히 타는 배(data.ship)를, 땅에 있으면 null을 돌려준다.
 export const shipIn = (data, place) => (data.sea && !place.ashore ? data.ship ?? 'panok' : null);
 
-// 전투 자료의 한 줄로 부대를 만든다. roster는 createBattle과 같다. ship: 배를 탔으면 흔히 타는 배
+// 전투 자료의 한 줄로 부대를 만든다. roster는 createBattle과 같다. ship: 배를 탔으면 흔히 타는 배. 자리에 배(place.ship)를 적으면 그 배를 탄다.
 export function createUnit(place, officers, roster = {}, ship = null) {
   const officer = officers[place.officer];
   if (!officer) throw new Error(`없는 장수: ${place.officer}`);
@@ -40,7 +40,7 @@ export function createUnit(place, officers, roster = {}, ship = null) {
     officer: place.officer,
     name: place.name ?? officer.name,
     general: !officer.soldier,
-    type: ship ? shipOf(officer, ship) : officer.type,
+    type: ship ? place.ship ?? shipOf(officer, ship) : officer.type,
     ...(ship && { afloat: true }),
     side: place.side,
     x: place.x,

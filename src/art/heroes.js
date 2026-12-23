@@ -598,7 +598,54 @@ function wanggeon(p, team) {
   p.place();
 }
 
+// ---- 오다 노부나가: 높이 묶은 상투와 가는 콧수염, 서양식 가슴 갑옷, 붉은 안감을 댄 검은 망토, 화승총
+
+function nobunagaHead(p) {
+  // 뒤로 묶어 세운 머리
+  p.paint(curve([[38, 12], [30, 5], [18, 2], [7, 7], [14, 11], [11, 20], [22, 18], [32, 21]], { round: 0.5 }), INK.hair, { tone: 0.7, detail: (x, y) => (Math.floor(x + y) % 4 === 0 ? -1 : 0.2) });
+  face(p);
+  p.paint(ellipse(46, 25, 20, 16.5), INK.hair, { clip: (x, y) => y < 25 - (x - 46) * 0.2 || x < 34, tone: 0.4, detail: (x, y) => (Math.floor(x + y * 0.6) % 6 === 0 ? -0.9 : 0.1) });
+  p.paint(limb(33, 11, 3, 35, 19, 3), INK.rome, { tone: 0.9 });
+  p.line(INK.hair, -1, 46, 27, 53, 30, 3).line(INK.hair, -1, 57, 30, 64, 27, 3);
+  p.paint(limb(55, 41.5, 1.4, 47, 43, 1), INK.hair).paint(limb(57, 41.5, 1.4, 65, 42.4, 1), INK.hair).paint(ellipse(57, 47.4, 2.2, 2.6), INK.hair);
+}
+
+function nobunagaBody(p, team) {
+  body(p, team, INK.black);
+  // 가운데가 솟은 서양식 가슴 갑옷
+  p.paint(curve([[35, 48], [48, 46], [62, 48], [65, 58], [58, 69], [48, 72], [38, 69], [32, 58]], { round: 0.8 }), INK.steel, { tone: 0.5, detail: (x) => (Math.abs(x - 51) < 1.1 ? 1.3 : 0) });
+  p.paint(limb(36, 50, 1.4, 61, 50, 1.4), INK.bronze, { tone: 0.9 }).paint(limb(35, 67, 1.6, 62, 67, 1.6), INK.bronze, { tone: 0.6 });
+  // 주름 깃
+  for (let x = 37; x <= 61; x += 4.8) p.paint(ellipse(x, 47, 3.2, 3), INK.snow, { tone: 0.6 });
+}
+
+function nobunaga(p, team) {
+  // 붉은 안감이 보이는 검은 망토
+  p.paint(curve([[36, 45], [22, 48], [6, 58], [-1, 74], [9, 74], [12, 83], [26, 80], [40, 82], [48, 62]]), INK.black, { tone: 0.9, detail: (x) => (Math.floor(x) % 9 < 2 ? -0.9 : 0.1) });
+  p.paint(curve([[36, 52], [27, 60], [21, 78], [27, 79], [38, 80], [44, 62]]), INK.rome, { tone: 0.2 });
+  legs(p);
+  nobunagaBody(p, team);
+  // 허리에 찬 두 칼
+  p.paint(limb(40, 69, 2.2, 14, 63, 1.8), INK.rome, { tone: 0.2 }).paint(limb(44, 70, 2, 55, 74, 2), INK.cream, { tone: 0.4 }).paint(ellipse(42, 69.5, 2.8, 3.2), INK.bronze, { tone: 1 });
+  arm(p, team, [36, 54], [57, 59]);
+  nobunagaHead(p);
+  // 금장식을 한 화승총과 타는 심지
+  p.paint(limb(50, 62, 4, 69, 55, 3), INK.horse, { tone: 0.6 }).paint(limb(66, 55.4, 2.2, 95, 46, 2), INK.iron, { tone: 0.9 });
+  for (const [x, y] of [[60, 58.4], [78, 51.5], [88, 48.3]]) p.paint(ellipse(x, y, 2, 3), INK.bronze, { tone: 1 });
+  p.paint(ellipse(71, 49.6, 2.8, 2.8), INK.dawn, { tone: 2 }).paint(curve([[70, 47], [67, 40], [72, 34], [71, 41], [74, 46]]), INK.snow, { tone: 0.6, edge: false });
+  arm(p, team, [62, 53], [77, 55]);
+}
+
 export const HEROES = {
+  nobunaga: {
+    draw: nobunaga,
+    bust(p, team) {
+      nobunagaBody(p, team);
+      nobunagaHead(p);
+    },
+    // 가운데 네모 구멍이 뚫린 영락통보
+    flag: { ink: INK.yellow, edge: INK.black, mark: ['..#####..', '.#.....#.', '#...#...#', '#..###..#', '#.#...#.#', '#.#...#.#', '#.#...#.#', '#..###..#', '#...#...#', '.#.....#.', '..#####..'] },
+  },
   jeanne: {
     draw: jeanne,
     bust(p, team) {

@@ -157,6 +157,36 @@ function late(p, team, general) {
   p.paint(ellipse(48, 24, 28, 5.4, -3), INK.iron, { tone: 0.6 }).paint(limb(30, 20, 1.8, 65, 18.4, 1.8), team, { tone: 0.8 });
 }
 
+// 전국시대의 병사는 삿갓 모양 쇠모자, 장수는 목가리개를 늘어뜨린 투구에 초승달이나 뿔을 세운다.
+export const SENGOKU = new Set([INK.oda, INK.imagawa, INK.saito, INK.azai, INK.asakura, INK.takeda, INK.ikko, INK.mori, INK.akechi, INK.daimyo]);
+function sengoku(p, team, general) {
+  if (!general) {
+    p.paint(limb(33, 28, 1.4, 42, 48, 1.4), INK.cream, { tone: 0.2 });
+    p.paint(shape([[47, 3], [77, 25], [69, 30], [48, 28], [26, 30], [17, 26]], { round: 0.8 }), INK.black, { tone: 1.1 });
+    p.paint(limb(20, 27, 1.6, 74, 26, 1.6), team, { tone: 0.8 }).paint(ellipse(53, 17, 4.6, 4.8), team, { tone: 1 });
+    return;
+  }
+  // 층층이 엮은 목가리개
+  p.paint(curve([[29, 25], [20, 34], [15, 50], [24, 56], [38, 53], [38, 38], [41, 27]]), team, { tone: 0, detail: (x, y) => (Math.floor(y - x * 0.25) % 6 < 1 ? -1.5 : 0.2) });
+  if (team === INK.takeda) {
+    for (const side of [-1, 1]) p.paint(curve([[53 + side * 5, 20], [53 + side * 13, 13], [53 + side * 16, 2], [53 + side * 21, 6], [53 + side * 17, 18], [53 + side * 8, 25]], { round: 0.6 }), INK.bronze, { tone: 0.9 });
+  } else {
+    p.paint(curve([[29, 2], [34, 12], [46, 18], [60, 18], [72, 11], [77, 2], [80, 12], [70, 22], [54, 26], [38, 22], [28, 9]], { round: 0.6 }), INK.bronze, { tone: 0.9 });
+  }
+  p.paint(ellipse(47, 24, 21, 17), INK.black, { clip: (x, y) => y < 27, tone: 1.2, detail: (x) => (Math.floor(x) % 7 === 0 ? -1.2 : 0.2) });
+  p.paint(limb(28, 27, 3, 71, 26, 2.6), INK.black, { tone: 1.8 }).paint(ellipse(55, 20, 4.4, 4.4), INK.bronze, { tone: 1 }).paint(curve([[29, 26], [18, 19], [17, 28], [26, 34]]), team, { tone: 0.8 });
+}
+
+// 혼간지의 신자는 이마에 천을 두르고, 승려 장수는 흰 두건으로 머리를 감싼다.
+function ikko(p, team, general) {
+  if (!general) {
+    p.paint(ellipse(46, 25, 20, 16), INK.hair, { clip: (x, y) => y < 28 - (x - 46) * 0.12 || x < 33, tone: 0.3 }).paint(ellipse(41, 7, 4, 5), INK.hair, { tone: 0.6 });
+    p.paint(curve([[30, 26], [18, 28], [11, 38], [18, 38], [30, 32]]), INK.cream, { tone: 0.2 }).paint(limb(28, 27, 3, 67, 25, 3), INK.cream, { tone: 0.6 });
+    return;
+  }
+  p.paint(curve([[30, 18], [22, 32], [20, 54], [32, 62], [48, 60], [62, 55], [66, 45], [56, 49], [42, 47], [37, 36], [42, 26], [66, 25], [64, 12], [48, 5], [36, 9]]), INK.snow, { tone: 0.4, detail: wrap });
+}
+
 // 책략가는 천을 감아 늘어뜨린 모자를 쓰고, 의원은 정수리를 민 수도사다.
 export const CLERKS = new Set([INK.valois, INK.england, INK.burgundy]);
 export function clerk(p, team, general) {
@@ -170,4 +200,4 @@ export function friar(p, general) {
   if (general) p.paint(limb(39, 50, 1.5, 45, 62, 1.5), INK.bronze, { tone: 0.8 }).paint(limb(45, 60, 1.7, 45, 70, 1.7), INK.bronze, { tone: 1 }).paint(limb(41.5, 63.5, 1.6, 48.5, 63.5, 1.6), INK.bronze, { tone: 1 });
 }
 
-export const HEADGEAR = new Map([[INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], [INK.goguryeo, goguryeo], [INK.goryeo, goryeo], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek]]);
+export const HEADGEAR = new Map([...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], [INK.goguryeo, goguryeo], [INK.goryeo, goryeo], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek]]);

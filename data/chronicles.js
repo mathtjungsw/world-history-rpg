@@ -9,6 +9,7 @@ import { steps as napoleonSteps } from './scenario-napoleon.js';
 import { steps as saladinSteps } from './scenario-saladin.js';
 import { steps as jeanneSteps } from './scenario-jeanne.js';
 import { steps as wanggeonSteps } from './scenario-wanggeon.js';
+import { steps as nobunagaSteps } from './scenario-nobunaga.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
@@ -213,5 +214,19 @@ export const chronicles = [
     note: '스님이 기장 심을 땅이라 부른 집에서 태어나 나주의 바다와 보리 이삭의 밤, 공산의 패배와 고창의 승리를 지나, 원수였던 견훤과 나란히 일리천에 서고 “덧없는 인생은 예부터 그러하다”며 웃는 날까지',
     saveKey: 'yeoljeon-wanggeon',
     steps: wanggeonSteps,
+  },
+  {
+    id: 'nobunaga',
+    name: '오다 노부나가',
+    years: '1534~1582년',
+    life: [1534, 1582],
+    home: { name: '나고야', lon: 136.9, lat: 35.2 },
+    era: '일본 전국 시대',
+    place: '오케하자마, 기후, 교토, 나가시노, 아즈치, 혼노지',
+    about: '큰 바보에서 천하의 문 앞까지 간 다이묘. 새로움과 잔혹함을 함께 남겼다.',
+    side: 'oda',
+    note: '감을 베어 먹던 큰 바보의 거리에서 오케하자마의 비, 불타는 히에이산과 나가시노의 울타리, 비와호에 뜬 금빛 천수각을 지나 혼노지의 새벽까지, 가까이서 모신 오타 규이치의 책을 따라 밝은 면과 잔혹한 면을 함께 보는 이야기',
+    saveKey: 'yeoljeon-nobunaga',
+    steps: nobunagaSteps,
   },
 ];

@@ -70,6 +70,16 @@ export const SIDES = {
   burgundy: { name: '부르고뉴' },
   hubaekje: { name: '후백제' },
   silla: { name: '신라' },
+  oda: { name: '오다' },
+  imagawa: { name: '이마가와' },
+  saito: { name: '사이토' },
+  azai: { name: '아자이' },
+  asakura: { name: '아사쿠라' },
+  takeda: { name: '다케다' },
+  ikko: { name: '혼간지' },
+  mori: { name: '모리' },
+  akechi: { name: '아케치' },
+  daimyo: { name: '다이묘' }, // 전투마다 sideNames에 집안 이름을 적는다
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
@@ -99,6 +109,8 @@ export const TYPES = {
   // 후삼국의 배. 누선은 갑판에 올린 누각에서 활을 두 칸까지 쏘고, 쾌선은 빨리 다가가 붙는다.
   nuseon: { name: '누선', move: 4, range: 2 },
   kwaeseon: { name: '쾌선', move: 5, range: 1, strong: ['nuseon'] },
+  // 쇠를 두르고 대포를 실은 큰 배. 불화살에 타지 않지만 느리다.
+  tekko: { name: '철갑선', move: 3, range: 2, strong: ['seki', 'atake'] },
 };
 
 // 바다에 나온 장수가 타는 배. 장수 자료의 sea가 있으면 그 배를 타고, 책략가와 치료사는 배 위에서도 맡은 일이 같다.

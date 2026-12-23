@@ -148,10 +148,11 @@ test('출전 장수: 어떤 구성으로도 시작할 수 있다', () => {
         for (const picked of choices(names, count)) {
           const state = createBattle(data, officers, {}, picked);
           const own = state.units.filter(({ side, general }) => side === data.sides[0] && general);
-          assert.deepEqual(own.map(({ id }) => id).sort(), [...must.map(({ officer }) => officer), ...picked].sort());
-          assert.deepEqual(pickedIn(data, officers, state), picked);
+          // 구성이 수만 가지라 글자로 바꾸어 견준다.
+          assert.equal(own.map(({ id }) => id).sort().join(), [...must.map(({ officer }) => officer), ...picked].sort().join());
+          assert.equal(pickedIn(data, officers, state).join(), picked.join());
           // 누른 순서가 달라도 같은 전투다.
-          assert.deepEqual(createBattle(data, officers, {}, [...picked].reverse()), state);
+          assert.equal(JSON.stringify(createBattle(data, officers, {}, [...picked].reverse())), JSON.stringify(state));
         }
       }
     }
@@ -329,7 +330,7 @@ test('열전 목록: 이름과 초상화가 있고, 이미 올린 저장 이름�
     for (const line of [era, place, about]) assert.ok(line && line.length <= 45, `${name}: ${line}`);
   }
   const ready = chronicles.filter((one) => one.steps);
-  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang'], ['xiangyu', 'yeoljeon-xiangyu'], ['hannibal', 'yeoljeon-hannibal'], ['yisunsin', 'yeoljeon-yisunsin'], ['genghis', 'yeoljeon-genghis'], ['alexander', 'yeoljeon-alexander'], ['caesar', 'yeoljeon-caesar'], ['yiseonggye', 'yeoljeon-yiseonggye'], ['caocao', 'yeoljeon-caocao'], ['napoleon', 'yeoljeon-napoleon'], ['lishimin', 'yeoljeon-lishimin'], ['saladin', 'yeoljeon-saladin'], ['jeanne', 'yeoljeon-jeanne'], ['wanggeon', 'yeoljeon-wanggeon']]);
+  assert.deepEqual(ready.map(({ id, saveKey }) => [id, saveKey]), [['liubang', 'yeoljeon-liubang'], ['xiangyu', 'yeoljeon-xiangyu'], ['hannibal', 'yeoljeon-hannibal'], ['yisunsin', 'yeoljeon-yisunsin'], ['genghis', 'yeoljeon-genghis'], ['alexander', 'yeoljeon-alexander'], ['caesar', 'yeoljeon-caesar'], ['yiseonggye', 'yeoljeon-yiseonggye'], ['caocao', 'yeoljeon-caocao'], ['napoleon', 'yeoljeon-napoleon'], ['lishimin', 'yeoljeon-lishimin'], ['saladin', 'yeoljeon-saladin'], ['jeanne', 'yeoljeon-jeanne'], ['wanggeon', 'yeoljeon-wanggeon'], ['nobunaga', 'yeoljeon-nobunaga']]);
   assert.equal(ready[0].steps, steps);
   // 끝까지 보면 id의 장수를 얻는다.
   for (const { id } of ready) assert.ok(officers[id] && !officers[id].soldier && people[id], id);
@@ -442,11 +443,13 @@ test('내 장수: 모든 열전의 모든 전투에 키운 레벨 그대로 데�
     assert.ok(guests.length >= min, data.title);
     const foes = data.units.filter(({ side }) => side !== data.sides[0]).map(({ officer }) => officer);
     assert.ok(guests.every((id) => !foes.includes(id)), data.title);
-    for (const id of guests) {
-      const picked = [id, ...guests.slice(0, min).filter((one) => one !== id)].slice(0, min);
+    // 모든 장수가 한 번씩 나가게 min명씩 묶어서 데려간다. 마지막 묶음이 모자라면 앞에서 채운다.
+    for (let at = 0; at < guests.length; at += min) {
+      const group = guests.slice(at, at + min);
+      const picked = [...group, ...guests.slice(0, min - group.length)];
       const state = createBattle(joined, officers, owned, picked);
-      assert.deepEqual([getUnit(state, id).level, getUnit(state, id).exp], [900, 30]);
-      assert.deepEqual(new Set(pickedIn(joined, officers, state)), new Set(picked));
+      for (const id of picked) assert.ok(getUnit(state, id).level === 900 && getUnit(state, id).exp === 30, `${data.title} ${id}`);
+      assert.equal(pickedIn(joined, officers, state).sort().join(), [...picked].sort().join());
     }
     assert.deepEqual(recommended(joined, officers), recommended(data, officers), '추천은 그 열전의 장수로 한다');
   }
