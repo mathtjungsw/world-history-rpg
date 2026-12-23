@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { bios } from '../data/bios.js';
 import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
-import { appearances, createAlbum, listAlbum } from '../src/album.js';
+import { people } from '../data/people.js';
+import { appearances, createAlbum, listAlbum, listTold, tales } from '../src/album.js';
 import { recommended } from '../src/battle/muster.js';
 import { createBattle } from '../src/battle/state.js';
 import { FILTERS, profileOf } from '../src/ui/album-screen.js';
@@ -67,8 +69,9 @@ test('도감: 모든 열전의 장수마다 상세 정보가 빈칸 없이 나�
   const list = listAlbum(met, {}, places);
   assert.equal(list.length, Object.keys(places).length);
   for (const one of list) {
-    const facts = profileOf(one, officers, {});
-    assert.ok(facts.length >= 4, one.id);
+    const facts = profileOf(one, officers, {}, bios);
+    assert.ok(facts.length >= 5, one.id);
+    assert.equal(facts[0][0], '인물', `${one.id}: 어떤 인물인지 적은 소개가 없다`);
     for (const [title, lines] of facts) for (const line of lines) assert.ok(typeof line === 'string' && line && !/undefined|null|NaN/.test(line), `${one.id} ${title}: ${line}`);
   }
 });
@@ -85,10 +88,37 @@ test('도감: 저장할 수 없거나 저장이 깨졌어도 오류가 나지 �
 test('도감의 소속은 만난 전투 가운데 가장 나중 것을 따른다', () => {
   const { steps } = books.find(({ id }) => id === 'wanggeon');
   const album = createAlbum(box());
-  const side = () => profileOf(listAlbum(album.all(), {}, places).find(({ id }) => id === 'wanggeon'), officers, {})[0][1][0];
+  const side = () => profileOf(listAlbum(album.all(), {}, places).find(({ id }) => id === 'wanggeon'), officers, {}, bios).find(([title]) => title === '소속')[1][0];
   const meet = (id) => album.meet(id, createBattle(steps.find((one) => one.id === id).battle, officers));
   meet('yangju');
   assert.equal(side(), '궁예군');
   meet('yongju');
   assert.equal(side(), '고려');
+});
+
+test('도감: 병사를 뺀 모든 장수에게 짧은 소개가 있고, 소개마다 실제로 나오는 사람이 있다', () => {
+  assert.deepEqual(Object.keys(officers).filter((id) => !officers[id].soldier && !bios[id]), []);
+  assert.deepEqual(Object.keys(bios).filter((id) => officers[id]?.soldier || !(officers[id] ?? people[id])), []);
+  for (const [id, text] of Object.entries(bios)) assert.ok(text.length >= 12 && text.length <= 130 && /[.?!]$/.test(text) && !/["<>]|undefined/.test(text), `${id}: ${text}`);
+});
+
+test('도감: 이야기에만 나오는 사람도 그 이야기를 읽으면 실린다', () => {
+  const told = tales(books, new Set(Object.keys(bios).filter((id) => !officers[id])));
+  assert.deepEqual(Object.keys(bios).filter((id) => !officers[id] && !told[id]), [], '이야기에서 말하지 않아 도감에 실릴 수 없는 소개');
+  const liubang = books.find(({ id }) => id === 'liubang');
+  const storage = box();
+  const album = createAlbum(storage);
+  const names = () => listTold(album.heard(), told, people).map(({ name }) => name);
+  album.recall(liubang, officers, { step: liubang.steps[0].id, records: {}, roster: {} });
+  assert.ok(!names().includes('기신'));
+  album.recall(liubang, officers, { step: 'end', records: {}, roster: {} });
+  assert.ok(names().includes('소하') && names().includes('기신') && !names().includes('순욱'));
+  const xiaohe = listTold(createAlbum(storage).heard(), told, people).find(({ id }) => id === 'xiaohe');
+  const facts = Object.fromEntries(profileOf(xiaohe, officers, {}, bios));
+  assert.match(facts['인물'][0], /재상/);
+  assert.match(facts['만난 이야기'][0], /^유방 편: /);
+  assert.deepEqual(some([xiaohe], 'told'), ['xiaohe']);
+  for (const one of listTold(new Set(books.flatMap(({ id, steps }) => steps.map((step) => `${id}/${step.id}`))), told, people)) {
+    for (const [title, lines] of profileOf(one, officers, {}, bios)) for (const line of lines) assert.ok(typeof line === 'string' && line && !/undefined|null/.test(line), `${one.id} ${title}`);
+  }
 });
