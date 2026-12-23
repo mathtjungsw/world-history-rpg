@@ -15,7 +15,7 @@ export const morales = fight('모랄레스의 후사르', 'france', `
   f......r....
   ff.....r...f`, {
   me: [['grantC', 1, 5]],
-  foe: [['digeon', 10, 5, 5, 'guard'], ['cavalry', 6, 4], ['cavalry', 6, 5], ['cavalry', 7, 6], ['cavalry', 9, 4], ['cannon', 11, 6, 0, 'hold']],
+  foe: [['digeon', 11, 5, 5, 'guard'], ['cavalry', 7, 4, 0, 'guard'], ['cavalry', 7, 5, 0, 'guard'], ['cavalry', 9, 6], ['cavalry', 9, 5], ['cannon', 11, 6, 0, 'hold']],
   names: { cavalry: '프랑스 용기병' },
   size: [5, 6], spots: [[1, 4], [2, 5], [2, 4], [1, 6], [2, 6]], choose: 'vivian ponsonby anson graham ramsayN altenV mcgrigor cotton',
   win: 'digeon', bonus: 7,

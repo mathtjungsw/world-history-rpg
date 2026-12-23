@@ -311,10 +311,10 @@ export const fuentesPlain = fight('벌판을 건너는 네모난 방진', 'franc
   f............f
   ff....f....fff`, {
   me: [['craufurd', 9, 5]],
-  foe: [['montbrun', 12, 5, 6], ['marchand', 13, 7, 4], ['cavalry', 11, 3], ['cavalry', 11, 7], ['cavalry', 12, 3], ['cavalry', 12, 8], ['cannon', 13, 4], ['infantry', 13, 6], ['cavalry', 10, 9]],
+  foe: [['montbrun', 12, 5, 6], ['marchand', 13, 7, 4], ['cavalry', 11, 3], ['cavalry', 11, 7], ['cavalry', 5, 3], ['cavalry', 5, 7], ['cannon', 13, 4], ['infantry', 13, 6], ['cavalry', 4, 5]],
   names: { cavalry: '몽브룅의 용기병' },
   size: [6, 7], spots: [[8, 5], [8, 4], [9, 4], [8, 6], [9, 6], [7, 5]], choose: 'houstonW ramsayN cotton beckwith napierG kincaid arentsschildt colborne guthrie rossH',
-  win: { reach: [[2, 2], [3, 2], [4, 2], [3, 1], [4, 1], [5, 2], [5, 1]], to: '본대의 언덕' },
+  win: { hold: 8 },
   turns: [
     [1, [], O(null, '1811년 5월 5일. 몽브룅의 기병 삼천이 외따로 떨어진 7사단을 덮쳤다. 크로퍼드의 경보병 사단이 벌판으로 나가 이들을 빼냈다.'), G('craufurd')('방진을 짠 채 걷는다. 서두르지 마라. 발을 맞춰라. 무너지지 않으면 말은 들어오지 못한다.')],
     [3, [come('cavalry-3', 'cavalry-4')], N(null, '먼지 속에서 노먼 램지의 포대가 튀어나왔다. 말들은 피처럼 붉은 콧김을 뿜었고, 대포는 장난감처럼 튀었다.')],
@@ -433,10 +433,10 @@ export const elBodon = fight('엘보돈의 여섯 마일', 'france', `
   f..........f.
   ff......f....`, {
   me: [['colville', 6, 5], ['picton', 6, 3]],
-  foe: [['montbrun', 12, 4, 6], ['cavalry', 10, 3], ['cavalry', 10, 5], ['cavalry', 10, 7], ['cavalry', 11, 2], ['cavalry', 11, 6], ['cannon', 12, 5]],
+  foe: [['montbrun', 10, 4, 6], ['cavalry', 10, 3], ['cavalry', 10, 5], ['cavalry', 3, 3], ['cavalry', 3, 6], ['cavalry', 2, 5], ['cannon', 12, 5]],
   names: { cavalry: '몽브룅의 용기병' },
   size: [5, 6], spots: [[6, 6], [5, 5], [5, 4], [5, 3], [5, 6]], choose: 'ridge altenV wellington dickson arentsschildt wallaceA grattan guthrie',
-  win: { reach: [[0, 3], [0, 4], [0, 5], [0, 6], [1, 3], [1, 4], [1, 5], [1, 6]], to: '폰테기날도의 진지' },
+  win: { hold: 8 },
   turns: [
     [1, [], O(null, '1811년 9월 25일. 몽브룅의 기병 이천오백이 흩어져 있던 3사단 앞에 나타났다. 언덕에는 보병 두 대대와 기병 오백뿐이었다.'), G('colville')('5연대, 기병을 상대로 총검을 들고 앞으로! 놀란 말은 사람을 무서워한다.')],
     [3, [weaken(0.86, 'cavalry-1', 'cavalry-2')], O(null, '리지 소령의 5연대가 언덕을 달려 내려가 빼앗긴 대포를 되찾았다. 보병이 말 탄 군사에게 총검으로 돌격한 드문 일이었다.')],

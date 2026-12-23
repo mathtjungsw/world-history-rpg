@@ -231,7 +231,7 @@ export const castrejon = fight('카스트레혼의 먼지 속', 'france', `
   me: [['wellington', 2, 5], ['cotton', 3, 4]],
   foe: [['marmont', 11, 5, 6, 'hold'], ['maucune', 9, 6, 4], ['cavalry', 7, 3], ['cavalry', 7, 5], ['cavalry', 8, 7], ['infantry', 9, 3], ['infantry', 9, 5], ['cannon', 10, 2, 0, 'hold']],
   size: [5, 6], spots: [[2, 4], [1, 5], [1, 4], [3, 6], [2, 6]], choose: 'beresford altenV cole rossH ponsonbyF anson alava arentsschildt mcgrigor',
-  win: { reach: [[0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7]], to: '구아레냐 강변' },
+  win: { hold: 7 },
   turns: [
     [1, [], O(null, '1812년 7월 18일. 전초를 살피러 나온 웰링턴과 베리스퍼드의 한복판으로 두 나라 기병이 뒤엉켜 달려들었다. 두 사람도 칼을 뽑아 들어야 했다.'), G('cotton')('총사령관께서 여기 계신다! 문에 선 문지기처럼 버텨라!')],
     [4, [come('maucune', 'infantry-1', 'infantry-2')], O(null, '두 군대는 십 마일을 나란히 걸었다. 총을 쏘면 닿을 거리에서 장교들은 모자를 들어 서로 인사했다.')],
@@ -347,7 +347,7 @@ export const garcia = fight('부서진 방진', 'france', `
   foe: [['foy', 10, 4, 5], ['cavalry', 5, 5], ['infantry', 6, 3, 1, 'guard'], ['infantry', 7, 6, 1, 'guard'], ['infantry', 8, 4, 0, 'guard'], ['cavalry', 6, 7]],
   names: { infantry: '프랑스 방진' },
   size: [5, 6], spots: [[1, 5], [2, 4], [2, 5], [0, 4], [1, 3]], choose: 'anson cotton arentsschildt ponsonbyF wellington rossH mcgrigor vivian',
-  win: { reach: [[9, 4], [9, 5], [9, 6], [10, 5], [10, 6]], to: '언덕 위' }, bonus: 8,
+  win: 'foy', bonus: 9,
   turns: [
     [1, [], O(null, '1812년 7월 23일. 달아나는 군대를 뒤쫓던 보크의 독일 중용기병이 언덕 비탈의 방진과 마주쳤다. 보크는 눈이 몹시 나빴다. “적이 어디 있는지 친절히 보여 주시겠소?”')],
     [3, [weaken(0.82, 'infantry-1', 'infantry-2')], O(null, '총에 맞은 말이 달리던 그대로 방진 위에 쓰러져 벽에 구멍을 냈다. 뒤따르던 기병이 그 틈으로 뛰어들었다. 굳게 선 방진을 기병이 깬 드문 날이었다.')],
@@ -506,7 +506,7 @@ export const sanMunoz = fight('산무뇨스의 도토리 숲', 'france', `
   me: [['altenC', 7, 5]],
   foe: [['soult', 11, 4, 6, 'hold'], ['maransin', 10, 5, 4], ['cavalry', 9, 3], ['cavalry', 9, 6], ['infantry', 10, 7], ['musket', 10, 2], ['cannon', 11, 6]],
   size: [5, 6], spots: [[6, 4], [6, 5], [7, 4], [6, 6], [5, 5]], choose: 'pagetE kincaid barnard harrySmith wellington rossH colborne mcgrigor vandeleur kempt',
-  win: { reach: [[1, 4], [1, 5], [1, 6], [2, 4], [2, 5], [2, 6]], to: '우에브라강 건너편' },
+  win: { hold: 8 },
   turns: [
     [1, [], O(null, '1812년 11월 17일. 나흘째 비가 왔고 빵은 다른 길로 가 버렸다. 군사들은 숲에서 도토리를 주워 먹으며 걸었다.'), G('altenC')('경보병 사단이 마지막이다. 강을 건널 때까지 뒤돌아 쏘아라.')],
     [3, [come('cavalry-1', 'cavalry-2')], O(null, '사단 사이가 벌어졌다. 그 틈을 살피러 가던 외팔의 에드워드 패짓이 길 위에서 용기병 셋에게 붙잡혔다.')],
