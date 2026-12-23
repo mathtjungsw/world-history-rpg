@@ -12,15 +12,15 @@
 
 ## 작업 기록
 
-### 2026-12-23 Claude: 얻은 장수를 레벨 1부터
+### 2026-12-23 Claude: 얻은 장수를 레벨 1부터, 끝낸 열전의 전투 골라 하기
 
 - 브랜치: `claude/level-one` (아직 main에 병합하지 않았다)
-- 바꾼 파일: src/collection.js, src/app.js, src/battle/muster.js, tests/scenario.test.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
-- 사용자 요청: 열전을 끝내고 얻은 인물은 레벨 1부터 시작한다.
-- 내용: 끝냈을 때의 레벨 대신 레벨 1로 얻고, 다른 열전에 ‘내 장수’로 데려가야 자란다. 그 열전 안에서 키운 레벨과 내 장수의 레벨을 나누어, 끝낸 열전을 처음부터 다시 해도 주인공이 레벨 1에서 시작한다. 전투의 하한 레벨은 내 장수에게 적용하지 않는다.
+- 바꾼 파일: src/collection.js, src/app.js, src/save.js, src/battle/muster.js, tests/scenario.test.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 열전을 끝내고 얻은 인물은 레벨 1부터 시작한다. 끝낸 열전에 다시 들어가면 그 레벨 1의 내 장수로 시작해 키운다.
+- 내용: 끝냈을 때의 레벨 대신 레벨 1로 얻는다. 끝낸 열전에 ‘완료’와 도전 목표 달성 수를 표시하고 ‘전투 골라 하기’를 더했다. 전투 골라 하기와 ‘처음부터’ 모두 주인공이 내 장수로 싸우고 자란다. 규칙은 DEVELOPMENT_PLAN.md 4절에 있다.
 - 이미 얻은 장수도 레벨 1로 바뀐다. 예전 저장 `yeoljeon-officers`는 지우지 않고 두며 새 저장은 `yeoljeon-mine`이다. 예전 판에서 내 장수를 데리고 하던 전투는 그 전투의 처음부터 다시 한다.
-- 검증: `npm test` 140개 통과. Chromium 휴대폰 크기에서 예전 저장의 레벨 31 유방이 레벨 1로 바뀌고, 조조 편 전투에 나가 경험치를 얻어 저장되며, 조조 편의 레벨과 섞이지 않는 것을 확인했다.
-- 남은 일: 배포 승인. 다 끝난 열전을 다루는 방법은 제안만 했다(IMPROVEMENTS.md).
+- 검증: `npm test` 142개 통과. Chromium 휴대폰 크기에서 예전 저장의 유방이 레벨 1로 바뀌고, 끝낸 유방 편의 전투를 골라 져도 이겨도 경험치가 내 장수에 쌓이며, 도중에 나갔다가 이어 하고, 본 저장은 바뀌지 않는 것을 확인했다. 완료 표시와 전투 목록은 휴대폰 세로·가로와 PC 크기에서 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
+- 남은 일: 배포 승인.
 
 ### 2026-12-23 Claude: 조지 워싱턴 편
 
