@@ -4,6 +4,7 @@ import { steps as caesarSteps } from './scenario-caesar.js';
 import { steps as caocaoSteps } from './scenario-caocao.js';
 import { steps as genghisSteps } from './scenario-genghis.js';
 import { steps as hannibalSteps } from './scenario-hannibal.js';
+import { steps as lishiminSteps } from './scenario-lishimin.js';
 import { steps as napoleonSteps } from './scenario-napoleon.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
@@ -153,5 +154,19 @@ export const chronicles = [
     note: '브리엔의 눈 요새에서 아우스터리츠의 해와 모스크바의 불길을 지나 워털루와 세인트헬레나까지, 황제가 된 포병 장교의 한평생',
     saveKey: 'yeoljeon-napoleon',
     steps: napoleonSteps,
+  },
+  {
+    id: 'lishimin',
+    name: '이세민',
+    years: '598~649년',
+    life: [598, 649],
+    home: { name: '장안', lon: 108.9, lat: 34.3 },
+    era: '수나라의 끝과 당나라의 시작',
+    place: '중국 태원과 장안, 낙양, 고구려 안시성',
+    about: '당나라를 세운 싸움의 주인공이자 바른말을 듣는 임금, 당 태종.',
+    side: 'tang',
+    note: '안문의 깃발에서 호뢰관의 큰 승리와 현무문의 새벽을 지나 천카간의 자리와 안시성의 눈길까지, 당 태종 이세민의 한평생',
+    saveKey: 'yeoljeon-lishimin',
+    steps: lishiminSteps,
   },
 ];

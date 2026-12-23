@@ -30,6 +30,7 @@ startApp({
   elements: {
     body: document.body,
     title: { scene: $('title-scene'), art: $('title-art'), heading: $('title-name'), note: $('title-note'), views: $('title-views'), atlas: $('title-atlas'), officers: $('title-officers'), choices: $('title-choices') },
+    profile: { dialog: $('profile'), art: $('profile-art'), name: $('profile-name'), marks: $('profile-marks'), facts: $('profile-facts'), close: $('profile-close') },
     menu: { dialog: $('menu'), title: $('menu-title'), text: $('menu-text'), choices: $('menu-choices') },
     story: {
       root: $('story'), scene: $('scene'), speaker: $('speaker'), name: $('speaker-name'), source: $('source'),

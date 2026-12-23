@@ -5,6 +5,7 @@ import { ALEXANDER } from './portraits-alexander.js';
 import { CAESAR } from './portraits-caesar.js';
 import { CAOCAO } from './portraits-caocao.js';
 import { NAPOLEON } from './portraits-napoleon.js';
+import { TANG } from './portraits-tang.js';
 import { CHUHAN } from './portraits-chuhan.js';
 import { GORYEO } from './portraits-goryeo.js';
 import { JOSEON } from './portraits-joseon.js';
@@ -500,7 +501,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON };
+const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG };
 
 export const PORTRAITS = Object.keys(ALL);
 

@@ -53,9 +53,9 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 .choices .wide:disabled { opacity: 0.6; }
 .choices .wide:disabled canvas { filter: grayscale(1); }
 
-/* 열전을 고르는 세 가지 보기 */
+/* 여러 가지로 나누어 보는 버튼 */
 #title-views { display: flex; width: 100%; }
-#title-views button { flex: 1; min-width: 0; padding: 0 4px; border-radius: 0; font-size: 15px; }
+#title-views button { flex: 1; min-width: 0; padding: 0 4px; border-radius: 0; font-size: 15px; white-space: pre-line; }
 #title-views button:first-child { border-radius: 4px 0 0 4px; }
 #title-views button:last-child { border-radius: 0 4px 4px 0; }
 #title-views [aria-pressed="true"] { background: #ffd45e; color: #2b1a15; font-weight: 700; }
@@ -122,6 +122,30 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 .officer em { flex: none; padding: 2px 8px; border: 1px solid; border-radius: 4px; font-size: 13px; font-style: normal; color: #d9bf94; text-align: center; white-space: pre-line; }
 .officer[aria-pressed="true"] { border-color: #ffd45e; background: #6d2a1e; }
 .officer[aria-pressed="true"] em { border-color: #ffd45e; background: #ffd45e; color: #2a1512; font-weight: 700; }
+/* 장수 도감. 가진 장수만 색이 있고, 만나 본 장수는 회색이다. */
+#title-officers h2 { grid-column: 1 / -1; margin-top: 8px; font-size: 16px; color: #ffd45e; text-align: left; }
+#title-officers { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); width: 100%; }
+.tile { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; height: auto; min-height: 72px; padding: 5px 7px; border-color: #ffd45e; text-align: left; }
+.tile canvas { flex: none; width: 48px; height: 48px; border: 2px solid #ffd45e; border-radius: 4px; }
+.tile span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tile strong { display: block; font-size: 15px; }
+.tile small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.25; }
+.tile.met { border-color: #57504c; background: #26221f; color: #c4bdb6; }
+.tile.met canvas { border-color: #6e6761; }
+.met canvas { border-color: #6e6761; }
+.officer.met em { color: #b9b2ab; }
+.met canvas { filter: grayscale(1) brightness(0.85); }
+#profile { width: min(420px, calc(100vw - 24px)); max-height: calc(100% - 24px); padding: 18px 16px; overflow-y: auto; }
+#profile-art { width: 112px; height: 112px; border: 2px solid #ffd45e; border-radius: 4px; }
+#profile h2 { font-size: 24px; }
+#profile ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 6px 0 2px; padding: 0; list-style: none; }
+#profile li { padding: 2px 8px; border: 1px solid; border-radius: 4px; font-size: 13px; color: #ffd45e; }
+#profile dl { margin: 0 0 16px; text-align: left; }
+#profile dt { margin-top: 10px; font-size: 14px; font-weight: 700; color: #ffd45e; }
+#profile dd { margin: 2px 0 0; font-size: 15px; }
+#profile.met { border-color: #8d857e; background: #26221f; }
+#profile.met :is(#profile-art) { border-color: #8d857e; }
+#profile.met :is(h2, dt, li) { color: #cfc8c1; }
 #muster .bar {
   display: flex;
   flex-wrap: wrap;

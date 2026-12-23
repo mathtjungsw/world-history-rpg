@@ -438,7 +438,57 @@ function napoleon(p, team) {
   gun(p, 74, 73, 0.72, 1);
 }
 
+// ---- 이세민: 위로 말린 수염과 금띠를 두른 검은 두건, 가슴에 거울 쇠를 단 검은 갑옷, 갈기를 세 갈래로 묶은 자줏빛 말, 남보다 큰 흰 깃 화살과 강한 활
+
+function lishiminHead(p) {
+  for (const [dx, dy] of [[0, 0], [5, 8]]) p.paint(curve([[30 + dx, 22 + dy], [18 + dx, 24 + dy], [8 + dx, 34 + dy], [4 + dx, 46 + dy], [12 + dx, 41 + dy], [20 + dx, 34 + dy], [31 + dx, 30 + dy]]), INK.black, { tone: dy ? 0.3 : 0.9 });
+  face(p);
+  beard(p, [[51, 46], [57, 47], [62, 45], [60, 53], [56, 57], [53, 53]]);
+  // 끝이 위로 말린 수염
+  p.paint(limb(52, 42, 1.8, 44, 43, 1.7), INK.hair).paint(limb(44, 43, 1.7, 39, 38, 1.3), INK.hair).paint(limb(57, 42, 1.8, 65, 42, 1.7), INK.hair).paint(limb(65, 42, 1.7, 69, 36, 1.3), INK.hair);
+  p.paint(ellipse(46, 25, 20, 16), INK.hair, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 33, tone: 0.3 });
+  p.paint(curve([[26, 26], [28, 13], [38, 8], [56, 7], [66, 13], [68, 24], [48, 21]]), INK.black, { tone: 1 });
+  p.paint(ellipse(39, 5, 9, 7.6), INK.black, { tone: 1.4 }).paint(ellipse(54, 4, 9, 7.6), INK.black, { tone: 1 });
+  p.paint(limb(27, 25, 2.8, 68, 23, 2.8), INK.bronze, { tone: 0.9 }).paint(ellipse(57, 21, 3.6, 3.8), INK.rome, { tone: 1 });
+}
+
+function lishiminBody(p, team) {
+  body(p, team, INK.black);
+  for (const x of [40, 57]) p.paint(ellipse(x, 56, 6, 5.6), INK.bronze, { tone: 0.6 }).paint(ellipse(x, 56, 3.4, 3.2), INK.snow, { tone: 0.6 });
+  p.paint(limb(33, 67, 2.8, 63, 67, 2.8), INK.bronze, { tone: 0.8 }).paint(ellipse(48, 67, 3.8, 3.4), INK.rome, { tone: 1 });
+  p.paint(limb(35, 47, 4, 61, 47, 4), team, { tone: 0.9 });
+}
+
+function lishimin(p, team) {
+  horse(p, team, INK.dong, { mane: INK.black, cloth: INK.bronze });
+  // 세 갈래로 묶어 세운 갈기와 가슴걸이의 방울
+  for (const [x, y] of [[62, 33], [67, 27], [72, 21]]) p.paint(shape([[x - 4, y + 3], [x - 5, y - 7], [x + 1, y - 9], [x + 3, y]], { round: 0.6 }), INK.black, { tone: 1 }).paint(limb(x - 4, y + 1, 1.4, x + 2, y - 1, 1.4), INK.rome, { tone: 1 });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.6, 2.6), INK.yellow, { tone: 1 });
+  // 크기가 남다른 화살을 꽂은 화살집
+  p.paint(limb(25, 45, 5.4, 33, 62, 4.6), INK.black, { tone: 1 }).paint(limb(21, 45, 2.4, 30, 42, 2.4), INK.bronze, { tone: 1 });
+  for (const [x, y] of [[14, 22], [20, 18], [26, 21]]) p.paint(limb(x + 1, y + 8, 1.2, x + 5, y + 24, 1.2), INK.leather, { tone: 0.8 }).paint(shape([[x - 4, y - 6], [x, y - 10], [x + 4, y - 7], [x + 5, y + 7], [x + 1, y + 10], [x - 2, y + 7]], { round: 0.5 }), INK.snow, { tone: 0.8 }).line(INK.stone, 1, x, y - 8, x + 1, y + 8, 1);
+  p.place(0.76, 4, 1);
+  lishiminBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.leather).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.6 });
+  p.place(0.76, 4, 1);
+  lishiminHead(p);
+  p.place();
+  const [x, y] = drawnBow(p, 81, 32, -12, { wood: INK.leather, tips: INK.bronze });
+  p.paint(limb(36, 43, 4.6, x, y, 3.8), team, { tone: 0.2 }).paint(ellipse(x, y, 3.4, 3.2), INK.skin, { tone: 0.4 });
+  p.paint(limb(53, 43, 4.4, 76, 34, 3.6), team, { tone: 0.6 }).paint(limb(69, 36.8, 3.8, 73, 35.2, 3.7), INK.black, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
+}
+
 export const HEROES = {
+  lishimin: {
+    draw: lishimin,
+    bust(p, team) {
+      lishiminBody(p, team);
+      lishiminHead(p);
+    },
+    // 唐
+    flag: { ink: INK.black, edge: INK.yellow, mark: ['....#....', '.########', '.#..#....', '.#.#####.', '.########', '.#.#####.', '.#..#....', '.#.......', '.#.#####.', '#..#...#.', '#..#####.'] },
+  },
   caocao: {
     draw: caocao,
     bust(p, team) {

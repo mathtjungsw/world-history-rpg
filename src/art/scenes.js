@@ -3,6 +3,7 @@ import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixel
 import { banner, camp, flakes, glitter, hut, ridge, ship, siege, sky, starry, tent, waves } from './scene-parts.js';
 import { CAOCAO } from './scenes-caocao.js';
 import { NAPOLEON } from './scenes-napoleon.js';
+import { TANG } from './scenes-tang.js';
 import { GORYEO } from './scenes-goryeo.js';
 import { HELLAS } from './scenes-hellas.js';
 import { ROMAN } from './scenes-rome.js';
@@ -296,7 +297,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON };
+const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG };
 
 export const SCENES = Object.keys(ALL);
 export const drawScene = (name) => ALL[name]();
