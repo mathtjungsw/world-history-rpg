@@ -719,7 +719,59 @@ function washington(p, team) {
   p.place();
 }
 
+// ---- 웰링턴: 깃털 없는 낮은 이각모, 매부리코, 단추를 채운 짙은 프록코트와 흰 목수건, 밤색 말 코펜하겐, 손에 든 망원경
+
+function wellingtonHead(p) {
+  face(p);
+  p.paint(curve([[62, 33], [69, 35], [72, 41], [66, 43], [61, 41]]), INK.skin, { tone: 0.9 });
+  p.paint(limb(33, 30, 3.4, 34, 44, 2.4), INK.leather, { tone: 0.2 }).paint(limb(38, 42, 2, 40, 47, 1.6), INK.leather, { tone: 0.1 });
+  p.line(INK.hair, 1, 47, 29, 53, 28, 2).line(INK.hair, 1, 58, 28, 63, 29, 2);
+  // 앞뒤로 쓴 이각모. 앞이 낮고 뒤가 높다
+  p.paint(curve([[20, 23], [26, 8], [40, 0], [56, 4], [72, 16], [82, 25], [64, 25], [44, 23], [28, 27]]), INK.black, { tone: 0.8 });
+  p.paint(curve([[20, 23], [30, 21], [46, 17], [66, 20], [82, 25], [64, 28], [44, 25], [28, 28]]), INK.black, { tone: 1.7 });
+  for (const [i, ink] of [INK.black, INK.rome, INK.yellow, INK.france].entries()) p.paint(ellipse(48, 13, 4.6 - i, 4.6 - i), ink, { tone: 1, edge: i === 0 });
+}
+
+function wellingtonBody(p, team) {
+  p.paint(curve([[34, 60], [24, 72], [20, 84], [32, 82], [42, 70]]), INK.qin, { tone: -0.6 });
+  p.paint(curve([[36, 47], [60, 47], [65, 58], [66, 76], [32, 76], [31, 58]]), INK.qin, { tone: 0.2 });
+  p.paint(curve([[43, 45], [56, 45], [57, 53], [50, 58], [43, 53]]), INK.snow, { tone: 0.8 });
+  p.paint(limb(32, 66, 2.6, 65, 66, 2.6), team, { tone: 0.8 }).paint(limb(60, 67, 1.6, 62, 78, 1.8), team, { tone: 0.6 });
+  for (const y of [60, 71]) p.dot(INK.bronze, 4, 50, y, 2, 2);
+}
+
+// 길게 뽑은 망원경
+function spyglass(p, x, y) {
+  p.paint(limb(x, y, 2, x + 7, y - 2, 2.2), INK.bronze, { tone: 1 }).paint(limb(x + 7, y - 2, 2.8, x + 18, y - 5, 3.2), INK.leather, { tone: 0.8 }).paint(ellipse(x + 19, y - 5, 2.4, 3.8), INK.bronze, { tone: 1.2 });
+}
+
+function wellington(p, team) {
+  horse(p, team, INK.ginger, { mane: INK.black, cloth: team });
+  p.paint(limb(27, 66, 1.8, 47, 69, 1.8), INK.bronze, { tone: 1 });
+  p.place(0.74, 5, 0);
+  wellingtonBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.snow, { tone: 0.6 }).paint(limb(48, 62, 4.4, 50, 67, 4), INK.black, { tone: 0.8 }).paint(ellipse(52, 69, 5.8, 3.2), INK.black, { tone: 0.6 });
+  p.paint(limb(28, 58, 1.3, 13, 70, 1.2), INK.steel, { tone: 0.8 }).paint(ellipse(29, 57, 2.6, 2.6), INK.bronze, { tone: 1 });
+  p.place(0.74, 5, 0);
+  wellingtonHead(p);
+  arm(p, INK.qin, [60, 53], [77, 46]);
+  spyglass(p, 78, 44);
+  p.place();
+}
+
 export const HEROES = {
+  wellington: {
+    draw: wellington,
+    bust(p, team) {
+      wellingtonBody(p, team);
+      wellingtonHead(p);
+      arm(p, INK.qin, [61, 53], [74, 47]);
+      spyglass(p, 74, 45);
+    },
+    // 붉은 바탕에 흰 십자와 점 넷을 둔 깃발
+    flag: { ink: INK.britain, edge: INK.bronze, dots: INK.snow, mark: ['....#....', '....#....', '.#..#..#.', '....#....', '....#....', '#########', '....#....', '....#....', '.#..#..#.', '....#....', '....#....'] },
+  },
   washington: {
     draw: washington,
     bust(p, team) {

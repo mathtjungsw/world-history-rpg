@@ -6,6 +6,7 @@ import { JEANNE } from './scenes-jeanne.js';
 import { NOBUNAGA } from './scenes-nobunaga.js';
 import { WANGGEON } from './scenes-wanggeon.js';
 import { WASHINGTON } from './scenes-washington.js';
+import { WELLINGTON } from './scenes-wellington.js';
 import { LIUBEI } from './scenes-liubei.js';
 import { NAPOLEON } from './scenes-napoleon.js';
 import { TANG } from './scenes-tang.js';
@@ -303,7 +304,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI };
+const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON };
 
 export const SCENES = Object.keys(ALL);
 export const drawScene = (name) => ALL[name]();

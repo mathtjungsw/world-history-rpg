@@ -12,6 +12,7 @@ import { steps as wanggeonSteps } from './scenario-wanggeon.js';
 import { steps as nobunagaSteps } from './scenario-nobunaga.js';
 import { steps as washingtonSteps } from './scenario-washington.js';
 import { steps as liubeiSteps } from './scenario-liubei.js';
+import { steps as wellingtonSteps } from './scenario-wellington.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
@@ -258,5 +259,19 @@ export const chronicles = [
     note: '뽕나무 아래의 소년이 관우와 장비를 만나, 서주와 형주를 떠돌고 세 번 초가를 찾아간 끝에 제 땅을 얻는 이야기. 조조 편의 싸움을 반대편에서 다시 만난다. 백성과 함께 걸은 길과 유장의 땅을 빼앗은 일, 이릉의 불과 백제성의 부탁을 함께 본다',
     saveKey: 'yeoljeon-liubei',
     steps: liubeiSteps,
+  },
+  {
+    id: 'wellington',
+    name: '웰링턴',
+    years: '1769~1852년',
+    life: [1769, 1852],
+    home: { name: '더블린', lon: -6.3, lat: 53.3 },
+    era: '나폴레옹 전쟁',
+    place: '인도, 포르투갈, 에스파냐, 남프랑스, 워털루',
+    about: '집안의 바보에서 나폴레옹을 꺾은 공작이 된 장군. 군사의 밥부터 챙겼다.',
+    side: 'britain',
+    note: '바이올린을 버린 아일랜드의 넷째 아들이 인도의 여덟 해와 이베리아반도의 여섯 해를 지나 워털루에서 나폴레옹과 마주 서는 이야기. 나폴레옹 편의 싸움을 반대편에서 다시 만난다. 병사의 짐을 저울에 달아 본 마음과 바다호스의 부끄러운 사흘, 이긴 밤의 눈물을 함께 본다',
+    saveKey: 'yeoljeon-wellington',
+    steps: wellingtonSteps,
   },
 ];
