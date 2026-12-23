@@ -292,7 +292,7 @@ export const aumale = fight('오말의 진영', 'capet', `
   f..rrr.......
   ff..rrrr...ff`, {
   me: [['richard', 1, 4], ['leicesterR', 1, 5]],
-  foe: [['philippe', 11, 5, 6, 'hold'], ['desBarres', 8, 4, 5], ['spear', 6, 4], ['spear', 6, 5], ['infantry', 7, 6], ['infantry', 7, 3], ['archer', 8, 5], ['cavalry', 9, 2], ['cavalry', 9, 7], ['cavalry', 11, 4, 0, 'hold']],
+  foe: [['philippe', 11, 5, 6, 'hold'], ['desBarres', 9, 4, 5], ['spear', 7, 4], ['spear', 7, 5], ['infantry', 8, 6], ['infantry', 8, 3], ['archer', 9, 5], ['cavalry', 9, 2, 0, 'hold'], ['cavalry', 9, 7, 0, 'hold'], ['cavalry', 11, 4, 0, 'hold']],
   size: [6, 7], spots: [[1, 3], [2, 4], [0, 4], [2, 5], [0, 5]], choose: KING,
   win: { hold: 9 },
   turns: [
@@ -383,13 +383,13 @@ export const beauvaisCaught = fight('갑옷 입은 주교', 'capet', `
   ........ccc..
   f....f....f..`, {
   me: [['mercadier', 2, 4], ['marshalW', 2, 3]],
-  foe: [['beauvais', 6, 4, 6], ['cavalry', 5, 3], ['cavalry', 5, 5], ['infantry', 6, 2], ['infantry', 6, 6], ['spear', 7, 4], ['archer', 7, 3, 0, 'guard'], ['archer', 7, 5, 0, 'guard'], ['cavalry', 9, 4, 0, 'hold']],
+  foe: [['beauvais', 9, 4, 5, 'hold'], ['cavalry', 5, 3], ['cavalry', 5, 5], ['infantry', 6, 2], ['infantry', 6, 6], ['spear', 7, 4], ['archer', 7, 3, 0, 'guard'], ['archer', 7, 5, 0, 'guard'], ['cavalry', 8, 4, 0, 'hold'], ['infantry', 6, 4]],
   names: { ...LORDS, infantry: '보베 민병' },
   size: [6, 7], spots: [[2, 5], [1, 4], [1, 3], [1, 5], [3, 4]], choose: 'chauvigny turnhamR leicesterR mauleonR desRoches miloPin welshCaptain blondelN chesterR',
   win: 'beauvais',
   turns: [
     [1, [], N(null, '1197년 5월, 메르카디에가 보베 쪽을 휩쓸었다. 밀리의 성을 도우러 보베의 주교 필리프 드 드뢰가 갑옷을 입고 말을 달려 나왔다. 감옥의 왕을 가장 모질게 대하라고 권했던 사람이었다.'), G('mercadier')('저 사람이 주교라고? 투구를 벗기기 전에는 모르는 일이지. 산 채로 잡아라!')],
-    [4, [come('cavalry-3')]],
+    [4, [come('cavalry-3', 'beauvais')]],
     [8, [startle('capet')], N(null, '주교가 붙잡혔다. 교황이 “내 아들을 풀어 주라”고 하자 왕은 갑옷을 보내며 물었다고 전한다. “이것이 아드님의 옷이 맞는지 보십시오.”')],
   ],
 });

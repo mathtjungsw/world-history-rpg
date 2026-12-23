@@ -206,13 +206,14 @@ export const beyondDarum = fight('다룸 너머 네 마장', 'ayyubid', `
   ss...........
   ss......f....`, {
   me: [['leicesterR', 3, 4], ['chauvigny', 3, 3]],
-  foe: [['bedouinSheikh', 10, 4, 4], ['horsearcher', 8, 1], ['horsearcher', 8, 7], ['cavalry', 8, 3], ['cavalry', 8, 5], ['archer', 9, 1], ['archer', 9, 7], ['cavalry', 12, 3, 0, 'hold'], ['cavalry', 12, 5, 0, 'hold']],
+  foe: [['bedouinSheikh', 12, 4, 4, 'hold'], ['horsearcher', 7, 2], ['horsearcher', 7, 6], ['cavalry', 12, 2, 0, 'hold'], ['cavalry', 12, 6, 0, 'hold'], ['archer', 9, 1], ['archer', 9, 7], ['spear', 11, 3, 0, 'hold'], ['spear', 11, 5, 0, 'hold']],
   names: { ...RIDERS, horsearcher: '베두인 기수' },
   size: [5, 6], spots: [[3, 5], [2, 4], [2, 3], [2, 5]], choose: 'turnhamR carronB harcourtR duBoisW garnierN stpolH besace tosnyR',
   win: 'bedouinSheikh',
   turns: [
     [1, [], N(null, '이튿날에는 아스칼론에서 “말이 있는 사람은 모두” 나섰다. 정찰꾼이 남쪽에 큰 가축 떼가 있다고 알려 온 것이다.'), G('leicesterR')('빨리 치고 빨리 돌아온다. 저쪽 군대가 길을 막으러 올 거야.')],
-    [5, [come('cavalry-3', 'cavalry-4')]],
+    [3, [come('cavalry-1', 'cavalry-2')]],
+    [5, [come('spear-1', 'spear-2')]],
     [8, [startle('ayyubid')], N(null, '이집트 땅으로 네 마장이나 들어가 말과 나귀와 낙타, 소와 양 떼를 몰고 왔다. 살라딘이 급히 보낸 군사보다 그들이 더 빨랐다.')],
   ],
 });

@@ -136,7 +136,7 @@ export const oliveCamp = fight('황제의 천막', 'cyprus', `
   .f.f.........
   f.f..f......f`, {
   me: [['richard', 1, 3], ['hughMare', 1, 5]],
-  foe: [['isaac', 10, 4, 5, 'hold'], ['cavalry', 8, 2, 0, 'hold'], ['cavalry', 8, 6, 0, 'hold'], ['infantry', 7, 3], ['infantry', 7, 5], ['spear', 7, 4], ['spear', 9, 4, 0, 'hold'], ['archer', 9, 3, 0, 'hold'], ['archer', 9, 5, 0, 'hold'], ['horsearcher', 11, 2, 0, 'hold'], ['horsearcher', 11, 6, 0, 'hold']],
+  foe: [['isaac', 10, 4, 5, 'hold'], ['cavalry', 8, 2, 0, 'hold'], ['cavalry', 8, 6, 0, 'hold'], ['infantry', 7, 3], ['infantry', 7, 5], ['spear', 7, 4], ['spear', 9, 4, 0, 'hold'], ['archer', 9, 3, 0, 'hold'], ['archer', 9, 5, 0, 'hold'], ['horsearcher', 11, 6, 0, 'hold']],
   names: GREEK,
   size: [5, 6], spots: [[0, 3], [1, 2], [0, 5], [1, 6], [3, 4]], choose: SHIPS,
   win: 'isaac',
