@@ -69,6 +69,8 @@ export const INK = {
   valois: ramp('0a1a4a 14307c 2050b4 3678dc 72a6f2 c0dcff'),
   england: ramp('38060c 6c0e18 a51a24 d63036 f0665c fcb4a4'),
   burgundy: ramp('33240a 654812 98701e c89a34 e6c468 f8e8b0'),
+  silla: ramp('2b0f33 512061 7d3892 a95cbf cf92dd efcdf6'),
+  hubaekje: ramp('381405 6c2a08 a74611 d96d22 f29c56 fccd9c'),
   skin: ramp('5a2e22 8e4f38 b87350 d99a6c efbd8c fbdcb0'),
   pale: ramp('6b3f35 a3695a cc9279 e8b99c f8d7bd ffeedd'),
   tan: ramp('4a2219 74402b 9c5f3d bf8353 dba673 f0c998'),

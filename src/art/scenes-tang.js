@@ -8,14 +8,14 @@ import { flat } from './terrain.js';
 
 // 이세민 편의 배경. 태원과 장안, 낙양, 안시성의 모습은 모두 게임용 각색이다.
 
-const rain = (p, seed) => { for (let i = 0; i < 70; i += 1) { const x = Math.floor(noise(i, 1, seed) * 96); const y = Math.floor(noise(i, 2, seed) * 90); p.line(INK.snow, 1, x, y, x - 2, y + 6, 1); } };
-const table = (p, y = 66, half = 20) => p.paint(flat(48 - half, y, half * 2, 5, -0.4), INK.leather, { tone: 0.8 }).paint(flat(51 - half, y + 5, 3, 9), INK.leather).paint(flat(42 + half, y + 5, 3, 9), INK.leather);
-const lamp = (p, x, y) => p.paint(limb(x, y, 1.2, x, y + 18, 1.4), INK.bronze).paint(ellipse(x, y, 4, 1.8), INK.bronze, { tone: 0.6 }).paint(ellipse(x, y - 5, 2.2, 4.6), INK.dawn, { tone: 2.6 });
+export const rain = (p, seed) => { for (let i = 0; i < 70; i += 1) { const x = Math.floor(noise(i, 1, seed) * 96); const y = Math.floor(noise(i, 2, seed) * 90); p.line(INK.snow, 1, x, y, x - 2, y + 6, 1); } };
+export const table = (p, y = 66, half = 20) => p.paint(flat(48 - half, y, half * 2, 5, -0.4), INK.leather, { tone: 0.8 }).paint(flat(51 - half, y + 5, 3, 9), INK.leather).paint(flat(42 + half, y + 5, 3, 9), INK.leather);
+export const lamp = (p, x, y) => p.paint(limb(x, y, 1.2, x, y + 18, 1.4), INK.bronze).paint(ellipse(x, y, 4, 1.8), INK.bronze, { tone: 0.6 }).paint(ellipse(x, y - 5, 2.2, 4.6), INK.dawn, { tone: 2.6 });
 const goblet = (p, x, y) => p.paint(shape([[x - 3, y - 5], [x + 3, y - 5], [x + 1.6, y], [x - 1.6, y]], { round: 0.4 }), INK.bronze, { tone: 0.9 });
-const line = (p, from, to, y, size, ink, options) => { for (let x = from; x <= to; x += 9 * size) person(p, x, y, size, ink, options); };
-const willow = (p, x, y, size) => { p.paint(limb(x, y, 2.2 * size, x + 2 * size, y - 26 * size, 1.6 * size), INK.leather, { tone: 0.2 }).paint(ellipse(x + 2 * size, y - 30 * size, 14 * size, 8 * size), INK.leaf, { tone: 0.5 }); for (let i = -5; i <= 5; i += 1) p.paint(limb(x + i * 2.8 * size, y - 28 * size, 1.2, x + i * 3.1 * size, y - (12 + (i * i) % 5) * size, 0.8), INK.leaf, { tone: i % 2 ? 0.8 : 0.1 }); };
+export const line = (p, from, to, y, size, ink, options) => { for (let x = from; x <= to; x += 9 * size) person(p, x, y, size, ink, options); };
+export const willow = (p, x, y, size) => { p.paint(limb(x, y, 2.2 * size, x + 2 * size, y - 26 * size, 1.6 * size), INK.leather, { tone: 0.2 }).paint(ellipse(x + 2 * size, y - 30 * size, 14 * size, 8 * size), INK.leaf, { tone: 0.5 }); for (let i = -5; i <= 5; i += 1) p.paint(limb(x + i * 2.8 * size, y - 28 * size, 1.2, x + i * 3.1 * size, y - (12 + (i * i) % 5) * size, 0.8), INK.leaf, { tone: i % 2 ? 0.8 : 0.1 }); };
 const lotus = (p, list) => { for (const [x, y] of list) p.paint(ellipse(x, y, 6, 2), INK.leaf, { tone: 0.4 }).paint(ellipse(x + 1, y - 3, 2.6, 2.4), INK.xia, { tone: 1 }); };
-const gate = (p, x, y, size, tone = 0) => { p.paint(flat(x - 26 * size, y - 26 * size, 52 * size, 26 * size), INK.stone, { tone: tone - 0.1, detail: (px, py) => (Math.floor(py) % 5 === 0 ? -0.8 : 0.1) }); hall(p, x, y - 25 * size, size * 0.8, tone); p.paint(shape([[x - 8 * size, y], [x - 8 * size, y - 13 * size], [x, y - 19 * size], [x + 8 * size, y - 13 * size], [x + 8 * size, y]], { round: 0.5 }), INK.black, { tone: 0.2 }); };
+export const gate = (p, x, y, size, tone = 0) => { p.paint(flat(x - 26 * size, y - 26 * size, 52 * size, 26 * size), INK.stone, { tone: tone - 0.1, detail: (px, py) => (Math.floor(py) % 5 === 0 ? -0.8 : 0.1) }); hall(p, x, y - 25 * size, size * 0.8, tone); p.paint(shape([[x - 8 * size, y], [x - 8 * size, y - 13 * size], [x, y - 19 * size], [x + 8 * size, y - 13 * size], [x + 8 * size, y]], { round: 0.5 }), INK.black, { tone: 0.2 }); };
 
 export const TANG = {
   // 무공의 별장. 물가에서 노는 두 용 이야기가 전하는 집

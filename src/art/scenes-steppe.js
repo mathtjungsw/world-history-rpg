@@ -18,7 +18,7 @@ function ger(p, x, y, size, team = INK.mongol, tone = 0) {
 }
 
 // 풀을 뜯는 말
-function grazing(p, x, y, size, coat, tone = 0) {
+export function grazing(p, x, y, size, coat, tone = 0) {
   const at = (dx, dy) => [x + dx * size, y + dy * size];
   for (const dx of [-7, -4, 5, 8]) p.paint(limb(...at(dx, -6), 1.5 * size, ...at(dx, 0), 1.1 * size), coat, { tone: tone - 0.4 });
   p.paint(ellipse(...at(0, -8), 10 * size, 4.6 * size), coat, { tone });

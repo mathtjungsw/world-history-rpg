@@ -68,6 +68,8 @@ export const SIDES = {
   valois: { name: '샤를 편' },
   england: { name: '잉글랜드' },
   burgundy: { name: '부르고뉴' },
+  hubaekje: { name: '후백제' },
+  silla: { name: '신라' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
@@ -94,6 +96,9 @@ export const TYPES = {
   // 지중해의 배. 삼단노선은 뱃머리로 들이받고, 오단노선은 갑판에 얹은 투석기로 두 칸까지 친다.
   trireme: { name: '삼단노선', move: 5, range: 1, strong: ['quinquereme'] },
   quinquereme: { name: '오단노선', move: 4, range: 2 },
+  // 후삼국의 배. 누선은 갑판에 올린 누각에서 활을 두 칸까지 쏘고, 쾌선은 빨리 다가가 붙는다.
+  nuseon: { name: '누선', move: 4, range: 2 },
+  kwaeseon: { name: '쾌선', move: 5, range: 1, strong: ['nuseon'] },
 };
 
 // 바다에 나온 장수가 타는 배. 장수 자료의 sea가 있으면 그 배를 타고, 책략가와 치료사는 배 위에서도 맡은 일이 같다.

@@ -367,7 +367,7 @@ test('배의 상성: 거북선은 세키부네에, 세키부네는 판옥선에,
 });
 
 test('창병은 보병과 기병에 강하고 궁병, 궁기병, 코끼리에 약하다. 삼단노선은 오단노선에 강하다', () => {
-  for (const [strong, weak] of [['spear', 'infantry'], ['spear', 'cavalry'], ['archer', 'spear'], ['horsearcher', 'spear'], ['elephant', 'spear'], ['trireme', 'quinquereme']]) {
+  for (const [strong, weak] of [['spear', 'infantry'], ['spear', 'cavalry'], ['archer', 'spear'], ['horsearcher', 'spear'], ['elephant', 'spear'], ['trireme', 'quinquereme'], ['kwaeseon', 'nuseon']]) {
     assert.ok(advantage({ type: strong }, { type: weak }) > 1, `${strong}→${weak}`);
     assert.ok(advantage({ type: weak }, { type: strong }) < 1, `${weak}→${strong}`);
   }

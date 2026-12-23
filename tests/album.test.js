@@ -81,3 +81,14 @@ test('도감: 저장할 수 없거나 저장이 깨졌어도 오류가 나지 �
   album.grow({ caocao: { level: 3, exp: 0 } });
   assert.equal(album.all().caocao.ally, 3);
 });
+
+test('도감의 소속은 만난 전투 가운데 가장 나중 것을 따른다', () => {
+  const { steps } = books.find(({ id }) => id === 'wanggeon');
+  const album = createAlbum(box());
+  const side = () => profileOf(listAlbum(album.all(), {}, places).find(({ id }) => id === 'wanggeon'), officers, {})[0][1][0];
+  const meet = (id) => album.meet(id, createBattle(steps.find((one) => one.id === id).battle, officers));
+  meet('yangju');
+  assert.equal(side(), '궁예군');
+  meet('yongju');
+  assert.equal(side(), '고려');
+});
