@@ -1,8 +1,8 @@
 import { fillArt, portraitName } from './art/index.js';
 import { describeReport } from './battle/events.js';
-import { withGuests } from './battle/muster.js';
+import { guestsIn, withGuests } from './battle/muster.js';
 import { appearances, createAlbum, listAlbum } from './album.js';
-import { createCollection, finalRoster, strongest } from './collection.js';
+import { createCollection } from './collection.js';
 import { SLOTS, catchUp, createSave, isWon } from './save.js';
 import { createBattleScreen } from './ui/battle-screen.js';
 import { showMap, showTimeline } from './ui/atlas.js';
@@ -34,7 +34,7 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
     for (const slot of [undefined, ...SLOTS]) {
       const saved = save.load(slot);
       if (saved) album.recall(one, officers, saved);
-      if (saved?.step === 'end') collection.add(finalRoster(one, officers, saved.roster));
+      if (saved?.step === 'end') collection.add(one.id);
     }
   }
   let atHome = false; // 처음 화면이 보이는 중인지
@@ -64,24 +64,27 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
       const { records } = book.progress;
       if (step.battle) {
         // 하던 전투를 이어서 할 때는 그 전투를 시작할 때의 내 장수를 그대로 쓴다.
-        if (!book.progress.battle) keep({ owned: collection.all() });
-        const { owned = {} } = book.progress;
-        const data = withGuests(step.battle, officers, owned);
+        if (!book.progress.battle || !book.progress.mine) keep({ mine: collection.all() });
+        const { mine } = book.progress;
+        const data = withGuests(step.battle, officers, mine);
+        // 이 열전의 장수는 이 열전에서 키운 레벨로, 내 장수로 데려온 장수는 따로 키운 레벨로 싸운다.
+        const grown = { ...book.progress.roster, ...guestsIn(data, mine) };
         const learn = (roster) => {
-          collection.grow(roster);
+          const guests = guestsIn(data, roster);
+          collection.grow(guests);
           album.grow(roster);
-          return { battle: null, roster: { ...book.progress.roster, ...roster } };
+          return { battle: null, roster: { ...book.progress.roster, ...Object.fromEntries(Object.entries(roster).filter(([id]) => !guests[id])) } };
         };
         const { roster, ...report } = await battle.play(data, {
           saved: book.progress.battle,
-          roster: strongest(book.progress.roster, owned),
+          roster: grown,
           onOpen: (state) => {
             showScreen('battle');
             album.meet(step.id, state);
           },
           choose: (before) => {
             showScreen('muster');
-            return muster.pick(data, strongest(book.progress.roster, owned), owned, before);
+            return muster.pick(data, grown, mine, before);
           },
           onSave: (state) => keep({ battle: state }),
           onLose: (gained) => keep(learn(gained)),
@@ -94,7 +97,7 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
       }
     }
     keep({ step: 'end' });
-    collection.add(finalRoster(book, officers, book.progress.roster));
+    collection.add(book.id);
     showBook(book);
   }
 
@@ -179,7 +182,7 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
     const shown = some(filter);
     showTitle({
       heading: '장수 도감',
-      note: filter === 'owned' && list.length ? '열전을 끝까지 보면 그 주인공을 얻어요. 어느 열전의 전투에든 선택 장수로 데려갈 수 있어요.'
+      note: filter === 'owned' && list.length ? '열전을 끝까지 보면 그 주인공을 레벨 1로 얻어요. 다른 열전의 전투에 선택 장수로 데려가면 자라요.'
         : list.length ? '색이 있는 장수가 내 장수예요. 회색은 함께 싸워 봤거나 적으로 만난 장수예요. 누르면 자세히 볼 수 있어요.'
         : '아직 만난 장수가 없어요. 전투를 하면 우리 편으로 싸운 장수와 적으로 만난 장수가 여기에 모여요.',
       views: list.length ? FILTERS.map(([id, label]) => ({ label: `${label}\n${some(id).length}명`, on: id === filter, run: () => showAlbum(id) })) : [],
