@@ -79,6 +79,7 @@ export const INK = {
   takeda: ramp('38070a 6a0d12 9c161a cf2a26 ec5e4c fba794'),
   ikko: ramp('21160f 40301f 675037 927653 bda37d e2d2b2'),
   mori: ramp('2b0c2c 501a52 7c2c7c ab46a6 d07ccb f0c0ea'),
+  akechi: ramp('141a3a 28356b 41539e 6379cc 93a6e6 cfd9fa'),
   daimyo: ramp('22130c 48291a 75452c a26846 c99570 ebcaae'),
   skin: ramp('5a2e22 8e4f38 b87350 d99a6c efbd8c fbdcb0'),
   pale: ramp('6b3f35 a3695a cc9279 e8b99c f8d7bd ffeedd'),

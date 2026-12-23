@@ -158,7 +158,7 @@ function late(p, team, general) {
 }
 
 // 전국시대의 병사는 삿갓 모양 쇠모자, 장수는 목가리개를 늘어뜨린 투구에 초승달이나 뿔을 세운다.
-export const SENGOKU = new Set([INK.oda, INK.imagawa, INK.saito, INK.azai, INK.asakura, INK.takeda, INK.ikko, INK.mori, INK.daimyo]);
+export const SENGOKU = new Set([INK.oda, INK.imagawa, INK.saito, INK.azai, INK.asakura, INK.takeda, INK.ikko, INK.mori, INK.akechi, INK.daimyo]);
 function sengoku(p, team, general) {
   if (!general) {
     p.paint(limb(33, 28, 1.4, 42, 48, 1.4), INK.cream, { tone: 0.2 });

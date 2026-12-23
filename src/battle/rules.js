@@ -78,6 +78,7 @@ export const SIDES = {
   takeda: { name: '다케다' },
   ikko: { name: '혼간지' },
   mori: { name: '모리' },
+  akechi: { name: '아케치' },
   daimyo: { name: '다이묘' }, // 전투마다 sideNames에 집안 이름을 적는다
 };
 
