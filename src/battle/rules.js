@@ -65,6 +65,9 @@ export const SIDES = {
   zengid: { name: '장기 왕조' },
   nizari: { name: '암살단' },
   crusader: { name: '십자군' },
+  valois: { name: '샤를 편' },
+  england: { name: '잉글랜드' },
+  burgundy: { name: '부르고뉴' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

@@ -2,6 +2,7 @@ import { INK } from './palette.js';
 import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
 import { banner, camp, flakes, glitter, hut, ridge, ship, siege, sky, starry, tent, waves } from './scene-parts.js';
 import { CAOCAO } from './scenes-caocao.js';
+import { JEANNE } from './scenes-jeanne.js';
 import { NAPOLEON } from './scenes-napoleon.js';
 import { TANG } from './scenes-tang.js';
 import { GORYEO } from './scenes-goryeo.js';
@@ -298,7 +299,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN };
+const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE };
 
 export const SCENES = Object.keys(ALL);
 export const drawScene = (name) => ALL[name]();

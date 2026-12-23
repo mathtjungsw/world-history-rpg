@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 맵 타일, 유닛, 초상화 모두 96×96 코드 생성 도트로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,19 +12,32 @@
 
 ## 작업 기록
 
+### 2026-12-23 Claude: 잔 다르크 편
+
+- 브랜치: `claude/jeanne` (아직 main에 병합하지 않았다)
+- 새 파일: data/scenario-jeanne.js, data/battles/jeanne/, data/stories/jeanne/, src/art/portraits-jeanne.js, src/art/scenes-jeanne.js
+- 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, src/battle/rules.js(진영 세 개), src/art/의 palette.js, headgear.js, units.js, heroes.js, portraits.js, portraits-saladin.js(함께 쓰는 도구 내보내기), scenes.js, src/ui/atlas.js(이름표 자리), tests/scenario.test.js, tests/art.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 다음 열전으로 잔 다르크를 만든다. 기준은 앞 편과 같다.
+- 내용: 전투 24개와 이야기 33개, 장수 67명, 초상화 84종, 배경 30종, 잔 다르크 전용 전투 그림과 깃발, 세 진영의 투구와 수도사 모습. 앞 열두 열전의 순서와 전투 자료는 main과 같은 것을 비교해 확인했다. 도감에는 저절로 들어간다.
+- 지도보기는 유럽에 이름이 늘어 300픽셀 안팎의 좁은 지도에서 이름이 겹쳤다. 겹치지 않는 자리가 없으면 먼저 선이 엇갈리게 놓게 했다. 너비 260~940에서 겹침이 없는 것을 확인했다.
+- 난이도: 추천 구성으로 자동 전투를 돌려 24개 모두 12~31번 진 뒤 이긴다. 맞출 때 가장 많이 데려가는 모든 구성이 10번 이상 지는 것을 확인했다. 직접 조작을 흉내 낸 프로그램은 0~7번 지고 이겼고, 파테의 울타리만 13번 졌다. 사람이 해 본 값은 아니다.
+- 출처: 재판 기록과 복권 재판 증언(머레이 영어판), 카니의 연대기, 아나톨 프랑스의 『잔 다르크의 생애』. 각색한 싸움과 질 드 레를 뺀 까닭은 DEVELOPMENT_PLAN.md 5절에 있다.
+- 검증: `npm test` 134개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 잔 다르크 편의 모든 이야기가 화면에 들어가고, 스물네 전투를 이긴 뒤 다음 단계로 이어지며, 끝에 잔 다르크를 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감은 360×640, 844×390, 1280×800에서 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견.
+
 ### 2026-12-23 Claude: 서양과 이슬람의 성 그림
 
-- 브랜치: `claude/saladin` (살라딘 편과 함께 있다. 아직 main에 병합하지 않았다)
+- 브랜치: `claude/saladin` (살라딘 편과 함께 PR #17로 main에 병합했고(1325579) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 새 파일: src/art/castles.js
 - 바꾼 파일: src/art/(terrain.js, pixels.js, palette.js, index.js), src/battle/state.js, data/battles/army.js(`built`), data/battles/의 napoleon/kit.js, saladin/kit.js, saladin/egypt.js, genghis/empires.js, data/의 scenario-hannibal.js, scenario-alexander.js, scenario-caesar.js, scenario-napoleon.js, tests/art.test.js, sw.js, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 서양 성과 이슬람 성을 따로 그린다.
 - 내용: 성을 짓는 방식 셋(유럽, 그리스·로마, 이슬람)을 더하고 전투마다 정했다. 맵과 규칙, 난이도는 바꾸지 않았다. 동아시아 성 그림은 그대로다. 하던 전투를 저장해 둔 사람도 이어 하면 새 그림이 나온다.
 - 검증: `npm test` 133개 통과. 동아시아 성 그림 256가지와 앞 열한 열전의 순서와 전투 자료가 main과 같은 것을 비교해 확인했다(`build`만 더해짐). Chromium에서 휴대폰 세로·가로와 PC 크기로 살라딘, 카이사르, 나폴레옹 편의 전투를 열어 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
-- 남은 일: 배포 승인. 갈리아, 페르시아, 인도도 그리스·로마 그림을 함께 쓴다.
+- 남은 일: 갈리아, 페르시아, 인도도 그리스·로마 그림을 함께 쓴다.
 
 ### 2026-12-23 Claude: 살라딘 편
 
-- 브랜치: `claude/saladin` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/saladin` (PR #17로 main에 병합했고(1325579) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-saladin.js, data/battles/saladin/, data/stories/saladin/, src/art/portraits-saladin.js, src/art/scenes-saladin.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, src/battle/rules.js(진영 여섯 개), src/art/의 palette.js, headgear.js, units.js, heroes.js, portraits.js, scenes.js, src/ui/atlas.js(이름표 자리를 더 여러 번 찾기), src/battle/muster.js(고른 장수 자료만 만들기), tests/scenario.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 다음 열전으로 살라딘을 만든다. 기준은 앞 편과 같다.
@@ -33,7 +46,7 @@
 - 난이도: 추천 구성으로 자동 전투를 돌려 52개 모두 10~29번 진 뒤 이긴다. 맞출 때 가장 많이 데려가는 모든 구성이 10번 이상 지는 것을 확인했다. 직접 조작을 흉내 낸 프로그램은 0~7번 지고 이겼다. 사람이 해 본 값은 아니다.
 - 출처: 이븐 샤다드의 살라딘 전기와 이븐 알아시르의 『완전한 역사』 아랍어 원문, 노게이트의 『사자심왕 리처드』. 자세한 기준과 확인하지 못한 이야기는 DEVELOPMENT_PLAN.md 5절에 있다.
 - 검증: `npm test` 131개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 살라딘 편의 모든 이야기가 화면에 들어가고, 쉰두 전투를 이긴 뒤 다음 단계로 이어지며, 끝에 살라딘을 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감은 360×640, 844×390, 1280×800에서 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견.
 
 ### 2026-12-23 Claude: 이세민 편과 장수 도감
 

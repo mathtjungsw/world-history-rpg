@@ -10,6 +10,7 @@ const DOT = 5;
 const ROUNDS = 60;
 const MORE = 900; // 겹치는 이름이 남으면 여기까지 더 해 본다.
 const STUCK = 1000;
+const TANGLED = 500; // 선만 엇갈리고 이름은 겹치지 않는 자리
 const REACH = 120;
 // 글꼴이 달라도 겹치지 않게 이름표의 너비를 글자 수로 정한다.
 const labelWidth = (name, small = false) =>
@@ -48,16 +49,17 @@ function spotsAround({ x, y, w, h, frame }) {
 export function placeLabels(pins) {
   const dots = pins.map(({ x, y }) => ({ x: x - DOT, y: y - DOT, w: DOT * 2, h: DOT * 2 }));
   const spots = new Map(pins.map((pin) => [pin, spotsAround(pin).filter(({ box }) => !dots.some((dot) => overlaps(box, dot)))]));
-  const fits = (spot, placed) => !placed.some((one) => overlaps(spot.box, one.box, GAP)
-    || crosses(spot.line, one.line) || cutsBox(spot.line, one.box) || cutsBox(one.line, spot.box));
+  const free = (spot, placed) => !placed.some((one) => overlaps(spot.box, one.box, GAP));
+  const fits = (spot, placed) => free(spot, placed) && !placed.some((one) => crosses(spot.line, one.line) || cutsBox(spot.line, one.box) || cutsBox(one.line, spot.box));
   let best = { cost: Infinity };
   let order = pins;
   let seed = 1;
-  for (let round = 0; round < (best.cost < STUCK ** 2 ? ROUNDS : MORE); round += 1) {
+  for (let round = 0; round < (best.cost < TANGLED ** 2 ? ROUNDS : MORE); round += 1) {
     const placed = [];
-    // 자리가 없으면 점 위에 겹쳐 놓는다.
+    // 자리가 없으면 선이 엇갈리게 놓고, 그마저 없으면 점 위에 겹쳐 놓는다.
     for (const pin of order) {
-      const spot = spots.get(pin).find((one) => fits(one, placed))
+      const loose = () => { const one = spots.get(pin).find((spot) => free(spot, placed)); return one && { ...one, far: TANGLED + one.far }; };
+      const spot = spots.get(pin).find((one) => fits(one, placed)) ?? loose()
         ?? { box: { x: pin.x - pin.w / 2, y: pin.y - pin.h / 2, w: pin.w, h: pin.h }, line: [pin, pin], far: STUCK };
       placed.push({ ...spot, pin });
     }
