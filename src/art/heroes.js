@@ -6,6 +6,7 @@ import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-par
 // 열전의 주인공은 병과가 같아도 전투에서 한눈에 알아보게 따로 그린다. 초상화의 차림새를 따르고, 생김새는 게임용 각색이다.
 // draw: 땅에서 싸우는 모습, bust: 배 위에 올라선 윗몸, flag: 대장선에 다는 깃발
 
+const plumeLine = (x, y) => (Math.floor(x * 0.8 + y) % 5 === 0 ? -0.8 : 0.2);
 const beard = (p, points, ink = INK.hair) => p.paint(curve(points), ink, { tone: 0.4, detail: (x) => (Math.floor(x) % 4 === 0 ? -0.8 : 0.1) });
 
 // ---- 유방: 대나무 껍질로 만든 관, 긴 수염, 금빛 띠를 두른 용포, 흰 뱀을 벤 긴 칼
@@ -435,6 +436,55 @@ function liubei(p, team) {
   liubeiHead(p);
   twinBlade(p, [74, 60], [91, 8]);
   arm(p, team, [62, 54], [74, 61]);
+}
+
+// ---- 제갈량: 푸른 윤건, 흰 학창의, 깃털 부채. 꾸밈없는 네 바퀴 수레에 앉아 군사를 부린다
+
+function zhugeliangHead(p) {
+  // 뒤로 늘어진 윤건 자락
+  p.paint(curve([[31, 18], [21, 26], [15, 40], [18, 52], [27, 46], [33, 34]]), INK.water, { tone: -0.2, detail: (x, y) => (Math.floor(x + y * 0.3) % 5 === 0 ? -1 : 0.1) });
+  face(p);
+  beard(p, [[50, 43], [57, 44], [64, 41], [62, 51], [57, 62], [53, 53]]);
+  p.paint(limb(49, 42, 1.3, 43, 47, 0.9), INK.hair).paint(limb(57, 42, 1.3, 65, 46, 0.9), INK.hair);
+  p.paint(ellipse(46, 25, 20, 15), INK.hair, { clip: (x, y) => y < 28 || x < 33, tone: 0.3 });
+  p.paint(curve([[28, 24], [29, 8], [38, 0], [56, 0], [65, 8], [67, 23], [48, 19]]), INK.water, { tone: 0.6, detail: (x) => (Math.floor(x) % 7 === 0 ? -1.4 : 0.2) });
+  p.paint(limb(27, 25, 2.6, 67, 23, 2.6), INK.snow, { tone: 0.6 }).paint(ellipse(48, 23, 3, 3), INK.leaf, { tone: 1.1 });
+}
+
+function zhugeliangRobe(p, team) {
+  p.paint(curve([[36, 47], [60, 47], [68, 62], [72, 80], [60, 83], [48, 80], [36, 83], [24, 80], [30, 62]]), INK.snow, { tone: 0.3, detail: (x) => (Math.floor(x) % 9 === 0 ? -0.8 : 0.1) });
+  // 학창의의 검은 깃과 단
+  p.paint(curve([[40, 47], [48, 62], [47, 80], [42, 80], [42, 64], [35, 49]]), INK.black, { tone: 0.8 }).paint(curve([[57, 47], [50, 62], [51, 80], [56, 80], [55, 64], [62, 49]]), INK.black, { tone: 0.8 });
+  p.paint(shape([[43, 47], [49, 60], [55, 47]], { round: 0.3 }), team, { tone: 0.7 });
+  p.paint(limb(33, 67, 2.4, 64, 67, 2.4), team, { tone: 0.4 }).paint(ellipse(48, 67, 3.4, 3), INK.bronze, { tone: 1 });
+}
+
+const zhugeliangFan = (p, x, y, size, turn = 0) => {
+  p.paint(limb(x, y + 15 * size, 1.8 * size, x, y, 1.8 * size), INK.leather, { tone: 0.8 });
+  for (const a of [-52, -26, 0, 26, 52]) { const t = ((a + turn) * Math.PI) / 180; p.paint(ellipse(x + Math.sin(t) * 13 * size, y - Math.cos(t) * 13 * size, 5 * size, 13 * size, a + turn), INK.snow, { tone: a % 52 ? 0.2 : 0.8, detail: plumeLine }); }
+  p.paint(ellipse(x, y - 1 * size, 5 * size, 4 * size), INK.bronze, { tone: 0.9 });
+};
+
+function zhugeliang(p, team) {
+  const wheel = (x, y, r, tone) => {
+    p.paint(ellipse(x, y, r, r), INK.leather, { tone }).paint(ellipse(x, y, r - 3, r - 3), INK.black, { tone: -0.8, edge: false });
+    for (let i = 0; i < 4; i += 1) { const t = (i * Math.PI) / 4; p.paint(limb(x - Math.cos(t) * (r - 2), y - Math.sin(t) * (r - 2), 1, x + Math.cos(t) * (r - 2), y + Math.sin(t) * (r - 2), 1), INK.leather, { tone: tone + 0.5, edge: false }); }
+    p.paint(ellipse(x, y, 2.6, 2.6), INK.bronze, { tone: 0.9 });
+  };
+  // 수레의 등받이와 뒷바퀴
+  wheel(30, 72, 8, -0.6); wheel(76, 72, 8, -0.6);
+  p.paint(shape([[8, 34], [16, 32], [22, 70], [12, 72]], { round: 0.3 }), INK.leather, { tone: 0.3 }).paint(limb(9, 34, 2.4, 17, 32, 2.4), INK.bronze, { tone: 0.8 });
+  p.place(0.8, 3, 1);
+  zhugeliangRobe(p, team);
+  arm(p, INK.snow, [36, 54], [29, 65]);
+  zhugeliangHead(p);
+  p.place();
+  // 수레의 앉는 자리와 앞바퀴
+  p.paint(shape([[12, 60], [74, 60], [78, 68], [14, 70]], { round: 0.3 }), INK.leather, { tone: 0.5, detail: (x) => (Math.floor(x) % 9 === 0 ? -1 : 0.1) }).paint(limb(13, 61, 1.8, 75, 61, 1.8), team, { tone: 0.6 });
+  p.paint(limb(76, 66, 2, 90, 60, 1.6), INK.leather, { tone: 0.5 });
+  wheel(20, 75, 10, 0.3); wheel(64, 75, 10, 0.3);
+  zhugeliangFan(p, 74, 38, 0.86, 14);
+  p.paint(limb(52, 46, 4.6, 70, 50, 3.8), INK.snow, { tone: 0.5 }).paint(ellipse(73, 50, 3.6, 3.4), INK.skin, { tone: 0.6 });
 }
 
 // ---- 관우: 푸른 두건, 대추 빛 얼굴과 가슴까지 내려오는 수염, 초록 겉옷 위의 금빛 갑옷, 붉은 말 적토, 초승달 날의 청룡언월도
@@ -1053,6 +1103,16 @@ export const HEROES = {
     },
     // 劉
     flag: { ink: INK.leaf, edge: INK.yellow, mark: ['..#.....#', '#.#.#.#.#', '#.###.#.#', '#.#.#.#.#', '.#...##.#', '..#...#.#', '.###..#.#', '..#...#.#', '#.#.#...#', '..#.....#', '#####..##'] },
+  },
+  zhugeliang: {
+    draw: zhugeliang,
+    bust(p, team) {
+      zhugeliangRobe(p, team);
+      zhugeliangHead(p);
+      zhugeliangFan(p, 76, 46, 0.7, 14);
+    },
+    // 諸葛의 葛. 풀 아래 해가 뜬 모양
+    flag: { ink: INK.water, edge: INK.snow, mark: ['..#...#..', '#########', '..#...#..', '.#######.', '.#.....#.', '.#######.', '.#######.', '.#.......', '.#######.', '.#..#..#.', '.####..#.'] },
   },
   guanyu: {
     draw: guanyu,

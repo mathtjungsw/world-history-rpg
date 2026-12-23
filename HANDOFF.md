@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 맵 타일, 유닛, 초상화 모두 96×96 코드 생성 도트로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,16 +12,27 @@
 
 ## 작업 기록
 
+### 2026-12-23 Claude: 제갈량 편
+
+- 브랜치: `claude/zhugeliang` (아직 main에 병합하지 않았다)
+- 새 파일: data/scenario-zhugeliang.js, data/battles/zhugeliang/, data/stories/zhugeliang/, data/bios/zhugeliang.js, src/art/portraits-zhugeliang.js, src/art/scenes-zhugeliang.js
+- 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, data/bios/caocao.js(사마의 소개 한 줄), data/battles/liubei/kit.js와 src/battle/rules.js(남중 진영), src/art/의 headgear.js, heroes.js, palette.js, portraits.js, scenes.js, tests/scenario.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 책략가 장수가 필요하니 제갈량 편을 만든다.
+- 내용: 전투 31개(모두 제갈량이 이끔, 3개는 유비 편의 전투를 다시 씀)와 이야기 34개, 새 장수 40명, 초상화 48종, 배경 31종, 남중 진영의 색과 차림, 수레를 탄 전용 전투 그림과 깃발. 제갈량의 새 전투 그림은 유비 편과 관우 편에 나오는 제갈량에게도 똑같이 쓰인다.
+- 난이도: 추천 구성으로 자동 전투를 돌리면 10~25번 지고 이긴다(기준 10~45번). 직접 조작은 사용자 결정에 따라 점검하지 않았다.
+- 검증: 시험 155개 모두 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 모든 이야기가 화면에 들어가고, 전투 31개를 이긴 뒤 다음 단계로 이어지며, 끝에 레벨 1 제갈량을 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감도 보았다. 앞 스물세 열전의 순서와 전투 자료, 배경 그림은 main과 같다. 실제 휴대폰은 확인하지 않았다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토. 지도보기를 누를 때 이름표 자리를 찾느라 1~2초 걸리는 것(전부터 그랬다)을 빠르게 하기(Claude 제안).
+
 ### 2026-12-23 Claude: 관우 편
 
-- 브랜치: `claude/guanyu` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/guanyu` (PR #30으로 main에 병합했고(84bac21) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-guanyu.js, data/battles/guanyu/, data/stories/guanyu/, data/bios/guanyu.js, src/art/portraits-guanyu.js, src/art/scenes-guanyu.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, data/battles/liubei/kit.js(동탁군 부대 이름), src/art/의 heroes.js, palette.js, portraits.js, scenes.js, tests/scenario.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, ARCHIVE.md, HANDOFF.md
 - 사용자 요청: 관우 편을 만든다.
 - 내용: 전투 25개(모두 관우가 이끔, 11개는 유비 편의 전투를 다시 씀)와 이야기 25개, 새 장수 11명, 초상화 13종, 배경 15종, 소개 13명, 전용 전투 그림과 깃발. 관우의 새 전투 그림은 유비 편과 조조 편에 나오는 관우에게도 똑같이 쓰인다.
 - 난이도: 추천 구성으로 자동 전투를 돌리면 10~30번 지고 이긴다(기준 10~45번). 직접 조작은 사용자 결정에 따라 점검하지 않았다.
 - 검증: 시험 153개 모두 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 모든 이야기가 화면에 들어가고, 전투 25개를 이긴 뒤 다음 단계로 이어지며, 끝에 레벨 1 관우를 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감도 보았다. 앞 스물두 열전의 순서와 전투 자료, 배경 그림은 main과 같다. 실제 휴대폰은 확인하지 않았다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
 
 ### 2026-12-23 Claude: 주인공이 이끌지 않은 전투를 따로 모으기
 
