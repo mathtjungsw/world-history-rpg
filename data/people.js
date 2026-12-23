@@ -157,6 +157,12 @@ export const people = {
     ...['yueji', 'yadan'].map((id) => from(id, 'steppe')),
     ...['haozhao', 'wangshuang', 'mazun', 'sunli', 'feiyao', 'dailing', 'zhanghu', 'yuechen', 'simayi', 'simashi', 'simazhao'].map((id) => from(id, 'wei')),
     from('badongCaptain', 'warlord'),
+    // 한신 편
+    ...['zhanger', 'lizuoche', 'kuaitong', 'zhangcang', 'fukuan', 'kongcong', 'chenhe'].map((id) => from(id, 'han')),
+    ...['sunsu', 'wangxiang', 'xiangta', 'weibao', 'baizhi', 'fengjing'].map((id) => from(id, 'warlord')),
+    ...['xiayue', 'chenyu'].map((id) => from(id, 'zhao')),
+    ...['huawushang', 'tianxie', 'tianheng', 'tianguang', 'tianguangXiang'].map((id) => from(id, 'qi')),
+    ...['chuRaider', 'zhoulan'].map((id) => from(id, 'chu')),
     // 베르킨게토릭스 편
     ...['critognatus', 'lucterius', 'drappes', 'cotuatus', 'litaviccus', 'viridomarus', 'eporedorixYoung', 'arvernianDruid', 'gaulArcher', 'avaricumSurvivor', 'mandubianChief'].map((id) => from(id, 'gaul')),
     ...['germanCaptain', 'forageTribune', 'campCenturion', 'centurionFabius', 'centurionPetronius', 'redoubtCaptain'].map((id) => from(id, 'rome')),
@@ -419,4 +425,8 @@ export const people = {
   jailer: { name: '로마의 간수', side: 'rome' },
   feishi: { name: '비시', side: 'shu' },
   shiren: { name: '사인', side: 'shu' },
+  // 한신 편의 이야기에만 나오는 사람
+  piaomu: { name: '빨래터의 여인', side: 'chu' },
+  butcherYouth: { name: '회음의 젊은이', side: 'chu' },
+  wushe: { name: '무섭', side: 'chu' },
 };

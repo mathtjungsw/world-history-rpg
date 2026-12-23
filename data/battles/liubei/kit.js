@@ -31,22 +31,22 @@ export const mirror = ({ rows }) => rows.map((row) => [...row].reverse().join(''
 // me: [장수, x, y, 배]의 목록이고 첫째가 그 전투를 이끈 사람이다. 유비가 가지 않은 전투는 실제로 간 장수가 이끈다.
 // win: 물리칠 적장의 목록, 'rout'(모두), { hold: 턴 }, { reach: 칸 목록, to: 도착할 곳 }
 // bonus: 턴 수를 적으면 그 안에 승리, 없으면 장수 전원 생존. turns: [턴, 효과 목록, ...대사]
-// ours: 우리 편의 다른 이름, name: 상대편의 이름, names: 부대의 다른 이름
-export function fight(title, side, map, { me, foe, size, spots, choose, win, bonus, turns, name, names, ours, ...more }) {
+// mine: 우리 편의 진영, ours: 우리 편의 다른 이름, name: 상대편의 이름, names: 부대의 다른 이름
+export function fight(title, side, map, { me, foe, size, spots, choose, win, bonus, turns, name, names, ours, mine = 'shu', ...more }) {
   const lead = me[0][0];
   const targets = typeof win === 'string' && win !== 'rout' ? win.split(' ') : null;
   const aim = targets ? `${listed(targets)} 격파` : win === 'rout' ? '적 모두 물리치기' : win.hold ? `${win.hold}턴 동안 버티기` : `${subject(lead)} ${win.to}에 도착`;
   return {
     title,
     goal: `목표: ${aim} · ${subject(lead)} 퇴각하면 패배 · 도전: ${bonus ? `${bonus}턴 안에 승리` : '장수 전원 생존'}`,
-    ...((ours || name) && { sideNames: { ...(ours && { shu: ours }), ...(name && { [side]: name }) } }),
+    ...((ours || name) && { sideNames: { ...(ours && { [mine]: ours }), ...(name && { [side]: name }) } }),
     rows: map.trim().split('\n').map((row) => row.trim()),
-    sides: ['shu', side],
-    units: [...own('shu', 1, ...me).map((unit, index) => ({ ...unit, ...(me[index][3] && { ship: me[index][3] }) })), ...foes(side, 1, { ...named(name ?? NAMES[side]), ...names }, foe)],
+    sides: [mine, side],
+    units: [...own(mine, 1, ...me).map((unit, index) => ({ ...unit, ...(me[index][3] && { ship: me[index][3] }) })), ...foes(side, 1, { ...named(name ?? NAMES[side]), ...names }, foe)],
     muster: { size, level: 1, spots, choose: pick(choose) },
     win: targets ? beat(...targets) : win === 'rout' ? [{ type: 'rout', side }] : win.hold ? [{ type: 'after', turn: win.hold }, { type: 'rout', side }] : [{ type: 'reach', unit: lead, cells: win.reach }],
     lose: fall(lead),
-    bonus: bonus ? within(bonus) : alive('shu'),
+    bonus: bonus ? within(bonus) : alive(mine),
     turns: turns.map(([turn, effects, ...talk]) => ({ turn, ...(effects.length && { effects }), ...(talk.length && { talk }) })),
     focus: lead,
     ...more,

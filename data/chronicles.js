@@ -23,6 +23,7 @@ import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
 import { steps as zhugeliangSteps } from './scenario-zhugeliang.js';
+import { steps as hanxinSteps } from './scenario-hanxin.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -373,5 +374,19 @@ export const chronicles = [
     note: '밭 갈던 선비가 세 번 찾아온 사람을 따라나서, 불과 안개와 바람으로 싸우고, 맹획을 일곱 번 놓아주고, 다섯 해 동안 북쪽으로 나아가는 이야기. 주인공이 책략가인 첫 열전이다. 『삼국지』의 부지런한 승상과 『삼국지연의』의 신비한 군사를 갈라서 보여 준다',
     saveKey: 'yeoljeon-zhugeliang',
     steps: zhugeliangSteps,
+  },
+  {
+    id: 'hanxin',
+    name: '한신',
+    years: '기원전 231?~196년',
+    life: [-231, -196],
+    home: { name: '회음', lon: 119.0, lat: 33.5 },
+    era: '진나라 말, 초한전쟁',
+    place: '회음, 진창, 정형, 유수, 해하, 장락궁',
+    about: '남의 가랑이 밑을 기었던 젊은이에서, 지는 법을 모르는 대장군이 된 사람.',
+    side: 'han',
+    note: '밥을 얻어먹던 회음의 젊은이가 대장군이 되어 나무통으로 강을 건너고, 강을 등지고 싸우고, 모래주머니로 강을 막는 이야기. 그리고 왕이 된 뒤에 벌어진 일. 유방 편, 항우 편과 이어지며 짧은 편이다',
+    saveKey: 'yeoljeon-hanxin',
+    steps: hanxinSteps,
   },
 ];
