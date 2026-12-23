@@ -316,6 +316,49 @@ function caesar(p, team) {
   arm(p, INK.cream, [61, 54], [70, 57]);
 }
 
+// ---- 베르킨게토릭스: 붉은 긴 머리와 늘어진 콧수염, 흰 날개를 단 강철 투구, 금 목걸이, 격자무늬 옷, 흰 말, 금테 두른 긴 방패와 긴 칼
+
+const checks = (x, y) => (Math.floor(x) % 7 < 1.6 ? -1 : 0) + (Math.floor(y) % 7 < 1.6 ? -1 : 0.2);
+
+function vercingetorixHead(p) {
+  p.paint(curve([[31, 24], [20, 36], [17, 54], [23, 66], [33, 60], [41, 48], [42, 28]]), INK.ginger, { tone: 0.2, detail: (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.2) });
+  face(p, INK.pale);
+  // 입가로 길게 늘어진 콧수염
+  p.paint(curve([[54, 39], [46, 41], [40, 47], [38, 59], [43, 58], [47, 48], [54, 44], [61, 47], [65, 57], [69, 56], [66, 45], [62, 40]]), INK.ginger, { tone: 0.7, detail: (x) => (Math.floor(x) % 3 === 0 ? -0.8 : 0.1) });
+  // 투구 양쪽의 흰 날개
+  p.paint(curve([[33, 17], [23, 14], [17, 6], [14, -4], [24, -2], [32, 3], [39, 10]]), INK.cream, { tone: 0.5, detail: (x, y) => (Math.floor(y - x * 0.4) % 5 === 0 ? -1.2 : 0.3) });
+  p.paint(curve([[59, 9], [66, 2], [75, -3], [85, -4], [81, 6], [74, 13], [65, 16]]), INK.cream, { tone: 0.9, detail: (x, y) => (Math.floor(y + x * 0.4) % 5 === 0 ? -1.2 : 0.3) });
+  p.paint(ellipse(47, 25, 20, 18), INK.steel, { clip: (x, y) => y < 27, tone: 0.5 });
+  p.paint(limb(27, 27, 2.8, 67, 25, 2.8), INK.bronze, { tone: 0.7 }).paint(ellipse(49, 12, 3.4, 3.4), INK.bronze, { tone: 1 });
+}
+
+function vercingetorixBody(p, team) {
+  p.paint(curve([[36, 47], [60, 47], [66, 60], [68, 78], [58, 80], [48, 78], [38, 80], [28, 78], [31, 60]]), team, { tone: 0.2, detail: checks });
+  p.paint(limb(32, 68, 2.6, 64, 68, 2.6), INK.leather, { tone: 0.6 }).paint(ellipse(48, 68, 4, 3.6), INK.bronze, { tone: 1 });
+  p.paint(curve([[37, 47], [42, 54], [49, 57], [56, 54], [61, 47], [64, 50], [58, 59], [49, 62], [40, 59], [34, 50]]), INK.bronze, { tone: 1, detail: (x) => (Math.floor(x) % 3 === 0 ? -1 : 0.3) });
+}
+
+function vercingetorix(p, team) {
+  // 바람에 날리는 털 망토
+  p.paint(curve([[38, 34], [24, 32], [8, 30], [3, 40], [10, 46], [5, 55], [18, 60], [33, 57], [44, 46]]), INK.hide, { tone: 0.2, detail: (x, y) => (Math.floor(x + y * 0.5) % 6 < 1.5 ? -1 : 0.1) });
+  horse(p, team, INK.cream, { mane: INK.silver, cloth: INK.gaul });
+  p.place(0.76, 4, 3);
+  vercingetorixBody(p, team);
+  p.place();
+  p.paint(limb(43, 55, 5, 49, 65, 4), INK.leather, { tone: 0.4 }).paint(ellipse(51, 69, 5.6, 3.4), INK.leather, { tone: 0.6 });
+  // 안장 곁의 긴 방패
+  p.paint(ellipse(31, 60, 9, 15, 8), INK.bronze, { tone: 0.6 }).paint(ellipse(31, 60, 6.8, 12.6, 8), team, { tone: 0.5 }).paint(limb(32, 50, 1.2, 30, 70, 1.2), INK.bronze, { tone: 0.6 }).paint(ellipse(31, 60, 3, 3.8), INK.bronze, { tone: 1.1 });
+  p.place(0.76, 4, 3);
+  vercingetorixHead(p);
+  p.place();
+  // 높이 든 긴 칼
+  p.paint(shape([[66, 42], [84, 8], [89, 4], [90, 11], [71, 45]], { round: 0.3 }), INK.steel, { tone: 0.8 }).line(INK.steel, 1, 69, 42, 87, 9, 1);
+  p.paint(limb(63, 41, 1.8, 74, 47, 1.8), INK.bronze, { tone: 1 }).paint(limb(68, 45, 1.8, 65, 51, 1.8), INK.leather, { tone: 0.6 }).paint(ellipse(64, 52, 2, 2), INK.bronze, { tone: 1 });
+  p.place(0.76, 4, 3);
+  arm(p, team, [58, 55], [81, 60]);
+  p.place();
+}
+
 // ---- 이성계: 붉은 술과 금빛 이마 장식의 투구, 흰 털깃, 이마와 네 발이 흰 붉은 말, 안장의 소라 나팔, 붉은 활과 흰 깃 화살
 
 function yiseonggyeHead(p) {
@@ -1052,6 +1095,15 @@ export const HEROES = {
     },
     // 李
     flag: { ink: INK.royal, edge: INK.goryeo, mark: ['....#....', '#########', '...###...', '..#.#.#..', '##..#..##', '.#######.', '.....##..', '....#....', '#########', '....#....', '..##.....'] },
+  },
+  vercingetorix: {
+    draw: vercingetorix,
+    bust(p, team) {
+      vercingetorixBody(p, team);
+      vercingetorixHead(p);
+    },
+    // 멧돼지 군기
+    flag: { ink: INK.gaul, edge: INK.bronze, mark: ['.........', '..#.#.#..', '.#######.', '#########', '########.', '#######.#', '.######..', '.##..##..', '.##..##..', '.#....#..', '.........'] },
   },
   gyeonhwon: {
     draw: gyeonhwon,

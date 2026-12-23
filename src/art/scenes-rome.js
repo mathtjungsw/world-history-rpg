@@ -10,12 +10,12 @@ import { FULL, flat } from './terrain.js';
 const plank = (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.1);
 
 // 끝을 깎은 통나무 울타리
-function palisade(p, x, y, width, height, tone = 0) {
+export function palisade(p, x, y, width, height, tone = 0) {
   for (let i = 0; i < width; i += 4) p.paint(shape([[x + i, y + height], [x + i, y + 3], [x + i + 2, y], [x + i + 4, y + 3], [x + i + 4, y + height]], { round: 0.1 }), INK.leather, { tone: tone + (i % 8 ? 0.3 : 0) });
 }
 
 // 나무로 짠 망루
-function tower(p, x, y, size, tone = 0, team = INK.rome) {
+export function tower(p, x, y, size, tone = 0, team = INK.rome) {
   const at = (dx, dy) => [x + dx * size, y + dy * size];
   for (const dx of [-7, 7]) p.paint(limb(...at(dx, 0), 1.5 * size, ...at(dx * 0.8, -26), 1.4 * size), INK.leather, { tone });
   p.line(INK.leather, 3, ...at(-7, -2), ...at(6, -16), 1).line(INK.leather, 3, ...at(7, -2), ...at(-6, -16), 1);

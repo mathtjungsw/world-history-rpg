@@ -11,6 +11,7 @@ import { steps as jeanneSteps } from './scenario-jeanne.js';
 import { steps as wanggeonSteps } from './scenario-wanggeon.js';
 import { steps as nobunagaSteps } from './scenario-nobunaga.js';
 import { steps as gyeonhwonSteps } from './scenario-gyeonhwon.js';
+import { steps as vercingetorixSteps } from './scenario-vercingetorix.js';
 import { steps as scipioSteps } from './scenario-scipio.js';
 import { steps as washingtonSteps } from './scenario-washington.js';
 import { steps as liubeiSteps } from './scenario-liubei.js';
@@ -318,5 +319,19 @@ export const chronicles = [
     note: '숲에서 호랑이 젖을 먹었다는 아이가 창을 베고 자는 군사가 되고, 완산에 백제를 다시 세워 왕건과 서른 해를 겨루는 이야기. 왕건 편의 싸움을 반대편에서 다시 만난다. 서라벌에서 저지른 일, 아버지가 떠난 문과 아들이 잠근 문, 강 건너에서 바라본 자기 나라의 깃발을 함께 본다',
     saveKey: 'yeoljeon-gyeonhwon',
     steps: gyeonhwonSteps,
+  },
+  {
+    id: 'vercingetorix',
+    name: '베르킨게토릭스',
+    years: '기원전 82?~46년',
+    life: [-82, -46],
+    home: { name: '게르고비아', lon: 3.1, lat: 45.7 },
+    era: '갈리아 전쟁',
+    place: '게르고비아, 아바리쿰, 비브락테, 알레시아',
+    about: '흩어진 부족을 하나로 모아 카이사르에게 맞선 갈리아의 젊은 왕.',
+    side: 'gaul',
+    note: '성에서 쫓겨난 청년이 왕이라 불리고, 온 갈리아의 대장이 되어 카이사르와 겨룬 한 해의 이야기. 카이사르 편의 게르고비아와 알레시아를 성안에서 다시 만난다. 그가 직접 싸우거나 지휘한 전투만 담은 짧은 열전이다',
+    saveKey: 'yeoljeon-vercingetorix',
+    steps: vercingetorixSteps,
   },
 ];
