@@ -12,16 +12,26 @@
 
 ## 작업 기록
 
+### 2026-12-23 Claude: 지도보기가 멈추지 않게 하기
+
+- 브랜치: `claude/faster-map` (아직 main에 병합하지 않았다)
+- 바꾼 파일: src/ui/atlas.js, HANDOFF.md
+- 사용자 요청: 지도보기를 누르면 멈추는 것을 고친다.
+- 까닭: 이름표가 겹치지 않는 자리를 찾느라 모든 이름을 처음부터 다시 놓기를 최대 900번 되풀이했다. 한국과 중국에 이름이 몰리면서 늘 끝까지 되풀이했다.
+- 내용: 한 번 놓은 뒤 엉킨 이름과 그 이웃만 떼었다가 다시 놓는다. 이름의 자리는 전과 달라졌다.
+- 검증: 시험 155개 모두 통과. 네 배 느리게 한 Chromium에서 지도보기를 눌러 다시 그려질 때까지 4.0~6.6초에서 0.2~0.5초로 줄었다. 폭 11가지의 배치 계산이 평균 1.7초에서 0.1초로 줄었고, 엇갈리는 선은 85곳에서 36곳, 이름 위를 지나는 선은 108곳에서 52곳으로 줄었다. 휴대폰 세로·가로와 PC 크기 화면을 보았다. 실제 휴대폰은 확인하지 않았다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인.
+
 ### 2026-12-23 Claude: 제갈량 편
 
-- 브랜치: `claude/zhugeliang` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/zhugeliang` (PR #31로 main에 병합했고(4336020) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-zhugeliang.js, data/battles/zhugeliang/, data/stories/zhugeliang/, data/bios/zhugeliang.js, src/art/portraits-zhugeliang.js, src/art/scenes-zhugeliang.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, data/bios/caocao.js(사마의 소개 한 줄), data/battles/liubei/kit.js와 src/battle/rules.js(남중 진영), src/art/의 headgear.js, heroes.js, palette.js, portraits.js, scenes.js, tests/scenario.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 책략가 장수가 필요하니 제갈량 편을 만든다.
 - 내용: 전투 31개(모두 제갈량이 이끔, 3개는 유비 편의 전투를 다시 씀)와 이야기 34개, 새 장수 40명, 초상화 48종, 배경 31종, 남중 진영의 색과 차림, 수레를 탄 전용 전투 그림과 깃발. 제갈량의 새 전투 그림은 유비 편과 관우 편에 나오는 제갈량에게도 똑같이 쓰인다.
 - 난이도: 추천 구성으로 자동 전투를 돌리면 10~25번 지고 이긴다(기준 10~45번). 직접 조작은 사용자 결정에 따라 점검하지 않았다.
 - 검증: 시험 155개 모두 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 모든 이야기가 화면에 들어가고, 전투 31개를 이긴 뒤 다음 단계로 이어지며, 끝에 레벨 1 제갈량을 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감도 보았다. 앞 스물세 열전의 순서와 전투 자료, 배경 그림은 main과 같다. 실제 휴대폰은 확인하지 않았다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토. 지도보기를 누를 때 이름표 자리를 찾느라 1~2초 걸리는 것(전부터 그랬다)을 빠르게 하기(Claude 제안).
+- 남은 일: 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
 
 ### 2026-12-23 Claude: 관우 편
 
