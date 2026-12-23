@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 맵 타일, 유닛, 초상화 모두 96×96 코드 생성 도트로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,9 +12,25 @@
 
 ## 작업 기록
 
+### 2026-12-23 Claude: 오다 노부나가 편
+
+- 브랜치: `claude/nobunaga` (아직 main에 병합하지 않았다)
+- 새 파일: data/scenario-nobunaga.js, data/battles/nobunaga/, data/stories/nobunaga/, src/art/portraits-nobunaga.js, src/art/scenes-nobunaga.js
+- 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, src/battle/rules.js(진영 열 개, 철갑선), src/battle/state.js(자리마다 배를 정할 수 있게), src/art/의 palette.js, headgear.js, heroes.js, ships.js, units.js, index.js, portraits.js, scenes.js, src/ui/album-screen.js(배 병과 목록), src/ui/atlas.js(이름 배치), tests/scenario.test.js, tests/art.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 다음 열전으로 오다 노부나가를 만든다. 기준은 앞 편과 같다.
+- 내용: 전투 70개와 이야기 50개, 초상화 171종, 배경 31종, 노부나가 전용 전투 그림과 깃발, 새 진영의 투구, 철갑선. 앞 열네 열전의 순서와 전투 자료는 main과 같은 것을 비교해 확인했다. 도감에는 저절로 들어간다.
+- 노부나가가 가지 않은 전투 39개는 실제로 간 장수가 이끈다.
+- 지도보기는 인물이 열다섯으로 늘어 이름 자리를 찾는 데 1~3초가 걸렸다. 이미 찾은 것보다 못한 차례는 바로 그만두고 계산을 가볍게 하여 0.4초 아래로 줄였다. 이름이 겹치지 않는 것은 그대로다.
+- tests/scenario.test.js의 느린 시험 두 개를 고쳤다. ‘내 장수’ 시험은 한 명씩 대신 여러 명을 묶어 데려가지만 모든 장수를 모든 전투에서 한 번씩 확인하는 것은 같다.
+- 학살은 말로 전하고, 사람이 죽는 모습을 그리거나 전투로 만들지 않았다. 기준은 DEVELOPMENT_PLAN.md 5절에 있다.
+- 난이도: 추천 구성으로 자동 전투를 돌려 70개 모두 10~25번 진 뒤 이긴다. 맞출 때 가장 많이 데려가는 모든 구성이 10번 이상 지는 것을 확인했다. 직접 조작을 흉내 낸 프로그램은 0~15번 지고 모두 이겼고 31개는 첫 판에 이겼다. 다도산이 15번으로 가장 많다. 사람이 해 본 값은 아니다.
+- 출처: 『신장공기』, 프로이스의 『일본사』와 선교사들의 편지, 『삼하물어』, 『다몬인 일기』 등. 각색한 것과 넣지 않은 이야기는 DEVELOPMENT_PLAN.md 5절에 있다.
+- 검증: `npm test` 137개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 노부나가 편의 모든 이야기가 화면에 들어가고, 일흔 전투를 이긴 뒤 다음 단계로 이어지며, 끝에 오다 노부나가를 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감도 같은 크기들에서 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견.
+
 ### 2026-12-23 Claude: 왕건 편
 
-- 브랜치: `claude/wanggeon` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/wanggeon` (PR #19로 main에 병합했고(d6c075b) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-wanggeon.js, data/battles/wanggeon/, data/stories/wanggeon/, src/art/portraits-wanggeon.js, src/art/scenes-wanggeon.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/battles/army.js(배 병사), src/battle/rules.js(후백제와 신라, 누선과 쾌선), src/art/의 palette.js, headgear.js, heroes.js, ships.js, index.js, portraits.js, scenes.js, 함께 쓰는 도구를 내보낸 portraits-tang.js·portraits-goryeo.js·scenes-tang.js·scenes-steppe.js, src/ui/album-screen.js(배 병과 목록, 소속), tests/album.test.js, tests/scenario.test.js, tests/art.test.js, tests/battle.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 다음 열전으로 왕건을 만든다. 기준은 앞 편과 같다.
@@ -24,7 +40,7 @@
 - 난이도: 추천 구성으로 자동 전투를 돌려 41개 모두 10~24번 진 뒤 이긴다. 맞출 때 가장 많이 데려가는 모든 구성이 10번 이상 지는 것을 확인했다. 직접 조작을 흉내 낸 프로그램은 0~12번 지고 이겼고 22개는 첫 판에 이겼다. 웅주와 강주 바다가 12번으로 가장 많다. 사람이 해 본 값은 아니다.
 - 출처: 『고려사』, 『삼국사기』, 『삼국유사』(위키문헌). 각색한 싸움과 넣지 않은 이야기는 DEVELOPMENT_PLAN.md 5절에 있다.
 - 검증: `npm test` 136개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 왕건 편의 모든 이야기가 화면에 들어가고, 마흔한 전투를 이긴 뒤 다음 단계로 이어지며, 끝에 왕건을 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감도 같은 크기들에서 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견.
 
 ### 2026-12-23 Claude: 잔 다르크 편
 
