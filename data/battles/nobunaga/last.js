@@ -261,7 +261,7 @@ export const takato = fight('다카토 성의 벚나무', 'takeda', `
   .f....f....f..`, {
   bonus: 11,
   me: [['nobutada', 6, 9], ['moriN', 5, 9]],
-  foe: [['nishina', 6, 1, 5, 'hold'], ['oyamada', 7, 4, 3, 'hold'], ['spear', 5, 6], ['spear', 6, 6], ['infantry', 8, 6], ['spear', 6, 5, 0, 'guard'], ['archer', 4, 5, 0, 'guard'], ['archer', 9, 5, 0, 'guard'], ['musket', 5, 4, 0, 'hold'], ['cavalry', 11, 6], ['infantry', 5, 1, 0, 'hold'], ['archer', 8, 2, 0, 'hold'], ['spear', 8, 1, 0, 'hold']],
+  foe: [['nishina', 6, 1, 5, 'hold'], ['oyamada', 7, 4, 3, 'hold'], ['spear', 5, 6], ['spear', 6, 6], ['infantry', 8, 6], ['spear', 6, 5, 0, 'guard'], ['archer', 9, 5, 0, 'guard'], ['musket', 5, 4, 0, 'hold'], ['cavalry', 11, 6], ['infantry', 5, 1, 0, 'hold'], ['archer', 8, 2, 0, 'hold'], ['spear', 8, 1, 0, 'hold']],
   size: [7, 8], spots: [[7, 9], [4, 9], [8, 9], [5, 10], [7, 10], [6, 10]], choose: 'kawajiri dan takigawa murai inaba hori otaG satoKii hachiya kanemori',
   win: 'nishina',
   turns: [
@@ -301,17 +301,17 @@ export const honnoji = fight('혼노지', 'akechi', `
   .cccccc.cccccc.
   .c...........c.
   .c..ccc.ccc..c.
-  .c..c.....c..c.
+  .c..c.f...c..c.
   ....c.....c....
   ....c.....c....
-  .c..c.....c..c.
+  .c..c...f.c..c.
   .c..ccc.ccc..c.
   .c...........c.
   .cccccc.cccccc.
   ...............`, {
   theme: 'night',
   me: [['nobunaga', 7, 5], ['ranmaru', 6, 5]],
-  foe: [['saitoK', 7, 0, 4], ['akechiS', 7, 11, 4], ['infantry', 0, 5], ['infantry', 0, 6], ['spear', 14, 5], ['spear', 14, 6], ['musket', 6, 0], ['musket', 8, 11], ['archer', 8, 0], ['archer', 6, 11], ['infantry', 9, 0], ['spear', 5, 11], ['spear', 5, 0], ['infantry', 9, 11]],
+  foe: [['saitoK', 7, 0, 4], ['akechiS', 7, 11, 4], ['infantry', 0, 5], ['infantry', 0, 6], ['spear', 14, 5], ['spear', 14, 6], ['musket', 6, 0], ['archer', 8, 0], ['archer', 6, 11], ['infantry', 8, 11], ['spear', 5, 0], ['infantry', 9, 11]],
   size: [6, 7], spots: [[8, 5], [7, 6], [6, 6], [8, 6], [5, 5], [9, 5]], choose: 'takahashi yasuke hariami yuasa yashiro ogura moriB ban',
   win: { hold: 8 },
   turns: [
