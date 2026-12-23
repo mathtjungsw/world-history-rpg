@@ -14,6 +14,7 @@ import { GORYEO } from './scenes-goryeo.js';
 import { HELLAS } from './scenes-hellas.js';
 import { ROMAN } from './scenes-rome.js';
 import { RICHARD } from './scenes-richard.js';
+import { SCIPIO } from './scenes-scipio.js';
 import { SALADIN } from './scenes-saladin.js';
 import { STEPPE } from './scenes-steppe.js';
 import { FULL, flat, roof, tree } from './terrain.js';
@@ -305,7 +306,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD };
+const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO };
 
 export const SCENES = Object.keys(ALL);
 export const drawScene = (name) => ALL[name]();

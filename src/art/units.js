@@ -10,7 +10,7 @@ import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-par
 // 발끝은 y=85 근처에 맞춰 아래쪽 병력 막대와 겹치지 않게 한다.
 
 // 지중해 쪽 진영은 투구와 방패, 옷차림이 다르다.
-const WEST = new Set([INK.carthage, INK.rome, INK.tribe, INK.macedon, INK.greek, INK.gaul, INK.pompey, INK.egypt]);
+const WEST = new Set([INK.carthage, INK.rome, INK.tribe, INK.macedon, INK.greek, INK.gaul, INK.pompey, INK.egypt, INK.numidia, INK.seleucid]);
 
 // 내전에서는 양쪽이 모두 로마 군단이고, 갈리아 사람은 부족과 같은 머리와 방패를 쓴다.
 const ROMAN = new Set([INK.rome, INK.pompey]);
@@ -192,7 +192,7 @@ function archer(p, team, general) {
 function spear(p, team, general) {
   if (general) cape(p, team);
   legs(p);
-  body(p, team, general ? INK.bronze : [INK.macedon, INK.greek].includes(team) ? INK.cream : INK.leather);
+  body(p, team, general ? INK.bronze : [INK.macedon, INK.greek, INK.seleucid].includes(team) ? INK.cream : INK.leather);
   face(p);
   helmet(p, team, general);
   // 화면을 비스듬히 가로지르는 창과 뒤끝의 청동 물미

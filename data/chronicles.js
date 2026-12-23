@@ -10,6 +10,7 @@ import { steps as saladinSteps } from './scenario-saladin.js';
 import { steps as jeanneSteps } from './scenario-jeanne.js';
 import { steps as wanggeonSteps } from './scenario-wanggeon.js';
 import { steps as nobunagaSteps } from './scenario-nobunaga.js';
+import { steps as scipioSteps } from './scenario-scipio.js';
 import { steps as washingtonSteps } from './scenario-washington.js';
 import { steps as liubeiSteps } from './scenario-liubei.js';
 import { steps as wellingtonSteps } from './scenario-wellington.js';
@@ -288,5 +289,19 @@ export const chronicles = [
     note: '열다섯 살에 아키텐의 주인이 된 소년이 형제와 아버지와 싸우고, 바다를 건너 살라딘과 마주 서고, 감옥에서 돌아와 노르망디를 되찾는 이야기. 살라딘 편의 싸움을 반대편에서 다시 만난다. 아크레의 포로와 유대인에게 벌어진 일, 끝내 보지 않은 예루살렘과 샬뤼의 용서를 함께 본다',
     saveKey: 'yeoljeon-richard',
     steps: richardSteps,
+  },
+  {
+    id: 'scipio',
+    name: '스키피오',
+    years: '기원전 236?~183년 무렵',
+    life: [-236, -183],
+    home: { name: '리테르눔', lon: 14, lat: 40.9 },
+    era: '제2차 포에니 전쟁',
+    place: '이탈리아, 에스파냐, 시칠리아, 아프리카, 아시아',
+    about: '한니발에게 져 본 소년이 자마에서 한니발을 이겼다. 별명은 아프리카누스.',
+    side: 'rome',
+    note: '칸나이에서 살아남은 소년이 아버지와 삼촌이 쓰러진 에스파냐를 되찾고, 바다를 건너 한니발과 마주 서는 이야기. 한니발 편의 싸움을 반대편에서 다시 만난다. 일리투르기와 로크리의 부끄러운 일, 소포니스바의 잔, 이긴 사람이 늙어서 받은 재판을 함께 본다',
+    saveKey: 'yeoljeon-scipio',
+    steps: scipioSteps,
   },
 ];

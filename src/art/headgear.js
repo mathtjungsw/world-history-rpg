@@ -200,4 +200,23 @@ export function friar(p, general) {
   if (general) p.paint(limb(39, 50, 1.5, 45, 62, 1.5), INK.bronze, { tone: 0.8 }).paint(limb(45, 60, 1.7, 45, 70, 1.7), INK.bronze, { tone: 1 }).paint(limb(41.5, 63.5, 1.6, 48.5, 63.5, 1.6), INK.bronze, { tone: 1 });
 }
 
-export const HEADGEAR = new Map([...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.goryeo, goryeo], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek]]);
+// 투구 없이 머리를 가닥가닥 땋은 누미디아. 장수는 임금의 흰 띠에 타조 깃을 꽂는다.
+function numidian(p, team, general) {
+  if (general) p.paint(curve([[40, 12], [32, 0], [18, -4], [6, 6], [8, 18], [16, 8], [27, 9], [36, 18]]), INK.snow, { tone: 0.5, detail: plume });
+  p.paint(ellipse(46, 24, 20.5, 17), INK.hair, { clip: (x, y) => y < 28 - (x - 46) * 0.12 || x < 34, tone: 0.4, detail: (x) => (Math.floor(x) % 5 === 0 ? -1 : 0.3) });
+  for (const [x, y] of [[27, 34], [33, 36], [24, 42], [30, 44], [25, 50], [32, 52]]) p.paint(ellipse(x, y, 3.4, 4.6), INK.hair, { tone: 0.7 });
+  p.paint(limb(28, 26, 2.6, 66, 24, 2.6), general ? INK.snow : team, { tone: 0.8 });
+  if (general) p.paint(ellipse(58, 25, 3, 3), INK.bronze, { tone: 1.1 });
+}
+
+// 셀레우코스 왕가의 돈에 새겨진 황소 뿔 투구
+function seleucid(p, team, general) {
+  if (general) p.paint(curve([[48, 3], [34, -3], [18, 3], [7, 20], [8, 38], [16, 28], [26, 16], [42, 11]], { round: 0.5 }), team, { tone: 0.5, detail: plume });
+  const metal = general ? INK.bronze : INK.steel;
+  cheeks(p, metal);
+  p.paint(ellipse(47, 25, 20, 17), metal, { clip: (x, y) => y < 28 });
+  p.paint(curve([[36, 14], [30, 6], [34, -2], [39, -3], [37, 4], [44, 11]]), INK.cream, { tone: 0.6 }).paint(curve([[58, 12], [66, 6], [66, -2], [61, -4], [61, 3], [52, 9]]), INK.cream, { tone: 0.8 });
+  p.paint(limb(28, 28, 2.6, 68, 27, 2.6), team, { tone: 0.7 });
+}
+
+export const HEADGEAR = new Map([...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.goryeo, goryeo], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid]]);

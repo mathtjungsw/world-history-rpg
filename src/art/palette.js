@@ -96,6 +96,8 @@ export const INK = {
   mysore: ramp('10240a 24481a 3f752a 63a63e 97cd70 d3f0b0'),
   maratha: ramp('3a1c04 743a08 b25f0e e68a1e f8b75a fee2ae'),
   denmark: ramp('1a1a30 32345a 4e5288 747ab4 a4a9d4 d8dbf2'),
+  numidia: ramp('2c280a 554d12 857a1c b8a92e dccf66 f5efb8'),
+  seleucid: ramp('062430 0e4658 187286 2a9fb4 70c8d4 bfecf0'),
   skin: ramp('5a2e22 8e4f38 b87350 d99a6c efbd8c fbdcb0'),
   pale: ramp('6b3f35 a3695a cc9279 e8b99c f8d7bd ffeedd'),
   tan: ramp('4a2219 74402b 9c5f3d bf8353 dba673 f0c998'),
