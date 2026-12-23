@@ -61,3 +61,10 @@ export function catchUp(saved, steps) {
 
 // 이미 이긴 전투. 새로 생긴 이야기를 따라잡을 때는 다시 하지 않는다.
 export const isWon = (saved, { id, battle }) => Boolean(battle && saved.records?.[id]);
+
+// 전투마다 더 잘한 기록을 남긴다. 도전 목표를 이룬 쪽이 먼저고, 같으면 빨리 이긴 쪽이다.
+export function bestRecords(before = {}, after = {}) {
+  const goals = ({ bonus }) => bonus.filter(({ done }) => done).length;
+  const better = (a, b) => (!b || (a && (goals(a) - goals(b) || b.turns - a.turns) >= 0) ? a : b);
+  return Object.fromEntries([...new Set([...Object.keys(before), ...Object.keys(after)])].map((id) => [id, better(before[id], after[id])]));
+}

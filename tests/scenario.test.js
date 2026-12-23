@@ -32,11 +32,11 @@ import { decide, nextToAct } from '../src/ai/decide.js';
 import { attack, canAct, endTurn, moveUnit, useTactic, wait } from '../src/battle/actions.js';
 import { checkBonus, describeReport, startEvents } from '../src/battle/events.js';
 import { createBattle, getUnit } from '../src/battle/state.js';
-import { musterOf, pickedIn, recommended, withGuests } from '../src/battle/muster.js';
-import { createCollection, finalRoster, strongest } from '../src/collection.js';
+import { asMine, guestsIn, musterOf, pickedIn, recommended, withGuests } from '../src/battle/muster.js';
+import { createCollection } from '../src/collection.js';
 import { PORTRAITS } from '../src/art/portraits.js';
 import { SCENES } from '../src/art/scenes.js';
-import { SLOTS, catchUp, createSave, isWon, usableBattle } from '../src/save.js';
+import { SLOTS, bestRecords, catchUp, createSave, isWon, usableBattle } from '../src/save.js';
 
 const books = chronicles.filter((one) => one.steps);
 const battlesOf = (book) => book.steps.filter(({ battle }) => battle).map(({ battle }) => battle);
@@ -456,33 +456,83 @@ test('내 장수: 모든 열전의 모든 전투에 키운 레벨 그대로 데�
   assert.equal(withGuests(sampleBattle, officers, owned), sampleBattle);
 });
 
-test('내 장수: 열전을 끝낸 레벨로 얻고, 더 키우면 따라 오르며 내려가지 않는다', () => {
+test('내 장수: 얻은 장수는 레벨 1부터 싸우고, 전투의 하한 레벨로 올려 주지 않는다', () => {
+  const owned = Object.fromEntries(books.map(({ id }) => [id, { level: 1, exp: 0 }]));
+  for (const data of battles) {
+    const joined = withGuests(data, officers, owned);
+    const guests = Object.keys(guestsIn(joined, owned));
+    const { max } = musterOf(joined, officers);
+    if (!guests.length || !max) continue;
+    const rest = recommended(data, officers).slice(0, max - 1);
+    const state = createBattle(joined, officers, owned, [guests[0], ...rest]);
+    assert.equal(getUnit(state, guests[0]).level, 1, `${data.title} ${guests[0]}`);
+    // 그 열전의 장수는 내 장수의 레벨을 따르지 않는다.
+    const native = [...data.units, ...data.muster.choose].map(({ officer }) => officer);
+    assert.ok(guests.every((id) => !native.includes(id)), data.title);
+  }
+});
+
+test('전투 골라 하기: 주인공은 키운 레벨로, 다른 장수는 그 전투의 레벨로 싸운다', () => {
+  for (const { id: hero, steps } of books) {
+    for (const { battle } of steps.filter((step) => step.battle)) {
+      const before = JSON.stringify(battle.units);
+      const mine = { [hero]: { level: 2, exp: 7 } };
+      const data = withGuests(asMine(battle, hero), officers, mine);
+      const state = createBattle(data, officers, mine);
+      const usual = createBattle(battle, officers);
+      for (const unit of state.units) {
+        const same = getUnit(usual, unit.id);
+        if (unit.officer === hero && unit.side === data.sides[0]) assert.ok(unit.level === 2 && unit.exp === 7, battle.title);
+        else assert.equal(unit.level, same.level, `${battle.title} ${unit.id}`);
+      }
+      assert.equal(JSON.stringify(battle.units), before, '본래 자료는 바뀌지 않는다');
+      // 주인공이 나오지 않는 전투에는 선택 장수로 데려갈 수 있다.
+      const there = data.units.some(({ officer }) => officer === hero) || data.muster.choose.some(({ officer }) => officer === hero);
+      assert.ok(there, battle.title);
+    }
+  }
+});
+
+test('전투 골라 하기: 전투마다 더 잘한 기록이 남는다', () => {
+  const made = (turns, done) => ({ turns, bonus: [{ text: '', done }] });
+  assert.deepEqual(bestRecords({ a: made(9, true), b: made(5, false), c: made(8, true) }, { a: made(3, false), b: made(9, true), c: made(6, true), d: made(4, false) }),
+    { a: made(9, true), b: made(9, true), c: made(6, true), d: made(4, false) });
+  assert.deepEqual(bestRecords(), {});
+});
+
+test('내 장수: 레벨 1로 얻고, 키우면 따라 오르며 내려가지 않는다', () => {
   const box = new Map();
   const storage = { getItem: (key) => box.get(key) ?? null, setItem: (key, value) => box.set(key, value) };
-  const [liubang] = books;
-  const last = finalRoster(liubang, officers, { liubang: { level: 9, exp: 40 } });
-  assert.deepEqual(last, { liubang: { level: 9, exp: 40 } }, '주인공만 얻는다');
   const heroes = books.map(({ id }) => id);
   const mine = createCollection(storage, heroes);
   mine.grow({ liubang: { level: 20, exp: 0 } });
   assert.deepEqual(mine.all(), {}, '아직 얻지 않은 장수는 생기지 않는다');
-  mine.add(last);
-  mine.grow({ liubang: { level: 9, exp: 70 }, fankuai: { level: 1, exp: 0 }, xiangyu: { level: 3, exp: 0 } });
-  const again = createCollection(storage, heroes).all();
-  assert.deepEqual(again, { liubang: { level: 9, exp: 70 } });
-  // 주인공이 아닌 장수가 저장되어 있으면 버린다.
-  mine.add({ fankuai: { level: 8, exp: 0 } });
-  assert.deepEqual(createCollection(storage, heroes).all(), again);
-  // 레벨 기록이 없는 예전 저장
-  assert.deepEqual(strongest(undefined, { a: { level: 2, exp: 9 } }), { a: { level: 2, exp: 9 } });
-  assert.ok(finalRoster(liubang, officers).liubang.level > 1);
-  assert.deepEqual(strongest({ a: { level: 2, exp: 5 } }, { a: { level: 2, exp: 9 }, b: { level: 1, exp: 0 } }), { a: { level: 2, exp: 9 }, b: { level: 1, exp: 0 } });
+  mine.add('liubang');
+  assert.deepEqual(mine.all(), { liubang: { level: 1, exp: 0 } });
+  mine.grow({ liubang: { level: 3, exp: 70 }, fankuai: { level: 1, exp: 0 }, xiangyu: { level: 3, exp: 0 } });
+  mine.grow({ liubang: { level: 3, exp: 40 } });
+  mine.add('liubang'); // 열전을 다시 끝내도 키운 레벨은 그대로다.
+  mine.add('fankuai'); // 주인공이 아니면 얻지 않는다.
+  const now = { liubang: { level: 3, exp: 70 } };
+  assert.deepEqual(mine.all(), now);
+  assert.deepEqual(createCollection(storage, heroes).all(), now);
+});
+
+test('내 장수: 끝냈을 때의 레벨로 얻던 예전 저장은 레벨 1로 옮기고, 예전 저장은 지우지 않는다', () => {
+  const old = '{"version":1,"officers":{"liubang":{"level":31,"exp":20},"xiangyu":{"level":28,"exp":0}}}';
+  const box = new Map([['yeoljeon-officers', old]]);
+  const storage = { getItem: (key) => box.get(key) ?? null, setItem: (key, value) => box.set(key, value) };
+  const mine = createCollection(storage, ['liubang', 'xiangyu']);
+  assert.deepEqual(mine.all(), { liubang: { level: 1, exp: 0 }, xiangyu: { level: 1, exp: 0 } });
+  mine.grow({ liubang: { level: 2, exp: 5 } });
+  assert.deepEqual(createCollection(storage, ['liubang', 'xiangyu']).all().liubang, { level: 2, exp: 5 }, '한 번만 옮긴다');
+  assert.equal(box.get('yeoljeon-officers'), old);
 });
 
 test('내 장수: 저장할 수 없거나 저장이 깨졌어도 오류가 나지 않는다', () => {
   const lost = createCollection(null, ['liubang']);
-  lost.add({ liubang: { level: 3, exp: 0 } });
-  assert.equal(lost.all().liubang.level, 3);
+  lost.add('liubang');
+  assert.equal(lost.all().liubang.level, 1);
   for (const text of ['{깨짐', '{"version":9}', '{"version":1}', '{"version":1,"officers":{"liubang":null}}']) {
     assert.deepEqual(createCollection({ getItem: () => text }, ['liubang']).all(), {});
   }
