@@ -59,6 +59,7 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 #title-views button:first-child { border-radius: 4px 0 0 4px; }
 #title-views button:last-child { border-radius: 0 4px 4px 0; }
 #title-views [aria-pressed="true"] { background: #ffd45e; color: #2b1a15; font-weight: 700; }
+#title-views:has(:nth-child(5)) button { padding: 0; font-size: 13px; }
 #title .card.broad { width: min(960px, 100%); padding: 16px 10px; }
 #title .broad .choices { max-width: 360px; }
 #title-atlas { position: relative; width: 100%; min-width: 0; }

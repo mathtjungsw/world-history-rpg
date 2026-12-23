@@ -11,6 +11,7 @@ import { steps as jeanneSteps } from './scenario-jeanne.js';
 import { steps as wanggeonSteps } from './scenario-wanggeon.js';
 import { steps as nobunagaSteps } from './scenario-nobunaga.js';
 import { steps as washingtonSteps } from './scenario-washington.js';
+import { steps as liubeiSteps } from './scenario-liubei.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
@@ -243,5 +244,19 @@ export const chronicles = [
     note: '숲속에서 총알의 휘파람을 듣던 청년이 뉴욕에서 지고 물러나며 군대를 지키고, 성탄절 밤의 강과 포지 계곡의 겨울을 건너 요크타운에 이르는 이야기. 임명장을 돌려준 손과 노예를 부린 손, 불타 버린 원주민 마을을 함께 본다',
     saveKey: 'yeoljeon-washington',
     steps: washingtonSteps,
+  },
+  {
+    id: 'liubei',
+    name: '유비',
+    years: '161~223년',
+    life: [161, 223],
+    home: { name: '탁현', lon: 116.0, lat: 39.5 },
+    era: '중국 삼국 시대',
+    place: '탁현, 서주, 신야, 적벽, 성도, 한중, 이릉',
+    about: '짚신을 팔다 황제가 된 촉한의 첫 임금. 자주 졌지만 사람을 얻었다.',
+    side: 'shu',
+    note: '뽕나무 아래의 소년이 관우와 장비를 만나, 서주와 형주를 떠돌고 세 번 초가를 찾아간 끝에 제 땅을 얻는 이야기. 조조 편의 싸움을 반대편에서 다시 만난다. 백성과 함께 걸은 길과 유장의 땅을 빼앗은 일, 이릉의 불과 백제성의 부탁을 함께 본다',
+    saveKey: 'yeoljeon-liubei',
+    steps: liubeiSteps,
   },
 ];

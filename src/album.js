@@ -1,6 +1,7 @@
 // 장수 도감. 우리 편으로 함께 싸웠거나 적으로 만난 장수를 모든 열전에 걸쳐 적어 둔다.
 // 한 사람은 { ally, foe, with, against } 꼴이다.
 // ally, foe: 우리 편일 때와 적일 때의 가장 높은 레벨(없으면 0), with, against: 그 전투들의 id
+// 이야기에만 나오는 사람은 읽은 이야기(heard)에서 찾는다. 이야기 하나는 '열전/이야기' 꼴로 적는다.
 const KEY = 'yeoljeon-album';
 const VERSION = 1;
 
@@ -11,11 +12,15 @@ const isMet = (one) => Boolean(one) && ['ally', 'foe'].every((key) => Number.isI
 // 저장할 수 없는 브라우저에서는 창을 닫을 때까지만 남는다.
 export function createAlbum(storage) {
   let met = {};
+  let heard = new Set();
   let stored = '';
   try {
     stored = storage.getItem(KEY);
     const saved = JSON.parse(stored);
-    if (saved?.version === VERSION) met = Object.fromEntries(Object.entries(saved.officers).filter(([, one]) => isMet(one)));
+    if (saved?.version === VERSION) {
+      met = Object.fromEntries(Object.entries(saved.officers).filter(([, one]) => isMet(one)));
+      heard = new Set([saved.heard ?? []].flat().filter((id) => typeof id === 'string'));
+    }
   } catch {
     // 저장이 없거나 깨졌으면 빈 채로 시작한다.
   }
@@ -27,7 +32,7 @@ export function createAlbum(storage) {
     if (step && !list.includes(step)) list.push(step);
   }
   function keep() {
-    const next = JSON.stringify({ version: VERSION, officers: met });
+    const next = JSON.stringify({ version: VERSION, officers: met, heard: [...heard] });
     if (next === stored) return;
     stored = next;
     try {
@@ -40,6 +45,12 @@ export function createAlbum(storage) {
 
   return {
     all: () => structuredClone(met),
+    heard: () => new Set(heard),
+    // 이야기를 읽었다. steps: 그 열전에서 읽은 차례들
+    hear(book, steps) {
+      for (const { id, battle } of steps) if (!battle) heard.add(`${book.id}/${id}`);
+      keep();
+    },
     // 전투를 시작할 때 나온 장수를 적는다.
     meet(step, { units, sides }) {
       for (const { officer, general, side, level } of units) if (general) note(officer, side === sides[0], level, step);
@@ -51,7 +62,10 @@ export function createAlbum(storage) {
       keep();
     },
     // 도감이 없던 때의 저장에서 만난 장수를 찾는다. 고른 장수가 어느 전투에 나갔는지는 남아 있지 않아 레벨만 적는다.
-    recall({ steps }, officers, saved) {
+    recall(book, officers, saved) {
+      const { steps } = book;
+      const at = steps.findIndex(({ id }) => id === saved.step);
+      this.hear(book, saved.step === 'end' ? steps : steps.slice(0, at + 1));
       for (const { id, battle } of steps) {
         if (!battle || !(saved.records?.[id] || (saved.step === id && saved.battle))) continue;
         for (const { officer, side, level } of battle.units) {
@@ -96,5 +110,31 @@ export function listAlbum(met, owned, places) {
     const seen = places[id].filter(({ step, mine }) => (mine ? one.with : one.against).includes(step));
     const first = (owned[id] && places[id].find(({ book }) => book.id === id)) || seen[0] || places[id].find(({ mine }) => mine) || places[id][0];
     return { id, owned: Boolean(owned[id]), ally: one.ally > 0, foe: one.foe > 0, level: owned[id]?.level ?? (one.ally || one.foe || 1), allyLevel: one.ally, foeLevel: one.foe, book: first.book, side: first.side, data: first.data, seen };
+  });
+}
+
+// 이야기에만 나오는 사람마다 말한 이야기. { 사람: [{ book, step, name, lines }] }. ids: 도감에 실을 사람
+export function tales(books, ids) {
+  const places = {};
+  for (const book of books) {
+    for (const { id: step, name, battle, lines } of book.steps) {
+      if (battle) continue;
+      const said = {};
+      const listen = (line) => {
+        if (ids.has(line.by)) (said[line.by] ??= []).push(line);
+        for (const { reply = [] } of line.choices ?? []) reply.forEach(listen);
+      };
+      (typeof lines === 'function' ? lines({}, []) : lines).forEach(listen);
+      for (const [who, own] of Object.entries(said)) (places[who] ??= []).push({ book, step, name, lines: own });
+    }
+  }
+  return places;
+}
+
+// 읽은 이야기에서 만난 사람. listAlbum의 장수와 함께 늘어놓는다.
+export function listTold(heard, places, people) {
+  return Object.entries(places).flatMap(([id, all]) => {
+    const seen = all.filter(({ book, step }) => heard.has(`${book.id}/${step}`));
+    return seen.length ? [{ id, told: true, name: people[id].name, side: people[id].side, book: seen[0].book, seen }] : [];
   });
 }

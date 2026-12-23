@@ -1,7 +1,7 @@
 import { fillArt, portraitName } from './art/index.js';
 import { describeReport } from './battle/events.js';
 import { asMine, guestsIn, withGuests } from './battle/muster.js';
-import { appearances, createAlbum, listAlbum } from './album.js';
+import { appearances, createAlbum, listAlbum, listTold, tales } from './album.js';
 import { createCollection } from './collection.js';
 import { SLOTS, bestRecords, catchUp, createSave, isWon } from './save.js';
 import { createBattleScreen } from './ui/battle-screen.js';
@@ -16,7 +16,7 @@ const NEW_VERSION = '새 판이 나왔어요. 바꿔도 진행과 레벨은 그�
 const savedTime = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
 // 처음 화면에서 열전을 고르고, 정해진 순서대로 이야기와 전투를 잇는다.
-export function startApp({ chronicles, officers, people, elements, storage, installer, updater }) {
+export function startApp({ chronicles, officers, people, bios, elements, storage, installer, updater }) {
   const { body, title, menu, profile } = elements;
   const story = createStoryScreen({ people, elements: elements.story, onMenu: () => openMenu() });
   const muster = createMusterScreen({ officers, elements: elements.muster, onMenu: () => openMenu() });
@@ -55,6 +55,8 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
       }
     }
   }
+  // 끝까지 본 열전의 이야기는 모두 읽은 것으로 본다.
+  for (const one of books) if (collection.all()[one.id]) album.hear(one, one.steps);
   let atHome = false; // 처음 화면이 보이는 중인지
 
   const portrait = ({ id, side }) => portraitName({ officer: id, side });
@@ -117,6 +119,7 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
         await fight(step, step.battle, book.progress.again);
       } else {
         showScreen('story');
+        album.hear(book, [step]);
         const { lines } = step;
         await story.play(typeof lines === 'function' ? lines(records, summary(book, records)) : lines);
       }
@@ -216,21 +219,23 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
   }
 
   let places = null; // 장수마다 나오는 전투. 도감을 처음 열 때 모은다
+  let told = null; // 이야기에만 나오는 사람마다 나오는 이야기
 
   function showAlbum(filter = 'all') {
     places ??= appearances(books, officers);
     const owned = collection.all();
-    const list = listAlbum(album.all(), owned, places);
+    told ??= tales(books, new Set(Object.keys(bios).filter((id) => !officers[id])));
+    const list = [...listAlbum(album.all(), owned, places), ...listTold(album.heard(), told, people)];
     const some = (id) => list.filter(FILTERS.find(([one]) => one === id)[2]);
     const shown = some(filter);
     showTitle({
       heading: '장수 도감',
       note: filter === 'owned' && list.length ? '열전을 끝까지 보면 그 주인공을 레벨 1로 얻어요. 끝낸 열전을 다시 하거나 다른 열전에 선택 장수로 데려가면 자라요.'
-        : list.length ? '색이 있는 장수가 내 장수예요. 회색은 함께 싸워 봤거나 적으로 만난 장수예요. 누르면 자세히 볼 수 있어요.'
+        : list.length ? '색이 있는 장수가 내 장수예요. 회색은 함께 싸워 봤거나 적으로 만났거나 이야기에서 만난 사람이에요. 누르면 어떤 인물인지 볼 수 있어요.'
         : '아직 만난 장수가 없어요. 전투를 하면 우리 편으로 싸운 장수와 적으로 만난 장수가 여기에 모여요.',
       views: list.length ? FILTERS.map(([id, label]) => ({ label: `${label}\n${some(id).length}명`, on: id === filter, run: () => showAlbum(id) })) : [],
       broad: true,
-      cards: albumCards(shown, { officers, books, open: (one) => showProfile(profile, one, officers, owned) }),
+      cards: albumCards(shown, { officers, books, open: (one) => showProfile(profile, one, officers, owned, bios) }),
       items: [{ label: '뒤로', run: showHome }],
     });
   }

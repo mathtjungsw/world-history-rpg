@@ -1,3 +1,4 @@
+import { bios } from '../data/bios.js';
 import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
@@ -24,6 +25,7 @@ startApp({
   chronicles,
   officers,
   people,
+  bios,
   storage: browserStorage(),
   installer: createInstaller(),
   updater,

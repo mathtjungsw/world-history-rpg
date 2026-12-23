@@ -10,9 +10,10 @@ export const FILTERS = [
   ['owned', '내 장수', ({ owned }) => owned],
   ['ally', '우리 편', ({ owned, ally }) => ally && !owned],
   ['foe', '적', ({ foe }) => foe],
+  ['told', '이야기', ({ told }) => told],
 ];
 
-const marksOf = ({ owned, ally, foe }) => [owned && '내 장수', ally && !owned && '우리 편 해 봄', foe && '적으로 만남'].filter(Boolean);
+const marksOf = ({ owned, ally, foe, told }) => [told && '이야기에서 만남', owned && '내 장수', ally && !owned && '우리 편 해 봄', foe && '적으로 만남'].filter(Boolean);
 const unitOf = ({ id, side, level }, officers, roster) => createUnit({ officer: id, side, level }, officers, roster);
 
 // 보이는 카드의 초상화만 그린다. 수백 명을 한꺼번에 그리면 화면이 멈춘다.
@@ -35,7 +36,7 @@ export function drawWhenSeen(root) {
   };
 }
 
-function makeTile(one, { name, type }) {
+function makeTile(one, { name, type } = one) {
   const tile = document.createElement('button');
   tile.type = 'button';
   tile.className = one.owned ? 'tile' : 'tile met';
@@ -45,7 +46,7 @@ function makeTile(one, { name, type }) {
   const text = document.createElement('span');
   const heading = document.createElement('strong');
   heading.textContent = name;
-  text.append(heading, ...[`${TYPES[type].name} 레벨\u00a0${one.level}`, ...marksOf(one).map((mark) => mark.replaceAll(' ', '\u00a0'))].map((line) => {
+  text.append(heading, ...[...(one.told ? [] : [`${TYPES[type].name} 레벨\u00a0${one.level}`]), ...marksOf(one).map((mark) => mark.replaceAll(' ', '\u00a0'))].map((line) => {
     const small = document.createElement('small');
     small.textContent = line;
     return small;
@@ -79,8 +80,20 @@ function battlesOf(places) {
   });
 }
 
+// 이야기에만 나오는 사람의 상세 정보
+function taleOf({ id, seen }, bios) {
+  const line = seen.flatMap(({ lines }) => lines).find(({ from }) => from[0] === '기록');
+  const books = [...new Set(seen.map(({ book }) => book))];
+  return [
+    ['인물', [bios[id]]],
+    ['남긴 말', line ? [line.text, `『${line.from[1]}』에서`] : []],
+    ['만난 이야기', books.map((book) => `${book.name} 편: ${seen.filter((one) => one.book === book).map(({ name }) => name).join(', ')}`)],
+  ].filter(([, lines]) => lines.length);
+}
+
 // 상세 정보. [제목, 줄들]의 목록
-export function profileOf(one, officers, owned) {
+export function profileOf(one, officers, owned, bios) {
+  if (one.told) return taleOf(one, bios);
   const unit = unitOf(one, officers, owned);
   const type = TYPES[unit.type];
   const weak = Object.keys(TYPES).filter((id) => TYPES[id].strong?.includes(unit.type) && !['panok', 'turtle', 'seki', 'atake', 'trireme', 'quinquereme', 'nuseon', 'kwaeseon', 'tekko', 'frigate', 'liner'].includes(id));
@@ -90,8 +103,8 @@ export function profileOf(one, officers, owned) {
   const latest = one.seen.findLast(({ book, side }) => book === one.book && side === one.side) ?? one;
   const [together, against] = [true, false].map((mine) => battlesOf(one.seen.filter((place) => place.mine === mine)));
   return [
+    ['인물', [bios[one.id]].filter(Boolean)],
     ['소속', [latest.data.sideNames?.[one.side] ?? SIDES[one.side].name]],
-    ['인물', [one.owned && one.book.id === one.id && one.book.about].filter(Boolean)],
     ['능력', [
       `레벨 ${unit.level}${one.owned ? ` · 경험치 ${unit.exp}/${EXP.level}` : ` (${one.ally ? '우리 편일 때' : '적일 때'} 가장 높던 레벨)`}`,
       `병력\u00a0${unit.maxTroops} · 공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
@@ -108,16 +121,16 @@ export function profileOf(one, officers, owned) {
   ].filter(([, lines]) => lines.length);
 }
 
-export function showProfile({ dialog, art, name, marks, facts }, one, officers, owned) {
+export function showProfile({ dialog, art, name, marks, facts }, one, officers, owned, bios) {
   dialog.classList.toggle('met', !one.owned);
   fillArt(art, portraitName({ officer: one.id, side: one.side }), 112);
-  name.textContent = officers[one.id].name;
+  name.textContent = one.name ?? officers[one.id].name;
   marks.replaceChildren(...marksOf(one).map((text) => {
     const mark = document.createElement('li');
     mark.textContent = text;
     return mark;
   }));
-  facts.replaceChildren(...profileOf(one, officers, owned).flatMap(([title, lines]) => {
+  facts.replaceChildren(...profileOf(one, officers, owned, bios).flatMap(([title, lines]) => {
     const term = document.createElement('dt');
     term.textContent = title;
     return [term, ...lines.map((line) => {
