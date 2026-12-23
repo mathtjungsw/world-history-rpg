@@ -92,6 +92,19 @@ function goguryeo(p, team, general) {
   p.paint(curve([[29, 25], [36, 12], [44, 1], [51, 1], [60, 11], [66, 23], [48, 21]]), team, { tone: 0.5 }).paint(limb(28, 26, 2.2, 67, 24, 2.2), INK.bronze, { tone: 0.7 });
 }
 
+// 남중은 굽혀 묶은 상투에 새 깃을 꽂고 나무 귀고리를 한다. 장수는 금테 위에 큰 깃을 부채처럼 편다.
+function nanzhong(p, team, general) {
+  const feathers = general ? [[-0.95, 25, INK.rome], [-0.5, 29, INK.cream], [0, 31, INK.leaf], [0.5, 29, INK.cream], [0.95, 25, INK.rome]] : [[-0.5, 21, INK.cream], [0.25, 22, INK.rome]];
+  for (const [turn, length, ink] of feathers) {
+    const at = (along, across) => [46 + Math.sin(turn) * along + Math.cos(turn) * across, 22 - Math.cos(turn) * along + Math.sin(turn) * across];
+    p.paint(curve([at(4, -2), at(length * 0.6, -4.4), at(length, 0), at(length * 0.6, 4.4), at(4, 2)]), ink, { tone: 0.6, detail: plume });
+  }
+  p.paint(ellipse(46, 25, 20, 15), INK.hair, { clip: (x, y) => y < 28 || x < 32, tone: 0.4, detail: plume });
+  p.paint(limb(27, 26, 3, 67, 24, 3), general ? INK.bronze : team, { tone: 0.7 });
+  if (general) for (const x of [38, 48, 58]) p.paint(ellipse(x, 25, 2, 2.4), INK.rome, { tone: 0.8 });
+  p.paint(ellipse(35, 43, 3, 3.2), INK.leather, { tone: 1 });
+}
+
 // 후백제 병사는 뒤로 매듭지은 두건, 장수는 쇠투구 위에 불꽃 모양 금장식을 세운다.
 function hubaekje(p, team, general) {
   if (general) {
@@ -219,4 +232,4 @@ function seleucid(p, team, general) {
   p.paint(limb(28, 28, 2.6, 68, 27, 2.6), team, { tone: 0.7 });
 }
 
-export const HEADGEAR = new Map([...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.goryeo, goryeo], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid]]);
+export const HEADGEAR = new Map([...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.goryeo, goryeo], [INK.nanzhong, nanzhong], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid]]);

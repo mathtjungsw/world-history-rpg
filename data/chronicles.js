@@ -22,6 +22,7 @@ import { steps as richardSteps } from './scenario-richard.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
+import { steps as zhugeliangSteps } from './scenario-zhugeliang.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -358,5 +359,19 @@ export const chronicles = [
     note: '고향을 떠난 사람이 유비를 만나 술이 식기 전에 돌아오고, 만 군사 속에서 안량을 베고, 다섯 관문을 지나 형제에게 돌아가는 이야기. 번성을 물에 잠기게 한 뒤 맥성에 이르기까지, 『삼국지』의 관우와 『삼국지연의』의 관우를 갈라서 보여 준다. 유비 편의 싸움 열한 개를 관우의 자리에서 다시 만난다',
     saveKey: 'yeoljeon-guanyu',
     steps: guanyuSteps,
+  },
+  {
+    id: 'zhugeliang',
+    name: '제갈량',
+    years: '181~234년',
+    life: [181, 234],
+    home: { name: '융중', lon: 112.0, lat: 32.0 },
+    era: '중국 삼국 시대',
+    place: '융중, 적벽, 성도, 노수, 기산, 진창, 오장원',
+    about: '초가에서 나와 유비의 나라를 세우고, 맡은 뒷일에 평생을 바친 촉한의 승상.',
+    side: 'shu',
+    note: '밭 갈던 선비가 세 번 찾아온 사람을 따라나서, 불과 안개와 바람으로 싸우고, 맹획을 일곱 번 놓아주고, 다섯 해 동안 북쪽으로 나아가는 이야기. 주인공이 책략가인 첫 열전이다. 『삼국지』의 부지런한 승상과 『삼국지연의』의 신비한 군사를 갈라서 보여 준다',
+    saveKey: 'yeoljeon-zhugeliang',
+    steps: zhugeliangSteps,
   },
 ];
