@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { chronicles } from '../data/chronicles.js';
 import { LAND, WORLD } from '../data/world.js';
-import { awayNames, layoutMap, layoutTimeline } from '../src/ui/atlas.js';
+import { awayNames, layoutMap, layoutTimeline, timelineParts } from '../src/ui/atlas.js';
 
 const apart = (a, b) => a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
 const isLand = (lon, lat) => {
@@ -53,7 +53,9 @@ test('연대보기: 태어난 해 차례로 놓고, 같은 때를 산 사람은 
   assert.equal(names.length, chronicles.length);
   names.forEach((box, i) => {
     assert.ok(i === 0 || names[i - 1].one.life[0] <= box.one.life[0]);
-    assert.ok(names.every((other) => other === box || apart(box, other)), box.one.name);
+    for (const other of names) {
+      if (other !== box) assert.ok(timelineParts(box).every((here) => timelineParts(other).every((there) => apart(here, there))), `${box.one.name}, ${other.one.name}`);
+    }
     assert.ok(box.x + box.w <= 300 - 86, `${box.one.name}: 좁은 휴대폰에서도 들어간다`);
     assert.ok(box.y + box.h <= height);
   });

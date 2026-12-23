@@ -20,6 +20,9 @@ const DRESS = new Map([
   [INK.allied, { facing: INK.cream, belt: INK.snow, pants: INK.hide, plume: INK.leaf }],
   [INK.mamluk, { robe: true, hat: turban }],
   [INK.ottoman, { robe: true, hat: fez }],
+  [INK.mysore, { robe: true, hat: turban }],
+  [INK.maratha, { robe: true, hat: turban }],
+  [INK.denmark, { facing: INK.rome, belt: INK.leather, pants: INK.hide, plume: INK.rome, hat: roundHat }],
   // 18세기 아메리카. 샤코가 나오기 전이라 챙을 세 쪽으로 접어 올린 삼각모를 쓴다.
   [INK.continental, { facing: INK.cream, belt: INK.snow, pants: INK.cream, plume: INK.leaf, hat: tricorn, cocked: tricorn }],
   [INK.crown, { facing: INK.snow, belt: INK.snow, pants: INK.snow, plume: INK.snow, hat: grenadier, cocked: tricorn }],

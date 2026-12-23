@@ -171,40 +171,68 @@ export function showMap(root, chronicles, pick) {
   sheet.append(drawWorld(), lines, ...chronicles.map((one, i) => makeName(one, boxes[i], pick)));
   scroller.append(sheet);
   scroller.scrollLeft = from;
-  // 좁은 화면에서 처음에 보이지 않는 이름은 가장자리의 단추로 알려 주고, 누르면 그곳으로 지도를 민다.
-  for (const { toLeft, index } of awayNames(boxes, from, scroller.clientWidth)) {
+  // 좁은 화면에서 보이지 않는 이름은 가장자리의 단추로 알려 주고, 누르면 그곳으로 지도를 민다. 지도를 밀면 그다음 이름으로 바뀐다.
+  const arrows = ['left', 'right'].map((side) => {
     const arrow = document.createElement('button');
     arrow.type = 'button';
-    arrow.className = toLeft ? 'away left' : 'away right';
-    arrow.textContent = toLeft ? `◀ ${chronicles[index].name}` : `${chronicles[index].name} ▶`;
-    arrow.addEventListener('click', () => scroller.scrollTo({ left: pins[index].x - scroller.clientWidth / 2, behavior: 'smooth' }));
-    const update = () => { arrow.hidden = isSeen(boxes[index], scroller.scrollLeft, scroller.clientWidth); };
-    scroller.addEventListener('scroll', update);
-    update();
+    arrow.className = `away ${side}`;
+    arrow.addEventListener('click', () => scroller.scrollTo({ left: pins[arrow.dataset.index].x - scroller.clientWidth / 2, behavior: 'smooth' }));
     root.append(arrow);
-  }
+    return arrow;
+  });
+  const update = () => {
+    const away = awayNames(boxes, scroller.scrollLeft, scroller.clientWidth);
+    arrows.forEach((arrow, i) => {
+      const next = away.find(({ toLeft }) => toLeft === !i);
+      arrow.hidden = !next;
+      if (!next) return;
+      const { name } = chronicles[next.index];
+      arrow.dataset.index = next.index;
+      arrow.textContent = next.toLeft ? `◀ ${name}` : `${name} ▶`;
+    });
+  };
+  scroller.addEventListener('scroll', update);
+  update();
 }
 
 const yearName = (year) => (year < 0 ? `기원전 ${-year}년` : `${year || 1}년`);
 
-// 태어난 해 순서로 위에서 아래로 놓는다. 같은 때를 산 사람은 옆으로 나란히 둔다.
-export function layoutTimeline(chronicles, scale = 0.45) {
-  const start = Math.floor(Math.min(...chronicles.map(({ life }) => life[0])) / 100) * 100;
-  const end = Math.ceil(Math.max(...chronicles.map(({ life }) => life[1])) / 100) * 100;
-  const names = [];
-  for (const one of [...chronicles].sort((a, b) => a.life[0] - b.life[0])) {
-    const y = Math.round((one.life[0] - start) * scale);
-    const life = Math.max(6, Math.round((one.life[1] - one.life[0]) * scale));
-    const box = { x: 0, y, w: labelWidth(one.name) + 10, h: Math.max(LABEL, life), life };
-    for (let hit; (hit = names.find((other) => overlaps(box, other, GAP)));) box.x = hit.x + hit.w + GAP + 2;
-    names.push({ ...box, one });
-  }
-  const years = [];
-  for (let year = start; year <= end; year += 100) years.push({ year, y: Math.round((year - start) * scale) });
-  return { names, years, height: Math.max(years.at(-1).y, ...names.map(({ y, h }) => y + h)) };
-}
-
 const AXIS = 86;
+const NARROW = 300 - AXIS; // 가장 좁은 휴대폰에서 이름을 놓을 수 있는 너비
+const STRETCH = 1.15;
+// 연대표에서 한 사람이 차지하는 곳: 산 동안을 나타내는 막대와 그 오른쪽의 이름
+export const timelineParts = ({ x, y, w, life }) => [{ x, y, w: 6, h: life }, { x: x + 10, y, w: w - 10, h: LABEL }];
+const clash = (box, other) => timelineParts(other).find((there) => timelineParts(box).some((here) => overlaps(here, there, GAP)));
+
+// 태어난 해 순서로 위에서 아래로 놓는다. 같은 때를 산 사람은 옆으로 나란히 둔다.
+// 좁은 화면을 넘칠 만큼 사람이 몰린 세기는 그 세기만 길게 늘린다.
+export function layoutTimeline(chronicles, scale = 0.45) {
+  const start = Math.floor(Math.min(...chronicles.map(({ life }) => life[0])) / 100);
+  const end = Math.ceil(Math.max(...chronicles.map(({ life }) => life[1])) / 100);
+  const tall = Array.from({ length: end - start }, () => 100 * scale);
+  const place = (year) => {
+    const at = year / 100 - start;
+    return Math.round(tall.reduce((sum, one, i) => sum + one * Math.min(1, Math.max(0, at - i)), 0));
+  };
+  const sorted = [...chronicles].sort((a, b) => a.life[0] - b.life[0]);
+  for (let round = 0; ; round++) {
+    const names = [];
+    for (const one of sorted) {
+      const y = place(one.life[0]);
+      const life = Math.max(6, place(one.life[1]) - y);
+      const box = { x: 0, y, w: labelWidth(one.name) + 10, h: Math.max(LABEL, life), life };
+      for (let hit; (hit = names.map((other) => clash(box, other)).find(Boolean));) box.x = hit.x + hit.w + GAP + 2;
+      names.push({ ...box, one });
+    }
+    const crowded = names.find(({ x, w }) => x + w > NARROW);
+    if (crowded && round < ROUNDS) {
+      tall[Math.floor(crowded.one.life[0] / 100) - start] *= STRETCH;
+      continue;
+    }
+    const years = tall.map((_, i) => i).concat(tall.length).map((i) => ({ year: (start + i) * 100, y: place((start + i) * 100) }));
+    return { names, years, height: Math.max(years.at(-1).y, ...names.map(({ y, h }) => y + h)) };
+  }
+}
 
 export function showTimeline(root, chronicles, pick) {
   const { names, years, height } = layoutTimeline(chronicles);

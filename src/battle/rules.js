@@ -86,6 +86,9 @@ export const SIDES = {
   loyalist: { name: '왕당파' },
   newfrance: { name: '프랑스군' },
   nations: { name: '원주민 연합' }, // 전투마다 sideNames에 부족의 이름을 적는다
+  mysore: { name: '마이소르' },
+  maratha: { name: '마라타' },
+  denmark: { name: '덴마크' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
