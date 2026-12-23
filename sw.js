@@ -230,6 +230,7 @@ const FILES = [
   'src/art/portraits-joseon.js',
   'src/art/portraits-mongol.js',
   'src/art/portraits-napoleon.js',
+  'src/art/portraits-nobunaga.js',
   'src/art/portraits-rome.js',
   'src/art/portraits-saladin.js',
   'src/art/portraits-tang.js',

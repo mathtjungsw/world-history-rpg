@@ -38,13 +38,13 @@ export const otaguchi = fight('오타구치의 외길', 'ikko', `
   mmmf...rrrrrr
   mmmf...rrrrrr
   mmmmf...rrrrr
-  mmmf....rrrrr
-  mmff.....rrrr
-  mf........rrr`, {
-  me: [['shibata', 5, 6], ['ujiie', 4, 7]],
-  foe: [['spear', 6, 0], ['infantry', 5, 0], ['infantry', 7, 1], ['musket', 6, 1], ['spear', 5, 2], ['archer', 4, 1], ['musket', 4, 2], ['infantry', 3, 3], ['archer', 2, 5], ['archer', 3, 7], ['spear', 7, 0]],
-  size: [5, 6], spots: [[5, 5], [5, 7], [4, 6], [5, 8]], choose: 'inaba murai hanbei niwa takigawa ikeda kawajiri hachiya otaG',
-  win: { reach: [[3, 11], [4, 11], [5, 11], [6, 11], [7, 11], [8, 11], [9, 11]], to: '산 아래 들' },
+  mmmm....rrrrr
+  mmmmm...rrrrr
+  mmmmm...rrrrr`, {
+  me: [['shibata', 5, 4], ['ujiie', 4, 5]],
+  foe: [['spear', 6, 0], ['infantry', 5, 0], ['infantry', 7, 1], ['musket', 6, 1], ['spear', 5, 1], ['musket', 4, 1], ['archer', 3, 7], ['infantry', 4, 8, 0, 'guard'], ['spear', 5, 10, 0, 'guard'], ['spear', 7, 10, 0, 'guard'], ['infantry', 6, 10, 0, 'guard'], ['musket', 6, 11, 0, 'guard']],
+  size: [5, 6], spots: [[5, 5], [5, 6], [4, 6], [4, 4]], choose: 'inaba murai hanbei niwa takigawa ikeda kawajiri hachiya otaG',
+  win: { reach: [[5, 11], [6, 11], [7, 11]], to: '산 아래 들' },
   turns: [
     [1, [], K(null, '동생 히코시치가 나가시마의 봉기에 몰려 배를 가른 지 반년. 5월 12일 세 길로 나가시마를 쳤으나 얻은 것이 없었다. 16일 물러날 때, 오른쪽은 큰 강, 왼쪽은 산비탈인 외길에 적이 활과 철포를 미리 보내 두었다.'), G('shibata')('뒤는 내가 막는다. 말 한 필 지날 길이니 앞사람이 멈추면 다 죽는다. 걸어라!')],
     [3, [weaken(0.85, 'shibata')], K(null, '적이 와락 달려들어 시바타 가쓰이에가 다치고 물러났다. 두 번째로 우지이에 보쿠젠이 뒤를 맡았다.')],
@@ -111,11 +111,11 @@ export const mikata = fight('미카타가하라의 겨울 해', 'takeda', `
   .f.........f...
   .......f.......
   ...............
-  mm...f....f..mm
-  mmm.........mmm
-  mmmm..ccc..mmmm`, {
+  mmmm..f....mmmm
+  mmmmmm...mmmmmm
+  mmmmmmcccmmmmmm`, {
   me: [['ieyasu', 7, 5], ['hirateN', 5, 5]],
-  foe: [['shingen', 7, 0, 5, 'guard'], ['yamagata', 3, 1, 3], ['baba', 11, 1, 3], ['cavalry', 1, 3], ['cavalry', 13, 3], ['cavalry', 5, 1], ['cavalry', 9, 1], ['spear', 4, 3], ['spear', 10, 3], ['infantry', 6, 2], ['infantry', 8, 2], ['archer', 7, 1]],
+  foe: [['shingen', 7, 0, 5, 'guard'], ['yamagata', 3, 1, 3], ['baba', 11, 1, 3], ['cavalry', 1, 3], ['cavalry', 13, 3], ['cavalry', 5, 1], ['cavalry', 9, 1], ['spear', 4, 3], ['spear', 10, 3], ['infantry', 8, 2], ['cavalry', 7, 10, 0, 'guard'], ['spear', 6, 10, 0, 'guard'], ['spear', 8, 10, 0, 'guard']],
   size: [6, 7], spots: [[6, 6], [8, 6], [9, 5], [6, 5], [8, 5]], choose: 'tadatsugu honda sakakibara ishikawaK sakumaN murai otaG kawajiri takigawa',
   win: { reach: [[6, 11], [7, 11], [8, 11]], to: '하마마쓰 성문' },
   ours: '도쿠가와·오다',
@@ -288,14 +288,14 @@ export const tado = fight('다도산의 비', 'ikko', `
   rrrrrr...fmmm
   rrrrr....fmmm
   rrrrr...f.fmm
-  rrrr.......fm
-  rrr....f....f
-  rr...........`, {
+  rrrrr...fmmmm
+  rrrrrr...mmmm
+  rrrrrr...mmmm`, {
   theme: 'snow',
-  me: [['nobunaga', 8, 6], ['hayashiS', 7, 5]],
-  foe: [['spear', 7, 0], ['infantry', 6, 0], ['infantry', 8, 0], ['archer', 7, 1], ['archer', 8, 1], ['spear', 6, 1], ['cavalry', 5, 0], ['infantry', 9, 3], ['archer', 9, 5], ['spear', 9, 7], ['archer', 8, 2]],
-  size: [6, 7], spots: [[7, 6], [8, 7], [7, 7], [6, 5], [8, 5]], choose: 'murai hanbei niwa shibata takigawa hachiya inaba sakumaN otaG gamo',
-  win: { reach: [[2, 11], [3, 11], [4, 11], [5, 11], [6, 11], [7, 11], [8, 11], [9, 11], [10, 11], [11, 11], [12, 11]], to: '산 아래 들' },
+  me: [['nobunaga', 8, 5], ['hayashiS', 7, 4]],
+  foe: [['spear', 7, 0], ['infantry', 6, 0], ['infantry', 8, 0], ['archer', 7, 1], ['archer', 8, 1], ['spear', 6, 1], ['archer', 9, 1], ['archer', 8, 9, 0, 'guard'], ['archer', 8, 2], ['spear', 7, 10, 0, 'guard'], ['spear', 6, 10, 0, 'guard'], ['infantry', 8, 10, 0, 'guard']],
+  size: [6, 7], spots: [[7, 5], [8, 6], [7, 6], [6, 5], [8, 4]], choose: 'murai hanbei niwa shibata takigawa hachiya inaba sakumaN otaG gamo',
+  win: { reach: [[6, 11], [7, 11], [8, 11]], to: '산 아래 들' },
   turns: [
     [1, [], K(null, '10월 25일. 북이세의 성들을 받아 내고 물러나는 길, 왼쪽은 다도산, 오른쪽은 큰 강과 갈대밭인 외길에 나가시마의 무리가 앞질러 나와 활과 철포를 쏘았다.'), G('hayashiS')('제가 뒤에 남겠습니다. 비가 와서 양쪽 다 총을 못 쓰게 되었습니다. 지금 내려가십시오.')],
     [3, [weaken(0.85, 'hayashiS')], K(null, '하야시 신지로가 몇 번이고 돌아서서 막았다. 가토 지로자에몬은 쏘는 살마다 헛되지 않았다. 두 사람 모두 이 길에서 전사했다.')],
