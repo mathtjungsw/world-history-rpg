@@ -1,4 +1,4 @@
-import { at } from './battles/army.js';
+import { at, built } from './battles/army.js';
 import { alps } from './battles/hannibal/alps.js';
 import { cannae } from './battles/hannibal/cannae.js';
 import { falernus } from './battles/hannibal/falernus.js';
@@ -20,7 +20,7 @@ import { allies, cannaeAfter, cannaeBefore, dictator, metaurus, romeWalls } from
 import { commander, march, oath, rhoneAfter, saguntum, saguntumAfter, tagusBefore } from './stories/hannibal/rise.js';
 
 // 한니발 편의 순서. id는 저장에 쓰므로 바꾸지 않는다.
-export const steps = [
+export const steps = built('classic', [
   { id: 'oath', name: '아홉 살의 맹세', lines: oath },
   { id: 'commander', name: '젊은 총사령관', lines: commander },
   { id: 'althia', name: '알탈리아 공성전', battle: at(althia, 1, 3.25) },
@@ -79,4 +79,4 @@ export const steps = [
   { id: 'bithynia', name: '납을 채운 항아리', lines: bithynia },
   { id: 'serpents', name: '뱀 항아리 해전', battle: at(serpents, 171, 176.25) },
   { id: 'epilogue', name: '맹세의 끝', lines: epilogue },
-];
+]);

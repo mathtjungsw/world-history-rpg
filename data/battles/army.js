@@ -37,6 +37,9 @@ export const come = (...units) => ({ type: 'order', units, ai: 'advance' });
 export const weaken = (rate, ...units) => ({ type: 'weaken', units, rate });
 export const startle = (side) => ({ type: 'confuse', side });
 
+// 순서표의 전투마다 성을 짓는 방식을 정한다. 전투 자료에 build가 있으면 그것을 따른다.
+export const built = (build, steps) => steps.map((step) => (step.battle ? { ...step, battle: { build, ...step.battle } } : step));
+
 // 순서표에서 전투의 레벨을 정한다. own은 우리 편의 하한 레벨, more는 적 레벨에 더하는 수다.
 // more의 소수는 foes()의 level처럼 4분의 1 단위로 나누어 붙는다.
 // first는 추천하는 장수다. 고를 수 있는 장수 가운데 앞으로 옮기고, 전투 자료의 suggest보다 앞세운다.

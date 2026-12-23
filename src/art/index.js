@@ -8,7 +8,7 @@ import { drawFlag, drawPerson, drawUnit, heroes } from './units.js';
 // 다른 코드는 이름으로만 그림을 부른다. 나중에 사람이 그린 그림으로 바꿀 때는
 // source()가 그 이미지를 돌려주게 하면 된다.
 //
-//   terrain:기호:모양[:snow|sand] 지형
+//   terrain:기호:모양[:snow|sand[:성]] 지형. 성은 west, classic, islam에 건물 번호를 붙인다. 비우면 동아시아의 성
 //   unit:진영:병과:general|soldier:own|foe:land|sea[:장수]  유닛. foe는 왼쪽을 본다. sea는 배를 탄 모습, 장수는 열전의 주인공
 //   badge:진영:병과              맵 전체 배율의 점과 아이콘
 //   portrait:장수:진영           초상화
@@ -97,9 +97,9 @@ export const badgeName = (unit) => `badge:${unit.side}:${unit.type}`;
 export const portraitName = (unit) => `portrait:${unit.officer}:${unit.side}`;
 
 const terrainGrids = new WeakMap();
-export function terrainNames({ rows, theme }) {
+export function terrainNames({ rows, theme, build }) {
   if (!terrainGrids.has(rows)) {
-    terrainGrids.set(rows, rows.map((row, y) => [...row].map((mark, x) => terrainName(rows, x, y, theme))));
+    terrainGrids.set(rows, rows.map((row, y) => [...row].map((mark, x) => terrainName(rows, x, y, theme, build))));
   }
   return terrainGrids.get(rows);
 }
@@ -113,7 +113,7 @@ function blank(size) {
 
 function pixelsOf(name) {
   const [kind, a, b, c, d, e, f] = name.split(':');
-  if (kind === 'terrain') return drawTerrain(a, b, c);
+  if (kind === 'terrain') return drawTerrain(a, b, c, d);
   if (kind === 'unit') return drawUnit(a, b, c === 'general', d === 'foe', e === 'sea', f);
   if (kind === 'flag') return drawFlag(a);
   if (kind === 'person') return drawPerson(a);

@@ -103,6 +103,9 @@ export function shape(points, { round = 0.75, tilt = 0 } = {}) {
   };
 }
 
+export const flat = (x, y, w, h, tilt = 0) => shape([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], { round: 0, tilt });
+export const FULL = flat(0, 0, SIZE, SIZE);
+
 // 꼭짓점을 지나는 부드러운 곡선으로 두른 면
 export function curve(points, options) {
   const smooth = [];

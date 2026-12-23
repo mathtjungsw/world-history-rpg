@@ -135,6 +135,7 @@ export const damietta = fight('다미에타의 쇠사슬', 'frank', `
     [7, [come('romanAdmiral', 'amalric', 'spear-3')], X('romanAdmiral', '빵이 떨어졌다. 더 기다리면 싸울 힘도 남지 않는다!')],
     [10, [], A(null, '쉰 날 만에 프랑크는 아무것도 얻지 못하고 돌아갔다. 사람들은 이렇게 말했다. 타조가 뿔을 구하러 갔다가 귀까지 잃고 왔다.')],
   ],
+  build: 'islam',
 });
 
 // 다룸과 가자. 처음으로 프랑크의 땅에 들어갔다.
@@ -238,4 +239,5 @@ export const sicilians = fight('시칠리아의 이백 척', 'frank', `
     [6, [startle('frank'), come('sicilyKnight', 'cavalry-2')], A(null, '한 맘루크가 말을 갈아타며 카이로에서 달려와 외쳤다. “살라딘이 온다!” 지친 사람들이 다시 무기를 들었다.')],
     [9, [come('sicilyCommander', 'spear-3')], A(null, '저녁 어둠 속에 진영까지 빼앗았다. 언덕에 올라간 기사 삼백은 이튿날 낮까지 버티다가 죽거나 사로잡혔다.')],
   ],
+  build: 'islam',
 });

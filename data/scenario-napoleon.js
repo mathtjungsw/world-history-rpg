@@ -1,4 +1,4 @@
-import { at } from './battles/army.js';
+import { at, built } from './battles/army.js';
 import { abensberg, aspern, eckmuhl, essling, landshut, madrid, ratisbon, somosierra, wagram, wagramSecond, znaim } from './battles/napoleon/danube.js';
 import { aboukir, acre, cairo, elarish, fortAlexandria, jaffa, pyramids, salahieh, shubra, tabor } from './battles/napoleon/egypt.js';
 import { austerlitz, austerlitzGuard, bard, czarnowo, eylau, eylauVillage, friedland, heilsberg, jena, jenaRuchel, marengo, marengoEvening, ulm } from './battles/napoleon/empire.js';
@@ -13,7 +13,7 @@ import { adieu, betsyGarden, durocNight, elba, laffrey, metternichHat, moscowFir
 import { afterToulon, brokenVase, cherascoClock, fatherSword, littleCorporal, mantuaKeys, muironShip, nicePromise, orangery, plagueHouse, redTide, scholarsShip, snowFort } from './stories/napoleon/rise.js';
 
 // 나폴레옹 편의 순서. id는 저장에 쓰므로 바꾸지 않는다.
-export const steps = [
+export const steps = built('west', [
   { id: 'snowFort', name: '브리엔의 눈 요새', lines: snowFort },
   { id: 'ohara', name: '오하라의 습격', battle: at(ohara, 1, 3) },
   { id: 'littleGibraltar', name: '작은 지브롤터', battle: at(littleGibraltar, 5, 6, 'dugommier muiron junot marmont desgenettes victor massena suchet cervoni') },
@@ -145,4 +145,4 @@ export const steps = [
   { id: 'themistocles', name: '테미스토클레스처럼', lines: themistocles },
   { id: 'betsyGarden', name: '벳시의 정원', lines: betsyGarden },
   { id: 'willows', name: '버드나무 아래', lines: willows },
-];
+]);

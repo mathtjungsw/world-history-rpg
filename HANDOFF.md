@@ -12,6 +12,16 @@
 
 ## 작업 기록
 
+### 2026-12-23 Claude: 서양과 이슬람의 성 그림
+
+- 브랜치: `claude/saladin` (살라딘 편과 함께 있다. 아직 main에 병합하지 않았다)
+- 새 파일: src/art/castles.js
+- 바꾼 파일: src/art/(terrain.js, pixels.js, palette.js, index.js), src/battle/state.js, data/battles/army.js(`built`), data/battles/의 napoleon/kit.js, saladin/kit.js, saladin/egypt.js, genghis/empires.js, data/의 scenario-hannibal.js, scenario-alexander.js, scenario-caesar.js, scenario-napoleon.js, tests/art.test.js, sw.js, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 서양 성과 이슬람 성을 따로 그린다.
+- 내용: 성을 짓는 방식 셋(유럽, 그리스·로마, 이슬람)을 더하고 전투마다 정했다. 맵과 규칙, 난이도는 바꾸지 않았다. 동아시아 성 그림은 그대로다. 하던 전투를 저장해 둔 사람도 이어 하면 새 그림이 나온다.
+- 검증: `npm test` 133개 통과. 동아시아 성 그림 256가지와 앞 열한 열전의 순서와 전투 자료가 main과 같은 것을 비교해 확인했다(`build`만 더해짐). Chromium에서 휴대폰 세로·가로와 PC 크기로 살라딘, 카이사르, 나폴레옹 편의 전투를 열어 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
+- 남은 일: 배포 승인. 갈리아, 페르시아, 인도도 그리스·로마 그림을 함께 쓴다.
+
 ### 2026-12-23 Claude: 살라딘 편
 
 - 브랜치: `claude/saladin` (아직 main에 병합하지 않았다)
@@ -23,7 +33,7 @@
 - 난이도: 추천 구성으로 자동 전투를 돌려 52개 모두 10~29번 진 뒤 이긴다. 맞출 때 가장 많이 데려가는 모든 구성이 10번 이상 지는 것을 확인했다. 직접 조작을 흉내 낸 프로그램은 0~7번 지고 이겼다. 사람이 해 본 값은 아니다.
 - 출처: 이븐 샤다드의 살라딘 전기와 이븐 알아시르의 『완전한 역사』 아랍어 원문, 노게이트의 『사자심왕 리처드』. 자세한 기준과 확인하지 못한 이야기는 DEVELOPMENT_PLAN.md 5절에 있다.
 - 검증: `npm test` 131개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 살라딘 편의 모든 이야기가 화면에 들어가고, 쉰두 전투를 이긴 뒤 다음 단계로 이어지며, 끝에 살라딘을 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감은 360×640, 844×390, 1280×800에서 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견. 전투 지도의 성은 모든 열전이 같은 기와집 그림을 쓴다. 서양과 이슬람 열전에 맞는 성 그림은 제안으로 남긴다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견.
 
 ### 2026-12-23 Claude: 이세민 편과 장수 도감
 

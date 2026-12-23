@@ -37,6 +37,8 @@ export function fight(title, side, map, { me, foe, size, spots, choose, win, bon
     goal: `목표: ${aim} · 살라딘이 퇴각하면 패배 · 도전: ${bonus ? `${bonus}턴 안에 승리` : '장수 전원 생존'}`,
     ...((ours || name) && { sideNames }),
     rows: map.trim().split('\n').map((row) => row.trim()),
+    // 성을 지은 쪽을 따른다. 프랑크와 십자군이 차지한 이집트의 도시는 전투마다 build를 따로 적는다.
+    build: ['frank', 'crusader'].includes(side) ? 'west' : 'islam',
     sides: ['ayyubid', side],
     units: [...own('ayyubid', 1, ...me), ...foes(side, 1, name ? named(name, names) : { ...NAMES[side], ...names }, foe)],
     muster: { size, level: 1, spots, choose: pick(choose) },
