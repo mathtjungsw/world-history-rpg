@@ -12,9 +12,19 @@
 
 ## 작업 기록
 
+### 2026-12-23 Claude: 얻은 장수를 레벨 1부터
+
+- 브랜치: `claude/level-one` (아직 main에 병합하지 않았다)
+- 바꾼 파일: src/collection.js, src/app.js, src/battle/muster.js, tests/scenario.test.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 열전을 끝내고 얻은 인물은 레벨 1부터 시작한다.
+- 내용: 끝냈을 때의 레벨 대신 레벨 1로 얻고, 다른 열전에 ‘내 장수’로 데려가야 자란다. 그 열전 안에서 키운 레벨과 내 장수의 레벨을 나누어, 끝낸 열전을 처음부터 다시 해도 주인공이 레벨 1에서 시작한다. 전투의 하한 레벨은 내 장수에게 적용하지 않는다.
+- 이미 얻은 장수도 레벨 1로 바뀐다. 예전 저장 `yeoljeon-officers`는 지우지 않고 두며 새 저장은 `yeoljeon-mine`이다. 예전 판에서 내 장수를 데리고 하던 전투는 그 전투의 처음부터 다시 한다.
+- 검증: `npm test` 140개 통과. Chromium 휴대폰 크기에서 예전 저장의 레벨 31 유방이 레벨 1로 바뀌고, 조조 편 전투에 나가 경험치를 얻어 저장되며, 조조 편의 레벨과 섞이지 않는 것을 확인했다.
+- 남은 일: 배포 승인. 다 끝난 열전을 다루는 방법은 제안만 했다(IMPROVEMENTS.md).
+
 ### 2026-12-23 Claude: 조지 워싱턴 편
 
-- 브랜치: `claude/washington` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/washington` (PR #21로 main에 병합했고(fbad3e8) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-washington.js, data/battles/washington/, data/stories/washington/, src/art/portraits-washington.js, src/art/scenes-washington.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/battles/army.js(배 병사), src/battle/rules.js(진영 여섯 개, 프리깃과 전열함), src/art/의 palette.js, heroes.js, ships.js, units-modern.js, index.js, portraits.js, scenes.js, 함께 쓰는 도구를 내보낸 portraits-napoleon.js·scenes-napoleon.js, src/ui/album-screen.js(배 병과 목록), src/ui/atlas.js와 style.css(지도에서 화면 밖 이름을 알려 주는 단추), tests/scenario.test.js, tests/art.test.js, tests/atlas.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 다음 열전으로 조지 워싱턴을 만든다. 기준은 앞 편과 같다.
@@ -25,7 +35,7 @@
 - 난이도: 추천 구성으로 자동 전투를 돌려 73개 모두 10~30번 진 뒤 이긴다. 맞출 때 가장 많이 데려가는 모든 구성이 10번 이상 지는 것을 확인했다. 직접 조작을 흉내 낸 프로그램은 0~8번 지고 모두 이겼고 58개는 첫 판에 이겼다. 서배너가 8번으로 가장 많다. 사람이 해 본 값은 아니다.
 - 출처: 어빙·마셜의 『워싱턴의 생애』, 피스크의 『미국 독립 혁명』 등 프로젝트 구텐베르크의 책. 각색한 것은 DEVELOPMENT_PLAN.md 5절에 있다.
 - 검증: `npm test` 138개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 워싱턴 편의 모든 이야기가 화면에 들어가고, 일흔세 전투를 이긴 뒤 다음 단계로 이어지며, 끝에 조지 워싱턴을 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감도 같은 크기들에서 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견.
 
 ### 2026-12-23 Claude: 오다 노부나가 편
 

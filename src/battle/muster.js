@@ -32,12 +32,18 @@ export function musterOf(data, officers) {
 }
 
 // 내 장수를 고를 수 있는 장수에 더한 전투 자료. 이미 나오는 사람은 아군이든 적이든 더하지 않는다.
+// 그 열전의 장수와 달리 전투의 하한 레벨로 올려 주지 않고 내가 키운 레벨로 싸운다.
 export function withGuests(data, officers, owned) {
   if (!data.muster) return data;
   const there = new Set([...data.units, ...data.muster.choose].map(({ officer }) => officer));
-  const guests = Object.keys(owned).filter((id) => officers[id] && !there.has(id)).map((officer) => ({ officer, guest: true }));
+  const guests = Object.keys(owned).filter((id) => officers[id] && !there.has(id)).map((officer) => ({ officer, level: 1, guest: true }));
   return { ...data, muster: { ...data.muster, choose: [...data.muster.choose, ...guests] } };
 }
+
+// 그 전투에 내 장수로 나갈 수 있는 사람만 가려낸 roster
+export const guestsIn = (data, roster) => Object.fromEntries(
+  (data.muster?.choose ?? []).filter(({ officer, guest }) => guest && roster[officer]).map(({ officer }) => [officer, roster[officer]]),
+);
 
 // 추천하는 장수
 export function recommended(data, officers) {
