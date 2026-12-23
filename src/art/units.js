@@ -1,6 +1,6 @@
 import { INK } from './palette.js';
 import { Pixels, curve, ellipse, limb, shape } from './pixels.js';
-import { CLERKS, HEADGEAR, TURBANS, clerk, friar, scholar } from './headgear.js';
+import { CLERKS, HEADGEAR, SENGOKU, TURBANS, clerk, friar, scholar } from './headgear.js';
 import { HEROES } from './heroes.js';
 import { SHIPS } from './ships.js';
 import * as modern from './units-modern.js';
@@ -115,7 +115,7 @@ function helmet(p, team, general) {
 }
 
 function headband(p, team, general) {
-  if (RIDERS.has(team) || [INK.khwarezm, INK.persia, INK.india, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy].includes(team) || modern.MODERN.has(team)) {
+  if (SENGOKU.has(team) || RIDERS.has(team) || [INK.khwarezm, INK.persia, INK.india, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy].includes(team) || modern.MODERN.has(team)) {
     helmet(p, team, false);
     return;
   }
