@@ -1,12 +1,13 @@
 import { at } from './battles/army.js';
-import { chuheojoLast, gangjuBay, geochang, geunpumFall, imjonHold, jomul924, jomul925, lastPass, oddTrick, suoLast, ungjinMarch, ungjuGuard, unjuGate, yeonsanHold, yongjuHold } from './battles/gyeonhwon/kingdom.js';
-import { abuljin, acrossTheRiver, balseongRing, beforeCamp, daeudo, eightyMen, geumsanEscape, horseIsle, hyesan, ilmosanHold, jadoEscape, maegok, seaToNorth, sonsCamp, tanryeong, yeseongFire } from './battles/gyeonhwon/late.js';
-import { burningSea, daeya916, daeya920, geumseongSiege, gusa, jindoIsle, jinrye, wuyueShip } from './battles/gyeonhwon/sea.js';
-import { byeokjinSiege, chopal, daemok, dokgijin, gangjuRaid, geunpumBurn, gochangRing, gojagun, gongsanNet, goulbu, hometown, jeosuPass, mirisa, najuBack, najuSeaway, nextDaySunju, oeogok, samnyeonWall, seoksanDusk, seongsan, sunjuNight, uiseongStorm, yangsanWork } from './battles/gyeonhwon/storm.js';
-import { beachWatch, daeya901, geumseongSouth, ilseon, mujinju, mujuHold, pirateIsle, sahwajinFirst, sahwajinRetreat, southeastTowns, southwestTowns, tenForts } from './battles/gyeonhwon/youth.js';
+import { geochang, jomul925, lastPass, oddTrick, ungjinMarch } from './battles/gyeonhwon/kingdom.js';
+import { acrossTheRiver, beforeCamp, geumsanEscape, seaToNorth, sonsCamp, tanryeong } from './battles/gyeonhwon/late.js';
+import { burningSea, daeya916, daeya920, geumseongSiege, gusa, jinrye } from './battles/gyeonhwon/sea.js';
+import { daemok, gangjuRaid, geunpumBurn, gochangRing, gojagun, gongsanNet, goulbu, hometown, jeosuPass, mirisa, nextDaySunju, oeogok, seoksanDusk, sunjuNight, uiseongStorm } from './battles/gyeonhwon/storm.js';
+import { beachWatch, daeya901, geumseongSouth, ilseon, mujinju, pirateIsle, sahwajinFirst, sahwajinRetreat, southeastTowns, southwestTowns, tenForts } from './battles/gyeonhwon/youth.js';
 import { emptySeats, fourthSon, hundredForts, jikdalCell, kneelingSons, lastAsk, morningShout, northWord, southPalace, suncheonLetter, twoVerdicts, wansanSong, wineJars, yellowTemple } from './stories/gyeonhwon/evening.js';
 import { congratulation, dongsuDusk, fathersGate, horseSent, hostages, jinhoReturns, kingsAnswer, kingsLetter, lionSeat, peacockFan, poseokDay, stormAtSea, tangTitle, whyEast } from './stories/gyeonhwon/kingdom.js';
 import { emptyFields, geumseongTurns, longTitle, smallBoat, tigerChild, wansanOath, wormTale, wuyueGuest, yanggilSeal } from './stories/gyeonhwon/youth.js';
+import { yearsOfRetreat } from './stories/gyeonhwon/bridge.js';
 
 // 견훤 편의 순서. id는 저장에 쓰므로 바꾸지 않는다. 때를 알 수 없는 싸움(조물성 뒤의 박수경, 마리성, 발성)은 어울리는 곳에 두었다.
 export const steps = [
@@ -25,13 +26,10 @@ export const steps = [
   { id: 'daeya901', name: '넘지 못한 대야성', battle: at(daeya901, 21, 24.5, 'hungyeom gimchong jonghun sogae neungae yonggae sangdal choipil jihwon bogae') },
   { id: 'geumseongSouth', name: '금성 남쪽 바닷가', battle: at(geumseongSouth, 24, 26.5) },
   { id: 'geumseongTurns', name: '등에 박힌 가시', lines: geumseongTurns },
-  { id: 'mujuHold', name: '지훤이 지킨 무주', battle: at(mujuHold, 29, 27.25, 'hungyeom chuheojo sangdal choipil yonggae bogae sogae neungae jonghun') },
   { id: 'sahwajinFirst', name: '사화진, 왕건을 만나다', battle: at(sahwajinFirst, 32, 30, 'neungae hungyeom yonggae jihwon gimchong choipil jonghun chuheojo bogae sogae') },
   { id: 'sahwajinRetreat', name: '사화진에서 돌아가는 길', battle: at(sahwajinRetreat, 34, 38.75, 'neungae yonggae jonghun chuheojo hungyeom gimchong sangdal jihwon bogae sogae') },
   { id: 'ilseon', name: '일선군', battle: at(ilseon, 41, 42.5) },
   { id: 'tenForts', name: '강가의 열 성', battle: at(tenForts, 45, 50.25) },
-  { id: 'wuyueShip', name: '오월로 가는 배', battle: at(wuyueShip, 50, 46.75) },
-  { id: 'jindoIsle', name: '진도의 물길', battle: at(jindoIsle, 52, 45.75, 'choigyeon jihwon jonghun sogae hungyeom gimchong neungae bogae sangdal choipil') },
   { id: 'geumseongSiege', name: '금성의 열흘', battle: at(geumseongSiege, 53, 52.25, 'neungae yonggae jihwon bogae hungyeom gimchong sangdal choipil jonghun sogae') },
   { id: 'burningSea', name: '덕진포, 불타는 바다', battle: at(burningSea, 56, 54, 'hungyeom bogae sogae sangdal gimchong choigyeon jihwon jonghun choipil') },
   { id: 'smallBoat', name: '작은 배 한 척', lines: smallBoat },
@@ -42,11 +40,8 @@ export const steps = [
   { id: 'daeya920', name: '스무 해 만의 대야성', battle: at(daeya920, 60, 58) },
   { id: 'gusa', name: '구사의 산성', battle: at(gusa, 63, 61, 'hungyeom choipil jonghun gimhwon sangdal singeom yanggeom chuheojo gwanheun yeonggyu gongjik') },
   { id: 'jinrye', name: '진례성 앞에서', battle: at(jinrye, 65, 65.75, 'hungyeom choipil jonghun gongjik singeom yanggeom chuheojo gimhwon gwanheun yeonggyu') },
-  { id: 'jomul924', name: '아들들의 조물성', battle: at(jomul924, 68, 70.25, 'hungyeom choipil jonghun minhap singeom chuheojo sangdal gimhwon gwanheun gongdal') },
   { id: 'horseSent', name: '절영도의 푸른 말', lines: horseSent },
   { id: 'oddTrick', name: '박수경의 기이한 꾀', battle: at(oddTrick, 70, 72.25, 'hungyeom yanggeom choipil chuheojo singeom jonghun gimhwon gwanheun yeonggyu gongjik') },
-  { id: 'yeonsanHold', name: '연산진의 길환', battle: at(yeonsanHold, 72, 76.25) },
-  { id: 'imjonHold', name: '임존성의 형적', battle: at(imjonHold, 77, 77.75) },
   { id: 'jomul925', name: '조물성, 두 임금이 맞서다', battle: at(jomul925, 81, 76.75, 'hungyeom choipil chuheojo gimhwon yeonggyu singeom yanggeom jonghun gwanheun gongjik') },
   { id: 'hostages', name: '두 볼모', lines: hostages },
   { id: 'geochang', name: '겨울의 거창', battle: at(geochang, 82, 80, 'sangdal hungyeom choipil jonghun singeom yanggeom chuheojo gimhwon yeonggyu gongjik') },
@@ -54,13 +49,6 @@ export const steps = [
   { id: 'tangTitle', name: '백제왕이라 적힌 글', lines: tangTitle },
   { id: 'jinhoReturns', name: '돌아온 조카', lines: jinhoReturns },
   { id: 'ungjinMarch', name: '성문을 닫은 웅진', battle: at(ungjinMarch, 87, 88.25, 'jonghun chuheojo gimhwon gongjik sangdal hungyeom singeom yanggeom gwanheun yeonggyu') },
-  { id: 'yongjuHold', name: '용주를 지키다', battle: at(yongjuHold, 91, 91.25, 'hungyeom minhap aesik hyobong ubong gudo choigyeon gongdal hanjang deoksul') },
-  { id: 'unjuGate', name: '운주 성주 긍준', battle: at(unjuGate, 94, 95.75) },
-  { id: 'geunpumFall', name: '근품성에서 빠져나오다', battle: at(geunpumFall, 99, 108.25, 'choigyeon gongdal minhap deoksul hyobong hungyeom gudo hanjang aesik ubong') },
-  { id: 'gangjuBay', name: '강주 바다의 윤빈', battle: at(gangjuBay, 100, 97.5, 'hungyeom choigyeon jihwon bogae choipil gimchong neungae jonghun sogae sangdal') },
-  { id: 'ungjuGuard', name: '임금을 돌려보낸 웅주', battle: at(ungjuGuard, 103, 101.25) },
-  { id: 'chuheojoLast', name: '추허조와 대야성', battle: at(chuheojoLast, 105, 102.5) },
-  { id: 'suoLast', name: '마리성의 깃발', battle: at(suoLast, 107, 105) },
   { id: 'whyEast', name: '동쪽을 보는 까닭', lines: whyEast },
   { id: 'geunpumBurn', name: '불타는 근품성', battle: at(geunpumBurn, 109, 106.25, 'hungyeom singeom jonghun yeonggyu sangdal yanggeom choipil gimhwon geumgang gongjik') },
   { id: 'goulbu', name: '서라벌의 문턱, 고울부', battle: at(goulbu, 111, 112.5, 'hungyeom choipil jonghun gongjik singeom yanggeom gimhwon gwanheun yeonggyu geumgang') },
@@ -70,39 +58,22 @@ export const steps = [
   { id: 'mirisa', name: '미리사 앞의 김락', battle: at(mirisa, 119, 119, 'sangdal hungyeom singeom jonghun yanggeom choipil gwanheun yeonggyu geumgang gongjik') },
   { id: 'dongsuDusk', name: '동수의 저녁', lines: dongsuDusk },
   { id: 'daemok', name: '대목군의 들판', battle: at(daemok, 122, 117.75, 'hungyeom jonghun yeonggyu gongjik sangdal singeom yanggeom gimhwon gwanheun geumgang') },
-  { id: 'seongsan', name: '성산진의 색상', battle: at(seongsan, 123, 123.5, 'sangdal jonghun minhap ubong hungyeom choipil hanjang gongdal gudo hyobong') },
-  { id: 'byeokjinSiege', name: '이총언의 외로운 성', battle: at(byeokjinSiege, 127, 128, 'sangdal hungyeom jonghun gudo choipil aesik gongdal minhap ubong hyobong') },
   { id: 'stormAtSea', name: '거란 사신의 배', lines: stormAtSea },
   { id: 'kingsLetter', name: '견훤의 편지', lines: kingsLetter },
   { id: 'kingsAnswer', name: '왕건의 답장', lines: kingsAnswer },
-  { id: 'chopal', name: '초팔성의 흥종', battle: at(chopal, 130, 129.25) },
   { id: 'gangjuRaid', name: '비어 있는 강주', battle: at(gangjuRaid, 134, 136.25, 'sangdal hungyeom jonghun yeonggyu singeom yanggeom choipil gimhwon gwanheun geumgang gongjik') },
   { id: 'gojagun', name: '돌아온 진경', battle: at(gojagun, 139, 138.5, 'sangdal hungyeom singeom jonghun yanggeom choipil gimhwon gwanheun yeonggyu geumgang gongjik') },
-  { id: 'samnyeonWall', name: '무너지지 않는 삼년산성', battle: at(samnyeonWall, 143, 142, 'hungyeom choigyeon gongdal minhap aesik gudo hanjang deoksul hyobong ubong') },
-  { id: 'dokgijin', name: '독기진까지 쫓긴 길', battle: at(dokgijin, 147, 157.25) },
-  { id: 'yangsanWork', name: '양산에 성을 쌓는 관흔', battle: at(yangsanWork, 149, 147.25, 'hungyeom gongdal hanjang aesik ubong gudo choigyeon minhap deoksul hyobong') },
   { id: 'oeogok', name: '오어곡성', battle: at(oeogok, 151, 149) },
   { id: 'uiseongStorm', name: '의성부의 네 문', battle: at(uiseongStorm, 154, 155, 'hungyeom singeom jonghun geumgang sangdal yanggeom choipil gimhwon yeonggyu gongjik') },
   { id: 'sunjuNight', name: '순주의 원봉', battle: at(sunjuNight, 159, 158.5, 'hungyeom singeom choipil gongjik sangdal jonghun gimhwon gwanheun yeonggyu geumgang') },
   { id: 'hometown', name: '고향 집으로 가는 길', battle: at(hometown, 161, 166.25, 'sangdal singeom jonghun gongjik hungyeom yanggeom choipil gimhwon gwanheun yeonggyu geumgang') },
-  { id: 'najuSeaway', name: '막힌 나주 뱃길', battle: at(najuSeaway, 163, 169) },
-  { id: 'najuBack', name: '되찾은 나주', battle: at(najuBack, 170, 170, 'hungyeom sangdal jonghun ubong gimchong gudo choipil gongdal choigyeon neungae') },
   { id: 'gochangRing', name: '고창을 에워싸다', battle: at(gochangRing, 174, 173, 'sangdal hungyeom choipil jonghun gongjik yanggeom gimhwon gwanheun yeonggyu geumgang') },
   { id: 'jeosuPass', name: '저수봉을 지키다', battle: at(jeosuPass, 176, 171, 'hungyeom jonghun gudo minhap choipil gimhwon hyobong deoksul gongdal hanjang') },
   { id: 'seoksanDusk', name: '석산의 저물녘', battle: at(seoksanDusk, 178, 173.25, 'yanggeom jonghun gimhwon yeonggyu geumgang sangdal hungyeom choipil gwanheun gongjik') },
   { id: 'nextDaySunju', name: '이튿날의 순주', battle: at(nextDaySunju, 179, 176.75, 'singeom yanggeom gimhwon geumgang sangdal hungyeom jonghun gwanheun yeonggyu gongjik') },
   { id: 'hundredForts', name: '돌아서는 성들', lines: hundredForts },
   { id: 'jikdalCell', name: '갇힌 아이들', lines: jikdalCell },
-  { id: 'maegok', name: '등을 돌린 매곡', battle: at(maegok, 181, 181, 'hungyeom choigyeon minhap hanjang ubong gudo gongdal aesik deoksul hyobong') },
-  { id: 'ilmosanHold', name: '일모산성을 지키다', battle: at(ilmosanHold, 185, 184, 'hungyeom gudo minhap hanjang hyobong choigyeon gongdal aesik deoksul ubong') },
-  { id: 'yeseongFire', name: '예성강에 들어간 상귀', battle: at(yeseongFire, 190, 195.5, 'sangae hungyeom jonghun jihwon gimchong gudo sangdal choipil gongdal ubong') },
-  { id: 'horseIsle', name: '저산도의 말 삼백 필', battle: at(horseIsle, 194, 199.5, 'hungyeom jonghun jihwon gudo sangae gimchong sangdal choipil gongdal ubong') },
-  { id: 'daeudo', name: '대우도의 상애', battle: at(daeudo, 198, 202.25) },
-  { id: 'balseongRing', name: '발성의 고리', battle: at(balseongRing, 203, 203.25, 'sangdal hungyeom choipil gudo singeom jonghun geumgang yeonggyu gwanheun') },
-  { id: 'hyesan', name: '혜산성을 넘어', battle: at(hyesan, 206, 201, 'hungyeom choipil jonghun yeonggyu gwanheun sangdal geumdal hwangung ubong gudo') },
-  { id: 'abuljin', name: '아불진의 나루', battle: at(abuljin, 207, 207.5, 'hungyeom choipil jonghun sodal sangdal hwangung yeonggyu gwanheun ubong gudo') },
-  { id: 'eightyMen', name: '사탄에 나타난 여든 명', battle: at(eightyMen, 210, 208.75, 'hungyeom choipil jonghun yeonggyu gudo sangdal geumdal hwangung gwanheun ubong') },
-  { id: 'jadoEscape', name: '자도에서 흩어지다', battle: at(jadoEscape, 212, 217.25, 'jonghun yeonggyu gwanheun gudo sangdal hungyeom choipil ubong sodal budal') },
+  { id: 'yearsOfRetreat', name: '기우는 두 해', lines: yearsOfRetreat },
   { id: 'beforeCamp', name: '진을 치기도 전에', battle: at(beforeCamp, 217, 220) },
   { id: 'emptySeats', name: '비어 버린 자리', lines: emptySeats },
   { id: 'northWord', name: '아들들에게 한 말', lines: northWord },

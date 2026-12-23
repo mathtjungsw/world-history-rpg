@@ -1,14 +1,15 @@
 import { at } from './battles/army.js';
-import { adour, aire, bayonne, croixDorade, garris, orthez, tarbes, toulouseCalvinet, toulouseSypiere, vic } from './battles/wellington/france.js';
+import { garris, orthez, tarbes, toulouseCalvinet, toulouseSypiere, vic } from './battles/wellington/france.js';
 import { ahmednuggur, argaum, assaye, assayeFord, boxtel, conagull, gawilghur, geldermalsen, kioge, longMarch, malavelly, malpurda, seringapatam, sultanpetDay, sultanpetNight } from './battles/wellington/india.js';
-import { albueraFusiliers, albueraHill, aldea, arroyo, barbaPuerco, barrosa, bussacoPicton, bussacoSula, campoMayor, cazalNova, coa, elBodon, fozArouce, fuentesChurch, fuentesPlain, fuentesVillage, pombal, redinha, sabugal, sobral, usagre } from './battles/wellington/lines.js';
-import { benavente, cacabelos, corunna, douro, grijo, medellinNight, misarella, obidos, rolica, sahagun, salinas, talavera, vimeiro, vimeiroRidge } from './battles/wellington/portugal.js';
-import { arcangues, barrouillet, beunza, bidassoa, echalar, littleRhune, maya, morales, nivelle, osma, roncesvalles, saintPierreHill, sanMarcial, sanMillan, sebastianFirst, sebastianLast, soraurenFirst, soraurenSecond, tolosa, veraBridge, veraHeights, vitoriaArinez, vitoriaGamarra, vitoriaPuebla } from './battles/wellington/pyrenees.js';
-import { almaraz, badajozBreach, badajozCastle, burgos, castrejon, castrillo, garcia, majadahonda, picurina, renaud, retiro, rodrigo, salamancaArapil, salamancaForts, salamancaLeMarchant, salamancaPakenham, sanMiguel, sanMunoz, sanVicente, ventaPozo, villagarcia, villamuriel } from './battles/wellington/spain.js';
+import { aldea, bussacoPicton, bussacoSula, cazalNova, elBodon, fozArouce, fuentesChurch, fuentesPlain, fuentesVillage, pombal, redinha, sabugal, sobral } from './battles/wellington/lines.js';
+import { douro, grijo, medellinNight, misarella, obidos, rolica, salinas, talavera, vimeiro, vimeiroRidge } from './battles/wellington/portugal.js';
+import { barrouillet, bidassoa, echalar, littleRhune, nivelle, saintPierreHill, sanMarcial, soraurenFirst, soraurenSecond, veraHeights, vitoriaArinez, vitoriaGamarra, vitoriaPuebla } from './battles/wellington/pyrenees.js';
+import { badajozBreach, badajozCastle, burgos, castrejon, castrillo, garcia, majadahonda, picurina, renaud, retiro, rodrigo, salamancaArapil, salamancaForts, salamancaLeMarchant, salamancaPakenham, sanMiguel, sanMunoz, sanVicente, ventaPozo, villamuriel } from './battles/wellington/spain.js';
 import { cambrai, erlonAttack, genappe, greatSquares, hougoumontGate, laHaye, lastGuard, peronne, quatreBrasDay, quatreBrasEvening } from './battles/wellington/waterloo.js';
 import { ironDuke, ironShutters, richmondBall, savedBridge, viennaCongress, walmerChildren, waterlooNight, waterlooRain } from './stories/wellington/duke.js';
-import { almeidaEscape, backToLisbon, badajozTears, batons, cintra, comradesPart, craufurdGrave, downVictory, huntingWinter, madridEntry, mooreGrave, parallelMarch, peerName, retreatLetter, secretLines, sentHome, torchReview, vitoriaTreasure, whiteCockade, winterGuns } from './stories/wellington/peninsula.js';
+import { almeidaEscape, backToLisbon, badajozTears, batons, cintra, comradesPart, craufurdGrave, downVictory, huntingWinter, madridEntry, parallelMarch, peerName, retreatLetter, secretLines, sentHome, torchReview, vitoriaTreasure, whiteCockade, winterGuns } from './stories/wellington/peninsula.js';
 import { angers, assayeNight, carmagnole, farewellIndia, fiddler, fisticuffs, kittyRefused, lateWedding, nelsonMeets, sailing1808, salabat, soldierWeight, tigers, voyageIndia } from './stories/wellington/young.js';
+import { mooreNews, passesLost } from './stories/wellington/bridge.js';
 
 // 웰링턴 편의 순서. id는 저장에 쓰므로 바꾸지 않는다.
 export const steps = [
@@ -46,11 +47,7 @@ export const steps = [
   { id: 'vimeiro', name: '비메이루 마을 앞의 언덕', battle: at(vimeiro, 63, 66.25, 'anstruther taylorC hill trant crawfordC kincaid spencerB guthrie') },
   { id: 'vimeiroRidge', name: '왼쪽 능선의 퍼거슨', battle: at(vimeiroRidge, 67, 69) },
   { id: 'cintra', name: '신트라의 종이', lines: cintra },
-  { id: 'sahagun', name: '사아군의 언 손', battle: at(sahagun, 71, 74, 'grantC vivian mooreJ slade pagetE somersetE cotton') },
-  { id: 'benavente', name: '에슬라강의 추격기병', battle: at(benavente, 74, 77.25) },
-  { id: 'cacabelos', name: '카카벨로스의 돌담', battle: at(cacabelos, 78, 80.25, 'beckwith mooreJ grantC colborne guthrie plunket craufurd kincaid') },
-  { id: 'corunna', name: '라코루냐의 엘비냐 마을', battle: at(corunna, 80, 80.75, 'baird napierC mackinnon guthrie macara pagetE hardinge colborne') },
-  { id: 'mooreGrave', name: '성벽 위의 무덤', lines: mooreGrave },
+  { id: 'mooreNews', name: '라코루냐의 소식', lines: mooreNews },
   { id: 'backToLisbon', name: '다시 리스본으로', lines: backToLisbon },
   { id: 'grijo', name: '그리조의 소나무 언덕', battle: at(grijo, 84, 89) },
   { id: 'douro', name: '도루강의 포도주 거룻배', battle: at(douro, 89, 91.5, 'watersJ amarantePrior murrayG cotton guthrie hill sherbrooke stewartW langwerth') },
@@ -61,30 +58,22 @@ export const steps = [
   { id: 'talavera', name: '탈라베라의 불볕', battle: at(talavera, 105, 101.5, 'hill ponsonbyF donkin guthrie fletcherR campbellA mackenzieJ langwerth cotton cuesta') },
   { id: 'peerName', name: '웰링턴이라는 이름', lines: peerName },
   { id: 'secretLines', name: '아무도 모르는 방어선', lines: secretLines },
-  { id: 'barbaPuerco', name: '바르바 델 푸에르코의 다리', battle: at(barbaPuerco, 107, 113.25) },
-  { id: 'coa', name: '코아강의 외다리', battle: at(coa, 112, 130.75) },
   { id: 'bussacoPicton', name: '부사쿠 능선의 안개', battle: at(bussacoPicton, 115, 118.25, 'hill cole beresford guthrie dickson wallaceA leith grattan mackinnon') },
   { id: 'bussacoSula', name: '술라 위의 숨은 길', battle: at(bussacoSula, 119, 122.5) },
   { id: 'sobral', name: '소브랄 앞의 방어선', battle: at(sobral, 122, 120, 'spencerB picton dickson guthrie campbellA fletcherR cole cadogan hill pack') },
   { id: 'huntingWinter', name: '사냥개와 굶주림', lines: huntingWinter },
-  { id: 'barrosa', name: '바로사 언덕의 독수리', battle: at(barrosa, 125, 130.25, 'goughH barnard ponsonbyF duncanA guthrie colborne langwerth pack') },
   { id: 'pombal', name: '폼발의 다리와 성', battle: at(pombal, 129, 136.25, 'picton rossH murrayG guthrie anson elderG beckwith cole kincaid') },
   { id: 'redinha', name: '헤지냐의 긴 벌판', battle: at(redinha, 136, 142.25, 'beckwith rossH elderG murrayG guthrie anson picton cole pack napierW') },
   { id: 'cazalNova', name: '카잘노부의 안개', battle: at(cazalNova, 142, 144.75, 'napierW kincaid colborne guthrie rossH napierG elderG picton wellington') },
   { id: 'fozArouce', name: '해 질 녘의 포스 드 아로스', battle: at(fozArouce, 144, 149.75, 'beckwith kincaid elderG guthrie colborne picton rossH pack anson') },
-  { id: 'campoMayor', name: '캄푸마요르의 달아난 기병', battle: at(campoMayor, 148, 151, 'beresford cole stewartW colborne guthrie madden ponsonbyF hardinge') },
   { id: 'sabugal', name: '사부갈의 짙은 안개', battle: at(sabugal, 151, 156.25) },
   { id: 'fuentesVillage', name: '푸엔테스 데 오뇨로의 골목', battle: at(fuentesVillage, 156, 158.25, 'pakenham mackinnon guthrie rossH williamsW picton spencerB cameronP beckwith') },
   { id: 'fuentesPlain', name: '벌판을 건너는 네모난 방진', battle: at(fuentesPlain, 161, 160, 'houstonW ramsayN cotton napierG arentsschildt rossH beckwith kincaid colborne guthrie') },
   { id: 'fuentesChurch', name: '교회 앞의 코노트 연대', battle: at(fuentesChurch, 163, 166.25, 'picton spencerB guthrie dickson wallaceA grattan cadogan cameronP craufurd') },
   { id: 'almeidaEscape', name: '빠져나간 알메이다', lines: almeidaEscape },
-  { id: 'albueraHill', name: '알부에라의 비바람', battle: at(albueraHill, 167, 167.75) },
-  { id: 'albueraFusiliers', name: '퓨질리어의 진격', battle: at(albueraFusiliers, 172, 176.75, 'stewartW dickson colborne beresford lumley guthrie zayas altenC') },
   { id: 'downVictory', name: '이긴 싸움이라고 쓰게', lines: downVictory },
-  { id: 'usagre', name: '우사그레의 다리 뒤 언덕', battle: at(usagre, 177, 180.5, 'madden longR vivian beresford guthrie cotton ponsonbyF') },
   { id: 'elBodon', name: '엘보돈의 여섯 마일', battle: at(elBodon, 181, 187.75, 'altenV wellington dickson wallaceA ridge arentsschildt grattan guthrie') },
   { id: 'aldea', name: '알데아 다 폰테의 두 번 빼앗긴 마을', battle: at(aldea, 186, 187.25, 'cole rossH guthrie picton murrayG slade ponsonbyF wellington') },
-  { id: 'arroyo', name: '아로요의 아침밥', battle: at(arroyo, 190, 195, 'cadogan cameronJ stewartW morillo alava guthrie longR lumley ashworth') },
   { id: 'winterGuns', name: '숨겨 온 대포', lines: winterGuns },
   { id: 'renaud', name: '눈밭의 르노 보루', battle: at(renaud, 195, 198.25, 'napierG kincaid fletcherR harrySmith craufurd barnard guthrie rossH') },
   { id: 'rodrigo', name: '시우다드로드리고의 두 돌파구', battle: at(rodrigo, 198, 199.75, 'napierG fletcherR guthrie dickson colborne picton grattan kincaid harrySmith pack') },
@@ -94,8 +83,6 @@ export const steps = [
   { id: 'badajozBreach', name: '칼날이 박힌 돌파구', battle: at(badajozBreach, 206, 202.25, 'harrySmith kincaid mcgrigor rossH elderG pakenham gurwood fletcherR dickson colborne') },
   { id: 'sanVicente', name: '산비센테의 나팔 소리', battle: at(sanVicente, 208, 213, 'mcgrigor dickson pakenham fitzroy barnard pringleW hayA fletcherR wellington') },
   { id: 'badajozTears', name: '바다호스의 아침', lines: badajozTears },
-  { id: 'villagarcia', name: '비야가르시아의 새벽 기병', battle: at(villagarcia, 210, 210.25, 'ponsonbyF anson graham slade altenV vivian guthrie') },
-  { id: 'almaraz', name: '알마라스의 배다리', battle: at(almaraz, 212, 217.25, 'cadogan cameronJ dickson mcgrigor longR stewartW ashworth') },
   { id: 'salamancaForts', name: '살라망카의 수도원 요새', battle: at(salamancaForts, 218, 220.25) },
   { id: 'castrejon', name: '카스트레혼의 먼지 속', battle: at(castrejon, 221, 216.75, 'beresford rossH alava mcgrigor altenV cole ponsonbyF anson arentsschildt') },
   { id: 'castrillo', name: '카스트리요의 강가', battle: at(castrillo, 223, 224.25) },
@@ -113,44 +100,30 @@ export const steps = [
   { id: 'villamuriel', name: '비야무리엘의 여울', battle: at(villamuriel, 264, 268) },
   { id: 'sanMunoz', name: '산무뇨스의 도토리 숲', battle: at(sanMunoz, 268, 270.5, 'kincaid barnard rossH colborne vandeleur pagetE harrySmith wellington mcgrigor kempt') },
   { id: 'retreatLetter', name: '양철 냄비와 천막', lines: retreatLetter },
-  { id: 'morales', name: '모랄레스의 후사르', battle: at(morales, 271, 277, 'vivian ponsonby anson graham altenV ramsayN mcgrigor cotton') },
-  { id: 'sanMillan', name: '산미얀의 바윗길', battle: at(sanMillan, 274, 278.25, 'barnard rossH colborne mcgrigor cameronP vandeleur kempt harrySmith kincaid') },
-  { id: 'osma', name: '오스마의 갈림길', battle: at(osma, 278, 283, 'oswald hayA pack longa burgoyneJF mcgrigor robinsonF anson dickson spryW') },
   { id: 'vitoriaPuebla', name: '푸에블라 고지의 캐도건', battle: at(vitoriaPuebla, 282, 282) },
   { id: 'vitoriaArinez', name: '아리녜스 언덕과 픽턴의 모자', battle: at(vitoriaArinez, 284, 285, 'kempt dalhousie dickson vandeleur harrySmith mcgrigor barnard cole grattan colville rossH fitzroy') },
   { id: 'vitoriaGamarra', name: '가마라 마요르의 다리', battle: at(vitoriaGamarra, 288, 293.5, 'oswald longa halkettC dickson burgoyneJF hayA pack anson mcgrigor hopeJ') },
   { id: 'vitoriaTreasure', name: '비토리아의 보물', lines: vitoriaTreasure },
   { id: 'batons', name: '두 개의 지휘봉', lines: batons },
-  { id: 'tolosa', name: '톨로사의 닫힌 문', battle: at(tolosa, 291, 301.25, 'anson dickson mendizabal burgoyneJF mcgrigor longa halkettC robinsonF pack') },
-  { id: 'sebastianFirst', name: '썰물의 산세바스티안', battle: at(sebastianFirst, 300, 304.5, 'fletcherR dickson burgoyneJF jonesJ mcgrigor hayA robinsonF oswald') },
-  { id: 'maya', name: '마야 고개의 붉은 킬트', battle: at(maya, 304, 301, 'stewartW pringleW walkerG barnes ashworth mcgrigor hill morillo grattan') },
-  { id: 'roncesvalles', name: '론세스바예스의 안개', battle: at(roncesvalles, 306, 306) },
+  { id: 'passesLost', name: '빼앗긴 두 고개', lines: passesLost },
   { id: 'soraurenFirst', name: '소라우렌의 환호', battle: at(soraurenFirst, 310, 306.25, 'rossR inglis fitzroy morillo mcgrigor campbellA2 byng pack picton spryW') },
   { id: 'soraurenSecond', name: '소라우렌의 새벽', battle: at(soraurenSecond, 312, 316.5, 'dalhousie rossH picton cole mcgrigor fitzroy pakenham inglis byng barnes') },
-  { id: 'beunza', name: '베운사의 힐', battle: at(beunza, 316, 313.5, 'ashworth cameronJ pringleW walkerG mcgrigor morillo stewartW lecor campbellA2') },
   { id: 'echalar', name: '에찰라르의 천오백', battle: at(echalar, 317, 321.5, 'dalhousie barnard kempt rossH harrySmith wellington inglis mcgrigor cole') },
-  { id: 'sebastianLast', name: '산세바스티안의 불타는 화약', battle: at(sebastianLast, 321, 324.75, 'fletcherR dickson burgoyneJF mcgrigor jonesJ snodgrass robinsonF hayA oswald') },
   { id: 'sanMarcial', name: '산마르시알의 에스파냐군', battle: at(sanMarcial, 326, 331.25, 'longa wellington cole alava mcgrigor morillo mendizabal halkettC') },
-  { id: 'veraBridge', name: '베라 다리의 캐두', battle: at(veraBridge, 331, 336.25) },
   { id: 'bidassoa', name: '비다소아의 숨은 여울', battle: at(bidassoa, 338, 341.25, 'halkettC robinsonF freireM mcgrigor cotton fitzroy hayA stopford dickson') },
   { id: 'veraHeights', name: '베라 고지의 별 모양 보루', battle: at(veraHeights, 344, 352, 'kempt barnard rossH napierW mcgrigor harrySmith kincaid longa skerrett') },
   { id: 'littleRhune', name: '작은 라륀의 돌 보루', battle: at(littleRhune, 347, 351.25, 'barnard colborne harrySmith kincaid kempt rossH napierC mcgrigor skerrett') },
   { id: 'nivelle', name: '니벨강의 보루 줄', battle: at(nivelle, 352, 354.75, 'colville hill barnard colborne clinton mcgrigor cole rossH pakenham lecor fitzroy inglis') },
   { id: 'sentHome', name: '돌려보낸 이만 명', lines: sentHome },
   { id: 'barrouillet', name: '바루예, 시장의 집', battle: at(barrouillet, 355, 358.25, 'robinsonF hayA campbellA2 stopford wellington mcgrigor halkettC pringleW') },
-  { id: 'arcangues', name: '아르캉그 교회 마당', battle: at(arcangues, 363, 363, 'colborne barnard kincaid harrySmith rossH mcgrigor napierW kempt skerrett') },
   { id: 'saintPierreHill', name: '생피에르의 힐', battle: at(saintPierreHill, 366, 362.5, 'stewartW pringleW byng wellington mcgrigor ashworth cameronJ lecor rossH') },
   { id: 'garris', name: '어둡기 전의 가리스 언덕', battle: at(garris, 367, 370.5, 'hill morillo lecor rossH mcgrigor stewartW byng barnes fitzroy') },
-  { id: 'adour', name: '아두르강 어귀의 로켓', battle: at(adour, 371, 375) },
   { id: 'orthez', name: '오르테즈의 늪', battle: at(orthez, 374, 374.5, 'colborne cole hill barnes rossH vivian rossR beresford napierW inglis mcgrigor fitzroy') },
-  { id: 'aire', name: '에르의 능선', battle: at(aire, 377, 378, 'stewartW dacosta cameronJ lecor rossH mcgrigor barnes byng ashworth') },
   { id: 'vic', name: '비크드비고르의 포도밭', battle: at(vic, 380, 378.75, 'grattan pakenham rossH mcgrigor campbellA2 kempt arentsschildt wellington vivian') },
   { id: 'tarbes', name: '타르브 언덕의 초록 군복', battle: at(tarbes, 382, 392.75, 'kincaid harrySmith clinton rossH mcgrigor altenC hill napierW kempt') },
-  { id: 'croixDorade', name: '크루아도라드의 다리', battle: at(croixDorade, 388, 388.75, 'beresford arentsschildt ponsonbyF mcgrigor hughesJ somersetE clinton') },
   { id: 'toulouseCalvinet', name: '칼비네 언덕의 움푹한 길', battle: at(toulouseCalvinet, 390, 395.75, 'altenC mendizabal dickson mcgrigor morillo picton ponsonby rossH') },
   { id: 'toulouseSypiere', name: '툴루즈의 시피에르 능선', battle: at(toulouseSypiere, 395, 396.25) },
   { id: 'whiteCockade', name: '나흘 늦은 소식', lines: whiteCockade },
-  { id: 'bayonne', name: '바욘의 마지막 밤', battle: at(bayonne, 399, 401, 'hinuber stopford hayA halkettC dickson robinsonF burgoyneJF mcgrigor') },
   { id: 'comradesPart', name: '흩어지는 군대', lines: comradesPart },
   { id: 'viennaCongress', name: '빈의 편지', lines: viennaCongress },
   { id: 'richmondBall', name: '리치먼드 무도회', lines: richmondBall },

@@ -1,3 +1,4 @@
+import { archive } from './archive/index.js';
 import { steps } from './scenario.js';
 import { steps as alexanderSteps } from './scenario-alexander.js';
 import { steps as caesarSteps } from './scenario-caesar.js';
@@ -24,6 +25,7 @@ import { steps as yisunsinSteps } from './scenario-yisunsin.js';
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
 // life는 연대보기에 쓰는 태어나고 죽은 해(기원전은 음수), home은 지도보기에서 이름을 놓는 곳(동경과 북위)이다.
+// shelf는 열전에서 빼어 따로 모아 둔 차례다. 하던 저장과 도감을 잇는 데만 쓴다.
 // saveKey는 저장에 쓰므로 바꾸지 않는다. id는 주인공의 장수 이름이고, 끝까지 보면 그 장수를 얻는다.
 export const chronicles = [
   {
@@ -221,6 +223,7 @@ export const chronicles = [
     note: '스님이 기장 심을 땅이라 부른 집에서 태어나 나주의 바다와 보리 이삭의 밤, 공산의 패배와 고창의 승리를 지나, 원수였던 견훤과 나란히 일리천에 서고 “덧없는 인생은 예부터 그러하다”며 웃는 날까지',
     saveKey: 'yeoljeon-wanggeon',
     steps: wanggeonSteps,
+    shelf: archive.wanggeon,
   },
   {
     id: 'nobunaga',
@@ -235,6 +238,7 @@ export const chronicles = [
     note: '감을 베어 먹던 큰 바보의 거리에서 오케하자마의 비, 불타는 히에이산과 나가시노의 울타리, 비와호에 뜬 금빛 천수각을 지나 혼노지의 새벽까지, 가까이서 모신 오타 규이치의 책을 따라 밝은 면과 잔혹한 면을 함께 보는 이야기',
     saveKey: 'yeoljeon-nobunaga',
     steps: nobunagaSteps,
+    shelf: archive.nobunaga,
   },
   {
     id: 'washington',
@@ -249,6 +253,7 @@ export const chronicles = [
     note: '숲속에서 총알의 휘파람을 듣던 청년이 뉴욕에서 지고 물러나며 군대를 지키고, 성탄절 밤의 강과 포지 계곡의 겨울을 건너 요크타운에 이르는 이야기. 임명장을 돌려준 손과 노예를 부린 손, 불타 버린 원주민 마을을 함께 본다',
     saveKey: 'yeoljeon-washington',
     steps: washingtonSteps,
+    shelf: archive.washington,
   },
   {
     id: 'liubei',
@@ -263,6 +268,7 @@ export const chronicles = [
     note: '뽕나무 아래의 소년이 관우와 장비를 만나, 서주와 형주를 떠돌고 세 번 초가를 찾아간 끝에 제 땅을 얻는 이야기. 조조 편의 싸움을 반대편에서 다시 만난다. 백성과 함께 걸은 길과 유장의 땅을 빼앗은 일, 이릉의 불과 백제성의 부탁을 함께 본다',
     saveKey: 'yeoljeon-liubei',
     steps: liubeiSteps,
+    shelf: archive.liubei,
   },
   {
     id: 'wellington',
@@ -277,6 +283,7 @@ export const chronicles = [
     note: '바이올린을 버린 아일랜드의 넷째 아들이 인도의 여덟 해와 이베리아반도의 여섯 해를 지나 워털루에서 나폴레옹과 마주 서는 이야기. 나폴레옹 편의 싸움을 반대편에서 다시 만난다. 병사의 짐을 저울에 달아 본 마음과 바다호스의 부끄러운 사흘, 이긴 밤의 눈물을 함께 본다',
     saveKey: 'yeoljeon-wellington',
     steps: wellingtonSteps,
+    shelf: archive.wellington,
   },
   {
     id: 'richard',
@@ -291,6 +298,7 @@ export const chronicles = [
     note: '열다섯 살에 아키텐의 주인이 된 소년이 형제와 아버지와 싸우고, 바다를 건너 살라딘과 마주 서고, 감옥에서 돌아와 노르망디를 되찾는 이야기. 살라딘 편의 싸움을 반대편에서 다시 만난다. 아크레의 포로와 유대인에게 벌어진 일, 끝내 보지 않은 예루살렘과 샬뤼의 용서를 함께 본다',
     saveKey: 'yeoljeon-richard',
     steps: richardSteps,
+    shelf: archive.richard,
   },
   {
     id: 'scipio',
@@ -305,6 +313,7 @@ export const chronicles = [
     note: '칸나이에서 살아남은 소년이 아버지와 삼촌이 쓰러진 에스파냐를 되찾고, 바다를 건너 한니발과 마주 서는 이야기. 한니발 편의 싸움을 반대편에서 다시 만난다. 일리투르기와 로크리의 부끄러운 일, 소포니스바의 잔, 이긴 사람이 늙어서 받은 재판을 함께 본다',
     saveKey: 'yeoljeon-scipio',
     steps: scipioSteps,
+    shelf: archive.scipio,
   },
   {
     id: 'gyeonhwon',
@@ -319,6 +328,7 @@ export const chronicles = [
     note: '숲에서 호랑이 젖을 먹었다는 아이가 창을 베고 자는 군사가 되고, 완산에 백제를 다시 세워 왕건과 서른 해를 겨루는 이야기. 왕건 편의 싸움을 반대편에서 다시 만난다. 서라벌에서 저지른 일, 아버지가 떠난 문과 아들이 잠근 문, 강 건너에서 바라본 자기 나라의 깃발을 함께 본다',
     saveKey: 'yeoljeon-gyeonhwon',
     steps: gyeonhwonSteps,
+    shelf: archive.gyeonhwon,
   },
   {
     id: 'vercingetorix',

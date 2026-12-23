@@ -37,15 +37,17 @@ import { createCollection } from '../src/collection.js';
 import { PORTRAITS } from '../src/art/portraits.js';
 import { SCENES } from '../src/art/scenes.js';
 import { SLOTS, bestRecords, catchUp, createSave, isWon, usableBattle } from '../src/save.js';
+import { everyStep, skipShelf } from '../src/shelf.js';
 
+// 따로 모아 둔 전투도 다른 열전에서 다시 쓸 수 있게 함께 살핀다.
 const books = chronicles.filter((one) => one.steps);
-const battlesOf = (book) => book.steps.filter(({ battle }) => battle).map(({ battle }) => battle);
+const battlesOf = (book) => everyStep(book).filter(({ battle }) => battle).map(({ battle }) => battle);
 const battles = books.flatMap(battlesOf);
 const everyLine = (lines) => lines.flatMap((line) => [line, ...(line.choices ?? []).flatMap(({ reply }) => everyLine(reply))]);
 const report = (done) => ({ turns: 5, bonus: [{ text: '도전', done }] });
 const linesOf = ({ lines }) => (typeof lines !== 'function' ? lines
   : [true, false].flatMap((done) => lines({ pengcheng: report(done) }, ['요약'])));
-const allSteps = books.flatMap((book) => book.steps);
+const allSteps = books.flatMap(everyStep);
 const allLines = allSteps.flatMap((step) => everyLine(step.battle
   ? [...step.battle.turns, ...(step.battle.pickups ?? [])].flatMap(({ talk }) => talk ?? [])
   : linesOf(step)));
@@ -228,6 +230,38 @@ test('예전 판에서 끝까지 본 저장은 새로 생긴 이야기부터 잇
   assert.equal(catchUp(all, steps).step, 'end');
   assert.equal(catchUp({ step: 'gaixia' }, steps).step, 'gaixia');
   assert.equal(catchUp(null, steps), null);
+});
+
+test('모아 둔 차례: 열전에는 나오지 않고, 거기서 멈춘 저장은 남아 있는 다음 차례로 이어진다', () => {
+  const shelved = books.filter(({ shelf }) => shelf);
+  assert.equal(shelved.length, 8);
+  const roster = { washington: { level: 40, exp: 0 } };
+  for (const book of shelved) {
+    const ids = new Set(book.steps.map(({ id }) => id));
+    assert.equal(everyStep(book).length, book.steps.length + book.shelf.length, book.id);
+    for (const { id, name, next, battle, lines } of book.shelf) {
+      assert.ok(name && Boolean(battle) !== Boolean(lines), id);
+      assert.ok(!ids.has(id) && ids.has(next), `${book.id}/${id}`);
+      const moved = skipShelf({ step: id, battle: { turn: 3 }, records: { [id]: report(true) }, roster }, book);
+      assert.deepEqual(moved, { step: next, battle: null, records: { [id]: report(true) }, roster });
+    }
+    // 남은 차례에서 멈춘 저장과 끝까지 본 저장은 그대로다.
+    const going = { step: book.steps[3].id, battle: { turn: 2 } };
+    assert.equal(skipShelf(going, book), going);
+    const all = { step: 'end', records: Object.fromEntries(everyStep(book).map(({ id }) => [id, report(true)])) };
+    assert.equal(catchUp(skipShelf(all, book), book.steps).step, 'end');
+    assert.equal(skipShelf(null, book), null);
+  }
+});
+
+test('모아 둔 전투에는 그 열전의 주인공이 나오지 않는다', () => {
+  for (const { id: hero, shelf = [] } of books) {
+    for (const { id, battle } of shelf) {
+      if (!battle) continue;
+      const [ours] = battle.sides;
+      assert.ok(!battle.units.some(({ officer, side }) => officer === hero && side === ours) && !battle.muster.choose.some(({ officer }) => officer === hero), id);
+    }
+  }
 });
 
 test('전투 결과를 한 줄로 적는다. 버티는 전투는 턴을 적지 않는다', () => {

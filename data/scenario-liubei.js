@@ -1,13 +1,14 @@
 import { at } from './battles/army.js';
-import { fancheng, huangyuanRevolt, maanshan, maicheng, qingni, rearguard, sevenArmies, shangyongLost, sizhong, wuzigui, xiaoting, yidao, yiling, yongan } from './battles/liubei/fall.js';
-import { arrowRain, bajun, dingjun, emptyCamp, fangling, guangshi, lujiao, mamingge, shangyong, wakou, xiabian, xindao, zizhong } from './battles/liubei/han.js';
-import { adou, baimaYan, bowang, caiyangFord, changshaGate, cutRoad, guiyang, huarongChase, jianglingRear, lingling, redCliff, runanFlight, wuling, yanjinLiu, yinqiang, zhangfeiBridge } from './battles/liubei/jing.js';
-import { baishui, chengduSiege, deyang, fucheng, guanyuShallows, jiameng, jiangyang, jiangzhou, luocheng, luochengFall, mianzhuYan, riverAdou, yanqiao } from './battles/liubei/shu.js';
-import { chezhouGate, daiZhong, gaoshunSiege, guangling, shiting, tanEast, xiaopeiFlag, xiaopeiWall, xiapiFlood, xiapiHill, xiapiNight, xuyi, yangfengRoad } from './battles/liubei/xu.js';
+import { maanshan, rearguard, xiaoting, yiling } from './battles/liubei/fall.js';
+import { arrowRain, dingjun, guangshi, lujiao } from './battles/liubei/han.js';
+import { adou, bowang, caiyangFord, huarongChase, lingling, redCliff, runanFlight, wuling, yanjinLiu, yinqiang, zhangfeiBridge } from './battles/liubei/jing.js';
+import { baishui, chengduSiege, fucheng, luocheng, luochengFall, mianzhuYan, yanqiao } from './battles/liubei/shu.js';
+import { chezhouGate, daiZhong, gaoshunSiege, guangling, shiting, tanEast, xiaopeiFlag, xiaopeiWall, xiapiFlood, xuyi, yangfengRoad } from './battles/liubei/xu.js';
 import { danyangRoad, daxing, deadField, duchang, gaotang, qizhou } from './battles/liubei/youth.js';
 import { brideWithBlades, diluLeap, leftBehind, liubiaoGrave, lusuMeets, mapOfShu, tenLiADay, thighFlesh, threeVisits, waterMirror } from './stories/liubei/jing.js';
-import { badCheer, baidiWill, banquetFu, boneScrape, chengduGate, featherCanopy, giveBackFields, headlessGeneral, huangquanLoyal, jingLost, kingHanzhong, mulberryShade, ruleBroken, warnings, zhangfeiEnd } from './stories/liubei/king.js';
+import { badCheer, baidiWill, banquetFu, chengduGate, featherCanopy, giveBackFields, huangquanLoyal, jingLost, kingHanzhong, mulberryShade, ruleBroken, warnings, zhangfeiEnd } from './stories/liubei/king.js';
 import { assassinTable, chopsticks, farewellLetter, halberdArrow, inspector, luzhiSchool, mulberry, peachGarden, starving, turnips, whiteGateTower, xuzhouOffer } from './stories/liubei/rise.js';
+import { fanchengNews, guanyuTaken } from './stories/liubei/bridge.js';
 
 // 유비 편의 순서. id는 저장에 쓰므로 바꾸지 않는다.
 export const steps = [
@@ -25,7 +26,6 @@ export const steps = [
   { id: 'tanEast', name: '도겸을 도우러 간 담현', battle: at(tanEast, 17, 17.75) },
   { id: 'xuzhouOffer', name: '세 번 사양한 서주', lines: xuzhouOffer },
   { id: 'xuyi', name: '우이의 한 달', battle: at(xuyi, 20, 23, 'guanyu mizhu sunqian xiahoubo jianyong chendao chendeng') },
-  { id: 'xiapiNight', name: '장비가 잃은 하비', battle: at(xiapiNight, 25, 30) },
   { id: 'shiting', name: '회음의 돌정자', battle: at(shiting, 27, 26, 'guanyu mizhu sunqian jianyong mifang chendao xiahoubo') },
   { id: 'guangling', name: '굶주린 광릉', battle: at(guangling, 29, 29.5, 'guanyu zhangfei mizhu sunqian mifang chendao jianyong xiahoubo') },
   { id: 'starving', name: '광릉의 굶주림', lines: starving },
@@ -40,8 +40,7 @@ export const steps = [
   { id: 'chezhouGate', name: '차주의 성문', battle: at(chezhouGate, 53, 53.75, 'zhangfei sunqian jianyong chendeng mizhu chendao xiahoubo') },
   { id: 'daiZhong', name: '백 명이 와도', battle: at(daiZhong, 57, 56.75) },
   { id: 'xiaopeiFlag', name: '조조의 깃발', battle: at(xiaopeiFlag, 60, 60, 'zhangfei mizhu chendao xiahoubo mifang sunqian jianyong') },
-  { id: 'xiapiHill', name: '하비에 홀로 남은 관우', battle: at(xiapiHill, 63, 57.5, 'mizhu guanping chendeng xiahoubo') },
-  { id: 'baimaYan', name: '만 군사 속의 안량', battle: at(baimaYan, 64, 61.75) },
+  { id: 'guanyuTaken', name: '조조에게 간 관우', lines: guanyuTaken },
   { id: 'yanjinLiu', name: '연진의 맞은편', battle: at(yanjinLiu, 67, 69.25, 'zhaoyun zhangfei chendao mizhu sunqian jianyong') },
   { id: 'farewellLetter', name: '봉해 둔 선물', lines: farewellLetter },
   { id: 'yinqiang', name: '허도 남쪽의 조인', battle: at(yinqiang, 72, 73.75, 'zhaoyun guanyu jianyong mizhu zhangfei chendao sunqian') },
@@ -60,67 +59,37 @@ export const steps = [
   { id: 'lusuMeets', name: '노숙이 내민 손', lines: lusuMeets },
   { id: 'redCliff', name: '적벽의 동남풍', battle: at(redCliff, 90, 92.75) },
   { id: 'huarongChase', name: '한발 늦은 화용도', battle: at(huarongChase, 94, 95.5, 'zhaoyun zhugeliang chendao liufeng mifang jianyong zhangfei guanyu') },
-  { id: 'cutRoad', name: '끊어진 북쪽 길', battle: at(cutRoad, 98, 94, 'mifang chendao jianyong liufeng guanping') },
-  { id: 'jianglingRear', name: '강릉성 뒤편', battle: at(jianglingRear, 99, 99, 'zhoutai chendao lusu zhaolei lingtong ganning liufeng') },
   { id: 'wuling', name: '무릉의 금선', battle: at(wuling, 101, 101.25) },
-  { id: 'changshaGate', name: '장사의 늙은 활', battle: at(changshaGate, 103, 105, 'guanping liufeng chendao jianyong yiji mifang liaohua') },
-  { id: 'guiyang', name: '계양의 조범', battle: at(guiyang, 107, 107.75) },
   { id: 'lingling', name: '영릉의 유도', battle: at(lingling, 110, 110.25, 'zhangfei huangzhong liufeng chendao zhaoyun weiyan') },
   { id: 'brideWithBlades', name: '칼을 든 신방', lines: brideWithBlades },
   { id: 'mapOfShu', name: '장송의 그림', lines: mapOfShu },
-  { id: 'riverAdou', name: '강 위의 아두', battle: at(riverAdou, 114, 113.25) },
   { id: 'banquetFu', name: '부성의 백 일 잔치', lines: banquetFu },
   { id: 'ruleBroken', name: '세 가지 꾀', lines: ruleBroken },
   { id: 'baishui', name: '백수관의 두 장수', battle: at(baishui, 116, 119) },
   { id: 'fucheng', name: '부수의 네 장수', battle: at(fucheng, 119, 124.5) },
   { id: 'badCheer', name: '군신이 다 잘못했다', lines: badCheer },
   { id: 'mianzhuYan', name: '면죽의 이엄', battle: at(mianzhuYan, 125, 125.75) },
-  { id: 'jiameng', name: '곽준의 한 해', battle: at(jiameng, 128, 130.75) },
-  { id: 'qingni', name: '심구의 뱃길', battle: at(qingni, 131, 129.75) },
   { id: 'luocheng', name: '방통이 쓰러진 낙성', battle: at(luocheng, 134, 136.75, 'huangzhong fazheng zhuoying liyan mengda weiyan wuyi') },
   { id: 'yanqiao', name: '안교의 장임', battle: at(yanqiao, 137, 140.75, 'huangzhong weiyan fazheng liyan wuyi zhuoying mengda') },
-  { id: 'jiangzhou', name: '강주의 엄안', battle: at(jiangzhou, 140, 136) },
-  { id: 'headlessGeneral', name: '머리 잘리는 장군', lines: headlessGeneral },
-  { id: 'jiangyang', name: '조운의 바깥 물길', battle: at(jiangyang, 140, 138, 'liufeng mifang liaohua chendao') },
-  { id: 'deyang', name: '덕양 길의 장예', battle: at(deyang, 143, 139.25, 'zhugeliang liufeng chendao mifang leitong') },
   { id: 'luochengFall', name: '한 해 만의 낙성', battle: at(luochengFall, 145, 148) },
   { id: 'chengduSiege', name: '성도에 온 마초', battle: at(chengduSiege, 147, 152, 'zhaoyun zhugeliang huangzhong weiyan fazheng yanyan zhangfei madai liyan') },
   { id: 'chengduGate', name: '성도의 문', lines: chengduGate },
   { id: 'giveBackFields', name: '돌려준 밭', lines: giveBackFields },
-  { id: 'guanyuShallows', name: '관우의 여울', battle: at(guanyuShallows, 150, 148.25, 'guanping zhoucang liaohua mifang xiahoulan liufeng') },
-  { id: 'bajun', name: '파군을 되찾다', battle: at(bajun, 151, 150.25) },
-  { id: 'wakou', name: '좁은 산길의 장합', battle: at(wakou, 154, 155.75, 'leitong weiyan wulan chendao huangquan yanyan') },
-  { id: 'xiabian', name: '돌아오지 못한 하변', battle: at(xiabian, 157, 153.25) },
-  { id: 'mamingge', name: '마명각의 잔도', battle: at(mamingge, 158, 147.75) },
   { id: 'guangshi', name: '광석의 열 부대', battle: at(guangshi, 159, 159.5, 'weiyan zhaoyun zhangzhu liufeng gaoxiang huangzhong chendao') },
   { id: 'lujiao', name: '불타는 녹각', battle: at(lujiao, 160, 164.75, 'huangzhong weiyan chendao zhangzhu liufeng gaoxiang fazheng zhaoyun') },
   { id: 'dingjun', name: '정군산의 황충', battle: at(dingjun, 162, 167) },
-  { id: 'emptyCamp', name: '온몸이 담력', battle: at(emptyCamp, 164, 160.75, 'zhangzhu zhangyiBogong weiyan liufeng chendao') },
   { id: 'arrowRain', name: '화살비 속의 한중', battle: at(arrowRain, 166, 167.25, 'huangzhong zhaoyun zhangfei chendao zhangzhu liufeng weiyan machao gaoxiang') },
-  { id: 'fangling', name: '방릉으로 간 맹달', battle: at(fangling, 170, 166.5, 'lifu chendao xiahoulan mifang') },
-  { id: 'shangyong', name: '상용으로 간 유봉', battle: at(shangyong, 172, 174.75, 'lifu xiahoulan zhangzhu chendao') },
   { id: 'kingHanzhong', name: '한중왕', lines: kingHanzhong },
-  { id: 'boneScrape', name: '뼈를 긁는 소리', lines: boneScrape },
-  { id: 'sevenArmies', name: '물에 잠긴 일곱 군', battle: at(sevenArmies, 174, 176.25) },
-  { id: 'fancheng', name: '몇 판만 남은 번성', battle: at(fancheng, 181, 179) },
-  { id: 'zizhong', name: '5천으로 수만을', battle: at(zizhong, 183, 179) },
-  { id: 'sizhong', name: '네 무덤의 서황', battle: at(sizhong, 184, 179) },
-  { id: 'maicheng', name: '맥성에서 나가는 길', battle: at(maicheng, 185, 180.5, 'liaohua zhoucang zhaolei') },
+  { id: 'fanchengNews', name: '번성에서 온 소식', lines: fanchengNews },
   { id: 'jingLost', name: '잃어버린 형주', lines: jingLost },
-  { id: 'shangyongLost', name: '버림받은 상용', battle: at(shangyongLost, 186, 180, 'zhangzhu lifu chendao xiahoulan') },
-  { id: 'xindao', name: '신도현의 에움', battle: at(xindao, 188, 189) },
   { id: 'featherCanopy', name: '깃털 덮개의 수레', lines: featherCanopy },
   { id: 'warnings', name: '찢어진 그림', lines: warnings },
   { id: 'zhangfeiEnd', name: '편지가 오기 전에', lines: zhangfeiEnd },
-  { id: 'wuzigui', name: '무협을 나서다', battle: at(wuzigui, 192, 189.25, 'furong chenshi shamoke xiangchong zhaorong zhangnan') },
-  { id: 'yidao', name: '이도에 갇힌 손환', battle: at(yidao, 193, 193.75) },
   { id: 'xiaoting', name: '효정의 여섯 달', battle: at(xiaoting, 196, 197, 'fengxi zhangnan shamoke furong chenshi zhaorong xiangchong maliang') },
   { id: 'yiling', name: '마흔 영채의 불', battle: at(yiling, 200, 196.5, 'zhangnan shamoke furong maliang zhaorong wuban fengxi chenshi xiangchong') },
   { id: 'maanshan', name: '마안산의 하룻밤', battle: at(maanshan, 201, 193.75, 'zhaorong xiangchong chenshi maliang wuban furong') },
   { id: 'rearguard', name: '한나라 장군이 항복하겠느냐', battle: at(rearguard, 202, 195.25, 'chengji zhaorong chenshi xiangchong') },
-  { id: 'yongan', name: '영안에 온 조운', battle: at(yongan, 204, 201, 'mazhong wuban zhaorong chenshi zhangyiBogong liyan xiangchong') },
   { id: 'huangquanLoyal', name: '황권의 처자', lines: huangquanLoyal },
-  { id: 'huangyuanRevolt', name: '남안협의 황원', battle: at(huangyuanRevolt, 206, 207) },
   { id: 'baidiWill', name: '백제성의 부탁', lines: baidiWill },
   { id: 'mulberryShade', name: '뽕나무 그늘', lines: mulberryShade },
 ];

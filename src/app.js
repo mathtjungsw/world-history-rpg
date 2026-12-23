@@ -4,6 +4,7 @@ import { asMine, guestsIn, withGuests } from './battle/muster.js';
 import { appearances, createAlbum, listAlbum, listTold, tales } from './album.js';
 import { createCollection } from './collection.js';
 import { SLOTS, bestRecords, catchUp, createSave, isWon } from './save.js';
+import { skipShelf } from './shelf.js';
 import { createBattleScreen } from './ui/battle-screen.js';
 import { showMap, showTimeline } from './ui/atlas.js';
 import { showChoices } from './ui/choices.js';
@@ -62,7 +63,9 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   const portrait = ({ id, side }) => portraitName({ officer: id, side });
   const stepOf = ({ steps }, saved) => steps.find(({ id }) => id === saved?.step);
   const placeOf = (one, saved) => `${stepOf(one, saved)?.name ?? '처음'}${saved.battle ? ` ${saved.battle.turn}턴` : ''}`;
-  const latest = (one) => catchUp(one.save.load() ?? one.progress, one.steps);
+  // 저장을 연다. 따로 모아 둔 차례에서 멈춘 저장이면 다음 차례로 옮긴다.
+  const read = (one, slot) => skipShelf(one.save.load(slot), one);
+  const latest = (one) => catchUp(read(one) ?? one.progress, one.steps);
   const summary = ({ steps }, records = {}) =>
     steps.filter(({ id, battle: data }) => data && records[id]).map(({ id, battle: data }) => describeReport(data, records[id]));
   const showScreen = (name) => {
@@ -373,7 +376,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   }
 
   const slotItem = (one, slot) => {
-    const saved = one.save.load(slot);
+    const saved = read(one, slot);
     return { saved, label: `${slot}. ${saved ? placeOf(one, saved) : '비어 있음'}`, detail: saved ? savedTime.format(saved.savedAt) : '' };
   };
 

@@ -1,13 +1,14 @@
 import { at } from './battles/army.js';
-import { aixeAgain, blanzac, brothersRaid, chateauroux, chateaurouxGate, excideuil, ferteBernard, gorre, hautefort, leMans, lectoure, lesRoches, limogesBrothers, mantes, perigueux, pierreBuffiere, puySaintFront, quercy, saintongeChase, seventeenCastles, taillebourgAgain, tours } from './battles/richard/crown.js';
-import { andely, angoulemeEvening, arras, aumale, beaumont, beauvaisCaught, brittany, chalus, courcelles, dangu, dieppe, freteval, gaillon, gisors, issoudun, loches, nottinghamGate, nottinghamKeep, rancogneLast, saintValery, vaudreuil, verneuil, vernon } from './battles/richard/france.js';
-import { beyondDarum, brugesCharge, captives, carronConvoy, casalPlains, darumWalls, emmausSpring, falconry, figCastle, furbia, ibnIbrak, jaffaDawn, jaffaLanding, jerusalemGates, leicesterRamla, mirabel, pisaGenoa, ramlaScouts, roundCistern } from './battles/richard/holy.js';
-import { bigShip, didemus, griffonMinster, hughLodging, kyrenia, limassolFort, limassolLanding, messina, oliveCamp, tremetusia } from './battles/richard/isle.js';
-import { arsufCharge, arsufEvening, arsufJacques, arsufPatience, arsufTaqi, baggageTrain, caesareaLance, campDitch, merla, saltRiver, silkQuilt, squiresTower } from './battles/richard/march.js';
-import { aixe, angouleme, barbezieux, bayonneGate, bouteville, castillon, chateauneuf, cize, dax, daxAgain, genzac, limogesWalls, moulineuf, pons, richemont, saintes, taillebourgKeep, taillebourgSortie } from './battles/richard/youth.js';
+import { aixeAgain, blanzac, brothersRaid, chateauroux, chateaurouxGate, ferteBernard, gorre, hautefort, leMans, lectoure, lesRoches, limogesBrothers, mantes, perigueux, pierreBuffiere, puySaintFront, quercy, saintongeChase, seventeenCastles, taillebourgAgain, tours } from './battles/richard/crown.js';
+import { andely, angoulemeEvening, aumale, beaumont, brittany, chalus, courcelles, dangu, dieppe, freteval, gaillon, gisors, issoudun, loches, nottinghamGate, nottinghamKeep, rancogneLast, saintValery, vaudreuil, verneuil, vernon } from './battles/richard/france.js';
+import { captives, casalPlains, darumWalls, emmausSpring, falconry, figCastle, furbia, ibnIbrak, jaffaDawn, jaffaLanding, ramlaScouts, roundCistern } from './battles/richard/holy.js';
+import { bigShip, didemus, griffonMinster, hughLodging, limassolLanding, messina, oliveCamp, tremetusia } from './battles/richard/isle.js';
+import { arsufCharge, arsufEvening, arsufJacques, arsufPatience, arsufTaqi, baggageTrain, caesareaLance, merla, saltRiver, silkQuilt, squiresTower } from './battles/richard/march.js';
+import { aixe, angouleme, bayonneGate, bouteville, castillon, chateauneuf, cize, dax, daxAgain, genzac, limogesWalls, moulineuf, pons, richemont, saintes, taillebourgKeep, taillebourgSortie } from './battles/richard/youth.js';
 import { acreFires, acrePrisoners, ascalonStones, austrianBanner, candleShip, conradKing, falconVillage, joanProposal, limassolWedding, lionAndLamb, philippeLeaves, reedJoust, rhoneBridge, roseTunic, shieldedEyes, silverChains, tancredSword, threeRods, truceOfJaffa, weepingPriest, winterRain } from './stories/richard/crusade.js';
 import { bertranForgiven, blondelSong, hermitWord, johnForgiven, lionEnd, queenRansom, rubyRing, saucyCastle, sherwoodDay, speyerTrial, threeDaughters, viennaInn } from './stories/richard/lion.js';
 import { bertranTears, bonmoulins, colombieres, coronation, crossAtTours, ducalRing, laRochelle, lionName, marshalForgiven, nurse, sellLondon, twoDays, youngKingRing } from './stories/richard/young.js';
+import { guyKyrenia } from './stories/richard/bridge.js';
 
 // 리처드 편의 순서. id는 저장에 쓰므로 바꾸지 않는다.
 export const steps = [
@@ -16,7 +17,6 @@ export const steps = [
   { id: 'laRochelle', name: '아버지에게 맞선 여름', lines: laRochelle },
   { id: 'saintes', name: '생트에서 아버지와', battle: at(saintes, 1, 1, 'johnPoitiers chauvigny blondelN chabot bertinP mauleonR poitouBowman') },
   { id: 'castillon', name: '카스티용의 두 달', battle: at(castillon, 5, 5) },
-  { id: 'barbezieux', name: '바르브지외의 주교', battle: at(barbezieux, 9, 8, 'bertinP blondelN poitouBowman mauleonR chauvigny') },
   { id: 'bouteville', name: '부트빌 앞 들판', battle: at(bouteville, 12, 13.5, 'johnPoitiers chauvigny poitouBowman bertinP mauleonR blondelN') },
   { id: 'aixe', name: '엑스 성의 기사 마흔', battle: at(aixe, 17, 19, 'chabot bertinP chauvigny blondelN johnPoitiers mauleonR poitouBowman') },
   { id: 'limogesWalls', name: '리모주의 성벽', battle: at(limogesWalls, 21, 23) },
@@ -46,7 +46,6 @@ export const steps = [
   { id: 'hautefort', name: '음유 시인의 성', battle: at(hautefort, 110, 111.75, 'chabot johnPoitiers bertinP blondelN mauleonR chauvigny poitouBowman') },
   { id: 'bertranTears', name: '음유 시인의 눈물', lines: bertranTears },
   { id: 'twoDays', name: '이틀만 주십시오', lines: twoDays },
-  { id: 'excideuil', name: '메르카디에의 등장', battle: at(excideuil, 113, 117.75) },
   { id: 'brothersRaid', name: '두 아우의 침입', battle: at(brothersRaid, 118, 107.25) },
   { id: 'quercy', name: '케르시의 봄', battle: at(quercy, 119, 111, 'chabot johnPoitiers bertinP blondelN mauleonR chauvigny poitouBowman mandevilleW') },
   { id: 'chateauroux', name: '샤토루의 열흘', battle: at(chateauroux, 120, 116.75) },
@@ -74,18 +73,16 @@ export const steps = [
   { id: 'reedJoust', name: '갈대 창 싸움', lines: reedJoust },
   { id: 'tancredSword', name: '엑스칼리버와 작은 반지', lines: tancredSword },
   { id: 'candleShip', name: '밤마다 켠 촛불', lines: candleShip },
-  { id: 'limassolFort', name: '활 세 자루', battle: at(limassolFort, 156, 155.5, 'blondelN turnhamR leicesterR hubertW preaux') },
   { id: 'limassolLanding', name: '리마솔의 바닷가', battle: at(limassolLanding, 157, 159.5, 'chauvigny preaux turnhamR hubertW harcourtR besace turnhamS leicesterR duBoisW sableR') },
   { id: 'oliveCamp', name: '황제의 천막', battle: at(oliveCamp, 158, 152.75, 'chauvigny hubertW duBoisW besace mauleonR turnhamR leicesterR blondelN sableR garnierN') },
   { id: 'roseTunic', name: '무화과 밭의 장밋빛 옷', lines: roseTunic },
   { id: 'limassolWedding', name: '키프로스의 결혼식', lines: limassolWedding },
   { id: 'tremetusia', name: '독화살 두 대', battle: at(tremetusia, 159, 163.25, 'geoffrey chauvigny preaux leicesterR harcourtR turnhamS hubertW duBoisW sableR besace') },
-  { id: 'kyrenia', name: '케리니아의 공주', battle: at(kyrenia, 162, 164, 'chauvigny hubertW harcourtR besace mauleonR preaux turnhamS duBoisW blondelN garnierN') },
+  { id: 'guyKyrenia', name: '왕이 누운 사이', lines: guyKyrenia },
   { id: 'didemus', name: '산꼭대기의 두 성', battle: at(didemus, 166, 167.75, 'preaux hubertW leicesterR besace sableR chauvigny turnhamS turnhamR harcourtR duBoisW') },
   { id: 'silverChains', name: '은으로 만든 사슬', lines: silverChains },
   { id: 'bigShip', name: '돛대 셋의 큰 배', battle: at(bigShip, 170, 170.5, 'chauvigny hubertW blondelN besace mauleonR turnhamR leicesterR duBoisW sableR garnierN') },
   { id: 'acreFires', name: '골짜기의 불빛', lines: acreFires },
-  { id: 'campDitch', name: '조프루아의 도끼', battle: at(campDitch, 174, 169, 'preaux turnhamS hubertW leicesterR duBoisW chauvigny besace carronB stpolH') },
   { id: 'silkQuilt', name: '비단 이불의 쇠뇌', battle: at(silkQuilt, 175, 178.25, 'leicesterR duBoisW besace sableR jacques desBarres chauvigny preaux hubertW hughBurgundy') },
   { id: 'squiresTower', name: '아침밥보다 먼저', battle: at(squiresTower, 181, 183.25, 'duBoisW pisanCaptain stpolH carronB preaux turnhamS harcourtR blondelN garnierN besace') },
   { id: 'austrianBanner', name: '진흙 속의 깃발', lines: austrianBanner },
@@ -104,23 +101,16 @@ export const steps = [
   { id: 'joanProposal', name: '좋다, 좋다, 좋다', lines: joanProposal },
   { id: 'ramlaScouts', name: '람라 평원의 정찰대', battle: at(ramlaScouts, 205, 201) },
   { id: 'ibnIbrak', name: '내가 보낸 사람들이다', battle: at(ibnIbrak, 206, 205, 'henry carronB mauleonR harcourtR geoffrey hughBurgundy turnhamS pisanCaptain blondelN besace') },
-  { id: 'leicesterRamla', name: '레스터 백작의 말', battle: at(leicesterRamla, 208, 208.75, 'chauvigny garnierN stpolH desBarres hubertW carronB henry besace turnhamS') },
   { id: 'casalPlains', name: '포벨이 달려온 아침', battle: at(casalPlains, 211, 209, 'chauvigny hubertW duBoisW tosnyR leicesterR besace garnierN desBarres brugesR stpolH') },
   { id: 'winterRain', name: '하루 길 앞의 비', lines: winterRain },
   { id: 'ascalonStones', name: '돌을 나르는 왕', lines: ascalonStones },
   { id: 'captives', name: '사슬에 묶인 행렬', battle: at(captives, 212, 212, 'mauleonR turnhamS blondelN besace henry geoffrey hughBurgundy carronB harcourtR pisanCaptain') },
-  { id: 'pisaGenoa', name: '피사와 제노바', battle: at(pisaGenoa, 216, 214.75, 'hubertW garnierN leicesterR blondelN harcourtR turnhamS duBoisW besace') },
-  { id: 'mirabel', name: '미라벨 앞의 전리품', battle: at(mirabel, 218, 220.25) },
-  { id: 'beyondDarum', name: '다룸 너머 네 마장', battle: at(beyondDarum, 221, 221, 'turnhamR garnierN stpolH tosnyR carronB harcourtR duBoisW besace') },
   { id: 'conradKing', name: '관을 못 쓴 왕', lines: conradKing },
-  { id: 'jerusalemGates', name: '예루살렘 성문 앞을 지나', battle: at(jerusalemGates, 223, 225.25, 'tosnyR carronB blondelN besace turnhamR harcourtR duBoisW') },
   { id: 'furbia', name: '칼과 방패만 들고', battle: at(furbia, 228, 223, 'chauvigny hubertW besace leicesterR duBoisW garnierN desBarres tosnyR brugesR stpolH') },
   { id: 'darumWalls', name: '다룸의 탑 열일곱', battle: at(darumWalls, 228, 229, 'chauvigny hubertW harcourtR besace henry turnhamR leicesterR duBoisW tosnyR') },
   { id: 'figCastle', name: '무화과의 성', battle: at(figCastle, 233, 236.25) },
   { id: 'weepingPriest', name: '천막 앞의 사제', lines: weepingPriest },
   { id: 'emmausSpring', name: '엠마우스의 샘', battle: at(emmausSpring, 234, 233, 'chauvigny leicesterR garnierN desBarres tosnyR hubertW besace duBoisW brugesR stpolH') },
-  { id: 'brugesCharge', name: '로베르 드 브뤼주의 돌출', battle: at(brugesCharge, 235, 231.25, 'garnierN hughBurgundy carronB leicesterR henry hubertW desBarres besace duBoisW') },
-  { id: 'carronConvoy', name: '세 번 떨어진 보두앵', battle: at(carronConvoy, 236, 238.25) },
   { id: 'roundCistern', name: '둥근 저수지의 대상', battle: at(roundCistern, 239, 240.25, 'leicesterR desBarres carronB besace tosnyR brugesR hubertW duBoisW garnierN') },
   { id: 'shieldedEyes', name: '보지 않은 예루살렘', lines: shieldedEyes },
   { id: 'jaffaLanding', name: '붉은 갤리의 왕', battle: at(jaffaLanding, 242, 235.25, 'barresP harcourtR leicesterR chauvigny turnhamS henry duBoisW pisanCaptain besace mauleonR') },
@@ -150,9 +140,7 @@ export const steps = [
   { id: 'gaillon', name: '카도크의 화살', battle: at(gaillon, 285, 291, 'chauvigny mauleonR miloPin welshCaptain blondelN mercadier marshalW turnhamR desRoches longchampW') },
   { id: 'andely', name: '바위 성의 돌을 지켜라', battle: at(andely, 291, 287.5, 'marshalW chauvigny turnhamR leicesterR miloPin mercadier desRoches blondelN hubertW') },
   { id: 'saintValery', name: '생발레리의 배', battle: at(saintValery, 292, 290.5, 'mercadier marshalW turnhamR leicesterR welshCaptain chauvigny mauleonR desRoches miloPin blondelN') },
-  { id: 'beauvaisCaught', name: '갑옷 입은 주교', battle: at(beauvaisCaught, 294, 298.75) },
   { id: 'dangu', name: '당귀의 작은 성', battle: at(dangu, 297, 299.75) },
-  { id: 'arras', name: '플랑드르의 물길', battle: at(arras, 301, 305.5, 'chauvigny leicesterR mauleonR miloPin welshCaptain chesterR blondelN ottoB') },
   { id: 'saucyCastle', name: '건방진 성', lines: saucyCastle },
   { id: 'threeDaughters', name: '왕의 세 딸', lines: threeDaughters },
   { id: 'courcelles', name: '쿠르셀의 하루', battle: at(courcelles, 303, 303.5, 'turnhamR desRoches miloPin welshCaptain blondelN marshalW chauvigny leicesterR mauleonR') },

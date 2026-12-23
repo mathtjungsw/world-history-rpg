@@ -1,3 +1,5 @@
+import { everyStep } from './shelf.js';
+
 // 장수 도감. 우리 편으로 함께 싸웠거나 적으로 만난 장수를 모든 열전에 걸쳐 적어 둔다.
 // 한 사람은 { ally, foe, with, against } 꼴이다.
 // ally, foe: 우리 편일 때와 적일 때의 가장 높은 레벨(없으면 0), with, against: 그 전투들의 id
@@ -66,7 +68,7 @@ export function createAlbum(storage) {
       const { steps } = book;
       const at = steps.findIndex(({ id }) => id === saved.step);
       this.hear(book, saved.step === 'end' ? steps : steps.slice(0, at + 1));
-      for (const { id, battle } of steps) {
+      for (const { id, battle } of everyStep(book)) {
         if (!battle || !(saved.records?.[id] || (saved.step === id && saved.battle))) continue;
         for (const { officer, side, level } of battle.units) {
           if (!officers[officer].soldier) note(officer, side === battle.sides[0], level ?? officers[officer].level ?? 1, id);
@@ -82,7 +84,7 @@ export function createAlbum(storage) {
 export function appearances(books, officers) {
   const places = {};
   for (const book of books) {
-    for (const { id: step, battle: data } of book.steps) {
+    for (const { id: step, battle: data } of everyStep(book)) {
       if (!data) continue;
       const [ours] = data.sides;
       for (const { officer, side } of [...data.units, ...(data.muster?.choose ?? []).map(({ officer }) => ({ officer, side: ours }))]) {
@@ -117,7 +119,7 @@ export function listAlbum(met, owned, places) {
 export function tales(books, ids) {
   const places = {};
   for (const book of books) {
-    for (const { id: step, name, battle, lines } of book.steps) {
+    for (const { id: step, name, battle, lines } of everyStep(book)) {
       if (battle) continue;
       const said = {};
       const listen = (line) => {
