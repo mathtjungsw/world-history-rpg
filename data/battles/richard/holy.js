@@ -396,7 +396,7 @@ export const roundCistern = fight('둥근 저수지의 대상', 'ayyubid', `
   m..........mm
   mm...f...mmmm`, {
   me: [['richard', 1, 5], ['hughBurgundy', 1, 4]],
-  foe: [['aslam', 11, 3, 5, 'hold'], ['falakDin', 9, 5, 4], ['horsearcher', 7, 2], ['horsearcher', 7, 8], ['cavalry', 8, 4], ['cavalry', 8, 7], ['infantry', 9, 3], ['infantry', 9, 6], ['archer', 10, 2], ['archer', 10, 7], ['cavalry', 11, 5, 0, 'hold']],
+  foe: [['aslam', 11, 3, 5, 'hold'], ['falakDin', 9, 5, 4], ['horsearcher', 7, 2], ['horsearcher', 7, 8], ['cavalry', 8, 4], ['cavalry', 8, 7], ['infantry', 9, 3, 0, 'guard'], ['infantry', 9, 6, 0, 'guard'], ['archer', 10, 2, 0, 'guard'], ['archer', 10, 7, 0, 'guard'], ['cavalry', 11, 5, 0, 'hold']],
   names: { ...RIDERS, infantry: '대상의 호위', archer: '이집트 궁수' },
   size: [7, 8], spots: [[1, 3], [1, 6], [2, 5], [2, 3], [0, 5], [0, 4]], choose: 'hughBurgundy leicesterR desBarres carronB hubertW duBoisW besace garnierN tosnyR brugesR',
   win: 'falakDin aslam',
@@ -421,7 +421,7 @@ export const jaffaLanding = fight('붉은 갤리의 왕', 'ayyubid', `
   sssss........
   ssssss....f..`, {
   me: [['richard', 2, 4]],
-  foe: [['jaffaEmir', 7, 3, 5, 'hold'], ['infantry', 3, 3], ['infantry', 4, 4], ['spear', 3, 5], ['cavalry', 6, 4], ['archer', 5, 2, 0, 'hold'], ['archer', 5, 6, 0, 'hold'], ['cavalry', 9, 3], ['cavalry', 9, 5], ['horsearcher', 10, 4], ['infantry', 6, 5, 0, 'hold']],
+  foe: [['jaffaEmir', 7, 3, 5, 'hold'], ['infantry', 3, 3, 0, 'guard'], ['infantry', 4, 4, 0, 'guard'], ['spear', 3, 5, 0, 'guard'], ['cavalry', 6, 4], ['archer', 5, 2, 0, 'hold'], ['archer', 5, 6, 0, 'hold'], ['cavalry', 9, 3], ['cavalry', 9, 5], ['horsearcher', 10, 4], ['infantry', 6, 5, 0, 'hold']],
   names: { ...RIDERS, infantry: '물가의 병사', spear: '물가의 창병' },
   size: [5, 6], spots: [[2, 3], [2, 5], [6, 9], [7, 9], [5, 8]], choose: 'barresP harcourtR leicesterR chauvigny henry turnhamS duBoisW pisanCaptain besace mauleonR',
   win: 'jaffaEmir',

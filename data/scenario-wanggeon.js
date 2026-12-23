@@ -1,13 +1,14 @@
 import { at } from './battles/army.js';
 import { cheongju, geumseong, sahwajin, yangju, yangsanRescue } from './battles/wanggeon/early.js';
-import { dalgo, hwanseongilRevolt, imjon, jomul1, jomul2, yeonsanjin } from './battles/wanggeon/founding.js';
-import { byeongsan, cheongju928, gaeun, jeosubong, uiseong, yangsan } from './battles/wanggeon/hold.js';
+import { hwanseongilRevolt, jomul2 } from './battles/wanggeon/founding.js';
+import { byeongsan, jeosubong } from './battles/wanggeon/hold.js';
 import { deokjinpo, jindo, najuSiege, neungchang, yeomhae } from './battles/wanggeon/sea.js';
-import { balseong, gokdo, illicheon, ilmosan, jado, jungun, satan, unju934, yeseong } from './battles/wanggeon/unify.js';
-import { byeokjin, daeryang, gangjuSea, geunpum, gongsan, mariseong, samnyeon, ungju, unju927, yongju } from './battles/wanggeon/war.js';
+import { balseong, illicheon, ilmosan, jungun, unju934 } from './battles/wanggeon/unify.js';
+import { geunpum, gongsan, mariseong, samnyeon, ungju, unju927, yongju } from './battles/wanggeon/war.js';
 import { buyBack, cheongjuMen, eatMeat, fanAndHorse, fatherAndSon, golamFeast, heungdalGate, jimyoTemple, newName, poseokBowl, twoHostages, twoLetters } from './stories/wanggeon/kingdom.js';
 import { balhaePrince, camelBridge, exileIsland, floatingLife, geumsanTemple, jikdalWord, lastKing, lastRequest, lostChoi, sangbu, secretLetter, seorabeolTears, tenLessons, twoFathers } from './stories/wanggeon/unify.js';
 import { barleyEar, droppedBrush, falseAccuser, fiveClouds, goldenTower, halfBeans, ladyKang, milletField, oldMirror, steadyHands, unripeMelon, willowRest, youngLord } from './stories/wanggeon/youth.js';
+import { exileReturns } from './stories/wanggeon/bridge.js';
 
 // 왕건 편의 순서. id는 저장에 쓰므로 바꾸지 않는다.
 export const steps = [
@@ -40,53 +41,39 @@ export const steps = [
   { id: 'cheongjuMen', name: '청주 사람들', lines: cheongjuMen },
   { id: 'golamFeast', name: '골암진의 잔치', lines: golamFeast },
   { id: 'fatherAndSon', name: '아버지가 아들에게', lines: fatherAndSon },
-  { id: 'dalgo', name: '등주를 지난 달고', battle: at(dalgo, 46, 48.5, 'baehyeongyeong hongyu yugeumpil baksulhui baksugyeong ieom geomsik yeomsang neungdal yunseon') },
   { id: 'eatMeat', name: '고기 한 그릇', lines: eatMeat },
   { id: 'fanAndHorse', name: '부채와 말', lines: fanAndHorse },
-  { id: 'jomul1', name: '조물군을 지킨 사람들', battle: at(jomul1, 46, 45, 'wonbong neungdal gonghwon gyeongwon baksugyeong ieom baksumun geomsik yeomsang yunseon') },
-  { id: 'yeonsanjin', name: '연산진', battle: at(yeonsanjin, 48, 51.25) },
-  { id: 'imjon', name: '임존군', battle: at(imjon, 56, 60.25, 'heowol hongyu yunseon neungdal gyeongwon baksulhui baehyeongyeong geomsik yeomsang wangsunsik') },
-  { id: 'jomul2', name: '조물군, 두 임금이 맞서다', battle: at(jomul2, 63, 66.75, 'sinsunggyeom ieom choieung baksumun yeomsang hongyu baehyeongyeong yugeumpil baksulhui gimnak geomsik bokjigyeom gyeongwon neungdal') },
+  { id: 'jomul2', name: '조물군, 두 임금이 맞서다', battle: at(jomul2, 46, 49, 'sinsunggyeom ieom baksulhui choieung geomsik hongyu baehyeongyeong yugeumpil baksumun gimnak bokjigyeom gyeongwon neungdal yeomsang') },
   { id: 'twoHostages', name: '두 볼모', lines: twoHostages },
-  { id: 'yongju', name: '용주', battle: at(yongju, 66, 71, 'sinsunggyeom ieom baksugyeong choieung baksumun gimnak hongyu baehyeongyeong baksulhui yugeumpil bokjigyeom gyeongwon neungdal geomsik gonghwon') },
-  { id: 'unju927', name: '운주 성 아래', battle: at(unju927, 71, 75.25, 'sinsunggyeom ieom baehyeongyeong choieung gyeongwon baksugyeong gimnak hongyu baksulhui yugeumpil bokjigyeom baksumun neungdal geomsik gonghwon') },
-  { id: 'geunpum', name: '근품성', battle: at(geunpum, 77, 77.75, 'baksugyeong gimnak baehyeongyeong bokjigyeom gonghwon sinsunggyeom ieom hongyu choieung baksulhui yugeumpil baksumun gyeongwon neungdal geomsik') },
-  { id: 'gangjuSea', name: '강주 바다의 네 고을', battle: at(gangjuSea, 80, 83.5) },
-  { id: 'ungju', name: '이기지 못한 웅주', battle: at(ungju, 87, 96.25, 'ieom gimnak hongyu baehyeongyeong neungdal sinsunggyeom baksugyeong choieung baksulhui yugeumpil bokjigyeom baksumun gyeongwon geomsik gonghwon') },
-  { id: 'daeryang', name: '대량성', battle: at(daeryang, 89, 88.75, 'sinsunggyeom heowol baksugyeong hongyu gimcheol baksumun neungdal gonghwon yeomsang gyeongwon') },
+  { id: 'yongju', name: '용주', battle: at(yongju, 50, 55, 'sinsunggyeom ieom baksugyeong choieung baksumun gimnak hongyu baehyeongyeong baksulhui yugeumpil bokjigyeom gyeongwon neungdal geomsik gonghwon') },
+  { id: 'unju927', name: '운주 성 아래', battle: at(unju927, 55, 58.75) },
+  { id: 'geunpum', name: '근품성', battle: at(geunpum, 61, 62.25, 'hongyu choieung baksulhui baksumun gyeongwon sinsunggyeom ieom baksugyeong gimnak baehyeongyeong yugeumpil bokjigyeom neungdal geomsik gonghwon') },
+  { id: 'ungju', name: '이기지 못한 웅주', battle: at(ungju, 64, 71, 'ieom baehyeongyeong baksulhui bokjigyeom neungdal sinsunggyeom baksugyeong gimnak hongyu choieung yugeumpil baksumun gyeongwon geomsik gonghwon') },
   { id: 'heungdalGate', name: '흥달이 연 문', lines: heungdalGate },
-  { id: 'mariseong', name: '마리성의 수오', battle: at(mariseong, 92, 96.75, 'sinsunggyeom baksugyeong hongyu bokjigyeom gonghwon ieom gimnak baehyeongyeong choieung baksulhui yugeumpil baksumun gyeongwon neungdal geomsik') },
+  { id: 'mariseong', name: '마리성의 수오', battle: at(mariseong, 66, 71.75, 'sinsunggyeom baksugyeong hongyu bokjigyeom gyeongwon ieom gimnak baehyeongyeong choieung baksulhui yugeumpil baksumun neungdal geomsik gonghwon') },
   { id: 'poseokBowl', name: '늦은 구원군', lines: poseokBowl },
-  { id: 'gongsan', name: '공산 동수', battle: at(gongsan, 95, 99) },
+  { id: 'gongsan', name: '공산 동수', battle: at(gongsan, 72, 76, 'ieom yugeumpil baehyeongyeong gyeongwon baksugyeong hongyu baksulhui choieung bokjigyeom neungdal') },
   { id: 'jimyoTemple', name: '지묘사의 등불', lines: jimyoTemple },
-  { id: 'byeokjin', name: '벽진군의 외로운 성', battle: at(byeokjin, 98, 99) },
   { id: 'twoLetters', name: '편지 두 통', lines: twoLetters },
-  { id: 'samnyeon', name: '넘지 못한 삼년산성', battle: at(samnyeon, 101, 105.75, 'ieom gyeongwon neungdal geomsik gimcheol yugeumpil baksugyeong hongyu baehyeongyeong choijimong choieung baksulhui bokjigyeom baksumun gonghwon') },
-  { id: 'cheongju928', name: '남산의 꿈과 청주', battle: at(cheongju928, 104, 100.5, 'baksulhui neungdal hongyu gyeongwon baehyeongyeong yeomsang heowol baksumun gonghwon yunseon geomsik') },
-  { id: 'yangsan', name: '양산에 쌓는 성', battle: at(yangsan, 105, 111, 'baksugyeong gimcheol gonghwon gyeongwon iyeong heowol baksumun wonbong neungdal hongyu yeomsang geomsik') },
-  { id: 'uiseong', name: '의성부의 홍술', battle: at(uiseong, 111, 108, 'wonbong gimcheol jaechung yeomsang neungdal seonpil heowol iyeong baksumun gonghwon geomsik') },
-  { id: 'gaeun', name: '견훤의 고향, 가은', battle: at(gaeun, 113, 111, 'yeomsang heowol gimcheol wonbong baksulhui iyeong baksumun neungdal geomsik jaechung') },
-  { id: 'jeosubong', name: '저수봉을 넘어', battle: at(jeosubong, 114, 117.25, 'ieom hongyu baksulhui baksumun gyeongwon baksugyeong baehyeongyeong choijimong choieung bokjigyeom neungdal gonghwon gimcheol geomsik') },
-  { id: 'byeongsan', name: '고창 병산', battle: at(byeongsan, 118, 122) },
+  { id: 'samnyeon', name: '넘지 못한 삼년산성', battle: at(samnyeon, 74, 79, 'ieom choieung bokjigyeom gyeongwon geomsik yugeumpil baksugyeong hongyu baehyeongyeong choijimong baksulhui baksumun neungdal gonghwon gimcheol') },
+  { id: 'jeosubong', name: '저수봉을 넘어', battle: at(jeosubong, 79, 82.25, 'ieom baehyeongyeong choijimong baksumun gyeongwon baksugyeong hongyu choieung baksulhui bokjigyeom neungdal gonghwon gimcheol geomsik') },
+  { id: 'byeongsan', name: '고창 병산', battle: at(byeongsan, 85, 89) },
   { id: 'seorabeolTears', name: '임해전의 눈물', lines: seorabeolTears },
   { id: 'exileIsland', name: '곡도로 간 장군', lines: exileIsland },
   { id: 'jikdalWord', name: '직달의 대답', lines: jikdalWord },
-  { id: 'ilmosan', name: '일모산성', battle: at(ilmosan, 126, 129.75, 'baksulhui hongyu gonghwon baehyeongyeong gyeongwon ieom baksugyeong choijimong baksumun wangchung neungdal gimcheol') },
-  { id: 'yeseong', name: '예성강의 사흘', battle: at(yeseong, 130, 124.75, 'gimeon heowol jonghui choijimong wangsingnyeom yeongchang neungsik neungdal gonghwon') },
-  { id: 'gokdo', name: '귀양 온 장군의 배', battle: at(gokdo, 131, 127.5, 'manse heowol gimeon neungdal jonghui yeongchang neungsik gonghwon') },
+  { id: 'ilmosan', name: '일모산성', battle: at(ilmosan, 92, 95.25, 'baksulhui hongyu choijimong gonghwon gyeongwon ieom baksugyeong baehyeongyeong baksumun wangchung neungdal gimcheol') },
+  { id: 'exileReturns', name: '귀양에서 돌아온 장군', lines: exileReturns },
   { id: 'lostChoi', name: '최응의 빈자리', lines: lostChoi },
-  { id: 'satan', name: '사탄을 건넌 여든 명', battle: at(satan, 132, 129, 'heowol baksulhui wonbong yunseon neungdal gimcheol baksugyeong gyeongwon baksumun') },
-  { id: 'jado', name: '자도에서 다시 만난 신검', battle: at(jado, 134, 130.5, 'neungdal baksulhui gimcheol baksugyeong wonbong heowol gyeongwon yunseon baksumun') },
   { id: 'balhaePrince', name: '발해에서 온 사람들', lines: balhaePrince },
-  { id: 'balseong', name: '발성의 포위', battle: at(balseong, 137, 136, 'baksulhui hongyu gyeongwon baksumun wangmu yugeumpil ieom choijimong gonghwon baehyeongyeong wangchung neungdal gimcheol gongjik') },
-  { id: 'unju934', name: '운주, 진을 치기 전에', battle: at(unju934, 138, 139.25, 'ieom baksugyeong choijimong gonghwon baehyeongyeong wangchung baksulhui hongyu gyeongwon baksumun wangmu neungdal gimcheol gongjik') },
+  { id: 'balseong', name: '발성의 포위', battle: at(balseong, 97, 100, 'yugeumpil ieom baksulhui hongyu gonghwon choijimong baehyeongyeong gyeongwon baksumun wangchung wangmu neungdal gimcheol gongjik') },
+  { id: 'unju934', name: '운주, 진을 치기 전에', battle: at(unju934, 99, 100.5) },
   { id: 'geumsanTemple', name: '금산사의 아침', lines: geumsanTemple },
   { id: 'sangbu', name: '다시 만난 두 사람', lines: sangbu },
   { id: 'lastKing', name: '천 년을 접다', lines: lastKing },
   { id: 'secretLetter', name: '박영규의 편지', lines: secretLetter },
   { id: 'lastRequest', name: '견훤의 부탁', lines: lastRequest },
-  { id: 'illicheon', name: '일리천', battle: at(illicheon, 141, 144.25, 'ieom choijimong gyeongwon baksumun wangchung wangsingnyeom yugeumpil baksugyeong baksulhui hongyu gonghwon baehyeongyeong wangmu neungdal gimcheol') },
-  { id: 'jungun', name: '신검의 중군', battle: at(jungun, 144, 148, 'baksugyeong baehyeongyeong baksumun wangmu neungdal gimcheol wangsunsik yugeumpil ieom baksulhui hongyu choijimong gyeongwon wangchung gongjik geungjun') },
+  { id: 'illicheon', name: '일리천', battle: at(illicheon, 104, 107, 'ieom choijimong baehyeongyeong gyeongwon baksumun wangchung yugeumpil baksugyeong baksulhui hongyu gonghwon wangmu neungdal gimcheol wangsingnyeom') },
+  { id: 'jungun', name: '신검의 중군', battle: at(jungun, 108, 111, 'yugeumpil ieom baehyeongyeong baksumun wangmu neungdal gimcheol baksugyeong baksulhui hongyu choijimong gyeongwon wangchung gongjik wangsunsik geungjun') },
   { id: 'twoFathers', name: '황산의 절', lines: twoFathers },
   { id: 'camelBridge', name: '만부교의 낙타', lines: camelBridge },
   { id: 'tenLessons', name: '열 가지 가르침', lines: tenLessons },

@@ -5,6 +5,7 @@ import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
 import { appearances, createAlbum, listAlbum, listTold, tales } from '../src/album.js';
+import { everyStep } from '../src/shelf.js';
 import { recommended } from '../src/battle/muster.js';
 import { createBattle } from '../src/battle/state.js';
 import { FILTERS, profileOf } from '../src/ui/album-screen.js';
@@ -102,6 +103,22 @@ test('도감: 병사를 뺀 모든 장수에게 짧은 소개가 있고, 소개�
   for (const [id, text] of Object.entries(bios)) assert.ok(text.length >= 12 && text.length <= 130 && /[.?!]$/.test(text) && !/["<>]|undefined/.test(text), `${id}: ${text}`);
 });
 
+test('도감: 열전에서 빼어 모아 둔 전투와 이야기에서 만난 사람도 그대로 남는다', () => {
+  const one = books.find(({ id }) => id === 'washington');
+  const { id, battle } = one.shelf.find((step) => step.id === 'cowpens');
+  const album = createAlbum(box());
+  album.recall(one, officers, { step: 'end', records: { [id]: { turns: 5, bonus: [] } }, roster: {} });
+  const list = listAlbum(album.all(), {}, places);
+  for (const { officer, side } of battle.units.filter((unit) => !officers[unit.officer].soldier)) {
+    const seen = list.find((each) => each.id === officer);
+    assert.equal(side === battle.sides[0] ? seen.ally : seen.foe, true, officer);
+    assert.ok(seen.seen.some(({ step }) => step === id), officer);
+  }
+  const told = tales(books, new Set(Object.keys(bios).filter((who) => !officers[who])));
+  const lone = one.shelf.filter(({ lines }) => lines).map((step) => `${one.id}/${step.id}`);
+  assert.ok(listTold(new Set(lone), told, people).length > 0);
+});
+
 test('도감: 이야기에만 나오는 사람도 그 이야기를 읽으면 실린다', () => {
   const told = tales(books, new Set(Object.keys(bios).filter((id) => !officers[id])));
   assert.deepEqual(Object.keys(bios).filter((id) => !officers[id] && !told[id]), [], '이야기에서 말하지 않아 도감에 실릴 수 없는 소개');
@@ -118,7 +135,7 @@ test('도감: 이야기에만 나오는 사람도 그 이야기를 읽으면 실
   assert.match(facts['인물'][0], /재상/);
   assert.match(facts['만난 이야기'][0], /^유방 편: /);
   assert.deepEqual(some([xiaohe], 'told'), ['xiaohe']);
-  for (const one of listTold(new Set(books.flatMap(({ id, steps }) => steps.map((step) => `${id}/${step.id}`))), told, people)) {
+  for (const one of listTold(new Set(books.flatMap((each) => everyStep(each).map((step) => `${each.id}/${step.id}`))), told, people)) {
     for (const [title, lines] of profileOf(one, officers, {}, bios)) for (const line of lines) assert.ok(typeof line === 'string' && line && !/undefined|null/.test(line), `${one.id} ${title}`);
   }
 });

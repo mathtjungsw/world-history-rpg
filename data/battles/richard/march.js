@@ -128,7 +128,7 @@ export const caesareaLance = fight('아야즈의 큰 창', 'ayyubid', `
   ss...........
   ss....f.....f`, {
   me: [['richard', 3, 4]],
-  foe: [['ayazTawil', 10, 4, 5], ['cavalry', 9, 3], ['cavalry', 9, 5], ['horsearcher', 9, 1], ['horsearcher', 9, 7], ['archer', 10, 2], ['archer', 10, 6], ['cavalry', 11, 4, 0, 'hold']],
+  foe: [['ayazTawil', 10, 4, 5], ['cavalry', 9, 3], ['cavalry', 9, 5], ['horsearcher', 9, 1], ['horsearcher', 9, 7], ['archer', 10, 2, 0, 'guard'], ['archer', 10, 6, 0, 'guard'], ['cavalry', 11, 4, 0, 'hold']],
   names: RIDERS,
   size: [5, 6], spots: [[3, 3], [3, 5], [2, 4], [3, 1], [3, 7]], choose: HOST,
   win: 'ayazTawil',

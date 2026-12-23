@@ -12,9 +12,23 @@
 
 ## 작업 기록
 
+### 2026-12-23 Claude: 주인공이 이끌지 않은 전투를 따로 모으기
+
+- 브랜치: `claude/archive-battles` (아직 main에 병합하지 않았다)
+- 새 파일: ARCHIVE.md, data/archive/, src/shelf.js, 여덟 편의 data/stories/<열전>/bridge.js
+- 바꾼 파일: 여덟 편의 순서표(data/scenario-wanggeon.js, -nobunaga, -washington, -liubei, -wellington, -richard, -scipio, -gyeonhwon), data/chronicles.js, src/app.js, src/album.js, tests/scenario.test.js, tests/album.test.js, sw.js, AGENTS.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 지침에 맞게 앞 열전을 줄이되, 지우지 말고 따로 모아 두어 다른 열전에서 주인공만 바꾸어 쓴다.
+- 전투 수: 왕건 41→26, 오다 노부나가 70→38, 조지 워싱턴 73→20, 유비 75→43, 웰링턴 116→87, 리처드 104→90, 스키피오 78→33, 견훤 74→43. 뺀 전투 251개와 이야기 9개는 `data/archive/`에 원래 id와 이름, 레벨 그대로 있다. 전투 자료(`data/battles/`)와 이야기, 장수, 그림은 하나도 지우지 않았다.
+- 화면에 주인공이 없어도 그날 그 자리의 군대를 지휘한 전투 38개는 남겼다. 목록은 DEVELOPMENT_PLAN.md 5절에 있다.
+- 끊기는 곳은 짧은 이야기 17개로 이었다. 내용은 뺀 전투의 기록에서 가져왔다.
+- 하던 저장: 뺀 차례에서 멈춘 저장은 남아 있는 다음 차례로 옮긴다(`skipShelf`). 도감은 뺀 전투와 이야기까지 살펴 만난 사람을 그대로 보여 준다(`everyStep`). 예전에 뺀 전투를 지나며 레벨을 높인 저장은 뒤의 전투가 전보다 쉬울 수 있다.
+- 난이도: 여덟 편의 남은 전투 380개를 레벨 1부터 순서대로 다시 맞추었다. 추천 구성으로 자동 전투를 돌리면 10~45번 지고 이긴다. 리처드 편의 짧은 전투 7개(leMans, caesareaLance, roundCistern, jaffaLanding, andely, saintValery, vernon)는 자동 전투가 끝내 이기지 못해, 적의 보병·창병·궁병이 제자리를 지키게(guard) 고쳤다.
+- 검증: 시험 153개 모두 통과. 여덟 편을 브라우저에서 자동으로 끝까지 해 보아 다음 단계로 이어지고 글이 넘치지 않는 것, 네 편의 예전 저장이 뺀 차례에서 다음 차례로 이어지고 레벨·기록·도감 수가 그대로인 것을 확인했다. 다른 열네 편은 main과 단계가 모두 같다. 직접 조작과 실제 휴대폰은 확인하지 않았다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견.
+
 ### 2026-12-23 Claude: 베르킨게토릭스 편
 
-- 브랜치: `claude/vercingetorix` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/vercingetorix` (PR #28로 main에 병합했고(2458407) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-vercingetorix.js, data/battles/vercingetorix/, data/stories/vercingetorix/, data/bios/vercingetorix.js, src/art/portraits-vercingetorix.js, src/art/scenes-vercingetorix.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, data/battles/caesar/revolt.js(백인대장 이름 표기), src/art/의 heroes.js, portraits.js, scenes.js, scenes-rome.js(도구 내보내기), tests/scenario.test.js, tests/art.test.js, sw.js, AGENTS.md, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 베르킨게토릭스가 참여하거나 지휘한 전투만으로 만들고, 열전은 짧아도 된다는 기준을 지침에 적는다. AGENTS.md와 IMPROVEMENTS.md에 적었다.
@@ -22,7 +36,7 @@
 - 카이사르 편 게르고비아 전투의 대사 한 곳에서 백인대장 ‘페트레이우스’를 라틴어 원문의 이름인 ‘페트로니우스’로 고쳤다. 그 밖에 앞의 스물한 열전은 순서와 전투 자료가 main과 같은 것을 비교해 확인했다.
 - 난이도: 자동 전투로 11~22번 만에 이긴다(기준 10~45번). 직접 조작은 사용자 결정에 따라 점검하지 않았다. 사람이 해 본 값은 아니다.
 - 검증: `npm test` 150개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 모든 이야기가 화면에 들어가고, 전투 18개를 이긴 뒤 다음 단계로 이어지며, 끝에 베르킨게토릭스를 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감도 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
-- 남은 일: 배포 승인, 앞 열전에서 주인공이 없는 전투를 줄일지 결정, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
 
 ### 2026-12-23 Claude: 견훤 편
 

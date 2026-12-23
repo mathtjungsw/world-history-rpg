@@ -1,0 +1,357 @@
+# 모아 둔 전투
+
+앞 열전 8편에서 빼어 따로 모아 둔 전투 251개와 이야기 9개의 목록이다. 2026-12-23에 사용자가 “지침에 맞게 줄이되 지우지 말고 따로 모아 놓자. 나중에 다른 열전에서 주인공만 바꿔 쓰게 될 것 같다”고 정했다.
+
+모두 그 열전의 주인공이 직접 싸우지도, 그 자리에서 지휘하지도 않은 전투다.
+
+## 다른 열전에서 쓰는 방법
+
+1. 아래 표에서 새 주인공이 이끈 전투를 찾는다. 처음부터 만들기 전에 여기를 먼저 본다.
+2. 전투 자료(맵, 적, 사건, 기록)는 `data/battles/`에 그대로 있다. 새 열전의 순서표에서 불러 쓴다. 주인공, 말투, 고를 수 있는 장수를 바꾸려면 원래 자료를 고치지 말고 새 열전 폴더에서 `{ ...원래전투, focus, muster, … }`로 덮어쓴다.
+3. 레벨은 빼기 전 순서에서 맞춘 값이다. 새 순서에 넣은 뒤 다시 맞춘다(자동 전투로 10~45번 져야 이긴다).
+4. 여기서 가져다 써도 `data/archive/`에서는 지우지 않는다. 예전 판에서 하던 저장과 도감이 이 목록을 쓴다.
+
+## 주인공으로 세울 만한 장수
+
+모아 둔 전투에 우리 편으로 꼭 나가는 장수 가운데 네 번 이상 나온 사람이다. 이미 열전이 있는 사람은 그 열전에도 더할 수 있다.
+
+| 장수 | 전투 수 | 전투 |
+| --- | --- | --- |
+| 그나이우스 스키피오 | 12 | 키사의 첫 승리, 넉 자나 쌓인 눈, 강어귀의 배 마흔 척, 롱군티카의 밧줄 창고, 이베라의 두 싸움, 세 진영 사이의 곡식, 인티빌리의 두 번째 싸움, 두 진영 사이로, 문다의 네 시간, 들것 위의 장군, 여덟 해 만의 사군툼, 안장으로 쌓은 울타리 |
+| 루키우스 마르키우스 | 10 | 키사의 첫 승리, 두 진영 사이로, 울다가 달려 나간 군대, 잠든 진영의 짚 지붕, 피 묻은 방패, 안개 낀 검은 돌, 켈티베리아의 갈라진 땅, 벌거벗은 언덕의 육천, 아스타파의 성문, 돈으로 모은 사천 명 |
+| 관우 | 10 | 하비에 홀로 남은 관우, 만 군사 속의 안량, 끊어진 북쪽 길, 장사의 늙은 활, 심구의 뱃길, 관우의 여울, 물에 잠긴 일곱 군, 몇 판만 남은 번성, 네 무덤의 서황, 맥성에서 나가는 길 |
+| 트레벨리우스 | 7 | 넉 자나 쌓인 눈, 들것 위의 장군, 한밤의 마지막 행군, 잠든 진영의 짚 지붕, 오롱기스의 두 겹 구덩이, 호수 쪽 성벽의 밤, 산마루의 보급대 |
+| 베네딕트 아널드 | 6 | 타이컨더로가의 새벽, 눈보라 속의 퀘벡, 밸쿠어섬의 작은 함대, 리지필드의 짐수레 담, 프리먼 농장의 소총, 베미스 고지의 미친 말 |
+| 너새니얼 그린 | 6 | 로드아일랜드의 물러나는 줄, 스프링필드의 라웨이 다리, 길퍼드 재판소의 숲, 홉커크 언덕의 아침, 나인티식스의 별 모양 보루, 유토의 샘과 벽돌집 |
+| 디기티우스 | 6 | 롱군티카의 밧줄 창고, 언덕에 갇힌 집정관, 해협의 물살, 호수 쪽 성벽의 밤, 밤에 닿은 히포의 바닷가, 사절의 배 |
+| 아버지 스키피오 | 6 | 이베라의 두 싸움, 세 진영 사이의 곡식, 언덕에 갇힌 집정관, 문다의 네 시간, 여덟 해 만의 사군툼, 한밤의 마지막 행군 |
+| 마시니사 | 6 | 돌아온 왕자, 갈라의 노병들, 발부스산의 좁은 골짜기, 넷이 남은 강가, 세 갈래로 흩어져라, 말에서 떨어진 왕 |
+| 유금필 | 6 | 연산진, 임존군, 남산의 꿈과 청주, 귀양 온 장군의 배, 사탄을 건넌 여든 명, 자도에서 다시 만난 신검 |
+| 하시바 히데요시 | 5 | 아자카의 성벽, 미노우라로 달린 백 기, 도라고젠산의 둑, 고즈키의 이레, 미키로 가는 군량 |
+| 오다 노부타다 | 5 | 이와무라의 야습, 시기산의 불, 간키 성의 망루, 다카토 성의 벚나무, 니조의 새 궁 |
+| 장비 | 5 | 장비가 잃은 하비, 강릉성 뒤편, 강주의 엄안, 덕양 길의 장예, 좁은 산길의 장합 |
+| 조운 | 5 | 계양의 조범, 강 위의 아두, 조운의 바깥 물길, 온몸이 담력, 영안에 온 조운 |
+| 토머스 그레이엄 | 5 | 바로사 언덕의 독수리, 오스마의 갈림길, 톨로사의 닫힌 문, 썰물의 산세바스티안, 산세바스티안의 불타는 화약 |
+| 앤서니 웨인 | 4 | 파올리의 총검, 스토니포인트의 소리 없는 밤, 그린스프링의 둑길, 쓰러진 나무들의 숲 |
+| 윌리엄 워싱턴 | 4 | 카우펜스의 세 줄, 길퍼드 재판소의 숲, 홉커크 언덕의 아침, 유토의 샘과 벽돌집 |
+| 티투스 폰테이우스 | 4 | 인티빌리의 두 번째 싸움, 안장으로 쌓은 울타리, 울다가 달려 나간 군대, 피 묻은 방패 |
+| 아케치 미쓰히데 | 4 | 혼코쿠지를 지킨 사람들, 이마카타타의 호수, 가타오카의 두 형제, 단바의 구로이 성 |
+| 신검 | 4 | 혜산성을 넘어, 아불진의 나루, 사탄에 나타난 여든 명, 자도에서 흩어지다 |
+| 힐 | 4 | 아로요의 아침밥, 알마라스의 배다리, 베운사의 힐, 에르의 능선 |
+
+## 조지 워싱턴 편에서 뺀 것 (전투 53개, 이야기 2개)
+
+순서표: `data/archive/washington.js`
+
+| 전투 | id | 이끈 장수 | 맞선 장수 | 전투 자료 |
+| --- | --- | --- | --- | --- |
+| 짐수레로 막은 길 | `grantHill` | 토머스 불릿 | 샤를 오브리 | `washington/frontier.js` |
+| 렉싱턴의 풀밭 | `lexington` | 존 파커 | 존 피트케언 | `washington/boston.js` |
+| 콩코드의 북쪽 다리 | `concord` | 존 버트릭 | 프랜시스 스미스 | `washington/boston.js` |
+| 돌담과 나무 사이의 20마일 | `battleRoad` | 윌리엄 히스, 조지프 워런 | 휴 퍼시, 프랜시스 스미스 | `washington/boston.js` |
+| 타이컨더로가의 새벽 | `ticonderoga` | 이선 앨런, 베네딕트 아널드 | 윌리엄 들라플라스 | `washington/boston.js` |
+| 벙커힐의 세 번째 물결 | `bunkerHill` | 윌리엄 프레스콧, 이스라엘 퍼트넘 | 윌리엄 하우, 로버트 피곳, 헨리 클린턴 | `washington/boston.js` |
+| 그레이트브리지의 둑길 | `greatBridge` | 윌리엄 우드퍼드 | 찰스 포다이스 | `washington/boston.js` |
+| 눈보라 속의 퀘벡 | `quebec` | 베네딕트 아널드, 리처드 몽고메리 | 앨런 매클레인 대령 | `washington/boston.js` |
+| 널빤지를 뜯은 다리 | `mooresCreek` | 리처드 캐스웰, 알렉산더 릴링턴 | 도널드 맥도널드, 도널드 매클라우드 | `washington/boston.js` |
+| 트루아리비에르의 늪 | `threeRivers` | 아서 세인트클레어 | 사이먼 프레이저 | `washington/boston.js` |
+| 설리번섬의 야자나무 성 | `sullivansIsland` | 윌리엄 몰트리, 윌리엄 톰슨 | 피터 파커 | `washington/boston.js` |
+| 밸쿠어섬의 작은 함대 | `valcour` | 베네딕트 아널드 | 가이 칼턴, 토머스 프링글 | `washington/newyork.js` |
+| 어부들의 돌담 | `pellsPoint` | 존 글로버 | 윌리엄 하우 | `washington/newyork.js` |
+| 강 건너에서 본 워싱턴 요새 | `fortWashington` | 로버트 머고, 모지스 롤링스 | 빌헬름 폰 크니프하우젠, 요한 랄, 휴 퍼시, 에드워드 매슈 | `washington/newyork.js` |
+| 리지필드의 짐수레 담 | `ridgefield` | 베네딕트 아널드, 데이비드 우스터 | 윌리엄 트라이언 | `washington/saratoga.js` |
+| 허버드턴의 뒷막이 | `hubbardton` | 세스 워너, 에버니저 프랜시스 | 사이먼 프레이저, 프리드리히 아돌프 리데젤 | `washington/saratoga.js` |
+| 오리스카니의 너도밤나무 | `oriskany` | 니컬러스 허키머 | 조지프 브랜트, 존 존슨, 존 버틀러 | `washington/saratoga.js` |
+| 스탠윅스 요새의 깃발 | `stanwix` | 마리너스 윌렛, 피터 간스보트 | 존 존슨, 배리 세인트레저 | `washington/saratoga.js` |
+| 베닝턴, 몰리 스타크의 남편 | `bennington` | 존 스타크, 세스 워너 | 프리드리히 바움, 하인리히 브라이만 | `washington/saratoga.js` |
+| 쿠치 다리의 가벼운 발 | `coochsBridge` | 윌리엄 맥스웰 | 카를 폰 도노프 | `washington/philadelphia.js` |
+| 프리먼 농장의 소총 | `freeman` | 대니얼 모건, 베네딕트 아널드 | 제임스 해밀턴 준장, 존 버고인, 사이먼 프레이저 | `washington/saratoga.js` |
+| 파올리의 총검 | `paoli` | 앤서니 웨인 | 찰스 그레이 | `washington/philadelphia.js` |
+| 허드슨강의 두 클린턴 | `highlands` | 조지 클린턴, 제임스 클린턴 | 헨리 클린턴, 아치볼드 캠벨, 존 본 | `washington/saratoga.js` |
+| 베미스 고지의 미친 말 | `bemis` | 베네딕트 아널드, 대니얼 모건 | 하인리히 브라이만, 사이먼 프레이저, 프리드리히 아돌프 리데젤, 존 버고인 | `washington/saratoga.js` |
+| 레드뱅크의 빈 흉벽 | `fortMercer` | 크리스토퍼 그린 | 카를 폰 도노프 | `washington/philadelphia.js` |
+| 진흙섬의 미플린 요새 | `fortMifflin` | 새뮤얼 스미스, 존 헤이즐우드 | 프랜시스 레이놀즈 | `washington/philadelphia.js` |
+| 배런힐의 낮은 길 | `barrenHill` | 라파예트 | 제임스 그랜트, 찰스 그레이, 헨리 클린턴 | `washington/philadelphia.js` |
+| 로드아일랜드의 물러나는 줄 | `rhodeIsland` | 너새니얼 그린, 존 설리번 | 로버트 피곳 | `washington/philadelphia.js` |
+| 케틀 개울의 이웃 | `kettleCreek` | 앤드루 피켄스 | 존 보이드 | `washington/midwar.js` |
+| 물에 잠긴 들을 건너 빈센스 | `vincennes` | 조지 로저스 클라크 | 헨리 해밀턴 | `washington/midwar.js` |
+| 스토니포인트의 소리 없는 밤 | `stonyPoint` | 앤서니 웨인, 프랑수아 드 플뢰리 | 헨리 존슨 | `washington/midwar.js` |
+| 뉴욕 코앞의 폴러스훅 | `paulusHook` | 헨리 리, 앨런 매클레인 | 윌리엄 서덜랜드 | `washington/midwar.js` |
+| 뉴타운의 옥수수밭 | `newtown` | 존 설리번, 제임스 클린턴 | 조지프 브랜트, 사옌케라그타, 존 버틀러 | `washington/midwar.js` |
+| 플램버러곶의 달빛 | `flamborough` | 존 폴 존스, 리처드 데일 | 리처드 피어슨 | `washington/midwar.js` |
+| 서배너의 두 깃발 | `savannah` | 벤저민 링컨, 데스탱 백작, 카지미에시 풀라스키 | 존 메이틀랜드, 오귀스탱 프레보 | `washington/midwar.js` |
+| 갇힌 도시 찰스턴 | `charleston` | 벤저민 링컨, 윌리엄 몰트리 | 헨리 클린턴, 찰스 콘월리스 | `washington/south.js` |
+| 스프링필드의 라웨이 다리 | `springfield` | 너새니얼 그린, 이즈리얼 에인절 | 빌헬름 폰 크니프하우젠, 에드워드 매슈 | `washington/south.js` |
+| 행잉록의 매달린 바위 | `hangingRock` | 토머스 섬터 | 존 카든 | `washington/south.js` |
+| 캠던에 남은 사람 | `camden` | 요한 데 칼프, 모디카이 기스트 | 찰스 콘월리스, 로던 경, 제임스 웹스터, 배너스터 탈턴 | `washington/south.js` |
+| 킹스마운틴의 사냥꾼들 | `kingsMountain` | 윌리엄 캠벨, 아이작 셸비, 존 서비어 | 패트릭 퍼거슨 | `washington/south.js` |
+| 블랙스톡 농장의 통나무 헛간 | `blackstock` | 토머스 섬터 | 배너스터 탈턴 | `washington/south.js` |
+| 카우펜스의 세 줄 | `cowpens` | 대니얼 모건, 윌리엄 워싱턴, 존 이거 하워드 | 배너스터 탈턴 | `washington/south.js` |
+| 카토바강의 새벽 | `cowansFord` | 윌리엄 데이비드슨 | 찰스 콘월리스 | `washington/south.js` |
+| 길퍼드 재판소의 숲 | `guilford` | 너새니얼 그린, 윌리엄 워싱턴 | 찰스 콘월리스, 제임스 웹스터, 알렉산더 레슬리, 배너스터 탈턴 | `washington/south.js` |
+| 홉커크 언덕의 아침 | `hobkirk` | 너새니얼 그린, 윌리엄 워싱턴 | 로던 경 | `washington/south.js` |
+| 불붙인 화살, 모트 부인의 집 | `fortMotte` | 프랜시스 매리언, 헨리 리 | 에드먼드 에어 | `washington/south.js` |
+| 나인티식스의 별 모양 보루 | `ninetySix` | 너새니얼 그린, 타데우시 코시치우슈코, 헨리 리 | 존 크루거 | `washington/south.js` |
+| 그린스프링의 둑길 | `greenSpring` | 앤서니 웨인, 라파예트 | 찰스 콘월리스, 존 그레이브스 심코 | `washington/yorktown.js` |
+| 그로턴 언덕의 그리스월드 요새 | `griswold` | 윌리엄 레드야드 | 에드먼드 에어 | `washington/yorktown.js` |
+| 체서피크만 앞바다의 두 줄 | `chesapeake` | 드 그라스 백작, 부갱빌 백작 | 토머스 그레이브스, 프랜시스 드레이크 제독, 새뮤얼 후드 | `washington/yorktown.js` |
+| 유토의 샘과 벽돌집 | `eutaw` | 너새니얼 그린, 오소 윌리엄스, 윌리엄 워싱턴 | 알렉산더 스튜어트, 존 마저리뱅크스 | `washington/south.js` |
+| 글로스터의 두 기병 | `gloucester` | 로죙 공작 | 배너스터 탈턴, 존 그레이브스 심코 | `washington/yorktown.js` |
+| 쓰러진 나무들의 숲 | `fallenTimbers` | 앤서니 웨인 | 블루 재킷, 터키 풋 | `washington/yorktown.js` |
+
+함께 모아 둔 이야기: 갈라진 긴 집(`sixNations`), 새러토가의 저녁 식탁(`fraserGrave`)
+
+## 스키피오 편에서 뺀 것 (전투 45개, 이야기 1개)
+
+순서표: `data/archive/scipio.js`
+
+| 전투 | id | 이끈 장수 | 맞선 장수 | 전투 자료 |
+| --- | --- | --- | --- | --- |
+| 눈보라 속의 만 명 | `trebiaBreak` | 셈프로니우스, 아들 파비우스 | 한니발, 한노, 마고 | `scipio/youth.js` |
+| 쐐기꼴의 육백 | `cannaeWedge` | 셈프로니우스 투디타누스, 아들 파비우스 | 카르탈로 | `scipio/youth.js` |
+| 키사의 첫 승리 | `cissa` | 그나이우스 스키피오, 루키우스 마르키우스 | 키사의 한노, 인디빌리스 | `scipio/fathers.js` |
+| 넉 자나 쌓인 눈 | `ausetani` | 그나이우스 스키피오, 트레벨리우스 | 아무시쿠스 | `scipio/fathers.js` |
+| 강어귀의 배 마흔 척 | `ebroMouth` | 그나이우스 스키피오, 마실리아 선장 | 함대장 히밀코 | `scipio/fathers.js` |
+| 롱군티카의 밧줄 창고 | `oakumCoast` | 그나이우스 스키피오, 디기티우스 | 해안 수비대장 | `scipio/fathers.js` |
+| 이베라의 두 싸움 | `ibera` | 아버지 스키피오, 그나이우스 스키피오 | 동생 하스드루발 | `scipio/fathers.js` |
+| 세 진영 사이의 곡식 | `iliturgiCamps` | 아버지 스키피오, 그나이우스 스키피오 | 동생 하스드루발, 마고, 보밀카르의 아들 하밀카르 | `scipio/fathers.js` |
+| 인티빌리의 두 번째 싸움 | `intibili` | 그나이우스 스키피오, 티투스 폰테이우스 | 보밀카르의 아들 하밀카르, 마고 | `scipio/fathers.js` |
+| 언덕에 갇힌 집정관 | `victoryHill` | 아버지 스키피오, 디기티우스 | 하스드루발 기스코 | `scipio/fathers.js` |
+| 두 진영 사이로 | `iliturgiRun` | 그나이우스 스키피오, 루키우스 마르키우스 | 마고, 하스드루발 기스코 | `scipio/fathers.js` |
+| 문다의 네 시간 | `munda` | 그나이우스 스키피오, 아버지 스키피오 | 하스드루발 기스코, 마고 | `scipio/fathers.js` |
+| 들것 위의 장군 | `auringis` | 그나이우스 스키피오, 트레벨리우스 | 모이니캅투스, 키비스마루스, 마고 | `scipio/fathers.js` |
+| 여덟 해 만의 사군툼 | `saguntumBack` | 아버지 스키피오, 그나이우스 스키피오 | 사군툼의 카르타고 수비대장 | `scipio/fathers.js` |
+| 한밤의 마지막 행군 | `nightMarch` | 아버지 스키피오, 트레벨리우스 | 인디빌리스, 마시니사, 마고 | `scipio/fathers.js` |
+| 안장으로 쌓은 울타리 | `saddleWall` | 그나이우스 스키피오, 티투스 폰테이우스 | 동생 하스드루발, 마고, 하스드루발 기스코 | `scipio/fathers.js` |
+| 울다가 달려 나간 군대 | `marciusWall` | 루키우스 마르키우스, 티투스 폰테이우스 | 하스드루발 기스코 | `scipio/fathers.js` |
+| 잠든 진영의 짚 지붕 | `marciusNear` | 루키우스 마르키우스, 트레벨리우스 | 하스드루발 기스코 | `scipio/fathers.js` |
+| 피 묻은 방패 | `marciusFar` | 루키우스 마르키우스, 티투스 폰테이우스 | 마고 | `scipio/fathers.js` |
+| 안개 낀 검은 돌 | `blackStones` | 네로, 루키우스 마르키우스 | 동생 하스드루발 | `scipio/fathers.js` |
+| 켈티베리아의 갈라진 땅 | `celtiberians` | 마르쿠스 실라누스, 루키우스 마르키우스 | 켈티베리아 족장, 마고, 새 장군 한노 | `scipio/spain.js` |
+| 오롱기스의 두 겹 구덩이 | `orongis` | 루키우스 스키피오, 트레벨리우스 | 오롱기스 수비대장 | `scipio/spain.js` |
+| 벌거벗은 언덕의 육천 | `bareHill` | 마르쿠스 실라누스, 루키우스 마르키우스 | 하스드루발 기스코, 마고 | `scipio/spain.js` |
+| 아스타파의 성문 | `astapa` | 루키우스 마르키우스, 마르쿠스 실라누스 | 아스타파 우두머리 | `scipio/spain.js` |
+| 돈으로 모은 사천 명 | `hannoBaetis` | 루키우스 마르키우스, 에데콘 | 가데스의 한노 | `scipio/spain.js` |
+| 해협의 물살 | `carteia` | 라일리우스, 디기티우스 | 아데르발 | `scipio/spain.js` |
+| 호수 쪽 성벽의 밤 | `novaNight` | 디기티우스, 트레벨리우스 | 마고 | `scipio/spain.js` |
+| 인디빌리스의 마지막 싸움 | `indibilisLast` | 루키우스 렌툴루스, 만리우스 아키디누스 | 인디빌리스, 만도니우스 | `scipio/spain.js` |
+| 밤에 닿은 히포의 바닷가 | `hippoRaid` | 라일리우스, 디기티우스 | 히포 수비대장 | `scipio/africa.js` |
+| 성채에서 내려온 사다리 | `locriLadder` | 마르쿠스 세르기우스, 푸블리우스 마티에누스 | 로크리의 하밀카르 | `scipio/africa.js` |
+| 돌아온 왕자 | `thapsusRoad` | 마시니사, 마시바 | 라쿠마제스 | `scipio/africa.js` |
+| 갈라의 노병들 | `mezetulusField` | 마시니사, 갈라의 노병 | 메제툴루스, 라쿠마제스 | `scipio/africa.js` |
+| 발부스산의 좁은 골짜기 | `balbusValley` | 마시니사, 발부스의 목자 | 보카르 | `scipio/africa.js` |
+| 넷이 남은 강가 | `clupeaRiver` | 마시니사, 마시바 | 보카르 | `scipio/africa.js` |
+| 세 갈래로 흩어져라 | `threeSquadrons` | 마시니사, 갈라의 노병 | 시팍스, 베르미나 | `scipio/africa.js` |
+| 말에서 떨어진 왕 | `syphaxTaken` | 라일리우스, 마시니사 | 시팍스 | `scipio/africa.js` |
+| 마고의 마지막 전투 | `insubria` | 퀸크틸리우스 바루스, 코르넬리우스 케테구스 | 마고 | `scipio/africa.js` |
+| 사절의 배 | `envoyShip` | 루키우스 바이비우스, 디기티우스 | 함대장 하스드루발 | `scipio/zama.js` |
+| 산마루의 보급대 | `thermusConvoy` | 퀸투스 테르무스, 트레벨리우스 | 보급대장 | `scipio/zama.js` |
+| 페르가몬 성문 앞의 천 명 | `pergamonFirst` | 디오파네스, 아탈로스 | 셀레우코스, 갈라티아 기병대장 | `scipio/zama.js` |
+| 해 질 녘의 뒤쫓기 | `pergamonDusk` | 디오파네스, 아탈로스 | 갈라티아 기병대장, 셀레우코스 | `scipio/zama.js` |
+| 불 단지를 매단 배 | `myonnesus` | 아이밀리우스 레길루스, 에우다모스 | 폴릭세니다스 | `scipio/zama.js` |
+| 프뤼기아강의 천 기병 | `phrygiaRiver` | 그나이우스 도미티우스, 아탈로스 | 갈라티아 기병대장, 제욱시스 | `scipio/zama.js` |
+| 마그네시아의 안개 | `magnesia` | 루키우스 스키피오, 그나이우스 도미티우스, 에우메네스 왕 | 제욱시스, 셀레우코스 | `scipio/zama.js` |
+| 진영 앞의 아이밀리우스 | `magnesiaCamp` | 마르쿠스 아이밀리우스, 아르카가토스 | 안티오코스 | `scipio/zama.js` |
+
+함께 모아 둔 이야기: 나누어진 군대(`splitArmy`)
+
+## 오다 노부나가 편에서 뺀 것 (전투 32개, 이야기 3개)
+
+순서표: `data/archive/nobunaga.js`
+
+| 전투 | id | 이끈 장수 | 맞선 장수 | 전투 자료 |
+| --- | --- | --- | --- | --- |
+| 기요스 나카이치바 | `nakaichiba` | 시바타 가쓰이에, 오타 규이치 | 가와지리 사마노조, 오다 산미 | `nobunaga/early.js` |
+| 마루네와 와시즈의 새벽 | `marune` | 사쿠마 모리시게, 오다 겐바 | 도쿠가와 이에야스 | `nobunaga/early.js` |
+| 혼코쿠지를 지킨 사람들 | `honkokuji` | 아케치 미쓰히데 | 야쿠시지 구로자에몬 | `nobunaga/capital.js` |
+| 아자카의 성벽 | `azaka` | 하시바 히데요시, 다키가와 가즈마스 | 아자카 수비장 | `nobunaga/capital.js` |
+| 야스강과 오치쿠보 | `ochikubo` | 시바타 가쓰이에, 사쿠마 노부모리 | 롯카쿠 요시카타 | `nobunaga/capital.js` |
+| 우사야마 언덕의 세 사람 | `usayama` | 모리 요시나리, 오다 노부하루 | 아사쿠라 가게타케, 아자이 나가마사 | `nobunaga/capital.js` |
+| 가타타, 눈 속의 하룻밤 | `katata` | 사카이 마사히사 | 마에나미 도에몬 | `nobunaga/capital.js` |
+| 미노우라로 달린 백 기 | `minoura` | 하시바 히데요시 | 아자이 시치로 | `nobunaga/ring.js` |
+| 도라고젠산의 둑 | `toragoze` | 하시바 히데요시, 하시바 히데나가 | 아자이 시치로, 아사쿠라 선봉장 | `nobunaga/ring.js` |
+| 미카타가하라의 겨울 해 | `mikata` | 도쿠가와 이에야스, 히라테 나가마사 | 다케다 신겐, 야마가타 마사카게, 바바 노부하루 | `nobunaga/ring.js` |
+| 이마카타타의 호수 | `imakatata` | 아케치 미쓰히데 | 야마오카 고조인 | `nobunaga/ring.js` |
+| 요도 성의 맞붙이 | `yodo` | 호소카와 후지타카 | 이와나리 지카라 | `nobunaga/ring.js` |
+| 와카에의 마지막 미요시 | `wakae` | 사쿠마 노부모리 | 미요시 요시쓰구 | `nobunaga/ring.js` |
+| 도비노스산으로 돌아간 밤 | `tobinosu` | 사카이 다다쓰구 | 다케다 노부자네 | `nobunaga/tenka.js` |
+| 이와무라의 야습 | `iwamura` | 오다 노부타다, 가와지리 히데타카 | 아키야마 노부토모 | `nobunaga/tenka.js` |
+| 기즈강 어귀의 불 항아리 | `kizu1` | 마나베 시치사부로 | 고다마 나리히데 | `nobunaga/tenka.js` |
+| 가타오카의 두 형제 | `kataoka` | 호소카와 다다오키, 아케치 미쓰히데 | 모리 에비나 | `nobunaga/tenka.js` |
+| 시기산의 불 | `shigisan` | 오다 노부타다 | 마쓰나가 히사히데 | `nobunaga/tenka.js` |
+| 고즈키의 이레 | `kozuki` | 하시바 히데요시, 구로다 간베에 | 아카마쓰 마사노리, 우키타 나오이에 | `nobunaga/tenka.js` |
+| 구마노 앞바다의 큰 배 | `kumano` | 구키 요시타카, 다키가와 가즈마스 | 사이카 선장 | `nobunaga/last.js` |
+| 간키 성의 망루 | `kanki` | 오다 노부타다, 오다 노부타카 | 간키 민부 | `nobunaga/tenka.js` |
+| 기즈강 어귀, 다시 | `kizu2` | 구키 요시타카 | 고다마 나리히데 | `nobunaga/last.js` |
+| 단바의 구로이 성 | `tanba` | 아케치 미쓰히데 | 아카이 다다이에 | `nobunaga/last.js` |
+| 미키로 가는 군량 | `hirata` | 하시바 히데요시, 다니 오젠 | 벳쇼 하루사다 | `nobunaga/last.js` |
+| 조로즈카의 문 | `joroduka` | 다키가와 가즈마스 | 노무라 단고 | `nobunaga/last.js` |
+| 노노이치의 강 건너 | `nonoichi` | 시바타 가쓰이에, 사쿠마 모리마사 | 노노이치 수비장 | `nobunaga/last.js` |
+| 다카텐진의 마지막 밤 | `takatenjin` | 도쿠가와 이에야스 | 오카베 모토노부 | `nobunaga/last.js` |
+| 이가의 네 고을 | `iga` | 오다 노부카쓰 | 이가 고을 대장 | `nobunaga/last.js` |
+| 도리이 고개의 눈 | `torii` | 기소 요시마사 | 이마후쿠 지쿠젠 | `nobunaga/last.js` |
+| 다카토 성의 벚나무 | `takato` | 오다 노부타다, 모리 나가요시 | 니시나 모리노부, 오야마다 빗추 | `nobunaga/last.js` |
+| 가와나카지마의 봉기 | `naganuma` | 모리 나가요시 | 이모카와 지카마사 | `nobunaga/last.js` |
+| 니조의 새 궁 | `nijo` | 오다 노부타다, 이노코 효스케 | 아케치 미쓰타다, 아케치 히데미쓰 | `nobunaga/last.js` |
+
+함께 모아 둔 이야기: 마쓰나가의 두 아이(`twoBoys`), 미키 성의 노래(`mikiSong`), 돗토리의 굶주림(`tottoriHunger`)
+
+## 유비 편에서 뺀 것 (전투 32개, 이야기 2개)
+
+순서표: `data/archive/liubei.js`
+
+| 전투 | id | 이끈 장수 | 맞선 장수 | 전투 자료 |
+| --- | --- | --- | --- | --- |
+| 장비가 잃은 하비 | `xiapiNight` | 장비 | 조표, 여포 | `liubei/xu.js` |
+| 하비에 홀로 남은 관우 | `xiapiHill` | 관우 | 조조, 장료, 서황 | `liubei/xu.js` |
+| 만 군사 속의 안량 | `baimaYan` | 관우 | 안량 | `liubei/jing.js` |
+| 끊어진 북쪽 길 | `cutRoad` | 관우 | 이통, 만총 | `liubei/jing.js` |
+| 강릉성 뒤편 | `jianglingRear` | 장비, 주유 | 조인, 우금(牛金) | `liubei/jing.js` |
+| 장사의 늙은 활 | `changshaGate` | 관우 | 한현, 황충, 양령 | `liubei/jing.js` |
+| 계양의 조범 | `guiyang` | 조운 | 조범, 진응, 포륭 | `liubei/jing.js` |
+| 강 위의 아두 | `riverAdou` | 조운 | 주선 | `liubei/shu.js` |
+| 곽준의 한 해 | `jiameng` | 곽준 | 부금, 향존 | `liubei/shu.js` |
+| 심구의 뱃길 | `qingni` | 관우 | 문빙, 악진 | `liubei/fall.js` |
+| 강주의 엄안 | `jiangzhou` | 장비 | 엄안 | `liubei/shu.js` |
+| 조운의 바깥 물길 | `jiangyang` | 조운 | 강양을 지키는 장수 | `liubei/shu.js` |
+| 덕양 길의 장예 | `deyang` | 장비, 엄안 | 장예 | `liubei/shu.js` |
+| 관우의 여울 | `guanyuShallows` | 관우 | 감녕, 노숙 | `liubei/shu.js` |
+| 파군을 되찾다 | `bajun` | 황권 | 두호, 박호 | `liubei/han.js` |
+| 좁은 산길의 장합 | `wakou` | 장비 | 장합 | `liubei/han.js` |
+| 돌아오지 못한 하변 | `xiabian` | 오란, 마초 | 조홍, 조휴 | `liubei/han.js` |
+| 마명각의 잔도 | `mamingge` | 진식 | 서황 | `liubei/han.js` |
+| 온몸이 담력 | `emptyCamp` | 조운, 황충 | 조조, 서황, 허저 | `liubei/han.js` |
+| 방릉으로 간 맹달 | `fangling` | 맹달 | 괴기 | `liubei/han.js` |
+| 상용으로 간 유봉 | `shangyong` | 유봉, 맹달 | 신탐, 신의 | `liubei/han.js` |
+| 물에 잠긴 일곱 군 | `sevenArmies` | 관우 | 우금, 방덕 | `liubei/fall.js` |
+| 몇 판만 남은 번성 | `fancheng` | 관우 | 조인, 만총 | `liubei/fall.js` |
+| 5천으로 수만을 | `zizhong` | 이엄 | 마진, 고승 | `liubei/han.js` |
+| 네 무덤의 서황 | `sizhong` | 관우 | 서황, 은서, 주개 | `liubei/fall.js` |
+| 맥성에서 나가는 길 | `maicheng` | 관우, 관평 | 반장, 주연, 여몽, 마충(오) | `liubei/fall.js` |
+| 버림받은 상용 | `shangyongLost` | 유봉 | 맹달, 하후상, 서황 | `liubei/fall.js` |
+| 신도현의 에움 | `xindao` | 이엄 | 고정 | `liubei/han.js` |
+| 무협을 나서다 | `wuzigui` | 오반, 풍습 | 이이, 유아 | `liubei/fall.js` |
+| 이도에 갇힌 손환 | `yidao` | 장남 | 손환 | `liubei/fall.js` |
+| 영안에 온 조운 | `yongan` | 조운 | 서성, 반장 | `liubei/fall.js` |
+| 남안협의 황원 | `huangyuanRevolt` | 진홀, 정작, 양홍 | 황원 | `liubei/fall.js` |
+
+함께 모아 둔 이야기: 머리 잘리는 장군(`headlessGeneral`), 뼈를 긁는 소리(`boneScrape`)
+
+## 견훤 편에서 뺀 것 (전투 31개)
+
+순서표: `data/archive/gyeonhwon.js`
+
+| 전투 | id | 이끈 장수 | 맞선 장수 | 전투 자료 |
+| --- | --- | --- | --- | --- |
+| 지훤이 지킨 무주 | `mujuHold` | 지훤, 김총 | 왕건, 종희 | `gyeonhwon/youth.js` |
+| 오월로 가는 배 | `wuyueShip` | 오월 뱃길의 선장 | 왕건, 종희 | `gyeonhwon/sea.js` |
+| 진도의 물길 | `jindoIsle` | 진도 성주 | 왕건, 종희, 김언 | `gyeonhwon/sea.js` |
+| 아들들의 조물성 | `jomul924` | 수미강, 양검 | 애선, 왕충 | `gyeonhwon/kingdom.js` |
+| 연산진의 길환 | `yeonsanHold` | 길환 | 유금필, 홍유 | `gyeonhwon/kingdom.js` |
+| 임존성의 형적 | `imjonHold` | 형적 | 유금필, 윤선 | `gyeonhwon/kingdom.js` |
+| 용주를 지키다 | `yongjuHold` | 용주 성주 | 왕건, 신숭겸 | `gyeonhwon/kingdom.js` |
+| 운주 성주 긍준 | `unjuGate` | 긍준 | 왕건, 홍유 | `gyeonhwon/kingdom.js` |
+| 근품성에서 빠져나오다 | `geunpumFall` | 근품성 성주 | 왕건, 박수경 | `gyeonhwon/kingdom.js` |
+| 강주 바다의 윤빈 | `gangjuBay` | 윤빈 | 영창, 능식 | `gyeonhwon/kingdom.js` |
+| 임금을 돌려보낸 웅주 | `ungjuGuard` | 웅주 수비장 | 왕건, 배현경, 홍유 | `gyeonhwon/kingdom.js` |
+| 추허조와 대야성 | `chuheojoLast` | 추허조 | 김락, 재충 | `gyeonhwon/kingdom.js` |
+| 마리성의 깃발 | `suoLast` | 수오 | 왕건, 신숭겸 | `gyeonhwon/kingdom.js` |
+| 성산진의 색상 | `seongsan` | 김훤, 애식 | 색상 | `gyeonhwon/storm.js` |
+| 이총언의 외로운 성 | `byeokjinSiege` | 김훤, 한장 | 이영, 이총언 | `gyeonhwon/storm.js` |
+| 초팔성의 흥종 | `chopal` | 흥종 | 김상, 직량 | `gyeonhwon/storm.js` |
+| 무너지지 않는 삼년산성 | `samnyeonWall` | 삼년산성 수비장 | 왕건, 배현경, 홍유 | `gyeonhwon/storm.js` |
+| 독기진까지 쫓긴 길 | `dokgijin` | 김훤, 애식, 한장 | 유금필, 박술희 | `gyeonhwon/storm.js` |
+| 양산에 성을 쌓는 관흔 | `yangsanWork` | 관흔 | 왕충 | `gyeonhwon/storm.js` |
+| 막힌 나주 뱃길 | `najuSeaway` | 상귀, 상애 | 견서 | `gyeonhwon/storm.js` |
+| 되찾은 나주 | `najuBack` | 용검, 지훤 | 권직, 인일 | `gyeonhwon/storm.js` |
+| 등을 돌린 매곡 | `maegok` | 일모산성 성주 | 공직 | `gyeonhwon/late.js` |
+| 일모산성을 지키다 | `ilmosanHold` | 일모산성 성주 | 왕건, 공직 | `gyeonhwon/late.js` |
+| 예성강에 들어간 상귀 | `yeseongFire` | 상귀, 최견 | 정주 포구 대장 | `gyeonhwon/late.js` |
+| 저산도의 말 삼백 필 | `horseIsle` | 상귀, 최견 | 저산도 목마장 | `gyeonhwon/late.js` |
+| 대우도의 상애 | `daeudo` | 상애 | 만세 | `gyeonhwon/late.js` |
+| 발성의 고리 | `balseongRing` | 양검, 용검 | 박수경 | `gyeonhwon/late.js` |
+| 혜산성을 넘어 | `hyesan` | 신검 | 능장, 영주 | `gyeonhwon/late.js` |
+| 아불진의 나루 | `abuljin` | 신검, 금달 | 열궁, 총희 | `gyeonhwon/late.js` |
+| 사탄에 나타난 여든 명 | `eightyMen` | 신검 | 유금필 | `gyeonhwon/late.js` |
+| 자도에서 흩어지다 | `jadoEscape` | 신검, 금달, 환궁 | 유금필 | `gyeonhwon/late.js` |
+
+## 웰링턴 편에서 뺀 것 (전투 29개, 이야기 1개)
+
+순서표: `data/archive/wellington.js`
+
+| 전투 | id | 이끈 장수 | 맞선 장수 | 전투 자료 |
+| --- | --- | --- | --- | --- |
+| 사아군의 언 손 | `sahagun` | 억스브리지 | 세자르 드벨 | `wellington/portugal.js` |
+| 에슬라강의 추격기병 | `benavente` | 억스브리지 | 샤를 르페브르데누에트 | `wellington/portugal.js` |
+| 카카벨로스의 돌담 | `cacabelos` | 에드워드 패짓 | 오귀스트 콜베르, 피에르 메를 | `wellington/portugal.js` |
+| 라코루냐의 엘비냐 마을 | `corunna` | 존 무어, 존 호프 | 술트, 쥘리앵 메르메, 피에르 메를 | `wellington/portugal.js` |
+| 바르바 델 푸에르코의 다리 | `barbaPuerco` | 시드니 벡위스 | 클로드 페레 | `wellington/lines.js` |
+| 코아강의 외다리 | `coa` | 로버트 크로퍼드 | 네, 루이 루아종 | `wellington/lines.js` |
+| 바로사 언덕의 독수리 | `barrosa` | 토머스 그레이엄, 존 브라운 | 빅토르, 프랑수아 뤼팽, 장 르발 | `wellington/lines.js` |
+| 캄푸마요르의 달아난 기병 | `campoMayor` | 로버트 롱 | 빅토르 드 라투르모부르 | `wellington/lines.js` |
+| 알부에라의 비바람 | `albueraHill` | 윌리엄 베리스퍼드, 호세 데 사야스 | 술트, 장바티스트 지라르, 오노레 가장, 빅토르 드 라투르모부르 | `wellington/lines.js` |
+| 퓨질리어의 진격 | `albueraFusiliers` | 로리 콜, 대니얼 호턴, 윌리엄 잉글리스, 헨리 하딩 | 술트, 프랑수아 베를레, 장바티스트 지라르, 오노레 가장 | `wellington/lines.js` |
+| 우사그레의 다리 뒤 언덕 | `usagre` | 윌리엄 럼리 | 빅토르 드 라투르모부르, 앙드레 브롱 | `wellington/lines.js` |
+| 아로요의 아침밥 | `arroyo` | 힐 | 장바티스트 지라르, 앙드레 브롱 | `wellington/lines.js` |
+| 비야가르시아의 새벽 기병 | `villagarcia` | 스테이플턴 코튼, 존 가스파르 르마르샹 | 샤를 랄망, 앙드레 페레몽 | `wellington/spain.js` |
+| 알마라스의 배다리 | `almaraz` | 힐 | 오베르 | `wellington/spain.js` |
+| 모랄레스의 후사르 | `morales` | 콜쿤 그랜트 | 알렉상드르 디종 | `wellington/pyrenees.js` |
+| 산미얀의 바윗길 | `sanMillan` | 카를 폰 알텐 | 앙투안 모퀸 | `wellington/pyrenees.js` |
+| 오스마의 갈림길 | `osma` | 토머스 그레이엄 | 레유, 자크 사뤼 | `wellington/pyrenees.js` |
+| 톨로사의 닫힌 문 | `tolosa` | 토머스 그레이엄 | 막시밀리앵 푸아 | `wellington/pyrenees.js` |
+| 썰물의 산세바스티안 | `sebastianFirst` | 토머스 그레이엄 | 에마뉘엘 레 | `wellington/pyrenees.js` |
+| 마야 고개의 붉은 킬트 | `maya` | 존 캐머런 | 데를롱, 장 다르마냐크, 루이 압베, 장피에르 마랑생 | `wellington/pyrenees.js` |
+| 론세스바예스의 안개 | `roncesvalles` | 로리 콜, 존 빙 | 베르트랑 클로젤, 레유, 엘루아 토팽 | `wellington/pyrenees.js` |
+| 베운사의 힐 | `beunza` | 힐 | 데를롱, 장 다르마냐크, 루이 압베 | `wellington/pyrenees.js` |
+| 산세바스티안의 불타는 화약 | `sebastianLast` | 토머스 그레이엄, 제임스 리스 | 에마뉘엘 레 | `wellington/pyrenees.js` |
+| 베라 다리의 캐두 | `veraBridge` | 대니얼 캐두 | 뤼뱅 반데르마상 | `wellington/pyrenees.js` |
+| 아르캉그 교회 마당 | `arcangues` | 카를 폰 알텐 | 베르트랑 클로젤, 엘루아 토팽, 장피에르 마랑생 | `wellington/pyrenees.js` |
+| 아두르강 어귀의 로켓 | `adour` | 존 호프, 에드워드 스톱퍼드 | 마콩블, 피에르 투브노 | `wellington/france.js` |
+| 에르의 능선 | `aire` | 힐 | 장 아리스프, 외젠 비야트 | `wellington/france.js` |
+| 크루아도라드의 다리 | `croixDorade` | 허시 비비안 | 자크 비알 | `wellington/france.js` |
+| 바욘의 마지막 밤 | `bayonne` | 존 호프 | 피에르 투브노, 마콩블 | `wellington/france.js` |
+
+함께 모아 둔 이야기: 성벽 위의 무덤(`mooreGrave`)
+
+## 왕건 편에서 뺀 것 (전투 15개)
+
+순서표: `data/archive/wanggeon.js`
+
+| 전투 | id | 이끈 장수 | 맞선 장수 | 전투 자료 |
+| --- | --- | --- | --- | --- |
+| 등주를 지난 달고 | `dalgo` | 견권 | 달고 추장 | `wanggeon/founding.js` |
+| 조물군을 지킨 사람들 | `jomul1` | 왕충, 애선 | 수미강, 양검 | `wanggeon/founding.js` |
+| 연산진 | `yeonsanjin` | 유금필 | 길환 | `wanggeon/founding.js` |
+| 임존군 | `imjon` | 유금필 | 형적 | `wanggeon/founding.js` |
+| 강주 바다의 네 고을 | `gangjuSea` | 영창, 능식 | 윤빈 | `wanggeon/war.js` |
+| 대량성 | `daeryang` | 김락, 재충 | 추허조 | `wanggeon/war.js` |
+| 벽진군의 외로운 성 | `byeokjin` | 이영, 색상 | 후백제 선봉장 | `wanggeon/war.js` |
+| 남산의 꿈과 청주 | `cheongju928` | 유금필 | 김훤, 애식, 한장 | `wanggeon/hold.js` |
+| 양산에 쌓는 성 | `yangsan` | 왕충 | 관흔 | `wanggeon/hold.js` |
+| 의성부의 홍술 | `uiseong` | 홍술 | 견훤 | `wanggeon/hold.js` |
+| 견훤의 고향, 가은 | `gaeun` | 공훤 | 견훤 | `wanggeon/hold.js` |
+| 예성강의 사흘 | `yeseong` | 만세 | 상귀 | `wanggeon/unify.js` |
+| 귀양 온 장군의 배 | `gokdo` | 유금필 | 상애 | `wanggeon/unify.js` |
+| 사탄을 건넌 여든 명 | `satan` | 유금필 | 신검 | `wanggeon/unify.js` |
+| 자도에서 다시 만난 신검 | `jado` | 유금필 | 신검, 금달, 환궁 | `wanggeon/unify.js` |
+
+## 리처드 편에서 뺀 것 (전투 14개)
+
+순서표: `data/archive/richard.js`
+
+| 전투 | id | 이끈 장수 | 맞선 장수 | 전투 자료 |
+| --- | --- | --- | --- | --- |
+| 바르브지외의 주교 | `barbezieux` | 테오발드 샤보, 푸아티에의 장 주교 | 불그랭 타이유페르, 브라방 대장 | `richard/youth.js` |
+| 메르카디에의 등장 | `excideuil` | 메르카디에 | 엑시되유 성주 | `richard/crown.js` |
+| 활 세 자루 | `limassolFort` | 스티븐 드 터넘, 로제 드 아르쿠르, 기욤 뒤부아 | 리마솔 수비대장 | `richard/isle.js` |
+| 케리니아의 공주 | `kyrenia` | 기 드 뤼지냥, 로베르 드 터넘 | 키레니아 성주 | `richard/isle.js` |
+| 조프루아의 도끼 | `campDitch` | 조프루아, 샹파뉴의 앙리 | 알아딜, 타키 앗딘 | `richard/march.js` |
+| 레스터 백작의 말 | `leicesterRamla` | 레스터 백작 로버트 | 카이마즈 | `richard/holy.js` |
+| 피사와 제노바 | `pisaGenoa` | 피사 선장 | 부르고뉴의 위그, 콘라트 | `richard/holy.js` |
+| 미라벨 앞의 전리품 | `mirabel` | 야파 수비대장, 로베르 드 터넘 | 미라벨의 에미르 | `richard/holy.js` |
+| 다룸 너머 네 마장 | `beyondDarum` | 레스터 백작 로버트, 앙드레 드 쇼비니 | 베두인 족장 | `richard/holy.js` |
+| 예루살렘 성문 앞을 지나 | `jerusalemGates` | 글랜빌의 로저 | 예루살렘 성문의 에미르 | `richard/holy.js` |
+| 로베르 드 브뤼주의 돌출 | `brugesCharge` | 로베르 드 브뤼주, 생폴 백작 위그 | 딜디림 | `richard/holy.js` |
+| 세 번 떨어진 보두앵 | `carronConvoy` | 보두앵 르 카롱, 레스터 백작 로버트 | 산길의 에미르 | `richard/holy.js` |
+| 갑옷 입은 주교 | `beauvaisCaught` | 메르카디에, 윌리엄 마셜 | 보베 주교 필리프 | `richard/france.js` |
+| 플랑드르의 물길 | `arras` | 플랑드르의 보두앵 | 필리프 2세, 드로고 드 멜로 | `richard/france.js` |

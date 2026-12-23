@@ -337,7 +337,7 @@ export const andely = fight('바위 성의 돌을 지켜라', 'capet', `
   .....rrr...f.
   ff....rr....f`, {
   me: [['richard', 3, 3], ['welshCaptain', 4, 3]],
-  foe: [['beauvais', 11, 3, 6, 'hold'], ['spear', 8, 3], ['infantry', 8, 2], ['infantry', 8, 4], ['cavalry', 9, 1], ['cavalry', 9, 5], ['archer', 9, 3], ['archer', 9, 7], ['cavalry', 11, 5, 0, 'hold'], ['spear', 10, 4]],
+  foe: [['beauvais', 11, 3, 6, 'hold'], ['spear', 8, 3, 0, 'guard'], ['infantry', 8, 2, 0, 'guard'], ['infantry', 8, 4, 0, 'guard'], ['cavalry', 9, 1], ['cavalry', 9, 5], ['archer', 9, 3, 0, 'guard'], ['archer', 9, 7, 0, 'guard'], ['cavalry', 11, 5, 0, 'hold'], ['spear', 10, 4, 0, 'guard']],
   size: [6, 7], spots: [[4, 2], [4, 4], [3, 2], [3, 4], [2, 5], [3, 5]], choose: 'mercadier marshalW chauvigny turnhamR leicesterR desRoches miloPin blondelN hubertW welshCaptain',
   win: { hold: 10 },
   turns: [
@@ -359,7 +359,7 @@ export const saintValery = fight('생발레리의 배', 'capet', `
   ......cc.c...
   f........f..f`, {
   me: [['richard', 1, 5]],
-  foe: [['valeryCaptain', 9, 5, 5, 'hold'], ['spear', 7, 5, 0, 'guard'], ['archer', 7, 4, 0, 'guard'], ['archer', 7, 6, 0, 'guard'], ['infantry', 5, 4], ['infantry', 5, 6], ['cavalry', 4, 7], ['cavalry', 11, 5, 0, 'hold'], ['infantry', 8, 3, 0, 'hold']],
+  foe: [['valeryCaptain', 9, 5, 5, 'hold'], ['spear', 7, 5, 0, 'guard'], ['archer', 7, 4, 0, 'guard'], ['archer', 7, 6, 0, 'guard'], ['infantry', 5, 4, 0, 'guard'], ['infantry', 5, 6, 0, 'guard'], ['cavalry', 4, 7], ['cavalry', 11, 5, 0, 'hold'], ['infantry', 8, 3, 0, 'hold']],
   names: LORDS,
   size: [5, 6], spots: [[1, 4], [1, 6], [2, 5], [0, 5], [0, 4]], choose: LATE,
   win: 'valeryCaptain',
@@ -496,7 +496,7 @@ export const vernon = fight('예순 사람의 꼬리잡기', 'capet', `
   ff.........ff
   fff...f...fff`, {
   me: [['richard', 1, 4]],
-  foe: [['drogoMello', 10, 4, 6], ['infantry', 7, 4], ['infantry', 7, 3], ['infantry', 7, 5], ['cavalry', 9, 2], ['cavalry', 9, 6], ['spear', 9, 3], ['spear', 9, 5], ['archer', 10, 2], ['cavalry', 11, 4, 0, 'hold']],
+  foe: [['drogoMello', 10, 4, 6], ['infantry', 7, 4, 0, 'guard'], ['infantry', 7, 3, 0, 'guard'], ['infantry', 7, 5, 0, 'guard'], ['cavalry', 9, 2], ['cavalry', 9, 6], ['spear', 9, 3, 0, 'guard'], ['spear', 9, 5, 0, 'guard'], ['archer', 10, 2, 0, 'guard'], ['cavalry', 11, 4, 0, 'hold']],
   size: [5, 6], spots: [[1, 3], [1, 5], [0, 4], [2, 4], [0, 3]], choose: LATE,
   win: 'drogoMello',
   turns: [
