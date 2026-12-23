@@ -8,10 +8,11 @@ const SMALL = 24;
 const GAP = 4;
 const DOT = 5;
 const ROUNDS = 60;
-const MORE = 900; // 겹치는 이름이 남으면 여기까지 더 해 본다.
-const STUCK = 1000;
-const TANGLED = 500; // 선만 엇갈리고 이름은 겹치지 않는 자리
+const SHAKES = 60; // 엉킨 이름을 떼었다가 다시 놓아 보는 횟수
+const TANGLED = 150 ** 2; // 선 하나가 엇갈리는 것을 150만큼 멀어지는 것과 같게 본다.
+const BLOCKED = 1e7; // 이름끼리 겹치는 자리
 const REACH = 120;
+const NEAR = 40;
 // 글꼴이 달라도 겹치지 않게 이름표의 너비를 글자 수로 정한다.
 const labelWidth = (name, small = false) =>
   [...name].reduce((sum, one) => sum + (one === ' ' ? 5 : small ? 13 : 15), small ? 10 : 18);
@@ -19,64 +20,101 @@ const labelWidth = (name, small = false) =>
 const overlaps = (a, b, gap = 0) =>
   a.x < b.x + b.w + gap && b.x < a.x + a.w + gap && a.y < b.y + b.h + gap && b.y < a.y + a.h + gap;
 
-const side = (px, py, qx, qy, rx, ry) => Math.sign((qx - px) * (ry - py) - (qy - py) * (rx - px));
-// 선 (a, b)와 (c, d)가 엇갈리는가
+// 점 (cx, cy)와 (dx, dy)가 선 (a, b)를 사이에 두고 갈라져 있고, 그 반대도 그러하면 두 선은 엇갈린다.
+const turn = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+const splits = (one, other) => (one >= 0) !== (other >= 0);
 const cross = (ax, ay, bx, by, cx, cy, dx, dy) =>
-  side(ax, ay, bx, by, cx, cy) !== side(ax, ay, bx, by, dx, dy) && side(cx, cy, dx, dy, ax, ay) !== side(cx, cy, dx, dy, bx, by);
-const crosses = ([a, b], [c, d]) => cross(a.x, a.y, b.x, b.y, c.x, c.y, d.x, d.y);
-// 선이 네모의 대각선 가운데 하나를 지나는가
-const cutsBox = ([a, b], { x, y, w, h }) => cross(a.x, a.y, b.x, b.y, x, y, x + w, y + h) || cross(a.x, a.y, b.x, b.y, x + w, y, x, y + h);
+  splits(turn(ax, ay, bx, by, cx, cy), turn(ax, ay, bx, by, dx, dy)) && splits(turn(cx, cy, dx, dy, ax, ay), turn(cx, cy, dx, dy, bx, by));
+// 점에서 이름표로 이은 선이 네모의 대각선 가운데 하나를 지나는가
+const cutsBox = (pin, spot, { x, y }, { w, h }) =>
+  cross(pin.x, pin.y, spot.toX, spot.toY, x, y, x + w, y + h) || cross(pin.x, pin.y, spot.toX, spot.toY, x + w, y, x, y + h);
 
 // 점 둘레에서 이름표를 놓아 볼 자리. 점에 가까운 것부터다.
-function spotsAround({ x, y, w, h, frame }) {
+function spotsAround({ x, y, w, h, frame }, dots) {
   const spots = [];
   for (let left = -w - REACH; left <= REACH; left += 6) {
     for (let top = -h - REACH; top <= REACH; top += 6) {
       const box = { x: Math.round(x + left), y: Math.round(y + top), w, h };
       const inside = box.x >= frame.x + 2 && box.y >= frame.y + 2 && box.x + w <= frame.x + frame.w - 2 && box.y + h <= frame.y + frame.h - 2;
       const far = Math.hypot(Math.max(left, 0, -left - w), Math.max(top, 0, -top - h));
-      if (inside && far >= DOT) spots.push({ box, far, line: [{ x, y }, { x: box.x + w / 2, y: box.y + h / 2 }] });
+      // 먼 자리는 듬성듬성 본다.
+      const sparse = far > NEAR && ((left + w) % 12 || (top + h) % 12);
+      if (inside && !sparse && far >= DOT && !dots.some((dot) => overlaps(box, dot))) spots.push({ x: box.x, y: box.y, toX: box.x + w / 2, toY: box.y + h / 2, cost: far ** 2 });
     }
   }
-  return spots.sort((a, b) => a.far - b.far);
+  // 놓을 곳이 하나도 없으면 점 위에 겹쳐 놓는다.
+  spots.push({ x: x - w / 2, y: y - h / 2, toX: x, toY: y, cost: BLOCKED });
+  return spots.sort((a, b) => a.cost - b.cost);
 }
 
 // 점마다 이름표를 놓는다. 이름표끼리, 이름표와 점, 이음줄이 서로 겹치지 않는다.
-// 먼저 놓은 이름표가 좋은 자리를 차지하므로, 가장 멀리 밀려난 것을 앞 차례로 옮겨 가며 여러 번 해 보고 가장 나은 것을 쓴다.
+// 하나씩 놓은 뒤 저마다 더 나은 자리로 옮긴다. 그래도 엉킨 것이 남으면 그 이름과 이웃을 떼었다가 다시 놓아 보고 나아질 때만 받아들인다.
 // pins: [{ x, y, w, h, frame }], w와 h는 이름표 크기이고 frame은 이름표가 들어갈 네모다. 돌려주는 값은 pins와 같은 차례의 { x, y, w, h }다.
 export function placeLabels(pins) {
   const dots = pins.map(({ x, y }) => ({ x: x - DOT, y: y - DOT, w: DOT * 2, h: DOT * 2 }));
-  const spots = new Map(pins.map((pin) => [pin, spotsAround(pin).filter(({ box }) => !dots.some((dot) => overlaps(box, dot)))]));
-  const free = (spot, placed) => !placed.some((one) => overlaps(spot.box, one.box, GAP));
-  const tangled = (spot, placed) => placed.some((one) => crosses(spot.line, one.line) || cutsBox(spot.line, one.box) || cutsBox(one.line, spot.box));
-  let best = { cost: Infinity };
-  let order = pins;
-  let seed = 1;
-  for (let round = 0; round < (best.cost < TANGLED ** 2 ? ROUNDS : MORE); round += 1) {
-    const placed = [];
-    let cost = 0;
-    // 자리가 없으면 선이 엇갈리게 놓고, 그마저 없으면 점 위에 겹쳐 놓는다. 이미 찾은 것보다 못해지면 남은 이름은 놓지 않고 다음 차례로 넘어간다.
-    for (const pin of order) {
-      let loose;
-      const spot = spots.get(pin).find((one) => {
-        if (!free(one, placed)) return false;
-        loose ??= { ...one, far: TANGLED + one.far };
-        return !tangled(one, placed);
-      }) ?? loose
-        ?? { box: { x: pin.x - pin.w / 2, y: pin.y - pin.h / 2, w: pin.w, h: pin.h }, line: [pin, pin], far: STUCK };
-      placed.push({ ...spot, pin });
-      cost += spot.far ** 2;
-      if (cost >= best.cost) break;
+  const choices = pins.map((pin) => spotsAround(pin, dots));
+  let at = pins.map(() => null);
+
+  // 이름표 i를 spot에 놓을 때 드는 값. 가까운 이웃부터, 값싼 겹침 검사부터 해서 limit에 이르면 그만 센다.
+  const others = pins.map((pin, i) => pins.map((_, k) => k).filter((k) => k !== i).sort((a, b) => Math.hypot(pins[a].x - pin.x, pins[a].y - pin.y) - Math.hypot(pins[b].x - pin.x, pins[b].y - pin.y)));
+  const costOf = (i, spot, limit = Infinity) => {
+    const pin = pins[i];
+    let cost = spot.cost;
+    for (const k of others[i]) {
+      const there = at[k];
+      if (there && spot.x < there.x + pins[k].w + GAP && there.x < spot.x + pin.w + GAP && spot.y < there.y + pins[k].h + GAP && there.y < spot.y + pin.h + GAP) cost += BLOCKED;
+      if (cost >= limit) return cost;
     }
-    if (cost < best.cost) best = { cost, placed };
-    const { pin: worst } = placed.reduce((a, b) => (b.far > a.far ? b : a));
-    // 세 번에 한 번은 차례를 크게 섞는다. 늘 같은 수를 쓰므로 결과도 늘 같다.
+    for (const k of others[i]) {
+      const there = at[k];
+      if (there && (cross(pin.x, pin.y, spot.toX, spot.toY, pins[k].x, pins[k].y, there.toX, there.toY) || cutsBox(pin, spot, there, pins[k]) || cutsBox(pins[k], there, spot, pin))) cost += TANGLED;
+      if (cost >= limit) return cost;
+    }
+    return cost;
+  };
+  // 가까운 자리부터 보므로, 거리만으로 이미 못한 자리에 이르면 그만 본다.
+  const settle = (i) => {
+    let best = at[i];
+    let least = best ? costOf(i, best) : Infinity;
+    for (const spot of choices[i]) {
+      if (spot.cost >= least) break;
+      const cost = costOf(i, spot, least);
+      if (cost < least) [best, least] = [spot, cost];
+    }
+    const moved = best !== at[i];
+    at[i] = best;
+    return moved;
+  };
+  const settleAll = () => {
+    for (let round = 0; round < 8; round += 1) if (!pins.map((_, i) => settle(i)).some(Boolean)) break;
+  };
+  const total = () => pins.reduce((sum, _, i) => sum + at[i].cost + (costOf(i, at[i]) - at[i].cost) / 2, 0);
+
+  // 둘레가 붐비는 이름부터 놓는다.
+  const crowd = pins.map(({ x, y }) => pins.filter((other) => Math.hypot(other.x - x, other.y - y) < REACH).length);
+  const order = pins.map((_, i) => i).sort((a, b) => crowd[b] - crowd[a]);
+  order.forEach(settle);
+  settleAll();
+  let least = total();
+  let seed = 1;
+  for (let shake = 0; shake < SHAKES; shake += 1) {
+    const kept = [...at];
+    const bad = order.filter((i) => costOf(i, at[i]) >= TANGLED);
+    if (!bad.length) break;
+    // 늘 같은 수를 쓰므로 결과도 늘 같다.
     seed = (seed * 48271) % 2147483647;
-    const cut = round % 3 === 2 ? seed % pins.length : 0;
-    const mixed = [...order.slice(cut), ...order.slice(0, cut).reverse()];
-    order = [worst, ...mixed.filter((pin) => pin !== worst)];
+    const one = bad[seed % bad.length];
+    const near = order.filter((i) => i !== one).sort((a, b) => Math.hypot(at[a].toX - pins[one].x, at[a].toY - pins[one].y) - Math.hypot(at[b].toX - pins[one].x, at[b].toY - pins[one].y));
+    const again = [one, ...near.slice(0, 2 + (seed % 5))];
+    for (const i of again) at[i] = null;
+    if (seed % 2) again.reverse();
+    again.forEach(settle);
+    settleAll();
+    const cost = total();
+    if (cost < least) least = cost;
+    else at = kept;
   }
-  return pins.map((pin) => best.placed.find((one) => one.pin === pin).box);
+  return pins.map(({ w, h }, i) => ({ x: at[i].x, y: at[i].y, w, h }));
 }
 
 // 폭이 width인 창을 어디에 두면 점이 가장 많이 보이는지 찾는다.
