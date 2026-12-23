@@ -11,6 +11,7 @@ import { steps as saladinSteps } from './scenario-saladin.js';
 import { steps as jeanneSteps } from './scenario-jeanne.js';
 import { steps as wanggeonSteps } from './scenario-wanggeon.js';
 import { steps as nobunagaSteps } from './scenario-nobunaga.js';
+import { steps as guanyuSteps } from './scenario-guanyu.js';
 import { steps as gyeonhwonSteps } from './scenario-gyeonhwon.js';
 import { steps as vercingetorixSteps } from './scenario-vercingetorix.js';
 import { steps as scipioSteps } from './scenario-scipio.js';
@@ -343,5 +344,19 @@ export const chronicles = [
     note: '성에서 쫓겨난 청년이 왕이라 불리고, 온 갈리아의 대장이 되어 카이사르와 겨룬 한 해의 이야기. 카이사르 편의 게르고비아와 알레시아를 성안에서 다시 만난다. 그가 직접 싸우거나 지휘한 전투만 담은 짧은 열전이다',
     saveKey: 'yeoljeon-vercingetorix',
     steps: vercingetorixSteps,
+  },
+  {
+    id: 'guanyu',
+    name: '관우',
+    years: '162?~220년',
+    life: [162, 220],
+    home: { name: '해현', lon: 110.9, lat: 34.9 },
+    era: '중국 삼국 시대',
+    place: '탁군, 하비, 백마, 다섯 관문, 형주, 번성, 맥성',
+    about: '조조의 후대를 뿌리치고 옛 주인에게 돌아간, 의리로 이름난 유비의 맹장.',
+    side: 'shu',
+    note: '고향을 떠난 사람이 유비를 만나 술이 식기 전에 돌아오고, 만 군사 속에서 안량을 베고, 다섯 관문을 지나 형제에게 돌아가는 이야기. 번성을 물에 잠기게 한 뒤 맥성에 이르기까지, 『삼국지』의 관우와 『삼국지연의』의 관우를 갈라서 보여 준다. 유비 편의 싸움 열한 개를 관우의 자리에서 다시 만난다',
+    saveKey: 'yeoljeon-guanyu',
+    steps: guanyuSteps,
   },
 ];
