@@ -1,0 +1,129 @@
+import { clearArtCache, fillArt, portraitName } from '../art/index.js';
+import { EXP } from '../battle/growth.js';
+import { SIDES, TACTICS, TYPES } from '../battle/rules.js';
+import { createUnit } from '../battle/state.js';
+import { sayingOf } from '../album.js';
+
+// 도감을 추려 보는 방법
+export const FILTERS = [
+  ['all', '모두', () => true],
+  ['owned', '내 장수', ({ owned }) => owned],
+  ['ally', '우리 편', ({ owned, ally }) => ally && !owned],
+  ['foe', '적', ({ foe }) => foe],
+];
+
+const marksOf = ({ owned, ally, foe }) => [owned && '내 장수', ally && !owned && '우리 편 해 봄', foe && '적으로 만남'].filter(Boolean);
+const unitOf = ({ id, side, level }, officers, roster) => createUnit({ officer: id, side, level }, officers, roster);
+
+// 보이는 카드의 초상화만 그린다. 수백 명을 한꺼번에 그리면 화면이 멈춘다.
+export function drawWhenSeen(root) {
+  let drawn = 0;
+  const watcher = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) {
+        target.width = 1;
+        continue;
+      }
+      fillArt(target, target.dataset.art, 48);
+      if ((drawn += 1) % 100 === 0) clearArtCache();
+    }
+  }, { rootMargin: '300px' });
+  for (const canvas of root.querySelectorAll('canvas[data-art]')) watcher.observe(canvas);
+  return () => {
+    watcher.disconnect();
+    clearArtCache();
+  };
+}
+
+function makeTile(one, { name, type }) {
+  const tile = document.createElement('button');
+  tile.type = 'button';
+  tile.className = one.owned ? 'tile' : 'tile met';
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.dataset.art = portraitName({ officer: one.id, side: one.side });
+  const text = document.createElement('span');
+  const heading = document.createElement('strong');
+  heading.textContent = name;
+  text.append(heading, ...[`${TYPES[type].name} 레벨\u00a0${one.level}`, ...marksOf(one).map((mark) => mark.replaceAll(' ', '\u00a0'))].map((line) => {
+    const small = document.createElement('small');
+    small.textContent = line;
+    return small;
+  }));
+  tile.append(canvas, text);
+  return tile;
+}
+
+// 열전마다 묶은 장수 카드들. open(장수)은 상세 정보를 연다.
+export function albumCards(list, { officers, books, open }) {
+  return books.flatMap((book) => {
+    const here = list.filter((one) => one.book === book);
+    if (!here.length) return [];
+    const heading = document.createElement('h2');
+    heading.textContent = `${book.name} 편 · ${here.length}명`;
+    return [heading, ...here.map((one) => {
+      const card = makeTile(one, officers[one.id]);
+      card.addEventListener('click', () => open(one));
+      return card;
+    })];
+  });
+}
+const named = (types) => types.map((id) => TYPES[id].name).join(', ');
+// 전투 이름을 열전마다 묶는다.
+function battlesOf(places) {
+  const books = new Map();
+  for (const one of places) books.set(one.book, [...(books.get(one.book) ?? []), one]);
+  return [...books].map(([book, ones]) => {
+    const titles = [...new Set(ones.map(({ title }) => title))];
+    return `${book.name} 편: ${titles.slice(0, 12).join(', ')}${titles.length > 12 ? ` 외 ${titles.length - 12}개` : ''}`;
+  });
+}
+
+// 상세 정보. [제목, 줄들]의 목록
+export function profileOf(one, officers, owned) {
+  const unit = unitOf(one, officers, owned);
+  const type = TYPES[unit.type];
+  const weak = Object.keys(TYPES).filter((id) => TYPES[id].strong?.includes(unit.type) && !['panok', 'turtle', 'seki', 'atake', 'trireme', 'quinquereme'].includes(id));
+  const tactics = Object.entries(unit.tactics).map(([id, count]) => `${TACTICS[id].name} ${count}번`);
+  const saying = sayingOf(one.id, one.seen);
+  const [together, against] = [true, false].map((mine) => battlesOf(one.seen.filter((place) => place.mine === mine)));
+  return [
+    ['소속', [one.data.sideNames?.[one.side] ?? SIDES[one.side].name]],
+    ['인물', [one.owned && one.book.id === one.id && one.book.about].filter(Boolean)],
+    ['능력', [
+      `레벨 ${unit.level}${one.owned ? ` · 경험치 ${unit.exp}/${EXP.level}` : ` (${one.ally ? '우리 편일 때' : '적일 때'} 가장 높던 레벨)`}`,
+      `병력\u00a0${unit.maxTroops} · 공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
+      `책략: ${tactics.join(', ') || '없음'}`,
+    ]],
+    ['병과', [
+      `${type.name} · 이동 ${type.move}칸 · 공격 거리 ${type.range}칸`,
+      ...(type.strong ? [`강한 상대: ${named(type.strong)}`] : []),
+      ...(weak.length ? [`약한 상대: ${named(weak)}`] : []),
+    ]],
+    ['남긴 말', saying ? [saying.text, `『${saying.book}』에서`] : []],
+    ['함께 싸운 전투', together.length ? together : one.ally ? ['우리 편으로 싸웠어요. 도감이 생기기 전이라 전투 이름은 남아 있지 않아요.'] : []],
+    ['적으로 만난 전투', against.length ? [...(one.ally || one.owned ? [`적일 때 가장 높던 레벨 ${one.foeLevel}`] : []), ...against] : []],
+  ].filter(([, lines]) => lines.length);
+}
+
+export function showProfile({ dialog, art, name, marks, facts }, one, officers, owned) {
+  dialog.classList.toggle('met', !one.owned);
+  fillArt(art, portraitName({ officer: one.id, side: one.side }), 112);
+  name.textContent = officers[one.id].name;
+  marks.replaceChildren(...marksOf(one).map((text) => {
+    const mark = document.createElement('li');
+    mark.textContent = text;
+    return mark;
+  }));
+  facts.replaceChildren(...profileOf(one, officers, owned).flatMap(([title, lines]) => {
+    const term = document.createElement('dt');
+    term.textContent = title;
+    return [term, ...lines.map((line) => {
+      const text = document.createElement('dd');
+      text.textContent = line;
+      return text;
+    })];
+  }));
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+}

@@ -528,7 +528,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   }
 
   async function open(next, resumed = false) {
-    onOpen();
+    onOpen(next);
     auto = false;
     state = null;
     menu.disabled = true;
@@ -598,7 +598,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   });
 
   // 전투를 시작하고, 이기면 결과를 돌려준다. 지면 이길 때까지 다시 한다.
-  // choose(전에 고른 장수)는 출전 장수를 고르게 하고, onOpen은 전투 화면을 연다.
+  // choose(전에 고른 장수)는 출전 장수를 고르게 하고, onOpen(전투 상태)은 전투 화면을 연다.
   // onLose(장수들의 레벨과 경험치)는 질 때마다 부른다.
   function play(nextData, { saved = null, roster: grown = {}, choose: ask, onOpen: show, onSave: save = () => {}, onLose: lose = () => {} }) {
     data = nextData;

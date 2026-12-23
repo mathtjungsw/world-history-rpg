@@ -1,15 +1,14 @@
 import { fillArt, portraitName } from './art/index.js';
 import { describeReport } from './battle/events.js';
-import { EXP } from './battle/growth.js';
 import { withGuests } from './battle/muster.js';
-import { createUnit } from './battle/state.js';
+import { appearances, createAlbum, listAlbum } from './album.js';
 import { createCollection, finalRoster, strongest } from './collection.js';
 import { SLOTS, catchUp, createSave, isWon } from './save.js';
 import { createBattleScreen } from './ui/battle-screen.js';
 import { showMap, showTimeline } from './ui/atlas.js';
 import { showChoices } from './ui/choices.js';
 import { createMusterScreen } from './ui/muster-screen.js';
-import { makeCard } from './ui/officer-card.js';
+import { FILTERS, albumCards, drawWhenSeen, showProfile } from './ui/album-screen.js';
 import { createStoryScreen } from './ui/story-screen.js';
 
 const NO_STORAGE = '이 브라우저에서는 진행이 저장되지 않아요. 창을 닫으면 처음부터 시작해요.';
@@ -18,7 +17,7 @@ const savedTime = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeri
 
 // 처음 화면에서 열전을 고르고, 정해진 순서대로 이야기와 전투를 잇는다.
 export function startApp({ chronicles, officers, people, elements, storage, installer, updater }) {
-  const { body, title, menu } = elements;
+  const { body, title, menu, profile } = elements;
   const story = createStoryScreen({ people, elements: elements.story, onMenu: () => openMenu() });
   const muster = createMusterScreen({ officers, elements: elements.muster, onMenu: () => openMenu() });
   const battle = createBattleScreen({ officers, story, elements: elements.battle, onMenu: () => openMenu() });
@@ -30,9 +29,11 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
 
   // 예전 판에서 끝까지 본 열전의 주인공도 얻는다.
   const collection = createCollection(storage, books.map(({ id }) => id));
+  const album = createAlbum(storage);
   for (const { save, ...one } of books) {
     for (const slot of [undefined, ...SLOTS]) {
       const saved = save.load(slot);
+      if (saved) album.recall(one, officers, saved);
       if (saved?.step === 'end') collection.add(finalRoster(one, officers, saved.roster));
     }
   }
@@ -68,12 +69,16 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
         const data = withGuests(step.battle, officers, owned);
         const learn = (roster) => {
           collection.grow(roster);
+          album.grow(roster);
           return { battle: null, roster: { ...book.progress.roster, ...roster } };
         };
         const { roster, ...report } = await battle.play(data, {
           saved: book.progress.battle,
           roster: strongest(book.progress.roster, owned),
-          onOpen: () => showScreen('battle'),
+          onOpen: (state) => {
+            showScreen('battle');
+            album.meet(step.id, state);
+          },
           choose: (before) => {
             showScreen('muster');
             return muster.pick(data, strongest(book.progress.roster, owned), owned, before);
@@ -108,8 +113,10 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
 
   // ---- 처음 화면
 
-  // cards: 보여 줄 장수 카드, views: 위에 나란히 놓는 보기 버튼 [{ label, on, run }], atlas: 지도나 연대표를 그리는 함수
-  function showTitle({ home = false, heading, note = '', art = '', cards = [], views = [], atlas = null, items }) {
+  let unwatch = () => {}; // 지난 카드의 초상화를 그만 살핀다
+
+  // cards: 보여 줄 장수 카드, broad: 넓게 펼칠지, views: 위에 나란히 놓는 보기 버튼 [{ label, on, run }], atlas: 지도나 연대표를 그리는 함수
+  function showTitle({ home = false, heading, note = '', art = '', cards = [], broad = false, views = [], atlas = null, items }) {
     showScreen('title');
     atHome = home;
     title.heading.textContent = heading;
@@ -128,12 +135,14 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
       });
       return button;
     }));
-    title.heading.parentElement.classList.toggle('broad', Boolean(atlas));
+    title.heading.parentElement.classList.toggle('broad', broad || Boolean(atlas));
     title.atlas.hidden = !atlas;
     title.atlas.replaceChildren();
     atlas?.(title.atlas);
     title.officers.hidden = !cards.length;
+    unwatch();
     title.officers.replaceChildren(...cards);
+    unwatch = drawWhenSeen(title.officers);
     showChoices(title.choices, items);
     title.heading.closest('section').scrollTop = 0;
   }
@@ -153,20 +162,29 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: () => begin(going, latest(going)) }] : []),
         { label: '열전 선택', primary: !going, run: () => showBooks() },
-        ...(count ? [{ label: `내 장수 ${count}명`, run: showOfficers }] : []),
+        { label: '장수 도감', tag: count ? `내 장수 ${count}명` : '', run: () => showAlbum() },
         ...(installer.ready() ? [{ label: '앱으로 설치', run: installer.install }] : []),
         refresh(!going || going.save.available()),
       ],
     });
   }
 
-  function showOfficers() {
+  let places = null; // 장수마다 나오는 전투. 도감을 처음 열 때 모은다
+
+  function showAlbum(filter = 'all') {
+    places ??= appearances(books, officers);
     const owned = collection.all();
+    const list = listAlbum(album.all(), owned, places);
+    const some = (id) => list.filter(FILTERS.find(([one]) => one === id)[2]);
+    const shown = some(filter);
     showTitle({
-      heading: '내 장수',
-      note: '열전을 끝까지 보면 그 주인공을 얻어요. 어느 열전의 전투에든 선택 장수로 데려갈 수 있어요.',
-      cards: Object.keys(owned).filter((officer) => officers[officer])
-        .map((officer) => makeCard('div', createUnit({ officer, side: people[officer].side, level: 1 }, officers, owned), `경험치\n${owned[officer].exp}/${EXP.level}`)),
+      heading: '장수 도감',
+      note: filter === 'owned' && list.length ? '열전을 끝까지 보면 그 주인공을 얻어요. 어느 열전의 전투에든 선택 장수로 데려갈 수 있어요.'
+        : list.length ? '색이 있는 장수가 내 장수예요. 회색은 함께 싸워 봤거나 적으로 만난 장수예요. 누르면 자세히 볼 수 있어요.'
+        : '아직 만난 장수가 없어요. 전투를 하면 우리 편으로 싸운 장수와 적으로 만난 장수가 여기에 모여요.',
+      views: list.length ? FILTERS.map(([id, label]) => ({ label: `${label}\n${some(id).length}명`, on: id === filter, run: () => showAlbum(id) })) : [],
+      broad: true,
+      cards: albumCards(shown, { officers, books, open: (one) => showProfile(profile, one, officers, owned) }),
       items: [{ label: '뒤로', run: showHome }],
     });
   }
@@ -295,6 +313,7 @@ export function startApp({ chronicles, officers, people, elements, storage, inst
     ]);
   }
 
+  profile.close.addEventListener('click', () => profile.dialog.close());
   fillArt(title.scene, 'scene:camp', 96, 1);
   installer.onChange = () => { if (atHome) showHome(); };
   updater.onChange = () => {
