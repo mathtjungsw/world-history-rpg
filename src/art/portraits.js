@@ -14,6 +14,7 @@ import { ROME } from './portraits-rome.js';
 import { JEANNE } from './portraits-jeanne.js';
 import { NOBUNAGA } from './portraits-nobunaga.js';
 import { WANGGEON } from './portraits-wanggeon.js';
+import { WASHINGTON } from './portraits-washington.js';
 import { SALADIN } from './portraits-saladin.js';
 import { WEST } from './portraits-west.js';
 import { flat } from './terrain.js';
@@ -505,7 +506,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA };
+const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON };
 
 export const PORTRAITS = Object.keys(ALL);
 

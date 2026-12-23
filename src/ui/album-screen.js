@@ -83,7 +83,7 @@ function battlesOf(places) {
 export function profileOf(one, officers, owned) {
   const unit = unitOf(one, officers, owned);
   const type = TYPES[unit.type];
-  const weak = Object.keys(TYPES).filter((id) => TYPES[id].strong?.includes(unit.type) && !['panok', 'turtle', 'seki', 'atake', 'trireme', 'quinquereme', 'nuseon', 'kwaeseon', 'tekko'].includes(id));
+  const weak = Object.keys(TYPES).filter((id) => TYPES[id].strong?.includes(unit.type) && !['panok', 'turtle', 'seki', 'atake', 'trireme', 'quinquereme', 'nuseon', 'kwaeseon', 'tekko', 'frigate', 'liner'].includes(id));
   const tactics = Object.entries(unit.tactics).map(([id, count]) => `${TACTICS[id].name} ${count}번`);
   const saying = sayingOf(one.id, one.seen);
   // 편 이름이 바뀌는 열전이 있어 만난 전투 가운데 가장 나중 것을 따른다.

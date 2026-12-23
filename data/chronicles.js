@@ -10,6 +10,7 @@ import { steps as saladinSteps } from './scenario-saladin.js';
 import { steps as jeanneSteps } from './scenario-jeanne.js';
 import { steps as wanggeonSteps } from './scenario-wanggeon.js';
 import { steps as nobunagaSteps } from './scenario-nobunaga.js';
+import { steps as washingtonSteps } from './scenario-washington.js';
 import { steps as xiangyuSteps } from './scenario-xiangyu.js';
 import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
@@ -228,5 +229,19 @@ export const chronicles = [
     note: '감을 베어 먹던 큰 바보의 거리에서 오케하자마의 비, 불타는 히에이산과 나가시노의 울타리, 비와호에 뜬 금빛 천수각을 지나 혼노지의 새벽까지, 가까이서 모신 오타 규이치의 책을 따라 밝은 면과 잔혹한 면을 함께 보는 이야기',
     saveKey: 'yeoljeon-nobunaga',
     steps: nobunagaSteps,
+  },
+  {
+    id: 'washington',
+    name: '조지 워싱턴',
+    years: '1732~1799년',
+    life: [1732, 1799],
+    home: { name: '마운트버넌', lon: -77.1, lat: 38.7 },
+    era: '미국 독립 전쟁',
+    place: '네세시티, 보스턴, 트렌턴, 포지 계곡, 요크타운',
+    about: '자주 졌지만 군대를 지켜 독립을 이룬 장군. 왕관을 마다한 첫 대통령.',
+    side: 'continental',
+    note: '숲속에서 총알의 휘파람을 듣던 청년이 뉴욕에서 지고 물러나며 군대를 지키고, 성탄절 밤의 강과 포지 계곡의 겨울을 건너 요크타운에 이르는 이야기. 임명장을 돌려준 손과 노예를 부린 손, 불타 버린 원주민 마을을 함께 본다',
+    saveKey: 'yeoljeon-washington',
+    steps: washingtonSteps,
   },
 ];

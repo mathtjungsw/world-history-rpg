@@ -43,7 +43,7 @@ test('모든 병과와 진영의 유닛을 그리고, 병력 막대 자리는 �
 const key = (art) => Buffer.from(art.toRGBA()).toString('base64');
 
 test('바다에서는 모든 병과가 배로 나오고, 책략가와 치료사의 배도 서로 다르다', () => {
-  const arts = ['panok', 'turtle', 'seki', 'atake', 'trireme', 'quinquereme', 'nuseon', 'kwaeseon', 'tekko', 'strategist', 'healer'].map((type) => {
+  const arts = ['panok', 'turtle', 'seki', 'atake', 'trireme', 'quinquereme', 'nuseon', 'kwaeseon', 'tekko', 'frigate', 'liner', 'strategist', 'healer'].map((type) => {
     const art = drawUnit('joseon', type, true, false, true);
     assert.equal(filled(art.toRGBA().slice(SIZE * 89 * 4)), 0, type);
     return key(art);
@@ -107,11 +107,11 @@ test('성: 짓는 방식마다 다른 그림이고 빈틈이 없으며, 이웃�
 test('성: 열전의 땅에 맞는 방식으로 짓는다', () => {
   const used = Object.fromEntries(chronicles.map(({ id, steps }) => [id, [...new Set(steps.filter(({ battle }) => battle?.rows.some((row) => row.includes('c')))
     .map(({ battle }) => battle.build ?? ''))].sort()]));
-  const { hannibal, alexander, caesar, napoleon, genghis, saladin, jeanne, ...others } = used;
+  const { hannibal, alexander, caesar, napoleon, genghis, saladin, jeanne, washington, ...others } = used;
   for (const one of [hannibal, alexander, caesar]) assert.deepEqual(one, ['classic']);
   for (const one of [napoleon, saladin]) assert.deepEqual(one, ['islam', 'west']);
   assert.deepEqual(genghis, ['', 'islam']);
-  assert.deepEqual(jeanne, ['west']);
+  for (const one of [jeanne, washington]) assert.deepEqual(one, ['west']);
   for (const [id, one] of Object.entries(others)) assert.deepEqual(one, [''], id);
 });
 
