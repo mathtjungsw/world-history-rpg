@@ -810,7 +810,56 @@ function richard(p, team) {
   for (const [y, size] of [[48, 1.2], [55, 1.1], [61.6, 0.8]]) lion(p, 33, y, size);
 }
 
+// ---- 스키피오: 긴 밤빛 고수머리에 두른 금빛 성벽 관, 자줏빛 가를 두른 흰 망토, 번개를 새긴 둥근 방패, 에스파냐에서 가져온 곧은 칼
+// 긴 머리는 리비우스 28권 35장, 성벽 관은 새 카르타고(26권 48장)에서 따왔다. 두 갈래 번개는 스키피오 집안을 가리킨 시인들의 말이다.
+
+function scipioHead(p) {
+  p.paint(curve([[31, 24], [21, 34], [19, 48], [27, 56], [36, 52], [38, 38]]), INK.leather, { tone: 0.2, detail: (x, y) => (Math.floor(x + y * 0.5) % 5 === 0 ? -1 : 0.2) });
+  face(p);
+  p.paint(ellipse(46, 25, 20, 16), INK.leather, { clip: (x, y) => y < 28 - (x - 46) * 0.12 || x < 32, tone: 0.4 });
+  for (const [x, y] of [[27, 33], [28, 25], [35, 27], [43, 25], [51, 25], [59, 24], [65, 26]]) p.paint(ellipse(x, y, 5, 4.6), INK.leather, { tone: 0.8 });
+  // 성벽과 망루 모양을 두른 관
+  p.paint(shape([[28, 21], [27, 7], [33, 6], [34, 11], [39, 10], [39, 3], [46, 2], [47, 9], [52, 9], [53, 2], [59, 3], [59, 11], [63, 11], [64, 7], [68, 8], [66, 20]], { round: 0.2 }), INK.bronze, { tone: 0.8 });
+  p.line(INK.bronze, 1, 29, 16, 66, 15, 1).dot(INK.black, 0, 41, 6, 2, 3).dot(INK.black, 0, 55, 6, 2, 3).dot(INK.rome, 3, 47, 12, 4, 3);
+}
+
+function scipioBody(p, team) {
+  p.paint(curve([[33, 65], [63, 65], [68, 78], [58, 80], [48, 78], [38, 80], [28, 78]]), team, { tone: 0.3, detail: (x) => (Math.floor(x) % 6 === 0 ? -1.4 : 0.2) });
+  for (const x of [34, 41, 48, 55, 62]) p.paint(limb(x, 67, 2.2, x + (x - 48) * 0.12, 75, 2), INK.cream, { tone: 0.6 });
+  p.paint(curve([[36, 47], [60, 47], [64, 57], [62, 68], [34, 68], [32, 57]]), INK.bronze, { tone: 0.5 });
+  p.paint(ellipse(43, 54, 6, 5), INK.bronze, { tone: 1, edge: false }).paint(ellipse(55, 54, 6, 5), INK.bronze, { tone: 0.8, edge: false });
+  p.line(INK.bronze, 1, 49, 50, 49, 65);
+  p.paint(limb(33, 66, 2.8, 63, 66, 2.8), INK.rome, { tone: 0.6 }).paint(limb(49, 67, 2, 46, 76, 1.6), INK.rome, { tone: 0.8 });
+  p.paint(limb(36, 48, 4, 60, 48, 4), INK.snow, { tone: 0.6 }).paint(ellipse(59, 49, 3, 3), INK.bronze, { tone: 1.2 });
+}
+
+function scipio(p, team) {
+  // 자줏빛 가를 두른 흰 망토
+  p.paint(curve([[37, 46], [22, 50], [10, 60], [2, 76], [10, 84], [26, 80], [40, 82], [47, 60]]), INK.qi, { tone: 0.2 });
+  p.paint(curve([[38, 46], [24, 51], [14, 60], [8, 74], [14, 79], [27, 75], [41, 77], [47, 58]]), INK.snow, { tone: 0.3, detail: (x, y) => (Math.floor(x + y * 0.5) % 8 < 1.4 ? -1 : 0.1) });
+  legs(p);
+  for (const [x, y] of [[39, 78], [57, 78]]) p.paint(ellipse(x, y, 5, 5.4), INK.bronze, { tone: 0.7 });
+  scipioBody(p, team);
+  scipioHead(p);
+  // 높이 치켜든 곧은 칼
+  p.paint(shape([[74, 46], [82, 12], [86, 3], [88, 13], [81, 48]], { round: 0.5 }), INK.steel, { tone: 1 }).line(INK.steel, 1, 78, 44, 85, 12, 1);
+  p.paint(limb(71, 46, 2.2, 83, 49, 2.2), INK.bronze, { tone: 1 }).paint(limb(77, 49, 2, 75, 57, 2), INK.leather, { tone: 0.6 }).paint(ellipse(75, 59, 2.6, 2.6), INK.bronze, { tone: 1 });
+  arm(p, team, [62, 54], [76, 54]);
+  // 번개를 새긴 방패
+  p.paint(ellipse(29, 63, 15, 16.5), INK.bronze, { tone: 0.4 }).paint(ellipse(29, 63, 12, 13.5), team, { tone: 0.4 });
+  p.paint(shape([[32, 51], [22, 64], [28, 64], [25, 76], [37, 61], [30, 61]], { round: 0.1 }), INK.bronze, { tone: 1.6 });
+}
+
 export const HEROES = {
+  scipio: {
+    draw: scipio,
+    bust(p, team) {
+      scipioBody(p, team);
+      scipioHead(p);
+    },
+    // 전쟁의 두 벼락
+    flag: { ink: INK.snow, edge: INK.rome, dots: INK.rome, mark: ['..##..##.', '..##..##.', '.##..##..', '.##..##..', '####.####', '..##...##', '..#...#..', '.##..##..', '.#...#...', '##..##...', '#...#....'] },
+  },
   richard: {
     draw: richard,
     bust(p, team) {

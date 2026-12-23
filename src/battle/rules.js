@@ -95,6 +95,8 @@ export const SIDES = {
   mysore: { name: '마이소르' },
   maratha: { name: '마라타' },
   denmark: { name: '덴마크' },
+  numidia: { name: '누미디아' },
+  seleucid: { name: '시리아' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
