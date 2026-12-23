@@ -158,7 +158,7 @@ export const fortMifflin = sail('진흙섬의 미플린 요새', 'crown', `
   ssssssssssssss`, {
   bonus: 9,
   me: [['smithSam', 5, 5, 'ashore'], ['hazelwood', 3, 3]],
-  foe: [['reynoldsF', 10, 9, 4, 'guard'], ['frigate', 9, 8], ['frigate', 11, 3], ['liner', 11, 8], ['frigate', 6, 9], ['liner', 12, 9, 0, 'guard'], ['frigate', 12, 4]],
+  foe: [['reynoldsF', 10, 9, 4], ['frigate', 9, 8], ['frigate', 11, 3], ['liner', 11, 8], ['frigate', 6, 9], ['liner', 12, 9, 0, 'guard'], ['frigate', 12, 4]],
   size: [6, 7], spots: [[2, 4], [2, 5], [2, 6], [3, 2], [2, 3]], choose: 'thacher fleury glover mclane greeneC hamiltonA duplessis angell',
   win: 'reynoldsF',
   turns: [
