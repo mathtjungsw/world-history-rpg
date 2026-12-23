@@ -49,6 +49,16 @@ export const SIDES = {
   ottoman: { name: '오스만' },
   spain: { name: '에스파냐' },
   allied: { name: '연합군' },
+  tang: { name: '당' },
+  sui: { name: '수' },
+  bandit: { name: '도적' }, // 전투마다 sideNames에 이름을 적는다
+  xueqin: { name: '설거' },
+  dingyang: { name: '유무주' },
+  zheng: { name: '왕세충' },
+  xia: { name: '두건덕' },
+  turk: { name: '돌궐' },
+  donggong: { name: '태자 편' },
+  goguryeo: { name: '고구려' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

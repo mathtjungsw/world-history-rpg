@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 맵 타일, 유닛, 초상화 모두 96×96 코드 생성 도트로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,16 +12,29 @@
 
 ## 작업 기록
 
+### 2026-12-23 Claude: 이세민 편과 장수 도감
+
+- 브랜치: `claude/lishimin` (아직 main에 병합하지 않았다)
+- 새 파일: src/album.js, src/ui/album-screen.js, tests/album.test.js (도감), data/scenario-lishimin.js, data/battles/lishimin/, data/stories/lishimin/, src/art/portraits-tang.js, src/art/scenes-tang.js (이세민 편)
+- 바꾼 파일: 도감은 src/app.js, src/main.js, src/ui/battle-screen.js, index.html, style.css. 이세민 편은 data/officers.js, data/people.js, data/chronicles.js, src/battle/rules.js(진영 열 개), src/art/의 palette.js, headgear.js, units.js, heroes.js, portraits.js, scenes.js, src/ui/atlas.js(이름표 자리 찾기), tests/scenario.test.js. 함께 sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 다음 열전으로 이세민을 만든다. 도감을 만들어 내 장수의 상세 정보를 보여 주고, 우리 편으로 써 봤거나 적으로 만난 장수는 회색으로 하되 상세 정보를 볼 수 있게 하며 어떻게 만났는지 표시한다.
+- 내용: 전투 41개와 이야기 35개, 장수 88명, 초상화 98종, 배경 34종, 이세민 전용 전투 그림과 깃발. 도감은 전투를 시작할 때 만난 장수를 적어 두고, 예전 저장에서는 지나온 전투로 찾아 채운다. 앞 열 열전의 전투 자료와 난이도는 그대로다.
+- 지도보기는 중국에 이름이 넷이 되어 좁은 화면에서 이름이 겹쳤다. 이름표를 더 멀리까지 놓아 보고, 겹치는 것이 남으면 더 여러 번 해 보게 했다.
+- 난이도: 추천 구성으로 자동 전투를 돌려 41개 모두 10~25번 진 뒤 이긴다. 맞출 때 가장 많이 데려가는 모든 구성이 10번 이상 지는 것을 확인했다. 직접 조작을 흉내 낸 프로그램은 0~10번 지고 이겼다. 사람이 해 본 값은 아니다.
+- 출처: 『구당서』, 『자치통감』, 『수당가화』, 『삼국사기』 원문을 위키문헌에서 찾아 옮겼다. 자세한 기준은 DEVELOPMENT_PLAN.md 5절에 있다.
+- 검증: `npm test` 130개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 이세민 편의 모든 이야기가 화면에 들어가고, 마흔한 전투를 이긴 뒤 다음 단계로 이어지며, 끝에 이세민을 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기는 360×640, 844×390, 1280×800에서 열한 사람의 이름을 모두 눌러 보았고, 도감은 같은 크기에서 넘침이 없는지와 상세 정보가 뜨는지 보았다. 실제 휴대폰에서는 아직 확인하지 않았다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견
+
 ### 2026-12-22 Claude: 나폴레옹 편과 총병·포병, 열전을 고르는 세 가지 보기
 
-- 브랜치: `claude/napoleon` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/napoleon` (PR #15로 main에 병합했고(3e85a86) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 변경 파일: data/(scenario-napoleon.js, battles/napoleon/, battles/army.js, stories/napoleon/, chronicles.js, officers.js, people.js, world.js), src/ui/atlas.js, src/app.js, src/main.js, index.html, style.css, src/art/(portraits-napoleon.js, scenes-napoleon.js, units-modern.js, units.js, heroes.js, index.js, palette.js, portraits.js, scenes.js), src/battle/(rules.js, muster.js), sw.js, tests/(atlas.test.js, battle.test.js, scenario.test.js), README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md
 - 사용자 요청: 다음 열전으로 나폴레옹을 만든다. 기록된 전투를 되도록 모두 넣고 난이도 기준은 앞 편과 같다. 열전을 고르는 화면에 목록보기, 지도보기, 연대보기 버튼을 두고, 지도와 연대표에는 이름만 놓아 누르면 자세한 내용이 나오게 한다.
 - 내용: 전투 90개와 이야기 41개, 초상화 195종, 배경 43종, 진영 열하나, 새 병과 총병과 포병, 나폴레옹 전용 전투 그림, 세계지도와 연대표. 앞 아홉 열전의 전투 자료와 난이도는 그대로다.
 - Claude 제안: 장면과 전투 구성, 새 병과와 수치, 생김새(DEVELOPMENT_PLAN.md 4절, 5절, 7절). 이름난 말 가운데 찾아본 책에 없는 것은 각색이라고 적었다.
 - 난이도: 추천 구성의 자동 전투는 전투마다 10~25번 지고 이긴다. 맞출 때 가장 많이 데려가는 모든 구성이 10번 이상 지는 것을 확인했다. 직접 조작을 흉내 낸 가상 플레이어는 앞 전투까지 키운 장수로 0~11번 지고 이겼다. 사람이 해 본 난이도는 아직 모른다.
 - 검증: `npm test` 124개 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 모든 이야기가 화면에 들어가고, 아흔 전투를 이긴 뒤 다음 단계로 이어지며, 끝에 나폴레옹을 얻는 것을 확인했다. 지도보기와 연대보기는 360×640, 844×390, 1280×800에서 열 사람의 이름을 모두 눌러 보고 보던 방식으로 돌아오는 것까지 확인했다. 실제 휴대폰에서는 아직 확인하지 않았다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견
+- 남은 일: 실제 휴대폰 확인, 난이도 의견
 
 ### 2026-12-22 Claude: 조조 편
 

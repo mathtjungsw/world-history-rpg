@@ -79,4 +79,17 @@ function wuhuan(p, team, general) {
   if (general) for (const x of [36, 48, 60]) p.paint(ellipse(x, 24, 2.4, 2.8), INK.rome, { tone: 0.8 });
 }
 
-export const HEADGEAR = new Map([[INK.goryeo, goryeo], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek]]);
+// 고구려는 절풍에 새 깃 두 개를 꽂고, 장수는 쇠투구에 붉은 술을 단다.
+function goguryeo(p, team, general) {
+  if (general) {
+    p.paint(curve([[46, 4], [34, -4], [20, 1], [12, 16], [20, 12], [32, 7], [44, 11]], { round: 0.5 }), team, { tone: 0.6, detail: plume });
+    p.paint(curve([[28, 27], [25, 42], [31, 52], [39, 48], [38, 38], [40, 28]]), INK.steel, { tone: -0.2, detail: wrap });
+    p.paint(curve([[26, 28], [30, 14], [42, 5], [54, 5], [65, 14], [69, 27], [48, 26]]), INK.steel, { tone: 0.5, detail: (x) => (Math.floor(x) % 7 === 0 ? -1.2 : 0.2) }).paint(limb(27, 28, 2.6, 68, 26, 2.6), INK.bronze, { tone: 0.8 });
+    return;
+  }
+  for (const side of [-1, 1]) p.paint(curve([[47 + side * 9, 16], [47 + side * 14, 2], [47 + side * 23, -7], [47 + side * 22, 3], [47 + side * 15, 18]]), INK.snow, { tone: 0.5, detail: plume });
+  p.paint(ellipse(46, 25, 20, 15), INK.hair, { clip: (x, y) => y < 29 && x < 60, tone: 0.3 });
+  p.paint(curve([[29, 25], [36, 12], [44, 1], [51, 1], [60, 11], [66, 23], [48, 21]]), team, { tone: 0.5 }).paint(limb(28, 26, 2.2, 67, 24, 2.2), INK.bronze, { tone: 0.7 });
+}
+
+export const HEADGEAR = new Map([[INK.goguryeo, goguryeo], [INK.goryeo, goryeo], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek]]);
