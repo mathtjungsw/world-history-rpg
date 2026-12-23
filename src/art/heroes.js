@@ -1027,6 +1027,34 @@ function scipio(p, team) {
   p.paint(shape([[32, 51], [22, 64], [28, 64], [25, 76], [37, 61], [30, 61]], { round: 0.1 }), INK.bronze, { tone: 1.6 });
 }
 
+// ---- 한신: 붉은 술을 단 청동 투구, 긴 붉은 겉옷, 허리에 찬 긴 칼, 군사를 부리는 붉은 깃발
+
+function hanxinHead(p, team) {
+  p.paint(curve([[44, 8], [32, -4], [18, 0], [9, 13], [6, 27], [16, 18], [27, 13], [40, 15]]), team, { tone: 0.9, detail: plumeLine });
+  face(p);
+  p.paint(limb(50, 42, 1.3, 44, 45, 0.9), INK.hair).paint(limb(57, 42, 1.3, 64, 44, 0.9), INK.hair);
+  beard(p, [[52, 45], [57, 46], [60, 45], [58, 54], [55, 56]]);
+  p.paint(curve([[27, 33], [27, 17], [36, 6], [50, 3], [62, 8], [68, 20], [68, 27], [56, 24], [42, 26], [38, 44], [31, 45]]), INK.bronze, { tone: 0.5, detail: scales });
+  p.paint(limb(30, 25, 2.2, 68, 22, 2.2), INK.bronze, { tone: 1.2 }).paint(shape([[55, 5], [61, 15], [57, 24], [51, 15]], { round: 0.7 }), team, { tone: 1.3 });
+}
+function hanxinBody(p, team) {
+  body(p, team, INK.bronze);
+  p.paint(curve([[31, 46], [48, 45], [65, 47], [63, 53], [49, 51], [33, 57]]), team, { tone: 0.7 }).paint(ellipse(59, 50, 3.2, 3.2), INK.leaf, { tone: 1.1 });
+  p.paint(shape([[44, 69], [53, 69], [55, 81], [48, 84], [42, 81]], { round: 0.3 }), INK.black, { tone: 0.8 }).paint(limb(43, 80, 1.2, 54, 80, 1.2), INK.bronze, { tone: 0.9 });
+}
+function hanxin(p, team) {
+  p.paint(curve([[37, 47], [24, 52], [10, 64], [-1, 66], [4, 74], [1, 83], [16, 80], [30, 82], [42, 77]]), team, { tone: 0.2, detail: (x, y) => (Math.floor(x + y * 0.4) % 8 < 2 ? -1 : 0.1) });
+  legs(p);
+  // 가랑이 밑을 기던 날에도 차고 있던 긴 칼
+  p.paint(limb(36, 66, 2.4, 12, 77, 2), INK.black, { tone: 0.8 }).paint(limb(40, 64, 2.2, 46, 61, 2), INK.bronze, { tone: 1 });
+  hanxinBody(p, team);
+  arm(p, team, [36, 54], [41, 64]);
+  hanxinHead(p, team);
+  p.paint(limb(75, 74, 1.7, 82, 4, 1.7), INK.leather, { tone: 0.8 }).paint(shape([[80, 5], [83, -5], [87, 5]], { round: 0.5 }), INK.bronze, { tone: 1.1 });
+  p.paint(curve([[81, 8], [70, 5], [60, 9], [64, 16], [59, 24], [70, 22], [79, 26]]), INK.rome, { tone: 0.9, detail: (x, y) => (Math.floor(x + y * 0.3) % 7 < 1.4 ? -1 : 0.1) });
+  arm(p, team, [62, 54], [77, 54]);
+}
+
 export const HEROES = {
   scipio: {
     draw: scipio,
@@ -1103,6 +1131,15 @@ export const HEROES = {
     },
     // 劉
     flag: { ink: INK.leaf, edge: INK.yellow, mark: ['..#.....#', '#.#.#.#.#', '#.###.#.#', '#.#.#.#.#', '.#...##.#', '..#...#.#', '.###..#.#', '..#...#.#', '#.#.#...#', '..#.....#', '#####..##'] },
+  },
+  hanxin: {
+    draw: hanxin,
+    bust(p, team) {
+      hanxinBody(p, team);
+      hanxinHead(p, team);
+    },
+    // 이름의 信. 사람 곁에 말이 있는 모양
+    flag: { ink: INK.rome, edge: INK.bronze, mark: ['..#...#..', '..#.#####', '.##......', '.#...###.', '##.......', '.#...###.', '.#.......', '.#..#####', '.#..#...#', '.#..#...#', '.#..#####'] },
   },
   zhugeliang: {
     draw: zhugeliang,

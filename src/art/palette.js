@@ -99,6 +99,7 @@ export const INK = {
   numidia: ramp('2c280a 554d12 857a1c b8a92e dccf66 f5efb8'),
   seleucid: ramp('062430 0e4658 187286 2a9fb4 70c8d4 bfecf0'),
   nanzhong: ramp('08302a 0f5344 177a5c 2fa376 74c99b c6ecc8'),
+  zhao: ramp('2e2006 5a400c 8a6614 b98f24 dcb850 f6e2a4'),
   jujube: ramp('3e120c 6e2415 9a3d22 c25a35 dd8256 f3b48c'), // 관우의 대추 빛 얼굴
   skin: ramp('5a2e22 8e4f38 b87350 d99a6c efbd8c fbdcb0'),
   pale: ramp('6b3f35 a3695a cc9279 e8b99c f8d7bd ffeedd'),
