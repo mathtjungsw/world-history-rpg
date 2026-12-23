@@ -10,7 +10,7 @@ import { FULL, flat, roof } from './terrain.js';
 // 왕건 편의 배경. 송악과 철원, 나주, 서라벌, 완산의 모습은 모두 게임용 각색이다.
 
 // 기와를 얹은 절의 탑. (x, y)는 바닥의 가운데다.
-function pagoda(p, x, y, size, floors, ink = INK.stone, tone = 0) {
+export function pagoda(p, x, y, size, floors, ink = INK.stone, tone = 0) {
   p.paint(flat(x - 11 * size, y - 3 * size, 22 * size, 3 * size), INK.stone, { tone: tone + 0.2 });
   for (let i = 0; i < floors; i += 1) {
     const half = (9 - i * (5 / floors)) * size;
@@ -21,14 +21,14 @@ function pagoda(p, x, y, size, floors, ink = INK.stone, tone = 0) {
   p.paint(limb(x, y - (3 + floors * 9 + 7) * size, 0.9 * size, x, y - (3 + floors * 9) * size, 1.6 * size), INK.bronze, { tone: 0.9 });
 }
 // 방 안. 나무 기둥과 종이 창, 마루
-function room(night = false, cloth = INK.cream) {
+export function room(night = false, cloth = INK.cream) {
   const p = new Pixels();
   p.paint(FULL, INK.leather, { tone: night ? -1.2 : -0.5, detail: (x) => (Math.floor(x) % 24 < 2 ? 0.9 : 0) });
   for (const x of [8, 38, 68]) p.paint(flat(x, 14, 20, 34), night ? INK.night : cloth, { tone: night ? 1.4 : 0.2, detail: (px, py) => ((Math.floor(px) - x) % 5 === 0 || Math.floor(py) % 8 === 0 ? -1.4 : 0) });
   p.paint(flat(0, 8, SIZE, 4), INK.leather, { tone: 0.6 }).paint(flat(0, 72, SIZE, 24), INK.leather, { tone: night ? -0.6 : 0.3, detail: (x, y) => (Math.floor(y) % 7 === 0 ? -0.9 : 0) });
   return p;
 }
-const barley = (p, top, tone = 0.4) => p.paint(flat(0, top, SIZE, SIZE - top), INK.yellow, { tone, detail: (x, y) => (Math.floor(x + Math.sin(y * 0.5) * 1.5) % 4 === 0 ? -1.4 : Math.floor(y) % 6 === 0 ? 0.6 : 0) });
+export const barley = (p, top, tone = 0.4) => p.paint(flat(0, top, SIZE, SIZE - top), INK.yellow, { tone, detail: (x, y) => (Math.floor(x + Math.sin(y * 0.5) * 1.5) % 4 === 0 ? -1.4 : Math.floor(y) % 6 === 0 ? 0.6 : 0) });
 
 export const WANGGEON = {
   // 송악 남쪽의 새집과 스님

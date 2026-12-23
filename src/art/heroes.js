@@ -634,6 +634,51 @@ function wanggeon(p, team) {
   p.place();
 }
 
+// ---- 견훤: 검은 불꽃 투구와 은빛 수염, 검은 비늘 갑옷에 두른 범 가죽, 밤빛 말, 긴 창
+
+const tigerFur = (x, y) => (Math.floor(x + Math.sin(y * 0.6) * 3) % 8 < 2 ? -3.4 : 0.2);
+
+function gyeonhwonHead(p) {
+  face(p, INK.tan);
+  beard(p, [[31, 38], [40, 44], [50, 45], [61, 43], [67, 37], [67, 50], [60, 60], [51, 67], [43, 61], [35, 50]], INK.silver);
+  p.dot(INK.tan, 0, 52, 44, 6, 2);
+  p.paint(limb(50, 41, 1.8, 40, 45, 1.2), INK.silver, { tone: 1 }).paint(limb(57, 41, 1.8, 66, 44, 1.2), INK.silver, { tone: 1 });
+  // 투구 위로 솟은 불꽃 장식
+  for (const [x, tip, top, tone] of [[34, 24, -1, 0.3], [61, 72, -1, 0.4], [47, 47, -4, 0.9]]) p.paint(curve([[x - 6, 13], [x - 8, 2], [tip, top], [x + 7, 1], [x + 6, 13]]), INK.bronze, { tone });
+  p.paint(curve([[27, 27], [24, 43], [30, 54], [38, 49], [37, 37], [39, 28]]), INK.black, { tone: 0.6, detail: scales });
+  p.paint(ellipse(47, 25, 21, 18), INK.black, { clip: (x, y) => y < 28, tone: 1, detail: (x) => (Math.floor(x) % 9 === 0 ? -1.1 : 0.1) });
+  p.paint(limb(27, 28, 3, 68, 26, 3), INK.bronze, { tone: 0.6 });
+}
+
+function gyeonhwonBody(p, team) {
+  body(p, team, INK.black);
+  p.paint(limb(33, 68, 2.8, 64, 68, 2.8), INK.leather, { tone: 0.6 }).paint(ellipse(49, 68, 4.4, 3.8), INK.bronze, { tone: 1 });
+  // 두 어깨에 걸친 범 가죽
+  p.paint(curve([[28, 48], [38, 43], [49, 52], [61, 43], [70, 48], [67, 57], [57, 57], [49, 62], [40, 58], [29, 57]]), INK.dawn, { tone: 0.8, detail: tigerFur });
+}
+
+function gyeonhwon(p, team) {
+  // 등 뒤로 날리는 범 가죽과 꼬리
+  p.paint(curve([[38, 34], [24, 32], [8, 28], [2, 38], [9, 44], [3, 54], [16, 60], [32, 58], [44, 46]]), INK.dawn, { tone: 0.3, detail: tigerFur });
+  p.paint(limb(8, 52, 2.4, -2, 66, 2), INK.dawn, { tone: 0.3, detail: (x, y) => (Math.floor(y) % 5 < 2 ? -3.2 : 0.2) });
+  horse(p, team, INK.horse, { mane: INK.black, cloth: INK.black });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.6, 2.6), INK.bronze, { tone: 1 });
+  p.place(0.76, 4, 3);
+  gyeonhwonBody(p, team);
+  p.place();
+  p.paint(limb(43, 55, 5, 49, 65, 4), INK.black, { tone: 0.6, detail: scales }).paint(ellipse(51, 69, 5.6, 3.4), INK.leather, { tone: 0.6 });
+  p.place(0.76, 4, 3);
+  gyeonhwonHead(p);
+  p.place();
+  // 앞으로 겨눈 긴 창
+  p.paint(limb(14, 62, 1.8, 84, 34, 1.8), INK.leather, { tone: 0.8 }).paint(ellipse(14, 62, 2.6, 2.6), INK.bronze, { tone: 1 });
+  p.paint(shape([[81, 31], [90, 25], [98, 28], [92, 34], [83, 38]], { round: 0.4 }), INK.steel, { tone: 0.8 }).line(INK.steel, 1, 84, 34, 95, 29, 1);
+  p.paint(ellipse(82, 35, 3, 3.4), INK.bronze, { tone: 1 }).paint(curve([[78, 37], [84, 38], [83, 49], [77, 45]]), team, { tone: 0.5 });
+  p.place(0.76, 4, 3);
+  arm(p, team, [58, 55], [66, 60]);
+  p.place();
+}
+
 // ---- 오다 노부나가: 높이 묶은 상투와 가는 콧수염, 서양식 가슴 갑옷, 붉은 안감을 댄 검은 망토, 화승총
 
 function nobunagaHead(p) {
@@ -1007,6 +1052,15 @@ export const HEROES = {
     },
     // 李
     flag: { ink: INK.royal, edge: INK.goryeo, mark: ['....#....', '#########', '...###...', '..#.#.#..', '##..#..##', '.#######.', '.....##..', '....#....', '#########', '....#....', '..##.....'] },
+  },
+  gyeonhwon: {
+    draw: gyeonhwon,
+    bust(p, team) {
+      gyeonhwonBody(p, team);
+      gyeonhwonHead(p);
+    },
+    // 百
+    flag: { ink: INK.hubaekje, edge: INK.bronze, mark: ['#########', '#########', '....#....', '...##....', '.#######.', '.##...##.', '.##...##.', '.#######.', '.##...##.', '.##...##.', '.#######.'] },
   },
   wanggeon: {
     draw: wanggeon,

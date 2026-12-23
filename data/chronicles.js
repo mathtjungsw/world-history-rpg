@@ -10,6 +10,7 @@ import { steps as saladinSteps } from './scenario-saladin.js';
 import { steps as jeanneSteps } from './scenario-jeanne.js';
 import { steps as wanggeonSteps } from './scenario-wanggeon.js';
 import { steps as nobunagaSteps } from './scenario-nobunaga.js';
+import { steps as gyeonhwonSteps } from './scenario-gyeonhwon.js';
 import { steps as scipioSteps } from './scenario-scipio.js';
 import { steps as washingtonSteps } from './scenario-washington.js';
 import { steps as liubeiSteps } from './scenario-liubei.js';
@@ -303,5 +304,19 @@ export const chronicles = [
     note: '칸나이에서 살아남은 소년이 아버지와 삼촌이 쓰러진 에스파냐를 되찾고, 바다를 건너 한니발과 마주 서는 이야기. 한니발 편의 싸움을 반대편에서 다시 만난다. 일리투르기와 로크리의 부끄러운 일, 소포니스바의 잔, 이긴 사람이 늙어서 받은 재판을 함께 본다',
     saveKey: 'yeoljeon-scipio',
     steps: scipioSteps,
+  },
+  {
+    id: 'gyeonhwon',
+    name: '견훤',
+    years: '867~936년',
+    life: [867, 936],
+    home: { name: '완산', lon: 127.1, lat: 35.8 },
+    era: '통일신라 끝~후삼국',
+    place: '무진주, 완산, 대야성, 공산, 고창, 일리천',
+    about: '농부의 아들로 후백제를 세우고, 자기가 세운 나라를 제 손으로 무너뜨린 임금.',
+    side: 'hubaekje',
+    note: '숲에서 호랑이 젖을 먹었다는 아이가 창을 베고 자는 군사가 되고, 완산에 백제를 다시 세워 왕건과 서른 해를 겨루는 이야기. 왕건 편의 싸움을 반대편에서 다시 만난다. 서라벌에서 저지른 일, 아버지가 떠난 문과 아들이 잠근 문, 강 건너에서 바라본 자기 나라의 깃발을 함께 본다',
+    saveKey: 'yeoljeon-gyeonhwon',
+    steps: gyeonhwonSteps,
   },
 ];

@@ -14,14 +14,14 @@ import { armor, furCoat, hairline, robe, strands } from './portrait-parts.js';
 // ---- 모자와 투구
 
 // 후백제 장수의 투구. 쇠모자 위로 불꽃 같은 금장식이 솟는다.
-function flame(p, metal, trim = INK.bronze) {
+export function flame(p, metal, trim = INK.bronze) {
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 22, 33], [48 + side * 31, 44], [48 + side * 31, 66], [48 + side * 22, 72], [48 + side * 21, 52]]), metal, { tone: side < 0 ? 0.4 : 0, detail: (x, y) => (Math.floor(y) % 6 === 0 ? -1.1 : 0.2) });
   for (const [x, tip, top, tone] of [[34, 22, -2, 0.3], [62, 74, -2, 0.4], [48, 48, -10, 0.9]]) p.paint(curve([[x - 6, 16], [x - 8, 5], [tip, top], [x + 7, 4], [x + 6, 16]]), trim, { tone });
   p.paint(curve([[23, 36], [25, 20], [36, 11], [60, 11], [71, 20], [73, 36], [48, 32]]), metal, { tone: 0.6, detail: (x) => (Math.floor(x) % 10 === 0 ? -1.2 : 0.2) });
   p.paint(limb(22, 35, 3, 74, 35, 3), trim, { tone: 0.6 });
 }
 // 이마에 천을 질끈 맨 머리
-function headband(p, cloth, hair = INK.hair) {
+export function headband(p, cloth, hair = INK.hair) {
   hairline(p, 33, hair);
   p.paint(curve([[24, 36], [23, 20], [34, 8], [48, 4], [62, 8], [73, 20], [72, 36], [62, 26], [48, 23], [34, 26]]), hair, { tone: 0.4, detail: strands });
   p.paint(limb(24, 31, 3.4, 72, 31, 3.4), cloth, { tone: 0.6 }).paint(curve([[71, 29], [84, 32], [92, 44], [83, 42], [73, 36]]), cloth, { tone: 0.2 });
@@ -65,8 +65,8 @@ const hatted = (crown, bead) => (p, team) => brim(p, crown ?? team, bead);
 const bald = () => {};
 const wraps = (ink) => (p) => topknot(p, ink);
 const beads = (p) => { for (let i = 0; i < 9; i += 1) p.paint(ellipse(30 + i * 4.5, 80 + Math.sin((i / 8) * Math.PI) * 14, 2.6, 2.6), INK.leather, { tone: 0.8 }); };
-const oar = (p) => p.paint(limb(86, 30, 2, 80, 100, 2), INK.bamboo, { tone: 0.5 }).paint(curve([[83, 30], [82, 10], [88, 0], [94, 10], [91, 31]]), INK.bamboo, { tone: 0.8 });
-const brush = (p) => p.paint(limb(80, 98, 1.6, 88, 58, 1.6), INK.bamboo, { tone: 0.8 }).paint(curve([[85, 58], [86, 48], [90, 42], [92, 50], [91, 59]]), INK.black, { tone: 0.6 });
+export const oar = (p) => p.paint(limb(86, 30, 2, 80, 100, 2), INK.bamboo, { tone: 0.5 }).paint(curve([[83, 30], [82, 10], [88, 0], [94, 10], [91, 31]]), INK.bamboo, { tone: 0.8 });
+export const brush = (p) => p.paint(limb(80, 98, 1.6, 88, 58, 1.6), INK.bamboo, { tone: 0.8 }).paint(curve([[85, 58], [86, 48], [90, 42], [92, 50], [91, 59]]), INK.black, { tone: 0.6 });
 const both = (...list) => (p, team, skin) => list.forEach((draw) => draw(p, team, skin));
 
 const T = INK.tan, F = INK.pale;
