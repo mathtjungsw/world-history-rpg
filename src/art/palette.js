@@ -98,6 +98,7 @@ export const INK = {
   denmark: ramp('1a1a30 32345a 4e5288 747ab4 a4a9d4 d8dbf2'),
   numidia: ramp('2c280a 554d12 857a1c b8a92e dccf66 f5efb8'),
   seleucid: ramp('062430 0e4658 187286 2a9fb4 70c8d4 bfecf0'),
+  jujube: ramp('3e120c 6e2415 9a3d22 c25a35 dd8256 f3b48c'), // 관우의 대추 빛 얼굴
   skin: ramp('5a2e22 8e4f38 b87350 d99a6c efbd8c fbdcb0'),
   pale: ramp('6b3f35 a3695a cc9279 e8b99c f8d7bd ffeedd'),
   tan: ramp('4a2219 74402b 9c5f3d bf8353 dba673 f0c998'),

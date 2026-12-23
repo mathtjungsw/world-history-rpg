@@ -2060,4 +2060,16 @@ export const officers = {
   centurionFabius: { name: '백인대장 루키우스 파비우스', type: 'infantry', troops: 1120, attack: 87, defense: 78, intellect: 54, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   centurionPetronius: { name: '백인대장 마르쿠스 페트로니우스', type: 'infantry', troops: 1150, attack: 87, defense: 81, intellect: 58, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   redoubtCaptain: { name: '보루 수비대장', type: 'infantry', troops: 1150, attack: 84, defense: 84, intellect: 60, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  // 관우 편. 다섯 관문의 사람들은 『삼국지연의』에서 가져왔고, 병과와 능력치는 각색이다.
+  huaxiong: { name: '화웅', type: 'cavalry', troops: 1200, attack: 90, defense: 78, intellect: 46, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  lisu: { name: '이숙', type: 'cavalry', troops: 1050, attack: 78, defense: 74, intellect: 64, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  kongxiu: { name: '공수', type: 'spear', troops: 1100, attack: 79, defense: 78, intellect: 48, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
+  hanfuLuo: { name: '한복', type: 'archer', troops: 1050, attack: 82, defense: 74, intellect: 62, tactics: {}, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
+  mengtan: { name: '맹탄', type: 'cavalry', troops: 1100, attack: 83, defense: 73, intellect: 42, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  bianxi: { name: '변희', type: 'infantry', troops: 1150, attack: 84, defense: 78, intellect: 54, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  wangzhi: { name: '왕식', type: 'spear', troops: 1100, attack: 80, defense: 78, intellect: 58, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
+  qinqi: { name: '진기', type: 'cavalry', troops: 1100, attack: 84, defense: 74, intellect: 40, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  huhua: { name: '호화', type: 'strategist', troops: 820, attack: 46, defense: 58, intellect: 82, tactics: { fire: 2, confuse: 3 }, growth: { troops: 35, attack: 2, defense: 2, intellect: 3 } },
+  huban: { name: '호반', type: 'archer', troops: 1000, attack: 78, defense: 72, intellect: 66, tactics: {}, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
+  pujing: { name: '보정', type: 'healer', troops: 900, attack: 58, defense: 74, intellect: 82, tactics: { heal: 4 }, growth: { troops: 50, attack: 2, defense: 3, intellect: 2 } },
 };

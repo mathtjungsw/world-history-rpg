@@ -147,6 +147,10 @@ export const people = {
       'bibulus', 'massiliaCaptain', 'fonteius', 'marciusL', 'edeco', 'lentulusL', 'sergiusM', 'galaVeteran', 'balbusHerder', 'octaviusG', 'varusP', 'diophanes', 'attalusP', 'domitiusG', 'aemiliusM'].map((id) => from(id, 'rome')),
     ...['hasdrubalGisgo', 'magoNova', 'hippoCaptain'].map((id) => from(id, 'carthage')),
     from('syphax', 'numidia'), from('mandonius', 'tribe'), from('hasdrubalBarca', 'carthage'), from('antiochus', 'seleucid'),
+    // 관우 편
+    ...['huaxiong', 'lisu'].map((id) => from(id, 'dong')),
+    ...['kongxiu', 'hanfuLuo', 'mengtan', 'bianxi', 'wangzhi', 'qinqi'].map((id) => from(id, 'wei')),
+    ...['huhua', 'huban', 'pujing'].map((id) => from(id, 'shu')),
     // 베르킨게토릭스 편
     ...['critognatus', 'lucterius', 'drappes', 'cotuatus', 'litaviccus', 'viridomarus', 'eporedorixYoung', 'arvernianDruid', 'gaulArcher', 'avaricumSurvivor', 'mandubianChief'].map((id) => from(id, 'gaul')),
     ...['germanCaptain', 'forageTribune', 'campCenturion', 'centurionFabius', 'centurionPetronius', 'redoubtCaptain'].map((id) => from(id, 'rome')),
@@ -398,4 +402,6 @@ export const people = {
   convictolitavis: { name: '콘빅톨리타비스', side: 'gaul' },
   avaricumWoman: { name: '아바리쿰의 여인', side: 'gaul' },
   jailer: { name: '로마의 간수', side: 'rome' },
+  feishi: { name: '비시', side: 'shu' },
+  shiren: { name: '사인', side: 'shu' },
 };
