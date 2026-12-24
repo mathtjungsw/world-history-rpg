@@ -6,7 +6,7 @@ import { createCollection } from './collection.js';
 import { SLOTS, bestRecords, catchUp, createSave, isWon } from './save.js';
 import { skipShelf } from './shelf.js';
 import { createBattleScreen } from './ui/battle-screen.js';
-import { showMap, showTimeline } from './ui/atlas.js';
+import { regionOf, showRegion, showTimeline, showWorld } from './ui/atlas.js';
 import { showChoices } from './ui/choices.js';
 import { createMusterScreen } from './ui/muster-screen.js';
 import { FILTERS, albumCards, drawWhenSeen, showProfile } from './ui/album-screen.js';
@@ -255,8 +255,9 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
 
   let view = 'list'; // 열전을 고르는 방법: 목록, 지도, 연대표
 
-  // seen: 방금 보고 온 열전. 그 이름이 보이는 곳으로 되돌린다.
-  function showBooks(seen) {
+  // seen: 방금 보고 온 열전. 그 이름이 보이는 곳으로 되돌린다. region: 지도보기에서 확대해 볼 지역. 없으면 세계지도다.
+  function showBooks(seen, region = seen && regionOf(chronicles.find(({ id }) => id === seen))) {
+    const zoomed = view === 'map' && region;
     const open = (one) => showBook(books.find(({ id }) => id === one.id));
     const pick = (next) => () => {
       view = next;
@@ -264,10 +265,13 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     };
     showTitle({
       heading: '열전 선택',
-      note: { map: '이름을 누르면 자세히 볼 수 있어요.', years: '이름을 누르면 자세히 볼 수 있어요. 노란 줄의 길이가 산 햇수예요.' }[view],
+      note: { map: zoomed ? `${region.name} · 이름을 누르면 자세히 나와요.` : '지역을 누르면 지도가 커져요.', years: '이름을 누르면 자세히 볼 수 있어요. 노란 줄의 길이가 산 햇수예요.' }[view],
       views: [['list', '목록보기'], ['map', '지도보기'], ['years', '연대보기']]
         .map(([id, label]) => ({ label, on: view === id, run: pick(id) })),
-      atlas: { map: (root) => showMap(root, chronicles, open), years: (root) => showTimeline(root, chronicles, open) }[view],
+      atlas: { map: (root) => (zoomed ? showRegion(root, region, chronicles, open) : showWorld(root, chronicles, (one) => {
+        showBooks(undefined, one);
+        title.atlas.querySelector('button').focus({ preventScroll: true });
+      })), years: (root) => showTimeline(root, chronicles, open) }[view],
       items: [
         ...(view === 'list' ? chronicles : []).map((one) => ({
           label: one.name,
@@ -277,7 +281,10 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
           disabled: !one.steps,
           run: () => open(one),
         })),
-        { label: '뒤로', run: showHome },
+        zoomed ? { label: '세계지도로', run: () => {
+          showBooks();
+          title.atlas.querySelector(`[data-id="${region.id}"]`).focus({ preventScroll: true });
+        } } : { label: '뒤로', run: showHome },
       ],
     });
     if (!seen) return;

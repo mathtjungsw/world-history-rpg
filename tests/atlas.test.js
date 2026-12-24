@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { chronicles } from '../data/chronicles.js';
+import { COLS, REGIONS } from '../data/regions.js';
 import { LAND, WORLD } from '../data/world.js';
-import { awayNames, layoutMap, layoutTimeline, timelineParts } from '../src/ui/atlas.js';
+import { areaAt, layoutRegion, layoutTimeline, layoutWorld, regionOf, timelineParts } from '../src/ui/atlas.js';
 
 const apart = (a, b) => a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
 const isLand = (lon, lat) => {
@@ -34,24 +35,61 @@ test('열전의 해와 자리: 태어나고 죽은 해가 소개 글과 같고, 
   }
 });
 
-test('지도보기: 이름이 서로 겹치거나 점을 가리지 않고, 처음 화면에 없는 이름은 단추로 알린다', () => {
-  for (let width = 260; width <= 940; width += 8) {
-    const { boxes, pins, from, size } = layoutMap(chronicles, width);
-    boxes.forEach((box, i) => {
-      const about = `${chronicles[i].name} ${width}`;
-      if (width >= 480) assert.ok(box.x >= from && box.x + box.w <= from + width, about);
-      assert.ok(box.x >= 0 && box.x + box.w <= size.w && box.y >= 0 && box.y + box.h <= size.h, about);
-      assert.ok(boxes.every((other, k) => k === i || apart(box, other)), about);
-      assert.ok(pins.every(({ x, y }) => apart(box, { x: x - 3, y: y - 3, w: 6, h: 6 })), about);
-    });
-    const away = awayNames(boxes, from, width);
-    // 휴대폰에서는 아메리카의 이름만 창 밖에 있고, 왼쪽 단추가 그 가운데 가까운 이름을 가리킨다.
-    if (width >= 320 && width < 440) {
-      const out = boxes.flatMap(({ x, w }, i) => (x >= from && x + w <= from + width ? [] : [chronicles[i].id])).sort();
-      assert.deepEqual(out, out.length > 1 ? ['bolivar', 'washington'] : ['washington'], `${width}`);
-      assert.deepEqual(away.map(({ toLeft, index }) => [toLeft, chronicles[index].id]), [[true, out[0]]], `${width}`);
+const isIn = (box, size) => box.x >= 0 && box.y >= 0 && box.x + box.w <= size.w && box.y + box.h <= size.h;
+
+test('지역: 모든 열전이 한 지역에만 들고, 확대한 지도의 땅 가까이에 놓인다', () => {
+  for (const { id, view, box, rows, land, water } of REGIONS) {
+    assert.ok(view[0] <= box[0] && view[2] >= box[2], id);
+    for (const cells of [land, water]) {
+      assert.equal(cells.length, rows, id);
+      for (const row of cells) assert.ok(row.reduce((sum, one) => sum + one, 0) <= COLS, id);
     }
-    if (width >= 480) assert.deepEqual(away, []);
+  }
+  for (const one of chronicles) {
+    const { lon, lat } = one.home;
+    const found = REGIONS.filter(({ box: [west, south, east, north] }) => lon >= west && lon <= east && lat >= south && lat <= north);
+    assert.equal(found.length, 1, one.name);
+    assert.equal(regionOf(one), found[0]);
+    const { view: [west, south, east, north], rows, land } = found[0];
+    const [col, row] = [(lon - west) / (east - west) * COLS, (north - lat) / (north - south) * rows].map(Math.floor);
+    const filled = (c, r) => {
+      let x = 0;
+      return (land[r] ?? []).some((length, i) => (x += length) > c && c >= x - length && i % 2 === 1);
+    };
+    assert.ok([-3, 0, 3].some((c) => [-3, 0, 3].some((r) => filled(col + c, row + r))), one.name);
+  }
+});
+
+test('지도보기: 세계지도의 지역 이름이 서로 겹치거나 칠한 곳을 가리지 않고, 칠한 곳을 누르면 그 지역이다', () => {
+  for (let width = 260; width <= 940; width += 8) {
+    const { regions, boxes, areas, pins, size } = layoutWorld(chronicles, width);
+    assert.equal(regions.reduce((sum, { count }) => sum + count, 0), chronicles.length);
+    boxes.forEach((box, i) => {
+      const about = `${regions[i].name} ${width}`;
+      assert.ok(isIn(box, size), about);
+      assert.ok(boxes.every((other, k) => k === i || apart(box, other)), about);
+      assert.ok(areas.every((area) => apart(box, area)), about);
+      assert.equal(areaAt(areas, pins[i].x, pins[i].y), i, about);
+    });
+    areas.forEach((area, i) => assert.ok(areas.every((other, k) => k === i || apart(area, other)), `${regions[i].name} ${width}`));
+  }
+  const { areas, regions, size } = layoutWorld(chronicles, 302);
+  const korea = areas[regions.findIndex(({ id }) => id === 'korea')];
+  assert.equal(regions[areaAt(areas, korea.x + 2, korea.y - 8)].id, 'korea', '작은 곳은 조금 벗어나 눌러도 된다');
+  assert.equal(areaAt(areas, size.w / 2, size.h - 2), -1, '먼바다는 아무 곳도 아니다');
+});
+
+test('지도보기: 확대한 지도에서 이름이 서로 겹치거나 점을 가리지 않고 모두 보인다', () => {
+  for (const region of REGIONS) {
+    for (let width = 260; width <= 560; width += 12) {
+      const { people, boxes, pins, size } = layoutRegion(region, chronicles, width);
+      boxes.forEach((box, i) => {
+        const about = `${people[i].name} ${width}`;
+        assert.ok(isIn(box, size), about);
+        assert.ok(boxes.every((other, k) => k === i || apart(box, other)), about);
+        assert.ok(pins.every(({ x, y }) => apart(box, { x: x - 4, y: y - 4, w: 8, h: 8 })), about);
+      });
+    }
   }
 });
 

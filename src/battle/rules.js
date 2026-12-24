@@ -131,6 +131,12 @@ export const SIDES = {
   babur: { name: '바부르' },
   uzbek: { name: '우즈베크' },
   rajput: { name: '메와르' },
+  kemet: { name: '이집트' }, // 기원전 15세기의 이집트. 클레오파트라 때의 이집트(egypt)와는 차림이 다르다
+  kadesh: { name: '카데시' },
+  canaan: { name: '가나안' }, // 전투마다 sideNames에 도시의 이름을 적는다
+  mitanni: { name: '미탄니' },
+  shasu: { name: '샤수' },
+  herd: { name: '코끼리 떼' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
@@ -139,7 +145,7 @@ export const TYPES = {
   infantry: { name: '보병', move: 4, range: 1, strong: ['cavalry'] },
   cavalry: { name: '기병', move: 6, range: 1, strong: ['archer', 'horsearcher', 'musket', 'cannon'] },
   // 긴 창을 두 손으로 쥔 밀집대. 맞붙으면 가장 강하지만 느리고, 화살과 코끼리에 약하다.
-  spear: { name: '창병', move: 3, range: 1, strong: ['infantry', 'cavalry'] },
+  spear: { name: '창병', move: 3, range: 1, strong: ['infantry', 'cavalry', 'chariot'] },
   // 말을 달리며 활을 쏜다. 기병처럼 산에 들어가지 못하고, 바짝 붙어 싸우는 기병에게 약하다.
   horsearcher: { name: '궁기병', move: 5, range: 2, strong: ['infantry', 'spear'] },
   archer: { name: '궁병', move: 4, range: 2, strong: ['infantry', 'elephant', 'spear'] },
@@ -147,6 +153,8 @@ export const TYPES = {
   musket: { name: '총병', move: 4, range: 2, strong: ['infantry', 'spear', 'archer', 'elephant'] },
   cannon: { name: '포병', move: 3, range: 3, strong: ['infantry', 'musket', 'spear', 'elephant'] },
   elephant: { name: '코끼리', move: 4, range: 1, strong: ['cavalry', 'spear'] },
+  // 말 두 마리가 끄는 수레에서 활을 쏜다. 평지에서는 기병만큼 빠르지만 숲에서는 아주 느리고, 산과 강에는 바퀴가 들어가지 못한다.
+  chariot: { name: '전차', move: 6, range: 2, strong: ['infantry', 'archer'] },
   strategist: { name: '책략가', move: 4, range: 2, reach: 1 },
   healer: { name: '치료사', move: 4, range: 1, reach: 1 },
   // 배. 바다에서만 쓴다. 판옥선은 대포로 두 칸까지 치고, 거북선과 세키부네는 바로 옆에서 싸운다.
@@ -174,12 +182,12 @@ export const TYPES = {
 export const shipOf = ({ type, sea }, usual) => sea ?? (['strategist', 'healer'].includes(type) ? type : usual);
 
 // cost: 이동 비용, cover: 지형 방어율, guard: 방어력 배율,
-// fire: 화계 피해 배율, heal: 턴마다 회복하는 비율, blocks: 들어갈 수 없는 병과, water: 배만 다니는 곳
+// fire: 화계 피해 배율, heal: 턴마다 회복하는 비율, blocks: 들어갈 수 없는 병과, slow: 이동 비용이 따로 정해진 병과, water: 배만 다니는 곳
 export const TERRAIN = {
   '.': { name: '평지', cost: 1, cover: 0, guard: 1, fire: 1, heal: 0, blocks: [] },
-  f: { name: '숲', cost: 2, cover: 0.2, guard: 1, fire: 1.5, heal: 0, blocks: [] },
-  m: { name: '산', cost: 3, cover: 0.3, guard: 1, fire: 1, heal: 0, blocks: ['cavalry', 'horsearcher', 'elephant', 'cannon'] },
-  r: { name: '강', cost: 3, cover: 0, guard: 0.8, fire: 1, heal: 0, blocks: ['elephant', 'cannon'] },
+  f: { name: '숲', cost: 2, cover: 0.2, guard: 1, fire: 1.5, heal: 0, blocks: [], slow: { chariot: 4 } },
+  m: { name: '산', cost: 3, cover: 0.3, guard: 1, fire: 1, heal: 0, blocks: ['cavalry', 'horsearcher', 'elephant', 'cannon', 'chariot'] },
+  r: { name: '강', cost: 3, cover: 0, guard: 0.8, fire: 1, heal: 0, blocks: ['elephant', 'cannon', 'chariot'] },
   c: { name: '성', cost: 1, cover: 0.4, guard: 1, fire: 1, heal: 0.05, blocks: [] },
   s: { name: '바다', cost: 1, cover: 0, guard: 1, fire: 1, heal: 0, blocks: [], water: true },
   w: { name: '거센 물살', cost: 2, cover: 0, guard: 0.8, fire: 1, heal: 0, blocks: [], water: true },

@@ -16,6 +16,7 @@ const crew = {
   arc: { ...base, name: '궁병', type: 'archer' },
   ride: { ...base, name: '궁기병', type: 'horsearcher' },
   ele: { ...base, name: '코끼리', type: 'elephant' },
+  char: { ...base, name: '전차', type: 'chariot' },
   gun: { ...base, name: '총병', type: 'musket' },
   can: { ...base, name: '포병', type: 'cannon' },
   sage: { ...base, name: '책사', type: 'infantry', tactics: { fire: 1, heal: 1, confuse: 1 } },
@@ -371,6 +372,17 @@ test('창병은 보병과 기병에 강하고 궁병, 궁기병, 코끼리에 �
     assert.ok(advantage({ type: strong }, { type: weak }) > 1, `${strong}→${weak}`);
     assert.ok(advantage({ type: weak }, { type: strong }) < 1, `${weak}→${strong}`);
   }
+});
+
+test('전차는 보병과 궁병에 강하고 창병에 약하며, 숲에서 느리고 산과 강에 들어가지 못한다', () => {
+  for (const [strong, weak] of [['chariot', 'infantry'], ['chariot', 'archer'], ['spear', 'chariot']]) {
+    assert.ok(advantage({ type: strong }, { type: weak }) > 1, `${strong}→${weak}`);
+    assert.ok(advantage({ type: weak }, { type: strong }) < 1, `${weak}→${strong}`);
+  }
+  const state = make(['.......', '.f.m.r.', '.......'], [['a', 'char', 'han', 0, 1], ['b', 'inf', 'chu', 6, 2]]);
+  for (const x of [3, 5]) assert.equal(canStop(state, 'a', x, 1), false);
+  assert.equal(reachable(state, 'a').get('1,1').cost, 4, '숲은 네 칸만큼 느리다');
+  assert.equal(reachable(state, 'a').get('4,1').cost, 6, '들판으로 돌아서 간다');
 });
 
 test('전투 자료에 ship을 적으면 배가 정해지지 않은 장수는 그 배를 탄다', () => {

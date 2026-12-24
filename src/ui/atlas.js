@@ -1,15 +1,19 @@
+import { COLS, REGIONS } from '../../data/regions.js';
 import { LAND, WORLD } from '../../data/world.js';
 
-// 열전을 세계지도와 연대표 위에서 고르게 한다. 이름만 놓고, 누르면 pick(열전)을 부른다.
+// 열전을 세계지도와 연대표 위에서 고르게 한다. 세계지도에는 지역만 놓고, 지역을 누르면 확대한 지도에 인물 이름이 나온다.
 
-// 이름표 높이. 좁은 화면의 지도에서는 작은 것을 쓴다. style.css의 #title-atlas button과 같다.
+// 이름표 높이. style.css의 #title-atlas button, .world button과 같다.
 const LABEL = 28;
-const SMALL = 24;
+const TAP = 32; // 지도에서는 누르기 쉽게 조금 크게 한다.
 const GAP = 4;
 const DOT = 5;
 const ROUNDS = 120;
-const SOUTH = 18; // 좁은 화면에서 지도 아래에 더 그리는 바다의 줄 수. 창 밖의 이름을 알리는 단추가 여기에 놓이고, 이름표는 두지 않는다.
-const DEEP = 26; // 그 위에 이름을 놓을 수 있게 더 그리는 바다의 줄 수. 열전이 많아 땅 둘레만으로는 모자란다.
+const [WEST, EAST] = [-104, 150]; // 세계지도에서 보이는 경도
+const REACH = 32; // 누를 수 있는 가장 작은 크기. 한국처럼 작게 칠한 곳도 둘레까지 누를 수 있다.
+const WIDEST = 560;
+// 세계지도에서 지역을 칠하는 색. 이름표와 이음줄도 같은 색이다.
+const COLORS = { korea: '#6db8ff', japan: '#ff9ab0', china: '#ff6f4d', steppe: '#c9a0ff', levant: '#ffd45e', mediterranean: '#55d6bb', europe: '#9bdc5a', americas: '#ffa850' };
 const SHAKES = 60; // 엉킨 이름을 떼었다가 다시 놓아 보는 횟수
 const HARDER = 120; // 이름끼리 겹친 것이 남았을 때 더 해 보는 횟수
 const TANGLED = 150 ** 2; // 선 하나가 엇갈리는 것을 150만큼 멀어지는 것과 같게 본다.
@@ -18,10 +22,9 @@ const BLOCKED = 1e7; // 이름끼리 겹치는 자리
 const REACHES = [144, 168, 192, 216, 240];
 const NEAR = 40;
 // 글꼴이 달라도 겹치지 않게 이름표의 너비를 글자 수로 정한다.
-const labelWidth = (name, small = false) =>
-  [...name].reduce((sum, one) => sum + (one === ' ' ? 5 : small ? 13 : 15), small ? 10 : 18);
+const labelWidth = (name) => [...name].reduce((sum, one) => sum + (one === ' ' ? 5 : /\d/.test(one) ? 9 : 14.5), 15);
 
-// 이름표에 적는 이름. 긴 이름은 좁은 화면에 들어가게 짧은 이름(short)을 쓴다.
+// 이름표에 적는 이름. 긴 이름은 짧은 이름(short)을 쓴다.
 const labelOf = ({ name, short }) => short ?? name;
 
 const overlaps = (a, b, gap = 0) =>
@@ -56,20 +59,20 @@ function spotsAround({ x, y, w, h, frame }, dots, reach) {
 
 // 점마다 이름표를 놓는다. 이름표끼리, 이름표와 점, 이음줄이 서로 겹치지 않는다.
 // 하나씩 놓은 뒤 저마다 더 나은 자리로 옮긴다. 그래도 엉킨 것이 남으면 그 이름과 이웃을 떼었다가 다시 놓아 보고 나아질 때만 받아들인다.
+// solids: 이름표가 가리면 안 되는 네모. 비우면 점만 가리지 않는다.
 // pins: [{ x, y, w, h, frame }], w와 h는 이름표 크기이고 frame은 이름표가 들어갈 네모다. boxes는 pins와 같은 차례의 { x, y, w, h }이고, clashes는 끝내 겹친 이름의 수다.
-export function placeLabels(pins) {
+export function placeLabels(pins, solids = pins.map(({ x, y }) => ({ x: x - DOT, y: y - DOT, w: DOT * 2, h: DOT * 2 }))) {
   let best;
   for (const reach of REACHES) {
-    const one = placeWithin(pins, reach);
+    const one = placeWithin(pins, solids, reach);
     if (!best || one.clashes < best.clashes) best = one;
     if (!best.clashes) break;
   }
   return best;
 }
 
-function placeWithin(pins, reach) {
-  const dots = pins.map(({ x, y }) => ({ x: x - DOT, y: y - DOT, w: DOT * 2, h: DOT * 2 }));
-  const choices = pins.map((pin) => spotsAround(pin, dots, reach));
+function placeWithin(pins, solids, reach) {
+  const choices = pins.map((pin) => spotsAround(pin, solids, reach));
   let at = pins.map(() => null);
 
   // 이름표 i를 spot에 놓을 때 드는 값. 가까운 이웃부터, 값싼 겹침 검사부터 해서 limit에 이르면 그만 센다.
@@ -139,124 +142,158 @@ function placeWithin(pins, reach) {
   };
 }
 
-// 폭이 width인 창을 어디에 두면 점이 가장 많이 보이는지 찾는다.
-export function bestView(pins, width, full) {
-  const room = 14;
-  const starts = pins.map(({ x }) => x - room);
-  const seen = (from) => pins.filter(({ x }) => x >= from + room && x <= from + width - room);
-  const most = seen(starts.reduce((best, one) => (seen(one).length > seen(best).length ? one : best))).map(({ x }) => x);
-  const middle = (Math.min(...most) + Math.max(...most)) / 2;
-  return Math.max(0, Math.min(full - width, Math.round(middle - width / 2)));
-}
-
-function makeName(one, { x, y, w }, pick) {
+function makeName(one, { x, y, w }, pick, text = labelOf(one)) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = labelOf(one);
+  button.textContent = text;
   button.dataset.id = one.id;
-  button.disabled = !one.steps;
-  Object.assign(button.style, { left: `${x}px`, top: `${y}px`, width: `${w}px` });
-  button.addEventListener('click', () => pick(one));
+    Object.assign(button.style, { left: `${x}px`, top: `${y}px`, width: `${w}px` });
+  button.addEventListener('click', (event) => {
+    event.stopPropagation(); // 지도의 그 자리를 누른 것으로 한 번 더 세지 않는다.
+    pick(one);
+  });
   return button;
 }
 
-function drawWorld(rows) {
+// 땅과 물을 칸마다 칠한다. layers: [{ rows: 줄마다 번갈아 이어지는 길이, color, move: [오른쪽, 아래, 더할 길이], where }]
+function drawCells(width, height, layers) {
   const canvas = document.createElement('canvas');
-  canvas.width = WORLD.width;
-  canvas.height = rows;
+  canvas.width = width;
+  canvas.height = height;
   canvas.setAttribute('aria-hidden', 'true');
   const ctx = canvas.getContext('2d');
-  const fill = (color, move) => {
+  ctx.fillStyle = '#17283f';
+  ctx.fillRect(0, 0, width, height);
+  for (const { rows, color, from = 0, move: [right, down, more] = [0, 0, 0], clip } of layers) {
+    ctx.save();
+    if (clip) {
+      ctx.beginPath();
+      ctx.rect(...clip);
+      ctx.clip();
+    }
     ctx.fillStyle = color;
-    LAND.forEach((runs, y) => {
-      let x = 0;
+    rows.forEach((runs, y) => {
+      let x = -from;
       runs.forEach((length, i) => {
-        if (i % 2) ctx.fillRect(x + move[0], y + move[1], length + move[2], 1);
+        if (i % 2) ctx.fillRect(x + right, y + down, length + more, 1);
         x += length;
       });
     });
-  };
-  ctx.fillStyle = '#17283f';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  fill('#24426a', [-1, 0, 2]); // 얕은 바다
-  fill('#24426a', [0, -1, 0]);
-  fill('#4d3a25', [0, 1, 0]); // 해안의 그늘
-  fill('#a98a58', [0, 0, 0]);
+    ctx.restore();
+  }
   return canvas;
 }
 
-// 지도에서 점과 이름표가 놓일 곳. width는 화면에 보이는 폭이다.
-export function layoutMap(chronicles, width) {
-  const small = width < 600;
-  const scale = Math.max(2, width / WORLD.width);
-  const size = { w: WORLD.width * scale, h: (LAND.length + (small ? DEEP + SOUTH : 0)) * scale };
-  const floor = (LAND.length + (small ? DEEP : 0)) * scale;
-  const pins = chronicles.map(({ name, short, home: { lon, lat } }) =>
-    ({ x: (lon + 180) * scale, y: (WORLD.north - lat) * scale, w: labelWidth(labelOf({ name, short }), small), h: small ? SMALL : LABEL }));
-  const from = bestView(pins, width, size.w);
-  const whole = { x: 0, y: 0, w: size.w, h: floor };
-  // 처음 보이는 곳의 이름은 밀지 않아도 모두 보이게 그 안에 놓는다.
-  let { boxes, clashes } = placeLabels(pins.map((pin) => {
-    const seen = pin.x >= from + 8 && pin.x <= from + width - 8;
-    return { ...pin, frame: seen ? { x: from, y: 0, w: width, h: floor } : whole };
+const landLayers = (rows, from = 0) => [
+  { rows, from, color: '#24426a', move: [-1, 0, 2] }, // 얕은 바다
+  { rows, from, color: '#24426a', move: [0, -1, 0] },
+  { rows, from, color: '#4d3a25', move: [0, 1, 0] }, // 해안의 그늘
+  { rows, from, color: '#a98a58' },
+];
+
+const inside = ([west, south, east, north], { lon, lat }) => lon >= west && lon <= east && lat >= south && lat <= north;
+export const regionOf = ({ home }) => REGIONS.find(({ box }) => inside(box, home));
+
+// 세계지도는 북쪽으로 갈수록 넓어지는 메르카토르 도법으로 그린다. 열전이 몰린 북반구가 크게 보인다. 위쪽 끝에서 몇 줄 아래인지 돌려준다.
+const stretch = (lat) => Math.log(Math.tan((45 + lat / 2) * Math.PI / 180)) * 180 / Math.PI;
+const rowAt = (lat) => stretch(WORLD.north) - stretch(lat);
+const ROWS = Math.floor(rowAt(WORLD.south));
+const latAt = (row) => Math.atan(Math.sinh((stretch(WORLD.north) - row) * Math.PI / 180)) * 180 / Math.PI;
+const TALL_LAND = Array.from({ length: ROWS }, (_, row) => LAND[Math.min(LAND.length - 1, Math.floor(WORLD.north - latAt(row + 0.5)))]);
+
+// 세계지도에서 지역과 이름표가 놓일 곳. 열전이 있는 지역만 놓는다. areas는 칠하는 네모다.
+export function layoutWorld(chronicles, room, tall = Infinity) {
+  const width = Math.min(room, WIDEST, tall * (EAST - WEST) / ROWS);
+  const scale = width / (EAST - WEST);
+  const regions = REGIONS.map((region) => ({ ...region, count: chronicles.filter((one) => regionOf(one) === region).length })).filter(({ count }) => count);
+  const size = { w: width, h: ROWS * scale };
+  const areas = regions.map(({ box: [west, south, east, north] }) =>
+    ({ x: (west - WEST) * scale, y: rowAt(north) * scale, w: (east - west) * scale, h: (rowAt(south) - rowAt(north)) * scale }));
+  const texts = regions.map(({ name, count }) => `${name} ${count}`);
+  const pins = areas.map(({ x, y, w, h }, i) => ({ x: x + w / 2, y: y + h / 2, w: labelWidth(texts[i]), h: TAP, frame: { x: 0, y: 0, ...size } }));
+  return { regions, size, areas, texts, pins, boxes: placeLabels(pins, areas).boxes };
+}
+
+// 지도의 점 (x, y)를 눌렀을 때 고르는 지역의 차례. 칠한 곳 밖이면 손가락 크기(REACH)로 넓혀 본 곳 가운데 작은 곳부터 고른다. 가까운 곳에 없으면 -1
+export function areaAt(areas, x, y) {
+  const within = (one, dx, dy) => x >= one.x - dx && x <= one.x + one.w + dx && y >= one.y - dy && y <= one.y + one.h + dy;
+  const hit = areas.findIndex((one) => within(one, 0, 0));
+  if (hit >= 0) return hit;
+  const near = areas.filter((one) => within(one, Math.max(8, (REACH - one.w) / 2), Math.max(8, (REACH - one.h) / 2)));
+  return areas.indexOf(near.sort((a, b) => a.w * a.h - b.w * b.h)[0]);
+}
+
+// 확대한 지도에서 점과 이름표가 놓일 곳
+export function layoutRegion(region, chronicles, room, tall = Infinity) {
+  const width = Math.min(room, WIDEST, tall * COLS / region.rows);
+  const [west, south, east, north] = region.view;
+  const size = { w: width, h: region.rows * width / COLS };
+  const people = chronicles.filter((one) => regionOf(one)?.id === region.id);
+  const pins = people.map((one) => ({
+    x: (one.home.lon - west) / (east - west) * size.w,
+    y: (north - one.home.lat) / (north - south) * size.h,
+    w: labelWidth(labelOf(one)), h: TAP, frame: { x: 0, y: 0, ...size },
   }));
-  // 창이 너무 좁아 그 안에 다 들어가지 않으면 창 밖까지 써서 겹치지 않게 놓는다.
-  if (clashes) ({ boxes } = placeLabels(pins.map((pin) => ({ ...pin, frame: whole }))));
-  return { small, size, pins, from, boxes };
+  return { people, size, pins, boxes: placeLabels(pins).boxes };
 }
 
-const isSeen = ({ x, w }, from, width) => x >= from && x + w <= from + width;
-// 처음 보이는 창 밖에 놓인 이름. 왼쪽과 오른쪽마다 창에서 가장 가까운 하나씩만 알린다.
-export function awayNames(boxes, from, width) {
-  const out = boxes.map((box, index) => ({ box, index })).filter(({ box }) => !isSeen(box, from, width));
-  const left = out.filter(({ box }) => box.x < from).sort((a, b) => b.box.x - a.box.x)[0];
-  const right = out.filter(({ box }) => box.x >= from).sort((a, b) => a.box.x - b.box.x)[0];
-  return [left && { toLeft: true, index: left.index }, right && { toLeft: false, index: right.index }].filter(Boolean);
-}
+// 지도의 가장 큰 높이. 가로로 든 휴대폰에서도 되도록 한 화면에 들어오게 한다.
+const tallest = () => Math.max(300, window.innerHeight * 0.62);
 
-export function showMap(root, chronicles, pick) {
-  const scroller = document.createElement('div');
-  scroller.className = 'world';
-  root.replaceChildren(scroller);
-  const { small, size, pins, from, boxes } = layoutMap(chronicles, scroller.clientWidth);
-  scroller.classList.toggle('small', small);
-
+function showSheet(root, { size, canvas, shapes, names }) {
   const sheet = document.createElement('div');
+  sheet.className = 'world';
   Object.assign(sheet.style, { width: `${size.w}px`, height: `${size.h}px` });
   const lines = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   lines.setAttribute('aria-hidden', 'true');
-  const add = (tag, values) => {
+  lines.append(...shapes.map(([tag, values]) => {
     const shape = document.createElementNS('http://www.w3.org/2000/svg', tag);
     for (const [key, value] of Object.entries(values)) shape.setAttribute(key, value);
-    lines.append(shape);
-  };
-  pins.forEach(({ x, y }, i) => add('line', { x1: x, y1: y, x2: boxes[i].x + boxes[i].w / 2, y2: boxes[i].y + boxes[i].h / 2 }));
-  for (const { x, y } of pins) add('circle', { cx: x, cy: y, r: 3.5 });
-  sheet.append(drawWorld(size.h / size.w * WORLD.width), lines, ...chronicles.map((one, i) => makeName(one, boxes[i], pick)));
-  scroller.append(sheet);
-  scroller.scrollLeft = from;
-  // 좁은 화면에서 보이지 않는 이름은 가장자리의 단추로 알려 주고, 누르면 그곳으로 지도를 민다. 지도를 밀면 그다음 이름으로 바뀐다.
-  const arrows = ['left', 'right'].map((side) => {
-    const arrow = document.createElement('button');
-    arrow.type = 'button';
-    arrow.className = `away ${side}`;
-    arrow.addEventListener('click', () => scroller.scrollTo({ left: pins[arrow.dataset.index].x - scroller.clientWidth / 2, behavior: 'smooth' }));
-    root.append(arrow);
-    return arrow;
+    return shape;
+  }));
+  sheet.append(canvas, lines, ...names);
+  root.replaceChildren(sheet);
+  return sheet;
+}
+
+const toLabel = ({ x, y }, box) => ['line', { x1: x, y1: y, x2: box.x + box.w / 2, y2: box.y + box.h / 2 }];
+
+// 세계지도. 지역을 누르면 pick(지역)을 부른다.
+export function showWorld(root, chronicles, pick) {
+  const { regions, size, areas, texts, pins, boxes } = layoutWorld(chronicles, root.clientWidth, tallest());
+  const from = WEST + 180;
+  const tints = regions.map(({ id, box: [west, south, east, north] }) =>
+    ({ rows: TALL_LAND, from, color: COLORS[id], clip: [west - WEST, rowAt(north), east - west, rowAt(south) - rowAt(north)] }));
+  const names = regions.map((region, i) => makeName(region, boxes[i], pick, texts[i]));
+  names.forEach((button, i) => button.style.setProperty('--tint', COLORS[regions[i].id]));
+  const sheet = showSheet(root, {
+    size,
+    canvas: drawCells(EAST - WEST, ROWS, [...landLayers(TALL_LAND, from), ...tints]),
+    shapes: [
+      ...areas.map(({ x, y, w, h }, i) => ['rect', { x, y, width: w, height: h, rx: 2, stroke: COLORS[regions[i].id] }]),
+      ...pins.map((pin, i) => {
+        const [tag, values] = toLabel(pin, boxes[i]);
+        return [tag, { ...values, style: `stroke: ${COLORS[regions[i].id]}` }];
+      }),
+    ],
+    names,
   });
-  const update = () => {
-    const away = awayNames(boxes, scroller.scrollLeft, scroller.clientWidth);
-    arrows.forEach((arrow, i) => {
-      const next = away.find(({ toLeft }) => toLeft === !i);
-      arrow.hidden = !next;
-      if (!next) return;
-      const name = labelOf(chronicles[next.index]);
-      arrow.dataset.index = next.index;
-      arrow.textContent = next.toLeft ? `◀ ${name}` : `${name} ▶`;
-    });
-  };
-  scroller.addEventListener('scroll', update);
-  update();
+  sheet.addEventListener('click', ({ clientX, clientY }) => {
+    const { left, top } = sheet.getBoundingClientRect();
+    const at = areaAt(areas, clientX - left, clientY - top);
+    if (at >= 0) pick(regions[at]);
+  });
+}
+
+// 확대한 지도. 이름을 누르면 pick(열전)을 부른다.
+export function showRegion(root, region, chronicles, pick) {
+  const { people, size, pins, boxes } = layoutRegion(region, chronicles, root.clientWidth, tallest());
+  showSheet(root, {
+    size,
+    canvas: drawCells(COLS, region.rows, [...landLayers(region.land), { rows: region.water, color: '#3d6a96' }]),
+    shapes: [...pins.map((pin, i) => toLabel(pin, boxes[i])), ...pins.map(({ x, y }) => ['circle', { cx: x, cy: y, r: 4 }])],
+    names: people.map((one, i) => makeName(one, boxes[i], pick)),
+  });
 }
 
 const yearName = (year) => (year < 0 ? `기원전 ${-year}년` : `${year || 1}년`);

@@ -1,6 +1,12 @@
 import { TYPES } from './rules.js';
 import { canEnter, distance, getUnit, inBattle, terrainAt, unitAt } from './state.js';
 
+// 그 병과가 그 칸에 들어서는 데 드는 이동 비용
+const costAt = (state, unit, cell) => {
+  const { cost, slow } = terrainAt(state, cell);
+  return slow?.[unit.type] ?? cost;
+};
+
 const STEPS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const key = (x, y) => `${x},${y}`;
 
@@ -27,7 +33,7 @@ export function reachable(state, id) {
       if (!canEnter(state, unit, next)) continue;
       const other = unitAt(state, next.x, next.y);
       if (other && other.side !== unit.side) continue;
-      const cost = cell.cost + terrainAt(state, next).cost;
+      const cost = cell.cost + costAt(state, unit, next);
       const known = cells.get(key(next.x, next.y));
       if (cost > limit || (known && known.cost <= cost)) continue;
       const found = { ...next, cost, from: cell, stop: !other || other === unit };
@@ -60,7 +66,7 @@ export function travelCosts(state, unit, goal, foeCost = 0) {
     open.sort((a, b) => a.cost - b.cost);
     const cell = open.shift();
     if (cell.cost > costs.get(key(cell.x, cell.y))) continue;
-    const cost = cell.cost + terrainAt(state, cell).cost + blocked(cell);
+    const cost = cell.cost + costAt(state, unit, cell) + blocked(cell);
     for (const [dx, dy] of STEPS) {
       const from = { x: cell.x + dx, y: cell.y + dy };
       if (!canEnter(state, unit, from) || cost >= (costs.get(key(from.x, from.y)) ?? Infinity)) continue;
