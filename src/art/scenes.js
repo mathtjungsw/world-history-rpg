@@ -20,6 +20,7 @@ import { VERCINGETORIX } from './scenes-vercingetorix.js';
 import { GUANYU } from './scenes-guanyu.js';
 import { ZHUGELIANG } from './scenes-zhugeliang.js';
 import { HANXIN } from './scenes-hanxin.js';
+import { GWANGGAETO } from './scenes-gwanggaeto.js';
 import { SALADIN } from './scenes-saladin.js';
 import { STEPPE } from './scenes-steppe.js';
 import { FULL, flat, roof, tree } from './terrain.js';
@@ -311,7 +312,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN };
+const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO };
 
 export const SCENES = Object.keys(ALL);
 export const drawScene = (name) => ALL[name]();

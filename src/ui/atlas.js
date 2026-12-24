@@ -8,10 +8,12 @@ const SMALL = 24;
 const GAP = 4;
 const DOT = 5;
 const ROUNDS = 60;
+const SOUTH = 18; // 좁은 화면에서 지도 아래에 더 그리는 바다의 줄 수. 창 밖의 이름을 알리는 단추가 여기에 놓이고, 이름표는 두지 않는다.
 const SHAKES = 60; // 엉킨 이름을 떼었다가 다시 놓아 보는 횟수
+const HARDER = 400; // 이름끼리 겹친 것이 남았을 때 더 해 보는 횟수
 const TANGLED = 150 ** 2; // 선 하나가 엇갈리는 것을 150만큼 멀어지는 것과 같게 본다.
 const BLOCKED = 1e7; // 이름끼리 겹치는 자리
-const REACH = 120;
+const REACH = 144; // 점에서 이름표까지의 가장 먼 거리. 듬성듬성 볼 때의 간격인 12의 배수로 둔다.
 const NEAR = 40;
 // 글꼴이 달라도 겹치지 않게 이름표의 너비를 글자 수로 정한다.
 const labelWidth = (name, small = false) =>
@@ -97,9 +99,10 @@ export function placeLabels(pins) {
   settleAll();
   let least = total();
   let seed = 1;
-  for (let shake = 0; shake < SHAKES; shake += 1) {
+  for (let shake = 0; shake < HARDER; shake += 1) {
     const kept = [...at];
-    const bad = order.filter((i) => costOf(i, at[i]) >= TANGLED);
+    // 정한 횟수를 넘기면 겹친 이름만 마저 풀고, 선만 엇갈린 것은 그대로 둔다.
+    const bad = order.filter((i) => costOf(i, at[i]) >= (shake < SHAKES ? TANGLED : BLOCKED));
     if (!bad.length) break;
     // 늘 같은 수를 쓰므로 결과도 늘 같다.
     seed = (seed * 48271) % 2147483647;
@@ -138,10 +141,10 @@ function makeName(one, { x, y, w }, pick) {
   return button;
 }
 
-function drawWorld() {
+function drawWorld(rows) {
   const canvas = document.createElement('canvas');
   canvas.width = WORLD.width;
-  canvas.height = LAND.length;
+  canvas.height = rows;
   canvas.setAttribute('aria-hidden', 'true');
   const ctx = canvas.getContext('2d');
   const fill = (color, move) => {
@@ -167,14 +170,15 @@ function drawWorld() {
 export function layoutMap(chronicles, width) {
   const small = width < 480;
   const scale = Math.max(2, width / WORLD.width);
-  const size = { w: WORLD.width * scale, h: LAND.length * scale };
+  const size = { w: WORLD.width * scale, h: (LAND.length + (small ? SOUTH : 0)) * scale };
+  const floor = LAND.length * scale;
   const pins = chronicles.map(({ name, home: { lon, lat } }) =>
     ({ x: (lon + 180) * scale, y: (WORLD.north - lat) * scale, w: labelWidth(name, small), h: small ? SMALL : LABEL }));
   const from = bestView(pins, width, size.w);
   // 처음 보이는 곳의 이름은 밀지 않아도 모두 보이게 그 안에 놓는다.
   const boxes = placeLabels(pins.map((pin) => {
     const seen = pin.x >= from + 8 && pin.x <= from + width - 8;
-    return { ...pin, frame: seen ? { x: from, y: 0, w: width, h: size.h } : { x: 0, y: 0, ...size } };
+    return { ...pin, frame: seen ? { x: from, y: 0, w: width, h: floor } : { x: 0, y: 0, w: size.w, h: floor } };
   }));
   return { small, size, pins, from, boxes };
 }
@@ -206,7 +210,7 @@ export function showMap(root, chronicles, pick) {
   };
   pins.forEach(({ x, y }, i) => add('line', { x1: x, y1: y, x2: boxes[i].x + boxes[i].w / 2, y2: boxes[i].y + boxes[i].h / 2 }));
   for (const { x, y } of pins) add('circle', { cx: x, cy: y, r: 3.5 });
-  sheet.append(drawWorld(), lines, ...chronicles.map((one, i) => makeName(one, boxes[i], pick)));
+  sheet.append(drawWorld(size.h / size.w * WORLD.width), lines, ...chronicles.map((one, i) => makeName(one, boxes[i], pick)));
   scroller.append(sheet);
   scroller.scrollLeft = from;
   // 좁은 화면에서 보이지 않는 이름은 가장자리의 단추로 알려 주고, 누르면 그곳으로 지도를 민다. 지도를 밀면 그다음 이름으로 바뀐다.

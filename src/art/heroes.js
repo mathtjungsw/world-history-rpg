@@ -1027,6 +1027,45 @@ function scipio(p, team) {
   p.paint(shape([[32, 51], [22, 64], [28, 64], [25, 76], [37, 61], [30, 61]], { round: 0.1 }), INK.bronze, { tone: 1.6 });
 }
 
+// ---- 광개토대왕: 해와 불꽃을 세운 금동 투구, 쇠비늘을 입힌 검은 말, 화살 끝이 넓은 활, 세 발 까마귀 깃발
+
+const plates = (x, y) => (Math.floor(y) % 5 === 0 || (Math.floor(x) + (Math.floor(y / 5) % 2) * 2) % 5 === 0 ? -1.2 : 0.3);
+function gwanggaetoHead(p, team) {
+  for (const [root, tip] of [[34, 16], [60, 78]]) p.paint(curve([[root - 3, 18], [(root + tip) / 2 - 3, 6], [tip, -4], [tip + 3, 5], [(root + tip) / 2 + 5, 14], [root + 5, 21]]), INK.snow, { tone: 0.6, detail: plumeLine });
+  p.paint(curve([[28, 26], [21, 39], [22, 54], [33, 57], [39, 48], [40, 28]]), INK.bronze, { tone: 0, detail: scales });
+  face(p);
+  p.paint(limb(51, 42, 1.4, 45, 45, 1), INK.hair).paint(limb(57, 42, 1.4, 63, 44, 1), INK.hair);
+  beard(p, [[52, 46], [58, 46], [58, 53], [55, 56], [52, 52]]);
+  p.paint(ellipse(47, 24, 20.5, 18), INK.steel, { clip: (x, y) => y < 27, tone: 0.8, detail: (x) => (Math.floor(x) % 7 === 0 ? -1.2 : 0.2) });
+  for (const [x, tip, top, tone] of [[42, 38, 5, 0.7], [63, 69, 6, 0.9], [53, 54, -1, 1.3]]) p.paint(curve([[x - 5, 26], [x - 6, 16], [tip, top], [x + 6, 16], [x + 5, 26]]), INK.bronze, { tone });
+  p.paint(limb(26, 27, 3, 70, 26, 3), INK.bronze, { tone: 0.8 }).paint(ellipse(53, 17, 3.6, 4), INK.rome, { tone: 1 });
+}
+function gwanggaetoBody(p, team) {
+  body(p, team, INK.bronze);
+  p.paint(curve([[31, 46], [48, 45], [65, 47], [63, 53], [49, 51], [33, 57]]), INK.rome, { tone: 0.9, detail: fleece });
+}
+function gwanggaeto(p, team) {
+  horse(p, team, INK.black, { mane: INK.rome, cloth: team });
+  // 말의 몸을 덮은 쇠비늘과 가슴 드림, 얼굴 가리개
+  p.paint(curve([[17, 59], [24, 50], [44, 48], [60, 49], [71, 57], [70, 68], [64, 72], [44, 70], [26, 72], [17, 67]]), INK.steel, { tone: 0.2, detail: plates });
+  p.paint(limb(18, 69, 1.7, 44, 71, 1.7), team, { tone: 0.9 }).paint(limb(44, 71, 1.7, 69, 69, 1.7), team, { tone: 0.9 });
+  p.paint(curve([[62, 53], [68, 44], [77, 47], [75, 57], [70, 64]]), INK.steel, { tone: 0.6, detail: plates }).paint(limb(66, 46, 1.4, 78, 48, 1.4), INK.bronze, { tone: 0.8 });
+  p.paint(curve([[78, 30], [84, 34], [92, 45], [88, 47], [82, 41], [77, 36]]), INK.bronze, { tone: 1 });
+  // 허리 뒤의 화살집
+  p.paint(limb(27, 44, 4.6, 33, 59, 4), INK.rome, { tone: 0.2 }).paint(limb(26, 43, 4.6, 29, 42, 4.6), INK.bronze, { tone: 0.9 });
+  for (const [x, y] of [[22, 31], [26, 29], [30, 31]]) p.line(INK.leather, 3, x, y, x + 1, y + 10, 1).paint(ellipse(x, y, 2.2, 4), INK.snow, { tone: 0.8 });
+  p.place(0.76, 4, 1);
+  gwanggaetoBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.bronze, { tone: 0.2, detail: scales }).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.6 });
+  p.place(0.76, 4, 1);
+  gwanggaetoHead(p, team);
+  p.place();
+  const [x, y] = drawnBow(p, 81, 32, -12, { wood: INK.black, tips: INK.rome });
+  p.paint(limb(36, 43, 4.6, x, y, 3.8), team, { tone: 0.2 }).paint(ellipse(x, y, 3.4, 3.2), INK.skin, { tone: 0.4 });
+  p.paint(limb(53, 43, 4.4, 76, 34, 3.6), team, { tone: 0.5 }).paint(limb(68, 37.2, 3.8, 73, 35.2, 3.7), INK.bronze, { tone: 0.9 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
+}
+
 // ---- 한신: 붉은 술을 단 청동 투구, 긴 붉은 겉옷, 허리에 찬 긴 칼, 군사를 부리는 붉은 깃발
 
 function hanxinHead(p, team) {
@@ -1131,6 +1170,15 @@ export const HEROES = {
     },
     // 劉
     flag: { ink: INK.leaf, edge: INK.yellow, mark: ['..#.....#', '#.#.#.#.#', '#.###.#.#', '#.#.#.#.#', '.#...##.#', '..#...#.#', '.###..#.#', '..#...#.#', '#.#.#...#', '..#.....#', '#####..##'] },
+  },
+  gwanggaeto: {
+    draw: gwanggaeto,
+    bust(p, team) {
+      gwanggaetoBody(p, team);
+      gwanggaetoHead(p, team);
+    },
+    // 해 속에 산다는 세 발 까마귀
+    flag: { ink: INK.goguryeo, edge: INK.bronze, mark: ['..#......', '.##......', '###...##.', '.##.####.', '.#######.', '########.', '.######..', '..####...', '..#.#.#..', '..#.#.#..', '.##.#.##.'] },
   },
   hanxin: {
     draw: hanxin,

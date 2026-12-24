@@ -99,6 +99,12 @@ export const SIDES = {
   seleucid: { name: '시리아' },
   nanzhong: { name: '남중' },
   zhao: { name: '조' },
+  baekje: { name: '백제' },
+  yamato: { name: '왜' },
+  gaya: { name: '가야' },
+  khitan: { name: '거란' },
+  buyeo: { name: '동부여' },
+  yan: { name: '후연' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

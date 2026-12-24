@@ -100,6 +100,12 @@ export const INK = {
   seleucid: ramp('062430 0e4658 187286 2a9fb4 70c8d4 bfecf0'),
   nanzhong: ramp('08302a 0f5344 177a5c 2fa376 74c99b c6ecc8'),
   zhao: ramp('2e2006 5a400c 8a6614 b98f24 dcb850 f6e2a4'),
+  baekje: ramp('05282e 0b4852 14707c 249ca8 66c8cf bdecee'),
+  yamato: ramp('14260c 284a18 447428 6a9e40 9ec872 d6ecb4'),
+  gaya: ramp('33200a 62400f 93651a c28f2c e3bb62 f8e4ae'),
+  khitan: ramp('2a1c12 503824 7a5838 a47c50 ccaa7c ecd8b4'),
+  buyeo: ramp('141a3c 262f68 3c4a96 5a6cc2 92a2e0 d0d8f6'),
+  yan: ramp('20242a 3a424c 5a6674 82909e b2bec8 e2e8ec'),
   jujube: ramp('3e120c 6e2415 9a3d22 c25a35 dd8256 f3b48c'), // 관우의 대추 빛 얼굴
   skin: ramp('5a2e22 8e4f38 b87350 d99a6c efbd8c fbdcb0'),
   pale: ramp('6b3f35 a3695a cc9279 e8b99c f8d7bd ffeedd'),
