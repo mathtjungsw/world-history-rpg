@@ -1164,7 +1164,51 @@ function gyebaek(p, team) {
   arm(p, team, [62, 54], [60, 54]);
 }
 
+// ---- 을지문덕: 두 깃을 꽂은 자줏빛 비단 관, 흰 점무늬의 검푸른 겉옷, 창 대신 든 큰 붓, 바람에 펼쳐진 시 두루마리, 물결 깃발
+
+function euljiHead(p) {
+  for (const side of [-1, 1]) p.paint(curve([[46 + side * 7, 9], [46 + side * 11, -4], [46 + side * 22, -11], [46 + side * 21, 1], [46 + side * 13, 12]]), INK.snow, { tone: side < 0 ? 0.4 : 0.9, detail: plumeLine });
+  face(p);
+  // 가슴까지 내려온 수염
+  beard(p, [[48, 44], [56, 45], [65, 41], [64, 54], [57, 70], [51, 56]]);
+  p.paint(limb(50, 42, 1.5, 42, 48, 1), INK.hair).paint(limb(57, 42, 1.5, 66, 47, 1), INK.hair);
+  p.paint(ellipse(46, 25, 20, 15), INK.hair, { clip: (x, y) => y < 28 || x < 33, tone: 0.3 });
+  p.paint(curve([[29, 25], [32, 10], [42, 0], [54, 0], [63, 10], [67, 24], [48, 20]]), INK.macedon, { tone: 0.7, detail: (x) => (Math.floor(x) % 7 === 0 ? -1.3 : 0.2) });
+  p.paint(limb(27, 26, 2.8, 68, 24, 2.8), INK.bronze, { tone: 0.8 }).paint(ellipse(51, 13, 3.6, 4), INK.bronze, { tone: 1.3 });
+}
+function euljiRobe(p, team) {
+  p.paint(curve([[36, 47], [60, 47], [68, 62], [73, 81], [60, 84], [48, 81], [36, 84], [23, 81], [30, 62]]), INK.night, { tone: 0.9 });
+  for (const [x, y] of [[33, 60], [31, 70], [38, 76], [62, 60], [65, 71], [58, 77], [39, 66], [56, 67], [29, 78], [67, 79]]) p.paint(ellipse(x, y, 1.7, 1.7), INK.snow, { tone: 0.8, edge: false });
+  p.paint(curve([[39, 47], [46, 58], [49, 82], [44, 82], [42, 62], [34, 49]]), team, { tone: 0.8 }).paint(curve([[58, 47], [51, 58], [49, 62], [51, 66], [56, 60], [62, 49]]), team, { tone: 0.5 });
+  p.paint(limb(32, 67, 2.8, 65, 67, 2.8), team, { tone: 0.8 }).paint(ellipse(48, 67, 3.4, 3), INK.bronze, { tone: 1.1 });
+}
+const euljiScroll = (p) => {
+  // 바람에 날리는 시. 다섯 글자씩 네 줄
+  p.paint(curve([[34, 56], [22, 50], [8, 55], [-3, 48], [-3, 70], [8, 77], [22, 71], [34, 76]], { round: 0.5 }), INK.snow, { tone: 0.6 });
+  for (const [x, y] of [[26, 56], [19, 56], [11, 60], [4, 57]]) for (let i = 0; i < 5; i += 1) p.dot(INK.black, 1, x, y + i * 3, 2, 2);
+  p.paint(limb(34, 54, 2, 34, 78, 2), INK.rome, { tone: 0.6 });
+};
+function eulji(p, team) {
+  euljiScroll(p);
+  legs(p);
+  euljiRobe(p, team);
+  arm(p, INK.night, [36, 54], [35, 66]);
+  euljiHead(p);
+  // 창처럼 곧추 든 큰 붓
+  p.paint(limb(77, 82, 2, 81, 26, 2), INK.bamboo, { tone: 0.7 }).paint(limb(81, 27, 3, 81.4, 21, 3), INK.bronze, { tone: 1 }).paint(curve([[77, 22], [75, 13], [82, -2], [88, 13], [86, 22]]), INK.black, { tone: 1, detail: plumeLine }).paint(limb(79, 56, 2.6, 79, 58, 2.6), team, { tone: 1 });
+  arm(p, INK.night, [62, 54], [77, 56]);
+}
+
 export const HEROES = {
+  eulji: {
+    draw: eulji,
+    bust(p, team) {
+      euljiRobe(p, team);
+      euljiHead(p);
+    },
+    // 살수의 물결
+    flag: { ink: INK.night, edge: INK.goguryeo, dots: INK.snow, mark: ['.##...##.', '#..#.#..#', '....#....', '.........', '.##...##.', '#..#.#..#', '....#....', '.........', '.##...##.', '#..#.#..#', '....#....'] },
+  },
   gyebaek: {
     draw: gyebaek,
     bust(p, team) {

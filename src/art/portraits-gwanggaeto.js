@@ -20,24 +20,24 @@ const blaze = (metal, trim) => (p) => flame(p, metal, trim);
 const spiked = (metal, plume, trim) => (p, team) => spike(p, metal, plume ?? team, trim);
 const flapped = (crown, trim) => (p, team) => flaps(p, crown ?? team, trim);
 const banded = (cloth, hair) => (p, team) => headband(p, cloth ?? team, hair);
-const black = (band) => (p) => putou(p, INK.black, band);
+export const black = (band) => (p) => putou(p, INK.black, band);
 const both = (...list) => (p, team, skin) => list.forEach((draw) => draw(p, team, skin));
 
 // 깃과 소매에 다른 빛의 천을 댄 고구려 저고리
-const jacket = (cloth, trim = INK.black, dots = false) => (p, team) => {
+export const jacket = (cloth, trim = INK.black, dots = false) => (p, team) => {
   robe(p, cloth ?? team);
   if (dots) for (const [x, y] of [[20, 90], [28, 97], [34, 87], [62, 87], [68, 97], [76, 90], [44, 99], [54, 95]]) p.paint(ellipse(x, y, 1.8, 1.8), trim, { tone: 0.8 });
   p.paint(curve([[33, 70], [40, 73], [60, 98], [58, 104], [50, 104], [30, 76]]), trim, { tone: 0.5 }).paint(curve([[63, 70], [56, 73], [42, 90], [46, 96], [66, 76]]), trim, { tone: 0.2 });
 };
 // 절풍에 꽂은 깃. 신분이 높으면 금으로 만든 깃을 세운다.
-const plumes = (cloth, plume = INK.snow, trim = INK.bronze) => (p, team) => {
+export const plumes = (cloth, plume = INK.snow, trim = INK.bronze) => (p, team) => {
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 13, 20], [48 + side * 20, 3], [48 + side * 31, -8], [48 + side * 31, 5], [48 + side * 21, 24]]), plume, { tone: side < 0 ? 0.7 : 0.3, detail: (x, y) => (Math.floor(x + y) % 5 === 0 ? -1 : 0.2) });
   hairline(p, 35);
   p.paint(curve([[28, 31], [34, 14], [44, 1], [52, 1], [62, 14], [68, 31], [48, 26]]), cloth ?? team, { tone: 0.5, detail: (x) => (Math.abs(x - 48) < 1 ? -1.4 : 0.1) });
   p.paint(limb(28, 30, 2.4, 68, 30, 2.4), trim, { tone: 0.8 });
 };
 // 고구려 왕의 흰 비단 관
-function whiteCrown(p) {
+export function whiteCrown(p) {
   hairline(p, 34);
   p.paint(shape([[30, 28], [29, 6], [40, -5], [57, -5], [67, 6], [66, 28]], { round: 0.6 }), INK.snow, { tone: 0.4, detail: (x) => (Math.floor(x) % 6 === 0 ? -1.1 : 0.2) });
   p.paint(limb(28, 28, 3, 68, 28, 3), INK.bronze, { tone: 0.9 });
@@ -80,7 +80,7 @@ const leafCap = (p) => {
 // 스님의 맨머리
 const shorn = (p) => p.paint(curve([[27, 42], [27, 27], [35, 15], [48, 11], [61, 15], [69, 27], [69, 42], [62, 32], [48, 29], [34, 32]]), INK.pale, { tone: 0.3, edge: false });
 const chisel = (p) => p.paint(limb(80, 98, 3, 88, 62, 2.4), INK.steel, { tone: 0.6 }).paint(limb(78, 58, 4.6, 94, 64, 4.6), INK.leather, { tone: 0.6 });
-const quiver = (p) => { p.paint(limb(14, 92, 6, 22, 62, 6), INK.leather, { tone: 0.4 }); for (const [x, y] of [[17, 44], [23, 41], [29, 45]]) p.line(INK.leather, 3, 22, 62, x, y).paint(ellipse(x, y, 2.4, 5), INK.snow, { tone: 0.8 }); };
+export const quiver = (p) => { p.paint(limb(14, 92, 6, 22, 62, 6), INK.leather, { tone: 0.4 }); for (const [x, y] of [[17, 44], [23, 41], [29, 45]]) p.line(INK.leather, 3, 22, 62, x, y).paint(ellipse(x, y, 2.4, 5), INK.snow, { tone: 0.8 }); };
 // 가슴에 단 세 발 까마귀 금장식
 const crow = (p) => {
   p.paint(ellipse(48, 89, 8.4, 8.4), INK.bronze, { tone: 1 }).paint(ellipse(48, 89, 6.4, 6.4), INK.rome, { tone: 0.8 });
