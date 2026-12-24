@@ -23,6 +23,7 @@ import { GYEONHWON } from './portraits-gyeonhwon.js';
 import { GUANYU } from './portraits-guanyu.js';
 import { ZHUGELIANG } from './portraits-zhugeliang.js';
 import { HANXIN } from './portraits-hanxin.js';
+import { GWANGGAETO } from './portraits-gwanggaeto.js';
 import { VERCINGETORIX } from './portraits-vercingetorix.js';
 import { SALADIN } from './portraits-saladin.js';
 import { WEST } from './portraits-west.js';
@@ -515,7 +516,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN };
+const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO };
 
 export const PORTRAITS = Object.keys(ALL);
 

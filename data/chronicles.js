@@ -24,6 +24,7 @@ import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
 import { steps as zhugeliangSteps } from './scenario-zhugeliang.js';
 import { steps as hanxinSteps } from './scenario-hanxin.js';
+import { steps as gwanggaetoSteps } from './scenario-gwanggaeto.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -388,5 +389,19 @@ export const chronicles = [
     note: '밥을 얻어먹던 회음의 젊은이가 대장군이 되어 나무통으로 강을 건너고, 강을 등지고 싸우고, 모래주머니로 강을 막는 이야기. 그리고 왕이 된 뒤에 벌어진 일. 유방 편, 항우 편과 이어지며 짧은 편이다',
     saveKey: 'yeoljeon-hanxin',
     steps: hanxinSteps,
+  },
+  {
+    id: 'gwanggaeto',
+    name: '광개토대왕',
+    years: '374~412년',
+    life: [374, 412],
+    home: { name: '국내성', lon: 126.2, lat: 41.1 },
+    era: '고구려, 삼국 시대',
+    place: '국내성, 관미성, 염수, 아리수, 신라성, 대방, 동부여',
+    about: '열여덟에 왕이 되어 스스로 해의 이름을 짓고, 말 위에서 땅을 넓힌 고구려의 왕.',
+    side: 'goguryeo',
+    note: '열여덟의 왕이 벼랑 위의 관미성을 일곱 길로 오르고, 소금물 가의 비려를 치고, 배를 이끌어 아리수를 건너는 이야기. 414년에 세운 비석의 글을 따라가며, 비문에 왕이 몸소 나섰다고 적힌 싸움을 중심으로 담았다',
+    saveKey: 'yeoljeon-gwanggaeto',
+    steps: gwanggaetoSteps,
   },
 ];

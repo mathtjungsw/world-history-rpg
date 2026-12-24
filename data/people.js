@@ -163,6 +163,12 @@ export const people = {
     ...['xiayue', 'chenyu'].map((id) => from(id, 'zhao')),
     ...['huawushang', 'tianxie', 'tianheng', 'tianguang', 'tianguangXiang'].map((id) => from(id, 'qi')),
     ...['chuRaider', 'zhoulan'].map((id) => from(id, 'chu')),
+    // 광개토대왕 편
+    ...['gwanggaeto', 'modulu', 'yeommo', 'galno', 'maenggwang', 'jinjasa', 'goik', 'damsi', 'georyeon'].map((id) => from(id, 'goguryeo')),
+    from('silseong', 'silla'), from('isipum', 'gaya'), from('khitanChief', 'khitan'), from('piryeoChief', 'khitan'),
+    ...['seokhyeonLord', 'gwanmiLord', 'jingamo', 'jinmu', 'sadu', 'baekjeAdmiral', 'adanLord', 'asin', 'wangjeHong'].map((id) => from(id, 'baekje')),
+    ...['waeLord', 'waeVanguard', 'waeAdmiral'].map((id) => from(id, 'yamato')),
+    ...['buyeoKing', 'buyeoCaptain'].map((id) => from(id, 'buyeo')),
     // 베르킨게토릭스 편
     ...['critognatus', 'lucterius', 'drappes', 'cotuatus', 'litaviccus', 'viridomarus', 'eporedorixYoung', 'arvernianDruid', 'gaulArcher', 'avaricumSurvivor', 'mandubianChief'].map((id) => from(id, 'gaul')),
     ...['germanCaptain', 'forageTribune', 'campCenturion', 'centurionFabius', 'centurionPetronius', 'redoubtCaptain'].map((id) => from(id, 'rome')),
@@ -429,4 +435,16 @@ export const people = {
   piaomu: { name: '빨래터의 여인', side: 'chu' },
   butcherYouth: { name: '회음의 젊은이', side: 'chu' },
   wushe: { name: '무섭', side: 'chu' },
+  // 광개토대왕 편의 이야기에만 나오는 사람. 담덕은 왕이 되기 전의 광개토대왕이다.
+  damdeok: { name: '담덕', side: 'goguryeo' },
+  gogugyang: { name: '고국양왕', side: 'goguryeo' },
+  stoneMason: { name: '비석을 새긴 석공', side: 'goguryeo' },
+  jinsa: { name: '진사왕', side: 'baekje' },
+  jeonji: { name: '전지', side: 'baekje' },
+  sillaEnvoy: { name: '신라 사신', side: 'silla' },
+  bokho: { name: '복호', side: 'silla' },
+  mosung: { name: '모용성', side: 'yan' },
+  mohui: { name: '모용희', side: 'yan' },
+  buhunyeong: { name: '부훈영', side: 'yan' },
+  gounKing: { name: '고운', side: 'yan' },
 };
