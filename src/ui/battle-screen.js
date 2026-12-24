@@ -9,7 +9,7 @@ import { checkBonus, outcomeOf, startEvents, victoryOf } from '../battle/events.
 import { canLearn, EXP, expFor, expGained, levelUps, rosterOf } from '../battle/growth.js';
 import { reachable } from '../battle/movement.js';
 import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
-import { createBattle, getUnit, inBattle, terrainAt, unitAt } from '../battle/state.js';
+import { createBattle, getUnit, inBattle, terrainName, unitAt } from '../battle/state.js';
 import { ZOOM_CLOSE, ZOOM_TURN } from '../render/camera.js';
 import { drawMap } from '../render/map-view.js';
 import { createStage } from '../render/stage.js';
@@ -94,7 +94,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
       `${canLearn(state, unit) ? `${unit.name} (${TYPES[unit.type].name})` : title(unit)} 레벨 ${unit.level}`,
       ...(canLearn(state, unit) ? [`경험치 ${unit.exp}/${EXP.level}`] : []),
       `병력 ${unit.troops}/${unit.maxTroops}`,
-      terrainAt(state, unit).name,
+      terrainName(state, unit),
     ];
     if (unit.confused) notes.push('혼란');
     return notes.join(' · ');
@@ -125,7 +125,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   // 칸을 눌렀을 때 보여 줄 설명
   function describeCell(cell) {
     const same = ({ x, y }) => x === cell.x && y === cell.y;
-    const notes = [`${terrainAt(state, cell).name} (${cell.x + 1}, ${cell.y + 1})`];
+    const notes = [`${terrainName(state, cell)} (${cell.x + 1}, ${cell.y + 1})`];
     const pickup = state.pickups.find((one) => !one.taken && same(one));
     if (pickup) notes.push(data.pickups.find(({ id }) => id === pickup.id).text);
     const exit = state.win.find(({ type, cells }) => type === 'reach' && cells.some(([x, y]) => same({ x, y })));

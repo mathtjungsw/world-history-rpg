@@ -163,8 +163,10 @@ export const TYPES = {
   // 쇠를 두르고 대포를 실은 큰 배. 불화살에 타지 않지만 느리다.
   tekko: { name: '철갑선', move: 3, range: 2, strong: ['seki', 'atake'] },
   // 18세기의 돛배. 프리깃은 빠르고, 전열함은 대포를 두 층으로 실어 무겁게 친다.
-  frigate: { name: '프리깃', move: 5, range: 2 },
+  // 노를 젓는 무장 보트는 큰 배의 대포가 닿지 않는 밑으로 파고들지만, 빠른 프리깃에게 잡힌다.
+  frigate: { name: '프리깃', move: 5, range: 2, strong: ['gunboat'] },
   liner: { name: '전열함', move: 4, range: 2, strong: ['frigate'] },
+  gunboat: { name: '무장 보트', move: 5, range: 1, strong: ['liner'] },
 };
 
 // 바다에 나온 장수가 타는 배. 장수 자료의 sea가 있으면 그 배를 타고, 책략가와 치료사는 배 위에서도 맡은 일이 같다.

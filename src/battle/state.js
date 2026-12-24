@@ -6,6 +6,10 @@ import { SIDES, TACTICS, TERRAIN, TYPES, shipOf } from './rules.js';
 
 export const distance = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 export const terrainAt = (state, { x, y }) => TERRAIN[state.rows[y]?.[x]] ?? null;
+// 배의 갑판 위에서는 같은 지형을 다른 이름으로 부른다. 효과는 같다.
+const DECK_NAMES = { '.': '갑판', f: '엉킨 돛', m: '돛대', c: '뒷갑판' };
+export const terrainName = (state, { x, y }) =>
+  (state.theme === 'deck' && DECK_NAMES[state.rows[y][x]]) || terrainAt(state, { x, y }).name;
 export const inBattle = (unit) => unit.troops > 0;
 export const unitAt = (state, x, y) =>
   state.units.find((unit) => inBattle(unit) && unit.x === x && unit.y === y) ?? null;
@@ -68,7 +72,7 @@ export function createUnit(place, officers, roster = {}, ship = null) {
 export function createBattle(data, officers, roster = {}, picked = recommended(data, officers)) {
   const state = {
     rows: [...data.rows],
-    theme: data.theme ?? '', // 'snow'면 눈 덮인 땅, 'sand'면 사막, 'night'면 밤, 'fog'면 안개 낀 땅으로 그린다
+    theme: data.theme ?? '', // 'snow'면 눈 덮인 땅, 'sand'면 사막, 'night'면 밤, 'fog'면 안개 낀 땅, 'deck'이면 배의 갑판으로 그린다
     build: data.build ?? '', // 성을 짓는 방식. 'west' 유럽, 'classic' 그리스와 로마, 'islam' 이슬람, 비우면 동아시아
     sides: [...data.sides],
     side: data.sides[0],

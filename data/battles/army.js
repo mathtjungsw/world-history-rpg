@@ -5,7 +5,7 @@ const SOLDIERS = {
   infantry: 'soldierInfantry', spear: 'soldierSpear', cavalry: 'soldierCavalry', horsearcher: 'soldierHorsearcher', archer: 'soldierArcher',
   musket: 'soldierMusket', cannon: 'soldierCannon',
   elephant: 'soldierElephant', trireme: 'soldierTrireme', quinquereme: 'soldierQuinquereme', seki: 'soldierSeki', atake: 'soldierAtake',
-  nuseon: 'soldierNuseon', kwaeseon: 'soldierKwaeseon', frigate: 'soldierFrigate', liner: 'soldierLiner',
+  nuseon: 'soldierNuseon', kwaeseon: 'soldierKwaeseon', frigate: 'soldierFrigate', liner: 'soldierLiner', gunboat: 'soldierGunboat',
 };
 
 // 꼭 나가는 우리 장수. list: [장수, x, y]

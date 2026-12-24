@@ -36,6 +36,7 @@ import { steps as zhugeliangSteps } from './scenario-zhugeliang.js';
 import { steps as hanxinSteps } from './scenario-hanxin.js';
 import { steps as gimyusinSteps } from './scenario-gimyusin.js';
 import { steps as gwanggaetoSteps } from './scenario-gwanggaeto.js';
+import { steps as nelsonSteps } from './scenario-nelson.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -573,5 +574,20 @@ export const chronicles = [
     note: '품에 짚신을 녹이던 심부름꾼이 노부나가의 장수가 되고, 야마자키와 시즈가타케를 지나 오다와라에서 일본을 하나로 만든다. 몸소 싸우거나 지휘한 일본 안의 싸움만 담았다. 직접 나가지 않은 임진왜란은 침략을 명한 날부터 끝을 보지 못하고 죽는 날까지를 짧은 이야기로 전한다',
     saveKey: 'yeoljeon-hideyoshi',
     steps: hideyoshiSteps,
+  },
+  {
+    id: 'nelson',
+    name: '허레이쇼 넬슨',
+    short: '넬슨',
+    years: '1758~1805년',
+    life: [1758, 1805],
+    home: { name: '버넘소프', lon: 0.76, lat: 52.94 },
+    era: '18세기 말~19세기 초, 프랑스 혁명과 나폴레옹의 전쟁',
+    place: '카리브해, 지중해, 나일강 어귀, 코펜하겐, 트라팔가르',
+    about: '눈과 팔을 잃으면서도 앞장서, 트라팔가르에서 이기고 숨진 영국의 제독.',
+    side: 'britain',
+    note: '냇가에 태연히 앉아 있던 목사의 아들이 열두 살에 바다로 나가 함장이 된다. 바다에서는 전열함과 프리깃, 노 젓는 보트를 갈아타고, 뭍과 맞붙은 갑판에서는 칼을 들고 싸운다. 테네리페와 불로뉴의 패배, 나폴리에서 남긴 얼룩까지 함께 전하고, 몸소 싸우거나 지휘한 싸움만 담았다',
+    saveKey: 'yeoljeon-nelson',
+    steps: nelsonSteps,
   },
 ];

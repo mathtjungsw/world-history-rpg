@@ -44,7 +44,7 @@ test('모든 병과와 진영의 유닛을 그리고, 병력 막대 자리는 �
 const key = (art) => Buffer.from(art.toRGBA()).toString('base64');
 
 test('바다에서는 모든 병과가 배로 나오고, 책략가와 치료사의 배도 서로 다르다', () => {
-  const arts = ['panok', 'turtle', 'seki', 'atake', 'trireme', 'quinquereme', 'nuseon', 'kwaeseon', 'tekko', 'frigate', 'liner', 'strategist', 'healer'].map((type) => {
+  const arts = ['panok', 'turtle', 'seki', 'atake', 'trireme', 'quinquereme', 'nuseon', 'kwaeseon', 'tekko', 'frigate', 'liner', 'gunboat', 'strategist', 'healer'].map((type) => {
     const art = drawUnit('joseon', type, true, false, true);
     assert.equal(filled(art.toRGBA().slice(SIZE * 89 * 4)), 0, type);
     return key(art);
@@ -77,7 +77,7 @@ test('모든 장수에게 초상화가 있고 서로 다르다', () => {
 
 test('임시 맵의 모든 지형을 빈틈없이 그린다', () => {
   const rows = [...sampleBattle.rows, 'sssssswwssssss', 'swwsssssssssws'];
-  const names = new Set(['', 'snow', 'sand', 'fog', 'night'].flatMap((theme) => rows.flatMap((row, y) => [...row].map((mark, x) => terrainName(rows, x, y, theme)))));
+  const names = new Set(['', 'snow', 'sand', 'deck', 'fog', 'night'].flatMap((theme) => rows.flatMap((row, y) => [...row].map((mark, x) => terrainName(rows, x, y, theme)))));
   assert.deepEqual(new Set([...names].map((name) => name.split(':')[1])), new Set(Object.keys(TERRAIN)));
   for (const name of names) {
     const [, mark, look, theme] = name.split(':');
@@ -108,19 +108,19 @@ test('성: 짓는 방식마다 다른 그림이고 빈틈이 없으며, 이웃�
 test('성: 열전의 땅에 맞는 방식으로 짓는다', () => {
   const used = Object.fromEntries(chronicles.map(({ id, steps }) => [id, [...new Set(steps.filter(({ battle }) => battle?.rows.some((row) => row.includes('c')))
     .map(({ battle }) => battle.build ?? ''))].sort()]));
-  const { hannibal, scipio, alexander, caesar, vercingetorix, napoleon, genghis, saladin, jeanne, washington, wellington, richard, bolivar, suleiman, belisarius, timur, babur, ...others } = used;
+  const { hannibal, scipio, alexander, caesar, vercingetorix, napoleon, genghis, saladin, jeanne, washington, wellington, richard, bolivar, suleiman, belisarius, timur, babur, nelson, ...others } = used;
   for (const one of [hannibal, scipio, alexander, caesar, vercingetorix, belisarius]) assert.deepEqual(one, ['classic']);
   for (const one of [napoleon, saladin, wellington, richard, suleiman, timur]) assert.deepEqual(one, ['islam', 'west']);
   assert.deepEqual(genghis, ['', 'islam']);
   assert.deepEqual(babur, ['islam']);
-  for (const one of [jeanne, washington, bolivar]) assert.deepEqual(one, ['west']);
+  for (const one of [jeanne, washington, bolivar, nelson]) assert.deepEqual(one, ['west']);
   // 강감찬 편처럼 성이 없는 열전도 있다
   for (const [id, one] of Object.entries(others)) assert.deepEqual(one.filter(Boolean), [], id);
 });
 
 test('눈 덮인 땅은 풀밭과 다른 그림이고, 풀밭을 바꾸지 않는다', () => {
   const before = drawTerrain('.', '1').toRGBA();
-  for (const theme of ['snow', 'sand']) assert.notDeepEqual(drawTerrain('.', '1', theme).toRGBA(), before);
+  for (const theme of ['snow', 'sand', 'deck']) assert.notDeepEqual(drawTerrain('.', '1', theme).toRGBA(), before);
   assert.deepEqual(drawTerrain('.', '1').toRGBA(), before);
 });
 
