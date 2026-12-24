@@ -172,6 +172,12 @@ export const SIDES = {
   ming: { name: '주원장' },
   chenhan: { name: '진우량' },
   zhangwu: { name: '장사성' },
+  // 순디아타 편
+  mali: { name: '말리' },
+  sosso: { name: '소소' },
+  hillfolk: { name: '산 사람들' },
+  diaghan: { name: '디아간' },
+  kita: { name: '키타' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

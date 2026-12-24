@@ -17,6 +17,7 @@ const REGIONS = [
   { id: 'mediterranean', name: '지중해', view: [6, 29.5, 33, 47.5], box: [9.4, 32, 31, 44], rivers: 4 },
   { id: 'europe', name: '서유럽', view: [-11.5, 42, 11, 56.5], box: [-11, 44.2, 9.2, 57], rivers: 5 },
   { id: 'americas', name: '아메리카', view: [-100, 2, -48, 47], box: [-98, 3, -52, 46], rivers: 3 },
+  { id: 'westafrica', name: '서아프리카', view: [-19, 3.5, 6, 21], box: [-17.5, 5, 4, 19], rivers: 5 },
 ];
 
 const folder = process.argv[2];

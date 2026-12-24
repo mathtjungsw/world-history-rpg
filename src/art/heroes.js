@@ -1,4 +1,5 @@
 import { INK } from './palette.js';
+import { deep, mudcloth, quilted } from './units-mande.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
 import { gun } from './units-modern.js';
 import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-parts.js';
@@ -1702,6 +1703,55 @@ function zhuyuanzhang(p, team) {
   p.paint(curve([[20, 60], [38, 60], [36, 69], [29, 73], [22, 69]]), INK.horse, { tone: 0.7 }).paint(ellipse(29, 60, 9, 2.4), INK.black, { tone: 0.5 }).line(INK.horse, 4, 24, 65, 27, 69, 1);
 }
 
+// ---- 순디아타: 사자 갈기를 두른 사냥꾼의 모자, 진흙 물감 옷, 금 목걸이와 가죽 부적, 흰 수탉의 발톱을 박은 화살, 휘어진 쇠 지팡이, 사자 깃발
+// 사자는 ‘자타’라는 이름, 쇠 지팡이와 화살은 노래에서 왔고, 옷과 말은 게임용 각색이다.
+
+function sundiataHead(p) {
+  // 얼굴 둘레로 삐죽삐죽 뻗은 사자 갈기
+  const tufts = [[-62, 27], [-86, 29], [-110, 31], [-132, 33], [-154, 34], [-176, 35], [162, 35], [142, 33], [122, 30]];
+  for (const [k, ink, tone] of [[1, INK.horse, 0.8], [0.76, INK.ginger, 0.7]]) {
+    for (const [degree, reach] of tufts) {
+      const angle = (degree * Math.PI) / 180;
+      const at = (far, turn) => [46 + Math.cos(angle + turn) * far * k, 29 + Math.sin(angle + turn) * far * k * 0.92];
+      p.paint(curve([at(12, -0.5), at(reach * 0.72, -0.24), at(reach, 0.12), at(reach * 0.72, 0.24), at(12, 0.5)]), ink, { tone, detail: plumeLine });
+    }
+  }
+  face(p);
+  // 짧게 다듬은 턱수염
+  p.paint(curve([[42, 43], [50, 47], [62, 44], [62, 50], [55, 54], [46, 51]]), INK.hair, { tone: 0.5 }).paint(limb(53, 42, 1.3, 63, 41, 1.3), INK.hair, { tone: 0.4 });
+  // 양쪽이 귀처럼 솟은 사냥꾼의 모자와 금띠
+  p.paint(curve([[28, 28], [27, 17], [30, 5], [40, 12], [53, 11], [64, 3], [69, 14], [71, 26], [54, 24], [40, 28]]), INK.mali, { tone: 0.6, detail: mudcloth });
+  p.paint(limb(29, 27, 3, 70, 25, 3), INK.bronze, { tone: 1.2 });
+  p.paint(ellipse(56, 16, 5, 5), INK.bronze, { tone: 1.3 }).paint(ellipse(56, 16, 2.4, 2.6), INK.rome, { tone: 1 });
+}
+function sundiataBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [69, 78], [58, 81], [48, 78], [38, 81], [27, 78]]), INK.horse, { tone: 0.2, detail: mudcloth });
+  p.paint(curve([[35, 47], [61, 47], [65, 57], [62, 68], [34, 68], [31, 57]]), INK.snow, { tone: 0.2, detail: (x, y) => (Math.floor(x + y) % 8 === 0 || ((Math.floor(x - y) % 8) + 8) % 8 === 0 ? -1.2 : 0.3) });
+  p.paint(limb(38, 49, 3.2, 60, 66, 3.2), team, { tone: 0.6 });
+  p.paint(curve([[36, 47], [48, 45], [60, 47], [57, 54], [48, 58], [39, 54]]), INK.bronze, { tone: 1, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.4 : 0.4) });
+  for (const x of [39, 48, 57]) p.paint(shape([[x - 2.6, 61], [x + 2.6, 61], [x + 2.6, 67], [x - 2.6, 67]], { round: 0.3 }), INK.rome, { tone: 0.6 });
+}
+function sundiata(p, team) {
+  p.paint(curve([[36, 37], [24, 40], [11, 49], [1, 64], [8, 64], [6, 75], [17, 67], [29, 64]]), INK.rome, { tone: 0.1, detail: (x, y) => (Math.floor(x + y) % 8 === 0 ? -0.9 : 0.1) });
+  // 등에 진 활처럼 휜 쇠 지팡이
+  p.line(INK.black, 1, 8, 10, 14, 26, 6).line(INK.iron, 3, 8, 10, 13, 24, 4).line(INK.black, 1, 14, 26, 32, 50, 6).line(INK.iron, 3, 14, 26, 32, 50, 4).paint(ellipse(8, 9, 4, 4), INK.iron, { tone: 1.2 });
+  quilted(p, team, INK.snow);
+  for (const [x, y] of [[69, 60], [74, 54]]) p.paint(ellipse(x, y, 3, 3.6), INK.bronze, { tone: 1.2 });
+  p.place(0.78, 3, 1);
+  sundiataBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.cream, { tone: 0.3 }).paint(ellipse(51, 68, 5.6, 3.4), INK.leather, { tone: 0.6 });
+  p.place(0.78, 3, 1);
+  sundiataHead(p);
+  p.place();
+  // 흰 수탉의 발톱을 박은 화살
+  const [x, y] = drawnBow(p, 80, 33, -14, { size: 1.05, wood: INK.horse, tips: INK.bronze });
+  p.paint(curve([[89, 27], [96, 25], [98, 31], [94, 34], [94, 29]]), INK.snow, { tone: 1.4 }).paint(ellipse(x + 6, y - 2, 4, 2.4, -14), INK.snow, { tone: 1 });
+  p.paint(limb(38, 43, 4.6, x, y, 3.8), INK.skin, { tone: 0 }).paint(limb(40, 41, 4.8, 46, 39, 4.6), INK.bronze, { tone: 0.9 }).paint(ellipse(x, y, 3.4, 3.2), INK.skin, { tone: 0.5 });
+  p.paint(limb(54, 44, 4.6, 76, 35, 3.6), INK.skin, { tone: 0.3 }).paint(limb(64, 40, 4, 68, 38, 3.9), INK.bronze, { tone: 1.1 }).paint(ellipse(79, 34, 3.4, 3.3), INK.skin, { tone: 0.6 });
+  p.recolor(deep);
+}
+
 // ---- 을지문덕: 두 깃을 꽂은 자줏빛 비단 관, 흰 점무늬의 검푸른 겉옷, 창 대신 든 큰 붓, 바람에 펼쳐진 시 두루마리, 물결 깃발
 
 function euljiHead(p) {
@@ -2343,6 +2393,16 @@ export const HEROES = {
     },
     // 해와 달. 둘을 합하면 나라 이름 明이 된다.
     flag: { ink: INK.ming, edge: INK.bronze, mark: ['####.####', '#..#.#..#', '#..#.#..#', '####.####', '#..#.#..#', '#..#.#..#', '####.####', '.....#..#', '.....#..#', '....#...#', '....#..##'] },
+  },
+  sundiata: {
+    draw: sundiata,
+    bust(p, team) {
+      sundiataBody(p, team);
+      sundiataHead(p);
+      p.recolor(deep);
+    },
+    // 갈기를 세운 사자의 얼굴. ‘자타’는 사자라는 뜻이다.
+    flag: { ink: INK.mali, edge: INK.rome, mark: ['#.#.#.#.#', '.#######.', '##.....##', '.#.#.#.#.', '##.....##', '.#..#..#.', '##.###.##', '.##.#.##.', '#.#####.#', '..#.#.#..'] },
   },
   babur: {
     draw: babur,

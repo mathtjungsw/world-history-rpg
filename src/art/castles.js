@@ -357,8 +357,61 @@ STYLES.timber = {
   ],
 };
 
+// 서아프리카의 성: 진흙을 손으로 바른 벽, 벽에 박힌 나무 막대, 흰개미집처럼 뾰족한 기둥. 말리의 진흙 건물을 떠올렸다.
+const daub = (x, y) => (cloud(x, y, 9, 7) - 0.5) * 1.3 + (Math.floor(y) % 17 === 0 ? -0.6 : 0.1);
+// 벽에 가지런히 박아 둔 나무 막대. 해마다 진흙을 새로 바를 때 밟고 올라간다.
+const pegs = (p, from, to, y, step = 8) => { for (let x = from; x <= to; x += step) p.paint(flat(x, y, 3, 2.4), INK.leather, { tone: 1 }).dot(INK.black, 1, x, y + 3, 3, 1); };
+const spire = (p, x, y, half, bottom, ink = INK.adobe) => {
+  p.paint(shape([[x - half, bottom], [x - half * 0.8, y + 8], [x, y], [x + half * 0.8, y + 8], [x + half, bottom]], { round: 0.8 }), ink, { tone: 0.3, detail: daub });
+  p.paint(ellipse(x, y - 1, 1.8, 2.2), INK.snow, { tone: 0.8 });
+};
+STYLES.mud = {
+  ink: INK.adobe,
+  tone: -0.2,
+  detail: daub,
+  merlon: (p, x) => p.paint(shape([[x, 29], [x + 1, 17], [x + 4, 10], [x + 7, 17], [x + 8, 29]], { round: 0.8 }), INK.adobe, { tone: 0.5 }),
+  band(p) {
+    for (const y of [42, 60]) pegs(p, 3, SIZE - 4, y, 12);
+    for (let x = 6; x < SIZE; x += 24) p.paint(shape([[x, 90], [x + 1, 36], [x + 4, 30], [x + 7, 36], [x + 8, 90]], { round: 0.7 }), INK.adobe, { tone: 0.3, detail: daub });
+  },
+  tower(p, x) {
+    p.paint(shape([[x, 90], [x + 3, 26], [x + 23, 26], [x + 26, 90]], { round: 0.8 }), INK.adobe, { tone: 0.1, detail: daub });
+    for (const dx of [5, 13, 21]) spire(p, x + dx, dx === 13 ? 6 : 13, 4.4, 34);
+    for (const y of [42, 54, 66]) pegs(p, x + 4, x + 21, y, 8);
+    p.paint(flat(x + 11, 72, 5, 9), INK.black, { tone: 0.1 });
+  },
+  gate(p, x) {
+    p.paint(shape([[x - 23, 90], [x - 20, 22], [x + 20, 22], [x + 23, 90]], { round: 0.5 }), INK.adobe, { tone: 0.4, detail: daub });
+    for (const dx of [-16, 0, 16]) spire(p, x + dx, dx ? 10 : 5, 5, 30);
+    for (const y of [34, 44]) pegs(p, x - 17, x + 15, y, 8);
+    p.paint(poly([[x - 12, 90], [x - 11, 54], [x + 11, 54], [x + 12, 90]]), INK.horse, { tone: -0.2, detail: planks });
+    p.paint(flat(x - 14, 50, 28, 5, -0.3), INK.leather, { tone: 1 }).line(INK.leather, -1, x, 55, x, 89);
+    for (const y of [64, 78]) for (const dx of [-8, 6]) p.dot(INK.bronze, 4, x + dx, y, 2, 2);
+  },
+  houses: [
+    // 뾰족한 기둥을 세운 왕의 집
+    (p) => {
+      p.paint(flat(16, 42, 64, 45), INK.adobe, { tone: 0.2, detail: daub });
+      for (const [x, y] of [[20, 26], [34, 18], [48, 6], [62, 18], [76, 26]]) spire(p, x, y, 6.4, 87);
+      for (const y of [40, 52, 64]) pegs(p, 18, 77, y, 9);
+      p.paint(flat(42, 68, 12, 19), INK.horse, { tone: -0.2, detail: planks }).paint(flat(40, 65, 16, 4, -0.3), INK.leather, { tone: 1 });
+      for (const x of [27, 69]) p.paint(flat(x - 2, 72, 5, 8), INK.black, { tone: 0.1 });
+    },
+    // 원뿔 초가를 얹은 둥근 집과 곡식 창고
+    (p) => {
+      p.paint(shape([[64, 86], [63, 58], [86, 58], [85, 86]], { round: 0.8 }), INK.adobe, { tone: 0.5, detail: daub });
+      cone(p, 74.5, 38, 17, 23, INK.bamboo);
+      p.paint(flat(71, 66, 7, 7), INK.leather, { tone: 0.4 });
+      p.paint(shape([[14, 87], [13, 50], [55, 50], [54, 87]], { round: 0.8 }), INK.adobe, { tone: 0.2, detail: daub });
+      cone(p, 34, 14, 29, 40, INK.sand);
+      p.paint(ellipse(34, 14, 3.4, 3), INK.bamboo, { tone: 0.6 }).paint(flat(28, 62, 12, 25), INK.horse, { tone: -0.3, detail: planks });
+      for (const x of [18, 45]) p.paint(poly([[x, 72], [x + 3, 66], [x + 6, 72], [x + 3, 78]]), INK.snow, { tone: 0.2 });
+    },
+  ],
+};
+
 // 성 안의 자리에 돌려 쓰는 건물 번호. 큰 건물(0)은 드물고 집은 흔하다.
-export const HOUSES = { west: [0, 1, 2, 2], classic: [0, 1, 1, 1], islam: [0, 1, 1], levant: [0, 1, 1, 1], indic: [0, 1, 1, 1], timber: [0, 1, 1, 1] };
+export const HOUSES = { west: [0, 1, 2, 2], classic: [0, 1, 1, 1], islam: [0, 1, 1], levant: [0, 1, 1, 1], indic: [0, 1, 1, 1], timber: [0, 1, 1, 1], mud: [0, 1, 1, 1] };
 
 // sides는 이웃 여덟 칸(위부터 시계 방향), pick은 건물 번호다.
 export function castle(sides, name, pick = 0) {
