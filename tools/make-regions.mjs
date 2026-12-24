@@ -6,18 +6,20 @@ import { readFileSync, writeFileSync } from 'node:fs';
 const COLS = 150; // 지역의 가로 칸 수
 
 // view: 확대했을 때 보이는 곳, box: 세계지도에 칠하는 곳. [서, 남, 동, 북]
+// short: 긴 이름을 줄인 것, tiny: 아주 좁은 화면에서만 쓰는 더 짧은 이름
 // rivers: 이 등급까지의 강을 그린다. 등급은 클수록 작은 강이다.
 const REGIONS = [
   { id: 'korea', name: '한국', view: [121.5, 32.8, 132.5, 42.6], box: [124, 33, 130.4, 43], rivers: 7 },
   { id: 'japan', name: '일본', view: [129, 30.4, 143, 42.6], box: [130.6, 30.5, 142, 42], rivers: 7 },
   { id: 'china', name: '중국과 이웃', short: '중국', view: [90, 18.5, 126, 51], box: [98, 19, 123.6, 51], rivers: 4 },
-  { id: 'steppe', name: '중앙아시아', view: [52, 28, 89, 51], box: [56, 31.5, 88, 48], rivers: 5 },
+  { id: 'southeast', name: '동남아시아', short: '동남아', view: [92, 3, 113, 24], box: [97, 7, 109.4, 18.6], rivers: 5 },
+  { id: 'steppe', name: '중앙아시아', tiny: '중앙아', view: [52, 28, 89, 51], box: [56, 31.5, 88, 48], rivers: 5 },
   { id: 'india', name: '인도', view: [63, 5, 97, 33], box: [67, 7, 92, 30.5], rivers: 5 },
   { id: 'levant', name: '중동', view: [25, 20, 60, 41], box: [31.3, 22, 55, 37], rivers: 5 },
   { id: 'mediterranean', name: '지중해', view: [6, 29.5, 33, 47.5], box: [9.4, 32, 31, 44], rivers: 4 },
   { id: 'europe', name: '서유럽', view: [-11.5, 42, 11, 56.5], box: [-11, 44.2, 9.2, 57], rivers: 5 },
   { id: 'americas', name: '아메리카', short: '미주', view: [-100, 2, -48, 47], box: [-98, 3, -52, 46], rivers: 3 },
-  { id: 'westafrica', name: '서아프리카', view: [-19, 3.5, 6, 21], box: [-17.5, 5, 4, 19], rivers: 5 },
+  { id: 'westafrica', name: '서아프리카', tiny: '서아프', view: [-19, 3.5, 6, 21], box: [-17.5, 5, 4, 19], rivers: 5 },
   { id: 'andes', name: '안데스', view: [-84, -22, -60, 2], box: [-81, -20, -64, 0], rivers: 5 },
 ];
 
@@ -90,7 +92,7 @@ const text = (cells) => `\`\n${cells.map(runs).join('\n')}\``;
 const body = REGIONS.map((region) => {
   const { rows, ground, water } = raster(region);
   return `  {
-    id: '${region.id}', name: '${region.name}', ${region.short ? `short: '${region.short}', ` : ''}view: [${region.view.join(', ')}], box: [${region.box.join(', ')}], rows: ${rows},
+    id: '${region.id}', name: '${region.name}', ${region.short ? `short: '${region.short}', ` : ''}${region.tiny ? `tiny: '${region.tiny}', ` : ''}view: [${region.view.join(', ')}], box: [${region.box.join(', ')}], rows: ${rows},
     land: read(${text(ground)}),
     water: read(${text(water)}),
   },`;

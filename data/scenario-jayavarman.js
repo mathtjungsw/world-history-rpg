@@ -1,0 +1,39 @@
+import { at } from './battles/army.js';
+import { burningCity, candleShadow, champaRoad, faceTowers, lateReturn, longWait, princeWife, swornFour } from './stories/jayavarman/exile.js';
+import { bridalCity, forestKitchen, malyangPrince, motherTemple, reedBoats } from './stories/jayavarman/king.js';
+import { faceClosing, fireHouses, raisedPrince, sisterStele, stoneSmile, twoKings, uncleReturn } from './stories/jayavarman/stone.js';
+import { chekKatang, thirtyMen } from './battles/jayavarman/young.js';
+import { forestAmbush, jayashri, tonleSap } from './battles/jayavarman/lake.js';
+import { brokenBorder, vijayaGate } from './battles/jayavarman/champa.js';
+
+// 자야바르만 7세 편의 순서. 전하는 싸움이 적어 전투는 일곱 번이다.
+// 비디야난다나에게 맡긴 말리앙의 싸움과 장수들을 보낸 1193년부터의 싸움은 이야기로만 다룬다.
+export const steps = [
+  { id: 'faceTowers', name: '얼굴 탑 아래', lines: faceTowers },
+  { id: 'princeWife', name: '떠나는 남편', lines: princeWife },
+  { id: 'champaRoad', name: '비자야로 가는 길', lines: champaRoad },
+  { id: 'chekKatang', name: '체크 카탕 산성', battle: at(chekKatang, 1, 3.5) },
+  { id: 'thirtyMen', name: '남은 서른 명', battle: at(thirtyMen, 5, 7) },
+  { id: 'swornFour', name: '맹세한 네 사람', lines: swornFour },
+  { id: 'lateReturn', name: '늦은 귀국', lines: lateReturn },
+  { id: 'candleShadow', name: '촛불 속의 모습', lines: candleShadow },
+  { id: 'longWait', name: '오래 참은 사람', lines: longWait },
+  { id: 'burningCity', name: '불타는 앙코르', lines: burningCity },
+  { id: 'forestKitchen', name: '숲속의 부엌', lines: forestKitchen },
+  { id: 'forestAmbush', name: '숲속의 매복', battle: at(forestAmbush, 9, 10) },
+  { id: 'reedBoats', name: '갈대 속의 배', lines: reedBoats },
+  { id: 'tonleSap', name: '톤레사프의 배 싸움', battle: at(tonleSap, 13, 15.5) },
+  { id: 'jayashri', name: '자야슈리의 싸움터', battle: at(jayashri, 17, 21) },
+  { id: 'bridalCity', name: '신부 같은 도시', lines: bridalCity },
+  { id: 'malyangPrince', name: '말리앙과 참의 왕자', lines: malyangPrince },
+  { id: 'motherTemple', name: '어머니의 절', lines: motherTemple },
+  { id: 'brokenBorder', name: '다시 넘어온 국경', battle: at(brokenBorder, 21, 21) },
+  { id: 'vijayaGate', name: '비자야의 성문', battle: at(vijayaGate, 25, 30.5) },
+  { id: 'twoKings', name: '두 왕의 물그릇', lines: twoKings },
+  { id: 'raisedPrince', name: '길러 준 왕자', lines: raisedPrince },
+  { id: 'sisterStele', name: '언니가 쓴 비문', lines: sisterStele },
+  { id: 'fireHouses', name: '불이 있는 집', lines: fireHouses },
+  { id: 'uncleReturn', name: '작은아버지의 싸움', lines: uncleReturn },
+  { id: 'stoneSmile', name: '돌에 새긴 얼굴', lines: stoneSmile },
+  { id: 'faceClosing', name: '어두워지는 얼굴', lines: faceClosing },
+];

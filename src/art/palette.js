@@ -113,6 +113,8 @@ export const INK = {
   elam: ramp('3a0d2c 6a1a50 9c2a76 cb4a9c e88cc4 f9d2ea'),
   arab: ramp('33240e 66491c 987030 c89a4c e6c484 f8ebc6'),
   lion: ramp('4a2a0e 7e4c18 b47a2c d8a24c eec882 fbeac0'),
+  khmer: ramp('3e0e02 762004 b43c08 e66414 fa9c4c fed6a6'),
+  cham: ramp('062a2e 0a4a52 107884 22a8b2 66d2d2 bef0ec'),
   inca: ramp('4a0612 860e1e bc1c28 e4442e f88458 fdccaa'),
   chanca: ramp('04202e 083e58 0e648a 2090ba 5cc0de c0eaf6'),
   panaka: ramp('240c38 451a66 6c2e98 9450c4 bc86de e4ccf4'),

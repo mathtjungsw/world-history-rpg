@@ -192,6 +192,9 @@ export const SIDES = {
   elam: { name: '엘람' },
   arab: { name: '아랍' },
   lion: { name: '사자 떼' },
+  // 자야바르만 7세 편
+  khmer: { name: '크메르' },
+  cham: { name: '참파' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

@@ -47,6 +47,7 @@ import { steps as zhuyuanzhangSteps } from './scenario-zhuyuanzhang.js';
 import { steps as sundiataSteps } from './scenario-sundiata.js';
 import { steps as pachacutiSteps } from './scenario-pachacuti.js';
 import { steps as ashurbanipalSteps } from './scenario-ashurbanipal.js';
+import { steps as jayavarmanSteps } from './scenario-jayavarman.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -744,5 +745,19 @@ export const chronicles = [
     note: '글을 읽는 왕자가 가장 큰 제국의 왕이 된다. 전투 열여섯 번은 왕의 연대기가 왕이 이끌었다고 적은 싸움과 사자 사냥이다. 그러나 학자들은 왕이 대부분의 싸움터에 직접 가지 않았다고 보며, 이야기에서도 그 점을 밝힌다. 형과의 전쟁, 수사의 파괴, 잔인한 형벌도 숨기지 않고 담았다.',
     saveKey: 'yeoljeon-ashurbanipal',
     steps: ashurbanipalSteps,
+  },
+  {
+    id: 'jayavarman',
+    name: '자야바르만 7세',
+    years: '1125?~1218년?',
+    life: [1125, 1218],
+    home: { name: '앙코르', lon: 103.86, lat: 13.44 },
+    era: '12~13세기, 크메르 제국',
+    place: '앙코르와 톤레사프 호수, 참파의 비자야',
+    about: '빼앗긴 앙코르를 되찾고 바이욘을 세운 왕.',
+    side: 'khmer',
+    note: '참파에 불탄 앙코르를 쉰 살이 넘어 되찾은 임금의 이야기. 전하는 싸움이 적어 전투 일곱 번의 짧은 열전이다. 비문은 여러 번 싸웠다고만 적고 자세한 모습은 바이욘의 돋을새김에 남아 있어, 싸움의 차례와 배치에는 각색이 많다. 병원과 쉬는 집을 지은 일과 함께, 참파를 짓밟고 수많은 사람을 절에 매어 둔 일도 담았다.',
+    saveKey: 'yeoljeon-jayavarman',
+    steps: jayavarmanSteps,
   },
 ];
