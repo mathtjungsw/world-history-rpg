@@ -15,6 +15,7 @@ import { steps as guanyuSteps } from './scenario-guanyu.js';
 import { steps as gyebaekSteps } from './scenario-gyebaek.js';
 import { steps as euljiSteps } from './scenario-eulji.js';
 import { steps as bolivarSteps } from './scenario-bolivar.js';
+import { steps as timurSteps } from './scenario-timur.js';
 import { steps as suleimanSteps } from './scenario-suleiman.js';
 import { steps as belisariusSteps } from './scenario-belisarius.js';
 import { steps as ganggamchanSteps } from './scenario-ganggamchan.js';
@@ -511,5 +512,19 @@ export const chronicles = [
     note: '막 수염이 난 호위병이 다라에서 페르시아를 꺾고, 카르타고와 로마를 되찾는다. 왕관을 권하는 손을 물리치고도 의심받다가, 머리가 희어진 뒤 삼백 명과 수도를 지킨 켓토스까지, 몸소 싸우거나 지휘한 싸움만 담았다',
     saveKey: 'yeoljeon-belisarius',
     steps: belisariusSteps,
+  },
+  {
+    id: 'timur',
+    name: '티무르',
+    years: '1336~1405년',
+    life: [1336, 1405],
+    home: { name: '케시', lon: 66.83, lat: 39.05 },
+    era: '14세기 후반, 몽골 제국이 갈라진 뒤',
+    place: '사마르칸트, 시라즈, 델리, 다마스쿠스, 앙카라',
+    about: '다리를 절며 델리에서 앙카라까지 쳐들어간 사마르칸트의 정복자.',
+    side: 'timur',
+    note: '예순 명의 떠돌이가 사마르칸트의 주인이 되고, 토크타미시와 바예지트를 꺾는다. 그를 높인 책과 미워한 책을 나란히 놓고, 푸른 돔과 머리로 쌓은 탑을 함께 전한다. 명나라로 가던 길에 숨질 때까지, 몸소 싸우거나 지휘한 싸움만 담았다',
+    saveKey: 'yeoljeon-timur',
+    steps: timurSteps,
   },
 ];

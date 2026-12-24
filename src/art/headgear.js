@@ -134,7 +134,7 @@ function spired(metal, cloth, soft = false) {
 }
 
 // 이슬람 쪽의 책략가와 의원은 흰 터번에 진영 색 띠를 두른다.
-export const TURBANS = new Set([INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.osman, INK.safavid]);
+export const TURBANS = new Set([INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.osman, INK.safavid, INK.timur, INK.iran]);
 export function scholar(p, team, general) {
   spired(null, INK.snow, true)(p, team, false);
   p.paint(limb(27, 28, 2, 68, 26, 2), general ? INK.bronze : team, { tone: 0.7 });
@@ -370,4 +370,23 @@ function mutiny(p, team, general) {
   p.paint(limb(27, 27, 3.2, 69, 25, 3.2), team, { tone: 0.8 }).paint(curve([[28, 26], [18, 30], [11, 42], [17, 43], [25, 36], [31, 31]]), team, { tone: 0.3 });
 }
 
-export const HEADGEAR = new Map([[INK.silla, silla], [INK.bidam, silla], ...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.baekje, baekje], [INK.yamato, yamato], [INK.gaya, gaya], [INK.khitan, wuhuan], [INK.buyeo, buyeo], [INK.goryeo, goryeo], [INK.nanzhong, nanzhong], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid], [INK.osman, osman], [INK.hungary, hungary], [INK.hospital, burgonet], [INK.habsburg, plumed], [INK.safavid, qizilbash], [INK.byzantium, byzantium], [INK.sasan, sasan], [INK.vandal, longhair(INK.sand, INK.bronze)], [INK.goth, longhair(INK.ginger, INK.steel)], [INK.mutiny, mutiny]]);
+// 티무르 편의 여러 진영. 티무르의 군사는 골이 진 높은 투구에 쇠그물을 드리우고, 끝에 작은 깃발이나 깃을 단다.
+const ribs = (x) => (Math.floor(x) % 6 === 0 ? -1.2 : 0.3);
+function timurid(p, team, general) {
+  p.paint(curve([[29, 25], [21, 40], [21, 55], [33, 60], [40, 50], [40, 28]]), INK.steel, { tone: -0.2, detail: mesh });
+  if (general) p.paint(curve([[47, -8], [38, -15], [25, -13], [15, -3], [25, -6], [34, -4], [46, 0]]), INK.snow, { tone: 0.6, detail: plume });
+  else p.paint(shape([[48, -12], [34, -9], [48, -4]]), team, { tone: 0.6 });
+  p.paint(curve([[28, 26], [30, 13], [39, 4], [46, -6], [48, -12], [50, -6], [57, 4], [66, 13], [69, 25], [48, 24]]), general ? INK.bronze : INK.steel, { tone: 0.5, detail: ribs });
+  p.paint(limb(27, 26, 3.2, 69, 24, 3.2), team, { tone: 0.8 });
+  if (general) for (const x of [36, 47, 58]) p.paint(ellipse(x, 25.4 - (x - 28) * 0.04, 2, 2.4), INK.rome, { tone: 1 });
+  p.paint(limb(63, 25, 1.4, 64, 36, 1.2), general ? INK.bronze : INK.steel, { tone: 0.8 });
+}
+// 조지아 군사는 이마에서 뾰족하게 솟은 투구와 얼굴 둘레의 쇠그물, 장수는 십자 장식을 단다.
+function georgia(p, team, general) {
+  p.paint(curve([[28, 24], [21, 40], [24, 58], [40, 62], [52, 58], [42, 48], [38, 38], [41, 27]]), INK.iron, { tone: 0.3, detail: mesh });
+  p.paint(curve([[27, 27], [32, 12], [42, 2], [48, -7], [54, 2], [64, 12], [69, 25], [48, 24]]), INK.iron, { tone: 0.8 }).paint(curve([[45, 0], [48, -7], [51, 0], [54, 24], [44, 24]]), general ? INK.bronze : team, { tone: 0.7 });
+  p.paint(limb(27, 27, 2.6, 69, 25, 2.6), general ? INK.bronze : team, { tone: 0.8 });
+  if (general) p.paint(limb(48, -7, 1.4, 48, -17, 1.4), INK.bronze, { tone: 1 }).paint(limb(44, -13, 1.4, 52, -13, 1.4), INK.bronze, { tone: 1 });
+}
+
+export const HEADGEAR = new Map([[INK.silla, silla], [INK.bidam, silla], ...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.baekje, baekje], [INK.yamato, yamato], [INK.gaya, gaya], [INK.khitan, wuhuan], [INK.buyeo, buyeo], [INK.goryeo, goryeo], [INK.nanzhong, nanzhong], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid], [INK.osman, osman], [INK.hungary, hungary], [INK.hospital, burgonet], [INK.habsburg, plumed], [INK.safavid, qizilbash], [INK.byzantium, byzantium], [INK.sasan, sasan], [INK.vandal, longhair(INK.sand, INK.bronze)], [INK.goth, longhair(INK.ginger, INK.steel)], [INK.mutiny, mutiny], [INK.timur, timurid], [INK.iran, spired(INK.steel, INK.sand)], [INK.georgia, georgia]]);

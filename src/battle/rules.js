@@ -118,6 +118,10 @@ export const SIDES = {
   vandal: { name: '반달' },
   goth: { name: '고트' },
   mutiny: { name: '반란군' }, // 니카의 폭도와 아프리카의 반란군
+  timur: { name: '티무르' },
+  iran: { name: '이란 제후' }, // 전투마다 sideNames에 성이나 제후의 이름을 적는다
+  jochi: { name: '킵차크' },
+  georgia: { name: '조지아' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
