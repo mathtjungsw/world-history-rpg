@@ -37,7 +37,7 @@ function westHelmet(p, team, general) {
 }
 
 // 초원의 군사는 털을 두른 모자와 뾰족한 투구를 쓰고 머리를 땋아 내린다.
-const RIDERS = new Set([INK.mongol, INK.steppe, INK.yuan, INK.turk]);
+const RIDERS = new Set([INK.mongol, INK.steppe, INK.yuan, INK.turk, INK.jochi]);
 const fur = (x, y) => (Math.floor(x * 1.7 + y) % 4 === 0 ? -1.1 : 0.4);
 
 function riderHelmet(p, team, general) {
@@ -115,7 +115,7 @@ function helmet(p, team, general) {
 }
 
 function headband(p, team, general) {
-  if (SENGOKU.has(team) || RIDERS.has(team) || [INK.khwarezm, INK.persia, INK.india, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.vandal, INK.goth, INK.mutiny].includes(team) || modern.MODERN.has(team)) {
+  if (SENGOKU.has(team) || RIDERS.has(team) || [INK.khwarezm, INK.persia, INK.india, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia].includes(team) || modern.MODERN.has(team)) {
     helmet(p, team, false);
     return;
   }

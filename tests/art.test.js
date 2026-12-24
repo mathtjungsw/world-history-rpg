@@ -108,9 +108,9 @@ test('성: 짓는 방식마다 다른 그림이고 빈틈이 없으며, 이웃�
 test('성: 열전의 땅에 맞는 방식으로 짓는다', () => {
   const used = Object.fromEntries(chronicles.map(({ id, steps }) => [id, [...new Set(steps.filter(({ battle }) => battle?.rows.some((row) => row.includes('c')))
     .map(({ battle }) => battle.build ?? ''))].sort()]));
-  const { hannibal, scipio, alexander, caesar, vercingetorix, napoleon, genghis, saladin, jeanne, washington, wellington, richard, bolivar, suleiman, belisarius, ...others } = used;
+  const { hannibal, scipio, alexander, caesar, vercingetorix, napoleon, genghis, saladin, jeanne, washington, wellington, richard, bolivar, suleiman, belisarius, timur, ...others } = used;
   for (const one of [hannibal, scipio, alexander, caesar, vercingetorix, belisarius]) assert.deepEqual(one, ['classic']);
-  for (const one of [napoleon, saladin, wellington, richard, suleiman]) assert.deepEqual(one, ['islam', 'west']);
+  for (const one of [napoleon, saladin, wellington, richard, suleiman, timur]) assert.deepEqual(one, ['islam', 'west']);
   assert.deepEqual(genghis, ['', 'islam']);
   for (const one of [jeanne, washington, bolivar]) assert.deepEqual(one, ['west']);
   // 강감찬 편처럼 성이 없는 열전도 있다
