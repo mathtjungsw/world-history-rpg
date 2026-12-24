@@ -488,6 +488,49 @@ function zhugeliang(p, team) {
   p.paint(limb(52, 46, 4.6, 70, 50, 3.8), INK.snow, { tone: 0.5 }).paint(ellipse(73, 50, 3.6, 3.4), INK.skin, { tone: 0.6 });
 }
 
+// ---- 관중: 검은 관, 푸른 옷에 보랏빛 깃, 청동 띠고리. 저울을 들고 죽간을 품었다
+
+function guanyiwuHead(p, team) {
+  face(p);
+  beard(p, [[52, 44], [57, 45], [62, 43], [61, 52], [58, 64], [54, 55]]);
+  p.paint(limb(50, 42, 1.4, 43, 46, 0.9), INK.hair).paint(limb(58, 42, 1.4, 66, 45, 0.9), INK.hair);
+  p.paint(ellipse(46, 25, 20, 15), INK.hair, { clip: (x, y) => y < 28 || x < 33, tone: 0.3 });
+  // 앞이 높고 뒤가 낮은 관과 비녀
+  p.paint(curve([[31, 20], [31, 6], [42, 2], [58, -4], [63, 2], [64, 18], [48, 15]]), INK.black, { tone: 1, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.2) });
+  p.paint(limb(29, 20, 2.8, 66, 18, 2.8), team, { tone: 0.8 }).paint(limb(22, 12, 1.6, 73, 8, 1.6), INK.bronze, { tone: 1.2 }).paint(ellipse(21, 12, 2.8, 2.8), INK.leaf, { tone: 1 });
+}
+
+function guanyiwuRobe(p, team) {
+  p.paint(ellipse(41, 83, 7, 3.4), INK.black).paint(ellipse(56, 83, 7, 3.4), INK.black, { tone: 0.4 });
+  p.paint(curve([[36, 47], [60, 47], [68, 62], [71, 80], [60, 83], [48, 80], [36, 83], [25, 80], [30, 62]]), INK.water, { tone: 0.4, detail: (x) => (Math.floor(x) % 9 === 0 ? -0.9 : 0.1) });
+  p.paint(limb(27, 79, 2.6, 69, 79, 2.6), team, { tone: 0.7 });
+  // 오른쪽으로 여민 깃
+  p.paint(limb(58, 48, 3, 46, 63, 3), team, { tone: 0.5 }).paint(limb(39, 48, 3, 50, 63, 3), team, { tone: 0.9 }).paint(limb(49, 68, 2.6, 49, 80, 2.4), team, { tone: 0.6 });
+  p.paint(limb(32, 66, 3, 65, 66, 3), INK.black, { tone: 0.8 }).paint(limb(43, 66, 2.6, 55, 65, 2.2), INK.bronze, { tone: 1.4 }).paint(ellipse(56, 65, 2.6, 2.6), INK.bronze, { tone: 1.6 });
+}
+
+const guanyiwuScale = (p, x, y, s) => {
+  p.paint(limb(x, y - 3 * s, 1.4 * s, x, y + 20 * s, 1.6 * s), INK.bronze, { tone: 1 }).paint(limb(x - 14 * s, y + 3 * s, 1.4 * s, x + 14 * s, y - 1 * s, 1.4 * s), INK.bronze, { tone: 1.3 }).paint(ellipse(x, y - 4 * s, 2.8 * s, 2.8 * s), INK.rome, { tone: 1 });
+  for (const [dx, dy] of [[-13, 3], [13, -1]]) {
+    p.line(INK.cream, 3, x + dx * s, y + dy * s, x + (dx - 5) * s, y + (dy + 12) * s, 1).line(INK.cream, 3, x + dx * s, y + dy * s, x + (dx + 5) * s, y + (dy + 12) * s, 1);
+    p.paint(curve([[x + (dx - 6.4) * s, y + (dy + 12) * s], [x + (dx + 6.4) * s, y + (dy + 12) * s], [x + (dx + 3) * s, y + (dy + 16.4) * s], [x + (dx - 3) * s, y + (dy + 16.4) * s]]), INK.bronze, { tone: 1.2 });
+  }
+};
+
+function guanyiwu(p, team) {
+  // 등에 멘 활. 띠고리를 맞힌 그 활이다
+  const bow = [[17, 20], [10, 30], [9, 43], [13, 53], [15, 64], [25, 73]];
+  p.line(INK.cream, 3, ...bow[0], ...bow[5]);
+  bow.slice(1).forEach((to, i) => p.paint(limb(...bow[i], 2.2, ...to, 2.2), INK.leather, { edge: false, tone: 0.9 }));
+  guanyiwuRobe(p, team);
+  p.paint(limb(36, 54, 6.4, 29, 64, 5.2), INK.water, { tone: -0.1 });
+  // 품에 낀 죽간
+  p.paint(shape([[23, 58], [38, 55], [40, 68], [25, 71]], { round: 0.5 }), INK.bamboo, { tone: 0.7, detail: (x) => (Math.floor(x) % 3 === 0 ? -1.3 : 0.1) }).paint(limb(24, 65, 1.1, 40, 62, 1.1), INK.rome, { tone: 0.8 }).paint(ellipse(32, 69, 4.2, 4), INK.skin, { tone: 0.5 });
+  guanyiwuHead(p, team);
+  guanyiwuScale(p, 79, 34, 0.95);
+  arm(p, INK.water, [62, 54], [79, 55]);
+}
+
 // ---- 관우: 푸른 두건, 대추 빛 얼굴과 가슴까지 내려오는 수염, 초록 겉옷 위의 금빛 갑옷, 붉은 말 적토, 초승달 날의 청룡언월도
 
 function guanyuHead(p) {
@@ -1862,6 +1905,15 @@ export const HEROES = {
     },
     // 諸葛의 葛. 풀 아래 해가 뜬 모양
     flag: { ink: INK.water, edge: INK.snow, mark: ['..#...#..', '#########', '..#...#..', '.#######.', '.#.....#.', '.#######.', '.#######.', '.#.......', '.#######.', '.#..#..#.', '.####..#.'] },
+  },
+  guanyiwu: {
+    draw: guanyiwu,
+    bust(p, team) {
+      guanyiwuRobe(p, team);
+      guanyiwuHead(p, team);
+    },
+    // 管
+    flag: { ink: INK.water, edge: INK.qiguo, mark: ['.#...#...', '.###.####', '#.#.#..#.', '#########', '#.......#', '..#####..', '..#...#..', '..#####..', '..######.', '..#....#.', '..######.'] },
   },
   guanyu: {
     draw: guanyu,

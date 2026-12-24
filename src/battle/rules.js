@@ -141,6 +141,17 @@ export const SIDES = {
   orchha: { name: '오르차' },
   raj: { name: '영국' }, // 1858년 인도의 영국군. 나폴레옹 때의 영국(britain)과는 차림이 다르다
   sindhia: { name: '신디아' },
+  // 춘추시대의 나라. 초한지의 제(qi)와 초(chu), 여포(lu)와는 다른 진영이다
+  qiguo: { name: '제' },
+  luguo: { name: '노' },
+  yanguo: { name: '연' },
+  zhuxia: { name: '제후' },
+  zhouwang: { name: '주' },
+  shanrong: { name: '산융' },
+  guzhu: { name: '고죽' },
+  chidi: { name: '북적' },
+  caiguo: { name: '채' },
+  chuguo: { name: '초' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

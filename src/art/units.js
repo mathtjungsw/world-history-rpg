@@ -5,6 +5,7 @@ import { HEROES } from './heroes.js';
 import { SHIPS } from './ships.js';
 import * as modern from './units-modern.js';
 import { NILE, chariot, crown, nile, tanned, wild } from './units-nile.js';
+import { PELTS, ZHOU, chariot as zhouChariot, peltHat, zhouHelmet } from './units-zhou.js';
 import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-parts.js';
 
 // 유닛은 오른쪽을 보도록 그리고, 플레이어의 상대는 좌우를 뒤집는다.
@@ -87,6 +88,10 @@ function helmet(p, team, general) {
     HEADGEAR.get(team)(p, team, general);
     return;
   }
+  if (ZHOU.has(team) || PELTS.has(team)) {
+    (ZHOU.has(team) ? zhouHelmet : peltHat)(p, team, general);
+    return;
+  }
   if (RIDERS.has(team)) {
     riderHelmet(p, team, general);
     return;
@@ -120,7 +125,7 @@ function helmet(p, team, general) {
 }
 
 function headband(p, team, general) {
-  if (SENGOKU.has(team) || RIDERS.has(team) || [INK.khwarezm, INK.persia, INK.india, INK.babur, INK.uzbek, INK.rajput, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia, INK.daiviet].includes(team) || modern.MODERN.has(team)) {
+  if (SENGOKU.has(team) || RIDERS.has(team) || PELTS.has(team) || [INK.khwarezm, INK.persia, INK.india, INK.babur, INK.uzbek, INK.rajput, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia, INK.daiviet].includes(team) || modern.MODERN.has(team)) {
     helmet(p, team, false);
     return;
   }
@@ -416,7 +421,7 @@ function cannon(p, team, general) {
 
 const DRAW = { musket, cannon, infantry, spear, archer, cavalry, horsearcher, elephant, chariot, strategist, healer };
 
-const drawing = (team, type) => (modern.MODERN.has(team) && modern[type]) || (NILE.has(team) && nile[type]) || (team === INK.herd && type === 'elephant' && wild) || DRAW[type];
+const drawing = (team, type) => (modern.MODERN.has(team) && modern[type]) || (NILE.has(team) && nile[type]) || (ZHOU.has(team) && type === 'chariot' && zhouChariot) || (team === INK.herd && type === 'elephant' && wild) || DRAW[type];
 
 // 전용 모습이 있는 장수. 열전의 주인공은 병과가 같아도 다르게 그린다.
 export const heroes = Object.keys(HEROES);

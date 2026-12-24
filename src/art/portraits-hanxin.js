@@ -7,26 +7,26 @@ import { hairline, robe, strands } from './portrait-parts.js';
 // 한신 편에서 처음 나오는 인물. 장창의 큰 키와 박속처럼 흰 살결(『사기』 장승상열전), 진여가 선비였다는 것, 백직이 어리다는 말(『한서』) 말고는
 // 생김새가 모두 게임용 각색이다.
 
-const slips = (p) => { for (let i = 0; i < 5; i += 1) p.paint(limb(73 + i * 4.4, 70 - i, 1.9, 75 + i * 4.4, 95 - i, 1.9), INK.bamboo, { tone: i % 2 ? 0.8 : 0.3 }); p.paint(limb(71, 81, 1.2, 95, 77, 1.2), INK.rome, { tone: 0.6 }); };
-const map = (p) => p.paint(shape([[70, 70], [95, 65], [97, 91], [73, 96]], { round: 0.3 }), INK.cream, { tone: 0.6 }).line(INK.water, 1, 75, 76, 84, 82, 2).line(INK.water, 1, 84, 82, 93, 78, 2).line(INK.rome, 1, 78, 90, 90, 86, 1).dot(INK.rome, 2, 82, 74, 2, 2);
+export const slips = (p) => { for (let i = 0; i < 5; i += 1) p.paint(limb(73 + i * 4.4, 70 - i, 1.9, 75 + i * 4.4, 95 - i, 1.9), INK.bamboo, { tone: i % 2 ? 0.8 : 0.3 }); p.paint(limb(71, 81, 1.2, 95, 77, 1.2), INK.rome, { tone: 0.6 }); };
+export const map = (p) => p.paint(shape([[70, 70], [95, 65], [97, 91], [73, 96]], { round: 0.3 }), INK.cream, { tone: 0.6 }).line(INK.water, 1, 75, 76, 84, 82, 2).line(INK.water, 1, 84, 82, 93, 78, 2).line(INK.rome, 1, 78, 90, 90, 86, 1).dot(INK.rome, 2, 82, 74, 2, 2);
 // 셈대. 붉은 것은 더하고 검은 것은 뺀다
 const rods = (p) => { for (let i = 0; i < 6; i += 1) p.paint(limb(72 + i * 4, 88 - (i % 2) * 3, 1.2, 76 + i * 4, 70 - (i % 3) * 3, 1.2), i % 2 ? INK.rome : INK.black, { tone: 0.9 }); };
-const drum = (p) => p.paint(ellipse(84, 78, 11, 12), INK.bamboo, { tone: 0.5 }).paint(ellipse(84, 78, 8, 9), INK.cream, { tone: 0.5 }).paint(limb(84, 90, 1.8, 82, 104, 1.8), INK.leather, { tone: 0.6 }).paint(ellipse(84, 78, 2.6, 2.6), INK.rome, { tone: 0.8 });
+export const drum = (p) => p.paint(ellipse(84, 78, 11, 12), INK.bamboo, { tone: 0.5 }).paint(ellipse(84, 78, 8, 9), INK.cream, { tone: 0.5 }).paint(limb(84, 90, 1.8, 82, 104, 1.8), INK.leather, { tone: 0.6 }).paint(ellipse(84, 78, 2.6, 2.6), INK.rome, { tone: 0.8 });
 const shield = (p) => p.paint(curve([[68, 66], [84, 60], [97, 66], [96, 90], [84, 104], [70, 92]]), INK.leather, { tone: 0.5 }).paint(ellipse(83, 80, 6, 7), INK.bronze, { tone: 0.8 }).paint(ellipse(83, 80, 2.4, 2.8), INK.rome, { tone: 0.8 });
-const blade = (p) => p.paint(limb(88, 26, 3, 82, 76, 3), INK.steel, { tone: 0.7 }).paint(limb(75, 75, 2.4, 89, 77, 2.4), INK.bronze, { tone: 0.8 });
+export const blade = (p) => p.paint(limb(88, 26, 3, 82, 76, 3), INK.steel, { tone: 0.7 }).paint(limb(75, 75, 2.4, 89, 77, 2.4), INK.bronze, { tone: 0.8 });
 const cleaver = (p) => p.paint(shape([[76, 44], [92, 41], [94, 66], [79, 68]], { round: 0.3 }), INK.steel, { tone: 0.6 }).paint(ellipse(88, 46, 1.8, 1.8), INK.black).paint(limb(83, 67, 2.8, 81, 84, 2.8), INK.leather, { tone: 0.7 });
-const bowl = (p) => p.paint(ellipse(80, 74, 11, 6), INK.snow, { tone: 0.8, detail: (x, y) => (Math.floor(x + y) % 3 === 0 ? -0.6 : 0.2) }).paint(curve([[67, 75], [93, 75], [88, 91], [80, 94], [72, 91]]), INK.leather, { tone: 0.7 }).paint(limb(67, 76, 1.8, 93, 76, 1.8), INK.leather, { tone: 1.1 });
-const cup = (p) => p.paint(shape([[74, 66], [94, 66], [90, 80], [78, 80]], { round: 0.4 }), INK.bronze, { tone: 0.8 }).paint(limb(84, 80, 1.8, 84, 90, 1.8), INK.bronze, { tone: 0.5 }).paint(limb(76, 91, 2, 92, 91, 2), INK.bronze, { tone: 0.8 });
+export const bowl = (p) => p.paint(ellipse(80, 74, 11, 6), INK.snow, { tone: 0.8, detail: (x, y) => (Math.floor(x + y) % 3 === 0 ? -0.6 : 0.2) }).paint(curve([[67, 75], [93, 75], [88, 91], [80, 94], [72, 91]]), INK.leather, { tone: 0.7 }).paint(limb(67, 76, 1.8, 93, 76, 1.8), INK.leather, { tone: 1.1 });
+export const cup = (p) => p.paint(shape([[74, 66], [94, 66], [90, 80], [78, 80]], { round: 0.4 }), INK.bronze, { tone: 0.8 }).paint(limb(84, 80, 1.8, 84, 90, 1.8), INK.bronze, { tone: 0.5 }).paint(limb(76, 91, 2, 92, 91, 2), INK.bronze, { tone: 0.8 });
 
 // 앞뒤로 구슬이 짧게 늘어진 왕관. 큰 황제의 면류관보다 작다
-const kingCrown = (cloth, bead) => (p) => {
+export const kingCrown = (cloth, bead) => (p) => {
   hairline(p, 34);
   p.paint(shape([[33, 25], [35, 8], [61, 8], [63, 25]], { round: 0.5 }), cloth, { tone: 0.7 }).paint(limb(30, 25, 2.6, 66, 25, 2.6), INK.bronze, { tone: 0.8 });
   p.paint(shape([[20, 3], [76, 3], [73, 9], [23, 9]], { round: 0.3 }), INK.black, { tone: 1 });
   for (let x = 25; x < 74; x += 8) for (let y = 12; y < 22; y += 5) p.paint(ellipse(x, y, 1.6, 1.8), bead, { tone: 0.9 });
 };
 // 제나라의 높고 각진 관
-const tall = (cloth) => (p) => {
+export const tall = (cloth) => (p) => {
   hairline(p, 33);
   p.paint(shape([[34, 25], [37, -6], [59, -6], [62, 25]], { round: 0.3 }), cloth, { tone: 0.5, detail: (x) => (Math.floor(x) % 6 === 0 ? -1.1 : 0.1) });
   p.paint(limb(30, 25, 2.6, 66, 25, 2.6), INK.bronze, { tone: 0.8 }).paint(limb(26, 13, 1.5, 70, 13, 1.5), INK.cream, { tone: 0.9 });
