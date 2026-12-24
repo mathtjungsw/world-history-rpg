@@ -845,6 +845,63 @@ function timur(p, team) {
   p.paint(limb(53, 46, 4.6, 65, 52, 4.2), team, { tone: 0.7 }).paint(limb(65, 52, 3.4, 72, 48, 3.2), INK.bronze, { tone: 0.8 }).paint(ellipse(74, 46, 3.5, 3.4), INK.skin, { tone: 0.6 });
 }
 
+// ---- 바부르: 백로 깃을 꽂은 흰 터번과 초록 속모자, 옥빛 구름 깃을 두른 청동 갑옷, 튤립을 수놓은 등 뒤의 천, 안장에 매단 책, 당긴 활
+
+// 끝이 뾰족한 짧은 염소수염
+function baburBeard(p) {
+  beard(p, [[41, 43], [48, 46], [54, 44], [64, 41], [63, 50], [58, 60], [54, 63], [50, 57], [44, 50]]);
+  p.paint(limb(51, 42, 1.4, 46, 44, 1), INK.hair).paint(limb(57, 42, 1.4, 63, 43.4, 1), INK.hair);
+}
+function baburHead(p, team) {
+  // 어깨로 드리운 터번 끝
+  p.paint(curve([[31, 24], [20, 30], [15, 42], [18, 56], [26, 52], [28, 42], [37, 34]]), INK.snow, { tone: 0, detail: (x, y) => (Math.floor(x + y * 0.4) % 5 === 0 ? -1 : 0.2) });
+  p.paint(curve([[31, 28], [28, 40], [31, 50], [40, 49], [42, 32]]), INK.hair, { tone: 0.2 });
+  face(p);
+  baburBeard(p);
+  // 초록 속모자의 봉우리
+  p.paint(curve([[37, 10], [41, -2], [47, -9], [53, -3], [58, 9]]), team, { tone: 0.9, detail: (x) => (Math.floor(x) % 5 === 0 ? -1 : 0.2) }).paint(ellipse(47, -9, 2.2, 2.4), INK.bronze, { tone: 1.2 });
+  // 백로 깃
+  p.paint(curve([[56, 14], [55, 2], [59, -9], [68, -16], [78, -16], [71, -9], [67, 0], [63, 13]]), INK.snow, { tone: 0.9, detail: plumeLine });
+  // 겹겹이 감은 터번
+  p.paint(curve([[25, 29], [22, 18], [29, 8], [44, 4], [60, 6], [71, 14], [73, 25], [60, 24], [44, 27]]), INK.snow, { tone: 0.6, detail: (x, y) => { const t = y * 1.1 + Math.abs(x - 50) * 0.42; return ((t % 5.4) + 5.4) % 5.4 < 1.1 ? -1.5 : 0.2; } });
+  p.paint(limb(28, 26, 2.2, 66, 22, 2.2), team, { tone: 0.8 });
+  p.paint(ellipse(60, 15, 4, 4.6), INK.bronze, { tone: 1.1 }).paint(ellipse(60, 15, 2.2, 2.8), INK.rome, { tone: 1.2 });
+}
+function baburBody(p, team) {
+  p.paint(curve([[32, 64], [64, 64], [70, 79], [48, 81], [26, 79]]), team, { tone: 0.2, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.1) }).paint(limb(27, 79, 1.8, 69, 79, 1.8), INK.bronze, { tone: 0.8 });
+  p.paint(curve([[34, 47], [62, 47], [66, 58], [64, 70], [32, 70], [30, 58]]), INK.bronze, { tone: 0.1, detail: (x, y) => { const row = Math.floor(y / 4); return y % 4 < 1 ? -1.5 : (x + (row % 2) * 2.5) % 5 < 1 ? -1 : 0.3; } });
+  p.paint(limb(31, 67, 2.8, 65, 67, 2.8), INK.snow, { tone: 0.4, detail: (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.2) }).paint(curve([[52, 67], [58, 67], [60, 78], [56, 80], [53, 77]]), INK.snow, { tone: 0.2 });
+  // 구름 깃
+  p.paint(curve([[27, 50], [37, 45], [48, 47], [60, 45], [69, 50], [66, 57], [59, 55], [54, 61], [48, 65], [42, 61], [37, 55], [30, 57]]), INK.yellow, { tone: 0.7 });
+  p.paint(curve([[31, 50], [38, 47.6], [48, 49], [58, 47.6], [65, 50], [63, 53.6], [57, 52.6], [52, 57.6], [48, 61], [44, 57.6], [39, 52.6], [33, 53.6]]), team, { tone: 0.8, edge: false });
+}
+function baburTulip(p, x, y, size, ink) {
+  p.paint(limb(x, y, 0.7 * size, x, y + 6 * size, 0.7 * size), INK.leaf, { tone: 1 });
+  p.paint(curve([[x - 3 * size, y - 4 * size], [x - 1.2 * size, y - 2.4 * size], [x, y - 5 * size], [x + 1.2 * size, y - 2.4 * size], [x + 3 * size, y - 4 * size], [x + 2.6 * size, y], [x, y + 1.8 * size], [x - 2.6 * size, y]]), ink, { tone: 1 });
+}
+function babur(p, team) {
+  horse(p, team, INK.leather, { mane: INK.black, cloth: INK.bronze });
+  baburTulip(p, 34, 70, 1, INK.rome);
+  baburTulip(p, 45, 71, 1, INK.yellow);
+  // 안장에 끈으로 맨 책
+  p.paint(shape([[14, 53], [27, 50], [30, 63], [17, 67]], { round: 0.2 }), INK.rome, { tone: 0.5 }).paint(shape([[17, 66], [30, 62.6], [30.6, 65], [18, 69]], { round: 0.2 }), INK.cream, { tone: 1 });
+  p.paint(limb(15, 60, 1, 29, 56.6, 1), INK.bronze, { tone: 1.2 }).paint(limb(21, 52, 1, 24, 66, 1), INK.bronze, { tone: 1.2 });
+  p.place(0.76, 4, 4);
+  baburBody(p, team);
+  p.place();
+  p.paint(limb(43, 55, 5, 50, 65, 4), INK.cream, { tone: 0.4 }).paint(limb(50, 64, 3.8, 51, 70, 3.6), INK.rome, { tone: 0.6 }).paint(ellipse(54, 72, 5.4, 3), INK.rome, { tone: 0.7 });
+  p.place(0.66, 9, 11);
+  baburHead(p, team);
+  p.place();
+  const [x, y] = drawnBow(p, 81, 32, -12, { wood: INK.rome, tips: INK.snow });
+  p.paint(limb(36, 44, 4.6, x, y, 3.8), team, { tone: 0.2 }).paint(ellipse(x, y, 3.4, 3.2), INK.skin, { tone: 0.4 });
+  p.paint(limb(53, 44, 4.4, 76, 34, 3.6), team, { tone: 0.6 }).paint(limb(68, 37.4, 3.8, 73, 35.2, 3.7), INK.bronze, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
+  // 팔 앞으로 드리운 염소수염
+  p.place(0.66, 9, 11);
+  baburBeard(p);
+  p.place();
+}
+
 // ---- 잔 다르크: 투구를 쓰지 않은 짧은 검은 머리, 흰 갑옷과 금빛 겉옷, 백합을 뿌린 흰 깃발, 검은 말
 
 function lily(p, x, y, size = 1) {
@@ -1766,5 +1823,14 @@ export const HEROES = {
     },
     // 물결 위로 솟은 말뚝 세 개. 바익당강의 썰물을 뜻한다.
     flag: { ink: INK.daiviet, edge: INK.rome, mark: ['....#....', '#...#...#', '#...#...#', '##..#..##', '.#..#..#.', '.#..#..#.', '.#..#..#.', '.........', '#..##..##', '.##..##..', '.........'] },
+  },
+  babur: {
+    draw: babur,
+    bust(p, team) {
+      baburBody(p, team);
+      baburHead(p, team);
+    },
+    // 카불의 산기슭에서 헤아린 튤립
+    flag: { ink: INK.babur, edge: INK.yellow, mark: ['.#..#..#.', '.##.#.##.', '.#######.', '.#######.', '..#####..', '...###...', '....#....', '#...#...#', '##..#..##', '.##.#.##.', '..#####..'] },
   },
 };

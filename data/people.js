@@ -221,6 +221,15 @@ export const people = {
     // 쩐흥다오 편
     ...['tranhungdao', 'yetkieu', 'datuong', 'phamngulao', 'nghienT', 'tangT', 'hienT', 'dialo', 'khoaiN', 'thucN', 'khanhduT', 'quoctoanT', 'quoctungT', 'thikien', 'hansieuT', 'thienthanh', 'lanRung', 'luonguat', 'hatatnang', 'tansam', 'doanthai', 'tranthieuT', 'nhantongT'].map((id) => from(id, 'daiviet')),
     ...['sunyouY', 'libangxianY', 'boroqadarY', 'kuanchetY', 'nirunY', 'omarY', 'nohaiY', 'lihengY', 'liushiyingY', 'tangudaiY', 'toghanY', 'abachiY', 'aoluchiY', 'vanguardY', 'liuguiY', 'fanjiY', 'siregiY', 'zhangjunY', 'zhangyuY'].map((id) => from(id, 'yuan')),
+    // 바부르 편
+    ...['babur', 'gulnarB', 'atakaB', 'aisanD', 'khwajaQazi', 'ibrahimSaru', 'qasimQ', 'nuyanK', 'sayyidQasimB', 'qambarAliB', 'waisL', 'kuchB', 'shirimT', 'dostB', 'kichikB', 'aliMubashirB', 'babaSherzad', 'jahangirB', 'nasirB', 'baqiC', 'khanMirzaB', 'ahmadYusufB', 'tingriB', 'khwajaKalanB', 'nizamK', 'aliquliU', 'mustafaRumi', 'humayunB', 'chinTimurB', 'mahdiKhwajaB', 'malikQasimB', 'jangjangB', 'abdulazizB', 'yunusAliB', 'junaidB', 'askariB', 'aisanTimurB'].map((id) => from(id, 'babur')),
+    ...['uzunHasanB', 'tambalB', 'galpukS', 'bayazidTB', 'khalilTB'].map((id) => from(id, 'steppe')),
+    ...['samarkandB', 'fazilT', 'husainDughlat', 'abdurrazzaqM', 'aliShabkur', 'nazarU', 'yaqubTJ'].map((id) => from(id, 'timur')),
+    ...['shaibaniK', 'timurSultanU', 'hamzaS', 'mahdiS', 'ubaidU'].map((id) => from(id, 'uzbek')),
+    ...['sherakA', 'muqimA', 'shahBegA', 'farrukhA'].map((id) => from(id, 'iran')),
+    ...['hanguM', 'hazaraC', 'haidarAliB', 'hatiK'].map((id) => from(id, 'tribe')),
+    ...['biharKhanL', 'ibrahimL', 'dawudKhanL', 'bibanA', 'marufF', 'makhdumB', 'basantR'].map((id) => from(id, 'india')),
+    ...['sangaR', 'hasanMewati', 'silhadi', 'mediniR'].map((id) => from(id, 'rajput')),
   ]),
   xiaohe: { name: '소하', side: 'han' },
   jixin: { name: '기신', side: 'han' },
@@ -579,4 +588,12 @@ export const people = {
   khacchungT: { name: '도칵쭝', side: 'daiviet' },
   antuT: { name: '안뜨 공주', side: 'daiviet' },
   binhtrongT: { name: '쩐빈쫑', side: 'daiviet' },
+  // 바부르 편의 이야기에만 나오는 사람
+  ahrarK: { name: '호자 아흐라르', side: 'babur' },
+  khanzadaB: { name: '한자다 베김', side: 'babur' },
+  oldWomanB: { name: '백열한 살 할머니', side: 'babur' },
+  badiK: { name: '바디 웃자만', side: 'timur' },
+  mahimB: { name: '마힘 베김', side: 'babur' },
+  gulbadanB: { name: '굴바단 베김', side: 'babur' },
+  buaI: { name: '이브라힘의 어머니', side: 'india' },
 };
