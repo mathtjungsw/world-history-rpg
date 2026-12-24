@@ -3,8 +3,9 @@ import { test } from 'node:test';
 import { sampleBattle } from '../data/battles/sample.js';
 import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
+import { fillArt, warmArt } from '../src/art/index.js';
 import { INK } from '../src/art/palette.js';
-import { SIZE } from '../src/art/pixels.js';
+import { SIZE, finely } from '../src/art/pixels.js';
 import { PORTRAITS, drawPortrait } from '../src/art/portraits.js';
 import { SCENES, drawScene } from '../src/art/scenes.js';
 import { HOUSES } from '../src/art/castles.js';
@@ -141,5 +142,48 @@ test('이야기 배경은 화면을 빈틈없이 채우고 깃발은 배경이 �
   for (const person of ['children', 'oxen']) {
     const size = filled(drawPerson(person).toRGBA());
     assert.ok(size > 1000 && size < SIZE * SIZE * 0.7, person);
+  }
+});
+
+test('이야기 배경은 4배로 그려도 빈틈이 없다', () => {
+  for (let i = 0; i < SCENES.length; i += 12) {
+    const art = finely(4, () => drawScene(SCENES[i])).toRGBA();
+    assert.equal(art.length, (SIZE * 4) ** 2 * 4, SCENES[i]);
+    assert.equal(filled(art), (SIZE * 4) ** 2, SCENES[i]);
+  }
+});
+
+test('배경과 초상화만 곱게 그리고, 지형과 유닛은 언제나 96×96이다', async () => {
+  const before = [globalThis.document, globalThis.ImageData];
+  const drawn = []; // 새로 그린 그림의 가로 픽셀
+  const canvas = () => ({
+    width: 0,
+    height: 0,
+    getContext() { return { putImageData: (data) => drawn.push(data.width), drawImage() {} }; },
+  });
+  globalThis.document = { createElement: canvas };
+  globalThis.ImageData = class { constructor(data, width) { this.width = width; } };
+  const sizeOf = (name, size) => {
+    drawn.length = 0;
+    fillArt(canvas(), name, size, 1);
+    return drawn[0];
+  };
+  try {
+    assert.equal(sizeOf('scene:camp', 384), 384);
+    assert.equal(sizeOf('scene:camp', 384), undefined, '방금 그린 배경은 다시 그리지 않는다');
+    assert.equal(sizeOf('portrait:liubang:han', 300), 384);
+    assert.equal(sizeOf('portrait:liubang:han', 100), 192);
+    assert.equal(sizeOf('portrait:liubang:han', 48), SIZE);
+    assert.equal(sizeOf('unit:han:infantry:general:own:land', 288), SIZE);
+    assert.equal(sizeOf('terrain:.:0', 288), SIZE);
+    drawn.length = 0;
+    warmArt([['scene:village', 384]]);
+    await new Promise((done) => { setTimeout(done, 400); });
+    assert.deepEqual(drawn, [384], '미리 그려 둔다');
+    assert.equal(sizeOf('scene:village', 384), undefined);
+    for (const name of SCENES.slice(0, 45)) sizeOf(`scene:${name}`, 384);
+    assert.equal(sizeOf(`scene:${SCENES[1]}`, 384), 384, '오래된 그림은 버린다');
+  } finally {
+    [globalThis.document, globalThis.ImageData] = before;
   }
 });

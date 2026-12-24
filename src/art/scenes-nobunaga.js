@@ -36,7 +36,7 @@ function fence(p, y, height, from = 0, to = SIZE) {
   for (let x = from; x <= to; x += 6) p.paint(limb(x, y - height, 0.9, x, y, 1.1), INK.leather, { tone: 0.7 });
   for (const at of [0.25, 0.65]) p.paint(limb(from, y - height * at, 0.8, to, y - height * at, 0.8), INK.leather, { tone: 0.4 });
 }
-const gunner = (p, x, y, size) => { person(p, x, y, size, INK.oda, { hat: INK.black }); p.paint(limb(x + 1, y - 10 * size, 1 * size, x + 14 * size, y - 13 * size, 0.8 * size), INK.iron, { tone: 0.8 }); };
+const gunner = (p, x, y, size) => { person(p, x, y, size, INK.oda, { hat: INK.black, left: [1.6, -10], right: [7.4, -11.4] }); p.paint(limb(x + 1, y - 10 * size, 1 * size, x + 14 * size, y - 13 * size, 0.8 * size), INK.iron, { tone: 0.8 }); };
 const smoke = (p, list) => { for (const [x, y, r] of list) p.paint(ellipse(x, y, r, r * 0.7), INK.snow, { tone: -0.2, edge: false }); };
 const temple = (p, x, y, size, tone = 0) => {
   p.paint(flat(x - 26 * size, y - 20 * size, 52 * size, 20 * size), INK.cream, { tone: tone - 0.2 });

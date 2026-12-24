@@ -1790,7 +1790,10 @@ tests/
 - 아군 부대는 오른쪽을, 적은 왼쪽을 본다. 책략가는 깃털 부채를, 치료사는 약초 지팡이와 약상자를 들었다. (Claude 제안)
 - 전투 자료에 `theme: 'snow'`를 적으면 풀밭, 나무, 바위에 눈을 덮어 그리고, `'sand'`를 적으면 모래와 마른 나무로 그린다. `'fog'`는 안개를, `'night'`는 어둠을 맵 위에 덮는다.
 - 이야기 배경은 `scenes.js`와 `scenes-steppe.js`(칭기즈 칸 편), `scenes-hellas.js`(알렉산드로스 편), `scenes-rome.js`(카이사르 편), `scenes-goryeo.js`(이성계 편), `scenes-caocao.js`(조조 편), `scenes-napoleon.js`(나폴레옹 편), `scenes-tang.js`(이세민 편), `scenes-saladin.js`(살라딘 편), `scenes-jeanne.js`(잔 다르크 편), `scenes-wanggeon.js`(왕건 편), `scenes-nobunaga.js`(오다 노부나가 편), `scenes-washington.js`(조지 워싱턴 편), `scenes-liubei.js`(유비 편), `scenes-wellington.js`(웰링턴 편), `scenes-richard.js`(리처드 편), `scenes-scipio.js`(스키피오 편), `scenes-gyeonhwon.js`(견훤 편), `scenes-vercingetorix.js`(베르킨게토릭스 편), `scenes-guanyu.js`(관우 편), `scenes-zhugeliang.js`(제갈량 편), `scenes-hanxin.js`(한신 편), `scenes-gwanggaeto.js`(광개토대왕 편), `scenes-gimyusin.js`(김유신 편), `scenes-gyebaek.js`(계백 편), `scenes-eulji.js`(을지문덕 편), `scenes-ganggamchan.js`(강감찬 편), `scenes-bolivar.js`(시몬 볼리바르 편)가 96×96으로 그리고 화면에 맞춰 키운다.
-- 나중에 사람이 그린 그림으로 바꿀 때는 `src/art/index.js`의 `source()`만 고치면 된다.
+- 이야기 배경과 초상화는 도트 한 칸을 4×4로 쪼개 384×384로 그린다. 좌표는 그대로 96×96이고, `pixels.js`의 `finely(4, 그리기)` 안에서 만든 그림만 곱게 찍힌다. 지형과 유닛은 언제나 96×96이다. 초상화는 보일 크기에 따라 1배, 2배, 4배 가운데 골라 그린다.
+- 배경 속 사람은 `people.js`(선 사람, 앉은 사람, 무릎 꿇은 사람, 엎드린 사람, 누운 사람, 말 탄 사람, 코끼리, 갑옷), 동물은 `beasts.js`(소, 사슴, 낙타, 선 말), 불꽃과 연기는 `scene-parts.js`의 도구로 그린다. 새 배경도 이 도구를 쓴다.
+- 배경과 큰 초상화는 요즘 쓴 40장쯤만 기억한다. 다음 이야기 줄의 그림은 읽는 동안 미리 그리고, 도감은 화면 안의 카드부터 조금씩 나눠 그린다.
+- 나중에 사람이 그린 그림으로 바꿀 때는 `src/art/index.js`의 `render()`만 고치면 된다.
 
 초상화의 생김새는 게임용 각색이다. 참고한 『사기』 묘사는 다음과 같다.
 
@@ -1966,6 +1969,6 @@ tests/
 - 새 판은 GitHub Pages가 파일에 붙이는 배포 시각(Last-Modified)으로 알아챈다. 판 번호를 따로 적지 않아도 된다. 앱을 열 때와 다시 꺼내 볼 때, 1분에 한 번까지만 찾아본다. (Claude 제안)
 
 - 폭 360픽셀 휴대폰을 세로로 들면 25%에서 가로 15칸까지 한 화면에 들어간다. 16칸 맵은 옆으로 끌어야 하므로 테스트판 맵은 가로 15칸 이하를 제안한다. (Claude 제안)
-- 96픽셀 그림을 많이 그리면 휴대폰에서 느려질 수 있다. 그림은 시작할 때 한 번만 그려 두고 다시 쓴다.
+- 그림을 많이 그리면 휴대폰에서 느려질 수 있다. 전투의 그림은 시작할 때 한 번만 그려 두고 다시 쓴다. 4배 배경은 한 장에 컴퓨터에서 0.05초, 느린 휴대폰에서 0.2초쯤 걸리므로 미리 그려 둔다.
 - 공개 배포한 게임의 코드와 대사는 누구나 볼 수 있다. 계정 정보나 비밀 값을 넣지 않는다.
 - 저장소를 공개하면 기획 문서와 이전 커밋 기록, 커밋 작성자 정보도 함께 공개된다.

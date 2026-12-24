@@ -1,6 +1,7 @@
 import { INK } from './palette.js';
-import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
-import { banner, camp, flakes, glitter, hut, ridge, ship, siege, sky, starry, tent, waves } from './scene-parts.js';
+import { elephant, person } from './people.js';
+import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape, speck, veil } from './pixels.js';
+import { banner, camp, flakes, flame, glitter, hut, ridge, ship, siege, sky, starry, tent, waves } from './scene-parts.js';
 import { CAOCAO } from './scenes-caocao.js';
 import { JEANNE } from './scenes-jeanne.js';
 import { NOBUNAGA } from './scenes-nobunaga.js';
@@ -38,7 +39,7 @@ const DRAW = {
     const p = sky(INK.dawn, (y) => 1.6 + y / 22);
     ridge(p, INK.far, 50, 18, 3, 0.6);
     p.paint(flat(0, 52, SIZE, 44), INK.grass, { tone: -0.6, detail: (x, y) => (cloud(x, y, 12, 2) - 0.5) * 1.8 });
-    p.paint(curve([[44, 52], [54, 52], [52, 66], [68, 80], [74, 100], [26, 100], [36, 80], [42, 66]]), INK.sand, { tone: -0.5, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.2 });
+    p.paint(curve([[44, 52], [54, 52], [52, 66], [68, 80], [74, 100], [26, 100], [36, 80], [42, 66]]), INK.sand, { tone: -0.5, detail: (x, y) => (speck(x, y, 4) - 0.5) * 1.2 });
     for (const [x, y, size] of [[33, 58, 0.6], [62, 58, 0.55], [27, 74, 0.9], [74, 78, 1]]) hut(p, x, y, size);
     const one = new Pixels();
     tree(one, 51, 59, 0.5, 5);
@@ -98,7 +99,7 @@ const DRAW = {
     const p = sky(INK.far, (y) => 0.6 + y / 26);
     ridge(p, INK.far, 44, 16, 5, -0.4);
     p.paint(flat(0, 44, SIZE, 34), INK.water, { tone: -0.2, detail: (x, y) => (cloud(x * 0.35, y * 2.4, 8, 5) - 0.5) * 3 - (y - 44) * 0.02 });
-    p.paint(curve([[-4, 100], [-4, 80], [18, 76], [40, 80], [62, 77], [100, 74], [100, 100]]), INK.sand, { tone: -0.6, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.4 });
+    p.paint(curve([[-4, 100], [-4, 80], [18, 76], [40, 80], [62, 77], [100, 74], [100, 100]]), INK.sand, { tone: -0.6, detail: (x, y) => (speck(x, y, 4) - 0.5) * 1.4 });
     p.paint(curve([[34, 62], [48, 66], [66, 62], [62, 70], [48, 72], [38, 70]]), INK.leather, { tone: 0.3 });
     p.paint(limb(50, 66, 1.2, 58, 48, 1), INK.leather, { tone: 0.8 });
     for (const [x, y] of [[8, 82], [14, 84], [80, 80], [87, 82], [92, 79]]) p.paint(limb(x, y, 1.2, x + 5, y - 20, 0.8), INK.grass, { tone: -0.4 });
@@ -112,7 +113,7 @@ const DRAW = {
     p.paint(ellipse(60, 20, 8, 8), INK.cream, { tone: 1 });
     ridge(p, INK.night, 62, 28, 6, 0.9);
     ridge(p, INK.night, 78, 18, 8, -0.1);
-    p.paint(shape([[46, 74], [54, 74], [70, 96], [28, 96]], { round: 0 }), INK.night, { tone: 1.4, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) });
+    p.paint(shape([[46, 74], [54, 74], [70, 96], [28, 96]], { round: 0 }), INK.night, { tone: 1.4, detail: (x, y) => (speck(x, y, 4) - 0.5) });
     for (const [x, y, size] of [[16, 84, 1.1], [82, 86, 1.2], [30, 74, 0.7]]) {
       const one = new Pixels();
       tree(one, x, y, size, x);
@@ -130,17 +131,10 @@ const DRAW = {
     p.paint(curve([[4, 70], [22, 34], [34, 14], [46, 32], [58, 22], [78, 50], [104, 70], [104, 100], [-4, 100]], { round: 0.7 }), INK.snow, { tone: -0.5, detail: (x, y) => (cloud(x + y * 0.7, y, 12, 9) - 0.5) * 2.6 });
     ridge(p, INK.rock, 92, 34, 7, -0.5);
     p.paint(curve([[-4, 96], [-4, 82], [30, 74], [62, 66], [100, 58], [100, 70], [66, 78], [34, 88], [20, 100]]), INK.snow, { tone: 0.6, detail: (x, y) => (cloud(x, y * 1.6, 12, 2) - 0.5) * 2 });
-    const beast = (x, y, size) => {
-      const at = (dx, dy) => [x + dx * size, y + dy * size];
-      for (const dx of [-7, -2, 4, 8]) p.paint(limb(...at(dx, 0), 2.4 * size, ...at(dx, 9), 2.2 * size), INK.hide, { tone: -0.6 });
-      p.paint(ellipse(...at(0, -3), 12 * size, 8 * size), INK.hide).paint(ellipse(...at(12, -7), 6 * size, 6.5 * size), INK.hide, { tone: 0.3 });
-      p.paint(limb(...at(16, -5), 2.6 * size, ...at(18, 6), 1.6 * size), INK.hide, { tone: 0.2 });
-      p.paint(ellipse(...at(-1, -7), 8 * size, 5 * size), INK.carthage, { tone: 0.4 }).paint(ellipse(...at(9, -5), 3.4 * size, 5 * size), INK.hide, { tone: 0.8 });
-    };
-    beast(42, 70, 1);
-    beast(72, 60, 0.75);
+    elephant(p, 42, 80, 1);
+    elephant(p, 74, 67, 0.75);
     for (const [x, y] of [[14, 76], [21, 74], [58, 64], [88, 55], [93, 54]]) {
-      p.paint(limb(x, y, 2, x, y + 6, 2.4), INK.carthage).paint(ellipse(x, y - 3, 2, 2), INK.bronze, { tone: 0.6 }).paint(limb(x + 3, y - 9, 0.7, x + 3, y + 7, 0.7), INK.leather);
+      person(p, x, y + 8, 0.6, INK.carthage, { hat: INK.bronze, spear: true });
     }
     flakes(p, 60, 5);
     return p;
@@ -174,7 +168,7 @@ const DRAW = {
     p.paint(shape([[48, 8], [83, 25], [13, 25]], { round: 0.2 }), INK.cream, { tone: 0.1 }).paint(shape([[48, 13], [70, 23], [26, 23]], { round: 0.2 }), INK.carthage, { tone: 0.2 });
     p.paint(ellipse(48, 19, 3, 3), INK.bronze, { tone: 1 });
     p.paint(flat(38, 76, 20, 14), INK.stone, { tone: 0.7 }).paint(flat(35, 73, 26, 4, -0.4), INK.stone, { tone: 1 });
-    p.paint(curve([[41, 74], [40, 66], [45, 64], [48, 54], [52, 64], [56, 67], [55, 74]]), INK.dawn, { tone: 2 });
+    flame(p, 48, 74, 1.1);
     return p;
   },
   // 물이 넘친 강가의 늪
@@ -184,11 +178,9 @@ const DRAW = {
     p.paint(flat(0, 46, SIZE, 50), INK.water, { tone: -1, detail: (x, y) => (cloud(x * 0.5, y * 2, 12, 5) - 0.5) * 2.6 });
     for (const [x, y, w] of [[14, 56, 16], [70, 54, 20], [40, 68, 22], [84, 76, 18], [10, 84, 22], [58, 90, 24]]) p.paint(ellipse(x, y, w, w * 0.2), INK.grass, { tone: -1, detail: (px, py) => (cloud(px, py, 8, 3) - 0.5) * 2 });
     for (const [x, y] of [[8, 58], [13, 56], [30, 66], [36, 70], [78, 56], [84, 54], [90, 76], [82, 78], [16, 86], [52, 90], [60, 88], [66, 91]]) p.paint(limb(x, y, 1.2, x + 3, y - 15, 0.8), INK.grass, { tone: -0.2 }).paint(ellipse(x + 3.4, y - 16, 1.7, 4), INK.leather, { tone: 0.3 });
-    p.paint(limb(44, 66, 4, 44, 76, 3.6), INK.hide, { tone: -0.5 }).paint(limb(58, 66, 4, 58, 76, 3.6), INK.hide, { tone: -0.5 });
-    p.paint(ellipse(50, 60, 17, 11), INK.hide).paint(ellipse(66, 54, 8.5, 9), INK.hide, { tone: 0.3 }).paint(limb(72, 57, 3.6, 76, 70, 2), INK.hide, { tone: 0.2 });
-    p.paint(ellipse(48, 54, 11, 6), INK.carthage, { tone: 0.3 }).paint(ellipse(62, 56, 5, 7), INK.hide, { tone: 0.8 });
-    p.paint(limb(48, 40, 3.6, 48, 50, 4.6), INK.carthage, { tone: 0.5 }).paint(ellipse(48, 35, 4, 4), INK.skin, { tone: 0.4 }).paint(ellipse(47.5, 32.6, 4.4, 3), INK.bronze, { tone: 0.8 });
-    p.paint(flat(32, 74, 48, 5), INK.water, { tone: -0.6, detail: (x, y) => (cloud(x * 0.5, y * 2, 12, 5) - 0.5) * 2.6, edge: false });
+    person(p, 47, 58, 0.95, INK.carthage, { hat: INK.bronze, spear: true, sit: true, look: 0.8 });
+    elephant(p, 48, 79, 1.15);
+    p.paint(flat(30, 73, 50, 7), INK.water, { tone: -0.6, detail: (x, y) => (cloud(x * 0.5, y * 2, 12, 5) - 0.5) * 2.6, edge: false });
     return p;
   },
   joseonCamp: () => camp(INK.joseon),
@@ -238,7 +230,7 @@ const DRAW = {
     p.paint(curve([[-4, 100], [-4, 60], [16, 58], [36, 64], [48, 76], [54, 100]]), INK.rock, { tone: -1.6, detail: (x, y) => (cloud(x, y, 8, 3) - 0.5) * 2 });
     for (const x of [14, 24, 34]) p.paint(limb(x, 40, 1.5, x, 64, 1.7), INK.rome, { tone: -1.2 });
     p.paint(flat(10, 53, 28, 3), INK.leather, { tone: -0.6 }).paint(limb(10, 48, 1, 38, 48, 1), INK.leather, { tone: -0.4 });
-    p.paint(limb(25, 43, 3, 25, 53, 4), INK.joseon, { tone: 0.2 }).paint(ellipse(25, 39, 3, 3), INK.skin, { tone: 0.2 }).paint(limb(31, 36, 0.8, 30, 54, 0.8), INK.steel);
+    person(p, 24, 54, 0.78, INK.joseon, { sit: true, robe: true, hat: INK.black }); p.paint(limb(32, 37, 0.6, 31, 53, 0.6), INK.steel).paint(limb(30.4, 48, 0.5, 32.6, 48, 0.5), INK.bronze, { tone: 1 });
     roof(p, 24, 28, 11, 20, 9);
     return p;
   },
@@ -246,14 +238,13 @@ const DRAW = {
   jail() {
     const p = new Pixels();
     p.paint(FULL, INK.stone, { tone: -1.9, detail: (x, y) => (y % 14 < 1 || (x + Math.floor(y / 14) * 9) % 19 < 1 ? -0.8 : 1.6 - Math.hypot(x - 60, y - 24) / 30) });
-    p.paint(flat(0, 74, SIZE, 22), INK.sand, { tone: -1.7, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.4 });
+    p.paint(flat(0, 74, SIZE, 22), INK.sand, { tone: -1.7, detail: (x, y) => (speck(x, y, 4) - 0.5) * 1.4 });
     p.paint(flat(52, 16, 18, 14), INK.night, { tone: 0.6 });
     p.paint(ellipse(63, 22, 3.6, 3.6), INK.cream, { tone: 1 });
-    p.paint(shape([[52, 30], [70, 30], [58, 82], [18, 82]], { round: 0 }), INK.stone, { tone: -0.5, edge: false, clip: (x, y) => y > 74 || (Math.floor(x) + Math.floor(y)) % 2 });
+    p.paint(shape([[52, 30], [70, 30], [58, 82], [18, 82]], { round: 0 }), INK.stone, { tone: -0.5, edge: false, clip: (x, y) => y > 74 || veil(x, y) });
     // 흰옷을 입고 앉은 사람
-    p.paint(curve([[30, 84], [32, 68], [39, 61], [49, 61], [56, 68], [58, 84], [44, 88]]), INK.cream, { tone: 0.3 });
-    p.paint(ellipse(44, 53, 6.5, 7.5), INK.skin).paint(curve([[37, 53], [37, 45], [44, 42], [51, 45], [51, 52], [44, 47]]), INK.hair).paint(ellipse(44, 41, 3, 3), INK.hair);
-    p.paint(curve([[40, 57], [48, 57], [46, 66], [42, 66]]), INK.hair, { tone: 0.4 });
+    person(p, 44, 88, 1.6, INK.cream, { sit: true, robe: true, look: 0.8 });
+    p.paint(ellipse(44, 56.6, 2.6, 2.4), INK.hair, { tone: 0.6 }).paint(curve([[41.6, 70], [46.8, 70], [45.6, 76], [44.4, 78], [43, 76]]), INK.hair, { tone: 0.5 });
     for (let x = 4; x < SIZE; x += 13) p.paint(limb(x, -2, 2.4, x, 98, 2.4), INK.leather, { tone: -0.3 });
     for (const y of [10, 78]) p.paint(limb(-2, y, 2.4, 98, y, 2.4), INK.leather, { tone: -0.1 });
     return p;
@@ -262,7 +253,7 @@ const DRAW = {
   joseonHall() {
     const p = sky(INK.far, (y) => 1.8 + y / 40);
     ridge(p, INK.leaf, 48, 22, 6, 0);
-    p.paint(flat(0, 70, SIZE, 26), INK.sand, { tone: -0.5, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.2 });
+    p.paint(flat(0, 70, SIZE, 26), INK.sand, { tone: -0.5, detail: (x, y) => (speck(x, y, 4) - 0.5) * 1.2 });
     p.paint(flat(10, 64, 76, 8), INK.stone, { tone: 0.2, detail: (x) => (Math.floor(x) % 11 === 0 ? -0.9 : 0) });
     p.paint(flat(14, 42, 68, 23), INK.cream, { tone: -0.4 });
     for (const x of [27, 58]) p.paint(flat(x - 9, 46, 18, 18), INK.cream, { tone: 0.5, detail: (px, py) => (Math.floor(px) % 4 === 0 || Math.floor(py) % 5 === 0 ? -1.6 : 0) });
@@ -308,7 +299,7 @@ const DRAW = {
     for (const [type, x, y, size] of [['seki', 22, 58, 0.36], ['atake', 72, 62, 0.46], ['seki', 46, 52, 0.24]]) {
       ship(p, type, INK.wa, x, y, size);
       const h = 60 * size;
-      p.paint(curve([[x - h * 0.5, y - 4], [x - h * 0.6, y - h * 0.6], [x - h * 0.2, y - h * 0.8], [x, y - h * 1.5], [x + h * 0.25, y - h * 0.8], [x + h * 0.6, y - h * 0.7], [x + h * 0.5, y - 4]]), INK.dawn, { tone: 1.2, detail: (px, py) => (cloud(px * 2, py, 8, 3) - 0.5) * 2.4 });
+      flame(p, x, y - 4, h / 14);
       for (let i = 0; i < 9; i += 1) p.dot(INK.dawn, 3, Math.round(x + (noise(i, x, 2) - 0.5) * h * 1.5), Math.round(y + 2 + i * 2), 4, 1);
       p.paint(ellipse(x + 4, y - h * 1.8, h * 0.4, h * 0.26), INK.iron, { tone: -0.8, edge: false });
     }

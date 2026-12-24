@@ -1,5 +1,5 @@
 import { INK } from './palette.js';
-import { FULL, Pixels, SIZE, cloud, curve, ellipse, flat, limb, noise, shape } from './pixels.js';
+import { FULL, Pixels, SIZE, cloud, curve, ellipse, flat, limb, noise, shape, speck } from './pixels.js';
 
 // 서양과 이슬람의 성. 동아시아의 성은 terrain.js에 있다.
 // 칸을 쓰는 법은 셋이 같다. 아래쪽 칸은 성문이 있는 성벽, 위쪽 칸은 성 안의 건물이다.
@@ -223,7 +223,7 @@ export function castle(sides, name, pick = 0) {
   const p = new Pixels();
   p.paint(FULL, ink, {
     tone: tone + 0.3,
-    detail: (x, y) => (cloud(x, y, 12, 9) - 0.5) * 1.1 + (noise(Math.floor(x), Math.floor(y), 9) - 0.5) * 0.6,
+    detail: (x, y) => (cloud(x, y, 12, 9) - 0.5) * 1.1 + (speck(x, y, 9) - 0.5) * 0.6,
   });
   if (s) {
     const house = new Pixels();
@@ -241,7 +241,7 @@ export function castle(sides, name, pick = 0) {
   wall.paint(flat(0, 26, SIZE, 5, -0.5), ink, { tone: tone + 0.4 });
   for (let x = 2; x < SIZE; x += 12) merlon(wall, x);
   band?.(wall);
-  wall.paint(flat(0, 88, SIZE, 8), INK.sand, { tone: -0.6, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.2 });
+  wall.paint(flat(0, 88, SIZE, 8), INK.sand, { tone: -0.6, detail: (x, y) => (speck(x, y, 4) - 0.5) * 1.2 });
   // 성문은 성벽의 왼쪽 끝 칸이나 홀로 선 칸에 둔다.
   if (!w) gate(wall, e ? 62 : 48);
   if (!w) tower(wall, 1);

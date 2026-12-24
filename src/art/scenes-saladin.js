@@ -1,4 +1,6 @@
+import { camel as loaded } from './beasts.js';
 import { INK } from './palette.js';
+import { crouch, sleeper } from './people.js';
 import { SIZE, cloud, curve, ellipse, limb, shape } from './pixels.js';
 import { banner, flakes, glitter, ridge, ship, sky, starry, tent, waves } from './scene-parts.js';
 import { field, fire, house, palm, paving, person, sun, wall } from './scenes-hellas.js';
@@ -30,16 +32,9 @@ const arcade = (p, ink, { back = INK.night, tone = -0.6, top = 6 } = {}) => {
 const rug = (p, y, half, ink) => p.paint(shape([[48 - half + 6, y], [48 + half - 6, y], [48 + half, y + 14], [48 - half, y + 14]], { round: 0.1 }), ink, { tone: 0.1, detail: (x, py) => ((Math.floor(x / 4) + Math.floor(py / 3)) % 3 === 0 ? 0.9 : -0.1) });
 const lantern = (p, x, y) => p.paint(limb(x, 0, 0.7, x, y - 5, 0.7), INK.bronze).paint(ellipse(x, y, 3.4, 4.4), INK.dawn, { tone: 2.6 }).paint(flat(x - 3, y - 6, 6, 2), INK.bronze, { tone: 0.8 });
 export const pavilion = (p, x, y, size, team, tone = 0.2) => p.paint(curve([[x - 14 * size, y], [x - 12 * size, y - 9 * size], [x, y - 20 * size], [x + 12 * size, y - 9 * size], [x + 14 * size, y]]), team, { tone, detail: (px) => (Math.floor(px) % 7 < 2 ? -0.8 : 0.1) }).paint(shape([[x, y - 11 * size], [x + 4 * size, y], [x - 4 * size, y]], { round: 0.3 }), INK.black, { tone: 0.2 }).paint(limb(x, y - 19 * size, 0.8, x, y - 25 * size, 0.7), INK.leather).paint(shape([[x, y - 26 * size], [x + 8 * size, y - 23 * size], [x, y - 20 * size]], { round: 0.3 }), INK.yellow, { tone: 0.6 });
-const camel = (p, x, y, size, load = INK.rome) => {
-  const at = (dx, dy) => [x + dx * size, y + dy * size];
-  for (const dx of [-9, -5, 6, 10]) p.paint(limb(...at(dx, -10), 1.7 * size, ...at(dx, 0), 1.3 * size), INK.xiongnu, { tone: dx % 2 ? 0.4 : -0.3 });
-  p.paint(curve([at(-13, -9), at(-12, -15), at(-6, -17), at(-1, -25), at(4, -17), at(11, -15), at(13, -10), at(6, -7), at(-8, -7)]), INK.xiongnu, { tone: 0.5 });
-  p.paint(curve([at(9, -10), at(12, -16), at(15, -25), at(19, -26), at(18, -20), at(15, -11), at(12, -8)]), INK.xiongnu, { tone: 0.6 }).paint(ellipse(...at(20, -26), 4.4 * size, 2.6 * size, 12), INK.xiongnu, { tone: 0.9 });
-  p.paint(ellipse(...at(-6, -14), 4.6 * size, 5 * size), load, { tone: 0.4 }).paint(ellipse(...at(5, -13), 4.6 * size, 5 * size), load, { tone: 0.2 }).paint(limb(...at(-8, -18), 0.9 * size, ...at(7, -17), 0.9 * size), INK.leather, { tone: 0.4 });
-  p.paint(limb(...at(-13, -13), 0.8 * size, ...at(-16, -7), 0.7 * size), INK.xiongnu);
-};
+const camel = (p, x, y, size, load = INK.rome) => loaded(p, x, y, size, { load });
 export const line = (p, from, to, y, size, ink, options) => { for (let x = from; x <= to; x += 9 * size) person(p, x, y, size, ink, options); };
-export const sick = (p, ink) => { p.paint(flat(20, 66, 56, 10, -0.2), INK.leather, { tone: 0.5 }).paint(curve([[24, 66], [30, 58], [52, 56], [72, 62], [74, 67], [24, 68]]), ink, { tone: 0.4 }).paint(ellipse(30, 59, 5, 4.6), INK.tan, { tone: 0.5 }).paint(curve([[24, 58], [27, 52], [34, 53], [36, 58], [30, 57]]), INK.snow, { tone: 0.6 }); };
+export const sick = (p, ink) => { p.paint(flat(20, 66, 56, 10, -0.2), INK.leather, { tone: 0.5 }).paint(curve([[24, 66], [30, 58], [52, 56], [72, 62], [74, 67], [24, 68]]), ink, { tone: 0.4 }); sleeper(p, 30, 59, 5, { skin: INK.tan, hat: INK.snow, beard: INK.hair }); };
 export const city = (p, y, tone = 0) => { dome(p, 48, y - 12, 0.9, INK.stone, INK.bronze, tone + 0.3); minaret(p, 26, y - 12, 0.6, INK.stone, tone); dome(p, 74, y - 12, 0.5, INK.stone, INK.roof, tone); wall(p, y - 14, 16, INK.stone, { tone }); };
 export const castle = (p, x, y, size, tone = 0) => {
   for (const [dx, w, h] of [[-22, 10, 26], [0, 14, 32], [22, 10, 24]]) p.paint(flat(x + (dx - w / 2) * size, y - h * size, w * size, h * size), INK.stone, { tone: tone + 0.2, detail: (px, py) => (Math.floor(py) % 5 === 0 ? -0.7 : 0.1) });
@@ -370,7 +365,7 @@ export const SALADIN = {
     minaret(p, 88, 62, 0.8, INK.stone, -0.8);
     paving(p, 62, INK.stone, -1.2);
     p.paint(flat(16, 84, 24, 6, -0.2), INK.rome, { tone: 0 });
-    p.paint(curve([[20, 86], [19, 78], [25, 73], [33, 77], [38, 84], [37, 88]]), INK.yellow, { tone: 0.3 }).paint(ellipse(38, 84, 4, 3.4), INK.snow, { tone: 0.6 });
+    crouch(p, 28, 88, 1.15, INK.yellow, { hat: INK.snow });
     person(p, 66, 90, 1.05, INK.black, { hat: INK.snow });
     return p;
   },

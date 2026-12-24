@@ -1,7 +1,10 @@
 import { INK } from './palette.js';
-import { SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
-import { banner, camp, flakes, ridge, sky, starry, tent, waves } from './scene-parts.js';
+import { SIZE, cloud, curve, ellipse, limb, noise, shape, speck } from './pixels.js';
+import { horseBody, horseHead, rider, person } from './people.js';
+import { banner, camp, flakes, flame, ridge, sky, starry, tent, waves } from './scene-parts.js';
 import { flat } from './terrain.js';
+
+export { rider };
 
 // 칭기즈 칸 편의 배경
 
@@ -19,18 +22,8 @@ function ger(p, x, y, size, team = INK.mongol, tone = 0) {
 
 // 풀을 뜯는 말
 export function grazing(p, x, y, size, coat, tone = 0) {
-  const at = (dx, dy) => [x + dx * size, y + dy * size];
-  for (const dx of [-7, -4, 5, 8]) p.paint(limb(...at(dx, -6), 1.5 * size, ...at(dx, 0), 1.1 * size), coat, { tone: tone - 0.4 });
-  p.paint(ellipse(...at(0, -8), 10 * size, 4.6 * size), coat, { tone });
-  p.paint(limb(...at(9, -9), 2.8 * size, ...at(15, -2), 1.8 * size), coat, { tone: tone + 0.3 }).paint(limb(...at(-10, -9), 1.2 * size, ...at(-12, -2), 1.4 * size), INK.hair, { tone: 0.4 });
-}
-
-// 달리는 기마병
-export function rider(p, x, y, size, team, coat = INK.horse) {
-  const at = (dx, dy) => [x + dx * size, y + dy * size];
-  for (const [a, b] of [[-7, -13], [-4, -8], [6, 12], [8, 15]]) p.paint(limb(...at(a, -6), 1.5 * size, ...at(b, 0), 1.1 * size), coat, { tone: -0.3 });
-  p.paint(ellipse(...at(0, -8), 10 * size, 4.4 * size), coat).paint(limb(...at(8, -10), 2.8 * size, ...at(15, -15), 2.2 * size), coat, { tone: 0.3 });
-  p.paint(limb(...at(0, -18), 3 * size, ...at(0, -11), 3.4 * size), team, { tone: 0.4 }).paint(ellipse(...at(1, -23), 2.7 * size, 2.7 * size), INK.skin, { tone: 0.4 }).paint(ellipse(...at(0.6, -25), 3.2 * size, 1.9 * size), INK.leather, { tone: 0.4 });
+  horseBody(p, x, y, size, coat, { tone });
+  horseHead(p, x, y, size, coat, { tone, neck: [7.6, -9], head: [12.6, -5.4] });
 }
 
 // 둥근 테에 흰 말총을 늘어뜨린 깃발
@@ -42,8 +35,7 @@ function tails(p, x, y, height, size) {
 
 const bonfire = (p, x, y, size) => {
   p.paint(limb(x - 6 * size, y, 1.4 * size, x + 6 * size, y - 1, 1.4 * size), INK.leather, { tone: 0.2 });
-  p.paint(curve([[x - 6 * size, y - 1], [x - 5 * size, y - 9 * size], [x - 1 * size, y - 19 * size], [x + 3 * size, y - 11 * size], [x + 6 * size, y - 8 * size], [x + 5 * size, y - 1]]), INK.dawn, { tone: 1.4 });
-  p.paint(ellipse(x, y - 5 * size, 2.6 * size, 4.4 * size), INK.dawn, { tone: 3, edge: false });
+  flame(p, x, y - 1, size);
 };
 
 export const STEPPE = {
@@ -152,7 +144,8 @@ export const STEPPE = {
     for (const [x, y] of [[10, 66], [14, 62], [84, 64], [88, 69], [80, 60]]) p.paint(limb(x, y, 1.1, x + 3, y - 14, 0.7), INK.bamboo, { tone: -0.5 });
     // 물을 떠 마시는 사람들
     for (const [x, y, team] of [[24, 60, INK.mongol], [36, 56, INK.leather], [48, 54, INK.mongol], [60, 56, INK.khwarezm], [72, 60, INK.stone]]) {
-      p.paint(curve([[x - 6, y + 5], [x - 5, y - 4], [x, y - 8], [x + 5, y - 4], [x + 6, y + 5]]), team, { tone: 0.2 }).paint(ellipse(x, y - 11, 3.4, 3.4), INK.skin, { tone: 0.2 }).paint(ellipse(x, y - 13.4, 3.8, 2.3), INK.leather, { tone: 0.5 }).paint(ellipse(x, y - 4, 2.8, 1.7), INK.bronze, { tone: 0.8 });
+      person(p, x, y + 5, 0.82, team, { sit: true, hat: INK.leather, left: [-1.6, -14], right: [1.6, -14] });
+      p.paint(curve([[x - 2, y - 4.4], [x + 2, y - 4.4], [x + 1.2, y - 2.6], [x - 1.2, y - 2.6]]), INK.bronze, { tone: 1 });
     }
     banner(p, INK.mongol, 48, 16, 26);
     return p;
@@ -196,7 +189,7 @@ export const STEPPE = {
   silkCity() {
     const p = sky(INK.dawn, (y) => 1.8 + y / 26);
     ridge(p, INK.far, 50, 12, 8, 0.9);
-    p.paint(flat(0, 74, SIZE, 22), INK.sand, { tone: -0.3, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.2 });
+    p.paint(flat(0, 74, SIZE, 22), INK.sand, { tone: -0.3, detail: (x, y) => (speck(x, y, 4) - 0.5) * 1.2 });
     const brick = (x, y) => (Math.floor(y) % 5 === 0 ? -0.6 : (Math.floor(x) % 9 === 0 ? -0.4 : 0.1));
     const dome = (x, y, r) => {
       p.paint(flat(x - r, y - 1, r * 2, r * 0.7), INK.sand, { tone: 0.4 });
@@ -224,13 +217,14 @@ export const STEPPE = {
     ridge(p, INK.rock, 52, 14, 5, 0.2);
     waves(p, INK.water, 50, 0.1);
     p.paint(curve([[-6, 100], [-6, 44], [14, 40], [30, 43], [36, 50], [32, 66], [40, 84], [38, 100]]), INK.rock, { tone: 0, detail: (x, y) => (cloud(x * 1.5, y * 0.6, 9, 8) - 0.5) * 2.6 });
-    p.paint(curve([[104, 100], [104, 66], [88, 68], [76, 76], [66, 86], [60, 100]]), INK.sand, { tone: -0.3, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.2 });
+    p.paint(curve([[104, 100], [104, 66], [88, 68], [76, 76], [66, 86], [60, 100]]), INK.sand, { tone: -0.3, detail: (x, y) => (speck(x, y, 4) - 0.5) * 1.2 });
     for (const [x, y] of [[46, 58], [54, 66], [44, 76], [60, 74], [70, 58]]) p.dot(INK.snow, 4, x, y, 6, 1).dot(INK.snow, 4, x + 3, y + 1, 5, 1);
     rider(p, 22, 42, 0.6, INK.mongol, INK.cream);
     // 물결을 헤치는 말과 사람
-    p.paint(ellipse(54, 69, 11, 4.4), INK.black, { tone: 0.6 }).paint(limb(62, 68, 3.6, 69, 57, 2.8), INK.black, { tone: 0.8 }).paint(limb(69, 56, 3, 75, 59, 2), INK.black, { tone: 1 }).paint(limb(67, 54, 1.2, 66, 50, 0.8), INK.black, { tone: 1 });
-    p.paint(limb(53, 58, 3.6, 53, 66, 4), INK.khwarezm, { tone: 0.5 }).paint(limb(54, 59, 1.8, 62, 62, 1.6), INK.khwarezm, { tone: 0.8 }).paint(ellipse(53.6, 52, 3.4, 3.4), INK.skin, { tone: 0.4 }).paint(ellipse(53.2, 49.4, 4.2, 2.6), INK.cream, { tone: 0.8 });
-    p.dot(INK.snow, 4, 41, 71, 30, 2).dot(INK.water, 4, 38, 74, 24, 1);
+    horseHead(p, 52, 76, 1, INK.black);
+    person(p, 51, 80, 0.95, INK.khwarezm, { hat: INK.cream, right: [7.4, -13], left: [6, -12], look: 0.8 });
+    p.paint(ellipse(54, 76, 17, 7), INK.water, { tone: 0.5, edge: false, detail: (x, y) => (cloud(x * 0.5, y * 2.4, 8, 5) - 0.5) * 2 });
+    p.dot(INK.snow, 4, 41, 71, 30, 1).dot(INK.water, 4, 38, 74, 24, 1);
     return p;
   },
   // 눈 덮인 마지막 겨울의 초원

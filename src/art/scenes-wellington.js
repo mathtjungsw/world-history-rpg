@@ -1,8 +1,9 @@
 import { INK } from './palette.js';
+import { fallen as lying, modern as person } from './people.js';
 import { SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
 import { banner, flakes, ridge, sky, starry, waves } from './scene-parts.js';
-import { column, court, field, fire, house, palm, paving, person, sun, wall, woods } from './scenes-hellas.js';
-import { dame, desk, gun, sail, salon, seaView, snowField, street, winter } from './scenes-napoleon.js';
+import { column, court, field, fire, house, palm, paving, sun, wall, woods } from './scenes-hellas.js';
+import { crossbelts, dame, desk, gun, sail, salon, seaView, snowField, street, winter } from './scenes-napoleon.js';
 import { rider } from './scenes-steppe.js';
 import { lamp, rain, table } from './scenes-tang.js';
 import { flat } from './terrain.js';
@@ -12,16 +13,14 @@ import { flat } from './terrain.js';
 // 붉은 군복에 샤코를 쓴 군사
 function redcoat(p, x, y, size, { ink = INK.britain, musket = true, hat = INK.black, tone = 0.3 } = {}) {
   if (musket) p.paint(limb(x + 5 * size, y - 31 * size, 0.6 * size, x + 5 * size, y - 3 * size, 0.9 * size), INK.leather, { tone: tone + 0.5 });
-  person(p, x, y, size, ink, { hat, tone });
+  person(p, x, y, size, ink, { hat, tone, ...(musket ? { right: [5, -11] } : {}), wear: () => crossbelts(p, x, y, size) });
   p.paint(flat(x - 3.4 * size, y - 29 * size, 6.8 * size, 6 * size), hat, { tone: tone + 0.6 });
-  p.line(INK.snow, 4, x - 3 * size, y - 15 * size, x + 3 * size, y - 7 * size, 1).line(INK.snow, 4, x + 3 * size, y - 15 * size, x - 3 * size, y - 7 * size, 1);
 }
 const reds = (p, xs, y, size, more) => xs.forEach((x) => redcoat(p, x, y, size, more));
 // 검은 프록코트에 낮은 이각모를 쓴 웰링턴. 매부리코가 보인다
 function duke(p, x, y, size, { coat = INK.qin, hat = true } = {}) {
-  person(p, x, y, size, coat, { hat: INK.leather });
-  p.paint(shape([[x - 1.4 * size, y - 16 * size], [x + 1.4 * size, y - 16 * size], [x + 0.6 * size, y - 10 * size], [x - 0.6 * size, y - 10 * size]], { round: 0.2 }), INK.snow, { tone: 0.8 });
-  p.paint(limb(x + 3 * size, y - 21 * size, 1.2 * size, x + 5 * size, y - 19.4 * size, 0.8 * size), INK.skin, { tone: 0.6 });
+  person(p, x, y, size, coat, { hat: INK.leather, look: 0.8, wear: () => p.paint(shape([[x - 1.4 * size, y - 16 * size], [x + 1.4 * size, y - 16 * size], [x + 0.6 * size, y - 10 * size], [x - 0.6 * size, y - 10 * size]], { round: 0.2 }), INK.snow, { tone: 0.8 }) });
+  p.paint(limb(x + 0.7 * size, y - 20.6 * size, 0.45 * size, x + 1.5 * size, y - 19 * size, 0.75 * size), INK.skin, { tone: 0.6 });
   if (hat) p.paint(curve([[x - 8 * size, y - 21 * size], [x - 3 * size, y - 27 * size], [x + 2 * size, y - 28 * size], [x + 8 * size, y - 23 * size], [x + 2 * size, y - 22.5 * size]]), INK.black, { tone: 0.9 });
 }
 function mounted(p, x, y, size, coat = INK.ginger, ink = INK.qin) {
@@ -43,7 +42,7 @@ const wagon = (p, x, y, s, ink = INK.leather) => {
   p.paint(shape([[x - 13 * s, y - 13 * s], [x + 13 * s, y - 13 * s], [x + 11 * s, y - 5 * s], [x - 11 * s, y - 5 * s]], { round: 0.2 }), ink, { tone: 0.2 });
   for (const dx of [-7, 7]) p.paint(ellipse(x + dx * s, y - 4 * s, 4.6 * s, 4.6 * s), INK.leather, { tone: -0.6 }).paint(ellipse(x + dx * s, y - 4 * s, 1.6 * s, 1.6 * s), INK.bronze, { tone: 0.6 });
 };
-const fallen = (p, list, ink = INK.britain) => { for (const [x, y, s] of list) p.paint(limb(x - 6 * s, y, 2.4 * s, x + 4 * s, y + 1, 2.2 * s), ink, { tone: -0.4 }).paint(ellipse(x + 8 * s, y, 2.4 * s, 2.4 * s), INK.skin, { tone: -0.2 }); };
+const fallen = (p, list, ink = INK.britain) => { for (const [x, y, s] of list) lying(p, x, y, s * 0.9, ink, { tone: -0.3 }); };
 const trim = (p, count, seed, inks, top, bottom) => { for (let i = 0; i < count; i += 1) p.paint(ellipse(noise(i, 1, seed) * SIZE, top + noise(i, 2, seed) * (bottom - top), 1.5, 1.5), inks[i % inks.length], { tone: 1 }); };
 
 export const WELLINGTON = {
@@ -156,7 +155,7 @@ export const WELLINGTON = {
     wall(p, 58, 12, INK.ashlar, { towers: [6, 90], tone: -0.4 });
     field(p, 62, INK.leaf, -0.8);
     p.paint(ellipse(48, 82, 16, 5), INK.black, { tone: 0 }).paint(ellipse(66, 80, 9, 4), INK.leather, { tone: 0 });
-    p.paint(limb(38, 81, 3.4, 56, 81, 3), INK.pompey, { tone: -0.1 }).paint(ellipse(35, 80, 3, 3), INK.skin, { tone: 0.1 });
+    lying(p, 47, 81, 1.05, INK.pompey, { side: -1, hat: INK.leather });
     for (const x of [20, 30, 74, 84]) person(p, x, 91, 0.95, INK.britain, { hat: INK.leather, tone: -0.1 });
     p.paint(limb(24, 74, 0.8, 24, 66, 0.8), INK.leather).paint(ellipse(24, 63, 2.4, 3.4), INK.dawn, { tone: 2.4 });
     return p;

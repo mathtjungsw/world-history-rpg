@@ -1,4 +1,6 @@
+import { deer, ox } from './beasts.js';
 import { INK } from './palette.js';
+import { kneeler } from './people.js';
 import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
 import { banner, flakes, ridge, ship, sky, starry, tent, waves } from './scene-parts.js';
 import { hall, pine } from './scenes-goryeo.js';
@@ -23,16 +25,13 @@ export const feather = (p, x, y, size, ink = INK.goguryeo, options = {}) => {
   for (const side of [-1, 1]) p.paint(limb(x + side * 2 * size, y - 25 * size, 0.9 * size, x + side * 6 * size, y - 32 * size, 1 * size), INK.snow, { tone: 0.8 });
 };
 // 광개토대왕. 금빛 투구와 붉은 망토
-const king = (p, x, y, size, side = 1) => {
+const king = (p, x, y, size, side = 1, more = {}) => {
   p.paint(curve([[x - side * 2 * size, y - 16 * size], [x - side * 9 * size, y - 8 * size], [x - side * 10 * size, y], [x - side * 2 * size, y]]), INK.rome, { tone: 0.2 });
-  person(p, x, y, size, INK.goguryeo, { hat: INK.bronze, tone: 0.5 });
+  person(p, x, y, size, INK.goguryeo, { hat: INK.bronze, tone: 0.5, ...more });
   p.paint(shape([[x - 4 * size, y - 23 * size], [x - 3 * size, y - 28 * size], [x - 1 * size, y - 25 * size], [x, y - 31 * size], [x + 1 * size, y - 25 * size], [x + 3 * size, y - 28 * size], [x + 4 * size, y - 23 * size]], { round: 0.2 }), INK.bronze, { tone: 1.1 });
 };
 // 무릎을 꿇은 사람
-const kneeling = (p, x, y, size, ink, side = 1, hat = INK.black) => {
-  p.paint(curve([[x - side * 9 * size, y], [x - side * 8 * size, y - 7 * size], [x - side * 2 * size, y - 12 * size], [x + side * 4 * size, y - 9 * size], [x + side * 9 * size, y - 1 * size], [x + side * 8 * size, y]]), ink, { tone: 0.4, detail: (px) => (Math.floor(px) % 4 === 0 ? -0.6 : 0.1) });
-  p.paint(ellipse(x + side * 6 * size, y - 11 * size, 3.4 * size, 3.6 * size), INK.skin, { tone: 0.4 }).paint(ellipse(x + side * 5.4 * size, y - 13.4 * size, 3.8 * size, 2.6 * size), hat, { tone: 0.5 });
-};
+const kneeling = (p, x, y, size, ink, side = 1, hat = INK.black) => kneeler(p, x, y, size, ink, { side, hat });
 // 붉은 기둥과 벽화, 휘장이 있는 고구려의 방
 export const room = (night = false) => {
   const p = new Pixels();
@@ -56,12 +55,6 @@ export const palisade = (p, y, from, to, size = 1) => { for (let x = from; x < t
 export const cart = (p, x, y, size, ink = INK.leather) => {
   p.paint(flat(x - 12 * size, y - 11 * size, 24 * size, 6 * size), ink, { tone: 0.4 });
   for (const dx of [-7, 7]) p.paint(ellipse(x + dx * size, y - 3 * size, 4.6 * size, 4.6 * size), INK.leather, { tone: 0 }).paint(ellipse(x + dx * size, y - 3 * size, 3 * size, 3 * size), INK.sand, { tone: -0.4 }).paint(ellipse(x + dx * size, y - 3 * size, 1.2 * size, 1.2 * size), INK.bronze, { tone: 0.8 });
-};
-const ox = (p, x, y, size, coat = INK.leather) => { grazing(p, x, y, size, coat); p.paint(curve([[x + 14 * size, y - 8 * size], [x + 18 * size, y - 12 * size], [x + 16 * size, y - 6 * size]]), INK.cream, { tone: 0.6 }); };
-const deer = (p, x, y, size) => {
-  grazing(p, x, y, size, INK.tribe);
-  p.paint(limb(x + 9 * size, y - 9 * size, 2 * size, x + 13 * size, y - 17 * size, 1.6 * size), INK.tribe, { tone: 0.4 }).paint(ellipse(x + 15 * size, y - 18 * size, 2.8 * size, 1.9 * size), INK.tribe, { tone: 0.6 });
-  for (const dx of [-3, 2]) p.line(INK.cream, 4, x + 13 * size, y - 19 * size, x + (13 + dx) * size, y - 27 * size).line(INK.cream, 4, x + (13 + dx * 0.6) * size, y - 23 * size, x + (13 + dx * 2) * size, y - 25 * size);
 };
 // 비석. 네 면을 거칠게 다듬은 큰 돌
 const stele = (p, x, y, size) => {
@@ -355,8 +348,7 @@ export const GWANGGAETO = {
     p.paint(flat(0, 12, SIZE, 3), INK.rome, { tone: 0.2 });
     // 장막 안에 앉은 유주자사
     p.paint(curve([[30, 24], [48, 18], [66, 24], [68, 44], [62, 34], [48, 27], [34, 34], [28, 44]]), INK.rome, { tone: 0.5 });
-    p.paint(flat(33, 52, 30, 4), INK.leather, { tone: 0.4 }).paint(curve([[36, 54], [38, 44], [44, 39], [52, 39], [58, 44], [60, 54]]), INK.leather, { tone: 0.2 }).paint(ellipse(48, 34, 5, 5.6), INK.pale, { tone: 0.4 }).paint(curve([[41, 32], [42, 25], [48, 22], [54, 25], [55, 32], [48, 29]]), INK.black, { tone: 0.6 }).paint(curve([[45, 38], [51, 38], [48, 45]]), INK.snow, { tone: 0.6 });
-    p.dot(INK.black, 0, 46, 34, 1, 2).dot(INK.black, 0, 50, 34, 1, 2);
+    p.paint(flat(33, 52, 30, 4), INK.leather, { tone: 0.4 }); person(p, 48, 54, 1.5, INK.leather, { sit: true, robe: true, hat: INK.black, skin: INK.pale, look: 0 }); p.paint(curve([[46.2, 37.4], [49.8, 37.4], [48.8, 42], [48, 44], [47.2, 42]]), INK.snow, { tone: 0.6 });
     for (const [y, size] of [[62, 0.55], [80, 0.65]]) for (let x = 16; x <= 82; x += 11) kneeling(p, x, y, size, x % 2 ? INK.sand : INK.goguryeo, x < 48 ? 1 : -1);
     p.paint(flat(0, 84, SIZE, 12), INK.stone, { tone: -0.8 });
     return p;

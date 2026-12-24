@@ -114,6 +114,7 @@ export const INK = {
   pale: ramp('6b3f35 a3695a cc9279 e8b99c f8d7bd ffeedd'),
   mahogany: ramp('24110c 43231a 663a28 8a553b ad7551 d09c74'),
   tan: ramp('4a2219 74402b 9c5f3d bf8353 dba673 f0c998'),
+  umber: ramp('401d14 673826 8d5434 b2764a d0986a e8be95'),
   hair: ramp('0d0b12 1a1720 29242f 3c3542 554c59 786c78'),
   silver: ramp('4a4a55 777883 9a9ba6 bdbec7 dcdde3 f7f7fa'),
   iron: ramp('1b1f2a 343b4a 4f596b 727e90 9ca8b5 d3dbe0'),

@@ -1,4 +1,6 @@
+import { standing, camel } from './beasts.js';
 import { INK } from './palette.js';
+import { sleeper } from './people.js';
 import { Pixels, SIZE, cloud, curve, ellipse, limb, shape } from './pixels.js';
 import { banner, camp, glitter, hut, ridge, ship, sky, starry, waves } from './scene-parts.js';
 import { hall, pine } from './scenes-goryeo.js';
@@ -184,10 +186,7 @@ export const WANGGEON = {
     const p = court(INK.goryeo, { pillar: INK.rome, rug: INK.goryeo, throne: false });
     p.paint(curve([[34, 40], [38, 24], [48, 16], [58, 24], [62, 40], [48, 34]]), INK.leaf, { tone: 0.8, detail: (x, y) => ((Math.floor(x / 4) + Math.floor(y / 4)) % 2 ? 0.9 : -0.4) }).paint(limb(48, 34, 1.4, 48, 48, 1.4), INK.bronze, { tone: 0.8 });
     // 고개를 든 이름난 말
-    for (const [x, tone] of [[38, -0.6], [43, -0.2], [58, -0.6], [63, -0.1]]) p.paint(limb(x, 76, 2.4, x, 90, 1.7), INK.snow, { tone }).paint(ellipse(x + 0.6, 91, 2.4, 1.8), INK.black, { tone: 0.6 });
-    p.paint(curve([[36, 66], [30, 72], [28, 86], [33, 84], [37, 74]]), INK.iron, { tone: -0.2 }).paint(ellipse(50, 72, 16, 7.4), INK.snow, { tone: 0.2 });
-    p.paint(curve([[56, 72], [60, 58], [66, 48], [73, 50], [72, 60], [67, 72]]), INK.snow, { tone: 0.4 }).paint(curve([[64, 46], [70, 42], [82, 52], [82, 57], [76, 58], [68, 54]]), INK.snow, { tone: 0.6 }).dot(INK.black, 0, 72, 48, 2, 2);
-    p.paint(curve([[58, 62], [60, 52], [66, 43], [68, 47], [63, 56], [60, 66]]), INK.iron, { tone: 0 }).paint(flat(43, 64, 14, 9), INK.hubaekje, { tone: 0.4 });
+    standing(p, 50, 91, 1.75, INK.snow, { saddle: INK.hubaekje, tone: 0.2, mane: INK.iron });
     person(p, 20, 90, 1.1, INK.hubaekje);
     return p;
   },
@@ -321,9 +320,7 @@ export const WANGGEON = {
     for (const x of [6, 36, 66, 94]) p.paint(flat(x - 4, 54, 8, 34), INK.ashlar, { tone: -0.2 });
     // 다리 아래 매인 낙타
     for (const [x, y] of [[21, 82], [51, 84], [80, 82]]) {
-      for (const dx of [-6, -3, 4, 7]) p.paint(limb(x + dx, y - 6, 1.3, x + dx, y, 1.1), INK.sand, { tone: -0.6 });
-      p.paint(ellipse(x, y - 9, 9, 4.4), INK.sand, { tone: 0 }).paint(ellipse(x - 3.4, y - 13, 3, 3.6), INK.sand, { tone: 0.2 }).paint(ellipse(x + 3.4, y - 13, 3, 3.6), INK.sand, { tone: 0.2 });
-      p.paint(curve([[x + 7, y - 9], [x + 11, y - 14], [x + 11, y - 20], [x + 16, y - 20], [x + 16, y - 17], [x + 13, y - 16], [x + 12, y - 8]]), INK.sand, { tone: 0.3 });
+      camel(p, x, y, 0.8, { humps: 2, load: null });
     }
     return p;
   },
@@ -331,7 +328,7 @@ export const WANGGEON = {
   sindeokHall() {
     const p = room(true, INK.goryeo);
     p.paint(flat(18, 64, 58, 12), INK.leather, { tone: 0.3 }).paint(flat(20, 58, 54, 9), INK.goryeo, { tone: 0.3 }).paint(ellipse(25, 58, 8, 4), INK.cream, { tone: 0.6 });
-    p.paint(ellipse(28, 53, 4.6, 4.8), INK.skin, { tone: 0.6 }).paint(ellipse(27, 50, 5, 3), INK.snow, { tone: 0.6 });
+    sleeper(p, 28, 54, 4.8, { hat: INK.snow, beard: INK.snow });
     lamp(p, 84, 54);
     person(p, 46, 93, 1.15, INK.steel); person(p, 62, 94, 1.15, INK.leaf); person(p, 78, 93, 1.1, INK.qin);
     return p;

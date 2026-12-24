@@ -1,3 +1,4 @@
+import { standing } from './beasts.js';
 import { INK } from './palette.js';
 import { SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
 import { banner, glitter, ridge, sky, starry, tent, waves } from './scene-parts.js';
@@ -10,31 +11,23 @@ import { flat } from './terrain.js';
 // 관우 편의 배경. 해현의 소금 못 말고는 거의 『삼국지연의』의 장면이고, 모습은 모두 게임용 각색이다. 대화창에 가리지 않게 중요한 것은 위쪽에 둔다.
 
 // 푸른 두건, 붉은 얼굴, 긴 수염의 관우. 초록 옷을 입는다.
-function guan(p, x, y, size, { blade = 0, seated = false } = {}) {
+function guan(p, x, y, size, { blade = 0, seated = false, ...more } = {}) {
   if (blade) {
     const hx = x + 9 * size; const k = size * blade;
     p.paint(limb(hx, y, 0.9 * size, hx, y - 34 * k, 0.9 * size), INK.leather, { tone: 0.8 });
     p.paint(curve([[hx - 1 * k, y - 32 * k], [hx + 6 * k, y - 36 * k], [hx + 6 * k, y - 46 * k], [hx + 1 * k, y - 52 * k], [hx - 1 * k, y - 43 * k]]), INK.steel, { tone: 1 });
   }
-  person(p, x, y, size, INK.leaf, { hat: INK.leaf, skin: INK.jujube });
+  person(p, x, y, size, INK.leaf, { hat: INK.leaf, skin: INK.jujube, robe: true, ...(blade ? { right: [8.6, -13] } : {}), ...more });
   if (seated) p.paint(ellipse(x, y - 2 * size, 9 * size, 4 * size), INK.leaf, { tone: 0.1 });
   p.paint(curve([[x - 2.4 * size, y - 20 * size], [x + 2.8 * size, y - 20 * size], [x + 2 * size, y - 12 * size], [x + 0.4 * size, y - 7 * size], [x - 1.4 * size, y - 12 * size]]), INK.hair, { tone: 0.4 });
 }
 // 붉은 말을 탄 관우
 function guanRider(p, x, y, size) {
-  rider(p, x, y, size, INK.leaf, INK.rome);
-  p.paint(ellipse(x + 1 * size, y - 23 * size, 2.7 * size, 2.7 * size), INK.jujube, { tone: 0.5 }).paint(ellipse(x + 0.6 * size, y - 25.4 * size, 3.2 * size, 2 * size), INK.leaf, { tone: 0.7 });
+  rider(p, x, y, size, INK.leaf, INK.rome, { hat: INK.leaf, skin: INK.jujube });
   p.paint(curve([[x - 0.6 * size, y - 21.6 * size], [x + 3.4 * size, y - 21.6 * size], [x + 2.4 * size, y - 14 * size], [x + 1 * size, y - 12 * size]]), INK.hair, { tone: 0.4 });
 }
 // 안장만 얹은 말
-function steed(p, x, y, size, coat) {
-  const at = (dx, dy) => [x + dx * size, y + dy * size];
-  p.paint(curve([at(-9, -10), at(-14, -8), at(-15, -1), at(-12, -3), at(-10, -7)]), coat, { tone: -0.8 });
-  for (const [a, b] of [[-7, -9], [-4, -5], [5, 5], [8, 9]]) p.paint(limb(...at(a, -7), 1.6 * size, ...at(b, 0), 1 * size), coat, { tone: a % 2 ? -0.1 : -0.6 }).paint(ellipse(...at(b + 0.3, 0), 1.3 * size, 0.8 * size), INK.black);
-  p.paint(ellipse(...at(0, -9), 10 * size, 4.6 * size), coat, { tone: 0.2 }).paint(limb(...at(8, -11), 3.2 * size, ...at(13, -19), 2.2 * size), coat, { tone: 0.3 }).paint(limb(...at(13, -20), 2.2 * size, ...at(18, -16.5), 1.4 * size), coat, { tone: 0.5 });
-  p.paint(curve([at(12.4, -22.6), at(8, -19), at(5, -12), at(7.4, -11), at(10, -16)]), coat, { tone: -1.4 }).paint(shape([at(12, -21), at(13, -25), at(14.4, -21)], { round: 0.3 }), coat, { tone: 0.4 }).dot(INK.black, 0, ...at(14.6, -19.8).map(Math.floor), 2, 2);
-  p.paint(curve([at(-4, -14), at(4, -14), at(4.6, -7), at(-4.6, -7)]), INK.leaf, { tone: 0.4 }).paint(curve([at(-3.6, -15.6), at(0, -13.8), at(4, -15.8), at(3.6, -12.8), at(-3.4, -12.8)]), INK.leather, { tone: 0.6 });
-}
+const steed = (p, x, y, size, coat) => standing(p, x, y, size, coat, { saddle: INK.leaf });
 // 어두운 방 하나. 등불이 비추는 곳만 밝다
 function chamber(glowX, glowY, ink = INK.leather) {
   const p = sky(INK.night, () => 0);
@@ -202,9 +195,8 @@ export const GUANYU = {
     p.paint(shape([[34, 54], [62, 54], [68, 64], [28, 64]], { round: 0.1 }), INK.bamboo, { tone: 0.9, detail: (x, y) => (Math.floor(x) % 5 === 0 || Math.floor(y) % 3 === 0 ? -0.9 : 0.2) });
     p.paint(flat(28, 64, 40, 4), INK.leather, { tone: 0.6 });
     for (const [x, y, ink] of [[40, 57, INK.black], [46, 60, INK.snow], [52, 57, INK.black], [57, 60, INK.snow], [37, 61, INK.snow]]) p.paint(ellipse(x, y, 1.8, 1.2), ink, { tone: 0.8 });
-    guan(p, 22, 66, 1.4, { seated: true });
+    guan(p, 22, 66, 1.4, { seated: true, left: [-10.6, -8] });
     person(p, 76, 66, 1.3, INK.cream, { hat: INK.black });
-    p.paint(limb(13, 48, 2.6, 6, 58, 2.2), INK.jujube, { tone: 0.5 });
     person(p, 6, 82, 1.2, INK.leather, { hat: INK.silver });
     p.paint(ellipse(18, 78, 7, 2.6), INK.bronze, { tone: 0.7 });
     jar(p, 48, 80, 0.9);

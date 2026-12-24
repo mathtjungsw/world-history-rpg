@@ -1,4 +1,4 @@
-import { clearArtCache, fillArt, portraitName } from '../art/index.js';
+import { fillArt, portraitName } from '../art/index.js';
 import { EXP } from '../battle/growth.js';
 import { SIDES, TACTICS, TYPES } from '../battle/rules.js';
 import { createUnit } from '../battle/state.js';
@@ -16,23 +16,37 @@ export const FILTERS = [
 const marksOf = ({ owned, ally, foe, told }) => [told && '이야기에서 만남', owned && '내 장수', ally && !owned && '우리 편 해 봄', foe && '적으로 만남'].filter(Boolean);
 const unitOf = ({ id, side, level }, officers, roster) => createUnit({ officer: id, side, level }, officers, roster);
 
-// 보이는 카드의 초상화만 그린다. 수백 명을 한꺼번에 그리면 화면이 멈춘다.
+// 보이는 카드의 초상화만, 화면이 멈추지 않게 조금씩 나눠 그린다.
 export function drawWhenSeen(root) {
-  let drawn = 0;
+  const waiting = new Set();
+  let timer = 0;
+  function drawSome() {
+    timer = 0;
+    const until = performance.now() + 24;
+    // 화면 안의 카드부터 그린다.
+    const seen = [...waiting].filter((canvas) => { const { top, bottom } = canvas.getBoundingClientRect(); return bottom > 0 && top < innerHeight; });
+    for (const canvas of seen.length ? seen : [...waiting]) {
+      waiting.delete(canvas);
+      fillArt(canvas, canvas.dataset.art, 48);
+      if (performance.now() > until) break;
+    }
+    if (waiting.size) timer = setTimeout(drawSome);
+  }
   const watcher = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) {
+      if (isIntersecting) waiting.add(target);
+      else {
+        waiting.delete(target);
         target.width = 1;
-        continue;
       }
-      fillArt(target, target.dataset.art, 48);
-      if ((drawn += 1) % 100 === 0) clearArtCache();
     }
+    if (waiting.size && !timer) timer = setTimeout(drawSome);
   }, { rootMargin: '300px' });
   for (const canvas of root.querySelectorAll('canvas[data-art]')) watcher.observe(canvas);
   return () => {
     watcher.disconnect();
-    clearArtCache();
+    clearTimeout(timer);
+    waiting.clear();
   };
 }
 

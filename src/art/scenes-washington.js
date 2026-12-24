@@ -1,7 +1,9 @@
+import { ox } from './beasts.js';
 import { INK } from './palette.js';
+import { modern as person } from './people.js';
 import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
 import { banner, flakes, ridge, sky, starry, waves } from './scene-parts.js';
-import { field, fire, house, paving, person, sun, woods } from './scenes-hellas.js';
+import { field, fire, house, paving, sun, woods } from './scenes-hellas.js';
 import { dame, desk, gun, sail, salon, seaView, snowField, street, winter } from './scenes-napoleon.js';
 import { rider } from './scenes-steppe.js';
 import { rain, table } from './scenes-tang.js';
@@ -13,13 +15,12 @@ const smoke = (p, list) => { for (const [x, y, r] of list) p.paint(ellipse(x, y,
 const boards = (x, y) => (Math.floor(y) % 4 === 0 ? -0.8 : 0.1);
 // 삼각모를 쓴 사람
 function officer(p, x, y, size, ink = INK.continental, more = {}) {
-  person(p, x, y, size, ink, { hat: INK.silver, ...more });
-  p.paint(shape([[x - 1.5 * size, y - 16 * size], [x + 1.5 * size, y - 16 * size], [x + 2 * size, y - 6 * size], [x - 2 * size, y - 6 * size]], { round: 0.3 }), INK.royal, { tone: 1.4 });
+  person(p, x, y, size, ink, { hat: INK.silver, wear: () => p.paint(shape([[x - 1.5 * size, y - 16 * size], [x + 1.5 * size, y - 16 * size], [x + 2 * size, y - 6 * size], [x - 2 * size, y - 6 * size]], { round: 0.3 }), INK.royal, { tone: 1.4 }), ...more });
   p.paint(curve([[x - 7 * size, y - 23 * size], [x - 4 * size, y - 26 * size], [x, y - 27 * size], [x + 4 * size, y - 26 * size], [x + 7 * size, y - 23 * size], [x, y - 22 * size]]), INK.black, { tone: 0.8 });
 }
 function musket(p, x, y, size, ink, more = {}) {
   p.paint(limb(x + 5 * size, y - 32 * size, 0.6 * size, x + 5 * size, y - 2 * size, 0.9 * size), INK.leather, { tone: 0.8 });
-  person(p, x, y, size, ink, { hat: INK.black, ...more });
+  person(p, x, y, size, ink, { hat: INK.black, right: [5, -11], ...more });
 }
 const row = (p, xs, y, size, ink, more) => xs.forEach((x) => musket(p, x, y, size, ink, more));
 // 통나무 오두막. 눈이 쌓일 수 있다
@@ -58,7 +59,7 @@ const ice = (p, top, seed, count = 16) => { for (let i = 0; i < count; i += 1) {
 const bare = (p, list, ink = INK.leather) => { for (const [x, y, s] of list) { p.paint(limb(x, y, 2 * s, x + 1, y - 26 * s, 1.1 * s), ink, { tone: -0.6 }); for (const [a, dx, dy] of [[12, -9, -24], [16, 9, -29], [20, -6, -34], [23, 5, -36]]) p.paint(limb(x + 1, y - a * s, 0.9 * s, x + dx * s, y + dy * s, 0.5 * s), ink, { tone: -0.6 }); } };
 // 열주가 있는 모임방. 앞쪽에 앉은 사람들의 뒷모습
 function assembly(p, inks) {
-  for (let r = 0; r < 2; r += 1) for (let i = 0; i < 6; i += 1) person(p, 10 + i * 15 + r * 4, 92 + r * 8, 1, inks[(i + r) % inks.length], { hat: [INK.silver, INK.leather, INK.hair, INK.snow][(i * 3 + r) % 4] });
+  for (let r = 0; r < 2; r += 1) for (let i = 0; i < 6; i += 1) person(p, 10 + i * 15 + r * 4, 92 + r * 8, 1, inks[(i + r) % inks.length], { hat: [INK.silver, INK.leather, INK.hair, INK.snow][(i * 3 + r) % 4], back: true });
 }
 
 export const WASHINGTON = {
@@ -183,7 +184,7 @@ export const WASHINGTON = {
     bare(p, [[8, 56, 0.9], [26, 52, 0.7], [70, 52, 0.7], [90, 56, 0.9]]);
     for (const [x, y, s] of [[70, 66, 0.55], [40, 84, 1]]) {
       p.paint(limb(x - 18 * s, y, 1.6 * s, x + 18 * s, y, 1.6 * s), INK.leather, { tone: 0.6 }).paint(limb(x - 14 * s, y - 7 * s, 3.4 * s, x + 16 * s, y - 9 * s, 2.4 * s), INK.bronze, { tone: 0.4 });
-      for (const dx of [28, 42]) { p.paint(ellipse(x + dx * s, y - 9 * s, 8 * s, 5 * s), INK.horse, { tone: 0.4 }); for (const lx of [-5, 5]) p.paint(limb(x + (dx + lx) * s, y - 6 * s, 1.3 * s, x + (dx + lx) * s, y + 1 * s, 1.1 * s), INK.horse, { tone: 0 }); p.paint(ellipse(x + (dx + 9) * s, y - 12 * s, 3.4 * s, 3 * s), INK.horse, { tone: 0.7 }).paint(limb(x + (dx + 8) * s, y - 15 * s, 0.7 * s, x + (dx + 13) * s, y - 19 * s, 0.4 * s), INK.cream); }
+      for (const dx of [28, 42]) ox(p, x + dx * s, y + 1, 0.8 * s, dx > 30 ? INK.horse : INK.leather);
     }
     officer(p, 24, 92, 1.15); flakes(p, 60, 3);
     return p;

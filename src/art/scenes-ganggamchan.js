@@ -1,5 +1,5 @@
 import { INK } from './palette.js';
-import { Pixels, SIZE, cloud, curve, ellipse, limb, shape } from './pixels.js';
+import { Pixels, SIZE, cloud, curve, ellipse, limb, shape, veil } from './pixels.js';
 import { banner, flakes, hut, ridge, sky, starry } from './scene-parts.js';
 import { campTent, kneeling, star } from './scenes-gimyusin.js';
 import { hall, pine } from './scenes-goryeo.js';
@@ -19,15 +19,19 @@ const winged = (p, x, y, size) => {
   p.paint(shape([[x - 4.6 * size, y - 24 * size], [x - 3.6 * size, y - 31 * size], [x + 3.6 * size, y - 31 * size], [x + 4.6 * size, y - 24 * size]], { round: 0.4 }), INK.black, { tone: 0.9 });
 };
 // 해진 옷에 흰 수염을 드리운 작은 감찬
-const gang = (p, x, y, size, { old = true, flowers = false } = {}) => {
-  person(p, x, y, size, INK.sand, { face: true });
-  p.paint(flat(x - 4 * size, y - 8 * size, 3.4 * size, 3.4 * size), INK.leather, { tone: 0.6 }).paint(flat(x + 2 * size, y - 5 * size, 3 * size, 3 * size), INK.goryeo, { tone: 0.6 });
+const gang = (p, x, y, size, { old = true, flowers = false, ...more } = {}) => {
+  person(p, x, y, size, INK.sand, {
+    robe: true,
+    // 헤진 자리에 덧댄 천
+    wear: () => p.paint(flat(x - 4 * size, y - 8 * size, 3 * size, 3 * size), INK.leather, { tone: 0.6 }).paint(flat(x + 1.4 * size, y - 5 * size, 2.6 * size, 2.6 * size), INK.goryeo, { tone: 0.6 }),
+    ...more,
+  });
   if (old) p.paint(shape([[x - 3 * size, y - 19 * size], [x + 3 * size, y - 19 * size], [x + 0.6 * size, y - 10 * size]], { round: 0.4 }), INK.snow, { tone: 0.8 });
   winged(p, x, y, size);
   if (flowers) for (const [dx, dy] of [[-9, -27], [-7, -32], [-3, -35], [1, -35], [5, -33], [8, -29], [-4, -29], [4, -29]]) p.paint(ellipse(x + dx * size, y + dy * size, 1.9 * size, 1.9 * size), INK.bronze, { tone: 1.4 });
 };
-const minister = (p, x, y, size, ink = INK.goryeo, options = {}) => { person(p, x, y, size, ink, { face: true, ...options }); winged(p, x, y, size); };
-const king = (p, x, y, size) => { minister(p, x, y, size, INK.rome); p.paint(limb(x - 4.4 * size, y - 25 * size, 0.9 * size, x + 4.4 * size, y - 25 * size, 0.9 * size), INK.bronze, { tone: 1.1 }); };
+const minister = (p, x, y, size, ink = INK.goryeo, options = {}) => { person(p, x, y, size, ink, { robe: true, pose: 'fold', ...options }); winged(p, x, y, size); };
+const king = (p, x, y, size, options = {}) => { minister(p, x, y, size, INK.rome, options); p.paint(limb(x - 4.4 * size, y - 25 * size, 0.9 * size, x + 4.4 * size, y - 25 * size, 0.9 * size), INK.bronze, { tone: 1.1 }); };
 const soldier = (p, x, y, size, options = {}) => person(p, x, y, size, INK.goryeo, { hat: INK.steel, face: true, ...options });
 const khitan = (p, x, y, size, ink = INK.khitan, options = {}) => person(p, x, y, size, ink, { hat: INK.leather, face: true, ...options });
 const snowField = (p, top, tone = 0) => p.paint(flat(0, top, SIZE, SIZE - top), INK.snow, { tone, detail: (x, y) => (cloud(x * 0.7, y * 1.6, 12, 5) - 0.5) * 1.4 });
@@ -51,8 +55,7 @@ export const GANGGAMCHAN = {
     hut(p, 48, 60, 1.25);
     p.paint(flat(43, 50, 9, 8), INK.yellow, { tone: 1 });
     rider(p, 20, 78, 0.9, INK.goryeo, INK.horse);
-    person(p, 36, 80, 0.95, INK.water, { hat: INK.black });
-    p.paint(limb(40, 69, 0.8, 46, 62, 0.8), INK.skin, { tone: 0.6 });
+    person(p, 36, 80, 0.95, INK.water, { hat: INK.black, right: [9.4, -18.4] });
     woods(p, [[82, 66, 1]]);
     return p;
   },
@@ -76,8 +79,7 @@ export const GANGGAMCHAN = {
     p.paint(ellipse(52, 81, 46, 14), INK.water, { tone: -0.9, detail: (x, y) => (Math.floor(y + Math.sin(x * 0.4)) % 5 === 0 ? 0.9 : 0) });
     for (const [x, y] of [[26, 78], [66, 74], [82, 82], [46, 87]]) lotus(p, x, y);
     for (const [x, y] of [[26, 75], [66, 71], [46, 84]]) p.paint(ellipse(x, y, 3.4, 2.4), INK.grass, { tone: 0.8 }).dot(INK.cream, 4, x - 2, y - 3, 1, 1).dot(INK.cream, 4, x + 1, y - 3, 1, 1);
-    gang(p, 42, 60, 1.15, { old: false });
-    p.paint(limb(48, 46, 1.2, 56, 42, 1.1), INK.skin, { tone: 0.7 });
+    gang(p, 42, 60, 1.15, { old: false, right: [10, -15.4] });
     lamp(p, 28, 42);
     willow(p, 86, 58, 1);
     return p;
@@ -106,8 +108,7 @@ export const GANGGAMCHAN = {
     kneeling(p, 65, 64, 1.15, INK.goryeo, -1, INK.black);
     p.paint(flat(41, 57, 14, 7, -0.3), INK.bamboo, { tone: 0.9 });
     for (const [x, y, ink] of [[44, 58, INK.black], [48, 60, INK.snow], [51, 58, INK.black], [46, 61, INK.snow]]) p.dot(ink, 3, x, y, 2, 1);
-    soldier(p, 76, 80, 1.05);
-    p.paint(limb(70, 68, 1, 64, 60, 1), INK.skin, { tone: 0.6 });
+    soldier(p, 76, 80, 1.05, { left: [-9, -18] });
     return p;
   },
   // 홀로 선 감찬
@@ -115,8 +116,7 @@ export const GANGGAMCHAN = {
     const p = room();
     seat(p);
     king(p, 48, 48, 0.9);
-    gang(p, 29, 65, 1.25);
-    p.paint(limb(35, 51, 1.3, 41, 46, 1.2), INK.skin, { tone: 0.6 });
+    gang(p, 29, 65, 1.25, { right: [9, -15] });
     for (const [x, y, ink] of [[10, 72, INK.water], [66, 70, INK.leaf], [84, 72, INK.goryeo], [50, 80, INK.water], [74, 84, INK.goryeo]]) kneeling(p, x, y, 1.05, ink, x < 48 ? 1 : -1, INK.black);
     return p;
   },
@@ -224,9 +224,8 @@ export const GANGGAMCHAN = {
     field(p, 36, INK.sand, -0.2);
     for (const [a, b] of [[20, -14], [74, 84]]) p.paint(shape([[a, 36], [a + 7, 36], [b + 24, 96], [b, 96]], { round: 0 }), INK.water, { tone: 0.1, detail: (x, y) => (Math.floor(y + Math.sin(x * 0.5)) % 5 === 0 ? 1 : 0) });
     line(p, 32, 72, 44, 0.4, INK.goryeo, { hat: INK.steel, spear: true });
-    khitan(p, 40, 65, 1.2, INK.night);
+    khitan(p, 40, 65, 1.2, INK.night, { right: [9.4, -17] });
     khitan(p, 60, 66, 1.25, INK.bronze, { hat: INK.bronze });
-    p.paint(limb(45, 50, 1.2, 52, 44, 1.1), INK.skin, { tone: 0.6 });
     for (const x of [34, 48, 62]) khitan(p, x, 90, 0.95, INK.khitan, { spear: true });
     return p;
   },
@@ -251,8 +250,8 @@ export const GANGGAMCHAN = {
     p.paint(FULL, INK.khitan, { tone: -0.6, detail: (x, y) => (Math.floor((x - 48) / (4 + y / 12)) % 2 ? -0.5 : 0.3) + 0.4 - Math.abs(x - 48) / 60 });
     p.paint(curve([[-4, -4], [100, -4], [84, 12], [48, 18], [12, 12]]), INK.rome, { tone: 0.1 });
     p.paint(flat(0, 58, SIZE, 38), INK.hide, { tone: 0, detail: (x, y) => (cloud(x, y, 6, 5) - 0.5) * 1.8 });
-    khitan(p, 40, 62, 1.35, INK.rome, { hat: INK.bronze });
-    p.paint(limb(46, 45, 1.5, 56, 38, 1.4), INK.skin, { tone: 0.6 }).paint(shape([[55, 32], [67, 34], [65, 46], [54, 43]], { round: 0 }), INK.cream, { tone: 1 });
+    khitan(p, 40, 62, 1.35, INK.rome, { hat: INK.bronze, right: [10.8, -17.4] });
+    p.paint(shape([[55, 32], [67, 34], [65, 46], [54, 43]], { round: 0 }), INK.cream, { tone: 1 });
     for (const y of [36, 39]) p.line(INK.black, 2, 57, y, 63, y + 1);
     kneeling(p, 70, 74, 1.15, INK.leather, -1, INK.hair);
     kneeling(p, 24, 78, 1.1, INK.night, 1, INK.hair);
@@ -268,9 +267,8 @@ export const GANGGAMCHAN = {
     p.paint(curve([[2, 8], [94, 8], [90, 20], [72, 15], [48, 22], [24, 15], [6, 20]]), INK.rome, { tone: 0.6, detail: (x) => (Math.floor(x / 8) % 2 ? -0.7 : 0.3) });
     for (let x = 12; x < 90; x += 11) p.paint(ellipse(x, 21 + (x % 2) * 2, 1.8, 2.4), INK.bronze, { tone: 1.2 });
     p.paint(flat(18, 60, 60, 12), INK.rome, { tone: 0 });
-    king(p, 34, 65, 1.25);
+    king(p, 34, 65, 1.25, { right: [9.4, -20.4] });
     gang(p, 55, 66, 1.2, { flowers: true });
-    p.paint(limb(40, 45, 1.2, 48, 38, 1.1), INK.skin, { tone: 0.7 });
     line(p, 8, 90, 92, 1, INK.goryeo, { hat: INK.steel, spear: true });
     return p;
   },
@@ -287,8 +285,7 @@ export const GANGGAMCHAN = {
     }
     p.paint(curve([[-4, 96], [-4, 66], [14, 62], [44, 66], [60, 82], [70, 96]]), INK.leaf, { tone: -0.2, detail: (x, y) => (cloud(x, y, 9, 4) - 0.5) * 2 });
     gang(p, 14, 70, 1.05);
-    minister(p, 31, 68, 1.15, INK.water);
-    p.paint(limb(36, 54, 1.2, 43, 47, 1.1), INK.skin, { tone: 0.6 });
+    minister(p, 31, 68, 1.15, INK.water, { right: [9.2, -17.6] });
     return p;
   },
   // 뜰에 세운 작은 탑
@@ -298,8 +295,7 @@ export const GANGGAMCHAN = {
     hall(p, 82, 52, 0.7, -0.2);
     paving(p, 50, INK.stone, 0.1);
     pagoda(p, 60, 64, 0.95, 5);
-    gang(p, 36, 65, 1.15);
-    p.paint(limb(41, 51, 1.1, 41, 45, 1), INK.skin, { tone: 0.7 });
+    gang(p, 36, 65, 1.15, { right: [4.6, -17.6] });
     person(p, 20, 72, 1, INK.stone, { hat: INK.skin });
     pine(p, 10, 60, 0.9);
     for (const [x, y] of [[66, 80], [74, 84]]) p.paint(flat(x, y, 7, 4), INK.stone, { tone: 0.8 });
@@ -311,7 +307,7 @@ export const GANGGAMCHAN = {
     ridge(p, INK.night, 44, 14, 8, 0.9);
     night(p, 48, 0.7);
     star(p, 44, 12, 4.4);
-    p.paint(shape([[42, 16], [46, 16], [56, 60], [32, 60]], { round: 0 }), INK.dawn, { tone: 0.2, clip: (x, y) => (Math.floor(x) + Math.floor(y)) % 2 === 0, edge: false });
+    p.paint(shape([[42, 16], [46, 16], [56, 60], [32, 60]], { round: 0 }), INK.dawn, { tone: 0.2, clip: veil, edge: false });
     gang(p, 44, 62, 1.25);
     kneeling(p, 66, 69, 1.15, INK.song, -1, INK.black);
     hut(p, 84, 56, 0.8);
@@ -325,8 +321,7 @@ export const GANGGAMCHAN = {
     ridge(p, INK.far, 40, 18, 5, 0.1);
     field(p, 44, INK.grass, -0.8);
     for (const [x, y] of [[24, 10], [70, 14], [86, 22]]) { p.paint(limb(x, y, 1.1, x, y + 38, 1.1), INK.leather, { tone: 0.4 }).paint(curve([[x, y], [x - 9, y + 3], [x - 18, y - 1], [x - 16, y + 9], [x - 8, y + 12], [x, y + 10]]), INK.goryeo, { tone: 0.6 }); }
-    gang(p, 46, 65, 1.3);
-    p.paint(limb(40, 47, 1.4, 31, 40, 1.3), INK.skin, { tone: 0.7 });
+    gang(p, 46, 65, 1.3, { left: [-10, -18.6] });
     soldier(p, 64, 66, 1.15);
     for (const x of [12, 26, 76, 90]) soldier(p, x, 86, 1, { spear: true });
     rain(p, 5);

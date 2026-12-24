@@ -1,5 +1,5 @@
 import { INK } from './palette.js';
-import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
+import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape, speck } from './pixels.js';
 import { SHIPS } from './ships.js';
 import { FULL, flat } from './terrain.js';
 
@@ -26,7 +26,7 @@ export function banner(p, team, x, y, height) {
 }
 
 export function flakes(p, count, seed) {
-  for (let i = 0; i < count; i += 1) p.dot(INK.snow, 4, Math.floor(noise(i, 1, seed) * SIZE), Math.floor(noise(i, 2, seed) * SIZE), 1 + (i % 3 === 0));
+  for (let i = 0; i < count; i += 1) p.dot(INK.snow, 4, Math.floor(noise(i, 1, seed) * SIZE), Math.floor(noise(i, 2, seed) * SIZE), 1 + (i % 3 === 0), 1 + (i % 3 === 0));
 }
 
 // 초가집. x는 가운데, y는 바닥이다.
@@ -47,7 +47,7 @@ export function camp(team) {
   ridge(p, INK.rock, 74, 24, 9, -0.9);
   for (const [x, y] of [[26, 40], [40, 46], [56, 47], [70, 42]]) banner(p, team, x, y, 18);
   p.paint(flat(0, 76, SIZE, 20), INK.grass, { tone: -1.2, detail: (x, y) => (cloud(x, y, 8, 2) - 0.5) * 1.6 });
-  p.paint(shape([[42, 76], [54, 76], [74, 96], [22, 96]], { round: 0 }), INK.sand, { tone: -1, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.2 });
+  p.paint(shape([[42, 76], [54, 76], [74, 96], [22, 96]], { round: 0 }), INK.sand, { tone: -1, detail: (x, y) => (speck(x, y, 4) - 0.5) * 1.2 });
   return p;
 }
 
@@ -109,4 +109,23 @@ export function glitter(p, x, top) {
     const y = top + i * 1.7;
     p.dot(INK.cream, 2 + (i % 3), Math.round(x + (noise(i, 3, 9) - 0.5) * (10 + i)), Math.round(y), 3 + (i % 4), 1);
   }
+}
+
+// 혀처럼 갈라져 오르는 불꽃. (x, y)는 불이 붙은 바닥의 가운데고 높이는 약 21×size다.
+export function flame(p, x, y, size) {
+  const side = Math.round(x * 7 + y * 3) % 2 ? 1 : -1;
+  const at = (dx, dy) => [x + side * dx * size, y + dy * size];
+  const tongues = (points, ink, tone) => p.paint(curve(points.map(([dx, dy]) => at(dx, dy))), ink, { tone, edge: false, contrast: 1.2, detail: (px, py) => (cloud(px * 2.4 / size, py / size, 8, 3) - 0.5) * 1.6 + (y - py) / size / -16 });
+  tongues([[-5.6, 0], [-8, -4], [-7.4, -8], [-9.2, -13.4], [-5.4, -9.6], [-4.2, -12], [-4.4, -17], [-1, -21.4], [-0.6, -17], [2, -13], [4, -14.4], [5.4, -18.4], [6, -12.6], [8.4, -9.6], [8, -4], [5.6, 0]], INK.tribe, 1);
+  tongues([[-4.4, 0], [-6, -4], [-4.8, -8.4], [-3, -7.6], [-2.6, -12.4], [-0.6, -16.6], [0.4, -11.6], [2.4, -9], [4.6, -12.4], [5.2, -7.6], [6, -3.6], [4.2, 0]], INK.jin, 1.6);
+  tongues([[-2.8, 0], [-3.6, -3], [-2, -5.6], [-0.6, -10], [0.8, -6.4], [2.8, -5], [3.4, -2.4], [2.6, 0]], INK.yellow, 2.6);
+  p.paint(ellipse(...at(0, -2), 1.6 * size, 2.2 * size), INK.dawn, { tone: 2.4, edge: false, contrast: 1 });
+  for (const [dx, dy, r] of [[-7, -17.6, 0.5], [3, -20.6, 0.45], [7.6, -15.6, 0.4]]) p.paint(ellipse(...at(dx, dy), r * size, r * size), INK.jin, { tone: 2, edge: false });
+}
+
+// 검은 연기가 오르는 큰불
+export function fire(p, x, y, size) {
+  const at = (dx, dy) => [x + dx * size, y + dy * size];
+  for (const [dx, dy, r] of [[2, -27, 5], [5.6, -32, 6.4], [2.4, -37.6, 7], [8, -42, 8]]) p.paint(ellipse(...at(dx, dy), r * 1.15 * size, r * 0.8 * size), INK.iron, { tone: -1 + dy * 0.008, edge: false, detail: (px, py) => (cloud(px, py, 6, 4) - 0.5) * 1.6 });
+  flame(p, x, y, size * 1.18);
 }

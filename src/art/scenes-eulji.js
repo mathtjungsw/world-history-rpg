@@ -14,16 +14,15 @@ import { FULL, flat } from './terrain.js';
 // 세로 화면에서는 가운데 위쪽만 보이므로 주인공은 가로 24~72, 발끝 64 안에 세운다.
 
 // 두 깃을 꽂은 자줏빛 관과 검푸른 옷의 문덕
-const minister = (p, x, y, size, { face = true } = {}) => {
-  person(p, x, y, size, INK.night, { face, tone: 0.9 });
-  p.paint(limb(x, y - 17 * size, 1.1 * size, x + 1 * size, y - 2 * size, 1.1 * size), INK.rome, { tone: 0.6 });
+const minister = (p, x, y, size, { face = true, ...more } = {}) => {
+  person(p, x, y, size, INK.night, { face, tone: 0.9, robe: true, wear: () => p.paint(limb(x, y - 17 * size, 1.1 * size, x + 1 * size, y - 2 * size, 1.1 * size), INK.rome, { tone: 0.6 }), ...more });
   p.paint(shape([[x - 4.4 * size, y - 23 * size], [x - 2 * size, y - 30 * size], [x + 2 * size, y - 30 * size], [x + 4.4 * size, y - 23 * size]], { round: 0.4 }), INK.macedon, { tone: 0.8 });
   for (const s of [-1, 1]) p.paint(limb(x + s * 2.4 * size, y - 27 * size, 1 * size, x + s * 7 * size, y - 35 * size, 1.1 * size), INK.snow, { tone: 0.8 });
 };
 // 구슬 드리운 관을 쓴 양제
 const emperor = (p, x, y, size) => {
-  person(p, x, y, size, INK.black, { hat: INK.black, face: true, tone: 0.9 });
-  p.paint(limb(x, y - 17 * size, 1.4 * size, x, y - 2 * size, 1.4 * size), INK.bronze, { tone: 0.8 }).paint(flat(x - 7 * size, y - 29 * size, 14 * size, 2.4 * size), INK.black, { tone: 1.2 });
+  person(p, x, y, size, INK.black, { hat: INK.black, face: true, tone: 0.9, robe: true, wear: () => p.paint(limb(x, y - 17 * size, 1.4 * size, x, y - 2 * size, 1.4 * size), INK.bronze, { tone: 0.8 }) });
+  p.paint(flat(x - 7 * size, y - 29 * size, 14 * size, 2.4 * size), INK.black, { tone: 1.2 });
   for (const dx of [-6, -4, 4, 6]) p.line(INK.rome, 4, x + dx * size, y - 26 * size, x + dx * size, y - 21 * size);
 };
 const helmeted = (p, x, y, size, ink = INK.sui, options = {}) => { person(p, x, y, size, ink, { hat: INK.steel, face: true, ...options }); p.paint(limb(x, y - 25 * size, 0.8 * size, x, y - 30 * size, 0.8 * size), INK.rome, { tone: 0.8 }); };
@@ -151,9 +150,8 @@ export const EULJI = {
   tentQuarrel() {
     const p = tentRoom();
     lamp(p, 48, 24);
-    helmeted(p, 34, 62, 1.35, INK.iron);
-    helmeted(p, 63, 62, 1.35, INK.sui);
-    p.paint(limb(40, 46, 1.6, 47, 42, 1.4), INK.skin, { tone: 0.6 }).paint(limb(57, 46, 1.6, 51, 40, 1.4), INK.skin, { tone: 0.6 });
+    helmeted(p, 34, 62, 1.35, INK.iron, { right: [8.6, -14.6] });
+    helmeted(p, 63, 62, 1.35, INK.sui, { left: [-8, -16] });
     table(p, 66, 14);
     p.paint(flat(38, 64, 20, 3, -0.3), INK.cream, { tone: 0.7 }).line(INK.water, 2, 42, 65, 54, 65);
     pot(p, 82, 74, 1.1);
@@ -192,8 +190,8 @@ export const EULJI = {
   fourLines() {
     const p = room(true);
     lamp(p, 30, 40);
-    minister(p, 45, 63, 1.3);
-    p.paint(limb(51, 48, 1.5, 58, 50, 1.3), INK.skin, { tone: 0.6 }).paint(limb(58, 42, 0.9, 59, 53, 0.9), INK.bamboo, { tone: 0.8 });
+    minister(p, 45, 63, 1.3, { right: [9.4, -10.4] });
+    p.paint(limb(58, 42, 0.9, 59, 53, 0.9), INK.bamboo, { tone: 0.8 });
     p.paint(flat(26, 60, 46, 5, -0.4), INK.leather, { tone: 0.8 }).paint(flat(28, 65, 4, 10), INK.leather).paint(flat(66, 65, 4, 10), INK.leather);
     p.paint(shape([[52, 54], [70, 54], [72, 61], [50, 61]], { round: 0 }), INK.snow, { tone: 1 });
     for (const x of [55, 59, 63, 67]) p.line(INK.black, 1, x, 55, x, 60);

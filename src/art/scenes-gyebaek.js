@@ -13,15 +13,15 @@ import { FULL, flat, roof } from './terrain.js';
 // 세로 화면에서는 가운데 위쪽만 보이므로 주인공은 가로 24~72, 발끝 64 안에 세운다.
 
 // 은빛 날개 투구와 검은 갑옷의 계백
-const general = (p, x, y, size, side = 1, { spear = true } = {}) => {
+const general = (p, x, y, size, side = 1, { spear = true, ...more } = {}) => {
   p.paint(curve([[x - side * 2 * size, y - 16 * size], [x - side * 10 * size, y - 8 * size], [x - side * 11 * size, y], [x - side * 2 * size, y]]), INK.baekje, { tone: -0.2 });
   if (spear) p.paint(limb(x + side * 6 * size, y, 0.9 * size, x + side * 6 * size, y - 34 * size, 0.9 * size), INK.leather, { tone: 0.8 }).paint(ellipse(x + side * 6 * size, y - 36 * size, 1.8 * size, 4 * size), INK.steel, { tone: 0.9 });
-  person(p, x, y, size, INK.black, { hat: INK.black, tone: 0.9, face: true });
-  for (const s of [-1, 1]) p.paint(limb(x + s * 4 * size, y - 23 * size, 1.1 * size, x + s * 7 * size, y - 29 * size, 0.9 * size), INK.snow, { tone: 0.8 }).paint(ellipse(x + s * 1.8 * size, y - 12 * size, 1.5 * size, 1.5 * size), INK.steel, { tone: 1 });
+  person(p, x, y, size, INK.black, { hat: INK.black, tone: 0.9, ...(spear ? { [side > 0 ? 'right' : 'left']: [side * 6, -13] } : {}), wear: () => { for (const s of [-1, 1]) p.paint(ellipse(x + s * 1.8 * size, y - 12.8 * size, 1.5 * size, 1.5 * size), INK.steel, { tone: 1 }); }, ...more });
+  for (const s of [-1, 1]) p.paint(limb(x + s * 4 * size, y - 23 * size, 1.1 * size, x + s * 7 * size, y - 29 * size, 0.9 * size), INK.snow, { tone: 0.8 });
 };
 // 금꽃 관을 쓴 의자왕
-const monarch = (p, x, y, size) => {
-  person(p, x, y, size, INK.baekje, { hat: INK.black, face: true });
+const monarch = (p, x, y, size, more = {}) => {
+  person(p, x, y, size, INK.baekje, { hat: INK.black, robe: true, ...more });
   for (const s of [-1, 1]) p.paint(curve([[x + s * 2 * size, y - 24 * size], [x + s * 3 * size, y - 32 * size], [x + s * 6 * size, y - 30 * size], [x + s * 5 * size, y - 24 * size]]), INK.bronze, { tone: 1.1 });
 };
 // 백제의 방. 검은 기둥과 청록 휘장, 산과 구름 무늬 벽돌
@@ -105,10 +105,8 @@ export const GYEBAEK = {
     const p = room();
     throne(p);
     monarch(p, 48, 54, 1);
-    person(p, 32, 65, 1.15, INK.steel, { hat: INK.steel, face: true });
-    p.paint(limb(37, 53, 1.4, 44, 49, 1.2), INK.skin, { tone: 0.6 });
-    official(p, 65, 65, 1.1, INK.baekje, { cap: INK.black, face: true });
-    p.paint(limb(60, 53, 1.4, 54, 49, 1.2), INK.skin, { tone: 0.6 });
+    person(p, 32, 65, 1.15, INK.steel, { hat: INK.steel, face: true, right: [9.4, -13.6] });
+    official(p, 65, 65, 1.1, INK.baekje, { cap: INK.black, face: true, left: [-9.2, -14] });
     for (const [x, ink] of [[13, INK.stone], [84, INK.water]]) official(p, x, 80, 1, ink, { cap: INK.black });
     return p;
   },
@@ -119,8 +117,8 @@ export const GYEBAEK = {
     field(p, 50, INK.grass, -0.1);
     hut(p, 34, 53, 1.15);
     willow(p, 74, 56, 0.9);
-    person(p, 44, 65, 1.15, INK.stone, { hat: INK.silver, face: true });
-    p.paint(curve([[42, 45], [46, 45], [44, 53]]), INK.snow, { tone: 0.8 }).paint(limb(48, 52, 1.4, 58, 46, 1.2), INK.skin, { tone: 0.6 });
+    person(p, 44, 65, 1.15, INK.stone, { hat: INK.silver, face: true, right: [9.6, -15.6] });
+    p.paint(curve([[42, 45], [46, 45], [44, 53]]), INK.snow, { tone: 0.8 });
     kneeling(p, 65, 65, 1, INK.baekje, -1);
     grazing(p, 82, 74, 1, INK.horse);
     return p;
@@ -186,8 +184,8 @@ export const GYEBAEK = {
     ridge(p, INK.night, 48, 24, 9, 0.8);
     p.paint(flat(0, 54, SIZE, 42), INK.night, { tone: 0.5, detail: (x, y) => (cloud(x, y, 9, 3) - 0.5) * 1.6 });
     fence(p, 4, 92, 54, 1);
-    person(p, 40, 64, 1.15, INK.steel, { hat: INK.black, face: true });
-    p.paint(limb(45, 52, 1.2, 50, 47, 1), INK.skin, { tone: 0.6 }).paint(ellipse(50, 51, 7, 7), INK.dawn, { tone: 0.8, edge: false }).paint(ellipse(50, 51, 2.8, 3.6), INK.dawn, { tone: 2.8 });
+    person(p, 40, 64, 1.15, INK.steel, { hat: INK.black, face: true, right: [7.4, -11.4] });
+    p.paint(ellipse(50, 51, 7, 7), INK.dawn, { tone: 0.8, edge: false }).paint(ellipse(50, 51, 2.8, 3.6), INK.dawn, { tone: 2.8 });
     general(p, 62, 64, 1.2, 1);
     for (const [x, y] of [[20, 74], [34, 80], [52, 78], [80, 74]]) kneeling(p, x, y, 0.85, INK.iron, 1, INK.baekje);
     return p;
