@@ -40,6 +40,7 @@ import { steps as nelsonSteps } from './scenario-nelson.js';
 import { steps as thutmoseSteps } from './scenario-thutmose.js';
 import { steps as lakshmibaiSteps } from './scenario-lakshmibai.js';
 import { steps as guanyiwuSteps } from './scenario-guanyiwu.js';
+import { steps as cyrusSteps } from './scenario-cyrus.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -636,5 +637,20 @@ export const chronicles = [
     note: '벗과 활을 겨누고, 묶인 채 수레에 실려 가다 노래를 부르고, 재상이 되어 제후를 모은다. 전투 아홉 번은 관중이 직접 나섰거나 함께 갔거나 그의 말로 시작한 싸움이다. 산융과 고죽 원정은 역사책의 짧은 기록에 소설 『동주열국지』의 이름을 빌렸고, 초나라와 맞선 전투는 큰 싸움이 없던 대치를 각색했다.',
     saveKey: 'yeoljeon-guanyiwu',
     steps: guanyiwuSteps,
+  },
+  {
+    id: 'cyrus',
+    name: '키루스 2세',
+    short: '키루스',
+    years: '기원전 600?~530년',
+    life: [-600, -530],
+    home: { name: '파사르가다이', lon: 53.18, lat: 30.2 },
+    era: '기원전 6세기, 페르시아 아케메네스 왕조',
+    place: '페르시아와 메디아, 사르디스, 바빌론, 아락세스강',
+    about: '산에 버려진 아기에서, 세 왕국을 품은 페르시아 제국의 임금이 된 사람.',
+    side: 'persia',
+    note: '소몰이의 아들로 자라 할아버지의 나라를 얻고, 낙타를 앞세워 리디아를, 강물을 돌려 바빌론을 얻는다. 전투 열한 번은 모두 키루스가 직접 이끈 싸움이다. 헤로도토스와 크테시아스, 크세노폰, 바빌로니아 점토판의 이야기가 서로 달라, 다른 곳마다 책 이름과 함께 적었다.',
+    saveKey: 'yeoljeon-cyrus',
+    steps: cyrusSteps,
   },
 ];

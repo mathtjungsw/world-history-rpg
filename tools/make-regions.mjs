@@ -13,7 +13,7 @@ const REGIONS = [
   { id: 'china', name: '중국과 이웃', short: '중국', view: [90, 18.5, 126, 51], box: [98, 19, 123.6, 51], rivers: 4 },
   { id: 'steppe', name: '중앙아시아', view: [52, 28, 89, 51], box: [56, 31.5, 88, 48], rivers: 5 },
   { id: 'india', name: '인도', view: [63, 5, 97, 33], box: [67, 7, 92, 30.5], rivers: 5 },
-  { id: 'levant', name: '중동', view: [24, 21, 44, 38], box: [31.3, 22, 43, 37], rivers: 5 },
+  { id: 'levant', name: '중동', view: [25, 20, 60, 41], box: [31.3, 22, 55, 37], rivers: 5 },
   { id: 'mediterranean', name: '지중해', view: [6, 29.5, 33, 47.5], box: [9.4, 32, 31, 44], rivers: 4 },
   { id: 'europe', name: '서유럽', view: [-11.5, 42, 11, 56.5], box: [-11, 44.2, 9.2, 57], rivers: 5 },
   { id: 'americas', name: '아메리카', view: [-100, 2, -48, 47], box: [-98, 3, -52, 46], rivers: 3 },
