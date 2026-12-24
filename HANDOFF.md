@@ -12,26 +12,34 @@
 
 ## 작업 기록
 
+### 2026-12-24 Claude: 이야기 배경 다 보이기
+
+- 브랜치: `claude/story-scene` (아직 main에 병합하지 않았다)
+- 바꾼 파일: index.html, style.css, src/main.js, src/ui/story-screen.js, 문서 세 개
+- 사용자 요청: 배경이 글 상자 위로 다 보이게 한다.
+- 검증: 창 크기 여섯 가지(320×568, 360×640, 412×915, 667×375, 844×390, 1280×800)에서 이야기 하나를 끝까지 넘기며 그림이 가려지지 않는 것을 확인했고, 전투 중 대화는 예전 배치 그대로다. 화면만 바꾸었으므로 느린 시험(scenario, difficulty)은 다시 돌리지 않았고 나머지 시험은 모두 통과했다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인.
+
 ### 2026-12-24 Claude: 지역으로 나눈 지도보기
 
-- 브랜치: `claude/thutmose` (투트모세 3세 편과 같은 브랜치이고 커밋은 따로다. 아직 main에 병합하지 않았다)
+- 브랜치: `claude/thutmose` (PR #48로 main에 병합했다(4bfa51a))
 - 새 파일: data/regions.js, tools/make-regions.mjs
 - 바꾼 파일: src/ui/atlas.js, src/app.js, style.css, tests/atlas.test.js, sw.js, 문서 네 개
 - 사용자 제안: 지도를 나눠 영역만 표시하고, 누르면 확대한 지도에 이름이 뜨게 한다.
 - 내용: 세계지도에는 지역 여덟 곳만 놓고, 누르면 강까지 그린 확대 지도에 인물 이름이 나온다. 옆으로 밀던 지도와 창 밖 이름 단추는 없앴다. 이름을 한 장에 다 놓느라 1초 안팎 걸리던 것이 0.1초 안으로 줄었다(이 컴퓨터에서 잰 값).
 - 검증: 창 폭 260~940에서 이름이 겹치지 않는 것을 시험으로 확인했고, 휴대폰 세로·가로와 컴퓨터 화면에서 여덟 지역을 눌러 열전까지 들어갔다 돌아왔다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인.
+- 남은 일: 실제 휴대폰 확인.
 
 ### 2026-12-24 Claude: 투트모세 3세 편
 
-- 브랜치: `claude/thutmose` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/thutmose` (PR #48로 main에 병합했고(4bfa51a) 공개 주소의 파일 579개가 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-thutmose.js, data/battles/thutmose/의 kit.js·megiddo.js·coast.js·euphrates.js·last.js, data/stories/thutmose/의 young.js·reach.js·dusk.js, data/bios/thutmose.js, src/art/의 units-nile.js·portraits-thutmose.js·scenes-thutmose.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, data/battles/army.js, src/battle/rules.js(전차와 새 진영), src/battle/movement.js(병과마다 다른 이동 비용), src/art/의 heroes.js, units.js, castles.js(levant), palette.js, index.js, portraits.js, scenes.js, tests/의 art·battle·scenario, sw.js, 문서 네 개
 - 사용자 요청: 넬슨 편을 배포하고 투트모세 3세 편을 만든다.
 - 내용: 전투 20개와 이야기 31개, 새 인물과 초상화 60명, 배경 31종, 전용 전투 그림과 깃발, 새 병과 전차, 가나안의 성.
 - 난이도: 추천 구성으로 자동 전투를 돌리면 10~22번 지고 이긴다(기준 10~45번). 직접 조작은 사용자 결정에 따라 점검하지 않았다.
 - 검증: `node --test`의 시험 174개가 모두 통과했다. 화면을 띄워 전투 20개를 이야기와 함께 끝까지 돌려 투트모세 3세를 레벨 1로 얻는 것까지 확인했다. 기존 지형과 유닛 그림 6835장은 바뀌지 않았다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
 
 ### 2026-12-24 Claude: 허레이쇼 넬슨 편
 
