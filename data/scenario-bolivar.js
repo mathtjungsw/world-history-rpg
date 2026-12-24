@@ -1,0 +1,66 @@
+import { at } from './battles/army.js';
+import { boyaca, gameza, vargas } from './battles/bolivar/andes.js';
+import { araure, barbula, carabobo1814, chiriguana, cucuta, ingenio, laPuerta, sanMateo, taguanes, vigirima } from './battles/bolivar/liberator.js';
+import { calabozo, casacoima, rincon, semen } from './battles/bolivar/plains.js';
+import { bombona, carabobo, ibarra, junin } from './battles/bolivar/south.js';
+import { angosturaHall, ayacucho, bogotaEntry, floodedPlain, frozenPass, guayaquil, homeAgain, lastRoom, pascoReview, piarTrial, ploughedSea, potosiPeak, quitoBalcony, riverHorses, rookArm, santaAna, saviours, septemberNight } from './stories/bolivar/colombia.js';
+import { disobeyed, falseLetter, februaryPyres, flagBearer, jamaicaNight, liberatorName, lostFortress, petionPromise, princesGame, rainyExodus, richOrphan, romanHill, shakenEarth, teresa, warToDeath } from './stories/bolivar/young.js';
+
+// 시몬 볼리바르 편의 순서. id는 저장에 쓰므로 바꾸지 않는다. 볼리바르가 몸소 지휘한 싸움만 담는다.
+// 라스트린체라스는 델루야르가, 케세라스 델 메디오는 파에스가, 피친차와 아야쿠초는 수크레가 이끌어 이야기로 다룬다.
+export const steps = [
+  { id: 'richOrphan', name: '부잣집 고아', lines: richOrphan },
+  { id: 'princesGame', name: '왕자와의 공놀이', lines: princesGame },
+  { id: 'teresa', name: '여덟 달의 결혼', lines: teresa },
+  { id: 'romanHill', name: '로마 언덕의 맹세', lines: romanHill },
+  { id: 'shakenEarth', name: '성목요일의 지진', lines: shakenEarth },
+  { id: 'lostFortress', name: '잃어버린 요새와 미란다', lines: lostFortress },
+  { id: 'disobeyed', name: '움직이지 말라는 명령', lines: disobeyed },
+  { id: 'chiriguana', name: '막달레나강의 이백 명', battle: at(chiriguana, 1, 1.25) },
+  { id: 'falseLetter', name: '있지도 않은 부대', lines: falseLetter },
+  { id: 'cucuta', name: '쿠쿠타의 언덕', battle: at(cucuta, 3, 5.25, 'girardot briceno elhuyar montillaM palacios carabano') },
+  { id: 'warToDeath', name: '죽음의 전쟁', lines: warToDeath },
+  { id: 'taguanes', name: '타과네스 들판의 여섯 시간', battle: at(taguanes, 6, 5.75, 'elhuyar urdaneta palacios briceno ribas ricaurte villapol') },
+  { id: 'liberatorName', name: '해방자라는 이름', lines: liberatorName },
+  { id: 'barbula', name: '바르불라 언덕의 깃발', battle: at(barbula, 8, 15.25, 'urdaneta palacios briceno ricaurte villapol elhuyar ribas') },
+  { id: 'flagBearer', name: '깃발을 든 사람', lines: flagBearer },
+  { id: 'vigirima', name: '비히리마 고지의 학생들', battle: at(vigirima, 12, 17, 'elhuyar palacios villapol ricaurte urdaneta briceno montillaM') },
+  { id: 'araure', name: '아라우레의 이름 없는 부대', battle: at(araure, 15, 17.75, 'palacios briceno villapol ricaurte ribas montillaM elhuyar campoElias') },
+  { id: 'februaryPyres', name: '어두운 2월', lines: februaryPyres },
+  { id: 'sanMateo', name: '산마테오 농장', battle: at(sanMateo, 19, 21.5) },
+  { id: 'ingenio', name: '화약고의 리카우르테', battle: at(ingenio, 24, 27) },
+  { id: 'carabobo1814', name: '카라보보의 첫 싸움', battle: at(carabobo1814, 29, 30, 'palacios bermudez valdesM briceno elhuyar cedeno marino ribas') },
+  { id: 'laPuerta', name: '라푸에르타의 골짜기', battle: at(laPuerta, 32, 38.75, 'palacios ribas briceno bermudez valdesM cedeno montillaM') },
+  { id: 'rainyExodus', name: '빗속의 피난', lines: rainyExodus },
+  { id: 'jamaicaNight', name: '자메이카의 편지와 칼', lines: jamaicaNight },
+  { id: 'petionPromise', name: '페시옹과 한 약속', lines: petionPromise },
+  { id: 'casacoima', name: '카사코이마의 늪', battle: at(casacoima, 34, 35.5, 'arismendi lara torresP briceno palacios') },
+  { id: 'piarTrial', name: '피아르의 재판', lines: piarTrial },
+  { id: 'riverHorses', name: '헤엄치는 기병', lines: riverHorses },
+  { id: 'calabozo', name: '칼라보소의 아침', battle: at(calabozo, 39, 45, 'aramendi cedeno torresP briceno valdesM anzoategui urdaneta palacios soublette') },
+  { id: 'semen', name: '세멘 골짜기의 세 시간', battle: at(semen, 43, 44.75, 'torresP valdesM palacios soublette briceno cedeno lara anzoategui') },
+  { id: 'rincon', name: '링콘 데 로스 토로스의 밤', battle: at(rincon, 48, 51.5) },
+  { id: 'angosturaHall', name: '앙고스투라의 연설', lines: angosturaHall },
+  { id: 'floodedPlain', name: '물에 잠긴 초원', lines: floodedPlain },
+  { id: 'frozenPass', name: '얼어붙은 고개', lines: frozenPass },
+  { id: 'gameza', name: '가메사의 다리', battle: at(gameza, 50, 54.75, 'anzoategui palacios soublette paris rondon cordova lara briceno') },
+  { id: 'vargas', name: '바르가스 늪의 창기병', battle: at(vargas, 53, 57.5, 'infante palacios foley olearyD soublette anzoategui santander cordova paris lara') },
+  { id: 'rookArm', name: '룩의 농담', lines: rookArm },
+  { id: 'boyaca', name: '보야카의 다리', battle: at(boyaca, 58, 56.75, 'rondon palacios foley cordova soublette infante olearyD lara paris') },
+  { id: 'bogotaEntry', name: '보고타의 저녁', lines: bogotaEntry },
+  { id: 'santaAna', name: '산타아나의 포옹', lines: santaAna },
+  { id: 'carabobo', name: '카라보보, 골짜기로 난 길', battle: at(carabobo, 60, 61, 'palacios foley briceno marino soublette olearyD cedeno plaza aramendi silva') },
+  { id: 'saviours', name: '조국을 구한 이들', lines: saviours },
+  { id: 'bombona', name: '봄보나, 화산 기슭', battle: at(bombona, 65, 72.25, 'sandes palacios foley paris salom barreto cordova olearyD') },
+  { id: 'quitoBalcony', name: '키토의 월계관', lines: quitoBalcony },
+  { id: 'guayaquil', name: '과야킬의 닫힌 문', lines: guayaquil },
+  { id: 'ibarra', name: '이바라의 거리', battle: at(ibarra, 73, 74.25, 'flores palacios foley paris sandes lara barreto olearyD') },
+  { id: 'pascoReview', name: '파스코 고원의 사열', lines: pascoReview },
+  { id: 'junin', name: '후닌, 총소리 없는 싸움', battle: at(junin, 77, 79.75) },
+  { id: 'ayacucho', name: '아야쿠초에서 온 편지', lines: ayacucho },
+  { id: 'potosiPeak', name: '포토시의 산꼭대기', lines: potosiPeak },
+  { id: 'septemberNight', name: '9월의 밤', lines: septemberNight },
+  { id: 'ploughedSea', name: '바다에 쟁기질하기', lines: ploughedSea },
+  { id: 'lastRoom', name: '산타마르타의 방', lines: lastRoom },
+  { id: 'homeAgain', name: '돌아온 해방자', lines: homeAgain },
+];

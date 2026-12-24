@@ -14,6 +14,7 @@ import { steps as nobunagaSteps } from './scenario-nobunaga.js';
 import { steps as guanyuSteps } from './scenario-guanyu.js';
 import { steps as gyebaekSteps } from './scenario-gyebaek.js';
 import { steps as euljiSteps } from './scenario-eulji.js';
+import { steps as bolivarSteps } from './scenario-bolivar.js';
 import { steps as ganggamchanSteps } from './scenario-ganggamchan.js';
 import { steps as gyeonhwonSteps } from './scenario-gyeonhwon.js';
 import { steps as vercingetorixSteps } from './scenario-vercingetorix.js';
@@ -463,5 +464,20 @@ export const chronicles = [
     note: '해진 옷을 입은 작은 몸집의 선비. 모두 항복을 말할 때 홀로 고개를 저었고, 여덟 해 뒤 쇠가죽으로 내를 막고 귀주의 비바람 속에 섰다. 책략가가 주인공인 짧은 열전이다',
     saveKey: 'yeoljeon-ganggamchan',
     steps: ganggamchanSteps,
+  },
+  {
+    id: 'bolivar',
+    name: '시몬 볼리바르',
+    short: '볼리바르',
+    years: '1783~1830년',
+    life: [1783, 1830],
+    home: { name: '카라카스', lon: -66.91, lat: 10.5 },
+    era: '남아메리카 독립 전쟁',
+    place: '베네수엘라, 콜롬비아, 에콰도르, 페루',
+    about: '안데스를 넘어 여섯 나라가 될 땅을 에스파냐에서 해방한 남아메리카의 독립 영웅.',
+    side: 'colombia',
+    note: '카라카스의 부잣집 고아가 세 번 나라를 잃고 세 번 돌아온다. 물에 잠긴 초원과 얼어붙은 고개를 지나 보야카와 카라보보, 총소리 한 번 나지 않은 후닌까지, 몸소 지휘한 싸움만 담았다',
+    saveKey: 'yeoljeon-bolivar',
+    steps: bolivarSteps,
   },
 ];

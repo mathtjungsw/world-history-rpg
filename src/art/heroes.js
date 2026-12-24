@@ -606,6 +606,45 @@ function napoleon(p, team) {
   gun(p, 74, 73, 0.72, 1);
 }
 
+// ---- 볼리바르: 바람에 날린 검은 곱슬머리와 구레나룻, 붉은 깃과 금빛 견장의 푸른 군복, 크게 휘날리는 붉은 안감의 망토, 흰 말, 높이 치켜든 휜 칼
+
+function bolivarHead(p) {
+  p.paint(curve([[30, 18], [23, 20], [21, 32], [26, 42], [33, 44], [37, 32]]), INK.black, { tone: 0.6 });
+  face(p);
+  // 귀 앞으로 길게 내려온 구레나룻
+  p.paint(curve([[34, 28], [40, 29], [41, 39], [45, 45], [41, 47], [35, 42]]), INK.black, { tone: 0.6 });
+  // 넓은 이마를 드러내고 뒤로 물결쳐 넘긴 머리
+  p.paint(curve([[29, 32], [25, 20], [30, 10], [42, 4], [57, 5], [67, 13], [65, 19], [55, 14], [46, 17], [40, 24], [36, 33]]), INK.black, { tone: 0.8, detail: (x, y) => (Math.floor(x * 0.7 + y * 1.2 + Math.sin(x * 0.6) * 2) % 5 === 0 ? 1.6 : 0) });
+  for (const [x, y] of [[64, 11], [55, 6], [45, 6], [35, 11], [28, 19], [26, 29]]) p.paint(ellipse(x, y, 4.6, 3.6, -20), INK.black, { tone: 1.3 });
+}
+
+function bolivarBody(p, team) {
+  p.paint(curve([[35, 47], [61, 47], [66, 58], [63, 70], [33, 70], [30, 58]]), team, { tone: 0.3 });
+  p.paint(shape([[42, 47], [55, 47], [58, 69], [41, 69]], { round: 0.3 }), INK.rome, { tone: 0.7 });
+  for (const y of [52, 57, 62]) p.line(INK.bronze, 4, 40, y, 59, y, 1).dot(INK.bronze, 4, 40, y - 1, 2, 3).dot(INK.bronze, 4, 58, y - 1, 2, 3);
+  p.paint(limb(33, 68, 2.8, 63, 68, 2.8), INK.yellow, { tone: 0.6 });
+  p.paint(limb(40, 47, 3.4, 57, 47, 3.4), INK.rome, { tone: 1.1 }).paint(ellipse(49, 47, 4, 3), INK.snow, { tone: 0.8 });
+  for (const [x, turn] of [[33, -14], [64, 14]]) { p.paint(ellipse(x, 50, 6.6, 3.6, turn), INK.bronze, { tone: 1.3 }); for (let dx = -4; dx <= 4; dx += 4) p.paint(limb(x + dx, 52, 1.2, x + dx * 1.2, 58, 1), INK.bronze, { tone: 0.7 }); }
+}
+
+function bolivar(p, team) {
+  // 어깨에서 뒤로 크게 부푼 망토. 바깥은 군청빛, 안감은 붉다.
+  p.paint(curve([[36, 36], [22, 28], [6, 30], [-8, 24], [-6, 40], [-10, 54], [4, 57], [12, 66], [24, 60], [38, 56]]), INK.rome, { tone: -0.1, detail: (x, y) => (Math.floor(x * 0.5 + y) % 9 === 0 ? -1 : 0.1) });
+  p.paint(curve([[37, 34], [24, 27], [8, 28], [-8, 23], [-6, 31], [10, 36], [22, 37], [32, 46], [41, 44]]), team, { tone: -0.8, detail: (x, y) => (Math.floor(x * 0.5 + y) % 8 === 0 ? -0.9 : 0.1) });
+  horse(p, team, INK.snow, { mane: INK.silver, cloth: INK.rome });
+  p.place(0.76, 4, 0);
+  bolivarBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.snow, { tone: 0.3 }).paint(limb(48, 61, 3.6, 51, 67, 3.4), INK.black, { tone: 1 }).paint(ellipse(53, 69, 5.6, 3.2), INK.black, { tone: 0.6 });
+  p.place(0.76, 4, 1);
+  bolivarHead(p);
+  p.place();
+  // 하늘로 치켜든 휜 칼
+  p.paint(curve([[70, 24], [77, 11], [80, -4], [78, -14], [85, -4], [84, 11], [75, 27]]), INK.steel, { tone: 1.2 });
+  p.paint(limb(67, 24, 1.8, 77, 28, 1.8), INK.bronze, { tone: 1.2 }).paint(limb(71, 27, 1.7, 69, 33, 1.7), INK.leather);
+  p.paint(limb(51, 42, 4.8, 62, 41, 4.2), team, { tone: 0.5 }).paint(limb(62, 41, 4.2, 69, 32, 3.6), team, { tone: 0.7 }).paint(limb(67, 35, 3.5, 69, 32, 3.4), INK.rome, { tone: 0.8 }).paint(ellipse(71, 29, 3.4, 3.4), INK.skin, { tone: 0.6 });
+}
+
 // ---- 이세민: 위로 말린 수염과 금띠를 두른 검은 두건, 가슴에 거울 쇠를 단 검은 갑옷, 갈기를 세 갈래로 묶은 자줏빛 말, 남보다 큰 흰 깃 화살과 강한 활
 
 function lishiminHead(p) {
@@ -1515,5 +1554,17 @@ export const HEROES = {
       p.paint(limb(63, 54, 5.6, 64, 63, 5), INK.hide, { tone: 1 }).paint(limb(64, 63, 5, 54, 60, 4), INK.hide, { tone: 1.2 }).paint(ellipse(52, 59.5, 3, 3.2), INK.skin, { tone: 0.8 });
     },
     flag: { ink: INK.france, edge: INK.bronze, mark: ['#.#.#.#.#', '.#######.', '.........', '##.....##', '###....##', '####...##', '##.##..##', '##..##.##', '##...####', '##....###', '##.....##'] },
+  },
+  bolivar: {
+    draw: bolivar,
+    bust(p, team) {
+      p.paint(curve([[34, 47], [18, 42], [4, 46], [-4, 58], [8, 70], [30, 70], [40, 56]]), INK.rome, { tone: -0.1, detail: (x, y) => (Math.floor(x * 0.5 + y) % 9 === 0 ? -1 : 0.1) });
+      bolivarBody(p, team);
+      bolivarHead(p);
+      p.paint(curve([[82, 36], [90, 20], [92, 4], [88, -8], [97, 4], [97, 22], [88, 39]]), INK.steel, { tone: 1.2 }).paint(limb(79, 36, 2, 91, 41, 2), INK.bronze, { tone: 1.2 });
+      p.paint(limb(63, 52, 5.6, 75, 53, 5), team, { tone: 0.5 }).paint(limb(75, 53, 5, 82, 44, 4.2), team, { tone: 0.7 }).paint(ellipse(84, 41, 3.8, 3.8), INK.skin, { tone: 0.6 });
+    },
+    // 노랑·파랑·빨강의 가로 띠와 별. 미란다가 처음 단 빛깔이다.
+    flag: { ink: INK.yellow, edge: INK.rome, dots: INK.pompey, mark: ['.........', '.........', '.........', '#########', '#########', '#.#.#.#.#', '#########', '#########', '.........', '.........', '.........'] },
   },
 };

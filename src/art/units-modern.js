@@ -29,6 +29,8 @@ const DRESS = new Map([
   [INK.hessian, { facing: INK.qin, belt: INK.snow, pants: INK.cream, plume: INK.rome, hat: mitre, cocked: tricorn }],
   [INK.loyalist, { facing: INK.black, belt: INK.leather, pants: INK.snow, plume: INK.black, hat: lightCap, cocked: tricorn }],
   [INK.newfrance, { facing: INK.france, belt: INK.leather, pants: INK.newfrance, plume: INK.snow, hat: tricorn, cocked: tricorn }],
+  // 남아메리카의 독립군. 노란 깃과 붉은 장식의 푸른 군복에 밀짚모자를 썼다. 해방자의 부대에는 모자도 신도 모자랐다
+  [INK.colombia, { facing: INK.yellow, belt: INK.leather, pants: INK.snow, plume: INK.rome, hat: straw }],
   [INK.nations, { shirt: true, facing: INK.cream, belt: INK.snow, pants: INK.leather, hat: feathers, cocked: feathers }],
 ]);
 const COMMON = DRESS.get(INK.france);
@@ -64,6 +66,16 @@ function roundHat(p, team, general) {
   p.paint(ellipse(47, 25, 28, 5), INK.black, { tone: 0.9 }).paint(ellipse(47, 17, 16, 13), INK.black, { clip: (x, y) => y < 25, tone: 0.7 });
   p.paint(limb(32, 21, 2.2, 62, 21, 2.2), team, { tone: 0.8 }).paint(ellipse(60, 18, 4, 4), INK.snow, { tone: 0.8 });
   if (general) p.paint(curve([[34, 14], [24, 4], [12, 8], [20, 14], [30, 20]]), INK.snow, { tone: 0.6, detail: plume });
+}
+
+// 초원 사람들이 쓰는 챙 넓은 밀짚모자. 장군은 이각모를 쓴다.
+function straw(p, team, general) {
+  if (general) return bicorne(p, team, general);
+  p.paint(curve([[27, 26], [27, 38], [32, 45], [37, 40], [38, 27]]), INK.hair, { tone: 0.4 });
+  p.paint(ellipse(47, 16, 15, 12), INK.sand, { clip: (x, y) => y < 25, tone: 1.2, detail: wrap });
+  p.paint(ellipse(47, 24, 28, 5.4), INK.sand, { tone: 1.6, detail: (x) => (Math.floor(x) % 5 === 0 ? -0.9 : 0) });
+  p.paint(limb(33, 21, 2.2, 61, 21, 2.2), team, { tone: 0.8 }).paint(ellipse(58, 19, 3.4, 3.4), INK.rome, { tone: 0.9 });
+  return p;
 }
 
 // 맘루크의 큰 두건
@@ -314,11 +326,11 @@ export function cavalry(p, team, general) {
   p.place(0.74, 5, 0);
   face(p);
   if (team === INK.russia && !general) furCap(p, team);
-  else if (robe || general) modernHat(p, team, general);
+  else if (robe || general || team === INK.colombia) modernHat(p, team, general);
   else crested(p, team, false);
   p.place();
-  if (team === INK.russia && !general) {
-    // 코사크의 긴 창
+  if ((team === INK.russia || team === INK.colombia) && !general) {
+    // 코사크와 야네로의 긴 창
     p.paint(limb(24, 58, 1.7, 88, 17, 1.6), INK.leather, { tone: 0.9 }).paint(shape([[96, 11], [90, 20], [85, 18], [88, 12]], { round: 0.8 }), INK.steel, { tone: 0.8 });
   } else {
     p.paint(curve([[59, 43], [71, 32], [78, 18], [78, 5], [82, 17], [77, 34], [62, 46]]), INK.steel, { tone: 0.9 }).paint(limb(55, 41, 2, 64, 47, 2), INK.bronze, { tone: 1 });

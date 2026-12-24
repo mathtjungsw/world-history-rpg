@@ -171,6 +171,9 @@ export const people = {
     ...['buyeoKing', 'buyeoCaptain'].map((id) => from(id, 'buyeo')),
     // 계백 편
     ...['heukchi', 'jisusin', 'boksin', 'satak', 'dochim', 'heungsu'].map((id) => from(id, 'baekje')),
+    // 시몬 볼리바르 편
+    ...['bolivar', 'ribas', 'girardot', 'urdaneta', 'elhuyar', 'ricaurte', 'carabano', 'montillaM', 'villapol', 'campoElias', 'marino', 'bermudez', 'palacios', 'briceno', 'arismendi', 'lara', 'soublette', 'torresP', 'valdesM', 'paez', 'aramendi', 'cedeno', 'infante', 'santander', 'anzoategui', 'cordova', 'rondon', 'rook', 'paris', 'foley', 'olearyD', 'plaza', 'ferrier', 'silva', 'sandes', 'barreto', 'salom', 'flores', 'sucre', 'necochea', 'millerW', 'suarezI', 'braun', 'carvajal', 'saenzM'].map((id) => from(id, 'colombia')),
+    ...['magdalenaCaptain', 'correa', 'izquierdo', 'monteverde', 'salomon', 'ceballos', 'yanez', 'boves', 'moralesF', 'cajigal', 'calzada', 'marineCaptain', 'renovales', 'lopezR', 'barreiro', 'jimenezF', 'latorre', 'garciaT', 'garciaB', 'agualongo', 'merchancano', 'canterac', 'bedoya'].map((id) => from(id, 'spain')),
     // 강감찬 편
     ...['ganggamchan', 'gangminchem', 'gimjonghyeon', 'jowon', 'yucham', 'bakjonggeom', 'jichaemun', 'hongyeop'].map((id) => from(id, 'goryeo')),
     ...['sobaeap', 'yayulpalga', 'haeri', 'agwadal', 'jakgo', 'gocheongmyeong'].map((id) => from(id, 'khitan')),
@@ -504,4 +507,8 @@ export const people = {
   songEnvoy: { name: '송나라 사신', side: 'song' },
   yoseongjong: { name: '요 성종', side: 'khitan' },
   yayulhodeok: { name: '야율호덕', side: 'khitan' },
+  // 시몬 볼리바르 편의 이야기에만 나오는 사람
+  rodriguezS: { name: '시몬 로드리게스', side: 'colombia' },
+  petion: { name: '알렉상드르 페시옹', side: 'colombia' },
+  sanMartin: { name: '호세 데 산마르틴', side: 'colombia' },
 };

@@ -44,11 +44,19 @@ test('지도보기: 이름이 서로 겹치거나 점을 가리지 않고, 처�
       assert.ok(boxes.every((other, k) => k === i || apart(box, other)), about);
       assert.ok(pins.every(({ x, y }) => apart(box, { x: x - 3, y: y - 3, w: 6, h: 6 })), about);
     });
-    // 휴대폰에서는 아메리카의 이름 하나만 창 밖에 있고, 왼쪽 단추가 그 이름을 가리킨다.
     const away = awayNames(boxes, from, width);
-    if (width >= 320 && width < 440) assert.deepEqual(away.map(({ toLeft, index }) => [toLeft, chronicles[index].id]), [[true, 'washington']], `${width}`);
+    // 휴대폰에서는 아메리카의 이름만 창 밖에 있고, 왼쪽 단추가 그 가운데 가까운 이름을 가리킨다.
+    if (width >= 320 && width < 440) {
+      const out = boxes.flatMap(({ x, w }, i) => (x >= from && x + w <= from + width ? [] : [chronicles[i].id])).sort();
+      assert.deepEqual(out, out.length > 1 ? ['bolivar', 'washington'] : ['washington'], `${width}`);
+      assert.deepEqual(away.map(({ toLeft, index }) => [toLeft, chronicles[index].id]), [[true, out[0]]], `${width}`);
+    }
     if (width >= 480) assert.deepEqual(away, []);
   }
+});
+
+test('이름표: 짧은 이름은 원래 이름에 들어 있는 말이다', () => {
+  for (const { name, short } of chronicles) if (short) assert.ok(name.includes(short) && short.length < name.length, name);
 });
 
 test('연대보기: 태어난 해 차례로 놓고, 같은 때를 산 사람은 겹치지 않게 나란히 둔다', () => {
