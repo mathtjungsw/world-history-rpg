@@ -16,6 +16,7 @@ import { steps as gyebaekSteps } from './scenario-gyebaek.js';
 import { steps as euljiSteps } from './scenario-eulji.js';
 import { steps as bolivarSteps } from './scenario-bolivar.js';
 import { steps as suleimanSteps } from './scenario-suleiman.js';
+import { steps as belisariusSteps } from './scenario-belisarius.js';
 import { steps as ganggamchanSteps } from './scenario-ganggamchan.js';
 import { steps as gyeonhwonSteps } from './scenario-gyeonhwon.js';
 import { steps as vercingetorixSteps } from './scenario-vercingetorix.js';
@@ -496,5 +497,19 @@ export const chronicles = [
     note: '스물여섯에 자리에 오른 술탄이 베오그라드와 로도스, 모하치와 빈, 눈 덮인 산길을 지나 바그다드까지 간다. 벗과 아들을 잃고, 일흔이 넘어 가마를 타고 떠난 시게트바르의 둑길까지, 몸소 나간 원정의 싸움만 담았다',
     saveKey: 'yeoljeon-suleiman',
     steps: suleimanSteps,
+  },
+  {
+    id: 'belisarius',
+    name: '벨리사리우스',
+    years: '500년 무렵~565년',
+    life: [500, 565],
+    home: { name: '게르마니아', lon: 23.26, lat: 42.29 },
+    era: '6세기, 유스티니아누스의 동로마',
+    place: '다라, 카르타고, 나폴리, 로마, 라벤나',
+    about: '적은 군대로 아프리카와 이탈리아를 되찾은 동로마의 명장.',
+    side: 'byzantium',
+    note: '막 수염이 난 호위병이 다라에서 페르시아를 꺾고, 카르타고와 로마를 되찾는다. 왕관을 권하는 손을 물리치고도 의심받다가, 머리가 희어진 뒤 삼백 명과 수도를 지킨 켓토스까지, 몸소 싸우거나 지휘한 싸움만 담았다',
+    saveKey: 'yeoljeon-belisarius',
+    steps: belisariusSteps,
   },
 ];
