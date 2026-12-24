@@ -218,6 +218,9 @@ export const people = {
     ...['mustafaSv', 'stefanL', 'suleymanCh', 'mehmedCh', 'bayezidY', 'janissaryC'].map((id) => from(id, 'osman')),
     ...['timurtashA', 'sudunD', 'syrianG'].map((id) => from(id, 'ayyubid')),
     ...['smyrnaM'].map((id) => from(id, 'hospital')),
+    // 쩐흥다오 편
+    ...['tranhungdao', 'yetkieu', 'datuong', 'phamngulao', 'nghienT', 'tangT', 'hienT', 'dialo', 'khoaiN', 'thucN', 'khanhduT', 'quoctoanT', 'quoctungT', 'thikien', 'hansieuT', 'thienthanh', 'lanRung', 'luonguat', 'hatatnang', 'tansam', 'doanthai', 'tranthieuT', 'nhantongT'].map((id) => from(id, 'daiviet')),
+    ...['sunyouY', 'libangxianY', 'boroqadarY', 'kuanchetY', 'nirunY', 'omarY', 'nohaiY', 'lihengY', 'liushiyingY', 'tangudaiY', 'toghanY', 'abachiY', 'aoluchiY', 'vanguardY', 'liuguiY', 'fanjiY', 'siregiY', 'zhangjunY', 'zhangyuY'].map((id) => from(id, 'yuan')),
   ]),
   xiaohe: { name: '소하', side: 'han' },
   jixin: { name: '기신', side: 'han' },
@@ -566,4 +569,14 @@ export const people = {
   khaldunI: { name: '이븐 할둔', side: 'ayyubid' },
   khanzada: { name: '한자데', side: 'timur' },
   ulughB: { name: '울루그 베그', side: 'timur' },
+  // 쩐흥다오 편의 이야기에만 나오는 사람
+  ledacT: { name: '레딱', side: 'yuan' },
+  tranlieuT: { name: '쩐리에우', side: 'daiviet' },
+  thuyBa: { name: '투이바 공주', side: 'daiviet' },
+  thudoT: { name: '쩐투도', side: 'daiviet' },
+  quangkhaiT: { name: '쩐꽝카이', side: 'daiviet' },
+  thanhtongT: { name: '쩐타인똥', side: 'daiviet' },
+  khacchungT: { name: '도칵쭝', side: 'daiviet' },
+  antuT: { name: '안뜨 공주', side: 'daiviet' },
+  binhtrongT: { name: '쩐빈쫑', side: 'daiviet' },
 };

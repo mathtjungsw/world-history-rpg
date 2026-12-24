@@ -63,6 +63,7 @@ export const INK = {
   iran: ramp('26280a 4a5010 747e1c a0ac2c c8d266 ebf0b4'),
   jochi: ramp('3a1202 6e2a04 a84c08 dc7a16 f4a952 fddcaa'),
   georgia: ramp('360818 681030 9c1c48 c83664 e67a9a f8c6d4'),
+  daiviet: ramp('162a06 2f5208 4f8210 78b41e aad85a e0f5b0'),
   spain: ramp('351004 6b230a a03c12 d35c1f ee8b4e fbc49c'),
   allied: ramp('1f2410 3f481f 626f32 8a9a4a b1c073 dde6b0'),
   tang: ramp('3a1604 7a3a06 b5650a e09a1a f6c74a fdeaa2'),

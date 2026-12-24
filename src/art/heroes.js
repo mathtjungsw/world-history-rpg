@@ -1325,6 +1325,48 @@ function gyebaek(p, team) {
   arm(p, team, [62, 54], [60, 54]);
 }
 
+// ---- 쩐흥다오: 겹겹의 금빛 연꽃잎 투구, 은빛 긴 수염, 어깨에 꽃잎을 두른 비늘 갑옷, 대나무 잎 무늬 겉옷, 쇠끝을 뽑은 긴 나무 지팡이, 말뚝과 물결 깃발
+
+function tranhungdaoHead(p, team, ship = false) {
+  // 목과 귀를 덮는 비늘 드림
+  p.paint(curve([[29, 26], [21, 40], [21, 56], [32, 58], [40, 50], [37, 40], [40, 28]]), team, { tone: 0.1, detail: (x, y) => (Math.floor(y) % 5 === 0 ? -1.2 : (Math.floor(x) + Math.floor(y / 5) * 2) % 5 === 0 ? -0.7 : 0.2) });
+  face(p);
+  beard(p, [[47, 45], [55, 46], [64, 42], [63, 55], [58, 72], [51, 58]], INK.silver);
+  p.paint(limb(51, 42, 1.8, 43, 47, 1.2), INK.silver, { tone: 0.8 }).paint(limb(57, 42, 1.8, 66, 46, 1.2), INK.silver, { tone: 0.8 });
+  // 구름 모양 귀와 겹겹의 꽃잎
+  p.paint(curve([[29, 25], [18, 22], [12, 12], [12, 2], [19, 8], [23, 5], [31, 16]]), INK.bronze, { tone: 0.8 });
+  // 배 위에서는 깃발을 가리지 않게 오른쪽 귀를 짧게 그린다
+  p.paint(curve(ship ? [[64, 23], [70, 21], [73, 14], [70, 10], [64, 14]] : [[66, 23], [76, 19], [81, 9], [80, 0], [74, 6], [70, 4], [64, 14]]), INK.bronze, { tone: 1 });
+  p.paint(curve([[27, 26], [28, 12], [38, 1], [48, -5], [59, 1], [68, 12], [70, 25], [48, 24]]), INK.bronze, { tone: 0 });
+  for (const [x, w, top] of [[32, 6, 7], [64, 6, 6], [40, 7.5, 1], [57, 7.5, 0], [49, 8.5, -6]]) p.paint(curve([[x - w, 25], [x - w * 0.9, 13], [x, top], [x + w * 0.9, 13], [x + w, 25]]), INK.bronze, { tone: 1, detail: (px, py) => (Math.abs(px - x) < 0.9 && py < 20 ? -1.4 : 0.1) });
+  p.paint(limb(26, 26, 3.2, 70, 25, 3.2), team, { tone: 1 }).paint(ellipse(56, 25, 3.2, 3.6), INK.rome, { tone: 1.2 });
+  p.paint(curve([[49, -7], [43, -17], [48, -23], [55, -18], [55, -11]]), INK.rome, { tone: 0.9, detail: plumeLine });
+}
+function tranhungdaoBody(p, team) {
+  p.paint(curve([[33, 60], [63, 60], [70, 80], [58, 84], [48, 80], [36, 84], [24, 80]]), team, { tone: 0, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.1) });
+  for (const [x, y, turn] of [[31, 76, 50], [38, 74, -40], [59, 75, 40], [65, 77, -50]]) p.paint(ellipse(x, y, 3.6, 1.2, turn), INK.leaf, { tone: -0.4, edge: false });
+  p.paint(curve([[34, 47], [62, 47], [66, 58], [64, 70], [32, 70], [30, 58]]), INK.bronze, { tone: 0.3, detail: (x, y) => { const row = Math.floor(y / 4); return y % 4 < 1 ? -1.5 : (x + (row % 2) * 2.5) % 5 < 1 ? -1 : 0.3; } });
+  p.paint(ellipse(49, 57, 6.4, 6), INK.bronze, { tone: 1.2 }).paint(ellipse(49, 57, 4, 3.8), INK.rome, { tone: 0.8 });
+  p.paint(limb(31, 68, 2.8, 65, 68, 2.8), INK.rome, { tone: 0.6 }).paint(curve([[52, 68], [58, 70], [60, 83], [54, 82]]), INK.rome, { tone: 0.3 });
+}
+// 어깨에 포갠 연꽃잎
+const tranhungdaoShoulder = (p, team, x, y, side) => { for (const [k, tone] of [[2, -0.1], [1, 0.4], [0, 1]]) p.paint(curve([[x - side * 6, y - 5 + k * 3], [x + side * 4, y - 6 + k * 3.6], [x + side * 9, y + k * 4], [x + side * 1, y + 5 + k * 3]]), team, { tone }); };
+function tranhungdao(p, team) {
+  p.place(0.87, 5, 11);
+  p.paint(curve([[36, 46], [26, 52], [16, 64], [9, 80], [14, 87], [20, 82], [27, 87], [34, 80], [42, 72]]), INK.rome, { tone: -0.3, detail: (x, y) => (Math.floor(x * 0.7 + y * 0.4) % 7 < 1.6 ? -1 : 0.1) });
+  legs(p);
+  tranhungdaoBody(p, team);
+  tranhungdaoHead(p, team);
+  // 끝이 뭉툭한 긴 지팡이. 쇠가 박혔던 자리에 붉은 천을 감았다.
+  p.paint(limb(83, 0, 2.6, 72.4, 85, 2.8), INK.leather, { tone: 0.9, detail: (x, y) => (Math.floor(y) % 13 === 0 ? -1.4 : 0.2) }).paint(ellipse(83, -1, 4, 4), INK.leather, { tone: 1.2 });
+  p.paint(limb(80.6, 12, 3.2, 81.6, 8, 3.2), INK.rome, { tone: 0.9 }).paint(curve([[81, 10], [92, 12], [95, 22], [89, 20], [84, 16]]), INK.rome, { tone: 0.5 });
+  arm(p, team, [34, 55], [30, 67]);
+  arm(p, team, [62, 54], [75, 60]);
+  tranhungdaoShoulder(p, team, 33, 51, -1);
+  tranhungdaoShoulder(p, team, 63, 50, 1);
+  p.place();
+}
+
 // ---- 을지문덕: 두 깃을 꽂은 자줏빛 비단 관, 흰 점무늬의 검푸른 겉옷, 창 대신 든 큰 붓, 바람에 펼쳐진 시 두루마리, 물결 깃발
 
 function euljiHead(p) {
@@ -1715,5 +1757,14 @@ export const HEROES = {
     },
     // 세 개의 동그라미. 사마르칸트에 다녀온 클라비호가 티무르의 표시라고 적었다.
     flag: { ink: INK.timur, edge: INK.bronze, dots: INK.snow, mark: ['...###...', '...###...', '...###...', '.........', '.........', '.........', '###...###', '###...###', '###...###', '.........', '.........'] },
+  },
+  tranhungdao: {
+    draw: tranhungdao,
+    bust(p, team) {
+      tranhungdaoBody(p, team);
+      tranhungdaoHead(p, team, true);
+    },
+    // 물결 위로 솟은 말뚝 세 개. 바익당강의 썰물을 뜻한다.
+    flag: { ink: INK.daiviet, edge: INK.rome, mark: ['....#....', '#...#...#', '#...#...#', '##..#..##', '.#..#..#.', '.#..#..#.', '.#..#..#.', '.........', '#..##..##', '.##..##..', '.........'] },
   },
 };

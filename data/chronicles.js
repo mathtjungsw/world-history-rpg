@@ -16,6 +16,7 @@ import { steps as gyebaekSteps } from './scenario-gyebaek.js';
 import { steps as euljiSteps } from './scenario-eulji.js';
 import { steps as bolivarSteps } from './scenario-bolivar.js';
 import { steps as timurSteps } from './scenario-timur.js';
+import { steps as tranhungdaoSteps } from './scenario-tranhungdao.js';
 import { steps as suleimanSteps } from './scenario-suleiman.js';
 import { steps as belisariusSteps } from './scenario-belisarius.js';
 import { steps as ganggamchanSteps } from './scenario-ganggamchan.js';
@@ -526,5 +527,19 @@ export const chronicles = [
     note: '예순 명의 떠돌이가 사마르칸트의 주인이 되고, 토크타미시와 바예지트를 꺾는다. 그를 높인 책과 미워한 책을 나란히 놓고, 푸른 돔과 머리로 쌓은 탑을 함께 전한다. 명나라로 가던 길에 숨질 때까지, 몸소 싸우거나 지휘한 싸움만 담았다',
     saveKey: 'yeoljeon-timur',
     steps: timurSteps,
+  },
+  {
+    id: 'tranhungdao',
+    name: '쩐흥다오',
+    years: '1228?~1300년',
+    life: [1228, 1300],
+    home: { name: '반끼엡', lon: 106.32, lat: 21.15 },
+    era: '13세기 후반, 몽골이 남쪽 바다까지 내려온 때',
+    place: '반끼엡, 노이방, 탕롱, 바익당강',
+    about: '바익당강의 말뚝과 썰물로 원의 배를 멈춰 세운 대월의 장수.',
+    side: 'daiviet',
+    note: '아버지는 천하를 얻으라는 유언을 남겼지만, 아들은 나라를 지키는 쪽에 섰다. 국경의 고개에서 물러나고 또 물러나다가, 돌아가는 원군의 길목과 바익당강의 썰물에서 되받아친다. 대월의 책과 원의 책을 나란히 놓고, 몸소 싸우거나 지휘한 싸움만 담았다',
+    saveKey: 'yeoljeon-tranhungdao',
+    steps: tranhungdaoSteps,
   },
 ];
