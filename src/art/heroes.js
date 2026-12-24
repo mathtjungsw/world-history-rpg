@@ -1,4 +1,5 @@
 import { INK } from './palette.js';
+import { crew, squareBeard, sunned, tassels, tresses } from './units-ashur.js';
 import { tocapu, weathered } from './units-inca.js';
 import { deep, mudcloth, quilted } from './units-mande.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
@@ -1348,6 +1349,61 @@ function thutmose(p, team) {
   p.recolor(tanned);
 }
 
+// ---- 아슈르바니팔: 꼭대기가 솟은 높은 왕관, 가슴까지 내려온 곱슬 수염, 장미꽃 무늬의 술 달린 옷, 허리에 꽂은 첨필 두 자루, 해 가리개를 세운 수레
+
+const petals = (x, y) => {
+  const [u, v] = [((Math.floor(x) % 11) + 11) % 11 - 5, ((Math.floor(y) % 11) + 11) % 11 - 5];
+  const far = Math.hypot(u, v);
+  return far < 1.3 ? -1 : far < 4 ? 2.4 : 0;
+};
+function ashurbanipalHead(p) {
+  // 등으로 늘어뜨린 왕관의 띠
+  p.paint(curve([[28, 24], [18, 34], [10, 54], [15, 58], [24, 44], [33, 32]]), INK.rome, { tone: 0.6 }).paint(limb(9, 56, 2.4, 17, 60, 2.4), INK.bronze, { tone: 1, detail: tassels });
+  tresses(p, 60);
+  face(p);
+  squareBeard(p, 68);
+  p.paint(limb(46, 63, 1.6, 65, 62, 1.6), INK.bronze, { tone: 0.8 });
+  p.paint(ellipse(34, 45, 3, 4.4), INK.bronze, { tone: 1.3 });
+  p.paint(shape([[43, 2], [48, -9], [51, -9], [56, 2]], { round: 0.7 }), INK.bronze, { tone: 1.2 });
+  p.paint(shape([[27, 28], [32, 1], [64, -1], [69, 25], [48, 24]], { round: 0.8 }), INK.snow, { tone: 0.5, detail: (x) => (Math.floor(x) % 7 === 0 ? -0.8 : 0.1) });
+  for (const [y, half] of [[25.6, 21], [15, 18.4], [4, 16.4]]) p.paint(limb(48 - half, y + 1.4, 2.6, 48 + half, y - 1, 2.6), y === 15 ? INK.rome : INK.bronze, { tone: 1 });
+  p.paint(ellipse(56, 14, 6, 6.4), INK.bronze, { tone: 1.2 });
+  for (let k = 0; k < 8; k += 1) p.dot(INK.rome, 2, 55 + Math.round(Math.cos(k * 0.785) * 3.4), 14 + Math.round(Math.sin(k * 0.785) * 3.6), 2, 2);
+}
+function ashurbanipalBody(p, team) {
+  p.paint(curve([[36, 47], [60, 47], [66, 62], [70, 79], [58, 81], [48, 79], [38, 81], [26, 79], [30, 62]]), team, { tone: 0.4, detail: petals });
+  p.paint(curve([[36, 48], [44, 47], [58, 62], [68, 73], [66, 79], [54, 71], [40, 59]]), INK.rome, { tone: 0.6, detail: tassels });
+  p.paint(limb(27, 78, 2.8, 70, 78, 2.8), INK.bronze, { tone: 1, detail: tassels });
+  p.paint(limb(31, 66, 3.2, 65, 66, 3.2), INK.bronze, { tone: 0.8 });
+  // 허리에 꽂은 첨필 두 자루
+  for (const x of [38, 42]) p.paint(limb(x, 74, 1.1, x + 5, 58, 1.5), INK.bamboo, { tone: 1.4 });
+}
+function ashurbanipalBow(p, hold = [82, 51]) {
+  const [x, y] = drawnBow(p, ...hold, -8, { size: 1.1, wood: INK.leather, tips: INK.bronze });
+  p.paint(limb(37, 54, 5.6, x, y + 1, 4.4), INK.ashur, { tone: 0.1 }).paint(ellipse(x, y, 4.2, 4), INK.skin, { tone: 0.5 });
+  arm(p, INK.ashur, [62, 53], [hold[0] - 1, hold[1]]);
+  p.paint(ellipse(74, 51.6, 3.4, 5.2), INK.bronze, { tone: 1.2 });
+}
+function ashurbanipal(p, team) {
+  chariot(p, team, true, {
+    coat: INK.black, body: INK.horse, trim: INK.bronze, wear: INK.rome,
+    riders() {
+      // 해 가리개
+      p.paint(limb(8, 58, 1.4, 8, 6, 1.4), INK.bronze, { tone: 0.8 });
+      crew(p, team, true, () => {
+        p.place(0.6, -3, 9);
+        ashurbanipalBody(p, team);
+        ashurbanipalHead(p);
+        ashurbanipalBow(p);
+        p.place();
+      });
+      p.paint(curve([[-8, 13], [0, 3], [16, -3], [32, 2], [42, 12], [30, 10], [16, 9], [2, 11]]), team, { tone: 0.7, detail: (x) => (Math.floor(x + 40) % 9 < 1 ? -1.3 : 0.2) });
+      for (let x = -4; x < 42; x += 5) p.paint(ellipse(x, 13 - Math.sin((x + 8) / 16) * 2, 1.8, 2.6), INK.bronze, { tone: 1.2 });
+    },
+  });
+  p.recolor(sunned(team));
+}
+
 // ---- 웰링턴: 깃털 없는 낮은 이각모, 매부리코, 단추를 채운 짙은 프록코트와 흰 목수건, 밤색 말 코펜하겐, 손에 든 망원경
 
 function wellingtonHead(p) {
@@ -2458,6 +2514,17 @@ export const HEROES = {
     },
     // 갈기를 세운 사자의 얼굴. ‘자타’는 사자라는 뜻이다.
     flag: { ink: INK.mali, edge: INK.rome, mark: ['#.#.#.#.#', '.#######.', '##.....##', '.#.#.#.#.', '##.....##', '.#..#..#.', '##.###.##', '.##.#.##.', '#.#####.#', '..#.#.#..'] },
+  },
+  ashurbanipal: {
+    draw: ashurbanipal,
+    bust(p, team) {
+      ashurbanipalBody(p, team);
+      ashurbanipalHead(p);
+      ashurbanipalBow(p, [80, 50]);
+      p.recolor(sunned(team));
+    },
+    // 이슈타르의 여덟 줄기 별
+    flag: { ink: INK.ashur, edge: INK.bronze, mark: ['....#....', '....#....', '.#..#..#.', '..#.#.#..', '...###...', '#########', '...###...', '..#.#.#..', '.#..#..#.', '....#....', '....#....'] },
   },
   pachacuti: {
     draw: pachacuti,

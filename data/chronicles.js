@@ -46,6 +46,7 @@ import { steps as charlemagneSteps } from './scenario-charlemagne.js';
 import { steps as zhuyuanzhangSteps } from './scenario-zhuyuanzhang.js';
 import { steps as sundiataSteps } from './scenario-sundiata.js';
 import { steps as pachacutiSteps } from './scenario-pachacuti.js';
+import { steps as ashurbanipalSteps } from './scenario-ashurbanipal.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -729,5 +730,19 @@ export const chronicles = [
     note: '모두가 달아난 쿠스코에 남은 셋째 왕자가 찬카를 물리치고, 산맥의 작은 고을을 제국으로 키운다. 전투 열여섯 번은 파차쿠티가 직접 싸우거나 이끈 싸움이다. 잉카는 글자가 없어, 에스파냐 사람들이 듣고 적은 책 세 권을 따랐다. 쿠요와 아야비리에서 저지른 학살도 숨기지 않고 이야기에 담았다.',
     saveKey: 'yeoljeon-pachacuti',
     steps: pachacutiSteps,
+  },
+  {
+    id: 'ashurbanipal',
+    name: '아슈르바니팔',
+    years: '기원전 685?~631년?',
+    life: [-685, -631],
+    home: { name: '니네베', lon: 43.15, lat: 36.36 },
+    era: '기원전 7세기, 신아시리아 제국',
+    place: '니네베와 테베, 바빌론, 수사, 아라비아 사막',
+    about: '사자를 사냥하고 세상의 글을 모은 아시리아의 왕.',
+    side: 'ashur',
+    note: '글을 읽는 왕자가 가장 큰 제국의 왕이 된다. 전투 열여섯 번은 왕의 연대기가 왕이 이끌었다고 적은 싸움과 사자 사냥이다. 그러나 학자들은 왕이 대부분의 싸움터에 직접 가지 않았다고 보며, 이야기에서도 그 점을 밝힌다. 형과의 전쟁, 수사의 파괴, 잔인한 형벌도 숨기지 않고 담았다.',
+    saveKey: 'yeoljeon-ashurbanipal',
+    steps: ashurbanipalSteps,
   },
 ];
