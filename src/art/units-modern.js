@@ -22,6 +22,11 @@ const DRESS = new Map([
   [INK.ottoman, { robe: true, hat: fez }],
   [INK.mysore, { robe: true, hat: turban }],
   [INK.maratha, { robe: true, hat: turban }],
+  // 19세기 중반의 인도. 영국군은 돌빛 옷에 천을 씌운 군모를 쓰고 목 뒤에 가리개를 늘어뜨렸다
+  [INK.jhansi, { robe: true, hat: safa }],
+  [INK.orchha, { robe: true, hat: turban }],
+  [INK.sindhia, { robe: true, hat: safa }],
+  [INK.raj, { facing: INK.raj, belt: INK.leather, pants: INK.raj, plume: INK.rome, hat: havelock, cocked: havelock }],
   [INK.denmark, { facing: INK.rome, belt: INK.leather, pants: INK.hide, plume: INK.rome, hat: roundHat }],
   // 18세기 아메리카. 샤코가 나오기 전이라 챙을 세 쪽으로 접어 올린 삼각모를 쓴다.
   [INK.continental, { facing: INK.cream, belt: INK.snow, pants: INK.cream, plume: INK.leaf, hat: tricorn, cocked: tricorn }],
@@ -93,6 +98,28 @@ function fez(p, team, general) {
   p.paint(limb(28, 22, 5, 67, 21, 5), general ? INK.bronze : INK.snow, { tone: 0.5, detail: wrap });
   p.line(INK.hair, 0, 53, 41, 63, 40, 2);
   if (general) p.paint(ellipse(58, 20, 3.6, 3.6), INK.rome, { tone: 0.9 });
+}
+
+// 진영 색으로 겹겹이 감고 끝을 어깨로 늘어뜨린 인도의 터번
+function safa(p, team, general) {
+  p.paint(curve([[29, 24], [20, 32], [17, 46], [21, 60], [28, 55], [29, 42], [36, 30]]), team, { tone: 0, detail: wrap });
+  p.paint(curve([[26, 28], [22, 17], [30, 7], [46, 3], [62, 6], [71, 16], [71, 26], [58, 24], [43, 27]]), team, { tone: 0.8, detail: (x, y) => (Math.floor(y + Math.abs(x - 52) * 0.5) % 6 === 0 ? -1.6 : 0.2) });
+  p.paint(limb(28, 26, 2, 69, 23, 2), INK.bronze, { tone: 0.8 });
+  p.paint(curve([[56, 40], [64, 39], [67, 42], [62, 43], [56, 43]]), INK.hair, { tone: 0.3 });
+  if (general) p.paint(ellipse(60, 15, 4, 4.4), INK.bronze, { tone: 1.1 }).paint(ellipse(60, 15, 1.9, 2.2), INK.leaf, { tone: 1 }).paint(curve([[58, 11], [55, 0], [60, -9], [65, 0], [63, 11]]), INK.snow, { tone: 0.7, detail: plume });
+}
+
+// 흰 천을 씌우고 목 뒤에 볕 가리개를 늘어뜨린 군모. 장군은 챙이 둥근 볕 가림 헬멧을 쓴다.
+function havelock(p, team, general) {
+  p.paint(curve([[30, 24], [22, 34], [20, 50], [27, 55], [36, 50], [39, 30]]), INK.cream, { tone: 0.2, detail: (x) => (Math.floor(x) % 6 === 0 ? -1 : 0.1) });
+  p.paint(curve([[36, 40], [41, 43], [43, 48], [38, 47]]), INK.ginger, { tone: 0.2 });
+  if (general) {
+    p.paint(ellipse(48, 16, 19, 15), INK.cream, { clip: (x, y) => y < 26, tone: 0.9, detail: (x) => (Math.floor(x) % 9 === 0 ? -0.8 : 0.1) });
+    p.paint(ellipse(49, 26, 27, 4.4), INK.cream, { tone: 1.3 }).paint(limb(30, 22, 2.2, 67, 22, 2.2), INK.rome, { tone: 0.6 }).paint(ellipse(48, 0, 2.8, 3), INK.bronze, { tone: 1 });
+    return;
+  }
+  p.paint(curve([[29, 27], [27, 13], [36, 7], [60, 7], [68, 13], [67, 26], [48, 24]]), INK.cream, { tone: 0.8, detail: (x) => (Math.floor(x) % 10 === 0 ? -0.8 : 0.1) });
+  p.paint(limb(30, 25, 2.2, 66, 24, 2.2), team, { tone: -0.4 }).paint(limb(57, 27, 2.2, 74, 29, 2), INK.black, { tone: 1.2 }).paint(ellipse(57, 16, 3.4, 3.6), INK.bronze, { tone: 0.8 });
 }
 
 // 술을 늘어뜨린 놋쇠 투구. 기병이 쓴다.
@@ -326,7 +353,7 @@ export function cavalry(p, team, general) {
   p.place(0.74, 5, 0);
   face(p);
   if (team === INK.russia && !general) furCap(p, team);
-  else if (robe || general || team === INK.colombia) modernHat(p, team, general);
+  else if (robe || general || team === INK.colombia || team === INK.raj) modernHat(p, team, general);
   else crested(p, team, false);
   p.place();
   if ((team === INK.russia || team === INK.colombia) && !general) {

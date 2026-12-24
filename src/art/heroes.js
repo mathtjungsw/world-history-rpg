@@ -941,6 +941,59 @@ function jeanne(p, team) {
   p.paint(limb(52, 46, 4.4, 69, 46, 3.6), INK.silver, { tone: 1 }).paint(ellipse(71, 45, 3.8, 3.6), INK.steel, { tone: 0.9 });
 }
 
+// ---- 락슈미바이: 흰 터번과 진주 목걸이, 붉은 저고리와 바지, 칼 두 자루, 등 뒤에 천으로 묶은 양아들, 잿빛 말
+
+function lakshmibaiHead(p) {
+  // 어깨 뒤로 날리는 터번 끝과 땋은 머리
+  p.paint(curve([[31, 24], [19, 25], [6, 20], [-3, 26], [6, 31], [-1, 38], [14, 37], [28, 36]]), INK.snow, { tone: 0.2, detail: (x, y) => (Math.floor(y + x * 0.2) % 5 === 0 ? -1 : 0.2) });
+  p.paint(curve([[30, 28], [26, 40], [30, 54], [38, 55], [42, 34]]), INK.hair, { tone: 0.3 });
+  face(p);
+  p.line(INK.hair, 0, 63, 33, 66, 31, 1);
+  p.paint(ellipse(57, 43.4, 3.2, 1.3), INK.rome, { tone: 0.8, edge: false });
+  p.paint(curve([[31, 26], [33, 40], [38, 42], [40, 30], [54, 24], [64, 27], [64, 22], [44, 20]]), INK.hair, { tone: 0.5 });
+  // 금 귀고리
+  p.paint(ellipse(38, 44, 2.6, 3.4), INK.bronze, { tone: 1.4 });
+  p.paint(curve([[27, 27], [24, 15], [33, 5], [48, 2], [63, 6], [71, 16], [70, 25], [58, 22], [43, 25]]), INK.snow, { tone: 0.7, detail: (x, y) => (Math.floor(y * 1.1 + Math.abs(x - 52) * 0.5) % 6 === 0 ? -1.5 : 0.2) });
+  p.paint(limb(28, 25, 2, 69, 22, 2), INK.bronze, { tone: 0.9 });
+  p.paint(ellipse(59, 14, 4.2, 4.8), INK.bronze, { tone: 1.2 }).paint(ellipse(59, 14, 2.2, 2.6), INK.rome, { tone: 1.3 }).paint(curve([[57, 10], [53, 0], [58, -9], [63, 0], [62, 10]]), INK.snow, { tone: 0.8, detail: plumeLine });
+}
+function lakshmibaiBody(p, team) {
+  p.paint(curve([[36, 47], [60, 47], [64, 57], [63, 68], [67, 78], [48, 81], [28, 78], [33, 68], [32, 57]]), INK.rome, { tone: 0.6, detail: (x, y) => (y > 67 && Math.floor(x) % 7 === 0 ? -1.1 : 0.1) });
+  p.paint(limb(29, 77, 1.8, 67, 77, 1.8), INK.bronze, { tone: 1 }).paint(limb(57, 48, 1.6, 42, 65, 1.6), INK.bronze, { tone: 1 });
+  p.paint(limb(32, 66, 3.6, 64, 66, 3.6), team, { tone: 0.8, detail: (x) => (Math.floor(x) % 5 === 0 ? -1 : 0.2) });
+  // 두 겹의 진주 목걸이
+  for (const [x, y] of [[41, 48], [44, 52], [49, 54], [54, 52], [57, 48], [40, 53], [45, 58], [50, 59.6], [55, 57]]) p.paint(ellipse(x, y, 1.9, 1.9), INK.snow, { tone: 1 });
+}
+// 어머니의 등에 묶여 고개를 내민 아이
+function damodar(p, x, y, size) {
+  const at = (dx, dy) => [x + dx * size, y + dy * size];
+  p.paint(curve([at(-9, 6), at(8, 5), at(11, 22), at(-8, 24)]), INK.leaf, { tone: 0.6 });
+  p.paint(ellipse(...at(0, 0), 9 * size, 8.6 * size), INK.skin, { tone: 0.9, contrast: 2.4 });
+  for (const dx of [0.6, 5.6]) p.paint(ellipse(...at(dx, 1), 1.1 * size, 1.9 * size), INK.hair, { tone: -1, edge: false });
+  p.paint(curve([at(-10, -1), at(-10, -8), at(-2, -13), at(7, -10), at(9.6, -3), at(0, -5)]), INK.yellow, { tone: 0.8, detail: (px, py) => (Math.floor((py + px * 0.4) / size) % 4 === 0 ? -1.2 : 0.2) }).paint(ellipse(...at(3, -8), 1.8 * size, 1.8 * size), INK.rome, { tone: 1 });
+}
+const tulwar = (p, points, [x1, y1], [x2, y2]) => p.paint(curve(points), INK.steel, { tone: 1 }).paint(limb(x1, y1, 1.8, x2, y2, 1.8), INK.bronze, { tone: 1.1 });
+function lakshmibai(p, team) {
+  horse(p, team, INK.silver, { mane: INK.iron, cloth: team });
+  damodar(p, 21, 38, 0.86);
+  p.place(0.74, 4, 4);
+  lakshmibaiBody(p, team);
+  p.place();
+  // 아이를 묶은 천
+  p.paint(curve([[14, 46], [28, 50], [37, 47], [38, 51], [28, 55], [14, 52]]), INK.yellow, { tone: 0.5 });
+  // 허리에 찬 또 한 자루
+  p.paint(curve([[34, 58], [24, 67], [11, 71], [3, 70], [12, 76], [27, 72], [38, 62]]), INK.leather, { tone: 0.7 }).paint(limb(35, 59, 2.4, 40, 54, 1.8), INK.bronze, { tone: 1.2 }).paint(ellipse(5, 71, 2.4, 2.2), INK.bronze, { tone: 1 });
+  p.paint(limb(42, 57, 5, 49, 65, 4.2), INK.rome, { tone: 0.8 }).paint(ellipse(51, 69, 5.4, 3), INK.leather, { tone: 0.7 });
+  p.place(0.72, 6, 4);
+  lakshmibaiHead(p);
+  p.place();
+  tulwar(p, [[72, 39], [82, 28], [87, 14], [85, 2], [92, 13], [90, 29], [76, 44]], [69, 38], [77, 45]);
+  p.place(0.74, 4, 4);
+  arm(p, INK.rome, [59, 53], [89, 51]);
+  p.paint(limb(80, 52, 4.8, 83, 51.8, 4.8), INK.bronze, { tone: 1 });
+  p.place();
+}
+
 // ---- 왕건: 해를 새긴 금빛 투구와 흰 깃, 넓은 얼굴과 짧은 수염, 비늘 갑옷에 흰 망토, 잿빛 말, 끝이 넓은 칼
 
 function wanggeonHead(p, team) {
@@ -1710,6 +1763,19 @@ export const HEROES = {
     },
     // 푸른 바탕에 해를 인 금빛 매
     flag: { ink: INK.kemet, edge: INK.bronze, dots: INK.rome, mark: ['..###....', '..###....', '...##....', '..####...', '..#####..', '..######.', '..######.', '...#####.', '....#####', '...#.#.##', '..##.##..'] },
+  },
+  lakshmibai: {
+    draw: lakshmibai,
+    bust(p, team) {
+      damodar(p, 17, 44, 0.86);
+      lakshmibaiBody(p, team);
+      p.paint(curve([[8, 56], [24, 60], [36, 56], [36, 61], [24, 66], [8, 63]]), INK.yellow, { tone: 0.5 });
+      lakshmibaiHead(p);
+      tulwar(p, [[76, 50], [86, 38], [91, 22], [89, 8], [96, 22], [95, 40], [81, 55]], [73, 49], [82, 57]);
+      arm(p, INK.rome, [60, 53], [76, 55]);
+    },
+    // 흰 탑에 걸렸다는 붉은 깃발. 두 자루의 칼을 엇갈려 놓았다
+    flag: { ink: INK.rome, edge: INK.bronze, dots: INK.snow, mark: ['#.......#', '##.....##', '##.....##', '.##...##.', '..##.##..', '...###...', '...###...', '..##.##..', '####.####', '.##...##.', '##.....##'] },
   },
   wellington: {
     draw: wellington,
