@@ -28,6 +28,7 @@ import { GYEBAEK } from './portraits-gyebaek.js';
 import { EULJI } from './portraits-eulji.js';
 import { GANGGAMCHAN } from './portraits-ganggamchan.js';
 import { BOLIVAR } from './portraits-bolivar.js';
+import { SULEIMAN } from './portraits-suleiman.js';
 import { GWANGGAETO } from './portraits-gwanggaeto.js';
 import { VERCINGETORIX } from './portraits-vercingetorix.js';
 import { SALADIN } from './portraits-saladin.js';
@@ -521,7 +522,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR };
+const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR, ...SULEIMAN };
 
 export const PORTRAITS = Object.keys(ALL);
 

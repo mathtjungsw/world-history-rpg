@@ -723,6 +723,43 @@ function saladin(p, team) {
   p.paint(ellipse(33, 52, 8.6, 9.6), INK.bronze, { tone: 0.6 }).paint(ellipse(33, 52, 6.6, 7.6), team, { tone: 0.4 }).paint(ellipse(33, 52, 2.6, 2.8), INK.bronze, { tone: 1 });
 }
 
+// ---- 술레이만: 왜가리 깃을 세운 커다란 흰 터번, 털깃을 댄 붉은 비단 카프탄, 황금 갑주를 걸친 갈색 말, 등 뒤에 말총 깃대 투그
+
+function suleimanHead(p, team) {
+  face(p);
+  beard(p, [[38, 40], [46, 45], [54, 43], [66, 38], [64, 51], [58, 61], [51, 58], [42, 51]]);
+  p.paint(limb(51, 42, 1.6, 45, 44, 1.2), INK.hair).paint(limb(57, 42, 1.6, 64, 43, 1.2), INK.hair);
+  // 보석에 꽂은 두 갈래의 깃
+  p.paint(curve([[57, 9], [52, 0], [52, -8], [57, -14], [60, -5], [62, 9]]), INK.snow, { tone: 0.9 }).paint(curve([[60, 9], [64, -2], [72, -9], [80, -9], [74, 0], [66, 11]]), INK.black, { tone: 0.9 });
+  p.paint(ellipse(47, 2, 12, 8), team, { tone: 0.6 });
+  p.paint(curve([[22, 34], [11, 24], [13, 9], [28, 0], [48, -2], [68, 1], [81, 11], [82, 23], [71, 30], [56, 27], [40, 32]]), INK.snow, { tone: 0.6, detail: (x, y) => (Math.floor(Math.abs(x - 47) * 0.9 + y * 0.5) % 7 === 0 ? -1.2 : 0.2) });
+  p.paint(curve([[17, 27], [32, 15], [56, 7], [73, 10], [58, 17], [38, 27], [26, 32]]), INK.snow, { tone: 1.1, edge: false });
+  p.paint(ellipse(61, 13, 5, 5.6), INK.bronze, { tone: 1.1 }).paint(ellipse(61, 13, 2.8, 3.3), INK.leaf, { tone: 1.1 });
+}
+function suleimanBody(p, team) {
+  p.paint(curve([[34, 47], [62, 47], [67, 58], [67, 75], [29, 75], [30, 58]]), team, { tone: 0.4 });
+  for (const [x, y] of [[36, 54], [60, 56], [35, 67], [61, 68]]) for (const [dx, dy] of [[0, -2.2], [-2.3, 1.4], [2.3, 1.4]]) p.paint(ellipse(x + dx, y + dy, 1.35, 1.35), INK.bronze, { tone: 1.2 });
+  p.paint(curve([[36, 46], [44, 46], [49, 58], [47, 75], [41, 75], [42, 58]]), INK.hide, { tone: 0.7 }).paint(curve([[61, 46], [54, 46], [50, 58], [51, 75], [56, 75], [55, 58]]), INK.hide, { tone: 0.4 });
+  p.paint(limb(30, 63, 2.6, 66, 63, 2.6), INK.bronze, { tone: 0.8 }).paint(ellipse(48, 63, 3.6, 3.4), INK.water, { tone: 1 });
+}
+function suleiman(p, team) {
+  // 금빛 공과 초승달 아래로 말총을 늘어뜨린 깃대
+  p.paint(limb(12, 82, 1.6, 12, 0, 1.6), INK.rome, { tone: 0.8 });
+  p.paint(curve([[11, 9], [2, 14], [-3, 28], [-1, 46], [4, 38], [7, 50], [11, 36], [15, 48], [18, 34], [22, 42], [22, 24], [17, 12]]), INK.black, { tone: 0.9, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.2 : 0.4) });
+  p.paint(limb(6, 9, 2.4, 18, 9, 2.4), team, { tone: 0.8 }).paint(ellipse(12, 1, 5, 5), INK.bronze, { tone: 1.1 }).paint(curve([[6, -14], [4, -7], [12, -2], [20, -7], [18, -14], [16, -8], [12, -6], [8, -8]]), INK.bronze, { tone: 1.2 });
+  horse(p, team, INK.horse, { mane: INK.black, cloth: INK.bronze });
+  p.place(0.76, 4, 3);
+  suleimanBody(p, team);
+  p.place();
+  p.paint(limb(43, 55, 5, 49, 65, 4), team, { tone: 0.2 }).paint(ellipse(51, 69, 5.6, 3.4), INK.yellow, { tone: 0.6 });
+  p.place(0.68, 8, 6);
+  suleimanHead(p, team);
+  p.place();
+  // 앞을 가리키는 휜 칼
+  p.paint(curve([[74, 43], [84, 36], [92, 24], [94, 8], [99, 22], [97, 36], [88, 46], [77, 49]]), INK.steel, { tone: 1 }).paint(limb(72, 42, 1.8, 78, 50, 1.8), INK.bronze, { tone: 1.2 });
+  p.paint(limb(52, 46, 5, 63, 49, 4.6), team, { tone: 0.6 }).paint(limb(63, 49, 3.4, 71, 47, 3.2), INK.bronze, { tone: 0.8 }).paint(ellipse(74, 46.4, 3.4, 3.3), INK.tan, { tone: 0.6 });
+}
+
 // ---- 잔 다르크: 투구를 쓰지 않은 짧은 검은 머리, 흰 갑옷과 금빛 겉옷, 백합을 뿌린 흰 깃발, 검은 말
 
 function lily(p, x, y, size = 1) {
@@ -1566,5 +1603,14 @@ export const HEROES = {
     },
     // 노랑·파랑·빨강의 가로 띠와 별. 미란다가 처음 단 빛깔이다.
     flag: { ink: INK.yellow, edge: INK.rome, dots: INK.pompey, mark: ['.........', '.........', '.........', '#########', '#########', '#.#.#.#.#', '#########', '#########', '.........', '.........', '.........'] },
+  },
+  suleiman: {
+    draw: suleiman,
+    bust(p, team) {
+      suleimanBody(p, team);
+      suleimanHead(p, team);
+    },
+    // 붉은 비단에 초승달과 별. 원정에 들고 다닌 깃발의 빛깔을 땄고 무늬는 게임에서 다듬었다.
+    flag: { ink: INK.osman, edge: INK.bronze, mark: ['.........', '..####...', '.###.....', '###...#..', '##...###.', '##..#####', '##...###.', '###...#..', '.###.....', '..####...', '.........'] },
   },
 };

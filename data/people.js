@@ -174,6 +174,11 @@ export const people = {
     // 시몬 볼리바르 편
     ...['bolivar', 'ribas', 'girardot', 'urdaneta', 'elhuyar', 'ricaurte', 'carabano', 'montillaM', 'villapol', 'campoElias', 'marino', 'bermudez', 'palacios', 'briceno', 'arismendi', 'lara', 'soublette', 'torresP', 'valdesM', 'paez', 'aramendi', 'cedeno', 'infante', 'santander', 'anzoategui', 'cordova', 'rondon', 'rook', 'paris', 'foley', 'olearyD', 'plaza', 'ferrier', 'silva', 'sandes', 'barreto', 'salom', 'flores', 'sucre', 'necochea', 'millerW', 'suarezI', 'braun', 'carvajal', 'saenzM'].map((id) => from(id, 'colombia')),
     ...['magdalenaCaptain', 'correa', 'izquierdo', 'monteverde', 'salomon', 'ceballos', 'yanez', 'boves', 'moralesF', 'cajigal', 'calzada', 'marineCaptain', 'renovales', 'lopezR', 'barreiro', 'jimenezF', 'latorre', 'garciaT', 'garciaB', 'agualongo', 'merchancano', 'canterac', 'bedoya'].map((id) => from(id, 'spain')),
+    ...['suleiman', 'piriM', 'ahmedH', 'mustafaC', 'ayasP', 'kasimP', 'baliAga', 'ilyasY', 'sinanM', 'hamonM', 'kurtogluM', 'ibrahimP', 'behramP', 'baliBey', 'husrevB', 'mihaloglu', 'skenderC', 'nasuhM', 'rustemP', 'hadimSP', 'yahyaoglu', 'sokolluM', 'ulamaP', 'karaAhmed', 'elkasM', 'orhanT', 'feridunB', 'kaysuniB', 'semsiA', 'zalM', 'portukA'].map((id) => from(id, 'osman')),
+    ...['olahB', 'moreM', 'tomori', 'perenyi', 'batthyany', 'lajos2', 'varkocs', 'zrinyi', 'alapicG', 'patacicP', 'juranicL'].map((id) => from(id, 'hungary')),
+    ...['lisleAdam', 'martinengo', 'bastionKnight', 'spanishKnight'].map((id) => from(id, 'hospital')),
+    ...['nadasdy', 'salm', 'eckR', 'hagenW', 'avalosL', 'katzianer', 'jurisics', 'rogendorf', 'fieldGunner', 'salamancaF'].map((id) => from(id, 'habsburg')),
+    ...['mountainKhan', 'vanWarden'].map((id) => from(id, 'safavid')),
     // 강감찬 편
     ...['ganggamchan', 'gangminchem', 'gimjonghyeon', 'jowon', 'yucham', 'bakjonggeom', 'jichaemun', 'hongyeop'].map((id) => from(id, 'goryeo')),
     ...['sobaeap', 'yayulpalga', 'haeri', 'agwadal', 'jakgo', 'gocheongmyeong'].map((id) => from(id, 'khitan')),
@@ -511,4 +516,12 @@ export const people = {
   rodriguezS: { name: '시몬 로드리게스', side: 'colombia' },
   petion: { name: '알렉상드르 페시옹', side: 'colombia' },
   sanMartin: { name: '호세 데 산마르틴', side: 'colombia' },
+  // 술레이만 대제 편의 이야기에만 나오는 사람
+  hurrem: { name: '휘렘', side: 'osman' },
+  mustafaS: { name: '무스타파 왕자', side: 'osman' },
+  barbarossa: { name: '바르바로사 하이렛딘', side: 'osman' },
+  isabella: { name: '이사벨라 왕비', side: 'hungary' },
+  martinuzzi: { name: '마르티누치 신부', side: 'hungary' },
+  zedlitz: { name: '크리스토프 체틀리츠', side: 'habsburg' },
+  busbecq: { name: '오기에르 드 뷔스베크', side: 'habsburg' },
 };

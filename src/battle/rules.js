@@ -108,6 +108,11 @@ export const SIDES = {
   buyeo: { name: '동부여' },
   yan: { name: '후연' },
   colombia: { name: '독립군' },
+  osman: { name: '오스만' }, // 16세기의 오스만. 나폴레옹 편의 오스만(ottoman)과는 차림이 다르다
+  hungary: { name: '헝가리' },
+  hospital: { name: '성 요한 기사단' },
+  habsburg: { name: '합스부르크' },
+  safavid: { name: '사파비' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

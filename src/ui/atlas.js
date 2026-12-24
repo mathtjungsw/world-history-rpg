@@ -10,7 +10,7 @@ const DOT = 5;
 const ROUNDS = 120;
 const SOUTH = 18; // 좁은 화면에서 지도 아래에 더 그리는 바다의 줄 수. 창 밖의 이름을 알리는 단추가 여기에 놓이고, 이름표는 두지 않는다.
 const SHAKES = 60; // 엉킨 이름을 떼었다가 다시 놓아 보는 횟수
-const HARDER = 400; // 이름끼리 겹친 것이 남았을 때 더 해 보는 횟수
+const HARDER = 1200; // 이름끼리 겹친 것이 남았을 때 더 해 보는 횟수
 const TANGLED = 150 ** 2; // 선 하나가 엇갈리는 것을 150만큼 멀어지는 것과 같게 본다.
 const BLOCKED = 1e7; // 이름끼리 겹치는 자리
 const REACH = 144; // 점에서 이름표까지의 가장 먼 거리. 듬성듬성 볼 때의 간격인 12의 배수로 둔다.
@@ -117,7 +117,8 @@ export function placeLabels(pins) {
     again.forEach(settle);
     settleAll();
     const cost = total();
-    if (cost < least) least = cost;
+    // 겹친 이름을 푸는 동안에는 선이 조금 더 엇갈려도 받아들여, 막다른 배치에서 빠져나온다.
+    if (cost < least + (shake < SHAKES ? 0 : 6 * TANGLED)) least = cost;
     else at = kept;
   }
   return pins.map(({ w, h }, i) => ({ x: at[i].x, y: at[i].y, w, h }));

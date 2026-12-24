@@ -15,6 +15,7 @@ import { steps as guanyuSteps } from './scenario-guanyu.js';
 import { steps as gyebaekSteps } from './scenario-gyebaek.js';
 import { steps as euljiSteps } from './scenario-eulji.js';
 import { steps as bolivarSteps } from './scenario-bolivar.js';
+import { steps as suleimanSteps } from './scenario-suleiman.js';
 import { steps as ganggamchanSteps } from './scenario-ganggamchan.js';
 import { steps as gyeonhwonSteps } from './scenario-gyeonhwon.js';
 import { steps as vercingetorixSteps } from './scenario-vercingetorix.js';
@@ -237,6 +238,7 @@ export const chronicles = [
   {
     id: 'nobunaga',
     name: '오다 노부나가',
+    short: '노부나가',
     years: '1534~1582년',
     life: [1534, 1582],
     home: { name: '나고야', lon: 136.9, lat: 35.2 },
@@ -398,6 +400,7 @@ export const chronicles = [
   {
     id: 'gwanggaeto',
     name: '광개토대왕',
+    short: '광개토',
     years: '374~412년',
     life: [374, 412],
     home: { name: '국내성', lon: 126.2, lat: 41.1 },
@@ -479,5 +482,19 @@ export const chronicles = [
     note: '카라카스의 부잣집 고아가 세 번 나라를 잃고 세 번 돌아온다. 물에 잠긴 초원과 얼어붙은 고개를 지나 보야카와 카라보보, 총소리 한 번 나지 않은 후닌까지, 몸소 지휘한 싸움만 담았다',
     saveKey: 'yeoljeon-bolivar',
     steps: bolivarSteps,
+  },
+  {
+    id: 'suleiman',
+    name: '술레이만',
+    years: '1494~1566년',
+    life: [1494, 1566],
+    home: { name: '이스탄불', lon: 28.98, lat: 41.01 },
+    era: '16세기, 오스만 제국의 전성기',
+    place: '이스탄불, 로도스, 헝가리, 빈, 바그다드',
+    about: '마흔여섯 해 동안 열세 번 원정을 떠나 세 대륙을 다스린 오스만의 술탄.',
+    side: 'osman',
+    note: '스물여섯에 자리에 오른 술탄이 베오그라드와 로도스, 모하치와 빈, 눈 덮인 산길을 지나 바그다드까지 간다. 벗과 아들을 잃고, 일흔이 넘어 가마를 타고 떠난 시게트바르의 둑길까지, 몸소 나간 원정의 싸움만 담았다',
+    saveKey: 'yeoljeon-suleiman',
+    steps: suleimanSteps,
   },
 ];
