@@ -1199,7 +1199,56 @@ function eulji(p, team) {
   arm(p, INK.night, [62, 54], [77, 56]);
 }
 
+// ---- 강감찬: 검은 복두에 꽂은 금꽃 여덟 가지, 흰 수염, 군데군데 기운 해진 옷, 북두칠성을 그린 지휘기, 별 깃발
+
+function gangHead(p) {
+  for (const side of [-1, 1]) p.paint(limb(47 + side * 16, 22, 1.8, 47 + side * 33, 20, 2.4), INK.black, { tone: 0.9 });
+  face(p);
+  beard(p, [[33, 34], [38, 44], [50, 45], [62, 42], [66, 33], [67, 50], [60, 68], [52, 77], [44, 67], [35, 51]], INK.snow);
+  p.dot(INK.skin, 0, 53, 43, 6, 2);
+  p.paint(limb(50, 41, 1.6, 41, 47, 1.2), INK.snow, { tone: 0.9 }).paint(limb(57, 41, 1.6, 66, 46, 1.2), INK.snow, { tone: 0.9 });
+  p.line(INK.snow, 3, 44, 28, 52, 27, 2).line(INK.snow, 3, 58, 27, 65, 28, 2);
+  p.paint(ellipse(46, 25, 20, 15), INK.silver, { clip: (x, y) => y < 27 || x < 32, tone: 0.3 });
+  p.paint(shape([[28, 13], [65, 13], [68, 25], [26, 25]], { round: 0.6 }), INK.black, { tone: 0.6 }).paint(shape([[34, 5], [60, 5], [63, 16], [31, 16]], { round: 0.6 }), INK.black, { tone: 1 });
+  // 금으로 만든 꽃 여덟 가지
+  for (const [x, y] of [[24, 15], [28, 7], [35, 3], [43, 7], [51, 7], [59, 3], [66, 7], [70, 15]]) {
+    p.line(INK.leaf, 3, x, y, x + (47 - x) * 0.3, y + 11, 2);
+    p.paint(ellipse(x, y, 4.2, 4.2), INK.bronze, { tone: 1.3 }).dot(INK.rome, 3, x - 1, y - 1, 2, 2);
+  }
+}
+function gangRobe(p, team) {
+  p.paint(curve([[36, 47], [60, 47], [68, 62], [73, 80], [66, 83], [60, 80], [52, 84], [44, 80], [36, 84], [30, 80], [23, 82], [30, 62]]), INK.sand, { tone: 0.2, detail: (x) => (Math.floor(x) % 8 === 0 ? -0.8 : 0) });
+  // 기운 자리
+  for (const [x, y, ink] of [[29, 70, INK.leather], [58, 74, team], [39, 58, INK.stone]]) p.paint(shape([[x, y], [x + 8, y - 1], [x + 9, y + 6], [x + 1, y + 7]], { round: 0 }), ink, { tone: 0.5 });
+  p.paint(curve([[39, 47], [47, 58], [48, 66], [42, 62], [34, 49]]), team, { tone: 0.8 }).paint(curve([[58, 47], [51, 58], [49, 62], [54, 64], [62, 49]]), team, { tone: 0.4 });
+  p.paint(limb(32, 67, 2.6, 65, 67, 2.6), team, { tone: 1 }).paint(ellipse(48, 67, 3.2, 2.8), INK.bronze, { tone: 1.2 });
+}
+function ganggamchan(p, team) {
+  p.paint(limb(76, 84, 1.8, 78, 13, 1.8), INK.leather, { tone: 0.8 }).paint(ellipse(78, 10, 2.6, 3.4), INK.bronze, { tone: 1.2 });
+  // 북두칠성을 그린 지휘기
+  p.paint(curve([[79, 14], [86, 16], [95, 14], [94, 26], [95, 40], [86, 38], [79, 41]], { round: 0.4 }), INK.night, { tone: 0.8 });
+  const stars = [[81, 18], [85, 19], [84, 24], [88, 26], [89, 30], [91, 33], [92, 37]];
+  stars.forEach(([x, y], i) => { if (i) p.line(INK.water, 3, stars[i - 1][0], stars[i - 1][1], x, y); });
+  for (const [x, y] of stars) p.dot(INK.yellow, 4, x - 1, y - 1, 2, 2);
+  legs(p);
+  gangRobe(p, team);
+  // 등 뒤로 짚은 왼손의 칼
+  p.paint(limb(22, 48, 2, 18, 82, 1.8), INK.leather, { tone: 0.5 }).paint(limb(18, 53, 2, 26, 54, 2), INK.bronze, { tone: 1 }).paint(ellipse(22, 45, 2.6, 2.6), INK.bronze, { tone: 1.2 });
+  arm(p, INK.sand, [36, 54], [24, 58]);
+  gangHead(p);
+  arm(p, INK.sand, [62, 54], [76, 57]);
+}
+
 export const HEROES = {
+  ganggamchan: {
+    draw: ganggamchan,
+    bust(p, team) {
+      gangRobe(p, team);
+      gangHead(p);
+    },
+    // 떨어지는 별
+    flag: { ink: INK.night, edge: INK.bronze, dots: INK.yellow, mark: ['....#....', '....#....', '...###...', '#########', '..#####..', '...###...', '..##.##..', '..#...#..', '.........', '#..#..#..', '.#..#..#.'] },
+  },
   eulji: {
     draw: eulji,
     bust(p, team) {
