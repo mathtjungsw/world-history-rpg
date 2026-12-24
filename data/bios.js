@@ -30,7 +30,8 @@ import eulji from './bios/eulji.js';
 import ganggamchan from './bios/ganggamchan.js';
 import bolivar from './bios/bolivar.js';
 import suleiman from './bios/suleiman.js';
+import belisarius from './bios/belisarius.js';
 import gwanggaeto from './bios/gwanggaeto.js';
 import vercingetorix from './bios/vercingetorix.js';
 
-export const bios = { ...liubang, ...xiangyu, ...hannibal, ...yisunsin, ...genghis, ...alexander, ...caesar, ...yiseonggye, ...caocao, ...napoleon, ...lishimin, ...saladin, ...jeanne, ...wanggeon, ...nobunaga, ...washington, ...liubei, ...wellington, ...richard, ...scipio, ...gyeonhwon, ...vercingetorix, ...guanyu, ...zhugeliang, ...hanxin, ...gwanggaeto, ...gimyusin, ...gyebaek, ...eulji, ...ganggamchan, ...bolivar, ...suleiman };
+export const bios = { ...liubang, ...xiangyu, ...hannibal, ...yisunsin, ...genghis, ...alexander, ...caesar, ...yiseonggye, ...caocao, ...napoleon, ...lishimin, ...saladin, ...jeanne, ...wanggeon, ...nobunaga, ...washington, ...liubei, ...wellington, ...richard, ...scipio, ...gyeonhwon, ...vercingetorix, ...guanyu, ...zhugeliang, ...hanxin, ...gwanggaeto, ...gimyusin, ...gyebaek, ...eulji, ...ganggamchan, ...bolivar, ...suleiman, ...belisarius };

@@ -179,6 +179,13 @@ export const people = {
     ...['lisleAdam', 'martinengo', 'bastionKnight', 'spanishKnight'].map((id) => from(id, 'hospital')),
     ...['nadasdy', 'salm', 'eckR', 'hagenW', 'avalosL', 'katzianer', 'jurisics', 'rogendorf', 'fieldGunner', 'salamancaF'].map((id) => from(id, 'habsburg')),
     ...['mountainKhan', 'vanWarden'].map((id) => from(id, 'safavid')),
+    // 벨리사리우스 편
+    ...['belisarius', 'leonB', 'procopiusC', 'antoninaB', 'theoctistus', 'sittas', 'buzes', 'hermogenesD', 'pharas', 'sunicas', 'aigan', 'simmas', 'ascan', 'johnNic', 'andreasB', 'peterS', 'mundusH', 'narsesE', 'johnArm', 'uliaris', 'solomonB', 'martinusB', 'valerianB', 'althias', 'ildiger', 'theodorusC', 'ennesI', 'magnusB', 'photiusB', 'bessasB', 'constantinus', 'trajanB', 'visandusV', 'peranius', 'valentinusB', 'principius', 'tarmutus', 'mundilas', 'longinusI', 'johnV', 'johnGlut', 'arethas', 'goths541', 'cononI', 'isaacA', 'diogenesB', 'athenodorus', 'gubulgudu'].map((id) => from(id, 'byzantium')),
+    ...['marcherP', 'wreckerP', 'youthP', 'grayRider', 'pityaxes', 'perozesM', 'baresmanas', 'azarethes', 'alamundarus', 'nabedes', 'bleschames'].map((id) => from(id, 'sasan')),
+    ...['ammatas', 'gibamundus', 'gelimer', 'tzazo'].map((id) => from(id, 'vandal')),
+    ...['panormusG', 'naplesG', 'vanguardG', 'vitiges', 'towerG', 'breachG', 'rearG', 'ambushG', 'visandusA', 'osdas', 'ruderic', 'stormG', 'bannerG', 'totila'].map((id) => from(id, 'goth')),
+    ...['greenLeader', 'turnedGuard', 'stotzas'].map((id) => from(id, 'mutiny')),
+    ...['zabergan', 'kutrigurV'].map((id) => from(id, 'steppe')),
     // 강감찬 편
     ...['ganggamchan', 'gangminchem', 'gimjonghyeon', 'jowon', 'yucham', 'bakjonggeom', 'jichaemun', 'hongyeop'].map((id) => from(id, 'goryeo')),
     ...['sobaeap', 'yayulpalga', 'haeri', 'agwadal', 'jakgo', 'gocheongmyeong'].map((id) => from(id, 'khitan')),
@@ -524,4 +531,12 @@ export const people = {
   martinuzzi: { name: '마르티누치 신부', side: 'hungary' },
   zedlitz: { name: '크리스토프 체틀리츠', side: 'habsburg' },
   busbecq: { name: '오기에르 드 뷔스베크', side: 'habsburg' },
+  // 벨리사리우스 편의 이야기에만 나오는 사람
+  justinianE: { name: '유스티니아누스', side: 'byzantium' },
+  theodoraE: { name: '테오도라', side: 'byzantium' },
+  johnCap: { name: '카파도키아의 요한', side: 'byzantium' },
+  hypatius: { name: '히파티우스', side: 'mutiny' },
+  stephanusN: { name: '스테파누스', side: 'goth' },
+  matasuntha: { name: '마타순타', side: 'goth' },
+  abandanes: { name: '아반다네스', side: 'sasan' },
 };

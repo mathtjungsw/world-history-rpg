@@ -113,6 +113,11 @@ export const SIDES = {
   hospital: { name: '성 요한 기사단' },
   habsburg: { name: '합스부르크' },
   safavid: { name: '사파비' },
+  byzantium: { name: '동로마' }, // 6세기의 동로마. 옛 로마(rome)와는 차림이 다르다
+  sasan: { name: '사산 페르시아' },
+  vandal: { name: '반달' },
+  goth: { name: '고트' },
+  mutiny: { name: '반란군' }, // 니카의 폭도와 아프리카의 반란군
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
