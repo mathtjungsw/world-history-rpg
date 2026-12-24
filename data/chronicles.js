@@ -18,6 +18,7 @@ import { steps as bolivarSteps } from './scenario-bolivar.js';
 import { steps as timurSteps } from './scenario-timur.js';
 import { steps as tranhungdaoSteps } from './scenario-tranhungdao.js';
 import { steps as baburSteps } from './scenario-babur.js';
+import { steps as hideyoshiSteps } from './scenario-hideyoshi.js';
 import { steps as suleimanSteps } from './scenario-suleiman.js';
 import { steps as belisariusSteps } from './scenario-belisarius.js';
 import { steps as ganggamchanSteps } from './scenario-ganggamchan.js';
@@ -556,5 +557,21 @@ export const chronicles = [
     note: '열두 살에 왕이 되어 사마르칸트를 세 번 얻고 세 번 잃었다. 막대기를 짚고 산을 넘어 카불의 주인이 되고, 만이천 명으로 인도의 큰 군대를 꺾는다. 그가 쓴 『바부르나마』의 자랑과 눈물, 숨기지 않은 학살까지 함께 전하고, 몸소 싸우거나 지휘한 싸움만 담았다',
     saveKey: 'yeoljeon-babur',
     steps: baburSteps,
+  },
+  {
+    // 오다 노부나가 편의 히데요시와 같은 사람이므로 장수의 id를 함께 쓴다.
+    id: 'hashiba',
+    name: '도요토미 히데요시',
+    short: '히데요시',
+    years: '1537?~1598년',
+    life: [1537, 1598],
+    home: { name: '오사카', lon: 135.53, lat: 34.69 },
+    era: '16세기 말, 일본 전국 시대의 끝',
+    place: '나가하마, 야마자키, 시즈가타케, 오사카, 오다와라',
+    about: '바늘 장수에서 일본을 통일하고, 조선을 침략해 임진왜란을 일으킨 권력자.',
+    side: 'toyotomi',
+    note: '품에 짚신을 녹이던 심부름꾼이 노부나가의 장수가 되고, 야마자키와 시즈가타케를 지나 오다와라에서 일본을 하나로 만든다. 몸소 싸우거나 지휘한 일본 안의 싸움만 담았다. 직접 나가지 않은 임진왜란은 침략을 명한 날부터 끝을 보지 못하고 죽는 날까지를 짧은 이야기로 전한다',
+    saveKey: 'yeoljeon-hideyoshi',
+    steps: hideyoshiSteps,
   },
 ];

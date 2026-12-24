@@ -113,12 +113,12 @@ export function profileOf(one, officers, owned, bios) {
   const weak = Object.keys(TYPES).filter((id) => TYPES[id].strong?.includes(unit.type) && !['panok', 'turtle', 'seki', 'atake', 'trireme', 'quinquereme', 'nuseon', 'kwaeseon', 'tekko', 'frigate', 'liner'].includes(id));
   const tactics = Object.entries(unit.tactics).map(([id, count]) => `${TACTICS[id].name} ${count}번`);
   const saying = sayingOf(one.id, one.seen);
-  // 편 이름이 바뀌는 열전이 있어 만난 전투 가운데 가장 나중 것을 따른다.
-  const latest = one.seen.findLast(({ book, side }) => book === one.book && side === one.side) ?? one;
+  // 편 이름이 바뀌는 열전이 있어 만난 전투 가운데 가장 나중 것을 따른다. 주인공은 자기 열전을 먼저 본다.
+  const latest = one.seen.findLast(({ book, mine }) => book.id === one.id && mine) ?? one.seen.findLast(({ book, side }) => book === one.book && side === one.side) ?? one;
   const [together, against] = [true, false].map((mine) => battlesOf(one.seen.filter((place) => place.mine === mine)));
   return [
     ['인물', [bios[one.id]].filter(Boolean)],
-    ['소속', [latest.data.sideNames?.[one.side] ?? SIDES[one.side].name]],
+    ['소속', [latest.data.sideNames?.[latest.side] ?? SIDES[latest.side].name]],
     ['능력', [
       `레벨 ${unit.level}${one.owned ? ` · 경험치 ${unit.exp}/${EXP.level}` : ` (${one.ally ? '우리 편일 때' : '적일 때'} 가장 높던 레벨)`}`,
       `병력\u00a0${unit.maxTroops} · 공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
