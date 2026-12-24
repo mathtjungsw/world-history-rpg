@@ -14,6 +14,7 @@ import { steps as nobunagaSteps } from './scenario-nobunaga.js';
 import { steps as guanyuSteps } from './scenario-guanyu.js';
 import { steps as gyebaekSteps } from './scenario-gyebaek.js';
 import { steps as euljiSteps } from './scenario-eulji.js';
+import { steps as ganggamchanSteps } from './scenario-ganggamchan.js';
 import { steps as gyeonhwonSteps } from './scenario-gyeonhwon.js';
 import { steps as vercingetorixSteps } from './scenario-vercingetorix.js';
 import { steps as scipioSteps } from './scenario-scipio.js';
@@ -448,5 +449,19 @@ export const chronicles = [
     note: '적진에 거짓 항복하러 걸어 들어갔다가 돌아보지 않고 강을 건넌 사람. 하루에 일곱 번 지고, 목책을 태우고, 스무 글자의 시를 보낸 뒤 살수에서 돌아선다. 책략가가 주인공인 짧은 열전이다',
     saveKey: 'yeoljeon-eulji',
     steps: euljiSteps,
+  },
+  {
+    id: 'ganggamchan',
+    name: '강감찬',
+    years: '948~1031년',
+    life: [948, 1031],
+    home: { name: '금주(서울 낙성대)', lon: 126.96, lat: 37.47 },
+    era: '고려',
+    place: '개경, 흥화진, 귀주',
+    about: '일흔한 살에 상원수가 되어 귀주에서 거란의 십만 대군을 이긴 고려의 문신.',
+    side: 'goryeo',
+    note: '해진 옷을 입은 작은 몸집의 선비. 모두 항복을 말할 때 홀로 고개를 저었고, 여덟 해 뒤 쇠가죽으로 내를 막고 귀주의 비바람 속에 섰다. 책략가가 주인공인 짧은 열전이다',
+    saveKey: 'yeoljeon-ganggamchan',
+    steps: ganggamchanSteps,
   },
 ];

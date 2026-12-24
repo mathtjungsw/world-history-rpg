@@ -51,6 +51,7 @@ export const SIDES = {
   allied: { name: '연합군' },
   tang: { name: '당' },
   sui: { name: '수' },
+  song: { name: '송' },
   bandit: { name: '도적' }, // 전투마다 sideNames에 이름을 적는다
   xueqin: { name: '설거' },
   dingyang: { name: '유무주' },

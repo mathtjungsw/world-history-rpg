@@ -23,6 +23,7 @@ import { HANXIN } from './scenes-hanxin.js';
 import { GIMYUSIN } from './scenes-gimyusin.js';
 import { GYEBAEK } from './scenes-gyebaek.js';
 import { EULJI } from './scenes-eulji.js';
+import { GANGGAMCHAN } from './scenes-ganggamchan.js';
 import { GWANGGAETO } from './scenes-gwanggaeto.js';
 import { SALADIN } from './scenes-saladin.js';
 import { STEPPE } from './scenes-steppe.js';
@@ -315,7 +316,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI };
+const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN };
 
 export const SCENES = Object.keys(ALL);
 export const drawScene = (name) => ALL[name]();

@@ -171,6 +171,9 @@ export const people = {
     ...['buyeoKing', 'buyeoCaptain'].map((id) => from(id, 'buyeo')),
     // 계백 편
     ...['heukchi', 'jisusin', 'boksin', 'satak', 'dochim', 'heungsu'].map((id) => from(id, 'baekje')),
+    // 강감찬 편
+    ...['ganggamchan', 'gangminchem', 'gimjonghyeon', 'jowon', 'yucham', 'bakjonggeom', 'jichaemun', 'hongyeop'].map((id) => from(id, 'goryeo')),
+    ...['sobaeap', 'yayulpalga', 'haeri', 'agwadal', 'jakgo', 'gocheongmyeong'].map((id) => from(id, 'khitan')),
     // 을지문덕 편
     ...['eulji', 'geonmu', 'goseung', 'gangisik', 'yeontaejo', 'gojeongui', 'eulmil', 'imunjin'].map((id) => from(id, 'goguryeo')),
     ...['jingyuanheng', 'zhangjin', 'cuihongsheng', 'zhaoxiaocai', 'yangyichen', 'xinshixiong', 'xueshixiong', 'wangrengong', 'yuzhongwen', 'yuwenshu'].map((id) => from(id, 'sui')),
@@ -493,4 +496,12 @@ export const people = {
   sevenMonk: { name: '일곱 스님', side: 'goguryeo' },
   gimbusik: { name: '김부식', side: 'goryeo' },
   sinchaeho: { name: '신채호', side: 'joseon' },
+  // 강감찬 편의 이야기에만 나오는 사람
+  hyeonjong: { name: '현종', side: 'goryeo' },
+  gangjo: { name: '강조', side: 'goryeo' },
+  hagongjin: { name: '하공진', side: 'goryeo' },
+  igado: { name: '이가도', side: 'goryeo' },
+  songEnvoy: { name: '송나라 사신', side: 'song' },
+  yoseongjong: { name: '요 성종', side: 'khitan' },
+  yayulhodeok: { name: '야율호덕', side: 'khitan' },
 };

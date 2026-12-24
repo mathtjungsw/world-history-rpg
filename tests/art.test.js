@@ -112,7 +112,8 @@ test('성: 열전의 땅에 맞는 방식으로 짓는다', () => {
   for (const one of [napoleon, saladin, wellington, richard]) assert.deepEqual(one, ['islam', 'west']);
   assert.deepEqual(genghis, ['', 'islam']);
   for (const one of [jeanne, washington]) assert.deepEqual(one, ['west']);
-  for (const [id, one] of Object.entries(others)) assert.deepEqual(one, [''], id);
+  // 강감찬 편처럼 성이 없는 열전도 있다
+  for (const [id, one] of Object.entries(others)) assert.deepEqual(one.filter(Boolean), [], id);
 });
 
 test('눈 덮인 땅은 풀밭과 다른 그림이고, 풀밭을 바꾸지 않는다', () => {

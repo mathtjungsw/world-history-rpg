@@ -51,6 +51,7 @@ export const INK = {
   spain: ramp('351004 6b230a a03c12 d35c1f ee8b4e fbc49c'),
   allied: ramp('1f2410 3f481f 626f32 8a9a4a b1c073 dde6b0'),
   tang: ramp('3a1604 7a3a06 b5650a e09a1a f6c74a fdeaa2'),
+  song: ramp('10261a 1f4a2c 35733f 5a9f58 93c983 d3edc0'),
   sui: ramp('1d1033 3a2163 59389a 7c55c4 a688dd d8c9f4'),
   bandit: ramp('1d1a14 3a3527 5c553f 7f7759 a59d7b d2ccb0'),
   xueqin: ramp('05261c 0b4a35 127054 1f9a75 55bf9c aae3cc'),
