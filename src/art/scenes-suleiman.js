@@ -16,12 +16,12 @@ const caftan = (x, y, size, trim, sit = false) => (p) => {
   for (const dy of sit ? [-14.4, -12.6] : [-14.4, -12.6, -8.6, -6.6]) p.paint(limb(x - 1.1 * size, y + dy * size, 0.3 * size, x + 1.1 * size, y + dy * size, 0.3 * size), trim, { tone: 1.2, edge: false });
   for (const [dx, dy] of sit ? [] : [[-3, -7.6], [3, -7], [-3.4, -4], [3.4, -3.6]]) for (const [a, b] of [[0, -0.6], [-0.6, 0.4], [0.6, 0.4]]) p.paint(ellipse(x + (dx + a) * size, y + (dy + b) * size, 0.36 * size, 0.36 * size), trim, { tone: 1.2, edge: false });
 };
-const bristle = (p, x, y, size, ink, long = 1) => {
+export const bristle = (p, x, y, size, ink, long = 1) => {
   p.paint(curve([[x - 3 * size, y - 19.4 * size], [x - 1.4 * size, y - 18.6 * size], [x + 1.4 * size, y - 18.6 * size], [x + 3 * size, y - 19.4 * size], [x + 2.4 * size, y - 16.4 * size], [x, y - (15.6 - long * 1.6) * size], [x - 2.4 * size, y - 16.4 * size]]), ink, { tone: 0.6, detail: (px) => (Math.floor((px - x) / size * 2.4 + 40) % 2 === 0 ? -0.6 : 0.2) });
   p.paint(limb(x - 0.8 * size, y - 17.7 * size, 0.18 * size, x + 0.8 * size, y - 17.7 * size, 0.18 * size), INK.black, { tone: -1, edge: false });
 };
 // 둥글고 큰 터번을 쓴 사람
-function turban(p, x, y, size, ink, { trim = INK.bronze, cloth = INK.snow, cap = INK.rome, plume = null, beard = null, long = 1, tall = false, lift = 0, ...more } = {}) {
+export function turban(p, x, y, size, ink, { trim = INK.bronze, cloth = INK.snow, cap = INK.rome, plume = null, beard = null, long = 1, tall = false, lift = 0, ...more } = {}) {
   person(p, x, y, size, ink, { skin: INK.tan, robe: true, hat: cloth, wear: more.back ? undefined : caftan(x, y + lift * size, size, trim, more.sit), ...more });
   const at = (dx, dy) => [x + dx * size, y + (dy + lift) * size];
   if (beard && !more.back) bristle(p, x, y + lift * size, size, beard, long);
@@ -39,7 +39,7 @@ function turban(p, x, y, size, ink, { trim = INK.bronze, cloth = INK.snow, cap =
 const sultan = (p, x, y, size, { age = 0, ...more } = {}) => turban(p, x, y, size, more.ink ?? INK.osman, { plume: INK.snow, beard: [INK.hair, INK.iron, INK.snow][age], long: 1 + age, ...more });
 const vizier = (p, x, y, size, ink, more = {}) => turban(p, x, y, size, ink, { tall: true, beard: INK.hair, cap: ink, ...more });
 // 뒤로 늘어진 흰 모자의 예니체리
-function janissary(p, x, y, size, ink = INK.osman, { gun = false, ...more } = {}) {
+export function janissary(p, x, y, size, ink = INK.osman, { gun = false, ...more } = {}) {
   const at = (dx, dy) => [x + dx * size, y + dy * size];
   if (gun) p.paint(limb(...at(5.4, -28), 0.5 * size, ...at(5, -6), 0.6 * size), INK.iron, { tone: 0.8 }).paint(limb(...at(5.1, -12), 0.8 * size, ...at(5, -2), 1.2 * size), INK.leather, { tone: 0.6 });
   p.paint(curve([at(1, -29), at(4.6, -28), at(6.4, -23), at(6, -15), at(4, -15), at(3.6, -22)]), INK.snow, { tone: 0 });
@@ -66,7 +66,7 @@ function knight(p, x, y, size, { beard = INK.snow, hat = INK.snow, ...more } = {
 // ---- 장소와 물건
 
 // 무늬 타일을 두른 궁의 방. 아치 창과 낮은 자리가 있다.
-function divan({ night = false, back = INK.water, seat = INK.rome, tile = INK.water } = {}) {
+export function divan({ night = false, back = INK.water, seat = INK.rome, tile = INK.water } = {}) {
   const p = new Pixels();
   p.paint(FULL, INK.cream, { tone: night ? -1.5 : -0.5, detail: (x, y) => 0.8 - Math.hypot(x - 48, y - 34) / 40 });
   for (const x of [26, 48, 70]) {
@@ -81,7 +81,7 @@ function divan({ night = false, back = INK.water, seat = INK.rome, tile = INK.wa
   p.paint(flat(0, 52.6, SIZE, 44), seat, { tone: night ? -0.9 : -0.3, detail: (x, y) => (Math.abs((x % 12) - 6) + Math.abs((y % 10) - 5) < 2 ? 1.6 : Math.abs((x % 12) - 6) + Math.abs((y % 10) - 5) < 3 ? -1 : 0) });
   return p;
 }
-const cushion = (p, x, y, w, ink) => p.paint(curve([[x - w, y], [x - w * 1.04, y - 4], [x - w * 0.8, y - 7], [x + w * 0.8, y - 7], [x + w * 1.04, y - 4], [x + w, y]]), ink, { tone: 0.6, detail: (px) => (Math.floor(px) % 6 === 0 ? -0.8 : 0.2) }).paint(ellipse(x - w, y - 5, 1, 1), INK.bronze, { tone: 1 }).paint(ellipse(x + w, y - 5, 1, 1), INK.bronze, { tone: 1 });
+export const cushion = (p, x, y, w, ink) => p.paint(curve([[x - w, y], [x - w * 1.04, y - 4], [x - w * 0.8, y - 7], [x + w * 0.8, y - 7], [x + w * 1.04, y - 4], [x + w, y]]), ink, { tone: 0.6, detail: (px) => (Math.floor(px) % 6 === 0 ? -0.8 : 0.2) }).paint(ellipse(x - w, y - 5, 1, 1), INK.bronze, { tone: 1 }).paint(ellipse(x + w, y - 5, 1, 1), INK.bronze, { tone: 1 });
 // 금실로 꾸민 술탄의 큰 천막. 앞자락이 걷혀 있다.
 function royalTent(p, x, y, size, { ink = INK.osman, open = true, tone = 0.3 } = {}) {
   const at = (dx, dy) => [x + dx * size, y + dy * size];
@@ -94,7 +94,7 @@ function royalTent(p, x, y, size, { ink = INK.osman, open = true, tone = 0.3 } =
   p.paint(limb(...at(0, -31), 0.5 * size, ...at(0, -35), 0.4 * size), INK.bronze, { tone: 1 }).paint(ellipse(...at(0, -34), 1.2 * size, 1.2 * size), INK.bronze, { tone: 1.2 });
 }
 // 말총을 단 깃대
-const tug = (p, x, y, h, tone = 0.6) => {
+export const tug = (p, x, y, h, tone = 0.6) => {
   p.paint(limb(x, y, 0.6, x, y - h, 0.6), INK.rome, { tone });
   for (const [dx, long] of [[-2.6, 11], [2.6, 12], [0, 14]]) p.paint(curve([[x + dx * 0.4 - 0.8, y - h + 2], [x + dx - 1.4, y - h + 6], [x + dx * 1.2 - 1, y - h + long], [x + dx * 1.2 + 0.8, y - h + long - 1.6], [x + dx + 1.4, y - h + 6], [x + dx * 0.4 + 0.8, y - h + 2]]), INK.horse, { tone: 0.3 - Math.abs(dx) * 0.1, detail: (px) => (Math.floor(px * 2) % 3 === 0 ? -0.9 : 0.3) });
   p.paint(limb(x - 2, y - h + 1.6, 0.8, x + 2, y - h + 1.6, 0.8), INK.bronze, { tone: 0.8 }).paint(ellipse(x, y - h - 1, 1.8, 2), INK.bronze, { tone: 1.2 });
@@ -161,10 +161,10 @@ function fortress(p, x, y, size, { burning = false, tone = 0 } = {}) {
   for (const [dx, w, h] of [[-24, 6, 20], [0, 7, 28], [24, 6, 19]]) p.paint(flat(...at(dx - w, -h), w * 2 * size, h * size), INK.tribe, { tone: tone + 0.1, detail: (px, py) => (Math.floor(py / size) % 3 === 0 ? -0.6 : 0.1) }).paint(shape([at(dx - w - 1, -h + 0.6), at(dx, -h - 9), at(dx + w + 1, -h + 0.6)], { round: 0.1 }), burning ? INK.black : INK.roof, { tone: tone + 0.2 }).paint(flat(...at(dx - 1.2, -h + 5), 2.4 * size, 4 * size), burning ? INK.jin : INK.black, { tone: burning ? 1.6 : 0 });
   p.paint(curve([at(-4, 0), at(-4, -7), at(0, -10), at(4, -7), at(4, 0)]), INK.black, { tone: 0.4 });
 }
-const mud = (p, top, tone = -0.4) => p.paint(flat(0, top, SIZE, SIZE - top), INK.leather, { tone, detail: (x, y) => (cloud(x * 0.6, y * 2, 10, 5) - 0.5) * 2.4 });
-const daylight = () => sky(INK.far, (y) => 1.6 + y / 34);
-const dusk = () => sky(INK.dawn, (y) => y / 24);
-const gloom = () => sky(INK.roof, (y) => 0.8 + y / 44);
+export const mud = (p, top, tone = -0.4) => p.paint(flat(0, top, SIZE, SIZE - top), INK.leather, { tone, detail: (x, y) => (cloud(x * 0.6, y * 2, 10, 5) - 0.5) * 2.4 });
+export const daylight = () => sky(INK.far, (y) => 1.6 + y / 34);
+export const dusk = () => sky(INK.dawn, (y) => y / 24);
+export const gloom = () => sky(INK.roof, (y) => 0.8 + y / 44);
 // 돌무덤과 터번을 얹은 관
 const coffin = (p, x, y, w, ink = INK.leaf) => p.paint(shape([[x - w, y], [x - w * 0.86, y - 8], [x, y - 11], [x + w * 0.86, y - 8], [x + w, y]], { round: 0.1 }), ink, { tone: 0.4, detail: (px, py) => (Math.floor(py - y + 40) % 5 === 0 ? 0.9 : -0.1) }).paint(limb(x - w, y - 0.4, 0.8, x + w, y - 0.4, 0.8), INK.bronze, { tone: 0.8 });
 // 석류처럼 배가 부른 악기

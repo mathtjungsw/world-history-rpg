@@ -11,7 +11,7 @@ export { rider };
 const field = (p, top, ink = INK.grass, tone = -0.4) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => (cloud(x * 0.7, y * 1.6, 12, 2) - 0.5) * 2 });
 
 // 펠트를 두른 둥근 천막. (x, y)는 바닥의 가운데다.
-function ger(p, x, y, size, team = INK.mongol, tone = 0) {
+export function ger(p, x, y, size, team = INK.mongol, tone = 0) {
   const at = (dx, dy) => [x + dx * size, y + dy * size];
   p.paint(shape([at(-17, -12), at(17, -12), at(18, 0), at(-18, 0)], { round: 0.4 }), INK.cream, { tone: tone + 0.1, detail: (px) => (Math.floor(px) % 6 === 0 ? -0.8 : 0) });
   p.paint(curve([at(-19, -11), at(-12, -19), at(-3, -23), at(3, -23), at(12, -19), at(19, -11), at(0, -9)], { round: 0.6 }), INK.cream, { tone: tone + 0.6 });

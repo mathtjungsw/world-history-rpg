@@ -802,6 +802,49 @@ function belisarius(p, team) {
   p.paint(limb(42, 45, 4.6, hand[0] - 5, hand[1] + 3, 3.6), INK.cream, { tone: 0.6 }).paint(ellipse(hand[0], hand[1], 3.4, 3.2), INK.skin, { tone: 0.6 });
 }
 
+// ---- 티무르: 골진 금빛 투구와 붉은 수염, 구름무늬 깃을 두른 청록 갑옷, 쭉 뻗은 다친 다리, 말총을 단 철퇴, 붉은 술을 드리운 크림색 말
+
+function timurHead(p, team) {
+  p.paint(curve([[47, -7], [38, -16], [22, -17], [8, -8], [1, 8], [6, 25], [13, 12], [24, 2], [42, 0]]), INK.snow, { tone: 0.7, detail: plumeLine });
+  face(p);
+  beard(p, [[36, 39], [46, 45], [54, 43], [66, 37], [65, 50], [59, 64], [53, 70], [46, 59], [40, 49]], INK.ginger);
+  p.paint(limb(51, 42, 1.8, 44, 45, 1.3), INK.ginger, { tone: 0.8 }).paint(limb(57, 42, 1.8, 65, 44, 1.3), INK.ginger, { tone: 0.8 });
+  // 목과 귀를 덮는 사슬
+  p.paint(curve([[29, 26], [22, 38], [20, 53], [31, 57], [41, 51], [37, 40], [40, 28]]), INK.silver, { tone: -0.1, detail: (x, y) => ((Math.floor(x) + Math.floor(y / 2) * 2) % 4 === 0 ? -1.2 : 0.2) });
+  // 꼭대기로 모이는 골
+  p.paint(curve([[26, 26], [28, 14], [37, 3], [45, -5], [48, -12], [51, -5], [60, 3], [67, 13], [70, 25], [48, 25]]), INK.bronze, { tone: 0.9, detail: (x, y) => (Math.abs((((x - 48) / Math.max(4, (y + 20) * 0.5)) * 4 + 40) % 1) < 0.26 ? -1.5 : 0.3) });
+  p.paint(limb(26, 26, 3.4, 70, 25, 3.4), team, { tone: 1 });
+  for (const x of [34, 44, 66]) p.paint(ellipse(x, 25.8, 1.7, 1.7), INK.snow, { tone: 1.4 });
+  p.paint(ellipse(56, 24.6, 3, 3.4), INK.rome, { tone: 1.1 }).paint(ellipse(48, -13, 2.4, 2.8), INK.rome, { tone: 1 });
+}
+function timurBody(p, team) {
+  p.paint(curve([[32, 64], [64, 64], [69, 78], [48, 80], [27, 78]]), team, { tone: 0.2, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.1) }).paint(limb(28, 78, 1.8, 68, 78, 1.8), INK.bronze, { tone: 0.8 });
+  p.paint(curve([[34, 47], [62, 47], [66, 58], [64, 70], [32, 70], [30, 58]]), INK.bronze, { tone: 0.3, detail: (x, y) => { const row = Math.floor(y / 4); return y % 4 < 1 ? -1.5 : (x + (row % 2) * 2.5) % 5 < 1 ? -1 : 0.3; } });
+  p.paint(limb(31, 66, 2.6, 65, 66, 2.6), INK.rome, { tone: 0.6 }).paint(ellipse(48, 66, 3.6, 3.4), INK.bronze, { tone: 1.1 }).paint(ellipse(48, 66, 1.6, 1.6), INK.leaf, { tone: 1 });
+  // 구름무늬 깃
+  p.paint(curve([[27, 50], [36, 45], [48, 47], [60, 45], [69, 50], [67, 57], [59, 55], [55, 60], [48, 64], [41, 60], [37, 55], [29, 57]]), INK.snow, { tone: 0.8 });
+  p.paint(curve([[31, 50], [38, 47.6], [48, 49], [58, 47.6], [65, 50], [63, 53.6], [57, 52.6], [52, 57], [48, 60], [44, 57], [39, 52.6], [33, 53.6]]), team, { tone: 0.9, edge: false });
+}
+function timur(p, team) {
+  horse(p, team, INK.cream, { mane: INK.snow, cloth: INK.bronze });
+  // 목에 드리운 붉은 술
+  p.paint(limb(76, 47, 1.4, 72, 58, 1.4), INK.bronze, { tone: 0.8 }).paint(curve([[70, 57], [75, 57], [76, 67], [72, 71], [68, 66]]), INK.rome, { tone: 0.6, detail: (x) => (Math.floor(x) % 3 === 0 ? -1 : 0.3) });
+  p.place(0.76, 4, 3);
+  p.paint(curve([[36, 47], [22, 50], [6, 60], [-8, 78], [4, 81], [14, 76], [26, 82], [42, 70]]), INK.rome, { tone: 0.1, detail: (x, y) => (Math.floor(x * 0.7 + y * 0.4) % 7 < 1.6 ? -1 : 0.1) });
+  timurBody(p, team);
+  p.place();
+  // 굽혀지지 않는 다리를 앞으로 뻗었다
+  p.paint(limb(44, 56, 5, 60, 66, 3.8), INK.cream, { tone: 0.4 }).paint(limb(58, 65, 3.8, 66, 71, 3.2), INK.leather, { tone: 0.7 }).paint(ellipse(69, 72, 5, 3), INK.leather, { tone: 0.9 }).paint(limb(57, 62, 1.2, 60, 69, 1.2), INK.bronze, { tone: 1 });
+  p.place(0.67, 8.5, 9);
+  timurHead(p, team);
+  p.place();
+  // 말총을 단 철퇴를 치켜든 팔
+  p.paint(limb(72, 53, 1.9, 79, 20, 1.9), INK.rome, { tone: 0.6 });
+  p.paint(curve([[75, 25], [70, 32], [70, 41], [74, 36], [76, 42], [79, 35], [82, 39], [83, 30], [81, 24]]), INK.black, { tone: 0.9, detail: (x) => (Math.floor(x) % 3 === 0 ? -1.2 : 0.4) });
+  p.paint(ellipse(80, 14, 6.6, 7), INK.bronze, { tone: 1, detail: (x) => (Math.floor(x - 74) % 4 === 0 ? -1.4 : 0.4) }).paint(ellipse(81.6, 6, 1.9, 2.2), INK.bronze, { tone: 1.3 }).paint(limb(75, 22.6, 1.8, 82, 24, 1.8), INK.bronze, { tone: 1.2 });
+  p.paint(limb(53, 46, 4.6, 65, 52, 4.2), team, { tone: 0.7 }).paint(limb(65, 52, 3.4, 72, 48, 3.2), INK.bronze, { tone: 0.8 }).paint(ellipse(74, 46, 3.5, 3.4), INK.skin, { tone: 0.6 });
+}
+
 // ---- 잔 다르크: 투구를 쓰지 않은 짧은 검은 머리, 흰 갑옷과 금빛 겉옷, 백합을 뿌린 흰 깃발, 검은 말
 
 function lily(p, x, y, size = 1) {
@@ -1663,5 +1706,14 @@ export const HEROES = {
     },
     // 자주색 바탕에 그리스도의 첫 두 글자를 겹친 금빛 표. 동로마 군대의 깃발에 쓰던 무늬다.
     flag: { ink: INK.byzantium, edge: INK.bronze, mark: ['....##...', '....#.#..', '#...#.#.#', '.#..##.#.', '..#.#.#..', '...###...', '..#.#.#..', '.#..#..#.', '#...#...#', '....#....', '....#....'] },
+  },
+  timur: {
+    draw: timur,
+    bust(p, team) {
+      timurBody(p, team);
+      timurHead(p, team);
+    },
+    // 세 개의 동그라미. 사마르칸트에 다녀온 클라비호가 티무르의 표시라고 적었다.
+    flag: { ink: INK.timur, edge: INK.bronze, dots: INK.snow, mark: ['...###...', '...###...', '...###...', '.........', '.........', '.........', '###...###', '###...###', '###...###', '.........', '.........'] },
   },
 };
