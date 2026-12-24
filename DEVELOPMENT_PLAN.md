@@ -2049,6 +2049,12 @@ tests/
 - 열전을 더할 때는 `data/chronicles.js`에 `life`(태어나고 죽은 해, 기원전은 음수)와 `home`(지도에서 이름을 놓을 곳)을 적는다. 이름표의 자리는 `src/ui/atlas.js`가 겹치지 않게 정하고, `npm test`가 여러 화면 폭에서 확인한다. `home`이 어느 지역에도 들지 않으면 도구의 지역 목록을 고쳐 다시 만든다.
 - 자리: 유방은 패현, 항우는 군사를 일으킨 강동, 한니발은 카르타고, 이순신은 한산도, 칭기즈 칸은 몽골 초원, 알렉산드로스는 펠라, 카이사르는 로마, 이성계는 함흥, 조조는 허도, 나폴레옹은 파리, 이세민은 장안, 살라딘은 다마스쿠스, 잔 다르크는 동레미, 왕건은 송악, 오다 노부나가는 나고야, 조지 워싱턴은 마운트버넌, 유비는 탁현, 웰링턴은 더블린, 리처드는 푸아티에, 스키피오는 카이사르의 로마와 겹치지 않게 리테르눔, 견훤은 완산, 베르킨게토릭스는 게르고비아, 관우는 해현, 제갈량은 융중, 한신은 회음, 광개토대왕은 국내성, 김유신은 서라벌, 계백은 사비, 을지문덕은 평양, 강감찬은 태어난 금주(서울 낙성대), 시몬 볼리바르는 카라카스, 술레이만은 이스탄불, 벨리사리우스는 태어난 게르마니아(지금의 불가리아 사파레바바냐), 티무르는 태어난 케시(지금의 우즈베키스탄 샤흐리삽스), 쩐흥다오는 살고 묻힌 반끼엡(지금의 베트남 끼엡박), 바부르는 태어난 안디잔, 히데요시는 성을 쌓은 오사카, 넬슨은 태어난 노퍽의 버넘소프, 투트모세 3세는 테베다. 이름표에는 짧은 이름(`short`)이 있으면 그것을 쓴다. 시몬 볼리바르는 ‘볼리바르’, 광개토대왕은 ‘광개토’, 오다 노부나가는 ‘노부나가’로 적어 좁은 화면에 들어간다. 지도는 폭 600보다 좁으면 작은 이름표를 쓴다. 이름표가 끝내 겹치면 점에서 더 먼 자리까지 넓혀 처음부터 다시 놓는다.
 
+이야기 화면 (2026-12-24에 배경을 다 보여 주는 것을 사용자가 정했다. 배치는 Claude 제안이다.)
+
+- 배경 그림은 자르지 않고 글 상자 위에 통째로 보여 준다. 남는 자리에는 같은 그림을 흐리고 어둡게 깐다.
+- 글의 줄 수에 따라 그림의 크기가 되도록 바뀌지 않게 글 상자의 높이를 미리 잡아 둔다. 작은 휴대폰에서 선택지가 나오면 그림이 조금 줄어든다.
+- 가로로 든 휴대폰에서는 왼쪽에 그림, 오른쪽에 글을 둔다. 전투 중의 대화는 예전처럼 맵 위 아래쪽에 겹친다.
+
 ## 7. 도트 그림
 
 - 모든 그림은 `src/art/`의 코드가 그린다. 색은 `palette.js`, 지형은 `terrain.js`, 유닛은 `units.js`, 초상화는 `portraits.js`와 `portraits-west.js`(지중해 쪽 인물), `portraits-joseon.js`(이순신 편), `portraits-mongol.js`(칭기즈 칸 편), `portraits-alexander.js`(알렉산드로스 편), `portraits-caesar.js`(카이사르 편), `portraits-goryeo.js`(이성계 편), `portraits-caocao.js`(조조 편), `portraits-napoleon.js`(나폴레옹 편), `portraits-tang.js`(이세민 편), `portraits-saladin.js`(살라딘 편), `portraits-jeanne.js`(잔 다르크 편), `portraits-wanggeon.js`(왕건 편), `portraits-nobunaga.js`(오다 노부나가 편), `portraits-washington.js`(조지 워싱턴 편), `portraits-liubei.js`(유비 편), `portraits-wellington.js`(웰링턴 편), `portraits-richard.js`(리처드 편), `portraits-scipio.js`(스키피오 편), `portraits-gyeonhwon.js`(견훤 편), `portraits-vercingetorix.js`(베르킨게토릭스 편), `portraits-guanyu.js`(관우 편), `portraits-zhugeliang.js`(제갈량 편), `portraits-hanxin.js`(한신 편), `portraits-gwanggaeto.js`(광개토대왕 편), `portraits-gimyusin.js`(김유신 편), `portraits-gyebaek.js`(계백 편), `portraits-eulji.js`(을지문덕 편), `portraits-ganggamchan.js`(강감찬 편), `portraits-bolivar.js`(시몬 볼리바르 편), `portraits-suleiman.js`(술레이만 편), `portraits-belisarius.js`(벨리사리우스 편), `portraits-timur.js`(티무르 편), `portraits-tranhungdao.js`(쩐흥다오 편), `portraits-babur.js`(바부르 편), `portraits-hideyoshi.js`(도요토미 히데요시 편), `portraits-nelson.js`(허레이쇼 넬슨 편), `portraits-thutmose.js`(투트모세 3세 편), 함께 쓰는 얼굴과 갑옷은 `portrait-parts.js`에 있다.
@@ -2312,6 +2318,7 @@ tests/
 | 59 (구현함) | 허레이쇼 넬슨 편 | 전투 22개를 이어서 완주하고, 난이도 기준(14단계)을 지킴 |
 | 60 (구현함) | 투트모세 3세 편 | 전투 20개를 이어서 완주하고, 난이도 기준(14단계)을 지킴 |
 | 61 (구현함) | 지역으로 나눈 지도보기 | 휴대폰과 PC에서 지역과 인물 이름이 겹치지 않고, 지역을 눌러 확대하고 돌아올 수 있음 |
+| 62 (구현함) | 이야기 배경 다 보이기 | 휴대폰 세로·가로와 PC에서 배경이 잘리거나 글 상자에 가리지 않음 |
 | 21 | 앞 다섯 열전의 전투 늘리기 | 기록에 남은 전투를 더해도 예전 저장을 이어서 할 수 있고, 난이도 기준(14단계)을 지킴 |
 
 ## 9. 주의할 점

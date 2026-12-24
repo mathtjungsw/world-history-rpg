@@ -35,7 +35,7 @@ startApp({
     profile: { dialog: $('profile'), art: $('profile-art'), name: $('profile-name'), marks: $('profile-marks'), facts: $('profile-facts'), close: $('profile-close') },
     menu: { dialog: $('menu'), title: $('menu-title'), text: $('menu-text'), choices: $('menu-choices') },
     story: {
-      root: $('story'), scene: $('scene'), speaker: $('speaker'), name: $('speaker-name'), source: $('source'),
+      root: $('story'), scene: $('scene'), haze: $('scene-haze'), speaker: $('speaker'), name: $('speaker-name'), source: $('source'),
       line: $('line'), choices: $('choices'), next: $('next'), skip: $('skip'), menu: $('story-menu'),
     },
     muster: {
