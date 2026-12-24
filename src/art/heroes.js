@@ -1,4 +1,5 @@
 import { INK } from './palette.js';
+import { tocapu, weathered } from './units-inca.js';
 import { deep, mudcloth, quilted } from './units-mande.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
 import { gun } from './units-modern.js';
@@ -1752,6 +1753,60 @@ function sundiata(p, team) {
   p.recolor(deep);
 }
 
+// ---- 파차쿠티: 퓨마의 머리 가죽, 이마의 붉은 술과 금판, 가슴에 건 해의 거울, 바둑판무늬 옷, 자루가 긴 청동 도끼, 해 깃발
+// 퓨마의 가죽과 도끼, 거울은 책에 나오고, 왕의 붉은 술도 그대로 따랐다. 생김새와 무늬는 게임용 각색이다.
+
+function pachacutiHead(p) {
+  // 뒤로 늘어진 퓨마의 가죽과 앞발
+  p.paint(curve([[30, 18], [20, 28], [15, 46], [18, 62], [28, 64], [34, 48], [38, 30]]), INK.ginger, { tone: 0.2, detail: (x, y) => (Math.floor(x * 0.7 + y) % 5 === 0 ? -0.8 : 0.2) });
+  face(p);
+  p.paint(curve([[29, 36], [28, 24], [38, 18], [36, 32], [35, 44], [29, 44]]), INK.hair, { tone: 0.5 });
+  p.paint(ellipse(35, 43, 4.6, 5), INK.bronze, { tone: 1.4 }).paint(ellipse(35, 43, 2, 2.2), INK.bronze, { tone: -0.3 });
+  // 왕의 붉은 술(마스카파이차)과 금판
+  p.paint(shape([[43, 23], [67, 21], [66, 29], [44, 31]], { round: 0.2 }), INK.rome, { tone: 0.7, detail: (x) => (Math.floor(x) % 3 === 0 ? -1.5 : 0.6) });
+  p.paint(limb(31, 24, 2.6, 70, 20, 2.6), INK.bronze, { tone: 1.2 });
+  // 이마 위로 올라앉은 퓨마의 얼굴: 귀, 눈, 코, 윗니
+  for (const [x, y] of [[33, 3], [58, 0]]) p.paint(ellipse(x, y, 6, 6.4), INK.ginger, { tone: 0.4 }).paint(ellipse(x + 0.6, y + 1, 3, 3.4), INK.jujube, { tone: 0.2 });
+  p.paint(curve([[27, 20], [27, 8], [36, 0], [52, -2], [66, 3], [76, 12], [75, 19], [62, 20], [46, 21], [34, 24]]), INK.ginger, { tone: 0.6 });
+  p.paint(curve([[60, 9], [70, 9], [79, 13], [78, 20], [68, 21], [60, 18]]), INK.cream, { tone: 0.6 }).paint(ellipse(76, 12, 3.6, 2.8), INK.black, { tone: 0.4 });
+  p.paint(ellipse(58, 9, 3.4, 2.8, -14), INK.yellow, { tone: 1.4 }).paint(ellipse(59, 9, 1.4, 2.4), INK.black, { tone: -1 });
+  p.line(INK.leather, 0, 53, 4, 62, 5, 2);
+  for (const x of [66, 73]) p.paint(shape([[x - 2, 20], [x + 2, 20], [x + 0.4, 26]], { round: 0.2 }), INK.snow, { tone: 1.2 });
+}
+function pachacutiBody(p, team) {
+  p.paint(curve([[34, 48], [62, 48], [67, 62], [70, 79], [58, 81], [48, 79], [38, 81], [26, 79], [30, 62]]), team, { tone: 0.3, detail: tocapu });
+  p.paint(limb(28, 77, 2.2, 69, 77, 2.2), INK.yellow, { tone: 0.8 });
+  p.paint(limb(31, 67, 3, 66, 67, 3), INK.snow, { tone: 0.6, detail: (x) => (Math.floor(x) % 6 < 3 ? -2.6 : 0.4) });
+  // 해의 거울
+  for (let k = 0; k < 12; k += 1) {
+    const a = (k / 12) * Math.PI * 2;
+    p.paint(limb(50 + Math.cos(a) * 7, 57 + Math.sin(a) * 7, 1.8, 50 + Math.cos(a) * 11.4, 57 + Math.sin(a) * 11.4, 0.8), INK.bronze, { tone: 1.2 });
+  }
+  p.paint(ellipse(50, 57, 7.6, 7.6), INK.bronze, { tone: 1.2 }).paint(ellipse(50, 57, 5, 5), INK.snow, { tone: 1 }).line(INK.snow, 4, 48, 59, 52, 55, 1);
+  // 목에 엇건 퓨마의 앞발
+  p.paint(limb(36, 48, 3.6, 41, 56, 3), INK.ginger, { tone: 0.6 }).paint(limb(63, 48, 3.6, 60, 55, 3), INK.ginger, { tone: 0.3 });
+}
+function pachacuti(p, team) {
+  p.paint(curve([[38, 46], [24, 52], [13, 68], [9, 82], [18, 79], [24, 84], [34, 78], [46, 60]]), INK.rome, { tone: -0.3, detail: (x) => (Math.floor(x + 2) % 8 < 2 ? -0.9 : 0) });
+  // 바람에 말려 올라간 퓨마의 꼬리
+  p.paint(limb(24, 62, 3, 10, 58, 2.6), INK.ginger, { tone: 0.3 }).paint(limb(10, 58, 2.6, 5, 46, 2.4), INK.ginger, { tone: 0.3 }).paint(ellipse(5, 43, 3.4, 4.4), INK.leather, { tone: 0.4 });
+  legs(p);
+  for (const x of [41, 57]) p.paint(limb(x - 4, 80, 2.2, x + 4, 80, 2.2), INK.bronze, { tone: 1 });
+  pachacutiBody(p, team);
+  // 자루가 긴 청동 도끼. 자루 끝에 깃을 달았다.
+  p.paint(limb(68, 85, 2.2, 82, 24, 2.2), INK.horse, { tone: 0.9 });
+  p.paint(curve([[80, 27], [88, 22], [97, 19], [98, 32], [94, 45], [86, 41], [78, 38]]), INK.bronze, { tone: 1 }).line(INK.bronze, 4, 95, 22, 94, 41, 2).paint(shape([[80, 27], [72, 26], [71, 35], [78, 37]], { round: 0.4 }), INK.bronze, { tone: 0.5 });
+  for (const [x, y, ink] of [[77, 46, INK.yellow], [80, 49, INK.rome], [74, 50, INK.snow]]) p.paint(ellipse(x, y, 2.4, 5, 16), ink, { tone: 0.8 });
+  pachacutiHead(p);
+  p.paint(limb(37, 53, 5.6, 28, 63, 4.6), INK.skin, { tone: -0.1 }).paint(limb(30, 60, 4.8, 28.6, 62, 4.6), INK.bronze, { tone: 1 });
+  // 왼손의 네모 방패
+  p.paint(shape([[16, 56], [36, 56], [36, 76], [16, 76]], { round: 0.35 }), INK.yellow, { tone: 0.4 }).paint(shape([[19, 59], [33, 59], [33, 73], [19, 73]], { round: 0 }), team, { tone: 0.3 });
+  p.paint(ellipse(26, 66, 5, 5), INK.bronze, { tone: 1.3 });
+  arm(p, INK.skin, [62, 53], [73, 63]);
+  p.paint(limb(68, 58.6, 4.8, 70, 60.4, 4.8), INK.bronze, { tone: 1.1 });
+  p.recolor(weathered);
+}
+
 // ---- 을지문덕: 두 깃을 꽂은 자줏빛 비단 관, 흰 점무늬의 검푸른 겉옷, 창 대신 든 큰 붓, 바람에 펼쳐진 시 두루마리, 물결 깃발
 
 function euljiHead(p) {
@@ -2403,6 +2458,16 @@ export const HEROES = {
     },
     // 갈기를 세운 사자의 얼굴. ‘자타’는 사자라는 뜻이다.
     flag: { ink: INK.mali, edge: INK.rome, mark: ['#.#.#.#.#', '.#######.', '##.....##', '.#.#.#.#.', '##.....##', '.#..#..#.', '##.###.##', '.##.#.##.', '#.#####.#', '..#.#.#..'] },
+  },
+  pachacuti: {
+    draw: pachacuti,
+    bust(p, team) {
+      pachacutiBody(p, team);
+      pachacutiHead(p);
+      p.recolor(weathered);
+    },
+    // 사방으로 빛을 뻗은 해의 얼굴
+    flag: { ink: INK.inca, edge: INK.yellow, mark: ['....#....', '#...#...#', '.#.###.#.', '..#####..', '.##.#.##.', '#########', '.##...##.', '..#####..', '.#.###.#.', '#...#...#', '....#....'] },
   },
   babur: {
     draw: babur,

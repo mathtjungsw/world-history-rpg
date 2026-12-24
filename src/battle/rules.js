@@ -178,6 +178,13 @@ export const SIDES = {
   hillfolk: { name: '산 사람들' },
   diaghan: { name: '디아간' },
   kita: { name: '키타' },
+  // 파차쿠티 편. 신치는 전쟁 때 뽑는 고을의 우두머리다
+  inca: { name: '잉카' },
+  chanca: { name: '찬카' },
+  panaka: { name: '우르코 편' },
+  sinchi: { name: '신치들' },
+  soras: { name: '소라스' },
+  colla: { name: '코야' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

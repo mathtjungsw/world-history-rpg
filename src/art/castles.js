@@ -410,8 +410,67 @@ STYLES.mud = {
   ],
 };
 
+// 안데스의 성: 크기가 다른 돌을 빈틈없이 맞물린 담, 위가 좁은 사다리꼴 문과 창, 두꺼운 초가지붕. 쿠스코에 남은 담을 떠올렸다.
+const fitted = (x, y) => {
+  // 돌마다 높이와 이음매가 조금씩 어긋난다
+  const row = Math.floor((y + Math.sin(x * Math.PI / 16) * 1.6) / 11);
+  const across = x + row * 7 + Math.sin(y * 0.4 + row) * 1.4;
+  const wide = row % 3 === 1 ? 16 : 12;
+  const [u, v] = [((across % wide) + wide) % wide, (((y + Math.sin(x * Math.PI / 16) * 1.6) % 11) + 11) % 11];
+  if (u < 1.1 || v < 1.1) return -1.7;
+  // 이음매 쪽으로 둥글게 부푼 돌
+  return 0.9 - Math.abs(u - wide / 2) / wide * 1.3 - v * 0.09 + (cloud(x, y, 6, 4) - 0.5) * 0.5;
+};
+const trapeze = (p, x, y, w, h, ink, tone = 0) => p.paint(poly([[x - w * 0.72, y], [x + w * 0.72, y], [x + w, y + h], [x - w, y + h]]), ink, { tone });
+const straw = (p, x, y, half, high) => {
+  p.paint(shape([[x - half, y + high], [x - half * 0.56, y], [x + half * 0.56, y], [x + half, y + high]], { round: 0.5 }), INK.bamboo, { tone: 0.3, detail: (a, b) => (Math.floor(a * 1.1 + Math.sin(b * 0.4) * 2 + 60) % 4 === 0 ? -1.1 : 0.2) - (b - y) / high * 0.5 });
+  p.paint(limb(x - half * 0.56, y + 1, 2.4, x + half * 0.56, y + 1, 2.4), INK.bamboo, { tone: 0.9 });
+};
+STYLES.inca = {
+  ink: INK.stone,
+  tone: 0,
+  detail: fitted,
+  merlon: (p, x) => p.paint(shape([[x - 2, 28], [x - 2, 21], [x + 9, 21], [x + 9, 28]], { round: 0.6 }), INK.stone, { tone: 0.6 }),
+  band(p) { for (let x = 12; x < SIZE; x += 24) trapeze(p, x, 47, 4.6, 14, INK.black, 0.4); },
+  tower(p, x) {
+    p.paint(shape([[x + 3, 16], [x + 23, 16], [x + 27, 90], [x - 1, 90]], { round: 0.5 }), INK.stone, { tone: 0.2, detail: fitted });
+    p.paint(flat(x + 1, 13, 24, 5, -0.4), INK.stone, { tone: 0.9 });
+    trapeze(p, x + 13, 34, 4.4, 13, INK.black, 0.3);
+    p.line(INK.stone, 4, x + 9, 33, x + 17, 33, 2);
+  },
+  gate(p, x) {
+    p.paint(shape([[x - 20, 14], [x + 20, 14], [x + 25, 90], [x - 25, 90]], { round: 0.3 }), INK.stone, { tone: 0.4, detail: fitted });
+    p.paint(flat(x - 22, 11, 44, 6, -0.4), INK.stone, { tone: 1 });
+    trapeze(p, x, 34, 16, 56, INK.stone, -0.9);
+    trapeze(p, x, 39, 12, 51, INK.leather, -0.1);
+    p.paint(flat(x - 15, 30, 30, 7, -0.3), INK.stone, { tone: 1 }).line(INK.leather, -1, x, 40, x, 89);
+    // 문 위의 황금 해
+    p.paint(ellipse(x, 23, 5, 5), INK.bronze, { tone: 1.4 });
+  },
+  houses: [
+    // 황금 띠를 두른 태양의 집
+    (p) => {
+      p.paint(shape([[18, 42], [78, 42], [82, 87], [14, 87]], { round: 0.1 }), INK.stone, { tone: 0.3, detail: fitted });
+      straw(p, 48, 8, 42, 36);
+      p.paint(flat(16, 47, 64, 5, -0.2), INK.bronze, { tone: 1.2, detail: (x) => (Math.floor(x) % 8 === 0 ? -1.4 : 0.2) });
+      trapeze(p, 48, 59, 9, 28, INK.black, 0.2);
+      p.paint(flat(38, 55, 20, 5, -0.3), INK.stone, { tone: 1 });
+      for (const x of [27, 69]) trapeze(p, x, 60, 4.4, 12, INK.black, 0.3);
+    },
+    // 초가지붕의 집과 옥수수 더미
+    (p) => {
+      p.paint(shape([[17, 52], [61, 52], [64, 87], [14, 87]], { round: 0.1 }), INK.stone, { tone: -0.1, detail: fitted });
+      straw(p, 39, 18, 33, 36);
+      trapeze(p, 38, 62, 7, 25, INK.black, 0.2);
+      trapeze(p, 55, 62, 3, 9, INK.black, 0.3);
+      p.paint(curve([[68, 87], [68, 72], [74, 64], [82, 72], [84, 87]]), INK.adobe, { tone: 0.3 });
+      for (const [x, y] of [[71, 84], [77, 84], [83, 84], [74, 78], [80, 78], [77, 72]]) p.paint(ellipse(x, y, 2.6, 4, 20), INK.yellow, { tone: 0.6 });
+    },
+  ],
+};
+
 // 성 안의 자리에 돌려 쓰는 건물 번호. 큰 건물(0)은 드물고 집은 흔하다.
-export const HOUSES = { west: [0, 1, 2, 2], classic: [0, 1, 1, 1], islam: [0, 1, 1], levant: [0, 1, 1, 1], indic: [0, 1, 1, 1], timber: [0, 1, 1, 1], mud: [0, 1, 1, 1] };
+export const HOUSES = { west: [0, 1, 2, 2], classic: [0, 1, 1, 1], islam: [0, 1, 1], levant: [0, 1, 1, 1], indic: [0, 1, 1, 1], timber: [0, 1, 1, 1], mud: [0, 1, 1, 1], inca: [0, 1, 1, 1] };
 
 // sides는 이웃 여덟 칸(위부터 시계 방향), pick은 건물 번호다.
 export function castle(sides, name, pick = 0) {
