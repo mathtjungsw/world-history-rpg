@@ -100,6 +100,7 @@ export const SIDES = {
   nanzhong: { name: '남중' },
   zhao: { name: '조' },
   baekje: { name: '백제' },
+  bidam: { name: '비담군' },
   yamato: { name: '왜' },
   gaya: { name: '가야' },
   khitan: { name: '거란' },

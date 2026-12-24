@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편, 김유신 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 맵 타일, 유닛, 초상화 모두 96×96 코드 생성 도트로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,9 +12,20 @@
 
 ## 작업 기록
 
+### 2026-12-24 Claude: 김유신 편
+
+- 브랜치: `claude/gimyusin` (아직 main에 병합하지 않았다)
+- 새 파일: data/scenario-gimyusin.js, data/battles/gimyusin/, data/stories/gimyusin/, data/bios/gimyusin.js, src/art/portraits-gimyusin.js, src/art/scenes-gimyusin.js
+- 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, data/battles/liubei/kit.js와 src/battle/rules.js(비담군 진영), src/art/의 heroes.js, headgear.js, palette.js, portraits.js, scenes.js, tests/scenario.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 다음 열전으로 김유신을 만든다.
+- 내용: 전투 17개와 이야기 31개, 새 장수 53명, 초상화 71종, 배경 31종, 비담군 진영, 신라의 고깔 관모와 새 날개 투구, 김유신 전용 전투 그림과 북두칠성 깃발. 신라 진영의 새 모자는 견훤 편과 광개토대왕 편처럼 신라군이 나오는 다른 열전에도 보인다.
+- 난이도: 추천 구성으로 자동 전투를 돌리면 10~29번 지고 이긴다(기준 10~45번). 직접 조작은 사용자 결정에 따라 점검하지 않았다.
+- 검증: 시험 158개 통과. 전투 17개를 화면에서 자동 전투로 이어서 완주했고, 장면과 전투 14곳을 세로·가로 화면으로, 새 초상화 71종과 배경 31종을 그림으로 확인했다. 열전 선택의 세 가지 보기와 도감을 확인했다. 이야기 자료와 배경은 다른 열전 26개가 main과 같다. 답변 안의 기록 문장 네 곳을 선택지 밖으로 뺀 것은 화면 완주 뒤에 고쳤고, 시험으로만 확인했다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토, 본문을 받지 못한 『삼국유사』 권1, 『파한집』, 『삼국사기』 권28 확인.
+
 ### 2026-12-24 Claude: 광개토대왕 편
 
-- 브랜치: `claude/gwanggaeto` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/gwanggaeto` (PR #34로 main에 병합했고(5083cff) 공개 주소의 파일이 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-gwanggaeto.js, data/battles/gwanggaeto/, data/stories/gwanggaeto/, data/bios/gwanggaeto.js, src/art/portraits-gwanggaeto.js, src/art/scenes-gwanggaeto.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, data/battles/liubei/kit.js(새 진영의 부대 이름)와 src/battle/rules.js(백제·왜·가야·거란·동부여·후연 진영), src/art/의 heroes.js, headgear.js, palette.js, portraits.js, scenes.js, src/ui/atlas.js(지도보기), tests/scenario.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 다음 열전으로 광개토대왕을 만든다.
@@ -22,7 +33,7 @@
 - 난이도: 추천 구성으로 자동 전투를 돌리면 10~25번 지고 이긴다(기준 10~45번). 직접 조작은 사용자 결정에 따라 점검하지 않았다.
 - 지도보기: 열전이 스물여섯이 되어 몇몇 휴대폰 폭에서 이름표 둘이 겹쳐, 이름표를 조금 더 먼 자리까지 놓아 보게 하고 겹침이 남으면 더 풀게 했다. 좁은 화면에서는 지도 아래에 바다를 조금 더 그려, 창 밖 이름을 알리는 노란 단추가 이름표를 가리지 않는다. 폭 260~940을 4씩 늘려 가며 겹침이 없는 것을 확인했다.
 - 검증: 시험 157개 모두 통과. Chromium에서 휴대폰 세로·가로와 PC 크기를 번갈아 쓰며 모든 이야기가 화면에 들어가고, 전투 14개를 이긴 뒤 다음 단계로 이어지며, 끝에 레벨 1 광개토대왕을 얻는 것을 확인했다(전투 연결을 보려고 레벨을 높여 돌렸다). 지도보기와 연대보기, 도감도 보았다. 앞 스물다섯 열전의 순서와 전투 자료, 배경 그림은 main과 같다. 실제 휴대폰은 확인하지 않았다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토, 원문을 받지 못한 모두루 묘지·덕흥리 무덤·호우총 그릇의 글 확인.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견, 소개글 검토, 원문을 받지 못한 모두루 묘지·덕흥리 무덤·호우총 그릇의 글 확인.
 
 ### 2026-12-23 Claude: 한신 편
 
