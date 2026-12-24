@@ -42,6 +42,7 @@ import { steps as lakshmibaiSteps } from './scenario-lakshmibai.js';
 import { steps as guanyiwuSteps } from './scenario-guanyiwu.js';
 import { steps as cyrusSteps } from './scenario-cyrus.js';
 import { steps as chandraguptaSteps } from './scenario-chandragupta.js';
+import { steps as charlemagneSteps } from './scenario-charlemagne.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -667,5 +668,20 @@ export const chronicles = [
     note: '스승 차나키야와 함께 한 번은 크게 지고, 변두리부터 다시 시작해 난다를 무너뜨린다. 전투 아홉 번은 모두 찬드라굽타가 직접 이끈 싸움이다. 싸움을 자세히 적은 옛 기록은 거의 없어, 여러 책의 짧은 말과 전설 사이를 각색으로 이었다. 연극 『무드라락샤사』의 이야기는 소설로 표시했다.',
     saveKey: 'yeoljeon-chandragupta',
     steps: chandraguptaSteps,
+  },
+  {
+    id: 'charlemagne',
+    name: '카롤루스 대제',
+    short: '카롤루스',
+    years: '742?~814년',
+    life: [742, 814],
+    home: { name: '아헨', lon: 6.08, lat: 50.78 },
+    era: '8~9세기, 프랑크 카롤루스 왕조',
+    place: '아헨과 작센, 파비아와 로마, 엘베강과 다뉴브강',
+    about: '서유럽을 하나로 묶고 로마 황제의 관을 쓴 프랑크의 왕.',
+    side: 'karling',
+    note: '서른세 해의 작센 전쟁을 줄기로 이탈리아, 엘베강, 다뉴브강까지 나아간다. 전투 열다섯 번은 카롤루스가 직접 이끈 싸움이고, 그 가운데 발리강과의 싸움은 『롤랑의 노래』에 나오는 소설이다. 페르덴에서 저지른 학살도 숨기지 않고 이야기에 담았다.',
+    saveKey: 'yeoljeon-charlemagne',
+    steps: charlemagneSteps,
   },
 ];
