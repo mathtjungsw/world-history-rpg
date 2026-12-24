@@ -1,5 +1,5 @@
 import { INK } from './palette.js';
-import { SIZE, curve, ellipse, limb, noise, shape } from './pixels.js';
+import { SIZE, curve, ellipse, limb, noise, shape, foliage } from './pixels.js';
 import { banner, flakes, glitter, hut, ridge, sky, starry, waves } from './scene-parts.js';
 import { hall, pine } from './scenes-goryeo.js';
 import { court, field, person, sun, wall, woods } from './scenes-hellas.js';
@@ -11,7 +11,7 @@ import { flat } from './terrain.js';
 
 const blossom = (p, x, y, size) => {
   p.paint(limb(x, y, 2.4 * size, x + 2 * size, y - 20 * size, 1.6 * size), INK.leather, { tone: -0.2 });
-  for (const [dx, dy, r] of [[-9, -22, 9], [8, -24, 10], [0, -32, 10]]) p.paint(ellipse(x + dx * size, y + dy * size, r * size, r * 0.75 * size), INK.xia, { tone: 0.8, detail: (px, py) => (noise(Math.floor(px / 2), Math.floor(py / 2), 7) - 0.4) * 2.2 });
+  for (const [dx, dy, r] of [[-9, -22, 9], [8, -24, 10], [0, -32, 10]]) p.paint(ellipse(x + dx * size, y + dy * size, r * size, r * 0.75 * size), INK.xia, { tone: 0.8, detail: (px, py) => (foliage(px, py, 7) - 0.4) * 2.2 });
 };
 const river = (p, points) => p.paint(curve(points), INK.water, { tone: 0.2, detail: (x, y) => (Math.floor(y + Math.sin(x * 0.3) * 1.5) % 5 === 0 ? 1.2 : 0) });
 
@@ -23,7 +23,7 @@ export const LIUBEI = {
     field(p, 56, INK.grass, 0);
     hut(p, 24, 70, 1);
     p.paint(limb(66, 74, 3.4, 64, 34, 2.4), INK.leather, { tone: 0.2 });
-    p.paint(curve([[38, 36], [40, 24], [52, 13], [66, 10], [80, 14], [91, 25], [92, 36], [78, 40], [65, 37], [52, 41]]), INK.leaf, { tone: 0.6, detail: (x, y) => (noise(Math.floor(x / 2), Math.floor(y / 2), 5) - 0.45) * 2.4 });
+    p.paint(curve([[38, 36], [40, 24], [52, 13], [66, 10], [80, 14], [91, 25], [92, 36], [78, 40], [65, 37], [52, 41]]), INK.leaf, { tone: 0.6, detail: (x, y) => (foliage(x, y, 5) - 0.45) * 2.4 });
     for (let x = 6; x < 92; x += 8) p.paint(limb(x, 72, 1, x, 80, 1), INK.bamboo, { tone: 0.3 });
     p.paint(limb(2, 75, 0.9, 94, 75, 0.9), INK.bamboo, { tone: 0.5 });
     person(p, 58, 90, 0.75, INK.shu);
@@ -136,7 +136,7 @@ export const LIUBEI = {
     const p = starry();
     p.paint(ellipse(20, 20, 7, 7), INK.cream, { tone: 1.4 });
     ridge(p, INK.night, 58, 34, 4, 0.7);
-    p.paint(curve([[40, 78], [48, 52], [60, 42], [80, 40], [100, 46], [100, 82]]), INK.rock, { tone: -1, detail: (x, y) => (noise(Math.floor(x / 3), Math.floor(y / 2), 4) - 0.5) * 2 });
+    p.paint(curve([[40, 78], [48, 52], [60, 42], [80, 40], [100, 46], [100, 82]]), INK.rock, { tone: -1, detail: (x, y) => (foliage(x / 1.5, y, 4) - 0.5) * 2 });
     hall(p, 74, 44, 0.85, -0.7);
     p.paint(ellipse(74, 38, 4, 3.6), INK.dawn, { tone: 1.8, edge: false });
     banner(p, INK.shu, 52, 24, 26);

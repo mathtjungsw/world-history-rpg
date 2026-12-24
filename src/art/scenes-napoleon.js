@@ -1,8 +1,9 @@
 import { INK } from './palette.js';
-import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
+import { gown, modern as person, fallen } from './people.js';
+import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape, foliage } from './pixels.js';
 import { banner, camp, flakes, glitter, hut, ridge, sky, starry, waves } from './scene-parts.js';
 import { pine } from './scenes-goryeo.js';
-import { column, field, fire, house, palm, paving, person, sun, wall, woods } from './scenes-hellas.js';
+import { column, field, fire, house, palm, paving, sun, wall, woods } from './scenes-hellas.js';
 import { rider } from './scenes-steppe.js';
 import { FULL, flat } from './terrain.js';
 
@@ -11,25 +12,25 @@ import { FULL, flat } from './terrain.js';
 
 const rain = (p, seed) => { for (let i = 0; i < 70; i += 1) { const x = Math.floor(noise(i, 1, seed) * 96); const y = Math.floor(noise(i, 2, seed) * 90); p.line(INK.snow, 1, x, y, x - 2, y + 6, 1); } };
 
+// 가슴에 엇갈린 흰 띠
+export const crossbelts = (p, x, y, size) => { for (const side of [-1, 1]) p.paint(limb(x - side * 3 * size, y - 15.6 * size, 0.55 * size, x + side * 3 * size, y - 7 * size, 0.55 * size), INK.snow, { tone: 0.8 }); };
 // 이각모를 쓰고 회색 외투를 입은 사람
 function emperor(p, x, y, size, coat = INK.iron) {
-  person(p, x, y, size, coat, { tone: 0.7 });
-  p.paint(shape([[x - 1.6 * size, y - 16 * size], [x + 1.6 * size, y - 16 * size], [x + 2 * size, y - 5 * size], [x - 2 * size, y - 5 * size]], { round: 0.3 }), INK.snow, { tone: 0.6 });
+  // 한 손을 조끼에 넣은 모습
+  person(p, x, y, size, coat, { tone: 0.7, right: [1.2, -12], wear: () => p.paint(shape([[x - 1.6 * size, y - 16 * size], [x + 1.6 * size, y - 16 * size], [x + 2 * size, y - 5 * size], [x - 2 * size, y - 5 * size]], { round: 0.3 }), INK.snow, { tone: 0.6 }) });
   p.paint(curve([[x - 8 * size, y - 21.5 * size], [x - 4 * size, y - 26 * size], [x, y - 27.5 * size], [x + 4 * size, y - 26 * size], [x + 8 * size, y - 21.5 * size], [x, y - 23 * size]]), INK.black, { tone: 0.8 });
 }
 // 샤코나 곰털 모자를 쓴 병사
 function soldier(p, x, y, size, team, { fur = false, gun = true, tone = 0.3 } = {}) {
   if (gun) p.paint(limb(x + 5 * size, y - 30 * size, 0.7 * size, x + 5 * size, y - 3 * size, 0.9 * size), INK.leather, { tone: tone + 0.4 }).paint(limb(x + 5 * size, y - 36 * size, 0.4 * size, x + 5 * size, y - 30 * size, 0.6 * size), INK.steel, { tone: 1 });
-  person(p, x, y, size, team, { tone });
-  p.line(INK.snow, 4, Math.round(x - 3 * size), Math.round(y - 15 * size), Math.round(x + 3 * size), Math.round(y - 7 * size)).line(INK.snow, 4, Math.round(x + 3 * size), Math.round(y - 15 * size), Math.round(x - 3 * size), Math.round(y - 7 * size));
+  person(p, x, y, size, team, { tone, ...(gun ? { right: [5, -11] } : {}), wear: () => crossbelts(p, x, y, size) });
   if (fur) p.paint(ellipse(x, y - 26 * size, 4.6 * size, 5.4 * size), INK.leather, { tone: tone - 0.6 });
   else p.paint(shape([[x - 4.4 * size, y - 30 * size], [x + 4.4 * size, y - 30 * size], [x + 3.8 * size, y - 22 * size], [x - 3.8 * size, y - 22 * size]], { round: 0.3 }), INK.black, { tone: tone + 0.3 }).paint(ellipse(x, y - 32 * size, 1.4 * size, 2.4 * size), INK.rome, { tone: 0.8 });
 }
 const line = (p, team, xs, y, size, more) => xs.forEach((x) => soldier(p, x, y, size, team, more));
 // 옷자락이 넓은 부인
 export const dame = (p, x, y, size, ink, hair = INK.leather) => {
-  p.paint(curve([[x - 3 * size, y - 16 * size], [x + 3 * size, y - 16 * size], [x + 5 * size, y - 8 * size], [x + 9 * size, y], [x, y + 1.5 * size], [x - 9 * size, y], [x - 5 * size, y - 8 * size]]), ink, { tone: 0.6, detail: (px) => (Math.floor(px) % 4 === 0 ? -0.7 : 0.2) });
-  p.paint(ellipse(x, y - 20 * size, 3.4 * size, 3.8 * size), INK.pale, { tone: 0.5 }).paint(ellipse(x - 0.4 * size, y - 23 * size, 3.8 * size, 3 * size), hair, { tone: 0.6 }).paint(ellipse(x + 1.6 * size, y - 26 * size, 2.4 * size, 2 * size), hair, { tone: 0.8 });
+  gown(p, x, y, size, ink, hair);
 };
 // 바퀴 달린 대포
 export function gun(p, x, y, size, tone = 0) {
@@ -80,7 +81,7 @@ export function street(night, { warm = INK.sand } = {}) {
     for (let wy = top + 5; wy < 62; wy += 11) for (let wx = x + 3; wx < x + w - 3; wx += 6) p.dot(night && noise(wx, wy, 3) > 0.55 ? INK.dawn : INK.black, night && noise(wx, wy, 3) > 0.55 ? 4 : 2, wx, wy, 3, 6);
   }
   paving(p, 74, INK.stone, night ? -1.5 : -0.2);
-  p.paint(shape([[42, 60], [54, 60], [78, 98], [18, 98]], { round: 0 }), INK.stone, { tone: night ? -1 : 0.2, detail: (x, y) => (noise(Math.floor(x / 3), Math.floor(y / 2), 3) - 0.5) * 1.6 });
+  p.paint(shape([[42, 60], [54, 60], [78, 98], [18, 98]], { round: 0 }), INK.stone, { tone: night ? -1 : 0.2, detail: (x, y) => (foliage(x / 1.5, y, 3) - 0.5) * 1.6 });
   return p;
 }
 export const snowField = (p, top) => p.paint(flat(0, top, SIZE, SIZE - top), INK.snow, { tone: 0.2, detail: (x, y) => (cloud(x * 0.6, y * 1.8, 12, 4) - 0.5) * 1.8 });
@@ -138,7 +139,7 @@ export const NAPOLEON = {
     const p = new Pixels().paint(FULL, INK.sand, { tone: -0.7, detail: (x, y) => 1 - Math.hypot(x - 48, y - 40) / 34 });
     for (const x of [16, 48, 80]) p.paint(shape([[x - 12, 62], [x - 12, 26], [x, 12], [x + 12, 26], [x + 12, 62]], { round: 0.6 }), INK.water, { tone: 1.2 });
     for (const x of [0, 32, 64, 96]) column(p, x, 24, 40, 1.1, INK.cream, -0.1); paving(p, 66, INK.sand, -0.2);
-    for (const [x, y] of [[18, 78], [78, 78], [30, 92], [70, 93]]) p.paint(limb(x - 9, y, 3, x + 8, y, 3), INK.cream, { tone: -0.2 }).paint(ellipse(x + 11, y - 1, 3, 3), INK.tan);
+    for (const [x, y] of [[18, 78], [78, 78], [30, 92], [70, 93]]) { p.paint(limb(x - 11, y + 2, 1.6, x + 11, y + 2, 1.6), INK.bamboo, { tone: 0 }); fallen(p, x, y, 0.95, x % 4 ? INK.cream : INK.iron, { skin: INK.tan }); }
     emperor(p, 46, 86, 1, INK.france); person(p, 60, 84, 0.95, INK.black); return p;
   },
   desertMarch() { const p = sky(INK.dawn, (y) => 2 + y / 30); sun(p, 70, 16, 8); ridge(p, INK.sand, 50, 14, 6, 0.3); field(p, 54, INK.sand, 0.2); rider(p, 72, 74, 0.8, INK.cream, INK.leather); line(p, INK.france, [16, 28], 80, 0.7); rider(p, 24, 64, 0.6, INK.cream, INK.leather); emperor(p, 48, 90, 1, INK.france); return p; },
@@ -170,8 +171,8 @@ export const NAPOLEON = {
   warsawBall() { const p = salon({ night: true, wall: INK.rome, drape: INK.snow }); for (const [x, y, a, b] of [[20, 76, INK.snow, INK.france], [74, 77, INK.dawn, INK.qin]]) { dame(p, x, y, 0.75, a); person(p, x + 9, y, 0.75, b); } dame(p, 40, 93, 1.1, INK.snow, INK.royal); emperor(p, 58, 92, 1.05, INK.leaf); return p; },
   // 강 한가운데 뗏목의 천막
   tilsitRaft() { const p = sky(INK.far, (y) => 1.7 + y / 40); ridge(p, INK.leaf, 40, 10, 5, 0.2); waves(p, INK.water, 40, 0.1); line(p, INK.france, [6, 14], 46, 0.45); line(p, INK.russia, [82, 90], 46, 0.45); p.paint(flat(14, 72, 68, 9), INK.leather, { tone: 0.5, detail: (x) => (Math.floor(x) % 6 === 0 ? -1 : 0) }); p.paint(flat(28, 40, 40, 32), INK.cream, { tone: 0.3, detail: (x) => (Math.floor(x) % 8 < 4 ? 0.4 : -0.3) }).paint(shape([[24, 42], [48, 22], [72, 42]], { round: 0.2 }), INK.france, { tone: 0.3 }).paint(flat(38, 48, 20, 24), INK.leather, { tone: -1 }); banner(p, INK.france, 28, 14, 26); banner(p, INK.russia, 64, 14, 26); emperor(p, 42, 74, 0.95, INK.france); person(p, 55, 74, 1, INK.russia, { hat: INK.black }); return p; },
-  madridStreet() { const p = street(true, { warm: INK.tribe }); fire(p, 74, 80, 1); line(p, INK.france, [16, 26, 36], 86, 0.8); for (const [x, y] of [[60, 78], [72, 90], [84, 82]]) person(p, x, y, 0.8, x === 60 ? INK.snow : INK.leather, { skin: INK.tan }); p.paint(limb(57, 66, 1, 50, 58, 1), INK.snow).paint(limb(63, 66, 1, 70, 58, 1), INK.snow); return p; },
-  lobauNight() { const p = starry(); waves(p, INK.water, 40, -1.2); woods(p, [[12, 56, 0.8], [84, 56, 0.9], [30, 50, 0.6]], 1.4); field(p, 56, INK.leaf, -1.6); fire(p, 74, 78, 0.8); p.paint(limb(30, 84, 4, 58, 84, 4), INK.cream, { tone: -0.1 }).paint(ellipse(62, 82, 4, 4), INK.skin).paint(limb(24, 88, 1.2, 68, 88, 1.2), INK.leather, { tone: 0.6 }); emperor(p, 50, 78, 0.95); soldier(p, 22, 80, 0.8, INK.france, { fur: true }); return p; },
+  madridStreet() { const p = street(true, { warm: INK.tribe }); fire(p, 74, 80, 1); line(p, INK.france, [16, 26, 36], 86, 0.8); for (const [x, y] of [[60, 78], [72, 90], [84, 82]]) person(p, x, y, 0.8, x === 60 ? INK.snow : INK.leather, { skin: INK.tan, ...(x === 60 ? { left: [-8.4, -20], right: [8.4, -20] } : {}) }); return p; },
+  lobauNight() { const p = starry(); waves(p, INK.water, 40, -1.2); woods(p, [[12, 56, 0.8], [84, 56, 0.9], [30, 50, 0.6]], 1.4); field(p, 56, INK.leaf, -1.6); fire(p, 74, 78, 0.8); p.paint(limb(28, 88, 1.2, 68, 88, 1.2), INK.leather, { tone: 0.6 }); fallen(p, 48, 85, 1.3, INK.france, { hat: INK.leather }); emperor(p, 50, 78, 0.95); soldier(p, 22, 80, 0.8, INK.france, { fur: true }); return p; },
   tuileriesNight() { const p = salon({ night: true, wall: INK.leaf, drape: INK.rome }); emperor(p, 38, 92, 1.1, INK.france); dame(p, 60, 93, 1.1, INK.snow, INK.hair); return p; },
   tuileries() { const p = salon({ wall: INK.cream, drape: INK.rome }); for (const x of [10, 22, 74, 86]) person(p, x, 80, 0.75, INK.qin); emperor(p, 44, 92, 1.05, INK.france); dame(p, 63, 92, 1.05, INK.water, INK.royal); person(p, 53, 93, 0.55, INK.snow, { hat: INK.royal }); return p; },
   niemen() { const p = sky(INK.dawn, (y) => 1 + y / 28); sun(p, 24, 30); ridge(p, INK.leaf, 48, 14, 5, -0.3); waves(p, INK.water, 48, 0.1); for (const [x, y] of [[18, 48], [46, 48], [74, 48]]) { p.paint(shape([[x, y], [x + 4, y], [x + 11, 72], [x + 3, 72]], { round: 0 }), INK.leather, { tone: 0.6 }); for (let i = 0; i < 4; i += 1) soldier(p, x + 3 + i * 1.7, y + 6 + i * 5, 0.22 + i * 0.05, INK.france, { gun: false }); } field(p, 70, INK.grass, -0.3); line(p, INK.france, [12, 22, 74, 84], 86, 0.7); rider(p, 48, 92, 1.05, INK.iron, INK.snow); return p; },

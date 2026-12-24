@@ -1,5 +1,7 @@
+import { ox } from './beasts.js';
 import { INK } from './palette.js';
-import { Pixels, SIZE, cloud, curve, ellipse, limb, shape } from './pixels.js';
+import { harness } from './people.js';
+import { Pixels, SIZE, cloud, curve, ellipse, limb, shape, veil } from './pixels.js';
 import { banner, hut, ridge, sky, waves } from './scene-parts.js';
 import { field, fire, house, paving, person, sun, wall, woods } from './scenes-hellas.js';
 import { rider } from './scenes-steppe.js';
@@ -75,7 +77,6 @@ const lilies = (p, x, y, size) => {
 };
 export const crowd = (p, y, size, from = 2, to = 96, tone = 0) => { const inks = [INK.stone, INK.tribe, INK.leaf, INK.water, INK.sand, INK.leather]; for (let x = from, i = 0; x < to; x += 9 * size, i += 1) person(p, x, y + (i % 2) * 2, size, inks[i % 6], { hat: i % 3 ? INK.leather : INK.cream, tone }); };
 export const guards = (p, xs, y, size, ink) => { for (const x of xs) person(p, x, y, size, ink, { hat: INK.steel, spear: true }); };
-const cow = (p, x, y, size, ink) => { for (const dx of [-7, -4, 4, 7]) p.paint(limb(x + dx * size, y - 6 * size, 1.2 * size, x + dx * size, y, 1 * size), ink, { tone: -0.3 }); p.paint(ellipse(x, y - 9 * size, 10 * size, 5 * size), ink, { tone: 0.4 }).paint(ellipse(x + 11 * size, y - 12 * size, 4 * size, 3.2 * size, 20), ink, { tone: 0.7 }).paint(limb(x + 9 * size, y - 15 * size, 0.7 * size, x + 8 * size, y - 18 * size, 0.6 * size), INK.cream, { tone: 0.8 }); };
 export const sheep = (p, x, y, size) => { for (const dx of [-3, 3]) p.paint(limb(x + dx * size, y - 3 * size, 0.8 * size, x + dx * size, y, 0.8 * size), INK.black); p.paint(ellipse(x, y - 5.5 * size, 6 * size, 4 * size), INK.snow, { tone: 0.4 }).paint(ellipse(x + 6 * size, y - 7 * size, 2.2 * size, 2 * size), INK.black, { tone: 0.6 }); };
 export const arches = (p, y, tone, broken = false) => {
   for (const x of broken ? [4, 78, 96] : [4, 27, 50, 73, 96]) p.paint(flat(x - 5, y, 10, 22), INK.stone, { tone: tone + 0.2, detail: slabs });
@@ -89,7 +90,7 @@ export const JEANNE = {
     ridge(p, INK.leaf, 46, 14, 4, -0.2);
     chapel(p, 66, 56, 0.95);
     field(p, 54, INK.grass, 0.2);
-    p.paint(shape([[60, 0], [84, 0], [62, 92], [22, 92]], { round: 0 }), INK.dawn, { tone: 2.6, edge: false, clip: (x, y) => (Math.floor(x) + Math.floor(y)) % 2 === 0 });
+    p.paint(shape([[60, 0], [84, 0], [62, 92], [22, 92]], { round: 0 }), INK.dawn, { tone: 2.6, edge: false, clip: veil });
     house(p, 18, 66, 1.3, 0.2);
     for (let x = 2; x < 96; x += 7) p.paint(limb(x, 82, 1, x, 73, 0.9), INK.leather, { tone: 0.4 });
     p.paint(limb(0, 77, 0.9, 96, 77, 0.9), INK.leather, { tone: 0.5 });
@@ -114,8 +115,8 @@ export const JEANNE = {
     for (const [x, y] of [[22, 54], [40, 52], [78, 55]]) { hut(p, x, y, 0.6); fire(p, x, y - 6, 0.7); }
     field(p, 54, INK.grass, -0.7);
     p.paint(curve([[60, 54], [66, 54], [54, 70], [44, 100], [4, 100], [30, 74]]), INK.sand, { tone: -0.5 });
-    cow(p, 58, 78, 0.9, INK.leather);
-    cow(p, 26, 84, 1, INK.cream);
+    ox(p, 58, 78, 0.9, INK.leather);
+    ox(p, 26, 84, 1, INK.cream);
     person(p, 48, 90, 1.1, INK.bamboo, { hat: INK.stone });
     person(p, 72, 91, 1, INK.rome, JEANNE_HAIR);
     return p;
@@ -167,7 +168,7 @@ export const JEANNE = {
   // 갑옷과 깃발을 만드는 투르의 공방
   tourWorkshop() {
     const p = room({ hearth: true });
-    p.paint(limb(22, 72, 1.4, 22, 26, 1.4), INK.leather).paint(curve([[13, 34], [31, 34], [33, 46], [29, 58], [15, 58], [11, 46]]), INK.silver, { tone: 0.9, detail: (x) => (Math.abs(x - 22) < 1 ? 1 : 0) }).paint(ellipse(22, 27, 5, 6), INK.silver, { tone: 0.7 });
+    harness(p, 22, 72, 1.75);
     table(p, 50, 72, 24);
     p.paint(shape([[32, 66], [68, 66], [72, 73], [28, 73]], { round: 0.1 }), INK.snow, { tone: 0.8 });
     for (const x of [38, 47, 56, 64]) p.dot(INK.bronze, 3, x, 68, 1, 3).dot(INK.bronze, 2, x - 1, 69, 3, 1);
@@ -299,7 +300,7 @@ export const JEANNE = {
     const p = hall({ tone: -1.1, glass: true });
     p.paint(flat(34, 60, 28, 14), INK.stone, { tone: 0.6 }).paint(flat(31, 57, 34, 4), INK.cream, { tone: 0.8 });
     for (const x of [34, 62]) candle(p, x, 57);
-    p.paint(curve([[41, 58], [40, 48], [43, 42], [53, 42], [56, 48], [55, 58]]), INK.silver, { tone: 1, detail: (x) => (Math.abs(x - 48) < 1 ? 1 : 0) }).paint(ellipse(48, 38, 4, 4.6), INK.silver, { tone: 0.9 });
+    harness(p, 48, 58, 1.1);
     p.paint(limb(66, 80, 1.1, 60, 44, 1), INK.steel, { tone: 1 }).paint(limb(61, 73, 1, 69, 71, 1), INK.bronze, { tone: 1 });
     person(p, 40, 93, 1.15, INK.black, JEANNE_HAIR);
     person(p, 76, 92, 1.1, INK.valois, { hat: INK.ginger });
@@ -315,7 +316,7 @@ export const JEANNE = {
   },
   candleRoom() {
     const p = room({ night: true });
-    p.paint(ellipse(48, 58, 26, 22), INK.dawn, { tone: 0.8, contrast: 0, edge: false, clip: (x, y) => (Math.floor(x) + Math.floor(y)) % 2 === 0 });
+    p.paint(ellipse(48, 58, 26, 22), INK.dawn, { tone: 0.8, contrast: 0, edge: false, clip: veil });
     p.paint(flat(6, 70, 34, 9, -0.3), INK.leather, { tone: 0.3 }).paint(flat(6, 62, 34, 9), INK.sea, { tone: 0.2 }).paint(ellipse(12, 62, 5.4, 3.4), INK.snow, { tone: 0.5 });
     table(p, 52, 74, 7);
     candle(p, 52, 74);
@@ -389,7 +390,7 @@ export const JEANNE = {
   // 옛 장터. 사람들 위로 높이 들린 십자가만 그린다.
   rouenMarket() {
     const p = sky(INK.dawn, (y) => 1.2 + y / 26);
-    p.paint(ellipse(48, 30, 30, 26), INK.dawn, { tone: 2, contrast: 0, edge: false, clip: (x, y) => (Math.floor(x) + Math.floor(y)) % 2 === 0 });
+    p.paint(ellipse(48, 30, 30, 26), INK.dawn, { tone: 2, contrast: 0, edge: false, clip: veil });
     street(p, 62, -0.7);
     paving(p, 60, INK.stone, -0.9);
     crowd(p, 74, 0.7, 4, 96, -0.7);

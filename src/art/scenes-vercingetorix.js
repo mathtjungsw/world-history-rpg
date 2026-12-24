@@ -14,8 +14,7 @@ const chief = (p, x, y, size, ink, hat = INK.ginger, more = {}) => person(p, x, 
 const smoke = (p, x, y, size) => { for (let i = 0; i < 5; i += 1) p.paint(ellipse(x + i * 2.4 * size + (i % 2 ? 2 : -1) * size, y - i * 6 * size, (3 + i * 1.3) * size, (3 + i) * size), INK.iron, { tone: -0.8 + i * 0.3, edge: false }); };
 // 손을 입에 모으고 외치는 사람
 function shouter(p, x, y, size, ink) {
-  chief(p, x, y, size, ink);
-  p.paint(limb(x + 4 * size, y - 15 * size, 1.5 * size, x + 7 * size, y - 21 * size, 1.4 * size), INK.pale, { tone: 0.6 });
+  chief(p, x, y, size, ink, INK.ginger, { right: [5.6, -21.4], left: [-3.4, -9.6] });
   if (size > 0.6) for (const [r, h] of [[9, 1.5], [13, 3], [17, 4.5]]) p.line(INK.cream, 4, x + r * size, y - (23 + h) * size, x + (r + 1.6) * size, y - 23 * size, 1).line(INK.cream, 4, x + (r + 1.6) * size, y - 23 * size, x + r * size, y - (23 - h) * size, 1);
 }
 
@@ -29,8 +28,7 @@ export const VERCINGETORIX = {
     p.paint(flat(0, 60, SIZE, 36), INK.yellow, { tone: 0.1, detail: (x, y) => (Math.floor(x + Math.sin(y * 0.5) * 2) % 4 === 0 ? -1 : 0.3) });
     for (const [x, y, s, ink] of [[88, 44, 0.5, INK.leaf], [68, 50, 0.75, INK.rome], [42, 58, 1, INK.gaul]]) shouter(p, x, y, s, ink);
     hut(p, 12, 50, 0.6);
-    chief(p, 17, 74, 1.5, INK.leather, INK.sand);
-    p.paint(limb(24, 53, 2, 30, 45, 1.8), INK.pale, { tone: 0.6 });
+    chief(p, 17, 74, 1.5, INK.leather, INK.sand, { right: [6, -21.4], left: [-3.4, -9.6] });
     return p;
   },
   // 여섯 자 쌓인 눈을 치우고 산을 넘는 로마군
@@ -80,7 +78,7 @@ export const VERCINGETORIX = {
     p.paint(flat(37, 30, 22, 24), INK.black, { tone: 0.4 }).paint(flat(34, 27, 28, 4), INK.leather, { tone: 0.2 });
     field(p, 52, INK.sand, -1.2);
     for (const x of [30, 66]) fire(p, x, 40, 0.4);
-    for (const [x, ink, hat] of [[37, INK.rome, INK.ginger], [48, INK.gaul, INK.sand], [59, INK.leaf, INK.hair]]) { chief(p, x, 57, 0.85, ink, hat); for (const side of [-1, 1]) p.paint(limb(x + side * 3, 46, 1.2, x + side * 7, 43, 1), INK.pale, { tone: 0.4 }); }
+    for (const [x, ink, hat] of [[37, INK.rome, INK.ginger], [48, INK.gaul, INK.sand], [59, INK.leaf, INK.hair]]) chief(p, x, 57, 0.85, ink, hat, { left: [-7, -19], right: [7, -19] });
     line(p, 18, 80, 88, 1.25, INK.leather, { hat: INK.iron, spear: true });
     return p;
   },
@@ -149,7 +147,7 @@ export const VERCINGETORIX = {
     field(p, 56, INK.grass, -0.5);
     palisade(p, 0, 62, SIZE, 7, -0.2);
     for (const x of [20, 72]) tower(p, x, 70, 0.5, 0);
-    for (const [x, ink] of [[14, INK.leather], [82, INK.gaul]]) { chief(p, x, 92, 1.3, ink); p.paint(limb(x + 5, 73, 2, x + 9, 62, 1.8), INK.pale, { tone: 0.6 }); }
+    for (const [x, ink] of [[14, INK.leather], [82, INK.gaul]]) { chief(p, x, 92, 1.3, ink, INK.ginger, { right: [6.6, -21], left: [-3.4, -9.6] }); }
     return p;
   },
   // 창 하나 없는 감옥
@@ -160,9 +158,8 @@ export const VERCINGETORIX = {
     p.paint(shape([[41, 8], [55, 8], [70, 62], [26, 62]], { round: 0 }), INK.stone, { tone: -0.2, edge: false, detail: (x, y) => (Math.floor(y) % 9 === 0 || (Math.floor(x) + Math.floor(y / 9) * 7) % 16 === 0 ? -1 : 0) });
     p.paint(ellipse(48, 63, 24, 6), INK.stone, { tone: 0.4, edge: false });
     // 벽에 기대 앉은 사람
-    p.paint(curve([[38, 62], [40, 46], [48, 41], [56, 46], [58, 62]]), INK.hide, { tone: 0.2 }).paint(limb(42, 60, 4, 62, 60, 3.4), INK.leather, { tone: 0.2 });
-    p.paint(ellipse(48, 38, 7, 9), INK.ginger, { tone: 0 }).paint(ellipse(49, 36, 5, 6), INK.pale, { tone: 0.6 }).paint(curve([[44, 38], [54, 38], [53, 49], [49, 52], [45, 48]]), INK.ginger, { tone: 0.6 });
-    p.dot(INK.black, 0, 47, 35, 1, 1).dot(INK.black, 0, 51, 35, 1, 1);
+    person(p, 48, 65, 1.45, INK.hide, { sit: true, hat: INK.ginger, skin: INK.pale, legs: INK.leather, look: 0 });
+    p.paint(curve([[44.6, 47], [51.4, 47], [51.6, 52], [49.6, 58], [48, 60], [46.4, 58], [44.4, 52]]), INK.ginger, { tone: 0.6 });
     for (const [a, b] of [[[58, 58], [68, 52]], [[68, 52], [78, 46]]]) p.paint(limb(...a, 1.2, ...b, 1.2), INK.iron, { tone: 0.6 });
     p.paint(ellipse(79, 45, 3, 3), INK.iron, { tone: 0.8 });
     p.paint(ellipse(24, 64, 5, 2.4), INK.leather, { tone: 0.6 });

@@ -4,7 +4,7 @@ import { person, topknot, wrapCap } from './portraits-goryeo.js';
 import { crescent, horns, kabuto, laced, monk } from './portraits-joseon.js';
 import { bow, scarred, spear, sword, veils, wrinkles } from './portraits-saladin.js';
 import { scroll } from './portraits-tang.js';
-import { hairline, robe, strands } from './portrait-parts.js';
+import { frizz, hairline, robe, strands } from './portrait-parts.js';
 
 // 오다 노부나가 편의 인물. 마르고 콧날이 높고 수염이 적은 노부나가(초코지의 초상과 프로이스의 글),
 // 메기 꼬리 투구나 사슴뿔 투구처럼 이름과 함께 전하는 투구 말고는 모두 게임용 각색이다.
@@ -84,7 +84,7 @@ const beads = (p) => { for (let i = 0; i < 9; i += 1) p.paint(ellipse(30 + i * 4
 // 둥글게 주름을 잡은 깃
 const ruff = (p) => { for (let x = 30; x <= 66; x += 6) p.paint(ellipse(x, 77 + Math.sin(((x - 30) / 36) * Math.PI) * 5, 4.4, 4.2), INK.snow, { tone: 0.6 }); };
 
-const T = INK.tan, F = INK.pale, U = INK.umber, B = INK.bronze, K = INK.black, I = INK.iron, S = INK.steel, L = INK.leather, W = INK.snow, R = INK.rome;
+const T = INK.tan, F = INK.pale, U = INK.mahogany, B = INK.bronze, K = INK.black, I = INK.iron, S = INK.steel, L = INK.leather, W = INK.snow, R = INK.rome;
 
 export const NOBUNAGA = {
   // 붉은 끈으로 세워 묶은 머리, 높은 코와 옅은 수염, 바다를 건너온 가슴 갑옷과 검은 망토
@@ -171,7 +171,7 @@ export const NOBUNAGA = {
   hayashiS: person({ skin: T, frame: [20, 74, 11], brow: 1.6, open: 4, thick: 3, mouth: 'smile', nose: 12, lip: 3, under: spear, wear: lace(L), hat: jingasa(K, W) }),
   // ---- 혼노지와 니조의 사람들
   ranmaru: person({ skin: F, frame: [17, 71, 7], brow: 1, open: 5, thick: 1, nose: 11, under: spear, wear: kamishimo(INK.lu, W), hat: forelock }),
-  yasuke: person({ skin: U, frame: [22, 75, 13], brow: 1, open: 5, thick: 3, nose: 11, wear: kamishimo(INK.wei, W), hat: (p) => p.paint(curve([[25, 38], [24, 20], [36, 9], [60, 9], [72, 20], [71, 38], [64, 26], [48, 22], [32, 26]]), K, { tone: 0.4, detail: (x, y) => ((Math.floor(x / 2) + Math.floor(y / 2)) % 3 === 0 ? -1.2 : 0.2) }), over: sword }),
+  yasuke: person({ skin: U, frame: [22, 75, 13], brow: 1, open: 5, thick: 3, nose: 11, wear: kamishimo(INK.wei, W), hat: (p) => p.paint(curve([[25, 38], [24, 20], [36, 9], [60, 9], [72, 20], [71, 38], [64, 26], [48, 22], [32, 26]]), K, { tone: 0.4, detail: frizz }), over: sword }),
   takahashi: person({ frame: [20, 73, 11], brow: 2, open: 5, thick: 3, mouth: 'shout', nose: 11, under: spear, wear: kamishimo(INK.leaf), hat: band(W) }),
   yuasa: person({ skin: T, frame: [21, 74, 13], brow: 1.6, open: 4, thick: 4, nose: 11, beard: 1, lip: 3, under: sword, wear: gown(INK.wei), hat: shaved }),
   yashiro: person({ skin: T, frame: [21, 75, 12], brow: 1, open: 4, thick: 3, mouth: 'smile', nose: 12, chin: 5, lip: 4, wear: vest(INK.hide, L), hat: eboshi }),

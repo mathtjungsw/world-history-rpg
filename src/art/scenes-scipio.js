@@ -1,4 +1,5 @@
 import { INK } from './palette.js';
+import { fallen, kneeler, sleeper } from './people.js';
 import { SIZE, curve, ellipse, limb, shape } from './pixels.js';
 import { camp, glitter, ridge, ship, sky, starry, tent, waves } from './scene-parts.js';
 import { column, court, field, fire, house, paving, person, sun, temple, wall, woods } from './scenes-hellas.js';
@@ -12,22 +13,17 @@ import { flat } from './terrain.js';
 
 const young = (p, x, y, size, more = {}) => person(p, x, y, size, INK.rome, { hat: INK.leather, face: true, ...more });
 const toga = (p, x, y, size, more = {}) => {
-  person(p, x, y, size, INK.cream, { face: true, ...more });
-  p.paint(limb(x + 3 * size, y - 16 * size, 0.9 * size, x - 4 * size, y - 3 * size, 0.9 * size), INK.rome, { tone: 0.4 });
+  person(p, x, y, size, INK.cream, { robe: true, wear: () => p.paint(limb(x + 3 * size, y - 16 * size, 0.9 * size, x - 4 * size, y - 3 * size, 0.9 * size), INK.rome, { tone: 0.4 }), ...more });
 };
 const soldiers = (p, from, to, y, size, ink = INK.rome) => { for (let x = from; x <= to; x += 9 * size) person(p, x, y, size, ink, { hat: INK.bronze, spear: true }); };
-const kneel = (p, x, y, size, ink, hat = INK.hair) => {
-  p.paint(curve([[x - 7 * size, y], [x - 5 * size, y - 7 * size], [x + 1 * size, y - 12 * size], [x + 5 * size, y - 8 * size], [x + 8 * size, y]]), ink, { tone: 0.4 });
-  p.paint(ellipse(x + 4 * size, y - 13 * size, 3.4 * size, 3.6 * size), INK.skin, { tone: 0.5 }).paint(ellipse(x + 3 * size, y - 15.4 * size, 3.8 * size, 2.6 * size), hat, { tone: 0.4 });
-};
-const fallen = (p, x, y, size, ink) => p.paint(ellipse(x, y, 9 * size, 2.8 * size), ink, { tone: 0.2 }).paint(ellipse(x + 9 * size, y - 1 * size, 2.8 * size, 2.6 * size), INK.skin, { tone: 0.2 });
+const kneel = (p, x, y, size, ink, hat = INK.hair) => kneeler(p, x, y, size, ink, { hat });
 const lamp = (p, x, y) => p.paint(limb(x, y, 1.2, x, y + 20, 1.4), INK.bronze, { tone: 0.4 }).paint(ellipse(x, y, 4, 1.9), INK.bronze, { tone: 0.8 }).paint(ellipse(x, y - 5, 2.3, 4.8), INK.dawn, { tone: 2.6 });
 const jar = (p, x, y, size, ink = INK.terracotta) => p.paint(curve([[x - 2 * size, y - 13 * size], [x + 2 * size, y - 13 * size], [x + 5 * size, y - 7 * size], [x + 2 * size, y], [x - 2 * size, y], [x - 5 * size, y - 7 * size]]), ink, { tone: 0.5 }).paint(limb(x - 2.4 * size, y - 13.4 * size, 1 * size, x + 2.4 * size, y - 13.4 * size, 1 * size), ink, { tone: 1 });
 const heap = (p, x, y, size, ink = INK.bronze) => { for (const [dx, dy] of [[-8, 0], [-3, 1], [3, 1], [8, 0], [-5, -3], [0, -3], [5, -3], [-2, -6], [2, -6]]) p.paint(ellipse(x + dx * size, y + dy * size, 3 * size, 2 * size), ink, { tone: 0.9 }); };
 const fleet = (p, list, team = INK.rome) => { for (const [x, y, size, type] of list) ship(p, type ?? 'trireme', team, x, y, size); };
 const bed = (p, x, y, half, quilt, hair) => {
   p.paint(flat(x - half, y, half * 2, 9, -0.2), INK.leather, { tone: 0.5 }).paint(curve([[x - half + 5, y], [x - half + 14, y - 9], [x + half * 0.3, y - 11], [x + half - 3, y - 4], [x + half - 1, y + 2], [x - half + 5, y + 2]]), quilt, { tone: 0.4 });
-  p.paint(ellipse(x - half + 9, y - 7, 5.4, 5), INK.skin, { tone: 0.5 }).paint(curve([[x - half + 3, y - 6], [x - half + 4, y - 13], [x - half + 13, y - 13], [x - half + 15, y - 8], [x - half + 9, y - 9]]), hair, { tone: 0.4 });
+  sleeper(p, x - half + 9, y - 7, 5.4, { hat: hair });
 };
 // 붉은 벽과 기둥이 있는 로마 집의 안
 const domus = (rug, { night = false, bright = 0 } = {}) => {
@@ -48,7 +44,7 @@ export const SCIPIO = {
     const p = domus(INK.rome, { night: true });
     bed(p, 40, 74, 24, INK.cream, INK.leather);
     p.paint(curve([[62, 92], [58, 86], [66, 82], [78, 84], [84, 78], [78, 73], [82, 68], [88, 72], [90, 80], [82, 90], [70, 88], [66, 92]]), INK.leaf, { tone: 0.6, detail: (x, y) => (Math.floor(x + y) % 5 === 0 ? -1.2 : 0.2) }).paint(ellipse(80, 67, 4, 3, -20), INK.leaf, { tone: 1 }).dot(INK.bronze, 4, 78, 66, 1, 1);
-    p.paint(curve([[24, 88], [26, 80], [36, 80], [38, 88]]), INK.leather, { tone: 0.8 }).paint(ellipse(31, 81, 3.4, 3), INK.pale, { tone: 0.8 });
+    p.paint(curve([[24, 88], [26, 80], [36, 80], [38, 88]]), INK.leather, { tone: 0.8 }); sleeper(p, 30, 81, 3, { skin: INK.pale, hat: INK.sand });
     return p;
   },
   sickTent() {
@@ -75,9 +71,8 @@ export const SCIPIO = {
   swordOath() {
     const p = domus(INK.rome, { night: true });
     for (const [x, ink] of [[14, INK.cream], [28, INK.iron], [70, INK.iron], [84, INK.cream]]) person(p, x, 84, 1, ink, { hat: x % 3 ? INK.hair : INK.sand });
-    young(p, 48, 92, 1.45);
-    p.paint(limb(53, 70, 2, 58, 58, 1.8), INK.rome, { tone: 0.6 });
-    swordUp(p, 58, 56, 1.6);
+    young(p, 48, 92, 1.45, { right: [6.4, -17] });
+    swordUp(p, 57.3, 67.5, 1.6);
     lamp(p, 16, 46); lamp(p, 82, 46);
     return p;
   },
@@ -94,8 +89,7 @@ export const SCIPIO = {
   twoTents() {
     const p = camp(INK.rome);
     tents(p, [[20, 74, 0.8], [78, 74, 0.8]], INK.rome);
-    person(p, 40, 88, 1.2, INK.rome, { hat: INK.iron, face: true }); person(p, 58, 88, 1.25, INK.rome, { hat: INK.silver, face: true });
-    p.paint(limb(44, 74, 1.8, 54, 74, 1.8), INK.skin, { tone: 0.6 });
+    person(p, 40, 88, 1.2, INK.rome, { hat: INK.iron, face: true, right: [8.3, -10.8] }); person(p, 58, 88, 1.25, INK.rome, { hat: INK.silver, face: true, left: [-7.5, -10.4] });
     return p;
   },
   // 조상의 밀랍 얼굴을 넣어 두는 장
@@ -224,8 +218,7 @@ export const SCIPIO = {
     ridge(p, INK.night, 58, 14, 5, 1);
     field(p, 62, INK.grass, -1.4);
     rider(p, 84, 74, 1, INK.numidia, INK.hide);
-    young(p, 36, 90, 1.4); person(p, 60, 90, 1.4, INK.numidia, { skin: INK.tan, face: true });
-    p.paint(limb(41, 75, 2, 55, 75, 2), INK.skin, { tone: 0.7 });
+    young(p, 36, 90, 1.4, { right: [9, -10.7] }); person(p, 60, 90, 1.4, INK.numidia, { skin: INK.tan, face: true, left: [-9, -10.7] });
     fire(p, 12, 88, 0.6);
     return p;
   },
@@ -271,8 +264,7 @@ export const SCIPIO = {
   },
   sophonisbaFeast() {
     const p = court(INK.numidia, { pillar: INK.sand, throne: true });
-    person(p, 38, 84, 1.35, INK.numidia, { hat: INK.snow, skin: INK.tan, face: true }); dame(p, 58, 85, 1.35, INK.carthage, INK.hair);
-    p.paint(limb(43, 69, 1.8, 53, 70, 1.8), INK.skin, { tone: 0.5 });
+    person(p, 38, 84, 1.35, INK.numidia, { hat: INK.snow, skin: INK.tan, face: true, right: [8.1, -9.6] }); dame(p, 58, 85, 1.35, INK.carthage, INK.hair);
     person(p, 84, 90, 1.2, INK.carthage, { hat: INK.iron, skin: INK.tan, face: true });
     for (const [x, y] of [[10, 92], [20, 94]]) jar(p, x, y, 0.8, INK.bronze);
     return p;
@@ -285,8 +277,7 @@ export const SCIPIO = {
     glitter(p, 48, 48);
     fleet(p, [[14, 52, 0.26], [32, 50, 0.24], [68, 50, 0.24], [86, 53, 0.28], [22, 66, 0.44, 'quinquereme'], [78, 66, 0.44, 'quinquereme']]);
     p.paint(shape([[10, 96], [20, 78], [76, 78], [88, 96]], { round: 0.1 }), INK.leather, { tone: 0.5, detail: (x, y) => (Math.floor(y) % 5 === 0 ? -0.8 : 0.1) });
-    young(p, 48, 90, 1.4);
-    for (const dx of [-8, 8]) p.paint(limb(48 + dx * 0.6, 76, 1.8, 48 + dx, 66, 1.5), INK.rome, { tone: 0.6 });
+    young(p, 48, 90, 1.4, { left: [-6.6, -21], right: [6.6, -21] });
     return p;
   },
   servantSpies() {
@@ -323,7 +314,7 @@ export const SCIPIO = {
     tents(p, [[14, 70, 0.7], [34, 68, 0.6], [82, 70, 0.7]], INK.cream);
     soldiers(p, 52, 72, 70, 0.7);
     for (const x of [44, 57, 70]) person(p, x, 91, 1.15, INK.leather, { hat: x === 57 ? INK.sand : INK.hair, skin: INK.tan, face: true });
-    person(p, 24, 91, 1.3, INK.rome, { hat: INK.bronze, face: true }); p.paint(limb(29, 76, 1.8, 38, 70, 1.6), INK.rome, { tone: 0.6 });
+    person(p, 24, 91, 1.3, INK.rome, { hat: INK.bronze, face: true, right: [8.8, -13.8] }); 
     return p;
   },
   // 자마의 들판에 마주 선 두 사람
@@ -333,8 +324,7 @@ export const SCIPIO = {
     field(p, 54, INK.sand, 0.1);
     for (let x = 2; x < 34; x += 6) person(p, x, 60, 0.42, INK.rome, { hat: INK.bronze, spear: true });
     for (let x = 64; x < 96; x += 6) person(p, x, 60, 0.42, INK.carthage, { hat: INK.bronze, spear: true });
-    young(p, 32, 88, 1.55); person(p, 64, 88, 1.55, INK.carthage, { hat: INK.iron, skin: INK.tan, face: true });
-    p.paint(limb(58, 72, 2, 50, 73, 1.8), INK.carthage, { tone: 0.6 }).paint(ellipse(49, 73, 2.2, 2.2), INK.tan, { tone: 0.8 });
+    young(p, 32, 88, 1.55); person(p, 64, 88, 1.55, INK.carthage, { hat: INK.iron, skin: INK.tan, face: true, left: [-9, -9.4] });
     p.line(INK.carthage, 0, 61, 63, 66, 61, 2);
     return p;
   },
@@ -365,7 +355,7 @@ export const SCIPIO = {
   sonReturned() {
     const p = domus(INK.seleucid, { bright: 1 });
     bed(p, 36, 78, 25, INK.cream, INK.iron);
-    person(p, 72, 90, 1.25, INK.sea, { hat: INK.leather, skin: INK.pale, face: true }); p.paint(limb(66, 76, 1.8, 52, 70, 1.6), INK.sea, { tone: 0.7 });
+    person(p, 72, 90, 1.25, INK.sea, { hat: INK.leather, skin: INK.pale, face: true, left: [-9.6, -13.6] }); 
     guards(p, [90], 86, 1.05, INK.seleucid);
     return p;
   },

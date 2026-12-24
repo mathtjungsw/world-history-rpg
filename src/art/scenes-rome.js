@@ -1,5 +1,6 @@
 import { INK } from './palette.js';
-import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
+import { horseBody, horseHead } from './people.js';
+import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape, foliage } from './pixels.js';
 import { banner, camp, flakes, glitter, hut, ridge, ship, sky, starry, tent, waves } from './scene-parts.js';
 import { column, court, field, fire, house, palm, paving, person, temple, wall, woods } from './scenes-hellas.js';
 import { rider } from './scenes-steppe.js';
@@ -23,8 +24,7 @@ export function tower(p, x, y, size, tone = 0, team = INK.rome) {
 }
 
 const toga = (p, x, y, size, { stripe = INK.rome, ...more } = {}) => {
-  person(p, x, y, size, INK.cream, { face: true, ...more });
-  p.paint(limb(x + 3 * size, y - 16 * size, 0.9 * size, x - 4 * size, y - 3 * size, 0.9 * size), stripe, { tone: 0.4 });
+  person(p, x, y, size, INK.cream, { robe: true, wear: () => p.paint(limb(x + 3 * size, y - 16 * size, 0.9 * size, x - 4 * size, y - 3 * size, 0.9 * size), stripe, { tone: 0.4 }), ...more });
 };
 
 // 기둥 위의 신전과 연단이 있는 광장
@@ -94,7 +94,7 @@ export const ROMAN = {
     woods(p, [[18, 58, 0.9], [40, 52, 0.8], [60, 54, 0.9], [82, 58, 1]], 1);
     field(p, 58, INK.leaf, -0.2);
     p.paint(limb(48, 76, 8, 48, 30, 6), INK.leather, { tone: -0.2, detail: (x) => (Math.floor(x) % 4 === 0 ? -1 : 0) });
-    for (const [x, y, r] of [[30, 22, 15], [48, 14, 18], [66, 22, 15], [40, 30, 11], [58, 30, 11]]) p.paint(ellipse(x, y, r, r * 0.8), INK.leaf, { tone: 0.4, detail: (px, py) => (noise(Math.floor(px / 2), Math.floor(py / 2), 5) - 0.5) * 2 });
+    for (const [x, y, r] of [[30, 22, 15], [48, 14, 18], [66, 22, 15], [40, 30, 11], [58, 30, 11]]) p.paint(ellipse(x, y, r, r * 0.8), INK.leaf, { tone: 0.4, detail: (px, py) => (foliage(px, py, 5) - 0.5) * 2 });
     person(p, 30, 88, 1, INK.cream, { hat: INK.silver, face: true });
     person(p, 66, 88, 1, INK.gaul, { hat: INK.ginger, face: true });
     return p;
@@ -219,7 +219,8 @@ export const ROMAN = {
     p.paint(curve([[34, 50], [34, 40], [48, 32], [62, 40], [62, 50], [58, 42], [48, 37], [38, 42]]), INK.cream, { tone: 0 });
     for (const x of [30, 48, 66]) p.paint(ellipse(x, 28, 4, 4), INK.bronze, { tone: 0.8 });
     for (const [x, y] of [[12, 82], [20, 90], [80, 82], [88, 90]]) toga(p, x, y, 0.8, { hat: x % 3 ? INK.hair : INK.ginger });
-    for (const dx of [36, 48]) p.paint(ellipse(dx + 4, 78, 9, 6), INK.snow, { tone: 0.4 }).paint(ellipse(dx - 3, 70, 4, 5, 20), INK.snow, { tone: 0.6 }).paint(limb(dx, 82, 1.4, dx, 92, 1.4), INK.snow, { tone: 0 }).paint(limb(dx + 9, 82, 1.4, dx + 9, 92, 1.4), INK.snow, { tone: -0.2 });
+    for (const [x, y] of [[46, 88], [41, 91]]) { const team = new Pixels({ mirror: true }); horseBody(team, SIZE - x, y, 1.05, INK.snow); horseHead(team, SIZE - x, y, 1.05, INK.snow, { head: [12.4, -19] }); p.over(team); }
+    p.paint(limb(33, 73, 0.4, 62, 72, 0.4), INK.leather, { tone: 0.4 });
     p.paint(curve([[58, 72], [76, 72], [76, 86], [60, 88]]), INK.bronze, { tone: 0.8 });
     person(p, 67, 78, 1, INK.khwarezm, { hat: INK.leaf, face: true });
     p.paint(ellipse(66, 89, 5, 5), INK.leather, { tone: 0.4 }).paint(ellipse(66, 89, 2, 2), INK.bronze, { tone: 1 });

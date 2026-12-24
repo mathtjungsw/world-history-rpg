@@ -1,19 +1,32 @@
-import { fillArt, portraitName } from '../art/index.js';
+import { fillArt, portraitName, screenPixels, warmArt } from '../art/index.js';
+
+const SCENE_SIZE = 384; // 배경 그림의 가로세로 픽셀. 화면에 맞춰 늘리는 일은 CSS가 한다.
 
 // 대화 장면. 전투 중에는 맵 위에 겹쳐 보여 준다.
 // 한 줄: { by, text, from: [종류, 편명], scene, choices: [{ text, reply: [줄...] }] }
 export function createStoryScreen({ people, elements, onMenu }) {
   const { root, scene, speaker, name, source, line, choices, next, skip, menu } = elements;
   let current = null;
+  const portraitOf = (by) => portraitName({ officer: by, side: people[by].side });
+
+  // 다음 줄에서 바뀌는 배경과 초상화를 읽는 동안 미리 그려 둔다.
+  function warmNext() {
+    const wanted = [];
+    for (const line of current.lines.slice(current.at + 1, current.at + 4)) {
+      if (line.scene) wanted.push([`scene:${line.scene}`, SCENE_SIZE]);
+      if (people[line.by]) wanted.push([portraitOf(line.by), screenPixels(speaker.clientWidth || 100)]);
+    }
+    warmArt(wanted);
+  }
 
   function show() {
     const now = current.lines[current.at];
-    if (now.scene) fillArt(scene, `scene:${now.scene}`, 96);
+    if (now.scene) fillArt(scene, `scene:${now.scene}`, SCENE_SIZE, 1);
     const person = people[now.by];
     speaker.hidden = !person;
     name.textContent = person?.name ?? '';
     if (person) {
-      fillArt(speaker, portraitName({ officer: now.by, side: person.side }), speaker.clientWidth);
+      fillArt(speaker, portraitOf(now.by), speaker.clientWidth);
       speaker.setAttribute('aria-label', `${person.name} 초상화`);
     }
     source.textContent = now.from ? now.from.filter(Boolean).join(' · ') : '';
@@ -33,6 +46,7 @@ export function createStoryScreen({ people, elements, onMenu }) {
     }));
     next.hidden = Boolean(now.choices);
     (choices.querySelector('button') ?? next).focus({ preventScroll: true });
+    warmNext();
   }
 
   function advance() {

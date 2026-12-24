@@ -1,4 +1,6 @@
+import { ox } from './beasts.js';
 import { INK } from './palette.js';
+import { gown, kneeler, sleeper } from './people.js';
 import { Pixels, SIZE, cloud, curve, ellipse, limb, shape } from './pixels.js';
 import { banner, flakes, ridge, ship, sky, starry, waves } from './scene-parts.js';
 import { hall, pine } from './scenes-goryeo.js';
@@ -12,32 +14,29 @@ import { FULL, flat, roof } from './terrain.js';
 // 세로 화면에서는 가운데 위쪽만 보이므로 주인공은 가로 24~72, 발끝 64 안에 세운다.
 
 // 두 별 투구를 쓴 김유신. old면 흰 수염과 지팡이를 그린다.
-export const yusin = (p, x, y, size, side = 1, { old = false, sword = false } = {}) => {
+export const yusin = (p, x, y, size, side = 1, { old = false, sword = false, ...more } = {}) => {
   p.paint(curve([[x - side * 2 * size, y - 16 * size], [x - side * 9 * size, y - 8 * size], [x - side * 10 * size, y], [x - side * 2 * size, y]]), INK.silla, { tone: -0.4 });
-  person(p, x, y, size, old ? INK.silla : INK.steel, { hat: INK.bronze, tone: 0.5 });
+  person(p, x, y, size, old ? INK.silla : INK.steel, { hat: INK.bronze, tone: 0.5, robe: old, ...(sword ? { [side > 0 ? 'right' : 'left']: [side * 5.2, -12] } : {}), ...more });
   p.paint(shape([[x - 4.4 * size, y - 23 * size], [x, y - 30 * size], [x + 4.4 * size, y - 23 * size]], { round: 0.8 }), INK.bronze, { tone: 1 });
   for (const s of [-1, 1]) p.paint(limb(x + s * 4 * size, y - 23 * size, 1 * size, x + s * 6.4 * size, y - 29 * size, 0.9 * size), INK.snow, { tone: 0.8 });
   if (old) p.paint(curve([[x - 2 * size, y - 19 * size], [x + 2 * size, y - 19 * size], [x, y - 12 * size]]), INK.snow, { tone: 0.8 });
   if (sword) p.paint(limb(x + side * 5 * size, y - 12 * size, 0.9 * size, x + side * 12 * size, y - 33 * size, 0.7 * size), INK.steel, { tone: 1.4 });
 };
 // 금관을 쓴 신라의 임금
-const crowned = (p, x, y, size, ink = INK.silla) => {
-  person(p, x, y, size, ink, { hat: INK.hair, face: true });
+const crowned = (p, x, y, size, ink = INK.silla, more = {}) => {
+  person(p, x, y, size, ink, { hat: INK.hair, robe: true, pose: 'fold', ...more });
   p.paint(limb(x - 4 * size, y - 24 * size, 1.1 * size, x + 4 * size, y - 24 * size, 1.1 * size), INK.bronze, { tone: 1 });
   for (const dx of [-3, 0, 3]) p.paint(limb(x + dx * size, y - 24 * size, 0.7 * size, x + dx * size, y - 32 * size, 0.7 * size), INK.bronze, { tone: 1.2 }).paint(limb(x + (dx - 1.3) * size, y - 28 * size, 0.5 * size, x + (dx + 1.3) * size, y - 28 * size, 0.5 * size), INK.bronze, { tone: 1 });
 };
 // 날개 관을 쓴 신라의 벼슬아치
 export const official = (p, x, y, size, ink = INK.silla, options = {}) => {
-  person(p, x, y, size, ink, options);
+  person(p, x, y, size, ink, { robe: true, pose: 'fold', ...options });
   p.paint(shape([[x - 3.6 * size, y - 23 * size], [x, y - 30 * size], [x + 3.6 * size, y - 23 * size]], { round: 0.6 }), options.cap ?? ink, { tone: 0.7 });
   for (const s of [-1, 1]) p.paint(limb(x + s * 3 * size, y - 25 * size, 1 * size, x + s * 7 * size, y - 30 * size, 0.8 * size), INK.bronze, { tone: 0.9 });
 };
 // 머리를 얹은 여인
-const woman = (p, x, y, size, ink) => { person(p, x, y, size, ink, { face: true }); p.paint(ellipse(x, y - 26 * size, 3.4 * size, 2.4 * size), INK.hair, { tone: 0.6 }); };
-export const kneeling = (p, x, y, size, ink, side = 1, hat = INK.black) => {
-  p.paint(curve([[x - side * 9 * size, y], [x - side * 8 * size, y - 7 * size], [x - side * 2 * size, y - 12 * size], [x + side * 4 * size, y - 9 * size], [x + side * 9 * size, y - 1 * size], [x + side * 8 * size, y]]), ink, { tone: 0.4, detail: (px) => (Math.floor(px) % 4 === 0 ? -0.6 : 0.1) });
-  p.paint(ellipse(x + side * 6 * size, y - 11 * size, 3.4 * size, 3.6 * size), INK.skin, { tone: 0.4 }).paint(ellipse(x + side * 5.4 * size, y - 13.4 * size, 3.8 * size, 2.6 * size), hat, { tone: 0.5 });
-};
+const woman = (p, x, y, size, ink) => { person(p, x, y, size, ink, { robe: true, pose: 'fold' }); p.paint(ellipse(x, y - 26 * size, 3.4 * size, 2.4 * size), INK.hair, { tone: 0.6 }); };
+export const kneeling = (p, x, y, size, ink, side = 1, hat = INK.black) => kneeler(p, x, y, size, ink, { side, hat });
 // 단청을 칠한 신라의 방
 const room = (night = false, cloth = INK.silla) => {
   const p = new Pixels();
@@ -56,7 +55,6 @@ const throne = (p) => {
 const snowField = (p, top) => p.paint(flat(0, top, SIZE, SIZE - top), INK.snow, { tone: 0, detail: (x, y) => (cloud(x * 0.7, y * 1.6, 12, 2) - 0.5) * 2 });
 export const campTent = (p, x, y, size, ink = INK.silla) => p.paint(shape([[x, y - 20 * size], [x + 18 * size, y], [x - 18 * size, y]], { round: 0.3 }), ink, { tone: -0.1, detail: (px) => (Math.floor(px) % 6 < 1 ? -0.8 : 0.1) }).paint(shape([[x, y - 12 * size], [x + 5 * size, y], [x - 5 * size, y]], { round: 0.2 }), INK.black, { tone: 0.6 });
 export const star = (p, x, y, r) => { p.paint(ellipse(x, y, r * 1.9, r * 1.9), INK.dawn, { tone: 1.2, edge: false }).paint(ellipse(x, y, r, r), INK.cream, { tone: 2, edge: false }); p.line(INK.snow, 4, x - r * 3, y, x + r * 3, y).line(INK.snow, 4, x, y - r * 3, x, y + r * 3); };
-const ox = (p, x, y, size, coat = INK.leather) => { grazing(p, x, y, size, coat); p.paint(curve([[x + 14 * size, y - 8 * size], [x + 18 * size, y - 12 * size], [x + 16 * size, y - 6 * size]]), INK.cream, { tone: 0.6 }); };
 // 쌀섬을 진 소
 const loaded = (p, x, y, size) => { ox(p, x, y, size); for (const dx of [-4, 3]) p.paint(ellipse(x + dx * size, y - 13 * size, 4.6 * size, 3.2 * size), INK.bamboo, { tone: 0.6, detail: (px) => (Math.floor(px) % 3 === 0 ? -0.8 : 0.1) }); };
 const castle = (p, y, height, from = 0, to = SIZE, tone = 0) => wall(p, y, height, INK.stone, { towers: [], tone, from, to });
@@ -144,9 +142,8 @@ export const GIMYUSIN = {
   fingerOath() {
     const p = room(true);
     lamp(p, 29, 40); lamp(p, 67, 40);
-    official(p, 39, 64, 1.25, INK.silla, { face: true });
-    yusin(p, 58, 64, 1.25, 1);
-    p.paint(limb(43, 47, 1.4, 48, 42, 1.2), INK.skin, { tone: 0.6 }).paint(limb(54, 47, 1.4, 49, 42, 1.2), INK.skin, { tone: 0.6 });
+    official(p, 39, 64, 1.25, INK.silla, { face: true, right: [7, -17.4] });
+    yusin(p, 58, 64, 1.25, 1, { left: [-7, -17.4] });
     p.paint(ellipse(48.5, 41, 1.6, 1.8), INK.rome, { tone: 1.4 }).dot(INK.rome, 3, 48, 46, 1, 2).dot(INK.rome, 3, 48, 51, 1, 1);
     table(p, 63, 9);
     p.paint(ellipse(48, 62, 4, 1.8), INK.bronze, { tone: 0.8 });
@@ -262,7 +259,7 @@ export const GIMYUSIN = {
     p.paint(flat(32, 49, 32, 5, -0.3), INK.rome, { tone: 0.6 });
     person(p, 48, 50, 1.15, INK.yellow, { hat: INK.black, face: true });
     for (const s of [-1, 1]) p.paint(limb(48 + s * 4, 25, 1.1, 48 + s * 10, 26, 0.9), INK.black, { tone: 0.6 });
-    official(p, 39, 66, 1.05, INK.silla);
+    official(p, 39, 66, 1.05, INK.silla, { right: [9, -12.4] });
     p.paint(limb(45, 53, 1.8, 53, 52, 1.8), INK.cream, { tone: 0.8 });
     for (const [x, ink] of [[27, INK.rome], [69, INK.leaf]]) person(p, x, 62, 0.95, ink, { hat: INK.black });
     for (const x of [14, 82]) person(p, x, 80, 1, INK.tang, { hat: INK.black });
@@ -326,9 +323,9 @@ export const GIMYUSIN = {
     line(p, 62, 94, 50, 0.55, INK.baekje, { spear: true });
     for (const x of [66, 84]) banner(p, INK.baekje, x, 20, 28);
     p.paint(flat(42, 56, 16, 9), INK.stone, { tone: 0.3 }).paint(ellipse(50, 56, 8, 2.6), INK.water, { tone: 0.6 });
-    person(p, 40, 64, 1.1, INK.snow, { hat: INK.hair, face: true });
+    person(p, 40, 64, 1.1, INK.snow, { hat: INK.hair, face: true, right: [6.8, -17] });
     for (const [s, ink] of [[-1, INK.rome], [1, INK.leaf]]) p.paint(limb(40 + s * 3, 39, 1, 40 + s * 8, 31, 0.9), ink, { tone: 0.8 });
-    p.paint(limb(43, 50, 1.3, 48, 45, 1.3), INK.skin, { tone: 0.6 }).paint(ellipse(48, 44, 2, 1.3), INK.water, { tone: 1.2 });
+    p.paint(ellipse(48, 44, 2, 1.3), INK.water, { tone: 1.2 });
     grazing(p, 26, 66, 1, INK.cream);
     p.paint(limb(62, 66, 0.9, 65, 30, 0.8), INK.leather, { tone: 0.7 }).paint(ellipse(65, 28, 1.6, 3.6), INK.steel, { tone: 0.8 });
     return p;
@@ -344,7 +341,7 @@ export const GIMYUSIN = {
     person(p, 61, 60, 1, INK.tang, { hat: INK.bronze, face: true });
     person(p, 71, 61, 0.9, INK.tang, { hat: INK.steel });
     kneeling(p, 52, 65, 0.9, INK.silla, 1);
-    yusin(p, 36, 65, 1.35, -1);
+    yusin(p, 36, 65, 1.35, -1, { left: [-5.6, -9] });
     p.paint(limb(44, 66, 1, 45, 34, 1), INK.leather, { tone: 0.8 }).paint(curve([[45, 35], [53, 30], [55, 37], [53, 44], [45, 41]]), INK.steel, { tone: 1 });
     // 칼집에서 저절로 튀어나온 보검
     p.paint(limb(29, 52, 0.9, 20, 34, 0.7), INK.steel, { tone: 1.4 }); star(p, 20, 33, 0.9);
@@ -387,9 +384,8 @@ export const GIMYUSIN = {
   heldHand() {
     const p = room();
     throne(p);
-    crowned(p, 41, 64, 1.2, INK.water);
-    yusin(p, 58, 65, 1.2, 1, { old: true });
-    p.paint(limb(45, 50, 1.6, 50, 51, 1.5), INK.skin, { tone: 0.8 }).paint(limb(54, 51, 1.6, 50, 51, 1.5), INK.skin, { tone: 0.4 });
+    crowned(p, 41, 64, 1.2, INK.water, { right: [7.6, -11] });
+    yusin(p, 58, 65, 1.2, 1, { old: true, left: [-6.4, -11.4] });
     for (const [x, ink] of [[27, INK.leaf], [71, INK.silla]]) official(p, x, 62, 0.85, ink);
     return p;
   },
@@ -401,8 +397,7 @@ export const GIMYUSIN = {
     for (const [x, y, size] of [[12, 58, 0.8], [84, 56, 0.8]]) { pine(p, x, y, size); p.paint(ellipse(x + 2, y - 36 * size, 10 * size, 2.6 * size), INK.snow, { tone: 0.8 }); }
     for (const [x, y, size] of [[28, 54, 0.6], [44, 53, 0.6]]) loaded(p, x, y, size);
     grazing(p, 62, 65, 1.05, INK.silver);
-    yusin(p, 52, 65, 1.2, -1, { old: true });
-    p.paint(ellipse(56, 48, 3.4, 4.4), INK.skin, { tone: 0.6 }).paint(limb(57, 49, 1.6, 62, 43, 1.3), INK.skin, { tone: 0.6 });
+    yusin(p, 52, 65, 1.2, -1, { old: true, right: [8.4, -19] });
     p.line(INK.leather, 3, 62, 43, 68, 33).line(INK.leather, 3, 68, 33, 74, 38);
     loaded(p, 32, 67, 0.95);
     for (const x of [14, 80]) person(p, x, 80, 0.95, INK.silla, { hat: INK.hide });
@@ -418,8 +413,7 @@ export const GIMYUSIN = {
     p.paint(curve([[36, 27], [40, 23], [44, 25], [48, 18], [50, 21], [47, 28], [41, 31], [37, 34]]), INK.water, { tone: 0.4 }).paint(ellipse(47, 18, 1.8, 1.8), INK.rome, { tone: 0.8 });
     grazing(p, 56, 33, 0.55, INK.leather);
     person(p, 40, 64, 1.1, INK.tang, { hat: INK.black, face: true });
-    person(p, 58, 64, 1.15, INK.leather, { hat: INK.skin, face: true });
-    p.paint(limb(62, 50, 1.4, 63, 37, 1.2), INK.skin, { tone: 0.6 });
+    person(p, 58, 64, 1.15, INK.leather, { hat: INK.skin, face: true, right: [5.4, -22] });
     yusin(p, 26, 72, 1.05, -1, { old: true });
     return p;
   },
@@ -485,9 +479,8 @@ export const GIMYUSIN = {
     for (const [x, y] of [[40, 19], [43, 23], [45, 28], [51, 27], [55, 24], [56, 29], [52, 31]]) p.dot(INK.cream, 4, x, y, 2, 2);
     lamp(p, 67, 38);
     p.paint(flat(34, 54, 36, 8, -0.3), INK.leather, { tone: 0.4 }).paint(curve([[42, 55], [48, 49], [60, 48], [69, 52], [69, 57], [42, 58]]), INK.silla, { tone: 0.3, detail: (x) => (Math.floor(x) % 5 === 0 ? -0.8 : 0.1) });
-    p.paint(flat(34, 51, 9, 4), INK.cream, { tone: 0.6 }).paint(ellipse(40, 49, 3.8, 3.8), INK.skin, { tone: 0.4 }).paint(curve([[41, 51], [46, 50], [48, 55], [43, 55]]), INK.snow, { tone: 0.8 }).paint(ellipse(38, 46.4, 4, 2.4), INK.snow, { tone: 0.6 });
-    crowned(p, 54, 68, 1.15, INK.water);
-    p.paint(limb(51, 54, 1.4, 47, 54, 1.3), INK.skin, { tone: 0.7 });
+    p.paint(flat(34, 51, 9, 4), INK.cream, { tone: 0.6 }); sleeper(p, 40, 49, 4, { hat: INK.snow, beard: INK.snow });
+    crowned(p, 54, 68, 1.15, INK.water, { left: [-5.6, -12.2] });
     kneeling(p, 28, 68, 0.95, INK.leaf, 1, INK.hair);
     // 벽에 걸린 보검
     p.paint(limb(28, 18, 1, 30, 40, 1), INK.steel, { tone: 1 }).paint(limb(25, 21, 0.9, 31, 20, 0.9), INK.bronze, { tone: 1 });

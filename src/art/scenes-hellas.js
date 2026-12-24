@@ -1,12 +1,15 @@
 import { alexanderHorse } from './heroes.js';
 import { INK } from './palette.js';
-import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
-import { banner, camp, flakes, glitter, ridge, ship, sky, starry, tent, waves } from './scene-parts.js';
+import { Pixels, SIZE, cloud, curve, ellipse, limb, noise, shape, speck, foliage } from './pixels.js';
+import { person, elephant, recliner, sleeper } from './people.js';
+import { banner, camp, fire, flakes, glitter, ridge, ship, sky, starry, tent, waves } from './scene-parts.js';
 import { rider } from './scenes-steppe.js';
 import { FULL, flat, tree } from './terrain.js';
 import { horse } from './unit-parts.js';
 
 // 알렉산드로스 편의 배경. 건물의 모양은 남은 유적을 참고했으나 모두 게임용 각색이다.
+
+export { fire, person };
 
 export const field = (p, top, ink = INK.grass, tone = -0.4) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => (cloud(x * 0.7, y * 1.6, 12, 2) - 0.5) * 2 });
 export const paving = (p, top, ink = INK.stone, tone = -0.4) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => ((x + Math.floor(y / 7) * 5) % 14 < 1 || y % 7 < 1 ? -0.9 : 0) });
@@ -54,28 +57,14 @@ export function wall(p, y, height, ink = INK.stone, { towers = [10, 34, 62, 86],
   }
 }
 
-export function fire(p, x, y, size) {
-  const at = (dx, dy) => [x + dx * size, y + dy * size];
-  p.paint(ellipse(...at(3, -30), 8 * size, 5 * size), INK.iron, { tone: -1, edge: false }).paint(ellipse(...at(8, -40), 9 * size, 6 * size), INK.iron, { tone: -1.4, edge: false });
-  p.paint(curve([at(-8, 0), at(-9, -9), at(-3, -12), at(0, -25), at(4, -13), at(9, -11), at(8, 0)]), INK.dawn, { tone: 1.2, detail: (px, py) => (cloud(px * 2, py, 8, 3) - 0.5) * 2 });
-  p.paint(curve([at(-4, 0), at(-4, -6), at(0, -13), at(4, -7), at(4, 0)]), INK.dawn, { tone: 3, edge: false });
-}
-
-// 서 있는 사람
-export function person(p, x, y, size, ink, { hat = INK.hair, spear = false, skin = INK.skin, tone = 0.3, face = false } = {}) {
-  if (spear) p.paint(limb(x + 5 * size, y - 34 * size, 0.7 * size, x + 5 * size, y, 0.7 * size), INK.leather, { tone: tone + 0.3 }).paint(ellipse(x + 5 * size, y - 35 * size, 1.4 * size, 3 * size), INK.steel);
-  p.paint(curve([[x - 3 * size, y - 17 * size], [x + 3 * size, y - 17 * size], [x + 6 * size, y], [x, y + size], [x - 6 * size, y]]), ink, { tone, detail: (px) => (Math.floor(px) % 4 === 0 ? -0.6 : 0.1) });
-  p.paint(ellipse(x, y - 20.5 * size, 3.6 * size, 4 * size), skin, { tone: tone + 0.2 }).paint(ellipse(x - 0.4 * size, y - 23 * size, 4 * size, 2.8 * size), hat, { tone: tone + 0.2 });
-  if (face) for (const dx of [-1.6, 1.2]) p.dot(INK.black, 0, Math.round(x + dx * size), Math.round(y - 20.5 * size), 1, 2);
-}
-
 // 긴 창을 세운 밀집대
 function phalanx(p, x, y, team, { rows = 3, files = 7, gap = 6, lean = 0, tone = 0 } = {}) {
   for (let row = 0; row < rows; row += 1) for (let i = 0; i < files; i += 1) {
     const px = x + i * gap + row * 2;
     const py = y + row * 5;
-    p.paint(limb(px + 3, py, 0.7, px + 3 + lean, py - 34, 0.6), INK.leather, { tone: tone + 0.6 }).dot(INK.steel, 4, Math.round(px + 2.5 + lean), Math.round(py - 36), 1, 3);
-    p.paint(limb(px, py - 5, 2.4, px, py + 1, 2.8), INK.cream, { tone }).paint(ellipse(px, py - 9, 2.6, 2.8), INK.bronze, { tone: tone + 0.6 }).paint(ellipse(px + 1.6, py - 3, 3, 3), team, { tone: tone + 0.6 });
+    p.paint(limb(px + 3, py, 0.5, px + 3 + lean, py - 34, 0.4), INK.leather, { tone: tone + 0.6 }).paint(shape([[px + 3 + lean, py - 38], [px + 3.9 + lean, py - 35], [px + 3 + lean, py - 33.4], [px + 2.1 + lean, py - 35]], { round: 0.8 }), INK.steel, { tone: 0.8 });
+    person(p, px, py + 3, 0.62, INK.cream, { hat: INK.bronze, tone, robe: false, legs: INK.skin, right: [5, -11.4], left: [-3, -10] });
+    p.paint(ellipse(px - 2, py - 4, 2.7, 2.9), INK.bronze, { tone: tone + 0.4 }).paint(ellipse(px - 2, py - 4, 2.1, 2.3), team, { tone: tone + 0.7 }).paint(ellipse(px - 2, py - 4, 0.7, 0.8), INK.bronze, { tone: tone + 1 });
   }
 }
 
@@ -132,7 +121,7 @@ function bed(team) {
   p.paint(flat(20, 70, 56, 7), INK.leather, { tone: 0.6 });
   for (const x of [22, 72]) p.paint(limb(x, 60, 2, x, 88, 2), INK.leather, { tone: 0.4 }).paint(ellipse(x, 59, 3, 3), INK.bronze, { tone: 0.8 });
   p.paint(curve([[22, 72], [24, 64], [40, 61], [62, 62], [74, 66], [74, 73], [48, 76]]), team, { tone: 0.3, detail: (x, y) => (Math.floor(x + y) % 9 === 0 ? -0.9 : 0) });
-  p.paint(ellipse(28, 62, 9, 5), INK.cream, { tone: 0.6 }).paint(ellipse(29, 57, 5, 5), INK.pale, { tone: 0.6 }).paint(curve([[23, 58], [23, 51], [30, 49], [35, 53], [31, 55]]), INK.ginger, { tone: 0.6 });
+  p.paint(ellipse(28, 62, 9, 5), INK.cream, { tone: 0.6 }); sleeper(p, 30, 58, 5.4, { skin: INK.pale, hat: INK.ginger });
   p.paint(flat(78, 72, 12, 14), INK.leather, { tone: 0.3 }).paint(ellipse(84, 68, 4, 4), INK.bronze, { tone: 0.8 });
   return p;
 }
@@ -216,7 +205,7 @@ export const HELLAS = {
     const p = court(INK.macedon, { throne: false, pillar: INK.leather });
     for (const [x, y] of [[22, 72], [72, 72]]) {
       p.paint(flat(x - 16, y - 2, 32, 6), INK.leather, { tone: 0.6 }).paint(ellipse(x - 10, y - 4, 7, 4), INK.rome, { tone: 0.5 });
-      p.paint(curve([[x - 8, y - 2], [x - 4, y - 12], [x + 4, y - 11], [x + 14, y - 4], [x + 14, y - 1]]), INK.cream, { tone: 0.4 }).paint(ellipse(x - 3, y - 16, 4, 4.4), INK.skin, { tone: 0.6 }).paint(ellipse(x - 3, y - 19, 4.4, 2.6), INK.leaf, { tone: 0.8 });
+      recliner(p, x - 3, y, 1, x < 48 ? INK.cream : INK.macedon, { wreath: INK.leaf });
     }
     p.paint(flat(34, 80, 28, 4), INK.leather, { tone: 0.9 }).paint(flat(37, 84, 3, 9), INK.leather).paint(flat(56, 84, 3, 9), INK.leather);
     for (const x of [40, 48, 56]) p.paint(limb(x, 79, 1, x, 75, 1), INK.bronze).paint(ellipse(x, 74, 3.4, 2), INK.bronze, { tone: 1 });
@@ -229,7 +218,7 @@ export const HELLAS = {
     ridge(p, INK.snow, 46, 34, 4, -0.2);
     p.paint(curve([[-6, 100], [-6, 18], [14, 26], [26, 44], [40, 62], [36, 100]]), INK.rock, { tone: -0.2, detail: cliff });
     p.paint(curve([[102, 100], [102, 12], [82, 24], [72, 44], [58, 62], [62, 100]]), INK.rock, { tone: -0.8, detail: cliff });
-    p.paint(curve([[46, 58], [52, 58], [58, 72], [78, 100], [20, 100], [40, 72]]), INK.sand, { tone: -0.3, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.4 });
+    p.paint(curve([[46, 58], [52, 58], [58, 72], [78, 100], [20, 100], [40, 72]]), INK.sand, { tone: -0.3, detail: (x, y) => (speck(x, y, 4) - 0.5) * 1.4 });
     for (const [x, y, size] of [[46, 66, 0.35], [51, 65, 0.35], [44, 76, 0.6], [54, 78, 0.6], [40, 92, 0.95], [56, 94, 0.95]]) person(p, x, y, size, INK.macedon, { hat: INK.bronze, spear: true });
     woods(p, [[12, 90, 0.8], [86, 92, 0.9]]);
     return p;
@@ -314,7 +303,7 @@ export const HELLAS = {
     p.paint(curve([[34, 56], [38, 48], [86, 46], [94, 56], [66, 62]]), INK.rock, { tone: -0.3, detail: cliff });
     for (const [x, y, size] of [[52, 34, 0.9], [66, 32, 1], [78, 35, 0.9]]) house(p, x, y + 2, size);
     wall(p, 38, 18, INK.stone, { from: 38, to: 90, towers: [42, 58, 74, 88], tone: 0.2 });
-    p.paint(shape([[-2, 82], [-2, 98], [28, 98], [62, 58], [54, 55]], { round: 0.1 }), INK.stone, { tone: -0.2, detail: (x, y) => (noise(Math.floor(x / 3), Math.floor(y / 2), 4) - 0.5) * 2.4 });
+    p.paint(shape([[-2, 82], [-2, 98], [28, 98], [62, 58], [54, 55]], { round: 0.1 }), INK.stone, { tone: -0.2, detail: (x, y) => (foliage(x / 1.5, y, 4) - 0.5) * 2.4 });
     // 둑 끝의 공성 탑
     p.paint(shape([[37, 34], [48, 34], [50, 64], [35, 64]], { round: 0.1 }), INK.leather, { tone: 0.4, detail: bricks });
     for (const y of [40, 50]) p.dot(INK.black, 0, 41, y, 4, 4);

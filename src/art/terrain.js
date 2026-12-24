@@ -1,6 +1,6 @@
 import { HOUSES, castle as farCastle } from './castles.js';
 import { INK } from './palette.js';
-import { FULL, Pixels, SIZE, cloud, curve, ellipse, flat, limb, noise, shape } from './pixels.js';
+import { FULL, Pixels, SIZE, cloud, curve, ellipse, flat, limb, noise, shape, speck, foliage } from './pixels.js';
 
 export { FULL, flat };
 
@@ -51,7 +51,7 @@ export function tree(p, x, y, size, seed) {
   for (const [dx, dy, rx, ry] of leaves) {
     p.paint(ellipse(x + dx * size, top + dy * size, rx * size, ry * size), INK.leaf, {
       edge: false,
-      detail: (px, py) => (noise(Math.floor(px / 2), Math.floor(py / 2), seed) - 0.5) * 1.5,
+      detail: (px, py) => (foliage(px, py, seed) - 0.5) * 1.5,
     });
   }
 }
@@ -131,7 +131,7 @@ function river(sides, ink = INK.water, rough = false) {
     return Math.min(...gaps) - wide - wave;
   };
   const area = (from) => ({ box: FULL.box, at: (x, y) => (depth(x, y) > from ? [0, 0, 1] : null) });
-  p.paint(area(-6), INK.sand, { detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 0.9 });
+  p.paint(area(-6), INK.sand, { detail: (x, y) => (speck(x, y, 4) - 0.5) * 0.9 });
   water.paint(area(0), ink, {
     edge: false,
     detail: (x, y) => {
@@ -189,7 +189,7 @@ function castle(sides) {
   const p = new Pixels();
   p.paint(FULL, INK.stone, {
     tone: 0.5,
-    detail: (x, y) => (cloud(x, y, 12, 9) - 0.5) * 1.3 + (noise(Math.floor(x), Math.floor(y), 9) - 0.5) * 0.6,
+    detail: (x, y) => (cloud(x, y, 12, 9) - 0.5) * 1.3 + (speck(x, y, 9) - 0.5) * 0.6,
   });
   if (s) {
     const hall = new Pixels();
@@ -211,7 +211,7 @@ function castle(sides) {
   wall.paint(flat(0, 30, SIZE, 60), INK.stone, { detail: layers });
   wall.paint(flat(0, 26, SIZE, 5, -0.5), INK.stone, { tone: 0.4 });
   for (let x = 2; x < SIZE; x += 12) wall.paint(flat(x, 21, 7, 6), INK.stone, { tone: 0.3 });
-  wall.paint(flat(0, 88, SIZE, 8), INK.sand, { tone: -0.6, detail: (x, y) => (noise(Math.floor(x), Math.floor(y), 4) - 0.5) * 1.2 });
+  wall.paint(flat(0, 88, SIZE, 8), INK.sand, { tone: -0.6, detail: (x, y) => (speck(x, y, 4) - 0.5) * 1.2 });
   // 성문은 성벽의 왼쪽 끝 칸이나 홀로 선 칸에 둔다.
   const door = w ? null : e ? 62 : 48;
   if (door) {

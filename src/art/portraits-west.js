@@ -1,6 +1,6 @@
 import { INK } from './palette.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
-import { armor, features, hairline, head, moustache, robe, scales, strands, tuft } from './portrait-parts.js';
+import { frizz, armor, features, hairline, head, moustache, robe, scales, strands, tuft } from './portrait-parts.js';
 
 // 한니발 편의 인물. 생김새는 거의 모두 게임용 각색이다.
 
@@ -33,7 +33,7 @@ export function curls(p, hair = INK.hair, { top = 12, side = true } = {}) {
 // 턱을 두른 수염. long은 턱 아래로 늘어진 길이다.
 export function beard(p, hair = INK.hair, long = 6, curly = false) {
   p.paint(curve([[27, 53], [29, 66], [37, 76], [43, 76 + long], [48, 78 + long], [53, 76 + long], [59, 76], [67, 66], [69, 53], [61, 63], [48, 65], [35, 63]]), hair, {
-    tone: 0.6, detail: curly ? (x, y) => ((Math.floor(x / 3) + Math.floor(y / 3)) % 2 ? -0.9 : 0.4) : strands,
+    tone: 0.6, detail: curly ? frizz : strands,
   });
 }
 

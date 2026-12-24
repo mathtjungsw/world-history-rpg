@@ -1,4 +1,5 @@
 import { INK } from './palette.js';
+import { sleeper } from './people.js';
 import { SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
 import { banner, flakes, glitter, hut, ridge, sky, starry, tent, waves } from './scene-parts.js';
 import { hall, pine } from './scenes-goryeo.js';
@@ -11,10 +12,17 @@ import { flat } from './terrain.js';
 // 『삼국지연의』의 장면이다. 모습은 모두 게임용 각색이며, 대화창에 가리지 않게 중요한 것은 위쪽에 둔다.
 
 // 푸른 윤건에 흰 학창의, 깃털 부채를 든 제갈량
-function ming(p, x, y, size, { fan = 1, seated = false, tone = 0.4 } = {}) {
-  person(p, x, y, size, INK.snow, { hat: INK.water, tone });
+function ming(p, x, y, size, { fan = 1, seated = false, tone = 0.4, ...more } = {}) {
+  person(p, x, y, size, INK.snow, {
+    hat: INK.water,
+    tone,
+    robe: true,
+    ...(fan ? { [fan > 0 ? 'right' : 'left']: [fan * 5.6, -8.4], [fan > 0 ? 'left' : 'right']: [-fan * 1.6, -10] } : {}),
+    // 학창의의 검은 깃
+    wear: () => { for (const s of [-1, 1]) p.paint(limb(x + s * 1.6 * size, y - 16.6 * size, 0.7 * size, x + s * 2.4 * size, y - 1.6 * size, 0.7 * size), INK.black, { tone: 0.8 }); },
+    ...more,
+  });
   if (seated) p.paint(ellipse(x, y - 2 * size, 9 * size, 4 * size), INK.snow, { tone: 0 });
-  p.paint(limb(x - 4 * size, y - 17 * size, 0.9 * size, x - 3 * size, y - 3 * size, 0.9 * size), INK.black, { tone: 0.8 }).paint(limb(x + 4 * size, y - 17 * size, 0.9 * size, x + 3 * size, y - 3 * size, 0.9 * size), INK.black, { tone: 0.8 });
   if (fan) p.paint(ellipse(x + fan * 8 * size, y - 14 * size, 3.4 * size, 4.6 * size, fan * 25), INK.cream, { tone: 1, detail: (px) => (Math.floor(px) % 3 === 0 ? -1 : 0.2) }).paint(limb(x + fan * 6.4 * size, y - 10 * size, 0.7 * size, x + fan * 5.4 * size, y - 7 * size, 0.7 * size), INK.leather);
 }
 // 어두운 방 하나. 등불이 비추는 곳만 밝다
@@ -145,7 +153,7 @@ export const ZHUGELIANG = {
   baidiLamp() {
     const p = chamber(66, 26);
     p.paint(flat(10, 42, 52, 14), INK.leather, { tone: 0.2 }).paint(curve([[14, 42], [20, 34], [52, 35], [60, 43], [58, 50], [14, 50]]), INK.yellow, { tone: 0.1 });
-    p.paint(flat(9, 38, 13, 5), INK.cream, { tone: 0.6 }).paint(ellipse(17, 34, 5.4, 4.8), INK.skin, { tone: 0.6 }).paint(ellipse(13.4, 33, 3.6, 4.4), INK.iron, { tone: 0.4 }).paint(limb(20, 38, 1.4, 25, 39, 1), INK.iron, { tone: 0.6 });
+    p.paint(flat(9, 38, 13, 5), INK.cream, { tone: 0.6 }); sleeper(p, 17, 35, 5.2, { hat: INK.iron, beard: INK.iron });
     ming(p, 72, 66, 1.3, { fan: 0 }); person(p, 34, 70, 0.9, INK.bronze, { hat: INK.black });
     lamp(p, 88, 24);
     return p;

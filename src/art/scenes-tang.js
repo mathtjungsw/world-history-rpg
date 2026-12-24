@@ -1,9 +1,10 @@
+import { deer, standing } from './beasts.js';
 import { INK } from './palette.js';
-import { SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
+import { SIZE, cloud, curve, ellipse, limb, noise, shape, speck, veil } from './pixels.js';
 import { banner, camp, flakes, glitter, ridge, sky, starry, tent, waves } from './scene-parts.js';
 import { hall, pine } from './scenes-goryeo.js';
 import { court, field, fire, paving, person, sun, wall, woods } from './scenes-hellas.js';
-import { rider } from './scenes-steppe.js';
+import { grazing, rider } from './scenes-steppe.js';
 import { flat } from './terrain.js';
 
 // 이세민 편의 배경. 태원과 장안, 낙양, 안시성의 모습은 모두 게임용 각색이다.
@@ -36,7 +37,7 @@ export const TANG = {
     p.paint(flat(0, 0, SIZE, 74), INK.stone, { tone: -1.6, detail: (x, y) => (Math.floor(y) % 9 === 0 || (Math.floor(x) + Math.floor(y / 9) * 6) % 14 === 0 ? -0.8 : 0.1) });
     p.paint(flat(58, 8, 18, 14), INK.night, { tone: 1.6 });
     for (const x of [61, 66, 71]) p.paint(limb(x, 8, 0.9, x, 22, 0.9), INK.black, { tone: 0.8 });
-    p.paint(curve([[58, 22], [76, 22], [58, 80], [22, 80]]), INK.cream, { tone: -0.6, edge: false, clip: (x, y) => (Math.floor(x) + Math.floor(y)) % 3 === 0 });
+    p.paint(curve([[58, 22], [76, 22], [58, 80], [22, 80]]), INK.cream, { tone: -0.6, edge: false, clip: (x, y) => veil(x, y) });
     person(p, 34, 84, 1.25, INK.sui);
     person(p, 62, 86, 1.25, INK.tang);
     for (let x = 6; x < 96; x += 12) p.paint(limb(x, 0, 1.6, x, 96, 1.6), INK.leather, { tone: -0.4 });
@@ -59,7 +60,7 @@ export const TANG = {
   },
   tangRainCamp() {
     const p = camp(INK.tang);
-    p.paint(flat(0, 0, SIZE, 44), INK.far, { tone: -1.2, edge: false, clip: (x, y) => (Math.floor(x) + Math.floor(y)) % 2 === 0 });
+    p.paint(flat(0, 0, SIZE, 44), INK.far, { tone: -1.2, edge: false, clip: veil });
     rain(p, 4);
     return p;
   },
@@ -129,8 +130,7 @@ export const TANG = {
     waves(p, INK.sand, 42, 0);
     p.paint(curve([[6, 66], [24, 58], [60, 58], [90, 64], [70, 74], [28, 74]]), INK.grass, { tone: 0.3 });
     for (const [x, y, coat] of [[22, 66, INK.horse], [36, 70, INK.black], [50, 65, INK.cream], [64, 70, INK.horse], [76, 66, INK.leather]]) {
-      p.paint(ellipse(x, y - 5, 6, 3), coat, { tone: 0.2 }).paint(limb(x + 5, y - 5, 1.7, x + 9, y, 1.4), coat, { tone: 0.3 });
-      for (const dx of [-4, -1.5, 2, 4.4]) p.paint(limb(x + dx, y - 3, 0.9, x + dx, y + 2, 0.8), coat, { tone: -0.4 });
+      grazing(p, x, y + 2, 0.62, coat);
     }
     p.paint(curve([[-4, 100], [-4, 86], [40, 82], [100, 88], [100, 100]]), INK.grass, { tone: -0.5 });
     person(p, 20, 94, 0.95, INK.tang);
@@ -177,7 +177,7 @@ export const TANG = {
     ridge(p, INK.far, 48, 26, 7, 0.4);
     field(p, 52, INK.yellow, -0.9);
     woods(p, [[8, 62, 0.7], [90, 60, 0.7]], 0.2);
-    for (const [x, y] of [[62, 60], [74, 63]]) { p.paint(ellipse(x, y - 4, 5, 2.4), INK.ginger, { tone: 0.6 }).paint(limb(x + 4, y - 6, 1.3, x + 7, y - 10, 1.2), INK.ginger, { tone: 0.8 }); for (const dx of [-3, 3]) p.paint(limb(x + dx, y - 3, 0.8, x + dx * 2, y + 1, 0.7), INK.ginger); }
+    for (const [x, y] of [[60, 62], [74, 66]]) deer(p, x, y, 0.62, INK.ginger, { run: true, antlers: x > 70 });
     rider(p, 26, 80, 1, INK.tang, INK.black);
     rider(p, 48, 90, 1.05, INK.donggong, INK.cream);
     return p;
@@ -236,7 +236,7 @@ export const TANG = {
   tangLocust() {
     const p = sky(INK.yellow, (y) => -0.4 + y / 40);
     ridge(p, INK.far, 46, 12, 5, 0);
-    p.paint(flat(0, 50, SIZE, 46), INK.leaf, { tone: -0.2, detail: (x, y) => (Math.floor(x * 0.8 + Math.sin(y * 0.3)) % 5 === 0 ? -1.2 : (noise(Math.floor(x), Math.floor(y / 3), 6) - 0.5) * 1.6) });
+    p.paint(flat(0, 50, SIZE, 46), INK.leaf, { tone: -0.2, detail: (x, y) => (Math.floor(x * 0.8 + Math.sin(y * 0.3)) % 5 === 0 ? -1.2 : (speck(x, y / 3, 6) - 0.5) * 1.6) });
     willow(p, 82, 66, 0.8);
     person(p, 46, 86, 1.25, INK.yellow, { hat: INK.black });
     person(p, 24, 88, 1, INK.rome, { hat: INK.black });
@@ -302,7 +302,7 @@ export const TANG = {
     for (let row = 0; row < 2; row += 1) for (let i = 0; i < 6; i += 1) {
       const x = 3 + i * 15.6; const y = 6 + row * 32;
       p.paint(flat(x, y, 12, 27), INK.cream, { tone: 0.2 }).paint(limb(x, y, 1.2, x + 12, y, 1.2), INK.leather, { tone: 0.6 });
-      p.paint(ellipse(x + 6, y + 8, 2.6, 3), INK.skin, { tone: 0.4 }).paint(ellipse(x + 6, y + 5.6, 2.8, 1.8), INK.black).paint(curve([[x + 3.4, y + 12], [x + 8.6, y + 12], [x + 10.6, y + 24], [x + 1.4, y + 24]]), inks[(i + row * 2) % 6], { tone: 0.3 });
+      person(p, x + 6, y + 25, 0.8, inks[(i + row * 2) % 6], { hat: INK.black, robe: true, tone: 0.2, pose: ['fold', 'rest', 'hip'][(i + row) % 3], look: i < 3 ? 0.8 : -0.8 });
     }
     person(p, 48, 94, 1.35, INK.yellow, { hat: INK.black });
     return p;
@@ -343,8 +343,8 @@ export const TANG = {
     p.paint(curve([[8, 66], [26, 42], [44, 18], [52, 14], [62, 22], [78, 46], [92, 66]]), INK.rock, { tone: 0.1, detail: (x, y) => (cloud(x, y * 0.7, 8, 4) - 0.5) * 2 });
     field(p, 64, INK.grass, -0.3);
     for (const [x, y] of [[20, 80], [48, 80], [76, 80]]) {
-      p.paint(flat(x - 11, y - 16, 22, 16), INK.stone, { tone: 0.5 }).paint(ellipse(x - 1, y - 7, 6, 2.6), INK.stone, { tone: -0.9 }).paint(limb(x + 4, y - 8, 1.7, x + 8, y - 12, 1.4), INK.stone, { tone: -0.9 });
-      for (const dx of [-6, -3, 2, 5]) p.paint(limb(x + dx, y - 6, 0.8, x + dx * 1.3, y - 2, 0.7), INK.stone, { tone: -0.9 });
+      p.paint(flat(x - 11, y - 16, 22, 16), INK.stone, { tone: 0.5 });
+      standing(p, x - 2, y - 1.6, 0.6, INK.stone, { tone: x === 48 ? -0.5 : -0.7 });
     }
     pine(p, 4, 92, 0.8);
     pine(p, 88, 94, 0.8);

@@ -1,5 +1,5 @@
 import { INK } from './palette.js';
-import { SIZE } from './pixels.js';
+import { SIZE, finely } from './pixels.js';
 import { drawPortrait } from './portraits.js';
 import { drawScene } from './scenes.js';
 import { drawTerrain, terrainName } from './terrain.js';
@@ -141,14 +141,54 @@ function pixelsOf(name) {
   return drawPortrait(a, b);
 }
 
+// 도트 한 칸을 times×times로 쪼개 그린다.
+function render(name, times) {
+  const pixels = finely(times, () => pixelsOf(name));
+  const canvas = blank(SIZE * times);
+  canvas.getContext('2d').putImageData(new ImageData(pixels.toRGBA(), canvas.width, canvas.height), 0, 0);
+  return canvas;
+}
+
+// 전투 화면의 지형과 유닛은 언제나 96×96이다.
 const sources = new Map();
 function source(name) {
-  if (!sources.has(name)) {
-    const canvas = blank(SIZE);
-    canvas.getContext('2d').putImageData(new ImageData(pixelsOf(name).toRGBA(), SIZE, SIZE), 0, 0);
-    sources.set(name, canvas);
-  }
+  if (!sources.has(name)) sources.set(name, render(name, 1));
   return sources.get(name);
+}
+
+// 이야기 배경과 초상화는 곱게 그린다. 배경은 384×384, 초상화는 보일 크기에 맞춰 96×96, 192×192, 384×384 가운데 하나다.
+// 그림이 커서 요즘 쓴 것만 남긴다. 아래의 넓이는 384×384 그림 40장쯤이다.
+const isPainting = (name) => name.startsWith('scene:') || name.startsWith('portrait:');
+const PAINTING_ROOM = 40 * (SIZE * 4) ** 2;
+const paintings = new Map();
+let painted = 0;
+function painting(name, pixels) {
+  const times = name.startsWith('scene:') || pixels > SIZE * 2 ? 4 : pixels > SIZE ? 2 : 1;
+  const key = `${name}@${times}`;
+  const image = paintings.get(key) ?? render(name, times);
+  if (paintings.delete(key)) painted -= image.width ** 2;
+  paintings.set(key, image); // 맨 뒤가 가장 요즘 것이다
+  painted += image.width ** 2;
+  for (const [old, { width }] of paintings) {
+    if (painted <= PAINTING_ROOM) break;
+    paintings.delete(old);
+    painted -= width ** 2;
+  }
+  return image;
+}
+
+// 곧 보일 배경과 초상화를 틈이 날 때 하나씩 미리 그린다. wanted는 [이름, 화면 픽셀 수]의 목록이고, 새로 부르면 앞의 것은 그만둔다.
+const idle = globalThis.requestIdleCallback ?? ((run) => setTimeout(run, 60));
+let warming = 0;
+export function warmArt(wanted) {
+  const turn = (warming += 1);
+  const left = [...wanted];
+  const next = () => {
+    if (turn !== warming || !left.length) return;
+    painting(...left.shift());
+    idle(next);
+  };
+  idle(next);
 }
 
 function drawBadge(ctx, size, name) {
@@ -202,10 +242,17 @@ export function drawArt(ctx, name, x, y, size) {
 }
 
 // 캔버스 하나를 그림 하나로 채운다. size는 CSS 픽셀이다.
-export function fillArt(canvas, name, size, ratio = window.devicePixelRatio || 1) {
-  const pixels = Math.max(1, Math.round(size * ratio));
+export const screenPixels = (size, ratio = window.devicePixelRatio || 1) => Math.max(1, Math.round(size * ratio));
+export function fillArt(canvas, name, size, ratio) {
+  const pixels = screenPixels(size, ratio);
   canvas.width = pixels;
   canvas.height = pixels;
+  if (isPainting(name)) {
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(painting(name, pixels), 0, 0, pixels, pixels);
+    return;
+  }
   drawArt(canvas.getContext('2d'), name, 0, 0, pixels);
 }
 
@@ -218,7 +265,7 @@ export function clearArtCache() {
 export async function prepareArt(state) {
   const names = new Set([
     ...terrainNames(state).flat(),
-    ...state.units.flatMap((unit) => [unitName(unit, state), portraitName(unit)]),
+    ...state.units.map((unit) => unitName(unit, state)),
   ]);
   let rested = performance.now();
   for (const name of names) {

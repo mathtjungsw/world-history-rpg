@@ -4,7 +4,7 @@
 
 - 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편, 김유신 편, 계백 편, 을지문덕 편, 강감찬 편, 시몬 볼리바르 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
-- 그래픽은 맵 타일, 유닛, 초상화 모두 96×96 코드 생성 도트로 확정했다.
+- 그래픽은 코드 생성 도트다. 맵 타일과 유닛은 96×96, 이야기 배경과 초상화는 384×384(4배)로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
 - 순수 JavaScript로 만들고 공개 배포하기로 확정했다. 개발 계획은 DEVELOPMENT_PLAN.md에 있다.
 - [플레이](https://mathtjungsw.github.io/world-history-rpg/) · 공개 저장소의 main 최상위 폴더에서 자동 배포된다.
@@ -12,9 +12,20 @@
 
 ## 작업 기록
 
+### 2026-12-24 Claude: 배경과 초상화 4배, 팔다리와 세부 묘사
+
+- 브랜치: `claude/fine-art` (아직 main에 병합하지 않았다)
+- 새 파일: src/art/people.js(배경 속 사람과 말, 코끼리), src/art/beasts.js(소, 사슴, 낙타, 선 말)
+- 바꾼 파일: src/art/의 pixels.js(곱게 찍기), index.js(4배 그리기, 기억하는 양, 미리 그리기), portrait-parts.js(눈, 코, 입, 눈썹, 수염, 미늘), scene-parts.js(불꽃과 연기), palette.js(그을린 얼굴 빛깔 umber), terrain.js, castles.js, 모든 scenes*.js, portraits-west.js, portraits-nobunaga.js, portraits-wellington.js, src/ui/story-screen.js, src/ui/album-screen.js, src/app.js, tests/art.test.js, sw.js, IMPROVEMENTS.md, DEVELOPMENT_PLAN.md, HANDOFF.md
+- 사용자 요청: 전투 장면의 캐릭터 해상도는 그대로 두고 배경과 초상화의 해상도를 올린다. 견본을 본 뒤 4배로 정했다. 배경 속 사람에게 팔다리를 그리고 더 자세히 그릴 수 있는 것은 자세히 그린다.
+- 내용: 배경 744장과 초상화 1832장을 4배로 그린다. 배경 속 사람에게 얼굴, 팔, 손, 다리, 신발이 생겼고 앉거나 눕거나 무릎 꿇은 사람, 말, 소, 사슴, 낙타, 코끼리, 불꽃, 나뭇잎을 새로 그렸다. 초상화는 눈, 눈썹, 코, 입, 머리카락, 수염, 갑옷 미늘을 다시 그렸다.
+- 함께 고친 것: 없는 색 이름(umber)을 써서 기본 피부색으로 나오던 초상화 17종의 얼굴빛. 야스케는 짙은 갈색으로 했다.
+- 검증: 시험 165개 통과. 지형과 유닛은 main과 한 점도 다르지 않다. 배경과 초상화는 모두 그림으로 훑어보았다. 폭 360 휴대폰 크기에 CPU를 4배 느리게 하고 재니 ‘다음’을 누른 뒤 멈추는 시간이 0.05초에서 0.01초로 줄었고, 전투 화면은 main과 같다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인.
+
 ### 2026-12-24 Claude: 시몬 볼리바르 편
 
-- 브랜치: `claude/bolivar` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/bolivar` (PR #39로 main에 병합했고(89acd0d) 공개 주소의 파일 486개가 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-bolivar.js, data/battles/bolivar/의 다섯 파일, data/stories/bolivar/young.js와 colombia.js, data/bios/bolivar.js, src/art/portraits-bolivar.js, src/art/scenes-bolivar.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, data/battles/wellington/kit.js(아군 진영을 고를 수 있게 함), src/battle/rules.js와 src/art/palette.js(독립군의 이름과 빛깔), src/art/의 units-modern.js(밀짚모자 군복), heroes.js, portraits.js, scenes.js, src/ui/atlas.js(짧은 이름표, 폭 600보다 좁으면 작은 이름표), tests/scenario.test.js, tests/art.test.js, tests/atlas.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 강감찬 편을 배포하고, 한국사에서 전체 세계사로 나가 시몬 볼리바르 편을 만든다.

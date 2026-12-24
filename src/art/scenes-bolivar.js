@@ -1,7 +1,8 @@
 import { INK } from './palette.js';
+import { modern as person, sleeper, horseHead, gown } from './people.js';
 import { FULL, Pixels, SIZE, cloud, curve, ellipse, flat, limb, noise, shape } from './pixels.js';
 import { banner, flakes, glitter, ridge, sky, starry, waves } from './scene-parts.js';
-import { column, field, fire, house, palm, paving, person, sun, woods } from './scenes-hellas.js';
+import { column, field, fire, house, palm, paving, sun, woods } from './scenes-hellas.js';
 import { dame, desk, gun, sail, salon, seaView, snowField, street } from './scenes-napoleon.js';
 import { grazing, rider } from './scenes-steppe.js';
 import { lamp, rain, table } from './scenes-tang.js';
@@ -9,11 +10,18 @@ import { lamp, rain, table } from './scenes-tang.js';
 // 시몬 볼리바르 편의 배경. 장소의 생김새는 게임용 각색이다.
 
 // 푸른 군복에 금빛 견장을 단, 이마가 넓고 머리가 검은 볼리바르
-function simon(p, x, y, size, { ink = INK.colombia, cape = false, epaulet = true, tone = 0.4 } = {}) {
+function simon(p, x, y, size, { ink = INK.colombia, cape = false, epaulet = true, tone = 0.4, ...more } = {}) {
   if (cape) p.paint(curve([[x - 3 * size, y - 17 * size], [x - 12 * size, y - 13 * size], [x - 14 * size, y - 1 * size], [x + 4 * size, y - 2 * size], [x + 4 * size, y - 16 * size]]), INK.rome, { tone: tone - 0.4 });
-  person(p, x, y, size, ink, { hat: INK.black, tone, face: true });
+  person(p, x, y, size, ink, {
+    hat: INK.black,
+    tone,
+    wear: () => {
+      p.paint(shape([[x - 1.8 * size, y - 16 * size], [x + 1.8 * size, y - 16 * size], [x + 1.2 * size, y - 7 * size], [x - 1.2 * size, y - 7 * size]], { round: 0.2 }), epaulet ? INK.rome : INK.snow, { tone: 0.7 });
+      for (const dy of [-14, -11.8, -9.6]) for (const side of [-1, 1]) if (epaulet) p.paint(ellipse(x + side * 1 * size, y + dy * size, 0.36 * size, 0.36 * size), INK.bronze, { tone: 1.4, edge: false });
+    },
+    ...more,
+  });
   p.paint(limb(x + 3.4 * size, y - 23 * size, 1 * size, x + 3.6 * size, y - 19 * size, 0.9 * size), INK.black, { tone: 0.6 }).paint(limb(x - 3.4 * size, y - 23 * size, 1 * size, x - 3.6 * size, y - 19 * size, 0.9 * size), INK.black, { tone: 0.6 });
-  p.paint(shape([[x - 1.8 * size, y - 16 * size], [x + 1.8 * size, y - 16 * size], [x + 1.2 * size, y - 7 * size], [x - 1.2 * size, y - 7 * size]], { round: 0.2 }), epaulet ? INK.rome : INK.snow, { tone: 0.7 });
   if (epaulet) for (const side of [-1, 1]) p.paint(ellipse(x + side * 4 * size, y - 15.6 * size, 2.2 * size, 1.4 * size), INK.bronze, { tone: 1.2 });
 }
 // 밀짚모자를 쓴 사람
@@ -30,16 +38,13 @@ function officer(p, x, y, size, ink = INK.spain, more = {}) {
 }
 // 야네로. 밀짚모자를 쓰고 긴 창을 든 기병
 function llanero(p, x, y, size, ink = INK.colombia, coat = INK.horse) {
-  rider(p, x, y, size, ink, coat);
+  rider(p, x, y, size, ink, coat, { skin: INK.tan, hand: [5, -16.4] });
   p.paint(ellipse(x + 0.6 * size, y - 24.6 * size, 6.6 * size, 1.5 * size), INK.sand, { tone: 1.4 }).paint(ellipse(x + 0.6 * size, y - 26 * size, 3.4 * size, 2.4 * size), INK.sand, { tone: 1 });
   p.paint(limb(x - 9 * size, y - 9 * size, 0.7 * size, x + 21 * size, y - 24 * size, 0.7 * size), INK.leather, { tone: 0.9 }).paint(ellipse(x + 23 * size, y - 25 * size, 2.8 * size, 1.2 * size, -26), INK.steel, { tone: 1 });
 }
 // 흰 말을 탄 볼리바르. 모자 자리를 검은 머리로 덮는다
 function lead(p, x, y, size) {
-  rider(p, x, y, size, INK.colombia, INK.snow);
-  p.paint(ellipse(x + 1 * size, y - 23 * size, 3 * size, 3.2 * size), INK.skin, { tone: 0.6 });
-  p.paint(curve([[x - 3 * size, y - 20 * size], [x - 3.6 * size, y - 26 * size], [x + 0.6 * size, y - 28.6 * size], [x + 4.4 * size, y - 26 * size], [x + 3 * size, y - 25 * size], [x - 0.6 * size, y - 24.6 * size]]), INK.black, { tone: 0.8 });
-  p.dot(INK.black, 0, Math.round(x + 2.4 * size), Math.round(y - 23 * size), 1, 2);
+  rider(p, x, y, size, INK.colombia, INK.snow, { hat: INK.black, saddle: INK.rome });
 }
 // 흰 벽에 붉은 기와, 나무 발코니가 달린 집
 function casa(p, x, y, w, h, { paint = INK.cream, tone = 0.3, lit = false, balcony = true } = {}) {
@@ -78,10 +83,10 @@ const tricolor = (p, x, y, size, back = 1) => {
 const water = (p, top, tone = 0) => waves(p, INK.water, top, tone);
 const plain = (p, top, tone = 0.2) => field(p, top, INK.grass, tone);
 const petals = (p, seed, count = 26, top = 6, bottom = 70) => { for (let i = 0; i < count; i += 1) p.paint(ellipse(noise(i, 1, seed) * SIZE, top + noise(i, 2, seed) * (bottom - top), 1.5, 1.2), [INK.rome, INK.yellow, INK.snow, INK.leaf][i % 4], { tone: 1 }); };
-const bed = (p, x, y, cover = INK.snow) => {
+const bed = (p, x, y, cover = INK.snow, hair = INK.black) => {
   p.paint(flat(x - 24, y - 20, 4, 22), INK.leather, { tone: 0.6 }).paint(flat(x + 22, y - 12, 3, 14), INK.leather, { tone: 0.4 });
   p.paint(flat(x - 22, y - 9, 46, 8, -0.2), INK.cream, { tone: 0.7 }).paint(ellipse(x - 14, y - 11, 7, 4), INK.snow, { tone: 0.9 }).paint(curve([[x - 8, y - 12], [x + 20, y - 11], [x + 24, y - 2], [x - 8, y - 1]]), cover, { tone: 0.4 });
-  p.paint(ellipse(x - 13, y - 14, 3.8, 3.4), INK.skin, { tone: 0.2 }).paint(ellipse(x - 15, y - 16, 4, 2.6), INK.black, { tone: 0.7 });
+  sleeper(p, x - 14, y - 14, 4, { hat: hair });
 };
 // 회벽 방
 const room = ({ wall = INK.cream, tone = -0.3, floor = INK.tribe, night = false } = {}) => {
@@ -142,8 +147,7 @@ export const BOLIVAR = {
     p.paint(curve([[-4, 130], [-4, 74], [24, 62], [60, 60], [100, 70], [100, 130]]), INK.grass, { tone: -0.5, detail: (x, y) => (cloud(x, y, 7, 3) - 0.5) * 1.6 });
     column(p, 14, 46, 32, 1.1, INK.cream, -0.2); column(p, 84, 62, 18, 1.1, INK.cream, -0.4);
     p.paint(limb(58, 91, 3.4, 90, 87, 3), INK.cream, { tone: -0.2 });
-    person(p, 36, 90, 1, INK.leather, { hat: INK.silver, face: true }); simon(p, 50, 88, 1.05, { ink: INK.qin, epaulet: false });
-    p.paint(limb(53, 74, 1.5, 60, 60, 1.3), INK.qin, { tone: 0.6 }).paint(ellipse(60.5, 58, 1.7, 1.7), INK.skin, { tone: 0.6 });
+    person(p, 36, 90, 1, INK.leather, { hat: INK.silver, face: true }); simon(p, 50, 88, 1.05, { ink: INK.qin, epaulet: false, right: [7.6, -22.4] });
     return p;
   },
   // 1812년의 지진
@@ -276,10 +280,10 @@ export const BOLIVAR = {
     for (const [i, ink] of [INK.france, INK.rome].entries()) p.paint(flat(74, 18 + i * 9, 16, 9), ink, { tone: 0.5 });
     for (const x of [22, 70]) column(p, x, 8, 44, 1, INK.cream, 0.3);
     p.place(1, 0, -28);
-    simon(p, 34, 92, 1.15);
-    person(p, 62, 92, 1.15, INK.qin, { hat: INK.black, skin: INK.mahogany, face: true });
+    simon(p, 34, 92, 1.15, { right: [11, -10.6] });
+    person(p, 62, 92, 1.15, INK.qin, { hat: INK.black, skin: INK.mahogany, face: true, left: [-10.8, -10.6] });
     for (const side of [-1, 1]) p.paint(ellipse(62 + side * 4.6, 74, 2.6, 1.6), INK.bronze, { tone: 1.2 });
-    p.paint(limb(39, 79, 1.7, 48, 80, 1.5), INK.colombia, { tone: 0.6 }).paint(limb(57, 79, 1.7, 49, 80, 1.5), INK.qin, { tone: 0.6 }).paint(ellipse(48.5, 80, 2.2, 1.8), INK.skin, { tone: 0.6 });
+    p.paint(ellipse(48.5, 80, 2.2, 1.8), INK.skin, { tone: 0.6 });
     return p;
   },
   // 피아르가 섰던 앙고스투라의 벽
@@ -302,7 +306,7 @@ export const BOLIVAR = {
     water(p, 34, 0);
     for (const [x, y] of [[56, 42], [74, 45]]) { officer(p, x, y - 3, 0.42); p.paint(curve([[x - 12, y - 6], [x - 8, y], [x + 8, y], [x + 12, y - 6]]), INK.leather, { tone: 0.2 }); }
     for (const [x, y, s, coat] of [[26, 52, 0.6, INK.ginger], [16, 82, 0.9, INK.horse], [70, 86, 1, INK.hide], [44, 62, 1.1, INK.horse]]) {
-      p.paint(limb(x + 7 * s, y - 2 * s, 3.4 * s, x + 14 * s, y - 11 * s, 2.6 * s), coat, { tone: 0.3 }).paint(limb(x + 14 * s, y - 11 * s, 2.4 * s, x + 20 * s, y - 9 * s, 1.7 * s), coat, { tone: 0.5 });
+      horseHead(p, x, y + 6 * s, 0.95 * s, coat);
       straw(p, x, y + 2 * s, 0.86 * s, INK.cream, { band: INK.rome });
       p.paint(limb(x - 8 * s, y - 2 * s, 0.7 * s, x + 14 * s, y - 24 * s, 0.7 * s), INK.leather, { tone: 0.8 });
       p.paint(ellipse(x + 2 * s, y + 2 * s, 17 * s, 4 * s), INK.water, { tone: 0.6, edge: false }); p.line(INK.snow, 4, Math.round(x - 14 * s), Math.round(y - 1), Math.round(x + 16 * s), Math.round(y - 1), 1);
@@ -317,7 +321,7 @@ export const BOLIVAR = {
     p.paint(flat(26, 64, 44, 5), INK.stone, { tone: 0.4 }); table(p, 58, 12);
     simon(p, 48, 66, 1.05); p.paint(flat(54, 50, 6, 5), INK.snow, { tone: 1 });
     p.place(1, 0, -18);
-    [INK.black, INK.leaf, INK.qin, INK.leather, INK.black, INK.pompey].forEach((ink, i) => p.paint(curve([[8 + i * 16, 98], [6 + i * 16, 86], [13 + i * 16, 81], [20 + i * 16, 86], [19 + i * 16, 98]]), ink, { tone: 0.4 }).paint(ellipse(13 + i * 16, 77, 4.4, 4.8), i % 2 ? INK.silver : INK.hair, { tone: 0.4 }));
+    [INK.black, INK.leaf, INK.qin, INK.leather, INK.black, INK.pompey].forEach((ink, i) => person(p, 13 + i * 16, 104, 1.15, ink, { hat: i % 2 ? INK.silver : INK.hair, back: true }));
     return p;
   },
   // 허리까지 물에 잠긴 행군
@@ -349,7 +353,7 @@ export const BOLIVAR = {
     const p = room({ wall: INK.sand, tone: -0.7 });
     lamp(p, 76, 34); p.paint(flat(30, 24, 22, 3), INK.leather, { tone: 0.6 }); for (const [x, ink] of [[33, INK.leaf], [39, INK.water], [45, INK.rome]]) p.paint(flat(x, 17, 4, 7), ink, { tone: 0.8 });
     p.place(1, 0, -26);
-    bed(p, 46, 86, INK.britain); p.paint(ellipse(31.4, 70, 4.4, 2.6), INK.tribe, { tone: 0.4 });
+    bed(p, 46, 86, INK.britain, INK.tribe);
     p.paint(limb(40, 76, 2.4, 48, 77, 2.2), INK.snow, { tone: 1 }).paint(ellipse(49.4, 77, 1.6, 2), INK.rome, { tone: 0.6 });
     person(p, 70, 92, 1.1, INK.cream, { hat: INK.tribe, face: true }); simon(p, 24, 98, 1.05);
     return p;
@@ -373,8 +377,7 @@ export const BOLIVAR = {
     grazing(p, 18, 78, 0.95, INK.hide); for (const x of [78, 88]) officer(p, x, 78, 0.65);
     p.place(1, 0, -28);
     p.paint(curve([[62, 92], [64, 83], [71, 80], [78, 84], [80, 92]]), INK.stone, { tone: 0.5 });
-    officer(p, 54, 91, 1.15, INK.pompey); simon(p, 43, 91, 1, { epaulet: false });
-    p.paint(limb(46, 77, 1.8, 57, 76, 1.6), INK.colombia, { tone: 0.8 }).paint(limb(52, 80, 1.8, 40, 80, 1.6), INK.pompey, { tone: 0.9 });
+    officer(p, 54, 91, 1.15, INK.pompey, { left: [-9.4, -11.4] }); simon(p, 43, 91, 1, { epaulet: false, right: [9.4, -15.4] });
     return p;
   },
   // 줄지어 지나는 영국인 부대에 모자를 벗은 볼리바르
@@ -386,8 +389,8 @@ export const BOLIVAR = {
     tricolor(p, 92, 82, 0.95, -1);
     p.place(1, 0, -29);
     p.paint(ellipse(56, 88, 6, 1.6), INK.black, { tone: -0.4, edge: false });
-    simon(p, 52, 93, 1.2, { cape: true });
-    p.paint(limb(57, 77, 1.8, 65, 68, 1.6), INK.colombia, { tone: 0.8 }).paint(curve([[60, 64], [66, 59], [74, 64], [67, 67]]), INK.black, { tone: 0.9 });
+    simon(p, 52, 93, 1.2, { cape: true, right: [10.4, -20.6] });
+    p.paint(curve([[60, 64], [66, 59], [74, 64], [67, 67]]), INK.black, { tone: 0.9 });
     return p;
   },
   quitoBalcony() {
@@ -432,8 +435,7 @@ export const BOLIVAR = {
     const p = salon({ wall: INK.rome, drape: INK.yellow });
     p.place(1, 0, -26);
     desk(p, 70, 88, 34);
-    simon(p, 44, 88, 1.15); p.paint(limb(49, 74, 1.7, 56, 62, 1.5), INK.colombia, { tone: 0.8 }).paint(flat(54, 54, 7, 7), INK.snow, { tone: 1 });
-    p.paint(limb(47, 88, 1.8, 54, 83, 1.4), INK.black, { tone: 0.6 });
+    simon(p, 44, 88, 1.15, { right: [9.6, -21.6] }); p.paint(flat(54, 54, 7, 7), INK.snow, { tone: 1 });
     officer(p, 20, 92, 0.95, INK.colombia); person(p, 78, 74, 0.8, INK.qin, { face: true });
     for (const [x, y] of [[30, 86], [62, 92], [34, 93]]) p.paint(flat(x, y, 5, 3.4, -0.4), INK.cream, { tone: 0.6 });
     return p;
@@ -456,8 +458,7 @@ export const BOLIVAR = {
     p.paint(ellipse(16, 14, 5, 5), INK.cream, { tone: 1.6 });
     casa(p, 40, 74, 60, 58, { tone: -1.2, lit: true });
     p.paint(flat(48, 22, 16, 22), INK.dawn, { tone: 2 }).paint(flat(47, 44, 18, 2.4), INK.leather, { tone: 0.4 });
-    dame(p, 57, 44, 0.85, INK.cream, INK.black);
-    p.paint(limb(60, 32, 1.3, 68, 36, 1.2), INK.cream, { tone: 0.6 });
+    gown(p, 57, 44, 0.85, INK.cream, INK.black, { reach: [9.4, -11] });
     paving(p, 62, INK.stone, -1.5);
     p.place(1, 0, -24);
     simon(p, 34, 88, 1.05, { ink: INK.snow, epaulet: false, cape: true });

@@ -1,5 +1,6 @@
+import { deer } from './beasts.js';
 import { INK } from './palette.js';
-import { SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
+import { SIZE, cloud, curve, ellipse, limb, noise, shape, speck, foliage } from './pixels.js';
 import { banner, camp, flakes, hut, ridge, ship, sky, starry, tent, waves } from './scene-parts.js';
 import { court, field, paving, person, sun, wall, woods } from './scenes-hellas.js';
 import { rider } from './scenes-steppe.js';
@@ -18,7 +19,7 @@ export function hall(p, x, y, size, tone = 0) {
 }
 export const pine = (p, x, y, size) => {
   p.paint(limb(x, y, 2.4 * size, x + 4 * size, y - 20 * size, 1.8 * size), INK.leather, { tone: 0.2 }).paint(limb(x + 4 * size, y - 20 * size, 1.8 * size, x - 1 * size, y - 34 * size, 1.4 * size), INK.leather, { tone: 0.4 });
-  for (const [dx, dy, rx] of [[-4, -23, 10], [12, -27, 11], [-4, -34, 11], [4, -41, 9]]) p.paint(ellipse(x + dx * size, y + dy * size, rx * size, 4.6 * size), INK.leaf, { tone: -0.2, detail: (px, py) => (noise(Math.floor(px), Math.floor(py / 2), 7) - 0.5) * 2 });
+  for (const [dx, dy, rx] of [[-4, -23, 10], [12, -27, 11], [-4, -34, 11], [4, -41, 9]]) p.paint(ellipse(x + dx * size, y + dy * size, rx * size, 4.6 * size), INK.leaf, { tone: -0.2, detail: (px, py) => (foliage(px * 1.1, py * 2, 7) - 0.5) * 2 });
 };
 const crowd = (p, list, inks) => list.forEach(([x, y, size], i) => person(p, x, y, size, inks[i % inks.length], { tone: 0.1 }));
 
@@ -61,8 +62,7 @@ export const GORYEO = {
     field(p, 58, INK.grass, -0.2);
     woods(p, [[14, 66, 0.7], [84, 64, 0.8], [90, 78, 0.9]]);
     rider(p, 30, 80, 1.1, INK.goryeo, INK.ginger);
-    p.paint(ellipse(68, 71, 7, 3.4, -10), INK.leather, { tone: 0.9 }).paint(limb(74, 69, 1.8, 78, 63, 1.5), INK.leather, { tone: 0.9 }).paint(ellipse(80, 62, 2.8, 2), INK.leather, { tone: 1 });
-    for (const [x, y] of [[62, 80], [65, 79], [73, 78], [77, 77]]) p.paint(limb(x > 69 ? 72 : 64, 72, 1.1, x, y, 0.8), INK.leather, { tone: 0.6 });
+    deer(p, 68, 80, 0.9, INK.leather, { run: true });
     return p;
   },
   goryeoHall() {
@@ -162,7 +162,7 @@ export const GORYEO = {
   harvest() {
     const p = sky(INK.far, (y) => 2 + y / 40);
     ridge(p, INK.leaf, 46, 20, 9, 0.1);
-    p.paint(flat(0, 50, SIZE, 46), INK.bamboo, { tone: 0, detail: (x, y) => (Math.floor(y) % 12 < 1 ? -1.6 : (noise(Math.floor(x), Math.floor(y / 3), 6) - 0.5) * 1.6) });
+    p.paint(flat(0, 50, SIZE, 46), INK.bamboo, { tone: 0, detail: (x, y) => (Math.floor(y) % 12 < 1 ? -1.6 : (speck(x, y / 3, 6) - 0.5) * 1.6) });
     hut(p, 72, 54, 0.7);
     hut(p, 88, 58, 0.6);
     crowd(p, [[24, 74, 0.9], [44, 70, 0.8], [60, 84, 1]], [INK.cream, INK.goryeo, INK.stone]);

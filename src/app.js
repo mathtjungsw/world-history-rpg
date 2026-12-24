@@ -413,7 +413,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   }
 
   profile.close.addEventListener('click', () => profile.dialog.close());
-  fillArt(title.scene, 'scene:camp', 96, 1);
+  setTimeout(() => fillArt(title.scene, 'scene:camp', 384, 1)); // 버튼을 먼저 보여 주고 나서 그린다
   installer.onChange = () => { if (atHome) showHome(); };
   updater.onChange = () => {
     body.dataset.update = 'ready';

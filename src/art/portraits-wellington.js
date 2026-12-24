@@ -1,6 +1,6 @@
 import { INK } from './palette.js';
 import { curve, ellipse, limb } from './pixels.js';
-import { strands } from './portrait-parts.js';
+import { frizz, strands } from './portrait-parts.js';
 import { EXTRA, HAT, WEAR, man } from './portraits-napoleon.js';
 import './portraits-washington.js';
 
@@ -28,7 +28,7 @@ Object.assign(HAT, {
   },
   // 레이스 머릿보를 쓴 여자
   mantilla(p, tag) {
-    p.paint(curve([[14, 84], [18, 26], [30, 6], [48, -4], [66, 6], [78, 26], [82, 84], [71, 66], [69, 36], [48, 24], [27, 36], [25, 66]]), INK[tag], { tone: 0.4, detail: (x, y) => ((Math.floor(x / 3) + Math.floor(y / 3)) % 3 === 0 ? -1.2 : 0.4) });
+    p.paint(curve([[14, 84], [18, 26], [30, 6], [48, -4], [66, 6], [78, 26], [82, 84], [71, 66], [69, 36], [48, 24], [27, 36], [25, 66]]), INK[tag], { tone: 0.4, detail: frizz });
     p.paint(ellipse(69, 27, 5, 5), INK.rome, { tone: 1 }).paint(ellipse(69, 27, 2, 2), INK.bronze, { tone: 1 });
   },
 });

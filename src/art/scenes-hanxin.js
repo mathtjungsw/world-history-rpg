@@ -1,4 +1,5 @@
 import { INK } from './palette.js';
+import { crouch, kneeler, sleeper } from './people.js';
 import { SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
 import { banner, glitter, hut, ridge, sky, starry, tent, waves } from './scene-parts.js';
 import { hall, pine } from './scenes-goryeo.js';
@@ -11,9 +12,9 @@ import { flat } from './terrain.js';
 // 뒷날의 이야기다. 모습은 모두 게임용 각색이며, 대화창에 가리지 않게 중요한 것은 위쪽에 둔다.
 
 // 허리에 긴 칼을 찬 한신. 젊을 때는 해진 갈옷, 대장군이 된 뒤에는 붉은 겉옷
-function xin(p, x, y, size, { poor = false, side = 1, ink = INK.han } = {}) {
+function xin(p, x, y, size, { poor = false, side = 1, ink = INK.han, ...more } = {}) {
   if (!poor) p.paint(curve([[x - side * 2 * size, y - 16 * size], [x - side * 9 * size, y - 9 * size], [x - side * 11 * size, y], [x - side * 3 * size, y]]), INK.rome, { tone: 0 });
-  person(p, x, y, size, poor ? INK.sand : ink, { hat: poor ? INK.hair : INK.bronze, tone: 0.4 });
+  person(p, x, y, size, poor ? INK.sand : ink, { hat: poor ? INK.hair : INK.bronze, tone: 0.4, ...more });
   p.paint(limb(x + side * 2 * size, y - 9 * size, 0.9 * size, x - side * 9 * size, y - 3 * size, 0.9 * size), INK.black, { tone: 0.8 }).paint(limb(x + side * 2 * size, y - 9 * size, 1 * size, x + side * 4.6 * size, y - 10 * size, 0.9 * size), INK.bronze, { tone: 1 });
   if (!poor) p.paint(curve([[x, y - 25 * size], [x - side * 4 * size, y - 30 * size], [x - side * 8 * size, y - 26 * size], [x - side * 3 * size, y - 24 * size]]), INK.rome, { tone: 0.9 });
 }
@@ -53,11 +54,10 @@ export const HANXIN = {
     p.paint(limb(30, 20, 1, 30, 44, 1), INK.leather).paint(limb(62, 20, 1, 62, 44, 1), INK.leather).paint(flat(27, 17, 38, 5), INK.rome, { tone: 0, detail: (x) => (Math.floor(x) % 8 < 4 ? 0.8 : -0.4) }); for (const x of [36, 44, 53]) p.paint(ellipse(x, 28, 2.4, 5), INK.rome, { tone: 0.5 }).dot(INK.iron, 2, x - 1, 22, 1, 2);
     for (const [x, ink] of [[7, INK.leaf], [18, INK.stone], [28, INK.water], [71, INK.dawn], [81, INK.leaf], [91, INK.stone]]) person(p, x, 54, 0.85, ink, { hat: INK.hair, skin: INK.tan, face: true });
     // 버티고 선 백정
-    p.paint(limb(43, 52, 3, 36, 70, 2.6), INK.leather, { tone: 0.3 }).paint(limb(55, 52, 3, 62, 70, 2.6), INK.leather, { tone: 0 });
-    p.paint(curve([[39, 36], [59, 36], [61, 53], [49, 55], [37, 53]]), INK.leather, { tone: 0.6 }).paint(flat(43, 40, 12, 14), INK.sand, { tone: 0.4 }).paint(ellipse(49, 30, 5, 5.4), INK.tan, { tone: 0.6 }).paint(ellipse(49, 25.6, 5.4, 3.4), INK.hair, { tone: 0.5 }).paint(ellipse(49, 21, 2.4, 2.4), INK.hair, { tone: 0.6 }).dot(INK.black, 0, 47, 30, 1, 2).dot(INK.black, 0, 51, 30, 1, 2).dot(INK.rome, 1, 48, 34, 4, 1);
-    for (const s of [-1, 1]) p.paint(limb(49 + s * 9, 38, 2.4, 49 + s * 14, 46, 2.2), INK.leather, { tone: 0.6 }).paint(limb(49 + s * 14, 46, 2, 49 + s * 9, 51, 2), INK.tan, { tone: 0.4 });
-    // 몸을 낮춘 한신
-    p.paint(ellipse(48, 65, 10, 4.4), INK.sand, { tone: -0.3 }).paint(ellipse(35, 65, 3.6, 3.8), INK.skin, { tone: 0.4 }).paint(ellipse(36, 62.6, 4, 2.6), INK.hair, { tone: 0.4 }).paint(limb(41, 67, 1.5, 39, 72, 1.3), INK.skin).paint(limb(56, 67, 1.8, 58, 72, 1.6), INK.sand, { tone: -0.3 }).paint(limb(45, 61, 0.9, 65, 57, 0.8), INK.black, { tone: 0.8 });
+    person(p, 49, 70, 1.9, INK.leather, { skin: INK.tan, pose: 'hip', left: [-3.8, -9.8], right: [3.8, -9.8], stride: 3.4, robe: false, look: -0.8, hat: INK.hair, wear: () => p.paint(flat(44.6, 45, 8.8, 15), INK.sand, { tone: 0.4 }) });
+    p.paint(ellipse(49, 19.6, 2.8, 2.6), INK.hair, { tone: 0.6 });
+    crouch(p, 47, 79, 1.3, INK.sand, { side: -1, low: false });
+    p.paint(limb(42, 70, 0.8, 63, 65, 0.7), INK.black, { tone: 0.8 });
     return p;
   },
   // 항우의 장막 앞에 창을 들고 선 낭중
@@ -76,7 +76,7 @@ export const HANXIN = {
     ridge(p, INK.far, 34, 14, 6, 0); wall(p, 34, 14, INK.sand, { towers: [6, 90], tone: -0.2 }); field(p, 48, INK.sand, -0.3);
     for (const x of [18, 78]) banner(p, INK.han, x, 14, 34);
     p.paint(flat(4, 58, 32, 4), INK.stone, { tone: 0.2 }); for (let i = 0; i < 6; i += 1) p.paint(ellipse(8 + i * 5, 57, 2, 1), INK.leather, { tone: -0.4 });
-    p.paint(ellipse(48, 64, 9, 4), INK.sand, { tone: 0.3 }).paint(curve([[41, 62], [44, 49], [52, 49], [55, 62], [48, 65]]), INK.sand, { tone: 0.5 }).paint(ellipse(49, 44, 4.6, 5), INK.skin, { tone: 0.8 }).paint(ellipse(48, 41, 5, 3.4), INK.hair, { tone: 0.4 }).dot(INK.black, 0, 50, 43, 1, 2).dot(INK.black, 0, 53, 43, 1, 1).paint(limb(42, 55, 1, 54, 56, 1), INK.leather, { tone: 1 });
+    p.paint(ellipse(48, 64, 9, 4), INK.sand, { tone: 0.3 }); kneeler(p, 49, 66, 1.05, INK.sand, { hat: INK.hair }); p.paint(limb(46, 55, 0.7, 54, 57, 0.7), INK.leather, { tone: 1 }).paint(limb(46, 57, 0.7, 53.6, 59, 0.7), INK.leather, { tone: 1 });
     person(p, 32, 68, 1.2, INK.leather, { hat: INK.iron, skin: INK.tan }); p.paint(limb(25, 52, 1.4, 14, 34, 2.4), INK.steel, { tone: 0.7 });
     p.paint(flat(66, 54, 24, 3), INK.leather, { tone: 0.6 }); person(p, 74, 66, 1.25, INK.han, { hat: INK.iron, face: true }); person(p, 88, 64, 0.95, INK.black, { hat: INK.black });
     return p;
@@ -153,7 +153,7 @@ export const HANXIN = {
     p.paint(flat(14, 60, 68, 5), INK.rome, { tone: 0.2, detail: (x) => (Math.floor(x) % 6 === 0 ? 0.8 : 0) });
     table(p, 52, 9);
     person(p, 28, 60, 1.35, INK.zhao, { hat: INK.black, face: true }); p.paint(ellipse(28, 60, 11, 4), INK.zhao, { tone: 0.1 });
-    p.paint(curve([[56, 60], [60, 44], [68, 42], [74, 58], [70, 63]]), INK.han, { tone: 0.4 }).paint(ellipse(59, 38, 4.8, 5.2), INK.skin, { tone: 0.5 }).paint(ellipse(61, 34, 5, 3.4), INK.bronze, { tone: 0.6 }).paint(limb(62, 47, 1.8, 54, 50, 1.6), INK.han, { tone: 0.6 });
+    kneeler(p, 65, 63, 1.2, INK.han, { side: -1, hat: INK.bronze });
     p.paint(curve([[34, 70], [42, 66], [48, 72], [56, 68], [60, 73], [48, 75]]), INK.leather, { tone: 0.8 });
     person(p, 90, 74, 1.1, INK.han, { hat: INK.iron, spear: true });
     return p;
@@ -164,8 +164,8 @@ export const HANXIN = {
     p.paint(flat(54, 6, 18, 20), INK.dawn, { tone: 1.4 }).paint(limb(63, 6, 0.8, 63, 26, 0.8), INK.leather).paint(limb(54, 16, 0.8, 72, 16, 0.8), INK.leather);
     p.paint(limb(22, 16, 1.2, 22, 58, 1.2), INK.leather, { tone: 0.4 }).paint(curve([[18, 14], [48, 12], [50, 20], [36, 18], [25, 26], [23, 46], [18, 46]]), INK.carthage, { tone: -0.2, detail: (x) => (Math.floor(x) % 5 === 0 ? -0.8 : 0.1) });
     p.paint(flat(18, 52, 38, 9), INK.leather, { tone: 0.4 }).paint(curve([[32, 52], [36, 43], [50, 44], [56, 52]]), INK.rome, { tone: 0.2, detail: (x) => (Math.floor(x) % 7 === 0 ? -0.8 : 0.1) });
-    p.paint(flat(23, 47, 12, 5), INK.cream, { tone: 0.6 }).paint(ellipse(31, 43, 5, 4.4), INK.skin, { tone: 0.6 }).paint(ellipse(28, 42, 3.8, 4.4), INK.hair, { tone: 0.4 }).line(INK.black, 0, 32, 43, 34, 43, 1);
-    person(p, 67, 62, 1.35, INK.black, { hat: INK.bamboo, face: true }); seal(p, 54, 35, 1.1); p.paint(limb(63, 43, 1.8, 56, 40, 1.5), INK.black, { tone: 0.5 });
+    p.paint(flat(23, 47, 12, 5), INK.cream, { tone: 0.6 }); sleeper(p, 30, 43, 4.8, { beard: INK.hair });
+    person(p, 67, 62, 1.35, INK.black, { hat: INK.bamboo, face: true, left: [-7.6, -16.4], look: -0.8 }); seal(p, 54, 35, 1.1); 
     person(p, 85, 64, 1.05, INK.han, { hat: INK.iron });
     return p;
   },
@@ -174,8 +174,8 @@ export const HANXIN = {
     const p = court(INK.qi, { throne: false, rug: INK.qi });
     person(p, 48, 52, 1.25, INK.qi, { hat: INK.black, face: true }); table(p, 50, 14);
     for (const x of [39, 48, 57]) p.paint(ellipse(x, 48.4, 2.6, 1.8), INK.bronze, { tone: 1 });
-    person(p, 22, 66, 1.2, INK.leaf, { hat: INK.bamboo }); p.paint(limb(27, 54, 1.6, 34, 47, 1.4), INK.leaf, { tone: 0.6 }).paint(shape([[32, 41], [38, 41], [36, 47], [34, 47]], { round: 0.3 }), INK.bronze, { tone: 1 });
-    person(p, 74, 66, 1.2, INK.qi, { hat: INK.steel }); p.paint(limb(69, 54, 1.6, 63, 48, 1.4), INK.qi, { tone: 0.6 }).paint(shape([[59, 42], [65, 42], [63, 48], [61, 48]], { round: 0.3 }), INK.bronze, { tone: 1 });
+    person(p, 22, 66, 1.2, INK.leaf, { hat: INK.bamboo, right: [9.5, -14.2] }); p.paint(shape([[32, 41], [38, 41], [36, 47], [34, 47]], { round: 0.3 }), INK.bronze, { tone: 1 });
+    person(p, 74, 66, 1.2, INK.qi, { hat: INK.steel, left: [-8.7, -13.7] }); p.paint(shape([[59, 42], [65, 42], [63, 48], [61, 48]], { round: 0.3 }), INK.bronze, { tone: 1 });
     for (const x of [8, 88]) p.paint(curve([[x - 6, 62], [x - 3, 54], [x + 3, 54], [x + 6, 62], [x + 4, 72], [x - 4, 72]]), INK.leather, { tone: 0.6 }).paint(ellipse(x, 54, 3.4, 1.6), INK.rome, { tone: 0.6 });
     return p;
   },
@@ -207,7 +207,7 @@ export const HANXIN = {
   qiThrone() {
     const p = court(INK.qi, { rug: INK.qi });
     xin(p, 48, 60, 1.35, { ink: INK.qi });
-    cauldron(p, 22, 76, 1.05); person(p, 74, 76, 1.3, INK.carthage, { hat: INK.leather }); p.paint(limb(69, 62, 1.8, 60, 54, 1.5), INK.carthage, { tone: 0.6 });
+    cauldron(p, 22, 76, 1.05); person(p, 74, 76, 1.3, INK.carthage, { hat: INK.leather, left: [-8.5, -15.4] }); 
     return p;
   },
   // 밥 한 그릇의 값
@@ -246,8 +246,7 @@ export const HANXIN = {
     const p = sky(INK.water, (y) => 1.8 + y / 36);
     ridge(p, INK.far, 30, 10, 4, 0.5); hall(p, 48, 48, 1.05); paving(p, 48, INK.stone, 0.2);
     willow(p, 6, 58, 0.85); pine(p, 88, 58, 0.8);
-    person(p, 36, 72, 1.4, INK.yellow, { hat: INK.black, face: true }); person(p, 62, 72, 1.4, INK.han, { hat: INK.black, face: true });
-    p.paint(limb(41, 58, 1.7, 48, 55, 1.4), INK.yellow, { tone: 0.6 });
+    person(p, 36, 72, 1.4, INK.yellow, { hat: INK.black, face: true, right: [8.3, -12.1] }); person(p, 62, 72, 1.4, INK.han, { hat: INK.black, face: true });
     return p;
   },
   // 뜰에서 맞잡은 손
@@ -255,8 +254,8 @@ export const HANXIN = {
     const p = sky(INK.dawn, (y) => 0.6 + y / 24);
     wall(p, 30, 18, INK.stone, { towers: [], tone: -0.2 }); gate(p, 82, 48, 0.55, -0.4); field(p, 48, INK.grass, -0.6);
     pine(p, 12, 60, 1.25); p.paint(curve([[20, 100], [34, 68], [58, 58], [76, 48], [86, 48], [70, 64], [78, 100]]), INK.sand, { tone: 0 });
-    person(p, 38, 68, 1.45, INK.han, { hat: INK.black, face: true }); person(p, 62, 68, 1.4, INK.leaf, { hat: INK.iron, face: true });
-    p.paint(limb(43, 54, 1.8, 51, 52, 1.6), INK.han, { tone: 0.6 }).paint(limb(57, 54, 1.8, 51, 52, 1.6), INK.leaf, { tone: 0.6 }).paint(ellipse(50.5, 52, 2.6, 2.2), INK.skin, { tone: 0.8 });
+    person(p, 38, 68, 1.45, INK.han, { hat: INK.black, face: true, right: [8, -10.8] }); person(p, 62, 68, 1.4, INK.leaf, { hat: INK.iron, face: true, left: [-7.9, -11.1] });
+    p.paint(ellipse(50.5, 52, 2.6, 2.2), INK.skin, { tone: 0.8 });
     for (let i = 0; i < 9; i += 1) p.paint(ellipse(noise(i, 1, 5) * 90, 10 + noise(i, 2, 5) * 60, 1.4, 0.8, i * 30), INK.dawn, { tone: 0.8 });
     return p;
   },

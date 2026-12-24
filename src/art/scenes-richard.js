@@ -1,5 +1,7 @@
+import { deer } from './beasts.js';
 import { INK } from './palette.js';
-import { SIZE, curve, ellipse, limb, shape } from './pixels.js';
+import { crouch, kneeler, sleeper } from './people.js';
+import { SIZE, curve, ellipse, limb, shape, veil, foliage } from './pixels.js';
 import { banner, flakes, ridge, ship, sky, starry, waves } from './scene-parts.js';
 import { field, fire, paving, person, sun, wall, woods } from './scenes-hellas.js';
 import { arches, barge, candle, crowd, guards, hall, keep, room, street, table } from './scenes-jeanne.js';
@@ -18,7 +20,7 @@ const cross = (p, x, y, size, ink = INK.bronze) => p.paint(limb(x, y, 1.4 * size
 // 누운 사람과 침상
 const bed = (p, x, y, half, quilt, hair = INK.ginger) => {
   p.paint(flat(x - half, y, half * 2, 9, -0.2), INK.leather, { tone: 0.5 }).paint(curve([[x - half + 4, y], [x - half + 12, y - 8], [x + half * 0.2, y - 10], [x + half - 4, y - 4], [x + half - 1, y + 1], [x - half + 4, y + 2]]), quilt, { tone: 0.4 });
-  p.paint(ellipse(x - half + 8, y - 6, 5.4, 4.8), INK.skin, { tone: 0.5 }).paint(curve([[x - half + 2, y - 5], [x - half + 4, y - 12], [x - half + 12, y - 11], [x - half + 14, y - 7], [x - half + 8, y - 8]]), hair, { tone: 0.4 });
+  sleeper(p, x - half + 8, y - 6, 5.2, { hat: hair });
 };
 // 돌관과 누운 조각
 const tomb = (p, x, y, size, robe) => {
@@ -37,7 +39,7 @@ export const RICHARD = {
   oxfordNursery() {
     const p = room({ hearth: true });
     for (const [x, ink] of [[22, INK.angevin], [42, INK.water]]) {
-      p.paint(curve([[x - 9, 78], [x - 7, 88], [x + 7, 88], [x + 9, 78]]), INK.leather, { tone: 0.6 }).paint(ellipse(x, 78, 7, 4), ink, { tone: 0.6 }).paint(ellipse(x - 3, 75, 3, 2.8), INK.pale, { tone: 0.8 });
+      p.paint(curve([[x - 9, 78], [x - 7, 88], [x + 7, 88], [x + 9, 78]]), INK.leather, { tone: 0.6 }).paint(ellipse(x, 78, 7, 4), ink, { tone: 0.6 }); sleeper(p, x - 3, 75, 2.9, { skin: INK.pale, hat: INK.ginger });
       p.paint(limb(x - 10, 91, 1.2, x + 10, 91, 1.2), INK.leather, { tone: 0.2 });
     }
     dame(p, 58, 92, 1.2, INK.leather, INK.snow);
@@ -64,7 +66,7 @@ export const RICHARD = {
     guards(p, [70, 82, 92], 82, 0.85, INK.plantagenet);
     person(p, 40, 88, 1.25, INK.plantagenet, { hat: INK.bronze });
     // 무릎을 꿇고 엎드린 아들
-    p.paint(curve([[54, 92], [55, 83], [62, 80], [70, 86], [72, 93]]), INK.angevin, { tone: 0.4 }).paint(ellipse(55, 83, 4, 3.8), INK.ginger, { tone: 0.5 });
+    crouch(p, 62, 92, 1.15, INK.angevin, { side: -1, hat: INK.ginger });
     p.paint(limb(62, 96, 1.2, 80, 94, 0.9), INK.steel, { tone: 1 });
     return p;
   },
@@ -81,7 +83,7 @@ export const RICHARD = {
   martelAshes() {
     const p = room({ night: true });
     p.paint(ellipse(48, 82, 38, 10), INK.ashlar, { tone: -0.2, detail: (x, y) => ((Math.floor(x) * 7 + Math.floor(y) * 5) % 9 === 0 ? 0.9 : -0.1) });
-    p.paint(curve([[22, 82], [30, 76], [56, 75], [76, 80], [76, 86], [24, 87]]), INK.sand, { tone: 0.3 }).paint(ellipse(26, 79, 6, 5), INK.pale, { tone: 0.6 }).paint(curve([[18, 80], [20, 71], [30, 72], [33, 77], [26, 75]]), INK.yellow, { tone: 0.4 });
+    p.paint(curve([[22, 82], [30, 76], [56, 75], [76, 80], [76, 86], [24, 87]]), INK.sand, { tone: 0.3 }); sleeper(p, 26, 79, 5.6, { skin: INK.pale, hat: INK.yellow });
     p.paint(limb(32, 82, 1, 46, 88, 0.9), INK.bronze, { tone: 0.4 });
     candle(p, 12, 72); candle(p, 84, 72);
     person(p, 66, 74, 1.1, INK.leaf, { hat: INK.leather });
@@ -118,14 +120,14 @@ export const RICHARD = {
     crowd(p, 60, 0.7, 6, 94, -0.3);
     person(p, 30, 84, 1.15, INK.plantagenet, { hat: INK.bronze });
     person(p, 68, 84, 1.15, INK.capet, { hat: INK.bronze });
-    p.paint(curve([[48, 92], [48, 82], [54, 77], [60, 84], [60, 92]]), INK.angevin, { tone: 0.4 }).paint(ellipse(54, 75, 4.6, 4.6), INK.ginger, { tone: 0.5 });
+    kneeler(p, 50, 93, 1.05, INK.angevin, { hat: INK.ginger });
     banner(p, INK.plantagenet, 12, 40, 20);
     banner(p, INK.capet, 82, 40, 20);
     return p;
   },
   fontevraud() {
     const p = hall({ tone: -1.2, night: true });
-    p.paint(flat(26, 76, 48, 9), INK.stone, { tone: 0.2 }).paint(curve([[30, 76], [36, 69], [58, 68], [72, 73], [73, 77]]), INK.plantagenet, { tone: 0.3 }).paint(ellipse(33, 72, 5, 4.6), INK.pale, { tone: 0.6 });
+    p.paint(flat(26, 76, 48, 9), INK.stone, { tone: 0.2 }).paint(curve([[30, 76], [36, 69], [58, 68], [72, 73], [73, 77]]), INK.plantagenet, { tone: 0.3 }); sleeper(p, 33, 72, 4.8, { skin: INK.pale, hat: INK.silver });
     crown(p, 27, 72, 0.7);
     for (const x of [18, 82]) { p.paint(limb(x, 90, 1.2, x, 72, 1), INK.bronze, { tone: 0.5 }); candle(p, x, 72); }
     for (const x of [8, 90]) dame(p, x, 90, 1, INK.black, INK.snow);
@@ -188,7 +190,7 @@ export const RICHARD = {
     const p = hall({ tone: -1.1 });
     cross(p, 48, 48, 1.1);
     for (const [x, ink] of [[20, INK.snow], [34, INK.dong], [62, INK.dong], [76, INK.snow]]) person(p, x, 80, 1.05, ink, { hat: INK.snow });
-    p.paint(curve([[36, 95], [38, 86], [50, 83], [62, 88], [66, 95]]), INK.cream, { tone: 0.3 }).paint(ellipse(40, 87, 4.6, 4.2), INK.ginger, { tone: 0.5 });
+    crouch(p, 50, 95, 1.25, INK.cream, { side: -1, hat: INK.ginger, boots: INK.skin });
     for (const dy of [0, 2, 4]) p.paint(limb(24, 92 + dy, 0.7, 36, 90 + dy, 0.6), INK.leather, { tone: 0.8 });
     return p;
   },
@@ -218,7 +220,7 @@ export const RICHARD = {
     waves(p, INK.sea, 48, -1.1);
     fleet(p, [[14, 60, 0.36], [84, 58, 0.36], [28, 72, 0.44], [80, 76, 0.48]]);
     ship(p, 'trireme', INK.angevin, 52, 90, 0.86);
-    p.paint(ellipse(74, 62, 11, 11), INK.dawn, { tone: 1.4, edge: false, clip: (x, y) => (Math.floor(x) + Math.floor(y)) % 2 === 0 }).paint(flat(71, 57, 6, 10), INK.bronze, { tone: 0.6 }).paint(ellipse(74, 61, 2.2, 3.6), INK.dawn, { tone: 3 });
+    p.paint(ellipse(74, 62, 11, 11), INK.dawn, { tone: 1.4, edge: false, clip: veil }).paint(flat(71, 57, 6, 10), INK.bronze, { tone: 0.6 }).paint(ellipse(74, 61, 2.2, 3.6), INK.dawn, { tone: 3 });
     return p;
   },
   figField() {
@@ -421,18 +423,16 @@ export const RICHARD = {
     const p = sky(INK.leaf, (y) => 1.4 + y / 50);
     for (const [x, w, t] of [[12, 5, -0.8], [34, 4, -1.1], [62, 4, -1.1], [86, 6, -0.7]]) p.paint(limb(x, 0, w, x, 70, w + 2), INK.leather, { tone: t });
     field(p, 62, INK.grass, -0.1);
-    for (const [x, y, r] of [[8, 10, 20], [36, 4, 18], [62, 6, 18], [90, 12, 20]]) p.paint(ellipse(x, y, r, r * 0.8), INK.leaf, { tone: -0.1, detail: (px, py) => ((Math.floor(px / 3) + Math.floor(py / 3)) % 3 === 0 ? 0.9 : -0.2) });
+    for (const [x, y, r] of [[8, 10, 20], [36, 4, 18], [62, 6, 18], [90, 12, 20]]) p.paint(ellipse(x, y, r, r * 0.8), INK.leaf, { tone: -0.1, detail: (px, py) => (foliage(px / 1.4, py / 1.4, 3) - 0.5) * 2 });
     // 사슴
-    p.paint(ellipse(74, 68, 8, 4.4), INK.ginger, { tone: 0.4 }).paint(limb(80, 66, 1.8, 84, 58, 1.6), INK.ginger, { tone: 0.5 }).paint(ellipse(86, 57, 3.4, 2.4), INK.ginger, { tone: 0.7 });
-    for (const x of [68, 71, 78, 81]) p.paint(limb(x, 70, 0.9, x, 80, 0.8), INK.ginger, { tone: 0 });
-    p.paint(limb(85, 55, 0.7, 82, 47, 0.6), INK.cream, { tone: 0.6 }).paint(limb(86, 55, 0.7, 91, 47, 0.6), INK.cream, { tone: 0.6 });
+    deer(p, 74, 80, 1.05);
     rider(p, 34, 90, 1.2, INK.angevin, INK.horse);
     return p;
   },
   lisieuxRoom() {
     const p = room({ hearth: true });
     king(p, 30, 88, 1.25);
-    p.paint(curve([[48, 93], [48, 83], [54, 78], [62, 85], [63, 93]]), INK.plantagenet, { tone: 0.4 }).paint(ellipse(53, 77, 4.4, 4.4), INK.black, { tone: 0.6 });
+    kneeler(p, 57, 93, 1.1, INK.plantagenet, { side: -1, hat: INK.black });
     table(p, 78, 82, 14);
     p.paint(ellipse(78, 79, 9, 2), INK.silver, { tone: 0.6 }).paint(curve([[69, 78], [75, 74], [83, 76], [89, 73], [88, 79], [82, 78], [75, 80]]), INK.dong, { tone: 1 });
     return p;

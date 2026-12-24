@@ -1,6 +1,7 @@
+import { ox } from './beasts.js';
 import { INK } from './palette.js';
-import { SIZE, cloud, curve, ellipse, limb, noise, shape } from './pixels.js';
-import { banner, camp, glitter, hut, ridge, ship, sky, starry, tent, waves } from './scene-parts.js';
+import { SIZE, cloud, curve, ellipse, limb, noise, shape, speck, foliage, veil } from './pixels.js';
+import { banner, camp, flame, glitter, hut, ridge, ship, sky, starry, tent, waves } from './scene-parts.js';
 import { hall, pine } from './scenes-goryeo.js';
 import { court, field, paving, person, sun, wall, woods } from './scenes-hellas.js';
 import { rider } from './scenes-steppe.js';
@@ -8,19 +9,15 @@ import { flat } from './terrain.js';
 
 // 조조 편의 배경. 낙양과 허도, 업성의 모습은 모두 게임용 각색이다.
 
-const flame = (p, x, y, size) => {
-  p.paint(curve([[x - 6 * size, y], [x - 5 * size, y - 8 * size], [x - 1 * size, y - 18 * size], [x + 4 * size, y - 10 * size], [x + 6 * size, y]]), INK.dawn, { tone: 1.4, edge: false });
-  p.paint(curve([[x - 3 * size, y], [x - 2 * size, y - 6 * size], [x + 1 * size, y - 11 * size], [x + 3 * size, y]]), INK.yellow, { tone: 2, edge: false });
-};
 const smoke = (p, x, y, size) => { for (let i = 0; i < 5; i += 1) p.paint(ellipse(x + Math.sin(i * 1.7) * 4 * size, y - i * 8 * size, (4 + i * 1.6) * size, (3 + i) * size), INK.hide, { tone: -0.4 - i * 0.1, edge: false }); };
 const grave = (p, x, y, size, ink = INK.grass) => p.paint(curve([[x - 26 * size, y], [x - 20 * size, y - 14 * size], [x, y - 22 * size], [x + 20 * size, y - 14 * size], [x + 26 * size, y]]), ink, { tone: -0.3, detail: (px, py) => (cloud(px, py, 6, 3) - 0.5) * 2 });
 const stele = (p, x, y, size) => p.paint(shape([[x - 6 * size, y - 24 * size], [x + 6 * size, y - 24 * size], [x + 6 * size, y], [x - 6 * size, y]], { round: 0.4 }), INK.stone, { tone: 0.3, detail: (px, py) => (Math.floor(py) % 4 === 0 && Math.abs(px - x) < 3 * size ? -1.4 : 0) }).paint(flat(x - 9 * size, y - 2 * size, 18 * size, 4 * size), INK.stone, { tone: -0.3 });
-const rows = (p, top, ink, tone = 0) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => (Math.floor(x * 0.7 + Math.abs(x - 48) * (y - top) * 0.004) % 7 === 0 ? -1.4 : (noise(Math.floor(x), Math.floor(y / 3), 6) - 0.5) * 1.4) });
+const rows = (p, top, ink, tone = 0) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => (Math.floor(x * 0.7 + Math.abs(x - 48) * (y - top) * 0.004) % 7 === 0 ? -1.4 : (speck(x, y / 3, 6) - 0.5) * 1.4) });
 const rain = (p, seed) => { for (let i = 0; i < 60; i += 1) { const x = Math.floor(noise(i, 1, seed) * 96); const y = Math.floor(noise(i, 2, seed) * 90); p.line(INK.snow, 1, x, y, x - 2, y + 6, 1); } };
 // 낮은 상 위에 놓은 물건 하나를 크게 비춘 방
 function table(night) {
   const p = tent(INK.wei);
-  if (night) p.paint(flat(0, 0, SIZE, SIZE), INK.night, { tone: -0.4, edge: false, clip: (x, y) => (Math.floor(x) + Math.floor(y)) % 2 === 0 && Math.hypot(x - 48, y - 60) > 34 });
+  if (night) p.paint(flat(0, 0, SIZE, SIZE), INK.night, { tone: -0.4, edge: false, clip: (x, y) => veil(x, y) && Math.hypot(x - 48, y - 60) > 34 });
   p.paint(flat(14, 66, 68, 8, -0.4), INK.leather, { tone: 0.8 }).paint(flat(18, 74, 6, 18), INK.leather).paint(flat(72, 74, 6, 18), INK.leather);
   return p;
 }
@@ -104,8 +101,8 @@ export const CAOCAO = {
     const p = sky(INK.far, (y) => 0.6 + y / 40);
     ridge(p, INK.leaf, 50, 16, 5, -0.8);
     field(p, 56, INK.grass, -0.9);
-    person(p, 48, 66, 1.2, INK.leather);
-    p.paint(ellipse(48, 39, 5, 5.6), INK.leather, { tone: 0.6 }).paint(flat(34, 66, 28, 6), INK.stone, { tone: 0 });
+    person(p, 48, 66, 1.2, INK.leather, { skin: INK.sand, hat: INK.leather, robe: true, pose: 'fold', look: 0 });
+    p.paint(flat(34, 66, 28, 6), INK.stone, { tone: 0 });
     for (const x of [26, 70]) { banner(p, INK.snow, x, 34, 32); p.paint(ellipse(x + (x < 48 ? 10 : -8), 70, 2.4, 4), INK.dawn, { tone: 2 }); }
     for (const x of [28, 48, 68]) person(p, x, 92, 0.95, x === 48 ? INK.wei : INK.iron);
     return p;
@@ -147,8 +144,7 @@ export const CAOCAO = {
     rows(p, 50, INK.leather, 0.5);
     for (const [x, y] of [[20, 54], [36, 52], [78, 55]]) hut(p, x, y, 0.5);
     for (const [x, y, size] of [[34, 72, 0.9], [64, 84, 1.1]]) {
-      p.paint(ellipse(x, y - 8 * size, 11 * size, 6 * size), INK.leather, { tone: -0.4 }).paint(ellipse(x + 13 * size, y - 9 * size, 4.6 * size, 4 * size), INK.leather, { tone: -0.2 }).paint(limb(x + 13 * size, y - 12 * size, 1.2, x + 18 * size, y - 16 * size, 0.8), INK.cream);
-      for (const dx of [-7, -3, 5, 8]) p.paint(limb(x + dx * size, y - 5 * size, 1.7 * size, x + dx * size, y, 1.5 * size), INK.leather, { tone: -0.6 });
+      ox(p, x, y, size);
       p.paint(limb(x - 10 * size, y - 7 * size, 1, x - 22 * size, y + 1, 1.2), INK.bamboo, { tone: 0.5 });
       person(p, x - 24 * size, y + 2, size * 0.85, INK.cream);
     }
@@ -157,7 +153,7 @@ export const CAOCAO = {
   barleyField() {
     const p = sky(INK.far, (y) => 2 + y / 40);
     ridge(p, INK.leaf, 44, 12, 3, 0.3);
-    p.paint(flat(0, 48, SIZE, 48), INK.yellow, { tone: -0.3, detail: (x, y) => (Math.floor(x + Math.sin(y * 0.4) * 2) % 3 === 0 ? -1.2 : (noise(Math.floor(x), Math.floor(y / 4), 8) - 0.5) * 1.6) });
+    p.paint(flat(0, 48, SIZE, 48), INK.yellow, { tone: -0.3, detail: (x, y) => (Math.floor(x + Math.sin(y * 0.4) * 2) % 3 === 0 ? -1.2 : (speck(x, y / 4, 8) - 0.5) * 1.6) });
     p.paint(curve([[44, 48], [50, 48], [60, 70], [76, 100], [40, 100], [46, 70]]), INK.sand, { tone: 0, edge: false });
     rider(p, 28, 84, 1.1, INK.wei, INK.black);
     person(p, 66, 72, 0.8, INK.iron);
@@ -362,7 +358,7 @@ export const CAOCAO = {
     hall(p, 18, 62, 0.5, -0.8);
     p.paint(limb(50, 74, 4.4, 47, 46, 3), INK.leather, { tone: 0 });
     for (const [x, y] of [[28, 34], [66, 30], [40, 22], [74, 42]]) p.paint(limb(47, 48, 2.2, x, y, 1.2), INK.leather, { tone: 0 });
-    for (const [x, y, r] of [[30, 34, 10], [46, 22, 12], [64, 28, 11], [74, 42, 8], [48, 38, 10]]) p.paint(ellipse(x, y, r, r * 0.7), INK.snow, { tone: -0.4, detail: (px, py) => (noise(Math.floor(px / 2), Math.floor(py / 2), 5) - 0.5) * 2.6 });
+    for (const [x, y, r] of [[30, 34, 10], [46, 22, 12], [64, 28, 11], [74, 42, 8], [48, 38, 10]]) p.paint(ellipse(x, y, r, r * 0.7), INK.snow, { tone: -0.4, detail: (px, py) => (foliage(px, py, 5) - 0.5) * 2.6 });
     p.paint(ellipse(50, 80, 18, 6), INK.black, { tone: 0.2 });
     for (const [x, y] of [[40, 82], [50, 84], [60, 81]]) p.paint(limb(50, 74, 1.8, x, y, 1.2), INK.leather, { tone: 0.3 }).paint(ellipse(x, y + 1, 2.6, 1.6), INK.rome, { tone: 0.6 });
     person(p, 80, 92, 1, INK.wei);
