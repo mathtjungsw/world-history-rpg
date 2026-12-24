@@ -1067,6 +1067,49 @@ function nobunaga(p, team) {
   arm(p, team, [62, 53], [77, 55]);
 }
 
+// ---- 도요토미 히데요시: 햇살처럼 퍼진 금빛 투구, 작은 얼굴과 큰 눈, 금빛 겉옷, 등에 세운 표주박 깃발과 군배부채
+
+function hideyoshiHead(p) {
+  // 투구 뒤로 부챗살처럼 퍼진 금빛 창포잎
+  for (let i = 0; i < 11; i += 1) {
+    const a = Math.PI * (0.98 + i * 0.106);
+    p.paint(limb(47 + Math.cos(a) * 14, 20 + Math.sin(a) * 9, 2.4, 47 + Math.cos(a) * 37, 21 + Math.sin(a) * 21, 1.2), INK.bronze, { tone: i % 2 ? 1.1 : 0.6 });
+  }
+  face(p);
+  // 크게 뜬 눈과 주름, 가는 수염
+  p.paint(limb(45, 28, 1.3, 52, 27, 1.1), INK.hair).paint(limb(58, 27, 1.1, 64, 28, 1.3), INK.hair);
+  p.paint(limb(55, 42, 1.3, 47, 45, 0.9), INK.hair).paint(limb(57, 42, 1.3, 64, 44.4, 0.9), INK.hair).paint(ellipse(56, 48, 2.4, 3), INK.hair);
+  p.line(INK.skin, 0, 40, 38, 43, 41, 1).line(INK.skin, 0, 66, 38, 64, 41, 1);
+  p.paint(curve([[27, 27], [22, 40], [26, 50], [36, 47], [35, 36], [39, 26]]), INK.black, { tone: 0.6, detail: (x, y) => (Math.floor(y) % 5 === 0 ? 1.2 : 0) });
+  p.paint(ellipse(46, 24, 20, 14), INK.black, { clip: (x, y) => y < 25, tone: 0.8, detail: (x) => (Math.floor(x) % 7 === 0 ? -0.8 : 0.2) });
+  p.paint(limb(26, 25, 2.6, 68, 25, 2.6), INK.black, { tone: 1.1 }).paint(ellipse(51, 19, 4.4, 4.4), INK.rome, { tone: 0.9 });
+}
+
+function hideyoshiBody(p, team) {
+  body(p, team, INK.black);
+  // 금실로 짠 소매 없는 겉옷
+  for (const [x, s] of [[35, 1], [62, -1]]) p.paint(curve([[x - 2, 47], [x + 7 * s, 47], [x + 8 * s, 60], [x + 5 * s, 78], [x - 9 * s, 77], [x - 6 * s, 60]], { round: 0.6 }), INK.bronze, { tone: s > 0 ? 0.7 : 0.3, detail: (px, py) => ((Math.floor(px / 4) + Math.floor(py / 4)) % 3 === 0 ? 0.9 : 0) }).paint(limb(x + 7 * s, 48, 1.3, x + 6 * s, 77, 1.3), INK.rome, { tone: 0.6 });
+  p.paint(limb(33, 67, 2, 63, 67, 2), INK.rome, { tone: 0.5 });
+}
+
+const hisagoAt = (p, x, y, size, ink) => p.paint(ellipse(x, y, 5.6 * size, 5.8 * size), ink, { tone: 0.7 }).paint(ellipse(x, y - 8 * size, 3.4 * size, 3.6 * size), ink, { tone: 1 }).paint(limb(x, y - 11 * size, 1.2 * size, x + 1.6 * size, y - 14 * size, 1 * size), INK.leather, { tone: 0.6 }).paint(limb(x - 3 * size, y - 4.6 * size, 1.1 * size, x + 3 * size, y - 4.6 * size, 1.1 * size), INK.rome, { tone: 0.9 });
+
+function hideyoshi(p, team) {
+  // 등에 세운 표주박 깃대와 늘어뜨린 술
+  p.paint(limb(28, 72, 1.8, 12, 20, 1.6), INK.leather, { tone: 0.6 });
+  for (const [x, y] of [[4, 38], [21, 36]]) p.paint(limb(13, 25, 1.4, x, y, 1.1), INK.rome, { tone: 0.7 });
+  hisagoAt(p, 11, 18, 1.1, INK.bronze);
+  legs(p);
+  hideyoshiBody(p, team);
+  p.paint(limb(40, 70, 2.2, 15, 76, 1.8), INK.rome, { tone: 0.2 }).paint(ellipse(41, 69.8, 2.8, 3.2), INK.bronze, { tone: 1 }).paint(limb(44, 69, 2, 52, 67, 2), INK.cream, { tone: 0.4 });
+  arm(p, team, [36, 54], [31, 66]);
+  hideyoshiHead(p);
+  // 붉은 해를 그린 군배부채
+  p.paint(limb(76, 66, 1.8, 80, 32, 1.6), INK.leather, { tone: 0.7 });
+  p.paint(curve([[80, 48], [70, 44], [70, 34], [79, 31], [70, 27], [72, 17], [82, 15], [91, 19], [91, 29], [83, 32], [90, 37], [89, 46]], { round: 0.7 }), INK.black, { tone: 0.9 }).paint(ellipse(80.4, 24, 5, 5), INK.rome, { tone: 0.9 }).paint(ellipse(79.6, 40, 4, 4), INK.bronze, { tone: 1 });
+  arm(p, team, [62, 54], [76, 61]);
+}
+
 // ---- 조지 워싱턴: 분을 뿌려 뒤로 묶은 머리, 담황색 깃의 푸른 군복과 금빛 견장, 하늘색 어깨띠, 앞발을 든 흰 말, 높이 흔드는 삼각모
 
 const dusted = (x, y) => (Math.floor(x + y * 0.7) % 5 === 0 ? -0.9 : 0.2);
@@ -1832,5 +1875,14 @@ export const HEROES = {
     },
     // 카불의 산기슭에서 헤아린 튤립
     flag: { ink: INK.babur, edge: INK.yellow, mark: ['.#..#..#.', '.##.#.##.', '.#######.', '.#######.', '..#####..', '...###...', '....#....', '#...#...#', '##..#..##', '.##.#.##.', '..#####..'] },
+  },
+  hashiba: {
+    draw: hideyoshi,
+    bust(p, team) {
+      hideyoshiBody(p, team);
+      hideyoshiHead(p);
+    },
+    // 이길 때마다 하나씩 늘렸다고 전하는 표주박
+    flag: { ink: INK.toyotomi, edge: INK.bronze, mark: ['....##...', '....#....', '...###...', '..#####..', '..#####..', '...###...', '..#####..', '.#######.', '.#######.', '.#######.', '..#####..'] },
   },
 };

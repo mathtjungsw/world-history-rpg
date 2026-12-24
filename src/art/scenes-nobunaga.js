@@ -11,7 +11,7 @@ import { FULL, flat, roof } from './terrain.js';
 // 노부나가 편의 배경. 성과 절, 거리의 모습은 모두 게임용 각색이다.
 
 // 돌로 쌓은 단 위에 층층이 올린 천수각. (x, y)는 돌단 아래의 가운데다.
-function keep(p, x, y, size, floors, { ink = INK.cream, tone = 0, gold = false } = {}) {
+export function keep(p, x, y, size, floors, { ink = INK.cream, tone = 0, gold = false } = {}) {
   const base = 13 * size;
   const half = (i) => (17 - i * (11 / floors)) * size;
   p.paint(shape([[x - 24 * size, y], [x - 18 * size, y - base], [x + 18 * size, y - base], [x + 24 * size, y]], { round: 0.1 }), INK.stone, { tone: tone - 0.3, detail: (px, py) => ((px + Math.floor(py / 5) * 4) % 9 < 1 || py % 5 < 1 ? -0.9 : 0.1) });
@@ -24,7 +24,7 @@ function keep(p, x, y, size, floors, { ink = INK.cream, tone = 0, gold = false }
   }
 }
 // 다다미를 깐 방. 장지문과 도코노마
-function room({ night = false, gold = false } = {}) {
+export function room({ night = false, gold = false } = {}) {
   const p = new Pixels();
   p.paint(FULL, INK.leather, { tone: night ? -1.1 : -0.3 });
   for (const x of [5, 27, 49, 71]) p.paint(flat(x, 14, 20, 42), gold ? INK.bronze : night ? INK.night : INK.cream, { tone: gold ? 0.6 : night ? 1.3 : 0.3, detail: gold ? (px, py) => (cloud(px, py, 9, 4) - 0.5) * 1.4 : (px, py) => ((Math.floor(px) - x) % 6 === 0 || Math.floor(py) % 9 === 0 ? -1.2 : 0) });
@@ -32,13 +32,13 @@ function room({ night = false, gold = false } = {}) {
   return p;
 }
 // 통나무로 엮은 울타리
-function fence(p, y, height, from = 0, to = SIZE) {
+export function fence(p, y, height, from = 0, to = SIZE) {
   for (let x = from; x <= to; x += 6) p.paint(limb(x, y - height, 0.9, x, y, 1.1), INK.leather, { tone: 0.7 });
   for (const at of [0.25, 0.65]) p.paint(limb(from, y - height * at, 0.8, to, y - height * at, 0.8), INK.leather, { tone: 0.4 });
 }
 const gunner = (p, x, y, size) => { person(p, x, y, size, INK.oda, { hat: INK.black, left: [1.6, -10], right: [7.4, -11.4] }); p.paint(limb(x + 1, y - 10 * size, 1 * size, x + 14 * size, y - 13 * size, 0.8 * size), INK.iron, { tone: 0.8 }); };
-const smoke = (p, list) => { for (const [x, y, r] of list) p.paint(ellipse(x, y, r, r * 0.7), INK.snow, { tone: -0.2, edge: false }); };
-const temple = (p, x, y, size, tone = 0) => {
+export const smoke = (p, list) => { for (const [x, y, r] of list) p.paint(ellipse(x, y, r, r * 0.7), INK.snow, { tone: -0.2, edge: false }); };
+export const temple = (p, x, y, size, tone = 0) => {
   p.paint(flat(x - 26 * size, y - 20 * size, 52 * size, 20 * size), INK.cream, { tone: tone - 0.2 });
   for (let i = -2; i <= 2; i += 1) p.paint(limb(x + i * 12 * size, y - 20 * size, 1.4 * size, x + i * 12 * size, y, 1.4 * size), INK.leather, { tone: tone + 0.2 });
   p.paint(flat(x - 6 * size, y - 16 * size, 12 * size, 16 * size), INK.black, { tone: 0.2 });

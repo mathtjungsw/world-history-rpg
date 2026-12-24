@@ -86,6 +86,11 @@ export const SIDES = {
   ikko: { name: '혼간지' },
   mori: { name: '모리' },
   akechi: { name: '아케치' },
+  toyotomi: { name: '도요토미' },
+  shibata: { name: '시바타' },
+  tokugawa: { name: '도쿠가와' },
+  shimazu: { name: '시마즈' },
+  hojo: { name: '호조' },
   daimyo: { name: '다이묘' }, // 전투마다 sideNames에 집안 이름을 적는다
   continental: { name: '대륙군' },
   crown: { name: '영국군' },
