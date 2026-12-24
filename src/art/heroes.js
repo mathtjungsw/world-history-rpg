@@ -1785,7 +1785,78 @@ function cyrus(p, team) {
   p.paint(limb(53, 43, 4.4, 76, 34, 3.6), team, { tone: 0.5 }).paint(limb(69, 37, 3.8, 73, 35.2, 3.7), INK.bronze, { tone: 1.1 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
 }
 
+// ---- 찬드라굽타: 스스로 등을 내준 엄니 긴 야생 코끼리, 공작 깃을 꽂은 흰 터번과 큰 귀걸이, 키만 한 대나무 활, 등 뒤로 펼친 공작 깃 부채
+
+const hideLine = (x, y) => (Math.floor(y + Math.sin(x * 0.4) * 1.5) % 7 === 0 ? -0.8 : 0.1);
+const windings = (x, y) => (Math.floor(y + x * 0.45 + 40) % 6 < 1.4 ? -1.4 : 0.3);
+function peacock(p, x, y, turn, s = 1) {
+  const a = (turn * Math.PI) / 180;
+  const [ex, ey] = [x + Math.sin(a) * 26 * s, y - Math.cos(a) * 26 * s];
+  p.paint(limb(x, y, 1 * s, ex, ey, 0.8 * s), INK.bamboo, { tone: 0.6 });
+  p.paint(ellipse(ex, ey, 5 * s, 7 * s, turn), INK.leaf, { tone: 0.6, detail: (px, py) => (Math.floor(px + py) % 3 === 0 ? -1.1 : 0.3) }).paint(ellipse(ex, ey, 3 * s, 4.2 * s, turn), INK.bronze, { tone: 1 }).paint(ellipse(ex, ey, 1.8 * s, 2.6 * s, turn), INK.pompey, { tone: -0.5 });
+}
+function moonHead(p, team) {
+  p.paint(curve([[29, 26], [22, 38], [22, 54], [32, 60], [39, 48], [38, 28]]), INK.hair, { tone: 0.3, detail: (x, y) => (Math.floor(y + x * 0.3) % 5 === 0 ? -1 : 0.2) });
+  face(p);
+  p.paint(limb(51, 41.6, 1.4, 44, 44, 1), INK.hair).paint(limb(57, 41.6, 1.4, 64, 43, 1), INK.hair);
+  for (const [x, y, t] of [[30, 2, -34], [38, -4, -14], [46, -6, 4]]) p.paint(ellipse(x, y, 4, 10, t), INK.leaf, { tone: 0.6, detail: (px, py) => (Math.floor(px + py) % 3 === 0 ? -1 : 0.3) }).paint(ellipse(x + t * 0.06, y - 4, 2.4, 3.2), INK.bronze, { tone: 1 }).paint(ellipse(x + t * 0.06, y - 4, 1.3, 1.8), INK.pompey, { tone: -0.5 });
+  p.paint(curve([[23, 30], [22, 17], [33, 8], [53, 6], [68, 13], [72, 24], [69, 29], [50, 25], [36, 30]]), INK.snow, { tone: 0.6, detail: windings });
+  p.paint(ellipse(64, 9, 8.6, 8), team, { tone: 0.7, detail: windings });
+  p.paint(limb(26, 28, 2.4, 70, 26.4, 2.4), INK.bronze, { tone: 1.1, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.2 : 0.3) });
+  // 이마의 초승달
+  p.paint(curve([[45, 15], [47, 21], [53, 23], [59, 20], [60, 14], [56, 18], [51, 18.6], [47.6, 15.6]]), INK.bronze, { tone: 1.6 }).paint(ellipse(53, 13, 2.2, 2.4), INK.rome, { tone: 1.2 });
+  p.paint(ellipse(33, 46, 3.6, 5.4), INK.bronze, { tone: 1.2 }).paint(ellipse(33, 46, 1.3, 2.4), INK.rome, { tone: 0.8 });
+}
+function moonBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [70, 78], [58, 81], [48, 78], [38, 81], [26, 78]]), INK.snow, { tone: 0.4, detail: (x) => (Math.floor(x) % 5 === 0 ? -1.1 : 0.2) });
+  p.paint(curve([[35, 47], [61, 47], [65, 57], [62, 67], [34, 67], [31, 57]]), INK.skin, { tone: 0.4 });
+  p.paint(curve([[36, 47], [45, 47], [64, 62], [62, 69], [50, 64], [36, 55]]), team, { tone: 0.6, detail: windings }).paint(limb(37, 55, 1.6, 61, 69, 1.6), INK.bronze, { tone: 1.1 });
+  p.paint(limb(32, 67, 2.8, 64, 67, 2.8), INK.bronze, { tone: 0.8, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.2 : 0.3) }).paint(ellipse(48, 67, 3.6, 3.2), INK.rome, { tone: 0.9 });
+  p.paint(curve([[36, 47], [48, 45], [60, 47], [57, 54], [48, 58], [39, 54]]), INK.bronze, { tone: 1.1, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.3 : 0.4) }).paint(ellipse(48, 55, 2.4, 2.8), INK.water, { tone: 1.2 });
+}
+function chandragupta(p, team) {
+  // 등 뒤로 펼친 공작 깃 부채
+  for (const t of [-66, -46, -26, -6]) peacock(p, 26, 38, t, 0.92);
+  const leg = (x, tone) => { p.paint(limb(x, 60, 9, x + 1, 80, 7), INK.hide, { tone, detail: hideLine }); for (const dx of [-4, 1, 6]) p.dot(INK.cream, 3, x + dx - 1, 82, 3, 3); };
+  p.paint(curve([[12, 40], [5, 48], [4, 62], [7, 70], [10, 68], [9, 56], [16, 46]]), INK.hide, { tone: -0.5 });
+  leg(30, -1.2);
+  leg(66, -1.2);
+  p.paint(ellipse(42, 51, 34, 21), INK.hide, { tone: 0.2, detail: hideLine });
+  leg(18, 0);
+  leg(54, 0);
+  // 치켜든 코와 길게 휜 엄니
+  p.paint(limb(80, 46, 8, 90, 55, 5.4), INK.hide, { tone: 0.2, detail: hideLine }).paint(limb(90, 55, 5.2, 94, 42, 3.8), INK.hide, { tone: 0.3, detail: hideLine }).paint(limb(94, 42, 3.6, 89, 34, 3), INK.hide, { tone: 0.5 });
+  p.paint(ellipse(73, 40, 16, 17), INK.hide, { tone: 0.4 });
+  p.paint(curve([[76, 52], [82, 60], [91, 65], [97, 62], [96, 58], [90, 59], [84, 54], [80, 49]]), INK.cream, { tone: 0.9 }).paint(limb(80, 56, 1.8, 84, 60, 1.8), INK.bronze, { tone: 1.2 });
+  p.dot(INK.hair, -1, 80, 38, 4, 4).dot(INK.cream, 4, 82, 38).line(INK.hide, 0, 78, 35, 84, 36, 1);
+  // 숲에서 나온 코끼리라 안장도 망루도 없이 꽃목걸이와 천 한 장만 걸쳤다
+  p.paint(curve([[26, 32], [44, 29], [54, 33], [54, 50], [42, 56], [28, 52]]), team, { tone: 0.4, detail: (x) => (Math.floor(x) % 7 === 0 ? -0.9 : 0.1) }).line(INK.bronze, 4, 28, 51, 42, 55, 2).line(INK.bronze, 4, 42, 55, 54, 49, 2);
+  p.paint(ellipse(62, 43, 11, 15, 12), INK.hide, { tone: 0.6, detail: hideLine }).paint(ellipse(63, 44, 7, 11, 12), INK.skin, { tone: -1.2, edge: false });
+  for (const [x, y] of [[68, 25], [74, 24], [80, 26], [84, 30]]) p.paint(ellipse(x, y, 3, 3), INK.yellow, { tone: 1 }).dot(INK.rome, 3, x - 0.5, y - 0.5, 2, 2);
+  p.paint(curve([[73, 27], [79, 26], [82, 32], [77, 37]]), INK.bronze, { tone: 1.1 }).paint(ellipse(78, 31, 1.8, 1.8), INK.rome, { tone: 1 });
+  p.place(0.5, 26, 6);
+  moonBody(p, team);
+  p.place();
+  p.paint(limb(49, 40, 3.8, 57, 47, 3.2), INK.snow, { tone: 0.4 }).paint(limb(57, 47, 2.7, 56, 53, 2.5), INK.skin, { tone: 0.2 });
+  p.place(0.54, 23, 6);
+  moonHead(p, team);
+  p.place();
+  const [x, y] = drawnBow(p, 81, 26, -14, { size: 1, wood: INK.bamboo, tips: INK.bronze });
+  p.paint(limb(44, 33, 3.4, x, y, 2.8), INK.skin, { tone: 0 }).paint(ellipse(x, y, 2.8, 2.7), INK.skin, { tone: 0.5 });
+  p.paint(limb(57, 33, 3.2, 77, 28, 2.7), INK.skin, { tone: 0.4 }).paint(limb(66, 30.8, 2.9, 69, 30, 2.9), INK.bronze, { tone: 1.2 }).paint(ellipse(80, 27, 2.8, 2.7), INK.skin, { tone: 0.6 });
+  p.recolor(tanned);
+}
+
 export const HEROES = {
+  chandragupta: {
+    draw: chandragupta,
+    bust(p, team) {
+      moonBody(p, team);
+      moonHead(p, team);
+    },
+    // 마우리아의 은화에 찍힌, 세 봉우리 위에 뜬 초승달
+    flag: { ink: INK.maurya, edge: INK.bronze, mark: ['..#...#..', '..##.##..', '...###...', '.........', '...###...', '..#...#..', '..#...#..', '.###.###.', '#...#...#', '#...#...#', '#########'] },
+  },
   ganggamchan: {
     draw: ganggamchan,
     bust(p, team) {

@@ -91,6 +91,8 @@ export const INK = {
   saka: ramp('1c2e08 34520e 54801a 7cac30 aed468 daf0b0'),
   babylon: ramp('0c1250 18227c 2838b4 4660dc 86a0f4 c8d8fe'),
   massagetae: ramp('3c1000 6c2000 a83c04 dc6418 f49c54 fcd2a4'),
+  maurya: ramp('06262e 0a4450 107a86 1eaab0 62d6d2 b8f2ea'),
+  nanda: ramp('2e0a24 58103e 8e1c56 c43472 e6709c f8b8cc'),
   herd: ramp('1c1b20 3a383e 5a5760 7e7a84 a6a2ac d2ced6'),
   spain: ramp('351004 6b230a a03c12 d35c1f ee8b4e fbc49c'),
   allied: ramp('1f2410 3f481f 626f32 8a9a4a b1c073 dde6b0'),

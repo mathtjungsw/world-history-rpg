@@ -73,7 +73,7 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
   const state = {
     rows: [...data.rows],
     theme: data.theme ?? '', // 'snow'면 눈 덮인 땅, 'sand'면 사막, 'night'면 밤, 'fog'면 안개 낀 땅, 'deck'이면 배의 갑판으로 그린다
-    build: data.build ?? '', // 성을 짓는 방식. 'west' 유럽, 'classic' 그리스와 로마, 'islam' 이슬람, 비우면 동아시아
+    build: data.build ?? '', // 성을 짓는 방식. 'west' 유럽, 'classic' 그리스와 로마, 'islam' 이슬람, 'levant' 옛 서아시아, 'indic' 옛 인도, 비우면 동아시아
     sides: [...data.sides],
     side: data.sides[0],
     turn: 1,
