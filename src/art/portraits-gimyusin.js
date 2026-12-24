@@ -9,24 +9,24 @@ import { flame, headband } from './portraits-wanggeon.js';
 import { armor, hairline, robe, strands } from './portrait-parts.js';
 
 // 김유신 편에서 처음 나오는 인물. 생김새는 모두 게임용 각색이다. 신라의 옷과 관은 무덤에서 나온 금관과 토우를 떠올려 그렸다.
-const plate = (metal) => (p, team) => armor(p, team, metal);
-const scaled = (metal, collar = INK.leather) => (p, team) => lamellar(p, team, metal, collar);
-const iron = (metal, plume, trim) => (p, team) => helm(p, metal, plume ?? team, trim);
-const wing = (metal, plume, trim) => (p, team) => wingHelm(p, metal, plume ?? team, trim);
-const strap = (metal, plume) => (p, team) => strapHelm(p, metal, plume ?? team);
-const blaze = (metal, trim) => (p) => flame(p, metal, trim);
+export const plate = (metal) => (p, team) => armor(p, team, metal);
+export const scaled = (metal, collar = INK.leather) => (p, team) => lamellar(p, team, metal, collar);
+export const iron = (metal, plume, trim) => (p, team) => helm(p, metal, plume ?? team, trim);
+export const wing = (metal, plume, trim) => (p, team) => wingHelm(p, metal, plume ?? team, trim);
+export const strap = (metal, plume) => (p, team) => strapHelm(p, metal, plume ?? team);
+export const blaze = (metal, trim) => (p) => flame(p, metal, trim);
 const spiked = (metal, plume, trim) => (p, team) => spike(p, metal, plume ?? team, trim);
-const banded = (cloth, hair) => (p, team) => headband(p, cloth ?? team, hair);
+export const banded = (cloth, hair) => (p, team) => headband(p, cloth ?? team, hair);
 const black = (band) => (p) => putou(p, INK.black, band);
-const both = (...list) => (p, team, skin) => list.forEach((draw) => draw(p, team, skin));
+export const both = (...list) => (p, team, skin) => list.forEach((draw) => draw(p, team, skin));
 
 // 깃과 앞섶에 다른 빛의 천을 댄 저고리
-const jacket = (cloth, trim = INK.cream) => (p, team) => {
+export const jacket = (cloth, trim = INK.cream) => (p, team) => {
   robe(p, cloth ?? team);
   p.paint(curve([[33, 70], [40, 73], [60, 98], [58, 104], [50, 104], [30, 76]]), trim ?? team, { tone: 0.5 }).paint(curve([[63, 70], [56, 73], [42, 90], [46, 96], [66, 76]]), trim ?? team, { tone: 0.2 });
 };
 // 곱은옥 목걸이
-const jade = (p) => {
+export const jade = (p) => {
   for (let i = -4; i <= 4; i += 1) p.paint(ellipse(48 + i * 4.4, 86 - i * i * 0.62, 1.9, 1.9), i % 2 ? INK.bronze : INK.leaf, { tone: 1 });
   p.paint(curve([[45, 88], [51, 88], [53, 93], [49, 98], [46, 96], [49, 92]]), INK.leaf, { tone: 1.2 });
 };
@@ -56,7 +56,7 @@ const flowerBoy = (cloth) => (p, team) => {
   p.paint(limb(27, 30, 3.2, 69, 30, 3.2), cloth ?? team, { tone: 0.8 }).paint(shape([[42, 30], [48, 14], [54, 30]], { round: 0.6 }), INK.bronze, { tone: 1 }).paint(ellipse(48, 25, 2.4, 2.8), INK.leaf, { tone: 1.3 });
 };
 // 백제의 은꽃 관
-const silverFlower = (metal = INK.silver) => (p) => {
+export const silverFlower = (metal = INK.silver) => (p) => {
   hairline(p, 34);
   p.paint(curve([[28, 30], [30, 12], [41, 0], [56, 0], [66, 12], [68, 30], [48, 26]]), INK.black, { tone: 0.9, detail: strands });
   p.paint(limb(48, 26, 1.4, 48, 2, 1.2), metal, { tone: 1 });
@@ -79,11 +79,11 @@ const starSword = (p) => {
 };
 const axe = (p) => p.paint(limb(84, 22, 2, 80, 100, 2), INK.leather, { tone: 0.6 }).paint(curve([[84, 24], [94, 14], [98, 30], [94, 46], [84, 36]]), INK.steel, { tone: 0.8 });
 const needle = (p) => p.paint(limb(76, 94, 0.9, 86, 74, 0.9), INK.steel, { tone: 1.2 }).line(INK.rome, 3, 76, 94, 66, 98).line(INK.rome, 3, 66, 98, 60, 90);
-const wand = (p) => { p.paint(limb(84, 100, 1.8, 84, 40, 1.8), INK.leather, { tone: 0.6 }).paint(ellipse(84, 30, 9, 11), INK.bronze, { tone: 0.9 }).paint(ellipse(84, 30, 6, 8), INK.night, { tone: 0.4 }); for (const x of [78, 90]) p.paint(ellipse(x, 40, 2.6, 3.4), INK.bronze, { tone: 1.2 }); };
-const gourd = (p) => p.paint(ellipse(84, 84, 8, 9), INK.leather, { tone: 0.8 }).paint(ellipse(84, 70, 5, 6), INK.leather, { tone: 1 }).paint(limb(84, 64, 1.6, 86, 59, 1.6), INK.leaf, { tone: 0.6 });
+export const wand = (p) => { p.paint(limb(84, 100, 1.8, 84, 40, 1.8), INK.leather, { tone: 0.6 }).paint(ellipse(84, 30, 9, 11), INK.bronze, { tone: 0.9 }).paint(ellipse(84, 30, 6, 8), INK.night, { tone: 0.4 }); for (const x of [78, 90]) p.paint(ellipse(x, 40, 2.6, 3.4), INK.bronze, { tone: 1.2 }); };
+export const gourd = (p) => p.paint(ellipse(84, 84, 8, 9), INK.leather, { tone: 0.8 }).paint(ellipse(84, 70, 5, 6), INK.leather, { tone: 1 }).paint(limb(84, 64, 1.6, 86, 59, 1.6), INK.leaf, { tone: 0.6 });
 // 스님의 맨머리와, 상투도 풀어 헤친 머리
-const shorn = (p) => p.paint(curve([[27, 42], [27, 27], [35, 15], [48, 11], [61, 15], [69, 27], [69, 42], [62, 32], [48, 29], [34, 32]]), INK.pale, { tone: 0.3, edge: false });
-const loose = (ink) => (p) => { for (const side of [-1, 1]) p.paint(curve([[48 + side * 8, 16], [48 + side * 24, 24], [48 + side * 28, 48], [48 + side * 26, 78], [48 + side * 18, 74], [48 + side * 20, 46]]), ink, { tone: 0.4, detail: strands }); hairline(p, 32, ink); };
+export const shorn = (p) => p.paint(curve([[27, 42], [27, 27], [35, 15], [48, 11], [61, 15], [69, 27], [69, 42], [62, 32], [48, 29], [34, 32]]), INK.pale, { tone: 0.3, edge: false });
+export const loose = (ink) => (p) => { for (const side of [-1, 1]) p.paint(curve([[48 + side * 8, 16], [48 + side * 24, 24], [48 + side * 28, 48], [48 + side * 26, 78], [48 + side * 18, 74], [48 + side * 20, 46]]), ink, { tone: 0.4, detail: strands }); hairline(p, 32, ink); };
 // 왜의 옆머리와 각진 투구
 const keeled = (metal) => (p, team) => {
   for (const side of [-1, 1]) p.paint(ellipse(48 + side * 24, 47, 5, 11), INK.hair, { tone: 0.6, detail: strands }).paint(limb(48 + side * 20, 46, 2, 48 + side * 28, 46, 2), INK.snow, { tone: 0.6 });
@@ -91,7 +91,7 @@ const keeled = (metal) => (p, team) => {
   p.paint(shape([[44, 34], [48, 0], [52, 34]], { round: 0.2 }), metal, { tone: 1.2 }).paint(limb(23, 35, 2.8, 73, 35, 2.8), team, { tone: 0.9 });
 };
 // 목 끝까지 올라오는 가락지 머리의 부인
-const noble = (cloth, gold = true) => (p) => { lady(p, cloth); if (gold) for (const [x, y] of [[34, 3], [62, 3], [48, -3]]) p.paint(ellipse(x, y, 2.4, 2.8), INK.bronze, { tone: 1.3 }); };
+export const noble = (cloth, gold = true) => (p) => { lady(p, cloth); if (gold) for (const [x, y] of [[34, 3], [62, 3], [48, -3]]) p.paint(ellipse(x, y, 2.4, 2.8), INK.bronze, { tone: 1.3 }); };
 
 const T = INK.tan, F = INK.pale;
 

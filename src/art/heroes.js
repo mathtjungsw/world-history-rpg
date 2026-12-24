@@ -1131,7 +1131,49 @@ function gimyusin(p, team) {
   star(p, 91, 19, 4.6, 1.8); star(p, 70, 9, 4, 1.6);
 }
 
+// ---- 계백: 은빛 날개를 단 검은 투구, 둥근 호심경 두 개를 단 검은 갑옷, 찢어진 청록 망토, 두 손으로 비껴 쥔 굵은 창, 땅에 버티고 선 자세, 연꽃 무늬 깃발
+
+function gyebaekHead(p, team) {
+  p.paint(curve([[28, 27], [22, 42], [25, 57], [38, 54], [39, 40], [40, 28]]), INK.black, { tone: 0.6, detail: scales });
+  face(p);
+  beard(p, [[47, 45], [55, 46], [63, 43], [62, 53], [56, 62], [50, 54]]);
+  p.paint(limb(51, 42, 1.6, 44, 46, 1.2), INK.hair).paint(limb(57, 42, 1.6, 64, 45, 1.2), INK.hair);
+  // 뺨의 칼자국
+  p.line(INK.jujube, 2, 62, 34, 65, 40);
+  p.paint(curve([[32, 25], [26, 12], [14, 4], [12, 15], [20, 27]]), INK.steel, { tone: 0.9, detail: plumeLine }).paint(curve([[64, 22], [67, 10], [78, 3], [79, 13], [71, 25]]), INK.steel, { tone: 0.6, detail: plumeLine });
+  p.paint(ellipse(47, 24, 20.5, 18), INK.black, { clip: (x, y) => y < 27, tone: 1.2, detail: (x) => (Math.floor(x) % 7 === 0 ? -1.2 : 0.2) });
+  p.paint(limb(26, 27, 3, 70, 26, 3), INK.steel, { tone: 0.8 }).paint(shape([[52, 9], [57, 18], [52, 26], [47, 18]], { round: 0.2 }), INK.snow, { tone: 0.9 }).paint(ellipse(52, 18, 1.8, 2), team, { tone: 1 });
+  p.paint(limb(47, 8, 2, 47, 0, 1.6), INK.steel, { tone: 1 }).paint(curve([[47, 1], [40, -6], [29, -5], [24, 3], [33, 2], [43, 5]]), team, { tone: 0.8, detail: plumeLine });
+}
+function gyebaekBody(p, team) {
+  body(p, team, INK.black);
+  for (const x of [40, 56]) p.paint(ellipse(x, 57, 6.4, 6), INK.steel, { tone: 0.6 }).paint(ellipse(x, 57, 3.6, 3.4), INK.snow, { tone: 0.8 });
+  p.paint(limb(33, 68, 2.8, 63, 68, 2.8), team, { tone: 0.9 }).paint(ellipse(48, 68, 4, 3.4), INK.steel, { tone: 1 });
+}
+function gyebaek(p, team) {
+  // 끝이 찢어진 망토
+  p.paint(shape([[37, 46], [22, 50], [8, 60], [1, 74], [9, 72], [8, 84], [16, 77], [20, 89], [27, 79], [34, 86], [42, 76]], { round: 0.3 }), team, { tone: -0.2, detail: (x, y) => (Math.floor(x + y * 0.4) % 7 === 0 ? -1.1 : 0.1) });
+  legs(p);
+  gyebaekBody(p, team);
+  gyebaekHead(p, team);
+  // 비껴 쥔 굵은 창. 넓은 날과 청록 술
+  p.paint(limb(12, 76, 2.2, 78, 45, 2.2), INK.leather, { tone: 0.8 }).paint(shape([[14, 72], [16, 79], [5, 81]], { round: 0.4 }), INK.steel, { tone: 0.8 });
+  p.paint(curve([[76, 41], [84, 34], [97, 34], [88, 45], [79, 49]]), INK.steel, { tone: 1.1 }).line(INK.snow, 4, 79, 45, 94, 36);
+  p.paint(limb(74, 42, 2.4, 78, 50, 2.4), INK.bronze, { tone: 1 }).paint(curve([[73, 46], [77, 50], [77, 61], [71, 57], [68, 49]]), team, { tone: 1 });
+  arm(p, team, [34, 55], [30, 67]);
+  arm(p, team, [62, 54], [60, 54]);
+}
+
 export const HEROES = {
+  gyebaek: {
+    draw: gyebaek,
+    bust(p, team) {
+      gyebaekBody(p, team);
+      gyebaekHead(p, team);
+    },
+    // 백제 기와의 연꽃 무늬
+    flag: { ink: INK.black, edge: INK.baekje, dots: INK.baekje, mark: ['...###...', '.#.###.#.', '###.#.###', '####.####', '.##...##.', '#...#...#', '.##...##.', '####.####', '###.#.###', '.#.###.#.', '...###...'] },
+  },
   gimyusin: {
     draw: gimyusin,
     bust(p, team) {

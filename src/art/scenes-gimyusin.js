@@ -12,7 +12,7 @@ import { FULL, flat, roof } from './terrain.js';
 // 세로 화면에서는 가운데 위쪽만 보이므로 주인공은 가로 24~72, 발끝 64 안에 세운다.
 
 // 두 별 투구를 쓴 김유신. old면 흰 수염과 지팡이를 그린다.
-const yusin = (p, x, y, size, side = 1, { old = false, sword = false } = {}) => {
+export const yusin = (p, x, y, size, side = 1, { old = false, sword = false } = {}) => {
   p.paint(curve([[x - side * 2 * size, y - 16 * size], [x - side * 9 * size, y - 8 * size], [x - side * 10 * size, y], [x - side * 2 * size, y]]), INK.silla, { tone: -0.4 });
   person(p, x, y, size, old ? INK.silla : INK.steel, { hat: INK.bronze, tone: 0.5 });
   p.paint(shape([[x - 4.4 * size, y - 23 * size], [x, y - 30 * size], [x + 4.4 * size, y - 23 * size]], { round: 0.8 }), INK.bronze, { tone: 1 });
@@ -27,14 +27,14 @@ const crowned = (p, x, y, size, ink = INK.silla) => {
   for (const dx of [-3, 0, 3]) p.paint(limb(x + dx * size, y - 24 * size, 0.7 * size, x + dx * size, y - 32 * size, 0.7 * size), INK.bronze, { tone: 1.2 }).paint(limb(x + (dx - 1.3) * size, y - 28 * size, 0.5 * size, x + (dx + 1.3) * size, y - 28 * size, 0.5 * size), INK.bronze, { tone: 1 });
 };
 // 날개 관을 쓴 신라의 벼슬아치
-const official = (p, x, y, size, ink = INK.silla, options = {}) => {
+export const official = (p, x, y, size, ink = INK.silla, options = {}) => {
   person(p, x, y, size, ink, options);
   p.paint(shape([[x - 3.6 * size, y - 23 * size], [x, y - 30 * size], [x + 3.6 * size, y - 23 * size]], { round: 0.6 }), options.cap ?? ink, { tone: 0.7 });
   for (const s of [-1, 1]) p.paint(limb(x + s * 3 * size, y - 25 * size, 1 * size, x + s * 7 * size, y - 30 * size, 0.8 * size), INK.bronze, { tone: 0.9 });
 };
 // 머리를 얹은 여인
 const woman = (p, x, y, size, ink) => { person(p, x, y, size, ink, { face: true }); p.paint(ellipse(x, y - 26 * size, 3.4 * size, 2.4 * size), INK.hair, { tone: 0.6 }); };
-const kneeling = (p, x, y, size, ink, side = 1, hat = INK.black) => {
+export const kneeling = (p, x, y, size, ink, side = 1, hat = INK.black) => {
   p.paint(curve([[x - side * 9 * size, y], [x - side * 8 * size, y - 7 * size], [x - side * 2 * size, y - 12 * size], [x + side * 4 * size, y - 9 * size], [x + side * 9 * size, y - 1 * size], [x + side * 8 * size, y]]), ink, { tone: 0.4, detail: (px) => (Math.floor(px) % 4 === 0 ? -0.6 : 0.1) });
   p.paint(ellipse(x + side * 6 * size, y - 11 * size, 3.4 * size, 3.6 * size), INK.skin, { tone: 0.4 }).paint(ellipse(x + side * 5.4 * size, y - 13.4 * size, 3.8 * size, 2.6 * size), hat, { tone: 0.5 });
 };
@@ -54,8 +54,8 @@ const throne = (p) => {
   p.paint(flat(31, 53, 34, 4, -0.3), INK.rome, { tone: 0.6 }).paint(flat(28, 57, 40, 4), INK.stone, { tone: 0.4 });
 };
 const snowField = (p, top) => p.paint(flat(0, top, SIZE, SIZE - top), INK.snow, { tone: 0, detail: (x, y) => (cloud(x * 0.7, y * 1.6, 12, 2) - 0.5) * 2 });
-const campTent = (p, x, y, size, ink = INK.silla) => p.paint(shape([[x, y - 20 * size], [x + 18 * size, y], [x - 18 * size, y]], { round: 0.3 }), ink, { tone: -0.1, detail: (px) => (Math.floor(px) % 6 < 1 ? -0.8 : 0.1) }).paint(shape([[x, y - 12 * size], [x + 5 * size, y], [x - 5 * size, y]], { round: 0.2 }), INK.black, { tone: 0.6 });
-const star = (p, x, y, r) => { p.paint(ellipse(x, y, r * 1.9, r * 1.9), INK.dawn, { tone: 1.2, edge: false }).paint(ellipse(x, y, r, r), INK.cream, { tone: 2, edge: false }); p.line(INK.snow, 4, x - r * 3, y, x + r * 3, y).line(INK.snow, 4, x, y - r * 3, x, y + r * 3); };
+export const campTent = (p, x, y, size, ink = INK.silla) => p.paint(shape([[x, y - 20 * size], [x + 18 * size, y], [x - 18 * size, y]], { round: 0.3 }), ink, { tone: -0.1, detail: (px) => (Math.floor(px) % 6 < 1 ? -0.8 : 0.1) }).paint(shape([[x, y - 12 * size], [x + 5 * size, y], [x - 5 * size, y]], { round: 0.2 }), INK.black, { tone: 0.6 });
+export const star = (p, x, y, r) => { p.paint(ellipse(x, y, r * 1.9, r * 1.9), INK.dawn, { tone: 1.2, edge: false }).paint(ellipse(x, y, r, r), INK.cream, { tone: 2, edge: false }); p.line(INK.snow, 4, x - r * 3, y, x + r * 3, y).line(INK.snow, 4, x, y - r * 3, x, y + r * 3); };
 const ox = (p, x, y, size, coat = INK.leather) => { grazing(p, x, y, size, coat); p.paint(curve([[x + 14 * size, y - 8 * size], [x + 18 * size, y - 12 * size], [x + 16 * size, y - 6 * size]]), INK.cream, { tone: 0.6 }); };
 // 쌀섬을 진 소
 const loaded = (p, x, y, size) => { ox(p, x, y, size); for (const dx of [-4, 3]) p.paint(ellipse(x + dx * size, y - 13 * size, 4.6 * size, 3.2 * size), INK.bamboo, { tone: 0.6, detail: (px) => (Math.floor(px) % 3 === 0 ? -0.8 : 0.1) }); };
