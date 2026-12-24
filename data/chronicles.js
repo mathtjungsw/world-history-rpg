@@ -39,6 +39,7 @@ import { steps as gwanggaetoSteps } from './scenario-gwanggaeto.js';
 import { steps as nelsonSteps } from './scenario-nelson.js';
 import { steps as thutmoseSteps } from './scenario-thutmose.js';
 import { steps as lakshmibaiSteps } from './scenario-lakshmibai.js';
+import { steps as guanyiwuSteps } from './scenario-guanyiwu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -621,5 +622,19 @@ export const chronicles = [
     note: '남편과 나라를 잃은 왕비가 대포를 부어 만들고, 성벽을 다시 쌓고, 아이를 말에 태워 밤길을 달린다. 잔 다르크에 이은 두 번째 여성 주인공이다. 열 번의 전투는 모두 라니가 몸소 나선 싸움이다. 잔시에서 영국인이 학살당한 일은 라니를 탓한 쪽과 아니라고 한 쪽의 기록을 함께 전하고, 도시가 약탈당한 일도 적었다',
     saveKey: 'yeoljeon-lakshmibai',
     steps: lakshmibaiSteps,
+  },
+  {
+    id: 'guanyiwu',
+    name: '관중',
+    years: '기원전 720?~645년',
+    life: [-720, -645],
+    home: { name: '영상', lon: 116.26, lat: 32.65 },
+    era: '기원전 7세기, 중국 춘추시대',
+    place: '제나라와 노나라, 북쪽의 고죽, 남쪽의 소릉',
+    about: '임금을 쏜 화살을 용서받고, 그 임금을 천하의 으뜸으로 만든 재상.',
+    side: 'qiguo',
+    note: '벗과 활을 겨누고, 묶인 채 수레에 실려 가다 노래를 부르고, 재상이 되어 제후를 모은다. 전투 아홉 번은 관중이 직접 나섰거나 함께 갔거나 그의 말로 시작한 싸움이다. 산융과 고죽 원정은 역사책의 짧은 기록에 소설 『동주열국지』의 이름을 빌렸고, 초나라와 맞선 전투는 큰 싸움이 없던 대치를 각색했다.',
+    saveKey: 'yeoljeon-guanyiwu',
+    steps: guanyiwuSteps,
   },
 ];

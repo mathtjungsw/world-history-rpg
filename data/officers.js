@@ -2900,4 +2900,50 @@ export const officers = {
   // 신디아
   jayajirao: { name: '자야지라오 신디아', type: 'cavalry', troops: 980, attack: 86, defense: 82, intellect: 74, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
   sindhiaGuard: { name: '신디아의 친위대장', type: 'infantry', troops: 1120, attack: 90, defense: 88, intellect: 64, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  // 관중 편. 능력치는 게임용 각색이다. 산융과 고죽, 북적의 장수 이름은 소설 『동주열국지』에서 왔다. 제나라에는 환공이 임금이 되기 전과 뒤의 모습이 따로 있다.
+  guanyiwu: { name: '관중', type: 'strategist', troops: 890, attack: 70, defense: 76, intellect: 95, tactics: { confuse: 2, fire: 2 }, growth: { troops: 45, attack: 2, defense: 2, intellect: 3 } },
+  // 공자 규와 노나라
+  shaohu: { name: '소홀', type: 'infantry', troops: 1120, attack: 92, defense: 85, intellect: 62, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  luzhuang: { name: '노 장공', type: 'chariot', troops: 970, attack: 90, defense: 80, intellect: 76, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
+  qinziL: { name: '진자', type: 'chariot', troops: 930, attack: 87, defense: 78, intellect: 66, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
+  liangziL: { name: '양자', type: 'spear', troops: 1070, attack: 86, defense: 84, intellect: 68, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
+  caomo: { name: '조말', type: 'infantry', troops: 1090, attack: 94, defense: 78, intellect: 60, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  gongziyan: { name: '공자 언', type: 'archer', troops: 900, attack: 90, defense: 75, intellect: 80, tactics: { confuse: 1 }, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
+  qingfu: { name: '공자 경보', type: 'infantry', troops: 1080, attack: 86, defense: 82, intellect: 70, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  // 제나라
+  xiaobai: { name: '공자 소백', type: 'chariot', troops: 940, attack: 85, defense: 78, intellect: 76, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
+  qihuangong: { name: '제 환공', type: 'chariot', troops: 990, attack: 90, defense: 83, intellect: 80, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
+  baoshuya: { name: '포숙아', type: 'infantry', troops: 1130, attack: 87, defense: 89, intellect: 86, tactics: { heal: 1 }, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  xipeng: { name: '습붕', type: 'healer', troops: 880, attack: 58, defense: 73, intellect: 90, tactics: { heal: 4 }, growth: { troops: 50, attack: 2, defense: 3, intellect: 2 } },
+  binxuwu: { name: '빈수무', type: 'spear', troops: 1080, attack: 88, defense: 87, intellect: 78, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
+  chengfu: { name: '왕자성보', type: 'chariot', troops: 980, attack: 92, defense: 82, intellect: 74, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
+  ningqi: { name: '영척', type: 'archer', troops: 910, attack: 88, defense: 76, intellect: 84, tactics: {}, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
+  gaoxi: { name: '고혜', type: 'chariot', troops: 960, attack: 87, defense: 84, intellect: 80, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
+  guoyi: { name: '국의중', type: 'infantry', troops: 1110, attack: 86, defense: 88, intellect: 76, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  yonglin: { name: '옹름', type: 'infantry', troops: 1090, attack: 91, defense: 80, intellect: 56, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  gaohei: { name: '고흑', type: 'spear', troops: 1060, attack: 87, defense: 83, intellect: 60, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
+  wukui: { name: '공자 무휴', type: 'chariot', troops: 940, attack: 86, defense: 79, intellect: 64, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
+  // 함께 싸운 임금과 장수
+  yanzhuang: { name: '연 장공', type: 'chariot', troops: 950, attack: 85, defense: 81, intellect: 70, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
+  huerban: { name: '호아반', type: 'cavalry', troops: 970, attack: 91, defense: 78, intellect: 66, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  songhuan: { name: '송 환공', type: 'chariot', troops: 960, attack: 86, defense: 83, intellect: 76, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
+  weiwen: { name: '위 문공', type: 'archer', troops: 920, attack: 84, defense: 79, intellect: 82, tactics: { heal: 1 }, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
+  zhengwen: { name: '정 문공', type: 'infantry', troops: 1080, attack: 85, defense: 84, intellect: 66, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  // 산융과 고죽
+  rongchief: { name: '산융의 우두머리', type: 'cavalry', troops: 980, attack: 90, defense: 80, intellect: 66, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  sumai: { name: '속매', type: 'cavalry', troops: 960, attack: 92, defense: 76, intellect: 68, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  milu: { name: '밀로', type: 'cavalry', troops: 980, attack: 89, defense: 82, intellect: 64, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  huanghua: { name: '황화', type: 'cavalry', troops: 980, attack: 93, defense: 80, intellect: 76, tactics: { confuse: 1 }, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  guzhuScout: { name: '고죽의 순찰대장', type: 'horsearcher', troops: 900, attack: 88, defense: 75, intellect: 70, tactics: {}, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
+  dalihe: { name: '답리가', type: 'infantry', troops: 1130, attack: 87, defense: 87, intellect: 62, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  wulugu: { name: '올률고', type: 'strategist', troops: 870, attack: 62, defense: 74, intellect: 90, tactics: { confuse: 3 }, growth: { troops: 45, attack: 2, defense: 2, intellect: 3 } },
+  // 북적(狄)
+  souman: { name: '수만', type: 'infantry', troops: 1150, attack: 93, defense: 84, intellect: 62, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  diVan: { name: '북적의 선봉장', type: 'cavalry', troops: 960, attack: 91, defense: 76, intellect: 54, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  // 채나라와 초나라
+  caimu: { name: '채 목후', type: 'chariot', troops: 960, attack: 84, defense: 82, intellect: 68, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
+  caiGeneral: { name: '채나라의 수문장', type: 'spear', troops: 1080, attack: 87, defense: 87, intellect: 58, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
+  ziwen: { name: '자문', type: 'strategist', troops: 900, attack: 66, defense: 78, intellect: 94, tactics: { confuse: 3 }, growth: { troops: 45, attack: 2, defense: 2, intellect: 3 } },
+  douzhang: { name: '투장', type: 'chariot', troops: 970, attack: 91, defense: 80, intellect: 70, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
+  doulian: { name: '투렴', type: 'spear', troops: 1090, attack: 90, defense: 85, intellect: 80, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
 };
