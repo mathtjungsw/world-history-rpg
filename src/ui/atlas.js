@@ -13,7 +13,7 @@ const [WEST, EAST] = [-104, 150]; // 세계지도에서 보이는 경도
 const REACH = 32; // 누를 수 있는 가장 작은 크기. 한국처럼 작게 칠한 곳도 둘레까지 누를 수 있다.
 const WIDEST = 560;
 // 세계지도에서 지역을 칠하는 색. 이름표와 이음줄도 같은 색이다.
-const COLORS = { korea: '#6db8ff', japan: '#ff9ab0', china: '#ff6f4d', steppe: '#c9a0ff', india: '#ff9f6e', levant: '#ffd45e', mediterranean: '#55d6bb', europe: '#9bdc5a', americas: '#ffa850', westafrica: '#f0e07a', andes: '#5ce0e6' };
+const COLORS = { korea: '#6db8ff', japan: '#ff9ab0', china: '#ff6f4d', steppe: '#c9a0ff', india: '#ff9f6e', levant: '#ffd45e', mediterranean: '#55d6bb', europe: '#9bdc5a', americas: '#ffa850', westafrica: '#f0e07a', andes: '#5ce0e6', southeast: '#7de0b0' };
 const SHAKES = 60; // 엉킨 이름을 떼었다가 다시 놓아 보는 횟수
 const HARDER = 480; // 이름끼리 겹친 것이 남았을 때 더 해 보는 횟수
 const TANGLED = 150 ** 2; // 선 하나가 엇갈리는 것을 150만큼 멀어지는 것과 같게 본다.
@@ -211,8 +211,8 @@ export function layoutWorld(chronicles, room, tall = Infinity) {
   const areas = regions.map(({ box: [west, south, east, north] }) =>
     ({ x: (west - WEST) * scale, y: rowAt(north) * scale, w: (east - west) * scale, h: (rowAt(south) - rowAt(north)) * scale }));
   // 좁은 화면에서도 이름이 겹치지 않게 긴 지역 이름은 짧게(short) 적는다.
-  // 아주 좁으면 옆에 적는 인물 수도 뺀다.
-  const texts = regions.map(({ name, short, count }) => (width < NAMES_ONLY ? short ?? name : `${short ?? name} ${count}`));
+  // 아주 좁으면 옆에 적는 인물 수도 빼고 더 짧은 이름(tiny)을 쓴다.
+  const texts = regions.map(({ name, short, tiny, count }) => (width < NAMES_ONLY ? tiny ?? short ?? name : `${short ?? name} ${count}`));
   const pins = areas.map(({ x, y, w, h }, i) => ({ x: x + w / 2, y: y + h / 2, w: labelWidth(texts[i]), h: TAP, frame: { x: 0, y: 0, ...size } }));
   return { regions, size, areas, texts, pins, boxes: placeLabels(pins, areas).boxes };
 }

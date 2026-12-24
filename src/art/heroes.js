@@ -1,5 +1,6 @@
 import { INK } from './palette.js';
 import { crew, squareBeard, sunned, tassels, tresses } from './units-ashur.js';
+import { bronzed, flowered, lobe, phkak, torso as khmerTorso, tusker } from './units-khmer.js';
 import { tocapu, weathered } from './units-inca.js';
 import { deep, mudcloth, quilted } from './units-mande.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
@@ -2101,6 +2102,49 @@ function charlemagne(p, team) {
   p.paint(shape([[32, 50], [37, 55], [32, 60], [27, 55]], { round: 0 }), INK.bronze, { tone: 1.3 }).paint(ellipse(32, 55, 2, 2), team, { tone: 0 });
 }
 
+// ---- 자야바르만 7세: 틀어 올린 작은 상투와 반쯤 감은 눈의 웃음, 등 뒤에 고개를 든 일곱 머리의 뱀, 금관을 쓴 코끼리, 흰 양산, 자루가 휜 도끼창
+// 상투와 넓은 얼굴은 임금을 새긴 것으로 보는 돌사람, 뱀은 바이욘에 모신 부처에서 떠올렸다.
+function jayavarmanHead(p) {
+  p.paint(ellipse(49, 34, 18.4, 16), INK.skin, { tone: 0.8, contrast: 2.2 });
+  // 내리뜬 눈과 두꺼운 입술의 웃음
+  for (const x of [45, 57]) p.line(INK.skin, 0, x, 27.6, x + 6, 27, 1.4).line(INK.hair, 0, x, 34, x + 2, 35.4, 1.6).line(INK.hair, 0, x + 2, 35.4, x + 4.4, 35.4, 1.6).line(INK.hair, 0, x + 4.4, 35.4, x + 6.4, 34, 1.6);
+  p.dot(INK.skin, 1, 56, 39, 3, 1);
+  p.paint(curve([[49, 43], [56, 44.4], [63, 42], [60, 46.4], [53, 46.8]]), INK.rome, { tone: 0.2, edge: false });
+  p.paint(curve([[28, 31], [27, 19], [35, 10], [52, 8], [65, 14], [69, 25], [54, 21], [40, 25]]), INK.hair, { tone: 0.5, detail: (x, y) => (Math.floor(x * 0.8 - y * 0.6 + 60) % 4 === 0 ? -1.1 : 0.3) });
+  p.paint(ellipse(42, 5, 7.4, 6.6), INK.hair, { tone: 0.8 }).paint(limb(36, 10, 2.2, 49, 9, 2.2), INK.bronze, { tone: 1.2 });
+  lobe(p);
+}
+// 일곱 머리를 부채처럼 편 금빛 뱀
+function hoodedNaga(p, x, y, s) {
+  p.paint(curve([[x - 8 * s, y + 24 * s], [x - 22 * s, y + 4 * s], [x - 20 * s, y - 10 * s], [x, y - 20 * s], [x + 20 * s, y - 10 * s], [x + 22 * s, y + 4 * s], [x + 8 * s, y + 24 * s]]), INK.bronze, { tone: 0, detail: scales });
+  for (const turn of [-72, 72, -48, 48, -24, 24, 0]) {
+    const a = (turn * Math.PI) / 180;
+    const [hx, hy] = [x + Math.sin(a) * 23 * s, y - Math.cos(a) * 21 * s];
+    p.paint(ellipse(hx, hy, 5.6 * s, 7.4 * s, turn), INK.bronze, { tone: 0.8 }).paint(ellipse(hx + Math.sin(a) * 1.4, hy + 1, 2.8 * s, 3.8 * s, turn), INK.khmer, { tone: 0.6 });
+    p.dot(INK.black, -1, hx - 2, hy - 2, 1, 2).dot(INK.black, -1, hx + 1, hy - 2, 1, 2);
+  }
+}
+function jayavarmanBody(p, team) {
+  khmerTorso(p, team, true);
+}
+function jayavarman(p, team) {
+  hoodedNaga(p, 30, 21, 0.78);
+  tusker(p, team, {
+    crown: true, trunk: 'up', cloth: team,
+    riders() {
+      p.place(0.56, 3, 3);
+      jayavarmanBody(p, team);
+      jayavarmanHead(p);
+      p.place();
+    },
+  });
+  p.paint(curve([[24, 41], [38, 39], [52, 41], [52, 52], [38, 57], [24, 53]]), INK.snow, { tone: 0.4, detail: flowered }).paint(ellipse(38, 48, 4.4, 4.4), INK.bronze, { tone: 1.1 });
+  phkak(p, 60, 27, 0.66, 0.1);
+  arm(p.place(0.56, 3, 3), team, [62, 53], [99, 48]);
+  p.place();
+  p.recolor(bronzed);
+}
+
 export const HEROES = {
   charlemagne: {
     draw: charlemagne,
@@ -2514,6 +2558,19 @@ export const HEROES = {
     },
     // 갈기를 세운 사자의 얼굴. ‘자타’는 사자라는 뜻이다.
     flag: { ink: INK.mali, edge: INK.rome, mark: ['#.#.#.#.#', '.#######.', '##.....##', '.#.#.#.#.', '##.....##', '.#..#..#.', '##.###.##', '.##.#.##.', '#.#####.#', '..#.#.#..'] },
+  },
+  jayavarman: {
+    draw: jayavarman,
+    bust(p, team) {
+      hoodedNaga(p, 46, 26, 1.05);
+      jayavarmanBody(p, team);
+      jayavarmanHead(p);
+      phkak(p, 82, 54, 0.9, 0.1);
+      arm(p, team, [62, 53], [81, 58]);
+      p.recolor(bronzed);
+    },
+    // 바이욘의 웃는 얼굴
+    flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
   },
   ashurbanipal: {
     draw: ashurbanipal,
