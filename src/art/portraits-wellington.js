@@ -4,8 +4,8 @@ import { frizz, strands } from './portrait-parts.js';
 import { EXTRA, HAT, WEAR, man } from './portraits-napoleon.js';
 import './portraits-washington.js';
 
-// 웰링턴 편의 인물. 픽턴의 둥근 모자, 버고인의 안경, 푸르나이야의 안경처럼 널리 알려진 특징과
-// 넬슨의 빈 소매 말고는 거의 모두 게임용 각색이다.
+// 웰링턴 편의 인물. 픽턴의 둥근 모자, 버고인의 안경, 푸르나이야의 안경처럼 널리 알려진 특징
+// 말고는 거의 모두 게임용 각색이다. 넬슨은 portraits-nelson.js에 있다.
 // 얼굴과 옷의 바탕은 나폴레옹 편과 조지 워싱턴 편의 것을 함께 쓴다. 인도와 이베리아반도의 차림새만 여기에서 더한다.
 
 Object.assign(HAT, {
@@ -43,8 +43,6 @@ Object.assign(WEAR, {
 });
 
 Object.assign(EXTRA, {
-  // 비어서 가슴에 꽂은 소매
-  sleeve(p) { p.paint(curve([[76, 80], [90, 88], [86, 98], [58, 94], [58, 88], [74, 88]]), INK.france, { tone: 0.9 }).paint(ellipse(58, 91, 3, 3.6), INK.bronze, { tone: 1 }); },
   // 가슴의 금빛 양털 훈장
   fleece(p) { p.paint(limb(40, 78, 1.6, 48, 88, 1.6), INK.rome, { tone: 1 }).paint(limb(56, 78, 1.6, 48, 88, 1.6), INK.rome, { tone: 1 }).paint(ellipse(48, 92, 4, 5), INK.bronze, { tone: 1.2 }); },
 });
@@ -316,7 +314,6 @@ export const WELLINGTON = {
   oldSergeant: man({ skin: INK.tan, frame: [22, 75, 13], brow: 0, open: 3, thick: 4, nose: 13, mouth: 'smile', extra: 'old scar', hair: 'white', whisker: 'F', hat: 'shako:rome', wear: 'coat:britain:rome' }),
   kitty: man({ skin: INK.pale, frame: [19, 72, 8], brow: -0.6, open: 6, thick: 1, nose: 10, mouth: 'smile', lash: true, hair: 'hazel', hat: 'lady:l', wear: 'gown:snow' }),
   richardW: man({ skin: INK.pale, frame: [20, 74, 10], brow: 0.8, open: 4, thick: 3, nose: 14, extra: 'star sash', hair: 'white', hat: 'bare:curl', wear: 'suit:pompey:snow' }),
-  nelson: man({ skin: INK.pale, frame: [18, 73, 8], brow: -0.4, open: 4, thick: 2, nose: 13, mouth: 'smile', extra: 'sleeve star scar', hair: 'white', hat: 'bicorne:snow', wear: 'coat:france:snow' }),
   castlereagh: man({ skin: INK.pale, frame: [19, 74, 10], brow: 0, open: 4, thick: 2, nose: 13, extra: 'scarf', hair: 'hazel', hat: 'bare:curl', wear: 'suit:black:snow' }),
   madridGirl: man({ skin: INK.tan, frame: [20, 72, 9], brow: 0, open: 6, thick: 2, nose: 10, mouth: 'smile', lash: true, hair: 'hair', hat: 'mantilla:black', wear: 'gown:rome' }),
   duchessRichmond: man({ skin: INK.pale, frame: [21, 73, 10], brow: 0.6, open: 4, thick: 1, nose: 12, mouth: 'smile', extra: 'tiara', lash: true, hair: 'copper', hat: 'lady:l', wear: 'gown:pompey' }),

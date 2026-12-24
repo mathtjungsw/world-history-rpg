@@ -232,6 +232,60 @@ function castle(sides) {
   return p.over(wall);
 }
 
+// 돛배의 갑판. 뱃머리에서 뱃고물로 길게 깐 널에 못 자국이 있다.
+const boards = (x, y) => (Math.floor(y) % 12 === 0 ? -1.7 : Math.floor(x + (Math.floor(y / 12) % 3) * 31) % 96 === 5 ? -1.5 : (cloud(x * 0.3, y * 2, 9, 6) - 0.5) * 0.9);
+const DECK = {
+  '.'(seed) {
+    const p = new Pixels().paint(FULL, INK.sand, { tone: -0.3, detail: boards });
+    for (let i = 0; i < 6; i += 1) p.dot(INK.leather, 1, 8 + Math.floor(noise(i, seed, 5) * 80), 6 + i * 12 + (i % 2) * 12, 2, 2);
+    if (seed === 3) {
+      // 감아 둔 밧줄
+      for (const r of [11, 7.5, 4]) p.paint(ellipse(30, 66, r, r * 0.6), INK.bamboo, { tone: r / 14 });
+      p.paint(ellipse(30, 66, 1.8, 1.2), INK.leather);
+    } else if (seed === 6) {
+      // 구르는 포탄
+      for (const [x, y] of [[62, 34], [71, 37], [66, 28]]) p.paint(ellipse(x, y, 4.4, 4.4), INK.iron, { tone: 0.4 });
+    }
+    return p;
+  },
+  // 쓰러져 엉킨 돛과 밧줄
+  f(seed) {
+    const p = DECK['.'](0);
+    p.darken(ellipse(50, 66, 40, 20));
+    p.paint(limb(8, 74, 3, 88, 26 + seed * 4, 2.4), INK.leather, { tone: 0.6 });
+    p.paint(curve([[12, 60], [26, 38], [52, 30], [78, 36], [86, 58], [74, 78], [46, 84], [22, 78]], { round: 0.6 }), INK.cream, { tone: 0.1, detail: (x, y) => (Math.floor(x * 0.7 + y + cloud(x, y, 14, seed + 3) * 16) % 11 < 2 ? -1.5 : 0.2) });
+    for (const [a, b, c, d] of [[14, 46, 84, 68], [30, 84, 66, 28], [10, 66, 60, 82]]) p.line(INK.leather, 1, a, b, c, d, 2);
+    return p;
+  },
+  // 밧줄 사다리를 맨 돛대
+  m(seed) {
+    const p = DECK['.'](0);
+    p.darken(ellipse(54, 80, 24, 8));
+    for (const side of [-1, 1]) p.line(INK.leather, 0, 48 + side * 6, 4, 48 + side * 34, 82, 2);
+    for (let y = 18; y < 80; y += 10) p.line(INK.leather, 1, Math.round(48 - 6 - (y - 4) * 0.36), y, Math.round(48 + 6 + (y - 4) * 0.36), y, 1);
+    p.paint(limb(48, 0, 8, 48, 80, 10), INK.horse, { tone: 0.6, detail: (x, y) => (Math.floor(y + seed * 5) % 24 < 4 ? 1.6 : 0) });
+    p.paint(ellipse(48, 80, 15, 7), INK.leather, { tone: 0.5 }).paint(ellipse(48, 77, 11, 4.6), INK.horse, { tone: 0.6 });
+    return p;
+  },
+  // 난간을 두른 높은 뒷갑판
+  c(look) {
+    const p = new Pixels().paint(FULL, INK.sand, { tone: 0.7, detail: boards });
+    const [n, , e, , s, , w] = [...look].map((mark) => mark === '1');
+    const posts = (x, y, wide) => { for (let i = 6; i < 96; i += 12) p.paint(wide ? flat(x + i - 2, y, 4, 12) : flat(x, y + i - 2, 5, 4), INK.cream, { tone: 0.6 }); };
+    if (!n) { posts(0, 4, true); p.paint(flat(0, 1, SIZE, 5), INK.horse, { tone: 0.8 }); }
+    if (!w) p.paint(flat(0, 0, 6, SIZE), INK.horse, { tone: 0.6 });
+    if (!e) p.paint(flat(SIZE - 6, 0, 6, SIZE), INK.horse, { tone: 0.3 });
+    if (!s) {
+      // 아래 갑판으로 내려가는 벽과 문
+      p.paint(flat(0, 66, SIZE, 30), INK.horse, { tone: 0, detail: (x) => (Math.floor(x) % 16 === 0 ? -1.3 : 0.1) }).paint(flat(0, 62, SIZE, 5), INK.bronze, { tone: 0.6 });
+      for (const x of [18, 62]) p.paint(flat(x, 72, 16, 16), INK.leather, { tone: 0.8 }).paint(flat(x + 2, 74, 12, 12), INK.dawn, { tone: 0.4 }).line(INK.leather, 1, x + 8, 74, x + 8, 86, 1);
+    }
+    return p;
+  },
+};
+// 갑판 옆의 바다는 물가의 풀과 모래 대신 뱃전의 나무가 보인다.
+const HULL = new Map([[INK.grass, INK.horse], [INK.sand, INK.leather]]);
+
 const DRAW = { '.': plain, f: forest, m: mountain, r: river, c: castle, s: (look) => river(look, INK.sea), w: (look) => river(look, INK.sea, true) };
 
 // 이웃 칸에 따라 모양이 달라지는 지형과, 서로 이어지는 지형
@@ -245,10 +299,12 @@ const DRY = new Map([[INK.grass, INK.sand], [INK.leaf, INK.bamboo]]);
 const COVER = {
   snow: (ink, tone) => (tone >= SNOW.get(ink) ? INK.snow : ink),
   sand: (ink) => DRY.get(ink) ?? ink,
+  deck: (ink) => HULL.get(ink) ?? ink,
 };
 
 // build는 성을 짓는 방식과 건물 번호다. 'west0'처럼 적고, 비우면 동아시아의 성이다.
 export function drawTerrain(mark, look, theme, build) {
+  if (theme === 'deck' && DECK[mark]) return DECK[mark](JOINED[mark] ? look : Number(look));
   const art = build ? farCastle(look, build.slice(0, -1), Number(build.at(-1))) : DRAW[mark](JOINED[mark] ? look : Number(look));
   if (COVER[theme]) art.recolor(COVER[theme]);
   return art;

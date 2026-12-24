@@ -9,6 +9,7 @@ const GAP = 4;
 const DOT = 5;
 const ROUNDS = 120;
 const SOUTH = 18; // 좁은 화면에서 지도 아래에 더 그리는 바다의 줄 수. 창 밖의 이름을 알리는 단추가 여기에 놓이고, 이름표는 두지 않는다.
+const DEEP = 26; // 그 위에 이름을 놓을 수 있게 더 그리는 바다의 줄 수. 열전이 많아 땅 둘레만으로는 모자란다.
 const SHAKES = 60; // 엉킨 이름을 떼었다가 다시 놓아 보는 횟수
 const HARDER = 120; // 이름끼리 겹친 것이 남았을 때 더 해 보는 횟수
 const TANGLED = 150 ** 2; // 선 하나가 엇갈리는 것을 150만큼 멀어지는 것과 같게 본다.
@@ -188,8 +189,8 @@ function drawWorld(rows) {
 export function layoutMap(chronicles, width) {
   const small = width < 600;
   const scale = Math.max(2, width / WORLD.width);
-  const size = { w: WORLD.width * scale, h: (LAND.length + (small ? SOUTH : 0)) * scale };
-  const floor = LAND.length * scale;
+  const size = { w: WORLD.width * scale, h: (LAND.length + (small ? DEEP + SOUTH : 0)) * scale };
+  const floor = (LAND.length + (small ? DEEP : 0)) * scale;
   const pins = chronicles.map(({ name, short, home: { lon, lat } }) =>
     ({ x: (lon + 180) * scale, y: (WORLD.north - lat) * scale, w: labelWidth(labelOf({ name, short }), small), h: small ? SMALL : LABEL }));
   const from = bestView(pins, width, size.w);
@@ -277,7 +278,8 @@ export function layoutTimeline(chronicles, scale = 0.45) {
     const at = year / 100 - start;
     return Math.round(tall.reduce((sum, one, i) => sum + one * Math.min(1, Math.max(0, at - i)), 0));
   };
-  const sorted = [...chronicles].sort((a, b) => a.life[0] - b.life[0]);
+  // 같은 해에 태어났으면 짧은 이름을 먼저 놓아 뒷사람의 막대가 멀리 밀리지 않게 한다.
+  const sorted = [...chronicles].sort((a, b) => a.life[0] - b.life[0] || labelWidth(labelOf(a)) - labelWidth(labelOf(b)));
   for (let round = 0; ; round++) {
     const names = [];
     for (const one of sorted) {

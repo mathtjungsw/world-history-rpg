@@ -47,16 +47,16 @@ const herb = (p, x, y) => {
 };
 
 // 주인공이 탄 대장선. 지붕을 걷고 장대에 크게 올라서며, 제 깃발을 단다.
-function flagship(p, hero, team) {
+function flagship(p, hero, team, low = 0) {
   p.paint(limb(83, -2, 1.6, 83, 46, 1.8), INK.leather, { tone: 0.8 }).paint(ellipse(83, -1, 2.8, 2.8), INK.bronze, { tone: 1 });
   p.paint(flat(66, 2, 17, 25), hero.flag.ink, { tone: 0.5 }).paint(flat(66, 2, 17, 2.4), hero.flag.edge, { tone: 0.4 }).paint(flat(66, 24.6, 17, 2.4), hero.flag.edge, { tone: 0.2 });
   hero.flag.mark.forEach((row, y) => [...row].forEach((dot, x) => {
     if (dot === '#') p.dot(hero.flag.dots ?? INK.black, hero.flag.dots ? 4 : 0, 69 + x, 8 + y);
   }));
-  p.place(0.6, 26, 9);
+  p.place(0.6, 26, 9 + low);
   hero.bust(p, team);
   p.place();
-  p.paint(flat(37, 40, 32, 4), INK.rome, { tone: 0.4 });
+  if (!low) p.paint(flat(37, 40, 32, 4), INK.rome, { tone: 0.4 });
 }
 
 // 바닥이 평평하고 갑판 위에 방패를 두른 판옥을 올린 배
@@ -314,7 +314,28 @@ function tallship(p, team, general, hero, { decks, mark }) {
 }
 const frigate = (p, team, general, hero, mark) => tallship(p, team, general, hero, { decks: 1, mark });
 const liner = (p, team, general, hero) => tallship(p, team, general, hero, { decks: 2 });
-const COLONIAL = new Set([INK.continental, INK.crown, INK.hessian, INK.loyalist, INK.newfrance, INK.nations]);
+const COLONIAL = new Set([INK.continental, INK.crown, INK.hessian, INK.loyalist, INK.newfrance, INK.nations, INK.britain, INK.france, INK.spain, INK.denmark]);
+
+// 노를 젓는 무장 보트. 뱃머리에 대포 한 문을 싣고, 낮은 돛대에 비스듬한 돛을 단다.
+function gunboat(p, team, general, hero) {
+  foam(p, 10, 86);
+  if (hero) flagship(p, hero, team, 13);
+  else {
+    p.paint(limb(38, 8, 1.6, 40, 62, 1.9), INK.leather, { tone: 0.6 }).paint(limb(18, 24, 1.5, 62, 8, 1.3), INK.leather, { tone: 0.9 });
+    p.paint(curve([[19, 25], [40, 17], [61, 10], [65, 30], [58, 46], [40, 49], [24, 46], [21, 36]], { round: 0.4 }), INK.cream, { tone: 0.3, detail: (x) => (Math.floor(x) % 9 === 0 ? -0.8 : 0.1) });
+    p.paint(limb(22, 40, 2, 61, 38, 2), team, { tone: 0.6, edge: false });
+    p.paint(curve([[38, 6], [28, 4], [general ? 14 : 20, 7], [28, 10], [38, 12]]), team, { tone: 0.8 });
+    for (const x of general ? [16, 27, 52, 63] : [18, 52, 63]) {
+      p.paint(ellipse(x, 61, 4.6, 4.6), team, { tone: 0.5 }).paint(ellipse(x, 54, 3.8, 4), INK.skin, { tone: 0.6 }).paint(ellipse(x, 51, 4.6, 2.8), INK.black, { tone: 1 });
+    }
+  }
+  // 주인공이 타면 깃대가 뱃전까지 내려온다
+  if (hero) p.paint(limb(83, 44, 1.8, 83, 62, 1.8), INK.leather, { tone: 0.8 });
+  p.paint(limb(72, 60, 3.4, 90, 55, 2.8), INK.bronze, { tone: 0.7 }).dot(INK.black, -1, 90, 54, 2, 3);
+  p.paint(curve([[3, 58], [12, 63], [72, 65], [93, 60], [91, 69], [80, 80], [66, 85], [24, 85], [10, 77]], { round: 0.7 }), INK.horse, { tone: 0.2, detail: planks });
+  p.paint(limb(8, 65, 1.9, 86, 66, 1.9), team, { tone: 0.7 });
+  oars(p, 24, 74, 10, 71);
+}
 
 // 책략가와 치료사는 전국시대에는 세키부네, 18세기 아메리카에서는 프리깃, 다른 곳에서는 판옥선을 탄다.
 const marked = (mark) => (p, team, general, hero) => (SENGOKU.has(team) ? seki : COLONIAL.has(team) ? frigate : panok)(p, team, general, hero, mark);
@@ -322,6 +343,7 @@ const marked = (mark) => (p, team, general, hero) => (SENGOKU.has(team) ? seki :
 export const SHIPS = {
   frigate,
   liner,
+  gunboat,
   tekko,
   nuseon,
   kwaeseon,

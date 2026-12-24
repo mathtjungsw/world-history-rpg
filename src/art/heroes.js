@@ -1157,6 +1157,51 @@ function washington(p, team) {
   p.place();
 }
 
+// ---- 넬슨: 옆으로 쓴 이각모와 다이아몬드 깃털, 흰 머리, 빛을 잃은 오른쪽 눈, 비어서 가슴에 꽂은 오른쪽 소매, 네 개의 별, 왼손에 든 칼
+
+function nelsonHead(p) {
+  p.paint(ellipse(45, 27, 18, 16), INK.silver, { tone: 1, clip: (x, y) => y < 46 });
+  face(p);
+  p.paint(limb(32, 28, 3.6, 34, 44, 2.6), INK.silver, { tone: 1.1 }).paint(limb(61, 25, 2.6, 66, 30, 1.8), INK.silver, { tone: 1 });
+  // 흐린 오른쪽 눈과 이마의 흉터
+  p.dot(INK.silver, 4, 46, 33, 5, 4).line(INK.silver, 1, 45, 32, 51, 32, 1).line(INK.rome, 3, 42, 27, 50, 24, 1);
+  // 옆으로 넓게 쓴 이각모
+  p.paint(curve([[14, 25], [20, 12], [34, 3], [48, 0], [62, 3], [76, 12], [82, 25], [66, 22], [48, 20], [30, 22]]), INK.black, { tone: 0.8 });
+  p.paint(curve([[14, 25], [30, 19], [48, 16], [66, 19], [82, 25], [66, 25], [48, 22], [30, 25]]), INK.bronze, { tone: 0.8 });
+  // 튀르크 황제가 준 다이아몬드 깃털 장식
+  for (const [x, y] of [[41, -4], [46, -7], [51, -7], [56, -4]]) p.paint(limb(48.5, 11, 1.2, x, y + 2, 1.1), INK.snow, { tone: 1.2 });
+  p.paint(ellipse(48.5, 11, 4, 3.6), INK.snow, { tone: 1.2 }).paint(ellipse(48.5, 11, 1.8, 1.8), INK.rome, { tone: 1.2 });
+}
+
+function nelsonBody(p, team) {
+  // 뒤로 갈라진 긴 옷자락
+  p.paint(curve([[33, 60], [23, 72], [20, 83], [32, 82], [42, 70]]), INK.night, { tone: 1 });
+  p.paint(curve([[35, 47], [61, 47], [66, 58], [66, 76], [31, 76], [30, 58]]), INK.night, { tone: 1.6 });
+  p.paint(shape([[45, 47], [55, 47], [57, 76], [44, 76]], { round: 0.3 }), INK.snow, { tone: 0.4 });
+  p.paint(curve([[43, 45], [57, 45], [56, 51], [50, 55], [44, 51]]), INK.black, { tone: 0.7 });
+  // 진영의 색을 띤 어깨띠
+  p.paint(limb(37, 50, 3, 61, 73, 3), team, { tone: 0.8 });
+  for (const y of [57, 64, 71]) p.dot(INK.bronze, 4, 43, y, 2, 2).dot(INK.bronze, 4, 58, y, 2, 2);
+  // 가슴의 별 넷
+  for (const [x, y] of [[61, 55], [65, 61], [59, 62], [62, 68]]) p.paint(ellipse(x, y, 2.7, 2.7), INK.snow, { tone: 1.2 }).dot(INK.bronze, 4, x - 1, y - 1, 2, 2);
+  // 비어서 가슴에 꽂은 소매
+  p.paint(curve([[31, 50], [40, 51], [42, 60], [54, 63], [53, 68], [38, 68], [30, 61]]), INK.night, { tone: 2.2 }).paint(limb(52, 63, 1.8, 51, 68, 1.8), INK.bronze, { tone: 1 });
+  for (const x of [32, 63]) p.paint(ellipse(x, 49, 6.5, 3.2), INK.bronze, { tone: 0.9 });
+}
+
+function nelsonSword(p, x, y) {
+  p.paint(shape([[x - 1, y], [x + 12, y - 40], [x + 15, y - 44], [x + 15, y - 38], [x + 4, y + 1]], { round: 0.7 }), INK.steel, { tone: 1 });
+  p.paint(limb(x - 4, y - 1, 2, x + 6, y + 3, 2), INK.bronze, { tone: 1 }).paint(limb(x, y + 2, 1.8, x - 2, y + 9, 1.8), INK.leather, { tone: 0.6 });
+}
+
+function nelson(p, team) {
+  for (const [x, tone] of [[41, 0], [56, 0.5]]) p.paint(limb(x, 72, 5, x + 1, 80, 4.4), INK.snow, { tone: 0.3 + tone }).paint(ellipse(x + 2, 83, 7, 3.6), INK.black, { tone: 0.6 + tone });
+  nelsonBody(p, team);
+  nelsonHead(p);
+  nelsonSword(p, 77, 54);
+  arm(p, INK.night, [62, 53], [77, 58]);
+}
+
 // ---- 웰링턴: 깃털 없는 낮은 이각모, 매부리코, 단추를 채운 짙은 프록코트와 흰 목수건, 밤색 말 코펜하겐, 손에 든 망원경
 
 function wellingtonHead(p) {
@@ -1596,6 +1641,17 @@ export const HEROES = {
     },
     // 붉은 바탕에 걸어가는 금사자 셋
     flag: { ink: INK.angevin, edge: INK.bronze, dots: INK.bronze, mark: ['#....###.', '.#######.', '..#.#.#..', '.........', '#....###.', '.#######.', '..#.#.#..', '.........', '#....###.', '.#######.', '..#.#.#..'] },
+  },
+  nelson: {
+    draw: nelson,
+    bust(p, team) {
+      nelsonBody(p, team);
+      nelsonHead(p);
+      nelsonSword(p, 75, 52);
+      arm(p, INK.night, [62, 53], [75, 55]);
+    },
+    // 제독의 흰 바탕에 붉은 성 조지 십자
+    flag: { ink: INK.snow, edge: INK.bronze, dots: INK.rome, mark: ['....#....', '....#....', '....#....', '....#....', '....#....', '#########', '....#....', '....#....', '....#....', '....#....', '....#....'] },
   },
   wellington: {
     draw: wellington,
