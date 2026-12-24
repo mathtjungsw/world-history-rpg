@@ -137,6 +137,10 @@ export const SIDES = {
   mitanni: { name: '미탄니' },
   shasu: { name: '샤수' },
   herd: { name: '코끼리 떼' },
+  jhansi: { name: '잔시' },
+  orchha: { name: '오르차' },
+  raj: { name: '영국' }, // 1858년 인도의 영국군. 나폴레옹 때의 영국(britain)과는 차림이 다르다
+  sindhia: { name: '신디아' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

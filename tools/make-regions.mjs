@@ -10,8 +10,9 @@ const COLS = 150; // 지역의 가로 칸 수
 const REGIONS = [
   { id: 'korea', name: '한국', view: [121.5, 32.8, 132.5, 42.6], box: [124, 33, 130.4, 43], rivers: 7 },
   { id: 'japan', name: '일본', view: [129, 30.4, 143, 42.6], box: [130.6, 30.5, 142, 42], rivers: 7 },
-  { id: 'china', name: '중국과 이웃', view: [90, 18.5, 126, 51], box: [98, 19, 123.6, 51], rivers: 4 },
-  { id: 'steppe', name: '중앙아시아', view: [52, 25, 89, 51], box: [56, 26, 88, 48], rivers: 5 },
+  { id: 'china', name: '중국과 이웃', short: '중국', view: [90, 18.5, 126, 51], box: [98, 19, 123.6, 51], rivers: 4 },
+  { id: 'steppe', name: '중앙아시아', view: [52, 28, 89, 51], box: [56, 31.5, 88, 48], rivers: 5 },
+  { id: 'india', name: '인도', view: [63, 5, 97, 33], box: [67, 7, 92, 30.5], rivers: 5 },
   { id: 'levant', name: '중동', view: [24, 21, 44, 38], box: [31.3, 22, 43, 37], rivers: 5 },
   { id: 'mediterranean', name: '지중해', view: [6, 29.5, 33, 47.5], box: [9.4, 32, 31, 44], rivers: 4 },
   { id: 'europe', name: '서유럽', view: [-11.5, 42, 11, 56.5], box: [-11, 44.2, 9.2, 57], rivers: 5 },
@@ -87,7 +88,7 @@ const text = (cells) => `\`\n${cells.map(runs).join('\n')}\``;
 const body = REGIONS.map((region) => {
   const { rows, ground, water } = raster(region);
   return `  {
-    id: '${region.id}', name: '${region.name}', view: [${region.view.join(', ')}], box: [${region.box.join(', ')}], rows: ${rows},
+    id: '${region.id}', name: '${region.name}', ${region.short ? `short: '${region.short}', ` : ''}view: [${region.view.join(', ')}], box: [${region.box.join(', ')}], rows: ${rows},
     land: read(${text(ground)}),
     water: read(${text(water)}),
   },`;

@@ -38,6 +38,7 @@ import { steps as gimyusinSteps } from './scenario-gimyusin.js';
 import { steps as gwanggaetoSteps } from './scenario-gwanggaeto.js';
 import { steps as nelsonSteps } from './scenario-nelson.js';
 import { steps as thutmoseSteps } from './scenario-thutmose.js';
+import { steps as lakshmibaiSteps } from './scenario-lakshmibai.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -605,5 +606,20 @@ export const chronicles = [
     note: '신전에서 자란 소년이 여왕의 그늘에서 스무 해를 기다린 뒤, 좁은 산길로 메기도에 나타난다. 열전 가운데 가장 오래된 시대이고, 두 마리 말이 끄는 새 병과 전차가 나온다. 카르나크 벽의 연대기에 왕이 몸소 나섰다고 적힌 싸움만 담고, 벽이 말하지 않은 노예와 이름이 지워진 여왕도 함께 전한다',
     saveKey: 'yeoljeon-thutmose',
     steps: thutmoseSteps,
+  },
+  {
+    id: 'lakshmibai',
+    name: '락슈미바이',
+    short: '락슈미',
+    years: '1828?~1858년',
+    life: [1828, 1858],
+    home: { name: '잔시', lon: 78.57, lat: 25.45 },
+    era: '19세기 중반, 1857년 인도의 봉기',
+    place: '인도 잔시, 칼피, 괄리오르',
+    about: '빼앗긴 나라를 되찾아 성벽과 말 위에서 싸운 잔시의 왕비.',
+    side: 'jhansi',
+    note: '남편과 나라를 잃은 왕비가 대포를 부어 만들고, 성벽을 다시 쌓고, 아이를 말에 태워 밤길을 달린다. 잔 다르크에 이은 두 번째 여성 주인공이다. 열 번의 전투는 모두 라니가 몸소 나선 싸움이다. 잔시에서 영국인이 학살당한 일은 라니를 탓한 쪽과 아니라고 한 쪽의 기록을 함께 전하고, 도시가 약탈당한 일도 적었다',
+    saveKey: 'yeoljeon-lakshmibai',
+    steps: lakshmibaiSteps,
   },
 ];
