@@ -33,6 +33,7 @@ import { TRANHUNGDAO } from './scenes-tranhungdao.js';
 import { BABUR } from './scenes-babur.js';
 import { HIDEYOSHI } from './scenes-hideyoshi.js';
 import { NELSON } from './scenes-nelson.js';
+import { THUTMOSE } from './scenes-thutmose.js';
 import { GWANGGAETO } from './scenes-gwanggaeto.js';
 import { SALADIN } from './scenes-saladin.js';
 import { STEPPE } from './scenes-steppe.js';
@@ -315,7 +316,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR, ...SULEIMAN, ...BELISARIUS, ...TIMUR, ...TRANHUNGDAO, ...BABUR, ...HIDEYOSHI, ...NELSON };
+const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR, ...SULEIMAN, ...BELISARIUS, ...TIMUR, ...TRANHUNGDAO, ...BABUR, ...HIDEYOSHI, ...NELSON, ...THUTMOSE };
 
 export const SCENES = Object.keys(ALL);
 export const drawScene = (name) => ALL[name]();

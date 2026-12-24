@@ -2,6 +2,7 @@ import { INK } from './palette.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
 import { gun } from './units-modern.js';
 import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-parts.js';
+import { chariot, tanned } from './units-nile.js';
 
 // 열전의 주인공은 병과가 같아도 전투에서 한눈에 알아보게 따로 그린다. 초상화의 차림새를 따르고, 생김새는 게임용 각색이다.
 // draw: 땅에서 싸우는 모습, bust: 배 위에 올라선 윗몸, flag: 대장선에 다는 깃발
@@ -1202,6 +1203,53 @@ function nelson(p, team) {
   arm(p, INK.night, [62, 53], [77, 58]);
 }
 
+// ---- 투트모세 3세: 금빛 원을 박은 푸른 관과 이마의 코브라, 매의 날개를 두른 금 비늘 갑옷, 호박금을 입힌 전차와 흰 깃을 꽂은 말
+
+function thutmoseHead(p) {
+  face(p);
+  // 눈가의 검은 먹
+  p.line(INK.black, 0, 62, 35, 67, 34, 1.4).line(INK.black, 0, 46, 35, 43, 36, 1.4);
+  p.paint(curve([[29, 26], [25, 38], [27, 47], [34, 45], [36, 30]]), INK.kemet, { tone: -0.4 });
+  // 전쟁 때 쓰는 푸른 관
+  p.paint(curve([[26, 31], [21, 15], [27, 0], [42, -8], [56, -5], [65, 7], [68, 25], [52, 22], [38, 27]]), INK.kemet, { tone: 0.4, detail: (x, y) => (Math.hypot((x % 7) - 3.5, (y + 70) % 7 - 3.5) < 1.7 ? 1.6 : 0) });
+  p.paint(curve([[22, 14], [30, 2], [44, 0], [50, 8], [44, 20], [32, 25], [26, 24]]), INK.kemet, { tone: -0.2, detail: (x, y) => (Math.hypot((x % 7) - 3.5, (y + 70) % 7 - 3.5) < 1.7 ? 1.6 : 0) });
+  p.paint(limb(28, 29, 2.8, 68, 24, 2.8), INK.bronze, { tone: 1 });
+  // 고개를 든 코브라
+  p.paint(limb(64, 24, 1.8, 71, 14, 1.8), INK.bronze, { tone: 1 }).paint(ellipse(71.5, 12, 3.2, 4), INK.bronze, { tone: 1.2 }).dot(INK.rome, 3, 72, 10, 1.4, 1.4);
+  p.paint(curve([[24, 34], [14, 40], [9, 54], [14, 57], [20, 46], [29, 40]]), INK.snow, { tone: 0.4 });
+}
+
+function thutmoseBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [69, 78], [58, 81], [48, 78], [38, 81], [27, 78]]), INK.snow, { tone: 0.5, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.2 : 0.1) });
+  p.paint(shape([[44, 64], [54, 64], [57, 80], [41, 80]], { round: 0.3 }), INK.bronze, { tone: 0.8, detail: (x, y) => (Math.floor(y) % 5 === 0 ? -1.4 : 0) });
+  p.paint(curve([[35, 47], [61, 47], [65, 57], [63, 68], [33, 68], [31, 57]]), INK.bronze, { tone: 0.8, detail: scales });
+  // 가슴을 감싼 매의 두 날개
+  for (const [dy, ink] of [[0, INK.kemet], [4, INK.rome], [8, INK.leaf]]) for (const side of [-1, 1]) p.paint(limb(48, 58 + dy * 0.6, 2.2, 48 + side * (15 - dy * 0.6), 51 + dy, 1.8), ink, { tone: 0.9 });
+  p.paint(limb(32, 67, 3, 64, 67, 3), team, { tone: 0.8 }).paint(ellipse(48, 67, 3.6, 3.2), INK.rome, { tone: 1 });
+  p.paint(curve([[34, 48], [48, 44], [62, 48], [57, 54], [48, 56], [39, 54]]), INK.bronze, { tone: 1, detail: (x) => (Math.floor(x) % 5 < 2 ? -1.6 : 0.2) });
+}
+
+function thutmoseBow(p, hold = [82, 51]) {
+  const [x, y] = drawnBow(p, ...hold, -6, { size: 1, wood: INK.bronze, tips: INK.rome });
+  p.paint(limb(37, 54, 5.6, x, y + 1, 4.4), INK.skin, { tone: 0 }).paint(limb(x + 6, y + 1, 5, x + 11, y + 1.6, 5.2), INK.bronze, { tone: 1 }).paint(ellipse(x, y, 4.2, 4), INK.skin, { tone: 0.5 });
+  arm(p, INK.skin, [62, 53], [hold[0] - 1, hold[1]]);
+  p.paint(limb(70, 52, 5, 74, 51.6, 4.8), INK.bronze, { tone: 1 });
+}
+
+function thutmose(p, team) {
+  chariot(p, team, true, {
+    coat: INK.snow, body: INK.bronze, trim: INK.kemet, wear: INK.snow,
+    riders() {
+      p.place(0.6, -5, 9);
+      thutmoseBody(p, team);
+      thutmoseHead(p);
+      thutmoseBow(p);
+      p.place();
+    },
+  });
+  p.recolor(tanned);
+}
+
 // ---- 웰링턴: 깃털 없는 낮은 이각모, 매부리코, 단추를 채운 짙은 프록코트와 흰 목수건, 밤색 말 코펜하겐, 손에 든 망원경
 
 function wellingtonHead(p) {
@@ -1652,6 +1700,16 @@ export const HEROES = {
     },
     // 제독의 흰 바탕에 붉은 성 조지 십자
     flag: { ink: INK.snow, edge: INK.bronze, dots: INK.rome, mark: ['....#....', '....#....', '....#....', '....#....', '....#....', '#########', '....#....', '....#....', '....#....', '....#....', '....#....'] },
+  },
+  thutmose: {
+    draw: thutmose,
+    bust(p, team) {
+      thutmoseBody(p, team);
+      thutmoseHead(p);
+      thutmoseBow(p, [80, 50]);
+    },
+    // 푸른 바탕에 해를 인 금빛 매
+    flag: { ink: INK.kemet, edge: INK.bronze, dots: INK.rome, mark: ['..###....', '..###....', '...##....', '..####...', '..#####..', '..######.', '..######.', '...#####.', '....#####', '...#.#.##', '..##.##..'] },
   },
   wellington: {
     draw: wellington,

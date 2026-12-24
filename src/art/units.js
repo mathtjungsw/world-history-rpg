@@ -4,6 +4,7 @@ import { CLERKS, HEADGEAR, SENGOKU, TURBANS, clerk, friar, scholar } from './hea
 import { HEROES } from './heroes.js';
 import { SHIPS } from './ships.js';
 import * as modern from './units-modern.js';
+import { NILE, chariot, crown, nile, tanned, wild } from './units-nile.js';
 import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-parts.js';
 
 // 유닛은 오른쪽을 보도록 그리고, 플레이어의 상대는 좌우를 뒤집는다.
@@ -76,6 +77,10 @@ function hat(p, team) {
 function helmet(p, team, general) {
   if (modern.MODERN.has(team)) {
     modern.modernHat(p, team, general);
+    return;
+  }
+  if (NILE.has(team)) {
+    crown(p, team, general);
     return;
   }
   if (HEADGEAR.has(team)) {
@@ -409,9 +414,9 @@ function cannon(p, team, general) {
   });
 }
 
-const DRAW = { musket, cannon, infantry, spear, archer, cavalry, horsearcher, elephant, strategist, healer };
+const DRAW = { musket, cannon, infantry, spear, archer, cavalry, horsearcher, elephant, chariot, strategist, healer };
 
-const drawing = (team, type) => (modern.MODERN.has(team) && modern[type]) || DRAW[type];
+const drawing = (team, type) => (modern.MODERN.has(team) && modern[type]) || (NILE.has(team) && nile[type]) || (team === INK.herd && type === 'elephant' && wild) || DRAW[type];
 
 // 전용 모습이 있는 장수. 열전의 주인공은 병과가 같아도 다르게 그린다.
 export const heroes = Object.keys(HEROES);
@@ -424,7 +429,8 @@ export function drawUnit(side, type, general, flip = false, sea = !DRAW[type], h
     return p.finish(1).shadow(48, 84, 46, 4, INK.black);
   }
   (HEROES[hero]?.draw ?? drawing(INK[side], type))(p, INK[side], general);
-  return p.finish(1).shadow(46, 85, { cavalry: 40, horsearcher: 40, elephant: 42, cannon: 40 }[type] ?? 30, 5, INK.black);
+  if (!HEROES[hero] && NILE.has(INK[side])) p.recolor(tanned);
+  return p.finish(1).shadow(46, 85, { cavalry: 40, horsearcher: 40, elephant: 42, cannon: 40, chariot: 42 }[type] ?? 30, 5, INK.black);
 }
 
 // 산 위에 세운 깃발

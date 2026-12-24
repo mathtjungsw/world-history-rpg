@@ -4,7 +4,7 @@
 const SOLDIERS = {
   infantry: 'soldierInfantry', spear: 'soldierSpear', cavalry: 'soldierCavalry', horsearcher: 'soldierHorsearcher', archer: 'soldierArcher',
   musket: 'soldierMusket', cannon: 'soldierCannon',
-  elephant: 'soldierElephant', trireme: 'soldierTrireme', quinquereme: 'soldierQuinquereme', seki: 'soldierSeki', atake: 'soldierAtake',
+  elephant: 'soldierElephant', chariot: 'soldierChariot', trireme: 'soldierTrireme', quinquereme: 'soldierQuinquereme', seki: 'soldierSeki', atake: 'soldierAtake',
   nuseon: 'soldierNuseon', kwaeseon: 'soldierKwaeseon', frigate: 'soldierFrigate', liner: 'soldierLiner', gunboat: 'soldierGunboat',
 };
 

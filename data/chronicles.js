@@ -37,6 +37,7 @@ import { steps as hanxinSteps } from './scenario-hanxin.js';
 import { steps as gimyusinSteps } from './scenario-gimyusin.js';
 import { steps as gwanggaetoSteps } from './scenario-gwanggaeto.js';
 import { steps as nelsonSteps } from './scenario-nelson.js';
+import { steps as thutmoseSteps } from './scenario-thutmose.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -589,5 +590,20 @@ export const chronicles = [
     note: '냇가에 태연히 앉아 있던 목사의 아들이 열두 살에 바다로 나가 함장이 된다. 바다에서는 전열함과 프리깃, 노 젓는 보트를 갈아타고, 뭍과 맞붙은 갑판에서는 칼을 들고 싸운다. 테네리페와 불로뉴의 패배, 나폴리에서 남긴 얼룩까지 함께 전하고, 몸소 싸우거나 지휘한 싸움만 담았다',
     saveKey: 'yeoljeon-nelson',
     steps: nelsonSteps,
+  },
+  {
+    id: 'thutmose',
+    name: '투트모세 3세',
+    short: '투트모세',
+    years: '기원전 1481?~1425년?',
+    life: [-1481, -1425],
+    home: { name: '테베', lon: 32.66, lat: 25.72 },
+    era: '기원전 15세기, 이집트 신왕국 제18왕조',
+    place: '이집트 테베, 메기도, 카데시, 유프라테스강',
+    about: '스무 해를 기다려 홀로 왕이 된 뒤, 열일곱 번 원정한 이집트의 파라오.',
+    side: 'kemet',
+    note: '신전에서 자란 소년이 여왕의 그늘에서 스무 해를 기다린 뒤, 좁은 산길로 메기도에 나타난다. 열전 가운데 가장 오래된 시대이고, 두 마리 말이 끄는 새 병과 전차가 나온다. 카르나크 벽의 연대기에 왕이 몸소 나섰다고 적힌 싸움만 담고, 벽이 말하지 않은 노예와 이름이 지워진 여왕도 함께 전한다',
+    saveKey: 'yeoljeon-thutmose',
+    steps: thutmoseSteps,
   },
 ];
