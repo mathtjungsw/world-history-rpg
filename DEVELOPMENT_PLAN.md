@@ -52,6 +52,7 @@ data/
   people.js      이야기에 나오는 사람
   chronicles.js  열전 목록
   world.js       세계지도의 땅
+  regions.js     지도보기에서 확대한 지역의 땅과 강
   scenario.js    유방 편의 장면 순서 (scenario-xiangyu.js는 항우 편, scenario-hannibal.js는 한니발 편, scenario-yisunsin.js는 이순신 편, scenario-genghis.js는 칭기즈 칸 편, scenario-alexander.js는 알렉산드로스 편, scenario-caesar.js는 카이사르 편, scenario-yiseonggye.js는 이성계 편, scenario-caocao.js는 조조 편, scenario-napoleon.js는 나폴레옹 편, scenario-lishimin.js는 이세민 편, scenario-saladin.js는 살라딘 편, scenario-jeanne.js는 잔 다르크 편, scenario-wanggeon.js는 왕건 편, scenario-nobunaga.js는 오다 노부나가 편, scenario-washington.js는 조지 워싱턴 편, scenario-liubei.js는 유비 편, scenario-wellington.js는 웰링턴 편, scenario-richard.js는 리처드 편, scenario-scipio.js는 스키피오 편, scenario-gyeonhwon.js는 견훤 편, scenario-vercingetorix.js는 베르킨게토릭스 편, scenario-guanyu.js는 관우 편, scenario-zhugeliang.js는 제갈량 편, scenario-hanxin.js는 한신 편, scenario-gwanggaeto.js는 광개토대왕 편, scenario-gimyusin.js는 김유신 편, scenario-gyebaek.js는 계백 편, scenario-eulji.js는 을지문덕 편, scenario-ganggamchan.js는 강감찬 편, scenario-bolivar.js는 시몬 볼리바르 편, scenario-suleiman.js는 술레이만 편, scenario-belisarius.js는 벨리사리우스 편, scenario-timur.js는 티무르 편, scenario-tranhungdao.js는 쩐흥다오 편, scenario-babur.js는 바부르 편, scenario-hideyoshi.js는 도요토미 히데요시 편, scenario-nelson.js는 허레이쇼 넬슨 편, scenario-thutmose.js는 투트모세 3세 편)
   archive/       열전에서 빼어 모아 둔 전투와 이야기의 차례 (목록은 ARCHIVE.md)
   battles/       전투별 맵, 배치, 목표, 이벤트
@@ -2041,10 +2042,11 @@ tests/
 열전을 고르는 화면 (2026-12-22에 사용자가 정했다. 땅 자료와 이름을 놓는 자리는 Claude 제안이다.)
 
 - 위쪽 버튼으로 목록보기, 지도보기, 연대보기를 바꾼다. 지도와 연대표에는 이름만 나오고, 누르면 그 열전의 자세한 화면이 뜬다. ‘뒤로’를 누르면 보던 방식으로 돌아온다.
-- 지도는 `data/world.js`의 땅을 도트로 그린다. 저작권이 없는 Natural Earth 1:50m 육지 자료를 경도와 위도 1도 칸으로 바꾼 것이고, 지금의 해안선이다. 화면이 좁으면 인물이 가장 많이 보이는 곳에서 시작하고 옆으로 밀 수 있다. 처음 화면에 들어오지 않은 이름은 가장자리의 단추(‘◀ 조지 워싱턴’)로 알려 주고, 누르면 그곳으로 지도가 움직인다. 지도를 밀면 단추는 그다음 이름으로 바뀐다.
+- 지도보기는 두 단계다. (2026-12-24 사용자 제안, 지역의 나눔과 색은 Claude 제안) 세계지도에는 지역 여덟 곳만 색으로 칠하고 이름과 열전 수를 적는다. 칠한 곳이나 이름을 누르면 그 지역이 커지고 인물 이름이 나온다. ‘세계지도로’를 누르면 돌아온다. 열전을 보고 돌아오면 그 인물이 있는 지역이 열린다.
+  - 지역: 한국, 일본, 중국과 이웃(몽골, 베트남), 중앙아시아, 중동(이집트, 시리아), 지중해, 서유럽, 아메리카. 열전이 없는 지역은 나오지 않는다.
+  - 세계지도는 `data/world.js`의 땅(Natural Earth 1:50m, 1도 칸)을 메르카토르 도법으로 그린다. 확대한 지도는 `data/regions.js`의 땅과 강(Natural Earth 1:10m, 지역마다 가로 150칸)이고 `tools/make-regions.mjs`로 만든다. 모두 저작권이 없는 자료이며 지금의 해안선과 강이다.
 - 연대표는 태어난 해 차례로 놓고 같은 때를 산 사람은 옆으로 나란히 둔다. 좁은 화면을 넘칠 만큼 사람이 몰린 세기는 그 세기만 길게 늘린다.
-- 열전이 늘어 좁은 화면에서 이름이 다 들어가지 않으므로, 지도 아래에 바다를 더 그려 이름을 놓는다. (2026-12-24 Claude 제안)
-- 열전을 더할 때는 `data/chronicles.js`에 `life`(태어나고 죽은 해, 기원전은 음수)와 `home`(지도에서 이름을 놓을 곳)을 적는다. 이름표의 자리는 `src/ui/atlas.js`가 겹치지 않게 정하고, `npm test`가 여러 화면 폭에서 확인한다.
+- 열전을 더할 때는 `data/chronicles.js`에 `life`(태어나고 죽은 해, 기원전은 음수)와 `home`(지도에서 이름을 놓을 곳)을 적는다. 이름표의 자리는 `src/ui/atlas.js`가 겹치지 않게 정하고, `npm test`가 여러 화면 폭에서 확인한다. `home`이 어느 지역에도 들지 않으면 도구의 지역 목록을 고쳐 다시 만든다.
 - 자리: 유방은 패현, 항우는 군사를 일으킨 강동, 한니발은 카르타고, 이순신은 한산도, 칭기즈 칸은 몽골 초원, 알렉산드로스는 펠라, 카이사르는 로마, 이성계는 함흥, 조조는 허도, 나폴레옹은 파리, 이세민은 장안, 살라딘은 다마스쿠스, 잔 다르크는 동레미, 왕건은 송악, 오다 노부나가는 나고야, 조지 워싱턴은 마운트버넌, 유비는 탁현, 웰링턴은 더블린, 리처드는 푸아티에, 스키피오는 카이사르의 로마와 겹치지 않게 리테르눔, 견훤은 완산, 베르킨게토릭스는 게르고비아, 관우는 해현, 제갈량은 융중, 한신은 회음, 광개토대왕은 국내성, 김유신은 서라벌, 계백은 사비, 을지문덕은 평양, 강감찬은 태어난 금주(서울 낙성대), 시몬 볼리바르는 카라카스, 술레이만은 이스탄불, 벨리사리우스는 태어난 게르마니아(지금의 불가리아 사파레바바냐), 티무르는 태어난 케시(지금의 우즈베키스탄 샤흐리삽스), 쩐흥다오는 살고 묻힌 반끼엡(지금의 베트남 끼엡박), 바부르는 태어난 안디잔, 히데요시는 성을 쌓은 오사카, 넬슨은 태어난 노퍽의 버넘소프, 투트모세 3세는 테베다. 이름표에는 짧은 이름(`short`)이 있으면 그것을 쓴다. 시몬 볼리바르는 ‘볼리바르’, 광개토대왕은 ‘광개토’, 오다 노부나가는 ‘노부나가’로 적어 좁은 화면에 들어간다. 지도는 폭 600보다 좁으면 작은 이름표를 쓴다. 이름표가 끝내 겹치면 점에서 더 먼 자리까지 넓혀 처음부터 다시 놓는다.
 
 ## 7. 도트 그림
@@ -2309,6 +2311,7 @@ tests/
 | 58 (구현함) | 도요토미 히데요시 편 | 전투 27개를 이어서 완주하고, 난이도 기준(14단계)을 지킴 |
 | 59 (구현함) | 허레이쇼 넬슨 편 | 전투 22개를 이어서 완주하고, 난이도 기준(14단계)을 지킴 |
 | 60 (구현함) | 투트모세 3세 편 | 전투 20개를 이어서 완주하고, 난이도 기준(14단계)을 지킴 |
+| 61 (구현함) | 지역으로 나눈 지도보기 | 휴대폰과 PC에서 지역과 인물 이름이 겹치지 않고, 지역을 눌러 확대하고 돌아올 수 있음 |
 | 21 | 앞 다섯 열전의 전투 늘리기 | 기록에 남은 전투를 더해도 예전 저장을 이어서 할 수 있고, 난이도 기준(14단계)을 지킴 |
 
 ## 9. 주의할 점

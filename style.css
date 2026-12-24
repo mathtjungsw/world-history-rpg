@@ -63,11 +63,12 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 #title .card.broad { width: min(960px, 100%); padding: 16px 10px; }
 #title .broad .choices { max-width: 360px; }
 #title-atlas { position: relative; width: 100%; min-width: 0; }
-.world { overflow: auto hidden; border: 2px solid #ffd45e; border-radius: 4px; background: #17283f; }
-.world > div, .timeline { position: relative; }
+.world { box-sizing: content-box; margin: 0 auto; outline: 2px solid #ffd45e; outline-offset: -1px; border-radius: 4px; background: #17283f; cursor: pointer; }
+.world, .timeline { position: relative; }
 .world canvas, .world svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .world canvas { image-rendering: pixelated; }
-.world line { stroke: #ffd45e; }
+.world line { stroke: #ffd45e; stroke-width: 1.5; }
+.world rect { fill: none; stroke-width: 1.5; }
 .world circle { fill: #d6392b; stroke: #fff3d0; stroke-width: 1.5; }
 #title-atlas button {
   position: absolute;
@@ -83,14 +84,8 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
   line-height: 1;
   white-space: nowrap;
 }
-#title-atlas .small button { height: 24px; padding: 0 4px; font-size: 13px; }
-/* 처음 화면에 들어오지 않은 이름을 알려 주는 단추 */
-#title-atlas .away { bottom: 6px; height: 32px; padding: 0 10px; background: #ffd45e; color: #2b1a15; }
-#title-atlas .away[hidden] { display: none; }
-#title-atlas .left { left: 6px; }
-#title-atlas .right { right: 6px; }
+#title-atlas .world button { height: 32px; padding: 0 5px; border-color: var(--tint, #ffd45e); }
 #title-atlas button:is(:hover, :focus-visible) { background: #ffd45e; color: #2b1a15; }
-#title-atlas button:disabled { opacity: 0.6; }
 .timeline { width: 100%; max-width: 420px; margin: 8px auto; }
 .timeline p { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(217, 191, 148, 0.25); }
 .timeline p span { position: absolute; top: -9px; left: 0; padding-right: 6px; background: #28120f; font-size: 12px; color: #d9bf94; }

@@ -294,6 +294,7 @@ const FILES = [
   'data/chronicles.js',
   'data/officers.js',
   'data/people.js',
+  'data/regions.js',
   'data/scenario-alexander.js',
   'data/scenario-babur.js',
   'data/scenario-belisarius.js',
