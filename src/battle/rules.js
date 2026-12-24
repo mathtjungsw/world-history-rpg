@@ -152,6 +152,12 @@ export const SIDES = {
   chidi: { name: '북적' },
   caiguo: { name: '채' },
   chuguo: { name: '초' },
+  // 키루스 편. 페르시아는 알렉산드로스 편과 같은 진영을 쓴다
+  media: { name: '메디아' },
+  lydia: { name: '리디아' },
+  saka: { name: '사카' },
+  babylon: { name: '바빌로니아' },
+  massagetae: { name: '마사게타이' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

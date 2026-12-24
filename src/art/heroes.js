@@ -1731,6 +1731,60 @@ function ganggamchan(p, team) {
   arm(p, INK.sand, [62, 54], [76, 57]);
 }
 
+// ---- 키루스: 성가퀴 모양 금관과 흰 두건, 술 달린 긴 옷과 표범 가죽 안장, 흰 니사이아 말, 등 뒤에 세운 금빛 독수리 깃대
+
+const leopard = (x, y) => (Math.floor(x * 0.9 + y * 0.4) % 6 === 0 && Math.floor(y + x * 0.3) % 5 < 2 ? -2.4 : 0.3);
+function cyrusEagle(p, x, y, s) {
+  for (const side of [-1, 1]) {
+    p.paint(curve([[x + side * 1.6 * s, y - 2 * s], [x + side * 6 * s, y - 6 * s], [x + side * 13 * s, y - 7 * s], [x + side * 14 * s, y - 2 * s], [x + side * 10 * s, y + 3 * s], [x + side * 5 * s, y + 4 * s], [x + side * 1.6 * s, y + 4 * s]]), INK.bronze, { tone: side < 0 ? 0.6 : 1.1, detail: (px) => (Math.floor((px - x) / s + 60) % 3 === 0 ? -1.3 : 0.2) });
+  }
+  p.paint(ellipse(x, y + 1 * s, 2.8 * s, 5 * s), INK.bronze, { tone: 1.2 }).paint(ellipse(x + 0.6 * s, y - 5.4 * s, 2.2 * s, 2.2 * s), INK.bronze, { tone: 1.5 }).paint(shape([[x + 2 * s, y - 6 * s], [x + 5.4 * s, y - 4.6 * s], [x + 2 * s, y - 4 * s]], { round: 0.2 }), INK.rome, { tone: 0.9 });
+  p.paint(shape([[x - 2.6 * s, y + 5 * s], [x + 2.6 * s, y + 5 * s], [x + 3.6 * s, y + 10 * s], [x - 3.6 * s, y + 10 * s]], { round: 0.2 }), INK.bronze, { tone: 0.8, detail: (px) => (Math.floor(px) % 2 === 0 ? -0.8 : 0.2) });
+}
+function cyrusHead(p, team) {
+  // 어깨로 늘어진 흰 두건
+  p.paint(curve([[29, 25], [19, 38], [17, 54], [28, 61], [37, 53], [36, 42], [38, 28]]), INK.snow, { tone: 0.1, detail: (x, y) => (Math.floor(x + y * 0.3) % 6 === 0 ? -1 : 0.2) });
+  face(p);
+  beard(p, [[40, 41], [48, 45], [56, 44], [66, 40], [65, 52], [61, 60], [53, 63], [46, 57]]);
+  p.paint(limb(51, 42, 1.6, 45, 44.6, 1.1), INK.hair).paint(limb(57, 42, 1.6, 64, 44, 1.1), INK.hair);
+  p.paint(curve([[27, 27], [28, 15], [38, 7], [56, 7], [67, 15], [69, 26], [56, 24], [40, 27]]), INK.snow, { tone: 0.6 });
+  // 성가퀴처럼 들쭉날쭉한 금관
+  p.paint(shape([[27, 26], [26, 9], [31, 9], [32, 4], [38, 4], [39, 9], [44, 8], [45, 1], [52, 1], [53, 8], [58, 8], [59, 4], [65, 5], [65, 10], [70, 11], [69, 25], [48, 23]], { round: 0.1 }), INK.bronze, { tone: 1, clip: (x, y) => y < 9 || y > 13 || x > 60 || x < 34 });
+  for (const [x, y] of [[36, 20], [48, 18], [60, 19]]) p.paint(ellipse(x, y, 2.6, 2.8), x === 48 ? INK.rome : INK.water, { tone: 1.2 });
+  p.paint(limb(27, 26, 1.8, 69, 25, 1.8), team, { tone: 0.8 });
+}
+function cyrusBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [70, 78], [58, 81], [48, 78], [38, 81], [26, 78]]), team, { tone: 0.3, detail: (x) => (Math.floor(x) % 7 === 0 ? -1 : 0.1) });
+  p.paint(limb(27, 79, 2.2, 69, 79, 2.2), INK.bronze, { tone: 1, detail: (x) => (Math.floor(x) % 3 === 0 ? -1.2 : 0.3) });
+  p.paint(curve([[35, 47], [61, 47], [66, 57], [63, 68], [33, 68], [30, 57]]), team, { tone: 0.5 });
+  // 비스듬히 두른 술 달린 자락과 장미 무늬
+  p.paint(curve([[36, 47], [47, 47], [66, 64], [62, 70], [50, 63], [38, 55]]), INK.snow, { tone: 0.6 }).paint(limb(38, 55, 1.8, 61, 70, 1.8), INK.bronze, { tone: 1.1, detail: (x) => (Math.floor(x) % 3 === 0 ? -1.2 : 0.3) });
+  for (const [x, y] of [[37, 62], [44, 67], [60, 52]]) p.paint(ellipse(x, y, 2.4, 2.4), INK.bronze, { tone: 1.2 });
+  p.paint(limb(32, 68, 2.6, 64, 68, 2.6), INK.leather, { tone: 0.6 }).paint(ellipse(48, 68, 3.4, 3), INK.bronze, { tone: 1.3 });
+  p.paint(curve([[37, 46], [48, 53], [59, 46], [56, 45], [48, 48], [40, 45]]), INK.bronze, { tone: 1.2 });
+}
+function cyrus(p, team) {
+  p.paint(limb(13, 76, 1.7, 13, 14, 1.7), INK.leather, { tone: 0.8 });
+  cyrusEagle(p, 13, 11, 0.85);
+  horse(p, team, INK.snow, { mane: INK.cream, cloth: INK.bamboo });
+  // 표범 가죽 안장 덮개와 금장식
+  p.paint(curve([[22, 49], [55, 47], [59, 64], [54, 76], [46, 72], [38, 78], [28, 73], [19, 64]]), INK.yellow, { tone: 0.3, detail: leopard });
+  for (const [x, y] of [[61, 66], [66, 61], [70, 55]]) p.paint(ellipse(x, y, 2.6, 2.6), INK.bronze, { tone: 1.2 }).paint(ellipse(x, y, 1.1, 1.1), INK.water, { tone: 1.2 });
+  p.paint(ellipse(76, 20, 3, 5.6, 16), team, { tone: 0.9 }).paint(limb(74, 26, 1.4, 79, 25, 1.4), INK.bronze, { tone: 1 });
+  p.paint(limb(26, 44, 4.6, 33, 59, 4), team, { tone: 0.6 }).paint(limb(25, 43, 4.4, 29, 42, 4.4), INK.bronze, { tone: 1 });
+  for (const [x, y] of [[23, 33], [27, 31], [31, 33]]) p.line(INK.leather, 3, x, y, x + 1, y + 9, 1).paint(ellipse(x, y, 2, 3.4), INK.snow, { tone: 0.8 });
+  p.place(0.76, 4, 2);
+  cyrusBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 50, 65, 4), INK.snow, { tone: 0.2 }).paint(ellipse(53, 70, 5.8, 3.3), INK.yellow, { tone: 0.6 });
+  p.place(0.72, 6, 5);
+  cyrusHead(p, team);
+  p.place();
+  const [x, y] = drawnBow(p, 81, 32, -12, { wood: INK.leather, tips: INK.bronze });
+  p.paint(limb(36, 43, 4.6, x, y, 3.8), team, { tone: 0 }).paint(ellipse(x, y, 3.4, 3.2), INK.skin, { tone: 0.4 });
+  p.paint(limb(53, 43, 4.4, 76, 34, 3.6), team, { tone: 0.5 }).paint(limb(69, 37, 3.8, 73, 35.2, 3.7), INK.bronze, { tone: 1.1 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
+}
+
 export const HEROES = {
   ganggamchan: {
     draw: ganggamchan,
@@ -1914,6 +1968,15 @@ export const HEROES = {
     },
     // 管
     flag: { ink: INK.water, edge: INK.qiguo, mark: ['.#...#...', '.###.####', '#.#.#..#.', '#########', '#.......#', '..#####..', '..#...#..', '..#####..', '..######.', '..#....#.', '..######.'] },
+  },
+  cyrus: {
+    draw: cyrus,
+    bust(p, team) {
+      cyrusBody(p, team);
+      cyrusHead(p, team);
+    },
+    // 날개를 편 금빛 독수리. 크세노폰이 적은 키루스의 깃발이다.
+    flag: { ink: INK.persia, edge: INK.bronze, mark: ['....##...', '....###..', '##..##..#', '###.##.##', '#########', '.#######.', '..#####..', '...###...', '...###...', '..#####..', '..#.#.#..'] },
   },
   guanyu: {
     draw: guanyu,
