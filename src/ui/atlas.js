@@ -301,10 +301,11 @@ const yearName = (year) => (year < 0 ? `기원전 ${-year}년` : `${year || 1}�
 
 const AXIS = 86;
 const NARROW = 300 - AXIS; // 가장 좁은 휴대폰에서 이름을 놓을 수 있는 너비
+const TIGHT = 3; // 이름 셋이 나란히 들어가는 사이
 const STRETCH = 1.15;
 // 연대표에서 한 사람이 차지하는 곳: 산 동안을 나타내는 막대와 그 오른쪽의 이름
 export const timelineParts = ({ x, y, w, life }) => [{ x, y, w: 6, h: life }, { x: x + 10, y, w: w - 10, h: LABEL }];
-const clash = (box, other) => timelineParts(other).find((there) => timelineParts(box).some((here) => overlaps(here, there, GAP)));
+const clash = (box, other) => timelineParts(other).find((there) => timelineParts(box).some((here) => overlaps(here, there, TIGHT)));
 
 // 태어난 해 순서로 위에서 아래로 놓는다. 같은 때를 산 사람은 옆으로 나란히 둔다.
 // 좁은 화면을 넘칠 만큼 사람이 몰린 세기는 그 세기만 길게 늘린다.
@@ -324,7 +325,7 @@ export function layoutTimeline(chronicles, scale = 0.45) {
       const y = place(one.life[0]);
       const life = Math.max(6, place(one.life[1]) - y);
       const box = { x: 0, y, w: labelWidth(labelOf(one)) + 10, h: Math.max(LABEL, life), life };
-      for (let hit; (hit = names.map((other) => clash(box, other)).find(Boolean));) box.x = hit.x + hit.w + GAP + 2;
+      for (let hit; (hit = names.map((other) => clash(box, other)).find(Boolean));) box.x = hit.x + hit.w + TIGHT;
       names.push({ ...box, one });
     }
     const crowded = names.find(({ x, w }) => x + w > NARROW);

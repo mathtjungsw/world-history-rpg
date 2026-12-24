@@ -43,6 +43,7 @@ import { steps as guanyiwuSteps } from './scenario-guanyiwu.js';
 import { steps as cyrusSteps } from './scenario-cyrus.js';
 import { steps as chandraguptaSteps } from './scenario-chandragupta.js';
 import { steps as charlemagneSteps } from './scenario-charlemagne.js';
+import { steps as zhuyuanzhangSteps } from './scenario-zhuyuanzhang.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -683,5 +684,19 @@ export const chronicles = [
     note: '서른세 해의 작센 전쟁을 줄기로 이탈리아, 엘베강, 다뉴브강까지 나아간다. 전투 열다섯 번은 카롤루스가 직접 이끈 싸움이고, 그 가운데 발리강과의 싸움은 『롤랑의 노래』에 나오는 소설이다. 페르덴에서 저지른 학살도 숨기지 않고 이야기에 담았다.',
     saveKey: 'yeoljeon-charlemagne',
     steps: charlemagneSteps,
+  },
+  {
+    id: 'zhuyuanzhang',
+    name: '주원장',
+    years: '1328~1398년',
+    life: [1328, 1398],
+    home: { name: '응천', lon: 118.8, lat: 32.06 },
+    era: '14세기, 원의 끝과 명의 시작',
+    place: '호주와 저주, 장강과 응천, 파양호',
+    about: '떠돌이 중에서 황제가 되어 명을 세운 홍무제.',
+    side: 'ming',
+    note: '가뭄에 식구를 잃은 열일곱 살에서 시작해, 호주의 작은 부대로 장강을 건너고 파양호에서 천하의 향방을 정한다. 전투 스물한 번은 주원장이 직접 싸우거나 지휘한 싸움이다. 황제가 된 뒤 공신과 수많은 사람을 죽인 일도 숨기지 않고 이야기에 담았다.',
+    saveKey: 'yeoljeon-zhuyuanzhang',
+    steps: zhuyuanzhangSteps,
   },
 ];

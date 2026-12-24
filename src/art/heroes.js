@@ -1656,6 +1656,52 @@ function tranhungdao(p, team) {
   p.place();
 }
 
+// ---- 주원장: 붉은 수건 위에 쓴 봉황 날개 투구, 붉은 옷에 금빛 갑옷, 흰 말, 안장에 매단 탁발 그릇, 해와 달을 나란히 그린 깃발
+// 붉은 수건은 홍건군, 탁발 그릇은 황각사 승려 시절을 뜻한다. 앞으로 나온 턱은 남아 있는 초상화를 따랐고, 투구와 말은 게임용 각색이다.
+
+function zhuyuanzhangHead(p, team) {
+  // 뒤로 길게 날리는 붉은 수건
+  p.paint(curve([[32, 24], [20, 24], [8, 33], [0, 47], [9, 44], [11, 53], [21, 43], [32, 36]]), team, { tone: 0.3, detail: plumeLine });
+  p.paint(curve([[30, 26], [24, 38], [25, 50], [33, 52], [38, 44], [40, 28]]), INK.bronze, { tone: 0, detail: scales });
+  face(p);
+  // 앞으로 나온 턱과 성긴 수염
+  p.paint(curve([[50, 44], [58, 44], [67, 41], [68, 49], [62, 53], [54, 51]]), INK.skin, { tone: 0.7 });
+  p.paint(limb(51, 42, 1.4, 45, 46, 1), INK.hair).paint(limb(58, 42, 1.4, 65, 45, 1), INK.hair);
+  beard(p, [[58, 50], [64, 50], [64, 60], [61, 65], [58, 58]]);
+  // 붉은 수건과 봉황 날개 투구
+  p.paint(limb(28, 27, 4, 69, 25, 4), team, { tone: 0.8 });
+  p.paint(curve([[29, 23], [31, 10], [41, 2], [50, 0], [60, 4], [67, 12], [68, 22], [48, 20]]), INK.bronze, { tone: 0.6, detail: (x) => (Math.floor(x) % 8 === 0 ? -1.1 : 0.2) });
+  for (const [k, tone] of [[2, 0.1], [1, 0.6], [0, 1.1]]) p.paint(curve([[33 - k, 21], [22 - k * 2, 16 + k], [14 - k * 2, 4 + k * 5], [13 - k, -4 + k * 7], [23, 3 + k * 3], [33, 11 + k]]), INK.bronze, { tone });
+  p.paint(curve([[62, 20], [71, 14], [76, 3], [76, -5], [69, 1], [62, 10]]), INK.bronze, { tone: 1.2 });
+  p.paint(limb(50, 1, 2, 50, -3, 1.4), INK.bronze, { tone: 1.2 }).paint(curve([[50, 1], [43, 1], [38, -4], [43, -7], [49, -5], [54, -8], [60, -4], [57, 1]]), INK.rome, { tone: 1, detail: plumeLine });
+  p.paint(shape([[56, 6], [61, 13], [57, 20], [52, 13]], { round: 0.5 }), INK.rome, { tone: 1.3 }).paint(ellipse(56.4, 13, 1.6, 2), INK.snow, { tone: 1.2 });
+}
+function zhuyuanzhangBody(p, team) {
+  body(p, team, INK.bronze);
+  p.paint(ellipse(42, 56, 5.4, 5), INK.steel, { tone: 0.8 }).paint(ellipse(56, 56, 5.4, 5), INK.steel, { tone: 1.1 });
+  p.paint(limb(37, 48, 3.8, 60, 48, 3.8), team, { tone: 0.9 }).paint(limb(33, 66, 2.6, 63, 66, 2.6), INK.yellow, { tone: 0.7 }).paint(ellipse(49, 66, 3.4, 3.2), INK.steel, { tone: 1.2 });
+}
+function zhuyuanzhang(p, team) {
+  p.paint(curve([[36, 36], [24, 38], [11, 46], [0, 60], [6, 61], [4, 72], [15, 66], [28, 64]]), team, { tone: -0.3, detail: (x, y) => (Math.floor(x + y) % 8 === 0 ? -0.9 : 0.1) });
+  horse(p, team, INK.snow, { mane: INK.rome, cloth: team });
+  p.paint(limb(68, 58, 1.6, 77, 49, 1.6), INK.rome, { tone: 0.8 });
+  for (const [x, y] of [[69, 60], [74, 55]]) p.paint(ellipse(x, y, 3, 3.6), INK.rome, { tone: 1 });
+  p.place(0.78, 3, 1);
+  zhuyuanzhangBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.bronze, { tone: 0.2, detail: scales }).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.6 });
+  p.place(0.78, 3, 1);
+  zhuyuanzhangHead(p, team);
+  p.place();
+  // 앞으로 겨눈 곧은 칼
+  p.paint(shape([[74, 32], [79, 34], [93, 9], [93, 3], [87, 7]], { round: 0.3 }), INK.steel, { tone: 1.2 }).line(INK.steel, 1, 77, 32, 91, 7, 1);
+  p.paint(limb(70, 31, 2, 81, 37, 2), INK.bronze, { tone: 1.3 }).paint(limb(74, 36, 1.8, 71, 42, 1.8), INK.rome, { tone: 0.8 }).paint(curve([[70, 42], [73, 44], [72, 54], [68, 53]]), INK.rome, { tone: 1 });
+  p.paint(limb(53, 43, 4.8, 69, 41, 3.8), team, { tone: 0.5 }).paint(limb(62, 42, 4.4, 67, 41.4, 4.2), INK.bronze, { tone: 0.8 }).paint(ellipse(73, 39, 3.6, 3.4), INK.skin, { tone: 0.5 });
+  // 안장에 매단 탁발 그릇
+  p.line(INK.leather, 2, 30, 50, 29, 60, 2);
+  p.paint(curve([[20, 60], [38, 60], [36, 69], [29, 73], [22, 69]]), INK.horse, { tone: 0.7 }).paint(ellipse(29, 60, 9, 2.4), INK.black, { tone: 0.5 }).line(INK.horse, 4, 24, 65, 27, 69, 1);
+}
+
 // ---- 을지문덕: 두 깃을 꽂은 자줏빛 비단 관, 흰 점무늬의 검푸른 겉옷, 창 대신 든 큰 붓, 바람에 펼쳐진 시 두루마리, 물결 깃발
 
 function euljiHead(p) {
@@ -2288,6 +2334,15 @@ export const HEROES = {
     },
     // 물결 위로 솟은 말뚝 세 개. 바익당강의 썰물을 뜻한다.
     flag: { ink: INK.daiviet, edge: INK.rome, mark: ['....#....', '#...#...#', '#...#...#', '##..#..##', '.#..#..#.', '.#..#..#.', '.#..#..#.', '.........', '#..##..##', '.##..##..', '.........'] },
+  },
+  zhuyuanzhang: {
+    draw: zhuyuanzhang,
+    bust(p, team) {
+      zhuyuanzhangBody(p, team);
+      zhuyuanzhangHead(p, team);
+    },
+    // 해와 달. 둘을 합하면 나라 이름 明이 된다.
+    flag: { ink: INK.ming, edge: INK.bronze, mark: ['####.####', '#..#.#..#', '#..#.#..#', '####.####', '#..#.#..#', '#..#.#..#', '####.####', '.....#..#', '.....#..#', '....#...#', '....#..##'] },
   },
   babur: {
     draw: babur,

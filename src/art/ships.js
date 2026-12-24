@@ -2,6 +2,7 @@ import { INK } from './palette.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
 import { SENGOKU } from './headgear.js';
 import { flat, roof } from './terrain.js';
+import { towerShip } from './units-ming.js';
 
 // 배. 오른쪽을 보도록 옆모습으로 그린다. 물에 잠기는 자리는 y=84 근처다.
 
@@ -214,6 +215,10 @@ function quinquereme(p, team, general, hero) {
 
 // 갑판 위에 난간을 두른 누각을 올린 고려의 큰 배. 『고려사』의 "누각을 올려 말을 달릴 만했다"는 배를 본떴다.
 function nuseon(p, team, general, hero) {
+  if (team === INK.chenhan && !hero) {
+    towerShip(p, team, general, { foam, oars, pennant, flat, planks });
+    return;
+  }
   foam(p, 8, 88);
   if (hero) flagship(p, hero, team);
   else {
