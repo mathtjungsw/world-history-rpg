@@ -41,6 +41,7 @@ import { steps as thutmoseSteps } from './scenario-thutmose.js';
 import { steps as lakshmibaiSteps } from './scenario-lakshmibai.js';
 import { steps as guanyiwuSteps } from './scenario-guanyiwu.js';
 import { steps as cyrusSteps } from './scenario-cyrus.js';
+import { steps as chandraguptaSteps } from './scenario-chandragupta.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -652,5 +653,19 @@ export const chronicles = [
     note: '소몰이의 아들로 자라 할아버지의 나라를 얻고, 낙타를 앞세워 리디아를, 강물을 돌려 바빌론을 얻는다. 전투 열한 번은 모두 키루스가 직접 이끈 싸움이다. 헤로도토스와 크테시아스, 크세노폰, 바빌로니아 점토판의 이야기가 서로 달라, 다른 곳마다 책 이름과 함께 적었다.',
     saveKey: 'yeoljeon-cyrus',
     steps: cyrusSteps,
+  },
+  {
+    id: 'chandragupta',
+    name: '찬드라굽타',
+    years: '기원전 340?~297년',
+    life: [-340, -297],
+    home: { name: '파탈리푸트라', lon: 85.14, lat: 25.61 },
+    era: '기원전 4세기, 인도 마우리아 왕조',
+    place: '펀자브와 마가다, 파탈리푸트라, 인더스강',
+    about: '소치기의 손에서 자라, 인도를 처음으로 하나로 묶은 마우리아의 왕.',
+    side: 'maurya',
+    note: '스승 차나키야와 함께 한 번은 크게 지고, 변두리부터 다시 시작해 난다를 무너뜨린다. 전투 아홉 번은 모두 찬드라굽타가 직접 이끈 싸움이다. 싸움을 자세히 적은 옛 기록은 거의 없어, 여러 책의 짧은 말과 전설 사이를 각색으로 이었다. 연극 『무드라락샤사』의 이야기는 소설로 표시했다.',
+    saveKey: 'yeoljeon-chandragupta',
+    steps: chandraguptaSteps,
   },
 ];

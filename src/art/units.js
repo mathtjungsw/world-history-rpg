@@ -5,6 +5,7 @@ import { HEROES } from './heroes.js';
 import { SHIPS } from './ships.js';
 import * as modern from './units-modern.js';
 import { NILE, chariot, crown, nile, tanned, wild } from './units-nile.js';
+import { INDIC, indic, indicHat } from './units-india.js';
 import { IRANIC, iranicHat } from './units-persia.js';
 import { PELTS, ZHOU, chariot as zhouChariot, peltHat, zhouHelmet } from './units-zhou.js';
 import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-parts.js';
@@ -93,6 +94,10 @@ function helmet(p, team, general) {
     iranicHat(p, team, general);
     return;
   }
+  if (INDIC.has(team)) {
+    indicHat(p, team, general);
+    return;
+  }
   if (ZHOU.has(team) || PELTS.has(team)) {
     (ZHOU.has(team) ? zhouHelmet : peltHat)(p, team, general);
     return;
@@ -130,7 +135,7 @@ function helmet(p, team, general) {
 }
 
 function headband(p, team, general) {
-  if (SENGOKU.has(team) || RIDERS.has(team) || PELTS.has(team) || IRANIC.has(team) || [INK.khwarezm, INK.persia, INK.india, INK.babur, INK.uzbek, INK.rajput, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia, INK.daiviet].includes(team) || modern.MODERN.has(team)) {
+  if (SENGOKU.has(team) || RIDERS.has(team) || PELTS.has(team) || IRANIC.has(team) || INDIC.has(team) || [INK.khwarezm, INK.persia, INK.india, INK.babur, INK.uzbek, INK.rajput, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia, INK.daiviet].includes(team) || modern.MODERN.has(team)) {
     helmet(p, team, false);
     return;
   }
@@ -278,7 +283,7 @@ function strategist(p, team, general) {
   face(p);
   if (TURBANS.has(team)) scholar(p, team, general);
   else if (CLERKS.has(team)) clerk(p, team, general);
-  else if (IRANIC.has(team) || team === INK.persia) helmet(p, team, general);
+  else if (IRANIC.has(team) || INDIC.has(team) || team === INK.persia) helmet(p, team, general);
   else {
     p.paint(ellipse(46, 25, 20, 16), INK.hair, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 34, tone: 0.3 });
     p.paint(shape([[30, 18], [33, 2], [58, 2], [62, 18]], { round: 0.6 }), INK.black, { tone: 0.8 });
@@ -302,13 +307,13 @@ function healer(p, team, general) {
   if (RIDERS.has(team)) riderHelmet(p, team, false);
   else if (TURBANS.has(team)) scholar(p, team, general);
   else if (CLERKS.has(team)) friar(p, general);
-  else if (IRANIC.has(team) || team === INK.persia) helmet(p, team, false);
+  else if (IRANIC.has(team) || INDIC.has(team) || team === INK.persia) helmet(p, team, false);
   else {
     p.paint(ellipse(46, 24, 20, 16.5), INK.cream, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 32, tone: 0.2 });
     p.paint(limb(28, 27, 3, 66, 26, 3), team, { tone: 0.6 });
   }
   if (RIDERS.has(team)) p.paint(ellipse(56, 16, 3.6, 3.6), general ? INK.bronze : INK.cream, { tone: 0.9 });
-  else if (!WEST.has(team) && !TURBANS.has(team) && !CLERKS.has(team) && !IRANIC.has(team) && team !== INK.persia) p.paint(ellipse(33, 9, 6, 5), general ? INK.bronze : team, { tone: 0.5 });
+  else if (!WEST.has(team) && !TURBANS.has(team) && !CLERKS.has(team) && !IRANIC.has(team) && !INDIC.has(team) && team !== INK.persia) p.paint(ellipse(33, 9, 6, 5), general ? INK.bronze : team, { tone: 0.5 });
   else if (general && WEST.has(team)) p.paint(ellipse(48, 18, 4.5, 4.5), INK.bronze, { tone: 0.8 });
   // 허리에 찬 호리병
   p.paint(ellipse(35, 71, 5.4, 5.6), INK.bamboo, { tone: 0.6 }).paint(ellipse(35, 63.5, 3.4, 3.6), INK.bamboo, { tone: 0.8 });
@@ -428,7 +433,7 @@ function cannon(p, team, general) {
 
 const DRAW = { musket, cannon, infantry, spear, archer, cavalry, horsearcher, elephant, chariot, strategist, healer };
 
-const drawing = (team, type) => (modern.MODERN.has(team) && modern[type]) || (NILE.has(team) && nile[type]) || (ZHOU.has(team) && type === 'chariot' && zhouChariot) || (team === INK.herd && type === 'elephant' && wild) || DRAW[type];
+const drawing = (team, type) => (modern.MODERN.has(team) && modern[type]) || (NILE.has(team) && nile[type]) || (INDIC.has(team) && indic[type]) || (ZHOU.has(team) && type === 'chariot' && zhouChariot) || (team === INK.herd && type === 'elephant' && wild) || DRAW[type];
 
 // 전용 모습이 있는 장수. 열전의 주인공은 병과가 같아도 다르게 그린다.
 export const heroes = Object.keys(HEROES);
@@ -441,7 +446,7 @@ export function drawUnit(side, type, general, flip = false, sea = !DRAW[type], h
     return p.finish(1).shadow(48, 84, 46, 4, INK.black);
   }
   (HEROES[hero]?.draw ?? drawing(INK[side], type))(p, INK[side], general);
-  if (!HEROES[hero] && NILE.has(INK[side])) p.recolor(tanned);
+  if (!HEROES[hero] && (NILE.has(INK[side]) || INDIC.has(INK[side]))) p.recolor(tanned);
   return p.finish(1).shadow(46, 85, { cavalry: 40, horsearcher: 40, elephant: 42, cannon: 40, chariot: 42 }[type] ?? 30, 5, INK.black);
 }
 

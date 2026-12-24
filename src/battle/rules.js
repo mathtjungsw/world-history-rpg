@@ -158,6 +158,9 @@ export const SIDES = {
   saka: { name: '사카' },
   babylon: { name: '바빌로니아' },
   massagetae: { name: '마사게타이' },
+  // 찬드라굽타 편. 마케도니아와 시리아는 앞의 열전과 같은 진영을 쓴다
+  maurya: { name: '마우리아' },
+  nanda: { name: '난다' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
