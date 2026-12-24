@@ -19,6 +19,9 @@ const NEAR = 40;
 const labelWidth = (name, small = false) =>
   [...name].reduce((sum, one) => sum + (one === ' ' ? 5 : small ? 13 : 15), small ? 10 : 18);
 
+// 이름표에 적는 이름. 긴 이름은 좁은 화면에 들어가게 짧은 이름(short)을 쓴다.
+const labelOf = ({ name, short }) => short ?? name;
+
 const overlaps = (a, b, gap = 0) =>
   a.x < b.x + b.w + gap && b.x < a.x + a.w + gap && a.y < b.y + b.h + gap && b.y < a.y + a.h + gap;
 
@@ -133,7 +136,7 @@ export function bestView(pins, width, full) {
 function makeName(one, { x, y, w }, pick) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = one.name;
+  button.textContent = labelOf(one);
   button.dataset.id = one.id;
   button.disabled = !one.steps;
   Object.assign(button.style, { left: `${x}px`, top: `${y}px`, width: `${w}px` });
@@ -168,12 +171,12 @@ function drawWorld(rows) {
 
 // 지도에서 점과 이름표가 놓일 곳. width는 화면에 보이는 폭이다.
 export function layoutMap(chronicles, width) {
-  const small = width < 480;
+  const small = width < 600;
   const scale = Math.max(2, width / WORLD.width);
   const size = { w: WORLD.width * scale, h: (LAND.length + (small ? SOUTH : 0)) * scale };
   const floor = LAND.length * scale;
-  const pins = chronicles.map(({ name, home: { lon, lat } }) =>
-    ({ x: (lon + 180) * scale, y: (WORLD.north - lat) * scale, w: labelWidth(name, small), h: small ? SMALL : LABEL }));
+  const pins = chronicles.map(({ name, short, home: { lon, lat } }) =>
+    ({ x: (lon + 180) * scale, y: (WORLD.north - lat) * scale, w: labelWidth(labelOf({ name, short }), small), h: small ? SMALL : LABEL }));
   const from = bestView(pins, width, size.w);
   // 처음 보이는 곳의 이름은 밀지 않아도 모두 보이게 그 안에 놓는다.
   const boxes = placeLabels(pins.map((pin) => {
@@ -228,7 +231,7 @@ export function showMap(root, chronicles, pick) {
       const next = away.find(({ toLeft }) => toLeft === !i);
       arrow.hidden = !next;
       if (!next) return;
-      const { name } = chronicles[next.index];
+      const name = labelOf(chronicles[next.index]);
       arrow.dataset.index = next.index;
       arrow.textContent = next.toLeft ? `◀ ${name}` : `${name} ▶`;
     });
@@ -262,7 +265,7 @@ export function layoutTimeline(chronicles, scale = 0.45) {
     for (const one of sorted) {
       const y = place(one.life[0]);
       const life = Math.max(6, place(one.life[1]) - y);
-      const box = { x: 0, y, w: labelWidth(one.name) + 10, h: Math.max(LABEL, life), life };
+      const box = { x: 0, y, w: labelWidth(labelOf(one)) + 10, h: Math.max(LABEL, life), life };
       for (let hit; (hit = names.map((other) => clash(box, other)).find(Boolean));) box.x = hit.x + hit.w + GAP + 2;
       names.push({ ...box, one });
     }

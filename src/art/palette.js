@@ -48,6 +48,7 @@ export const INK = {
   royalist: ramp('33280c 6a5718 9a8230 c4ab52 e2d088 f8eec0'),
   mamluk: ramp('3a2203 704507 a86c0c dc961a f4bb50 fde2a0'),
   ottoman: ramp('04302c 0a5048 107468 1c9c8c 5cc9b9 b0ece2'),
+  colombia: ramp('0a1a3c 142f66 1f4a94 2f68bd 5a92dc a2c8f4'),
   spain: ramp('351004 6b230a a03c12 d35c1f ee8b4e fbc49c'),
   allied: ramp('1f2410 3f481f 626f32 8a9a4a b1c073 dde6b0'),
   tang: ramp('3a1604 7a3a06 b5650a e09a1a f6c74a fdeaa2'),
@@ -111,6 +112,7 @@ export const INK = {
   jujube: ramp('3e120c 6e2415 9a3d22 c25a35 dd8256 f3b48c'), // 관우의 대추 빛 얼굴
   skin: ramp('5a2e22 8e4f38 b87350 d99a6c efbd8c fbdcb0'),
   pale: ramp('6b3f35 a3695a cc9279 e8b99c f8d7bd ffeedd'),
+  mahogany: ramp('24110c 43231a 663a28 8a553b ad7551 d09c74'),
   tan: ramp('4a2219 74402b 9c5f3d bf8353 dba673 f0c998'),
   hair: ramp('0d0b12 1a1720 29242f 3c3542 554c59 786c78'),
   silver: ramp('4a4a55 777883 9a9ba6 bdbec7 dcdde3 f7f7fa'),
