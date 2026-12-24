@@ -3147,4 +3147,36 @@ export const officers = {
   // 장사성의 오
   luzhen: { name: '여진', type: 'spear', troops: 1130, attack: 91, defense: 91, intellect: 84, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
   zuojunbi: { name: '좌군필', type: 'cavalry', troops: 1020, attack: 90, defense: 83, intellect: 74, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  // 순디아타 편. 능력치와 병과는 게임용 각색이다. 파콜리는 수마오로의 장수였다가 우리 편이 된다. 누이 콜론칸이 다친 사람을 돌보는 것도 각색이다.
+  sundiata: { name: '순디아타 케이타', type: 'horsearcher', troops: 1090, attack: 95, defense: 86, intellect: 88, tactics: {}, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
+  // 말리와 벗들
+  mandingBory: { name: '만딩 보리', type: 'cavalry', troops: 960, attack: 87, defense: 82, intellect: 80, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  kolonkan: { name: '콜론칸', type: 'healer', troops: 840, attack: 50, defense: 72, intellect: 90, tactics: { heal: 5 }, growth: { troops: 50, attack: 2, defense: 3, intellect: 2 } },
+  moussaTounkara: { name: '무사 툰카라', type: 'cavalry', troops: 1000, attack: 90, defense: 84, intellect: 78, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  memaRider: { name: '메마의 기병대장', type: 'cavalry', troops: 980, attack: 91, defense: 82, intellect: 66, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  memaBowman: { name: '메마의 활잡이', type: 'archer', troops: 940, attack: 89, defense: 79, intellect: 68, tactics: {}, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
+  wagadouRider: { name: '와가두의 기병대장', type: 'cavalry', troops: 990, attack: 90, defense: 83, intellect: 68, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  singbinMara: { name: '싱빈 마라 시세', type: 'strategist', troops: 850, attack: 54, defense: 74, intellect: 92, tactics: { confuse: 3 }, growth: { troops: 45, attack: 2, defense: 2, intellect: 3 } },
+  manjanBerete: { name: '만잔 베레테', type: 'infantry', troops: 1070, attack: 87, defense: 86, intellect: 76, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  kountounManian: { name: '쿤툰 마니안', type: 'strategist', troops: 840, attack: 52, defense: 73, intellect: 90, tactics: { confuse: 2 }, growth: { troops: 45, attack: 2, defense: 2, intellect: 3 } },
+  franKamara: { name: '프란 카마라', type: 'spear', troops: 1100, attack: 91, defense: 91, intellect: 76, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
+  kamandjan: { name: '카만잔 카마라', type: 'archer', troops: 970, attack: 93, defense: 83, intellect: 80, tactics: {}, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
+  siaraKonate: { name: '시아라 쿠만 코나테', type: 'infantry', troops: 1110, attack: 91, defense: 88, intellect: 72, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  tiramakan: { name: '티라마칸 트라오레', type: 'cavalry', troops: 1020, attack: 95, defense: 84, intellect: 80, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  faonyConde: { name: '파오니 콩데', type: 'archer', troops: 950, attack: 91, defense: 81, intellect: 72, tactics: {}, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
+  fakoli: { name: '파콜리 코로마', type: 'infantry', troops: 1130, attack: 95, defense: 88, intellect: 82, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  ballaFasseke: { name: '발라 파세케', type: 'strategist', troops: 870, attack: 56, defense: 76, intellect: 95, tactics: { confuse: 3 }, growth: { troops: 45, attack: 2, defense: 2, intellect: 3 } },
+  nanaTriban: { name: '나나 트리반', type: 'healer', troops: 850, attack: 52, defense: 73, intellect: 91, tactics: { heal: 4 }, growth: { troops: 50, attack: 2, defense: 3, intellect: 2 } },
+  // 소소
+  soumaoro: { name: '수마오로 칸테', type: 'infantry', troops: 1150, attack: 95, defense: 90, intellect: 94, tactics: { confuse: 2, fire: 2 }, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  sossoBalla: { name: '소소 발라', type: 'cavalry', troops: 1060, attack: 93, defense: 85, intellect: 74, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  sofaChief: { name: '소소의 기병대장', type: 'cavalry', troops: 1020, attack: 91, defense: 83, intellect: 66, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  smithChief: { name: '대장장이 대장', type: 'spear', troops: 1110, attack: 91, defense: 90, intellect: 70, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
+  noumounkeba: { name: '누문케바', type: 'infantry', troops: 1130, attack: 91, defense: 89, intellect: 78, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  // 산 사람들, 디아간, 키타
+  hillChief: { name: '산의 우두머리', type: 'infantry', troops: 1040, attack: 87, defense: 84, intellect: 62, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  diaghanKing: { name: '디아간의 왕', type: 'cavalry', troops: 1080, attack: 94, defense: 85, intellect: 72, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  diaghanRider: { name: '디아간의 기병대장', type: 'cavalry', troops: 1020, attack: 92, defense: 83, intellect: 64, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  kitaMansa: { name: '키타의 왕', type: 'archer', troops: 1040, attack: 92, defense: 87, intellect: 78, tactics: { fire: 1 }, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
+  kitaKeeper: { name: '키타의 산지기', type: 'spear', troops: 1110, attack: 91, defense: 91, intellect: 68, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
 };

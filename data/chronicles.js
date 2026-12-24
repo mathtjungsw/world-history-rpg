@@ -44,6 +44,7 @@ import { steps as cyrusSteps } from './scenario-cyrus.js';
 import { steps as chandraguptaSteps } from './scenario-chandragupta.js';
 import { steps as charlemagneSteps } from './scenario-charlemagne.js';
 import { steps as zhuyuanzhangSteps } from './scenario-zhuyuanzhang.js';
+import { steps as sundiataSteps } from './scenario-sundiata.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -698,5 +699,20 @@ export const chronicles = [
     note: '가뭄에 식구를 잃은 열일곱 살에서 시작해, 호주의 작은 부대로 장강을 건너고 파양호에서 천하의 향방을 정한다. 전투 스물한 번은 주원장이 직접 싸우거나 지휘한 싸움이다. 황제가 된 뒤 공신과 수많은 사람을 죽인 일도 숨기지 않고 이야기에 담았다.',
     saveKey: 'yeoljeon-zhuyuanzhang',
     steps: zhuyuanzhangSteps,
+  },
+  {
+    id: 'sundiata',
+    name: '순디아타 케이타',
+    short: '순디아타',
+    years: '1217?~1255년?',
+    life: [1217, 1255],
+    home: { name: '니아니', lon: -8.4, lat: 11.4 },
+    era: '13세기, 서아프리카 말리 제국',
+    place: '니아니와 메마, 키리나와 소소',
+    about: '걷지 못하던 아이가 일어나 세운 나라, 말리의 사자 왕.',
+    side: 'mali',
+    note: '쫓겨난 왕자가 군대를 얻어 돌아와 소소의 왕 수마오로를 꺾는다. 전투 열 번은 순디아타가 직접 이끈 싸움이다. 글로 남은 기록은 아주 짧고, 이야기는 거의 모두 그리오라 불리는 이야기꾼이 노래로 전한 것이라 ‘전승’으로 표시했다.',
+    saveKey: 'yeoljeon-sundiata',
+    steps: sundiataSteps,
   },
 ];
