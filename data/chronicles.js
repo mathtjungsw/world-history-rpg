@@ -45,6 +45,7 @@ import { steps as chandraguptaSteps } from './scenario-chandragupta.js';
 import { steps as charlemagneSteps } from './scenario-charlemagne.js';
 import { steps as zhuyuanzhangSteps } from './scenario-zhuyuanzhang.js';
 import { steps as sundiataSteps } from './scenario-sundiata.js';
+import { steps as pachacutiSteps } from './scenario-pachacuti.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -714,5 +715,19 @@ export const chronicles = [
     note: '쫓겨난 왕자가 군대를 얻어 돌아와 소소의 왕 수마오로를 꺾는다. 전투 열 번은 순디아타가 직접 이끈 싸움이다. 글로 남은 기록은 아주 짧고, 이야기는 거의 모두 그리오라 불리는 이야기꾼이 노래로 전한 것이라 ‘전승’으로 표시했다.',
     saveKey: 'yeoljeon-sundiata',
     steps: sundiataSteps,
+  },
+  {
+    id: 'pachacuti',
+    name: '파차쿠티',
+    years: '1418?~1471년?',
+    life: [1418, 1471],
+    home: { name: '쿠스코', lon: -71.98, lat: -13.52 },
+    era: '15세기, 안데스의 잉카 제국',
+    place: '쿠스코와 유카이 골짜기, 빌카스, 티티카카호',
+    about: '버려진 도시를 지켜 내고 잉카 제국을 일으킨 왕.',
+    side: 'inca',
+    note: '모두가 달아난 쿠스코에 남은 셋째 왕자가 찬카를 물리치고, 산맥의 작은 고을을 제국으로 키운다. 전투 열여섯 번은 파차쿠티가 직접 싸우거나 이끈 싸움이다. 잉카는 글자가 없어, 에스파냐 사람들이 듣고 적은 책 세 권을 따랐다. 쿠요와 아야비리에서 저지른 학살도 숨기지 않고 이야기에 담았다.',
+    saveKey: 'yeoljeon-pachacuti',
+    steps: pachacutiSteps,
   },
 ];
