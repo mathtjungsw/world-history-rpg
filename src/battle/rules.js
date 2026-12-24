@@ -168,6 +168,10 @@ export const SIDES = {
   saracen: { name: '사라센' },
   wilzi: { name: '빌치' },
   avar: { name: '아바르' },
+  // 주원장 편. 원나라는 이성계 편과 같은 진영을 쓴다
+  ming: { name: '주원장' },
+  chenhan: { name: '진우량' },
+  zhangwu: { name: '장사성' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
