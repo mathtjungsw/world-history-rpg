@@ -134,7 +134,7 @@ function spired(metal, cloth, soft = false) {
 }
 
 // 이슬람 쪽의 책략가와 의원은 흰 터번에 진영 색 띠를 두른다.
-export const TURBANS = new Set([INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.osman, INK.safavid, INK.timur, INK.iran]);
+export const TURBANS = new Set([INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.osman, INK.safavid, INK.timur, INK.iran, INK.babur, INK.uzbek]);
 export function scholar(p, team, general) {
   spired(null, INK.snow, true)(p, team, false);
   p.paint(limb(27, 28, 2, 68, 26, 2), general ? INK.bronze : team, { tone: 0.7 });
@@ -404,4 +404,30 @@ function daiviet(p, team, general) {
   p.paint(limb(27, 26, 3, 69, 24, 3), team, { tone: 0.8 }).paint(ellipse(48, -3, 2.4, 3.4), INK.bronze, { tone: 1.2 });
 }
 
-export const HEADGEAR = new Map([[INK.silla, silla], [INK.bidam, silla], ...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.baekje, baekje], [INK.yamato, yamato], [INK.gaya, gaya], [INK.khitan, wuhuan], [INK.buyeo, buyeo], [INK.goryeo, goryeo], [INK.nanzhong, nanzhong], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid], [INK.osman, osman], [INK.hungary, hungary], [INK.hospital, burgonet], [INK.habsburg, plumed], [INK.safavid, qizilbash], [INK.byzantium, byzantium], [INK.sasan, sasan], [INK.vandal, longhair(INK.sand, INK.bronze)], [INK.goth, longhair(INK.ginger, INK.steel)], [INK.mutiny, mutiny], [INK.timur, timurid], [INK.iran, spired(INK.steel, INK.sand)], [INK.georgia, georgia], [INK.daiviet, daiviet]]);
+// 바부르 편의 세 진영. 바부르의 군사는 뾰족한 쇠투구 둘레에 흰 터번을 감고, 장수는 백로 깃을 꽂는다.
+function mughal(p, team, general) {
+  p.paint(curve([[29, 25], [21, 40], [22, 54], [33, 58], [40, 49], [40, 28]]), INK.steel, { tone: -0.2, detail: mesh });
+  if (general) for (const [x, y] of [[30, -14], [38, -17]]) p.paint(curve([[44, 6], [x + 6, y + 6], [x - 6, y + 2], [x - 12, y + 10], [x, y + 9], [42, 12]]), INK.snow, { tone: 0.7, detail: plume });
+  p.paint(curve([[33, 16], [38, 5], [46, -4], [48, -11], [50, -4], [58, 5], [63, 16]]), general ? INK.bronze : INK.steel, { tone: 0.6, detail: ribs });
+  p.paint(curve([[24, 27], [24, 17], [34, 10], [50, 9], [64, 11], [72, 18], [71, 26], [58, 24], [40, 27]]), general ? team : INK.cream, { tone: 0.5, detail: wrap });
+  p.paint(curve([[26, 24], [38, 14], [56, 10], [66, 13], [52, 18], [36, 26]]), general ? INK.snow : team, { tone: 0.6, edge: false });
+  if (general) p.paint(ellipse(57, 17, 3.4, 3.8), INK.bronze, { tone: 1 }).paint(ellipse(57, 17, 1.7, 2), INK.rome, { tone: 1 });
+}
+// 우즈베크 군사는 털을 두른 높은 펠트 모자를 쓰고, 장수는 그 위에 쇠테와 말총을 단다.
+function uzbek(p, team, general) {
+  p.paint(curve([[30, 24], [22, 32], [19, 48], [23, 58], [29, 54], [32, 40], [39, 28]]), INK.hair, { tone: 0.5, detail: plume });
+  if (general) p.paint(curve([[48, 1], [38, -3], [27, 1], [17, 12], [11, 28], [19, 24], [25, 14], [34, 7], [45, 8]]), INK.black, { tone: 0.8, detail: plume });
+  p.paint(curve([[31, 20], [35, 7], [44, -3], [52, -4], [59, 5], [65, 18], [48, 22]]), team, { tone: 0.5, detail: (x) => (Math.abs(x - 49) < 1 ? -1.4 : 0.1) });
+  p.paint(curve([[25, 28], [23, 18], [34, 13], [50, 12], [66, 13], [73, 19], [71, 27], [56, 24], [40, 27]]), general ? INK.snow : INK.hide, { tone: 0.4, detail: (x, y) => (Math.floor(x * 1.3 + y) % 4 === 0 ? -1.2 : 0.3) });
+  if (general) p.paint(limb(36, 9, 1.8, 61, 8, 1.8), INK.bronze, { tone: 1 });
+}
+// 라지푸트 군사는 끝자락을 길게 늘인 터번을 쓰고, 장수는 금 장식을 세운다.
+function rajput(p, team, general) {
+  p.paint(curve([[31, 20], [20, 26], [13, 42], [12, 60], [20, 62], [24, 46], [32, 32]]), general ? INK.yellow : team, { tone: 0.2, detail: plume });
+  p.paint(curve([[23, 27], [22, 15], [32, 5], [46, 2], [62, 4], [73, 13], [72, 25], [58, 22], [40, 27]]), general ? INK.yellow : team, { tone: 0.4, detail: (x, y) => (Math.floor(y - x * 0.45 + 60) % 5 === 0 ? -1.3 : 0.3) });
+  p.paint(curve([[27, 22], [40, 8], [60, 5], [68, 10], [52, 15], [36, 25]]), general ? team : INK.yellow, { tone: 0.5, edge: false, detail: wrap });
+  if (general) p.paint(curve([[56, 14], [54, 0], [60, -10], [66, 0], [64, 14]]), INK.bronze, { tone: 1 }).paint(ellipse(60, 4, 2.4, 3), INK.leaf, { tone: 1 });
+  p.paint(ellipse(33, 42, 2.2, 2.8), INK.bronze, { tone: 1.1 });
+}
+
+export const HEADGEAR = new Map([[INK.silla, silla], [INK.bidam, silla], ...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.baekje, baekje], [INK.yamato, yamato], [INK.gaya, gaya], [INK.khitan, wuhuan], [INK.buyeo, buyeo], [INK.goryeo, goryeo], [INK.nanzhong, nanzhong], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid], [INK.osman, osman], [INK.hungary, hungary], [INK.hospital, burgonet], [INK.habsburg, plumed], [INK.safavid, qizilbash], [INK.byzantium, byzantium], [INK.sasan, sasan], [INK.vandal, longhair(INK.sand, INK.bronze)], [INK.goth, longhair(INK.ginger, INK.steel)], [INK.mutiny, mutiny], [INK.timur, timurid], [INK.iran, spired(INK.steel, INK.sand)], [INK.georgia, georgia], [INK.daiviet, daiviet], [INK.babur, mughal], [INK.uzbek, uzbek], [INK.rajput, rajput]]);

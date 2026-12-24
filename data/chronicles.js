@@ -17,6 +17,7 @@ import { steps as euljiSteps } from './scenario-eulji.js';
 import { steps as bolivarSteps } from './scenario-bolivar.js';
 import { steps as timurSteps } from './scenario-timur.js';
 import { steps as tranhungdaoSteps } from './scenario-tranhungdao.js';
+import { steps as baburSteps } from './scenario-babur.js';
 import { steps as suleimanSteps } from './scenario-suleiman.js';
 import { steps as belisariusSteps } from './scenario-belisarius.js';
 import { steps as ganggamchanSteps } from './scenario-ganggamchan.js';
@@ -541,5 +542,19 @@ export const chronicles = [
     note: '아버지는 천하를 얻으라는 유언을 남겼지만, 아들은 나라를 지키는 쪽에 섰다. 국경의 고개에서 물러나고 또 물러나다가, 돌아가는 원군의 길목과 바익당강의 썰물에서 되받아친다. 대월의 책과 원의 책을 나란히 놓고, 몸소 싸우거나 지휘한 싸움만 담았다',
     saveKey: 'yeoljeon-tranhungdao',
     steps: tranhungdaoSteps,
+  },
+  {
+    id: 'babur',
+    name: '바부르',
+    years: '1483~1530년',
+    life: [1483, 1530],
+    home: { name: '안디잔', lon: 72.34, lat: 40.78 },
+    era: '15세기 말~16세기 초, 티무르의 자손이 나라를 잃던 때',
+    place: '안디잔, 사마르칸트, 카불, 파니파트',
+    about: '나라를 거듭 잃고도 인도에 무굴을 세우고, 그 삶을 스스로 적은 왕.',
+    side: 'babur',
+    note: '열두 살에 왕이 되어 사마르칸트를 세 번 얻고 세 번 잃었다. 막대기를 짚고 산을 넘어 카불의 주인이 되고, 만이천 명으로 인도의 큰 군대를 꺾는다. 그가 쓴 『바부르나마』의 자랑과 눈물, 숨기지 않은 학살까지 함께 전하고, 몸소 싸우거나 지휘한 싸움만 담았다',
+    saveKey: 'yeoljeon-babur',
+    steps: baburSteps,
   },
 ];

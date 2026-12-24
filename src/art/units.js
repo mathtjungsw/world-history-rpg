@@ -115,7 +115,7 @@ function helmet(p, team, general) {
 }
 
 function headband(p, team, general) {
-  if (SENGOKU.has(team) || RIDERS.has(team) || [INK.khwarezm, INK.persia, INK.india, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia, INK.daiviet].includes(team) || modern.MODERN.has(team)) {
+  if (SENGOKU.has(team) || RIDERS.has(team) || [INK.khwarezm, INK.persia, INK.india, INK.babur, INK.uzbek, INK.rajput, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia, INK.daiviet].includes(team) || modern.MODERN.has(team)) {
     helmet(p, team, false);
     return;
   }

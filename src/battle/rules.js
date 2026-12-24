@@ -123,6 +123,9 @@ export const SIDES = {
   jochi: { name: '킵차크' },
   georgia: { name: '조지아' },
   daiviet: { name: '대월' },
+  babur: { name: '바부르' },
+  uzbek: { name: '우즈베크' },
+  rajput: { name: '메와르' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
