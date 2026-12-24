@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편, 김유신 편, 계백 편, 을지문덕 편, 강감찬 편, 시몬 볼리바르 편, 술레이만 편, 벨리사리우스 편, 티무르 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편, 김유신 편, 계백 편, 을지문덕 편, 강감찬 편, 시몬 볼리바르 편, 술레이만 편, 벨리사리우스 편, 티무르 편, 쩐흥다오 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 코드 생성 도트다. 맵 타일과 유닛은 96×96, 이야기 배경과 초상화는 384×384(4배)로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,16 +12,27 @@
 
 ## 작업 기록
 
+### 2026-12-24 Claude: 쩐흥다오 편
+
+- 브랜치: `claude/tranhungdao` (아직 main에 병합하지 않았다)
+- 새 파일: data/scenario-tranhungdao.js, data/battles/tranhungdao/의 kit.js·first.js·second.js·third.js, data/stories/tranhungdao/dawn.js와 dusk.js, data/bios/tranhungdao.js, src/art/portraits-tranhungdao.js, src/art/scenes-tranhungdao.js
+- 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, src/battle/rules.js와 src/art/palette.js(대월의 이름과 빛깔), src/art/의 headgear.js(대월의 삿갓과 투구), units.js, heroes.js, portraits.js, scenes.js, src/ui/atlas.js(창이 아주 좁아 이름이 다 들어가지 않으면 창 밖까지 써서 놓는다), tests/scenario.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
+- 사용자 요청: 티무르 편을 배포하고 쩐흥다오 편을 만든다.
+- 내용: 전투 19개와 이야기 28개, 새 인물과 초상화 51명, 배경 28종, 쩐흥다오 전용 전투 그림과 깃발, 대월의 삿갓과 연꽃잎 투구.
+- 난이도: 추천 구성으로 자동 전투를 돌리면 10~23번 지고 이긴다(기준 10~45번). 직접 조작은 사용자 결정에 따라 점검하지 않았다.
+- 검증: `node --test`의 시험 169개가 모두 통과했다. 휴대폰 세로·가로와 컴퓨터 화면에서 전투 19개를 이야기와 함께 끝까지 돌려 쩐흥다오를 얻는 것까지 확인했다. 기존 지형과 유닛 그림 6835장은 main과 같다. 지도보기는 폭 260~700px을 모두 재어 277px과 278px에서 이름이 겹치는 것을 찾아 고쳤고, 그 뒤 모든 폭에서 겹치지 않는다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+
 ### 2026-12-24 Claude: 티무르 편
 
-- 브랜치: `claude/timur` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/timur` (PR #43으로 main에 병합했고(18fdc8d) 공개 주소의 파일 522개가 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-timur.js, data/battles/timur/의 여섯 파일, data/stories/timur/dawn.js와 dusk.js, data/bios/timur.js, src/art/portraits-timur.js, src/art/scenes-timur.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, src/battle/rules.js와 src/art/palette.js(네 진영의 이름과 빛깔), src/art/의 headgear.js(새 투구), units.js, heroes.js, portraits.js, scenes.js, portraits-suleiman.js·portraits-belisarius.js·scenes-suleiman.js·scenes-steppe.js(그림 도구를 함께 쓰도록 내보내기만 했다), tests/scenario.test.js, tests/art.test.js, sw.js, README.md, DEVELOPMENT_PLAN.md, IMPROVEMENTS.md, HANDOFF.md
 - 사용자 요청: 벨리사리우스 편을 배포하고 티무르 편을 만든다.
 - 내용: 전투 29개와 이야기 39개, 새 인물과 초상화 87명, 배경 39종, 티무르 전용 전투 그림과 깃발, 티무르·이란 제후·킵차크·조지아의 투구.
 - 난이도: 추천 구성으로 자동 전투를 돌리면 10~25번 지고 이긴다(기준 10~45번). 직접 조작은 사용자 결정에 따라 점검하지 않았다.
 - 검증: `node --test`의 시험 168개가 모두 통과했다. 휴대폰 세로·가로와 컴퓨터 화면에서 전투 29개를 이야기와 함께 끝까지 돌려 티무르를 얻는 것까지 확인했다. 기존 지형과 유닛 그림 6835장은 main과 같다. 지도보기는 폭 260~700을 한 칸씩 재어 이름이 겹치지 않고, 연대보기·도감도 확인했다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
 
 ### 2026-12-24 Claude: 벨리사리우스 편
 

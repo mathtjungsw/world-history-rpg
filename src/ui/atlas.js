@@ -55,7 +55,7 @@ function spotsAround({ x, y, w, h, frame }, dots, reach) {
 
 // 점마다 이름표를 놓는다. 이름표끼리, 이름표와 점, 이음줄이 서로 겹치지 않는다.
 // 하나씩 놓은 뒤 저마다 더 나은 자리로 옮긴다. 그래도 엉킨 것이 남으면 그 이름과 이웃을 떼었다가 다시 놓아 보고 나아질 때만 받아들인다.
-// pins: [{ x, y, w, h, frame }], w와 h는 이름표 크기이고 frame은 이름표가 들어갈 네모다. 돌려주는 값은 pins와 같은 차례의 { x, y, w, h }다.
+// pins: [{ x, y, w, h, frame }], w와 h는 이름표 크기이고 frame은 이름표가 들어갈 네모다. boxes는 pins와 같은 차례의 { x, y, w, h }이고, clashes는 끝내 겹친 이름의 수다.
 export function placeLabels(pins) {
   let best;
   for (const reach of REACHES) {
@@ -63,7 +63,7 @@ export function placeLabels(pins) {
     if (!best || one.clashes < best.clashes) best = one;
     if (!best.clashes) break;
   }
-  return best.boxes;
+  return best;
 }
 
 function placeWithin(pins, reach) {
@@ -193,11 +193,14 @@ export function layoutMap(chronicles, width) {
   const pins = chronicles.map(({ name, short, home: { lon, lat } }) =>
     ({ x: (lon + 180) * scale, y: (WORLD.north - lat) * scale, w: labelWidth(labelOf({ name, short }), small), h: small ? SMALL : LABEL }));
   const from = bestView(pins, width, size.w);
+  const whole = { x: 0, y: 0, w: size.w, h: floor };
   // 처음 보이는 곳의 이름은 밀지 않아도 모두 보이게 그 안에 놓는다.
-  const boxes = placeLabels(pins.map((pin) => {
+  let { boxes, clashes } = placeLabels(pins.map((pin) => {
     const seen = pin.x >= from + 8 && pin.x <= from + width - 8;
-    return { ...pin, frame: seen ? { x: from, y: 0, w: width, h: floor } : { x: 0, y: 0, w: size.w, h: floor } };
+    return { ...pin, frame: seen ? { x: from, y: 0, w: width, h: floor } : whole };
   }));
+  // 창이 너무 좁아 그 안에 다 들어가지 않으면 창 밖까지 써서 겹치지 않게 놓는다.
+  if (clashes) ({ boxes } = placeLabels(pins.map((pin) => ({ ...pin, frame: whole }))));
   return { small, size, pins, from, boxes };
 }
 
