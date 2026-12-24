@@ -13,6 +13,7 @@ import { steps as wanggeonSteps } from './scenario-wanggeon.js';
 import { steps as nobunagaSteps } from './scenario-nobunaga.js';
 import { steps as guanyuSteps } from './scenario-guanyu.js';
 import { steps as gyebaekSteps } from './scenario-gyebaek.js';
+import { steps as euljiSteps } from './scenario-eulji.js';
 import { steps as gyeonhwonSteps } from './scenario-gyeonhwon.js';
 import { steps as vercingetorixSteps } from './scenario-vercingetorix.js';
 import { steps as scipioSteps } from './scenario-scipio.js';
@@ -433,5 +434,19 @@ export const chronicles = [
     note: '호랑이가 길렀다는 아이가 달솔이 되어, 성충과 흥수의 말이 버려진 뒤 황산벌로 나간다. 네 번 이기고 한 번 진 그 싸움만 담은 짧은 열전이다. 김유신 편의 황산벌을 맞은편에서 볼 수 있다',
     saveKey: 'yeoljeon-gyebaek',
     steps: gyebaekSteps,
+  },
+  {
+    id: 'eulji',
+    name: '을지문덕',
+    years: '?~?, 612년에 활약',
+    life: [590, 618], // 태어나고 죽은 해가 모두 전하지 않아, 연대표에는 섬긴 영양왕의 재위 기간을 그린다
+    home: { name: '평양', lon: 125.7, lat: 39.0 },
+    era: '고구려, 삼국 시대',
+    place: '평양, 압록수, 살수',
+    about: '일곱 번 지는 척 물러나 수나라의 삼십만 대군을 살수에서 무너뜨린 고구려의 대신.',
+    side: 'goguryeo',
+    note: '적진에 거짓 항복하러 걸어 들어갔다가 돌아보지 않고 강을 건넌 사람. 하루에 일곱 번 지고, 목책을 태우고, 스무 글자의 시를 보낸 뒤 살수에서 돌아선다. 책략가가 주인공인 짧은 열전이다',
+    saveKey: 'yeoljeon-eulji',
+    steps: euljiSteps,
   },
 ];

@@ -14,7 +14,7 @@ export const X = adapted;
 export const G = guideBy;
 
 const WORDS = { infantry: '보병', spear: '창병', archer: '궁병', cavalry: '기병', horsearcher: '궁기병', nuseon: '누선', kwaeseon: '쾌선' };
-const NAMES = { yellow: '황건', dong: '동탁군', hebei: '원소군', lu: '여포군', wei: '조조군', wu: '강동', nanzhong: '남중', baekje: '백제', silla: '신라', goguryeo: '고구려', bidam: '비담군', yamato: '왜', buyeo: '동부여' };
+const NAMES = { yellow: '황건', dong: '동탁군', hebei: '원소군', lu: '여포군', wei: '조조군', wu: '강동', nanzhong: '남중', baekje: '백제', silla: '신라', sui: '수나라', goguryeo: '고구려', bidam: '비담군', yamato: '왜', buyeo: '동부여' };
 const named = (name) => Object.fromEntries(Object.entries(WORDS).map(([type, word]) => [type, `${name} ${word}`]));
 
 const last = (text) => (text.charCodeAt(text.length - 1) - 0xac00) % 28 > 0;

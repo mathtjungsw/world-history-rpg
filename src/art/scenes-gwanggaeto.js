@@ -17,7 +17,7 @@ const crowSun = (p, x, y, r) => {
   for (const dx of [-1, 0, 1]) p.line(INK.black, 1, x + dx * r * 0.14, y + r * 0.4, x + dx * r * 0.3, y + r * 0.72);
 };
 // 깃을 꽂은 절풍을 쓴 고구려 사람
-const feather = (p, x, y, size, ink = INK.goguryeo, options = {}) => {
+export const feather = (p, x, y, size, ink = INK.goguryeo, options = {}) => {
   person(p, x, y, size, ink, options);
   p.paint(shape([[x - 4 * size, y - 23 * size], [x, y - 30 * size], [x + 4 * size, y - 23 * size]], { round: 0.4 }), options.cap ?? ink, { tone: 0.7 });
   for (const side of [-1, 1]) p.paint(limb(x + side * 2 * size, y - 25 * size, 0.9 * size, x + side * 6 * size, y - 32 * size, 1 * size), INK.snow, { tone: 0.8 });
@@ -34,7 +34,7 @@ const kneeling = (p, x, y, size, ink, side = 1, hat = INK.black) => {
   p.paint(ellipse(x + side * 6 * size, y - 11 * size, 3.4 * size, 3.6 * size), INK.skin, { tone: 0.4 }).paint(ellipse(x + side * 5.4 * size, y - 13.4 * size, 3.8 * size, 2.6 * size), hat, { tone: 0.5 });
 };
 // 붉은 기둥과 벽화, 휘장이 있는 고구려의 방
-const room = (night = false) => {
+export const room = (night = false) => {
   const p = new Pixels();
   p.paint(FULL, INK.sand, { tone: night ? -1.7 : -0.5, detail: (x, y) => (night ? 1.6 - Math.hypot(x - 48, y - 40) / 24 : 0.4 - Math.abs(x - 48) / 90) });
   p.paint(flat(0, 0, SIZE, 7), INK.rome, { tone: night ? -0.9 : 0 }).paint(flat(0, 7, SIZE, 3), INK.leaf, { tone: night ? -0.6 : 0.4 });
@@ -44,16 +44,16 @@ const room = (night = false) => {
   return p;
 };
 // 임금의 자리. 까마귀 해를 그린 병풍 앞의 낮은 평상
-const seat = (p) => {
+export const seat = (p) => {
   p.paint(flat(32, 11, 32, 42), INK.leather, { tone: 0.4 }).paint(flat(34, 13, 28, 38), INK.cream, { tone: 0.2 });
   crowSun(p, 48, 20.5, 6.6);
   p.paint(flat(28, 58, 40, 5, -0.3), INK.rome, { tone: 0.7 }).paint(flat(28, 63, 40, 5), INK.leather, { tone: 0.3 });
 };
 // 돌을 층층이 쌓은 고구려 산성
-const stoneWall = (p, y, height, from = 0, to = SIZE, tone = 0) => wall(p, y, height, INK.stone, { towers: [], tone, from, to });
+export const stoneWall = (p, y, height, from = 0, to = SIZE, tone = 0) => wall(p, y, height, INK.stone, { towers: [], tone, from, to });
 const snowField = (p, top) => p.paint(flat(0, top, SIZE, SIZE - top), INK.snow, { tone: 0, detail: (x, y) => (cloud(x * 0.7, y * 1.6, 12, 2) - 0.5) * 2 });
-const palisade = (p, y, from, to, size = 1) => { for (let x = from; x < to; x += 4 * size) p.paint(shape([[x, y], [x, y - 12 * size], [x + 1.8 * size, y - 15 * size], [x + 3.6 * size, y - 12 * size], [x + 3.6 * size, y]], { round: 0.1 }), INK.leather, { tone: 0.2 + ((x * 7) % 5) * 0.08 }); };
-const cart = (p, x, y, size, ink = INK.leather) => {
+export const palisade = (p, y, from, to, size = 1) => { for (let x = from; x < to; x += 4 * size) p.paint(shape([[x, y], [x, y - 12 * size], [x + 1.8 * size, y - 15 * size], [x + 3.6 * size, y - 12 * size], [x + 3.6 * size, y]], { round: 0.1 }), INK.leather, { tone: 0.2 + ((x * 7) % 5) * 0.08 }); };
+export const cart = (p, x, y, size, ink = INK.leather) => {
   p.paint(flat(x - 12 * size, y - 11 * size, 24 * size, 6 * size), ink, { tone: 0.4 });
   for (const dx of [-7, 7]) p.paint(ellipse(x + dx * size, y - 3 * size, 4.6 * size, 4.6 * size), INK.leather, { tone: 0 }).paint(ellipse(x + dx * size, y - 3 * size, 3 * size, 3 * size), INK.sand, { tone: -0.4 }).paint(ellipse(x + dx * size, y - 3 * size, 1.2 * size, 1.2 * size), INK.bronze, { tone: 0.8 });
 };

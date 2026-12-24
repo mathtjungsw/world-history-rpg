@@ -171,6 +171,9 @@ export const people = {
     ...['buyeoKing', 'buyeoCaptain'].map((id) => from(id, 'buyeo')),
     // 계백 편
     ...['heukchi', 'jisusin', 'boksin', 'satak', 'dochim', 'heungsu'].map((id) => from(id, 'baekje')),
+    // 을지문덕 편
+    ...['eulji', 'geonmu', 'goseung', 'gangisik', 'yeontaejo', 'gojeongui', 'eulmil', 'imunjin'].map((id) => from(id, 'goguryeo')),
+    ...['jingyuanheng', 'zhangjin', 'cuihongsheng', 'zhaoxiaocai', 'yangyichen', 'xinshixiong', 'xueshixiong', 'wangrengong', 'yuzhongwen', 'yuwenshu'].map((id) => from(id, 'sui')),
     // 김유신 편
     ...['gimyusin', 'gimseohyeon', 'yongchun', 'immalli', 'baengnyong', 'daein', 'heumsun', 'cheonjon', 'jukji', 'jinchun', 'alcheon', 'milbon', 'gimchunchu', 'binyeongja', 'geojin', 'hapjeol', 'pumil', 'inmun', 'yangdo', 'munyeong', 'beopmin', 'munmu', 'gwanchang', 'bangul', 'yeolgi', 'wonhyo'].map((id) => from(id, 'silla')),
     ...['nangbiLord', 'nangbiCaptain', 'ihyeonCaptain', 'noeeumsin', 'adalhye'].map((id) => from(id, 'goguryeo')),
@@ -480,4 +483,14 @@ export const people = {
   gyebaekWife: { name: '계백의 아내', side: 'baekje' },
   gwongeun: { name: '권근', side: 'joseon' },
   anjeongbok: { name: '안정복', side: 'joseon' },
+  // 을지문덕 편의 이야기에만 나오는 사람
+  youngEulji: { name: '어린 문덕', side: 'goguryeo' },
+  yeongyang: { name: '영양왕', side: 'goguryeo' },
+  yangdi: { name: '수 양제', side: 'sui' },
+  peiju: { name: '배구', side: 'sui' },
+  maitiezhang: { name: '맥철장', side: 'sui' },
+  liushilong: { name: '유사룡', side: 'sui' },
+  sevenMonk: { name: '일곱 스님', side: 'goguryeo' },
+  gimbusik: { name: '김부식', side: 'goryeo' },
+  sinchaeho: { name: '신채호', side: 'joseon' },
 };
