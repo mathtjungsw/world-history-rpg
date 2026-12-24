@@ -185,6 +185,13 @@ export const SIDES = {
   sinchi: { name: '신치들' },
   soras: { name: '소라스' },
   colla: { name: '코야' },
+  // 아슈르바니팔 편. 티로스는 가나안, 바빌론과 감불루는 바빌로니아와 같은 진영을 쓴다
+  ashur: { name: '아시리아' },
+  kush: { name: '쿠시' },
+  mannai: { name: '만나이' },
+  elam: { name: '엘람' },
+  arab: { name: '아랍' },
+  lion: { name: '사자 떼' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
