@@ -169,6 +169,8 @@ export const people = {
     ...['seokhyeonLord', 'gwanmiLord', 'jingamo', 'jinmu', 'sadu', 'baekjeAdmiral', 'adanLord', 'asin', 'wangjeHong'].map((id) => from(id, 'baekje')),
     ...['waeLord', 'waeVanguard', 'waeAdmiral'].map((id) => from(id, 'yamato')),
     ...['buyeoKing', 'buyeoCaptain'].map((id) => from(id, 'buyeo')),
+    // 계백 편
+    ...['heukchi', 'jisusin', 'boksin', 'satak', 'dochim', 'heungsu'].map((id) => from(id, 'baekje')),
     // 김유신 편
     ...['gimyusin', 'gimseohyeon', 'yongchun', 'immalli', 'baengnyong', 'daein', 'heumsun', 'cheonjon', 'jukji', 'jinchun', 'alcheon', 'milbon', 'gimchunchu', 'binyeongja', 'geojin', 'hapjeol', 'pumil', 'inmun', 'yangdo', 'munyeong', 'beopmin', 'munmu', 'gwanchang', 'bangul', 'yeolgi', 'wonhyo'].map((id) => from(id, 'silla')),
     ...['nangbiLord', 'nangbiCaptain', 'ihyeonCaptain', 'noeeumsin', 'adalhye'].map((id) => from(id, 'goguryeo')),
@@ -469,6 +471,13 @@ export const people = {
   jomigap: { name: '조미갑', side: 'silla' },
   imja: { name: '임자', side: 'baekje' },
   sojeongbang: { name: '소정방', side: 'tang' },
-  jisusin: { name: '지수신', side: 'baekje' },
   wonsul: { name: '원술', side: 'silla' },
+  // 계백 편의 이야기에만 나오는 사람
+  youngGyebaek: { name: '어린 계백', side: 'baekje' },
+  uija: { name: '의자왕', side: 'baekje' },
+  seongchung: { name: '성충', side: 'baekje' },
+  baekjeShaman: { name: '백제의 무당', side: 'baekje' },
+  gyebaekWife: { name: '계백의 아내', side: 'baekje' },
+  gwongeun: { name: '권근', side: 'joseon' },
+  anjeongbok: { name: '안정복', side: 'joseon' },
 };

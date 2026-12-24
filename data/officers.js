@@ -2218,4 +2218,11 @@ export const officers = {
   chungseung: { name: '부여충승', type: 'infantry', troops: 1150, attack: 81, defense: 82, intellect: 68, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   chungji: { name: '부여충지', type: 'cavalry', troops: 1040, attack: 84, defense: 73, intellect: 58, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
   iohara: { name: '이오하라', type: 'spear', troops: 1150, attack: 86, defense: 78, intellect: 56, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  // 계백 편. 백제 부흥군의 장수와 귀양 간 흥수가 황산벌에 함께 나선 것은 각색이다.
+  heukchi: { name: '흑치상지', type: 'infantry', troops: 1130, attack: 84, defense: 81, intellect: 76, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  jisusin: { name: '지수신', type: 'infantry', troops: 1120, attack: 82, defense: 83, intellect: 62, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  boksin: { name: '복신', type: 'cavalry', troops: 1000, attack: 85, defense: 73, intellect: 68, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  satak: { name: '사타상여', type: 'horsearcher', troops: 930, attack: 82, defense: 71, intellect: 64, tactics: {}, growth: { troops: 46, attack: 3, defense: 2, intellect: 1 } },
+  dochim: { name: '도침', type: 'healer', troops: 920, attack: 62, defense: 75, intellect: 80, tactics: { heal: 4 }, growth: { troops: 48, attack: 2, defense: 3, intellect: 2 } },
+  heungsu: { name: '흥수', type: 'strategist', troops: 720, attack: 48, defense: 58, intellect: 93, tactics: { fire: 2, confuse: 2 }, growth: { troops: 35, attack: 2, defense: 2, intellect: 4 } },
 };

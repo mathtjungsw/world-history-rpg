@@ -12,6 +12,7 @@ import { steps as jeanneSteps } from './scenario-jeanne.js';
 import { steps as wanggeonSteps } from './scenario-wanggeon.js';
 import { steps as nobunagaSteps } from './scenario-nobunaga.js';
 import { steps as guanyuSteps } from './scenario-guanyu.js';
+import { steps as gyebaekSteps } from './scenario-gyebaek.js';
 import { steps as gyeonhwonSteps } from './scenario-gyeonhwon.js';
 import { steps as vercingetorixSteps } from './scenario-vercingetorix.js';
 import { steps as scipioSteps } from './scenario-scipio.js';
@@ -418,5 +419,19 @@ export const chronicles = [
     note: '홀로 말을 달려 구덩이를 뛰어넘은 낭비성부터, 연을 띄워 별을 되돌린 명활성, 관창과 계백의 황산벌, 어깨를 드러내고 쌀을 나른 겨울 길까지. 『삼국사기』 김유신전을 따라가며, 그가 직접 이끈 싸움만 담았다',
     saveKey: 'yeoljeon-gimyusin',
     steps: gimyusinSteps,
+  },
+  {
+    id: 'gyebaek',
+    name: '계백',
+    years: '?~660년',
+    life: [641, 660], // 태어난 해가 전하지 않아, 연대표에는 이야기가 시작되는 의자왕의 즉위부터 그린다
+    home: { name: '사비', lon: 126.9, lat: 36.3 },
+    era: '백제, 삼국 시대',
+    place: '사비성, 황산벌',
+    about: '군사 오천으로 황산벌에 나가 신라의 오만과 다섯 번 맞선 백제의 마지막 장군.',
+    side: 'baekje',
+    note: '호랑이가 길렀다는 아이가 달솔이 되어, 성충과 흥수의 말이 버려진 뒤 황산벌로 나간다. 네 번 이기고 한 번 진 그 싸움만 담은 짧은 열전이다. 김유신 편의 황산벌을 맞은편에서 볼 수 있다',
+    saveKey: 'yeoljeon-gyebaek',
+    steps: gyebaekSteps,
   },
 ];
