@@ -760,6 +760,48 @@ function suleiman(p, team) {
   p.paint(limb(52, 46, 5, 63, 49, 4.6), team, { tone: 0.6 }).paint(limb(63, 49, 3.4, 71, 47, 3.2), INK.bronze, { tone: 0.8 }).paint(ellipse(74, 46.4, 3.4, 3.3), INK.tan, { tone: 0.6 });
 }
 
+// ---- 벨리사리우스: 자주색 망토와 비늘 갑옷, 흰 깃의 띠 투구, 짧은 수염, 이마에서 코까지 흰 말 "발란", 힘껏 당긴 활
+
+function belisariusHead(p, team) {
+  p.paint(curve([[47, -1], [40, -14], [25, -19], [8, -11], [-1, 6], [0, 24], [10, 11], [22, 3], [41, 7]]), INK.snow, { tone: 0.7, detail: plumeLine });
+  face(p);
+  beard(p, [[38, 40], [46, 45], [54, 43], [65, 38], [63, 48], [56, 53], [48, 52], [42, 48]], INK.leather);
+  p.paint(limb(51, 42, 1.4, 46, 43.6, 1.1), INK.leather).paint(limb(57, 42, 1.4, 63, 42.6, 1.1), INK.leather);
+  p.paint(curve([[29, 26], [22, 38], [20, 54], [32, 58], [42, 52], [38, 40], [40, 28]]), INK.silver, { tone: -0.1, detail: (x, y) => ((Math.floor(x) + Math.floor(y / 2) * 2) % 4 === 0 ? -1.2 : 0.2) });
+  p.paint(curve([[31, 28], [40, 28], [42, 40], [37, 47], [31, 42]]), INK.silver, { tone: 0.8 }).paint(limb(41, 29, 1.1, 41, 41, 1.1), INK.bronze, { tone: 1 });
+  p.paint(curve([[27, 27], [29, 14], [38, 3], [48, -4], [58, 3], [66, 13], [69, 25], [48, 25]]), INK.silver, { tone: 0.8 });
+  p.paint(curve([[47, -4], [53, -3], [58, 10], [59, 25], [52, 26], [50, 10]]), INK.bronze, { tone: 1 }).paint(limb(33, 11, 1.8, 36, 25, 1.8), INK.bronze, { tone: 0.6 }).paint(limb(27, 27, 2.8, 69, 25, 2.8), INK.bronze, { tone: 0.9 });
+  p.paint(ellipse(55, 17, 3.2, 3.8), team, { tone: 1.2 }).paint(ellipse(48, -5, 3, 2.8), INK.bronze, { tone: 1.1 });
+}
+function belisariusBody(p, team) {
+  p.paint(curve([[33, 65], [63, 65], [68, 78], [48, 80], [28, 78]]), INK.cream, { detail: (x) => (Math.floor(x) % 6 === 0 ? -1.6 : 0.3) });
+  p.paint(curve([[34, 47], [62, 47], [66, 58], [64, 71], [32, 71], [30, 58]]), INK.silver, { tone: 0.4, detail: (x, y) => { const row = Math.floor(y / 4); return y % 4 < 1 ? -1.5 : (x + (row % 2) * 2.5) % 5 < 1 ? -1 : 0.3; } });
+  p.paint(limb(32, 66, 2.6, 64, 66, 2.6), INK.rome, { tone: 0.6 }).paint(ellipse(49, 66, 3.2, 3), INK.bronze, { tone: 1.1 });
+  // 오른쪽 어깨에서 금 고리로 묶은 망토
+  p.paint(curve([[28, 48], [42, 44], [62, 46], [65, 51], [55, 56], [44, 62], [34, 72], [26, 70], [27, 57]]), team, { tone: 0.6, detail: (x, y) => (Math.floor(x - y * 0.6) % 7 === 0 ? -1 : 0.1) });
+  p.paint(ellipse(60, 50, 3.6, 3.6), INK.bronze, { tone: 1.2 }).paint(ellipse(60, 50, 1.6, 1.6), INK.rome, { tone: 1 });
+}
+function belisarius(p, team) {
+  horse(p, team, INK.horse, { mane: INK.black, socks: INK.snow, cloth: INK.bronze });
+  // 이마에서 코까지 흰 털. 병사들은 이런 말을 "팔리온", 고트 사람들은 "발란"이라 불렀다.
+  p.paint(curve([[77, 30], [81, 29], [90, 39], [93, 45], [90, 49], [85, 43]]), INK.snow, { tone: 0.9 });
+  p.dot(INK.hair, -1, 79, 36, 3, 4).dot(INK.cream, 4, 80, 36).dot(INK.hair, -1, 90, 45, 2, 2).line(INK.bronze, 3, 74, 43, 86, 40, 2);
+  p.place(0.76, 4, 3);
+  p.paint(curve([[36, 47], [22, 50], [6, 62], [-6, 80], [6, 82], [16, 77], [28, 82], [42, 70]]), team, { tone: 0.1, detail: (x, y) => (Math.floor(x * 0.7 + y * 0.4) % 7 < 1.6 ? -1 : 0.1) });
+  belisariusBody(p, team);
+  p.place();
+  p.paint(limb(43, 55, 5, 49, 65, 4), INK.cream, { tone: 0.2 }).paint(ellipse(51, 69, 5.6, 3.4), INK.leather, { tone: 0.6 });
+  // 허리에 찬 화살통
+  p.paint(limb(33, 60, 4, 23, 76, 3.2), INK.leather, { tone: 0.6 }).paint(limb(33, 59, 4, 32, 61, 4), INK.bronze, { tone: 0.9 });
+  for (const dx of [-3, 0, 3]) p.paint(limb(34 + dx, 58, 0.9, 37 + dx, 52, 0.9), INK.snow, { tone: 0.9 });
+  p.place(0.7, 7, 5);
+  belisariusHead(p, team);
+  p.place();
+  const hand = drawnBow(p, 82, 29, -24, { size: 0.94, wood: INK.leather, tips: INK.snow });
+  p.paint(limb(52, 45, 4.4, 79, 31, 3.4), team, { tone: 0.6 }).paint(ellipse(81, 29.6, 3.6, 3.4), INK.skin, { tone: 0.6 });
+  p.paint(limb(42, 45, 4.6, hand[0] - 5, hand[1] + 3, 3.6), INK.cream, { tone: 0.6 }).paint(ellipse(hand[0], hand[1], 3.4, 3.2), INK.skin, { tone: 0.6 });
+}
+
 // ---- 잔 다르크: 투구를 쓰지 않은 짧은 검은 머리, 흰 갑옷과 금빛 겉옷, 백합을 뿌린 흰 깃발, 검은 말
 
 function lily(p, x, y, size = 1) {
@@ -1612,5 +1654,14 @@ export const HEROES = {
     },
     // 붉은 비단에 초승달과 별. 원정에 들고 다닌 깃발의 빛깔을 땄고 무늬는 게임에서 다듬었다.
     flag: { ink: INK.osman, edge: INK.bronze, mark: ['.........', '..####...', '.###.....', '###...#..', '##...###.', '##..#####', '##...###.', '###...#..', '.###.....', '..####...', '.........'] },
+  },
+  belisarius: {
+    draw: belisarius,
+    bust(p, team) {
+      belisariusBody(p, team);
+      belisariusHead(p, team);
+    },
+    // 자주색 바탕에 그리스도의 첫 두 글자를 겹친 금빛 표. 동로마 군대의 깃발에 쓰던 무늬다.
+    flag: { ink: INK.byzantium, edge: INK.bronze, mark: ['....##...', '....#.#..', '#...#.#.#', '.#..##.#.', '..#.#.#..', '...###...', '..#.#.#..', '.#..#..#.', '#...#...#', '....#....', '....#....'] },
   },
 };

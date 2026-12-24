@@ -10,10 +10,11 @@ const DOT = 5;
 const ROUNDS = 120;
 const SOUTH = 18; // 좁은 화면에서 지도 아래에 더 그리는 바다의 줄 수. 창 밖의 이름을 알리는 단추가 여기에 놓이고, 이름표는 두지 않는다.
 const SHAKES = 60; // 엉킨 이름을 떼었다가 다시 놓아 보는 횟수
-const HARDER = 1200; // 이름끼리 겹친 것이 남았을 때 더 해 보는 횟수
+const HARDER = 120; // 이름끼리 겹친 것이 남았을 때 더 해 보는 횟수
 const TANGLED = 150 ** 2; // 선 하나가 엇갈리는 것을 150만큼 멀어지는 것과 같게 본다.
 const BLOCKED = 1e7; // 이름끼리 겹치는 자리
-const REACH = 144; // 점에서 이름표까지의 가장 먼 거리. 듬성듬성 볼 때의 간격인 12의 배수로 둔다.
+// 점에서 이름표까지의 가장 먼 거리. 듬성듬성 볼 때의 간격인 12의 배수로 둔다. 겹친 이름이 끝내 남으면 다음 거리로 처음부터 다시 놓는다.
+const REACHES = [144, 168, 192, 216, 240];
 const NEAR = 40;
 // 글꼴이 달라도 겹치지 않게 이름표의 너비를 글자 수로 정한다.
 const labelWidth = (name, small = false) =>
@@ -35,10 +36,10 @@ const cutsBox = (pin, spot, { x, y }, { w, h }) =>
   cross(pin.x, pin.y, spot.toX, spot.toY, x, y, x + w, y + h) || cross(pin.x, pin.y, spot.toX, spot.toY, x + w, y, x, y + h);
 
 // 점 둘레에서 이름표를 놓아 볼 자리. 점에 가까운 것부터다.
-function spotsAround({ x, y, w, h, frame }, dots) {
+function spotsAround({ x, y, w, h, frame }, dots, reach) {
   const spots = [];
-  for (let left = -w - REACH; left <= REACH; left += 6) {
-    for (let top = -h - REACH; top <= REACH; top += 6) {
+  for (let left = -w - reach; left <= reach; left += 6) {
+    for (let top = -h - reach; top <= reach; top += 6) {
       const box = { x: Math.round(x + left), y: Math.round(y + top), w, h };
       const inside = box.x >= frame.x + 2 && box.y >= frame.y + 2 && box.x + w <= frame.x + frame.w - 2 && box.y + h <= frame.y + frame.h - 2;
       const far = Math.hypot(Math.max(left, 0, -left - w), Math.max(top, 0, -top - h));
@@ -56,8 +57,18 @@ function spotsAround({ x, y, w, h, frame }, dots) {
 // 하나씩 놓은 뒤 저마다 더 나은 자리로 옮긴다. 그래도 엉킨 것이 남으면 그 이름과 이웃을 떼었다가 다시 놓아 보고 나아질 때만 받아들인다.
 // pins: [{ x, y, w, h, frame }], w와 h는 이름표 크기이고 frame은 이름표가 들어갈 네모다. 돌려주는 값은 pins와 같은 차례의 { x, y, w, h }다.
 export function placeLabels(pins) {
+  let best;
+  for (const reach of REACHES) {
+    const one = placeWithin(pins, reach);
+    if (!best || one.clashes < best.clashes) best = one;
+    if (!best.clashes) break;
+  }
+  return best.boxes;
+}
+
+function placeWithin(pins, reach) {
   const dots = pins.map(({ x, y }) => ({ x: x - DOT, y: y - DOT, w: DOT * 2, h: DOT * 2 }));
-  const choices = pins.map((pin) => spotsAround(pin, dots));
+  const choices = pins.map((pin) => spotsAround(pin, dots, reach));
   let at = pins.map(() => null);
 
   // 이름표 i를 spot에 놓을 때 드는 값. 가까운 이웃부터, 값싼 겹침 검사부터 해서 limit에 이르면 그만 센다.
@@ -96,7 +107,7 @@ export function placeLabels(pins) {
   const total = () => pins.reduce((sum, _, i) => sum + at[i].cost + (costOf(i, at[i]) - at[i].cost) / 2, 0);
 
   // 둘레가 붐비는 이름부터 놓는다.
-  const crowd = pins.map(({ x, y }) => pins.filter((other) => Math.hypot(other.x - x, other.y - y) < REACH).length);
+  const crowd = pins.map(({ x, y }) => pins.filter((other) => Math.hypot(other.x - x, other.y - y) < reach).length);
   const order = pins.map((_, i) => i).sort((a, b) => crowd[b] - crowd[a]);
   order.forEach(settle);
   settleAll();
@@ -121,7 +132,10 @@ export function placeLabels(pins) {
     if (cost < least + (shake < SHAKES ? 0 : 6 * TANGLED)) least = cost;
     else at = kept;
   }
-  return pins.map(({ w, h }, i) => ({ x: at[i].x, y: at[i].y, w, h }));
+  return {
+    boxes: pins.map(({ w, h }, i) => ({ x: at[i].x, y: at[i].y, w, h })),
+    clashes: order.filter((i) => costOf(i, at[i]) >= BLOCKED).length,
+  };
 }
 
 // 폭이 width인 창을 어디에 두면 점이 가장 많이 보이는지 찾는다.

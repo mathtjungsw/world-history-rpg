@@ -501,7 +501,7 @@ export const chronicles = [
   {
     id: 'belisarius',
     name: '벨리사리우스',
-    years: '500년 무렵~565년',
+    years: '500?~565년',
     life: [500, 565],
     home: { name: '게르마니아', lon: 23.26, lat: 42.29 },
     era: '6세기, 유스티니아누스의 동로마',
