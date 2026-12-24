@@ -277,4 +277,16 @@ function buyeo(p, team, general) {
   if (general) p.paint(ellipse(58, 12, 3.4, 4), INK.bronze, { tone: 1.1 });
 }
 
-export const HEADGEAR = new Map([...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.baekje, baekje], [INK.yamato, yamato], [INK.gaya, gaya], [INK.khitan, wuhuan], [INK.buyeo, buyeo], [INK.goryeo, goryeo], [INK.nanzhong, nanzhong], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid]]);
+// 신라 병사는 고깔 모양 관모에 끈을 매고, 장수는 새 날개 모양의 금동 장식을 단 쇠투구를 쓴다.
+function silla(p, team, general) {
+  if (general) {
+    p.paint(curve([[28, 27], [24, 42], [30, 54], [39, 49], [38, 38], [40, 28]]), INK.steel, { tone: -0.1, detail: wrap });
+    p.paint(curve([[36, 19], [30, 8], [20, 0], [13, 4], [18, 16], [30, 26]]), INK.bronze, { tone: 0.9, detail: plume }).paint(curve([[59, 16], [63, 6], [73, 0], [79, 4], [74, 14], [66, 23]]), INK.bronze, { tone: 0.6, detail: plume });
+    p.paint(curve([[26, 28], [30, 14], [42, 5], [54, 5], [65, 14], [69, 27], [48, 26]]), INK.steel, { tone: 0.6, detail: (x) => (Math.floor(x) % 7 === 0 ? -1.2 : 0.2) }).paint(limb(27, 28, 2.8, 68, 26, 2.8), team, { tone: 0.9 });
+    return;
+  }
+  p.paint(ellipse(46, 25, 20, 15), INK.hair, { clip: (x, y) => y < 29 && x < 60, tone: 0.3 });
+  p.paint(curve([[29, 25], [31, 15], [39, 5], [47, 1], [54, 4], [62, 14], [66, 23], [48, 21]]), team, { tone: 0.6, detail: wrap }).paint(limb(28, 26, 2.6, 67, 24, 2.6), INK.cream, { tone: 0.7 }).paint(limb(36, 28, 1.3, 38, 47, 1.3), INK.cream, { tone: 0.5 });
+}
+
+export const HEADGEAR = new Map([[INK.silla, silla], [INK.bidam, silla], ...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.baekje, baekje], [INK.yamato, yamato], [INK.gaya, gaya], [INK.khitan, wuhuan], [INK.buyeo, buyeo], [INK.goryeo, goryeo], [INK.nanzhong, nanzhong], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid]]);

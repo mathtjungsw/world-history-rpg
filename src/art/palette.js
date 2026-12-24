@@ -100,6 +100,7 @@ export const INK = {
   seleucid: ramp('062430 0e4658 187286 2a9fb4 70c8d4 bfecf0'),
   nanzhong: ramp('08302a 0f5344 177a5c 2fa376 74c99b c6ecc8'),
   zhao: ramp('2e2006 5a400c 8a6614 b98f24 dcb850 f6e2a4'),
+  bidam: ramp('2a1a08 543a14 806030 ac8a50 d2b884 f0e2be'),
   baekje: ramp('05282e 0b4852 14707c 249ca8 66c8cf bdecee'),
   yamato: ramp('14260c 284a18 447428 6a9e40 9ec872 d6ecb4'),
   gaya: ramp('33200a 62400f 93651a c28f2c e3bb62 f8e4ae'),

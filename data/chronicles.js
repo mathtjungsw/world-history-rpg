@@ -24,6 +24,7 @@ import { steps as yiseonggyeSteps } from './scenario-yiseonggye.js';
 import { steps as yisunsinSteps } from './scenario-yisunsin.js';
 import { steps as zhugeliangSteps } from './scenario-zhugeliang.js';
 import { steps as hanxinSteps } from './scenario-hanxin.js';
+import { steps as gimyusinSteps } from './scenario-gimyusin.js';
 import { steps as gwanggaetoSteps } from './scenario-gwanggaeto.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -403,5 +404,19 @@ export const chronicles = [
     note: '열여덟의 왕이 벼랑 위의 관미성을 일곱 길로 오르고, 소금물 가의 비려를 치고, 배를 이끌어 아리수를 건너는 이야기. 414년에 세운 비석의 글을 따라가며, 비문에 왕이 몸소 나섰다고 적힌 싸움을 중심으로 담았다',
     saveKey: 'yeoljeon-gwanggaeto',
     steps: gwanggaetoSteps,
+  },
+  {
+    id: 'gimyusin',
+    name: '김유신',
+    years: '595~673년',
+    life: [595, 673],
+    home: { name: '서라벌', lon: 129.2, lat: 35.8 },
+    era: '신라, 삼국 시대',
+    place: '서라벌, 낭비성, 대량성, 도살성, 황산벌, 사비성, 평양 가는 길',
+    about: '가야 왕의 후손으로 태어나 다섯 임금을 섬기며 삼국통일을 이끈 신라의 장군.',
+    side: 'silla',
+    note: '홀로 말을 달려 구덩이를 뛰어넘은 낭비성부터, 연을 띄워 별을 되돌린 명활성, 관창과 계백의 황산벌, 어깨를 드러내고 쌀을 나른 겨울 길까지. 『삼국사기』 김유신전을 따라가며, 그가 직접 이끈 싸움만 담았다',
+    saveKey: 'yeoljeon-gimyusin',
+    steps: gimyusinSteps,
   },
 ];

@@ -1094,7 +1094,53 @@ function hanxin(p, team) {
   arm(p, team, [62, 54], [77, 54]);
 }
 
+// ---- 김유신: 두 별을 새긴 금빛 투구와 흰 날개 깃, 자줏빛 망토, 별빛이 어린 보검을 높이 든 모습, 잿빛 말, 북두칠성 깃발
+
+const star = (p, x, y, r, tone = 1.4) => p.paint(shape([[x, y - r], [x + r * 0.28, y - r * 0.28], [x + r, y], [x + r * 0.28, y + r * 0.28], [x, y + r], [x - r * 0.28, y + r * 0.28], [x - r, y], [x - r * 0.28, y - r * 0.28]], { round: 0 }), INK.snow, { tone, edge: false });
+function gimyusinHead(p, team) {
+  p.paint(curve([[46, 6], [34, -4], [20, -2], [9, 10], [5, 25], [15, 17], [28, 10], [44, 12]], { round: 0.5 }), team, { tone: 0.8, detail: plumeLine });
+  p.paint(curve([[28, 26], [21, 39], [22, 54], [33, 57], [39, 48], [40, 28]]), INK.steel, { tone: 0.2, detail: scales });
+  face(p);
+  beard(p, [[48, 45], [55, 46], [62, 44], [61, 53], [56, 59], [51, 53]]);
+  p.paint(limb(51, 42, 1.5, 44, 45, 1.1), INK.hair).paint(limb(57, 42, 1.5, 64, 44, 1.1), INK.hair);
+  p.paint(ellipse(47, 24, 20.5, 18), INK.bronze, { clip: (x, y) => y < 27, tone: 0.9, detail: (x) => (Math.floor(x) % 7 === 0 ? -1.2 : 0.2) });
+  p.paint(curve([[33, 26], [28, 13], [17, 2], [15, 13], [22, 27]]), INK.snow, { tone: 0.8, detail: plumeLine });
+  p.paint(limb(47, 8, 2, 47, -2, 1.6), INK.bronze, { tone: 1.1 }).paint(limb(26, 27, 3, 70, 26, 3), INK.steel, { tone: 0.9 });
+  star(p, 48, 17, 6.4); star(p, 61, 17, 5.4);
+}
+function gimyusinBody(p, team) {
+  body(p, team, INK.steel);
+  // 가슴의 곱은옥 목걸이
+  for (const [x, y] of [[39, 52], [44, 55], [49, 56], [54, 55], [59, 52]]) p.paint(ellipse(x, y, 2.3, 2.5), INK.leaf, { tone: 1.2 });
+}
+function gimyusin(p, team) {
+  p.paint(curve([[36, 36], [24, 40], [10, 52], [4, 68], [14, 66], [22, 70], [32, 62], [40, 48]]), INK.silla, { tone: -0.3, detail: (x, y) => (Math.floor(x + y * 0.4) % 7 === 0 ? -1.1 : 0.1) });
+  horse(p, team, INK.silver, { mane: INK.black, socks: INK.black, cloth: team });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.6, 2.6), INK.bronze, { tone: 1.1 });
+  p.paint(limb(24, 55, 2.6, 34, 66, 2.6), INK.black, { tone: 0.9 }).paint(limb(23, 54, 2.8, 25, 56, 2.8), INK.bronze, { tone: 1 });
+  p.place(0.76, 4, 1);
+  gimyusinBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.steel, { tone: 0, detail: scales }).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.6 });
+  p.place(0.76, 4, 1);
+  gimyusinHead(p, team);
+  p.place();
+  // 높이 든 보검과 별빛
+  p.paint(limb(69, 30, 3, 84, 3, 1.8), INK.steel, { tone: 1.2 }).line(INK.snow, 4, 71, 27, 83, 5).paint(limb(63, 27, 2.2, 74, 33, 2.2), INK.bronze, { tone: 1.1 });
+  p.paint(limb(53, 43, 4.6, 66, 36, 3.8), team, { tone: 0.6 }).paint(limb(60, 39.6, 4, 64, 37.4, 3.9), INK.bronze, { tone: 0.9 }).paint(ellipse(67.5, 33.5, 3.7, 3.6), INK.skin, { tone: 0.5 });
+  star(p, 91, 19, 4.6, 1.8); star(p, 70, 9, 4, 1.6);
+}
+
 export const HEROES = {
+  gimyusin: {
+    draw: gimyusin,
+    bust(p, team) {
+      gimyusinBody(p, team);
+      gimyusinHead(p, team);
+    },
+    // 등에 있었다는 일곱 별. 북두칠성
+    flag: { ink: INK.silla, edge: INK.bronze, dots: INK.snow, mark: ['##.......', '##..##...', '....##...', '.......##', '.......##', '.........', '......##.', '##....##.', '##.......', '.##..##..', '.##..##..'] },
+  },
   scipio: {
     draw: scipio,
     bust(p, team) {
