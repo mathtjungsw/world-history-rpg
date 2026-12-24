@@ -1,0 +1,62 @@
+import { at } from './battles/army.js';
+import { avarWall, elbeBridges } from './battles/charlemagne/east.js';
+import { bocholt, detmold, eresburg, hadeln, haseRiver, lidbachRescue, sigiburg, weserCrossing } from './battles/charlemagne/saxony.js';
+import { alpineWall, friuliRevolt, hunaldChase, paviaSiege, twoEmperors } from './battles/charlemagne/south.js';
+import { christmasCrown, elephantRoad, fallenHorse, greatDitch, harborTears, hotSprings, lastWinter, lechCamp, leoFlight, nettleGarden, nineRings, pillowTablet, tenThousand, threeKingdoms, waterClock } from './stories/charlemagne/emperor.js';
+import { afternoonNap, blankPage, closedGate, hildegardSpring, ironCrown, ironKing, irminsul, jesterSong, lombardBride, lupusChoice, oneDayChapel, paderborn, roncesvalles, sheepskin, snowyPope, suntel, twoBrothers, twoRows, verden, widukindBaptism, wisdomForSale } from './stories/charlemagne/king.js';
+
+// 카롤루스 편의 순서. 카롤루스가 직접 이끈 싸움만 전투로 만들었다.
+// 그가 없던 론세스바예스와 쥔텔산의 패배, 싸움 없이 끝난 바이에른의 일은 이야기로 넘어간다.
+export const steps = [
+  { id: 'blankPage', name: '빈칸으로 남은 첫 장', lines: blankPage },
+  { id: 'snowyPope', name: '눈길을 넘어온 교황', lines: snowyPope },
+  { id: 'twoBrothers', name: '두 형제', lines: twoBrothers },
+  { id: 'hunaldChase', name: '후날트를 뒤쫓아', battle: at(hunaldChase, 1, 6.5, 'eggihard isembard fulrad kingHunter bernard roland anselm') },
+  { id: 'lupusChoice', name: '루푸스의 선택', lines: lupusChoice },
+  { id: 'lombardBride', name: '돌려보낸 신부', lines: lombardBride },
+  { id: 'eresburg', name: '에레스부르크', battle: at(eresburg, 3, 8.75) },
+  { id: 'irminsul', name: '하늘을 떠받친 기둥', lines: irminsul },
+  { id: 'jesterSong', name: '광대의 노래', lines: jesterSong },
+  { id: 'alpineWall', name: '골짜기의 방벽', battle: at(alpineWall, 11, 13.75) },
+  { id: 'ironKing', name: '쇠의 왕', lines: ironKing },
+  { id: 'oneDayChapel', name: '하루 만에 지은 예배당', lines: oneDayChapel },
+  { id: 'paviaSiege', name: '쇠의 파비아', battle: at(paviaSiege, 16, 21.25) },
+  { id: 'ironCrown', name: '두 나라의 왕', lines: ironCrown },
+  { id: 'sigiburg', name: '지기부르크의 벽', battle: at(sigiburg, 23, 25.75, 'fulrad wallClimber theodericK geilo kingHunter audulf roland isembard anselm martinDeacon eggihard bernard') },
+  { id: 'weserCrossing', name: '베저강을 건너', battle: at(weserCrossing, 26, 31, 'fulrad wallClimber theodericK kingHunter audulf eggihard roland isembard geilo anselm martinDeacon adalgisK') },
+  { id: 'afternoonNap', name: '낮잠 자는 진영', lines: afternoonNap },
+  { id: 'lidbachRescue', name: '뤼베케로 달려가다', battle: at(lidbachRescue, 32, 35.25) },
+  { id: 'friuliRevolt', name: '눈길을 넘은 정예', battle: at(friuliRevolt, 36, 42, 'isembard fulrad geilo audulf eggihard roland anselm martinDeacon wallClimber kingHunter adalgisK') },
+  { id: 'sheepskin', name: '양가죽 외투', lines: sheepskin },
+  { id: 'paderborn', name: '오지 않은 한 사람', lines: paderborn },
+  { id: 'closedGate', name: '닫힌 문', lines: closedGate },
+  { id: 'roncesvalles', name: '롤랑의 뿔나팔', lines: roncesvalles },
+  { id: 'twoEmperors', name: '발리강의 군대', battle: at(twoEmperors, 42, 44.5, 'fulrad geoffreyAnjou thierryD wallClimber geilo bernard ogierD isembard kingHunter audulf martinDeacon adalgisK') },
+  { id: 'bocholt', name: '보홀트의 진지', battle: at(bocholt, 45, 47, 'geroldB isembard fulrad theodericK kingHunter audulf wallClimber hessi geilo martinDeacon adalgisK bernard') },
+  { id: 'wisdomForSale', name: '지혜를 팝니다', lines: wisdomForSale },
+  { id: 'twoRows', name: '오른쪽 줄과 왼쪽 줄', lines: twoRows },
+  { id: 'suntel', name: '쥔텔산의 경주', lines: suntel },
+  { id: 'verden', name: '페르덴', lines: verden },
+  { id: 'hildegardSpring', name: '힐데가르트의 봄', lines: hildegardSpring },
+  { id: 'detmold', name: '데트몰트의 들판', battle: at(detmold, 50, 56.5, 'isembard fulrad wallClimber angilbert martinDeacon audulf geroldB hessi kingHunter bernard') },
+  { id: 'haseRiver', name: '하제강의 두 번째 싸움', battle: at(haseRiver, 53, 56, 'geroldB isembard fulrad theodericK martinDeacon audulf bernard wallClimber hessi kingHunter angilbert') },
+  { id: 'widukindBaptism', name: '비두킨트의 하얀 옷', lines: widukindBaptism },
+  { id: 'lechCamp', name: '레흐강 가의 진영', lines: lechCamp },
+  { id: 'elbeBridges', name: '엘베강의 두 다리', battle: at(elbeBridges, 58, 64.5) },
+  { id: 'avarWall', name: '캄프강의 방벽', battle: at(avarWall, 65, 67, 'isembard hildebold wallClimber witzan kingHunter angilbert hessi charlesYounger audulf') },
+  { id: 'nineRings', name: '아홉 겹의 고리', lines: nineRings },
+  { id: 'nettleGarden', name: '쐐기풀 뽑는 아들', lines: nettleGarden },
+  { id: 'greatDitch', name: '강과 강을 잇는 도랑', lines: greatDitch },
+  { id: 'pillowTablet', name: '베개 밑의 서판', lines: pillowTablet },
+  { id: 'hotSprings', name: '따뜻한 물의 도시', lines: hotSprings },
+  { id: 'hadeln', name: '둑과 도랑의 땅', battle: at(hadeln, 70, 72.25) },
+  { id: 'leoFlight', name: '밤에 도망친 교황', lines: leoFlight },
+  { id: 'christmasCrown', name: '성탄절의 왕관', lines: christmasCrown },
+  { id: 'elephantRoad', name: '바그다드에서 온 코끼리', lines: elephantRoad },
+  { id: 'tenThousand', name: '만 명의 길', lines: tenThousand },
+  { id: 'waterClock', name: '물시계의 기사들', lines: waterClock },
+  { id: 'harborTears', name: '창가의 눈물', lines: harborTears },
+  { id: 'fallenHorse', name: '고꾸라진 말', lines: fallenHorse },
+  { id: 'lastWinter', name: '마지막 겨울', lines: lastWinter },
+  { id: 'threeKingdoms', name: '셋으로 나뉜 나라', lines: threeKingdoms },
+];

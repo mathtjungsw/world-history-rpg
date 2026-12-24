@@ -1847,7 +1847,63 @@ function chandragupta(p, team) {
   p.recolor(tanned);
 }
 
+// ---- 카롤루스: 쇠 투구에 두른 금관과 흰 콧수염, 푸른 망토, 쇠 빛깔의 말, 금 손잡이의 긴 칼 주아외즈, 이름 글자를 모은 방패
+// 온몸이 쇠라는 모습은 생갈의 수도사, 푸른 망토와 금 손잡이 칼은 아인하르트 23장, 칼의 이름은 『롤랑의 노래』를 따랐다.
+
+const ringMail = (x, y) => ((Math.floor(x) + Math.floor(y / 2) * 2) % 4 === 0 ? -1.2 : 0.2);
+function charlemagneHead(p, team) {
+  p.paint(curve([[30, 24], [21, 36], [20, 52], [31, 58], [40, 50], [40, 28]]), INK.silver, { tone: 0.3, detail: (x, y) => (Math.floor(x + y * 0.4) % 5 === 0 ? -1 : 0.2) });
+  face(p);
+  // 길게 늘어진 흰 콧수염
+  p.paint(curve([[53, 40], [47, 42], [41, 48], [40, 55], [45, 53], [50, 46], [55, 44], [60, 45], [65, 52], [69, 54], [68, 46], [62, 41]]), INK.silver, { tone: 0.9 });
+  // 쇠 투구와 그 위의 금관
+  p.paint(curve([[28, 26], [29, 11], [39, 2], [53, 0], [64, 7], [69, 21], [68, 26], [48, 24]]), INK.iron, { tone: 0.7 });
+  p.paint(limb(36, 7, 2.4, 62, 4, 2.4), INK.bronze, { tone: 0.8 });
+  p.paint(shape([[26, 27], [25, 12], [33, 16], [35, 9], [40, 15], [47, 13], [49, 5], [54, 13], [60, 14], [64, 8], [66, 14], [72, 11], [70, 25], [48, 23]], { round: 0.1 }), INK.bronze, { tone: 1 });
+  for (const [x, y] of [[33, 21], [48, 18.6], [62, 19.4]]) p.paint(ellipse(x, y, 2.6, 2.6), x === 48 ? INK.rome : team, { tone: 1.2 });
+  p.paint(limb(49, 6, 1.4, 49, -4, 1.4), INK.bronze, { tone: 1.2 }).paint(limb(45, -1, 1.4, 53, -1, 1.4), INK.bronze, { tone: 1.2 });
+}
+function charlemagneBody(p, team) {
+  p.paint(curve([[34, 47], [62, 47], [67, 58], [69, 78], [28, 78], [30, 58]]), INK.iron, { tone: 0.5, detail: ringMail });
+  p.paint(limb(28, 77, 2, 69, 77, 2), INK.bronze, { tone: 0.9 });
+  p.paint(limb(31, 67, 2.6, 66, 67, 2.6), INK.leather, { tone: 0.5 }).paint(ellipse(49, 67, 3.4, 3), INK.bronze, { tone: 1.2 });
+  // 오른쪽 어깨에서 여민 푸른 망토
+  p.paint(curve([[33, 45], [48, 50], [62, 45], [64, 50], [50, 58], [40, 66], [30, 76], [24, 72], [27, 56]]), team, { tone: 0.5, detail: (x, y) => (Math.floor(x - y * 0.4 + 60) % 8 === 0 ? -1 : 0.1) });
+  p.paint(ellipse(60, 49, 3.8, 3.8), INK.bronze, { tone: 1.2 }).paint(ellipse(60, 49, 1.6, 1.6), INK.rome, { tone: 1.2 });
+}
+function charlemagne(p, team) {
+  p.paint(curve([[36, 34], [22, 33], [8, 40], [-3, 54], [4, 55], [1, 67], [14, 64], [30, 60]]), team, { tone: -0.2, detail: (x, y) => (Math.floor(x + y) % 8 === 0 ? -0.9 : 0.1) });
+  p.line(INK.bronze, 4, 2, 65, 13, 62, 2);
+  horse(p, team, INK.iron, { mane: INK.silver, cloth: team });
+  for (const [x, y] of [[62, 64], [67, 59], [71, 53]]) p.paint(ellipse(x, y, 2.4, 2.4), INK.bronze, { tone: 1.2 });
+  p.paint(curve([[73, 25], [82, 27], [89, 40], [85, 42], [76, 33]]), INK.steel, { tone: 0.8 });
+  p.place(0.78, 3, 0);
+  charlemagneBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4.2), INK.iron, { tone: 0.6, detail: ringMail }).paint(ellipse(51, 68, 5.8, 3.4), INK.iron, { tone: 0.8 });
+  p.place(0.78, 3, 0);
+  charlemagneHead(p, team);
+  p.place();
+  // 주아외즈
+  p.paint(shape([[73, 34], [78, 35], [90, 5], [89, 0], [84, 3]], { round: 0.4 }), INK.steel, { tone: 1.2 }).line(INK.steel, 1, 76, 33, 87, 5, 1);
+  p.paint(limb(69, 34, 2, 81, 39, 2), INK.bronze, { tone: 1.3 }).paint(limb(74, 38, 1.8, 72, 44, 1.8), INK.bronze, { tone: 1 }).paint(ellipse(71, 46, 2.8, 2.6), INK.bronze, { tone: 1.4 });
+  p.paint(limb(53, 43, 4.6, 70, 44, 3.8), INK.iron, { tone: 0.7, detail: ringMail }).paint(ellipse(73, 41, 3.8, 3.6), INK.iron, { tone: 0.9 });
+  // 이름 글자를 십자로 모은 둥근 방패
+  p.paint(ellipse(32, 55, 13.4, 14.2), INK.bronze, { tone: 0.8 }).paint(ellipse(32, 55, 11.2, 12), team, { tone: 0.3 });
+  p.paint(limb(32, 45, 1, 32, 65, 1), INK.bronze, { tone: 1.2 }).paint(limb(23, 55, 1, 41, 55, 1), INK.bronze, { tone: 1.2 });
+  p.paint(shape([[32, 50], [37, 55], [32, 60], [27, 55]], { round: 0 }), INK.bronze, { tone: 1.3 }).paint(ellipse(32, 55, 2, 2), team, { tone: 0 });
+}
+
 export const HEROES = {
+  charlemagne: {
+    draw: charlemagne,
+    bust(p, team) {
+      charlemagneBody(p, team);
+      charlemagneHead(p, team);
+    },
+    // 카롤루스의 이름을 십자로 모은 서명. 문서마다 그가 가운데 획만 그어 완성했다.
+    flag: { ink: INK.karling, edge: INK.bronze, mark: ['...##....', '...#.#...', '...##....', '...#.#...', '#.#.#.##.', '##.#.##..', '#.#.#..#.', '....#.##.', '...#.....', '...#.....', '...###...'] },
+  },
   chandragupta: {
     draw: chandragupta,
     bust(p, team) {

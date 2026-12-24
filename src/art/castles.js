@@ -311,8 +311,54 @@ STYLES.indic = {
   ],
 };
 
+// 옛 게르만과 슬라브, 아바르의 흙벽 요새: 흙을 돋운 둑 위에 끝을 깎은 통나무를 박고, 긴 초가집을 둔다.
+const turf = (x, y) => (speck(Math.floor(x / 2), Math.floor(y / 2), 12) - 0.5) * 1.6;
+const roofed = (p, x, y, half, height) => p.paint(poly([[x - half, y + height], [x - half * 0.72, y], [x + half * 0.72, y], [x + half, y + height]], { tilt: -0.35 }), INK.sand, { tone: -0.1, detail: thatch })
+  .paint(limb(x - half * 0.74, y, 2, x + half * 0.74, y, 2), INK.leather, { tone: 0.8 });
+STYLES.timber = {
+  ink: INK.leather,
+  tone: 0,
+  detail: logs,
+  merlon: (p, x) => { for (const dx of [0, 5.5]) p.paint(poly([[x + dx - 1, 29], [x + dx - 1, 17 - (dx ? 3 : 0)], [x + dx + 1.4, 10 - (dx ? 3 : 0)], [x + dx + 3.8, 17 - (dx ? 3 : 0)], [x + dx + 3.8, 29]]), INK.leather, { tone: 0.5 }); },
+  band(p) {
+    p.paint(flat(0, 34, SIZE, 4, -0.2), INK.leather, { tone: 1, detail: (x) => (Math.floor(x) % 16 < 2 ? -1.6 : 0) });
+    p.paint(flat(0, 66, SIZE, 30, -0.3), INK.leaf, { tone: 0.4, detail: turf });
+  },
+  tower(p, x) {
+    for (const dx of [2, 20]) p.paint(flat(x + dx, 14, 4, 76), INK.leather, { tone: 0.7 });
+    p.paint(flat(x + 1, 40, 24, 50), INK.leather, { tone: 0.2, detail: logs }).paint(flat(x + 5, 20, 16, 12), INK.black, { tone: 0.2 });
+    p.paint(flat(x - 1, 30, 28, 8, -0.3), INK.leather, { tone: 0.8, detail: planks });
+    gable(p, x + 13, 0, 17, 17, INK.sand);
+    p.line(INK.leather, 2, x + 6, 44, x + 20, 62, 2).line(INK.leather, 2, x + 20, 44, x + 6, 62, 2);
+  },
+  gate(p, x) {
+    for (const dx of [-21, 14]) p.paint(flat(x + dx, 10, 7, 80), INK.leather, { tone: 0.6 }).paint(ellipse(x + dx + 3.5, 10, 5, 5), INK.cream, { tone: -0.2 });
+    p.paint(flat(x - 23, 22, 46, 9, -0.3), INK.leather, { tone: 0.9, detail: planks });
+    p.paint(flat(x - 14, 31, 28, 59), INK.leather, { tone: -0.5, detail: planks });
+    p.line(INK.leather, -1, x, 32, x, 89).line(INK.leather, 2, x - 13, 36, x + 13, 84, 2);
+    for (const y of [44, 74]) p.paint(flat(x - 14, y, 28, 3), INK.iron, { tone: 0.6 });
+  },
+  houses: [
+    // 우두머리의 긴 집. 지붕 끝에 짐승 머리를 엇갈려 세웠다.
+    (p) => {
+      p.paint(flat(14, 52, 68, 35), INK.leather, { tone: 0.1, detail: logs });
+      roofed(p, 48, 18, 44, 38);
+      for (const dx of [-1, 1]) p.line(INK.leather, 3, 48 + dx * 31, 20, 48 + dx * 37, 8, 3).paint(ellipse(48 + dx * 38, 7, 4, 3), INK.leather, { tone: 1 });
+      p.paint(flat(41, 60, 14, 27), INK.leather, { tone: -0.7, detail: planks });
+      for (const x of [24, 72]) p.paint(ellipse(x, 68, 6, 6), INK.saxon, { tone: 0.4 }).paint(ellipse(x, 68, 2, 2), INK.iron, { tone: 1 });
+    },
+    // 작은 초가집과 장작더미
+    (p) => {
+      p.paint(flat(18, 58, 44, 29), INK.adobe, { tone: -0.4, detail: (x, y) => ((Math.floor(x / 4) + Math.floor(y / 3)) % 2 ? -0.5 : 0.3) });
+      roofed(p, 40, 28, 30, 33);
+      p.paint(flat(34, 66, 11, 21), INK.leather, { tone: -0.5, detail: planks });
+      for (const [x, y] of [[68, 82], [76, 82], [84, 82], [72, 75], [80, 75], [76, 68]]) p.paint(ellipse(x, y, 4.4, 4.2), INK.leather, { tone: 0.6 }).paint(ellipse(x, y, 2.2, 2), INK.cream, { tone: 0 });
+    },
+  ],
+};
+
 // 성 안의 자리에 돌려 쓰는 건물 번호. 큰 건물(0)은 드물고 집은 흔하다.
-export const HOUSES = { west: [0, 1, 2, 2], classic: [0, 1, 1, 1], islam: [0, 1, 1], levant: [0, 1, 1, 1], indic: [0, 1, 1, 1] };
+export const HOUSES = { west: [0, 1, 2, 2], classic: [0, 1, 1, 1], islam: [0, 1, 1], levant: [0, 1, 1, 1], indic: [0, 1, 1, 1], timber: [0, 1, 1, 1] };
 
 // sides는 이웃 여덟 칸(위부터 시계 방향), pick은 건물 번호다.
 export function castle(sides, name, pick = 0) {

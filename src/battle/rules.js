@@ -161,6 +161,13 @@ export const SIDES = {
   // 찬드라굽타 편. 마케도니아와 시리아는 앞의 열전과 같은 진영을 쓴다
   maurya: { name: '마우리아' },
   nanda: { name: '난다' },
+  // 카롤루스 편. 살라딘 편의 프랑크(십자군)와 다른 진영이다. 아키텐은 리처드 편과 같은 진영을 쓴다
+  karling: { name: '프랑크 왕국' },
+  saxon: { name: '작센' },
+  lombard: { name: '랑고바르드' },
+  saracen: { name: '사라센' },
+  wilzi: { name: '빌치' },
+  avar: { name: '아바르' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
