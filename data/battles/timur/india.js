@@ -89,8 +89,8 @@ export const gangesDay = fight('갠지스, 하루 세 번', 'india', `
   f.....rr...fff
   ff.....r..mmmm`, {
   name: '갠지스의 사람들', names: { infantry: '강가의 보병', cavalry: '강가의 기병', archer: '배 위의 활잡이', spear: '강가의 창병' },
-  me: [['timur', 2, 4], ['allahdadT', 3, 5]],
-  foe: [['mubarakKh', 9, 4, 7], ['malikShaykha', 12, 3, 6], ['archer', 7, 3, 0, 'guard'], ['archer', 6, 5, 0, 'guard'], ['archer', 7, 6, 0, 'guard'], ['cavalry', 8, 3], ['cavalry', 8, 5], ['infantry', 10, 3], ['infantry', 10, 5], ['spear', 11, 4, 0, 'guard'], ['cavalry', 12, 5]],
+  me: [['timur', 1, 4], ['allahdadT', 3, 5]],
+  foe: [['mubarakKh', 11, 4, 5], ['malikShaykha', 12, 3, 6], ['archer', 7, 3, 0, 'guard'], ['archer', 6, 5, 0, 'guard'], ['archer', 7, 6, 0, 'guard'], ['cavalry', 8, 3], ['cavalry', 8, 5], ['infantry', 10, 3], ['infantry', 10, 5], ['spear', 10, 4, 0, 'guard'], ['cavalry', 12, 5]],
   size: [6, 8], spots: [[3, 4], [2, 5], [3, 3], [2, 3], [3, 6], [2, 6]], choose: 'pirMuhammadJ nuruddinT shahMalikT khalilSultanT sulaymanShahT jahanshahB barakaS fazlullahT mubashirB tollun',
   win: 'mubarakKh malikShaykha', bonus: 14,
   turns: [
