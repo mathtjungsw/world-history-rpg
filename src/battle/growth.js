@@ -1,3 +1,4 @@
+import { applyLesson } from './lessons.js';
 // 레벨과 경험치. 플레이어의 장수만 경험치를 얻고, 적은 정해진 레벨로 싸운다.
 export const EXP = {
   level: 300, // 레벨 하나에 필요한 경험치
@@ -39,6 +40,7 @@ export function gainExp(unit, exp) {
   const levels = Math.floor(unit.exp / EXP.level);
   unit.exp -= levels * EXP.level;
   unit.level += levels;
+  if (levels) applyLesson(unit, unit.level - levels);
   const { troops, ...rest } = unit.growth;
   unit.maxTroops += troops * levels;
   for (const name of Object.keys(rest)) unit[name] += rest[name] * levels;

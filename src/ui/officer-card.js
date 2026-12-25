@@ -1,3 +1,4 @@
+import { LESSON_LEVEL, learned, lessonNote, reward } from '../battle/lessons.js';
 import { advances, classNameOf, promotion } from '../battle/promotion.js';
 import { EXP } from '../battle/growth.js';
 import { fillArt, portraitName } from '../art/index.js';
@@ -22,6 +23,7 @@ export function makeCard(tag, unit, badge) {
     `${classNameOf(unit)} · 레벨\u00a0${unit.level} · 병력\u00a0${unit.maxTroops}`,
     `공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
     ...(tactics.length ? [`책략 ${tactics.join(', ')}`] : []),
+    ...(unit.lesson ? [lessonNote(unit)] : []),
   ];
   text.append(name, ...notes.map((note) => {
     const small = document.createElement('small');
@@ -80,6 +82,12 @@ export function showGrowth(dialog, rows) {
       line.className = 'rank-note';
       line.textContent = (ranks.length ? '승급! ' + ranks.join(' → ') : path.name) + ' · ' + path.note;
       item.append(line);
+    }
+    if (learned(unit, from)) {
+      const skill = document.createElement('small');
+      skill.className = 'rank-note';
+      skill.textContent = '레벨 ' + LESSON_LEVEL + ' · ' + reward(unit) + ' · 전투당 ' + unit.tacticMax[unit.lesson.key] + '회';
+      item.append(skill);
     }
     if (levels) {
       item.className = 'promoted';

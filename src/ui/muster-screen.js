@@ -128,7 +128,7 @@ export function createMusterScreen({ officers, elements, onMenu }) {
       const own = data.sides[0];
       heading.textContent = data.title;
       rule.textContent = [`${muster.scale} · 장수 ${muster.least}~${muster.most}명`, data.goal].join('\n');
-      const build = place => createUnit(place, officers, roster, shipIn(data, place));
+      const build = place => createUnit(place, officers, roster, shipIn(data, place), true);
       const fixed = muster.must.map(build);
       const units = muster.choose.map(build);
       const visitors = new Set(muster.choose.filter(p => p.guest).map(p => p.officer));

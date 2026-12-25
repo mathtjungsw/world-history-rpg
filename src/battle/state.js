@@ -1,3 +1,4 @@
+import { training } from './lessons.js';
 import { statsAt } from './growth.js';
 import { deploy, recommended } from './muster.js';
 import { SIDES, TACTICS, TERRAIN, TYPES, shipOf } from './rules.js';
@@ -30,7 +31,8 @@ export const canEnter = (state, unit, cell) => {
 export const shipIn = (data, place) => (data.sea && !place.ashore ? data.ship ?? 'panok' : null);
 
 // 전투 자료의 한 줄로 부대를 만든다. roster는 createBattle과 같다. ship: 배를 탔으면 흔히 타는 배. 자리에 배(place.ship)를 적으면 그 배를 탄다.
-export function createUnit(place, officers, roster = {}, ship = null) {
+// ally는 새로 출전하는 아군과 아군 능력치를 표시하는 미리보기에서만 켠다.
+export function createUnit(place, officers, roster = {}, ship = null, ally = false) {
   const officer = officers[place.officer];
   if (!officer) throw new Error(`없는 장수: ${place.officer}`);
   const least = place.level ?? officer.level ?? 1;
@@ -57,7 +59,9 @@ export function createUnit(place, officers, roster = {}, ship = null) {
     attack: stats.attack,
     defense: stats.defense,
     intellect: stats.intellect,
-    tactics: { ...officer.tactics },
+    ...(ally && !officer.soldier && officer.growth
+      ? training(place.officer, officer, level)
+      : { tactics: { ...officer.tactics } }),
     ai: place.ai ?? 'advance', // hold: 적이 닿을 거리에 올 때까지 자리를 지킨다. guard: 자리를 떠나지 않는다
     confused: false,
     movedFrom: null,
@@ -91,7 +95,7 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
   if (state.rows.some((row) => row.length !== state.rows[0].length)) throw new Error('맵의 줄 길이가 다르다');
 
   for (const place of deploy(data, officers, picked)) {
-    const unit = createUnit(place, officers, place.side === data.sides[0] ? roster : {}, shipIn(data, place));
+    const unit = createUnit(place, officers, place.side === data.sides[0] ? roster : {}, shipIn(data, place), place.side === data.sides[0]);
     if (!TYPES[unit.type]) throw new Error(`${unit.id}: 없는 병과`);
     if (!state.sides.includes(unit.side)) throw new Error(`${unit.id}: 없는 진영`);
     if (Object.keys(unit.tactics).some((name) => !TACTICS[name])) throw new Error(`${unit.id}: 없는 책략`);

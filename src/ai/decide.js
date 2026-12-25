@@ -1,3 +1,4 @@
+import { autoAvailable } from '../battle/lessons.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
 import { reachable, travelCosts } from '../battle/movement.js';
 import { canAct } from '../battle/actions.js';
@@ -78,7 +79,8 @@ function optionsHere(state, id, weight) {
       score: damageScore(state, target, damage, weight) - counter * weight.counter,
     };
   });
-  const tactics = Object.keys(getUnit(state, id).tactics).flatMap((name) =>
+  const unit = getUnit(state, id);
+  const tactics = Object.keys(unit.tactics).filter(name => autoAvailable(unit, name)).flatMap((name) =>
     tacticTargets(state, id, name).map((target) => ({
       action: { type: 'tactic', name, target: target.id },
       score: tacticScore(state, id, name, target, weight),

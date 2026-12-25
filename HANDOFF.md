@@ -14,6 +14,13 @@
 
 ## 작업 기록
 
+### 2026-12-26 Codex 13차 책략 성장
+
+- src/battle/lessons.js, state.js, growth.js, src/ai/decide.js와 UI 5종, sw.js를 갱신했다. 새 아군 장수만 lesson과 tacticMax를 가진다. 기존 tactics는 남은 횟수다. 구형 진행 전투에 lesson을 소급해 넣지 않는다. 자동 전투는 성장분 1회를 남긴다.
+- 새 장수는 기존 자료만으로 역할을 판정한다. 별도 지정은 specialties에 추가한다. 기존 장수 자료·적·병사·위력·사거리·대상 규칙은 유지했다.
+- tests/lessons.test.js 포함 관련 117개 통과. tools/baseline.mjs로 12차와 1,881전 기록 일치. 전체 npm test는 별도로 실행하지 않았다. Chrome 모의 화면 320×568, 390×844, 844×390, 1366×768에서 풍읍 전투 확인. 번쾌 화계·유방 회복 성장 및 회복 3/3 → 직접 사용 → 새로고침 후 2/3을 확인했다. 실제 휴대폰과 직접 지휘 전 열전 난이도는 미검증이다.
+- 다음 14차는 일반 공격 범위 비교다.
+
 ### 2026-12-26 Codex 12차 고정 승급
 
 - 얀 소비에스키 병합본 2a50bf0 기준. src/battle/promotion.js에서 장수의 기본 병종과 실제 레벨로 20·50 승급을 계산한다. src/render/map-view.js와 src/ui의 출전·전황·도감·결과, style.css와 sw.js를 갱신했다. 저장·전투 판정·열전 자료를 유지했다.

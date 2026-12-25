@@ -1,8 +1,9 @@
+import { countLabel, lessonNote } from '../battle/lessons.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { experienceMeter } from './officer-card.js';
 import { dangerCells, ground } from '../battle/overview.js';
 import { inBattle, unitAt } from '../battle/state.js';
-import { TACTICS, TYPES } from '../battle/rules.js';
+import { TYPES } from '../battle/rules.js';
 import { canLearn } from '../battle/growth.js';
 import { fillArt, portraitName } from '../art/index.js';
 
@@ -152,10 +153,10 @@ export function createTactics(canvas, stage, view, inspect) {
       el('.unit-card p').textContent = (u.side === player ? '아군' : '적군') + ' · ' + classNameOf(u) + ' Lv.' + u.level;
       el('.vitals').textContent = '병력 ' + u.troops + ' / ' + u.maxTroops;
       const path = promotion(u);
-      const skills = Object.entries(u.tactics).map(([id,n]) => TACTICS[id].name + ' ' + n + '회');
+      const skills = Object.keys(u.tactics).map(id => countLabel(u, id));
       const route = el('.rank-route');
       route.hidden = !path;
-      route.textContent = path ? [path.route, path.detail, skills.length ? '남은 책략 · ' + skills.join(', ') : ''].filter(Boolean).join('\n') : '';
+      route.textContent = path ? [path.route, path.detail, lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : ''].filter(Boolean).join('\n') : '';
       el('.training').hidden = !canLearn(state,u);
       if (canLearn(state,u)) el('.training').replaceChildren(experienceMeter(u));
       el('progress').max = u.maxTroops;

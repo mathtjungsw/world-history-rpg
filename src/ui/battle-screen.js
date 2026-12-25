@@ -1,3 +1,4 @@
+import { countLabel, learned, reward } from '../battle/lessons.js';
 import { advances, classNameOf, promotion } from '../battle/promotion.js';
 import { showGrowth } from './officer-card.js';
 import { createTactics } from './tactics.js';
@@ -163,7 +164,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     };
     return [
       button('attack', '공격'),
-      ...Object.entries(unit.tactics).filter(([, left]) => left).map(([name, left]) => button(name, `${TACTICS[name].name} ${left}`)),
+      ...Object.keys(unit.tactics).map(name => button(name, countLabel(unit, name))),
       { label: '대기', run: () => act(unit.id, { type: 'wait' }) },
       ...(unit.movedFrom ? [{ label: '이동 취소', run: cancel }] : []),
     ];
@@ -433,8 +434,11 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       const unit = getUnit(state, id);
       if (!levels) continue;
       sound.play('level', pace());
-      const ranks = advances(unit, unit.level - levels);
-      await Promise.all([popup(unit, ranks.length ? ranks.at(-1) + ' 승급!' : `레벨 ${unit.level}!`, 'note'), showEffect('level', unit)]);
+      const from = unit.level - levels;
+      const ranks = advances(unit, from);
+      const label = ranks.length ? ranks.at(-1) + ' 승급!' : `레벨 ${unit.level}!`;
+      await Promise.all([popup(unit, label, 'note'), showEffect('level', unit)]);
+      if (learned(unit, from)) await popup(unit, reward(unit), 'note');
     }
   }
 

@@ -1,3 +1,4 @@
+import { lessonNote } from '../battle/lessons.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { experienceMeter } from './officer-card.js';
 import { fillArt, portraitName } from '../art/index.js';
@@ -16,7 +17,7 @@ export const FILTERS = [
 ];
 
 const marksOf = ({ owned, ally, foe, told }) => [told && '이야기에서 만남', owned && '내 장수', ally && !owned && '우리 편 해 봄', foe && '적으로 만남'].filter(Boolean);
-const unitOf = ({ id, side, level }, officers, roster) => createUnit({ officer: id, side, level }, officers, roster);
+const unitOf = ({ id, side, level, owned, ally }, officers, roster) => createUnit({ officer: id, side, level }, officers, roster, null, owned || ally);
 
 // 보이는 카드의 초상화만, 화면이 멈추지 않게 조금씩 나눠 그린다.
 export function drawWhenSeen(root, size = 48) {
@@ -149,6 +150,7 @@ export function profileOf(one, officers, owned, bios) {
       `레벨 ${unit.level}${one.owned ? ` · 경험치 ${unit.exp}/${EXP.level}` : ` (${one.ally ? '우리 편일 때' : '적일 때'} 가장 높던 레벨)`}`,
       `병력\u00a0${unit.maxTroops} · 공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
       `책략: ${tactics.join(', ') || '없음'}`,
+      ...(unit.lesson ? [lessonNote(unit)] : []),
     ]],
     ...(path ? [['승급', [
       path.name + ' · ' + path.note,
