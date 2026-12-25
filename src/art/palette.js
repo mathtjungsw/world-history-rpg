@@ -116,6 +116,10 @@ export const INK = {
   parthia: ramp('2c0f3a 4f2166 7a3b98 a566c4 cd9ce4 eed6f8'),
   hatra: ramp('3a2406 6a4310 a06c1c d29a36 efc877 fdebc2'),
   palmyra: ramp('3c0a20 6d1838 a42c56 d6547c f09ab2 fcd9e2'),
+  // 악비 편. 악가군의 붉은 비단, 제나라의 마른 풀빛, 동정호의 물빛
+  yuejia: ramp('3d0712 740f24 b31f3a df4c5a f48e8c ffd5cb'),
+  daqi: ramp('1f2410 3b4420 626f35 8f9c55 bcc688 e6ebc4'),
+  dongting: ramp('062a2c 0d4c4e 17797a 33a8a2 78d3c8 cff3ea'),
   khmer: ramp('3e0e02 762004 b43c08 e66414 fa9c4c fed6a6'),
   cham: ramp('062a2e 0a4a52 107884 22a8b2 66d2d2 bef0ec'),
   inca: ramp('4a0612 860e1e bc1c28 e4442e f88458 fdccaa'),

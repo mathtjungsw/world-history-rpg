@@ -199,6 +199,10 @@ export const SIDES = {
   parthia: { name: '파르티아' },
   hatra: { name: '하트라' },
   palmyra: { name: '팔미라' },
+  // 악비 편. 금나라는 칭기즈 칸 편과 같은 진영을 쓴다
+  yuejia: { name: '악가군' },
+  daqi: { name: '제' },
+  dongting: { name: '양요군' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

@@ -1807,6 +1807,47 @@ function zhuyuanzhang(p, team) {
   p.paint(curve([[20, 60], [38, 60], [36, 69], [29, 73], [22, 69]]), INK.horse, { tone: 0.7 }).paint(ellipse(29, 60, 9, 2.4), INK.black, { tone: 0.5 }).line(INK.horse, 4, 24, 65, 27, 69, 1);
 }
 
+// ---- 악비: 봉황 날개를 단 은빛 투구와 흰 술, 흰 망토와 은빛 비늘 갑옷, 앞으로 내지른 긴 쇠창, 등에 멘 활과 화살통, ‘악’ 자 깃발
+function yuefeiHead(p, team) {
+  p.paint(curve([[44, -2], [34, -9], [20, -8], [8, 1], [1, 14], [11, 10], [9, 20], [21, 11], [33, 7], [44, 6]]), INK.snow, { tone: 0.8, detail: plumeLine });
+  p.paint(curve([[31, 24], [22, 36], [21, 51], [32, 55], [39, 46], [40, 28]]), INK.steel, { tone: 0.2, detail: scales });
+  face(p);
+  // 둥글고 넓은 볼과 짧은 수염
+  p.paint(curve([[39, 41], [47, 46], [58, 46], [67, 41], [66, 50], [60, 55], [50, 54], [42, 49]]), INK.skin, { tone: 0.6 });
+  p.paint(limb(52, 43, 1.5, 44, 45, 1.1), INK.hair).paint(limb(58, 43, 1.5, 66, 44.6, 1.1), INK.hair);
+  beard(p, [[54, 49], [60, 49], [60, 56], [57, 61], [54, 56]]);
+  p.paint(curve([[28, 25], [30, 10], [40, 1], [50, -2], [60, 2], [67, 11], [69, 23], [48, 21]]), INK.steel, { tone: 0.8, detail: (x) => (Math.floor(x) % 8 === 0 ? -1.1 : 0.2) });
+  for (const [k, tone] of [[2, 0.1], [1, 0.6], [0, 1.1]]) p.paint(curve([[35 - k, 22], [25 - k * 2, 18 + k], [16 - k * 2, 7 + k * 5], [15 - k, -3 + k * 7], [25, 4 + k * 3], [35, 12 + k]]), INK.bronze, { tone, detail: plumeLine });
+  p.paint(curve([[63, 20], [73, 14], [79, 4], [79, -4], [71, 2], [63, 10]]), INK.bronze, { tone: 1.2 });
+  p.paint(limb(27, 26, 2.8, 70, 23, 2.8), INK.bronze, { tone: 0.9 }).paint(limb(49, -1, 2.4, 49, -8, 1.5), INK.bronze, { tone: 1.2 });
+  p.paint(ellipse(57, 13, 4, 4.6), team, { tone: 1.2 }).paint(ellipse(57, 12, 1.5, 1.7), INK.snow, { tone: 1.2 });
+}
+function yuefeiBody(p, team) {
+  body(p, team, INK.steel);
+  p.paint(curve([[34, 47], [62, 47], [66, 58], [63, 69], [33, 69], [30, 58]]), INK.steel, { tone: 0.5, detail: scales });
+  p.paint(ellipse(42, 57, 5.2, 5), INK.bronze, { tone: 0.7 }).paint(ellipse(56, 57, 5.2, 5), INK.bronze, { tone: 1.1 }).paint(ellipse(42, 57, 2, 2), INK.black, { tone: 0.6 }).paint(ellipse(56, 57, 2, 2), INK.black, { tone: 0.6 });
+  p.paint(curve([[35, 47], [48, 53], [62, 46], [64, 50], [48, 58], [33, 51]]), INK.snow, { tone: 0.9 }).paint(limb(33, 67, 2.8, 64, 67, 2.8), team, { tone: 0.9 }).paint(ellipse(49, 67, 3.6, 3.4), INK.bronze, { tone: 1.2 });
+}
+function yuefei(p, team) {
+  p.paint(curve([[36, 36], [22, 38], [8, 47], [-4, 62], [4, 62], [1, 74], [14, 67], [28, 65]]), INK.snow, { tone: 0.3, detail: (x, y) => (Math.floor(x + y) % 8 === 0 ? -1 : 0.1) });
+  // 등에 멘 활과 화살통
+  p.paint(limb(24, 58, 3.6, 31, 42, 3.8), INK.leather, { tone: 0.6 }); for (const [x, y] of [[27, 32], [31, 30], [35, 32]]) p.line(INK.leather, 4, 31, 42, x, y, 1).paint(ellipse(x, y, 1.8, 2.8), team, { tone: 1.1 });
+  horse(p, team, INK.black, { mane: INK.black, socks: INK.snow, cloth: INK.snow });
+  p.paint(limb(68, 58, 1.6, 77, 49, 1.6), team, { tone: 0.8 }); for (const [x, y] of [[69, 60], [74, 55]]) p.paint(ellipse(x, y, 3, 3.8), team, { tone: 1 });
+  p.place(0.78, 3, 1);
+  yuefeiBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.steel, { tone: 0.3, detail: scales }).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.6 });
+  p.place(0.78, 3, 1);
+  yuefeiHead(p, team);
+  p.place();
+  // 비스듬히 치켜든 긴 쇠창
+  p.paint(limb(57, 78, 1.8, 87, 6, 1.8), INK.iron, { tone: 1.2 }).paint(shape([[92, -7], [92.6, 3], [87, 12], [83.4, 3]], { round: 0.4 }), INK.steel, { tone: 1.4 });
+  p.paint(curve([[82, 12], [89, 13], [93, 22], [88, 21], [86, 28], [82, 21], [77, 24]]), INK.snow, { tone: 1, detail: plumeLine });
+  p.paint(limb(37, 43, 4.8, 38, 50, 4), INK.steel, { tone: 0.2, detail: scales }).paint(ellipse(41, 52, 3.4, 3.3), INK.skin, { tone: 0.5 });
+  p.paint(limb(53, 43, 4.8, 67, 45, 4), team, { tone: 0.6 }).paint(limb(62, 44.4, 4.2, 66, 45, 4), INK.bronze, { tone: 1 }).paint(ellipse(71.4, 43, 3.7, 3.6), INK.skin, { tone: 0.6 });
+}
+
 // ---- 순디아타: 사자 갈기를 두른 사냥꾼의 모자, 진흙 물감 옷, 금 목걸이와 가죽 부적, 흰 수탉의 발톱을 박은 화살, 휘어진 쇠 지팡이, 사자 깃발
 // 사자는 ‘자타’라는 이름, 쇠 지팡이와 화살은 노래에서 왔고, 옷과 말은 게임용 각색이다.
 
@@ -2613,6 +2654,15 @@ export const HEROES = {
     },
     // 은화에 새긴, 성벽 모양의 관과 그 위의 둥근 공
     flag: { ink: INK.sasan, edge: INK.bronze, mark: ['...###...', '..#####..', '..#####..', '...###...', '#..#.#..#', '##.###.##', '#########', '#.#.#.#.#', '#########', '.........', '#########'] },
+  },
+  yuefei: {
+    draw: yuefei,
+    bust(p, team) {
+      yuefeiBody(p, team);
+      yuefeiHead(p, team);
+    },
+    // 붉은 비단에 수놓은 ‘악(岳)’ 자
+    flag: { ink: INK.yuejia, edge: INK.bronze, mark: ['....###..', '.###.....', '.#.......', '.######..', '.#...#...', '.#...#...', '#########', '....#....', '#...#...#', '#...#...#', '#########'] },
   },
   jayavarman: {
     draw: jayavarman,
