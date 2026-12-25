@@ -10,7 +10,7 @@ import { hairline, robe, strands } from './portrait-parts.js';
 
 // ---- 옷
 
-export const key = (x, y) => ((Math.floor(x / 2) + Math.floor(y / 2)) % 3 === 0 ? 1.5 : -0.5);
+const key = (x, y) => ((Math.floor(x / 2) + Math.floor(y / 2)) % 3 === 0 ? 1.5 : -0.5);
 // 깃과 앞섶에 무늬 띠를 두른 춘추시대의 긴 옷
 export const deep = (cloth, trim) => (p, team) => {
   robe(p, cloth ?? team);
@@ -84,20 +84,20 @@ export const scale = (p) => {
   for (const [x, y] of [[71, 55], [96, 52]]) p.line(INK.leather, 3, x, y, x - 5, y + 15, 1).line(INK.leather, 3, x, y, x + 5, y + 15, 1).paint(curve([[x - 7, y + 15], [x + 7, y + 15], [x + 3, y + 20], [x - 3, y + 20]]), INK.bronze, { tone: 1 });
 };
 // 짧은 비수
-export const dagger = (p) => p.paint(shape([[82, 46], [86, 56], [85, 74], [80, 74], [79, 56]], { round: 0.5 }), INK.steel, { tone: 1 }).paint(limb(76, 75, 2, 89, 75, 2), INK.bronze, { tone: 1 }).paint(limb(82, 77, 2.4, 82, 88, 2.4), INK.rome, { tone: 0.7 });
+const dagger = (p) => p.paint(shape([[82, 46], [86, 56], [85, 74], [80, 74], [79, 56]], { round: 0.5 }), INK.steel, { tone: 1 }).paint(limb(76, 75, 2, 89, 75, 2), INK.bronze, { tone: 1 }).paint(limb(82, 77, 2.4, 82, 88, 2.4), INK.rome, { tone: 0.7 });
 // 과: 자루에 가로로 날을 끼운 창
 export const halberd = (p) => p.paint(limb(84, 8, 1.8, 81, 102, 1.8), INK.leather, { tone: 0.6 }).paint(curve([[88, 12], [70, 13], [58, 20], [70, 20], [80, 20], [79, 32], [85, 32], [88, 20]]), INK.bronze, { tone: 1.1 }).paint(shape([[84, -4], [88, 5], [85, 12], [81, 5]], { round: 0.7 }), INK.bronze, { tone: 1.2 });
 const banner = (ink) => (p) => p.paint(limb(80, 6, 1.6, 84, 102, 1.6), INK.leather, { tone: 0.7 }).paint(curve([[80, 6], [92, 2], [99, 8], [98, 36], [90, 33], [82, 37]]), ink, { tone: 0.6, detail: key });
 export const axe = (p) => p.paint(limb(86, 20, 2, 80, 102, 2), INK.leather, { tone: 0.6 }).paint(curve([[84, 22], [70, 18], [66, 34], [71, 46], [83, 38]]), INK.steel, { tone: 0.7 });
 const club = (p) => p.paint(limb(86, 24, 6.4, 81, 52, 4.4), INK.leather, { tone: 0.6 }).paint(limb(81, 52, 2.8, 79, 100, 2.4), INK.leather, { tone: 0.3 }).paint(limb(80, 30, 1.6, 92, 34, 1.6), INK.bronze, { tone: 1 });
 // 제사 고기를 담은 굽 높은 그릇
-export const dou = (p) => p.paint(ellipse(82, 64, 13, 6), INK.bronze, { tone: 0.8 }).paint(curve([[73, 62], [78, 52], [89, 52], [92, 62]]), INK.jujube, { tone: 0.9, detail: (x, y) => (Math.floor(x + y) % 5 === 0 ? 1 : -0.2) }).paint(limb(82, 68, 2.4, 82, 82, 2.4), INK.bronze, { tone: 0.6 }).paint(ellipse(82, 84, 9, 3.4), INK.bronze, { tone: 0.8 });
+const dou = (p) => p.paint(ellipse(82, 64, 13, 6), INK.bronze, { tone: 0.8 }).paint(curve([[73, 62], [78, 52], [89, 52], [92, 62]]), INK.jujube, { tone: 0.9, detail: (x, y) => (Math.floor(x + y) % 5 === 0 ? 1 : -0.2) }).paint(limb(82, 68, 2.4, 82, 82, 2.4), INK.bronze, { tone: 0.6 }).paint(ellipse(82, 84, 9, 3.4), INK.bronze, { tone: 0.8 });
 // 띠풀 한 묶음
-export const reeds = (p) => { for (let i = 0; i < 7; i += 1) p.paint(limb(80 + (i - 3) * 1.4, 92, 1.3, 80 + (i - 3) * 4.4, 50 - (i % 3) * 5, 0.9), INK.bamboo, { tone: i % 2 ? 0.8 : 0.2 }); p.paint(limb(73, 78, 2.2, 87, 78, 2.2), INK.rome, { tone: 0.9 }); };
+const reeds = (p) => { for (let i = 0; i < 7; i += 1) p.paint(limb(80 + (i - 3) * 1.4, 92, 1.3, 80 + (i - 3) * 4.4, 50 - (i % 3) * 5, 0.9), INK.bamboo, { tone: i % 2 ? 0.8 : 0.2 }); p.paint(limb(73, 78, 2.2, 87, 78, 2.2), INK.rome, { tone: 0.9 }); };
 const lotus = (p) => { p.paint(limb(80, 98, 1.4, 84, 72, 1.4), INK.leaf, { tone: 0.5 }); for (const turn of [-44, 44, -20, 20, 0]) p.paint(ellipse(84 + turn * 0.16, 64 + Math.abs(turn) * 0.05, 4, 10, turn), INK.persia, { tone: 1.1 }); };
 const crane = (p) => p.paint(curve([[78, 100], [80, 82], [90, 74], [88, 60], [80, 52], [84, 48], [93, 58], [96, 76], [92, 92]]), INK.snow, { tone: 0.8 }).paint(ellipse(81, 49, 5, 4), INK.snow, { tone: 1 }).paint(ellipse(81, 46, 3, 1.6), INK.rome, { tone: 1 }).paint(limb(77, 50, 1.4, 66, 53, 0.9), INK.leather, { tone: 0.6 }).dot(INK.black, 0, 80, 48, 2, 2);
-export const salt = (p) => p.paint(shape([[66, 78], [98, 76], [94, 102], [70, 102]], { round: 0.4 }), INK.bamboo, { tone: 0.4, detail: (x, y) => (Math.floor(x + y) % 5 === 0 ? -1 : 0.2) }).paint(curve([[67, 79], [74, 69], [84, 66], [92, 69], [97, 77]]), INK.snow, { tone: 1 });
-export const rope = (p) => p.paint(limb(12, 92, 3, 84, 84, 3), INK.bamboo, { tone: 0.6, detail: (x) => (Math.floor(x) % 5 === 0 ? -1.4 : 0.2) });
+const salt = (p) => p.paint(shape([[66, 78], [98, 76], [94, 102], [70, 102]], { round: 0.4 }), INK.bamboo, { tone: 0.4, detail: (x, y) => (Math.floor(x + y) % 5 === 0 ? -1 : 0.2) }).paint(curve([[67, 79], [74, 69], [84, 66], [92, 69], [97, 77]]), INK.snow, { tone: 1 });
+const rope = (p) => p.paint(limb(12, 92, 3, 84, 84, 3), INK.bamboo, { tone: 0.6, detail: (x) => (Math.floor(x) % 5 === 0 ? -1.4 : 0.2) });
 
 export const GUANYIWU = {
   // 제나라

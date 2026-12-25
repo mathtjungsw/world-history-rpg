@@ -360,7 +360,7 @@ test('저장 칸: 저절로 저장되는 자리와 열전이 다른 저장에 �
 test('열전 목록: 이름과 초상화가 있고, 이미 올린 저장 이름을 그대로 쓴다', () => {
   for (const { id, name } of chronicles) assert.equal(officers[id].name, name);
   for (const { name, years, era, place, about } of chronicles) {
-    assert.match(years, /^([^~]*\d+\??|\?)~\d+년|^\?~\?, \d+년에 활약$/, name);
+    assert.match(years, /^([^~]*\d+\??|\?)~(기원전 )?\d+년|^\?~\?, \d+년에 활약$/, name);
     for (const line of [era, place, about]) assert.ok(line && line.length <= 45, `${name}: ${line}`);
   }
   const ready = chronicles.filter((one) => one.steps);

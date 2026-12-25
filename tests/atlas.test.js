@@ -23,12 +23,12 @@ test('세계지도: 땅 자료가 온 세계를 덮고, 이름난 곳의 땅과 
 
 test('열전의 해와 자리: 태어나고 죽은 해가 소개 글과 같고, 자리가 땅에서 가깝다', () => {
   for (const { name, years, life: [born, died], home } of chronicles) {
-    // 태어난 해만 모르면 ‘?~660년’처럼 적는다
+    // 태어난 해만 모르면 ‘?~660년’, ‘?~기원전 257년’처럼 적는다
     const told = years.match(/\d+/g).map(Number);
     // 두 해를 다 모르면 ‘?~?, 612년에 활약’처럼 활약한 해를 적고, 그 해가 막대 안에 든다
     if (years.startsWith('?~?')) assert.ok(born <= told[0] && told[0] <= died, name);
     else assert.deepEqual((years.startsWith('?') ? [died] : [born, died]).map(Math.abs), told, name);
-    assert.equal(born < 0, years.startsWith('기원전'), name);
+    assert.equal(born < 0, years.replace('?~', '').startsWith('기원전'), name);
     assert.ok(born < died, name);
     assert.ok(home.name, name);
     assert.ok([-1, 0, 1].some((x) => [-1, 0, 1].some((y) => isLand(home.lon + x, home.lat + y))), name);

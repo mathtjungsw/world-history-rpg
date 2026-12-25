@@ -3,7 +3,7 @@ import { curve, ellipse, limb, shape } from './pixels.js';
 import { javelins, whip } from './portraits-belisarius.js';
 import { bare, bow, cap, folded, pole } from './portraits-caocao.js';
 import { person } from './portraits-goryeo.js';
-import { axe, band, bronze, coiffure, dagger, deep, halberd, hemp, hood, hook, lacquer, motherHair, reeds, rope } from './portraits-guanyiwu.js';
+import { axe, band, bronze, coiffure, deep, halberd, hemp, hood, hook, lacquer, motherHair } from './portraits-guanyiwu.js';
 import { both, scaled } from './portraits-gimyusin.js';
 import { blade, bowl, cup, kingCrown, map, slips, tall } from './portraits-hanxin.js';
 import { scarred, sword, wrinkles } from './portraits-saladin.js';
