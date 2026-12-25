@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { officers } from '../data/officers.js';
 import { attack, endTurn, useTactic } from '../src/battle/actions.js';
-import { EXP, expFor, levelRate, levelUps, rosterOf, statsAt } from '../src/battle/growth.js';
+import { EXP, growthReport, expFor, levelRate, levelUps, rosterOf, statsAt } from '../src/battle/growth.js';
 import { createBattle, getUnit } from '../src/battle/state.js';
 
 const growth = { troops: 100, attack: 5, defense: 5, intellect: 5 };
@@ -93,4 +93,13 @@ test('장수 자료: 모두 성장값이 있고, 자료에 적은 레벨에서 �
     assert.ok(Object.values(officer.growth).every((value) => value > 0), officer.name);
     assert.equal(statsAt(officer, officer.level ?? 1).attack, officer.attack);
   }
+});
+
+test('성장 보고는 같은 이름의 장수를 구별하고 이전 경험치와 퇴각을 반영한다', () => {
+  const state = make([['a','hero','han',0],['b','sage','han',1],['c','hero','chu',3]],{hero:{level:1,exp:280}});
+  const [a,b] = state.units;
+  Object.assign(a,{level:2,exp:13,troops:0});
+  Object.assign(b,{name:a.name,exp:10});
+  const rows = growthReport(state,{hero:{level:1,exp:280}});
+  assert.deepEqual(rows.map(r=>[r.unit.id,r.from,r.exp]),[['a',1,33],['b',1,10]]);
 });

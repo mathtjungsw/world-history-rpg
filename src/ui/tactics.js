@@ -1,7 +1,8 @@
+import { experienceMeter } from './officer-card.js';
 import { dangerCells, ground } from '../battle/overview.js';
 import { inBattle, unitAt } from '../battle/state.js';
 import { TYPES } from '../battle/rules.js';
-import { canLearn, EXP } from '../battle/growth.js';
+import { canLearn } from '../battle/growth.js';
 import { fillArt, portraitName } from '../art/index.js';
 
 const swatches = { '.':'#737947', f:'#315c45', m:'#695a60', r:'#40638a', c:'#b39964', s:'#27537a', w:'#438da4' };
@@ -36,7 +37,7 @@ export function createTactics(canvas, stage, view, inspect) {
     <div class="unit-card"><canvas width="64" height="64" aria-hidden="true"></canvas>
       <div><strong></strong><p></p></div>
       <div class="vitals"></div><progress aria-label="남은 병력"></progress>
-      <div class="stats-line"></div><div class="land"></div>
+      <div class="training"></div><div class="stats-line"></div><div class="land"></div>
     </div>
     <h2>전장 지도</h2>
     <canvas class="radar" aria-label="전체 지도 · 누른 위치로 이동"></canvas>
@@ -148,7 +149,9 @@ export function createTactics(canvas, stage, view, inspect) {
       }
       el('strong').textContent = u.name;
       el('.unit-card p').textContent = (u.side === player ? '아군' : '적군') + ' · ' + type.name + ' Lv.' + u.level;
-      el('.vitals').textContent = '병력 ' + u.troops + ' / ' + u.maxTroops + (canLearn(state,u) ? '　경험치 ' + u.exp + '/' + EXP.level : '');
+      el('.vitals').textContent = '병력 ' + u.troops + ' / ' + u.maxTroops;
+      el('.training').hidden = !canLearn(state,u);
+      if (canLearn(state,u)) el('.training').replaceChildren(experienceMeter(u));
       el('progress').max = u.maxTroops;
       el('progress').value = u.troops;
       el('.stats-line').textContent = '공격 ' + u.attack + '　방어 ' + u.defense + '　지력 ' + u.intellect

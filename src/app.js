@@ -124,9 +124,9 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         showScreen('battle');
         album.meet(step.id, state);
       },
-      choose: (before) => {
+      choose: (before, currentRoster) => {
         showScreen('muster');
-        return muster.pick(data, grown, mine, before);
+        return muster.pick(data, currentRoster, mine, before);
       },
       onSave: (state) => keep({ battle: state }),
       onLose: (gained) => keep(learn(gained)),
