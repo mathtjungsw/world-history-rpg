@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 2026-12-25 Codex — 4차 전장 도트와 전투 연출
+
+- src/art/terrain.js, src/render/map-view.js, src/render/effects.js, src/ui/battle-screen.js, tests/effects.test.js 변경. 이동 경로에서 흙먼지·눈·물결을 그리고 타격 시 섬광을 추가했다. 저장 형식, 전투 계산과 연출 시간은 유지했다.
+- 관련 검사 63건 통과. Chrome에서 계백 8턴 시험 저장을 열어 모바일 부대 선택과 PC 자동 승리·기록을 확인했다. 땅과 물 이동 흔적, 참격과 포격은 별도 캔버스로 비교했다. 모든 열전을 플레이하지는 않았다.
+
 ### 2026-12-25 Claude: 야율휴가 편
 
 - 브랜치: `claude/yelvxiuge` (아직 main에 병합하지 않았다)

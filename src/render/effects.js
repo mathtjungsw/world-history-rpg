@@ -309,5 +309,44 @@ export function drawEffect(ctx, { kind, from, to, t }, { tile, originX, originY 
       ctx.fillRect(originX + x1 + w - c, originY + y1 + c, c, h - c * 2);
     }
   };
+  // 타격 순간에만 중심에서 바깥으로 튀는 짧은 섬광.
+  const impact = EFFECTS[kind].impact;
+  if (['slash','thrust','ram','arrows','stones','shot','boulder','cannon'].includes(kind)) {
+    const age = (t - impact) * EFFECTS[kind].ms / 155;
+    if (age >= 0 && age < 1) {
+      for (let i = 0; i < 8; i++) {
+        const angle = PI * (i + .5) / 4;
+        const inner = 4 + 24 * age;
+        const outer = inner + (1-age) * (i % 2 ? 10 : 18);
+        streak(put, b.x + inner*cos(angle), b.y + inner*sin(angle),
+          b.x + outer*cos(angle), b.y + outer*sin(angle), 3-age, age < .4 ? '#fffbd8' : '#ffb63c');
+      }
+    }
+  }
   DRAW[kind](put, { a, b, far: long / UNIT, way: long ? { x: (b.x - a.x) / long, y: (b.y - a.y) / long } : { x: 1, y: 0 } }, t);
+}
+
+// 경로 위의 지난 위치를 따라 흔적을 그린다. 방향을 바꿔도 모서리를 건너뛰지 않는다.
+export function drawTrail(ctx, {path, at}, battle, {tile, originX, originY}) {
+  const dot = Math.max(1, round(tile / 32));
+  for (let i = 1; i <= 12; i++) {
+    const past = at - i / 10;
+    if (past < 0) break;
+    const index = Math.floor(past);
+    const a = path[index], b = path[index+1];
+    const dx = b.x-a.x, dy = b.y-a.y;
+    const x = a.x + dx*(past-index), y = a.y + dy*(past-index);
+    const terrain = battle.rows[round(y)][round(x)];
+    const water = 'rsw'.includes(terrain) && battle.theme !== 'deck';
+    const snow = battle.theme === 'snow';
+    const width = dot * (i < 5 ? 3 : i < 9 ? 2 : 1);
+    for (const side of [-1,1]) {
+      const drift = side * (water ? .13 + i*.021 : .12 + .08*sin(i*7+side));
+      const left = originX + round(tile*(x+.5+dy*drift));
+      const top = originY + round(tile*(y+.78-dx*drift-(water ? 0 : i*.024)));
+      ctx.fillStyle = water ? (i%2 ? '#e6ffffdf' : '#87dcfaaa') :
+        snow ? '#effaffcf' : battle.theme === 'deck' ? '#dfb97c99' : (i%2 ? '#ffdf99b0' : '#c99557af');
+      ctx.fillRect(left,top,width,water ? dot : width);
+    }
+  }
 }

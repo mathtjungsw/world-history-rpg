@@ -18,6 +18,17 @@ function lawn(tone) {
 
 function grass(seed, tone = 0) {
   const p = new Pixels().over(lawn(tone));
+  // 짧은 풀 사이에 밝은 이삭과 짙은 밑동을 묶어 작은 배율에서도 결을 남긴다.
+  for (let i = 0; i < 4; i++) {
+    const x = 10 + Math.floor(noise(i, 9, seed) * 74);
+    const y = 12 + Math.floor(noise(i, 10, seed) * 74);
+    p.darken(ellipse(x+2, y+1, 6, 2));
+    for (const dx of [-4,0,4]) {
+      const h = dx ? 4 : 7;
+      p.line(INK.grass, 0, x, y, x+dx, y-h);
+      p.line(INK.grass, 4, x-1, y-2, x+dx-1, y-h-1);
+    }
+  }
   for (let i = 0; i < 9; i += 1) {
     const x = 6 + Math.floor(noise(i, 1, seed) * 82);
     const y = 8 + Math.floor(noise(i, 2, seed) * 80);
@@ -62,7 +73,7 @@ function forest(seed) {
     ? [[27, 38, 0.92], [70, 44, 1], [20, 80, 0.95], [50, 89, 1.05], [79, 88, 0.85]]
     : [[24, 45, 1], [62, 36, 0.9], [79, 66, 0.86], [44, 74, 1.05], [18, 90, 0.85], [72, 91, 0.96]];
   for (const [x, y, size] of spots) {
-    ground.darken(ellipse(x + 4, y, 17 * size, 5 * size));
+    ground.darken(ellipse(x + 6, y - 2, 19 * size, 8 * size));
     const one = new Pixels();
     tree(one, x, y, size, seed + x);
     ground.over(one.finish(1));
