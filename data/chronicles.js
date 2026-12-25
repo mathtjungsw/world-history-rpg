@@ -68,6 +68,7 @@ import { steps as itzcoatlSteps } from './scenario-itzcoatl.js';
 import { steps as charles5Steps } from './scenario-charles5.js';
 import { steps as baibarsSteps } from './scenario-baibars.js';
 import { steps as gustavSteps } from './scenario-gustav.js';
+import { steps as sobieskiSteps } from './scenario-sobieski.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1061,5 +1062,19 @@ export const chronicles = [
     note: '열일곱 살에 전쟁 셋을 물려받은 왕이 덴마크, 러시아, 폴란드와 차례로 겨루고, 독일로 건너가 브라이텐펠트에서 이기고 뤼첸의 안개 속에서 쓰러지는 이야기. 왕이 몸소 싸우거나 이끈 싸움만 전투로 담았다. 플레처, 도지, 스티븐스, 하트, 홀링스의 전기와 먼로의 참전 기록을 바탕으로 했고, 날짜는 스웨덴이 쓰던 옛 달력이다. 마그데부르크를 구하지 못한 일과 병사들의 약탈도 빼지 않았다.',
     saveKey: 'yeoljeon-gustav',
     steps: gustavSteps,
+  },
+  {
+    id: 'sobieski',
+    name: '얀 소비에스키',
+    years: '1629~1696년',
+    life: [1629, 1696],
+    home: { name: '주키에프', lon: 23.97, lat: 50.06 },
+    era: '17세기, 폴란드가 사방의 적과 싸우던 때',
+    place: '우크라이나의 초원, 드니스테르강의 성, 빈의 산과 들',
+    about: '형의 원수를 갚고 왕이 되어 에워싸인 빈을 구한 사람.',
+    side: 'rzecz',
+    note: '폭풍 속에 태어난 아이가 형을 잃고, 포드하이체의 흙벽에서 버티고, 호침에서 이겨 왕이 되고, 빈으로 달려가 후사르를 이끌고 산을 내려오는 이야기. 소비에스키가 몸소 싸우거나 이끈 싸움만 전투로 담았다. 코르존, 살방디, 코이에, 테이섬, 파머, 발리셰프스키의 전기와 왕이 왕비에게 보낸 편지를 바탕으로 했다. 젊은 날 스웨덴 왕에게 맹세한 일과 파르카니의 패배도 빼지 않았다.',
+    saveKey: 'yeoljeon-sobieski',
+    steps: sobieskiSteps,
   },
 ];
