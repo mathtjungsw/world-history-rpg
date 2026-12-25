@@ -49,6 +49,7 @@ import { steps as pachacutiSteps } from './scenario-pachacuti.js';
 import { steps as ashurbanipalSteps } from './scenario-ashurbanipal.js';
 import { steps as jayavarmanSteps } from './scenario-jayavarman.js';
 import { steps as shapurSteps } from './scenario-shapur.js';
+import { steps as yuefeiSteps } from './scenario-yuefei.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -775,5 +776,19 @@ export const chronicles = [
     note: '아버지와 함께 파르티아를 무너뜨린 왕자가 로마와 세 번 크게 싸우는 이야기. 전투 열일곱 번은 샤푸르가 스스로 새긴 비문의 전쟁과, 비문이 적지 않은 패배까지 담았다. 비문과 로마 쪽 기록이 서로 다르게 말하는 곳은 두 쪽을 다 보여 준다. 하트라의 공주와 숨긴 아들은 뒷날의 옛이야기이고, 두라의 싸움은 발굴로만 알려져 있어 왕이 직접 왔는지 알 수 없다.',
     saveKey: 'yeoljeon-shapur',
     steps: shapurSteps,
+  },
+  {
+    id: 'yuefei',
+    name: '악비',
+    years: '1103~1142년',
+    life: [1103, 1142],
+    home: { name: '탕음', lon: 114.36, lat: 35.93 },
+    era: '12세기, 송나라',
+    place: '중국 개봉, 건강, 양양, 언성',
+    about: '금나라에 맞서 싸운 송나라의 장군. 이기고도 불려 돌아와 억울하게 죽었다.',
+    side: 'yuejia',
+    note: '가난한 농사꾼의 아들이 이름 없는 군관으로 시작해 악가군을 이끌고 북쪽으로 가는 이야기. 전투 서른여덟 번은 악비가 직접 싸우거나 그 자리에서 지휘한 싸움이다. 정사인 『송사』와 손자가 쓴 전기를 따랐는데, 손자의 글에는 자랑이 섞였을 수 있다. 주선진의 싸움은 송나라 쪽 기록에만 있어 의심하는 학자가 많고, 어머니가 등에 글자를 새겼다는 이야기는 뒷날의 소설에서 나왔다.',
+    saveKey: 'yeoljeon-yuefei',
+    steps: yuefeiSteps,
   },
 ];
