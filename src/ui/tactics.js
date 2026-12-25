@@ -6,11 +6,22 @@ import { fillArt, portraitName } from '../art/index.js';
 
 const swatches = { '.':'#737947', f:'#315c45', m:'#695a60', r:'#40638a', c:'#b39964', s:'#27537a', w:'#438da4' };
 
+const PREFS = 'yeoljeon-battle-controls';
+const speeds = [1, 2, 4];
+
+export function battleControls(saved) {
+  return {
+    manual: speeds.includes(saved?.manual) ? saved.manual : 1,
+    automatic: speeds.includes(saved?.automatic) ? saved.automatic : 2,
+    advance: saved?.advance === true,
+  };
+}
+
 export function createTactics(canvas, stage, view, inspect) {
   const field = canvas.closest('#battle');
   const tools = document.createElement('div');
   tools.id = 'tactics';
-  tools.innerHTML = '<span id="counts"></span><button id="names" aria-pressed="true">이름</button><button id="danger" aria-pressed="false">적 사거리</button><button id="report">전황</button>';
+  tools.innerHTML = '<span id="counts"></span><button id="names" aria-pressed="true">이름</button><button id="danger" aria-pressed="false">적 사거리</button><button id="report">전황</button><button id="pace" aria-keyshortcuts="V">1배속</button>';
   const dock = document.createElement('aside');
   dock.id = 'intel';
   const dialog = document.createElement('dialog');
@@ -21,6 +32,7 @@ export function createTactics(canvas, stage, view, inspect) {
   sheet.className = 'field-sheet';
   sheet.innerHTML = `
     <h2>전투 목표</h2><p class="mission"></p>
+    <label class="advance"><input type="checkbox"> 행동 후 다음 부대 자동 선택</label>
     <div class="unit-card"><canvas width="64" height="64" aria-hidden="true"></canvas>
       <div><strong></strong><p></p></div>
       <div class="vitals"></div><progress aria-label="남은 병력"></progress>
@@ -37,7 +49,31 @@ export function createTactics(canvas, stage, view, inspect) {
   const el = s => sheet.querySelector(s);
   const radar = el('.radar');
   const ctx = radar.getContext('2d');
-  const [names, risk, report] = tools.querySelectorAll('button');
+  const [names, risk, report, speed] = tools.querySelectorAll('button');
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(PREFS)); } catch { /* 저장 차단 시 기본값 */ }
+  const prefs = battleControls(saved);
+  function persist() {
+    try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch { /* 이번 실행에만 적용 */ }
+  }
+  const advance = el('.advance input');
+  advance.checked = prefs.advance;
+  advance.onchange = () => {
+    prefs.advance = advance.checked;
+    persist();
+  };
+  let channel = 'manual';
+  function syncSpeed(auto) {
+    channel = auto ? 'automatic' : 'manual';
+    speed.textContent = prefs[channel] + '배속';
+    speed.title = (auto ? '자동' : '수동') + ' 전투 속도 변경 (V)';
+  }
+  speed.onclick = () => {
+    prefs[channel] = speeds[(speeds.indexOf(prefs[channel])+1) % speeds.length];
+    syncSpeed(channel === 'automatic');
+    persist();
+  };
+  syncSpeed(false);
   const wide = matchMedia('(min-width: 1000px) and (min-height: 560px)');
   let state, player, mode, lead, lastPortrait;
   risk.disabled = report.disabled = true;
@@ -163,5 +199,6 @@ export function createTactics(canvas, stage, view, inspect) {
     ctx.strokeStyle = '#fff4ce';ctx.lineWidth = 2;
     ctx.strokeRect(x,y,Math.min(radar.width-1,(camera.viewW-camera.originX)*k)-x,Math.min(radar.height-1,(camera.viewH-camera.originY)*k)-y);
   }
-  return { reset, record, update, paint };
+  return { reset, record, update, paint, syncSpeed,
+    pace: () => 1 / prefs[channel], advance: () => prefs.advance, cycle: () => speed.click() };
 }

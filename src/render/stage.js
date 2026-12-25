@@ -58,7 +58,7 @@ export function createStage({ canvas, paint, onZoom }) {
   }
 
   // 칸을 화면 가운데로 옮긴다. zoom을 주면 배율도 바꾼다.
-  function focus(cell, zoom = camera.zoom) {
+  function focus(cell, zoom = camera.zoom, pace = 1) {
     stopGlide();
     changeZoom(
       zoom,
@@ -67,7 +67,7 @@ export function createStage({ canvas, paint, onZoom }) {
     );
     const from = { x: camera.x, y: camera.y };
     const to = camera.clamp(cell.x + 0.5, cell.y + 0.5);
-    glide = tween(lessMotion.matches ? 1 : GLIDE_MS, (t) => {
+    glide = tween(lessMotion.matches ? 1 : GLIDE_MS * pace, (t) => {
       const eased = 1 - (1 - t) ** 3;
       camera.moveTo(from.x + (to.x - from.x) * eased, from.y + (to.y - from.y) * eased);
     });

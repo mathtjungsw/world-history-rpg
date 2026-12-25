@@ -251,7 +251,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         ...(installer.ready() ? [{ label: '앱으로 설치', run: installer.install }] : []),
         { label: '저장 관리', run: backups },
         { label: '게임 방법', run: () => showMenu('게임 방법',
-          '열전 선택에서 인물을 고르세요. 짧은 이야기로 시작하려면 계백 편을 추천해요.\n\n출전할 장수를 골라 부대를 누르고, 이동할 칸과 행동을 선택하세요. 턴 종료를 누르면 적이 움직여요.\n\n패배해도 경험치가 남아요. 열전을 끝내면 주인공을 내 장수로 얻어요.',
+          '열전 선택에서 인물을 고르세요. 짧은 이야기로 시작하려면 계백 편을 추천해요.\n\n출전할 장수를 골라 부대를 누르고, 이동할 칸과 행동을 선택하세요. 턴 종료를 누르면 적이 움직여요.\n\n배속 버튼으로 1·2·4배속을 바꿔요. 수동과 자동 전투 속도는 따로 기억해요. 전황에서 다음 부대 자동 선택을 켤 수 있어요. PC에서는 N으로 다음 부대, V로 배속을 바꿔요.\n\n패배해도 경험치가 남아요. 열전을 끝내면 주인공을 내 장수로 얻어요.',
           [{ label: '닫기', run: () => menu.dialog.close() }]) },
         refresh(!going || going.one.save.available()),
       ],

@@ -706,3 +706,19 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
   #title[data-layout=home] #title-note { margin-top:33vh; }
   #title[data-layout=home] h1 { top:2vh; font-size:36px; }
 }
+
+.advance {
+  display:flex; align-items:center; gap:8px; cursor:pointer; min-height:44px;
+  font-size:14px; color:#f5dfae; margin-bottom:6px;
+}
+.advance input { width:18px; height:18px; accent-color:#edb963; }
+#battle #tactics #pace { background:#303049; border-color:#ac8c57; color:#ffdf99; white-space:nowrap; }
+@media (max-width:374px), (orientation:landscape) and (max-height:500px) {
+  #tactics { padding-inline:4px; gap:3px; }
+  #tactics button { padding-inline:4px; white-space:nowrap; }
+  #counts { font-size:12px; }
+}
+@media (max-width:300px) { #counts { display:none; } }
+@media (min-width:1000px) and (min-height:560px) {
+  #battle header > div:first-child { max-width:calc(100% - 660px); }
+}
