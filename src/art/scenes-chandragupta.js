@@ -84,7 +84,7 @@ export const lady = (p, x, y, s, ink, { veil = ink, trim = INK.bronze, skin = T,
 };
 const guard = (p, x, y, s, ink = INK.maurya, more = {}) => folk(p, x, y, s, INK.snow, { spear: true, sash: ink, capInk: ink, ball: INK.snow, tache: true, ...more });
 const nandaGuard = (p, x, y, s, more = {}) => folk(p, x, y, s, INK.snow, { spear: true, sash: INK.nanda, cap: 'knot', capInk: INK.nanda, gold: 0, ...more });
-export const baby = (p, x, y, s, wrap = INK.snow) => p.paint(ellipse(x, y, 4.4 * s, 2.4 * s, -14), wrap, { tone: 0.6 }).paint(ellipse(x - 3.2 * s, y - 0.8 * s, 1.8 * s, 1.7 * s), T, { tone: 0.8 }).dot(INK.black, 0, x - 3.8 * s, y - 1 * s, 0.7, 0.7).dot(INK.black, 0, x - 2.4 * s, y - 1 * s, 0.7, 0.7);
+const baby = (p, x, y, s, wrap = INK.snow) => p.paint(ellipse(x, y, 4.4 * s, 2.4 * s, -14), wrap, { tone: 0.6 }).paint(ellipse(x - 3.2 * s, y - 0.8 * s, 1.8 * s, 1.7 * s), T, { tone: 0.8 }).dot(INK.black, 0, x - 3.8 * s, y - 1 * s, 0.7, 0.7).dot(INK.black, 0, x - 2.4 * s, y - 1 * s, 0.7, 0.7);
 
 // ---- 물건과 집
 
@@ -146,7 +146,7 @@ const lionHead = (p, x, y, s, ink = INK.jin, side = 1) => {
   p.paint(ellipse(...at(1.4, 0.4), 3.6 * s, 3.9 * s), ink, { tone: 0.8 }).paint(ellipse(...at(3.8, 1.8), 2.2 * s, 1.7 * s), INK.cream, { tone: 0.7 }).paint(ellipse(...at(5.4, 0.8), 0.8 * s, 0.6 * s), INK.black, { tone: 0.2 }).paint(ellipse(...at(2.6, -0.9), 0.5 * s, 0.6 * s), INK.black, { tone: -1, edge: false });
   p.paint(ellipse(...at(-1.6, -3.4), 1.1 * s, 1.2 * s), ink, { tone: 0.6 });
 };
-export const riding = (p, x, y, s, cloth, draw, more = {}) => { elephant(p, x, y, s, { cloth, ...more }); draw(x + 3 * s, y - 22.4 * s); };
+const riding = (p, x, y, s, cloth, draw, more = {}) => { elephant(p, x, y, s, { cloth, ...more }); draw(x + 3 * s, y - 22.4 * s); };
 
 export const CHANDRAGUPTA = {
   // 지붕의 구멍으로 달빛이 그릇에 담긴 풀집

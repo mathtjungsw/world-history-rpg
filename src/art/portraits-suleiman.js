@@ -97,7 +97,7 @@ export const morion = (metal = INK.steel, plume = INK.rome) => (p) => {
   for (const side of [-1, 1]) p.line(INK.leather, 1, 48 + side * 21, 34, 48 + side * 17, 66, 1.4);
 };
 // 칼자국을 낸 넓은 모자와 타조 깃. 독일 용병의 멋이다.
-export const beret = (cloth, plume = INK.snow, hair = INK.leather, second = null) => (p, team) => {
+const beret = (cloth, plume = INK.snow, hair = INK.leather, second = null) => (p, team) => {
   bowls(hair)(p);
   if (second) p.paint(curve([[62, 10], [74, -6], [92, -4], [98, 16], [92, 34], [86, 14], [74, 8]]), second, { tone: 0.4, detail: strands });
   p.paint(curve([[30, 12], [18, -6], [2, -4], [-4, 16], [2, 36], [10, 16], [22, 10]]), plume, { tone: 0.7, detail: strands });
