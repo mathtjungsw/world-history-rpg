@@ -29,7 +29,7 @@ const tocapu = (x, y) => {
 // ---- 머리
 
 // 눈썹 위에서 가지런히 자른 앞머리와 귀를 덮는 옆머리
-const bob = (hair = INK.hair, long = 60) => (p) => {
+export const bob = (hair = INK.hair, long = 60) => (p) => {
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 17, 26], [48 + side * 26, 26], [48 + side * 28, 44], [48 + side * 27, long], [48 + side * 20, long], [48 + side * 20, 42]]), hair, { tone: side < 0 ? 0.6 : 0.2, detail: strands });
   p.paint(curve([[23, 40], [22, 24], [31, 11], [48, 5], [65, 11], [74, 24], [73, 40], [66, 36], [48, 35], [30, 36]]), hair, { tone: 0.5, detail: strands });
 };
@@ -153,9 +153,9 @@ const crescent = (p) => p.paint(curve([[30, 77], [36, 90], [48, 97], [60, 90], [
 
 const warpaint = (p) => { for (const side of [-1, 1]) for (const y of [54, 58.4]) p.line(INK.rome, 3, 48 + side * 7, y, 48 + side * 19, y - 2.4, 1.8); };
 const oneStripe = (p) => p.line(INK.rome, 3, 30, 51, 66, 51, 2.2);
-const scar = (p) => p.line(INK.jujube, 4, 58, 32, 63, 52, 1.4).line(INK.jujube, 1, 59.4, 33, 64.4, 52, 0.7);
+export const scar = (p) => p.line(INK.jujube, 4, 58, 32, 63, 52, 1.4).line(INK.jujube, 1, 59.4, 33, 64.4, 52, 0.7);
 const bandage = (p) => p.paint(limb(24, 34, 4, 72, 26, 4), INK.snow, { tone: 0.6, detail: twist }).paint(ellipse(63, 28, 4, 3), INK.rome, { tone: 0.8, edge: false });
-const sweat = (p) => { for (const [x, y] of [[31, 40], [66, 44], [63, 58]]) p.paint(curve([[x, y - 4], [x + 2, y], [x, y + 2], [x - 2, y]]), INK.water, { tone: 1.6, edge: false }); };
+export const sweat = (p) => { for (const [x, y] of [[31, 40], [66, 44], [63, 58]]) p.paint(curve([[x, y - 4], [x + 2, y], [x, y + 2], [x - 2, y]]), INK.water, { tone: 1.6, edge: false }); };
 
 // ---- 손에 든 것
 
@@ -175,15 +175,15 @@ const quipu = (p) => {
   p.paint(limb(52, 82, 2.2, 97, 76, 2.2), INK.cream, { tone: 0.8, detail: twist });
   [INK.rome, INK.yellow, INK.black, INK.leaf, INK.water, INK.rome, INK.snow].forEach((ink, k) => { const x = 56 + k * 6; p.paint(limb(x, 83 - k * 0.8, 1.2, x + 1, 104, 1.2), ink, { tone: 0.8 }); for (const y of [90, 97]) p.paint(ellipse(x + 0.6, y + ((k * 3) % 5) - 2, 2.2, 2), ink, { tone: 1.2 }); });
 };
-const jar = (ink = INK.ginger) => (p) => p.paint(curve([[70, 104], [64, 92], [68, 80], [76, 74], [76, 66], [72, 62], [90, 62], [86, 66], [86, 74], [94, 80], [98, 92], [94, 104]]), ink, { tone: 0.6, detail: (x, y) => (y > 80 && y < 92 ? (Math.abs(mod(x, 10) - 5) + 81 > y ? -1.8 : 0.8) : 0) });
-const bowl = (p) => { p.paint(curve([[62, 86], [96, 86], [92, 100], [79, 105], [66, 100]]), INK.ginger, { tone: 0.6, detail: (x, y) => (mod(y, 7) < 1.4 ? -1.6 : 0.2) }); for (const [x, y, t] of [[68, 82, -34], [76, 78, -8], [84, 78, 14], [91, 83, 40]]) p.paint(ellipse(x, y, 4, 8.4, t), INK.leaf, { tone: 0.8 }); };
-const maize = (p) => { for (const [x, y, t] of [[74, 88, -16], [85, 84, 10], [94, 90, 26]]) p.paint(ellipse(x, y, 5, 12, t), INK.yellow, { tone: 0.7, detail: (a, b) => (mod(a, 3) === 0 || mod(b, 3) === 0 ? -1 : 0.4) }).paint(curve([[x - 6, y + 14], [x - 7, y + 2], [x, y + 10], [x + 7, y + 2], [x + 6, y + 14]]), INK.leaf, { tone: 0.7 }); };
+export const jar = (ink = INK.ginger) => (p) => p.paint(curve([[70, 104], [64, 92], [68, 80], [76, 74], [76, 66], [72, 62], [90, 62], [86, 66], [86, 74], [94, 80], [98, 92], [94, 104]]), ink, { tone: 0.6, detail: (x, y) => (y > 80 && y < 92 ? (Math.abs(mod(x, 10) - 5) + 81 > y ? -1.8 : 0.8) : 0) });
+export const bowl = (p) => { p.paint(curve([[62, 86], [96, 86], [92, 100], [79, 105], [66, 100]]), INK.ginger, { tone: 0.6, detail: (x, y) => (mod(y, 7) < 1.4 ? -1.6 : 0.2) }); for (const [x, y, t] of [[68, 82, -34], [76, 78, -8], [84, 78, 14], [91, 83, 40]]) p.paint(ellipse(x, y, 4, 8.4, t), INK.leaf, { tone: 0.8 }); };
+export const maize = (p) => { for (const [x, y, t] of [[74, 88, -16], [85, 84, 10], [94, 90, 26]]) p.paint(ellipse(x, y, 5, 12, t), INK.yellow, { tone: 0.7, detail: (a, b) => (mod(a, 3) === 0 || mod(b, 3) === 0 ? -1 : 0.4) }).paint(curve([[x - 6, y + 14], [x - 7, y + 2], [x, y + 10], [x + 7, y + 2], [x + 6, y + 14]]), INK.leaf, { tone: 0.7 }); };
 const cup = (ink = INK.bronze) => (p) => p.paint(shape([[72, 66], [94, 66], [90, 94], [76, 94]], { round: 0.8 }), ink, { tone: 0.9, detail: (x, y) => (mod(y - 66, 10) < 1.6 ? -1.6 : 0.2) }).paint(ellipse(83, 66, 11, 3), INK.rome, { tone: 0.2 });
-const conch = (p) => p.paint(curve([[66, 88], [70, 74], [82, 68], [94, 72], [99, 82], [92, 92], [78, 96]]), INK.cream, { tone: 0.7, detail: (x, y) => (mod(Math.hypot(x - 70, y - 86), 6) < 1.4 ? -1.4 : 0.3) }).paint(ellipse(90, 84, 4.4, 7, 24), INK.jujube, { tone: 0.8 }).line(INK.rome, 3, 68, 88, 60, 104, 2);
-const chisel = (p) => { p.paint(shape([[62, 88], [90, 84], [97, 104], [60, 104]], { round: 0.3 }), INK.stone, { tone: 0.6 }).line(INK.stone, 1, 76, 87, 78, 103, 1.6); p.paint(ellipse(84, 74, 11, 9, -12), INK.iron, { tone: 0.8 }).line(INK.cream, 3, 77, 68, 91, 80, 2).line(INK.cream, 3, 90, 67, 78, 81, 2); };
+export const conch = (p) => p.paint(curve([[66, 88], [70, 74], [82, 68], [94, 72], [99, 82], [92, 92], [78, 96]]), INK.cream, { tone: 0.7, detail: (x, y) => (mod(Math.hypot(x - 70, y - 86), 6) < 1.4 ? -1.4 : 0.3) }).paint(ellipse(90, 84, 4.4, 7, 24), INK.jujube, { tone: 0.8 }).line(INK.rome, 3, 68, 88, 60, 104, 2);
+export const chisel = (p) => { p.paint(shape([[62, 88], [90, 84], [97, 104], [60, 104]], { round: 0.3 }), INK.stone, { tone: 0.6 }).line(INK.stone, 1, 76, 87, 78, 103, 1.6); p.paint(ellipse(84, 74, 11, 9, -12), INK.iron, { tone: 0.8 }).line(INK.cream, 3, 77, 68, 91, 80, 2).line(INK.cream, 3, 90, 67, 78, 81, 2); };
 const staff = (p) => { p.paint(limb(80, 104, 2.4, 86, 14, 2.4), INK.horse, { tone: 0.9 }); p.paint(ellipse(86, 10, 7.4, 7.4), INK.bronze, { tone: 1.2 }).paint(ellipse(86, 10, 3, 3), INK.bronze, { tone: -0.3 }); };
 const heldMirror = (p) => { for (let k = 0; k < 12; k += 1) { const a = (k / 12) * Math.PI * 2; p.paint(limb(82 + Math.cos(a) * 12, 82 + Math.sin(a) * 12, 2, 82 + Math.cos(a) * 18, 82 + Math.sin(a) * 18, 0.8), INK.yellow, { tone: 1.4 }); } p.paint(ellipse(82, 82, 13, 13), INK.bronze, { tone: 1.2 }).paint(ellipse(82, 82, 9.6, 9.6), INK.water, { tone: 1.4 }).line(INK.snow, 4, 78, 86, 86, 77, 2); };
-const flower = (p) => { p.paint(limb(82, 104, 1.4, 84, 78, 1.2), INK.leaf, { tone: 0.8 }).paint(ellipse(78, 92, 3, 7, -40), INK.leaf, { tone: 0.8 }); for (let k = 0; k < 3; k += 1) p.paint(curve([[84 + (k - 1) * 3, 80], [80 + (k - 1) * 7, 70], [84 + (k - 1) * 8, 60], [88 + (k - 1) * 7, 70]]), INK.rome, { tone: 0.7 + k * 0.2 }); };
+export const flower = (p) => { p.paint(limb(82, 104, 1.4, 84, 78, 1.2), INK.leaf, { tone: 0.8 }).paint(ellipse(78, 92, 3, 7, -40), INK.leaf, { tone: 0.8 }); for (let k = 0; k < 3; k += 1) p.paint(curve([[84 + (k - 1) * 3, 80], [80 + (k - 1) * 7, 70], [84 + (k - 1) * 8, 60], [88 + (k - 1) * 7, 70]]), INK.rome, { tone: 0.7 + k * 0.2 }); };
 // 메고 다니는 우스코빌카의 상
 const idol = (p) => p.paint(limb(76, 104, 2.4, 80, 60, 2.4), INK.horse, { tone: 0.8 }).paint(shape([[69, 30], [93, 30], [91, 62], [71, 62]], { round: 0.6 }), INK.stone, { tone: 0.6 }).paint(ellipse(76, 41, 3, 3), INK.black, { tone: 0.4 }).paint(ellipse(86, 41, 3, 3), INK.black, { tone: 0.4 }).paint(shape([[75, 51], [87, 51], [87, 56], [75, 56]], { round: 0 }), INK.rome, { tone: 0.4 }).paint(limb(68, 31, 3, 94, 31, 3), INK.chanca, { tone: 0.9 });
 const rays = (p) => { for (let k = 0; k < 18; k += 1) { const a = (k / 18) * Math.PI * 2; p.paint(shape([[48 + Math.cos(a - 0.09) * 30, 40 + Math.sin(a - 0.09) * 30], [48 + Math.cos(a) * (k % 2 ? 48 : 58), 40 + Math.sin(a) * (k % 2 ? 48 : 58)], [48 + Math.cos(a + 0.09) * 30, 40 + Math.sin(a + 0.09) * 30]], { round: 0.2 }), INK.yellow, { tone: 1.4 }); } p.paint(ellipse(48, 40, 34, 36), INK.yellow, { tone: 1.6 }); };

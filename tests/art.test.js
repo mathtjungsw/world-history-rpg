@@ -99,7 +99,7 @@ test('성: 짓는 방식마다 다른 그림이고 빈틈이 없으며, 이웃�
       }
     }
   }
-  assert.equal(seen.size, 14 * 4 + 2 * (1 + 3 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 3 + 3 + 3));
+  assert.equal(seen.size, 15 * 4 + 2 * (1 + 3 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 2 + 3 + 3 + 3));
   assert.equal(terrainName(['c'], 0, 0), 'terrain:c:00000000');
   assert.equal(terrainName(['c'], 0, 0, 'night', 'west'), 'terrain:c:00000000::west0');
   assert.equal(terrainName(['.'], 0, 0, '', 'west'), terrainName(['.'], 0, 0));
@@ -108,12 +108,13 @@ test('성: 짓는 방식마다 다른 그림이고 빈틈이 없으며, 이웃�
 test('성: 열전의 땅에 맞는 방식으로 짓는다', () => {
   const used = Object.fromEntries(chronicles.map(({ id, steps }) => [id, [...new Set(steps.filter(({ battle }) => battle?.rows.some((row) => row.includes('c')))
     .map(({ battle }) => battle.build ?? ''))].sort()]));
-  const { hannibal, scipio, alexander, caesar, vercingetorix, napoleon, genghis, saladin, jeanne, washington, wellington, richard, bolivar, suleiman, belisarius, timur, babur, nelson, thutmose, lakshmibai, cyrus, chandragupta, charlemagne, sundiata, pachacuti, ashurbanipal, jayavarman, shapur, suvorov, huoqubing, qijiguang, liuyu, guoziyi, liyuanhao, aguda, yangsu, xiuge, surena, abumuslim, krishnadevaraya, ...others } = used;
+  const { hannibal, scipio, alexander, caesar, vercingetorix, napoleon, genghis, saladin, jeanne, washington, wellington, richard, bolivar, suleiman, belisarius, timur, babur, nelson, thutmose, lakshmibai, cyrus, chandragupta, charlemagne, sundiata, pachacuti, ashurbanipal, jayavarman, shapur, suvorov, huoqubing, qijiguang, liuyu, guoziyi, liyuanhao, aguda, yangsu, xiuge, surena, abumuslim, krishnadevaraya, itzcoatl, ...others } = used;
   for (const one of [hannibal, scipio, alexander, caesar, vercingetorix, belisarius]) assert.deepEqual(one, ['classic']);
   for (const one of [napoleon, saladin, wellington, richard, suleiman, timur, suvorov]) assert.deepEqual(one, ['islam', 'west']);
   assert.deepEqual(genghis, ['', 'islam']);
   // 비자야나가르 편에는 인도의 성과, 데칸 술탄들의 성과 목책 진영이 함께 나온다
   assert.deepEqual(krishnadevaraya, ['indic', 'islam', 'stockade']);
+  assert.deepEqual(itzcoatl, ['aztec']);
   for (const one of [babur, lakshmibai, abumuslim]) assert.deepEqual(one, ['islam']);
   assert.deepEqual(thutmose, ['levant']);
   assert.deepEqual(cyrus, ['classic', 'levant']);

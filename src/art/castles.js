@@ -469,6 +469,55 @@ STYLES.inca = {
   ],
 };
 
+// 멕시코 골짜기의 성: 회를 바른 비스듬한 담에 붉은 띠와 돌 원반, 층층이 오르는 신전, 평평한 지붕의 집. 테나유카와 테노치티틀란에 남은 터를 떠올렸다.
+const plaster = (x, y) => (cloud(x, y, 9, 6) - 0.5) * 0.9 + (Math.floor(y) % 17 === 0 && Math.floor(x * 0.7) % 5 < 3 ? -0.7 : 0.1);
+const disks = (p, x, y, w, gap = 9) => { for (let a = x + gap / 2; a < x + w; a += gap) p.paint(ellipse(a, y, 2.6, 2.6), INK.snow, { tone: 0.8 }); };
+const talud = (p, x, y, w, h, ink = INK.cream, tone = 0) => p.paint(poly([[x + h * 0.14, y], [x + w - h * 0.14, y], [x + w, y + h], [x, y + h]]), ink, { tone, detail: plaster });
+STYLES.aztec = {
+  ink: INK.cream,
+  tone: -0.2,
+  detail: plaster,
+  merlon: (p, x) => p.paint(poly([[x - 1, 28], [x - 1, 22], [x + 2, 22], [x + 2, 17], [x + 6, 17], [x + 6, 22], [x + 9, 22], [x + 9, 28]]), INK.cream, { tone: 0.4 }),
+  band(p) { p.paint(flat(0, 36, SIZE, 11, -0.1), INK.rome, { tone: 0.3 }); disks(p, 0, 41.5, SIZE, 12); },
+  tower(p, x) {
+    talud(p, x - 1, 24, 28, 66, INK.cream, 0);
+    p.paint(flat(x + 1, 19, 24, 6, -0.4), INK.rome, { tone: 0.5 }).paint(flat(x + 4, 5, 18, 14), INK.cream, { tone: 0.2, detail: plaster });
+    p.paint(poly([[x + 1, 6], [x + 6, -4], [x + 20, -4], [x + 25, 6]]), INK.bamboo, { tone: 0.3, detail: (a, b) => (Math.floor(a * 1.1 + b * 0.3) % 4 === 0 ? -1.1 : 0.2) });
+    p.paint(flat(x + 10, 9, 6, 10), INK.black, { tone: 0.3 });
+    p.paint(flat(x + 2, 40, 23, 9, -0.1), INK.rome, { tone: 0.4 }); disks(p, x + 2, 44.5, 23, 8);
+  },
+  gate(p, x) {
+    talud(p, x - 26, 18, 52, 72, INK.cream, 0.2);
+    p.paint(flat(x - 24, 13, 48, 7, -0.4), INK.rome, { tone: 0.6 }); disks(p, x - 24, 16.5, 48, 8);
+    p.paint(flat(x - 11, 38, 22, 52), INK.leather, { tone: -0.2, detail: planks }).paint(flat(x - 15, 31, 30, 8, -0.3), INK.adobe, { tone: 0.8 });
+    // 문 양옆에서 입을 벌린 돌뱀
+    for (const side of [-1, 1]) {
+      const at = (a, b) => [x + side * a, b];
+      p.paint(curve([at(13, 88), at(13, 76), at(19, 70), at(28, 74), at(30, 81), at(23, 82), at(29, 88)]), INK.leaf, { tone: 0.4, detail: (a, b) => ((Math.floor(a / 2) + Math.floor(b / 2)) % 3 === 0 ? -1 : 0.3) }).paint(ellipse(...at(19, 75), 2, 2), INK.snow, { tone: 1 });
+      p.paint(limb(...at(26, 84), 1, ...at(33, 85), 0.8), INK.rome, { tone: 0.9 });
+    }
+    p.paint(ellipse(x, 24.5, 4, 4), INK.bronze, { tone: 1.2 });
+  },
+  houses: [
+    // 층계가 난 쌍둥이 신전
+    (p) => {
+      for (let k = 0; k < 4; k += 1) { talud(p, 8 + k * 8, 70 - k * 13, 80 - k * 16, 17, INK.stone, 0.2 + k * 0.1); p.paint(flat(9 + k * 8, 69 - k * 13, 78 - k * 16, 3, -0.3), INK.snow, { tone: 0.6 }); }
+      p.paint(poly([[34, 87], [39, 31], [57, 31], [62, 87]]), INK.adobe, { tone: 0.5, detail: (x, y) => (Math.floor(y) % 4 === 0 ? -1.5 : 0.2) });
+      for (const [x, ink] of [[35, INK.rome], [50, INK.water]]) {
+        p.paint(flat(x, 15, 12, 15), INK.cream, { tone: 0.3 }).paint(flat(x + 3.6, 20, 4.8, 10), INK.black, { tone: 0.3 }).paint(poly([[x - 1, 16], [x + 1, 3], [x + 11, 3], [x + 13, 16]]), ink, { tone: 0.5 });
+        for (const y of [7, 11.5]) for (const dx of [3.4, 8.4]) p.dot(INK.snow, 4, x + dx, y, 2, 2);
+      }
+    },
+    // 옥상에 단지를 놓은 흰 집과 옥수수 곳간
+    (p) => {
+      p.paint(flat(12, 48, 46, 39), INK.cream, { tone: -0.1, detail: plaster }).paint(flat(9, 43, 52, 6, -0.3), INK.rome, { tone: 0.4 });
+      p.paint(flat(29, 60, 13, 27), INK.black, { tone: 0.3 }).paint(flat(26, 56, 19, 5), INK.adobe, { tone: 0.8 });
+      for (const x of [18, 51]) p.paint(ellipse(x, 40, 4.4, 5), INK.terracotta, { tone: 0.5 });
+      p.paint(curve([[64, 87], [63, 66], [67, 58], [80, 58], [85, 66], [84, 87]]), INK.adobe, { tone: 0.3, detail: daub }).paint(shape([[60, 60], [74, 40], [89, 60]], { round: 0.5 }), INK.bamboo, { tone: 0.4, detail: (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.2) }).paint(flat(70, 66, 8, 8), INK.yellow, { tone: 0.5 });
+    },
+  ],
+};
+
 // 아시리아와 바빌로니아의 성: 층계꼴 성가퀴, 푸른 유약 벽돌의 띠, 날개 달린 황소가 지키는 문
 const glazed = (x, y) => (Math.floor(y) % 5 === 0 || (Math.floor(x) + (Math.floor(y / 5) % 2) * 4) % 8 === 0 ? -1 : 0.4);
 const rosette = (p, x, y, r = 3) => p.paint(ellipse(x, y, r, r), INK.snow, { tone: 0.6 }).paint(ellipse(x, y, r * 0.45, r * 0.45), INK.bronze, { tone: 1.4, edge: false });
@@ -755,7 +804,7 @@ STYLES.stockade = {
 };
 
 // 성 안의 자리에 돌려 쓰는 건물 번호. 큰 건물(0)은 드물고 집은 흔하다.
-export const HOUSES = { west: [0, 1, 2, 2], classic: [0, 1, 1, 1], islam: [0, 1, 1], levant: [0, 1, 1, 1], indic: [0, 1, 1, 1], timber: [0, 1, 1, 1], mud: [0, 1, 1, 1], inca: [0, 1, 1, 1], ashur: [0, 1, 1, 1], khmer: [0, 1, 1, 1], yurt: [0, 1, 1, 2], greatwall: [0, 1, 1, 2], stockade: [0, 1, 1, 2] };
+export const HOUSES = { west: [0, 1, 2, 2], classic: [0, 1, 1, 1], islam: [0, 1, 1], levant: [0, 1, 1, 1], indic: [0, 1, 1, 1], timber: [0, 1, 1, 1], mud: [0, 1, 1, 1], inca: [0, 1, 1, 1], aztec: [0, 1, 1, 1], ashur: [0, 1, 1, 1], khmer: [0, 1, 1, 1], yurt: [0, 1, 1, 2], greatwall: [0, 1, 1, 2], stockade: [0, 1, 1, 2] };
 
 // sides는 이웃 여덟 칸(위부터 시계 방향), pick은 건물 번호다.
 export function castle(sides, name, pick = 0) {

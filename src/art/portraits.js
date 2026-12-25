@@ -44,6 +44,7 @@ import { CHARLEMAGNE } from './portraits-charlemagne.js';
 import { ZHUYUANZHANG } from './portraits-zhuyuanzhang.js';
 import { SUNDIATA } from './portraits-sundiata.js';
 import { PACHACUTI } from './portraits-pachacuti.js';
+import { ITZCOATL } from './portraits-itzcoatl.js';
 import { ASHURBANIPAL } from './portraits-ashurbanipal.js';
 import { JAYAVARMAN } from './portraits-jayavarman.js';
 import { SHAPUR } from './portraits-shapur.js';
@@ -555,7 +556,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR, ...SULEIMAN, ...BELISARIUS, ...TIMUR, ...TRANHUNGDAO, ...BABUR, ...HIDEYOSHI, ...NELSON, ...THUTMOSE, ...LAKSHMIBAI, ...GUANYIWU, ...CYRUS, ...CHANDRAGUPTA, ...CHARLEMAGNE, ...ZHUYUANZHANG, ...SUNDIATA, ...PACHACUTI, ...ASHURBANIPAL, ...JAYAVARMAN, ...SHAPUR, ...YUEFEI, ...SUVOROV, ...BAIQI, ...NURHACI, ...HUOQUBING, ...QIJIGUANG, ...LIUYU, ...GUOZIYI, ...LIYUANHAO, ...AGUDA, ...YANGSU, ...XIUGE, ...SURENA, ...ABUMUSLIM, ...KRISHNADEVARAYA };
+const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR, ...SULEIMAN, ...BELISARIUS, ...TIMUR, ...TRANHUNGDAO, ...BABUR, ...HIDEYOSHI, ...NELSON, ...THUTMOSE, ...LAKSHMIBAI, ...GUANYIWU, ...CYRUS, ...CHANDRAGUPTA, ...CHARLEMAGNE, ...ZHUYUANZHANG, ...SUNDIATA, ...PACHACUTI, ...ASHURBANIPAL, ...JAYAVARMAN, ...SHAPUR, ...YUEFEI, ...SUVOROV, ...BAIQI, ...NURHACI, ...HUOQUBING, ...QIJIGUANG, ...LIUYU, ...GUOZIYI, ...LIYUANHAO, ...AGUDA, ...YANGSU, ...XIUGE, ...SURENA, ...ABUMUSLIM, ...KRISHNADEVARAYA, ...ITZCOATL };
 
 export const PORTRAITS = Object.keys(ALL);
 

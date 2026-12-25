@@ -1,4 +1,5 @@
 import { BAYON, boarders, canoe } from './units-khmer.js';
+import { crewOf, dugout, isAztec } from './units-aztec.js';
 import { INK } from './palette.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
 import { SENGOKU } from './headgear.js';
@@ -345,10 +346,12 @@ function gunboat(p, team, general, hero) {
 
 // 크메르와 참파의 싸움배. 주인공이 타면 뱃전 가운데에 대장 자리를 놓는다.
 const war = (p, team, general, hero, mark) => canoe(p, team, general && !hero, () => (hero ? flagship(p, hero, team, 5) : boarders(p, team, general, mark)));
-const riverine = (usual) => (p, team, general, hero) => (BAYON.has(team) ? war : usual)(p, team, general, hero);
+// 호수의 통나무배
+const lakewar = (p, team, general, hero, mark) => dugout(p, team, () => (hero ? flagship(p, hero, team, 5) : crewOf(p, team, general, mark)));
+const riverine = (usual) => (p, team, general, hero) => (BAYON.has(team) ? war : isAztec(team) ? lakewar : usual)(p, team, general, hero);
 
 // 책략가와 치료사는 전국시대에는 세키부네, 18세기 아메리카에서는 프리깃, 바이욘의 두 나라는 긴 싸움배, 다른 곳에서는 판옥선을 탄다.
-const marked = (mark) => (p, team, general, hero) => (BAYON.has(team) ? war : SENGOKU.has(team) ? seki : COLONIAL.has(team) ? frigate : panok)(p, team, general, hero, mark);
+const marked = (mark) => (p, team, general, hero) => (BAYON.has(team) ? war : isAztec(team) ? lakewar : SENGOKU.has(team) ? seki : COLONIAL.has(team) ? frigate : panok)(p, team, general, hero, mark);
 
 export const SHIPS = {
   frigate,

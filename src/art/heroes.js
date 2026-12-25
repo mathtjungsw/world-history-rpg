@@ -2,6 +2,7 @@ import { INK } from './palette.js';
 import { crew, squareBeard, sunned, tassels, tresses } from './units-ashur.js';
 import { bronzed, flowered, lobe, phkak, torso as khmerTorso, tusker } from './units-khmer.js';
 import { tocapu, weathered } from './units-inca.js';
+import { barbs, chimalli, earspool, macuahuitl, plume, shanks } from './units-aztec.js';
 import { deep, mudcloth, quilted } from './units-mande.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
 import { gun } from './units-modern.js';
@@ -2506,6 +2507,48 @@ function pachacuti(p, team) {
   p.recolor(weathered);
 }
 
+// ---- 이츠코아틀: 붉은 깃 모자에 두른 초록 깃과 터키석 관, 등에 진 금빛 작은 북, 금 조개를 단 붉은 깃옷, 흑요석 나무칼, 금테 방패, 흑요석 뱀 깃발
+// 붉은 깃 모자와 등에 진 북, 금 조개를 단 깃옷, 금테를 두른 방패는 사아군의 책에 적힌 왕의 싸움 차림을 따랐다. 생김새는 게임용 각색이다.
+
+const shells = [[37, 57], [45, 62], [53, 62], [60, 57], [40, 67], [56, 67]];
+function itzcoatlHead(p, team) {
+  // 관 한가운데에서 솟은 긴 초록 깃
+  for (const [x, y, turn] of [[24, 14, -56], [30, 8, -38], [38, 3, -20], [47, 2, -4], [57, 4, 14]]) plume(p, x, y + 5, turn, INK.leaf, 12, 3.4);
+  p.paint(curve([[30, 24], [25, 36], [25, 50], [34, 53], [38, 42], [39, 28]]), INK.hair, { tone: 0.4, detail: (x) => (Math.floor(x) % 4 === 0 ? 0.9 : 0) });
+  face(p);
+  p.paint(curve([[28, 26], [28, 15], [37, 9], [52, 8], [65, 13], [70, 23], [52, 20]]), INK.rome, { tone: 0.7, detail: barbs });
+  // 이마 앞이 뾰족하게 솟은 터키석 관
+  p.paint(curve([[27, 30], [28, 23], [44, 20], [56, 17], [63, 6], [69, 20], [71, 27], [52, 25], [38, 28]]), team, { tone: 0.9, detail: (x, y) => ((Math.floor(x / 3) + Math.floor(y / 3)) % 2 ? -0.7 : 0.6) }).paint(limb(28, 30, 1.6, 71, 26.4, 1.6), INK.bronze, { tone: 1.3 });
+  p.paint(ellipse(63, 15, 2.4, 3), INK.bronze, { tone: 1.5 });
+  // 코 밑의 터키석과 귀마개
+  earspool(p, team);
+  p.paint(limb(57, 41, 1.2, 64, 40, 1.2), team, { tone: 1.3 });
+}
+function itzcoatlBody(p, team) {
+  p.paint(curve([[33, 66], [63, 66], [70, 80], [59, 82], [48, 80], [37, 82], [26, 80]]), INK.leaf, { tone: 0.6, detail: barbs });
+  p.paint(curve([[36, 47], [60, 47], [65, 58], [67, 71], [48, 74], [29, 71], [32, 57]]), INK.rome, { tone: 0.6, detail: barbs });
+  for (const [x, y] of shells) p.paint(ellipse(x, y, 2.4, 2.8), INK.bronze, { tone: 1.4 });
+  p.paint(curve([[35, 47], [61, 47], [57, 54], [48, 57], [39, 54]]), team, { tone: 0.9, detail: (x, y) => (Math.floor(x + y) % 3 === 0 ? -1.2 : 0.5) });
+  p.paint(limb(30, 70, 2.4, 66, 70, 2.4), INK.bronze, { tone: 1.1 }).paint(curve([[43, 69], [53, 69], [54, 84], [48, 86], [42, 84]]), INK.snow, { tone: 0.8, detail: (x, y) => (Math.floor(y) % 5 === 0 ? -1.2 : 0.2) });
+}
+function itzcoatl(p, team) {
+  // 지게에 얹어 등에 진 금빛 작은 북
+  p.paint(curve([[36, 47], [22, 54], [13, 68], [10, 81], [20, 78], [27, 82], [37, 74], [46, 58]]), team, { tone: -0.2, detail: (x) => (Math.floor(x + 2) % 8 < 2 ? -0.9 : 0) });
+  p.paint(limb(24, 44, 1.6, 34, 66, 1.6), INK.leather, { tone: 0.8 });
+  p.paint(shape([[7, 39], [27, 33], [31, 54], [12, 60]], { round: 0.3 }), INK.bronze, { tone: 0.8, detail: (x, y) => (Math.floor(y + x * 0.3) % 6 === 0 ? -1.3 : 0.3) }).paint(ellipse(17, 36, 10.6, 4.4, -17), INK.cream, { tone: 0.8 }).paint(ellipse(17, 36, 6, 2.2, -17), INK.bamboo, { tone: 0.3, edge: false });
+  p.paint(ellipse(20, 48, 4, 4), INK.rome, { tone: 0.8 });
+  shanks(p);
+  itzcoatlBody(p, team);
+  macuahuitl(p, 73, 68, 87, 17, 1.2);
+  itzcoatlHead(p, team);
+  arm(p, INK.skin, [62, 53], [77, 58]);
+  p.paint(limb(70, 56, 4.6, 72, 57, 4.6), INK.bronze, { tone: 1.2 });
+  chimalli(p, team, 27, 65, 0.96, (q, x, y, r) => {
+    q.paint(ellipse(x, y, 10.6 * r, 10.6 * r), INK.rome, { tone: 0.6, detail: barbs }).paint(ellipse(x, y, 7.4 * r, 7.4 * r), team, { tone: 0.8, detail: barbs }).paint(ellipse(x, y, 4 * r, 4 * r), INK.bronze, { tone: 1.3 });
+  });
+  p.recolor(weathered);
+}
+
 // ---- 을지문덕: 두 깃을 꽂은 자줏빛 비단 관, 흰 점무늬의 검푸른 겉옷, 창 대신 든 큰 붓, 바람에 펼쳐진 시 두루마리, 물결 깃발
 
 function euljiHead(p) {
@@ -3238,6 +3281,16 @@ export const HEROES = {
     },
     // 한 사람이 두 개씩 든 횃불
     flag: { ink: INK.black, edge: INK.snow, mark: ['.#.....#.', '.##...##.', '##.....##', '###...###', '.#.....#.', '##.....##', '.#.....#.', '..#...#..', '...#.#...', '....#....', '...#.#...'] },
+  },
+  itzcoatl: {
+    draw: itzcoatl,
+    bust(p, team) {
+      itzcoatlBody(p, team);
+      itzcoatlHead(p, team);
+      p.recolor(weathered);
+    },
+    // 등에 흑요석 날이 돋은 뱀. 이름을 적을 때 쓰던 그림이다.
+    flag: { ink: INK.mexica, edge: INK.rome, mark: ['.....###.', '#...##.##', '##..#####', '.##.##...', '#.##.##..', '##.##..#.', '.##.##.##', '..#..##..', '#.##..###', '##.##.##.', '.######..'] },
   },
   krishnadevaraya: {
     draw: krishnadevaraya,

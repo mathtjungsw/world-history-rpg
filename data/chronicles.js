@@ -64,6 +64,7 @@ import { steps as xiugeSteps } from './scenario-xiuge.js';
 import { steps as surenaSteps } from './scenario-surena.js';
 import { steps as abumuslimSteps } from './scenario-abumuslim.js';
 import { steps as krishnadevarayaSteps } from './scenario-krishnadevaraya.js';
+import { steps as itzcoatlSteps } from './scenario-itzcoatl.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1001,5 +1002,19 @@ export const chronicles = [
     note: '눈을 잃을 뻔한 왕자가 왕이 되어 옛 왕의 유언장에 적힌 성을 하나씩 얻고, 무너지는 군대 앞에서 반지를 맡기고 나서서 라이추르의 싸움을 뒤집는 이야기. 싸움과 말은 스무 해 남짓 뒤에 적힌 페르낭 누니스의 연대기를 바탕으로 도밍구 파이스의 여행기와 비문, 왕이 지은 책을 더했다. 천막 줄과 고갯길, 금 상자의 이야기는 뒷날의 『라야바차카무』에만 있어 전승으로 적었다. 이긴 뒤의 교만과 비자푸르의 불, 저를 살린 재상의 눈을 멀게 한 일도 줄이지 않고 이야기로 담았다.',
     saveKey: 'yeoljeon-krishnadevaraya',
     steps: krishnadevarayaSteps,
+  },
+  {
+    id: 'itzcoatl',
+    name: '이츠코아틀',
+    years: '1380?~1440년',
+    life: [1380, 1440],
+    home: { name: '테노치티틀란', lon: -99.13, lat: 19.43 },
+    era: '15세기 초, 아즈텍의 세 도시 동맹이 생기던 때',
+    place: '호수 위의 섬, 아스카포찰코의 언덕, 소치밀코의 꽃밭',
+    about: '여종의 아들이 공물을 바치던 섬을 멕시코의 주인으로 만들었다.',
+    side: 'mexica',
+    note: '테파넥에게 왕을 잃은 섬에서 여종의 아들이 왕이 되어, 떠돌던 조카와 손잡고 아스카포찰코를 무너뜨리고 세 도시의 동맹을 세우는 이야기. 싸움과 말은 백 년 남짓 뒤에 옛 그림책과 노인들의 말을 모아 적은 뒤란, 테소소목, 익스틀릴소치틀, 치말파인, 사아군의 책을 바탕으로 했다. 책마다 제 도시를 앞세워 말이 다르므로, 갈리는 곳은 두 이야기를 함께 담고 대사마다 책 이름을 적었다. 도시를 불태우고 옛 그림책을 태우게 한 일도 빼지 않고 이야기로 담았다.',
+    saveKey: 'yeoljeon-itzcoatl',
+    steps: itzcoatlSteps,
   },
 ];

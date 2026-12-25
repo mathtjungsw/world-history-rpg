@@ -123,6 +123,14 @@ export const INK = {
   // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
   catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
   poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
+  // 이츠코아틀 편. 터키석빛 멕시카, 붉은 테파넥, 흙빛 아콜우아, 꽃빛 소치밀코, 갈대빛 쿠이틀라우악, 귤빛 틀랄우이카, 보랏빛 찰코
+  mexica: ramp('02262c 04464e 067a80 1cb0ae 74dcd0 d4f8f0'),
+  tepanec: ramp('30060a 660e16 a01c26 cc3e40 ec8478 fcd6cc'),
+  acolhua: ramp('2a1808 5a3612 8e5c22 bc8840 dcb67c f6e6c8'),
+  xochimilca: ramp('360820 74164a b02c74 dc5c9c f29cc4 fee0ee'),
+  cuitlahuaca: ramp('101e06 283f0e 4a6a1c 749434 a8c068 e4eec0'),
+  tlalhuica: ramp('3a1602 7a3204 c05a0a ec8820 fcb866 fee8c8'),
+  chalca: ramp('1c0c34 3c1e68 60369a 8a5cc4 b892e2 eadcf8'),
   // 크리슈나데바라야 편. 강황빛 비자야나가르, 바다빛 가자파티, 풀빛 비자푸르, 자줏빛 우마투르
   vijaya: ramp('2e1c02 6a4404 ac760a dca420 f6cc5c fff0c2'),
   gajapati: ramp('04222c 0a4858 147488 32a0b4 7cccd8 d0f0f4'),
