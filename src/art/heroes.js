@@ -2508,6 +2508,51 @@ function pachacuti(p, team) {
   p.recolor(weathered);
 }
 
+// ---- 바이바르스: 노란 비단 겉옷에 사자 무늬, 흰 터번을 감은 뾰족 투구와 붉은 깃, 파란 눈, 붉은 수염 기운, 석궁과 반달칼, 검은 말
+// 큰 키와 갈색 얼굴, 파란 눈은 마크리지의 글을, 달리는 사자 무늬는 그가 지은 성과 다리에 새긴 무늬를 따랐다.
+
+function baibarsHead(p) {
+  // 등 뒤로 날리는 터번 끝
+  p.paint(curve([[32, 22], [18, 22], [7, 31], [1, 45], [10, 42], [19, 35], [33, 31]]), INK.snow, { tone: 0.2, detail: (x, y) => (Math.floor(x + y) % 6 === 0 ? -1 : 0.2) });
+  p.paint(curve([[29, 28], [22, 42], [23, 56], [36, 60], [42, 48], [40, 30]]), INK.steel, { tone: 0, detail: (x, y) => ((Math.floor(x) + Math.floor(y / 2) * 2) % 4 === 0 ? -1.2 : 0.2) });
+  p.paint(ellipse(49, 33, 17, 15.5), INK.tan, { tone: 0.6, contrast: 2.4 });
+  for (const x of [48, 59]) p.dot(INK.hair, -1, x - 1, 32, 6, 8).dot(INK.cream, 4, x, 33, 4, 6).dot(INK.water, 3, x + 1, 33, 3, 5).dot(INK.hair, -1, x + 2, 35, 1, 2).line(INK.hair, 0, x - 2, 28, x + 5, 30, 2.6);
+  // 한쪽 눈의 하얀 점
+  p.dot(INK.snow, 4, 59, 33, 2, 2);
+  beard(p, [[38, 40], [46, 45], [54, 42], [67, 37], [66, 50], [59, 60], [50, 58], [42, 51]], INK.umber);
+  p.paint(limb(51, 41, 1.7, 44, 44, 1.2), INK.umber).paint(limb(57, 41, 1.7, 65, 42, 1.2), INK.umber);
+  p.paint(curve([[31, 20], [35, 7], [44, -2], [49, -10], [54, -2], [62, 7], [65, 19], [48, 16]]), INK.bronze, { tone: 0.7, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.1) });
+  p.paint(curve([[45, 6], [36, 0], [24, 0], [12, 8], [6, 22], [16, 15], [28, 10], [40, 13]]), INK.rome, { tone: 0.9, detail: plumeLine });
+  p.paint(curve([[25, 30], [25, 18], [36, 11], [58, 10], [70, 17], [71, 27], [56, 27], [40, 31]]), INK.snow, { tone: 0.6, detail: (x, y) => (Math.floor(y + x * 0.35) % 6 === 0 ? -1.3 : 0.1) });
+  p.paint(ellipse(58, 19, 4.2, 4.8), INK.bronze, { tone: 1.1 }).paint(ellipse(58, 19, 2.2, 2.6), INK.water, { tone: 1.2 });
+}
+function baibarsBody(p, team) {
+  p.paint(curve([[34, 47], [62, 47], [67, 58], [68, 75], [48, 78], [28, 75], [30, 58]]), team, { tone: 0.4, detail: (x) => (Math.floor(x) % 9 === 0 ? -0.9 : 0.1) });
+  p.paint(curve([[35, 47], [61, 47], [58, 53], [48, 56], [38, 53]]), INK.black, { tone: 0.9, detail: (x, y) => (Math.floor(x * 1.7 + y) % 4 === 0 ? -1.1 : 0.4) });
+  // 가슴에 수놓은 달리는 사자
+  p.paint(curve([[38, 61], [44, 58], [53, 59], [58, 61], [56, 65], [47, 64], [39, 65]]), INK.rome, { tone: 0.8 }).paint(ellipse(58, 60, 3.2, 3), INK.rome, { tone: 1 }).paint(limb(39, 61, 1.1, 34, 57, 1), INK.rome, { tone: 0.8 });
+  for (const [a, b] of [[41, 38], [46, 47], [53, 51], [57, 60]]) p.paint(limb(a, 64, 1.2, b, 68, 1), INK.rome, { tone: 0.7 });
+  p.paint(limb(31, 70.6, 2.4, 66, 70.6, 2.4), INK.leather, { tone: 0.8 }).paint(ellipse(48, 70.6, 3.4, 2.8), INK.bronze, { tone: 1.2 });
+}
+// 마흔 걸음 밖의 과녁을 뚫는 석궁. 옛 주인에게서 배운 솜씨다.
+const baibarsCrossbow = (p, x, y) => p.paint(limb(x - 17, y + 6, 2.4, x + 9, y - 4, 2.2), INK.leather, { tone: 0.9 }).paint(curve([[x + 1, y - 16], [x + 8, y - 11], [x + 11, y - 3], [x + 14, y + 6], [x + 11, y + 14], [x + 8, y + 5], [x + 6, y - 5]]), INK.umber, { tone: 1 }).line(INK.cream, 4, x + 1, y - 15, x - 4, y + 1).line(INK.cream, 4, x - 4, y + 1, x + 11, y + 13).line(INK.steel, 4, x - 4, y + 1, x + 17, y - 7, 1.6);
+function baibars(p, team) {
+  horse(p, team, INK.black, { mane: INK.umber, cloth: team });
+  for (let i = 0; i < 6; i += 1) p.paint(limb(29 + i * 4.8, 69, 1, 28.6 + i * 4.8, 74, 1), INK.rome, { tone: 1.1 });
+  p.paint(limb(75, 47, 1.4, 74, 54, 1.2), INK.rome, { tone: 1 }).paint(ellipse(74, 56, 2.6, 3), INK.bronze, { tone: 1.2 });
+  p.place(0.76, 4, 1);
+  baibarsBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.cream).paint(ellipse(51, 68, 5.6, 3.4), INK.rome, { tone: 0.4 });
+  // 허리에 찬 반달칼
+  p.paint(curve([[37, 55], [27, 59], [16, 68], [11, 77], [17, 74], [27, 65], [38, 60]]), INK.rome, { tone: 0.4 }).paint(limb(37, 57, 1.8, 41, 53, 1.8), INK.bronze, { tone: 1.2 });
+  p.place(0.76, 4, 1);
+  baibarsHead(p);
+  p.place();
+  baibarsCrossbow(p, 77, 23);
+  p.paint(limb(52, 42, 4.6, 64, 34, 3.6), team, { tone: 0.8 }).paint(ellipse(67, 30, 3.6, 3.4), INK.tan, { tone: 0.7 });
+}
+
 // ---- 카를 5세: 금줄을 넣은 강철 갑옷에 진홍 띠, 깃을 드리운 투구, 짧은 창, 내민 긴 턱과 짧은 수염, 진홍 덮개를 씌운 짙은 밤색 말
 // 차림은 뮐베르크 싸움의 차림을 적은 아빌라의 글과 티치아노의 그림을 따랐다.
 
@@ -3320,6 +3365,17 @@ export const HEROES = {
     },
     // 한 사람이 두 개씩 든 횃불
     flag: { ink: INK.black, edge: INK.snow, mark: ['.#.....#.', '.##...##.', '##.....##', '###...###', '.#.....#.', '##.....##', '.#.....#.', '..#...#..', '...#.#...', '....#....', '...#.#...'] },
+  },
+  baibars: {
+    draw: baibars,
+    bust(p, team) {
+      baibarsBody(p, team);
+      baibarsHead(p);
+      baibarsCrossbow(p, 82, 50);
+      p.paint(limb(62, 54, 6, 72, 55, 5), team, { tone: 0.8 }).paint(ellipse(74, 53, 4.4, 4), INK.tan, { tone: 0.6 });
+    },
+    // 노란 바탕에 걸어가는 사자. 그가 지은 다리와 성에 새긴 무늬를 본떴다.
+    flag: { ink: INK.bahri, edge: INK.rome, dots: INK.rome, mark: ['.##......', '#..#.....', '...#..##.', '..##.####', '.########', '.######.#', '.#######.', '.##..##..', '.#.#.#.#.', '##.##.##.', '.........'] },
   },
   charles5: {
     draw: charles5,

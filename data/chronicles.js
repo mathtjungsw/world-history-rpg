@@ -66,6 +66,7 @@ import { steps as abumuslimSteps } from './scenario-abumuslim.js';
 import { steps as krishnadevarayaSteps } from './scenario-krishnadevaraya.js';
 import { steps as itzcoatlSteps } from './scenario-itzcoatl.js';
 import { steps as charles5Steps } from './scenario-charles5.js';
+import { steps as baibarsSteps } from './scenario-baibars.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1031,5 +1032,19 @@ export const chronicles = [
     note: '너무 많은 땅을 물려받은 소년이 황제가 되어 튀니스와 알제로 바다를 건너고, 프랑스와 독일의 제후들과 싸우다가, 통풍 앓는 손으로 왕관을 내려놓고 시계가 있는 수도원으로 가는 이야기. 황제가 몸소 나간 원정의 싸움만 전투로 담았다. 산도발의 역사와 카를이 남긴 회고록, 암스트롱의 전기, 스털링이 쓴 유스테의 나날을 바탕으로 했다. 황제 편에서 적은 책이 많아 적의 말도 함께 찾아 넣었고, 튀니스와 뒤렌의 약탈도 빼지 않고 이야기로 담았다.',
     saveKey: 'yeoljeon-charles5',
     steps: charles5Steps,
+  },
+  {
+    id: 'baibars',
+    name: '바이바르스',
+    years: '1228?~1277년',
+    life: [1228, 1277],
+    home: { name: '카이로', lon: 31.26, lat: 30.03, region: 'levant' },
+    era: '13세기, 몽골이 밀려오고 십자군의 성들이 저물던 때',
+    place: '나일강의 병영, 시리아 바닷가의 성들, 유프라테스강과 룸의 고원',
+    about: '은화 팔백 닢에 팔린 소년에서 몽골을 막은 술탄이 된 사람.',
+    side: 'bahri',
+    note: '노예 시장에서 물려진 소년이 나일강 가의 병영에서 자라 만수라의 골목을 지키고, 세 해를 떠돌다 돌아와 아인잘루트에서 몽골을 막고, 왕을 죽이고 왕이 되어 바닷가의 성들을 하나씩 무너뜨리는 이야기. 몸소 싸우거나 이끈 싸움만 전투로 담았다. 마크리지의 술탄 역사와 주앵빌의 회고록, 티레의 성전기사가 남긴 연대기, 호워스와 레인풀의 역사를 바탕으로 했다. 깨뜨린 약속과 안티오키아의 약탈도 빼지 않고, 두 편의 책이 다르게 적은 일은 다르게 적혔다고 밝혔다.',
+    saveKey: 'yeoljeon-baibars',
+    steps: baibarsSteps,
   },
 ];
