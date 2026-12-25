@@ -204,6 +204,11 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 백기 편. 전국시대의 나라다. 초나라는 관중 편과 같은 진영을 쓴다. 초한지의 진(qin), 한신 편의 조(zhao), 조조(wei)와는 차림이 다르다
+  qinguo: { name: '진' },
+  hanguo: { name: '한' },
+  weiguo: { name: '위' },
+  zhaoguo: { name: '조' },
   poland: { name: '폴란드' }, // 바르 연맹과 1794년의 봉기군. 전투마다 sideNames에 이름을 적는다
 };
 

@@ -2,6 +2,7 @@ import { INK } from './palette.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
 import { chariot as pair } from './units-nile.js';
 import { arm, body, cape, drawnBow, face } from './unit-parts.js';
+import { WARRING } from './units-warring.js';
 
 // 춘추시대의 군사. 제후의 나라는 청동 투구와 전차를, 북쪽 사람들은 털가죽 모자를 쓴다.
 export const ZHOU = new Set([INK.qiguo, INK.luguo, INK.yanguo, INK.zhuxia, INK.zhouwang, INK.caiguo, INK.chuguo]);
@@ -42,16 +43,17 @@ const ge = (p) => p.paint(limb(82, 4, 1.8, 74, 74, 1.8), INK.leather, { tone: 0.
 // 마부와 수레 왼쪽의 활잡이. 장수의 전차에는 깃발을, 병사의 전차에는 과를 세운다.
 function crew(general) {
   return (p, team) => {
+    const helmet = WARRING.get(team) ?? zhouHelmet;
     p.place(0.5, 9, 9.5);
     body(p, team, INK.leather);
     face(p);
-    zhouHelmet(p, team, false);
+    helmet(p, team, false);
     arm(p, team, [62, 53], [80, 58]);
     p.place(0.58, -10, 6);
     if (general) cape(p, team);
     body(p, team, general ? INK.bronze : INK.leather);
     face(p);
-    zhouHelmet(p, team, general);
+    helmet(p, team, general);
     if (general) {
       const [x, y] = drawnBow(p, 82, 51, -6, { size: 0.95, wood: INK.leather, tips: INK.bronze });
       p.paint(limb(37, 54, 5.4, x, y + 1, 4.2), team, { tone: -0.2 }).paint(ellipse(x, y, 4, 4), INK.skin, { tone: 0.4 });
