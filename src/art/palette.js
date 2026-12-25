@@ -120,6 +120,9 @@ export const INK = {
   yuejia: ramp('3d0712 740f24 b31f3a df4c5a f48e8c ffd5cb'),
   daqi: ramp('1f2410 3b4420 626f35 8f9c55 bcc688 e6ebc4'),
   dongting: ramp('062a2c 0d4c4e 17797a 33a8a2 78d3c8 cff3ea'),
+  // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
+  catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
+  poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
   khmer: ramp('3e0e02 762004 b43c08 e66414 fa9c4c fed6a6'),
   cham: ramp('062a2e 0a4a52 107884 22a8b2 66d2d2 bef0ec'),
   inca: ramp('4a0612 860e1e bc1c28 e4442e f88458 fdccaa'),

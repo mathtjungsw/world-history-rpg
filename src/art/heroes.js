@@ -1349,6 +1349,44 @@ function nelson(p, team) {
   arm(p, INK.night, [62, 53], [77, 58]);
 }
 
+// ---- 수보로프: 이마 위로 솟은 흰 머리 한 줌, 가슴을 풀어 헤친 흰 셔츠와 바람에 날리는 낡은 풀빛 망토, 붉은 바지와 짝짝이로 내려온 장화, 높이 든 칼
+
+function suvorovHead(p) {
+  p.paint(curve([[31, 24], [25, 32], [27, 44], [34, 46], [37, 34]]), INK.snow, { tone: 0.4 });
+  face(p);
+  // 이마와 뺨의 주름
+  p.line(INK.skin, 1, 45, 25, 58, 24, 1).line(INK.skin, 1, 46, 21, 56, 20, 1).line(INK.skin, 1, 49, 41, 53, 46, 1);
+  p.paint(limb(48, 30, 1.6, 56, 28, 1.4), INK.snow, { tone: 0.8 }).paint(limb(60, 28, 1.4, 66, 30, 1.2), INK.snow, { tone: 0.8 });
+  p.paint(curve([[31, 32], [28, 20], [35, 12], [44, 11], [38, 20], [37, 32]]), INK.snow, { tone: 0.7 });
+  // 새벽 수탉의 볏처럼 솟은 머리 한 줌
+  p.paint(curve([[43, 17], [38, 7], [43, -3], [57, -6], [52, 1], [61, 2], [56, 8], [58, 16], [50, 14]]), INK.snow, { tone: 1.1, detail: (x, y) => (Math.floor(x * 1.2 + y * 0.6) % 5 === 0 ? -1.3 : 0) });
+}
+
+function suvorovBody(p) {
+  p.paint(curve([[34, 47], [62, 47], [66, 57], [62, 70], [34, 70], [30, 57]]), INK.snow, { tone: 0.3, detail: (x, y) => (Math.floor(x + y * 0.4) % 9 === 0 ? -1.1 : 0) });
+  p.paint(shape([[44, 46], [57, 46], [51, 60]], { round: 0.3 }), INK.skin, { tone: 0.5 });
+  p.line(INK.leather, 1, 45, 48, 51, 58, 1).line(INK.leather, 1, 56, 48, 51, 58, 1).paint(limb(51, 57, 1.4, 51, 65, 1.4), INK.bronze, { tone: 1.2 }).paint(limb(48, 60, 1.4, 54, 60, 1.4), INK.bronze, { tone: 1.2 });
+  p.paint(limb(34, 69, 3, 62, 69, 3), INK.leather, { tone: 0.7 }).paint(ellipse(50, 69, 3, 2.6), INK.bronze, { tone: 1.2 });
+}
+
+function suvorovCloak(p, team) {
+  p.paint(curve([[37, 45], [27, 46], [17, 54], [6, 53], [3, 62], [10, 68], [7, 79], [20, 80], [30, 75], [40, 60]]), team, { tone: -0.1, detail: (x, y) => (Math.floor(x * 0.6 + y) % 9 === 0 ? -1 : 0.1) });
+  p.paint(shape([[14, 61], [20, 59], [22, 66], [16, 68]], { round: 0.2 }), INK.hide, { tone: 0.2 });
+}
+
+function suvorov(p, team) {
+  suvorovCloak(p, team);
+  p.paint(limb(41, 71, 5.4, 39, 77, 4.8), INK.rome, { tone: 0.2 }).paint(limb(56, 71, 5.4, 60, 77, 4.8), INK.rome, { tone: 0.6 });
+  // 한쪽 장화는 무릎까지 오고, 한쪽은 발목까지 흘러내렸다
+  p.paint(limb(39, 75, 5, 39, 82, 4.8), INK.black, { tone: 0.7 }).paint(ellipse(41, 84, 7.4, 3.6), INK.black, { tone: 0.6 });
+  p.paint(limb(60, 81, 5.4, 60, 83, 5), INK.black, { tone: 1.1 }).paint(ellipse(63, 84, 7.4, 3.6), INK.black, { tone: 0.9 });
+  suvorovBody(p);
+  p.paint(limb(37, 53, 5, 29, 63, 4.6), INK.snow, { tone: 0.2 }).paint(limb(29, 63, 4.4, 38, 68, 4), INK.snow, { tone: 0.4 }).paint(ellipse(40, 68, 3.6, 3.4), INK.skin, { tone: 0.5 });
+  suvorovHead(p);
+  p.paint(curve([[80, 34], [88, 18], [90, 2], [86, -10], [95, 2], [95, 20], [86, 37]]), INK.steel, { tone: 1.2 }).paint(limb(77, 33, 2, 89, 39, 2), INK.bronze, { tone: 1.2 });
+  p.paint(limb(62, 52, 5.4, 74, 50, 4.8), INK.snow, { tone: 0.5 }).paint(limb(74, 50, 4.8, 81, 41, 4), INK.snow, { tone: 0.7 }).paint(ellipse(82, 38, 3.8, 3.8), INK.skin, { tone: 0.6 });
+}
+
 // ---- 투트모세 3세: 금빛 원을 박은 푸른 관과 이마의 코브라, 매의 날개를 두른 금 비늘 갑옷, 호박금을 입힌 전차와 흰 깃을 꽂은 말
 
 function thutmoseHead(p) {
@@ -2654,6 +2692,18 @@ export const HEROES = {
     },
     // 은화에 새긴, 성벽 모양의 관과 그 위의 둥근 공
     flag: { ink: INK.sasan, edge: INK.bronze, mark: ['...###...', '..#####..', '..#####..', '...###...', '#..#.#..#', '##.###.##', '#########', '#.#.#.#.#', '#########', '.........', '#########'] },
+  },
+  suvorov: {
+    draw: suvorov,
+    bust(p, team) {
+      suvorovCloak(p, team);
+      suvorovBody(p);
+      suvorovHead(p);
+      p.paint(curve([[80, 34], [88, 18], [90, 2], [86, -10], [95, 2], [95, 20], [86, 37]]), INK.steel, { tone: 1.2 }).paint(limb(77, 33, 2, 89, 39, 2), INK.bronze, { tone: 1.2 });
+      p.paint(limb(62, 52, 5.4, 74, 50, 4.8), INK.snow, { tone: 0.5 }).paint(limb(74, 50, 4.8, 81, 41, 4), INK.snow, { tone: 0.7 }).paint(ellipse(82, 38, 3.8, 3.8), INK.skin, { tone: 0.6 });
+    },
+    // 새벽마다 울던 수탉. 게임에서 만든 깃발이다.
+    flag: { ink: INK.catherine, edge: INK.bronze, mark: ['......#..', '.....###.', '.#...####', '##...###.', '##..####.', '########.', '.#######.', '..#####..', '...###...', '...#.#...', '..##.##..'] },
   },
   yuefei: {
     draw: yuefei,

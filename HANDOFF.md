@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편, 김유신 편, 계백 편, 을지문덕 편, 강감찬 편, 시몬 볼리바르 편, 술레이만 편, 벨리사리우스 편, 티무르 편, 쩐흥다오 편, 바부르 편, 도요토미 히데요시 편, 허레이쇼 넬슨 편, 투트모세 3세 편, 락슈미바이 편, 관중 편, 키루스 2세 편, 찬드라굽타 편, 카롤루스 대제 편, 주원장 편, 순디아타 케이타 편, 파차쿠티 편, 아슈르바니팔 편, 자야바르만 7세 편, 샤푸르 1세 편, 악비 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편, 김유신 편, 계백 편, 을지문덕 편, 강감찬 편, 시몬 볼리바르 편, 술레이만 편, 벨리사리우스 편, 티무르 편, 쩐흥다오 편, 바부르 편, 도요토미 히데요시 편, 허레이쇼 넬슨 편, 투트모세 3세 편, 락슈미바이 편, 관중 편, 키루스 2세 편, 찬드라굽타 편, 카롤루스 대제 편, 주원장 편, 순디아타 케이타 편, 파차쿠티 편, 아슈르바니팔 편, 자야바르만 7세 편, 샤푸르 1세 편, 악비 편, 수보로프 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 코드 생성 도트다. 맵 타일과 유닛은 96×96, 이야기 배경과 초상화는 384×384(4배)로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,16 +12,28 @@
 
 ## 작업 기록
 
+### 2026-12-25 Claude: 수보로프 편
+
+- 브랜치: `claude/suvorov` (아직 main에 병합하지 않았다)
+- 새 파일: data/scenario-suvorov.js, data/battles/suvorov/의 kit.js·youth.js·danube.js·north.js·alps.js, data/stories/suvorov/의 youth.js·middle.js·last.js, data/bios/suvorov.js, src/art/의 portraits-suvorov.js·scenes-suvorov.js
+- 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, data/regions.js와 tools/make-regions.mjs(동유럽 지역), src/battle/rules.js(새 진영), src/ui/atlas.js, src/art/의 heroes.js, units-modern.js, palette.js, portraits.js, scenes.js, tests/의 scenario.test.js·art.test.js, sw.js, 문서 네 개
+- 사용자 요청: 악비 편을 배포하고 수보로프 편을 만든다.
+- 내용: 전투 37개와 이야기 29개, 소개 110명, 배경 31종, 전용 전투 그림과 깃발, 18세기 러시아와 폴란드의 군사. 보관함(data/archive)에는 수보로프가 이끈 전투가 없었다.
+- 지도보기: 모스크바가 어느 지역에도 들지 않아 동유럽을 더했다. 지역이 늘어 폭이 320픽셀보다 좁은 지도에서는 지역 이름 옆의 인물 수를 뺀다.
+- 난이도: 추천 구성으로 자동 전투를 돌리면 5~9번 지고 이긴다(기준 5~9번).
+- 검증: `node --test`의 시험 189개가 모두 통과했다(나누어 돌렸다). 화면을 띄워 전투 37개를 이야기와 함께 자동 전투로 모두 이기는 것을 확인했다. 도감과 지도보기, 연대보기도 화면으로 보았다. 기존 지형과 유닛 그림 12877장은 main과 한 점도 다르지 않다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+
 ### 2026-12-25 Claude: 악비 편
 
-- 브랜치: `claude/yuefei` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/yuefei`. 사용자가 배포를 승인해 PR #61을 main에 병합했다(병합 커밋 7fcbe7e). 공개 주소의 파일 714개가 main과 같은 것을 확인했다.
 - 새 파일: data/scenario-yuefei.js, data/battles/yuefei/의 kit.js·north.js·south.js·rebels.js·plains.js, data/stories/yuefei/의 north.js·south.js·last.js, data/bios/yuefei.js, src/art/의 portraits-yuefei.js·scenes-yuefei.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, src/battle/rules.js(새 진영), src/art/의 heroes.js, headgear.js, units.js, palette.js, portraits.js, scenes.js, portraits-zhuyuanzhang.js·scenes-zhuyuanzhang.js(함수를 내보내기만 했다), tests/scenario.test.js, sw.js, 문서 다섯 개
 - 사용자 요청: 샤푸르 1세 편을 배포하고 악비 편을 만든다.
 - 내용: 전투 38개와 이야기 35개, 소개와 초상화 97명, 배경 35종, 전용 전투 그림과 깃발, 악가군·제·양요군의 투구. 보관함(data/archive)에는 악비가 이끈 전투가 없었다.
 - 난이도: 추천 구성으로 자동 전투를 돌리면 5~9번 지고 이긴다(기준 5~9번).
 - 검증: `node --test`의 시험 188개가 모두 통과했다(나누어 돌렸다). 화면을 띄워 전투 38개를 이야기와 함께 끝까지 돌려 악비를 레벨 1로 얻는 것까지 확인했다. 도감과 지도보기, 연대보기도 화면으로 보았다. 기존 지형과 유닛 그림 12662장은 main과 한 점도 다르지 않다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
 
 ### 2026-12-25 Claude: 샤푸르 1세 편
 

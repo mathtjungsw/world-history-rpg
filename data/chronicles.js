@@ -50,6 +50,7 @@ import { steps as ashurbanipalSteps } from './scenario-ashurbanipal.js';
 import { steps as jayavarmanSteps } from './scenario-jayavarman.js';
 import { steps as shapurSteps } from './scenario-shapur.js';
 import { steps as yuefeiSteps } from './scenario-yuefei.js';
+import { steps as suvorovSteps } from './scenario-suvorov.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -790,5 +791,19 @@ export const chronicles = [
     note: '가난한 농사꾼의 아들이 이름 없는 군관으로 시작해 악가군을 이끌고 북쪽으로 가는 이야기. 전투 서른여덟 번은 악비가 직접 싸우거나 그 자리에서 지휘한 싸움이다. 정사인 『송사』와 손자가 쓴 전기를 따랐는데, 손자의 글에는 자랑이 섞였을 수 있다. 주선진의 싸움은 송나라 쪽 기록에만 있어 의심하는 학자가 많고, 어머니가 등에 글자를 새겼다는 이야기는 뒷날의 소설에서 나왔다.',
     saveKey: 'yeoljeon-yuefei',
     steps: yuefeiSteps,
+  },
+  {
+    id: 'suvorov',
+    name: '수보로프',
+    years: '1730~1800년',
+    life: [1730, 1800],
+    home: { name: '모스크바', lon: 37.62, lat: 55.75 },
+    era: '18세기, 러시아 로마노프 왕조',
+    place: '폴란드, 흑해, 이탈리아, 알프스',
+    about: '병사와 같은 죽을 먹고 새벽 수탉처럼 울던 괴짜 원수. 알프스를 넘었다.',
+    side: 'catherine',
+    note: '몸 약한 책벌레가 병사로 시작해 대원수가 되기까지. 전투 서른일곱 번은 수보로프가 직접 싸우거나 그 자리에서 지휘한 싸움이다. 블리스와 스폴딩의 전기, 부관이던 앤팅의 책을 따랐는데 앤팅의 글에는 자랑이 섞였을 수 있다. 이즈마일과 프라가에서는 많은 주민이 죽었고, 쿠반에서는 노가이 사람들이 죽었다. 그 일도 숨기지 않고 담았다.',
+    saveKey: 'yeoljeon-suvorov',
+    steps: suvorovSteps,
   },
 ];
