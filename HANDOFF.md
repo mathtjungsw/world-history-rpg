@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 2026-12-25 Codex — 9차 출전 준비
+
+- src/ui/muster-screen.js, style.css, tests/muster-ui.test.js 변경. 상성은 advantage와 shipIn, 추천은 기존 recommended를 사용한다. 병력 합계는 장수만 센다. 전투·저장·추천 규칙은 유지했다.
+- 관련 검사 47건 통과. Chrome 독립 시험 기록으로 계백 편에서 최소 인원 제한, 추천 복원, 조조 검색과 교체, 전투 명단을 확인했다. PC 및 휴대폰 세로·가로 크기를 점검했다. 전체 열전 화면을 개별 확인하지는 않았다.
+
 ### 2026-12-25 Codex — 8차 이야기와 대화 연출
 
 - index.html, src/app.js, src/ui/story-screen.js, style.css 변경. 현재 장면 대화록은 메모리에만 두며 큰 글씨 설정만 기기에 보관한다. 선택지와 대본·저장 구조는 유지했다. 수레나 편 병합본을 함께 반영했다.

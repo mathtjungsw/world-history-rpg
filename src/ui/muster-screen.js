@@ -1,24 +1,82 @@
+import { advantage } from '../battle/combat.js';
 import { musterOf, recommended } from '../battle/muster.js';
 import { TYPES } from '../battle/rules.js';
 import { createUnit, shipIn } from '../battle/state.js';
 import { makeCard } from './officer-card.js';
+
+// 일반 공격의 병과 보정만 비교한다. 같은 병과의 적은 한 번만 표시한다.
+export function matchups(unit, foes) {
+  const groups = new Map();
+  for (const foe of foes) {
+    const factor = advantage(unit, foe);
+    if (factor === 1) continue;
+    if (!groups.has(factor)) groups.set(factor, new Set());
+    groups.get(factor).add(TYPES[foe.type].name);
+  }
+  return [...groups].sort(([a],[b]) => b-a).map(([factor, names]) => ({
+    factor, text: '공격 ×' + factor + ' · ' + [...names].join(', '),
+  }));
+}
+
+export function candidates(units, query, order) {
+  const normalize = text => text.replace(/\s/g,'').toLowerCase();
+  const word = normalize(query);
+  const found = units.filter(u => normalize(u.name + ' ' + TYPES[u.type].name).includes(word));
+  if (['level','attack','defense','intellect','maxTroops'].includes(order)) {
+    found.sort((a,b) => b[order] - a[order]);
+  }
+  return found;
+}
 
 // 전투 전에 출전 장수를 고르는 화면
 export function createMusterScreen({ officers, elements, onMenu }) {
   const { heading, rule, enemy, must, choose, chooseTitle, guests, guestTitle, foeNote, status, suggest, go, menu } = elements;
   let current = null;
 
-  // 이름이 같은 부대는 묶어서 센다.
-  function listUnits(data, units) {
-    const counts = new Map();
-    for (const place of units) {
-      const { name, type: kind } = createUnit(place, officers, {}, shipIn(data, place));
-      const type = TYPES[kind].name;
-      const label = name.startsWith(type) ? name : `${name}(${type})`;
-      counts.set(label, (counts.get(label) ?? 0) + 1);
-    }
-    return [...counts].map(([label, count]) => (count > 1 ? `${label} ${count}` : label)).join(', ');
+  const jump = document.createElement('button');
+  jump.type = 'button';
+  jump.className = 'jump-choose';
+  jump.textContent = '장수 선택 ↓';
+  heading.before(jump);
+  chooseTitle.tabIndex = -1;
+  jump.onclick = () => {
+    chooseTitle.scrollIntoView({ block:'start' });
+    chooseTitle.focus({ preventScroll:true });
+  };
+  const tools = document.createElement('div');
+  tools.className = 'muster-tools';
+  tools.innerHTML = `
+    <input type="search" placeholder="장수 이름 · 병과 검색" aria-label="출전 후보 검색">
+    <select aria-label="출전 후보 정렬">
+      <option value="">기본 순서</option><option value="level">레벨순</option>
+      <option value="attack">공격순</option><option value="defense">방어순</option>
+      <option value="intellect">지력순</option><option value="maxTroops">병력순</option>
+    </select>
+    <output hidden>일치하는 장수가 없어요.</output>`;
+  chooseTitle.after(tools);
+  const search = tools.querySelector('input');
+  const order = tools.querySelector('select');
+  const lineup = document.createElement('div');
+  lineup.className = 'lineup';
+  lineup.setAttribute('aria-label','선택 장수 · 누르면 제외');
+  status.after(lineup);
+  const directions = document.createElement('p');
+  directions.className = 'match-note';
+  directions.textContent = '공격 배율은 해당 적 병과를 일반 공격할 때의 상성이에요. 표시가 없으면 기본 배율이에요.';
+  enemy.after(directions);
+
+  function renderList() {
+    const { units, cards, visitors } = current;
+    const shown = candidates(units, search.value, order.value);
+    const here = [], away = [];
+    for (const u of shown) (visitors.has(u.officer) ? away : here).push(cards.get(u.officer));
+    choose.replaceChildren(...here);
+    guests.replaceChildren(...away);
+    guestTitle.hidden = guests.hidden = !away.length;
+    choose.hidden = !here.length;
+    tools.querySelector('output').hidden = shown.length !== 0;
   }
+  search.oninput = order.onchange = renderList;
 
   function update() {
     const { muster, picked, cards } = current;
@@ -30,9 +88,20 @@ export function createMusterScreen({ officers, elements, onMenu }) {
       card.disabled = full && !on;
       card.querySelector('em').textContent = on ? '출전' : '대기';
     }
+    const selected = current.units.filter(u => picked.has(u.officer));
+    lineup.replaceChildren(...selected.map(unit => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.textContent = unit.name + ' ×';
+      chip.setAttribute('aria-label',unit.name + ' 출전 제외');
+      chip.onclick = () => toggle(unit.officer);
+      return chip;
+    }));
+    lineup.hidden = !selected.length;
+    const troops = [...current.fixed,...selected].reduce((sum,u) => sum + u.troops,0);
     const hint = count < muster.min ? `${muster.min - count}명을 더 골라야 해요.`
-      : full ? '다 골랐어요. 바꾸려면 고른 장수를 눌러 빼세요.' : `${muster.max - count}명까지 더 고를 수 있어요.`;
-    status.textContent = `출전 ${muster.must.length + count}명 / ${muster.least}~${muster.most}명\n${hint}`;
+      : full ? '교체하려면 선택한 이름을 누르세요.' : `${muster.max - count}명까지 더 고를 수 있어요.`;
+    status.textContent = `출전 ${muster.must.length + count}명 / ${muster.least}~${muster.most}명 · 장수 병력 ${troops.toLocaleString('ko-KR')}\n${hint}`;
     go.disabled = count < muster.min;
   }
 
@@ -44,6 +113,8 @@ export function createMusterScreen({ officers, elements, onMenu }) {
 
   suggest.addEventListener('click', () => {
     current.picked = new Set(recommended(current.data, officers));
+    search.value = '';
+    renderList();
     update();
   });
   go.addEventListener('click', () => current.done([...current.picked]));
@@ -56,28 +127,56 @@ export function createMusterScreen({ officers, elements, onMenu }) {
       const own = data.sides[0];
       heading.textContent = data.title;
       rule.textContent = [`${muster.scale} · 장수 ${muster.least}~${muster.most}명`, data.goal].join('\n');
-      const foes = data.units.filter(({ side }) => side !== own);
-      const levels = foes.map((place) => createUnit(place, officers).level);
-      enemy.textContent = `적 (레벨 ${Math.min(...levels)}~${Math.max(...levels)}): ${listUnits(data, foes)}`;
-      chooseTitle.textContent = `선택 장수 · ${muster.min}~${muster.max}명 고르기`;
-      must.replaceChildren(...muster.must.map((place) => makeCard('div', createUnit(place, officers, roster, shipIn(data, place)), '필수')));
-      const cards = new Map(muster.choose.map((place) => {
-        const card = makeCard('button', createUnit(place, officers, roster, shipIn(data, place)), '');
+      const build = place => createUnit(place, officers, roster, shipIn(data, place));
+      const fixed = muster.must.map(build);
+      const units = muster.choose.map(build);
+      const visitors = new Set(muster.choose.filter(p => p.guest).map(p => p.officer));
+      const suggested = new Set(recommended(data, officers));
+      const foes = data.units.filter(p => p.side !== own).map(p => createUnit(p, officers, {}, shipIn(data,p)));
+      const levels = foes.map(u => u.level);
+      const counts = new Map();
+      for (const {name,type} of foes) {
+        const label = name.includes(TYPES[type].name) ? name : name + '(' + TYPES[type].name + ')';
+        counts.set(label,(counts.get(label) ?? 0)+1);
+      }
+      enemy.textContent = '적 ' + foes.length + '부대 · 레벨 ' + Math.min(...levels) + '~' + Math.max(...levels)
+        + '\n' + [...counts].map(([name,n]) => n > 1 ? name + ' ×' + n : name).join(', ');
+      function cardFor(unit, required) {
+        const card = makeCard(required ? 'div' : 'button', unit, required ? '필수' : '');
+        const info = card.querySelector('span');
+        const kind = TYPES[unit.type];
+        const reach = document.createElement('small');
+        reach.textContent = '이동 ' + kind.move + ' · 사거리 ' + kind.range;
+        info.insertBefore(reach, info.querySelector('.xp-meter'));
+        for (const {factor,text} of matchups(unit, foes)) {
+          const note = document.createElement('small');
+          note.className = factor > 1 ? 'strong-hit' : 'weak-hit';
+          note.textContent = text;
+          info.append(note);
+        }
+        if (!required && suggested.has(unit.officer)) {
+          const badge = document.createElement('b');
+          badge.className = 'suggested';
+          badge.textContent = '추천';
+          info.querySelector('strong').after(badge);
+        }
+        return card;
+      }
+      chooseTitle.textContent = '선택 장수 · ' + muster.min + '~' + muster.max + '명 고르기';
+      must.replaceChildren(...fixed.map(u => cardFor(u,true)));
+      const cards = new Map(units.map(unit => {
+        const card = cardFor(unit,false);
         card.type = 'button';
-        card.addEventListener('click', () => toggle(place.officer));
-        return [place.officer, card];
+        card.onclick = () => toggle(unit.officer);
+        return [unit.officer, card];
       }));
-      const [here, away] = [false, true].map((guest) =>
-        muster.choose.filter((place) => Boolean(place.guest) === guest).map(({ officer }) => cards.get(officer)));
-      choose.replaceChildren(...here);
-      guests.replaceChildren(...away);
+      search.value = order.value = '';
       const against = Object.keys(owned).filter((id) => data.units.some(({ officer, side }) => officer === id && side !== own));
-      guestTitle.hidden = !away.length;
-      guests.hidden = !away.length;
       foeNote.hidden = !against.length;
       foeNote.textContent = `내 장수 가운데 이 전투에서 적으로 나와 데려갈 수 없는 장수: ${against.map((id) => officers[id].name).join(', ')}`;
       return new Promise((done) => {
-        current = { data, muster, cards, picked: new Set(before), done };
+        current = { data, muster, cards, units, visitors, fixed, picked: new Set(before), done };
+        renderList();
         update();
         heading.closest('section').querySelector('.scroll').scrollTop = 0;
       });
