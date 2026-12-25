@@ -84,11 +84,12 @@ export function createCommand(root) {
     text.textContent = note;
     text.hidden = !note;
     list.classList.toggle('two', buttons.length > 3 || Boolean(note));
-    list.replaceChildren(...buttons.map(({ label, run, primary, disabled }) => {
+    list.replaceChildren(...buttons.map(({ label, run, primary, disabled, special }) => {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = label;
       button.disabled = Boolean(disabled);
+      if (special) button.classList.add('unique-skill');
       button.classList.toggle('primary', Boolean(primary));
       button.addEventListener('click', run);
       return button;

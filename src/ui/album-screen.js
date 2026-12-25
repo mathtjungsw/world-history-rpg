@@ -1,3 +1,4 @@
+import { skillOf, skillNote } from '../battle/signature.js';
 import { fieldNote, rangeText } from '../battle/discipline.js';
 import { lessonNote } from '../battle/lessons.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
@@ -153,6 +154,7 @@ export function profileOf(one, officers, owned, bios) {
       `책략: ${tactics.join(', ') || '없음'}`,
       ...(unit.lesson ? [lessonNote(unit)] : []),
     ]],
+    ...(skillOf(unit) ? [['고유 기술 · 각색', [skillNote(unit)]]] : []),
     ...(path ? [['승급', [
       path.name + ' · ' + path.note,
       path.route,

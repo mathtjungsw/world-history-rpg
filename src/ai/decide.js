@@ -1,3 +1,4 @@
+import { autoSkill } from '../battle/signature.js';
 import { autoAvailable } from '../battle/lessons.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
 import { reachable, travelCosts } from '../battle/movement.js';
@@ -94,6 +95,8 @@ function optionsHere(state, id, weight) {
 export function decide(state, id, { rash = false } = {}) {
   const weight = rash ? RASH : WEIGHT;
   const unit = getUnit(state, id);
+  const special = autoSkill(state,unit);
+  if (special) return { move:{x:unit.x,y:unit.y}, action:{type:'tactic',name:'signature',target:special.id} };
   const home = { x: unit.x, y: unit.y };
   // guard는 자리를 떠나지 않고 닿는 적만 친다.
   const cells = [...reachable(state, id).values()]

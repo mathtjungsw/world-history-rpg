@@ -1,3 +1,4 @@
+import { signatures, warnSkills } from './signature.js';
 import { directOrders } from './discipline.js';
 import { training } from './lessons.js';
 import { statsAt } from './growth.js';
@@ -47,6 +48,7 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
     officer: place.officer,
     name: place.name ?? officer.name,
     general: !officer.soldier,
+    ...(!officer.soldier && Object.hasOwn(signatures,place.officer) && { signature:{used:false} }),
     type: ship ? place.ship ?? shipOf(officer, ship) : officer.type,
     ...(ship && { afloat: true }),
     side: place.side,
@@ -111,6 +113,7 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
   }
   // 시작할 때의 모습. 레벨이 얼마나 올랐는지, 저장이 이 자료와 맞는지 볼 때 쓴다.
   directOrders(state, false);
+  warnSkills(state);
   state.start = state.units.map(({ id, type, level, maxTroops }) => ({ id, type, level, maxTroops }));
   for (const { by } of state.pickups) getUnit(state, by);
   return state;

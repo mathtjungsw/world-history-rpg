@@ -14,6 +14,13 @@
 
 ## 작업 기록
 
+### 2026-12-26 Codex 15차 고유 기술
+
+- src/battle/signature.js에서 기술 정보·조준·예상 효과·적 예고를 관리한다. state·actions·combat·discipline, ai/decide, ui의 전투·명령·출전·도감·전황, render/effects·map-view, sound.js, style.css, sw.js를 갱신했다. 기존 저장에는 signature를 소급하지 않는다. 새 기술은 고유 장수 ID에 연결한다.
+- tests/signature.test.js 등 관련 검사 128개 통과. tools/baseline.mjs로 1,881개 전투 비교. 상세 차이는 개발계획 10.5 참고. 전체 npm test는 이번에 재실행하지 않았다.
+- Chrome 임시 저장에서 세 기술의 취소·발동·재접속, 아군 자동 사용·중단, 적 예고, 연출 중 뒤로가기, 1·2·4배속과 음소거·동작 줄이기 설정을 시험했다. 320×568, 390×844, 844×390, 1366×768 모의 화면을 사용했다. 실기기와 전체 수동 난이도는 미확인이다.
+- 16차는 방패병·산악병 비교 실험이다. 기존 장수·열전 자료는 수정하지 않았다.
+
 ### 2026-12-26 Codex 14차 일반 공격과 기동
 
 - src/battle/discipline.js와 state·combat·actions·movement·approach·overview, AI, 지도·명령·장수 화면, style.css와 sw.js를 변경했다. drill은 새 전투의 육상 성장 장수에게만 주며 directOrders는 직접 지휘 대기 시 켜고 자동 전투와 턴 종료 시 끈다. 구형 저장에는 소급하지 않는다.

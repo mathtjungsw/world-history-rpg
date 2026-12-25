@@ -1,3 +1,4 @@
+import { previewSkill, warnedTarget, warnSkills } from './signature.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from './combat.js';
 import { canLearn, expFor, gainExp } from './growth.js';
 import { pathTo, reachable } from './movement.js';
@@ -56,6 +57,22 @@ export function attack(state, attackerId, defenderId) {
 export function useTactic(state, casterId, name, targetId) {
   const caster = ready(state, casterId);
   const target = getUnit(state, targetId);
+  if (name === 'signature') {
+    const hits = previewSkill(state,caster,target);
+    if (!hits.length || (caster.side!==state.sides[0] && warnedTarget(state,caster)!==target)) {
+      throw new Error('고유 기술을 쓸 수 없는 상대다');
+    }
+    caster.signature.used = true;
+    caster.signature.warning = null;
+    for (const hit of hits) {
+      const other = getUnit(state,hit.id);
+      other.troops = hit.left;
+      if (hit.bind) other.bound = true;
+    }
+    const gain = learn(state,caster,target,'hit');
+    finish(state,caster);
+    return { hits, change: -hits.reduce((sum,h)=>sum+h.damage,0), gains:gain ? [gain] : [] };
+  }
   if (!tacticTargets(state, casterId, name).includes(target)) throw new Error('책략을 쓸 수 없는 상대다');
   const outcome = forecastTactic(state, casterId, name, targetId);
   target.troops += outcome.change;
@@ -80,6 +97,7 @@ export function endTurn(state) {
   for (const unit of state.units) {
     if (unit.side !== state.side) continue;
     // 혼란은 당한 쪽의 차례가 한 번 지나면 풀린다.
+    if (unit.bound) delete unit.bound;
     Object.assign(unit, { confused: false, movedFrom: null, acted: false });
   }
   state.side = state.sides.find((side) => side !== state.side);
@@ -100,6 +118,7 @@ export function endTurn(state) {
       healed.push({ id: unit.id, amount });
     }
   }
+  if (state.side===state.sides[0]) warnSkills(state);
   return healed;
 }
 

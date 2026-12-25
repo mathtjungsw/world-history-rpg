@@ -1,3 +1,4 @@
+import { skillOf, skillNote, SIGNATURE_LEVEL } from '../battle/signature.js';
 import { fieldNote, FIELD_LEVEL } from '../battle/discipline.js';
 import { LESSON_LEVEL, learned, lessonNote, reward } from '../battle/lessons.js';
 import { advances, classNameOf, promotion } from '../battle/promotion.js';
@@ -24,6 +25,7 @@ export function makeCard(tag, unit, badge) {
     `${classNameOf(unit)} · 레벨\u00a0${unit.level} · 병력\u00a0${unit.maxTroops}`,
     `공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
     ...(tactics.length ? [`책략 ${tactics.join(', ')}`] : []),
+    ...(skillOf(unit) ? [skillNote(unit)] : []),
     ...(unit.lesson ? [lessonNote(unit)] : []),
   ];
   text.append(name, ...notes.map((note) => {
@@ -82,6 +84,12 @@ export function showGrowth(dialog, rows) {
       const line = document.createElement('small');
       line.className = 'rank-note';
       line.textContent = (ranks.length ? '승급! ' + ranks.join(' → ') : path.name) + ' · ' + path.note;
+      item.append(line);
+    }
+    if (skillOf(unit) && from < SIGNATURE_LEVEL && unit.level >= SIGNATURE_LEVEL) {
+      const line = document.createElement('small');
+      line.className = 'rank-note';
+      line.textContent = '고유 기술 습득 · ' + skillOf(unit).name;
       item.append(line);
     }
     if (fieldNote(unit) && from < FIELD_LEVEL && unit.level >= FIELD_LEVEL) {

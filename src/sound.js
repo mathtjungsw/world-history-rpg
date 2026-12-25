@@ -12,6 +12,19 @@ const thud = ({ hiss, note }, at = 0, size = 1) => {
 const tune = ({ note }, tones, step, long, size, wave = 'triangle') => tones.forEach((tone, i) => note(i * step, long, size, [wave, tone, tone]));
 
 export const SOUNDS = {
+  dragon: ({hiss,note}) => {
+    hiss(.03,.46,.55,['bandpass',280,4600,1.7],.65);
+    note(.12,.36,.16,['triangle',180,690]);
+    thud({hiss,note},.46,1);
+  },
+  formation: ({hiss,note}) => {
+    hiss(0,.78,.32,['lowpass',1100,260]);
+    for (const tone of [714,1060,1450]) note(.28,.55,.065,['sine',tone,tone*.97]);
+  },
+  wings: ({hiss,note}) => {
+    hiss(0,.55,.38,['lowpass',1400,550]);
+    for (const at of [.29,.44,.59]) thud({hiss,note},at,.78);
+  },
   slash: ({ hiss, note }) => {
     hiss(0.02, 0.2, 0.6, ['bandpass', 1800, 6200, 1.2], 0.7);
     for (const tone of [1870, 2790, 4130]) note(0.17, 0.16, 0.07, ['triangle', tone, tone * 0.98]);

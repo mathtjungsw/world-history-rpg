@@ -1,3 +1,4 @@
+import { skillOf, skillNote, warningText } from '../battle/signature.js';
 import { countLabel, lessonNote } from '../battle/lessons.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { experienceMeter } from './officer-card.js';
@@ -20,7 +21,7 @@ export function battleControls(saved) {
   };
 }
 
-export function createTactics(canvas, stage, view, inspect) {
+export function createTactics(canvas, stage, view, inspect, save) {
   const field = canvas.closest('#battle');
   const tools = document.createElement('div');
   tools.id = 'tactics';
@@ -36,6 +37,8 @@ export function createTactics(canvas, stage, view, inspect) {
   sheet.innerHTML = `
     <h2>전투 목표</h2><p class="mission"></p>
     <label class="advance"><input type="checkbox"> 행동 후 다음 부대 자동 선택</label>
+    <label class="skill-auto"><input type="checkbox"> 이번 전투 고유 기술 자동 사용 · 적 2부대 이상</label>
+    <p class="skill-warning"></p>
     <div class="unit-card"><canvas width="64" height="64" aria-hidden="true"></canvas>
       <div><strong></strong><p></p></div>
       <div class="vitals"></div><progress aria-label="남은 병력"></progress>
@@ -59,6 +62,12 @@ export function createTactics(canvas, stage, view, inspect) {
   function persist() {
     try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch { /* 이번 실행에만 적용 */ }
   }
+  const skillAuto = el('.skill-auto input');
+  skillAuto.onchange = () => {
+    if (mode !== 'idle') return;
+    state.autoSkill = skillAuto.checked;
+    save();
+  };
   const advance = el('.advance input');
   advance.checked = prefs.advance;
   advance.onchange = () => {
@@ -137,6 +146,10 @@ export function createTactics(canvas, stage, view, inspect) {
     overlay();
     const alive = state.units.filter(inBattle);
     const friendly = alive.filter(u => u.side === player);
+    el('.skill-auto').hidden = !friendly.some(u=>skillOf(u));
+    skillAuto.checked = !!state.autoSkill;
+    skillAuto.disabled = mode!=='idle';
+    el('.skill-warning').textContent = warningText(state);
     const counts = '아군 ' + friendly.length + '  ·  적 ' + (alive.length - friendly.length);
     tools.firstChild.textContent = counts;
     const selected = view.selection && unitAt(state, view.selection.x, view.selection.y);
@@ -155,7 +168,7 @@ export function createTactics(canvas, stage, view, inspect) {
       const skills = Object.keys(u.tactics).map(id => countLabel(u, id));
       const route = el('.rank-route');
       route.hidden = !path;
-      route.textContent = path ? [path.route, path.detail, fieldNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : ''].filter(Boolean).join('\n') : '';
+      route.textContent = path ? [path.route, path.detail, skillNote(u), u.bound ? '팔진도 · 이동 불가, 공격 가능' : '', fieldNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : ''].filter(Boolean).join('\n') : '';
       el('.training').hidden = !canLearn(state,u);
       if (canLearn(state,u)) el('.training').replaceChildren(experienceMeter(u));
       el('progress').max = u.maxTroops;
@@ -170,7 +183,7 @@ export function createTactics(canvas, stage, view, inspect) {
       const own = unit.side === player;
       button.dataset.team = own ? 'ally' : 'enemy';
       const status = unit.confused ? '혼란' : unit.side === state.side && unit.acted ? '완료' : unit.troops + '명';
-      button.textContent = (own ? '● ' : '◆ ') + unit.name + ' · ' + classNameOf(unit) + ' · ' + status;
+      button.textContent = (own ? '● ' : '◆ ') + unit.name + ' · ' + classNameOf(unit) + ' · ' + status + (unit.bound ? ' · 이동 봉쇄' : '') + (skillOf(unit) ? ' · ' + skillOf(unit).name + (unit.signature.used ? ' 사용 완료' : '') : '');
       button.disabled = mode !== 'idle';
       button.onclick = () => { close(); inspect(unit); };
       return button;

@@ -1020,3 +1020,23 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
   #command.area-preview div { display:none; }
   #command.area-preview p { padding-bottom:0; font-size:13px; }
 }
+
+/* 고유 기술 */
+#battle #command .unique-skill:enabled {
+  color:#fff1b7; border-color:#eabc66;
+  background:linear-gradient(135deg,#134d4b,#153045);
+}
+.skill-auto:not([hidden]) { display:block; padding:8px 0; font-size:14px; color:#ffe1a1; }
+.skill-warning:not(:empty) { padding:8px; border-left:3px solid #ff6594; color:#ffd5d9; }
+#battle #banner.signature:not([hidden]) {
+  --ink:#114944; --edge:#7bffdb;
+  display:grid; grid-template-columns:60px minmax(0,auto); align-items:center;
+  justify-content:center; gap:0 12px; padding:10px; text-align:left;
+  color:#fff2c2; border-color:var(--edge); box-shadow:0 0 0 100vmax #05091999;
+  background:linear-gradient(105deg,#071125f5,var(--ink),#071125f5);
+}
+#battle #banner.signature.formation { --ink:#342e64; --edge:#b5cdff; }
+#battle #banner.signature.wings { --ink:#12456b; --edge:#ffc679; }
+#banner.signature canvas { width:60px; height:60px; grid-row:1/3; image-rendering:pixelated; border:2px solid var(--edge); }
+#banner.signature strong { font-size:clamp(18px,5vw,25px); }
+#banner.signature small { color:white; font-size:14px; }

@@ -19,7 +19,7 @@ export function levelEdge(attacker, defender) {
 
 const limitDamage = (raw, target) => Math.min(target.troops, Math.max(1, Math.round(raw)));
 
-function strike(state, attacker, defender, troops, scale) {
+export function strike(state, attacker, defender, troops, scale) {
   const terrain = terrainAt(state, defender);
   return limitDamage(
     troops * COMBAT.power * scale * advantage(attacker, defender) * levelEdge(attacker, defender)

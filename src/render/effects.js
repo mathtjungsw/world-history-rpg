@@ -9,6 +9,9 @@ import { MODERN } from '../art/units-modern.js';
 // impact  그 가운데 맞는 순간(0~1). 이때 상대가 흔들리고 피해가 뜬다.
 // melee   몸을 내밀며 치는가
 export const EFFECTS = {
+  dragon: { ms: 860, impact: .54 },
+  formation: { ms: 960, impact: .56 },
+  wings: { ms: 980, impact: .6 },
   slash: { ms: 460, impact: 0.42, melee: true },
   thrust: { ms: 420, impact: 0.42, melee: true },
   ram: { ms: 460, impact: 0.4, melee: true },
@@ -81,6 +84,72 @@ const SPARK = ['#ffffff', '#ffe27a', '#ffb63c'];
 
 // a와 b는 때리는 쪽과 맞는 쪽의 가운데, way는 그 방향의 길이 1인 화살표
 const DRAW = {
+  dragon(put, {a,b,way}, t) {
+    // 굽이치는 비늘과 뿔, 턱수염을 참격 방향으로 회전한다.
+    const point = (d,h) => [a.x+way.x*d-way.y*h, a.y+way.y*d+way.x*h];
+    const distance = hypot(b.x-a.x,b.y-a.y);
+    const head = (distance+18)*part(t,0,.72);
+    for (let i=22;i>=0;i--) {
+      const d=head-i*2, h=sin(i*.34+t*5)*min(9,i);
+      if (d < -12 || i<40*(t-.6)) continue;
+      put(...point(d,h),12-i*.4,'#063d45');
+      put(...point(d,h-1),8-i*.25,i%3?'#12ba9a':'#82ffe0');
+      put(...point(d,h-4),3,'#ffdf79');
+    }
+    if (t<.77) {
+      put(...point(head,0),13,'#053944');
+      put(...point(head+2,0),9,'#16b688');
+      for (const side of [-1,1]) {
+        streak(put,...point(head-6,3*side),...point(head-14,10*side),3,'#ffdc77');
+        streak(put,...point(head,3*side),...point(head+8,7*side),2,'#a2ffdf');
+        put(...point(head,3*side),3,'#fff2a0');
+      }
+      put(...point(head+6,0),6,'#a0ffec');
+      put(...point(head+8,0),3,'#09675a');
+    }
+    const cut=part(t,.34,.72);
+    if (cut>0 && t<.85) {
+      const end=distance+18;
+      streak(put,...point(0,7),...point(end*cut,7-14*cut),6,'#2cdbbf');
+      streak(put,...point(0,7),...point(end*cut,7-14*cut),2,'#fcffe2');
+    }
+    burst(put,b.x,b.y,part(t,.5,1),['#fff7ca','#55ffd6'],{reach:25,count:18});
+  },
+  formation(put,{b},t) {
+    const r=10+19*part(t,0,.43);
+    puff(put,b.x,b.y,t,['#cedded88','#a6b6fa88'],{count:18,reach:34,size:18,rise:6});
+    for (let i=0;i<8;i++) {
+      const angle=i*PI/4+.45*(1-part(t,0,.55));
+      const pos=(d,h)=>[b.x+d*cos(angle)-h*sin(angle), b.y+d*sin(angle)+h*cos(angle)];
+      streak(put,...pos(r,0),...pos(r*.707,r*.707),2,'#96dfff');
+      for (let j=0;j<3;j++) {
+        const d=r-4-j*4;
+        const color=j===1?'#ffe19b':'#fbf3d9';
+        if ((i>>j)&1) streak(put,...pos(d,-5),...pos(d,5),2,color);
+        else for (const s of [-1,1]) streak(put,...pos(d,2*s),...pos(d,5*s),2,color);
+      }
+    }
+    put(b.x,b.y,16,'#20284f');
+    for (let i=0;i<12;i++) put(b.x+5*cos(i*.25+t*5),b.y+5*sin(i*.25+t*5),5,'#fff2bb');
+    burst(put,b.x,b.y,part(t,.51,1),['#affcff','#eac472']);
+  },
+  wings(put,{a,b},t) {
+    for (const side of [-1,1]) for (let i=0;i<3;i++) {
+      const x=a.x+side*(12+i*14)*part(t,0,.32), y=a.y-5*i+7;
+      streak(put,x-7,y,x+7,y,5,'#122039');
+      streak(put,x-5,y+3,x+5,y+3,2,'#78dcfb');
+      streak(put,x,y-13,x,y-1,2,'#ffdb83');
+      put(x+side*3,y-8,6,'#fff5d8');
+      put(x+side*3,y-13,3,'#e35736');
+      const k=part(t,.24+.06*i,.56+.07*i);
+      if (k>0 && k<1) {
+        const tip=arc({x,y},b,k,10);
+        streak(put,...arc({x,y},b,max(0,k-.1),10),...tip,3,'#ffab3e');
+        put(...tip,5,'#fffed9');
+      }
+      burst(put,b.x+side*i*5,b.y-i*2,part(t,.5+.07*i,1),['#fffbd1','#ff963e','#82d9ff'],{reach:17});
+    }
+  },
   slash(put, { b, way }, t) {
     const cut = part(t, 0.22, 0.52);
     const fade = part(t, 0.5, 0.85);

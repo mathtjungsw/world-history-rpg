@@ -1,3 +1,4 @@
+import { previewSkill, SIGNATURE_LEVEL, skillOf, skillTargets, skillNote, warningText } from '../battle/signature.js';
 import { directOrders, fieldName, FIELD_LEVEL, rangeText } from '../battle/discipline.js';
 import { countLabel, learned, reward } from '../battle/lessons.js';
 import { advances, classNameOf, promotion } from '../battle/promotion.js';
@@ -7,7 +8,7 @@ import { ground } from '../battle/overview.js';
 import { musterOf, pickedIn } from '../battle/muster.js';
 import { usableBattle } from '../save.js';
 import { decide, nextToAct } from '../ai/decide.js';
-import { prepareArt } from '../art/index.js';
+import { prepareArt, fillArt, portraitName } from '../art/index.js';
 import { approaches } from '../battle/approach.js';
 import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
 import { forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
@@ -83,7 +84,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     if (mode.name !== 'idle') return;
     setMode({ name: 'idle', look: unit });
     stage.focus(unit);
-  });
+  }, () => onSave(state));
 
   const pace = tactics.pace;
   const motion = (ms, step) => stage.motion(ms * pace(), step);
@@ -114,17 +115,27 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       rangeText(unit),
     ];
     if (unit.confused) notes.push('혼란');
+    if (unit.bound) notes.push('팔진도 · 이번 차례 이동 불가');
+    if (skillOf(unit)) notes.push(skillNote(unit));
     return notes.join(' · ');
   };
 
   // 옮겨 가서 칠 수 있는 적도 공격할 상대에 넣는다.
   const targetsOf = (id, action) =>
+    action === 'signature' ? skillTargets(state, getUnit(state,id)) :
     action === 'attack' ? [...approaches(state, id).keys()].map((foe) => getUnit(state, foe)) : tacticTargets(state, id, action);
-  const actionName = (action) => (action === 'attack' ? '공격' : TACTICS[action].name);
+  const actionName = action => action === 'signature' ? skillOf(view.selection).name :
+    action === 'attack' ? '공격' : TACTICS[action].name;
 
   function forecastText({ unit: id, action, target: targetId }) {
     const unit = getUnit(state, id);
     const target = getUnit(state, targetId);
+    if (action === 'signature') {
+      const hits = previewSkill(state, unit, target);
+      const lines = hits.map(h => getUnit(state,h.id).name + (h.bind ? ' · 이동 봉쇄' :
+        ' −' + h.damage + (h.left ? ' (잔여 ' + h.left + ')' : ' 퇴각')));
+      return [...lines, hits[0].bind ? '다음 차례 공격 가능' : '반격 없음', '사용 후 0/1회'].join('\n');
+    }
     const learned = (defeated) => (canLearn(state, unit) ? ` · 경험치 +${expFor(state, unit, target, 'hit', defeated)}` : '');
     const left = (count) => (count > 0 ? `남은 병력 ${count}` : '퇴각');
     if (action === 'attack') {
@@ -173,6 +184,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     };
     return [
       button('attack', '공격'),
+      ...(skillOf(unit) && unit.level >= SIGNATURE_LEVEL ? [
+        { ...button('signature', skillOf(unit).name + (unit.signature.used ? ' 0/1' : ' 1/1')), special:true },
+      ] : []),
       ...Object.keys(unit.tactics).map(name => button(name, countLabel(unit, name))),
       { label: '대기', run: () => act(unit.id, { type: 'wait' }) },
       ...(unit.movedFrom ? [{ label: '이동 취소', run: cancel }] : []),
@@ -193,6 +207,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       let text = left ? data.goal : '모든 부대가 행동했어요. 턴을 종료하세요.';
       if (unit) text = describe(unit);
       else if (look) text = describeCell(look);
+      const warning = warningText(state);
+      if (warning) text = warning + '\n' + text;
       panel.show(text, [
         { label: `다음 부대 (${left})`, disabled: !left, run: selectNext },
         { label: '자동 전투', run: startAuto },
@@ -228,14 +244,19 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
           view.marks.push({ x: hit.x, y: hit.y, kind:'secondary' });
         }
       }
+      if (now.action === 'signature') {
+        for (const hit of previewSkill(state,view.selection,getUnit(state,now.target)).slice(1)) {
+          view.marks.push({x:hit.x,y:hit.y,kind:'secondary'});
+        }
+      }
       const buttons = [
         { label: actionName(now.action), primary: true, run: () => act(now.unit, { type, name: now.action, target: now.target }) },
         { label: '뒤로', run: cancel },
       ];
       const { name, side } = view.selection;
       const again = getUnit(state, now.target).side === side ? '회복할 부대' : '붉은 적';
-      const hint = view.marks.length > 1 ? ' · 빗금은 추가 피해' : '';
-      if (type === 'attack' && (hint || !stage.shows({x,y}))) {
+      const hint = view.marks.length > 1 ? ' · 빗금도 대상' : '';
+      if ((type === 'attack' || now.action === 'signature') && (hint || !stage.shows({x,y}))) {
         // 추가 피격자까지 보이도록 공격 범위 쪽으로 시선을 옮긴다.
         const center = hint ? {x, y: y + 1.5} : {x,y};
         lookAt(center, ZOOM_TURN, view.marks);
@@ -243,7 +264,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       panel.show(`${name}의 ${actionName(now.action)}${hint}\n${again}을 한 번 더 눌러도 돼요.`, buttons, view.selection);
       command.show({
         at: { x, y },
-        note: forecastText(now).replace(': ', '\n').replaceAll(' · ', '\n'),
+        note: now.action === 'signature' ? forecastText(now) : forecastText(now).replace(': ', '\n').replaceAll(' · ', '\n'),
         avoid: [...view.marks, { x: view.selection.x, y: view.selection.y, kind: 'attack' }, ...others(now.unit)],
         buttons,
       });
@@ -401,7 +422,12 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   async function showEffect(kind, from, to = from, step = () => {}) {
     const one = { kind, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t: 0 };
     view.effects.push(one);
-    await motion(EFFECTS[kind].ms, (t) => {
+    if (['dragon','formation','wings'].includes(kind) &&
+        matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      one.t = EFFECTS[kind].impact;
+      step(one.t);
+      await pause(320);
+    } else await motion(EFFECTS[kind].ms, (t) => {
       one.t = t;
       step(t);
     });
@@ -459,6 +485,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       const ranks = advances(unit, from);
       const label = ranks.length ? ranks.at(-1) + ' 승급!' : `레벨 ${unit.level}!`;
       await Promise.all([popup(unit, label, 'note'), showEffect('level', unit)]);
+      if (skillOf(unit) && from < SIGNATURE_LEVEL && unit.level >= SIGNATURE_LEVEL) {
+        await popup(unit, skillOf(unit).name + ' 습득!', 'note');
+      }
       if (from < FIELD_LEVEL && unit.level >= FIELD_LEVEL && fieldName(unit)) {
         await popup(unit, fieldName(unit) + ' 습득!', 'note');
       }
@@ -483,6 +512,45 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     if (lines.length) await story.play(lines, { overlay: true });
   }
 
+  async function playSignature(unit,target) {
+    const skill = skillOf(unit);
+    const hits = previewSkill(state,unit,target);
+    const close = skill.effect==='dragon' || Math.min(canvas.clientWidth,canvas.clientHeight)>=435;
+    const center = skill.effect==='wings' ? {x:(target.x+unit.x)/2, y:(target.y+unit.y)/2} : target;
+    await lookAt(center, close ? ZOOM_CLOSE : ZOOM_TURN, [unit,...hits]);
+    const portrait = document.createElement('canvas');
+    fillArt(portrait, portraitName(unit), 64);
+    const title = document.createElement('strong');
+    title.textContent = unit.name + ' · ' + skill.name;
+    const quote = document.createElement('small');
+    quote.textContent = skill.line;
+    banner.replaceChildren(portrait,title,quote);
+    banner.classList.add('signature',skill.effect);
+    banner.hidden = false;
+    await pause(570);
+    banner.hidden = true;
+    banner.classList.remove('signature',skill.effect);
+    banner.replaceChildren();
+    sound.play(skill.effect,pace());
+    let applied, gains;
+    view.marks = hits.map(h=>({x:h.x,y:h.y,kind:'skill'}));
+    const end = skill.effect==='dragon' ? hits.at(-1) : target;
+    await showEffect(skill.effect,unit,end,t=>{
+      if (t < EFFECTS[skill.effect].impact || applied) return;
+      const outcome = useTactic(state,unit.id,'signature',target.id);
+      tactics.record(unit.name + ' · ' + skill.name + ' → ' + outcome.hits.map(h =>
+        getUnit(state,h.id).name + (h.bind ? ' 이동 봉쇄' : ' −' + h.damage)).join(', '));
+      applied = Promise.all(outcome.hits.flatMap(h=>{
+        const other = getUnit(state,h.id);
+        return [h.bind ? popup(other,'이동 봉쇄','note') : hit(other,h.damage),showFall(other)];
+      }));
+      gains = outcome.gains;
+    });
+    view.marks = [];
+    await applied;
+    await showLevels(gains);
+  }
+
   async function playEffect(id, action) {
     const unit = getUnit(state, id);
     if (action.type === 'wait') {
@@ -490,6 +558,10 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       return;
     }
     const target = getUnit(state, action.target);
+    if (action.name === 'signature') {
+      await playSignature(unit,target);
+      return;
+    }
     const secondary = action.type === 'attack' ? forecastAttack(state, id, target.id).extra : [];
     const center = secondary.length ? target : { x: (unit.x + target.x) / 2, y: (unit.y + target.y) / 2 };
     await lookAt(center, secondary.length ? ZOOM_TURN : ZOOM_CLOSE, [unit, target, ...secondary]);
@@ -553,6 +625,12 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     const lead = state.units.find((unit) => unit.id === data.focus && inBattle(unit));
     if (own && lead) lookAt(lead, ZOOM_TURN);
     await announce(state.side);
+    if (own && warningText(state)) {
+      banner.textContent = warningText(state);
+      banner.hidden = false;
+      await pause(1250);
+      banner.hidden = true;
+    }
     if (healed.length) sound.play('heal', pace());
     await Promise.all(healed.flatMap(({ id, amount }) => {
       const unit = getUnit(state, id);

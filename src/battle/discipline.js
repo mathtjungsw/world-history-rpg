@@ -28,7 +28,7 @@ export function directOrders(state, enabled) {
 }
 
 export const active = u => u.direct && u.level >= FIELD_LEVEL ? discipline(u) : null;
-export const movement = u => TYPES[u.type].move + (active(u) === 'cavalry' ? 1 : 0);
+export const movement = u => u.bound ? 0 : TYPES[u.type].move + (active(u) === 'cavalry' ? 1 : 0);
 export const counterRange = u => TYPES[u.type].range;
 export const reach = u => counterRange(u) + (active(u) === 'archer' ? 1 : 0);
 export const extent = u => active(u) === 'infantry' ? 2 : reach(u);

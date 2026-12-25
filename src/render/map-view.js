@@ -1,3 +1,4 @@
+import { previewSkill, warnedTarget } from '../battle/signature.js';
 import { drawRank } from '../battle/promotion.js';
 import { badgeName, drawArt, terrainNames, unitName } from '../art/index.js';
 import { ZOOM_MAP } from './camera.js';
@@ -7,6 +8,7 @@ const MARKS = {
   move: ['rgba(60, 130, 255, 0.38)', 'rgba(190, 220, 255, 0.9)'],
   danger: ['rgba(235, 120, 40, 0.34)', 'rgba(255, 210, 160, 0.9)'],
   attack: ['rgba(225, 40, 30, 0.45)', 'rgba(255, 190, 180, 1)'],
+  skill: ['rgba(88,232,225,.13)', '#a8ffef'],
   secondary: ['rgba(232,145,24,.24)', '#ffce69'],
   goal: ['rgba(255, 212, 94, 0.3)', 'rgba(255, 226, 122, 1)'],
   help: ['rgba(40, 190, 110, 0.45)', 'rgba(190, 255, 215, 1)'],
@@ -179,6 +181,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
       rows.forEach((text,i) => ctx.fillText(text, x+tile/2, y+line+step*(i+.5), tile-3*line));
     }
     if (done && !unit.confused) label(ctx, '✓', x+tile*.78, y+tile*.68, Math.round(tile*.32), '#fff1ab');
+    if (unit.bound) label(ctx,'×',x+tile*.78,y+tile*.64,Math.round(tile*.28),'#9fe9ff');
     if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.48, Math.round(tile * 0.36), POPUP_COLORS.note);
   }
 
@@ -199,6 +202,16 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     ctx.stroke();
   }
 
+  if (battle.side === battle.sides[0]) {
+    for (const caster of battle.units) {
+      const target = warnedTarget(battle,caster);
+      if (!target) continue;
+      for (const hit of previewSkill(battle,caster,target)) {
+        outline(ctx,px(hit),py(hit),tile,'#ff5b93',10);
+        label(ctx,'!',px(hit)+tile*.8,py(hit)+tile*.4,Math.round(tile*.4),'#ffd454');
+      }
+    }
+  }
   if (view.selection) {
     const x = px(view.selection), y = py(view.selection);
     outline(ctx, x, y, tile, '#ffd45e');
