@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { TACTICS, TYPES } from '../src/battle/rules.js';
-import { drawEffect, EFFECTS, weaponOf } from '../src/render/effects.js';
+import { drawTrail, drawEffect, EFFECTS, weaponOf } from '../src/render/effects.js';
 import { createSound, SOUNDS } from '../src/sound.js';
 
 const TILE = 96;
@@ -62,4 +62,21 @@ test('소리를 못 내거나 저장할 수 없는 기기에서도 멈추지 않
     for (const name of Object.keys(SOUNDS)) sound.play(name);
     assert.equal(sound.toggle(), false);
   }
+});
+
+test('이동 흔적은 실제 경로를 따르고 지형에 따라 색이 다르다', () => {
+  const path = [{x:0,y:0},{x:1,y:0},{x:1,y:1}];
+  function marks(at, terrain, theme) {
+    const dots = [];
+    const ctx = { fillRect(x,y,w,h) { dots.push([x,y,w,h,this.fillStyle]); } };
+    drawTrail(ctx, {path, at}, {rows:[terrain,terrain],theme}, view);
+    return dots;
+  }
+  assert.deepEqual(marks(0,'..'), []);
+  const footprints = marks(1.5,'..');
+  assert.ok(footprints.some(([x]) => x < TILE));
+  assert.ok(footprints.some(([,y]) => y > TILE));
+  assert.notDeepEqual(footprints, marks(1.5,'ss'));
+  assert.notDeepEqual(footprints, marks(1.5,'..','snow'));
+  assert.deepEqual(footprints, marks(1.5,'..'));
 });

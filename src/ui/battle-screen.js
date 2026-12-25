@@ -339,10 +339,12 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     const camera = lookAt(cell);
     await motion(STEP_MS * (path.length - 1), (t) => {
       const at = t * (path.length - 1);
+      view.trail = { path, at };
       const index = Math.min(path.length - 2, Math.floor(at));
       const [a, b] = [path[index], path[index + 1]];
       view.places.set(unit.id, { x: a.x + (b.x - a.x) * (at - index), y: a.y + (b.y - a.y) * (at - index) });
     });
+    view.trail = null;
     view.places.delete(unit.id);
     await camera;
   }

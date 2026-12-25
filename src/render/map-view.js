@@ -1,6 +1,6 @@
 import { badgeName, drawArt, terrainNames, unitName } from '../art/index.js';
 import { ZOOM_MAP } from './camera.js';
-import { drawEffect } from './effects.js';
+import { drawEffect, drawTrail } from './effects.js';
 
 const MARKS = {
   move: ['rgba(60, 130, 255, 0.38)', 'rgba(190, 220, 255, 0.9)'],
@@ -128,6 +128,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     outline(ctx, px(mark), py(mark), tile, edge, 64);
   }
 
+  if (view.trail) drawTrail(ctx, view.trail, battle, camera);
   const nameOf = camera.zoom === ZOOM_MAP ? badgeName : unitName;
   for (const unit of battle.units) {
     const troops = view.troops.get(unit.id) ?? unit.troops;
@@ -141,6 +142,16 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     const named = view.names && unit.general && camera.zoom !== ZOOM_MAP && !view.places.has(unit.id);
     const inset = named && unit.name.length > 4 ? Math.round(tile * .28) : 0;
     const sprite = [nameOf(unit, battle), x + Math.floor(inset/2), y + inset, tile - inset];
+    // 발밑에 계단 모양 접지 그림자와 진영색 받침을 둔다.
+    const step = Math.max(1, Math.round(tile/32));
+    const base = y + Math.round(tile*.82);
+    const middle = x + Math.round(tile/2);
+    const span = Math.round(tile*.34);
+    ctx.fillStyle = '#15142580';
+    ctx.fillRect(middle-span,base-step*2,span*2,step*4);
+    ctx.fillRect(middle-span-step*2,base-step,span*2+step*4,step*2);
+    ctx.fillStyle = unit.side === battle.sides[0] ? '#72e4ff' : '#ff8065';
+    for (const side of [-1,1]) ctx.fillRect(middle+side*span-step,base-step,step*2,step*2);
     drawArt(ctx, ...sprite);
     ctx.globalAlpha = 1;
     const hurt = view.flashes.get(unit.id);
@@ -171,13 +182,27 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   // 공격할 수 있는 적은 부대 위에도 붉은 테두리를 둘러 멀리서도 보이게 한다.
   for (const mark of view.marks) if (mark.kind === 'attack') outline(ctx, px(mark), py(mark), tile, '#ff3b2a', 12);
 
-  if (view.selection) outline(ctx, px(view.selection), py(view.selection), tile, '#ffd45e');
+  if (view.selection) {
+    const x = px(view.selection), y = py(view.selection);
+    outline(ctx, x, y, tile, '#ffd45e');
+    const edge = Math.max(2, Math.round(tile/16));
+    for (const dx of [-1,1]) for (const dy of [-1,1]) {
+      const cx = dx > 0 ? x : x+tile, cy = dy > 0 ? y : y+tile;
+      ctx.fillStyle = '#fff7b0';
+      ctx.fillRect(cx,cy,dx*edge*3,dy*edge);
+      ctx.fillRect(cx,cy,dx*edge,dy*edge*3);
+    }
+  }
 
   for (const effect of view.effects) drawEffect(ctx, effect, camera);
 
   for (const popup of view.popups) {
-    const size = Math.round(Math.max(18 * pixelRatio, tile * 0.28));
+    const punch = popup.kind === 'damage' ? 1 + .24*Math.max(0,1-popup.t*4) : 1;
+    const size = Math.round(Math.max(18 * pixelRatio, tile * 0.28)*punch);
     const rise = Math.min(1, popup.t * 2) * tile * 0.35;
-    label(ctx, popup.text, px(popup) + tile / 2, py(popup) + tile * 0.35 - rise, size, POPUP_COLORS[popup.kind]);
+    const margin = Math.min(viewW/2, size*Array.from(popup.text).length/2 + 3);
+    const x = Math.max(margin, Math.min(viewW-margin, px(popup)+tile/2));
+    const y = Math.max(size*.65, Math.min(viewH-size*.65, py(popup)+tile*.35-rise));
+    label(ctx, popup.text, x, y, size, POPUP_COLORS[popup.kind]);
   }
 }
