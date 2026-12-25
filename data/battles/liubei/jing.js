@@ -160,7 +160,7 @@ export const zhangfeiBridge = fight('다리 위의 장비', 'wei', `
   ff....rr......
   fff...rr.....f`, {
   me: [['zhangfei', 5, 4]],
-  foe: [['caochun', 11, 4, 4, 'hold'], ['wenpin', 11, 5, 3, 'hold'], ['cavalry', 9, 4], ['cavalry', 9, 5], ['cavalry', 9, 3], ['spear', 10, 6], ['spear', 10, 3], ['archer', 9, 2], ['archer', 9, 7]],
+  foe: [['caochun', 11, 4, 4, 'hold'], ['wenpin', 11, 5, 3, 'guard'], ['cavalry', 9, 4], ['cavalry', 9, 5], ['cavalry', 9, 3], ['spear', 10, 6], ['spear', 10, 3], ['archer', 9, 2], ['archer', 9, 7, 0, 'guard']],
   names: { cavalry: '호표기' },
   size: [3, 4], spots: [[5, 5], [4, 4], [4, 5]], choose: 'chendao mifang jianyong liufeng',
   win: { hold: 8 },
