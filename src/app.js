@@ -1,3 +1,5 @@
+import { paintDusk } from './art/dusk.js';
+import { createLibrary, overview } from './ui/library.js';
 import { createVault, dailyBackup } from './backup.js';
 import { backupMenu } from './ui/backup-menu.js';
 import { fillArt, portraitName } from './art/index.js';
@@ -185,12 +187,18 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
 
   // ---- 처음 화면
 
+  const library = createLibrary(raw, title);
+  const sky = new ResizeObserver(() => {
+    if (title.scene.clientWidth) paintDusk(title.scene);
+  });
+  sky.observe(title.scene);
   let unwatch = () => {}; // 지난 카드의 초상화를 그만 살핀다
 
   // cards: 보여 줄 장수 카드, broad: 넓게 펼칠지, views: 위에 나란히 놓는 보기 버튼 [{ label, on, run }], atlas: 지도나 연대표를 그리는 함수
-  function showTitle({ home = false, heading, note = '', art = '', cards = [], broad = false, views = [], atlas = null, items }) {
+  function showTitle({ home = false, layout = '', heading, note = '', art = '', cards = [], broad = false, views = [], atlas = null, items }) {
     showScreen('title');
     atHome = home;
+    library.clear(home ? 'home' : layout);
     title.heading.textContent = heading;
     title.note.textContent = note;
     title.art.hidden = !art;
@@ -228,7 +236,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         ...(stepOf(one, free) ? [{ one, saved: free, run: () => beginFree(one, stepOf(one, free)) }] : []),
       ];
     }).sort((a, b) => (b.saved.savedAt ?? 0) - (a.saved.savedAt ?? 0));
-    const count = Object.keys(collection.all()).length;
+    const owned = collection.all();
     showTitle({
       home: true,
       heading: '세계사 열전',
@@ -239,11 +247,18 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: going.run }] : []),
         { label: '열전 선택', primary: !going, run: () => showBooks() },
-        { label: '장수 도감', tag: count ? `내 장수 ${count}명` : '', run: () => showAlbum() },
+        { label: '장수 도감', run: () => showAlbum() },
         ...(installer.ready() ? [{ label: '앱으로 설치', run: installer.install }] : []),
         { label: '저장 관리', run: backups },
+        { label: '게임 방법', run: () => showMenu('게임 방법',
+          '열전 선택에서 인물을 고르세요. 짧은 이야기로 시작하려면 계백 편을 추천해요.\n\n출전할 장수를 골라 부대를 누르고, 이동할 칸과 행동을 선택하세요. 턴 종료를 누르면 적이 움직여요.\n\n패배해도 경험치가 남아요. 열전을 끝내면 주인공을 내 장수로 얻어요.',
+          [{ label: '닫기', run: () => menu.dialog.close() }]) },
         refresh(!going || going.one.save.available()),
       ],
+    });
+    library.home(books, going, owned, one => {
+      view = 'list';
+      showBook(one, showHome);
     });
   }
 
@@ -269,7 +284,6 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     });
   }
 
-  const isDone = ({ id }) => Boolean(collection.all()[id]);
   const reached = (record) => Boolean(record?.bonus.length) && record.bonus.every(({ done }) => done);
   // 전투마다 가장 잘한 기록으로 센 도전 목표
   function goalsOf({ id }) {
@@ -290,6 +304,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       showBooks();
     };
     showTitle({
+      layout: view === 'list' ? 'library' : 'atlas',
       heading: '열전 선택',
       note: { map: zoomed ? `${region.name} · 이름을 누르면 자세히 나와요.` : '지역을 누르면 지도가 커져요.', years: '이름을 누르면 자세히 볼 수 있어요. 노란 줄의 길이가 산 햇수예요.' }[view],
       views: [['list', '목록보기'], ['map', '지도보기'], ['years', '연대보기']]
@@ -299,32 +314,41 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         title.atlas.querySelector('button').focus({ preventScroll: true });
       })), years: (root) => showTimeline(root, chronicles, open) }[view],
       items: [
-        ...(view === 'list' ? chronicles : []).map((one) => ({
-          label: one.name,
-          tag: one.years,
-          detail: [...(isDone(one) ? [`✓ 완료 · ${goalsOf(one)}`] : []), `시대: ${one.era}`, `배경: ${one.place}`, one.steps ? one.about : '준비 중'],
-          art: portrait(one),
-          disabled: !one.steps,
-          run: () => open(one),
-        })),
         zoomed ? { label: '세계지도로', run: () => {
           showBooks();
           title.atlas.querySelector(`[data-id="${region.id}"]`).focus({ preventScroll: true });
         } } : { label: '뒤로', run: showHome },
       ],
     });
-    if (!seen) return;
-    const back = view === 'list' ? title.choices.children[chronicles.findIndex(({ id }) => id === seen)] : title.atlas.querySelector(`[data-id="${seen}"]`);
+    let back;
+    if (view === 'years') {
+      const jump = document.createElement('select');
+      jump.className = 'era-jump';
+      jump.setAttribute('aria-label', '연대 이동');
+      jump.add(new Option('연대 이동', ''));
+      const years = title.atlas.querySelectorAll('.timeline > p > span');
+      for (let i = 0; i < years.length; i++) jump.add(new Option(years[i].textContent, String(i)));
+      jump.onchange = () => {
+        if (jump.value) years[Number(jump.value)].scrollIntoView({ block: 'center' });
+      };
+      if (years.length) title.atlas.prepend(jump);
+    }
+    if (view === 'list') {
+      const owned = collection.all();
+      const rows = books.map(one => overview(one, latest(one), owned[one.id]));
+      back = library.list(rows, open, seen);
+    } else if (seen) back = title.atlas.querySelector(`[data-id="${seen}"]`);
     back?.scrollIntoView({ block: 'center', inline: 'nearest' });
     back?.focus({ preventScroll: true });
   }
 
-  function showBook(one) {
+  function showBook(one, back = () => showBooks(one.id)) {
     const saved = latest(one);
     const going = Boolean(stepOf(one, saved));
     const mine = collection.all()[one.id];
     const note = mine ? [`✓ 완료 · ${goalsOf(one)}`, `내 장수: ${one.name} · 레벨 ${mine.level}`, ...(going ? [`이어서 할 곳: ${placeOf(one, saved)}`] : [])]
       : [`${one.years}`, `시대: ${one.era}`, `배경: ${one.place}`, '', going ? `이어서 할 곳: ${placeOf(one, saved)}` : one.note];
+    note.push('전투 ' + one.steps.filter(s => s.battle).length + '개');
     if (!one.save.available()) note.push(NO_STORAGE);
     showTitle({
       heading: `${one.name} 편`,
@@ -341,7 +365,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
           run: () => begin(one, { step: one.steps[0].id, battle: null, records: {}, roster: {}, ...(mine && { again: true }) }),
         },
         { label: '불러오기', disabled: !SLOTS.some((slot) => one.save.load(slot)), run: () => showLoad(one, () => menu.dialog.close()) },
-        { label: '뒤로', run: () => showBooks(one.id) },
+        { label: '뒤로', run: back },
       ],
     });
   }
@@ -449,7 +473,6 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   }
 
   profile.close.addEventListener('click', () => profile.dialog.close());
-  setTimeout(() => fillArt(title.scene, 'scene:camp', 384, 1)); // 버튼을 먼저 보여 주고 나서 그린다
   installer.onChange = () => { if (atHome) showHome(); };
   updater.onChange = () => {
     body.dataset.update = 'ready';
