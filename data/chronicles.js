@@ -55,6 +55,7 @@ import { steps as baiqiSteps } from './scenario-baiqi.js';
 import { steps as nurhaciSteps } from './scenario-nurhaci.js';
 import { steps as huoqubingSteps } from './scenario-huoqubing.js';
 import { steps as qijiguangSteps } from './scenario-qijiguang.js';
+import { steps as liuyuSteps } from './scenario-liuyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -865,5 +866,19 @@ export const chronicles = [
     note: '책 읽기를 좋아한 가난한 장수가 열두 명이 서로 지키는 원앙진을 만들어 절강과 복건의 바다를 되찾고, 만리장성을 열여섯 해 지키는 이야기. 싸운 곳과 날짜는 『명사』와 『주해도편』, 담륜의 상소를 따랐다. 왜구에는 중국 사람이 많았고, 벤 머리의 수는 이긴 쪽이 센 것이다. 항복한 이들을 죽인 일, 물러선 군사를 벤 일, 왕직을 속여 부른 일도 이야기로 담았다. 아내가 성을 지킨 일과 아들을 베었다는 일은 전해 오는 이야기다. 이름 없는 두령과 의원, 길잡이는 지은 사람이다.',
     saveKey: 'yeoljeon-qijiguang',
     steps: qijiguangSteps,
+  },
+  {
+    id: 'liuyu',
+    name: '유유',
+    years: '363~422년',
+    life: [363, 422],
+    home: { name: '경구', lon: 119.4, lat: 32.2 },
+    era: '4세기 말~5세기 초, 동진이 저물고 남북조가 열리던 때',
+    place: '경구, 건강, 회계의 바닷가, 산동의 광고, 황하의 북쪽 언덕',
+    about: '짚신을 팔던 가난뱅이에서 긴 칼 하나로 황제가 되었다.',
+    side: 'beifu',
+    note: '노름빚에 묶였던 짚신 장수가 손은과 노순, 환현, 남연과 북위의 기병을 물리치고 남조의 첫 나라 송을 세우는 이야기. 싸움의 차례와 말은 『송서』와 『자치통감』, 『진서』를 따랐다. 『송서』는 유유가 세운 나라의 역사책이라 그에게 후하고 적의 수를 크게 적었다. 광고에서 삼천 명을 죽인 일, 함께 일어선 동지들을 없앤 일, 자리를 물려준 황제를 죽인 일도 담았다. 뱀과 약초 이야기는 전승이고, 이름 없는 두령과 의원, 뱃사공은 지은 사람이다.',
+    saveKey: 'yeoljeon-liuyu',
+    steps: liuyuSteps,
   },
 ];

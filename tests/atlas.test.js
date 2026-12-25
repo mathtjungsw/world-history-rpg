@@ -3,7 +3,7 @@ import test from 'node:test';
 import { chronicles } from '../data/chronicles.js';
 import { COLS, REGIONS } from '../data/regions.js';
 import { LAND, WORLD } from '../data/world.js';
-import { areaAt, layoutRegion, layoutTimeline, layoutWorld, regionOf, timelineParts } from '../src/ui/atlas.js';
+import { areaAt, layoutRegion, layoutTimeline, layoutWorld, regionOf } from '../src/ui/atlas.js';
 
 const apart = (a, b) => a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
 const isLand = (lon, lat) => {
@@ -100,16 +100,29 @@ test('이름표: 짧은 이름은 원래 이름에 들어 있는 말이다', () 
   for (const { name, short } of chronicles) if (short) assert.ok(name.includes(short) && short.length < name.length, name);
 });
 
-test('연대보기: 태어난 해 차례로 놓고, 같은 때를 산 사람은 겹치지 않게 나란히 둔다', () => {
+test('연대보기: 어느 세기든 길이가 같고, 막대는 산 동안 그대로 놓인다', () => {
   const { names, years, height } = layoutTimeline(chronicles);
+  const steps = years.slice(1).map(({ year, y }, i) => [year - years[i].year, y - years[i].y]);
+  assert.ok(steps.every(([span, tall]) => span === 100 && tall === steps[0][1]));
+  const long = steps[0][1] / 100;
   assert.equal(names.length, chronicles.length);
-  names.forEach((box, i) => {
-    assert.ok(i === 0 || names[i - 1].one.life[0] <= box.one.life[0]);
-    for (const other of names) {
-      if (other !== box) assert.ok(timelineParts(box).every((here) => timelineParts(other).every((there) => apart(here, there))), `${box.one.name}, ${other.one.name}`);
+  for (const { one, top, life } of names) {
+    assert.ok(Math.abs(top - (one.life[0] - years[0].year) * long) <= 1, `${one.name}: 태어난 해`);
+    assert.ok(Math.abs(life - (one.life[1] - one.life[0]) * long) <= 1, `${one.name}: 산 동안`);
+    assert.ok(top + life <= height);
+  }
+});
+
+test('연대보기: 막대도 이름도 서로 겹치지 않고, 이름은 태어난 해에서 멀리 밀리지 않는다', () => {
+  const { names, height } = layoutTimeline(chronicles);
+  names.forEach((name, i) => {
+    assert.ok(i === 0 || names[i - 1].y + names[i - 1].h < name.y, `${name.one.name}: 이름`);
+    assert.ok(i === 0 || names[i - 1].one.life[0] <= name.one.life[0]);
+    for (const other of names.slice(i + 1)) {
+      if (other.lane === name.lane) assert.ok(name.top + name.life < other.top, `${name.one.name}, ${other.one.name}: 막대`);
     }
-    assert.ok(box.x + box.w <= 300 - 86, `${box.one.name}: 좁은 휴대폰에서도 들어간다`);
-    assert.ok(box.y + box.h <= height);
+    assert.ok(name.y >= 0 && name.y + name.h <= height);
+    assert.ok(Math.abs(name.y - name.top) <= 150, `${name.one.name}: ${name.y - name.top}만큼 밀림`);
+    assert.ok(name.x + name.w <= 300 - 78, `${name.one.name}: 좁은 휴대폰에서도 들어간다`);
   });
-  assert.ok(years.every(({ year }) => year % 100 === 0) && years[0].year <= names[0].one.life[0]);
 });

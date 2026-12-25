@@ -25,7 +25,7 @@ const pelt = (x, y) => (tuft(x, y) ? -1.2 : 0.5);
 // ---- 머리
 
 // 상투를 드러낸 맨머리에 두른 띠
-const banded = (cloth = null, hair = INK.hair) => (p, team) => {
+export const banded = (cloth = null, hair = INK.hair) => (p, team) => {
   p.paint(curve([[25, 42], [24, 26], [33, 13], [48, 9], [63, 13], [72, 26], [71, 42], [62, 31], [48, 28], [34, 31]]), hair, { tone: 0.3, detail: strands }).paint(ellipse(48, 5, 7, 7), hair, { tone: 0.6, detail: strands });
   p.paint(limb(24, 31, 3.2, 72, 31, 3.2), cloth ?? team, { tone: 0.7 }).paint(curve([[71, 28], [84, 30], [92, 42], [82, 41], [72, 35]]), cloth ?? team, { tone: 0.3 });
 };
@@ -42,7 +42,7 @@ const loose = (tie) => (p) => { fall(p, null); p.paint(limb(26, 27, 2.6, 70, 27,
 // ---- 손에 든 것
 
 // 양손으로 쥐는 길고 휜 칼
-const odachi = (p) => { p.paint(curve([[80, 98], [88, 60], [92, 24], [90, -10], [96, 14], [96, 44], [92, 76], [86, 100]]), S, { tone: 1, detail: (x) => (x > 92 ? 1 : -0.3) }).paint(ellipse(86, 82, 6, 2.4, -14), G, { tone: 1 }); };
+export const odachi = (p) => { p.paint(curve([[80, 98], [88, 60], [92, 24], [90, -10], [96, 14], [96, 44], [92, 76], [86, 100]]), S, { tone: 1, detail: (x) => (x > 92 ? 1 : -0.3) }).paint(ellipse(86, 82, 6, 2.4, -14), G, { tone: 1 }); };
 // 가지를 그대로 둔 긴 대나무
 const langxian = (p) => {
   p.paint(limb(86, 104, 2.4, 82, -4, 1.6), M, { tone: 0.8, detail: (x, y) => (Math.floor(y) % 13 === 0 ? -1.4 : 0.1) }).paint(shape([[82, -12], [85.6, -3], [82, 4], [78.4, -3]], { round: 0.5 }), S, { tone: 1.2 });
@@ -56,8 +56,8 @@ const rattan = (p) => {
 };
 const trident = (p) => { p.paint(limb(84, 18, 1.8, 80, 104, 1.8), L, { tone: 0.6 }); for (const [x, y] of [[75, 0], [85, -9], [95, 0]]) p.paint(limb(85, 20, 1.8, x, y + 6, 1.6), S, { tone: 0.8 }).paint(shape([[x, y - 5], [x + 3, y + 6], [x - 3, y + 6]], { round: 0.4 }), S, { tone: 1.2 }); };
 const cakes = (p) => { for (let i = 0; i <= 8; i += 1) { const a = (i / 8) * Math.PI, x = 48 + Math.cos(a) * 22, y = 76 + Math.sin(a) * 17; p.paint(ellipse(x, y, 5, 5), INK.sand, { tone: 0.7 }).paint(ellipse(x, y, 1.6, 1.6), L, { tone: 0 }); } };
-const pouch = (p) => p.paint(curve([[70, 82], [84, 80], [92, 92], [84, 103], [70, 101], [64, 92]]), V, { tone: 0.5 }).paint(limb(70, 81, 2, 85, 79, 2), L, { tone: 0.8 }).paint(limb(78, 88, 1.6, 78, 97, 1.6), W, { tone: 0.8 }).paint(limb(73.6, 92.4, 1.6, 82.4, 92.4, 1.6), W, { tone: 0.8 });
-const abacus = (p) => { p.paint(shape([[64, 80], [94, 76], [96, 98], [67, 103]], { round: 0.05 }), L, { tone: 0.8 }); for (let r = 0; r < 4; r += 1) for (let i = 0; i < 6; i += 1) p.paint(ellipse(69 + i * 4.4 + r * 0.7, 84 + r * 4.6 - i * 0.7, 1.7, 1.7), (i + r) % 3 ? B : R, { tone: 1 }); };
+export const pouch = (p) => p.paint(curve([[70, 82], [84, 80], [92, 92], [84, 103], [70, 101], [64, 92]]), V, { tone: 0.5 }).paint(limb(70, 81, 2, 85, 79, 2), L, { tone: 0.8 }).paint(limb(78, 88, 1.6, 78, 97, 1.6), W, { tone: 0.8 }).paint(limb(73.6, 92.4, 1.6, 82.4, 92.4, 1.6), W, { tone: 0.8 });
+export const abacus = (p) => { p.paint(shape([[64, 80], [94, 76], [96, 98], [67, 103]], { round: 0.05 }), L, { tone: 0.8 }); for (let r = 0; r < 4; r += 1) for (let i = 0; i < 6; i += 1) p.paint(ellipse(69 + i * 4.4 + r * 0.7, 84 + r * 4.6 - i * 0.7, 1.7, 1.7), (i + r) % 3 ? B : R, { tone: 1 }); };
 const saw = (p) => { p.paint(limb(72, 100, 3, 78, 84, 3), L, { tone: 0.7 }).paint(shape([[75, 84], [92, 40], [98, 44], [84, 90]], { round: 0.05 }), S, { tone: 0.9, detail: (x, y) => ((Math.floor(y) % 4 < 2 && x + y * 0.36 < 108) ? -0.6 : 0.3) }); };
 const pick = (p) => p.paint(limb(80, 104, 2.6, 82, 32, 2.4), L, { tone: 0.7 }).paint(curve([[62, 40], [74, 29], [84, 26], [94, 31], [99, 42], [88, 35], [76, 35]]), I, { tone: 0.9 });
 const fishBasket = (p) => { p.paint(curve([[66, 82], [92, 80], [96, 104], [68, 104]]), M, { tone: 0.4, detail: (x, y) => ((Math.floor(x / 3) + Math.floor(y / 3)) % 2 ? -0.9 : 0.4) }).paint(limb(65, 82, 2, 93, 79.6, 2), M, { tone: 1 }); for (const [x, t] of [[73, -18], [81, 6], [88, 24]]) p.paint(ellipse(x, 76, 3, 8, t), E, { tone: 0.7 }); };
@@ -65,7 +65,7 @@ const shades = (p) => { for (const [x, y, ink] of [[24, 95, W], [36, 100, W], [6
 // 오른눈의 흰 점
 const whiteSpot = (p) => p.paint(ellipse(57.6, 45.6, 2.2, 2), W, { tone: 1.6 });
 // 눈 덮인 어깨의 흰옷
-const clasp = (ink) => (p) => p.paint(ellipse(48, 82, 5, 4.4), ink, { tone: 1.1 }).paint(ellipse(48, 82, 2.2, 2), W, { tone: 1.2 });
+export const clasp = (ink) => (p) => p.paint(ellipse(48, 82, 5, 4.4), ink, { tone: 1.1 }).paint(ellipse(48, 82, 2.2, 2), W, { tone: 1.2 });
 const waist = (p) => p.paint(limb(72, 104, 2.6, 94, 74, 2.4), B, { tone: 0.6 }).paint(ellipse(85, 86, 4.6, 2.2, 36), G, { tone: 1 }).paint(limb(87, 83, 2.2, 95, 72, 2), W, { tone: 0.4, detail: (x, y) => (Math.floor(x + y) % 4 < 2 ? -1 : 0.4) });
 const strawCape = (p) => { for (let i = 0; i < 26; i += 1) { const x = 6 + i * 3.4; p.paint(limb(48 + (x - 48) * 0.5, 74, 1.4, x, 104, 1.8), INK.sand, { tone: i % 3 ? 0.4 : -0.4 }); } p.paint(limb(28, 76, 2.4, 68, 76, 2.4), L, { tone: 0.7 }); };
 const sail = (p) => { p.paint(limb(84, 104, 1.6, 88, -8, 1.4), L, { tone: 0.6 }).paint(curve([[87, -4], [70, 6], [66, 28], [70, 52], [86, 58]]), R, { tone: 0.1, detail: (x, y) => (Math.floor(y) % 9 === 0 ? -1.4 : 0.1) }); };

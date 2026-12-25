@@ -74,9 +74,9 @@ const troop = (p, xs, y, s, more = {}) => xs.forEach((x, i) => ming(p, x, y + (i
 
 // ---- 물건
 
-const lattice = (p, x, y, w, h, light = INK.dawn) => p.paint(flat(x, y, w, h), light, { tone: 1.8 }).paint(flat(x, y, w, h), L, { tone: 0.4, detail: () => 0, clip: (a, b) => (a - x) % (w / 3) < 1 || (b - y) % (h / 4) < 1 || a > x + w - 1.4 || b > y + h - 1.4 });
+export const lattice = (p, x, y, w, h, light = INK.dawn) => p.paint(flat(x, y, w, h), light, { tone: 1.8 }).paint(flat(x, y, w, h), L, { tone: 0.4, detail: () => 0, clip: (a, b) => (a - x) % (w / 3) < 1 || (b - y) % (h / 4) < 1 || a > x + w - 1.4 || b > y + h - 1.4 });
 // 큰 돛배. 대나무 살을 댄 돛 둘
-const junk = (p, x, y, s, { ink = R, hull = L } = {}) => {
+export const junk = (p, x, y, s, { ink = R, hull = L } = {}) => {
   const a = at(x, y, s);
   for (const [dx, h, w] of [[-7, 30, 9], [9, 24, 7.4]]) p.paint(limb(...a(dx, -5), 0.7 * s, ...a(dx, -h - 3), 0.5 * s), L, { tone: 0.6 }).paint(shape([a(dx - w * 0.4, -h), a(dx + w * 0.8, -h + 3), a(dx + w, -9), a(dx - w * 0.5, -8)], { round: 0.2 }), ink, { tone: 0.3, detail: (u, v) => (Math.floor((v - y) / s * 0.36 + 40) % 2 === 0 ? -0.5 : 0.5) });
   p.paint(curve([a(-24, -10), a(-19, 2), a(17, 2), a(25, -11), a(16, -6), a(-15, -5)]), hull, { tone: 0.3, detail: (u, v) => (Math.floor((v - y) / s + 40) % 3 === 0 ? -0.9 : 0.1) }).paint(ellipse(...a(19, -5), 1.4 * s, 1.4 * s), W, { tone: 1 }).paint(ellipse(...a(19.4, -5), 0.6 * s, 0.7 * s), B, { tone: 0.2 });
@@ -91,15 +91,15 @@ const beacon = (p, x, y, s, tone = 0) => {
   for (const dx of [-5.6, 0, 5.6]) p.paint(shape([a(dx - 1.7, -8), a(dx - 1.7, -13), a(dx, -15), a(dx + 1.7, -13), a(dx + 1.7, -8)], { round: 0.4 }), B, { tone: 0.3 });
   p.paint(flat(...a(-5, -29), 10 * s, 6 * s), R, { tone: tone + 0.2 }).paint(curve([a(-9, -28), a(-6, -32), a(6, -32), a(9, -28), a(0, -29)]), I, { tone: tone + 0.6, detail: tile });
 };
-const pot = (p, x, y, s) => p.paint(ellipse(x, y - 4 * s, 7 * s, 5 * s), I, { tone: 0.4 }).paint(ellipse(x, y - 8 * s, 6 * s, 1.8 * s), C, { tone: 0.7 }).paint(ellipse(x, y + 1 * s, 6 * s, 1.6 * s), INK.dawn, { tone: 2 });
-const jar = (p, x, y, s, ink = L) => p.paint(curve([[x - 2.6 * s, y - 11 * s], [x + 2.6 * s, y - 11 * s], [x + 5.6 * s, y - 6 * s], [x + 3.6 * s, y], [x - 3.6 * s, y], [x - 5.6 * s, y - 6 * s]]), ink, { tone: 0.4 }).paint(limb(x - 2.8 * s, y - 11 * s, 0.9 * s, x + 2.8 * s, y - 11 * s, 0.9 * s), R, { tone: 0.8 });
-const wagon = (p, x, y, s, tone = 0) => {
+export const pot = (p, x, y, s) => p.paint(ellipse(x, y - 4 * s, 7 * s, 5 * s), I, { tone: 0.4 }).paint(ellipse(x, y - 8 * s, 6 * s, 1.8 * s), C, { tone: 0.7 }).paint(ellipse(x, y + 1 * s, 6 * s, 1.6 * s), INK.dawn, { tone: 2 });
+export const jar = (p, x, y, s, ink = L) => p.paint(curve([[x - 2.6 * s, y - 11 * s], [x + 2.6 * s, y - 11 * s], [x + 5.6 * s, y - 6 * s], [x + 3.6 * s, y], [x - 3.6 * s, y], [x - 5.6 * s, y - 6 * s]]), ink, { tone: 0.4 }).paint(limb(x - 2.8 * s, y - 11 * s, 0.9 * s, x + 2.8 * s, y - 11 * s, 0.9 * s), R, { tone: 0.8 });
+export const wagon = (p, x, y, s, tone = 0) => {
   const a = at(x, y, s);
   p.paint(shape([a(-15, -22), a(15, -23), a(15, -6), a(-15, -5)], { round: 0.02 }), L, { tone: tone + 0.6, detail: (u) => (Math.floor((u - x) / s + 60) % 6 === 0 ? -1.2 : 0.1) }).paint(limb(...a(-15, -22), 1 * s, ...a(15, -23), 1 * s), R, { tone: tone + 0.7 });
   for (const dx of [-7, 7]) p.paint(ellipse(...a(dx, -14.4), 2.8 * s, 2.8 * s), B, { tone: 0.3 }).paint(limb(...a(dx, -14), 1.5 * s, ...a(dx - 8, -13), 1.3 * s), I, { tone: 1 });
   for (const dx of [-8, 8]) { const [cx, cy] = a(dx, -4); p.paint(ellipse(cx, cy, 5 * s, 5 * s), L, { tone: 0.3 }).paint(ellipse(cx, cy, 3.4 * s, 3.4 * s), B, { tone: 0.4 }); for (let k = 0; k < 4; k += 1) p.line(L, 3, cx + Math.cos(k * 0.785) * 4 * s, cy + Math.sin(k * 0.785) * 4 * s, cx - Math.cos(k * 0.785) * 4 * s, cy - Math.sin(k * 0.785) * 4 * s, 0.8 * s); }
 };
-const straw = (p, x, y, s) => { p.paint(ellipse(x, y, 6 * s, 2.6 * s), INK.grass, { tone: 0.6, detail: (a, b) => (Math.floor(b * 1.6 + a * 0.2) % 3 === 0 ? -1 : 0.3) }).paint(limb(x, y - 2.4 * s, 0.6 * s, x, y + 2.4 * s, 0.6 * s), L, { tone: 0.8 }); };
+export const straw = (p, x, y, s) => { p.paint(ellipse(x, y, 6 * s, 2.6 * s), INK.grass, { tone: 0.6, detail: (a, b) => (Math.floor(b * 1.6 + a * 0.2) % 3 === 0 ? -1 : 0.3) }).paint(limb(x, y - 2.4 * s, 0.6 * s, x, y + 2.4 * s, 0.6 * s), L, { tone: 0.8 }); };
 const ringCakes = (p, x, y, n, s = 1) => { for (let i = 0; i < n; i += 1) p.paint(ellipse(x + i * 3.6 * s, y + Math.sin((i / Math.max(1, n - 1)) * Math.PI) * 4 * s, 2.4 * s, 2.4 * s), D, { tone: 0.8 }).paint(ellipse(x + i * 3.6 * s, y + Math.sin((i / Math.max(1, n - 1)) * Math.PI) * 4 * s, 0.8 * s, 0.8 * s), L, { tone: 0 }); };
 const sedan = (p, x, y, s, ink = N) => { const a = at(x, y, s); p.paint(limb(...a(-22, -10), 0.8 * s, ...a(22, -10), 0.8 * s), L, { tone: 0.7 }).paint(flat(...a(-8, -24), 16 * s, 22 * s), ink, { tone: 0.6 }).paint(flat(...a(-4, -20), 8 * s, 12 * s), INK.dawn, { tone: 0.8 }).paint(curve([a(-10, -23), a(-7, -28), a(0, -31), a(7, -28), a(10, -23)]), ink, { tone: 1.2 }).paint(ellipse(...a(0, -31.6), 1.3 * s, 1.3 * s), G, { tone: 1.1 }); };
 
