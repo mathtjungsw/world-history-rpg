@@ -138,24 +138,31 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     if (x + tile < 0 || y + tile < 0 || x > viewW || y > viewH) continue;
     // 이번 차례에 행동을 마친 유닛은 흐리게 보인다. 연출이 끝날 때까지는 또렷하게 둔다.
     ctx.globalAlpha = unit.side === battle.side && unit.acted && !view.places.has(unit.id) ? 0.5 : 1;
-    drawArt(ctx, nameOf(unit, battle), x, y, tile);
+    const named = view.names && unit.general && camera.zoom !== ZOOM_MAP && !view.places.has(unit.id);
+    const inset = named && unit.name.length > 4 ? Math.round(tile * .28) : 0;
+    const sprite = [nameOf(unit, battle), x + Math.floor(inset/2), y + inset, tile - inset];
+    drawArt(ctx, ...sprite);
     ctx.globalAlpha = 1;
     const hurt = view.flashes.get(unit.id);
-    if (hurt) flash(ctx, nameOf(unit, battle), x, y, tile, hurt);
+    if (hurt) flash(ctx, ...sprite, hurt);
     troopBar(ctx, x, y, tile, troops / unit.maxTroops);
     const done = unit.side === battle.side && unit.acted && !view.places.has(unit.id);
-    if (view.names && unit.general && camera.zoom !== ZOOM_MAP && !view.places.has(unit.id)) {
-      const size = Math.round(Math.min(tile * .24, 15 * pixelRatio));
-      const room = Math.max(2, Math.floor((tile - 4 * pixelRatio) / size));
-      const name = unit.name.length > room ? unit.name.slice(0, room-1) + '…' : unit.name;
-      const height = Math.ceil(size * 1.17);
+    if (named) {
+      // 긴 이름은 두 줄로 나눠 인접한 칸을 가리지 않고 모두 표시한다.
+      const letters = Array.from(unit.name);
+      const split = Math.ceil(letters.length / 2);
+      const rows = letters.length <= 4 ? [unit.name] :
+        [letters.slice(0,split).join('').trim(), letters.slice(split).join('').trim()];
+      const size = Math.round(Math.min(tile * (rows.length === 2 ? .21 : .24), 15 * pixelRatio));
+      const step = Math.ceil(size * 1.12);
+      const height = step * rows.length;
       ctx.fillStyle = unit.side === battle.sides[0] ? '#0d3149e6' : '#551c21e6';
       ctx.fillRect(x+line,y+line,tile-2*line,height);
       ctx.fillStyle = done ? '#b5b9c3' : '#fff5dc';
       ctx.font = `bold ${size}px system-ui, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(name, x+tile/2, y+line+height/2, tile-3*line);
+      rows.forEach((text,i) => ctx.fillText(text, x+tile/2, y+line+step*(i+.5), tile-3*line));
     }
     if (done && !unit.confused) label(ctx, '✓', x+tile*.78, y+tile*.68, Math.round(tile*.32), '#fff1ab');
     if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.48, Math.round(tile * 0.36), POPUP_COLORS.note);
