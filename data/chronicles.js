@@ -56,6 +56,7 @@ import { steps as nurhaciSteps } from './scenario-nurhaci.js';
 import { steps as huoqubingSteps } from './scenario-huoqubing.js';
 import { steps as qijiguangSteps } from './scenario-qijiguang.js';
 import { steps as liuyuSteps } from './scenario-liuyu.js';
+import { steps as guoziyiSteps } from './scenario-guoziyi.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -880,5 +881,19 @@ export const chronicles = [
     note: '노름빚에 묶였던 짚신 장수가 손은과 노순, 환현, 남연과 북위의 기병을 물리치고 남조의 첫 나라 송을 세우는 이야기. 싸움의 차례와 말은 『송서』와 『자치통감』, 『진서』를 따랐다. 『송서』는 유유가 세운 나라의 역사책이라 그에게 후하고 적의 수를 크게 적었다. 광고에서 삼천 명을 죽인 일, 함께 일어선 동지들을 없앤 일, 자리를 물려준 황제를 죽인 일도 담았다. 뱀과 약초 이야기는 전승이고, 이름 없는 두령과 의원, 뱃사공은 지은 사람이다.',
     saveKey: 'yeoljeon-liuyu',
     steps: liuyuSteps,
+  },
+  {
+    id: 'guoziyi',
+    name: '곽자의',
+    years: '697~781년',
+    life: [697, 781],
+    home: { name: '화주', lon: 109.7, lat: 34.5 },
+    era: '8세기, 안녹산의 난으로 기울어 가던 당나라',
+    place: '영무와 하북, 장안과 낙양, 업성, 경양',
+    about: '늦게 이름을 얻어 두 서울을 되찾고, 투구를 벗어 적을 돌려세웠다.',
+    side: 'tang',
+    note: '쉰아홉에 절도사가 된 노장이 안녹산의 난에서 장안과 낙양을 되찾고, 모함으로 물러났다가 나라가 급할 때마다 다시 불려 나와, 경양에서 갑옷을 벗고 회흘의 진영으로 걸어 들어가기까지. 싸움과 말은 『구당서』와 『신당서』, 『자치통감』을 따랐다. 되찾은 도시의 재물을 회흘에게 약속한 일, 항복하지 못한 기병을 묻은 일, 장담을 억울하게 죽인 일도 담았다. 이백과 직녀의 이야기는 전승이고, 이름 없는 의원과 길잡이, 의병장, 천호장은 지은 사람이다.',
+    saveKey: 'yeoljeon-guoziyi',
+    steps: guoziyiSteps,
   },
 ];
