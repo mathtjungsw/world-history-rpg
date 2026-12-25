@@ -204,6 +204,15 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 바이바르스 편. 1250~1277년. 나폴레옹 편의 맘루크(mamluk)보다 오백 년 앞선 사람들이다
+  bahri: { name: '바흐리' },
+  cairo: { name: '카이로' },
+  ilkhan: { name: '일 칸국' },
+  templar: { name: '성전기사단' },
+  hospitaller: { name: '구호기사단' }, // 13세기 시리아의 성들. 로도스의 성 요한 기사단(hospital)과 같은 기사단이다
+  teutonic: { name: '튜턴 기사단' },
+  antioch: { name: '안티오키아' },
+  cilicia: { name: '킬리키아' },
   // 카를 5세 편. 1535~1554년. 술레이만 편의 오스만, 합스부르크와는 차림이 다르다
   kaiser: { name: '황제군' },
   corsair: { name: '바르바로사' },

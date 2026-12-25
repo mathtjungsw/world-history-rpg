@@ -123,6 +123,15 @@ export const INK = {
   // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
   catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
   poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
+  // 바이바르스 편. 술탄의 노란 깃발, 푸른빛 도는 풀색 카이로, 남빛 일 칸국, 크림빛 성전기사, 검붉은 구호기사, 잿빛 튜턴 기사, 포도주빛 안티오키아, 붉은 흙빛 킬리키아
+  bahri: ramp('3a2400 704800 ac7606 e0a81a f4cc5a fcecb0'),
+  cairo: ramp('04261c 0a4a34 12764f 28a474 70cfa4 c8f0dc'),
+  ilkhan: ramp('10123a 1f2468 34409c 5566c8 8e9ce6 d4daf8'),
+  templar: ramp('2c2622 5e544c 968a7e c4b8aa e4dacc fbf6ec'),
+  hospitaller: ramp('140a0e 30161e 542a34 804852 b0808a e2ccd0'),
+  teutonic: ramp('1c2228 3c4650 68757f 98a6b0 c4d0d8 f2f6f8'),
+  antioch: ramp('2c0618 5c1030 90204a c04070 de84a4 f6d0de'),
+  cilicia: ramp('2e1006 602410 96401e c66838 e49e70 f8dcc4'),
   // 카를 5세 편. 주홍 황제군, 바닷빛 바르바로사, 모래빛 알제, 잿보랏빛 클레베, 백합의 푸른 프랑스, 겨자빛 신교 동맹
   kaiser: ramp('380a02 7a1c08 bc3212 e2562c f69a70 fed8bc'),
   corsair: ramp('02201e 06443e 0c6e62 26a08c 7ed0ba d6f4ea'),
