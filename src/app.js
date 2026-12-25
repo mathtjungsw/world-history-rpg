@@ -86,7 +86,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
 
   const portrait = ({ id, side }) => portraitName({ officer: id, side });
   const stepOf = ({ steps }, saved) => steps.find(({ id }) => id === saved?.step);
-  const placeOf = (one, saved) => `${stepOf(one, saved)?.name ?? '처음'}${saved.battle ? ` ${saved.battle.turn}턴` : ''}`;
+  const placeOf = (one, saved) => `${stepOf(one, saved)?.name ?? (saved.step === 'end' ? '열전 완료' : '처음')}${saved.battle ? ` ${saved.battle.turn}턴` : ''}`;
   // 저장을 연다. 따로 모아 둔 차례에서 멈춘 저장이면 다음 차례로 옮긴다.
   const read = (one, slot) => skipShelf(one.save.load(slot), one);
   const latest = (one) => catchUp(read(one) ?? one.progress, one.steps);
@@ -194,11 +194,16 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   sky.observe(title.scene);
   let unwatch = () => {}; // 지난 카드의 초상화를 그만 살핀다
 
+  const bookInfo = document.createElement('div');
+  bookInfo.className = 'book-info';
+  title.heading.after(bookInfo);
+
   // cards: 보여 줄 장수 카드, broad: 넓게 펼칠지, views: 위에 나란히 놓는 보기 버튼 [{ label, on, run }], atlas: 지도나 연대표를 그리는 함수
   function showTitle({ home = false, layout = '', heading, note = '', art = '', cards = [], broad = false, views = [], atlas = null, items }) {
     showScreen('title');
     atHome = home;
     library.clear(home ? 'home' : layout);
+    bookInfo.hidden = layout !== 'book';
     title.heading.textContent = heading;
     title.note.textContent = note;
     title.art.hidden = !art;
@@ -393,11 +398,19 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     const saved = latest(one);
     const going = Boolean(stepOf(one, saved));
     const mine = collection.all()[one.id];
-    const note = mine ? [`✓ 완료 · ${goalsOf(one)}`, `내 장수: ${one.name} · 레벨 ${mine.level}`, ...(going ? [`이어서 할 곳: ${placeOf(one, saved)}`] : [])]
-      : [`${one.years}`, `시대: ${one.era}`, `배경: ${one.place}`, '', going ? `이어서 할 곳: ${placeOf(one, saved)}` : one.note];
-    note.push('전투 ' + one.steps.filter(s => s.battle).length + '개');
+    const { status, count, total } = overview(one, saved, mine);
+    bookInfo.innerHTML = '<span></span><div class="book-meter"><b></b><span></span><progress aria-label="전투 진행률"></progress></div>';
+    bookInfo.firstChild.textContent = [one.years, one.era, one.place].filter(Boolean).join(' · ');
+    const meter = bookInfo.querySelector('progress');
+    meter.max = total;
+    meter.value = count;
+    bookInfo.querySelector('b').textContent = status;
+    meter.previousElementSibling.textContent = '전투 ' + count + ' / ' + total;
+    const note = mine ? [goalsOf(one), '내 장수 · ' + one.name + ' 레벨 ' + mine.level] : [one.note];
+    if (going) note.push('이어서 할 곳 · ' + placeOf(one, saved));
     if (!one.save.available()) note.push(NO_STORAGE);
     showTitle({
+      layout: 'book',
       heading: `${one.name} 편`,
       note: note.join('\n'),
       art: portrait(one),
@@ -408,6 +421,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
           label: going || mine ? '처음부터' : '시작하기',
           detail: mine ? ['내 장수로 이야기부터 다시 해요.'] : [],
           primary: !going && !mine,
+          context: one.name + ' 편 · ' + (going ? placeOf(one, saved) : ''),
           sure: going ? '하던 진행을 지우고 처음부터' : '',
           run: () => begin(one, { step: one.steps[0].id, battle: null, records: {}, roster: {}, ...(mine && { again: true }) }),
         },
@@ -423,6 +437,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     const mine = collection.all()[one.id];
     const fights = one.steps.filter(({ battle: data }) => data);
     showTitle({
+      layout: 'replay',
       heading: `${one.name} 편 · 전투 골라 하기`,
       note: `내 장수: ${one.name} · 레벨 ${mine.level}\n적의 레벨이 비슷한 전투부터 하면 잘 자라요. 져도 경험치는 남아요.`,
       items: [
@@ -437,6 +452,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
             tag: `적 레벨 ${low === high ? low : `${low}~${high}`}`,
             detail: [paused ? `하던 전투${now.battle ? ` · ${now.battle.turn}턴` : ''}` : `${reached(now.records[step.id]) ? '✓ ' : ''}${data.goal.split(' · ').find((part) => part.startsWith('도전')) ?? ''}`],
             primary: paused,
+            context: one.name + ' 편',
             sure: now.battle && !paused ? '하던 전투를 그만두고 이 전투 하기' : '',
             run: () => beginFree(one, step),
           };
@@ -456,6 +472,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     menu.text.textContent = text;
     showChoices(menu.choices, items);
     if (!menu.dialog.open) menu.dialog.showModal();
+    menu.dialog.scrollTop = 0;
   }
 
   // 하던 이야기나 전투를 화면에서 치운다. 진행은 자동 저장에 남아 있다.
@@ -470,7 +487,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     const one = books.find(({ id }) => id === book.id);
     const message = [text, vault.dirty() ? '기기 저장에 실패했어요. 저장 관리에서 백업하세요.'
       : !able ? NO_STORAGE : updater.ready() ? NEW_VERSION : ''].filter(Boolean).join('\n');
-    showMenu('메뉴', message, [
+    showMenu('메뉴', [book.name + ' 편 · ' + placeOf(book,book.progress), message].filter(Boolean).join('\n'), [
       ...(book.isFree ? [{ label: '전투 목록으로', run: () => { leave(); showFree(one); } }] : [
         { label: '저장하기', disabled: !able, run: showSave },
         { label: '불러오기', disabled: !SLOTS.some((slot) => book.save.load(slot)), run: () => showLoad(book, () => openMenu()) },
@@ -484,12 +501,12 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
 
   const slotItem = (one, slot) => {
     const saved = read(one, slot);
-    return { saved, label: `${slot}. ${saved ? placeOf(one, saved) : '비어 있음'}`, detail: saved ? savedTime.format(saved.savedAt) : '' };
+    return { saved, context: one.name + ' 편', label: `${slot}. ${saved ? placeOf(one, saved) : '비어 있음'}`, detail: saved ? savedTime.format(saved.savedAt) : '' };
   };
 
   function showSave() {
     const { save } = book;
-    showMenu('저장하기', '이야기는 그 장면의 처음부터, 전투는 마지막으로 행동을 마친 때부터 이어져요.', [
+    showMenu('저장하기', book.name + ' 편 · ' + placeOf(book,book.progress) + '\n이야기는 그 장면의 처음부터, 전투는 마지막으로 행동을 마친 때부터 이어져요.', [
       ...SLOTS.map((slot) => {
         const { saved, ...item } = slotItem(book, slot);
         return {
@@ -505,7 +522,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
 
   function showLoad(one, back) {
     const going = Boolean(stepOf(one, latest(one)));
-    showMenu('불러오기', '', [
+    showMenu('불러오기', one.name + ' 편 · 불러올 기록을 선택하세요.', [
       ...SLOTS.map((slot) => {
         const { saved, ...item } = slotItem(one, slot);
         return {

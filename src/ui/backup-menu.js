@@ -13,7 +13,7 @@ export function backupMenu(vault, show, close, reload, daily) {
       + '\n\n이 기기의 모든 열전과 저장 칸을 교체해요. 파일에 없는 기록은 사라져요. 다른 세계사 열전 창을 닫고 진행하세요.';
     show('전체 기록 복원', note, [
       back,
-      { label: '전체 기록 교체', sure: '확인하고 복원하기', run() {
+      { label: '전체 기록 교체', context: note, sure: '확인하고 복원하기', run() {
         try {
           vault.restore(data, current);
           reload();
