@@ -1591,6 +1591,39 @@ function surena(p, team) {
   p.paint(limb(53, 44, 4.6, 74, 35, 3.6), INK.bronze, { tone: 0.9, detail: scales }).paint(ellipse(78, 33, 3.4, 3.3), INK.pale, { tone: 0.8 });
 }
 
+// ---- 아부 무슬림: 검은 터번과 어깨까지 내린 긴 머리, 큰 눈과 숱 많은 수염, 긴 검은 옷과 짧은 다리, 등 뒤의 두 검은 깃발 ‘그늘’과 ‘구름’, 도장이 반만 찍힌 편지
+// 키 작고 가무잡잡하며 큰 눈과 넓은 이마, 긴 머리와 긴 등, 짧은 다리를 지녔다는 말은 이븐 할리칸의 인명사전에, 두 깃발과 반쪽 도장은 타바리의 역사에 나온다. 터번과 옷의 모양은 게임용 각색이다.
+
+function abumuslimFlag(p, x, top, w, tone) {
+  p.paint(limb(x, 82, 1.7, x, top, 1.6), INK.leather, { tone: 0.8 }).paint(ellipse(x, top - 3, 2.8, 3.8), INK.silver, { tone: 1.2 });
+  p.paint(curve([[x - 1, top + 2], [x - w * 0.4, top - 1], [x - w, top + 4], [x - w * 0.86, top + 13], [x - w, top + 23], [x - w * 0.5, top + 20], [x - 1, top + 24]]), INK.black, { tone, detail: (u, v) => (Math.floor(u * 0.8 + v * 0.3 + 60) % 7 === 0 ? -1 : 0.2) });
+  for (const [a, b] of [[0.26, 9], [0.48, 11], [0.68, 10]]) p.paint(limb(x - w * a, top + b, 1, x - w * (a - 0.13), top + b + 3, 1), INK.silver, { tone: 1.2, edge: false });
+}
+function abumuslimHead(p, team) {
+  p.paint(curve([[36, 18], [25, 26], [19, 40], [15, 56], [22, 66], [33, 62], [40, 48], [41, 30]]), INK.black, { tone: 0.9, detail: lockLine });
+  p.paint(ellipse(49, 33, 17, 15.5), INK.tan, { tone: 0.9, contrast: 2.2 });
+  for (const x of [47, 58]) p.dot(INK.black, 0, x, 32, 5, 7).dot(INK.cream, 4, x + 2, 33, 2, 2).line(INK.black, 1, x - 2, 27.6, x + 5, 28.6, 2);
+  p.paint(curve([[35, 37], [42, 43], [48, 42], [54, 41], [61, 41], [67, 35], [66, 49], [60, 61], [53, 66], [45, 59], [37, 49]]), INK.black, { tone: 0.8, detail: (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.4) }).line(INK.tan, 0, 52, 46, 58, 46, 1.6);
+  p.paint(curve([[34, 14], [40, 2], [50, -4], [60, 3], [64, 14]]), INK.night, { tone: 0.8 });
+  p.paint(curve([[25, 28], [22, 16], [33, 7], [56, 5], [72, 13], [74, 24], [57, 24], [40, 28]]), INK.black, { tone: 1.3, detail: (x, y) => (Math.floor(y + x * 0.4 + 60) % 6 === 0 ? -1.3 : 0.2) });
+  p.paint(ellipse(59, 15, 4, 4.4), INK.silver, { tone: 1.3 }).paint(ellipse(59, 15, 1.9, 2.2), team, { tone: 1 });
+}
+function abumuslimBody(p, team) {
+  p.paint(curve([[34, 47], [62, 47], [67, 60], [71, 80], [58, 82], [48, 80], [38, 82], [25, 80], [30, 60]]), INK.black, { tone: 1, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.2) });
+  p.paint(limb(48, 49, 2, 48, 79, 2), INK.silver, { tone: 0.9 }).paint(limb(26, 79.6, 1.8, 70, 79.6, 1.8), INK.silver, { tone: 1 });
+  p.paint(limb(32, 66, 3, 65, 66, 3), team, { tone: 1.2 }).paint(ellipse(48, 66, 3.8, 3.4), INK.silver, { tone: 1.3 });
+}
+function abumuslim(p, team) {
+  abumuslimFlag(p, 21, 4, 25, 1.1); abumuslimFlag(p, 88, 12, 21, 0.8);
+  p.place(0.92, 4, 7);
+  p.paint(ellipse(40, 83, 7.6, 3.6), INK.leather, { tone: 0.4 }).paint(ellipse(58, 83, 7.6, 3.6), INK.leather, { tone: 0.7 });
+  abumuslimBody(p, team);
+  abumuslimHead(p, team);
+  p.paint(limb(37, 51, 5.8, 29, 60, 4.8), INK.black, { tone: 1.3 }).paint(shape([[14, 53], [30, 50], [33, 66], [17, 69]], { round: 0.08 }), INK.cream, { tone: 0.9, detail: (x, y) => (Math.floor(y + x * 0.18) % 4 === 0 && x > 18 && x < 29 && y < 62 ? -2 : 0.2) }).paint(ellipse(25, 63, 3.4, 3.4), INK.rome, { tone: 1.1, clip: (x) => x < 25 }).paint(ellipse(31, 62, 3.6, 3.4), INK.tan, { tone: 0.6 });
+  p.paint(limb(61, 51, 5.8, 72, 47, 4.8), INK.black, { tone: 1.6 }).paint(limb(72, 47, 3.4, 79, 40, 3.2), INK.tan, { tone: 0.7 }).paint(limb(79, 40, 1.8, 84, 34, 1.4), INK.tan, { tone: 0.9 });
+  p.place();
+}
+
 // ---- 양소: 금빛 날개 투구와 자줏빛 술, 바람에 날리는 아름다운 긴 수염, 자줏빛 전포, 무제가 내린 대나무 채찍, 금 장식을 두른 검은 말
 // 아름다운 수염과 우람한 모습, 대나무 채찍은 『수서』에 나온다. 투구와 전포, 말의 빛깔은 게임용 각색이다.
 
@@ -3168,6 +3201,15 @@ export const HEROES = {
     },
     // 한 사람이 두 개씩 든 횃불
     flag: { ink: INK.black, edge: INK.snow, mark: ['.#.....#.', '.##...##.', '##.....##', '###...###', '.#.....#.', '##.....##', '.#.....#.', '..#...#..', '...#.#...', '....#....', '...#.#...'] },
+  },
+  abumuslim: {
+    draw: abumuslim,
+    bust(p, team) {
+      abumuslimBody(p, team);
+      abumuslimHead(p, team);
+      p.paint(limb(61, 51, 5.8, 72, 47, 4.8), INK.black, { tone: 1.6 }).paint(limb(72, 47, 3.4, 81, 39, 2.6), INK.tan, { tone: 0.7 });
+    },
+    flag: { ink: INK.black, edge: INK.silver, mark: ['.........', '..#...#..', '.##.#.##.', '##..#..##', '#..###..#', '#.#.#.#.#', '#..###..#', '##..#..##', '.##.#.##.', '..#...#..', '.........'] },
   },
   surena: {
     draw: surena,

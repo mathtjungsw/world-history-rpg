@@ -62,6 +62,7 @@ import { steps as agudaSteps } from './scenario-aguda.js';
 import { steps as yangsuSteps } from './scenario-yangsu.js';
 import { steps as xiugeSteps } from './scenario-xiuge.js';
 import { steps as surenaSteps } from './scenario-surena.js';
+import { steps as abumuslimSteps } from './scenario-abumuslim.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -971,5 +972,19 @@ export const chronicles = [
     note: '왕에게 관을 씌우는 집안의 젊은이가 쫓겨난 왕을 되돌리고, 셀레우키아의 성벽에 맨 먼저 오르고, 화살 실은 낙타로 크라수스의 군단을 에워싸는 짧은 이야기. 싸움과 말은 플루타르코스의 크라수스 전과 디오의 『로마사』를 따랐고, 둘이 어긋나는 곳은 어긋난다고 밝혔다. 파르티아 사람이 남긴 기록은 없다. 남겨진 부상병을 죽인 일, 거짓 화친, 포로를 비웃은 행렬도 이야기로 담았다. 태어난 해는 싸울 때 서른이 안 되었다는 말로 헤아렸다. 이름이 전하지 않는 대장과 집안사람은 지은 사람이다.',
     saveKey: 'yeoljeon-surena',
     steps: surenaSteps,
+  },
+  {
+    id: 'abumuslim',
+    name: '아부 무슬림',
+    years: '718?~755년',
+    life: [718, 755],
+    home: { name: '메르브', lon: 62.19, lat: 37.66 },
+    era: '8세기, 우마이야가 저물고 아바스가 서던 때',
+    place: '메르브의 참호, 아물의 나루, 니시빈의 벌판',
+    about: '검은 깃발로 왕조를 바꾸고, 자기가 세운 칼리프의 손에 죽었다.',
+    side: 'abbasid',
+    note: '태생을 알 수 없는 젊은이가 메르브에서 검은 깃발을 올려 우마이야의 총독을 몰아내고, 강 건너의 반란을 누르고, 니시빈에서 오른쪽 날개를 비우는 꾀로 새 칼리프의 자리를 지켜 주는 짧은 이야기. 싸움과 말은 타바리의 역사를 바탕으로 이븐 할리칸과 마수디를 더했다. 카흐타바의 서쪽 원정과 자브강, 탈라스의 싸움은 보낸 장수들의 것이라 이야기로만 전한다. 동지와 도와준 사람들을 죽인 일도 줄이지 않고 이야기로 담았다. 소그드의 성과 아물의 나루에서 벌어진 싸움은 짧은 기록에서 떠올린 각색이다.',
+    saveKey: 'yeoljeon-abumuslim',
+    steps: abumuslimSteps,
   },
 ];
