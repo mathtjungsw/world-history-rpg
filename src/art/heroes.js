@@ -1468,6 +1468,48 @@ function liuyu(p, team) {
   for (const [x, y] of [[40, 57], [64, 57]]) p.paint(ellipse(x, y, 4.2, 4.2), INK.steel, { tone: 1 });
 }
 
+// ---- 이원호: 붉은 안을 댄 흰 모전 관과 뒤로 늘어진 붉은 매듭 끈, 흰 소매 좁은 옷과 금 허리띠, 큰 귀고리, 높이 든 굽은 칼, 붉은 술을 단 검은 말
+// 둥근 얼굴과 높은 코, 흰 옷, 관과 끈은 『송사』 하국전에 나온다. 칼과 말의 빛깔은 게임용 각색이다.
+
+const liKnot = (x, y) => (Math.floor(x * 0.6 + y) % 5 === 0 ? -1.1 : 0.3);
+function liyuanhaoHead(p) {
+  p.paint(curve([[33, 13], [21, 10], [10, 18], [3, 32], [-2, 48], [6, 46], [13, 34], [22, 25], [35, 23]]), INK.rome, { tone: 0.8, detail: liKnot }).paint(curve([[33, 17], [24, 24], [17, 37], [15, 53], [22, 50], [27, 38], [36, 26]]), INK.rome, { tone: 1.1, detail: liKnot });
+  p.paint(limb(33, 26, 4, 33, 41, 3), INK.hair, { tone: 0.4 });
+  face(p);
+  p.paint(curve([[64, 30], [71, 37], [69, 41], [63, 40]]), INK.skin, { tone: 0.9 });
+  p.paint(limb(45, 29, 1.9, 53, 31, 1.6), INK.hair, { tone: 0.3 }).paint(limb(58, 31, 1.6, 65, 28, 1.9), INK.hair, { tone: 0.3 });
+  p.paint(curve([[35, 37], [40, 44], [50, 48], [60, 47], [67, 41], [66, 49], [59, 56], [48, 55], [38, 48]]), INK.hair, { tone: 0.4, detail: (x) => (Math.floor(x) % 4 === 0 ? -0.8 : 0.3) }).paint(limb(54, 43, 1.8, 67, 43, 1.6), INK.hair, { tone: 0.6 });
+  p.paint(curve([[27, 27], [30, 8], [38, -4], [50, -8], [61, -3], [68, 9], [70, 25], [48, 21]]), INK.snow, { tone: 1, detail: (x, y) => ((Math.floor(x) * 3 + Math.floor(y) * 5) % 11 === 0 ? -0.8 : 0.1) });
+  p.paint(curve([[24, 30], [25, 21], [48, 14], [72, 19], [73, 27], [48, 24]]), INK.rome, { tone: 1 }).paint(limb(26, 21, 1.8, 71, 18, 1.8), INK.bronze, { tone: 1.3 });
+  p.paint(curve([[57, -3], [63, 5], [58, 15], [51, 6]]), INK.bronze, { tone: 1.3 }).paint(ellipse(57, 6, 2.6, 3.2), INK.rome, { tone: 1.3 });
+  p.paint(ellipse(34, 44, 4.4, 4.8), INK.bronze, { tone: 1.4 }).paint(ellipse(34, 44, 1.8, 2.1), INK.black, { tone: 0.4 });
+}
+function liyuanhaoBody(p) {
+  p.paint(curve([[33, 63], [63, 63], [70, 80], [48, 83], [26, 80]]), INK.snow, { tone: 0.5, detail: (x) => (Math.floor(x) % 8 === 0 ? -1.1 : 0.1) }).paint(limb(27, 79, 2, 69, 79, 2), INK.rome, { tone: 0.9 });
+  p.paint(curve([[35, 47], [61, 47], [67, 58], [65, 71], [31, 71], [30, 57]]), INK.snow, { tone: 0.8 });
+  p.paint(curve([[36, 47], [44, 47], [62, 66], [57, 69]]), INK.rome, { tone: 0.9 });
+  p.paint(limb(32, 67, 2.8, 64, 67, 2.8), INK.bronze, { tone: 1.1 });
+  for (const x of [38, 47, 56]) p.paint(limb(x, 69, 1.3, x, 77, 1.3), INK.bronze, { tone: 0.8 });
+}
+function liyuanhao(p) {
+  horse(p, INK.rome, INK.black, { mane: INK.hair, socks: INK.snow, cloth: INK.rome });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y + 2, 2.6, 4), INK.rome, { tone: 1.2 }).paint(ellipse(x, y - 1, 2, 2), INK.bronze, { tone: 1.3 });
+  p.place(0.76, 4, 1);
+  liyuanhaoBody(p);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.snow, { tone: 0.8 }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.leather, { tone: 0.7 }).paint(ellipse(52, 68, 5.6, 3.2), INK.black, { tone: 0.9 });
+  // 허리 뒤의 활집과 화살
+  p.paint(limb(31, 58, 4.4, 22, 70, 3.6), INK.leather, { tone: 0.8 });
+  for (const [x, y] of [[30, 48], [34, 47], [37, 49]]) p.line(INK.bamboo, 3, x, y, x - 2, 58, 1.2).paint(ellipse(x, y - 1, 2, 3), INK.snow, { tone: 1 });
+  p.place(0.74, 5, 6);
+  liyuanhaoHead(p);
+  p.place();
+  p.paint(limb(36, 43, 5, 46, 51, 4), INK.snow, { tone: 0.8 }).paint(ellipse(47, 51, 3.4, 3.2), INK.skin, { tone: 0.5 });
+  // 높이 든 굽은 칼
+  p.paint(curve([[71, 33], [76, 34], [88, 20], [92, 2], [84, 14], [74, 26]]), INK.silver, { tone: 1.2 }).paint(limb(69, 30, 1.8, 77, 37, 1.8), INK.bronze, { tone: 1.2 }).paint(limb(72, 35, 1.8, 68, 41, 1.8), INK.leather, { tone: 0.8 });
+  p.paint(limb(53, 43, 4.8, 65, 44, 3.8), INK.snow, { tone: 1 }).paint(ellipse(70, 39, 3.6, 3.4), INK.skin, { tone: 0.7 });
+}
+
 // ---- 곽자의: 투구를 안장에 걸고 검은 복두만 쓴 흰 수염의 노장, 둥근 거울 쇠를 단 명광개와 어깨에서 날리는 자줏빛 전포, 높이 든 말채찍, 흰 갈기의 밤색 말
 // 투구를 벗고 나아간 일과 말채찍은 『자치통감』의 경양 이야기에 나온다. 전포와 말의 빛깔은 게임용 각색이다.
 
@@ -2957,6 +2999,15 @@ export const HEROES = {
     },
     // 그가 세운 나라 이름 송(宋)
     flag: { ink: INK.beifu, edge: INK.rome, mark: ['....#....', '#########', '#...#...#', '....#....', '.#######.', '....#....', '...###...', '..#.#.#..', '.#..#..#.', '#...#...#', '....#....'] },
+  },
+  liyuanhao: {
+    draw: liyuanhao,
+    bust(p) {
+      liyuanhaoBody(p);
+      liyuanhaoHead(p);
+    },
+    // 그가 세운 나라 이름 하(夏)
+    flag: { ink: INK.rome, edge: INK.snow, mark: ['#########', '....#....', '.#######.', '.#.....#.', '.#######.', '.#.....#.', '.#######.', '..#......', '.######..', '#..###...', '###...###'] },
   },
   guoziyi: {
     draw: guoziyi,

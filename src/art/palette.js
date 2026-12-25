@@ -123,6 +123,9 @@ export const INK = {
   // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
   catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
   poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
+  // 이원호 편. 흰 옷을 입은 서하, 주홍 옷의 북송
+  tangut: ramp('2a1418 6a5a5a a89a92 d8ccbe efe6d8 fffaf0'),
+  dasong: ramp('34080a 6a1410 a82a18 dc4a28 f4825a fcc4a6'),
   // 곽자의 편. 연나라의 어두운 남보라, 회흘의 풀빛 모전, 토번의 검붉은 옻칠
   dayan: ramp('12102a 26224e 443e80 6a62b0 9c96d6 d6d4f2'),
   huihe: ramp('0a2a22 14493a 22705a 3c9a7e 7cc6ac c8eadc'),

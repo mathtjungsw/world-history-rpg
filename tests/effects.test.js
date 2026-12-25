@@ -21,6 +21,8 @@ test('모든 병과의 공격과 책략에 그림과 소리가 있다', () => {
   }
   assert.equal(weaponOf({ type: 'archer', side: 'han' }), 'arrows');
   assert.equal(weaponOf({ type: 'archer', side: 'inca' }), 'stones');
+  assert.equal(weaponOf({ type: 'cannon', side: 'tangut' }), 'stones');
+  assert.equal(weaponOf({ type: 'cannon', side: 'france' }), 'cannon');
   assert.equal(weaponOf({ type: 'infantry', side: 'france' }), 'thrust');
   assert.equal(weaponOf({ type: 'infantry', side: 'han' }), 'slash');
 });
