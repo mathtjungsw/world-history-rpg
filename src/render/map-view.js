@@ -1,5 +1,6 @@
 import { badgeName, drawArt, terrainNames, unitName } from '../art/index.js';
 import { ZOOM_MAP } from './camera.js';
+import { drawEffect } from './effects.js';
 
 const MARKS = {
   move: ['rgba(60, 130, 255, 0.38)', 'rgba(190, 220, 255, 0.9)'],
@@ -42,12 +43,30 @@ function label(ctx, text, x, y, size, color) {
   ctx.fillText(text, x, y);
 }
 
+// 맞은 부대를 하얗게 번쩍이게 한다. 그림 모양대로 흰색을 덮는다.
+let glare = null;
+function flash(ctx, name, x, y, tile, share) {
+  glare ??= document.createElement('canvas');
+  glare.width = tile;
+  glare.height = tile;
+  const over = glare.getContext('2d');
+  drawArt(over, name, 0, 0, tile);
+  over.globalCompositeOperation = 'source-atop';
+  over.fillStyle = '#fff6e0';
+  over.fillRect(0, 0, tile, tile);
+  ctx.globalAlpha = share * 0.85;
+  ctx.drawImage(glare, x, y);
+  ctx.globalAlpha = 1;
+}
+
 // view
 //   marks     [{ x, y, kind }]           칸 표시
 //   selection { x, y } | null            노란 테두리
 //   places    Map(유닛 → { x, y })       움직이는 중인 위치
 //   troops    Map(유닛 → 수)             아직 화면에 반영하지 않은 병력
 //   popups    [{ x, y, text, kind, t }]  떠오르는 글자
+//   effects   [{ kind, from, to, t }]    화살, 칼날, 책략 같은 효과
+//   flashes   Map(유닛 → 0~1)            맞아서 번쩍이는 세기
 export function drawMap(ctx, camera, battle, view, pixelRatio) {
   const { tile, originX, originY, viewW, viewH, cols, rows } = camera;
   ctx.fillStyle = '#14100e';
@@ -103,10 +122,12 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     const x = px(place);
     const y = py(place);
     if (x + tile < 0 || y + tile < 0 || x > viewW || y > viewH) continue;
-    // 이번 차례에 행동을 마친 유닛은 흐리게 보인다.
-    ctx.globalAlpha = unit.side === battle.side && unit.acted ? 0.5 : 1;
+    // 이번 차례에 행동을 마친 유닛은 흐리게 보인다. 연출이 끝날 때까지는 또렷하게 둔다.
+    ctx.globalAlpha = unit.side === battle.side && unit.acted && !view.places.has(unit.id) ? 0.5 : 1;
     drawArt(ctx, nameOf(unit, battle), x, y, tile);
     ctx.globalAlpha = 1;
+    const hurt = view.flashes.get(unit.id);
+    if (hurt) flash(ctx, nameOf(unit, battle), x, y, tile, hurt);
     troopBar(ctx, x, y, tile, troops / unit.maxTroops);
     if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.2, Math.round(tile * 0.36), POPUP_COLORS.note);
   }
@@ -115,6 +136,8 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   for (const mark of view.marks) if (mark.kind === 'attack') outline(ctx, px(mark), py(mark), tile, '#ff3b2a', 12);
 
   if (view.selection) outline(ctx, px(view.selection), py(view.selection), tile, '#ffd45e');
+
+  for (const effect of view.effects) drawEffect(ctx, effect, camera);
 
   for (const popup of view.popups) {
     const size = Math.round(Math.max(18 * pixelRatio, tile * 0.28));

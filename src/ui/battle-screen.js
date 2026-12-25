@@ -11,6 +11,7 @@ import { reachable } from '../battle/movement.js';
 import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
 import { createBattle, getUnit, inBattle, terrainName, unitAt } from '../battle/state.js';
 import { ZOOM_CLOSE, ZOOM_TURN } from '../render/camera.js';
+import { EFFECTS, weaponOf } from '../render/effects.js';
 import { drawMap } from '../render/map-view.js';
 import { createStage } from '../render/stage.js';
 import { createCommand } from './command.js';
@@ -18,7 +19,6 @@ import { attachMapInput } from './map-input.js';
 import { createPanel } from './panel.js';
 
 const STEP_MS = 110;
-const LUNGE_MS = 220;
 const POPUP_MS = 750;
 const BANNER_MS = 900;
 const AUTO_PACE = 0.5; // 자동 전투의 연출 시간 배율
@@ -36,8 +36,8 @@ const withSubject = (name) => `${name}${(name.charCodeAt(name.length - 1) - 0xac
 //   ending   행동하지 않은 부대가 있는데 턴을 끝낼지 묻는 중
 //   busy     연출 중이거나 적의 차례
 //   over     승패가 정해짐
-export function createBattleScreen({ officers, story, elements, onMenu }) {
-  const { canvas, heading, turnLabel, zoomLabel, zoomIn, zoomOut, autoZoom, menu, banner, result } = elements;
+export function createBattleScreen({ officers, story, sound, elements, onMenu }) {
+  const { canvas, heading, turnLabel, zoomLabel, zoomIn, zoomOut, autoZoom, soundButton, menu, banner, result } = elements;
   const panel = createPanel(elements);
   const command = createCommand(elements.command);
 
@@ -57,7 +57,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   // 휴대폰에서는 100%에 이동 범위가 다 보이지 않아 자동 확대를 끄고 시작한다.
   let follow = !matchMedia('(pointer: coarse)').matches;
   let auto = false;
-  const view = { marks: [], selection: null, places: new Map(), troops: new Map(), popups: [] };
+  const view = { marks: [], selection: null, places: new Map(), troops: new Map(), popups: [], effects: [], flashes: new Map() };
 
   const stage = createStage({
     canvas,
@@ -335,18 +335,6 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
   }
 
   // 상대 쪽으로 몸을 내밀었다가 돌아온다.
-  async function lunge(unit, target) {
-    const size = Math.max(1, Math.abs(target.x - unit.x) + Math.abs(target.y - unit.y));
-    await motion(LUNGE_MS, (t) => {
-      const push = (Math.sin(t * Math.PI) * 0.4) / size;
-      view.places.set(unit.id, {
-        x: unit.x + (target.x - unit.x) * push,
-        y: unit.y + (target.y - unit.y) * push,
-      });
-    });
-    view.places.delete(unit.id);
-  }
-
   async function popup({ x, y }, text, kind) {
     const one = { x, y, text, kind, t: 0 };
     view.popups.push(one);
@@ -361,12 +349,65 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
 
   const hit = (unit, damage) => popup(unit, inBattle(unit) ? `-${damage}` : `-${damage} 퇴각`, 'damage');
 
-  const showExp = ({ id, exp }) => popup(getUnit(state, id), `경험치 +${exp}`, 'note');
+  // 효과 하나를 보여 준다. step은 진행(0~1)을 받는다.
+  async function showEffect(kind, from, to = from, step = () => {}) {
+    const one = { kind, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t: 0 };
+    view.effects.push(one);
+    await motion(EFFECTS[kind].ms, (t) => {
+      one.t = t;
+      step(t);
+    });
+    view.effects.splice(view.effects.indexOf(one), 1);
+  }
+
+  // unit이 target에게 kind 효과를 낸다. 맞는 순간에 land를 부르고, land가 보여 주는 것까지 끝나기를 기다린다.
+  async function strike(kind, unit, target, land) {
+    const { impact, melee } = EFFECTS[kind];
+    const harms = unit !== target && kind !== 'heal';
+    const [a, b] = [{ x: unit.x, y: unit.y }, { x: target.x, y: target.y }];
+    const size = Math.max(1, Math.abs(b.x - a.x) + Math.abs(b.y - a.y));
+    const moved = (cell, share) => ({ x: cell.x + ((b.x - a.x) / size) * share, y: cell.y + ((b.y - a.y) / size) * share });
+    let landed = null;
+    sound.play(kind, pace());
+    await showEffect(kind, a, b, (t) => {
+      if (harms) {
+        // 맞붙는 부대는 몸을 내밀고, 멀리서 쏘는 부대는 쏜 힘에 밀린다.
+        if (melee) view.places.set(unit.id, moved(a, Math.sin(Math.min(1, t / (impact * 2)) * Math.PI) * 0.4));
+        else view.places.set(unit.id, moved(a, -Math.sin(Math.min(1, t / 0.3) * Math.PI) * 0.09));
+      }
+      if (t < impact) return;
+      landed ??= land();
+      if (!harms) return;
+      // 맞은 부대는 하얗게 번쩍이며 흔들린다.
+      const left = 1 - Math.min(1, (t - impact) / Math.min(0.4, 1 - impact));
+      view.places.set(target.id, moved(b, left * (0.12 + 0.05 * Math.sin(t * 60))));
+      view.flashes.set(target.id, left);
+    });
+    view.places.delete(unit.id);
+    view.places.delete(target.id);
+    view.flashes.delete(target.id);
+    await landed;
+  }
+
+  // 병력을 모두 잃은 부대가 먼지를 일으키며 물러난다.
+  async function showFall(unit) {
+    if (inBattle(unit)) return;
+    sound.play('fall', pace());
+    await showEffect('fall', unit);
+  }
+
+  // 바로 옆에 뜨는 피해와 겹치지 않게 조금 위에 띄운다.
+  const showExp = ({ id, exp }) => {
+    const { x, y } = getUnit(state, id);
+    return popup({ x, y: y - 0.45 }, `경험치 +${exp}`, 'note');
+  };
 
   async function showLevels(gains) {
     for (const { id, levels } of gains) {
       const unit = getUnit(state, id);
-      if (levels) await popup(unit, `레벨 ${unit.level}!`, 'note');
+      if (!levels) continue;
+      sound.play('level', pace());
+      await Promise.all([popup(unit, `레벨 ${unit.level}!`, 'note'), showEffect('level', unit)]);
     }
   }
 
@@ -396,33 +437,46 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     const target = getUnit(state, action.target);
     await lookAt({ x: (unit.x + target.x) / 2, y: (unit.y + target.y) / 2 }, ZOOM_CLOSE, [unit, target]);
     if (action.type === 'attack') {
-      await lunge(unit, target);
-      const before = unit.troops;
-      const { damage, counter, gains, defenderLeft } = attack(state, id, target.id);
-      const own = gains.filter((gain) => gain.id === id);
-      const back = gains.filter((gain) => gain.id === target.id);
-      view.troops.set(id, before);
-      // 반격으로 레벨이 오르면 늘어난 병력은 반격한 뒤에 보여 준다.
-      view.troops.set(target.id, defenderLeft);
-      await Promise.all([hit(target, damage), ...own.map(showExp)]);
-      if (counter) await lunge(target, unit);
+      // 반격할 무기는 맞기 전에 본다.
+      const [weapon, reply] = [weaponOf(unit), weaponOf(target)];
+      let fight;
+      await strike(weapon, unit, target, () => {
+        const before = unit.troops;
+        fight = attack(state, id, target.id);
+        view.troops.set(id, before);
+        // 반격으로 레벨이 오르면 늘어난 병력은 반격한 뒤에 보여 준다.
+        view.troops.set(target.id, fight.defenderLeft);
+        return Promise.all([hit(target, fight.damage), showFall(target), ...fight.gains.filter((gain) => gain.id === id).map(showExp)]);
+      });
+      const { counter, gains } = fight;
+      if (counter) {
+        await strike(reply, target, unit, () => {
+          view.troops.clear();
+          return Promise.all([hit(unit, counter), showFall(unit), ...gains.filter((gain) => gain.id === target.id).map(showExp)]);
+        });
+      }
       view.troops.clear();
-      if (counter) await Promise.all([hit(unit, counter), ...back.map(showExp)]);
       await showLevels(gains);
       return;
     }
     await popup(unit, TACTICS[action.name].name, 'note');
-    const { change, confuse, gains } = useTactic(state, id, action.name, target.id);
-    const effect = confuse ? popup(target, '혼란', 'note') : change < 0 ? hit(target, -change) : popup(target, `+${change}`, 'heal');
-    // 자신을 회복하면 글자가 겹치므로 차례로 보여 준다.
-    if (target === unit) await effect;
-    await Promise.all([effect, ...gains.map(showExp)]);
+    let gains;
+    await strike(action.name, unit, target, async () => {
+      const used = useTactic(state, id, action.name, target.id);
+      ({ gains } = used);
+      const { change, confuse } = used;
+      const effect = confuse ? popup(target, '혼란', 'note') : change < 0 ? hit(target, -change) : popup(target, `+${change}`, 'heal');
+      // 자신을 회복하면 글자가 겹치므로 차례로 보여 준다.
+      if (target === unit) await effect;
+      await Promise.all([effect, showFall(target), ...gains.map(showExp)]);
+    });
     await showLevels(gains);
   }
 
   async function announce(side) {
     banner.textContent = `${armyName(side)} 차례`;
     banner.hidden = false;
+    sound.play('turn', pace());
     await pause(BANNER_MS);
     banner.hidden = true;
   }
@@ -435,7 +489,11 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     const lead = state.units.find((unit) => unit.id === data.focus && inBattle(unit));
     if (own && lead) lookAt(lead, ZOOM_TURN);
     await announce(state.side);
-    await Promise.all(healed.map(({ id, amount }) => popup(getUnit(state, id), `+${amount}`, 'heal')));
+    if (healed.length) sound.play('heal', pace());
+    await Promise.all(healed.flatMap(({ id, amount }) => {
+      const unit = getUnit(state, id);
+      return [popup(unit, `+${amount}`, 'heal'), showEffect('heal', unit)];
+    }));
     if (!own) return;
     const event = startEvents(state, data);
     stage.redraw();
@@ -496,6 +554,7 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     auto = false;
     setMode({ name: 'over' });
     const won = state.result === 'win';
+    sound.play(won ? 'win' : 'lose');
     result.title.textContent = won ? victoryOf(data).title : '패배';
     const bonus = checkBonus(state, data);
     const ups = levelUps(state).map(({ name, from, to }) => `${name}\u00a0${from}→${to}`);
@@ -564,6 +623,12 @@ export function createBattleScreen({ officers, story, elements, onMenu }) {
     if (event.pointerType === 'mouse') cancel();
   });
   autoZoom.setAttribute('aria-pressed', String(follow));
+  const showSound = (on) => {
+    soundButton.querySelector('span').textContent = on ? '켬' : '끔';
+    soundButton.toggleAttribute('data-off', !on);
+  };
+  showSound(sound.isOn());
+  soundButton.addEventListener('click', () => showSound(sound.toggle()));
   menu.addEventListener('click', () => onMenu());
   zoomIn.addEventListener('click', () => stage.zoomBy(1));
   zoomOut.addEventListener('click', () => stage.zoomBy(-1));

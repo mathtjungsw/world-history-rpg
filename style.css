@@ -301,8 +301,8 @@ footer {
 }
 #zoom { display: flex; flex: none; align-items: center; gap: 4px; }
 #zoom button { width: 44px; font-size: 22px; }
-#zoom #auto-zoom { width: 48px; font-size: 12px; line-height: 1.2; }
-#auto-zoom[aria-pressed="false"] { background: #241613; color: #b89f7c; }
+#zoom :is(#auto-zoom, #sound) { width: 48px; font-size: 12px; line-height: 1.2; }
+#auto-zoom[aria-pressed="false"], #sound[data-off] { background: #241613; color: #b89f7c; }
 #zoom-level { width: 3em; font-size: 14px; text-align: center; font-variant-numeric: tabular-nums; }
 
 button {
@@ -350,7 +350,9 @@ dialog button { width: 100%; }
   #zoom { gap: 2px; }
   #zoom button { width: 40px; }
   #zoom #auto-zoom { width: 44px; }
-  #zoom-level { width: 36px; }
+  /* 배율 숫자 자리에 소리 버튼을 둔다. */
+  #zoom #sound { width: 38px; }
+  #zoom-level { display: none; }
   #battle-menu { width: 44px; }
 }
 
@@ -366,6 +368,8 @@ dialog button { width: 100%; }
   header, footer { border: 0; }
   header { flex-wrap: wrap; align-content: start; padding-bottom: 0; }
   #zoom { flex: 1 0 100%; justify-content: space-between; }
+  #zoom #sound { width: 42px; }
+  #zoom-level { display: none; }
   /* 이야기는 왼쪽에 그림, 오른쪽에 글을 둔다. */
   #story:not(.overlay) { grid-template: minmax(0, 1fr) / min(var(--high), 52vw) minmax(0, 1fr); }
   #story:not(.overlay) #scene { padding: 0; object-position: center; }

@@ -17,11 +17,11 @@ const NEW_VERSION = '새 판이 나왔어요. 바꿔도 진행과 레벨은 그�
 const savedTime = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
 // 처음 화면에서 열전을 고르고, 정해진 순서대로 이야기와 전투를 잇는다.
-export function startApp({ chronicles, officers, people, bios, elements, storage, installer, updater }) {
+export function startApp({ chronicles, officers, people, bios, elements, storage, installer, updater, sound }) {
   const { body, title, menu, profile } = elements;
   const story = createStoryScreen({ people, elements: elements.story, onMenu: () => openMenu() });
   const muster = createMusterScreen({ officers, elements: elements.muster, onMenu: () => openMenu() });
-  const battle = createBattleScreen({ officers, story, elements: elements.battle, onMenu: () => openMenu() });
+  const battle = createBattleScreen({ officers, story, sound, elements: elements.battle, onMenu: () => openMenu() });
 
   // 고른 열전과 그 진행. 저장할 수 없는 브라우저에서는 books에만 남는다.
   const books = chronicles.filter(({ steps }) => steps)
