@@ -431,4 +431,29 @@ function rajput(p, team, general) {
   p.paint(ellipse(33, 42, 2.2, 2.8), INK.bronze, { tone: 1.1 });
 }
 
-export const HEADGEAR = new Map([...MINGIC, [INK.silla, silla], [INK.bidam, silla], ...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.baekje, baekje], [INK.yamato, yamato], [INK.gaya, gaya], [INK.khitan, wuhuan], [INK.buyeo, buyeo], [INK.goryeo, goryeo], [INK.nanzhong, nanzhong], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid], [INK.osman, osman], [INK.hungary, hungary], [INK.hospital, burgonet], [INK.habsburg, plumed], [INK.safavid, qizilbash], [INK.byzantium, byzantium], [INK.sasan, sasan], [INK.vandal, longhair(INK.sand, INK.bronze)], [INK.goth, longhair(INK.ginger, INK.steel)], [INK.mutiny, mutiny], [INK.timur, timurid], [INK.iran, spired(INK.steel, INK.sand)], [INK.georgia, georgia], [INK.daiviet, daiviet], [INK.babur, mughal], [INK.uzbek, uzbek], [INK.rajput, rajput], [INK.saracen, spired(INK.bronze, INK.cream)]]);
+// 샤푸르 1세 편의 새 진영. 파르티아는 진주를 두른 둥글고 높은 모자, 하트라는 앞으로 살짝 굽은 고깔, 팔미라는 원통 모자를 쓴다.
+const tightCurls = (x, y) => Math.sin(x * 1.4) * Math.cos(y * 1.3) * 1.2;
+function parthia(p, team, general) {
+  p.paint(curve([[31, 25], [22, 36], [21, 50], [31, 55], [41, 49], [38, 37], [40, 28]]), INK.hair, { tone: 0.4, detail: tightCurls });
+  if (general) {
+    p.paint(curve([[26, 26], [26, 8], [35, -4], [48, -8], [61, -4], [69, 8], [69, 25], [48, 24]]), team, { tone: 0.5, detail: ribs });
+    for (let k = 0; k <= 10; k += 1) { const a = Math.PI * (k / 10); p.paint(ellipse(48 - Math.cos(a) * 21, 14 - Math.sin(a) * 21, 1.9, 1.9), INK.snow, { tone: 1.1 }); }
+    p.paint(ellipse(54, 8, 4.4, 4.8), INK.bronze, { tone: 1.2 }).paint(ellipse(54, 8, 2, 2.2), INK.rome, { tone: 1 });
+  } else p.paint(curve([[27, 27], [28, 12], [38, 1], [50, -1], [62, 3], [69, 14], [69, 25], [48, 25]]), INK.iron, { tone: 0.5, detail: (x) => (Math.floor(x) % 9 === 0 ? -1.2 : 0.2) }).paint(ellipse(48, -2, 4, 3.6), team, { tone: 0.8 });
+  p.paint(limb(27, 27, 2.8, 69, 25, 2.8), general ? INK.bronze : team, { tone: 0.8 });
+}
+function hatra(p, team, general) {
+  p.paint(curve([[31, 25], [22, 36], [22, 48], [31, 52], [40, 46], [38, 36], [40, 28]]), INK.hair, { tone: 0.3, detail: tightCurls });
+  p.paint(curve([[27, 27], [29, 12], [40, -2], [57, -11], [66, -7], [60, 2], [67, 13], [69, 25], [48, 24]]), general ? team : INK.cream, { tone: 0.5, detail: (x, y) => (Math.hypot(((x + 90) % 9) - 4.5, ((y + 90) % 9) - 4.5) < 1.6 ? 1.2 : 0) });
+  p.paint(limb(27, 27, 3, 69, 25, 3), general ? INK.bronze : team, { tone: 0.8 });
+  if (general) for (const side of [-1, 1]) p.paint(curve([[52, 18], [52 + side * 7, 8], [52 + side * 14, 7], [52 + side * 11, 15], [52 + side * 5, 20]]), INK.bronze, { tone: 1.2, detail: (x) => (Math.floor(x) % 3 === 0 ? -0.8 : 0.3) });
+}
+function palmyra(p, team, general) {
+  p.paint(curve([[30, 24], [23, 34], [25, 44], [36, 46], [39, 36], [40, 27]]), INK.hair, { tone: 0.4, detail: tightCurls });
+  p.paint(ellipse(47, 26, 20.5, 14), INK.hair, { clip: (x, y) => y < 28, tone: 0.4, detail: tightCurls });
+  p.paint(shape([[31, 22], [33, 0], [64, -2], [66, 20], [48, 21]], { round: 0.2 }), general ? team : INK.cream, { tone: 0.6, detail: ribs }).paint(ellipse(48.5, -1, 15.6, 3), general ? team : INK.cream, { tone: 1.2 });
+  p.paint(limb(28, 25, 2.4, 68, 23, 2.4), general ? INK.bronze : team, { tone: 0.8 });
+  if (general) { for (const x of [36, 41, 46, 56, 61]) p.paint(ellipse(x, 14 - (x - 36) * 0.05, 3.2, 2, x < 50 ? -24 : 24), INK.leaf, { tone: 1 }); p.paint(ellipse(51, 13, 3.2, 3.4), INK.bronze, { tone: 1.2 }); }
+}
+
+export const HEADGEAR = new Map([...MINGIC, [INK.silla, silla], [INK.bidam, silla], ...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.baekje, baekje], [INK.yamato, yamato], [INK.gaya, gaya], [INK.khitan, wuhuan], [INK.buyeo, buyeo], [INK.goryeo, goryeo], [INK.nanzhong, nanzhong], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid], [INK.osman, osman], [INK.hungary, hungary], [INK.hospital, burgonet], [INK.habsburg, plumed], [INK.safavid, qizilbash], [INK.byzantium, byzantium], [INK.sasan, sasan], [INK.parthia, parthia], [INK.hatra, hatra], [INK.palmyra, palmyra], [INK.vandal, longhair(INK.sand, INK.bronze)], [INK.goth, longhair(INK.ginger, INK.steel)], [INK.mutiny, mutiny], [INK.timur, timurid], [INK.iran, spired(INK.steel, INK.sand)], [INK.georgia, georgia], [INK.daiviet, daiviet], [INK.babur, mughal], [INK.uzbek, uzbek], [INK.rajput, rajput], [INK.saracen, spired(INK.bronze, INK.cream)]]);

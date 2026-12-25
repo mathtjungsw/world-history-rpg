@@ -48,6 +48,7 @@ import { steps as sundiataSteps } from './scenario-sundiata.js';
 import { steps as pachacutiSteps } from './scenario-pachacuti.js';
 import { steps as ashurbanipalSteps } from './scenario-ashurbanipal.js';
 import { steps as jayavarmanSteps } from './scenario-jayavarman.js';
+import { steps as shapurSteps } from './scenario-shapur.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -759,5 +760,20 @@ export const chronicles = [
     note: '참파에 불탄 앙코르를 쉰 살이 넘어 되찾은 임금의 이야기. 전하는 싸움이 적어 전투 일곱 번의 짧은 열전이다. 비문은 여러 번 싸웠다고만 적고 자세한 모습은 바이욘의 돋을새김에 남아 있어, 싸움의 차례와 배치에는 각색이 많다. 병원과 쉬는 집을 지은 일과 함께, 참파를 짓밟고 수많은 사람을 절에 매어 둔 일도 담았다.',
     saveKey: 'yeoljeon-jayavarman',
     steps: jayavarmanSteps,
+  },
+  {
+    id: 'shapur',
+    name: '샤푸르 1세',
+    short: '샤푸르',
+    years: '215?~270년 무렵',
+    life: [215, 270],
+    home: { name: '크테시폰', lon: 44.58, lat: 33.09 },
+    era: '3세기, 페르시아 사산 왕조',
+    place: '크테시폰과 하트라, 안티오크, 에데사',
+    about: '로마 황제를 사로잡고 그 이야기를 돌에 새긴 왕 중의 왕.',
+    side: 'sasan',
+    note: '아버지와 함께 파르티아를 무너뜨린 왕자가 로마와 세 번 크게 싸우는 이야기. 전투 열일곱 번은 샤푸르가 스스로 새긴 비문의 전쟁과, 비문이 적지 않은 패배까지 담았다. 비문과 로마 쪽 기록이 서로 다르게 말하는 곳은 두 쪽을 다 보여 준다. 하트라의 공주와 숨긴 아들은 뒷날의 옛이야기이고, 두라의 싸움은 발굴로만 알려져 있어 왕이 직접 왔는지 알 수 없다.',
+    saveKey: 'yeoljeon-shapur',
+    steps: shapurSteps,
   },
 ];
