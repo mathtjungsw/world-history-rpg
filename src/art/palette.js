@@ -123,6 +123,10 @@ export const INK = {
   // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
   catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
   poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
+  // 수레나 편. 올리브 빛 미트리다테스군, 흙벽돌 빛 오스로에네, 석류 빛 아르메니아
+  mithrid: ramp('20260e 3e481c 626e2c 8c9a48 bcc67e e8ecc2'),
+  osroene: ramp('341a10 64341e 96542e c07e4c e2b288 f6e2cc'),
+  armenia: ramp('360c1c 681a34 9c2c4c c45470 e494a6 f8d6dc'),
   // 야율휴가 편. 자작나무 숲의 이끼 빛 오고부
   wugu: ramp('1a2420 34483e 547060 809c86 b2c8b0 e2eedc'),
   // 양소 편. 흙빛 붉은 북제, 물빛 푸른 진나라, 대숲 빛의 강남, 가을 들빛의 한왕 군

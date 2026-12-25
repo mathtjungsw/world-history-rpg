@@ -61,6 +61,7 @@ import { steps as liyuanhaoSteps } from './scenario-liyuanhao.js';
 import { steps as agudaSteps } from './scenario-aguda.js';
 import { steps as yangsuSteps } from './scenario-yangsu.js';
 import { steps as xiugeSteps } from './scenario-xiuge.js';
+import { steps as surenaSteps } from './scenario-surena.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -956,5 +957,19 @@ export const chronicles = [
     note: '재상 그릇이라 불린 소년이 오고부의 눈밭에서 첫 싸움을 하고, 고량하에서 횃불 두 개로 송 태종을 쫓고, 다친 몸을 수레에 싣고 다시 쫓은 뒤, 하북의 들에서 조빈과 유정양을 깨뜨리고 백성과 소를 돌보며 늙기까지. 싸움과 말은 『요사』와 『송사』, 『속자치통감장편』을 따랐고, 두 나라 기록이 어긋나는 곳은 어긋난다고 밝혔다. 횃불과 깃발, 다리의 화살은 전승이다.',
     saveKey: 'yeoljeon-xiuge',
     steps: xiugeSteps,
+  },
+  {
+    id: 'surena',
+    name: '수레나',
+    years: '?~기원전 53년 무렵',
+    life: [-82, -53],
+    home: { name: '셀레우키아', lon: 44.52, lat: 33.1 },
+    era: '기원전 1세기, 로마와 맞선 파르티아',
+    place: '셀레우키아의 성벽, 카르하이의 모래벌판, 시나카',
+    about: '서른이 되기 전에 크라수스의 일곱 군단을 무너뜨리고 왕의 시기로 죽었다.',
+    side: 'parthia',
+    note: '왕에게 관을 씌우는 집안의 젊은이가 쫓겨난 왕을 되돌리고, 셀레우키아의 성벽에 맨 먼저 오르고, 화살 실은 낙타로 크라수스의 군단을 에워싸는 짧은 이야기. 싸움과 말은 플루타르코스의 크라수스 전과 디오의 『로마사』를 따랐고, 둘이 어긋나는 곳은 어긋난다고 밝혔다. 파르티아 사람이 남긴 기록은 없다. 남겨진 부상병을 죽인 일, 거짓 화친, 포로를 비웃은 행렬도 이야기로 담았다. 태어난 해는 싸울 때 서른이 안 되었다는 말로 헤아렸다. 이름이 전하지 않는 대장과 집안사람은 지은 사람이다.',
+    saveKey: 'yeoljeon-surena',
+    steps: surenaSteps,
   },
 ];

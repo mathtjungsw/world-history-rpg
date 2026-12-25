@@ -204,6 +204,10 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 수레나 편. 기원전 55~53년. 파르티아는 샤푸르 편의 parthia를, 로마는 카이사르 편의 rome을, 알카우도니오스는 벨리사리우스 편의 arab을 그대로 쓴다
+  mithrid: { name: '미트리다테스군' },
+  osroene: { name: '오스로에네' },
+  armenia: { name: '아르메니아' },
   // 야율휴가 편. 965~989년. 요나라는 광개토대왕 편의 khitan을, 송나라는 이원호 편의 dasong을 그대로 쓴다
   wugu: { name: '오고부' },
   // 양소 편. 575~604년. 북주와 수나라는 을지문덕 편의 sui를, 돌궐은 이세민 편의 turk를 그대로 쓴다
