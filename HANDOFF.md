@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 2026-12-25 Codex — 휴대폰 뒤로가기
+
+- src/ui/mobile-back.js, src/app.js, src/ui/{backup-menu,battle-screen,story-screen}.js, sw.js, tests/mobile-back.test.js 변경. 같은 문서 방문 기록 두 항목을 재사용한다. 뒤로가기 항목에 back: true를 붙이고 확인창에서는 취소만 실행한다. 저장 형식은 유지했다.
+- 관련 검사 60건 통과. Chrome 휴대폰 에뮬레이션에서 반복 뒤로가기, 새로고침, 도감과 열전 선택, 대사 및 답변 변경, 저장 확인 취소, 하위 메뉴, 편성 및 전투 선택 취소와 이어하기를 확인했다. 물리 기기에서의 시스템 제스처는 미검증이다.
+
 ### 2026-12-25 Claude: 아부 무슬림 편
 
 - 브랜치: `claude/abumuslim` (아직 main에 병합하지 않았다)

@@ -3,9 +3,9 @@ const describe = ({ time, books, slots, heroes }) =>
   date.format(time) + '\n열전 ' + books.size + '편 · 수동 저장 ' + slots + '개 · 내 장수 ' + heroes + '명';
 
 export function backupMenu(vault, show, close, reload, daily) {
-  let copy;
+  let copy, parent;
   daily.then(value => { copy = value; });
-  const back = { label: '뒤로', run: () => open() };
+  const back = { label: '뒤로', back: true, run: () => open() };
   const error = '파일이 손상됐거나 이 버전에서 지원하지 않는 기록이에요. 게임을 최신 버전으로 바꾸고 다시 확인해 주세요.';
   function preview(data) {
     const current = vault.snapshot();
@@ -75,8 +75,11 @@ export function backupMenu(vault, show, close, reload, daily) {
         label: '복원 직전으로 되돌리기', detail: date.format(old.time), disabled: dirty,
         run() { try { preview(old); } catch { open(error); } },
       }] : []),
-      { label: '닫기', run: close },
+      parent ? { label: '뒤로', back: true, run: parent } : { label: '닫기', run: close },
     ]);
   }
-  return () => open();
+  return (backTo) => {
+    parent = typeof backTo === 'function' ? backTo : null;
+    open();
+  };
 }

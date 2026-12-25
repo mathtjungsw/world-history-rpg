@@ -723,5 +723,12 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     menu.disabled = true;
   }
 
-  return { play, leave };
+  function back() {
+    if (!finish || choosing || !state || mode.name === 'over') return;
+    if (auto) stopAuto();
+    else if (mode.name === 'idle' && !mode.look) onMenu();
+    else if (mode.name !== 'busy') cancel();
+  }
+
+  return { play, leave, back };
 }
