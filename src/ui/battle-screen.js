@@ -1,3 +1,5 @@
+import { createTactics } from './tactics.js';
+import { ground } from '../battle/overview.js';
 import { musterOf, pickedIn } from '../battle/muster.js';
 import { usableBattle } from '../save.js';
 import { decide, nextToAct } from '../ai/decide.js';
@@ -9,7 +11,7 @@ import { checkBonus, outcomeOf, startEvents, victoryOf } from '../battle/events.
 import { canLearn, EXP, expFor, expGained, levelUps, rosterOf } from '../battle/growth.js';
 import { reachable } from '../battle/movement.js';
 import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
-import { createBattle, getUnit, inBattle, terrainName, unitAt } from '../battle/state.js';
+import { createBattle, getUnit, inBattle, unitAt } from '../battle/state.js';
 import { ZOOM_CLOSE, ZOOM_TURN } from '../render/camera.js';
 import { EFFECTS, weaponOf } from '../render/effects.js';
 import { drawMap } from '../render/map-view.js';
@@ -65,12 +67,19 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     paint: (ctx, camera, ratio) => {
       if (state) drawMap(ctx, camera, state, view, ratio);
       command.place(camera, ratio);
+      if (state) tactics.paint(camera);
     },
     onZoom: (text, zoom) => {
       zoomLabel.textContent = text;
       zoomOut.disabled = zoom === 0;
       zoomIn.disabled = zoom === ZOOM_CLOSE;
     },
+  });
+
+  const tactics = createTactics(canvas, stage, view, unit => {
+    if (mode.name !== 'idle') return;
+    setMode({ name: 'idle', look: unit });
+    stage.focus(unit);
   });
 
   const pace = () => (auto ? AUTO_PACE : 1);
@@ -95,7 +104,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       `${canLearn(state, unit) ? `${unit.name} (${TYPES[unit.type].name})` : title(unit)} 레벨 ${unit.level}`,
       ...(canLearn(state, unit) ? [`경험치 ${unit.exp}/${EXP.level}`] : []),
       `병력 ${unit.troops}/${unit.maxTroops}`,
-      terrainName(state, unit),
+      ground(state, unit),
+      `공격 ${unit.attack} · 방어 ${unit.defense} · 지력 ${unit.intellect}`,
+      `이동 ${TYPES[unit.type].move} · 사거리 ${TYPES[unit.type].range}`,
     ];
     if (unit.confused) notes.push('혼란');
     return notes.join(' · ');
@@ -126,7 +137,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   // 칸을 눌렀을 때 보여 줄 설명
   function describeCell(cell) {
     const same = ({ x, y }) => x === cell.x && y === cell.y;
-    const notes = [`${terrainName(state, cell)} (${cell.x + 1}, ${cell.y + 1})`];
+    const notes = [`${ground(state, cell)} (${cell.x + 1}, ${cell.y + 1})`];
     const pickup = state.pickups.find((one) => !one.taken && same(one));
     if (pickup) notes.push(data.pickups.find(({ id }) => id === pickup.id).text);
     const exit = state.win.find(({ type, cells }) => type === 'reach' && cells.some(([x, y]) => same({ x, y })));
@@ -164,7 +175,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     idle: ({ look }) => {
       const unit = look && unitAt(state, look.x, look.y);
       view.selection = look ?? null;
-      view.marks = unit && unit.side !== player ? moveMarks(unit, 'danger') : [];
+      view.marks = unit && unit.side !== player && unit.ai !== 'guard' && !unit.confused ? moveMarks(unit, 'danger') : [];
       const left = waiting().length;
       let text = left ? data.goal : '모든 부대가 행동했어요. 턴을 종료하세요.';
       if (unit) text = describe(unit);
@@ -182,7 +193,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       view.marks = [...(unit.movedFrom ? [] : moveMarks(unit, 'move')), ...foes];
       const guide = [...(unit.movedFrom ? [] : ['파란 칸: 이동']), ...(foes.length ? ['붉은 적: 공격'] : [])].join(' · ')
         || '메뉴에서 행동을 고르세요.';
-      panel.show(`${describe(unit)}\n${guide}`, [
+      panel.show(`${guide}\n${describe(unit)}`, [
         { label: `다음 부대 (${waiting().length})`, disabled: Boolean(unit.movedFrom) || waiting().length < 2, run: selectNext },
         { label: unit.movedFrom ? '이동 취소' : '취소', run: cancel },
       ], unit);
@@ -231,6 +242,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     mode = next;
     command.hide();
     SHOW[mode.name](mode);
+    tactics.update(mode.name, mode.unit && typeof mode.unit === 'object' ? mode.unit : null);
     turnLabel.textContent = `${state.turn}턴 · ${state.side === player ? '아군' : '적군'} 차례`;
     // 연출 중에 떠나면 그 연출이 다음 화면에서 이어지므로 내가 고를 차례에만 연다.
     menu.disabled = mode.name === 'busy' || mode.name === 'over';
@@ -457,6 +469,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         });
       }
       view.troops.clear();
+      tactics.record(`${unit.name} → ${target.name} −${fight.damage}` + (counter ? ` · 반격 −${counter}` : ''));
       await showLevels(gains);
       return;
     }
@@ -466,6 +479,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       const used = useTactic(state, id, action.name, target.id);
       ({ gains } = used);
       const { change, confuse } = used;
+      tactics.record(`${unit.name} → ${target.name} · ${TACTICS[action.name].name}` + (confuse ? '' : ' ' + (change > 0 ? '+' : '') + change));
       const effect = confuse ? popup(target, '혼란', 'note') : change < 0 ? hit(target, -change) : popup(target, `+${change}`, 'heal');
       // 자신을 회복하면 글자가 겹치므로 차례로 보여 준다.
       if (target === unit) await effect;
@@ -598,6 +612,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     panel.show('그림을 준비하고 있어요.', []);
     await prepareArt(next);
     state = next;
+    tactics.reset(state, data);
     stage.open(state.rows[0].length, state.rows.length);
     if (resumed) {
       const lead = getUnit(state, data.focus);

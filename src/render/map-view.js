@@ -69,7 +69,7 @@ function flash(ctx, name, x, y, tile, share) {
 //   flashes   Map(유닛 → 0~1)            맞아서 번쩍이는 세기
 export function drawMap(ctx, camera, battle, view, pixelRatio) {
   const { tile, originX, originY, viewW, viewH, cols, rows } = camera;
-  ctx.fillStyle = '#14100e';
+  ctx.fillStyle = '#0e1523';
   ctx.fillRect(0, 0, viewW, viewH);
 
   // 화면에 보이는 칸만 그린다.
@@ -107,6 +107,20 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   const goals = battle.win.flatMap(({ type, cells }) => (type === 'reach' ? cells : [])).map(([x, y]) => ({ x, y, kind: 'goal' }));
   for (const one of battle.pickups) if (!one.taken) drawArt(ctx, `person:${one.id}`, px(one), py(one), tile);
 
+  for (const cell of view.danger ?? []) {
+    const x = px(cell), y = py(cell);
+    ctx.fillStyle = 'rgba(175,23,34,.32)';
+    ctx.fillRect(x,y,tile,tile);
+    ctx.strokeStyle = 'rgba(255,144,115,.78)';
+    ctx.lineWidth = Math.max(1, tile/32);
+    ctx.beginPath();
+    for (let i=0; i<4; i++) {
+      const d = tile*i/4;
+      ctx.moveTo(x+d,y); ctx.lineTo(x,y+d);
+      ctx.moveTo(x+tile,y+d); ctx.lineTo(x+d,y+tile);
+    }
+    ctx.stroke();
+  }
   for (const mark of [...goals, ...view.marks]) {
     const [fill, edge] = MARKS[mark.kind];
     ctx.fillStyle = fill;
@@ -129,7 +143,22 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     const hurt = view.flashes.get(unit.id);
     if (hurt) flash(ctx, nameOf(unit, battle), x, y, tile, hurt);
     troopBar(ctx, x, y, tile, troops / unit.maxTroops);
-    if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.2, Math.round(tile * 0.36), POPUP_COLORS.note);
+    const done = unit.side === battle.side && unit.acted && !view.places.has(unit.id);
+    if (view.names && unit.general && camera.zoom !== ZOOM_MAP && !view.places.has(unit.id)) {
+      const size = Math.round(Math.min(tile * .24, 15 * pixelRatio));
+      const room = Math.max(2, Math.floor((tile - 4 * pixelRatio) / size));
+      const name = unit.name.length > room ? unit.name.slice(0, room-1) + '…' : unit.name;
+      const height = Math.ceil(size * 1.17);
+      ctx.fillStyle = unit.side === battle.sides[0] ? '#0d3149e6' : '#551c21e6';
+      ctx.fillRect(x+line,y+line,tile-2*line,height);
+      ctx.fillStyle = done ? '#b5b9c3' : '#fff5dc';
+      ctx.font = `bold ${size}px system-ui, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(name, x+tile/2, y+line+height/2, tile-3*line);
+    }
+    if (done && !unit.confused) label(ctx, '✓', x+tile*.78, y+tile*.68, Math.round(tile*.32), '#fff1ab');
+    if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.48, Math.round(tile * 0.36), POPUP_COLORS.note);
   }
 
   // 공격할 수 있는 적은 부대 위에도 붉은 테두리를 둘러 멀리서도 보이게 한다.

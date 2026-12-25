@@ -669,6 +669,8 @@ const FILES = [
   'src/ai/decide.js',
   'src/album.js',
   'src/app.js',
+  'src/battle/overview.js',
+  'src/ui/tactics.js',
   'src/art/beasts.js',
   'src/art/castles.js',
   'src/art/dusk.js',

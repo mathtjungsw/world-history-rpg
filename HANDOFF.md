@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 2026-12-25 Codex — 3차 전투 화면
+
+- src/ui/tactics.js와 src/battle/overview.js를 추가하고 battle-screen.js, map-view.js, style.css, sw.js에 연결했다. 기존 열전 데이터를 사용한다. 전투 규칙과 저장 형식은 그대로다.
+- tests/overview.test.js 포함 관련 테스트 62건 통과. Chrome에서 계백 첫 전투의 세로·가로·PC 화면, 전황과 미니맵, 선택 취소를 확인했다. 8턴 저장 예시로 적 사거리, 교전 기록, 자동 전투 승리 및 다시 열어 다음 이야기 진행을 확인했다.
+
 ### 2026-12-25 Codex — 2차 첫 화면과 열전 선택
 
 - src/app.js, src/art/dusk.js, src/ui/library.js, src/ui/album-screen.js, style.css, sw.js, tests/library.test.js 및 문서 세 개를 변경했다. 목록은 chronicles에서 자동으로 생성한다. 추가 열전은 기존 방식으로 등록하면 된다.
