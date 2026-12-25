@@ -203,6 +203,8 @@ export const SIDES = {
   yuejia: { name: '악가군' },
   daqi: { name: '제' },
   dongting: { name: '양요군' },
+  catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  poland: { name: '폴란드' }, // 바르 연맹과 1794년의 봉기군. 전투마다 sideNames에 이름을 적는다
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

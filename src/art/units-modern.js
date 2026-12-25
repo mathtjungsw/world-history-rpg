@@ -36,6 +36,9 @@ const DRESS = new Map([
   [INK.newfrance, { facing: INK.france, belt: INK.leather, pants: INK.newfrance, plume: INK.snow, hat: tricorn, cocked: tricorn }],
   // 남아메리카의 독립군. 노란 깃과 붉은 장식의 푸른 군복에 밀짚모자를 썼다. 해방자의 부대에는 모자도 신도 모자랐다
   [INK.colombia, { facing: INK.yellow, belt: INK.leather, pants: INK.snow, plume: INK.rome, hat: straw }],
+  // 18세기 후반의 러시아와 폴란드. 포툠킨의 털 볏 군모와 붉은 바지, 폴란드의 네모난 모자
+  [INK.catherine, { facing: INK.rome, belt: INK.snow, pants: INK.rome, plume: INK.snow, hat: casque, cocked: tricorn }],
+  [INK.poland, { facing: INK.snow, belt: INK.leather, pants: INK.pompey, plume: INK.snow, hat: konfederatka, cocked: konfederatka }],
   [INK.nations, { shirt: true, facing: INK.cream, belt: INK.snow, pants: INK.leather, hat: feathers, cocked: feathers }],
 ]);
 const COMMON = DRESS.get(INK.france);
@@ -171,6 +174,27 @@ function lightCap(p, team, general) {
   p.paint(curve([[30, 15], [34, 4], [47, -2], [61, 2], [66, 12], [56, 9], [44, 9]]), INK.black, { tone: 1, detail: plume });
   p.paint(limb(31, 20, 2, 65, 19, 2), team, { tone: 0.9 }).paint(shape([[53, 24], [51, 13], [57, 10], [63, 13], [61, 24]], { round: 0.6 }), INK.silver, { tone: 0.8 });
   p.paint(curve([[28, 20], [20, 8], [21, -2], [27, 4], [32, 14]]), team, { tone: 0.6, detail: plume });
+  return p;
+}
+
+// 포툠킨의 군모. 옆으로 가로지른 흰 털 볏과 이마의 놋쇠 판
+function casque(p, team, general) {
+  if (general) return tricorn(p, team, general);
+  p.paint(curve([[28, 27], [27, 39], [32, 45], [37, 39], [39, 28]]), INK.hair, { tone: 0.4 });
+  p.paint(ellipse(47, 22, 20, 15), INK.black, { clip: (x, y) => y < 27, tone: 0.9 });
+  p.paint(curve([[22, 20], [24, 4], [36, -3], [50, -5], [64, -1], [72, 9], [71, 17], [60, 8], [46, 5], [32, 9]]), INK.snow, { tone: 0.6, detail: plume });
+  p.paint(shape([[49, 24], [49, 13], [58, 10], [66, 14], [66, 24]], { round: 0.5 }), INK.bronze, { tone: 1 }).paint(limb(29, 26, 2.2, 69, 26, 2.2), team, { tone: 0.8 });
+  p.paint(limb(29, 27, 1.8, 20, 41, 2.4), team, { tone: 0.3 });
+  return p;
+}
+
+// 폴란드의 네모난 모자. 털 테를 두르고 흰 깃을 꽂는다.
+function konfederatka(p, team, general) {
+  p.paint(curve([[28, 27], [27, 39], [32, 45], [37, 39], [39, 28]]), INK.hair, { tone: 0.4 });
+  p.paint(shape([[30, 18], [21, 4], [46, -2], [73, 2], [66, 17]], { round: 0.25 }), team, { tone: 0.7, detail: (x) => (Math.floor(x) === 48 ? -1.4 : 0) });
+  p.paint(curve([[27, 28], [27, 15], [47, 11], [68, 14], [69, 26], [48, 23]]), general ? INK.ginger : INK.black, { tone: 0.8, detail: plume });
+  p.paint(curve([[60, 13], [62, -1], [69, -5], [71, 5], [66, 14]]), INK.snow, { tone: 0.7, detail: plume });
+  if (general) p.paint(ellipse(59, 17, 3.4, 3.4), INK.bronze, { tone: 1.2 });
   return p;
 }
 
@@ -352,12 +376,12 @@ export function cavalry(p, team, general) {
   p.paint(limb(43, 54, 5, 49, 64, 4), dressOf(team).pants ?? INK.cream).paint(ellipse(51, 68, 5.6, 3.4), INK.black, { tone: 0.5 });
   p.place(0.74, 5, 0);
   face(p);
-  if (team === INK.russia && !general) furCap(p, team);
-  else if (robe || general || team === INK.colombia || team === INK.raj) modernHat(p, team, general);
+  if ((team === INK.russia || team === INK.catherine) && !general) furCap(p, team);
+  else if (robe || general || team === INK.colombia || team === INK.raj || team === INK.poland) modernHat(p, team, general);
   else crested(p, team, false);
   p.place();
-  if ((team === INK.russia || team === INK.colombia) && !general) {
-    // 코사크와 야네로의 긴 창
+  if ([INK.russia, INK.colombia, INK.catherine, INK.poland].includes(team) && !general) {
+    // 코사크와 야네로, 폴란드 창기병의 긴 창
     p.paint(limb(24, 58, 1.7, 88, 17, 1.6), INK.leather, { tone: 0.9 }).paint(shape([[96, 11], [90, 20], [85, 18], [88, 12]], { round: 0.8 }), INK.steel, { tone: 0.8 });
   } else {
     p.paint(curve([[59, 43], [71, 32], [78, 18], [78, 5], [82, 17], [77, 34], [62, 46]]), INK.steel, { tone: 0.9 }).paint(limb(55, 41, 2, 64, 47, 2), INK.bronze, { tone: 1 });

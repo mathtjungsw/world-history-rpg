@@ -4,6 +4,7 @@ import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
 import { startApp } from './app.js';
 import { createInstaller, startOffline } from './install.js';
+import { createSound } from './sound.js';
 import { createUpdater } from './update.js';
 import { fitViewport } from './viewport.js';
 
@@ -20,15 +21,20 @@ function browserStorage() {
 
 fitViewport();
 const updater = createUpdater();
+const storage = browserStorage();
+const sound = createSound(storage);
+// 브라우저는 화면을 한 번 누른 뒤에야 소리를 내게 해 준다.
+for (const type of ['pointerup', 'click', 'keydown']) window.addEventListener(type, sound.wake, { capture: true, passive: true });
 
 startApp({
   chronicles,
   officers,
   people,
   bios,
-  storage: browserStorage(),
+  storage,
   installer: createInstaller(),
   updater,
+  sound,
   elements: {
     body: document.body,
     title: { scene: $('title-scene'), art: $('title-art'), heading: $('title-name'), note: $('title-note'), views: $('title-views'), atlas: $('title-atlas'), officers: $('title-officers'), choices: $('title-choices') },
@@ -45,7 +51,7 @@ startApp({
     battle: {
       canvas: $('map'), command: $('command'), portrait: $('portrait'), info: $('info'), actions: $('actions'),
       heading: $('heading'), turnLabel: $('turn'), zoomLabel: $('zoom-level'), zoomIn: $('zoom-in'), zoomOut: $('zoom-out'),
-      autoZoom: $('auto-zoom'), menu: $('battle-menu'), banner: $('banner'),
+      autoZoom: $('auto-zoom'), soundButton: $('sound'), menu: $('battle-menu'), banner: $('banner'),
       result: { dialog: $('result'), title: $('result-title'), text: $('result-text'), again: $('again') },
     },
   },
