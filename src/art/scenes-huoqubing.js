@@ -17,7 +17,7 @@ import { flat } from './terrain.js';
 // 사람과 집, 옷의 모습은 게임용 각색이다. 이감이 죽은 사냥터는 그 순간을 그리지 않고, 빈 말과 떨어진 활로 그렸다.
 
 const T = INK.tan, F = INK.pale, U = INK.umber, S = INK.steel, I = INK.iron, G = INK.bronze, B = INK.black, W = INK.snow, L = INK.leather, R = INK.rome, A = INK.water, J = INK.jujube, V = INK.leaf, C = INK.cream, D = INK.sand, K = INK.stone, H = INK.hide, N = INK.night, E = INK.silver, X = INK.hunnu;
-const day = (tone = 1.2) => sky(A, (y) => tone + y / 34);
+export const day = (tone = 1.2) => sky(A, (y) => tone + y / 34);
 const sat = (more, s) => (more.sit ? 6.4 * s : 0);
 const pelt = (x, y) => (noise(Math.floor(x * 2), Math.floor(y * 2), 7) - 0.5) * 2;
 
@@ -61,7 +61,7 @@ const hanMan = (p, x, y, s, { arms = false, dark = false, bare = false, plume = 
   else p.paint(curve([a(-4, -21.6), a(-3.4, -25.6), a(0, -27.6), a(3.4, -25.6), a(4, -21.6), a(0, -23.4)]), dark ? B : I, { tone: dark ? 1.3 : 0.7 }).paint(curve([a(0, -27), a(-1.4, -30), a(0, -31.4), a(1.4, -30)]), plume, { tone: 0.9 });
 };
 // 털을 두른 펠트 고깔을 쓴 흉노 사람. gold면 매가 앉은 금관
-const hu = (p, x, y, s, { ink = X, felt = ink, gold = false, bare = false, beard = null, hair = INK.hair, long = 1.4, arms = false, ...more } = {}) => {
+export const hu = (p, x, y, s, { ink = X, felt = ink, gold = false, bare = false, beard = null, hair = INK.hair, long = 1.4, arms = false, ...more } = {}) => {
   const yy = y + sat(more, s), a = at(x, yy, s);
   person(p, x, y, s, ink, { hat: hair, skin: T, robe: true, legs: L, spear: arms, ...more, wear: more.back ? undefined : () => p.paint(curve([a(-3.8, -16.8), a(0, -15.2), a(3.8, -16.8), a(4, -14.6), a(0, -12.8), a(-4, -14.6)]), H, { tone: 0.7, detail: pelt }) });
   if (beard && !more.back) chinBeard(p, x, yy, s, beard, long);
@@ -75,13 +75,13 @@ const hu = (p, x, y, s, { ink = X, felt = ink, gold = false, bare = false, beard
   }
   p.paint(curve([a(-3.6, -23.6), a(-1.4, -29), a(0, -31.4), a(1.4, -29), a(3.6, -23.6)]), felt, { tone: 0.7 }).paint(limb(...a(-4.2, -23.2), 1.1 * s, ...a(4.2, -23.2), 1.1 * s), H, { tone: 0.7, detail: pelt });
 };
-const woman = (p, x, y, s, ink, { hair = INK.hair, pin = G, ...more } = {}) => { gown(p, x, y, s, ink, hair, more); const a = at(x, y, s); p.paint(ellipse(...a(0, -27), 2.2 * s, 1.7 * s), hair, { tone: 0.6 }).paint(limb(...a(-3, -27.4), 0.35 * s, ...a(3.4, -28), 0.35 * s), pin, { tone: 1.1 }); };
+export const woman = (p, x, y, s, ink, { hair = INK.hair, pin = G, ...more } = {}) => { gown(p, x, y, s, ink, hair, more); const a = at(x, y, s); p.paint(ellipse(...a(0, -27), 2.2 * s, 1.7 * s), hair, { tone: 0.6 }).paint(limb(...a(-3, -27.4), 0.35 * s, ...a(3.4, -28), 0.35 * s), pin, { tone: 1.1 }); };
 
 // ---- 물건
 
-const tile = (x, y) => (Math.floor(x) % 4 === 0 ? -0.9 : Math.floor(y) % 3 === 0 ? -0.5 : 0.3);
+export const tile = (x, y) => (Math.floor(x) % 4 === 0 ? -0.9 : Math.floor(y) % 3 === 0 ? -0.5 : 0.3);
 // 기와집
-const house = (p, x, y, s, { roof = I, tone = 0, wall = C, wide = 1 } = {}) => {
+export const house = (p, x, y, s, { roof = I, tone = 0, wall = C, wide = 1 } = {}) => {
   const a = at(x, y, s), w = 18 * wide;
   p.paint(flat(x - w * s, y - 13 * s, w * 2 * s, 13 * s), wall, { tone: tone + 0.1 });
   for (let k = -w; k <= w; k += w / 3) p.paint(limb(...a(k, 0), 0.8 * s, ...a(k, -13), 0.8 * s), R, { tone: tone + 0.2 });
@@ -89,7 +89,7 @@ const house = (p, x, y, s, { roof = I, tone = 0, wall = C, wide = 1 } = {}) => {
   p.paint(curve([a(-w - 7, -11), a(-w + 2, -17), a(-w + 6, -22), a(w - 6, -22), a(w - 2, -17), a(w + 7, -11), a(0, -13)]), roof, { tone: tone + 0.4, detail: tile }).paint(limb(...a(-w + 5, -22), 0.9 * s, ...a(w - 5, -22), 0.9 * s), roof, { tone: tone + 1 });
 };
 // 둥근 펠트 천막
-const yurt = (p, x, y, s, { ink = C, trim = R, tone = 0 } = {}) => {
+export const yurt = (p, x, y, s, { ink = C, trim = R, tone = 0 } = {}) => {
   const a = at(x, y, s);
   p.paint(curve([a(-12, 0), a(-12.4, -7), a(-8, -11.4), a(0, -14.4), a(8, -11.4), a(12.4, -7), a(12, 0)]), ink, { tone: tone + 0.4, detail: (px) => (Math.floor((px - x) / s + 60) % 5 === 0 ? -0.8 : 0.1) });
   p.paint(limb(...a(-12, -7), 0.6 * s, ...a(12, -7), 0.6 * s), trim, { tone: tone + 0.7 }).paint(flat(x - 2.4 * s, y - 6.4 * s, 4.8 * s, 6.4 * s), trim, { tone: tone - 0.1 }).paint(ellipse(...a(0, -14.2), 2.6 * s, 0.9 * s), L, { tone: tone + 0.6 });
@@ -98,11 +98,11 @@ const slip = (p, x, y, w, h) => { for (let k = 0; k < w; k += 1.7) p.paint(flat(
 const rolled = (p, x, y, s) => { for (let k = 0; k < 3; k += 1) p.paint(limb(x - 5 * s + (k % 2) * s, y - k * 2.6 * s, 1.4 * s, x + 5 * s + (k % 2) * s, y - k * 2.6 * s, 1.4 * s), INK.bamboo, { tone: 0.5 + k * 0.2 }); };
 // 하늘에 제사하는 금인. 두 손을 모으고 앉아 있다
 const idol = (p, x, y, s) => { const a = at(x, y, s); p.paint(ellipse(...a(0, -1.6), 9 * s, 2.6 * s), G, { tone: 0.4 }).paint(curve([a(-7.6, -2), a(-5.4, -7), a(-5, -14), a(0, -16.4), a(5, -14), a(5.4, -7), a(7.6, -2)]), G, { tone: 0.9 }).paint(limb(...a(-4.6, -12), 1.4 * s, ...a(-0.6, -8), 1.2 * s), G, { tone: 1.3 }).paint(limb(...a(4.6, -12), 1.4 * s, ...a(0.6, -8), 1.2 * s), G, { tone: 0.6 }).paint(ellipse(...a(0, -19.6), 3.6 * s, 4.2 * s), G, { tone: 1.2 }).paint(ellipse(...a(0, -24.4), 2 * s, 1.8 * s), G, { tone: 0.7 }); for (const d of [-1.3, 1.3]) p.line(B, 1, ...a(d - 0.7, -19.8), ...a(d + 0.7, -19.8), 0.4 * s); p.line(B, 1, ...a(-0.8, -17.6), ...a(0.8, -17.6), 0.4 * s); };
-const bowAt = (p, x, y, s, side = 1) => { const a = (dx, dy) => [x + side * dx * s, y + dy * s]; const pts = [a(-1, -9), a(2, -5), a(3, 0), a(2, 5), a(-1, 9)]; pts.slice(1).forEach((to, i) => p.paint(limb(...pts[i], 0.6 * s, ...to, 0.6 * s), L, { tone: 0.9, edge: false })); p.line(C, 4, ...a(-1, -9), ...a(-1, 9), 0.4 * s); };
-const arrowAt = (p, x1, y1, x2, y2, s = 1) => p.paint(limb(x1, y1, 0.5 * s, x2, y2, 0.5 * s), L, { tone: 1 }).paint(ellipse(x1, y1, 1.2 * s, 1.2 * s), W, { tone: 0.8 });
+export const bowAt = (p, x, y, s, side = 1) => { const a = (dx, dy) => [x + side * dx * s, y + dy * s]; const pts = [a(-1, -9), a(2, -5), a(3, 0), a(2, 5), a(-1, 9)]; pts.slice(1).forEach((to, i) => p.paint(limb(...pts[i], 0.6 * s, ...to, 0.6 * s), L, { tone: 0.9, edge: false })); p.line(C, 4, ...a(-1, -9), ...a(-1, 9), 0.4 * s); };
+export const arrowAt = (p, x1, y1, x2, y2, s = 1) => p.paint(limb(x1, y1, 0.5 * s, x2, y2, 0.5 * s), L, { tone: 1 }).paint(ellipse(x1, y1, 1.2 * s, 1.2 * s), W, { tone: 0.8 });
 const bullseye = (p, x, y, s, hits = 0) => { p.paint(limb(x - 5 * s, y, 0.8 * s, x - 3 * s, y - 14 * s, 0.8 * s), L, { tone: 0.5 }).paint(limb(x + 5 * s, y, 0.8 * s, x + 3 * s, y - 14 * s, 0.8 * s), L, { tone: 0.3 }).paint(ellipse(x, y - 13 * s, 7.4 * s, 7.8 * s), C, { tone: 0.6 }).paint(ellipse(x, y - 13 * s, 4.6 * s, 5 * s), R, { tone: 0.6 }).paint(ellipse(x, y - 13 * s, 1.9 * s, 2 * s), C, { tone: 0.9 }); for (let k = 0; k < hits; k += 1) arrowAt(p, x - 7 * s + k * 1.4 * s, y - 17 * s + k * 2 * s, x - 0.8 * s + k * 0.7 * s, y - 13.6 * s + k * 0.6 * s, s); };
-const lances = (p, list, y, h, s = 1) => { for (const x of list) p.paint(limb(x, y, 0.6 * s, x, y - h, 0.6 * s), L, { tone: 0.6 }).paint(shape([[x - 1.3 * s, y - h], [x, y - h - 4.6 * s], [x + 1.3 * s, y - h]], { round: 0.5 }), S, { tone: 1.2 }); };
-const hallRoom = (x, y, back = R, floor = 58) => { const p = room(x, y, back, floor); for (const c of [6, 90]) p.paint(limb(c, 0, 3, c, floor, 3), R, { tone: 0.5 }).paint(flat(c - 4, floor - 2, 8, 3), K, { tone: 0.5 }); return p; };
+export const lances = (p, list, y, h, s = 1) => { for (const x of list) p.paint(limb(x, y, 0.6 * s, x, y - h, 0.6 * s), L, { tone: 0.6 }).paint(shape([[x - 1.3 * s, y - h], [x, y - h - 4.6 * s], [x + 1.3 * s, y - h]], { round: 0.5 }), S, { tone: 1.2 }); };
+export const hallRoom = (x, y, back = R, floor = 58) => { const p = room(x, y, back, floor); for (const c of [6, 90]) p.paint(limb(c, 0, 3, c, floor, 3), R, { tone: 0.5 }).paint(flat(c - 4, floor - 2, 8, 3), K, { tone: 0.5 }); return p; };
 
 export const HUOQUBING = {
   // 평양후 집의 뒤뜰. 빨래를 너는 어머니와 담 너머 말을 보는 아이

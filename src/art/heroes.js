@@ -1434,6 +1434,48 @@ function huoqubing(p, team) {
   p.paint(limb(53, 43, 4.8, 65, 41, 3.8), INK.black, { tone: 1.4, detail: huoBlack }).paint(limb(62, 41, 3.8, 66, 40, 3.8), INK.rome, { tone: 0.7 }).paint(ellipse(69, 38.6, 3.5, 3.3), INK.skin, { tone: 0.6 });
 }
 
+// ---- 척계광: 봉황 날개를 단 은빛 투구와 붉은 술, 푸른 안감을 댄 붉은 전포, 범 얼굴을 그린 등나무 방패(등패), 높이 든 긴 칼, 등에 꽂은 붉은 깃발
+// 등패와 긴 칼은 『기효신서』에 그려진 것이고, 투구와 전포는 게임용 각색이다.
+
+function qijiguangHead(p, team) {
+  p.paint(curve([[29, 26], [22, 38], [22, 53], [33, 56], [40, 47], [38, 38], [40, 28]]), team, { tone: 0.4, detail: (x, y) => (Math.floor(x) % 6 < 2 && Math.floor(y) % 6 < 2 ? 1.7 : -0.1) });
+  face(p);
+  p.paint(limb(50, 42, 1.4, 44, 45.6, 1), INK.hair).paint(limb(57, 42, 1.4, 64, 45, 1), INK.hair);
+  beard(p, [[51, 47], [59, 47], [58, 55], [55, 60], [52, 55]]);
+  p.paint(curve([[46, 1], [38, -4], [27, -4], [15, 3], [9, 16], [19, 9], [30, 5], [45, 6]]), INK.rome, { tone: 1, detail: plumeLine });
+  p.paint(curve([[28, 25], [30, 12], [40, 4], [48, 1], [57, 4], [66, 12], [69, 24], [48, 21]]), INK.steel, { tone: 1, detail: (x) => (Math.floor(x) % 9 === 3 ? -1.2 : 0.2) });
+  for (const [k, tone] of [[1, 0.4], [0, 1.2]]) p.paint(curve([[33, 22], [23 - k, 17 + k], [16 - k * 2, 7 + k * 4], [15 - k, -3 + k * 6], [25, 5 + k * 3], [34, 12]]), INK.bronze, { tone });
+  p.paint(curve([[63, 21], [72, 15], [78, 4], [78, -4], [70, 3], [62, 11]]), INK.bronze, { tone: 1.2 });
+  p.paint(limb(48, 2, 2.2, 47, -5, 1.6), INK.bronze, { tone: 1.2 }).paint(limb(27, 26, 2.8, 70, 24.4, 2.8), INK.bronze, { tone: 0.9 }).paint(ellipse(57, 16, 4, 4.6), INK.sea, { tone: 1.2 }).paint(ellipse(58, 14.6, 1.3, 1.5), INK.snow, { tone: 1.4 });
+}
+function qijiguangBody(p, team) {
+  // 양옆으로 벌어진 붉은 전포와 푸른 안감
+  p.paint(curve([[34, 48], [27, 60], [19, 80], [32, 82], [40, 64]]), INK.rome, { tone: 0.6, detail: plumeLine }).paint(curve([[62, 48], [69, 60], [76, 79], [64, 82], [57, 64]]), INK.rome, { tone: 0.9, detail: plumeLine }).line(INK.sea, 3, 33, 80, 40, 64, 2.4).line(INK.sea, 3, 64, 80, 57, 64, 2.4);
+  body(p, team, INK.steel);
+  p.paint(ellipse(48, 55, 6.4, 6), INK.bronze, { tone: 0.8 }).paint(ellipse(48, 55, 3.8, 3.6), INK.silver, { tone: 1.3 });
+  p.paint(limb(33, 66, 2.8, 63, 66, 2.8), INK.sea, { tone: 0.5 }).paint(ellipse(48, 66, 3.6, 3.2), INK.bronze, { tone: 1.2 });
+  p.paint(limb(37, 48, 3.4, 60, 48, 3.4), INK.rome, { tone: 1 });
+}
+// 범 얼굴을 그린 등나무 방패
+function tigerShield(p, x, y, r) {
+  p.paint(ellipse(x, y, r, r * 1.06), INK.bamboo, { tone: 0.6, detail: (a, b) => (Math.floor(Math.hypot(a - x, b - y)) % 4 === 0 ? -1.2 : 0.2) }).paint(ellipse(x, y, r * 0.68, r * 0.7), INK.yellow, { tone: 0.6 });
+  for (const side of [-1, 1]) p.paint(ellipse(x + side * r * 0.29, y - r * 0.16, 2.6, 2.4), INK.snow, { tone: 1.2 }).paint(ellipse(x + side * r * 0.27, y - r * 0.14, 1.1, 1.4), INK.black, { tone: 0.2 }).line(INK.black, 1, x + side * r * 0.5, y - r * 0.5, x + side * r * 0.14, y - r * 0.38, 1.6);
+  p.paint(curve([[x - r * 0.4, y + r * 0.26], [x, y + r * 0.14], [x + r * 0.4, y + r * 0.26], [x + r * 0.24, y + r * 0.52], [x, y + r * 0.42], [x - r * 0.24, y + r * 0.52]]), INK.rome, { tone: 0.7 }).paint(ellipse(x, y + r * 0.08, 1.8, 1.4), INK.black, { tone: 0.5 });
+}
+function qijiguang(p, team) {
+  // 등에 꽂은 깃발
+  p.paint(limb(26, 64, 1.6, 12, 2, 1.4), INK.leather, { tone: 0.9 }).paint(shape([[13, 5], [-1, 9], [6, 40], [20, 36]], { round: 0.1 }), INK.rome, { tone: 0.8 }).line(INK.bronze, 3, 2, 13, 15, 9, 1.4).line(INK.bronze, 3, 7, 36, 19, 32, 1.4).line(INK.snow, 4, 6, 18, 15, 16, 2).line(INK.snow, 4, 11, 17, 13, 29, 2).line(INK.snow, 4, 7, 24, 16, 22, 1.6);
+  legs(p);
+  qijiguangBody(p, team);
+  qijiguangHead(p, team);
+  // 높이 든 길고 휜 칼
+  p.paint(curve([[73, 56], [84, 30], [89, 6], [88, -8], [94, 6], [93, 28], [80, 58]]), INK.steel, { tone: 1.2 }).line(INK.steel, 1, 78, 52, 89, 24, 1.2);
+  p.paint(limb(70, 55, 2.4, 83, 60, 2.4), INK.bronze, { tone: 1.2 }).paint(limb(75, 59, 2.2, 70, 71, 2), INK.sea, { tone: 0.6 });
+  arm(p, INK.rome, [62, 53], [75, 62]);
+  p.paint(limb(65, 57, 3.8, 72, 61, 3.6), INK.steel, { tone: 0.8 });
+  tigerShield(p, 30, 65, 16);
+}
+
 // ---- 누르하치: 담비 모자 위의 흰 털 술과 은으로 만든 연꽃, 담비 목도리와 무릎까지 오는 남빛 용무늬 옷, 뒤로 땋은 두 가닥 머리, 쇳빛의 긴 얼굴과 곧고 큰 코, 울라강의 흰말
 
 const sable = (x, y) => (Math.floor(x * 1.7 + y * 0.9) % 4 === 0 ? -1.2 : Math.floor(x + y * 1.6) % 5 === 0 ? 0.8 : 0.1);
@@ -2829,6 +2871,15 @@ export const HEROES = {
     },
     // 관군후의 으뜸 관(冠)을 줄인 글자
     flag: { ink: INK.black, edge: INK.rome, mark: ['.........', '#########', '#.......#', '..#####..', '.........', '.#######.', '...#.#...', '...#.#...', '..#..#...', '.#...#..#', '#.....##.'] },
+  },
+  qijiguang: {
+    draw: qijiguang,
+    bust(p, team) {
+      qijiguangBody(p, team);
+      qijiguangHead(p, team);
+    },
+    // 그의 성 척(戚)을 줄인 글자
+    flag: { ink: INK.daming, edge: INK.sea, mark: ['.....#.#.', '#########', '#....#...', '#.##.#.#.', '#.#..#.#.', '#.####.#.', '#..#..#..', '#.###.#.#', '#..#.#.##', '#.#.#...#', '#........'] },
   },
   nurhaci: {
     draw: nurhaci,
