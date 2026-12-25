@@ -88,7 +88,7 @@ const burgonet = (metal = INK.steel, plume = null, trim = INK.bronze) => (p) => 
   p.paint(curve([[27, 34], [36, 26], [48, 24], [60, 26], [69, 34], [58, 35], [48, 33], [38, 35]]), metal, { tone: 1.1 });
 };
 // 배처럼 양 끝이 솟은 에스파냐의 투구
-const morion = (metal = INK.steel, plume = INK.rome) => (p) => {
+export const morion = (metal = INK.steel, plume = INK.rome) => (p) => {
   p.paint(curve([[58, 16], [68, 2], [84, 0], [93, 16], [92, 38], [84, 22], [70, 18]]), plume, { tone: 0.6, detail: strands });
   // 볏은 높고, 챙은 이마 앞에서 뾰족하게 솟아 귀 쪽으로 내려간다
   p.paint(curve([[26, 32], [28, 15], [40, 6], [56, 6], [68, 15], [70, 32], [48, 26]]), metal, { tone: 0.4 }).paint(curve([[41, 24], [40, 8], [48, -2], [56, 8], [55, 24]]), metal, { tone: 0.9, detail: (x) => (Math.abs(x - 48) < 1.1 ? 1.2 : 0) });
@@ -97,7 +97,7 @@ const morion = (metal = INK.steel, plume = INK.rome) => (p) => {
   for (const side of [-1, 1]) p.line(INK.leather, 1, 48 + side * 21, 34, 48 + side * 17, 66, 1.4);
 };
 // 칼자국을 낸 넓은 모자와 타조 깃. 독일 용병의 멋이다.
-const beret = (cloth, plume = INK.snow, hair = INK.leather, second = null) => (p, team) => {
+export const beret = (cloth, plume = INK.snow, hair = INK.leather, second = null) => (p, team) => {
   bowls(hair)(p);
   if (second) p.paint(curve([[62, 10], [74, -6], [92, -4], [98, 16], [92, 34], [86, 14], [74, 8]]), second, { tone: 0.4, detail: strands });
   p.paint(curve([[30, 12], [18, -6], [2, -4], [-4, 16], [2, 36], [10, 16], [22, 10]]), plume, { tone: 0.7, detail: strands });
@@ -105,7 +105,7 @@ const beret = (cloth, plume = INK.snow, hair = INK.leather, second = null) => (p
   p.paint(limb(22, 25, 2.4, 74, 22, 2.4), INK.bronze, { tone: 0.6 });
 };
 // 납작한 검은 모자
-const flatcap = (cloth, trim, hair) => (p, team) => {
+export const flatcap = (cloth, trim, hair) => (p, team) => {
   if (hair) bowls(hair)(p);
   p.paint(ellipse(48, 13, 29, 11, -4), cloth ?? team, { tone: 0.4, detail: (x) => (Math.floor(x) % 9 === 0 ? -0.8 : 0.1) }).paint(limb(25, 23, 2.8, 71, 21, 2.8), cloth ?? team, { tone: 0.9 });
   p.paint(ellipse(31, 19, 3.2, 3.2), trim, { tone: 1 });

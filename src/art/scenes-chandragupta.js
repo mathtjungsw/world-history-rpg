@@ -13,13 +13,13 @@ const TAU = Math.PI * 2;
 const T = INK.tan;
 const U = INK.umber;
 const G = INK.mahogany;
-const day = () => new Pixels().paint(FULL, INK.water, { tone: 0.5, detail: (x, y) => y / 32 + (cloud(x * 0.5, y * 2, 14, 5) - 0.5) * 1.1 });
-const earth = (p, top, ink = INK.sand, tone = 0) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => (cloud(x * 0.7, y * 1.8, 11, 3) - 0.5) * 1.8 });
+export const day = () => new Pixels().paint(FULL, INK.water, { tone: 0.5, detail: (x, y) => y / 32 + (cloud(x * 0.5, y * 2, 14, 5) - 0.5) * 1.1 });
+export const earth = (p, top, ink = INK.sand, tone = 0) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => (cloud(x * 0.7, y * 1.8, 11, 3) - 0.5) * 1.8 });
 const planks = (x, y) => (y % 6 < 0.6 || (x + (Math.floor(y / 6) % 2) * 9) % 19 < 0.6 ? -0.9 : 0.1);
-const crag = (x, y) => (cloud(x * 1.2, y * 0.6, 9, 7) - 0.5) * 2.6 + (Math.floor(x + Math.sin(y * 0.3) * 2) % 9 === 0 ? -0.8 : 0);
+export const crag = (x, y) => (cloud(x * 1.2, y * 0.6, 9, 7) - 0.5) * 2.6 + (Math.floor(x + Math.sin(y * 0.3) * 2) % 9 === 0 ? -0.8 : 0);
 const straw = (x, y) => (Math.floor(x * 1.2 + Math.sin(y * 0.5) * 2) % 4 === 0 ? -1 : 0.2);
 const wound = (x, y, s) => (px, py) => (Math.abs(((py - y + (px - x) * 0.45) / s + 80) % 1.5) < 0.35 ? -1.1 : 0.2);
-const tuft = (p, list, ink = INK.leaf) => { for (const [x, y, s = 1] of list) for (const t of [-30, -8, 14, 34]) p.paint(ellipse(x + t * 0.05 * s, y - 2.4 * s, 0.6 * s, 3 * s, t), ink, { tone: 0.3, edge: false }); };
+export const tuft = (p, list, ink = INK.leaf) => { for (const [x, y, s = 1] of list) for (const t of [-30, -8, 14, 34]) p.paint(ellipse(x + t * 0.05 * s, y - 2.4 * s, 0.6 * s, 3 * s, t), ink, { tone: 0.3, edge: false }); };
 const moonAt = (p, x, y, r) => p.paint(ellipse(x, y, r * 1.5, r * 1.5), INK.cream, { tone: 0, edge: false, contrast: 0.2, clip: (a, b) => noise(Math.floor(a * 2), Math.floor(b * 2), 5) < 0.4 }).paint(ellipse(x, y, r, r), INK.cream, { tone: 1.8, detail: (a, b) => (cloud(a, b, 3, 7) - 0.5) * 1.4 });
 const glow = (p, x, y, r) => p.paint(ellipse(x, y, r, r), INK.dawn, { tone: 0.6, edge: false, contrast: 0.3, clip: (a, b) => noise(Math.floor(a * 2), Math.floor(b * 2), 5) < (1 - Math.hypot(a - x, b - y) / r) * 0.42 });
 
@@ -44,7 +44,7 @@ const HATS = {
   crest(at, p, s, ink) { p.paint(curve([at(-1, -26), at(-3.6, -31), at(0, -33), at(4.6, -31), at(6.8, -25), at(6, -19), at(4.4, -24), at(2, -27)]), ink, { tone: 0.6 }).paint(curve([at(-4.2, -20.6), at(-4, -25), at(-2, -27.4), at(1, -27.8), at(3.8, -25.4), at(4.4, -20.6), at(3.2, -22), at(0, -22.6), at(-3, -22)]), INK.bronze, { tone: 0.6 }); },
 };
 // 맨가슴에 띠를 두르고 무릎까지 오는 흰 천을 감은 사람. robed면 어깨까지 덮는 옷이다.
-function folk(p, x, y, s, cloth, { sash = INK.maurya, cap = 'turban', capInk = INK.snow, ball = sash, moon = false, plume = false, skin = T, hair = INK.hair, beard = null, long = 0.3, tache = false, gold = 1, cord = false, robed = false, scale = null, ...more } = {}) {
+export function folk(p, x, y, s, cloth, { sash = INK.maurya, cap = 'turban', capInk = INK.snow, ball = sash, moon = false, plume = false, skin = T, hair = INK.hair, beard = null, long = 0.3, tache = false, gold = 1, cord = false, robed = false, scale = null, ...more } = {}) {
   const lift = more.sit ? 6.4 * s : 0;
   const at = (dx, dy) => [x + dx * s, y + lift + dy * s];
   const pleat = (px) => (Math.abs(((px - x) / s + 40) % 1.3) < 0.36 ? -0.9 : 0.2);
@@ -73,7 +73,7 @@ const rakshasa = (p, x, y, s, more = {}) => folk(p, x, y, s, INK.snow, { cap: 't
 const parvata = (p, x, y, s, more = {}) => folk(p, x, y, s, INK.india, { cap: 'fur', robed: true, skin: INK.skin, hair: INK.ginger, beard: INK.ginger, long: 0.9, sash: INK.hide, boots: INK.leather, ...more });
 const greek = (p, x, y, s, ink = INK.seleucid, more = {}) => { person(p, x, y, s, INK.cream, { hat: INK.leather, robe: false, legs: INK.skin, boots: INK.leather, ...more, wear: () => p.paint(curve([[x - 3.8 * s, y - 16.2 * s], [x - 0.4 * s, y - 16.8 * s], [x + 4 * s, y - 11 * s], [x + 4.6 * s, y - 5 * s], [x + 1.6 * s, y - 8 * s]]), ink, { tone: 0.4 }) }); if (more.crest) HATS.crest((dx, dy) => [x + dx * s, y + dy * s], p, s, ink); };
 // 겉천을 머리에 얹은 여자
-const lady = (p, x, y, s, ink, { veil = ink, trim = INK.bronze, skin = T, hair = INK.black, ...more } = {}) => {
+export const lady = (p, x, y, s, ink, { veil = ink, trim = INK.bronze, skin = T, hair = INK.black, ...more } = {}) => {
   const at = (dx, dy) => [x + dx * s, y + dy * s];
   if (veil) p.paint(curve([at(-3, -25.4), at(-5, -20), at(-5.8, -9), at(5.8, -9), at(5, -20), at(3, -25.4)]), veil, { tone: -0.1 });
   gown(p, x, y, s, ink, hair, { skin, ...more });
@@ -84,18 +84,18 @@ const lady = (p, x, y, s, ink, { veil = ink, trim = INK.bronze, skin = T, hair =
 };
 const guard = (p, x, y, s, ink = INK.maurya, more = {}) => folk(p, x, y, s, INK.snow, { spear: true, sash: ink, capInk: ink, ball: INK.snow, tache: true, ...more });
 const nandaGuard = (p, x, y, s, more = {}) => folk(p, x, y, s, INK.snow, { spear: true, sash: INK.nanda, cap: 'knot', capInk: INK.nanda, gold: 0, ...more });
-const baby = (p, x, y, s, wrap = INK.snow) => p.paint(ellipse(x, y, 4.4 * s, 2.4 * s, -14), wrap, { tone: 0.6 }).paint(ellipse(x - 3.2 * s, y - 0.8 * s, 1.8 * s, 1.7 * s), T, { tone: 0.8 }).dot(INK.black, 0, x - 3.8 * s, y - 1 * s, 0.7, 0.7).dot(INK.black, 0, x - 2.4 * s, y - 1 * s, 0.7, 0.7);
+export const baby = (p, x, y, s, wrap = INK.snow) => p.paint(ellipse(x, y, 4.4 * s, 2.4 * s, -14), wrap, { tone: 0.6 }).paint(ellipse(x - 3.2 * s, y - 0.8 * s, 1.8 * s, 1.7 * s), T, { tone: 0.8 }).dot(INK.black, 0, x - 3.8 * s, y - 1 * s, 0.7, 0.7).dot(INK.black, 0, x - 2.4 * s, y - 1 * s, 0.7, 0.7);
 
 // ---- 물건과 집
 
 // 둥근 초가지붕의 오두막
-function hut(p, x, y, s, tone = 0, door = true) {
+export function hut(p, x, y, s, tone = 0, door = true) {
   const at = (dx, dy) => [x + dx * s, y + dy * s];
   p.paint(shape([at(-11, 0), at(-11, -11), at(11, -11), at(11, 0)], { round: 0 }), INK.adobe, { tone: tone - 0.1, detail: (a, b) => (cloud(a, b, 4, 3) - 0.5) * 1.2 });
   p.paint(curve([at(-14, -9.6), at(-11.6, -16), at(-5, -21), at(0, -22), at(5, -21), at(11.6, -16), at(14, -9.6), at(0, -11.6)]), INK.sand, { tone: tone + 0.3, detail: straw });
   if (door) p.paint(curve([at(-3.4, 0), at(-3.4, -6), at(0, -9), at(3.4, -6), at(3.4, 0)]), INK.black, { tone: 0.4 });
 }
-const banyan = (p, x, y, s, tone = 0) => {
+export const banyan = (p, x, y, s, tone = 0) => {
   const at = (dx, dy) => [x + dx * s, y + dy * s];
   for (const [dx, w] of [[-13, 0.8], [-8, 1], [9, 1], [14, 0.8]]) p.paint(limb(...at(dx, -26), w * s, ...at(dx * 1.02, 0), w * 1.2 * s), INK.leather, { tone: tone - 0.2 });
   p.paint(curve([at(-5, 0.6), at(-3, -10), at(-3.4, -26), at(3.6, -26), at(3, -10), at(6, 0.6), at(0, -1)]), INK.leather, { tone: tone + 0.2, detail: (a) => (Math.floor(a) % 3 === 0 ? -0.9 : 0.2) });
@@ -113,7 +113,7 @@ function timberWall(p, y, h = 22, { tone = 0, gate = 48, open = false, from = 0,
   if (gate !== null) p.paint(curve([[gate - 9, y], [gate - 9, y - h * 0.7], [gate, y - h * 1.02], [gate + 9, y - h * 0.7], [gate + 9, y]]), INK.bronze, { tone: tone + 0.6 }).paint(curve([[gate - 7, y], [gate - 7, y - h * 0.64], [gate, y - h * 0.9], [gate + 7, y - h * 0.64], [gate + 7, y]]), open ? INK.dawn : INK.leather, { tone: open ? 1.4 : tone - 0.6, detail: open ? undefined : (a) => (Math.floor(a) % 4 === 0 ? -0.9 : 0.1) });
 }
 // 종 모양 기둥머리를 얹은 나무 기둥의 궁전
-function palace({ night = false, ink = INK.rome, floor = INK.sand, frieze = INK.maurya, open = false } = {}) {
+export function palace({ night = false, ink = INK.rome, floor = INK.sand, frieze = INK.maurya, open = false } = {}) {
   const p = new Pixels();
   p.paint(FULL, ink, { tone: night ? -1.2 : -0.5, detail: (x, y) => 1.2 - Math.hypot(x - 48, y - 38) / 28 + planks(x, y) * 0.5 });
   if (open) { p.paint(flat(22, 18, 52, 50), night ? INK.night : INK.water, { tone: night ? 0.6 : 1.4 }); if (night) for (let i = 0; i < 16; i += 1) p.dot(INK.cream, 3, 23 + noise(i, 1, 8) * 49, 19 + noise(i, 2, 8) * 22, 1, 1); }
@@ -126,13 +126,13 @@ function palace({ night = false, ink = INK.rome, floor = INK.sand, frieze = INK.
   }
   return p;
 }
-const lamp = (p, x, y, h = 20) => p.paint(limb(x, y, 1, x, y - h, 0.8), INK.bronze, { tone: 0.6 }).paint(ellipse(x, y, 4, 1.4), INK.bronze, { tone: 0.4 }).paint(curve([[x - 3.6, y - h - 1], [x + 3.6, y - h - 1], [x + 2, y - h + 1.6], [x - 2, y - h + 1.6]]), INK.bronze, { tone: 1 }).paint(ellipse(x, y - h - 4, 1.4, 3), INK.dawn, { tone: 2.8 });
-const throne = (p, x, y, s, ink = INK.maurya) => { p.paint(curve([[x - 9 * s, y], [x - 9 * s, y - 24 * s], [x - 5 * s, y - 31 * s], [x, y - 33 * s], [x + 5 * s, y - 31 * s], [x + 9 * s, y - 24 * s], [x + 9 * s, y]]), INK.bronze, { tone: 0.6 }).paint(curve([[x - 7 * s, y], [x - 7 * s, y - 23 * s], [x, y - 30 * s], [x + 7 * s, y - 23 * s], [x + 7 * s, y]]), ink, { tone: 0.2 }).paint(flat(x - 12 * s, y - 5 * s, 24 * s, 5 * s), INK.bronze, { tone: 0.8, detail: (a) => (Math.floor(a) % 4 === 0 ? -0.9 : 0.2) }); for (const side of [-1, 1]) p.paint(ellipse(x + side * 11 * s, y - 7 * s, 2.4 * s, 2.6 * s), INK.bronze, { tone: 1.2 }); };
-const pot = (p, x, y, s, ink = INK.adobe) => p.paint(curve([[x - 3 * s, y - 8 * s], [x + 3 * s, y - 8 * s], [x + 5 * s, y - 4 * s], [x + 3 * s, y], [x - 3 * s, y], [x - 5 * s, y - 4 * s]]), ink, { tone: 0.5 }).paint(ellipse(x, y - 8 * s, 3.6 * s, 1.2 * s), ink, { tone: 1 });
+export const lamp = (p, x, y, h = 20) => p.paint(limb(x, y, 1, x, y - h, 0.8), INK.bronze, { tone: 0.6 }).paint(ellipse(x, y, 4, 1.4), INK.bronze, { tone: 0.4 }).paint(curve([[x - 3.6, y - h - 1], [x + 3.6, y - h - 1], [x + 2, y - h + 1.6], [x - 2, y - h + 1.6]]), INK.bronze, { tone: 1 }).paint(ellipse(x, y - h - 4, 1.4, 3), INK.dawn, { tone: 2.8 });
+export const throne = (p, x, y, s, ink = INK.maurya) => { p.paint(curve([[x - 9 * s, y], [x - 9 * s, y - 24 * s], [x - 5 * s, y - 31 * s], [x, y - 33 * s], [x + 5 * s, y - 31 * s], [x + 9 * s, y - 24 * s], [x + 9 * s, y]]), INK.bronze, { tone: 0.6 }).paint(curve([[x - 7 * s, y], [x - 7 * s, y - 23 * s], [x, y - 30 * s], [x + 7 * s, y - 23 * s], [x + 7 * s, y]]), ink, { tone: 0.2 }).paint(flat(x - 12 * s, y - 5 * s, 24 * s, 5 * s), INK.bronze, { tone: 0.8, detail: (a) => (Math.floor(a) % 4 === 0 ? -0.9 : 0.2) }); for (const side of [-1, 1]) p.paint(ellipse(x + side * 11 * s, y - 7 * s, 2.4 * s, 2.6 * s), INK.bronze, { tone: 1.2 }); };
+export const pot = (p, x, y, s, ink = INK.adobe) => p.paint(curve([[x - 3 * s, y - 8 * s], [x + 3 * s, y - 8 * s], [x + 5 * s, y - 4 * s], [x + 3 * s, y], [x - 3 * s, y], [x - 5 * s, y - 4 * s]]), ink, { tone: 0.5 }).paint(ellipse(x, y - 8 * s, 3.6 * s, 1.2 * s), ink, { tone: 1 });
 const lotus = (p, x, y, s, ink = INK.persia) => { for (const t of [-56, -28, 0, 28, 56]) p.paint(ellipse(x + t * 0.045 * s, y - 2 * s + Math.abs(t) * 0.02 * s, 1.1 * s, 3 * s, t), ink, { tone: 1.2 - Math.abs(t) * 0.01 }); p.paint(ellipse(x, y - 1.4 * s, 1 * s, 0.8 * s), INK.yellow, { tone: 1.2 }); };
 const pad = (p, x, y, r) => p.paint(ellipse(x, y, r, r * 0.42), INK.leaf, { tone: 0.3 }).paint(shape([[x, y], [x + r, y - r * 0.24], [x + r, y + r * 0.1]], { round: 0 }), INK.sea, { tone: 0.2, edge: false });
 const sword = (p, x, y, turn, s = 1) => { const [c, d] = [Math.cos(turn), Math.sin(turn)]; p.paint(limb(x, y, 0.8 * s, x + c * 12 * s, y + d * 12 * s, 0.5 * s), INK.steel, { tone: 0.8 }).paint(limb(x - d * 2 * s, y + c * 2 * s, 0.5 * s, x + d * 2 * s, y - c * 2 * s, 0.5 * s), INK.bronze, { tone: 1 }).paint(limb(x, y, 0.7 * s, x - c * 2.6 * s, y - d * 2.6 * s, 0.6 * s), INK.leather, { tone: 0.6 }); };
-const coins = (p, list, s = 1) => { for (const [x, y] of list) p.paint(ellipse(x, y, 1.6 * s, 1 * s), INK.silver, { tone: 1.1 }).dot(INK.silver, 1, x - 0.4, y - 0.4, 0.9, 0.7); };
+export const coins = (p, list, s = 1) => { for (const [x, y] of list) p.paint(ellipse(x, y, 1.6 * s, 1 * s), INK.silver, { tone: 1.1 }).dot(INK.silver, 1, x - 0.4, y - 0.4, 0.9, 0.7); };
 const cartWheel = (p, x, y, r, broken = 0) => { for (let i = 0; i < 12; i += 1) { if (i < broken) continue; const a = (i / 12) * TAU + 0.3; p.paint(limb(x, y, 0.6, x + Math.cos(a) * (r - 1), y + Math.sin(a) * (r - 1), 0.6), INK.leather, { tone: 0.9 }); } for (let i = 0; i < 28; i += 1) { const [a, b] = [(i / 28) * TAU, ((i + 1) / 28) * TAU]; p.paint(limb(x + Math.cos(a) * r, y + Math.sin(a) * r, 1.1, x + Math.cos(b) * r, y + Math.sin(b) * r, 1.1), INK.leather, { tone: 0.5, edge: i % 7 === 0 }); } p.paint(ellipse(x, y, 2, 2), INK.bronze, { tone: 1 }); };
 const lion = (p, x, y, s, ink = INK.jin) => {
   const at = (dx, dy) => [x + dx * s, y + dy * s];
@@ -146,7 +146,7 @@ const lionHead = (p, x, y, s, ink = INK.jin, side = 1) => {
   p.paint(ellipse(...at(1.4, 0.4), 3.6 * s, 3.9 * s), ink, { tone: 0.8 }).paint(ellipse(...at(3.8, 1.8), 2.2 * s, 1.7 * s), INK.cream, { tone: 0.7 }).paint(ellipse(...at(5.4, 0.8), 0.8 * s, 0.6 * s), INK.black, { tone: 0.2 }).paint(ellipse(...at(2.6, -0.9), 0.5 * s, 0.6 * s), INK.black, { tone: -1, edge: false });
   p.paint(ellipse(...at(-1.6, -3.4), 1.1 * s, 1.2 * s), ink, { tone: 0.6 });
 };
-const riding = (p, x, y, s, cloth, draw, more = {}) => { elephant(p, x, y, s, { cloth, ...more }); draw(x + 3 * s, y - 22.4 * s); };
+export const riding = (p, x, y, s, cloth, draw, more = {}) => { elephant(p, x, y, s, { cloth, ...more }); draw(x + 3 * s, y - 22.4 * s); };
 
 export const CHANDRAGUPTA = {
   // 지붕의 구멍으로 달빛이 그릇에 담긴 풀집
