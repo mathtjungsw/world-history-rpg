@@ -46,8 +46,11 @@ test('지역: 모든 열전이 한 지역에만 들고, 확대한 지도의 땅 
     }
   }
   for (const one of chronicles) {
-    const { lon, lat } = one.home;
-    const found = REGIONS.filter(({ box: [west, south, east, north] }) => lon >= west && lon <= east && lat >= south && lat <= north);
+    const { lon, lat, region } = one.home;
+    const found = REGIONS.filter(({ id, view, box }) => {
+      const [west, south, east, north] = region ? view : box;
+      return (!region || id === region) && lon >= west && lon <= east && lat >= south && lat <= north;
+    });
     assert.equal(found.length, 1, one.name);
     assert.equal(regionOf(one), found[0]);
     const { view: [west, south, east, north], rows, land } = found[0];

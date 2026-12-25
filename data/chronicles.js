@@ -52,6 +52,7 @@ import { steps as shapurSteps } from './scenario-shapur.js';
 import { steps as yuefeiSteps } from './scenario-yuefei.js';
 import { steps as suvorovSteps } from './scenario-suvorov.js';
 import { steps as baiqiSteps } from './scenario-baiqi.js';
+import { steps as nurhaciSteps } from './scenario-nurhaci.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -820,5 +821,19 @@ export const chronicles = [
     note: '미현의 군사로 나와 이궐에서 두 나라를 깨뜨리고, 초나라의 서울을 빼앗고, 장평에서 조나라의 온 군대를 에워싼 장군의 이야기. 전투는 모두 백기가 이끌었다고 적힌 싸움이다. 기록이 한 줄뿐인 곳이 많아 적장의 이름과 싸움의 모습은 각색이 많다. 항복한 군사를 죽인 일과 마지막 말도 숨기지 않고 담았다. 벤 머리의 수는 부풀었을 수 있다. 태어난 해는 알려지지 않아 연대표의 시작은 어림한 것이다.',
     saveKey: 'yeoljeon-baiqi',
     steps: baiqiSteps,
+  },
+  {
+    id: 'nurhaci',
+    name: '누르하치',
+    years: '1559~1626년',
+    life: [1559, 1626],
+    home: { name: '허투알라', lon: 124.8, lat: 41.7, region: 'china' },
+    era: '16~17세기, 만주의 여진과 후금',
+    place: '구러산, 울라, 사르후, 선양과 랴오양, 영원',
+    about: '갑옷 열세 벌로 일어나 여진을 하나로 모으고 후금을 세웠다. 청나라의 시조다.',
+    side: 'manju',
+    note: '할아버지와 아버지를 잃은 스물다섯 살 청년이 갑옷 열세 벌로 일어나, 아홉 부족을 깨뜨리고 명나라의 네 길 대군을 하나씩 무너뜨리는 이야기. 전투는 모두 누르하치가 직접 싸웠거나 그 자리에서 이끌었다고 적힌 싸움이다. 실록은 이긴 쪽이 적은 책이라 적의 수가 부풀었을 수 있다. 강홍립과 조선 군사의 일, 아우와 맏아들의 죽음, 랴오둥 백성의 괴로움도 이야기로 담았다. 이름이 전하지 않는 성의 대장과 의원, 장사꾼은 지은 사람이다.',
+    saveKey: 'yeoljeon-nurhaci',
+    steps: nurhaciSteps,
   },
 ];
