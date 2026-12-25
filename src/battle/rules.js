@@ -204,6 +204,11 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 아부 무슬림 편. 747~754년. 메르브의 예멘계 아랍 사람은 벨리사리우스 편의 arab을 쓴다
+  abbasid: { name: '아바스' },
+  umayyad: { name: '우마이야' },
+  sogd: { name: '소그드' },
+  syria: { name: '시리아' },
   // 수레나 편. 기원전 55~53년. 파르티아는 샤푸르 편의 parthia를, 로마는 카이사르 편의 rome을, 알카우도니오스는 벨리사리우스 편의 arab을 그대로 쓴다
   mithrid: { name: '미트리다테스군' },
   osroene: { name: '오스로에네' },

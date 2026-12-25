@@ -123,6 +123,11 @@ export const INK = {
   // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
   catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
   poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
+  // 아부 무슬림 편. 검은 옷의 아바스, 흰 깃발의 우마이야, 보랏빛 비단의 소그드, 구릿빛 시리아군
+  abbasid: ramp('08080e 1a1a24 2e2e3c 4a4a5c 7c7c90 c4c4d2'),
+  umayyad: ramp('38322a 6c6454 a2987e d0c6a8 ece6d0 fffef6'),
+  sogd: ramp('1c1034 38225e 583692 7c58ba aa8cdc dccff6'),
+  syria: ramp('30140a 602c14 944a22 c07038 e2a270 f8dcc2'),
   // 수레나 편. 올리브 빛 미트리다테스군, 흙벽돌 빛 오스로에네, 석류 빛 아르메니아
   mithrid: ramp('20260e 3e481c 626e2c 8c9a48 bcc67e e8ecc2'),
   osroene: ramp('341a10 64341e 96542e c07e4c e2b288 f6e2cc'),
