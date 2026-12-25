@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편, 김유신 편, 계백 편, 을지문덕 편, 강감찬 편, 시몬 볼리바르 편, 술레이만 편, 벨리사리우스 편, 티무르 편, 쩐흥다오 편, 바부르 편, 도요토미 히데요시 편, 허레이쇼 넬슨 편, 투트모세 3세 편, 락슈미바이 편, 관중 편, 키루스 2세 편, 찬드라굽타 편, 카롤루스 대제 편, 주원장 편, 순디아타 케이타 편, 파차쿠티 편, 아슈르바니팔 편, 자야바르만 7세 편, 샤푸르 1세 편, 악비 편, 수보로프 편, 백기 편, 누르하치 편, 곽거병 편, 척계광 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편, 김유신 편, 계백 편, 을지문덕 편, 강감찬 편, 시몬 볼리바르 편, 술레이만 편, 벨리사리우스 편, 티무르 편, 쩐흥다오 편, 바부르 편, 도요토미 히데요시 편, 허레이쇼 넬슨 편, 투트모세 3세 편, 락슈미바이 편, 관중 편, 키루스 2세 편, 찬드라굽타 편, 카롤루스 대제 편, 주원장 편, 순디아타 케이타 편, 파차쿠티 편, 아슈르바니팔 편, 자야바르만 7세 편, 샤푸르 1세 편, 악비 편, 수보로프 편, 백기 편, 누르하치 편, 곽거병 편, 척계광 편, 유유 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 코드 생성 도트다. 맵 타일과 유닛은 96×96, 이야기 배경과 초상화는 384×384(4배)로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,16 +12,28 @@
 
 ## 작업 기록
 
+### 2026-12-25 Claude: 유유 편, 연대보기의 간격
+
+- 브랜치: `claude/liuyu` (아직 main에 병합하지 않았다)
+- 새 파일: data/scenario-liuyu.js, data/battles/liuyu/의 kit.js·sea.js·rise.js·yan.js·river.js·west.js, data/stories/liuyu/의 rise.js·north.js·throne.js, data/bios/liuyu.js, src/art/의 portraits-liuyu.js·scenes-liuyu.js·units-liuyu.js
+- 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, src/battle/rules.js(새 진영 넷), src/ui/atlas.js와 style.css(연대보기), src/art/의 headgear.js, units.js, heroes.js, palette.js, portraits.js, scenes.js, portraits-huoqubing.js·portraits-qijiguang.js·scenes-qijiguang.js(그림 도구를 함께 쓰도록 export만 더함), tests/의 scenario.test.js(저장 이름)·art.test.js(성)·atlas.test.js(연대보기), sw.js, 문서 네 개
+- 사용자 요청: 유유 편을 만든다. 연대보기에서 세기마다 간격이 다른 것을 같은 길이로 바꾼다.
+- 내용: 전투 31개와 이야기 30개, 소개와 초상화 86명, 배경 30종, 전용 전투 그림과 깃발, 네 진영의 투구와 모자.
+- 연대보기: 모든 세기를 100픽셀로 하고 막대는 태어난 해와 죽은 해에 그대로 맞춘다. 이름은 한 줄로 세워 선으로 잇는다. 이름은 제 해에서 많아야 71픽셀 밀리고, 전체 길이는 5868픽셀에서 3400픽셀로 줄었다.
+- 난이도: 추천 구성으로 자동 전투를 돌리면 5~9번 지고 이긴다(기준 5~9번).
+- 검증: `node --test`의 시험 199개가 모두 통과했다(나누어 돌렸다). 화면을 띄워 전투 31개를 이야기와 함께 자동 전투로 모두 이기고 유유를 레벨 1로 얻는 것까지 확인했다. 도감과 지도보기, 연대보기도 화면으로 보았다. 기존 지형과 유닛 그림 13764장은 main과 한 점도 다르지 않다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+
 ### 2026-12-25 Claude: 척계광 편
 
-- 브랜치: `claude/qijiguang` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/qijiguang`. 사용자가 배포를 승인해 PR #66을 main에 병합했다(병합 커밋 769907d). 공개 주소의 파일 784개가 main과 같은 것을 확인했다.
 - 새 파일: data/scenario-qijiguang.js, data/battles/qijiguang/의 kit.js·first.js·taizhou.js·fujian.js·pinghai.js·xianyou.js·island.js·north.js, data/stories/qijiguang/의 sea.js·south.js·wall.js, data/bios/qijiguang.js, src/art/의 portraits-qijiguang.js·scenes-qijiguang.js·units-wokou.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, src/battle/rules.js(새 진영 둘), src/art/의 headgear.js, units.js, heroes.js, castles.js(새 성 둘), palette.js, portraits.js, scenes.js, portraits-nurhaci.js·scenes-nurhaci.js·scenes-huoqubing.js(그림 도구를 함께 쓰도록 export만 더함), tests/의 scenario.test.js(저장 이름)·art.test.js(새 성), sw.js, 문서 네 개
 - 사용자 요청: 척계광 편을 만든다.
 - 내용: 전투 34개와 이야기 30개, 소개와 초상화 82명, 배경 30종, 전용 전투 그림과 깃발, 왜구와 해적의 모자, 왜구의 소굴과 만리장성.
 - 난이도: 추천 구성으로 자동 전투를 돌리면 5~9번 지고 이긴다(기준 5~9번).
 - 검증: `node --test`의 시험 197개가 모두 통과했다(나누어 돌렸다). 화면을 띄워 전투 34개를 이야기와 함께 자동 전투로 모두 이기고 척계광을 레벨 1로 얻는 것까지 확인했다. 도감과 지도보기, 연대보기도 화면으로 보았다. 기존 지형과 유닛 그림 13596장은 main과 한 점도 다르지 않다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
 
 ### 2026-12-25 Claude: 곽거병 편
 

@@ -89,6 +89,8 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 .timeline { width: 100%; max-width: 420px; margin: 8px auto; }
 .timeline p { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(217, 191, 148, 0.25); }
 .timeline p span { position: absolute; top: -9px; left: 0; padding-right: 6px; background: #28120f; font-size: 12px; color: #d9bf94; }
+.timeline svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.timeline polyline { fill: none; stroke: rgba(255, 212, 94, 0.55); stroke-width: 1; }
 .timeline i { position: absolute; width: 6px; border-radius: 3px; background: #ffd45e; }
 
 /* 출전 장수 고르기 */

@@ -8,7 +8,6 @@ const LABEL = 28;
 const TAP = 32; // 지도에서는 누르기 쉽게 조금 크게 한다.
 const GAP = 4;
 const DOT = 5;
-const ROUNDS = 200;
 const [WEST, EAST] = [-104, 150]; // 세계지도에서 보이는 경도
 const REACH = 32; // 누를 수 있는 가장 작은 크기. 한국처럼 작게 칠한 곳도 둘레까지 누를 수 있다.
 const WIDEST = 560;
@@ -303,43 +302,43 @@ export function showRegion(root, region, chronicles, pick) {
 
 const yearName = (year) => (year < 0 ? `기원전 ${-year}년` : `${year || 1}년`);
 
-const AXIS = 86;
-const NARROW = 300 - AXIS; // 가장 좁은 휴대폰에서 이름을 놓을 수 있는 너비
-const TIGHT = 3; // 이름 셋이 나란히 들어가는 사이
-const STRETCH = 1.15;
-// 연대표에서 한 사람이 차지하는 곳: 산 동안을 나타내는 막대와 그 오른쪽의 이름
-export const timelineParts = ({ x, y, w, life }) => [{ x, y, w: 6, h: life }, { x: x + 10, y, w: w - 10, h: LABEL }];
-const clash = (box, other) => timelineParts(other).find((there) => timelineParts(box).some((here) => overlaps(here, there, TIGHT)));
+const AXIS = 78;
+const BAR = 6; // 산 동안을 나타내는 막대의 너비
+const LANE = BAR + 3; // 막대와 막대 사이
+const APART = LABEL + 3; // 이름과 이름 사이
+const LEAD = 22; // 막대와 이름을 잇는 선이 지나갈 자리
 
-// 태어난 해 순서로 위에서 아래로 놓는다. 같은 때를 산 사람은 옆으로 나란히 둔다.
-// 좁은 화면을 넘칠 만큼 사람이 몰린 세기는 그 세기만 길게 늘린다.
-export function layoutTimeline(chronicles, scale = 0.45) {
-  const start = Math.floor(Math.min(...chronicles.map(({ life }) => life[0])) / 100);
-  const end = Math.ceil(Math.max(...chronicles.map(({ life }) => life[1])) / 100);
-  const tall = Array.from({ length: end - start }, () => 100 * scale);
-  const place = (year) => {
-    const at = year / 100 - start;
-    return Math.round(tall.reduce((sum, one, i) => sum + one * Math.min(1, Math.max(0, at - i)), 0));
-  };
-  // 같은 해에 태어났으면 짧은 이름을 먼저 놓아 뒷사람의 막대가 멀리 밀리지 않게 한다.
-  const sorted = [...chronicles].sort((a, b) => a.life[0] - b.life[0] || labelWidth(labelOf(a)) - labelWidth(labelOf(b)));
-  for (let round = 0; ; round++) {
-    const names = [];
-    for (const one of sorted) {
-      const y = place(one.life[0]);
-      const life = Math.max(6, place(one.life[1]) - y);
-      const box = { x: 0, y, w: labelWidth(labelOf(one)) + 10, h: Math.max(LABEL, life), life };
-      for (let hit; (hit = names.map((other) => clash(box, other)).find(Boolean));) box.x = hit.x + hit.w + TIGHT;
-      names.push({ ...box, one });
+// 태어난 해 순서로 위에서 아래로 놓는다. 어느 세기든 길이가 같고, 막대는 산 동안 그대로다.
+// 이름은 한 줄로 세우고, 겹치면 서로 조금씩 밀어서 저마다 태어난 해에 되도록 가깝게 둔다.
+export function layoutTimeline(chronicles, scale = 1) {
+  const start = Math.floor(Math.min(...chronicles.map(({ life }) => life[0])) / 100) * 100;
+  const end = Math.ceil(Math.max(...chronicles.map(({ life }) => life[1])) / 100) * 100;
+  const place = (year) => Math.round((year - start) * scale);
+  const lanes = []; // 줄마다 마지막 막대가 끝나는 곳
+  const names = [...chronicles].sort((a, b) => a.life[0] - b.life[0] || a.life[1] - b.life[1]).map((one) => {
+    const top = place(one.life[0]);
+    const life = Math.max(BAR, place(one.life[1]) - top);
+    const free = lanes.findIndex((bottom) => bottom + BAR <= top);
+    const lane = free < 0 ? lanes.length : free;
+    lanes[lane] = top + life;
+    return { one, top, life, lane: lane * LANE, w: labelWidth(labelOf(one)), h: LABEL };
+  });
+  // 붙어 있는 이름끼리 한 무리로 묶고, 무리마다 바라는 자리의 가운데에 놓는다.
+  const groups = [];
+  names.forEach(({ top }, i) => {
+    groups.push({ from: i, count: 1, sum: top - i * APART });
+    while (groups.length > 1 && groups.at(-1).sum / groups.at(-1).count < groups.at(-2).sum / groups.at(-2).count) {
+      const { count, sum } = groups.pop();
+      groups.at(-1).count += count;
+      groups.at(-1).sum += sum;
     }
-    const crowded = names.find(({ x, w }) => x + w > NARROW);
-    if (crowded && round < ROUNDS) {
-      tall[Math.floor(crowded.one.life[0] / 100) - start] *= STRETCH;
-      continue;
-    }
-    const years = tall.map((_, i) => i).concat(tall.length).map((i) => ({ year: (start + i) * 100, y: place((start + i) * 100) }));
-    return { names, years, height: Math.max(years.at(-1).y, ...names.map(({ y, h }) => y + h)) };
+  });
+  const x = lanes.length * LANE + LEAD;
+  for (const { from, count, sum } of groups) {
+    for (let i = from; i < from + count; i += 1) Object.assign(names[i], { x, y: Math.round(Math.max(0, sum / count) + i * APART) });
   }
+  const years = Array.from({ length: (end - start) / 100 + 1 }, (_, i) => ({ year: start + i * 100, y: place(start + i * 100) }));
+  return { names, years, height: Math.max(years.at(-1).y, names.at(-1).y + LABEL) };
 }
 
 export function showTimeline(root, chronicles, pick) {
@@ -347,6 +346,12 @@ export function showTimeline(root, chronicles, pick) {
   const sheet = document.createElement('div');
   sheet.className = 'timeline';
   sheet.style.height = `${height + 12}px`;
+  const leads = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  leads.append(...names.map(({ lane, top, x, y }) => {
+    const lead = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+    lead.setAttribute('points', [[lane + BAR, top + 1], [x - LEAD + 2, top + 1], [x, y + LABEL / 2]].map(([a, b]) => `${AXIS + a},${b}`).join(' '));
+    return lead;
+  }));
   sheet.append(...years.map(({ year, y }) => {
     const line = document.createElement('p');
     const text = document.createElement('span');
@@ -354,10 +359,10 @@ export function showTimeline(root, chronicles, pick) {
     line.style.top = `${y}px`;
     line.append(text);
     return line;
-  }), ...names.flatMap(({ one, x, y, w, life }) => {
+  }), leads, ...names.flatMap(({ one, x, y, w, h, lane, top, life }) => {
     const bar = document.createElement('i');
-    Object.assign(bar.style, { left: `${AXIS + x}px`, top: `${y}px`, height: `${life}px` });
-    return [bar, makeName(one, { x: AXIS + x + 10, y, w: w - 10, h: LABEL }, pick)];
+    Object.assign(bar.style, { left: `${AXIS + lane}px`, top: `${top}px`, height: `${life}px` });
+    return [bar, makeName(one, { x: AXIS + x, y, w, h }, pick)];
   }));
   root.replaceChildren(sheet);
 }

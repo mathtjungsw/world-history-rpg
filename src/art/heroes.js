@@ -1434,6 +1434,40 @@ function huoqubing(p, team) {
   p.paint(limb(53, 43, 4.8, 65, 41, 3.8), INK.black, { tone: 1.4, detail: huoBlack }).paint(limb(62, 41, 3.8, 66, 40, 3.8), INK.rome, { tone: 0.7 }).paint(ellipse(69, 38.6, 3.5, 3.3), INK.skin, { tone: 0.6 });
 }
 
+// ---- 유유: 이마가 뾰족한 은빛 투구와 뒤로 날리는 큰 붉은 깃, 두 판을 이은 갑옷과 붉은 목도리, 짚신을 삼던 삼베 띠, 두 손으로 휘두르는 자루 긴 칼(장도)
+// 긴 칼을 휘둘러 여럿을 죽였다는 것은 『송서』에 나온다. 투구와 갑옷은 남북조의 벽돌 그림에서 떠올린 게임용 각색이다.
+
+function liuyuHead(p) {
+  p.paint(curve([[30, 25], [20, 34], [17, 50], [26, 56], [38, 51], [38, 38], [41, 27]]), INK.steel, { tone: 0.2, detail: (x, y) => (Math.floor(y - x * 0.25) % 6 < 1 ? -1.4 : 0.2) });
+  face(p);
+  p.paint(limb(49, 42, 1.7, 43, 46, 1.2), INK.hair).paint(limb(57, 42, 1.7, 64, 45, 1.2), INK.hair);
+  beard(p, [[50, 47], [60, 47], [59, 54], [55, 58], [51, 54]]);
+  for (const [d, tone] of [[7, 0.2], [0, 1]]) p.paint(curve([[47, 5 + d * 0.4], [38, -6 + d], [23, -8 + d], [8, 2 + d], [1, 20 + d], [14, 11 + d], [30, 7 + d], [45, 10 + d * 0.4]]), INK.rome, { tone, detail: plumeLine });
+  p.paint(curve([[27, 28], [28, 14], [38, 5], [49, 2], [62, 6], [69, 16], [70, 25], [61, 23], [54, 30], [45, 24]]), INK.steel, { tone: 1.1, detail: (x) => (Math.floor(x) % 9 === 0 ? -1.2 : 0.2) });
+  p.paint(limb(28, 27, 2.2, 45, 24, 2), INK.bronze, { tone: 1.1 }).paint(limb(45, 24, 2, 54, 30, 2), INK.bronze, { tone: 1.2 }).paint(limb(54, 30, 2, 70, 24, 2), INK.bronze, { tone: 0.9 });
+  p.paint(limb(51, 4, 1.8, 54, 26, 1.8), INK.bronze, { tone: 1.2 }).paint(ellipse(50, 2, 3.8, 3.4), INK.bronze, { tone: 1.3 }).paint(ellipse(54, 18, 3.4, 4.2), INK.rome, { tone: 1.3 });
+}
+function liuyuBody(p, team) {
+  // 등 뒤로 날리는 붉은 목도리 자락
+  p.paint(curve([[36, 48], [24, 52], [10, 50], [2, 58], [12, 60], [6, 68], [20, 66], [34, 58]]), INK.rome, { tone: 0.7, detail: plumeLine });
+  body(p, team, INK.steel);
+  p.paint(shape([[37, 52], [61, 52], [63, 67], [35, 67]], { round: 0.15 }), INK.steel, { tone: 1, detail: (x, y) => (Math.floor(y) % 5 === 0 || Math.floor(x + (Math.floor(y / 5) % 2) * 3) % 6 === 0 ? -1.3 : 0.3) });
+  for (const x of [40, 58]) p.paint(limb(x, 47, 2, x, 54, 2), INK.leather, { tone: 0.9 }).paint(ellipse(x, 55, 1.6, 1.6), INK.bronze, { tone: 1.3 });
+  p.paint(limb(34, 67, 2.8, 63, 67, 2.8), INK.sand, { tone: 0.9, detail: (x) => (Math.floor(x) % 4 < 2 ? -0.9 : 0.3) }).paint(limb(40, 68, 1.8, 37, 78, 1.4), INK.sand, { tone: 0.8 });
+  p.paint(limb(37, 48, 3.8, 61, 48, 3.8), INK.rome, { tone: 1, detail: plumeLine });
+}
+function liuyu(p, team) {
+  legs(p);
+  liuyuBody(p, team);
+  liuyuHead(p);
+  // 두 손으로 쥔 자루 긴 칼. 어깨 위로 비스듬히 치켜든다
+  p.paint(limb(47, 74, 2.2, 74, 46, 2.2), INK.leather, { tone: 0.9, detail: (x) => (Math.floor(x) % 5 === 0 ? -1.2 : 0.2) }).paint(ellipse(46, 75, 3, 3), INK.bronze, { tone: 1.2 });
+  p.paint(curve([[72, 45], [80, 28], [86, 10], [88, -7], [95, 6], [95, 24], [88, 40], [79, 50]]), INK.steel, { tone: 1.3 }).line(INK.steel, 1, 77, 45, 89, 14, 1.4).paint(limb(70, 43, 2.4, 80, 52, 2.4), INK.bronze, { tone: 1.2 });
+  arm(p, team, [36, 53], [55, 65]);
+  arm(p, team, [62, 53], [67, 54]);
+  for (const [x, y] of [[40, 57], [64, 57]]) p.paint(ellipse(x, y, 4.2, 4.2), INK.steel, { tone: 1 });
+}
+
 // ---- 척계광: 봉황 날개를 단 은빛 투구와 붉은 술, 푸른 안감을 댄 붉은 전포, 범 얼굴을 그린 등나무 방패(등패), 높이 든 긴 칼, 등에 꽂은 붉은 깃발
 // 등패와 긴 칼은 『기효신서』에 그려진 것이고, 투구와 전포는 게임용 각색이다.
 
@@ -2871,6 +2905,15 @@ export const HEROES = {
     },
     // 관군후의 으뜸 관(冠)을 줄인 글자
     flag: { ink: INK.black, edge: INK.rome, mark: ['.........', '#########', '#.......#', '..#####..', '.........', '.#######.', '...#.#...', '...#.#...', '..#..#...', '.#...#..#', '#.....##.'] },
+  },
+  liuyu: {
+    draw: liuyu,
+    bust(p, team) {
+      liuyuBody(p, team);
+      liuyuHead(p);
+    },
+    // 그가 세운 나라 이름 송(宋)
+    flag: { ink: INK.beifu, edge: INK.rome, mark: ['....#....', '#########', '#...#...#', '....#....', '.#######.', '....#....', '...###...', '..#.#.#..', '.#..#..#.', '#...#...#', '....#....'] },
   },
   qijiguang: {
     draw: qijiguang,
