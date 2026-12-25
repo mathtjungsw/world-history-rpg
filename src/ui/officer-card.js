@@ -1,3 +1,4 @@
+import { EXP } from '../battle/growth.js';
 import { fillArt, portraitName } from '../art/index.js';
 import { TACTICS, TYPES } from '../battle/rules.js';
 
@@ -25,8 +26,55 @@ export function makeCard(tag, unit, badge) {
     small.textContent = note;
     return small;
   }));
+  if (unit.general && unit.growth) text.append(experienceMeter(unit));
   const mark = document.createElement('em');
   mark.textContent = badge;
   card.append(canvas, text, mark);
   return card;
+}
+
+
+export function experienceMeter(unit) {
+  const meter = document.createElement('span');
+  meter.className = 'xp-meter';
+  const bar = document.createElement('progress');
+  bar.max = EXP.level;
+  bar.value = unit.exp;
+  bar.setAttribute('aria-label', unit.name + ' 경험치');
+  meter.append('경험치 ' + unit.exp + '/' + EXP.level, bar, '다음 레벨까지 ' + (EXP.level-unit.exp));
+  return meter;
+}
+
+export function showGrowth(dialog, rows) {
+  dialog.querySelector('.growth-list')?.remove();
+  if (!rows.length) return;
+  const list = document.createElement('section');
+  list.className = 'growth-list';
+  const heading = document.createElement('h3');
+  heading.textContent = '장수 성장 · ' + rows.length + '명';
+  list.append(heading);
+  rows.sort((a,b) => (b.unit.level-b.from) - (a.unit.level-a.from) || b.exp-a.exp);
+  for (const {unit, from, exp} of rows) {
+    const item = document.createElement('article');
+    const portrait = document.createElement('canvas');
+    portrait.setAttribute('aria-hidden','true');
+    fillArt(portrait, portraitName(unit), ART_SIZE);
+    const title = document.createElement('strong');
+    const levels = unit.level - from;
+    title.textContent = unit.name + ' · 레벨 ' + from + (levels ? ' → ' + unit.level : '');
+    const gain = document.createElement('b');
+    gain.textContent = '경험치 +' + exp;
+    item.append(portrait, title, gain, experienceMeter(unit));
+    if (levels) {
+      item.className = 'promoted';
+      const stats = document.createElement('small');
+      const labels = { troops:'최대 병력', attack:'공격', defense:'방어', intellect:'지력' };
+      stats.textContent = Object.entries(labels).filter(([key]) => unit.growth[key])
+        .map(([key,label]) => label + ' +' + unit.growth[key]*levels).join(' · ');
+      item.append(stats);
+    }
+    list.append(item);
+  }
+  dialog.querySelector('#again').before(list);
+  list.scrollTop = 0;
 }

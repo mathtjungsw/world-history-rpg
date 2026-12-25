@@ -54,13 +54,17 @@ export const rosterOf = (state) => Object.fromEntries(
 );
 
 // 이번 전투에서 얻은 경험치. roster는 전투를 시작할 때의 장수들이다.
-export const expGained = (state, roster = {}) => state.units.filter((unit) => canLearn(state, unit))
-  .map(({ id, officer, name, level, exp }) => {
+export const growthReport = (state, roster = {}) => state.units.filter((unit) => canLearn(state, unit))
+  .map((unit) => {
+    const { id, officer, level, exp } = unit;
     const from = state.start.find((one) => one.id === id).level;
     const before = roster[officer]?.level === from ? roster[officer].exp : 0;
-    return { name, exp: (level - from) * EXP.level + exp - before };
+    return { unit, from, exp: (level - from) * EXP.level + exp - before };
   })
   .filter(({ exp }) => exp > 0);
+
+export const expGained = (state, roster) => growthReport(state, roster)
+  .map(({unit, exp}) => ({ name:unit.name, exp }));
 
 // 이번 전투에서 오른 레벨
 export const levelUps = (state) => state.units
