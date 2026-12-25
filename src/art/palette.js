@@ -123,6 +123,9 @@ export const INK = {
   // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
   catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
   poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
+  // 얀 소비에스키 편. 풀빛 도는 청록 크림 칸국, 짙은 남보라 코사크
+  krym: ramp('06281e 0e4a36 1c7256 38a07c 7cd0ae d2f2e4'),
+  kozak: ramp('12143c 262a68 404a9a 6674c6 a2aee6 e0e6fc'),
   // 구스타브 아돌프 편. 스웨덴의 푸른빛, 덴마크의 빨강, 짙은 풀빛 러시아, 진홍 폴란드, 검은 금빛 황제군, 보랏빛 가톨릭 동맹, 붉은 흙빛 에스파냐
   vasa: ramp('04203c 0a3c6c 0f62a4 2a8ed0 74bcea cfeafa'),
   oldenburg: ramp('3a0606 6e1010 a81e1c d83c34 f2837a fdd6d0'),

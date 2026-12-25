@@ -2627,6 +2627,49 @@ function gustav(p, team) {
   p.paint(limb(52, 43, 4.6, 63, 39, 3.6), INK.sand, { tone: 0.8 }).paint(limb(62, 39.4, 3.6, 65, 38, 3.4), INK.snow, { tone: 0.9 }).paint(ellipse(67, 37, 3.2, 3.2), INK.leather, { tone: 0.9 });
 }
 
+// ---- 얀 소비에스키: 왜가리 깃을 꽂은 검은담비 모자, 두툼한 콧수염과 넉넉한 몸, 하늘빛 겉옷에 걸친 표범 가죽, 등에 진 깃털 날개, 굽은 칼, 밤색 말
+// 빈에서 입은 하늘빛 옷과 밤색 말, 곁에서 창끝에 들린 깃털 표지는 살방디의 책을 따랐다. 표범 가죽과 날개는 후사르의 차림이고 생김새는 게임용 각색이다.
+function sobieskiWing(p) {
+  p.paint(limb(27, 62, 1.9, 13, 6, 1.9), INK.leather, { tone: 0.6 });
+  for (let i = 0; i < 7; i += 1) p.paint(curve([[26 - i * 1.7, 56 - i * 7.6], [15 - i * 1.5, 56 - i * 7.6], [6 - i * 0.3, 48 - i * 7.4], [15 - i * 1.5, 47 - i * 7.6]]), i % 2 ? INK.snow : INK.cream, { tone: 0.8, detail: plumeLine });
+}
+function sobieskiHead(p) {
+  p.paint(ellipse(49, 33.4, 18.4, 16.4), INK.pale, { tone: 0.5, contrast: 2.4 });
+  for (const x of [48, 59]) p.dot(INK.hair, -1, x - 1, 32, 6, 8).dot(INK.cream, 4, x, 33, 4, 6).dot(INK.umber, 2, x + 1, 33, 3, 5).dot(INK.hair, -1, x + 2, 35, 1, 2).line(INK.hair, 0, x - 1, 28.8, x + 5, 29.6, 2.4);
+  // 양쪽으로 늘어진 두툼한 콧수염
+  p.paint(curve([[56, 40.6], [48, 39.6], [40, 42], [36, 48.6], [42, 46.6], [50, 45.4], [56, 44.4]]), INK.hair, { tone: 0.8 }).paint(curve([[56, 40.6], [63, 39.4], [69, 42.4], [70, 49], [65, 46], [60, 45], [56, 44.4]]), INK.hair, { tone: 0.8 });
+  // 왜가리 깃과 붉은 보석
+  p.paint(curve([[61, 12], [57, 4], [59, -3], [67, -6], [77, -2], [74, 5], [67, 11]]), INK.snow, { tone: 1, detail: plumeLine });
+  p.paint(curve([[30, 18], [33, 6], [44, 0], [57, 1], [65, 8], [67, 17], [48, 14]]), INK.rzecz, { tone: 0.8 });
+  p.paint(curve([[25, 30], [24, 19], [38, 13], [58, 11], [72, 15], [74, 26], [59, 23.6], [40, 27]]), INK.umber, { tone: 0.5, detail: (x, y) => (Math.floor(x * 1.7 + y) % 4 === 0 ? -1.1 : 0.4) });
+  p.paint(ellipse(63, 16, 4, 4), INK.bronze, { tone: 1.2 }).paint(ellipse(63, 16, 2, 2), INK.rome, { tone: 1.4 });
+}
+function sobieskiBody(p, team) {
+  p.paint(curve([[33, 47], [63, 47], [68, 58], [72, 77], [60, 80], [48, 75], [37, 80], [24, 77], [28, 58]]), INK.water, { tone: 0.9 });
+  for (const y of [54, 59, 64]) p.paint(limb(47, y, 1, 58, y, 1), INK.bronze, { tone: 1.3 });
+  // 비스듬히 두른 표범 가죽
+  p.paint(curve([[33, 46], [47, 47], [44, 58], [38, 72], [27, 76], [25, 62]]), INK.sand, { tone: 0.8 });
+  for (const [x, y] of [[36, 52], [42, 54], [32, 59], [38, 62], [30, 68], [35, 71]]) p.paint(ellipse(x, y, 2, 1.7), INK.hair, { tone: 0.3 });
+  p.paint(curve([[27, 68], [48, 71], [70, 67.4], [71, 73], [48, 76.6], [26, 74]]), team, { tone: 0.8 }).paint(ellipse(52, 73, 3.2, 2.8), INK.bronze, { tone: 1.2 });
+}
+const sobieskiSabre = (p, [x, y], s = 1) => p.paint(curve([[x - 1, y - 2], [x + 4 * s, y - 14 * s], [x + 13 * s, y - 29 * s], [x + 22 * s, y - 36 * s], [x + 17 * s, y - 24 * s], [x + 8 * s, y - 10 * s], [x + 3, y]]), INK.steel, { tone: 1.3 }).paint(limb(x - 4, y - 2.4, 1.5, x + 6, y + 1.2, 1.5), INK.bronze, { tone: 1.2 });
+function sobieski(p, team) {
+  p.place(0.8, 1, 5);
+  sobieskiWing(p);
+  p.place();
+  horse(p, team, INK.leather, { mane: INK.hair, cloth: team });
+  for (let i = 0; i < 6; i += 1) p.paint(limb(29 + i * 4.8, 69, 1, 28.6 + i * 4.8, 74, 1), INK.bronze, { tone: 1.2 });
+  p.place(0.76, 4, 1);
+  sobieskiBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 4.8, 48, 62, 4), team, { tone: 0.4 }).paint(limb(48, 61, 4, 49, 67, 3.4), INK.yellow, { tone: 0.6 }).paint(ellipse(51, 69, 5, 2.8), INK.yellow, { tone: 0.4 });
+  p.place(0.76, 4, 4);
+  sobieskiHead(p);
+  p.place();
+  sobieskiSabre(p, [67, 38], 0.86);
+  p.paint(limb(52, 44, 4.8, 63, 41, 3.8), INK.water, { tone: 1.2 }).paint(ellipse(66, 38.6, 3.4, 3.4), INK.pale, { tone: 0.6 });
+}
+
 // ---- 이츠코아틀: 붉은 깃 모자에 두른 초록 깃과 터키석 관, 등에 진 금빛 작은 북, 금 조개를 단 붉은 깃옷, 흑요석 나무칼, 금테 방패, 흑요석 뱀 깃발
 // 붉은 깃 모자와 등에 진 북, 금 조개를 단 깃옷, 금테를 두른 방패는 사아군의 책에 적힌 왕의 싸움 차림을 따랐다. 생김새는 게임용 각색이다.
 
@@ -3401,6 +3444,18 @@ export const HEROES = {
     },
     // 한 사람이 두 개씩 든 횃불
     flag: { ink: INK.black, edge: INK.snow, mark: ['.#.....#.', '.##...##.', '##.....##', '###...###', '.#.....#.', '##.....##', '.#.....#.', '..#...#..', '...#.#...', '....#....', '...#.#...'] },
+  },
+  sobieski: {
+    draw: sobieski,
+    bust(p, team) {
+      sobieskiWing(p);
+      sobieskiBody(p, team);
+      sobieskiHead(p);
+      sobieskiSabre(p, [76, 48], 0.9);
+      p.paint(limb(63, 53, 6.4, 72, 51, 5.4), INK.water, { tone: 1.2 }).paint(ellipse(76, 48.6, 4.2, 4.2), INK.pale, { tone: 0.6 });
+    },
+    // 진홍 바탕에 둥근 방패. 소비에스키 집안의 문장 야니나를 본떴다.
+    flag: { ink: INK.rzecz, edge: INK.yellow, dots: INK.yellow, mark: ['.#######.', '#########', '##.....##', '##.....##', '##.....##', '##.....##', '##.....##', '.##...##.', '.###.###.', '..#####..', '....#....'] },
   },
   gustav: {
     draw: gustav,
