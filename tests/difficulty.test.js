@@ -8,9 +8,9 @@ import { startEvents } from '../src/battle/events.js';
 import { rosterOf } from '../src/battle/growth.js';
 import { createBattle } from '../src/battle/state.js';
 
-// 난이도 (사용자 확정): 자동 전투만 돌리면 10번 넘게 진 뒤에야 이긴다. 져도 경험치가 남아 결국은 이긴다.
-const LOSSES = 10;
-const PATIENCE = 45;
+// 난이도 (사용자 확정): 자동 전투만 돌리면 5번 넘게 진 뒤에야 이긴다(2026-12-24에 10번에서 낮추었다). 져도 경험치가 남아 결국은 이긴다.
+const LOSSES = 5;
+const PATIENCE = 9;
 
 function autoplay(data, roster) {
   const state = createBattle(data, officers, roster);

@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편, 김유신 편, 계백 편, 을지문덕 편, 강감찬 편, 시몬 볼리바르 편, 술레이만 편, 벨리사리우스 편, 티무르 편, 쩐흥다오 편, 바부르 편, 도요토미 히데요시 편, 허레이쇼 넬슨 편, 투트모세 3세 편, 락슈미바이 편, 관중 편, 키루스 2세 편, 찬드라굽타 편, 카롤루스 대제 편, 주원장 편, 순디아타 케이타 편, 파차쿠티 편, 아슈르바니팔 편, 자야바르만 7세 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
+- 유방 편, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편, 김유신 편, 계백 편, 을지문덕 편, 강감찬 편, 시몬 볼리바르 편, 술레이만 편, 벨리사리우스 편, 티무르 편, 쩐흥다오 편, 바부르 편, 도요토미 히데요시 편, 허레이쇼 넬슨 편, 투트모세 3세 편, 락슈미바이 편, 관중 편, 키루스 2세 편, 찬드라굽타 편, 카롤루스 대제 편, 주원장 편, 순디아타 케이타 편, 파차쿠티 편, 아슈르바니팔 편, 자야바르만 7세 편, 샤푸르 1세 편을 구현했다. 편마다 전투와 이야기를 이어서 하고 저장할 수 있으며, 열전을 끝까지 보면 그 주인공을 얻어 다른 열전에서 쓴다. 만난 장수는 도감에 모인다. 자동 전투와 장수의 경험치·레벨이 있다. 확정 방향은 IMPROVEMENTS.md에 있다. GitHub Pages 공개 배포를 마쳤다. 열전 선택 화면과 직접 저장하는 칸 세 개가 있다. 크롬에서 앱으로 설치할 수 있다.
 - 전투 방식은 격자 전술 SRPG로, 첫 열전은 유방이다. 테스트판(전투 3개와 홍문연)에서 시작해 일생 전체로 늘렸다.
 - 그래픽은 코드 생성 도트다. 맵 타일과 유닛은 96×96, 이야기 배경과 초상화는 384×384(4배)로 확정했다.
 - 96 픽셀 맵은 100%·50%·25% 확대·축소로 보여 주고, 웹 브라우저용 HTML/JavaScript 게임으로 GitHub Pages에 배포하기로 확정했다.
@@ -12,16 +12,37 @@
 
 ## 작업 기록
 
+### 2026-12-25 Claude: 샤푸르 1세 편
+
+- 브랜치: `claude/shapur` (아직 main에 병합하지 않았다)
+- 새 파일: data/scenario-shapur.js, data/battles/shapur/의 kit.js·prince.js·gordian.js·syria.js·valerian.js·palmyra.js, data/stories/shapur/의 young.js·rome.js·emperor.js, data/bios/shapur.js, src/art/의 portraits-shapur.js·scenes-shapur.js
+- 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, src/battle/rules.js(새 진영), src/art/의 heroes.js, headgear.js, units.js, palette.js, portraits.js, scenes.js, portraits-belisarius.js(옷과 모자 함수를 내보내기만 했다), tests/의 scenario.test.js·art.test.js, sw.js, 문서 네 개
+- 사용자 요청: 자야바르만 7세 편을 배포하고 샤푸르 1세 편을 만든다. 모든 왕조마다 적어도 한 편을 만들며 주인공이 꼭 왕일 필요는 없다.
+- 내용: 전투 17개와 이야기 27개, 소개와 초상화 67명, 배경 34종, 전용 전투 그림과 깃발, 파르티아·하트라·팔미라의 투구. 보관함(data/archive)에는 샤푸르가 이끈 전투가 없었다.
+- 난이도: 추천 구성으로 자동 전투를 돌리면 5~8번 지고 이긴다(새 기준 5~9번).
+- 검증: `node --test`의 시험 187개가 모두 통과했다(나누어 돌렸다). 화면을 띄워 전투 17개를 이야기와 함께 끝까지 돌려 샤푸르 1세를 레벨 1로 얻는 것까지 확인했다. 도감과 지도보기, 연대보기도 화면으로 보았다. 기존 지형과 유닛 그림 12447장은 main과 한 점도 다르지 않다.
+- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+
+### 2026-12-25 Claude: 난이도를 5번 기준으로 낮추기
+
+- 브랜치: `claude/shapur` (아직 main에 병합하지 않았다. 샤푸르 1세 편과 같은 브랜치의 첫 커밋이다)
+- 바꾼 파일: data/의 scenario*.js 전부(레벨), data/battles/의 liubei/jing.js·xiangyu/more.js·richard/crown.js·richard/march.js(적 배치), tests/difficulty.test.js, 문서 세 개
+- 사용자 요청: 난이도가 너무 높으니 자동 전투 기준을 10번에서 5번으로 낮춘다.
+- 내용: 열전 49편의 모든 전투 레벨을 다시 맞추었다. 자동 전투만 돌리면 전투마다 5~9번 지고 이긴다. 레벨만으로 맞지 않는 전투 여섯은 적의 배치를 조금 바꾸었다(DEVELOPMENT_PLAN.md의 난이도 절).
+- 알아 둘 것: 예전 기준으로 키운 진행 중 저장은 이미 레벨이 높아 남은 전투가 한동안 쉽다. 보관한 전투(data/archive)의 레벨은 바꾸지 않았다.
+- 검증: 난이도 시험은 추천 구성으로 5~9번인지 확인하며 모든 열전이 통과했다. 직접 조작은 사용자 결정에 따라 점검하지 않았다.
+- 남은 일: 배포 승인, 사람이 해 본 난이도 의견.
+
 ### 2026-12-24 Claude: 자야바르만 7세 편
 
-- 브랜치: `claude/jayavarman` (아직 main에 병합하지 않았다)
+- 브랜치: `claude/jayavarman` (PR #59로 main에 병합했고(67996ae) 공개 주소의 파일 689개가 main과 같은 것을 확인했다)
 - 새 파일: data/scenario-jayavarman.js, data/battles/jayavarman/의 kit.js·young.js·lake.js·champa.js, data/stories/jayavarman/의 exile.js·king.js·stone.js, data/bios/jayavarman.js, src/art/의 portraits-jayavarman.js·scenes-jayavarman.js·units-khmer.js
 - 바꾼 파일: data/officers.js, data/people.js, data/chronicles.js, data/bios.js, data/regions.js와 tools/make-regions.mjs(동남아시아 지역, 아주 좁은 지도의 짧은 이름), src/battle/rules.js(새 진영), src/ui/atlas.js, src/art/의 castles.js(크메르의 성), ships.js(긴 싸움배), heroes.js, units.js, palette.js, portraits.js, scenes.js, tests/의 scenario.test.js·art.test.js, sw.js, 문서 네 개
 - 사용자 요청: 아슈르바니팔 편을 배포하고, 세계의 왕조마다 한 편씩 만드는 여덟째 편으로 자야바르만 7세 편을 만든다.
 - 내용: 전투 7개와 이야기 20개, 새 인물과 초상화 50명, 배경 31종, 전용 전투 그림과 깃발, 크메르와 참파의 군사와 배, 얼굴 탑의 성. 보관함(data/archive)에는 자야바르만이 이끈 전투가 없었다.
 - 난이도: 추천 구성으로 자동 전투를 돌리면 14~22번 지고 이긴다(기준 10~45번). 직접 조작은 사용자 결정에 따라 점검하지 않았다.
 - 검증: `node --test`의 시험 186개가 모두 통과했다(나누어 돌렸다). 화면을 띄워 전투 7개를 이야기와 함께 끝까지 돌려 자야바르만 7세를 레벨 1로 얻는 것까지 확인했다. 도감과 지도보기, 연대보기도 화면으로 보았다. 기존 지형과 유닛 그림 12279장은 main과 한 점도 다르지 않다.
-- 남은 일: 배포 승인, 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
+- 남은 일: 실제 휴대폰 확인, 난이도 의견, 소개글 검토.
 
 ### 2026-12-24 Claude: 아슈르바니팔 편
 

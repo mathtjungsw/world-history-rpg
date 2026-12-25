@@ -271,7 +271,7 @@ export const brothersRaid = fight('두 아우의 침입', 'aquitaine', `
   f....rr......
   .....rr...f..`, {
   me: [['richard', 2, 4], ['mercadier', 2, 5]],
-  foe: [['geoffreyBrittany', 11, 4, 4, 'hold'], ['john', 11, 5, 2, 'hold'], ['cavalry', 9, 3], ['cavalry', 9, 5], ['infantry', 8, 2], ['infantry', 8, 6], ['spear', 9, 4], ['archer', 10, 3], ['archer', 10, 6], ['cavalry', 11, 1, 0, 'hold']],
+  foe: [['geoffreyBrittany', 11, 4, 4, 'hold'], ['john', 11, 5, 1, 'hold'], ['cavalry', 9, 3], ['cavalry', 10, 5], ['infantry', 8, 2], ['infantry', 8, 6], ['spear', 10, 4], ['cavalry', 11, 1, 0, 'hold']],
   name: '조프루아와 존의 편', names: { cavalry: '브르타뉴 기사' },
   size: [5, 6], spots: [[2, 3], [1, 4], [1, 5], [1, 3], [3, 4]], choose: COUNT,
   win: 'geoffreyBrittany john',
@@ -294,7 +294,7 @@ export const quercy = fight('케르시의 봄', 'aquitaine', `
   ......rr.....
   ..m...rrr....`, {
   me: [['richard', 2, 4], ['mercadier', 2, 3]],
-  foe: [['raymondToulouse', 11, 4, 4, 'hold'], ['cavalry', 9, 3], ['cavalry', 8, 5], ['spear', 9, 4], ['archer', 9, 2], ['archer', 9, 6], ['infantry', 10, 3], ['infantry', 10, 5], ['cavalry', 12, 1, 0, 'hold'], ['cavalry', 12, 7, 0, 'hold']],
+  foe: [['raymondToulouse', 11, 4, 4, 'hold'], ['cavalry', 9, 3], ['cavalry', 8, 5], ['spear', 9, 4], ['archer', 9, 6], ['infantry', 10, 3], ['infantry', 10, 5], ['cavalry', 12, 1, 0, 'hold'], ['cavalry', 12, 7, 0, 'hold']],
   name: '툴루즈',
   size: [5, 6], spots: [[2, 5], [1, 4], [1, 3], [1, 5], [3, 4]], choose: COUNT,
   win: 'raymondToulouse',

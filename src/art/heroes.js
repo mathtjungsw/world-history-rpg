@@ -850,6 +850,52 @@ function belisarius(p, team) {
   p.paint(limb(42, 45, 4.6, hand[0] - 5, hand[1] + 3, 3.6), INK.cream, { tone: 0.6 }).paint(ellipse(hand[0], hand[1], 3.4, 3.2), INK.skin, { tone: 0.6 });
 }
 
+// ---- 샤푸르 1세: 성벽 모양 금관 위의 공 모양 머리, 부풀린 옆머리와 뒤로 날리는 주름 띠, 묶은 수염, 겨눈 긴 창, 엉덩이에 술 공을 매단 말
+
+const crimped = (x, y) => (Math.floor(y + x * 0.35 + 60) % 4 === 0 ? -1.2 : 0.3);
+const woolly = (x, y) => Math.sin(x * 1.3 + Math.sin(y * 1.2) * 1.4) * Math.cos(y * 1.1) * 1.1;
+function shapurHead(p, team) {
+  // 뒤로 날리는 두 가닥 띠
+  for (const [dy, len] of [[0, 0], [11, 5]]) p.paint(curve([[30, 24 + dy * 0.6], [17, 17 + dy], [1 - len, 20 + dy], [-9 - len, 30 + dy], [-3, 35 + dy], [10, 31 + dy], [30, 32 + dy * 0.5]]), INK.snow, { tone: 0.7 - dy * 0.03, detail: (x) => (Math.floor(x + 60) % 4 === 0 ? -1.2 : 0.3) });
+  p.paint(curve([[33, 25], [21, 28], [15, 40], [18, 54], [29, 58], [38, 50], [38, 34]]), INK.hair, { tone: 0.4, detail: woolly });
+  face(p);
+  beard(p, [[40, 41], [48, 45], [56, 44], [66, 40], [65, 50], [60, 58], [56, 62], [50, 56], [45, 51]]);
+  p.paint(limb(54, 59, 2, 59, 58.4, 2), INK.bronze, { tone: 1.2 }).paint(ellipse(56.6, 64, 2.8, 3.2), INK.hair, { tone: 0.5 });
+  p.paint(limb(51, 42, 1.6, 44, 43.6, 1.1), INK.hair).paint(limb(57, 42, 1.6, 64.6, 43, 1.1), INK.hair);
+  p.paint(ellipse(48, -3, 12, 11.4), team, { tone: 0.8, detail: (x, y) => (Math.floor(x + y * 0.3 + 60) % 5 === 0 ? -1 : 0.3) }).paint(limb(41, 6, 2, 55, 6, 2), INK.snow, { tone: 0.8 });
+  for (const x of [32, 47, 62]) p.paint(shape([[x - 6, 21], [x - 6, 13], [x - 3.4, 13], [x - 3.4, 8], [x + 3.4, 8], [x + 3.4, 13], [x + 6, 13], [x + 6, 21]], { round: 0 }), INK.bronze, { tone: x < 40 ? 0.6 : 1 });
+  p.paint(curve([[26, 28], [27, 18], [48, 16], [69, 17], [70, 26], [56, 24], [40, 27]]), INK.bronze, { tone: 0.9 }); for (let x = 30; x < 69; x += 5.4) p.paint(ellipse(x, 24.8 - (x - 28) * 0.04, 1.7, 1.7), INK.snow, { tone: 1.1 });
+  p.paint(ellipse(55, 18.6, 3, 3), INK.rome, { tone: 1.2 }); p.paint(ellipse(34, 44, 2.3, 3), INK.bronze, { tone: 1.2 });
+}
+function shapurBody(p, team) {
+  p.paint(curve([[33, 65], [63, 65], [69, 79], [48, 81], [27, 79]]), team, { tone: 0.2, detail: crimped }).paint(limb(28, 79, 1.8, 68, 79, 1.8), INK.bronze, { tone: 1 });
+  p.paint(curve([[34, 47], [62, 47], [66, 58], [64, 70], [32, 70], [30, 58]]), INK.bronze, { tone: 0.4, detail: scales });
+  // 가슴에서 엇갈린 띠와 큰 단추, 진주 목걸이
+  p.paint(limb(37, 48, 2, 60, 68, 2), team, { tone: 0.9 }).paint(limb(60, 48, 2, 37, 68, 2), team, { tone: 0.7 }).paint(ellipse(48.6, 58, 4.4, 4.4), INK.bronze, { tone: 1.3 }).paint(ellipse(48.6, 58, 2, 2), INK.rome, { tone: 1.1 });
+  for (let k = -3; k <= 3; k += 1) p.paint(ellipse(49 + k * 3.4, 50 - Math.abs(k) * 0.9, 1.7, 1.7), INK.snow, { tone: 1.1 });
+  p.paint(limb(32, 69, 2.4, 64, 69, 2.4), INK.leather, { tone: 0.6 }).paint(ellipse(48, 69, 3, 2.8), INK.bronze, { tone: 1.2 });
+}
+function shapur(p, team) {
+  horse(p, team, INK.horse, { mane: INK.black, socks: INK.snow, cloth: INK.bronze });
+  // 이마의 갈기 묶음과 엉덩이에 사슬로 매단 술 공
+  p.paint(ellipse(77, 17, 4, 5.4, 14), team, { tone: 0.9 }).paint(limb(75, 23, 1.4, 80, 22, 1.4), INK.bronze, { tone: 1.1 });
+  p.line(INK.bronze, 4, 24, 52, 12, 62, 1); p.paint(ellipse(11, 69, 6, 7), team, { tone: 0.8, detail: woolly }).paint(limb(8, 62, 1.6, 14, 62, 1.6), INK.bronze, { tone: 1.2 });
+  for (const [x, y] of [[60, 66], [65, 61], [69, 55]]) p.paint(ellipse(x, y, 2.6, 2.6), INK.bronze, { tone: 1.2 }).paint(ellipse(x, y, 1.1, 1.1), INK.rome, { tone: 1.2 });
+  p.place(0.76, 4, 3);
+  p.paint(curve([[37, 47], [24, 49], [8, 56], [-3, 68], [6, 73], [18, 69], [30, 74], [42, 66]]), INK.byzantium, { tone: 0.3, detail: crimped });
+  shapurBody(p, team);
+  p.place();
+  p.paint(limb(43, 55, 5, 49, 65, 4), team, { tone: 0.4, detail: crimped }).paint(ellipse(51, 69, 5.6, 3.4), INK.leather, { tone: 0.6 });
+  // 두 손으로 겨눈 긴 창
+  p.paint(limb(22, 60, 1.5, 92, 33, 1.5), INK.leather, { tone: 0.9 }).paint(shape([[98, 30.6], [90, 30.4], [84, 36], [92, 36.4]], { round: 0.3 }), INK.steel, { tone: 1.3 });
+  p.paint(curve([[80, 38], [82, 44], [78, 51], [74, 48], [76, 40]]), team, { tone: 0.8 });
+  p.place(0.7, 7, 8.6);
+  shapurHead(p, team);
+  p.place();
+  p.paint(limb(36, 45, 4.8, 39, 53, 4), team, { tone: 0.3 }).paint(ellipse(41, 53, 3.4, 3.3), INK.tan, { tone: 0.6 });
+  p.paint(limb(52, 46, 4.6, 62, 47, 4), team, { tone: 0.6 }).paint(limb(58, 47, 4, 61, 47, 3.9), INK.bronze, { tone: 1.1 }).paint(ellipse(65, 44, 3.5, 3.4), INK.tan, { tone: 0.7 });
+}
+
 // ---- 티무르: 골진 금빛 투구와 붉은 수염, 구름무늬 깃을 두른 청록 갑옷, 쭉 뻗은 다친 다리, 말총을 단 철퇴, 붉은 술을 드리운 크림색 말
 
 function timurHead(p, team) {
@@ -2558,6 +2604,15 @@ export const HEROES = {
     },
     // 갈기를 세운 사자의 얼굴. ‘자타’는 사자라는 뜻이다.
     flag: { ink: INK.mali, edge: INK.rome, mark: ['#.#.#.#.#', '.#######.', '##.....##', '.#.#.#.#.', '##.....##', '.#..#..#.', '##.###.##', '.##.#.##.', '#.#####.#', '..#.#.#..'] },
+  },
+  shapur: {
+    draw: shapur,
+    bust(p, team) {
+      shapurBody(p, team);
+      shapurHead(p, team);
+    },
+    // 은화에 새긴, 성벽 모양의 관과 그 위의 둥근 공
+    flag: { ink: INK.sasan, edge: INK.bronze, mark: ['...###...', '..#####..', '..#####..', '...###...', '#..#.#..#', '##.###.##', '#########', '#.#.#.#.#', '#########', '.........', '#########'] },
   },
   jayavarman: {
     draw: jayavarman,

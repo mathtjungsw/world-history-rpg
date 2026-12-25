@@ -128,7 +128,7 @@ export const caesareaLance = fight('아야즈의 큰 창', 'ayyubid', `
   ss...........
   ss....f.....f`, {
   me: [['richard', 3, 4]],
-  foe: [['ayazTawil', 10, 4, 5], ['cavalry', 9, 3], ['cavalry', 9, 5], ['horsearcher', 9, 1], ['horsearcher', 9, 7], ['archer', 10, 2, 0, 'guard'], ['archer', 10, 6, 0, 'guard'], ['cavalry', 11, 4, 0, 'hold']],
+  foe: [['ayazTawil', 10, 4, 7], ['cavalry', 9, 3], ['cavalry', 9, 5], ['horsearcher', 9, 1], ['horsearcher', 9, 7], ['archer', 10, 2, 0, 'guard'], ['archer', 10, 6, 0, 'guard'], ['cavalry', 11, 4, 0, 'hold']],
   names: RIDERS,
   size: [5, 6], spots: [[3, 3], [3, 5], [2, 4], [3, 1], [3, 7]], choose: HOST,
   win: 'ayazTawil',
@@ -227,7 +227,7 @@ export const arsufJacques = fight('자크 다벤의 마지막 싸움', 'ayyubid'
 // 같은 날. 타키 앗딘이 다시 몰아쳤다.
 export const arsufTaqi = fight('바지를 그린 깃발', 'ayyubid', arsufMap.rows.join('\n'), {
   me: [['richard', 4, 5], ['desBarres', 4, 6]],
-  foe: [['taqi', 11, 5, 6], ['cavalry', 10, 4], ['cavalry', 10, 6], ['cavalry', 11, 4], ['cavalry', 11, 6], ['horsearcher', 11, 3], ['horsearcher', 11, 7], ['cavalry', 10, 1], ['cavalry', 10, 9], ['archer', 12, 5]],
+  foe: [['taqi', 11, 5, 6], ['cavalry', 10, 4], ['cavalry', 10, 6], ['cavalry', 11, 4], ['cavalry', 11, 6, 0, 'guard'], ['horsearcher', 11, 3, 0, 'guard'], ['horsearcher', 11, 7, 0, 'guard'], ['cavalry', 10, 1, 0, 'guard'], ['cavalry', 10, 9, 0, 'guard'], ['archer', 12, 5]],
   names: { ...RIDERS, cavalry: '타키 앗딘의 기병' },
   size: [6, 7], spots: [[4, 4], [3, 5], [3, 6], [3, 4], [4, 7], [4, 3]], choose: HOST,
   win: 'taqi',

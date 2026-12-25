@@ -294,7 +294,7 @@ export const xingyangEast = {
   units: [
     ...own('chu', 1, ['xiangyu', 1, 5], ['zhonglimo', 8, 4]),
     ...foes('han', 1, hanNames, [
-      ['guanying', 11, 3, 2, 'hold'], ['cavalry', 9, 1], ['cavalry', 9, 8], ['infantry', 5, 3], ['infantry', 5, 6], ['archer', 11, 5], ['infantry', 11, 7, 0, 'hold'],
+      ['guanying', 11, 3, 2, 'hold'], ['cavalry', 9, 1, 0, 'guard'], ['cavalry', 9, 8], ['infantry', 5, 3], ['infantry', 5, 6], ['archer', 11, 5], ['infantry', 11, 7, 0, 'hold'],
     ]),
   ],
   muster: { size: [5, 6], level: 1, spots: [[2, 4], [2, 6], [1, 4], [1, 6]], choose: pick('jibu huanchu xiangzhuang dinggong xiangbo') },
