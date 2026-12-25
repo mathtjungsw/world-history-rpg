@@ -78,10 +78,10 @@ export function createStoryScreen({ people, elements, onMenu }) {
     ctx.fillRect(0, 0, HAZE, HAZE);
   }
 
-  function show() {
+  function show(previousScene) {
     const now = current.lines[current.at];
-    if (now.scene) {
-      fillArt(scene, `scene:${now.scene}`, SCENE_SIZE, 1);
+    if (now.scene || previousScene) {
+      fillArt(scene, `scene:${now.scene || previousScene}`, SCENE_SIZE, 1);
       spread();
     }
     if (now.scene && !reduce.matches && !root.classList.contains('overlay')) {
@@ -112,9 +112,7 @@ export function createStoryScreen({ people, elements, onMenu }) {
       button.addEventListener('click', (event) => {
         event.stopPropagation();
         // 고른 말에 대한 반응을 바로 뒤에 끼워 넣는다. 이어지는 이야기는 같다.
-        current.history.push({who:'내 선택', text});
-        current.lines.splice(current.at + 1, 0, ...reply);
-        advance();
+        advance({ text, reply });
       });
       return button;
     }));
@@ -123,7 +121,12 @@ export function createStoryScreen({ people, elements, onMenu }) {
     warmNext();
   }
 
-  function advance() {
+  function advance(choice) {
+    current.steps.push({ log: current.history.length - 1, added: choice?.reply.length ?? 0 });
+    if (choice) {
+      current.history.push({who:'내 선택', text: choice.text});
+      current.lines.splice(current.at + 1, 0, ...choice.reply);
+    }
     current.at += 1;
     if (current.at < current.lines.length) show();
     else close();
@@ -157,6 +160,21 @@ export function createStoryScreen({ people, elements, onMenu }) {
 
   return {
     isOpen: () => current !== null,
+    back() {
+      if (!current) return false;
+      if (page.scrollTop > 0) {
+        page.scrollTop = Math.max(0, page.scrollTop - Math.max(1,page.clientHeight - 32));
+        return true;
+      }
+      if (!current.at) return false;
+      const { log, added } = current.steps.pop();
+      current.history.length = log;
+      current.lines.splice(current.at, added);
+      current.at--;
+      const sceneBefore = current.lines.slice(0,current.at+1).findLast(item => item.scene);
+      show(sceneBefore?.scene);
+      return true;
+    },
     // 끝까지 보지 않고 떠난다. play()는 끝나지 않은 채로 버려진다.
     leave() {
       clearLog();
@@ -165,7 +183,7 @@ export function createStoryScreen({ people, elements, onMenu }) {
     },
     play(lines, { overlay = false, chapter = '전투 중 대화' } = {}) {
       return new Promise((done) => {
-        current = { lines: [...lines], at: 0, done, history: [] };
+        current = { lines: [...lines], at: 0, done, history: [], steps: [] };
         root.querySelector('#chapter').textContent = chapter;
         root.hidden = false;
         root.classList.toggle('overlay', overlay);

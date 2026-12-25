@@ -1,3 +1,4 @@
+import { installMobileBack } from './ui/mobile-back.js';
 import { paintDusk } from './art/dusk.js';
 import { createLibrary, overview } from './ui/library.js';
 import { createVault, dailyBackup } from './backup.js';
@@ -39,7 +40,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     return;
   }
   const backups = backupMenu(vault, showMenu, () => menu.dialog.close(), updater.reload, dailyBackup(vault));
-  warning.onclick = backups;
+  warning.onclick = () => backups();
   window.addEventListener('beforeunload', e => {
     if (vault.dirty()) { e.preventDefault(); e.returnValue = true; }
   });
@@ -194,6 +195,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   sky.observe(title.scene);
   let unwatch = () => {}; // 지난 카드의 초상화를 그만 살핀다
 
+  let titleBack, menuBack;
   const bookInfo = document.createElement('div');
   bookInfo.className = 'book-info';
   title.heading.after(bookInfo);
@@ -202,6 +204,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   function showTitle({ home = false, layout = '', heading, note = '', art = '', cards = [], broad = false, views = [], atlas = null, items }) {
     showScreen('title');
     atHome = home;
+    titleBack = items.find(item => item.back)?.run;
     library.clear(home ? 'home' : layout);
     bookInfo.hidden = layout !== 'book';
     title.heading.textContent = heading;
@@ -256,7 +259,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         ...(installer.ready() ? [{ label: '앱으로 설치', run: installer.install }] : []),
         { label: '저장 관리', run: backups },
         { label: '게임 방법', run: () => showMenu('게임 방법',
-          '열전 선택에서 인물을 고르세요. 짧은 이야기로 시작하려면 계백 편을 추천해요.\n\n출전할 장수를 골라 부대를 누르고, 이동할 칸과 행동을 선택하세요. 턴 종료를 누르면 적이 움직여요.\n\n배속 버튼으로 1·2·4배속을 바꿔요. 수동과 자동 전투 속도는 따로 기억해요. 전황에서 다음 부대 자동 선택을 켤 수 있어요. PC에서는 N으로 다음 부대, V로 배속을 바꿔요.\n\n패배해도 경험치가 남아요. 열전을 끝내면 주인공을 내 장수로 얻어요.',
+          '열전 선택에서 인물을 고르세요. 짧은 이야기로 시작하려면 계백 편을 추천해요.\n\n출전할 장수를 골라 부대를 누르고, 이동할 칸과 행동을 선택하세요. 턴 종료를 누르면 적이 움직여요.\n\n휴대폰 뒤로가기로 열린 창을 닫거나 이전 대사로 돌아가요. 전투 중에는 선택을 취소하고, 첫 화면에서는 게임을 닫지 않아요.\n\n배속 버튼으로 1·2·4배속을 바꿔요. 수동과 자동 전투 속도는 따로 기억해요. 전황에서 다음 부대 자동 선택을 켤 수 있어요. PC에서는 N으로 다음 부대, V로 배속을 바꿔요.\n\n패배해도 경험치가 남아요. 열전을 끝내면 주인공을 내 장수로 얻어요.',
           [{ label: '닫기', run: () => menu.dialog.close() }]) },
         refresh(!going || going.one.save.available()),
       ],
@@ -331,7 +334,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     showTitle({
       layout: 'album', heading: '장수 도감', cards: [panel],
       views: tabs.map(([id,label]) => ({ label: (id === 'all' ? '등록 인물' : label) + '\n' + some(id).length + '명', on: id === filter, run: () => showAlbum(id,prefs) })),
-      items: [{ label: '뒤로', run: showHome }],
+      items: [{ label: '뒤로', back: true, run: showHome }],
     });
     render();
   }
@@ -366,10 +369,10 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         title.atlas.querySelector('button').focus({ preventScroll: true });
       })), years: (root) => showTimeline(root, chronicles, open) }[view],
       items: [
-        zoomed ? { label: '세계지도로', run: () => {
+        zoomed ? { label: '세계지도로', back: true, run: () => {
           showBooks();
           title.atlas.querySelector(`[data-id="${region.id}"]`).focus({ preventScroll: true });
-        } } : { label: '뒤로', run: showHome },
+        } } : { label: '뒤로', back: true, run: showHome },
       ],
     });
     let back;
@@ -426,7 +429,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
           run: () => begin(one, { step: one.steps[0].id, battle: null, records: {}, roster: {}, ...(mine && { again: true }) }),
         },
         { label: '불러오기', disabled: !SLOTS.some((slot) => one.save.load(slot)), run: () => showLoad(one, () => menu.dialog.close()) },
-        { label: '뒤로', run: back },
+        { label: '뒤로', back: true, run: back },
       ],
     });
   }
@@ -457,7 +460,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
             run: () => beginFree(one, step),
           };
         }),
-        { label: '뒤로', run: () => showBook(one) },
+        { label: '뒤로', back: true, run: () => showBook(one) },
       ],
     });
     const at = fights.findIndex(({ id }) => id === (seen ?? now.step));
@@ -468,6 +471,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   // ---- 메뉴, 저장, 불러오기
 
   function showMenu(heading, text, items) {
+    menuBack = items.find(item => item.back)?.run;
     menu.title.textContent = heading;
     menu.text.textContent = text;
     showChoices(menu.choices, items);
@@ -493,7 +497,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         { label: '불러오기', disabled: !SLOTS.some((slot) => book.save.load(slot)), run: () => showLoad(book, () => openMenu()) },
       ]),
       { label: '처음 화면으로', run: () => { leave(); showHome(); } },
-      { label: '저장 관리', run: backups },
+      { label: '저장 관리', run: () => backups(() => openMenu()) },
       refresh(able),
       { label: '닫기', primary: true, run: () => menu.dialog.close() },
     ]);
@@ -516,7 +520,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
           run: () => openMenu(save.store(save.load(), slot) ? `${slot}번에 저장했어요.` : '저장하지 못했어요. 브라우저의 저장 공간을 확인해 주세요.'),
         };
       }),
-      { label: '뒤로', run: () => openMenu() },
+      { label: '뒤로', back: true, run: () => openMenu() },
     ]);
   }
 
@@ -532,9 +536,37 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
           run: () => { leave(); begin(one, saved); },
         };
       }),
-      { label: '뒤로', run: back },
+      { label: '뒤로', back: true, run: back },
     ]);
   }
+
+  // 기기에서 대화상자 닫기 요청을 먼저 보내는 경우에도 같은 단계로 돌아간다.
+  menu.dialog.addEventListener('cancel', event => {
+    if (menuBack) {
+      event.preventDefault();
+      menuBack();
+    }
+  });
+
+  installMobileBack(window, () => {
+    const modal = document.activeElement?.closest('dialog[open]') ??
+      document.querySelector('#confirm-action[open]') ?? document.querySelector('dialog[open]');
+    if (modal) {
+      // 결과창의 닫기 금지와 하위 메뉴의 뒤로가기를 그대로 따른다.
+      if (modal.dispatchEvent(new Event('cancel', { cancelable:true }))) modal.close();
+      return;
+    }
+    if (story.isOpen()) {
+      if (!story.back() && body.dataset.screen === 'story') {
+        story.leave();
+        showBook(book);
+      }
+      return;
+    }
+    if (body.dataset.screen === 'title') titleBack?.();
+    else if (body.dataset.screen === 'muster') openMenu();
+    else if (body.dataset.screen === 'battle') battle.back();
+  });
 
   profile.close.addEventListener('click', () => profile.dialog.close());
   installer.onChange = () => { if (atHome) showHome(); };

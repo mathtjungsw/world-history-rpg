@@ -707,6 +707,7 @@ const FILES = [
   'src/ai/decide.js',
   'src/album.js',
   'src/app.js',
+  'src/ui/mobile-back.js',
   'src/art/beasts.js',
   'src/art/castles.js',
   'src/art/dusk.js',
