@@ -123,6 +123,13 @@ export const INK = {
   // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
   catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
   poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
+  // 카를 5세 편. 주홍 황제군, 바닷빛 바르바로사, 모래빛 알제, 잿보랏빛 클레베, 백합의 푸른 프랑스, 겨자빛 신교 동맹
+  kaiser: ramp('380a02 7a1c08 bc3212 e2562c f69a70 fed8bc'),
+  corsair: ramp('02201e 06443e 0c6e62 26a08c 7ed0ba d6f4ea'),
+  algiers: ramp('34200a 6a4414 a87224 d2a044 ecca82 faeccc'),
+  cleves: ramp('1a1428 382e50 5e4e7e 8a7aac b8acd0 e6e0f2'),
+  lily: ramp('08123e 12267a 2242b4 4870dc 90aef2 d8e4fc'),
+  schmalk: ramp('262202 504a08 807812 b0a828 d8d26c f4f2c4'),
   // 이츠코아틀 편. 터키석빛 멕시카, 붉은 테파넥, 흙빛 아콜우아, 꽃빛 소치밀코, 갈대빛 쿠이틀라우악, 귤빛 틀랄우이카, 보랏빛 찰코
   mexica: ramp('02262c 04464e 067a80 1cb0ae 74dcd0 d4f8f0'),
   tepanec: ramp('30060a 660e16 a01c26 cc3e40 ec8478 fcd6cc'),

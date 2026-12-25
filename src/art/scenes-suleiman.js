@@ -128,7 +128,7 @@ function skyline(p, y, tone = -0.2) {
   for (let i = 0; i < 20; i += 1) { const x = 2 + i * 4.9; const top = y - 3 - Math.sin((x / 96) * 3.1) * 5 + noise(i, 1, 3) * 4; p.paint(flat(x, top, 4.4, 5), INK.cream, { tone: tone - 0.2 }).paint(shape([[x - 0.6, top + 0.4], [x + 2.2, top - 2], [x + 5, top + 0.4]], { round: 0.1 }), INK.tribe, { tone: tone - 0.2 }); }
 }
 // 노를 젓는 갤리선
-function galley(p, x, y, size, { ink = INK.osman, tone = 0.2, sail = true } = {}) {
+export function galley(p, x, y, size, { ink = INK.osman, tone = 0.2, sail = true } = {}) {
   const at = (dx, dy) => [x + dx * size, y + dy * size];
   p.paint(limb(...at(0, -3), 0.7 * size, ...at(0, -26), 0.6 * size), INK.leather, { tone: tone + 0.3 });
   if (sail) p.paint(curve([at(-13, -8), at(-2, -20), at(12, -32), at(13, -20), at(9, -9), at(-2, -7)]), INK.cream, { tone: tone + 0.6, detail: (px, py) => (Math.floor((px + py) / size * 0.5 + 60) % 4 === 0 ? -0.6 : 0.2) }).paint(limb(...at(-14, -7), 0.5 * size, ...at(13, -34), 0.4 * size), INK.leather, { tone: tone + 0.6 });
@@ -138,7 +138,7 @@ function galley(p, x, y, size, { ink = INK.osman, tone = 0.2, sail = true } = {}
   p.paint(limb(...at(-24, -9), 0.4 * size, ...at(-26, -21), 0.4 * size), INK.leather, { tone }).paint(curve([at(-26, -21), at(-33, -20), at(-40, -22), at(-36, -18), at(-40, -14), at(-32, -15), at(-25.4, -15)]), INK.rome, { tone: tone + 0.6 });
 }
 // 두 바퀴 위에 얹은 대포
-const cannon = (p, x, y, size, side = 1, tone = 0.3) => {
+export const cannon = (p, x, y, size, side = 1, tone = 0.3) => {
   const at = (dx, dy) => [x + side * dx * size, y + dy * size];
   p.paint(limb(...at(-9, -1), 1 * size, ...at(2, -6), 1.4 * size), INK.leather, { tone }).paint(limb(...at(-4, -6.6), 2.4 * size, ...at(12, -9.4), 1.7 * size), INK.bronze, { tone: tone + 0.4 }).paint(ellipse(...at(12.4, -9.5), 0.8 * size, 1.4 * size), INK.black, { tone: 0 });
   p.paint(ellipse(...at(0, -4), 4 * size, 4 * size), INK.leather, { tone: tone + 0.2 }).paint(ellipse(...at(0, -4), 2.8 * size, 2.8 * size), INK.leather, { tone: tone - 1.2, edge: false });

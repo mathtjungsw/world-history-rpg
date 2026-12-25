@@ -65,6 +65,7 @@ import { steps as surenaSteps } from './scenario-surena.js';
 import { steps as abumuslimSteps } from './scenario-abumuslim.js';
 import { steps as krishnadevarayaSteps } from './scenario-krishnadevaraya.js';
 import { steps as itzcoatlSteps } from './scenario-itzcoatl.js';
+import { steps as charles5Steps } from './scenario-charles5.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1016,5 +1017,19 @@ export const chronicles = [
     note: '테파넥에게 왕을 잃은 섬에서 여종의 아들이 왕이 되어, 떠돌던 조카와 손잡고 아스카포찰코를 무너뜨리고 세 도시의 동맹을 세우는 이야기. 싸움과 말은 백 년 남짓 뒤에 옛 그림책과 노인들의 말을 모아 적은 뒤란, 테소소목, 익스틀릴소치틀, 치말파인, 사아군의 책을 바탕으로 했다. 책마다 제 도시를 앞세워 말이 다르므로, 갈리는 곳은 두 이야기를 함께 담고 대사마다 책 이름을 적었다. 도시를 불태우고 옛 그림책을 태우게 한 일도 빼지 않고 이야기로 담았다.',
     saveKey: 'yeoljeon-itzcoatl',
     steps: itzcoatlSteps,
+  },
+  {
+    id: 'charles5',
+    name: '카를 5세',
+    years: '1500~1558년',
+    life: [1500, 1558],
+    home: { name: '겐트', lon: 3.72, lat: 51.05 },
+    era: '16세기 전반, 합스부르크 왕조가 유럽과 바다 건너를 함께 다스리던 때',
+    place: '튀니스와 알제의 바닷가, 라인강과 도나우강, 유스테 수도원',
+    about: '평생 길 위에서 싸우다가 제 손으로 왕관을 내려놓은 황제.',
+    side: 'kaiser',
+    note: '너무 많은 땅을 물려받은 소년이 황제가 되어 튀니스와 알제로 바다를 건너고, 프랑스와 독일의 제후들과 싸우다가, 통풍 앓는 손으로 왕관을 내려놓고 시계가 있는 수도원으로 가는 이야기. 황제가 몸소 나간 원정의 싸움만 전투로 담았다. 산도발의 역사와 카를이 남긴 회고록, 암스트롱의 전기, 스털링이 쓴 유스테의 나날을 바탕으로 했다. 황제 편에서 적은 책이 많아 적의 말도 함께 찾아 넣었고, 튀니스와 뒤렌의 약탈도 빼지 않고 이야기로 담았다.',
+    saveKey: 'yeoljeon-charles5',
+    steps: charles5Steps,
   },
 ];
