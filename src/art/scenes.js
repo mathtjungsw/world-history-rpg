@@ -43,6 +43,7 @@ import { ZHUYUANZHANG } from './scenes-zhuyuanzhang.js';
 import { SUNDIATA } from './scenes-sundiata.js';
 import { PACHACUTI } from './scenes-pachacuti.js';
 import { ITZCOATL } from './scenes-itzcoatl.js';
+import { CHARLES5 } from './scenes-charles5.js';
 import { ASHURBANIPAL } from './scenes-ashurbanipal.js';
 import { JAYAVARMAN } from './scenes-jayavarman.js';
 import { SHAPUR } from './scenes-shapur.js';
@@ -343,7 +344,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR, ...SULEIMAN, ...BELISARIUS, ...TIMUR, ...TRANHUNGDAO, ...BABUR, ...HIDEYOSHI, ...NELSON, ...THUTMOSE, ...LAKSHMIBAI, ...GUANYIWU, ...CYRUS, ...CHANDRAGUPTA, ...CHARLEMAGNE, ...ZHUYUANZHANG, ...SUNDIATA, ...PACHACUTI, ...ASHURBANIPAL, ...JAYAVARMAN, ...SHAPUR, ...YUEFEI, ...SUVOROV, ...BAIQI, ...NURHACI, ...HUOQUBING, ...QIJIGUANG, ...LIUYU, ...GUOZIYI, ...LIYUANHAO, ...AGUDA, ...YANGSU, ...XIUGE, ...SURENA, ...ABUMUSLIM, ...KRISHNADEVARAYA, ...ITZCOATL };
+const ALL = { ...DRAW, ...STEPPE, ...HELLAS, ...ROMAN, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR, ...SULEIMAN, ...BELISARIUS, ...TIMUR, ...TRANHUNGDAO, ...BABUR, ...HIDEYOSHI, ...NELSON, ...THUTMOSE, ...LAKSHMIBAI, ...GUANYIWU, ...CYRUS, ...CHANDRAGUPTA, ...CHARLEMAGNE, ...ZHUYUANZHANG, ...SUNDIATA, ...PACHACUTI, ...ASHURBANIPAL, ...JAYAVARMAN, ...SHAPUR, ...YUEFEI, ...SUVOROV, ...BAIQI, ...NURHACI, ...HUOQUBING, ...QIJIGUANG, ...LIUYU, ...GUOZIYI, ...LIYUANHAO, ...AGUDA, ...YANGSU, ...XIUGE, ...SURENA, ...ABUMUSLIM, ...KRISHNADEVARAYA, ...ITZCOATL, ...CHARLES5 };
 
 export const SCENES = Object.keys(ALL);
 export const drawScene = (name) => ALL[name]();

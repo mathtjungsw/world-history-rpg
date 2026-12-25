@@ -5,6 +5,7 @@ import { tocapu, weathered } from './units-inca.js';
 import { barbs, chimalli, earspool, macuahuitl, plume, shanks } from './units-aztec.js';
 import { deep, mudcloth, quilted } from './units-mande.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
+import { burgonet } from './units-charles5.js';
 import { gun } from './units-modern.js';
 import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-parts.js';
 import { chariot, tanned } from './units-nile.js';
@@ -2507,6 +2508,44 @@ function pachacuti(p, team) {
   p.recolor(weathered);
 }
 
+// ---- 카를 5세: 금줄을 넣은 강철 갑옷에 진홍 띠, 깃을 드리운 투구, 짧은 창, 내민 긴 턱과 짧은 수염, 진홍 덮개를 씌운 짙은 밤색 말
+// 차림은 뮐베르크 싸움의 차림을 적은 아빌라의 글과 티치아노의 그림을 따랐다.
+
+function charles5Head(p) {
+  p.paint(curve([[42, 11], [28, 2], [12, 5], [3, 18], [5, 33], [13, 24], [24, 17], [38, 17]]), INK.rome, { tone: 0.9, detail: plumeLine });
+  face(p);
+  // 앞으로 내민 긴 턱과 짧은 수염
+  p.paint(curve([[46, 43], [56, 45], [67, 42], [69, 52], [62, 60], [53, 57], [46, 51]]), INK.leather, { tone: 0.5, detail: (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.2) });
+  p.paint(limb(51, 42, 1.7, 65, 41.4, 1.5), INK.leather, { tone: 0.8 }).paint(limb(56, 45.4, 1, 62, 45.2, 1), INK.rome, { tone: 0.8 });
+  burgonet(p, INK.steel, INK.bronze);
+  p.paint(limb(34, 13, 1.1, 62, 12, 1.1), INK.bronze, { tone: 1.4 });
+}
+function charles5Body(p, team) {
+  p.paint(curve([[33, 65], [63, 65], [68, 77], [58, 79], [48, 77], [38, 79], [28, 77]]), INK.steel, { tone: 0.2, detail: (x, y) => (Math.floor(y) % 4 === 0 ? -1.2 : 0.2) });
+  p.paint(curve([[35, 46], [61, 46], [65, 57], [62, 68], [34, 68], [31, 57]]), INK.steel, { tone: 0.8 });
+  for (const x of [39, 48, 57]) p.paint(limb(x, 49, 1.1, 48 + (x - 48) * 0.7, 66, 1.1), INK.bronze, { tone: 1.2 });
+  // 오른쪽 어깨에서 왼쪽 허리로 두른 진홍 띠
+  p.paint(limb(37, 49, 3.4, 61, 66, 3.4), team, { tone: 0.9 }).paint(limb(37, 47, 0.9, 63, 64, 0.9), INK.bronze, { tone: 1.3 }).paint(curve([[59, 65], [68, 70], [72, 80], [64, 78], [57, 70]]), team, { tone: 0.5 });
+  // 금빛 양털을 단 목걸이
+  p.paint(limb(40, 47, 1.5, 48, 52, 1.5), INK.bronze, { tone: 1.2 }).paint(limb(56, 47, 1.5, 48, 52, 1.5), INK.bronze, { tone: 1.2 }).paint(ellipse(48, 55, 2.4, 3), INK.yellow, { tone: 1.4 });
+}
+const charles5Spear = (p, [x, y], [tx, ty]) => p.paint(limb(x, y, 1.8, tx, ty, 1.8), INK.leather, { tone: 0.9 }).paint(shape([[tx + 9, ty - 7], [tx + 4, ty + 4], [tx - 3, ty + 1], [tx, ty - 5]], { round: 0.7 }), INK.steel, { tone: 1.2 }).paint(ellipse(tx - 1, ty + 1, 2.4, 2.4), INK.bronze, { tone: 1.2 });
+function charles5(p, team) {
+  horse(p, team, INK.leather, { mane: INK.black, cloth: INK.rome });
+  // 말 덮개의 금술과 말 이마의 깃
+  for (let i = 0; i < 6; i += 1) p.paint(limb(29 + i * 4.8, 69, 1, 28.6 + i * 4.8, 74, 1), INK.bronze, { tone: 1.1 });
+  p.paint(curve([[78, 25], [70, 18], [70, 9], [77, 6], [80, 14], [82, 24]]), INK.rome, { tone: 0.9, detail: plumeLine });
+  p.place(0.76, 4, 1);
+  charles5Body(p, team);
+  p.place();
+  p.paint(limb(43, 54, 4.6, 48, 62, 3.6), INK.steel, { tone: 0.7 }).paint(limb(48, 62, 3, 49, 67, 2.8), INK.steel, { tone: 0.3 }).paint(ellipse(51, 69, 4.6, 2.6), INK.steel, { tone: 0.5 });
+  p.place(0.76, 4, 1);
+  charles5Head(p);
+  p.place();
+  charles5Spear(p, [24, 60], [83, 22]);
+  p.paint(limb(52, 43, 4.6, 63, 42, 3.6), INK.steel, { tone: 1 }).paint(ellipse(66, 39, 3.6, 3.5), INK.steel, { tone: 0.6 });
+}
+
 // ---- 이츠코아틀: 붉은 깃 모자에 두른 초록 깃과 터키석 관, 등에 진 금빛 작은 북, 금 조개를 단 붉은 깃옷, 흑요석 나무칼, 금테 방패, 흑요석 뱀 깃발
 // 붉은 깃 모자와 등에 진 북, 금 조개를 단 깃옷, 금테를 두른 방패는 사아군의 책에 적힌 왕의 싸움 차림을 따랐다. 생김새는 게임용 각색이다.
 
@@ -3281,6 +3320,17 @@ export const HEROES = {
     },
     // 한 사람이 두 개씩 든 횃불
     flag: { ink: INK.black, edge: INK.snow, mark: ['.#.....#.', '.##...##.', '##.....##', '###...###', '.#.....#.', '##.....##', '.#.....#.', '..#...#..', '...#.#...', '....#....', '...#.#...'] },
+  },
+  charles5: {
+    draw: charles5,
+    bust(p, team) {
+      charles5Body(p, team);
+      charles5Head(p);
+      charles5Spear(p, [40, 78], [84, 16]);
+      p.paint(limb(62, 53, 6, 70, 46, 5), INK.steel, { tone: 0.9 }).paint(ellipse(70, 42, 4.2, 4), INK.steel, { tone: 0.6 });
+    },
+    // 가지를 친 붉은 빗금 십자. 할머니의 집안 부르고뉴에서 물려받았다.
+    flag: { ink: INK.snow, edge: INK.bronze, dots: INK.rome, mark: ['##.....##', '###...###', '.#.#.##.#', '..#####..', '.#.###...', '...###.#.', '..#####..', '#.##.#.#.', '###...###', '##.....##', '.........'] },
   },
   itzcoatl: {
     draw: itzcoatl,

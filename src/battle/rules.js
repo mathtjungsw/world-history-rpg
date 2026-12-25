@@ -204,6 +204,13 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 카를 5세 편. 1535~1554년. 술레이만 편의 오스만, 합스부르크와는 차림이 다르다
+  kaiser: { name: '황제군' },
+  corsair: { name: '바르바로사' },
+  algiers: { name: '알제' },
+  cleves: { name: '클레베' },
+  lily: { name: '프랑스' }, // 16세기의 프랑스. 나폴레옹 편의 프랑스(france)와는 차림이 다르다
+  schmalk: { name: '신교 동맹' },
   // 이츠코아틀 편. 1427~1440년
   mexica: { name: '멕시카' },
   tepanec: { name: '테파넥' },
