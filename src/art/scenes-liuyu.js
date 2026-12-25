@@ -42,7 +42,7 @@ const yu = (p, x, y, s, { look = 0.8, poor = false, helm = false, old = false, c
   else p.paint(curve([a(-4, -23), a(-3.4, -28), a(-1, -30), a(3, -29.4), a(4, -23), a(0, -24)]), B, { tone: 1.1 });
 };
 // 북부군 군사. 가죽끈으로 앞뒤 판을 이은 갑옷과 쇠모자
-const bei = (p, x, y, s, { ink = M, arms = 'spear', plume = null, ...more } = {}) => {
+export const bei = (p, x, y, s, { ink = M, arms = 'spear', plume = null, ...more } = {}) => {
   const yy = y + sat(more, s), a = at(x, yy, s);
   person(p, x, y, s, ink, { hat: INK.hair, skin: T, robe: false, legs: C, spear: arms === 'spear', ...more, wear: () => { if (!more.back) p.paint(flat(...a(-3, -15.4), 6 * s, 5.8 * s), L, { tone: 0.7, detail: (u, v) => (Math.floor((v - yy) / s + 60) % 2 === 0 ? -0.8 : 0.4) }).paint(limb(...a(-3.4, -8.8), 0.6 * s, ...a(3.4, -8.8), 0.6 * s), B, { tone: 0.8 }); } });
   p.paint(curve([a(-4.2, -20.6), a(-4, -24.8), a(0, -28), a(4, -24.8), a(4.2, -20.6), a(0, -23.2)]), I, { tone: 0.8 }).paint(ellipse(...a(0, -28.4), 0.9 * s, 1.1 * s), plume ?? ink, { tone: 1.2 });
@@ -73,7 +73,7 @@ const boughs = (p, y, n, seed) => { for (let i = 0; i < n; i += 1) rushes(p, noi
 // 물가에 줄지어 박은 말뚝
 const stakes = (p, y, n = 14, h = 15) => { for (let i = 0; i < n; i += 1) { const x = 2 + i * (92 / (n - 1)); const top = y - h - noise(i, 3, 9) * 3; p.paint(shape([[x - 1.8, y], [x - 1.8, top + 3], [x, top], [x + 1.8, top + 3], [x + 1.8, y]], { round: 0.1 }), L, { tone: 0.5, detail: planks }); } p.paint(limb(0, y - h * 0.6, 0.8, 96, y - h * 0.55, 0.8), L, { tone: 0.9 }); };
 // 여러 층 다락이 있는 큰 싸움배
-const tower = (p, x, y, s, ink = Z, tone = 0) => {
+export const tower = (p, x, y, s, ink = Z, tone = 0) => {
   const a = at(x, y, s);
   p.paint(curve([a(-22, -8), a(-17, 3), a(17, 3), a(23, -9), a(14, -5), a(-14, -4)]), L, { tone: tone + 0.3, detail: planks });
   for (const [w, top, h] of [[14, -15, 10], [11, -23, 8], [7.6, -30, 7]]) { p.paint(flat(...a(-w, top), w * 2 * s, h * s), L, { tone: tone + 0.7, detail: (u) => (Math.floor((u - x) / s + 80) % 5 === 0 ? -1.4 : 0.1) }).paint(limb(...a(-w - 1.4, top), 0.8 * s, ...a(w + 1.4, top), 0.8 * s), ink, { tone: tone + 0.8 }); }
@@ -82,7 +82,7 @@ const tower = (p, x, y, s, ink = Z, tone = 0) => {
 const wall = (p, y, h, { tone = 0, from = 0, to = SIZE } = {}) => { p.paint(flat(from, y, to - from, h), INK.adobe, { tone: tone + 0.2, detail: (u, v) => (Math.floor(v) % 6 === 0 ? -0.8 : 0) + (cloud(u, v, 8, 4) - 0.5) }); for (let x = from; x < to - 3; x += 8) p.paint(flat(x, y - 4, 5, 5), INK.adobe, { tone: tone + 0.5 }); };
 const curtain = (p, x, y, w, h, ink = R, tone = 0) => p.paint(shape([[x, y], [x + w, y], [x + w + 1, y + h], [x - 1, y + h]], { round: 0 }), ink, { tone: tone + 0.3, detail: (u) => Math.sin(u * 1.3) * 0.9 });
 const bed = (p, x, y, w) => { p.paint(flat(x, y, w, 5), L, { tone: 0.7 }); for (const d of [1, w - 4]) p.paint(flat(x + d, y + 5, 3, 7), L, { tone: 0 }); p.paint(flat(x + 1, y - 3, w - 2, 3.4), C, { tone: 0.5 }); };
-const board = (p, x, y, s) => { p.paint(shape([[x - 9 * s, y], [x - 6 * s, y - 6 * s], [x + 9 * s, y - 6 * s], [x + 7 * s, y]], { round: 0 }), L, { tone: 0.8 }); for (const [dx, dy, ink] of [[-3, -3, B], [0, -4, W], [3, -2.4, B], [5, -4, B]]) p.paint(ellipse(x + dx * s, y + dy * s, 1 * s, 0.7 * s), ink, { tone: 0.8 }); };
+export const board = (p, x, y, s) => { p.paint(shape([[x - 9 * s, y], [x - 6 * s, y - 6 * s], [x + 9 * s, y - 6 * s], [x + 7 * s, y]], { round: 0 }), L, { tone: 0.8 }); for (const [dx, dy, ink] of [[-3, -3, B], [0, -4, W], [3, -2.4, B], [5, -4, B]]) p.paint(ellipse(x + dx * s, y + dy * s, 1 * s, 0.7 * s), ink, { tone: 0.8 }); };
 const seal = (p, x, y, s) => p.paint(flat(x - 3 * s, y - 3 * s, 6 * s, 3 * s), INK.jade ?? V, { tone: 1.2 }).paint(ellipse(x, y - 4 * s, 2 * s, 1.6 * s), INK.jade ?? V, { tone: 1.6 }).paint(limb(x + 2 * s, y - 3 * s, 0.6 * s, x + 7 * s, y + 1 * s, 0.6 * s), R, { tone: 0.8 });
 const feathers = (p, x, y, h) => { p.paint(limb(x, y, 0.8, x, y - h, 0.8), L, { tone: 0.8 }); for (let i = 0; i < 4; i += 1) p.paint(ellipse(x, y - h + i * 3.4, 3.2 - i * 0.2, 2.2), W, { tone: 1.2 - i * 0.2 }); };
 

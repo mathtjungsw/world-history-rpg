@@ -59,6 +59,7 @@ import { steps as liuyuSteps } from './scenario-liuyu.js';
 import { steps as guoziyiSteps } from './scenario-guoziyi.js';
 import { steps as liyuanhaoSteps } from './scenario-liyuanhao.js';
 import { steps as agudaSteps } from './scenario-aguda.js';
+import { steps as yangsuSteps } from './scenario-yangsu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -925,5 +926,19 @@ export const chronicles = [
     note: '까마귀 세 마리를 맞힌 아이가 여진의 부족들을 하나로 묶고, 요나라 임금 앞에서 춤추기를 거절한 뒤 이천오백 명으로 일어나 출하점과 달로고성, 호보답강에서 이기고 연경에 들어가기까지. 싸움과 말은 『금사』와 『요사』를 따랐고, 송나라 사신이 본 모습은 『삼조북맹회편』에서 가져왔다. 영강주의 학살과 불탄 요나라의 능묘, 빈 성으로 돌려준 연경도 담았다. 쌍륙판의 칼은 『송막기문』의 전승이고, 무당과 매꾼, 빚진 아버지와 연경의 아낙은 지은 사람이다.',
     saveKey: 'yeoljeon-aguda',
     steps: agudaSteps,
+  },
+  {
+    id: 'yangsu',
+    name: '양소',
+    years: '544~606년',
+    life: [544, 606],
+    home: { name: '장강 양자진', lon: 119.4, lat: 32.4 },
+    era: '6~7세기, 남북을 하나로 만든 수나라',
+    place: '평양과 진양, 장강 삼협, 강남의 바다, 사막',
+    about: '다섯 층 배와 기병진으로 이기고, 두려움으로 군대를 부린 재상.',
+    side: 'sui',
+    note: '대나무 채찍을 받은 젊은이가 북제를 무너뜨리는 싸움에 앞장서고, 다섯 층 배로 삼협의 쇠사슬을 끊고, 강남의 바다 끝까지 쫓고, 기병만으로 돌궐을 깨뜨린 뒤 예순에 한왕의 난까지 가라앉히기까지. 싸움과 말은 『수서』와 『자치통감』을 따랐다. 싸움마다 제 군사를 벤 군법, 인수궁에서 죽은 역부들, 태자 용과 사만세를 해친 모함, 문제의 죽음을 둘러싼 의심도 담았다. 깨진 거울은 『본사시』의 전승이고 규염객전은 소설이다. 종군 의원과 배 목수, 돌장이와 묘지기는 지은 사람이다.',
+    saveKey: 'yeoljeon-yangsu',
+    steps: yangsuSteps,
   },
 ];
