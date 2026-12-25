@@ -301,7 +301,7 @@ footer {
   border: 2px solid #ffd45e;
   border-radius: 8px;
 }
-#command p { max-width: 220px; padding: 0 4px 6px; font-size: 14px; white-space: pre-line; }
+#command p { max-height: max(54px, 34dvh); overflow:auto; overflow-wrap:anywhere; max-width: 220px; padding: 0 4px 6px; font-size: 14px; white-space: pre-line; }
 #command div { display: grid; gap: 5px; }
 #command .two { grid-template-columns: 1fr 1fr; }
 #command button { min-width: 80px; height: 44px; padding: 0 10px; }
@@ -1014,3 +1014,9 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
   .growth-list .rank-note { grid-column:1/-1; }
 }
 .unit-card .rank-route { white-space:pre-line; color:#ffe09c; font-size:13px; line-height:1.5; }
+
+/* 세로 공간이 좁으면 아래쪽의 공격·뒤로 버튼을 사용한다. */
+@media (max-height:600px) and (max-width:480px) {
+  #command.area-preview div { display:none; }
+  #command.area-preview p { padding-bottom:0; font-size:13px; }
+}

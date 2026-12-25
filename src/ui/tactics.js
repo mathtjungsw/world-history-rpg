@@ -3,7 +3,7 @@ import { classNameOf, promotion } from '../battle/promotion.js';
 import { experienceMeter } from './officer-card.js';
 import { dangerCells, ground } from '../battle/overview.js';
 import { inBattle, unitAt } from '../battle/state.js';
-import { TYPES } from '../battle/rules.js';
+import { fieldNote, rangeText } from '../battle/discipline.js';
 import { canLearn } from '../battle/growth.js';
 import { fillArt, portraitName } from '../art/index.js';
 
@@ -143,7 +143,6 @@ export function createTactics(canvas, stage, view, inspect) {
     const u = selected || acting || friendly.find(u => u.id === lead) || friendly[0] || alive[0];
     el('.unit-card').hidden = !u;
     if (u) {
-      const type = TYPES[u.type];
       const art = portraitName(u);
       if (lastPortrait !== art) {
         fillArt(el('.unit-card canvas'), art, 64);
@@ -156,13 +155,13 @@ export function createTactics(canvas, stage, view, inspect) {
       const skills = Object.keys(u.tactics).map(id => countLabel(u, id));
       const route = el('.rank-route');
       route.hidden = !path;
-      route.textContent = path ? [path.route, path.detail, lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : ''].filter(Boolean).join('\n') : '';
+      route.textContent = path ? [path.route, path.detail, fieldNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : ''].filter(Boolean).join('\n') : '';
       el('.training').hidden = !canLearn(state,u);
       if (canLearn(state,u)) el('.training').replaceChildren(experienceMeter(u));
       el('progress').max = u.maxTroops;
       el('progress').value = u.troops;
       el('.stats-line').textContent = '공격 ' + u.attack + '　방어 ' + u.defense + '　지력 ' + u.intellect
-        + '\n이동 ' + type.move + '　사거리 ' + type.range + (u.confused ? '　혼란' : '');
+        + '\n' + rangeText(u) + (u.confused ? '　혼란' : '');
       el('.land').textContent = ground(state, u);
     }
     if (mode === 'busy') return;

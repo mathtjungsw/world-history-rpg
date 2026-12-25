@@ -1,5 +1,6 @@
+import { active, canStrike, counterRange } from './discipline.js';
 import { COMBAT, TACTICS, TYPES } from './rules.js';
-import { distance, getUnit, inBattle, terrainAt } from './state.js';
+import { distance, getUnit, inBattle, terrainAt, unitAt } from './state.js';
 
 // 여기 있는 함수는 결과를 계산만 하고 상태를 바꾸지 않는다.
 // 실제 공격도 같은 계산을 쓰므로 예상 피해와 실제 피해가 항상 같다.
@@ -27,7 +28,26 @@ function strike(state, attacker, defender, troops, scale) {
   );
 }
 
-export const inRange = (unit, target) => distance(unit, target) <= TYPES[unit.type].range;
+export const inRange = (unit, target) => canStrike(unit, target);
+export const canReply = (unit, target) => distance(unit, target) <= counterRange(unit);
+
+// 포격은 목표에서 위·오른쪽·아래·왼쪽 순으로 최대 두 부대만 맞는다.
+function extraHits(state, unit, target) {
+  const type = active(unit);
+  if (type !== 'spear' && type !== 'cannon') return [];
+  if (!inRange(unit, target) || unit.side === target.side || !inBattle(target)) return [];
+  const steps = type === 'spear' ? [[target.x-unit.x, target.y-unit.y]] : [[0,-1],[1,0],[0,1],[-1,0]];
+  const hits = [];
+  for (const [dx,dy] of steps) {
+    const x = target.x + dx, y = target.y + dy;
+    const other = unitAt(state, x, y);
+    if (!other || other.side === unit.side || other === target) continue;
+    const damage = strike(state, unit, other, unit.troops, type === 'spear' ? .3 : .2);
+    hits.push({id:other.id, x, y, damage, left:other.troops-damage});
+    if (hits.length === 2) break;
+  }
+  return hits;
+}
 
 export function attackTargets(state, id) {
   const unit = getUnit(state, id);
@@ -40,12 +60,13 @@ export function forecastAttack(state, attackerId, defenderId) {
   const damage = strike(state, attacker, defender, attacker.troops, 1);
   const defenderLeft = defender.troops - damage;
   // 혼란에 빠진 부대는 반격하지 못한다.
-  const canCounter = defenderLeft > 0 && !defender.confused && inRange(defender, attacker);
+  const canCounter = defenderLeft > 0 && !defender.confused && canReply(defender, attacker);
   const counter = canCounter ? strike(state, defender, attacker, defenderLeft, COMBAT.counter) : 0;
   return {
     advantage: advantage(attacker, defender),
     damage,
     defenderLeft,
+    extra: extraHits(state, attacker, defender),
     counter,
     attackerLeft: attacker.troops - counter,
   };

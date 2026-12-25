@@ -1,3 +1,4 @@
+import { fieldNote, FIELD_LEVEL } from '../battle/discipline.js';
 import { LESSON_LEVEL, learned, lessonNote, reward } from '../battle/lessons.js';
 import { advances, classNameOf, promotion } from '../battle/promotion.js';
 import { EXP } from '../battle/growth.js';
@@ -82,6 +83,12 @@ export function showGrowth(dialog, rows) {
       line.className = 'rank-note';
       line.textContent = (ranks.length ? '승급! ' + ranks.join(' → ') : path.name) + ' · ' + path.note;
       item.append(line);
+    }
+    if (fieldNote(unit) && from < FIELD_LEVEL && unit.level >= FIELD_LEVEL) {
+      const note = document.createElement('small');
+      note.className = 'rank-note';
+      note.textContent = '레벨 ' + FIELD_LEVEL + ' · ' + fieldNote(unit);
+      item.append(note);
     }
     if (learned(unit, from)) {
       const skill = document.createElement('small');

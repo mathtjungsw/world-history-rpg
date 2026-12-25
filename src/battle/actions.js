@@ -45,6 +45,7 @@ export function attack(state, attackerId, defenderId) {
   if (!attackTargets(state, attackerId).includes(defender)) throw new Error('공격할 수 없는 상대다');
   const outcome = forecastAttack(state, attackerId, defenderId);
   defender.troops = outcome.defenderLeft;
+  for (const hit of outcome.extra) getUnit(state, hit.id).troops = hit.left;
   attacker.troops = outcome.attackerLeft;
   const gains = [learn(state, attacker, defender, 'hit')];
   if (outcome.counter) gains.push(learn(state, defender, attacker, 'counter'));

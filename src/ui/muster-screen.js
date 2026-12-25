@@ -1,3 +1,4 @@
+import { fieldNote, rangeText } from '../battle/discipline.js';
 import { promotion } from '../battle/promotion.js';
 import { advantage } from '../battle/combat.js';
 import { musterOf, recommended } from '../battle/muster.js';
@@ -145,9 +146,14 @@ export function createMusterScreen({ officers, elements, onMenu }) {
       function cardFor(unit, required) {
         const card = makeCard(required ? 'div' : 'button', unit, required ? '필수' : '');
         const info = card.querySelector('span');
-        const kind = TYPES[unit.type];
         const reach = document.createElement('small');
-        reach.textContent = '이동 ' + kind.move + ' · 사거리 ' + kind.range;
+        reach.textContent = rangeText(unit);
+        if (fieldNote(unit)) {
+          const note = document.createElement('small');
+          note.className = 'rank-note';
+          note.textContent = fieldNote(unit);
+          info.append(note);
+        }
         info.insertBefore(reach, info.querySelector('.xp-meter'));
         for (const {factor,text} of matchups(unit, foes)) {
           const note = document.createElement('small');

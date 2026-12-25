@@ -5,7 +5,7 @@ import { attack, endTurn, moveUnit, useTactic, wait } from '../src/battle/action
 import { checkBonus, startEvents } from '../src/battle/events.js';
 import { rosterOf } from '../src/battle/growth.js';
 import { createBattle, getUnit } from '../src/battle/state.js';
-import { inRange } from '../src/battle/combat.js';
+import { canReply } from '../src/battle/combat.js';
 
 export const books = chronicles.filter(b => b.steps);
 export const battles = book => book.steps.filter(s => s.battle);
@@ -28,11 +28,12 @@ export function simulate(data, roster, picked, capture, turnCap = 40) {
         const target = getUnit(state, action.target);
         if (ours) {
           attacks++;
-          if (!inRange(target, unit)) safe++;
+          if (!canReply(target, unit)) safe++;
         }
-        const { damage, counter } = attack(state, unit.id, action.target);
-        dealt += ours ? damage : counter;
-        taken += ours ? counter : damage;
+        const { damage, counter, extra } = attack(state, unit.id, action.target);
+        const total = damage + extra.reduce((sum,hit) => sum + hit.damage, 0);
+        dealt += ours ? total : counter;
+        taken += ours ? counter : total;
       } else if (action.type === 'tactic') {
         const {change} = useTactic(state, unit.id, action.name, action.target);
         if (ours) casts++;

@@ -14,6 +14,13 @@
 
 ## 작업 기록
 
+### 2026-12-26 Codex 14차 일반 공격과 기동
+
+- src/battle/discipline.js와 state·combat·actions·movement·approach·overview, AI, 지도·명령·장수 화면, style.css와 sw.js를 변경했다. drill은 새 전투의 육상 성장 장수에게만 주며 directOrders는 직접 지휘 대기 시 켜고 자동 전투와 턴 종료 시 끈다. 구형 저장에는 소급하지 않는다.
+- tools/simulate.mjs와 tools/compare-field.mjs로 자동 진행과 병종별 30회 비교를 수행했다. 13차와 1,881전 기록 일치. 자세한 값은 DEVELOPMENT_PLAN.md 10.4에 있다. tests/discipline.test.js 등 관련 122개 통과. 전체 npm test는 이번에 재실행하지 않았다.
+- Chrome의 임시 전투 기록으로 계백·나폴레옹의 추가 피해 예측, 취소 후 공격, 실제 저장 병력 일치, 이순신의 3칸 사격과 자동 전투 중단 후 복귀를 확인했다. 320×568, 390×844, 844×390, 1366×768 모의 화면을 사용했다. 실기기와 전 열전 직접 지휘 난이도는 미확인이다.
+- 다음 15차는 관우·제갈량·이순신 고유 기술이다. 역사 자료와 병종 ID는 변경하지 않았다.
+
 ### 2026-12-26 Codex 13차 책략 성장
 
 - src/battle/lessons.js, state.js, growth.js, src/ai/decide.js와 UI 5종, sw.js를 갱신했다. 새 아군 장수만 lesson과 tacticMax를 가진다. 기존 tactics는 남은 횟수다. 구형 진행 전투에 lesson을 소급해 넣지 않는다. 자동 전투는 성장분 1회를 남긴다.

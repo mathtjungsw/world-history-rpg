@@ -1,4 +1,4 @@
-import { TYPES } from './rules.js';
+import { movement } from './discipline.js';
 import { canEnter, distance, getUnit, inBattle, terrainAt, unitAt } from './state.js';
 
 // 그 병과가 그 칸에 들어서는 데 드는 이동 비용
@@ -19,7 +19,7 @@ export const guarded = (state, unit, cell) =>
 // stop이 false인 칸은 아군이 있어 지나가기만 할 수 있다.
 export function reachable(state, id) {
   const unit = getUnit(state, id);
-  const limit = TYPES[unit.type].move;
+  const limit = movement(unit);
   const cells = new Map([[key(unit.x, unit.y), { x: unit.x, y: unit.y, cost: 0, from: null, stop: true }]]);
   const open = [cells.get(key(unit.x, unit.y))];
 

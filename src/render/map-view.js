@@ -7,6 +7,7 @@ const MARKS = {
   move: ['rgba(60, 130, 255, 0.38)', 'rgba(190, 220, 255, 0.9)'],
   danger: ['rgba(235, 120, 40, 0.34)', 'rgba(255, 210, 160, 0.9)'],
   attack: ['rgba(225, 40, 30, 0.45)', 'rgba(255, 190, 180, 1)'],
+  secondary: ['rgba(232,145,24,.24)', '#ffce69'],
   goal: ['rgba(255, 212, 94, 0.3)', 'rgba(255, 226, 122, 1)'],
   help: ['rgba(40, 190, 110, 0.45)', 'rgba(190, 255, 215, 1)'],
 };
@@ -183,6 +184,20 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
 
   // 공격할 수 있는 적은 부대 위에도 붉은 테두리를 둘러 멀리서도 보이게 한다.
   for (const mark of view.marks) if (mark.kind === 'attack') outline(ctx, px(mark), py(mark), tile, '#ff3b2a', 12);
+
+  for (const mark of view.marks) if (mark.kind === 'secondary') {
+    const x = px(mark), y = py(mark);
+    outline(ctx, x, y, tile, '#ffd65c', 14);
+    ctx.strokeStyle = 'rgba(255,211,76,.8)';
+    ctx.lineWidth = Math.max(1,tile/32);
+    ctx.beginPath();
+    for (let i = 1; i <= 5; i++) {
+      const d = i*tile/6;
+      ctx.moveTo(x+d,y); ctx.lineTo(x,y+d);
+      ctx.moveTo(x+tile,y+d); ctx.lineTo(x+d,y+tile);
+    }
+    ctx.stroke();
+  }
 
   if (view.selection) {
     const x = px(view.selection), y = py(view.selection);

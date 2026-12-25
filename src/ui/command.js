@@ -4,7 +4,7 @@ const GAP = 6;
 const KEEP = 2; // 이만큼 더 나아질 때만 자리를 옮겨 깜박이지 않게 한다
 const STEP = 24; // 자리를 찾는 간격(픽셀)의 최솟값
 const FAR = 0.3; // 부대에서 한 칸 멀어질 때마다 더하는 값
-const WEIGHT = { move: 1, attack: 24, help: 24, unit: 5 };
+const WEIGHT = { move: 1, attack: 24, secondary: 22, help: 24, unit: 5 };
 const OWN = 40; // 고른 부대 자신
 
 // 메뉴를 둘 자리를 고른다. 모든 값은 화면 픽셀이고 칸은 맵의 칸 번호다.
@@ -79,6 +79,7 @@ export function createCommand(root) {
   function show({ at, note = '', avoid = [], buttons }) {
     cell = at;
     marks = avoid;
+    root.classList.toggle('area-preview', avoid.some(mark => mark.kind === 'secondary'));
     spot = null;
     text.textContent = note;
     text.hidden = !note;
@@ -96,9 +97,18 @@ export function createCommand(root) {
     size = { width: root.offsetWidth, height: root.offsetHeight };
   }
 
+  let lastView;
+  new ResizeObserver(() => {
+    if (!cell) return;
+    size = { width: root.offsetWidth, height: root.offsetHeight };
+    spot = null;
+    if (lastView) place(...lastView);
+  }).observe(root);
+
   // 맵을 그릴 때마다 부대를 따라 옮긴다.
   function place(camera, ratio) {
     if (!cell) return;
+    lastView = [camera, ratio];
     spot = placeMenu({
       view: {
         width: camera.viewW / ratio,

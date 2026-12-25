@@ -1,5 +1,5 @@
 import { reachable } from './movement.js';
-import { TYPES } from './rules.js';
+import { canStrike, extent } from './discipline.js';
 import { inBattle, terrainAt, terrainName } from './state.js';
 
 // 현재 배치에서 한 적이 움직인 뒤 일반 공격할 수 있는 칸의 합집합.
@@ -10,7 +10,7 @@ export function dangerCells(state, player) {
   const width = state.rows[0].length;
   for (const u of state.units) {
     if (!inBattle(u) || u.side === player || u.confused) continue;
-    const range = TYPES[u.type].range;
+    const range = extent(u);
     const stops = u.ai === 'guard' ? [{ x: u.x, y: u.y, stop: true }] : reachable(state, u.id).values();
     for (const from of stops) {
       if (!from.stop) continue;
@@ -20,7 +20,7 @@ export function dangerCells(state, player) {
         const span = range - Math.abs(dy);
         for (let x = Math.max(0, from.x - span); x <= Math.min(width - 1, from.x + span); x++) {
           const k = y * width + x;
-          if ((x !== from.x || dy !== 0) && !occupied.has(k)) cells.set(k, { x, y });
+          if ((x !== from.x || dy !== 0) && !occupied.has(k) && canStrike(u, {x,y}, from)) cells.set(k, { x, y });
         }
       }
     }

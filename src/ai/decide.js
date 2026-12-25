@@ -2,7 +2,7 @@ import { autoAvailable } from '../battle/lessons.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
 import { reachable, travelCosts } from '../battle/movement.js';
 import { canAct } from '../battle/actions.js';
-import { TYPES } from '../battle/rules.js';
+import { extent, movement } from '../battle/discipline.js';
 import { distance, getUnit, inBattle, terrainAt } from '../battle/state.js';
 
 // 부대의 행동을 정한다. 적의 차례와 자동 전투에 함께 쓴다. 자동 전투는 더 단순하게 싸운다(rash). 상태를 바꾸지 않고 무작위도 쓰지 않아 같은 상황에서는 늘 같은 행동을 한다.
@@ -53,7 +53,7 @@ function errandCells(state, unit) {
 // 지금 자리에 있으면 다음 차례에 받을 수 있는 피해를 점수로 바꾼 것
 function dangerHere(state, unit, weight) {
   const damage = foesOf(state, unit)
-    .filter((foe) => !foe.confused && distance(foe, unit) <= TYPES[foe.type].move + TYPES[foe.type].range)
+    .filter((foe) => !foe.confused && distance(foe, unit) <= movement(foe) + extent(foe))
     .reduce((sum, foe) => sum + forecastAttack(state, foe.id, unit.id).damage, 0);
   const helped = state.units.some((one) => one !== unit && one.side === unit.side && inBattle(one));
   return damage * weight.danger + (helped && damage > unit.troops * SAFE ? weight.fatal : 0);
@@ -73,10 +73,11 @@ function tacticScore(state, id, name, target, weight) {
 
 function optionsHere(state, id, weight) {
   const attacks = attackTargets(state, id).map((target) => {
-    const { damage, counter } = forecastAttack(state, id, target.id);
+    const { damage, counter, extra } = forecastAttack(state, id, target.id);
     return {
       action: { type: 'attack', target: target.id },
-      score: damageScore(state, target, damage, weight) - counter * weight.counter,
+      score: damageScore(state, target, damage, weight) - counter * weight.counter
+        + extra.reduce((sum, hit) => sum + damageScore(state, getUnit(state, hit.id), hit.damage, weight), 0),
     };
   });
   const unit = getUnit(state, id);

@@ -1,3 +1,4 @@
+import { fieldNote, rangeText } from '../battle/discipline.js';
 import { lessonNote } from '../battle/lessons.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { experienceMeter } from './officer-card.js';
@@ -158,7 +159,8 @@ export function profileOf(one, officers, owned, bios) {
       '승급은 외형과 명칭이 바뀝니다. 능력치는 레벨에 따라 오릅니다.',
     ]]] : []),
     ['병과', [
-      `${type.name} · 이동 ${type.move}칸 · 공격 거리 ${type.range}칸`,
+      `${type.name} · ${rangeText(unit)}`,
+      ...(fieldNote(unit) ? [fieldNote(unit)] : []),
       ...(type.strong ? [`강한 상대: ${named(type.strong)}`] : []),
       ...(weak.length ? [`약한 상대: ${named(weak)}`] : []),
     ]],

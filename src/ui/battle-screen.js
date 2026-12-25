@@ -1,3 +1,4 @@
+import { directOrders, fieldName, FIELD_LEVEL, rangeText } from '../battle/discipline.js';
 import { countLabel, learned, reward } from '../battle/lessons.js';
 import { advances, classNameOf, promotion } from '../battle/promotion.js';
 import { showGrowth } from './officer-card.js';
@@ -13,7 +14,7 @@ import { forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.
 import { checkBonus, outcomeOf, startEvents, victoryOf } from '../battle/events.js';
 import { canLearn, EXP, expFor, growthReport, rosterOf } from '../battle/growth.js';
 import { reachable } from '../battle/movement.js';
-import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
+import { COMBAT, SIDES, TACTICS } from '../battle/rules.js';
 import { createBattle, getUnit, inBattle, unitAt } from '../battle/state.js';
 import { ZOOM_CLOSE, ZOOM_TURN } from '../render/camera.js';
 import { EFFECTS, weaponOf } from '../render/effects.js';
@@ -110,7 +111,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       ...(path ? [path.detail] : []),
       ground(state, unit),
       `공격 ${unit.attack} · 방어 ${unit.defense} · 지력 ${unit.intellect}`,
-      `이동 ${TYPES[unit.type].move} · 사거리 ${TYPES[unit.type].range}`,
+      rangeText(unit),
     ];
     if (unit.confused) notes.push('혼란');
     return notes.join(' · ');
@@ -127,9 +128,17 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     const learned = (defeated) => (canLearn(state, unit) ? ` · 경험치 +${expFor(state, unit, target, 'hit', defeated)}` : '');
     const left = (count) => (count > 0 ? `남은 병력 ${count}` : '퇴각');
     if (action === 'attack') {
-      const { advantage, damage, defenderLeft, counter, attackerLeft } = forecastAttack(state, id, targetId);
+      const { advantage, damage, defenderLeft, counter, attackerLeft, extra } = forecastAttack(state, id, targetId);
       const edge = { [COMBAT.strong]: ' · 상성 유리', [COMBAT.weak]: ' · 상성 불리' }[advantage] ?? '';
       const back = counter ? `반격 피해 ${counter} (${left(attackerLeft)})` : '반격 없음';
+      if (extra.length) {
+        const row = (name, amount, rest) => name + ' −' + amount + (rest ? ' (잔여 ' + rest + ')' : ' 퇴각');
+        return [
+          row(target.name, damage, defenderLeft),
+          ...extra.map(hit => '＋ ' + row(getUnit(state, hit.id).name, hit.damage, hit.left)),
+          back + learned(!defenderLeft),
+        ].join('\n');
+      }
       return `${unit.name} → ${target.name}: 피해 ${damage} (${left(defenderLeft)})${edge} · ${back}${learned(!defenderLeft)}`;
     }
     const { change, confuse } = forecastTactic(state, id, action, targetId);
@@ -214,17 +223,28 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       view.selection = getUnit(state, now.unit);
       view.marks = [{ x, y, kind: now.action === 'heal' ? 'help' : 'attack' }];
       const type = now.action === 'attack' ? 'attack' : 'tactic';
+      if (type === 'attack') {
+        for (const hit of forecastAttack(state, now.unit, now.target).extra) {
+          view.marks.push({ x: hit.x, y: hit.y, kind:'secondary' });
+        }
+      }
       const buttons = [
         { label: actionName(now.action), primary: true, run: () => act(now.unit, { type, name: now.action, target: now.target }) },
         { label: '뒤로', run: cancel },
       ];
       const { name, side } = view.selection;
       const again = getUnit(state, now.target).side === side ? '회복할 부대' : '붉은 적';
-      panel.show(`${name}의 ${actionName(now.action)}\n${again}을 한 번 더 눌러도 돼요.`, buttons, view.selection);
+      const hint = view.marks.length > 1 ? ' · 빗금은 추가 피해' : '';
+      if (type === 'attack' && (hint || !stage.shows({x,y}))) {
+        // 추가 피격자까지 보이도록 공격 범위 쪽으로 시선을 옮긴다.
+        const center = hint ? {x, y: y + 1.5} : {x,y};
+        lookAt(center, ZOOM_TURN, view.marks);
+      }
+      panel.show(`${name}의 ${actionName(now.action)}${hint}\n${again}을 한 번 더 눌러도 돼요.`, buttons, view.selection);
       command.show({
         at: { x, y },
         note: forecastText(now).replace(': ', '\n').replaceAll(' · ', '\n'),
-        avoid: [{ x: view.selection.x, y: view.selection.y, kind: 'attack' }, ...others(now.unit)],
+        avoid: [...view.marks, { x: view.selection.x, y: view.selection.y, kind: 'attack' }, ...others(now.unit)],
         buttons,
       });
     },
@@ -244,6 +264,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   function setMode(next) {
     mode = next;
+    if (mode.name === 'idle') directOrders(state, true);
     tactics.syncSpeed(auto);
     command.hide();
     SHOW[mode.name](mode);
@@ -438,6 +459,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       const ranks = advances(unit, from);
       const label = ranks.length ? ranks.at(-1) + ' 승급!' : `레벨 ${unit.level}!`;
       await Promise.all([popup(unit, label, 'note'), showEffect('level', unit)]);
+      if (from < FIELD_LEVEL && unit.level >= FIELD_LEVEL && fieldName(unit)) {
+        await popup(unit, fieldName(unit) + ' 습득!', 'note');
+      }
       if (learned(unit, from)) await popup(unit, reward(unit), 'note');
     }
   }
@@ -466,7 +490,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       return;
     }
     const target = getUnit(state, action.target);
-    await lookAt({ x: (unit.x + target.x) / 2, y: (unit.y + target.y) / 2 }, ZOOM_CLOSE, [unit, target]);
+    const secondary = action.type === 'attack' ? forecastAttack(state, id, target.id).extra : [];
+    const center = secondary.length ? target : { x: (unit.x + target.x) / 2, y: (unit.y + target.y) / 2 };
+    await lookAt(center, secondary.length ? ZOOM_TURN : ZOOM_CLOSE, [unit, target, ...secondary]);
     if (action.type === 'attack') {
       // 반격할 무기는 맞기 전에 본다.
       const [weapon, reply] = [weaponOf(unit), weaponOf(target)];
@@ -477,7 +503,11 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         view.troops.set(id, before);
         // 반격으로 레벨이 오르면 늘어난 병력은 반격한 뒤에 보여 준다.
         view.troops.set(target.id, fight.defenderLeft);
-        return Promise.all([hit(target, fight.damage), showFall(target), ...fight.gains.filter((gain) => gain.id === id).map(showExp)]);
+        const effects = fight.extra.flatMap(extra => {
+          const other = getUnit(state, extra.id);
+          return [hit(other, extra.damage), showFall(other)];
+        });
+        return Promise.all([...effects, hit(target, fight.damage), showFall(target), ...fight.gains.filter((gain) => gain.id === id).map(showExp)]);
       });
       const { counter, gains } = fight;
       if (counter) {
@@ -487,7 +517,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         });
       }
       view.troops.clear();
-      tactics.record(`${unit.name} → ${target.name} −${fight.damage}` + (counter ? ` · 반격 −${counter}` : ''));
+      const more = fight.extra.map(h => ' · ' + getUnit(state,h.id).name + ' −' + h.damage).join('');
+      tactics.record(`${unit.name} → ${target.name} −${fight.damage}` + more + (counter ? ` · 반격 −${counter}` : ''));
       await showLevels(gains);
       return;
     }
@@ -556,6 +587,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   // 남은 부대를 모두 움직이고 턴을 끝낸다.
   async function playAuto() {
+    directOrders(state, false);
     for (let unit = nextToAct(state); unit; unit = nextToAct(state)) {
       onSave(state);
       if (await playPlan(unit)) return;
@@ -569,6 +601,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   }
 
   async function passTurn() {
+    directOrders(state, false);
     let healed = endTurn(state);
     if (finishIfOver()) return;
     await openTurn(healed);

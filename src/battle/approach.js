@@ -8,7 +8,7 @@ const better = (a, b) => {
 };
 
 // 지금 칠 수 있거나, 옮겨 가면 칠 수 있는 적마다 어디에 서서 칠지 고른다.
-// 이미 닿는 적은 그 자리에서 치고, 아니면 반격이 적은 칸, 지형이 좋은 칸, 가까운 칸 순서로 고른다.
+// 이미 닿는 적은 그 자리에서 치고, 아니면 반격이 적은 칸, 추가 피해가 큰 칸, 지형이 좋은 칸, 가까운 칸 순서로 고른다.
 export function approaches(state, id) {
   const unit = getUnit(state, id);
   const found = new Map(attackTargets(state, id).map((target) => [target.id, { x: unit.x, y: unit.y }]));
@@ -20,7 +20,8 @@ export function approaches(state, id) {
     const moved = { ...state, units: state.units.map((one) => (one === unit ? { ...unit, x, y } : one)) };
     for (const target of attackTargets(moved, id)) {
       if (near.has(target.id)) continue;
-      const rank = [forecastAttack(moved, id, target.id).counter, -terrainAt(state, { x, y }).cover, cost];
+      const { counter, extra } = forecastAttack(moved, id, target.id);
+      const rank = [counter, -extra.reduce((sum,h) => sum+h.damage,0), -terrainAt(state, { x, y }).cover, cost];
       if (best.has(target.id) && !better(rank, best.get(target.id))) continue;
       best.set(target.id, rank);
       found.set(target.id, { x, y });

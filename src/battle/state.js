@@ -1,3 +1,4 @@
+import { directOrders } from './discipline.js';
 import { training } from './lessons.js';
 import { statsAt } from './growth.js';
 import { deploy, recommended } from './muster.js';
@@ -60,7 +61,7 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
     defense: stats.defense,
     intellect: stats.intellect,
     ...(ally && !officer.soldier && officer.growth
-      ? training(place.officer, officer, level)
+      ? { ...training(place.officer, officer, level), drill: !ship, direct: true }
       : { tactics: { ...officer.tactics } }),
     ai: place.ai ?? 'advance', // hold: 적이 닿을 거리에 올 때까지 자리를 지킨다. guard: 자리를 떠나지 않는다
     confused: false,
@@ -109,6 +110,7 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
     for (const id of condition.units ?? (condition.unit ? [condition.unit] : [])) getUnit(state, id);
   }
   // 시작할 때의 모습. 레벨이 얼마나 올랐는지, 저장이 이 자료와 맞는지 볼 때 쓴다.
+  directOrders(state, false);
   state.start = state.units.map(({ id, type, level, maxTroops }) => ({ id, type, level, maxTroops }));
   for (const { by } of state.pickups) getUnit(state, by);
   return state;
