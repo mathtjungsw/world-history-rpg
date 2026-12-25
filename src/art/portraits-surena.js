@@ -1,10 +1,10 @@
 import { INK } from './palette.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
 import { make } from './portraits-alexander.js';
-import { arrow, banded, both, caftan, cloak, furs, jar, kulah, lamellae, linen, purse, shaggy, spangen, trumpet, veiled } from './portraits-belisarius.js';
+import { arrow, banded, both, caftan, cloak, furs, kulah, lamellae, linen, purse, shaggy, spangen, veiled } from './portraits-belisarius.js';
 import { earrings, hood, kandys, turban } from './portraits-cyrus.js';
 import { person } from './portraits-goryeo.js';
-import { bow, scarred, scimitar, spear, sword, wrinkles } from './portraits-saladin.js';
+import { bow, scarred, scimitar, spear, wrinkles } from './portraits-saladin.js';
 import { hairline, strands, tuft } from './portrait-parts.js';
 import { folds, longHair, plaid, plumedHelmet, romanHelmet, torque } from './portraits-west.js';
 
