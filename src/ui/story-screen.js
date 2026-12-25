@@ -8,6 +8,53 @@ const HAZE = 16;
 export function createStoryScreen({ people, elements, onMenu }) {
   const { root, scene, haze, speaker, name, source, line, choices, next, skip, menu } = elements;
   let current = null;
+  const page = root.querySelector('#story-page');
+  const meter = root.querySelector('#story-progress');
+  const size = root.querySelector('#text-size');
+  const log = document.getElementById('story-log');
+  const entries = log.querySelector('#log-lines');
+  const key = 'yeoljeon-story-large';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const hasMore = () => page.scrollTop + page.clientHeight < page.scrollHeight - 2;
+  function syncNext() {
+    if (!current) return;
+    const more = hasMore();
+    next.hidden = !more && Boolean(current.lines[current.at].choices);
+    next.textContent = more ? '더 보기' : '다음';
+  }
+  const observer = new ResizeObserver(syncNext);
+  for (const part of [page, line, choices]) observer.observe(part);
+  page.addEventListener('scroll', syncNext);
+  function setSize(large) {
+    size.setAttribute('aria-pressed', String(large));
+    root.classList.toggle('large', large);
+    log.classList.toggle('large', large);
+  }
+  try { setSize(localStorage.getItem(key) === '1'); } catch { setSize(false); }
+  size.onclick = event => {
+    event.stopPropagation();
+    const large = !root.classList.contains('large');
+    setSize(large);
+    try { localStorage.setItem(key, large ? '1' : '0'); } catch { /* 이번 실행에만 적용 */ }
+  };
+  root.querySelector('#read-log').onclick = event => {
+    event.stopPropagation();
+    entries.replaceChildren(...current.history.map(({who, origin, text}) => {
+      const item = document.createElement('article');
+      const heading = document.createElement('strong');
+      heading.textContent = [who, origin].filter(Boolean).join(' · ');
+      const body = document.createElement('p');
+      body.textContent = text;
+      item.append(heading, body);
+      return item;
+    }));
+    log.showModal();
+    entries.scrollTop = entries.scrollHeight;
+  };
+  function clearLog() {
+    if (log.open) log.close();
+    entries.replaceChildren();
+  }
   const portraitOf = (by) => portraitName({ officer: by, side: people[by].side });
 
   // 다음 줄에서 바뀌는 배경과 초상화를 읽는 동안 미리 그려 둔다.
@@ -37,7 +84,13 @@ export function createStoryScreen({ people, elements, onMenu }) {
       fillArt(scene, `scene:${now.scene}`, SCENE_SIZE, 1);
       spread();
     }
+    if (now.scene && !reduce.matches && !root.classList.contains('overlay')) {
+      scene.animate([{opacity:.45},{opacity:1}], {duration:320, easing:'ease-out'});
+    }
     const person = people[now.by];
+    if (person && !reduce.matches && now.by !== current.lines[current.at-1]?.by) {
+      speaker.animate([{opacity:.35, transform:'translateY(6px)'},{opacity:1,transform:'none'}], {duration:180});
+    }
     speaker.hidden = !person;
     name.textContent = person?.name ?? '';
     if (person) {
@@ -47,6 +100,11 @@ export function createStoryScreen({ people, elements, onMenu }) {
     source.textContent = now.from ? now.from.filter(Boolean).join(' · ') : '';
     source.dataset.kind = now.from?.[0] ?? '';
     line.textContent = now.text;
+    meter.max = current.lines.length;
+    meter.value = current.at+1;
+    root.querySelector('#position').textContent = meter.value + ' / ' + meter.max;
+    current.history.push({who:person?.name ?? '해설', origin:source.textContent, text:now.text});
+    page.scrollTop = 0;
     choices.replaceChildren(...(now.choices ?? []).map(({ text, reply }) => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -54,12 +112,13 @@ export function createStoryScreen({ people, elements, onMenu }) {
       button.addEventListener('click', (event) => {
         event.stopPropagation();
         // 고른 말에 대한 반응을 바로 뒤에 끼워 넣는다. 이어지는 이야기는 같다.
+        current.history.push({who:'내 선택', text});
         current.lines.splice(current.at + 1, 0, ...reply);
         advance();
       });
       return button;
     }));
-    next.hidden = Boolean(now.choices);
+    syncNext();
     (choices.querySelector('button') ?? next).focus({ preventScroll: true });
     warmNext();
   }
@@ -71,6 +130,7 @@ export function createStoryScreen({ people, elements, onMenu }) {
   }
 
   function close() {
+    clearLog();
     const { done } = current;
     current = null;
     root.hidden = true;
@@ -78,7 +138,13 @@ export function createStoryScreen({ people, elements, onMenu }) {
   }
 
   root.addEventListener('click', () => {
-    if (current && !current.lines[current.at].choices) advance();
+    if (!current) return;
+    if (hasMore()) {
+      page.scrollTop += Math.max(1,page.clientHeight - 32);
+      syncNext();
+      return;
+    }
+    if (!current.lines[current.at].choices) advance();
   });
   skip.addEventListener('click', (event) => {
     event.stopPropagation();
@@ -93,12 +159,14 @@ export function createStoryScreen({ people, elements, onMenu }) {
     isOpen: () => current !== null,
     // 끝까지 보지 않고 떠난다. play()는 끝나지 않은 채로 버려진다.
     leave() {
+      clearLog();
       current = null;
       root.hidden = true;
     },
-    play(lines, { overlay = false } = {}) {
+    play(lines, { overlay = false, chapter = '전투 중 대화' } = {}) {
       return new Promise((done) => {
-        current = { lines: [...lines], at: 0, done };
+        current = { lines: [...lines], at: 0, done, history: [] };
+        root.querySelector('#chapter').textContent = chapter;
         root.hidden = false;
         root.classList.toggle('overlay', overlay);
         // 전투 중의 대화에서는 전투 화면의 메뉴를 쓴다.

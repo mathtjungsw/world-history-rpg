@@ -151,7 +151,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         showScreen('story');
         album.hear(book, [step]);
         const { lines } = step;
-        await story.play(typeof lines === 'function' ? lines(records, summary(book, records)) : lines);
+        await story.play(typeof lines === 'function' ? lines(records, summary(book, records)) : lines, { chapter: step.name || book.name + ' 편' });
       }
     }
     keep({ step: 'end' });

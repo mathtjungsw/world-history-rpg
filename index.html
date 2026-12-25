@@ -77,10 +77,18 @@
   <canvas id="scene-haze" class="backdrop" aria-hidden="true"></canvas>
   <canvas id="scene" aria-hidden="true"></canvas>
   <div id="talk">
-    <canvas id="speaker" role="img" hidden></canvas>
-    <div id="talk-head"><strong id="speaker-name"></strong><span id="source"></span></div>
-    <p id="line" aria-live="polite"></p>
-    <div id="choices" role="group" aria-label="선택"></div>
+    <div id="story-bar">
+      <strong id="chapter"></strong><span id="position"></span>
+      <button type="button" id="text-size" aria-pressed="false">큰 글씨</button>
+      <button type="button" id="read-log">대화록</button>
+    </div>
+    <progress id="story-progress" aria-label="장면 진행"></progress>
+    <div id="story-page">
+      <canvas id="speaker" role="img" hidden></canvas>
+      <div id="talk-head"><strong id="speaker-name"></strong><span id="source"></span></div>
+      <p id="line" aria-live="polite"></p>
+      <div id="choices" role="group" aria-label="선택"></div>
+    </div>
     <div id="talk-buttons">
       <button id="skip" type="button">건너뛰기</button>
       <button id="story-menu" type="button">메뉴</button>
@@ -89,6 +97,11 @@
   </div>
 </section>
 
+<dialog id="story-log" aria-labelledby="log-heading">
+  <h2 id="log-heading">대화록</h2>
+  <div id="log-lines" tabindex="0"></div>
+  <form method="dialog"><button class="primary">닫기</button></form>
+</dialog>
 <dialog id="result" aria-labelledby="result-title">
   <h2 id="result-title"></h2>
   <p id="result-text"></p>
