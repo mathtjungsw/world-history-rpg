@@ -67,6 +67,7 @@ import { steps as krishnadevarayaSteps } from './scenario-krishnadevaraya.js';
 import { steps as itzcoatlSteps } from './scenario-itzcoatl.js';
 import { steps as charles5Steps } from './scenario-charles5.js';
 import { steps as baibarsSteps } from './scenario-baibars.js';
+import { steps as gustavSteps } from './scenario-gustav.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1046,5 +1047,19 @@ export const chronicles = [
     note: '노예 시장에서 물려진 소년이 나일강 가의 병영에서 자라 만수라의 골목을 지키고, 세 해를 떠돌다 돌아와 아인잘루트에서 몽골을 막고, 왕을 죽이고 왕이 되어 바닷가의 성들을 하나씩 무너뜨리는 이야기. 몸소 싸우거나 이끈 싸움만 전투로 담았다. 마크리지의 술탄 역사와 주앵빌의 회고록, 티레의 성전기사가 남긴 연대기, 호워스와 레인풀의 역사를 바탕으로 했다. 깨뜨린 약속과 안티오키아의 약탈도 빼지 않고, 두 편의 책이 다르게 적은 일은 다르게 적혔다고 밝혔다.',
     saveKey: 'yeoljeon-baibars',
     steps: baibarsSteps,
+  },
+  {
+    id: 'gustav',
+    name: '구스타브 아돌프',
+    years: '1594~1632년',
+    life: [1594, 1632],
+    home: { name: '스톡홀름', lon: 18.07, lat: 59.33 },
+    era: '17세기, 삼십 년 전쟁이 독일을 휩쓸던 때',
+    place: '스웨덴의 얼음 호수, 발트해의 항구, 독일의 들판과 강',
+    about: '큰 막대기를 달라던 소년에서 북방의 사자가 된 왕.',
+    side: 'vasa',
+    note: '열일곱 살에 전쟁 셋을 물려받은 왕이 덴마크, 러시아, 폴란드와 차례로 겨루고, 독일로 건너가 브라이텐펠트에서 이기고 뤼첸의 안개 속에서 쓰러지는 이야기. 왕이 몸소 싸우거나 이끈 싸움만 전투로 담았다. 플레처, 도지, 스티븐스, 하트, 홀링스의 전기와 먼로의 참전 기록을 바탕으로 했고, 날짜는 스웨덴이 쓰던 옛 달력이다. 마그데부르크를 구하지 못한 일과 병사들의 약탈도 빼지 않았다.',
+    saveKey: 'yeoljeon-gustav',
+    steps: gustavSteps,
   },
 ];

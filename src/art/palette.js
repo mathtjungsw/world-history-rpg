@@ -123,6 +123,14 @@ export const INK = {
   // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
   catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
   poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
+  // 구스타브 아돌프 편. 스웨덴의 푸른빛, 덴마크의 빨강, 짙은 풀빛 러시아, 진홍 폴란드, 검은 금빛 황제군, 보랏빛 가톨릭 동맹, 붉은 흙빛 에스파냐
+  vasa: ramp('04203c 0a3c6c 0f62a4 2a8ed0 74bcea cfeafa'),
+  oldenburg: ramp('3a0606 6e1010 a81e1c d83c34 f2837a fdd6d0'),
+  muscovy: ramp('0c2416 1a4428 2a6a3e 46945a 84c290 d4eed6'),
+  rzecz: ramp('3a0420 6c0a3a a41a5a d4447e f08eb0 fcd8e6'),
+  ferdinand: ramp('1c1608 3a2e12 6a5420 a08234 d0b460 f2e4b0'),
+  liga: ramp('1c1032 34205a 523488 7656b4 a890dc e2d8f6'),
+  tercio: ramp('2e1206 5c260e 94461c c87034 eaa66c fae0c4'),
   // 바이바르스 편. 술탄의 노란 깃발, 푸른빛 도는 풀색 카이로, 남빛 일 칸국, 크림빛 성전기사, 검붉은 구호기사, 잿빛 튜턴 기사, 포도주빛 안티오키아, 붉은 흙빛 킬리키아
   bahri: ramp('3a2400 704800 ac7606 e0a81a f4cc5a fcecb0'),
   cairo: ramp('04261c 0a4a34 12764f 28a474 70cfa4 c8f0dc'),

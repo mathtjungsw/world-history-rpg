@@ -2591,6 +2591,42 @@ function charles5(p, team) {
   p.paint(limb(52, 43, 4.6, 63, 42, 3.6), INK.steel, { tone: 1 }).paint(ellipse(66, 39, 3.6, 3.5), INK.steel, { tone: 0.6 });
 }
 
+// ---- 구스타브 아돌프: 초록 깃을 단 잿빛 모자, 금빛 머리와 뾰족한 황갈색 수염, 갑옷 대신 입은 물소 가죽 겉옷에 푸른 띠와 레이스 깃, 가는 칼, 흰 말
+// 총알이 등에 박혀 갑옷을 입지 못한 일과 가죽 겉옷, 초록 깃을 단 잿빛 모자는 플레처와 스티븐스의 책을 따랐다. 띠의 빛깔과 생김새는 게임용 각색이다.
+function gustavHead(p) {
+  p.paint(curve([[30, 24], [24, 38], [27, 50], [36, 49], [39, 30]]), INK.yellow, { tone: 0.5, detail: (x) => (Math.floor(x) % 4 === 0 ? -0.9 : 0.2) });
+  p.paint(ellipse(49, 33, 17, 15.5), INK.pale, { tone: 0.6, contrast: 2.4 });
+  for (const x of [48, 59]) p.dot(INK.hair, -1, x - 1, 32, 6, 8).dot(INK.cream, 4, x, 33, 4, 6).dot(INK.water, 2, x + 1, 33, 3, 5).dot(INK.hair, -1, x + 2, 35, 1, 2).line(INK.leather, 0, x - 1, 29.4, x + 5, 30, 1.8);
+  p.paint(limb(55, 41, 1.8, 46, 40, 1.3), INK.ginger, { tone: 1 }).paint(limb(57, 41, 1.8, 66, 38.6, 1.3), INK.ginger, { tone: 1 }).paint(curve([[52, 45], [61, 44.4], [60, 53], [57.4, 59], [54, 53]]), INK.ginger, { tone: 0.9 });
+  p.paint(curve([[46, 9], [33, 0], [16, 1], [4, 13], [4, 29], [15, 19], [36, 16]]), INK.leaf, { tone: 0.9, detail: plumeLine });
+  p.paint(curve([[30, 23], [32, 8], [40, 2], [56, 1], [63, 8], [67, 21], [48, 19]]), INK.silver, { tone: 0.3 });
+  p.paint(curve([[13, 30], [19, 21], [34, 18], [60, 15], [77, 8], [87, 12], [81, 22], [64, 26], [44, 28], [28, 32]]), INK.silver, { tone: 0.8 }).paint(limb(31, 19, 1.9, 66, 15.4, 1.9), INK.black, { tone: 0.8 }).paint(ellipse(41, 17, 2.8, 2.8), INK.bronze, { tone: 1.3 });
+}
+function gustavBody(p, team) {
+  p.paint(curve([[34, 47], [62, 47], [66, 58], [70, 77], [58, 79], [48, 74], [38, 79], [26, 77], [30, 58]]), INK.sand, { tone: 0.4 });
+  p.paint(limb(48, 54, 0.9, 48, 74, 0.9), INK.leather, { tone: 0 });
+  for (const y of [59, 64]) p.paint(limb(45, y, 0.9, 51, y, 0.9), INK.bronze, { tone: 1.2 });
+  p.paint(limb(36, 50, 3.6, 62, 67, 3.6), team, { tone: 0.9 }).paint(curve([[60, 64], [69, 69], [73, 79], [65, 78], [58, 70]]), team, { tone: 0.5 });
+  p.paint(curve([[34, 49], [40, 45], [48, 48], [56, 45], [62, 49], [64, 54], [54, 55], [48, 52.6], [42, 55], [32, 54]]), INK.snow, { tone: 0.8 });
+  p.paint(limb(31, 69.6, 2, 66, 69.6, 2), INK.leather, { tone: 0.6 }).paint(ellipse(48, 69.6, 3, 2.4), INK.bronze, { tone: 1.2 });
+}
+const gustavRapier = (p, [x, y], [tx, ty]) => p.paint(limb(x, y, 1.7, tx, ty, 1), INK.steel, { tone: 1.3 }).paint(ellipse(x, y, 4, 3.2, 40), INK.bronze, { tone: 1.1 });
+function gustav(p, team) {
+  horse(p, team, INK.snow, { mane: INK.silver, cloth: team });
+  for (let i = 0; i < 6; i += 1) p.paint(limb(29 + i * 4.8, 69, 1, 28.6 + i * 4.8, 74, 1), INK.yellow, { tone: 1.1 });
+  // 안장에 꽂은 권총
+  p.paint(curve([[56, 49], [63, 48], [64, 60], [59, 61]]), INK.leather, { tone: 0.4 }).paint(limb(59, 48, 1.8, 57, 43, 2.2), INK.umber, { tone: 0.8 });
+  p.place(0.76, 4, 1);
+  gustavBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 4.8, 48, 62, 4), INK.stone, { tone: 0.4 }).paint(limb(48, 61, 4, 49, 67, 3.4), INK.leather, { tone: 0.6 }).paint(ellipse(51, 69, 5, 2.8), INK.leather, { tone: 0.3 });
+  p.place(0.76, 4, 1);
+  gustavHead(p);
+  p.place();
+  gustavRapier(p, [68, 36], [88, 6]);
+  p.paint(limb(52, 43, 4.6, 63, 39, 3.6), INK.sand, { tone: 0.8 }).paint(limb(62, 39.4, 3.6, 65, 38, 3.4), INK.snow, { tone: 0.9 }).paint(ellipse(67, 37, 3.2, 3.2), INK.leather, { tone: 0.9 });
+}
+
 // ---- 이츠코아틀: 붉은 깃 모자에 두른 초록 깃과 터키석 관, 등에 진 금빛 작은 북, 금 조개를 단 붉은 깃옷, 흑요석 나무칼, 금테 방패, 흑요석 뱀 깃발
 // 붉은 깃 모자와 등에 진 북, 금 조개를 단 깃옷, 금테를 두른 방패는 사아군의 책에 적힌 왕의 싸움 차림을 따랐다. 생김새는 게임용 각색이다.
 
@@ -3365,6 +3401,17 @@ export const HEROES = {
     },
     // 한 사람이 두 개씩 든 횃불
     flag: { ink: INK.black, edge: INK.snow, mark: ['.#.....#.', '.##...##.', '##.....##', '###...###', '.#.....#.', '##.....##', '.#.....#.', '..#...#..', '...#.#...', '....#....', '...#.#...'] },
+  },
+  gustav: {
+    draw: gustav,
+    bust(p, team) {
+      gustavBody(p, team);
+      gustavHead(p);
+      gustavRapier(p, [77, 44], [90, 4]);
+      p.paint(limb(62, 53, 6, 71, 48, 5), INK.sand, { tone: 0.8 }).paint(limb(70, 49, 5, 74, 47, 4.6), INK.snow, { tone: 0.9 }).paint(ellipse(77, 45, 4, 4), INK.leather, { tone: 0.9 });
+    },
+    // 푸른 바탕에 금빛 십자. 스웨덴 배가 달던 깃발을 본떴다.
+    flag: { ink: INK.night, edge: INK.yellow, dots: INK.yellow, mark: ['..##.....', '..##.....', '..##.....', '..##.....', '#########', '#########', '..##.....', '..##.....', '..##.....', '..##.....', '..##.....'] },
   },
   baibars: {
     draw: baibars,
