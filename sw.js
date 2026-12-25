@@ -845,6 +845,7 @@ const FILES = [
   'src/battle/growth.js',
   'src/battle/movement.js',
   'src/battle/muster.js',
+  'src/battle/overview.js',
   'src/battle/rules.js',
   'src/battle/state.js',
   'src/collection.js',
@@ -869,6 +870,7 @@ const FILES = [
   'src/ui/officer-card.js',
   'src/ui/panel.js',
   'src/ui/story-screen.js',
+  'src/ui/tactics.js',
   'src/update.js',
   'src/viewport.js',
 ];
