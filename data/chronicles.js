@@ -53,6 +53,7 @@ import { steps as yuefeiSteps } from './scenario-yuefei.js';
 import { steps as suvorovSteps } from './scenario-suvorov.js';
 import { steps as baiqiSteps } from './scenario-baiqi.js';
 import { steps as nurhaciSteps } from './scenario-nurhaci.js';
+import { steps as huoqubingSteps } from './scenario-huoqubing.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -835,5 +836,19 @@ export const chronicles = [
     note: '할아버지와 아버지를 잃은 스물다섯 살 청년이 갑옷 열세 벌로 일어나, 아홉 부족을 깨뜨리고 명나라의 네 길 대군을 하나씩 무너뜨리는 이야기. 전투는 모두 누르하치가 직접 싸웠거나 그 자리에서 이끌었다고 적힌 싸움이다. 실록은 이긴 쪽이 적은 책이라 적의 수가 부풀었을 수 있다. 강홍립과 조선 군사의 일, 아우와 맏아들의 죽음, 랴오둥 백성의 괴로움도 이야기로 담았다. 이름이 전하지 않는 성의 대장과 의원, 장사꾼은 지은 사람이다.',
     saveKey: 'yeoljeon-nurhaci',
     steps: nurhaciSteps,
+  },
+  {
+    id: 'huoqubing',
+    name: '곽거병',
+    years: '기원전 140~117년',
+    life: [-140, -117],
+    home: { name: '평양현', lon: 111.5, lat: 36.1 },
+    era: '기원전 2세기, 한 무제의 한나라',
+    place: '정양의 북쪽, 하서, 기련산, 큰 사막, 낭거서산',
+    about: '스무 살에 표기장군이 되어 흉노를 멀리 몰아냈다. 스물네 살쯤에 죽었다.',
+    side: 'han',
+    note: '아버지를 모르고 자란 열여덟 살이 팔백 기병으로 이름을 떨치고, 다섯 해 동안 기련산과 사막 북쪽까지 달리는 짧은 이야기. 흉노를 치러 나간 여섯 번의 싸움만 담았다. 싸운 곳과 상대는 무제가 상을 내리며 한 말을 따랐고, 벤 머리의 수는 이긴 쪽이 센 것이다. 굶주린 군사를 돌보지 않은 일과 이감을 쏘아 죽인 일, 산을 잃은 흉노 사람들의 노래도 이야기로 담았다. 길잡이와 의원, 이름이 전하지 않는 흉노의 대장은 지은 사람이다.',
+    saveKey: 'yeoljeon-huoqubing',
+    steps: huoqubingSteps,
   },
 ];

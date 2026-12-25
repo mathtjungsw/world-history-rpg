@@ -1387,6 +1387,53 @@ function suvorov(p, team) {
   p.paint(limb(62, 52, 5.4, 74, 50, 4.8), INK.snow, { tone: 0.5 }).paint(limb(74, 50, 4.8, 81, 41, 4), INK.snow, { tone: 0.7 }).paint(ellipse(82, 38, 3.8, 3.8), INK.skin, { tone: 0.6 });
 }
 
+// ---- 곽거병: 수염 없는 앳된 얼굴, 이마를 드러낸 검은 투구와 바람에 눕는 두 갈래 붉은 깃, 검은 쇠미늘 갑옷(玄甲)과 길게 날리는 붉은 목도리, 등에 진 흰 깃 화살, 앞으로 뻗은 긴 창, 이마에 흰 점이 있는 붉은 말
+
+const huoBlack = (x, y) => (scales(x, y) < -1.2 ? -0.6 : scales(x, y) < 0 ? 0.6 : 1.5);
+function huoqubingHead(p) {
+  p.paint(curve([[31, 25], [25, 36], [28, 46], [36, 45], [39, 30]]), INK.black, { tone: 0.9, detail: huoBlack });
+  face(p);
+  // 곧게 치켜 올라간 눈썹과 또렷한 눈
+  for (const x of [46, 57]) p.dot(INK.snow, 4, x, 33, 6, 4).dot(INK.hair, -1, x + 2, 32, 3, 6).dot(INK.snow, 4, x + 3, 33, 1, 2);
+  p.paint(limb(44, 30.4, 1.2, 52, 28.4, 1.5), INK.hair, { tone: 0.2 }).paint(limb(57, 28.4, 1.5, 65, 29.4, 1.1), INK.hair, { tone: 0.2 });
+  // 이마로 흘러내린 머리카락
+  p.paint(curve([[36, 25], [40, 32], [43, 25], [47, 30], [50, 24]]), INK.hair, { tone: 0.6 });
+  // 뒤로 눕는 두 갈래 깃
+  for (const [dy, tone] of [[0, 0.3], [-8, 1.1]]) p.paint(curve([[47, 3 + dy * 0.3], [34, -4 + dy], [18, -2 + dy], [4, 9 + dy], [16, 7 + dy], [28, 7 + dy], [42, 9 + dy * 0.3]]), INK.rome, { tone, detail: plumeLine });
+  p.paint(curve([[29, 25], [31, 12], [40, 4], [50, 2], [60, 6], [67, 14], [69, 23], [50, 20]]), INK.black, { tone: 1.3, detail: (x) => (Math.floor(x) % 10 === 0 ? -1.3 : 0.2) });
+  p.paint(limb(28, 24.4, 2.4, 69, 22.4, 2.4), INK.bronze, { tone: 0.9 }).paint(shape([[52, 22], [57, 10], [62, 21]], { round: 0.5 }), INK.bronze, { tone: 1.2 }).paint(ellipse(57, 18, 2, 2.4), INK.rome, { tone: 1.3 });
+  p.paint(limb(48, 2, 3, 47, -1, 2.4), INK.bronze, { tone: 1 });
+}
+function huoqubingBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [69, 79], [48, 82], [27, 79]]), team, { tone: 0.2, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.1) });
+  p.paint(curve([[35, 47], [61, 47], [67, 58], [65, 71], [31, 71], [30, 57]]), INK.black, { tone: 1, detail: huoBlack });
+  p.paint(limb(32, 67, 2.4, 64, 67, 2.4), INK.leather, { tone: 0.9 }).paint(ellipse(48, 67, 3.4, 3), INK.bronze, { tone: 1.1 });
+  p.line(INK.rome, 2, 38, 48, 45, 58, 2).line(INK.rome, 2, 58, 48, 51, 58, 2).paint(ellipse(48, 59, 3, 2.4), INK.rome, { tone: 1 });
+}
+const huoScarf = (p) => p.paint(curve([[40, 47], [28, 43], [16, 46], [4, 42], [-2, 48], [8, 54], [18, 55], [28, 54], [42, 54]]), INK.rome, { tone: 0.7, detail: plumeLine }).paint(curve([[38, 50], [26, 54], [16, 62], [7, 64], [12, 70], [24, 66], [40, 57]]), INK.rome, { tone: 0, detail: plumeLine });
+const huoCollar = (p) => p.paint(curve([[34, 46], [48, 50], [63, 45], [65, 51], [50, 57], [34, 53]]), INK.rome, { tone: 1, detail: plumeLine });
+function huoqubing(p, team) {
+  horse(p, team, INK.terracotta, { mane: INK.black, socks: INK.snow, cloth: INK.black });
+  p.paint(ellipse(79, 33, 2, 3), INK.snow, { tone: 1 });
+  for (const [x, y] of [[61, 66], [67, 61], [72, 54]]) p.paint(ellipse(x, y, 2.2, 3), INK.rome, { tone: 1 });
+  p.paint(limb(24, 44, 4.4, 31, 58, 4), INK.leather, { tone: 0.6 });
+  for (const [x, y] of [[19, 32], [23, 30], [27, 32]]) p.line(INK.leather, 3, x, y, x + 1, y + 10, 1).paint(ellipse(x, y, 2, 3.6), INK.snow, { tone: 0.9 });
+  p.place(0.76, 4, 1);
+  huoScarf(p);
+  huoqubingBody(p, team);
+  huoCollar(p);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.black, { tone: 1.2 }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.leather, { tone: 0.7 }).paint(ellipse(52, 68, 5.6, 3.2), INK.black, { tone: 0.9 });
+  p.place(0.74, 5, 6);
+  huoqubingHead(p);
+  p.place();
+  // 겨드랑이에 끼고 앞으로 뻗은 긴 창
+  p.paint(limb(22, 60, 1.8, 88, 28, 1.6), INK.leather, { tone: 0.9 }).paint(shape([[84, 32], [86, 25], [96, 20], [89, 32]], { round: 0.5 }), INK.steel, { tone: 1.2 });
+  p.paint(curve([[82, 33], [86, 29], [87, 36], [84, 42], [81, 38], [79, 42]]), INK.rome, { tone: 1, detail: plumeLine });
+  p.paint(limb(36, 43, 5, 43, 52, 4), INK.black, { tone: 1.1, detail: huoBlack }).paint(ellipse(44, 51, 3.4, 3.2), INK.skin, { tone: 0.5 });
+  p.paint(limb(53, 43, 4.8, 65, 41, 3.8), INK.black, { tone: 1.4, detail: huoBlack }).paint(limb(62, 41, 3.8, 66, 40, 3.8), INK.rome, { tone: 0.7 }).paint(ellipse(69, 38.6, 3.5, 3.3), INK.skin, { tone: 0.6 });
+}
+
 // ---- 누르하치: 담비 모자 위의 흰 털 술과 은으로 만든 연꽃, 담비 목도리와 무릎까지 오는 남빛 용무늬 옷, 뒤로 땋은 두 가닥 머리, 쇳빛의 긴 얼굴과 곧고 큰 코, 울라강의 흰말
 
 const sable = (x, y) => (Math.floor(x * 1.7 + y * 0.9) % 4 === 0 ? -1.2 : Math.floor(x + y * 1.6) % 5 === 0 ? 0.8 : 0.1);
@@ -2771,6 +2818,17 @@ export const HEROES = {
     },
     // 은화에 새긴, 성벽 모양의 관과 그 위의 둥근 공
     flag: { ink: INK.sasan, edge: INK.bronze, mark: ['...###...', '..#####..', '..#####..', '...###...', '#..#.#..#', '##.###.##', '#########', '#.#.#.#.#', '#########', '.........', '#########'] },
+  },
+  huoqubing: {
+    draw: huoqubing,
+    bust(p, team) {
+      huoScarf(p);
+      huoqubingBody(p, team);
+      huoCollar(p);
+      huoqubingHead(p);
+    },
+    // 관군후의 으뜸 관(冠)을 줄인 글자
+    flag: { ink: INK.black, edge: INK.rome, mark: ['.........', '#########', '#.......#', '..#####..', '.........', '.#######.', '...#.#...', '...#.#...', '..#..#...', '.#...#..#', '#.....##.'] },
   },
   nurhaci: {
     draw: nurhaci,

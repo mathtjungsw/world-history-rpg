@@ -351,6 +351,9 @@ export const people = {
     ...['turunKeeper', 'lidai', 'nesin', 'donggoAhai', 'onggoloKeeper', 'bamuni', 'tomohoChief', 'olhonKeeper', 'altaiJ', 'daidu', 'ningucin', 'menggebulu', 'bujai', 'gintaisi', 'narimbulu', 'bujantai', 'baindari', 'jinzhouUla'].map((id) => from(id, 'jurchen')),
     ...['minggan', 'jaisai', 'nangnuk'].map((id) => from(id, 'mongol')),
     ...['liyongfang', 'zhangchengyin', 'zouchuxian', 'dusong', 'zhaomenglin', 'gongniansui', 'malin', 'mayanM', 'panzongyan', 'yuhualong', 'yuchengming', 'mashinan', 'heshixian', 'youshigong', 'qinbangping', 'zhoudunji', 'chence', 'tongzhongkui', 'qijin', 'libingcheng', 'houshilu', 'liangzhongshan', 'yuanyingtai', 'luoyiguan', 'heiyunhe', 'liuqu', 'qibingzhong', 'sundegong', 'yuanchonghuan', 'mangui', 'zudashou'].map((id) => from(id, 'daming')),
+    // 곽거병 편
+    ...['huoqubing', 'weiqing', 'gongsunao', 'gongsunhe', 'sujian', 'liguang', 'liju', 'haoxian', 'zhangqian', 'horseDoctor', 'mengyi', 'zhaoponu', 'gaobushi', 'puduo', 'xuziwei', 'desertGuide', 'ligan', 'lubode', 'weishan', 'fuluzhi', 'yijiqian', 'zhaoanji'].map((id) => from(id, 'han')),
+    ...['dingxiangKing', 'chanXiongnu', 'luogubi', 'supuKeeper', 'hunuKing', 'hunuKing2', 'yanzhiKeeper', 'zhelanKing', 'luhouKing', 'hunyePrince', 'hunyeChancellor', 'xiutuKing', 'junqiKeeper', 'juyanKeeper', 'qiutuKing', 'supuKing', 'jijuKing', 'shanhuanKing', 'fiveKing', 'hunyeRebel', 'xiutuRebel', 'zhangquH', 'bijuqi', 'leftGeneral', 'tuntouKing', 'hanKingX', 'zuoxianKing'].map((id) => from(id, 'hunnu')),
   ]),
   xiaohe: { name: '소하', side: 'han' },
   jixin: { name: '기신', side: 'han' },
@@ -1036,4 +1039,17 @@ export const people = {
   zhangquan: { name: '장전', side: 'daming' },
   liaodongFarmer: { name: '랴오둥의 농부', side: 'daming' },
   abahai: { name: '아바하이', side: 'manju' },
+  // 곽거병 편의 이야기
+  weiShaoer: { name: '위소아', side: 'han' },
+  hanwudi: { name: '한 무제', side: 'han' },
+  zhouba: { name: '주패', side: 'han' },
+  yanzhiWoman: { name: '연지산의 여인', side: 'hunnu' },
+  hunyeKing: { name: '혼야왕', side: 'hunnu' },
+  jiAn: { name: '급암', side: 'han' },
+  jinmidi: { name: '김일제', side: 'hunnu' },
+  huozhongru: { name: '곽중유', side: 'han' },
+  huoguang: { name: '곽광', side: 'han' },
+  hungrySoldier: { name: '굶주린 군사', side: 'han' },
+  renan: { name: '임안', side: 'han' },
+  tombMason: { name: '무덤 쌓는 석공', side: 'han' },
 };
