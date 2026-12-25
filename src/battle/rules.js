@@ -204,6 +204,12 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 크리슈나데바라야 편. 1509~1529년
+  vijaya: { name: '비자야나가르' },
+  gajapati: { name: '가자파티' },
+  bijapur: { name: '비자푸르' },
+  ummattur: { name: '우마투르' },
+  portugal: { name: '포르투갈' },
   // 아부 무슬림 편. 747~754년. 메르브의 예멘계 아랍 사람은 벨리사리우스 편의 arab을 쓴다
   abbasid: { name: '아바스' },
   umayyad: { name: '우마이야' },

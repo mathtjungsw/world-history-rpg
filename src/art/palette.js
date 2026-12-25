@@ -123,6 +123,12 @@ export const INK = {
   // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
   catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
   poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
+  // 크리슈나데바라야 편. 강황빛 비자야나가르, 바다빛 가자파티, 풀빛 비자푸르, 자줏빛 우마투르
+  vijaya: ramp('2e1c02 6a4404 ac760a dca420 f6cc5c fff0c2'),
+  gajapati: ramp('04222c 0a4858 147488 32a0b4 7cccd8 d0f0f4'),
+  bijapur: ramp('06260e 0e4e20 1c7a38 44a65a 8ad09a d6f4dc'),
+  ummattur: ramp('2c0a26 5a184c 8a2e76 b4569c d892c4 f6d8ee'),
+  portugal: ramp('10203c 1e3c6c 34609e 5c88c4 9cb8e4 e0eafa'),
   // 아부 무슬림 편. 검은 옷의 아바스, 흰 깃발의 우마이야, 보랏빛 비단의 소그드, 구릿빛 시리아군
   abbasid: ramp('08080e 1a1a24 2e2e3c 4a4a5c 7c7c90 c4c4d2'),
   umayyad: ramp('38322a 6c6454 a2987e d0c6a8 ece6d0 fffef6'),

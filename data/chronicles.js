@@ -63,6 +63,7 @@ import { steps as yangsuSteps } from './scenario-yangsu.js';
 import { steps as xiugeSteps } from './scenario-xiuge.js';
 import { steps as surenaSteps } from './scenario-surena.js';
 import { steps as abumuslimSteps } from './scenario-abumuslim.js';
+import { steps as krishnadevarayaSteps } from './scenario-krishnadevaraya.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -986,5 +987,19 @@ export const chronicles = [
     note: '태생을 알 수 없는 젊은이가 메르브에서 검은 깃발을 올려 우마이야의 총독을 몰아내고, 강 건너의 반란을 누르고, 니시빈에서 오른쪽 날개를 비우는 꾀로 새 칼리프의 자리를 지켜 주는 짧은 이야기. 싸움과 말은 타바리의 역사를 바탕으로 이븐 할리칸과 마수디를 더했다. 카흐타바의 서쪽 원정과 자브강, 탈라스의 싸움은 보낸 장수들의 것이라 이야기로만 전한다. 동지와 도와준 사람들을 죽인 일도 줄이지 않고 이야기로 담았다. 소그드의 성과 아물의 나루에서 벌어진 싸움은 짧은 기록에서 떠올린 각색이다.',
     saveKey: 'yeoljeon-abumuslim',
     steps: abumuslimSteps,
+  },
+  {
+    id: 'krishnadevaraya',
+    name: '크리슈나데바라야',
+    years: '1471?~1529년',
+    life: [1471, 1529],
+    home: { name: '비자야나가르', lon: 76.46, lat: 15.33 },
+    era: '16세기 초, 비자야나가르가 가장 빛나던 때',
+    place: '우다야기리의 바윗길, 콘다비두의 여울, 라이추르의 성벽',
+    about: '염소의 눈으로 살아난 왕자가 남인도에서 가장 큰 나라의 왕이 되었다.',
+    side: 'vijaya',
+    note: '눈을 잃을 뻔한 왕자가 왕이 되어 옛 왕의 유언장에 적힌 성을 하나씩 얻고, 무너지는 군대 앞에서 반지를 맡기고 나서서 라이추르의 싸움을 뒤집는 이야기. 싸움과 말은 스무 해 남짓 뒤에 적힌 페르낭 누니스의 연대기를 바탕으로 도밍구 파이스의 여행기와 비문, 왕이 지은 책을 더했다. 천막 줄과 고갯길, 금 상자의 이야기는 뒷날의 『라야바차카무』에만 있어 전승으로 적었다. 이긴 뒤의 교만과 비자푸르의 불, 저를 살린 재상의 눈을 멀게 한 일도 줄이지 않고 이야기로 담았다.',
+    saveKey: 'yeoljeon-krishnadevaraya',
+    steps: krishnadevarayaSteps,
   },
 ];

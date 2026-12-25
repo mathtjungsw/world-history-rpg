@@ -1591,6 +1591,43 @@ function surena(p, team) {
   p.paint(limb(53, 44, 4.6, 74, 35, 3.6), INK.bronze, { tone: 0.9, detail: scales }).paint(ellipse(78, 33, 3.4, 3.3), INK.pale, { tone: 0.8 });
 }
 
+// ---- 크리슈나데바라야: 금장미를 수놓은 흰 옷과 비단을 감은 높은 금빛 모자, 다이아몬드 목걸이, 맨발, 금띠를 두른 흰 말, 등 뒤의 흰 해가리개
+// 옷과 모자, 목걸이와 맨발은 파이스의 여행기에 나온다. 말의 차림은 게임용 각색이다. 깃발의 멧돼지와 해, 달, 칼은 비자야나가르의 문장이다.
+
+function krishnadevarayaHead(p, team) {
+  p.paint(curve([[29, 26], [22, 36], [22, 51], [32, 56], [39, 46], [38, 28]]), INK.hair, { tone: 0.4, detail: lockLine });
+  p.paint(ellipse(49, 33, 18, 16.5), INK.skin, { tone: 0.8, contrast: 2.2 });
+  for (const x of [47, 58]) p.dot(INK.black, 0, x, 32, 4, 6).dot(INK.cream, 4, x + 2, 33, 2, 2).line(INK.black, 1, x - 2, 28, x + 5, 28.4, 2);
+  for (const [x, y] of [[43, 41], [47, 45], [62, 42], [41, 36]]) p.dot(INK.skin, 1, x, y);
+  p.paint(curve([[44, 42], [50, 40], [56, 41], [63, 40], [69, 37], [67, 43], [60, 45], [55, 43.6], [49, 45], [42, 46], [38, 42]]), INK.hair, { tone: 0.5 }).line(INK.rome, 2, 53, 47.4, 58, 47, 1.4);
+  p.paint(curve([[28, 26], [27, 12], [31, 1], [40, -6], [52, -6], [62, 1], [68, 12], [70, 25], [48, 23]]), INK.bronze, { tone: 0.9, detail: (x, y) => (Math.hypot((((x + (Math.floor((y + 60) / 7) % 2) * 5) % 10) + 10) % 10 - 5, ((y + 70) % 7) - 3.5) < 1.6 ? 1.6 : -0.2) });
+  p.paint(curve([[24, 30], [24, 19], [38, 13], [58, 12], [72, 18], [72, 27], [56, 25], [40, 28]]), INK.snow, { tone: 1, detail: (x, y) => (Math.floor(y + x * 0.42 + 60) % 6 === 0 ? -1.3 : 0.2) });
+  p.paint(ellipse(57, 18, 4.4, 5), INK.bronze, { tone: 1.3 }).paint(ellipse(57, 18, 2.4, 3), INK.rome, { tone: 1.2 }).paint(ellipse(33, 45, 3.6, 4.6), INK.bronze, { tone: 1.2 }).paint(ellipse(33, 45, 1.4, 2), team, { tone: 0.6 });
+}
+function krishnadevarayaBody(p, team) {
+  p.paint(curve([[33, 46], [63, 46], [69, 58], [70, 79], [58, 81], [48, 79], [38, 81], [26, 79], [28, 58]]), INK.snow, { tone: 0.6, detail: (x) => (Math.floor(x) % 9 === 0 ? -0.9 : 0.2) });
+  for (const [x, y] of [[34, 57], [36, 74], [46, 75], [58, 74], [63, 57], [48, 63]]) p.paint(ellipse(x, y, 2.8, 2.7), INK.bronze, { tone: 1.2 }).paint(ellipse(x, y, 1, 1), INK.rome, { tone: 0.9 });
+  p.paint(limb(29, 67, 3, 68, 67, 3), team, { tone: 0.8 }).paint(ellipse(49, 67, 3.8, 3.4), INK.bronze, { tone: 1.3 });
+  for (let k = -4; k <= 4; k += 1) p.paint(ellipse(49 + k * 3, 55 - k * k * 0.42, 1.9, 2.1), k ? INK.bronze : INK.water, { tone: k ? 1.3 : 1.6 });
+}
+function krishnadevaraya(p, team) {
+  // 술을 드리운 흰 해가리개
+  p.paint(limb(17, 70, 1.6, 20, 10, 1.5), INK.bronze, { tone: 0.8 }).paint(curve([[2, 21], [5, 11], [12, 5], [20, 3], [29, 5], [37, 11], [41, 21], [21, 17]]), INK.snow, { tone: 0.8, detail: (x, y) => (Math.floor(Math.atan2(y - 32, x - 21) * 7) % 2 ? -1 : 0.3) }).paint(ellipse(20.6, 2.6, 2.4, 2.6), INK.bronze, { tone: 1.3 });
+  for (let k = 0; k < 8; k += 1) p.paint(ellipse(3 + k * 5.2, 22 - Math.sin((k / 7) * Math.PI) * 3.4, 2, 2.8), k % 2 ? INK.bronze : team, { tone: 1.1 });
+  horse(p, team, INK.snow, { mane: INK.hair, socks: INK.bronze, cloth: team });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.6, 2.8), INK.bronze, { tone: 1.3 });
+  p.place(0.76, 4, 1);
+  krishnadevarayaBody(p, team);
+  p.place();
+  p.paint(limb(42, 60, 5, 50, 67, 4), INK.snow, { tone: 0.5 }).paint(limb(50, 67, 3, 52, 73, 2.6), INK.skin, { tone: 0.6 }).paint(ellipse(54.6, 75, 4.4, 2.3), INK.skin, { tone: 0.9 }).paint(limb(49.6, 71, 1.4, 54, 70.4, 1.4), INK.bronze, { tone: 1.3 });
+  p.place(0.74, 5, 5);
+  krishnadevarayaHead(p, team);
+  p.place();
+  p.paint(limb(53, 44, 4.8, 65, 42, 4), INK.snow, { tone: 0.8 }).paint(limb(65, 42, 3, 73, 37, 2.8), INK.skin, { tone: 0.7 }).paint(limb(68, 40.6, 3.1, 70, 39.4, 3.1), INK.bronze, { tone: 1.3 });
+  // 짧고 넓은 굽은 칼
+  p.paint(limb(71, 40, 1.8, 78, 34, 1.8), INK.bronze, { tone: 1.1 }).paint(limb(74, 32, 1.6, 80, 39, 1.6), INK.bronze, { tone: 1.2 }).paint(curve([[76, 34], [81, 22], [84, 8], [93, 1], [93, 14], [88, 27], [80, 37]]), INK.steel, { tone: 0.9 }).line(INK.steel, 4, 82, 28, 90, 7, 1).paint(ellipse(75.4, 36.4, 3.2, 3.1), INK.skin, { tone: 1 });
+}
+
 // ---- 아부 무슬림: 검은 터번과 어깨까지 내린 긴 머리, 큰 눈과 숱 많은 수염, 긴 검은 옷과 짧은 다리, 등 뒤의 두 검은 깃발 ‘그늘’과 ‘구름’, 도장이 반만 찍힌 편지
 // 키 작고 가무잡잡하며 큰 눈과 넓은 이마, 긴 머리와 긴 등, 짧은 다리를 지녔다는 말은 이븐 할리칸의 인명사전에, 두 깃발과 반쪽 도장은 타바리의 역사에 나온다. 터번과 옷의 모양은 게임용 각색이다.
 
@@ -3201,6 +3238,15 @@ export const HEROES = {
     },
     // 한 사람이 두 개씩 든 횃불
     flag: { ink: INK.black, edge: INK.snow, mark: ['.#.....#.', '.##...##.', '##.....##', '###...###', '.#.....#.', '##.....##', '.#.....#.', '..#...#..', '...#.#...', '....#....', '...#.#...'] },
+  },
+  krishnadevaraya: {
+    draw: krishnadevaraya,
+    bust(p, team) {
+      krishnadevarayaBody(p, team);
+      krishnadevarayaHead(p, team);
+    },
+    // 해와 달 아래의 멧돼지와 칼
+    flag: { ink: INK.vijaya, edge: INK.rome, mark: ['.#.....##', '###...##.', '.#.....##', '......#..', '..###.#..', '.#######.', '#######.#', '.#####...', '.#.#.#...', '.........', '#########'] },
   },
   abumuslim: {
     draw: abumuslim,
