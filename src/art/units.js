@@ -4,6 +4,7 @@ import { CLERKS, HEADGEAR, SENGOKU, TURBANS, clerk, friar, scholar } from './hea
 import { HEROES } from './heroes.js';
 import { SHIPS } from './ships.js';
 import * as modern from './units-modern.js';
+import { camelSling } from './units-liyuanhao.js';
 import { BAYON, bayon, bayonHat, bronzed } from './units-khmer.js';
 import { ASHURIC, ashuric, ashuricHat, lions, sunned } from './units-ashur.js';
 import { ANDEAN, andean, andeanHat, weathered } from './units-inca.js';
@@ -165,7 +166,7 @@ function helmet(p, team, general) {
 }
 
 function headband(p, team, general) {
-  if (SENGOKU.has(team) || RIDERS.has(team) || ASHURIC.has(team) || BAYON.has(team) || PELTS.has(team) || IRANIC.has(team) || INDIC.has(team) || FRANKISH.has(team) || [INK.manju, INK.daming, INK.wokou, INK.haidao, INK.dayan, INK.huihe, INK.tubo, INK.beifu, INK.wudou, INK.huanchu, INK.tuoba, INK.saracen, INK.khwarezm, INK.persia, INK.india, INK.babur, INK.uzbek, INK.rajput, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.parthia, INK.hatra, INK.palmyra, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia, INK.daiviet, INK.yuejia, INK.daqi, INK.dongting].includes(team) || modern.MODERN.has(team)) {
+  if (SENGOKU.has(team) || RIDERS.has(team) || ASHURIC.has(team) || BAYON.has(team) || PELTS.has(team) || IRANIC.has(team) || INDIC.has(team) || FRANKISH.has(team) || [INK.manju, INK.daming, INK.wokou, INK.haidao, INK.dayan, INK.huihe, INK.tubo, INK.beifu, INK.wudou, INK.huanchu, INK.tuoba, INK.saracen, INK.khwarezm, INK.persia, INK.india, INK.babur, INK.uzbek, INK.rajput, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.parthia, INK.hatra, INK.palmyra, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia, INK.daiviet, INK.yuejia, INK.daqi, INK.dongting, INK.tangut, INK.dasong].includes(team) || modern.MODERN.has(team)) {
     helmet(p, team, false);
     return;
   }
@@ -452,6 +453,16 @@ function musket(p, team, general) {
 }
 
 function cannon(p, team, general) {
+  if (team === INK.tangut) {
+    camelSling(p, team, () => {
+      legs(p);
+      body(p, team, general ? INK.bronze : INK.leather);
+      face(p);
+      helmet(p, team, general);
+      arm(p, team, [62, 53], [72, 40]);
+    });
+    return;
+  }
   modern.crew(p, () => {
     legs(p);
     body(p, team, general ? INK.bronze : INK.leather);

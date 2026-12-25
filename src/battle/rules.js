@@ -204,6 +204,9 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 이원호 편. 11세기 서하와 북송. 회흘과 토번, 거란은 앞 열전의 것을 쓴다
+  tangut: { name: '서하' },
+  dasong: { name: '송나라' },
   // 곽자의 편. 755~767년. 당나라는 이세민 편의 tang을 그대로 쓴다
   dayan: { name: '연나라' }, // 안녹산과 안경서, 사사명의 군대
   huihe: { name: '회흘' },

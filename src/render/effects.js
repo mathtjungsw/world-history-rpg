@@ -32,10 +32,11 @@ const WEAPONS = {
   nuseon: 'arrows', trireme: 'ram', quinquereme: 'boulder',
 };
 
-// 그 부대가 공격할 때의 효과. 총검을 단 근대의 보병은 찌르고, 안데스의 궁병은 돌팔매를 던진다.
+// 그 부대가 공격할 때의 효과. 총검을 단 근대의 보병은 찌르고, 안데스의 궁병은 돌팔매를 던지며, 서하의 포병은 낙타 위 투석기로 돌을 쏜다.
 export function weaponOf({ type, side, general }) {
   if (type === 'infantry' && !general && MODERN.has(INK[side])) return 'thrust';
   if (type === 'archer' && ANDEAN.has(INK[side])) return 'stones';
+  if (type === 'cannon' && side === 'tangut') return 'stones';
   return WEAPONS[type] ?? 'slash';
 }
 

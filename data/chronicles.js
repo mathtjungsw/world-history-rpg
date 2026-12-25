@@ -57,6 +57,7 @@ import { steps as huoqubingSteps } from './scenario-huoqubing.js';
 import { steps as qijiguangSteps } from './scenario-qijiguang.js';
 import { steps as liuyuSteps } from './scenario-liuyu.js';
 import { steps as guoziyiSteps } from './scenario-guoziyi.js';
+import { steps as liyuanhaoSteps } from './scenario-liyuanhao.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -895,5 +896,19 @@ export const chronicles = [
     note: '쉰아홉에 절도사가 된 노장이 안녹산의 난에서 장안과 낙양을 되찾고, 모함으로 물러났다가 나라가 급할 때마다 다시 불려 나와, 경양에서 갑옷을 벗고 회흘의 진영으로 걸어 들어가기까지. 싸움과 말은 『구당서』와 『신당서』, 『자치통감』을 따랐다. 되찾은 도시의 재물을 회흘에게 약속한 일, 항복하지 못한 기병을 묻은 일, 장담을 억울하게 죽인 일도 담았다. 이백과 직녀의 이야기는 전승이고, 이름 없는 의원과 길잡이, 의병장, 천호장은 지은 사람이다.',
     saveKey: 'yeoljeon-guoziyi',
     steps: guoziyiSteps,
+  },
+  {
+    id: 'liyuanhao',
+    name: '이원호',
+    years: '1003~1048년',
+    life: [1003, 1048],
+    home: { name: '흥경부', lon: 106.3, lat: 38.5 },
+    era: '11세기, 송나라와 요나라 사이에 선 서하',
+    place: '감주와 청당, 삼천구, 호수천, 정천채, 하곡',
+    about: '글자와 군대를 새로 만들고, 두 큰 나라를 모두 이긴 서하의 첫 황제.',
+    side: 'tangut',
+    note: '스물여섯에 감주를 덮친 젊은이가 머리를 깎고 글자를 만들고 황제가 되어, 삼천구와 호수천, 정천채에서 송나라를 꺾고 하곡의 모래바람 속에서 요나라 황제까지 물리치기까지. 싸움과 말은 『송사』와 『요사』, 『서하서사』를 따랐다. 묘우성의 학살과 어머니 집안의 죽음, 충신을 의심해 죽인 일, 아들의 신부를 빼앗은 일도 담았다. 조위의 그림은 『몽계필담』의 전승이고, 양치기와 글자를 배우는 아이, 인주의 우물지기는 지은 사람이다.',
+    saveKey: 'yeoljeon-liyuanhao',
+    steps: liyuanhaoSteps,
   },
 ];

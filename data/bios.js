@@ -56,7 +56,8 @@ import huoqubing from './bios/huoqubing.js';
 import qijiguang from './bios/qijiguang.js';
 import liuyu from './bios/liuyu.js';
 import guoziyi from './bios/guoziyi.js';
+import liyuanhao from './bios/liyuanhao.js';
 import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
-export const bios = { ...liubang, ...xiangyu, ...hannibal, ...yisunsin, ...genghis, ...alexander, ...caesar, ...yiseonggye, ...caocao, ...napoleon, ...lishimin, ...saladin, ...jeanne, ...wanggeon, ...nobunaga, ...washington, ...liubei, ...wellington, ...richard, ...scipio, ...gyeonhwon, ...vercingetorix, ...guanyu, ...zhugeliang, ...hanxin, ...gwanggaeto, ...gimyusin, ...gyebaek, ...eulji, ...ganggamchan, ...bolivar, ...suleiman, ...belisarius, ...timur, ...tranhungdao, ...babur, ...hideyoshi, ...nelson, ...thutmose, ...lakshmibai, ...guanyiwu, ...cyrus, ...chandragupta, ...charlemagne, ...zhuyuanzhang, ...sundiata, ...pachacuti, ...ashurbanipal, ...jayavarman, ...shapur, ...yuefei, ...suvorov, ...baiqi, ...nurhaci, ...huoqubing, ...qijiguang, ...liuyu, ...guoziyi };
+export const bios = { ...liubang, ...xiangyu, ...hannibal, ...yisunsin, ...genghis, ...alexander, ...caesar, ...yiseonggye, ...caocao, ...napoleon, ...lishimin, ...saladin, ...jeanne, ...wanggeon, ...nobunaga, ...washington, ...liubei, ...wellington, ...richard, ...scipio, ...gyeonhwon, ...vercingetorix, ...guanyu, ...zhugeliang, ...hanxin, ...gwanggaeto, ...gimyusin, ...gyebaek, ...eulji, ...ganggamchan, ...bolivar, ...suleiman, ...belisarius, ...timur, ...tranhungdao, ...babur, ...hideyoshi, ...nelson, ...thutmose, ...lakshmibai, ...guanyiwu, ...cyrus, ...chandragupta, ...charlemagne, ...zhuyuanzhang, ...sundiata, ...pachacuti, ...ashurbanipal, ...jayavarman, ...shapur, ...yuefei, ...suvorov, ...baiqi, ...nurhaci, ...huoqubing, ...qijiguang, ...liuyu, ...guoziyi, ...liyuanhao };

@@ -19,7 +19,7 @@ const T = INK.tan, F = INK.pale, U = INK.umber, S = INK.steel, I = INK.iron, G =
 // ---- 머리에 쓴 것
 
 // 양옆으로 자처럼 곧고 길게 뻗은 송나라의 날개관
-const longWings = (hair = INK.hair) => (p) => {
+export const longWings = (hair = INK.hair) => (p) => {
   hairline(p, 34, hair);
   for (const side of [-1, 1]) p.paint(limb(48 + side * 20, 22, 2.2, 48 + side * 50, 20, 1.8), B, { tone: 1.4 }).line(B, 0, 48 + side * 22, 23, 48 + side * 49, 21.4, 0.6);
   p.paint(curve([[31, 18], [32, 3], [48, 0], [64, 3], [65, 18]]), B, { tone: 0.9 });
@@ -51,7 +51,7 @@ const braided = (tie = R) => (p) => { topknot(INK.hair, tie)(p); p.paint(limb(25
 // ---- 손에 든 것과 표시
 
 const hammers = (p) => { for (const side of [-1, 1]) p.paint(limb(48 + side * 34, 102, 2.2, 48 + side * 40, 58, 2.2), L, { tone: 0.7 }).paint(ellipse(48 + side * 40, 50, 11, 11), S, { tone: side < 0 ? 0.6 : 0.2, detail: (x, y) => (Math.hypot((x % 6) - 3, (y % 6) - 3) < 1.3 ? 1.4 : -0.1) }).paint(limb(48 + side * 40 - 6, 61, 1.8, 48 + side * 40 + 6, 61, 1.8), G, { tone: 1 }); };
-const longSpear = (p) => { p.paint(limb(88, 8, 2.2, 78, 104, 2.2), S, { tone: 0.8 }).paint(curve([[89, -8], [95, 6], [89, 18], [83, 6]]), S, { tone: 1.3 }).paint(curve([[82, 18], [94, 17], [96, 32], [90, 28], [87, 34], [83, 28], [79, 32]]), W, { tone: 0.9, detail: strands }); };
+export const longSpear = (p) => { p.paint(limb(88, 8, 2.2, 78, 104, 2.2), S, { tone: 0.8 }).paint(curve([[89, -8], [95, 6], [89, 18], [83, 6]]), S, { tone: 1.3 }).paint(curve([[82, 18], [94, 17], [96, 32], [90, 28], [87, 34], [83, 28], [79, 32]]), W, { tone: 0.9, detail: strands }); };
 const club = (p) => p.paint(limb(84, 30, 3.6, 80, 100, 2.2), I, { tone: 0.6, detail: (x, y) => (Math.floor(y) % 9 === 0 ? 1.4 : -0.1) });
 const twinSwords = (p) => { for (const side of [-1, 1]) p.paint(limb(48 + side * 42, 4, 2.4, 48 + side * 32, 92, 3), S, { tone: 0.9 }).paint(limb(48 + side * 40, 72, 2.2, 48 + side * 28, 70, 2.2), G, { tone: 0.9 }); };
 const marked = (p) => { for (const [x, y] of [[33, 50], [33, 57], [60, 50], [60, 57]]) for (const [a, b, c, d] of [[0, 0, 4, 0], [2, -2, 2, 3], [0, 3, 4, 3]]) p.line(N, 1, x + a, y + b, x + c, y + d, 0.8); };
