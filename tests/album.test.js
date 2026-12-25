@@ -149,3 +149,12 @@ test('도감 검색은 공백과 여러 열전의 만남을 반영하고 원래 
   assert.deepEqual(findPeople(list,team,'사관','name'),[list[2]]);
   assert.equal(list[0].id,'a');
 });
+
+test('도감은 영입 레벨과 다음 승급을 보여 주며 기존 병종과 승급명으로 찾는다', () => {
+  const owned = { liubang: { level: 49, exp: 299 } };
+  const list = listAlbum({}, owned, places);
+  const facts = Object.fromEntries(profileOf(list[0], officers, owned, bios));
+  assert.match(facts['승급'][0], /중보병.*근위보병.*1레벨 남음/);
+  assert.equal(facts['승급'][1], '보병 (1) → 중보병 (20) → 근위보병 (50)');
+  for (const query of ['보병','중보병']) assert.deepEqual(findPeople(list, officers, query),list);
+});

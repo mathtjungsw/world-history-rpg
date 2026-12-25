@@ -1,3 +1,4 @@
+import { classNameOf, promotion } from '../battle/promotion.js';
 import { experienceMeter } from './officer-card.js';
 import { fillArt, portraitName } from '../art/index.js';
 import { EXP } from '../battle/growth.js';
@@ -51,6 +52,8 @@ export function drawWhenSeen(root, size = 48) {
   };
 }
 
+const albumClass = (one, type) => classNameOf({ general:true, officer:one.id, level:one.level, type });
+
 function makeTile(one, { name, type } = one) {
   const tile = document.createElement('button');
   tile.type = 'button';
@@ -61,7 +64,7 @@ function makeTile(one, { name, type } = one) {
   const text = document.createElement('span');
   const heading = document.createElement('strong');
   heading.textContent = name;
-  if (!one.pending) text.append(heading, ...[...(one.told ? [] : [`${TYPES[type].name} 레벨\u00a0${one.level}`]), ...marksOf(one).map((mark) => mark.replaceAll(' ', '\u00a0'))].map((line) => {
+  if (!one.pending) text.append(heading, ...[...(one.told ? [] : [`${albumClass(one, type)} 레벨\u00a0${one.level}`]), ...marksOf(one).map((mark) => mark.replaceAll(' ', '\u00a0'))].map((line) => {
     const small = document.createElement('small');
     small.textContent = line;
     return small;
@@ -81,7 +84,7 @@ export function findPeople(list, officers, query, order) {
   const name = one => one.name ?? officers[one.id].name;
   const found = list.filter(one => {
     const type = officers[one.id]?.type;
-    return !term || [name(one), TYPES[type]?.name, one.book.name,
+    return !term || [name(one), TYPES[type]?.name, type && !one.pending && albumClass(one, type), one.book.name,
       ...one.seen.map(place => place.book.name)].some(text => text && norm(text).includes(term));
   });
   const byName = (a,b) => name(a).localeCompare(name(b),'ko');
@@ -132,6 +135,7 @@ export function profileOf(one, officers, owned, bios) {
   if (one.told) return taleOf(one, bios);
   const unit = unitOf(one, officers, owned);
   const type = TYPES[unit.type];
+  const path = promotion(unit);
   const weak = Object.keys(TYPES).filter((id) => TYPES[id].strong?.includes(unit.type) && !['panok', 'turtle', 'seki', 'atake', 'trireme', 'quinquereme', 'nuseon', 'kwaeseon', 'tekko', 'frigate', 'liner', 'gunboat'].includes(id));
   const tactics = Object.entries(unit.tactics).map(([id, count]) => `${TACTICS[id].name} ${count}번`);
   const saying = sayingOf(one.id, one.seen);
@@ -146,6 +150,11 @@ export function profileOf(one, officers, owned, bios) {
       `병력\u00a0${unit.maxTroops} · 공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
       `책략: ${tactics.join(', ') || '없음'}`,
     ]],
+    ...(path ? [['승급', [
+      path.name + ' · ' + path.note,
+      path.route,
+      '승급은 외형과 명칭이 바뀝니다. 능력치는 레벨에 따라 오릅니다.',
+    ]]] : []),
     ['병과', [
       `${type.name} · 이동 ${type.move}칸 · 공격 거리 ${type.range}칸`,
       ...(type.strong ? [`강한 상대: ${named(type.strong)}`] : []),

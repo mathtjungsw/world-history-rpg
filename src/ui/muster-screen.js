@@ -1,3 +1,4 @@
+import { promotion } from '../battle/promotion.js';
 import { advantage } from '../battle/combat.js';
 import { musterOf, recommended } from '../battle/muster.js';
 import { TYPES } from '../battle/rules.js';
@@ -21,7 +22,7 @@ export function matchups(unit, foes) {
 export function candidates(units, query, order) {
   const normalize = text => text.replace(/\s/g,'').toLowerCase();
   const word = normalize(query);
-  const found = units.filter(u => normalize(u.name + ' ' + TYPES[u.type].name).includes(word));
+  const found = units.filter(u => !word || normalize([u.name, TYPES[u.type].name, promotion(u)?.name].join(' ')).includes(word));
   if (['level','attack','defense','intellect','maxTroops'].includes(order)) {
     found.sort((a,b) => b[order] - a[order]);
   }

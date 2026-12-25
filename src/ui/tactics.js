@@ -1,7 +1,8 @@
+import { classNameOf, promotion } from '../battle/promotion.js';
 import { experienceMeter } from './officer-card.js';
 import { dangerCells, ground } from '../battle/overview.js';
 import { inBattle, unitAt } from '../battle/state.js';
-import { TYPES } from '../battle/rules.js';
+import { TACTICS, TYPES } from '../battle/rules.js';
 import { canLearn } from '../battle/growth.js';
 import { fillArt, portraitName } from '../art/index.js';
 
@@ -37,7 +38,7 @@ export function createTactics(canvas, stage, view, inspect) {
     <div class="unit-card"><canvas width="64" height="64" aria-hidden="true"></canvas>
       <div><strong></strong><p></p></div>
       <div class="vitals"></div><progress aria-label="남은 병력"></progress>
-      <div class="training"></div><div class="stats-line"></div><div class="land"></div>
+      <div class="training"></div><div class="rank-route"></div><div class="stats-line"></div><div class="land"></div>
     </div>
     <h2>전장 지도</h2>
     <canvas class="radar" aria-label="전체 지도 · 누른 위치로 이동"></canvas>
@@ -148,8 +149,13 @@ export function createTactics(canvas, stage, view, inspect) {
         lastPortrait = art;
       }
       el('strong').textContent = u.name;
-      el('.unit-card p').textContent = (u.side === player ? '아군' : '적군') + ' · ' + type.name + ' Lv.' + u.level;
+      el('.unit-card p').textContent = (u.side === player ? '아군' : '적군') + ' · ' + classNameOf(u) + ' Lv.' + u.level;
       el('.vitals').textContent = '병력 ' + u.troops + ' / ' + u.maxTroops;
+      const path = promotion(u);
+      const skills = Object.entries(u.tactics).map(([id,n]) => TACTICS[id].name + ' ' + n + '회');
+      const route = el('.rank-route');
+      route.hidden = !path;
+      route.textContent = path ? [path.route, path.detail, skills.length ? '남은 책략 · ' + skills.join(', ') : ''].filter(Boolean).join('\n') : '';
       el('.training').hidden = !canLearn(state,u);
       if (canLearn(state,u)) el('.training').replaceChildren(experienceMeter(u));
       el('progress').max = u.maxTroops;
@@ -164,7 +170,7 @@ export function createTactics(canvas, stage, view, inspect) {
       const own = unit.side === player;
       button.dataset.team = own ? 'ally' : 'enemy';
       const status = unit.confused ? '혼란' : unit.side === state.side && unit.acted ? '완료' : unit.troops + '명';
-      button.textContent = (own ? '● ' : '◆ ') + unit.name + ' · ' + status;
+      button.textContent = (own ? '● ' : '◆ ') + unit.name + ' · ' + classNameOf(unit) + ' · ' + status;
       button.disabled = mode !== 'idle';
       button.onclick = () => { close(); inspect(unit); };
       return button;

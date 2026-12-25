@@ -1,3 +1,4 @@
+import { advances, classNameOf, promotion } from '../battle/promotion.js';
 import { showGrowth } from './officer-card.js';
 import { createTactics } from './tactics.js';
 import { ground } from '../battle/overview.js';
@@ -97,13 +98,15 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   // ---- 화면 표시
 
   const armyName = (side) => data.sideNames?.[side] ?? `${SIDES[side].name}군`;
-  const title = (unit) => `${unit.name} (${armyName(unit.side)} ${TYPES[unit.type].name})`;
+  const title = (unit) => `${unit.name} (${armyName(unit.side)} ${classNameOf(unit)})`;
 
   const describe = (unit) => {
+    const path = promotion(unit);
     const notes = [
-      `${canLearn(state, unit) ? `${unit.name} (${TYPES[unit.type].name})` : title(unit)} 레벨 ${unit.level}`,
+      `${canLearn(state, unit) ? `${unit.name} (${classNameOf(unit)})` : title(unit)} 레벨 ${unit.level}`,
       ...(canLearn(state, unit) ? [`경험치 ${unit.exp}/${EXP.level}`] : []),
       `병력 ${unit.troops}/${unit.maxTroops}`,
+      ...(path ? [path.detail] : []),
       ground(state, unit),
       `공격 ${unit.attack} · 방어 ${unit.defense} · 지력 ${unit.intellect}`,
       `이동 ${TYPES[unit.type].move} · 사거리 ${TYPES[unit.type].range}`,
@@ -430,7 +433,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       const unit = getUnit(state, id);
       if (!levels) continue;
       sound.play('level', pace());
-      await Promise.all([popup(unit, `레벨 ${unit.level}!`, 'note'), showEffect('level', unit)]);
+      const ranks = advances(unit, unit.level - levels);
+      await Promise.all([popup(unit, ranks.length ? ranks.at(-1) + ' 승급!' : `레벨 ${unit.level}!`, 'note'), showEffect('level', unit)]);
     }
   }
 

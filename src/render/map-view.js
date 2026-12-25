@@ -1,3 +1,4 @@
+import { drawRank } from '../battle/promotion.js';
 import { badgeName, drawArt, terrainNames, unitName } from '../art/index.js';
 import { ZOOM_MAP } from './camera.js';
 import { drawEffect, drawTrail } from './effects.js';
@@ -156,6 +157,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     ctx.globalAlpha = 1;
     const hurt = view.flashes.get(unit.id);
     if (hurt) flash(ctx, ...sprite, hurt);
+    drawRank(ctx, x, y, tile, unit);
     troopBar(ctx, x, y, tile, troops / unit.maxTroops);
     const done = unit.side === battle.side && unit.acted && !view.places.has(unit.id);
     if (named) {

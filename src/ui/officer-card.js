@@ -1,6 +1,7 @@
+import { advances, classNameOf, promotion } from '../battle/promotion.js';
 import { EXP } from '../battle/growth.js';
 import { fillArt, portraitName } from '../art/index.js';
-import { TACTICS, TYPES } from '../battle/rules.js';
+import { TACTICS } from '../battle/rules.js';
 
 const ART_SIZE = 56;
 
@@ -16,8 +17,9 @@ export function makeCard(tag, unit, badge) {
   name.textContent = unit.name;
   const tactics = Object.entries(unit.tactics).map(([id, count]) => `${TACTICS[id].name} ${count}`);
   // 이름과 숫자가 다른 줄로 갈라지지 않게 줄바꿈 없는 빈칸을 쓴다.
+  const path = promotion(unit);
   const notes = [
-    `${TYPES[unit.type].name} · 레벨\u00a0${unit.level} · 병력\u00a0${unit.maxTroops}`,
+    `${classNameOf(unit)} · 레벨\u00a0${unit.level} · 병력\u00a0${unit.maxTroops}`,
     `공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
     ...(tactics.length ? [`책략 ${tactics.join(', ')}`] : []),
   ];
@@ -27,6 +29,12 @@ export function makeCard(tag, unit, badge) {
     return small;
   }));
   if (unit.general && unit.growth) text.append(experienceMeter(unit));
+  if (path) {
+    const line = document.createElement('small');
+    line.className = 'rank-note';
+    line.textContent = (path.rank ? path.rank + '차' : '기본') + ' · ' + path.detail;
+    text.append(line);
+  }
   const mark = document.createElement('em');
   mark.textContent = badge;
   card.append(canvas, text, mark);
@@ -65,6 +73,14 @@ export function showGrowth(dialog, rows) {
     const gain = document.createElement('b');
     gain.textContent = '경험치 +' + exp;
     item.append(portrait, title, gain, experienceMeter(unit));
+    const path = promotion(unit);
+    if (path) {
+      const ranks = advances(unit, from);
+      const line = document.createElement('small');
+      line.className = 'rank-note';
+      line.textContent = (ranks.length ? '승급! ' + ranks.join(' → ') : path.name) + ' · ' + path.note;
+      item.append(line);
+    }
     if (levels) {
       item.className = 'promoted';
       const stats = document.createElement('small');
