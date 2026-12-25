@@ -1387,6 +1387,43 @@ function suvorov(p, team) {
   p.paint(limb(62, 52, 5.4, 74, 50, 4.8), INK.snow, { tone: 0.5 }).paint(limb(74, 50, 4.8, 81, 41, 4), INK.snow, { tone: 0.7 }).paint(ellipse(82, 38, 3.8, 3.8), INK.skin, { tone: 0.6 });
 }
 
+// ---- 백기: 두 갈래로 말린 검은 관과 턱 밑에 묶은 붉은 끈, 깜박이지 않는 흰 눈, 붉은 매듭을 단 검은 비늘 갑옷, 흰 안감을 댄 검은 망토와 아주 긴 진나라의 칼
+
+function baiqiHead(p) {
+  p.paint(curve([[31, 24], [26, 33], [28, 43], [35, 42], [38, 30]]), INK.iron, { tone: 0.6, detail: plumeLine });
+  face(p);
+  // 검은자와 흰자가 또렷한 눈
+  for (const x of [46, 57]) p.dot(INK.snow, 4, x, 33, 6, 4).dot(INK.black, 0, x + 2, 32, 3, 6);
+  p.paint(limb(44, 29, 1.6, 53, 30.6, 1.4), INK.black, { tone: 0.6 }).paint(limb(56, 30.6, 1.4, 65, 28.6, 1.4), INK.black, { tone: 0.6 });
+  p.line(INK.skin, 1, 45, 39, 48, 42, 1).paint(limb(48, 42, 1.3, 55, 41.4, 1.2), INK.iron, { tone: 0.4 }).paint(limb(56, 41.4, 1.2, 63, 42.4, 1.2), INK.iron, { tone: 0.4 });
+  p.paint(curve([[52, 45], [61, 45], [59, 53], [56, 58], [53, 53]]), INK.iron, { tone: 0.5, detail: plumeLine });
+  p.paint(ellipse(46, 25, 20, 15), INK.iron, { clip: (x, y) => y < 27 - (x - 46) * 0.12, tone: 0.3, detail: plumeLine });
+  for (const [dx, tone] of [[-15, 0.9], [3, 1.6]]) p.paint(curve([[42 + dx, 18], [38 + dx, 9], [43 + dx, 1], [55 + dx, -1], [62 + dx, 5], [58 + dx, 11], [53 + dx, 6], [49 + dx, 8], [53 + dx, 17]]), INK.black, { tone, detail: plumeLine }).line(INK.bronze, 3, 41 + dx, 9, 46 + dx, 4, 1.2);
+  p.paint(shape([[28, 25], [29, 16], [64, 11], [68, 20]], { round: 0.3 }), INK.black, { tone: 1.6 }).paint(limb(27, 25, 2.2, 68, 20, 2.2), INK.rome, { tone: 0.9 }).paint(ellipse(55, 17, 3, 2.8), INK.bronze, { tone: 1.2 });
+  p.line(INK.rome, 2, 33, 24, 46, 50, 2).paint(ellipse(48, 51, 4, 3), INK.rome, { tone: 0.9 }).paint(limb(46, 52, 1.8, 42, 62, 1.8), INK.rome, { tone: 0.6 });
+}
+function baiqiCloak(p) {
+  p.paint(curve([[39, 46], [25, 50], [12, 63], [3, 80], [16, 84], [30, 81], [44, 66]]), INK.black, { tone: 0.9, detail: (x, y) => (Math.floor(x * 0.7 + y * 0.2) % 8 === 0 ? -1.1 : 0.1) });
+  p.paint(curve([[3, 80], [12, 63], [17, 66], [12, 83]]), INK.snow, { tone: 0.3 });
+}
+function baiqiBody(p, team) {
+  p.paint(curve([[33, 64], [63, 64], [68, 78], [58, 80], [48, 78], [38, 80], [28, 78]]), INK.rome, { tone: 0.1, detail: (x) => (Math.floor(x) % 7 === 0 ? -1.1 : 0) });
+  p.paint(curve([[35, 47], [61, 47], [66, 58], [64, 70], [57, 72], [49, 78], [41, 72], [32, 70], [31, 57]]), team, { tone: 0.6, detail: scales });
+  p.paint(limb(33, 67, 2.4, 63, 67, 2.4), INK.leather, { tone: 0.7 }).paint(ellipse(49, 67, 3.4, 3), INK.bronze, { tone: 1.1 });
+  // 벼슬을 나타내는 붉은 매듭
+  for (const [x, y] of [[40, 55], [58, 55]]) p.paint(ellipse(x - 2.4, y, 2.6, 2), INK.rome, { tone: 1 }).paint(ellipse(x + 2.4, y, 2.6, 2), INK.rome, { tone: 0.7 }).paint(limb(x, y + 1, 1.2, x - 1.4, y + 6, 1.2), INK.rome, { tone: 0.8 });
+}
+const baiqiSword = (p) => p.paint(shape([[70, 57], [88, 6], [93, 0], [93, 8], [77, 59]], { round: 0.6 }), INK.steel, { tone: 1.1 }).line(INK.steel, 1, 75, 52, 91, 6, 1).paint(limb(68, 56, 2.2, 81, 60, 2.2), INK.bronze, { tone: 1.1 }).paint(limb(73, 60, 2.2, 70, 71, 2.2), INK.black, { tone: 0.9 }).paint(ellipse(70, 73, 2.8, 2.6), INK.leaf, { tone: 1 });
+function baiqi(p, team) {
+  baiqiCloak(p);
+  legs(p);
+  baiqiBody(p, team);
+  p.paint(limb(37, 53, 6.4, 30, 64, 5), team, { tone: 0.4, detail: scales }).paint(limb(30, 64, 4, 37, 69, 3.8), INK.rome, { tone: 0.3 }).paint(ellipse(39, 69, 3.8, 3.6), INK.skin, { tone: 0.5 });
+  baiqiHead(p);
+  baiqiSword(p);
+  p.paint(limb(61, 53, 6.4, 68, 60, 5), team, { tone: 0.8, detail: scales }).paint(limb(68, 60, 4.2, 72, 65, 4), INK.rome, { tone: 0.6 }).paint(ellipse(72, 65, 4, 3.8), INK.skin, { tone: 0.6 });
+}
+
 // ---- 투트모세 3세: 금빛 원을 박은 푸른 관과 이마의 코브라, 매의 날개를 두른 금 비늘 갑옷, 호박금을 입힌 전차와 흰 깃을 꽂은 말
 
 function thutmoseHead(p) {
@@ -2692,6 +2729,20 @@ export const HEROES = {
     },
     // 은화에 새긴, 성벽 모양의 관과 그 위의 둥근 공
     flag: { ink: INK.sasan, edge: INK.bronze, mark: ['...###...', '..#####..', '..#####..', '...###...', '#..#.#..#', '##.###.##', '#########', '#.#.#.#.#', '#########', '.........', '#########'] },
+  },
+  baiqi: {
+    draw: baiqi,
+    bust(p, team) {
+      baiqiCloak(p);
+      baiqiBody(p, team);
+      baiqiHead(p);
+      p.place(0.8, 14, 6);
+      baiqiSword(p);
+      p.place();
+      p.paint(limb(61, 53, 6.4, 72, 55, 4.8), team, { tone: 0.8, detail: scales }).paint(ellipse(73, 55, 4, 3.8), INK.skin, { tone: 0.6 });
+    },
+    // 성씨 白
+    flag: { ink: INK.rome, edge: INK.bronze, mark: ['....#....', '...##....', '..##.....', '#########', '#.......#', '#.......#', '#########', '#.......#', '#.......#', '#.......#', '#########'] },
   },
   suvorov: {
     draw: suvorov,

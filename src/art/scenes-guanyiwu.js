@@ -12,27 +12,27 @@ import { flat } from './terrain.js';
 // 관중 편의 배경. 사람처럼 선 멧돼지와 휘장 친 수레, 단 위의 비수, 늙은 말, 학을 태운 수레, 흔들리는 배는 『좌전』·『사기』·『한비자』에 나온 장면이고,
 // 한 자 키의 신은 『관자』의 이야기다. 모습은 모두 게임용 각색이다.
 
-const at = (x, y, s) => (dx, dy) => [x + dx * s, y + dy * s];
-const earth = (p, top, ink = INK.sand, tone = 0) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => (cloud(x * 0.7, y * 1.8, 11, 3) - 0.5) * 1.8 });
-const rushes = (p, x, y, count, ink = INK.bamboo, size = 1) => { for (let i = 0; i < count; i += 1) { const tip = [x + i * 2.6 * size + (noise(i, 2, 4) - 0.5) * 7 * size, y - (9 + noise(i, 3, 4) * 9) * size]; p.paint(limb(x + i * 2.6 * size, y, 0.7 * size, ...tip, 0.45 * size), ink, { tone: 0.4 + (i % 3) * 0.3 }); if (i % 3 === 0) p.paint(ellipse(...tip, 0.8 * size, 2 * size), INK.leather, { tone: 0.5 }); } };
+export const at = (x, y, s) => (dx, dy) => [x + dx * s, y + dy * s];
+export const earth = (p, top, ink = INK.sand, tone = 0) => p.paint(flat(0, top, SIZE, SIZE - top), ink, { tone, detail: (x, y) => (cloud(x * 0.7, y * 1.8, 11, 3) - 0.5) * 1.8 });
+export const rushes = (p, x, y, count, ink = INK.bamboo, size = 1) => { for (let i = 0; i < count; i += 1) { const tip = [x + i * 2.6 * size + (noise(i, 2, 4) - 0.5) * 7 * size, y - (9 + noise(i, 3, 4) * 9) * size]; p.paint(limb(x + i * 2.6 * size, y, 0.7 * size, ...tip, 0.45 * size), ink, { tone: 0.4 + (i % 3) * 0.3 }); if (i % 3 === 0) p.paint(ellipse(...tip, 0.8 * size, 2 * size), INK.leather, { tone: 0.5 }); } };
 
 // ---- 사람
 
 // 비녀를 꽂은 높은 관
-function crown(p, x, y, s, ink = INK.black, trim = INK.qiguo) {
+export function crown(p, x, y, s, ink = INK.black, trim = INK.qiguo) {
   const a = at(x, y, s);
   p.paint(curve([a(-3.6, -24), a(-3.2, -29.4), a(0, -31), a(3.2, -29.8), a(3.6, -24), a(0, -24.8)]), ink, { tone: 0.8, detail: (px) => (Math.abs(((px - x) / s + 40) % 1.8) < 0.4 ? -0.9 : 0.1) });
   p.paint(limb(...a(-3.8, -24.2), 0.65 * s, ...a(3.8, -24.2), 0.65 * s), trim, { tone: 0.8 }).paint(limb(...a(-5.6, -26.4), 0.35 * s, ...a(5.6, -27), 0.35 * s), INK.bronze, { tone: 1.2 });
 }
 // 구슬 줄을 앞뒤로 늘인 임금의 관
-function beads(p, x, y, s, ink = INK.black, bead = INK.snow) {
+export function beads(p, x, y, s, ink = INK.black, bead = INK.snow) {
   const a = at(x, y, s);
   p.paint(flat(x - 3.4 * s, y - 28 * s, 6.8 * s, 4 * s), ink, { tone: 0.6 }).paint(shape([a(-6, -30), a(6, -30), a(5.4, -28), a(-5.4, -28)], { round: 0.2 }), ink, { tone: 1 });
   p.paint(limb(...a(-3.6, -24.4), 0.6 * s, ...a(3.6, -24.4), 0.6 * s), INK.bronze, { tone: 1.1 });
   for (const dx of [-5, -3, 3, 5]) for (const dy of [-26.8, -25.4]) p.paint(ellipse(...a(dx, dy), 0.42 * s, 0.5 * s), bead, { tone: 1.3 });
 }
-const chinBeard = (p, x, y, s, ink = INK.hair, long = 3) => { const a = at(x, y, s); p.paint(curve([a(-2.4, -18.4), a(0, -17.6), a(2.4, -18.4), a(1.6, -15.6), a(0, -15.8 + long), a(-1.6, -15.6)]), ink, { tone: 0.5 }); };
-const trimmed = (p, x, y, s, trim) => () => { const a = at(x, y, s); p.paint(limb(...a(2.2, -16.8), 0.6 * s, ...a(-1.8, -11.6), 0.6 * s), trim, { tone: 0.8 }).paint(limb(...a(-2.2, -16.8), 0.6 * s, ...a(1.4, -12), 0.6 * s), trim, { tone: 0.5 }); };
+export const chinBeard = (p, x, y, s, ink = INK.hair, long = 3) => { const a = at(x, y, s); p.paint(curve([a(-2.4, -18.4), a(0, -17.6), a(2.4, -18.4), a(1.6, -15.6), a(0, -15.8 + long), a(-1.6, -15.6)]), ink, { tone: 0.5 }); };
+export const trimmed = (p, x, y, s, trim) => () => { const a = at(x, y, s); p.paint(limb(...a(2.2, -16.8), 0.6 * s, ...a(-1.8, -11.6), 0.6 * s), trim, { tone: 0.8 }).paint(limb(...a(-2.2, -16.8), 0.6 * s, ...a(1.4, -12), 0.6 * s), trim, { tone: 0.5 }); };
 
 // 관중. 젊을 때는 삼베옷, 재상이 된 뒤에는 푸른 옷
 function zhong(p, x, y, s, { poor = false, bound = false, old = false, ...more } = {}) {
@@ -61,13 +61,13 @@ function huan(p, x, y, s, { old = false, ...more } = {}) {
 }
 const lord = (p, x, y, s, ink, bead, more = {}) => { person(p, x, y, s, ink, { hat: INK.hair, robe: true, tone: 0.4, ...more, wear: () => trimmed(p, x, y, s, bead)() }); chinBeard(p, x, y, s); beads(p, x, y, s, INK.black, bead); };
 // 과를 든 병사
-function guard(p, x, y, s, ink, { arms = true, metal = INK.bronze, ...more } = {}) {
+export function guard(p, x, y, s, ink, { arms = true, metal = INK.bronze, ...more } = {}) {
   const a = at(x, y, s);
   if (arms) p.paint(limb(...a(5.2, -36), 0.5 * s, ...a(5.2, 0), 0.5 * s), INK.leather, { tone: 0.6 }).paint(curve([a(6.4, -34), a(1.4, -33.6), a(-1, -31.4), a(4.4, -31.8), a(4.6, -28.6), a(6, -28.6)]), INK.bronze, { tone: 1.1 }).paint(shape([a(5.2, -39.6), a(6.2, -37), a(5.2, -35), a(4.2, -37)], { round: 0.6 }), INK.bronze, { tone: 1.2 });
   person(p, x, y, s, INK.leather, { hat: metal, robe: false, legs: ink, ...(arms ? { right: [5, -11.4] } : {}), ...more, wear: () => p.paint(limb(...a(-3.4, -16), 0.7 * s, ...a(3.4, -16), 0.7 * s), ink, { tone: 0.8 }) });
   p.paint(ellipse(...a(0, -27.4), 1.2 * s, 1.6 * s), ink, { tone: 0.8 });
 }
-const commoner = (p, x, y, s, ink, more = {}) => { person(p, x, y, s, ink, { skin: INK.tan, hat: INK.hair, robe: false, legs: INK.sand, ...more }); p.paint(ellipse(x, y + ((more.sit ? 6.4 : 0) - 26.6) * s, 1.7 * s, 1.6 * s), INK.hair, { tone: 0.6 }); };
+export const commoner = (p, x, y, s, ink, more = {}) => { person(p, x, y, s, ink, { skin: INK.tan, hat: INK.hair, robe: false, legs: INK.sand, ...more }); p.paint(ellipse(x, y + ((more.sit ? 6.4 : 0) - 26.6) * s, 1.7 * s, 1.6 * s), INK.hair, { tone: 0.6 }); };
 
 // ---- 물건
 
@@ -77,7 +77,7 @@ const wheel = (p, x, y, r, tone = 0.4) => {
   p.paint(ring, INK.leather, { tone }).paint(ellipse(x, y, r * 0.2, r * 0.2), INK.bronze, { tone: 1 });
 };
 // 수레. canopy면 둥근 덮개를, drape면 사방에 휘장을 친다. 끌채는 side 쪽으로 뻗는다
-function cart(p, x, y, s, { side = 1, canopy = null, drape = null, open = null, bars = false, paint = INK.black, trim = INK.bronze } = {}, inside = null) {
+export function cart(p, x, y, s, { side = 1, canopy = null, drape = null, open = null, bars = false, paint = INK.black, trim = INK.bronze } = {}, inside = null) {
   const a = (dx, dy) => [x + side * dx * s, y + dy * s];
   p.paint(limb(...a(8, -9), 0.9 * s, ...a(27, -12.4), 0.8 * s), INK.leather, { tone: 0.6 });
   if (canopy) p.paint(limb(...a(-3, -12), 0.7 * s, ...a(-3, -39), 0.7 * s), INK.leather, { tone: 0.6 });
@@ -94,7 +94,7 @@ function cart(p, x, y, s, { side = 1, canopy = null, drape = null, open = null, 
   wheel(p, ...a(-1, -8), 8 * s);
   if (canopy) p.paint(curve([a(-19, -37), a(-13, -43), a(-3, -46), a(7, -43), a(13, -37), a(-3, -39.4)]), canopy, { tone: 0.6, detail: (px) => (Math.abs(((px - x) / s + 60) % 4) < 0.5 ? -0.8 : 0.1) }).paint(ellipse(...a(-3, -46.4), 1.2 * s, 1.2 * s), INK.bronze, { tone: 1.1 });
 }
-const horses = (p, x, y, s, coats = [INK.horse, INK.ginger], run = false) => coats.forEach((coat, i) => { const dx = x + i * 3 * s; const dy = y + i * 2.4 * s; horseBody(p, dx, dy, s, coat, { run, tone: i * 0.2 }); horseHead(p, dx, dy, s, coat, { tone: i * 0.2 }); });
+export const horses = (p, x, y, s, coats = [INK.horse, INK.ginger], run = false) => coats.forEach((coat, i) => { const dx = x + i * 3 * s; const dy = y + i * 2.4 * s; horseBody(p, dx, dy, s, coat, { run, tone: i * 0.2 }); horseHead(p, dx, dy, s, coat, { tone: i * 0.2 }); });
 function crane(p, x, y, s, { side = 1, up = true } = {}) {
   const a = (dx, dy) => [x + side * dx * s, y + dy * s];
   for (const dx of [-0.6, 1]) p.paint(limb(...a(dx, -7), 0.35 * s, ...a(dx + 0.4, 0), 0.35 * s), INK.black, { tone: 0.8 });
@@ -104,19 +104,19 @@ function crane(p, x, y, s, { side = 1, up = true } = {}) {
   p.paint(ellipse(head[0], head[1] - 0.8 * s, 0.8 * s, 0.5 * s), INK.rome, { tone: 1.2 }).paint(limb(head[0] + side * s, head[1], 0.4 * s, head[0] + side * 4.2 * s, head[1] + 0.8 * s, 0.2 * s), INK.leather, { tone: 0.8 });
 }
 // 흙을 다져 층층이 쌓은 단
-function altar(p, x, y, w, steps = 3, h = 5) {
+export function altar(p, x, y, w, steps = 3, h = 5) {
   for (let i = 0; i < steps; i += 1) { const half = w - i * 6; p.paint(flat(x - half, y - (i + 1) * h, half * 2, h), INK.sand, { tone: 0.2 + i * 0.25, detail: (px, py) => (Math.floor(py * 1.4) % 3 === 0 ? -0.5 : (cloud(px, py, 5, 3) - 0.5)) }).paint(flat(x - half, y - (i + 1) * h, half * 2, 1.2), INK.sand, { tone: 1.2 }); }
 }
 // 발 셋 달린 솥
-const ding = (p, x, y, s, ink = INK.bronze) => { const a = at(x, y, s); for (const dx of [-4, 0, 4]) p.paint(limb(...a(dx, -4), 0.9 * s, ...a(dx * 1.1, 0), 0.7 * s), ink, { tone: dx ? -0.1 : 0.2 }); p.paint(curve([a(-6.4, -10.4), a(6.4, -10.4), a(5.4, -5), a(0, -3), a(-5.4, -5)]), ink, { tone: 0.5, detail: (px, py) => (Math.abs((py - y) / s + 8) < 0.9 && Math.floor((px - x) / s * 1.4) % 2 === 0 ? -1.2 : 0.1) }); p.paint(ellipse(...a(0, -10.4), 6.6 * s, 1.5 * s), ink, { tone: 1 }); for (const dx of [-5, 5]) p.paint(limb(...a(dx - 1, -10.6), 0.5 * s, ...a(dx - 1, -13.6), 0.5 * s), ink, { tone: 0.7 }).paint(limb(...a(dx + 1, -10.6), 0.5 * s, ...a(dx + 1, -13.6), 0.5 * s), ink, { tone: 0.7 }).paint(limb(...a(dx - 1, -13.6), 0.5 * s, ...a(dx + 1, -13.6), 0.5 * s), ink, { tone: 1 }); };
+export const ding = (p, x, y, s, ink = INK.bronze) => { const a = at(x, y, s); for (const dx of [-4, 0, 4]) p.paint(limb(...a(dx, -4), 0.9 * s, ...a(dx * 1.1, 0), 0.7 * s), ink, { tone: dx ? -0.1 : 0.2 }); p.paint(curve([a(-6.4, -10.4), a(6.4, -10.4), a(5.4, -5), a(0, -3), a(-5.4, -5)]), ink, { tone: 0.5, detail: (px, py) => (Math.abs((py - y) / s + 8) < 0.9 && Math.floor((px - x) / s * 1.4) % 2 === 0 ? -1.2 : 0.1) }); p.paint(ellipse(...a(0, -10.4), 6.6 * s, 1.5 * s), ink, { tone: 1 }); for (const dx of [-5, 5]) p.paint(limb(...a(dx - 1, -10.6), 0.5 * s, ...a(dx - 1, -13.6), 0.5 * s), ink, { tone: 0.7 }).paint(limb(...a(dx + 1, -10.6), 0.5 * s, ...a(dx + 1, -13.6), 0.5 * s), ink, { tone: 0.7 }).paint(limb(...a(dx - 1, -13.6), 0.5 * s, ...a(dx + 1, -13.6), 0.5 * s), ink, { tone: 1 }); };
 // 등불이 비추는 방
-function room(gx, gy, back = INK.leather, floor = 64) {
+export function room(gx, gy, back = INK.leather, floor = 64) {
   const p = sky(INK.night, () => 0);
   p.paint(flat(0, 0, SIZE, floor), back, { tone: -0.7, detail: (x, y) => 1.7 - Math.hypot(x - gx, y - gy) / 26 + (Math.floor(x) % 19 < 1.4 ? -0.8 : 0) });
   p.paint(flat(0, floor, SIZE, SIZE - floor), INK.bamboo, { tone: -0.6, detail: (x, y) => 1.3 - Math.hypot(x - gx, (y - gy) * 0.7) / 30 + ((Math.floor(x / 2) + Math.floor(y / 2)) % 2 ? -0.35 : 0.1) });
   return p;
 }
-const lampTree = (p, x, y, h) => { p.paint(limb(x, y - h, 0.9, x, y, 1.1), INK.bronze, { tone: 0.7 }).paint(ellipse(x, y, 4, 1.4), INK.bronze, { tone: 0.5 }); for (const [dx, dy] of [[-6, h * 0.62], [6, h * 0.62], [0, h]]) { p.paint(limb(x, y - dy + 3, 0.6, x + dx, y - dy, 0.6), INK.bronze, { tone: 0.8 }).paint(ellipse(x + dx, y - dy, 2.6, 1), INK.bronze, { tone: 1 }); flame(p, x + dx, y - dy - 0.4, 0.26); } };
+export const lampTree = (p, x, y, h) => { p.paint(limb(x, y - h, 0.9, x, y, 1.1), INK.bronze, { tone: 0.7 }).paint(ellipse(x, y, 4, 1.4), INK.bronze, { tone: 0.5 }); for (const [dx, dy] of [[-6, h * 0.62], [6, h * 0.62], [0, h]]) { p.paint(limb(x, y - dy + 3, 0.6, x + dx, y - dy, 0.6), INK.bronze, { tone: 0.8 }).paint(ellipse(x + dx, y - dy, 2.6, 1), INK.bronze, { tone: 1 }); flame(p, x + dx, y - dy - 0.4, 0.26); } };
 const lotus = (p, x, y, s) => { p.paint(ellipse(x, y, 5.4 * s, 1.9 * s), INK.leaf, { tone: 0.6, detail: (px) => (Math.abs(((px - x) / s + 40) % 2.4) < 0.4 ? -0.7 : 0.1) }); };
 const bloom = (p, x, y, s) => { p.paint(limb(x, y, 0.4 * s, x, y - 7 * s, 0.4 * s), INK.leaf, { tone: 0.4 }); for (const t of [-40, 40, -16, 16]) p.paint(ellipse(x + t * 0.05 * s, y - 9 * s + Math.abs(t) * 0.02 * s, 1.1 * s, 2.7 * s, t), INK.persia, { tone: 1.2 }); };
 

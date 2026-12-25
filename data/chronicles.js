@@ -51,6 +51,7 @@ import { steps as jayavarmanSteps } from './scenario-jayavarman.js';
 import { steps as shapurSteps } from './scenario-shapur.js';
 import { steps as yuefeiSteps } from './scenario-yuefei.js';
 import { steps as suvorovSteps } from './scenario-suvorov.js';
+import { steps as baiqiSteps } from './scenario-baiqi.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -805,5 +806,19 @@ export const chronicles = [
     note: '몸 약한 책벌레가 병사로 시작해 대원수가 되기까지. 전투 서른일곱 번은 수보로프가 직접 싸우거나 그 자리에서 지휘한 싸움이다. 블리스와 스폴딩의 전기, 부관이던 앤팅의 책을 따랐는데 앤팅의 글에는 자랑이 섞였을 수 있다. 이즈마일과 프라가에서는 많은 주민이 죽었고, 쿠반에서는 노가이 사람들이 죽었다. 그 일도 숨기지 않고 담았다.',
     saveKey: 'yeoljeon-suvorov',
     steps: suvorovSteps,
+  },
+  {
+    id: 'baiqi',
+    name: '백기',
+    years: '?~기원전 257년',
+    life: [-332, -257],
+    home: { name: '미현', lon: 107.75, lat: 34.28 },
+    era: '기원전 3세기, 중국 전국시대',
+    place: '이궐, 언과 영, 화양, 장평',
+    about: '한 번도 졌다는 기록이 없는 진나라의 장군. 장평의 일로 두려운 이름이 되었다.',
+    side: 'qinguo',
+    note: '미현의 군사로 나와 이궐에서 두 나라를 깨뜨리고, 초나라의 서울을 빼앗고, 장평에서 조나라의 온 군대를 에워싼 장군의 이야기. 전투는 모두 백기가 이끌었다고 적힌 싸움이다. 기록이 한 줄뿐인 곳이 많아 적장의 이름과 싸움의 모습은 각색이 많다. 항복한 군사를 죽인 일과 마지막 말도 숨기지 않고 담았다. 벤 머리의 수는 부풀었을 수 있다. 태어난 해는 알려지지 않아 연대표의 시작은 어림한 것이다.',
+    saveKey: 'yeoljeon-baiqi',
+    steps: baiqiSteps,
   },
 ];
