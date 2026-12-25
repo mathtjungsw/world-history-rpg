@@ -1,0 +1,115 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createVault } from '../src/backup.js';
+import { createSave } from '../src/save.js';
+import { chronicles } from '../data/chronicles.js';
+import { createBattle } from '../src/battle/state.js';
+import { officers } from '../data/officers.js';
+
+const book = chronicles.find(b => b.id === 'gyebaek');
+const key = book.saveKey;
+const step = book.steps.find(s => s.battle);
+const before = { step: step.id, records: {}, battle: null };
+const current = { ...before, battle: createBattle(step.battle, officers) };
+function fixture() {
+  const data = new Map([['other-game', 'untouched']]);
+  const raw = {
+    getItem: k => data.get(k) ?? null,
+    setItem(k, v) {
+      if (this.block?.(k, v)) throw Error('quota');
+      data.set(k, v);
+    },
+    removeItem: k => data.delete(k),
+  };
+  const vault = createVault(raw, chronicles);
+  return { raw, vault, save: createSave(vault.storage, key) };
+}
+
+test('자동 저장 실패 후에도 최신 전투를 수동 칸과 파일에 담고 다시 저장한다', async () => {
+  const { raw, vault, save } = fixture();
+  save.store(before);
+  raw.block = k => k === key;
+  assert.equal(save.store(current), false);
+  assert.ok(vault.dirty());
+  assert.equal(save.store(save.load(), 1), true);
+  assert.deepEqual(save.load(1).battle, current.battle);
+  const file = await vault.unpack(await vault.pack(vault.snapshot()));
+  assert.equal(JSON.parse(file.entries[key]).battle.turn, 1);
+  raw.block = null;
+  vault.retry();
+  assert.ok(!vault.dirty());
+  assert.deepEqual(JSON.parse(raw.getItem(key)).battle, save.load(1).battle);
+});
+
+test('수동 칸 실패는 기존 저장을 보존하고 빈 진행을 저장하지 않는다', () => {
+  const { raw, save } = fixture();
+  save.store(before, 2);
+  raw.block = () => true;
+  assert.equal(save.store(current, 2), false);
+  assert.equal(save.load(2).battle, null);
+  assert.equal(save.store(null, 3), false);
+});
+
+test('전체 파일 왕복, 다른 게임 제외, 직전 상태 복구', async () => {
+  const { raw, vault, save } = fixture();
+  save.store(current);
+  for (const n of [1, 2, 3]) save.store(before, n);
+  createSave(raw, key + '-free').store({ step: 'list', records: {}, roster: {} });
+  raw.setItem('yeoljeon-mine', JSON.stringify({ version: 1, officers: { gyebaek: { level: 3, exp: 20 } } }));
+  raw.setItem('yeoljeon-album', JSON.stringify({ version: 1, officers: {}, heard: ['gyebaek/test'] }));
+  const file = await vault.unpack(await vault.pack(vault.snapshot()));
+  assert.equal(Object.keys(file.entries).length, 7);
+  const other = fixture();
+  other.save.store(before);
+  const original = other.vault.snapshot();
+  other.vault.restore(file, original);
+  assert.deepEqual(other.vault.snapshot().entries, file.entries);
+  other.vault.restore(other.vault.previous(), other.vault.snapshot());
+  assert.deepEqual(other.vault.snapshot().entries, original.entries);
+  assert.equal(other.raw.getItem('other-game'), 'untouched');
+});
+
+test('손상 파일, 알 수 없는 키, 빈 파일, 미리보기 이후 변경 차단', async () => {
+  const { vault, save } = fixture();
+  await assert.rejects(vault.pack(vault.snapshot()));
+  save.store(before);
+  const original = vault.snapshot();
+  const file = await vault.pack(original);
+  await assert.rejects(vault.unpack(file.replace('leftCamp', 'badStep')));
+  assert.throws(() => vault.inspect({ ...original, entries: { other: original.entries[key] } }));
+  save.store(current);
+  assert.throws(() => vault.restore(original, original), /changed/);
+  assert.equal(save.load().battle.turn, 1);
+});
+
+test('저장 공간 부족과 창 종료로 복원이 중단되면 원상 복구한다', () => {
+  const { raw, vault, save } = fixture();
+  save.store(current);
+  const file = vault.snapshot();
+  save.store(before);
+  const original = vault.snapshot();
+  raw.block = (k, v) => k === key && v === file.entries[key];
+  assert.throws(() => vault.restore(file, original), /quota/);
+  assert.deepEqual(vault.snapshot().entries, original.entries);
+  raw.block = null;
+  raw.setItem('yeoljeon-backup-before', JSON.stringify(original));
+  raw.setItem('yeoljeon-backup-in-progress', '1');
+  raw.removeItem(key);
+  createVault(raw, chronicles).recover();
+  assert.deepEqual(vault.snapshot().entries, original.entries);
+});
+
+test('모든 열전의 첫 전투와 완료 기록을 한 파일로 옮긴다', async () => {
+  const { vault } = fixture();
+  for (const one of chronicles) {
+    const first = one.steps.find(s => s.battle);
+    const save = createSave(vault.storage, one.saveKey);
+    save.store({ step: first.id, records: {}, roster: {}, battle: createBattle(first.battle, officers) });
+    save.store({ step: 'end', records: { [first.id]: { turns: 2, bonus: [{ text: '목표', done: true }] } } }, 3);
+  }
+  const file = await vault.unpack(await vault.pack(vault.snapshot()));
+  const other = fixture().vault;
+  other.restore(file, other.snapshot());
+  assert.equal(other.inspect(other.snapshot()).books.size, chronicles.length);
+  assert.deepEqual(other.snapshot().entries, file.entries);
+});

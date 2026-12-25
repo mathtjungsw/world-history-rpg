@@ -28,6 +28,7 @@ export function createSave(storage, key) {
       }
     },
     store(progress, slot) {
+      if (typeof progress?.step !== 'string') return false;
       try {
         storage.setItem(place(slot), JSON.stringify({ ...progress, version: VERSION, savedAt: Date.now() }));
         return true;
