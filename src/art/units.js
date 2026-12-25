@@ -8,6 +8,7 @@ import { camelSling } from './units-liyuanhao.js';
 import { BAYON, bayon, bayonHat, bronzed } from './units-khmer.js';
 import { ASHURIC, ashuric, ashuricHat, lions, sunned } from './units-ashur.js';
 import { ANDEAN, andean, andeanHat, weathered } from './units-inca.js';
+import { aztec, aztecHat, isAztec } from './units-aztec.js';
 import { MANDE, deep, mande, mandeHat } from './units-mande.js';
 import { NILE, chariot, crown, nile, tanned, wild } from './units-nile.js';
 import { FRANKISH, frankishHat } from './units-frank.js';
@@ -91,6 +92,10 @@ function helmet(p, team, general) {
   }
   if (NILE.has(team)) {
     crown(p, team, general);
+    return;
+  }
+  if (isAztec(team)) {
+    aztecHat(p, team, general);
     return;
   }
   if (ANDEAN.has(team)) {
@@ -474,7 +479,7 @@ function cannon(p, team, general) {
 
 const DRAW = { musket, cannon, infantry, spear, archer, cavalry, horsearcher, elephant, chariot, strategist, healer };
 
-const drawing = (team, type) => (modern.MODERN.has(team) && modern[type]) || (NILE.has(team) && nile[type]) || (INDIC.has(team) && indic[type]) || (MANDE.has(team) && mande[type]) || (ANDEAN.has(team) && andean[type]) || (ASHURIC.has(team) && ashuric[type]) || (BAYON.has(team) && bayon[type]) || (team === INK.lion && lions[type]) || ((ZHOU.has(team) || WARRING.has(team)) && type === 'chariot' && zhouChariot) || (team === INK.herd && type === 'elephant' && wild) || DRAW[type];
+const drawing = (team, type) => (modern.MODERN.has(team) && modern[type]) || (NILE.has(team) && nile[type]) || (INDIC.has(team) && indic[type]) || (MANDE.has(team) && mande[type]) || (ANDEAN.has(team) && andean[type]) || (isAztec(team) && aztec[type]) || (ASHURIC.has(team) && ashuric[type]) || (BAYON.has(team) && bayon[type]) || (team === INK.lion && lions[type]) || ((ZHOU.has(team) || WARRING.has(team)) && type === 'chariot' && zhouChariot) || (team === INK.herd && type === 'elephant' && wild) || DRAW[type];
 
 // 전용 모습이 있는 장수. 열전의 주인공은 병과가 같아도 다르게 그린다.
 export const heroes = Object.keys(HEROES);
@@ -488,7 +493,7 @@ export function drawUnit(side, type, general, flip = false, sea = !DRAW[type], h
   }
   (HEROES[hero]?.draw ?? drawing(INK[side], type))(p, INK[side], general);
   if (!HEROES[hero] && MANDE.has(INK[side])) p.recolor(deep);
-  if (!HEROES[hero] && ANDEAN.has(INK[side])) p.recolor(weathered);
+  if (!HEROES[hero] && (ANDEAN.has(INK[side]) || isAztec(INK[side]))) p.recolor(weathered);
   if (!HEROES[hero] && ASHURIC.has(INK[side])) p.recolor(sunned(INK[side]));
   if (!HEROES[hero] && BAYON.has(INK[side])) p.recolor(bronzed);
   if (!HEROES[hero] && (NILE.has(INK[side]) || INDIC.has(INK[side]))) p.recolor(tanned);

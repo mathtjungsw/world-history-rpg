@@ -11,14 +11,14 @@ import { dust, smoke, stones, tears } from './scenes-timur.js';
 
 const T = INK.tan, L = INK.leather, G = INK.bronze, W = INK.snow, C = INK.cream, B = INK.black, R = INK.rome, H = INK.hair, Y = INK.yellow, F = INK.leaf, N = INK.stone, Q = INK.inca, K = INK.chanca;
 const mod = (n, by) => ((n % by) + by) % by;
-const twist = (x, y) => (Math.floor(y * 1.3 + x * 0.5 + 60) % 3 === 0 ? -1 : 0.2);
-const day = () => new Pixels().paint(FULL, INK.far, { tone: 0.9, detail: (x, y) => y / 34 + (cloud(x * 0.5, y * 2, 14, 5) - 0.5) * 1.3 });
-const moon = (p, x, y, r) => p.paint(ellipse(x, y, r, r), C, { tone: 2 });
+export const twist = (x, y) => (Math.floor(y * 1.3 + x * 0.5 + 60) % 3 === 0 ? -1 : 0.2);
+export const day = () => new Pixels().paint(FULL, INK.far, { tone: 0.9, detail: (x, y) => y / 34 + (cloud(x * 0.5, y * 2, 14, 5) - 0.5) * 1.3 });
+export const moon = (p, x, y, r) => p.paint(ellipse(x, y, r, r), C, { tone: 2 });
 
 // ---- 산과 땅
 
 // 눈 덮인 높은 봉우리
-function peaks(p, y, list = [[16, 26, 20], [44, 34, 24], [76, 28, 22]], tone = 0.2) {
+export function peaks(p, y, list = [[16, 26, 20], [44, 34, 24], [76, 28, 22]], tone = 0.2) {
   for (const [x, h, w] of list) {
     p.paint(shape([[x - w, y], [x - w * 0.42, y - h * 0.62], [x, y - h], [x + w * 0.38, y - h * 0.56], [x + w, y]], { round: 0.5 }), INK.far, { tone, detail: (a, b) => (cloud(a * 1.3 + b * 0.5, b, 6, 8) - 0.5) * 1.8 - (a - x) / w * 0.9 });
     p.paint(shape([[x - w * 0.42, y - h * 0.62], [x, y - h], [x + w * 0.38, y - h * 0.56], [x + w * 0.2, y - h * 0.5], [x + w * 0.08, y - h * 0.6], [x - w * 0.06, y - h * 0.44], [x - w * 0.2, y - h * 0.58]], { round: 0.3 }), W, { tone: tone + 0.6, detail: (a) => -(a - x) / w });
@@ -31,7 +31,7 @@ function terraces(p, base, height, seed, tone = 0, step = 5) {
   for (let x = 2; x < SIZE; x += 3) for (let y = top(x) + step; y < base + 20; y += step) if (noise(x, Math.floor(y), seed) > 0.72) p.paint(ellipse(x, y - 1.6, 0.7, 1.3), Y, { tone: tone + 0.8, edge: false });
 }
 const puna = (p, top, tone = 0) => field(p, top, INK.bamboo, tone);
-const grass = (p, xs, y, h, ink = INK.bamboo) => { for (const [i, x] of xs.entries()) for (const k of [-1.6, -0.6, 0.5, 1.6]) p.paint(limb(x + k * 0.5, y, 0.45, x + k * 2 + (i % 2), y - h + Math.abs(k) * 1.4, 0.25), ink, { tone: 0.7 + k * 0.1 }); };
+export const grass = (p, xs, y, h, ink = INK.bamboo) => { for (const [i, x] of xs.entries()) for (const k of [-1.6, -0.6, 0.5, 1.6]) p.paint(limb(x + k * 0.5, y, 0.45, x + k * 2 + (i % 2), y - h + Math.abs(k) * 1.4, 0.25), ink, { tone: 0.7 + k * 0.1 }); };
 
 // ---- 돌담과 집
 
@@ -61,8 +61,8 @@ function room(gx, gy, { low = 58, glow = 32, tone = 0, gold = false, niches = [1
   p.paint(flat(0, low, SIZE, SIZE - low), floor, { tone: -0.9, detail: (x, y) => near(x, y, 0.8) + (cloud(x * 0.6, y * 2, 8, 6) - 0.5) * 0.9 });
   return p;
 }
-const checker = (x, y, sx = 4, sy = 3) => ((Math.floor(x / sx) + Math.floor(y / sy)) % 2 ? 1.6 : -0.4);
-const mat = (p, x, y, w, h, ink = R) => p.paint(shape([[x - w * 0.86, y], [x + w * 0.86, y], [x + w, y + h], [x - w, y + h]], { round: 0 }), ink, { tone: 0.2, detail: (a, b) => (b - y < 1.4 || y + h - b < 1.4 ? 1.8 : checker(a, b)) });
+export const checker = (x, y, sx = 4, sy = 3) => ((Math.floor(x / sx) + Math.floor(y / sy)) % 2 ? 1.6 : -0.4);
+export const mat = (p, x, y, w, h, ink = R) => p.paint(shape([[x - w * 0.86, y], [x + w * 0.86, y], [x + w, y + h], [x - w, y + h]], { round: 0 }), ink, { tone: 0.2, detail: (a, b) => (b - y < 1.4 || y + h - b < 1.4 ? 1.8 : checker(a, b)) });
 // 태양의 얼굴
 function sunFace(p, x, y, r) {
   for (let k = 0; k < 16; k += 1) { const a = (k / 16) * Math.PI * 2; const far = r * (k % 2 ? 1.45 : 1.75); p.paint(shape([[x + Math.cos(a - 0.14) * r * 0.9, y + Math.sin(a - 0.14) * r * 0.9], [x + Math.cos(a) * far, y + Math.sin(a) * far], [x + Math.cos(a + 0.14) * r * 0.9, y + Math.sin(a + 0.14) * r * 0.9]], { round: 0.2 }), G, { tone: 1.1 }); }
@@ -143,7 +143,7 @@ function llama(p, x, y, s, { coat = C, side = 1, load = null, tone = 0.3 } = {})
   p.paint(limb(...at(4.6, -13.6), 0.6 * s, ...at(8, -14.4), 0.6 * s), R, { tone: 0.9 });
   if (load) p.paint(curve([at(-4.6, -13), at(-3.6, -16), at(2, -16), at(3, -13), at(2.6, -8), at(-4.4, -8)]), load, { tone: 0.5, detail: (a, b) => (Math.floor(a * 1.4) % 4 === 0 ? 1.4 : 0) });
 }
-const pot = (p, x, y, s, ink = INK.ginger) => p.paint(curve([[x - 1.4 * s, y], [x - 5 * s, y - 5 * s], [x - 3.6 * s, y - 9 * s], [x - 1.6 * s, y - 10.4 * s], [x - 2.6 * s, y - 14 * s], [x + 2.6 * s, y - 14 * s], [x + 1.6 * s, y - 10.4 * s], [x + 3.6 * s, y - 9 * s], [x + 5 * s, y - 5 * s], [x + 1.4 * s, y]]), ink, { tone: 0.4, detail: (a, b) => { const v = (b - y) / s; return v > -8 && v < -4 ? (Math.abs(mod((a - x) / s, 3) - 1.5) * 2 - 8 > v ? 1.8 : -1) : 0; } });
+export const pot = (p, x, y, s, ink = INK.ginger) => p.paint(curve([[x - 1.4 * s, y], [x - 5 * s, y - 5 * s], [x - 3.6 * s, y - 9 * s], [x - 1.6 * s, y - 10.4 * s], [x - 2.6 * s, y - 14 * s], [x + 2.6 * s, y - 14 * s], [x + 1.6 * s, y - 10.4 * s], [x + 3.6 * s, y - 9 * s], [x + 5 * s, y - 5 * s], [x + 1.4 * s, y]]), ink, { tone: 0.4, detail: (a, b) => { const v = (b - y) / s; return v > -8 && v < -4 ? (Math.abs(mod((a - x) / s, 3) - 1.5) * 2 - 8 > v ? 1.8 : -1) : 0; } });
 const kero = (p, x, y, s, ink = G) => p.paint(shape([[x - 2 * s, y - 5.6 * s], [x + 2 * s, y - 5.6 * s], [x + 1.4 * s, y], [x - 1.4 * s, y]], { round: 0.7 }), ink, { tone: 0.9 });
 const mace = (p, x, y, s, turn = 0) => { const [a, b] = [x + turn * 12 * s, y - 14 * s]; p.paint(limb(x, y, 0.5 * s, a, b, 0.5 * s), L, { tone: 0.6 }); for (let k = 0; k < 6; k += 1) { const t = k * Math.PI / 3; p.paint(limb(a, b, 1 * s, a + Math.cos(t) * 2.8 * s, b + Math.sin(t) * 2.8 * s, 0.3 * s), G, { tone: 1 }); } };
 const axe = (p, x, y, s, side = 1) => p.paint(limb(x, y, 0.5 * s, x + side * 3 * s, y - 15 * s, 0.5 * s), L, { tone: 0.7 }).paint(curve([[x + side * 2.6 * s, y - 15.4 * s], [x + side * 7.4 * s, y - 17 * s], [x + side * 7.8 * s, y - 12 * s], [x + side * 6.4 * s, y - 9.6 * s], [x + side * 2 * s, y - 12 * s]]), G, { tone: 1.1 });
@@ -162,7 +162,7 @@ const quipu = (p, x, y, w, h, s = 1, slope = 0) => {
 };
 const flower = (p, x, y, s, ink = R) => { p.paint(limb(x, y, 0.4 * s, x + 0.6 * s, y - 7 * s, 0.35 * s), F, { tone: 0.7 }).paint(ellipse(x - 1.6 * s, y - 3 * s, 0.7 * s, 1.8 * s, -40), F, { tone: 0.8 }); for (const k of [-1, 1, 0]) p.paint(curve([[x + (0.6 + k * 0.8) * s, y - 6.4 * s], [x + (0.6 + k * 1.9) * s, y - 9 * s], [x + (0.6 + k * 2) * s, y - 11.6 * s], [x + (0.6 + k * 0.6) * s, y - 9.4 * s]]), ink, { tone: 0.9 + k * 0.2 }); };
 const reedBoat = (p, x, y, s) => p.paint(curve([[x - 23 * s, y - 10 * s], [x - 17 * s, y - 4 * s], [x, y - 2 * s], [x + 17 * s, y - 4 * s], [x + 23 * s, y - 10 * s], [x + 20 * s, y - 1 * s], [x + 10 * s, y + 3 * s], [x - 10 * s, y + 3 * s], [x - 20 * s, y - 1 * s]]), INK.bamboo, { tone: 0.3, detail: (a) => (mod(Math.floor((a - x) / s), 6) === 0 ? -1.4 : 0.2) });
-const water = (p, top, bottom, tone = 0) => p.paint(flat(0, top, SIZE, bottom - top), INK.water, { tone, detail: (x, y) => (cloud(x * 0.4, y * 2.6, 8, 5) - 0.5) * 2.4 });
+export const water = (p, top, bottom, tone = 0) => p.paint(flat(0, top, SIZE, bottom - top), INK.water, { tone, detail: (x, y) => (cloud(x * 0.4, y * 2.6, 8, 5) - 0.5) * 2.4 });
 
 export const PACHACUTI = {
   // 키푸를 펼쳐 보이는 노인과 아이들

@@ -204,6 +204,14 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 이츠코아틀 편. 1427~1440년
+  mexica: { name: '멕시카' },
+  tepanec: { name: '테파넥' },
+  acolhua: { name: '아콜우아' },
+  xochimilca: { name: '소치밀코' },
+  cuitlahuaca: { name: '쿠이틀라우악' },
+  tlalhuica: { name: '틀랄우이카' },
+  chalca: { name: '찰코' },
   // 크리슈나데바라야 편. 1509~1529년
   vijaya: { name: '비자야나가르' },
   gajapati: { name: '가자파티' },
