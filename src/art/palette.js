@@ -123,6 +123,8 @@ export const INK = {
   // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
   catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
   poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
+  // 야율휴가 편. 자작나무 숲의 이끼 빛 오고부
+  wugu: ramp('1a2420 34483e 547060 809c86 b2c8b0 e2eedc'),
   // 양소 편. 흙빛 붉은 북제, 물빛 푸른 진나라, 대숲 빛의 강남, 가을 들빛의 한왕 군
   beiqi: ramp('2a1010 5c2a1e 93503a c0805e e0b08c f6dcc0'),
   chen: ramp('0a2434 164a62 2c7c94 5cacbc 9cd4d8 daf2f0'),

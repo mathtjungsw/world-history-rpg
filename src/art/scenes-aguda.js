@@ -61,8 +61,8 @@ const folk = (p, xs, y, s, more = {}) => xs.forEach((x, i) => (i % 3 === 1 ? wom
 
 // ---- 물건과 짐승
 
-const snow = (p, top, tone = 0) => p.paint(flat(0, top, 96, 96 - top), W, { tone: tone - 0.2, detail: (x, y) => (cloud(x * 0.6, y * 1.8, 12, 4) - 0.5) * 1.6 });
-const drift = (p, x, y, w, h, tone = 0.3) => p.paint(curve([[x - w, y], [x - w * 0.6, y - h * 0.7], [x, y - h], [x + w * 0.6, y - h * 0.6], [x + w, y]]), W, { tone });
+export const snow = (p, top, tone = 0) => p.paint(flat(0, top, 96, 96 - top), W, { tone: tone - 0.2, detail: (x, y) => (cloud(x * 0.6, y * 1.8, 12, 4) - 0.5) * 1.6 });
+export const drift = (p, x, y, w, h, tone = 0.3) => p.paint(curve([[x - w, y], [x - w * 0.6, y - h * 0.7], [x, y - h], [x + w * 0.6, y - h * 0.6], [x + w, y]]), W, { tone });
 const logs = (p, y, h, { from = 0, to = 96, tone = 0 } = {}) => { for (let x = from; x < to; x += 4) p.paint(shape([[x, y + h], [x, y + 2.4 + noise(x, 2, 3)], [x + 2, y - 1], [x + 4, y + 2.4], [x + 4, y + h]], { round: 0.1 }), L, { tone: tone + (Math.floor(x / 4) % 2 ? 0.5 : 0.2), detail: (u, v) => (Math.floor(v * 0.7 + u) % 7 === 0 ? -0.6 : 0.1) }); p.paint(limb(from, y + h * 0.45, 0.8, to, y + h * 0.45, 0.8), INK.umber, { tone: tone + 0.3 }); };
 // 통나무 벽을 두른 방. 온돌처럼 불을 넣은 낮은 침상이 벽을 따라 있다
 const cabin = (gx, gy, floor = 60) => { const p = room(gx, gy, L, floor); for (let y = 4; y < floor; y += 7) p.paint(limb(-2, y, 3.4, 98, y, 3.4), L, { tone: y % 14 < 7 ? 0.5 : 0.2, detail: (x, v) => (Math.floor(x * 0.4 + v) % 9 === 0 ? -0.7 : 0.1) }); return p; };

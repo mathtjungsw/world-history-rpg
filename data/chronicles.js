@@ -60,6 +60,7 @@ import { steps as guoziyiSteps } from './scenario-guoziyi.js';
 import { steps as liyuanhaoSteps } from './scenario-liyuanhao.js';
 import { steps as agudaSteps } from './scenario-aguda.js';
 import { steps as yangsuSteps } from './scenario-yangsu.js';
+import { steps as xiugeSteps } from './scenario-xiuge.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -916,6 +917,7 @@ export const chronicles = [
   {
     id: 'aguda',
     name: '완안아골타',
+    short: '아골타',
     years: '1068~1123년',
     life: [1068, 1123],
     home: { name: '래류수', lon: 125.8, lat: 45.2, region: 'china' },
@@ -940,5 +942,19 @@ export const chronicles = [
     note: '대나무 채찍을 받은 젊은이가 북제를 무너뜨리는 싸움에 앞장서고, 다섯 층 배로 삼협의 쇠사슬을 끊고, 강남의 바다 끝까지 쫓고, 기병만으로 돌궐을 깨뜨린 뒤 예순에 한왕의 난까지 가라앉히기까지. 싸움과 말은 『수서』와 『자치통감』을 따랐다. 싸움마다 제 군사를 벤 군법, 인수궁에서 죽은 역부들, 태자 용과 사만세를 해친 모함, 문제의 죽음을 둘러싼 의심도 담았다. 깨진 거울은 『본사시』의 전승이고 규염객전은 소설이다. 종군 의원과 배 목수, 돌장이와 묘지기는 지은 사람이다.',
     saveKey: 'yeoljeon-yangsu',
     steps: yangsuSteps,
+  },
+  {
+    id: 'xiuge',
+    name: '야율휴가',
+    years: '?~998년',
+    life: [940, 998],
+    home: { name: '요나라 상경', lon: 119.4, lat: 43.97 },
+    era: '10세기, 송나라와 맞선 요나라',
+    place: '상경의 초원, 연경, 하북의 들과 강',
+    about: '스무 해 동안 남쪽 변경을 지키고, 넘어온 소를 돌려보낸 우월.',
+    side: 'khitan',
+    note: '재상 그릇이라 불린 소년이 오고부의 눈밭에서 첫 싸움을 하고, 고량하에서 횃불 두 개로 송 태종을 쫓고, 다친 몸을 수레에 싣고 다시 쫓은 뒤, 하북의 들에서 조빈과 유정양을 깨뜨리고 백성과 소를 돌보며 늙기까지. 싸움과 말은 『요사』와 『송사』, 『속자치통감장편』을 따랐고, 두 나라 기록이 어긋나는 곳은 어긋난다고 밝혔다. 횃불과 깃발, 다리의 화살은 전승이다.',
+    saveKey: 'yeoljeon-xiuge',
+    steps: xiugeSteps,
   },
 ];

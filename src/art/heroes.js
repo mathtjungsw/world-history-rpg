@@ -1512,6 +1512,49 @@ function aguda(p) {
   p.paint(limb(53, 43, 4.6, 74, 35, 3.6), INK.snow, { tone: 0.9 }).paint(limb(71, 36, 4, 74, 35, 3.8), INK.hide, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
 }
 
+// ---- 야율휴가: 흰 털을 두른 검은 모자와 날리는 두 갈래 귀밑머리, 금 띠를 두른 검은 갑옷과 흰 목도리, 양손에 하나씩 든 횃불, 흰 말
+// 검은 갑옷과 흰 말은 『요사』 열전에서 경종이 적의 눈을 피하라고 바꾸어 준 것이고, 한 사람이 두 개씩 든 횃불은 『거란국지』의 전승이다. 모자와 갑옷의 모양은 게임용 각색이다.
+
+const lockLine = (x, y) => (Math.floor(x * 0.5 + y * 0.9) % 4 === 0 ? -1 : 0.4);
+function xiugeTorch(p, x, y, dx, dy, s = 1) {
+  p.paint(limb(x, y, 1.9 * s, x + dx, y + dy, 2.4 * s), INK.leather, { tone: 0.8 }).paint(limb(x + dx * 0.86, y + dy * 0.86, 3 * s, x + dx, y + dy, 3.4 * s), INK.bronze, { tone: 0.8 });
+  const [u, v] = [x + dx, y + dy];
+  p.paint(curve([[u - 5 * s, v + s], [u - 8 * s, v - 7 * s], [u - 5 * s, v - 12 * s], [u - 6 * s, v - 20 * s], [u, v - 14 * s], [u + 2 * s, v - 18 * s], [u + 6 * s, v - 8 * s], [u + 5 * s, v + s]]), INK.rome, { tone: 1.3 });
+  p.paint(curve([[u - 3 * s, v], [u - 4.4 * s, v - 6 * s], [u - 1.4 * s, v - 12 * s], [u + 3 * s, v - 6 * s], [u + 3 * s, v]]), INK.yellow, { tone: 1.5 });
+}
+function xiugeHead(p) {
+  p.paint(curve([[34, 24], [24, 26], [12, 34], [2, 46], [0, 56], [10, 52], [20, 42], [34, 38]]), INK.hair, { tone: 0.6, detail: lockLine }).paint(limb(5, 47, 2.4, 11, 53, 2.4), INK.bronze, { tone: 1.3 });
+  face(p);
+  p.paint(limb(44, 29, 2.1, 53, 31, 1.7), INK.hair, { tone: 0.3 }).paint(limb(58, 31, 1.7, 65, 28.6, 2.1), INK.hair, { tone: 0.3 });
+  p.paint(limb(56, 42.6, 1.8, 46, 46.6, 1.2), INK.hair, { tone: 0.6 }).paint(limb(58, 42.6, 1.8, 67, 46, 1.2), INK.hair, { tone: 0.6 }).paint(curve([[52, 48], [61, 48], [58, 57], [54, 57]]), INK.hair, { tone: 0.5 });
+  p.paint(curve([[39, 24], [33, 32], [30, 46], [27, 58], [33, 62], [37, 50], [40, 38]]), INK.hair, { tone: 0.8, detail: lockLine }).paint(limb(26, 56, 2.2, 35, 58, 2.2), INK.bronze, { tone: 1.3 });
+  p.paint(curve([[30, 21], [33, 7], [42, -2], [52, -4], [61, 0], [67, 9], [68, 19], [48, 16]]), INK.black, { tone: 1.3, detail: (x) => (Math.floor(x) % 9 === 0 ? -1.2 : 0.2) });
+  p.paint(curve([[23, 30], [25, 19], [36, 13], [52, 11], [66, 12], [73, 18], [74, 27], [62, 23], [48, 24], [34, 28]]), INK.snow, { tone: 1, detail: agFur });
+  p.paint(ellipse(56, 5, 3.6, 4), INK.bronze, { tone: 1.4 });
+}
+function xiugeBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [70, 80], [48, 83], [26, 80]]), INK.black, { tone: 0.8, detail: scales }).paint(limb(27, 79, 2, 69, 79, 2), INK.bronze, { tone: 1 });
+  p.paint(curve([[35, 47], [61, 47], [67, 58], [65, 71], [31, 71], [30, 57]]), INK.black, { tone: 1.5, detail: scales });
+  p.paint(limb(34, 54, 1.8, 63, 66, 1.8), INK.bronze, { tone: 1.1 }).paint(limb(32, 68, 2.8, 64, 68, 2.8), team, { tone: 0.8 }).paint(ellipse(48, 68, 4, 3.4), INK.bronze, { tone: 1.3 });
+  p.paint(curve([[30, 49], [38, 44], [48, 48], [60, 44], [66, 49], [58, 54], [48, 53], [37, 55]]), INK.snow, { tone: 0.8, detail: agFur });
+}
+function xiuge(p, team) {
+  xiugeTorch(p, 28, 42, -10, -16, 0.86);
+  horse(p, team, INK.snow, { mane: INK.silver, cloth: INK.black, socks: INK.silver });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.4, 2.6), INK.bronze, { tone: 1.2 });
+  p.paint(limb(40, 45, 4.4, 28, 42, 3.4), INK.black, { tone: 1.2, detail: scales }).paint(ellipse(28, 42, 3.4, 3.2), INK.skin, { tone: 0.6 });
+  p.place(0.76, 4, 1);
+  xiugeBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.black, { tone: 1.2, detail: scales }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.leather, { tone: 0.7 }).paint(ellipse(52, 68, 5.6, 3.2), INK.leather, { tone: 0.9 });
+  p.place(0.74, 5, 5);
+  xiugeHead(p);
+  p.place();
+  p.paint(limb(53, 44, 4.8, 65, 42, 4), INK.black, { tone: 1.4, detail: scales }).paint(limb(65, 42, 3.6, 73, 37, 3.4), INK.black, { tone: 1.2 });
+  xiugeTorch(p, 74, 42, 9, -21, 1);
+  p.paint(ellipse(75, 36, 3.5, 3.3), INK.skin, { tone: 0.7 });
+}
+
 // ---- 양소: 금빛 날개 투구와 자줏빛 술, 바람에 날리는 아름다운 긴 수염, 자줏빛 전포, 무제가 내린 대나무 채찍, 금 장식을 두른 검은 말
 // 아름다운 수염과 우람한 모습, 대나무 채찍은 『수서』에 나온다. 투구와 전포, 말의 빛깔은 게임용 각색이다.
 
@@ -3080,6 +3123,15 @@ export const HEROES = {
     },
     // 그가 세운 나라 이름 송(宋)
     flag: { ink: INK.beifu, edge: INK.rome, mark: ['....#....', '#########', '#...#...#', '....#....', '.#######.', '....#....', '...###...', '..#.#.#..', '.#..#..#.', '#...#...#', '....#....'] },
+  },
+  xiuge: {
+    draw: xiuge,
+    bust(p, team) {
+      xiugeBody(p, team);
+      xiugeHead(p);
+    },
+    // 한 사람이 두 개씩 든 횃불
+    flag: { ink: INK.black, edge: INK.snow, mark: ['.#.....#.', '.##...##.', '##.....##', '###...###', '.#.....#.', '##.....##', '.#.....#.', '..#...#..', '...#.#...', '....#....', '...#.#...'] },
   },
   yangsu: {
     draw: yangsu,
