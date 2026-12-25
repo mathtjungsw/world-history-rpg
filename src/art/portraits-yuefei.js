@@ -31,7 +31,7 @@ const phoenix = (p, team) => {
   for (const side of [-1, 1]) for (const [k, tone] of [[2, 0.1], [1, 0.6], [0, 1]]) p.paint(curve([[48 + side * 21, 31], [48 + side * (31 + k * 3), 27 + k * 2], [48 + side * (40 + k), 12 + k * 7], [48 + side * (43 + k), -3 + k * 9], [48 + side * (34 + k), 5 + k * 7], [48 + side * 22, 19]]), G, { tone, detail: (x, y) => (Math.floor(Math.abs(x - 48) * 0.7 + y * 0.6) % 5 === 0 ? -1.1 : 0.2) });
 };
 // 이마를 밀고 양쪽 귀 뒤로 땋아 늘인 여진 사람의 머리
-const jurchen = (ring = G) => (p, team, skin) => {
+export const jurchen = (ring = G) => (p, team, skin) => {
   p.paint(curve([[27, 38], [28, 24], [36, 14], [48, 11], [60, 14], [68, 24], [69, 38], [61, 27], [48, 23], [35, 27]]), skin, { tone: -0.3, detail: (x, y) => (Math.floor(x * 1.3 + y * 0.7) % 4 === 0 ? -0.6 : 0) });
   for (const side of [-1, 1]) {
     p.paint(curve([[48 + side * 20, 25], [48 + side * 27, 32], [48 + side * 27, 50], [48 + side * 21, 46]]), INK.hair, { tone: 0.4, detail: strands });

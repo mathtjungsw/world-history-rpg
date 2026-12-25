@@ -204,6 +204,8 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 완안아골타 편. 1115년부터는 금나라라 부른다. 다른 여진 부족과 거란은 앞 열전의 것을 쓴다
+  wanyan: { name: '완안부' },
   // 이원호 편. 11세기 서하와 북송. 회흘과 토번, 거란은 앞 열전의 것을 쓴다
   tangut: { name: '서하' },
   dasong: { name: '송나라' },

@@ -1,0 +1,60 @@
+import { at } from './battles/army.js';
+import { borrowedArmor, diceBoard, falconRoad, fathersKnee, fiveHundredRiders, headFishFeast, mayNight, stolenKettle, threeCrows, threeYears, wolfDream } from './stories/aguda/tribes.js';
+import { auntsCup, cutFace, eightHundred, goldNeverRusts, leaningShoulders, secretRelease, staffOath, threeTaps, whiteHorseFord, willowShooting } from './stories/aguda/rise.js';
+import { easternCherish, emptyCity, fiveBirds, ghostOfLiao, lastSummer, unsaddledPardon, untiedStones, warmHouse } from './stories/aguda/empire.js';
+import { cliffLeap, liukeNight, redOmen, reedMarsh, shuaiRiver, womuhanWall, xiaohailiFall, zhaosanRefusal } from './battles/aguda/tribes.js';
+import { aluRidge, boundaryDitch, chuhedianWind, daluguCity, duckRiver, ningjiangFall, wolunCamp } from './battles/aguda/rise.js';
+import { huanglongFall, hubudaRidge, juyongStones, linhuangNoon, reliefRoad } from './battles/aguda/empire.js';
+
+// 완안아골타 편의 순서. 『금사』 태조 본기의 차례를 따랐다. 아골타가 직접 싸우거나 지휘한 싸움만 전투로 담는다.
+export const steps = [
+  { id: 'fathersKnee', name: '아버지의 무릎', lines: fathersKnee },
+  { id: 'threeCrows', name: '까마귀 세 마리', lines: threeCrows },
+  { id: 'womuhanWall', name: '투구 없는 스물셋', battle: at(womuhanWall, 1, 3) },
+  { id: 'cliffLeap', name: '아버지께는 비밀로', battle: at(cliffLeap, 3, 7.5) },
+  { id: 'mayNight', name: '오월 보름 전에', lines: mayNight },
+  { id: 'reedMarsh', name: '갈대밭의 마산', battle: at(reedMarsh, 5, 8.5) },
+  { id: 'shuaiRiver', name: '솔수의 밤길', battle: at(shuaiRiver, 7, 12.25) },
+  { id: 'redOmen', name: '붉은 기운과 큰 눈', battle: at(redOmen, 11, 10.75) },
+  { id: 'liukeNight', name: '갑사 서른 명', battle: at(liukeNight, 13, 14) },
+  { id: 'stolenKettle', name: '빼앗긴 솥', lines: stolenKettle },
+  { id: 'diceBoard', name: '쌍륙판과 칼집', lines: diceBoard },
+  { id: 'borrowedArmor', name: '받지 않은 갑옷', lines: borrowedArmor },
+  { id: 'xiaohailiFall', name: '요나라는 물러나시오', battle: at(xiaohailiFall, 17, 18) },
+  { id: 'threeYears', name: '비단을 맨 지팡이', lines: threeYears },
+  { id: 'falconRoad', name: '해동청의 길', lines: falconRoad },
+  { id: 'headFishFeast', name: '춤추지 않은 사람', lines: headFishFeast },
+  { id: 'zhaosanRefusal', name: '따르지 않은 두 사람', battle: at(zhaosanRefusal, 18, 21.75) },
+  { id: 'fiveHundredRiders', name: '함주의 오백 기', lines: fiveHundredRiders },
+  { id: 'wolfDream', name: '이리를 맞힌 꿈', lines: wolfDream },
+  { id: 'leaningShoulders', name: '기대앉은 어깨', lines: leaningShoulders },
+  { id: 'eightHundred', name: '겨우 팔백 명', lines: eightHundred },
+  { id: 'auntsCup', name: '숙모의 술잔', lines: auntsCup },
+  { id: 'staffOath', name: '래류수의 맹세', lines: staffOath },
+  { id: 'boundaryDitch', name: '경계의 도랑', battle: at(boundaryDitch, 20, 22) },
+  { id: 'ningjiangFall', name: '영강주의 동쪽 문', battle: at(ningjiangFall, 22, 25.25) },
+  { id: 'secretRelease', name: '풀려난 사람들', lines: secretRelease },
+  { id: 'threeTaps', name: '세 번 들린 머리', lines: threeTaps },
+  { id: 'duckRiver', name: '깨지는 얼음길', battle: at(duckRiver, 26, 23.75) },
+  { id: 'chuhedianWind', name: '출하점의 큰바람', battle: at(chuhedianWind, 27, 27.25) },
+  { id: 'wolunCamp', name: '알론락의 모닥불', battle: at(wolunCamp, 29, 33.75) },
+  { id: 'goldNeverRusts', name: '변하지 않는 것', lines: goldNeverRusts },
+  { id: 'daluguCity', name: '달로고성의 관목 숲', battle: at(daluguCity, 32, 30.75) },
+  { id: 'aluRidge', name: '쟁기를 버린 새벽', battle: at(aluRidge, 33, 35.5) },
+  { id: 'willowShooting', name: '버들 쏘기', lines: willowShooting },
+  { id: 'whiteHorseFord', name: '채찍이 가리키는 데', lines: whiteHorseFord },
+  { id: 'huanglongFall', name: '황룡부', battle: at(huanglongFall, 37, 39.25) },
+  { id: 'cutFace', name: '얼굴을 그은 칼', lines: cutFace },
+  { id: 'hubudaRidge', name: '호보답강', battle: at(hubudaRidge, 41, 38.5) },
+  { id: 'easternCherish', name: '새 글자와 돌려보낸 책문', lines: easternCherish },
+  { id: 'reliefRoad', name: '길 위의 오천 기병', battle: at(reliefRoad, 43, 42.75) },
+  { id: 'linhuangNoon', name: '상경의 한나절', battle: at(linhuangNoon, 44, 44) },
+  { id: 'fiveBirds', name: '나란히 탄 말', lines: fiveBirds },
+  { id: 'warmHouse', name: '집 한 채', lines: warmHouse },
+  { id: 'ghostOfLiao', name: '요나라를 깨뜨린 귀신', lines: ghostOfLiao },
+  { id: 'juyongStones', name: '저절로 무너진 바위', battle: at(juyongStones, 48, 46.25) },
+  { id: 'untiedStones', name: '풀지 않은 줄', lines: untiedStones },
+  { id: 'unsaddledPardon', name: '안장 얹은 말', lines: unsaddledPardon },
+  { id: 'emptyCity', name: '빈 성', lines: emptyCity },
+  { id: 'lastSummer', name: '부도락의 여름', lines: lastSummer },
+];
