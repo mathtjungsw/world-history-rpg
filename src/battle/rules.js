@@ -204,6 +204,14 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 구스타브 아돌프 편. 1611~1632년. 넬슨 편의 덴마크(denmark), 나폴레옹 편의 러시아, 카를 5세 편의 황제군(kaiser)과는 때와 차림이 다르다
+  vasa: { name: '스웨덴' },
+  oldenburg: { name: '덴마크' },
+  muscovy: { name: '러시아' },
+  rzecz: { name: '폴란드' },
+  ferdinand: { name: '황제군' }, // 페르디난트 2세의 군대
+  liga: { name: '가톨릭 동맹' },
+  tercio: { name: '에스파냐' },
   // 바이바르스 편. 1250~1277년. 나폴레옹 편의 맘루크(mamluk)보다 오백 년 앞선 사람들이다
   bahri: { name: '바흐리' },
   cairo: { name: '카이로' },

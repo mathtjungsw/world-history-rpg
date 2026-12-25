@@ -1,0 +1,70 @@
+import { at } from './battles/army.js';
+import { bigStick, captainGars, coldWater, forgetMeNot, illeFaciet, littleBrook, manyGuns, ransom, seventeen } from './stories/gustav/youth.js';
+import { brother, frozenWine, furBoots, greyHat, littleGirl, neSutor, neutralNeck, twoBullets } from './stories/gustav/baltic.js';
+import { cannonAtBerlin, decemberLetter, dreamHair, magdeburg, smithMayor, snowKing, spadeAndPrayer, wetClothes } from './stories/gustav/germany.js';
+import { calfCannon, hungryCity, mist, munich, naumburg, oldTilly, riddarholm, schoolmaster, whiteHorse, wineSoup, winterCourt } from './stories/gustav/lutzen.js';
+import { christianopel, gdov, oland, vittsjo } from './battles/gustav/youth.js';
+import { dirschau, mewe, riga, stuhm, wallhof } from './battles/gustav/baltic.js';
+import { burgstall, frankfurt, gollnow, greifenhagen, werben } from './battles/gustav/oder.js';
+import { alteveste, breitenfeld, freystadt, lech, lutzen, oppenheim, wurzburg } from './battles/gustav/lion.js';
+
+// 구스타브 아돌프 편의 순서. 장수들을 대신 보낸 싸움은 이야기로 넘기고, 왕이 몸소 싸우거나 이끈 싸움만 전투로 담는다.
+export const steps = [
+  { id: 'manyGuns', name: '대포가 제일 많은 배', lines: manyGuns },
+  { id: 'bigStick', name: '큰 막대기', lines: bigStick },
+  { id: 'illeFaciet', name: '저 아이가 해낼 것이다', lines: illeFaciet },
+  { id: 'oland', name: '섬 위의 성, 보리홀름', battle: at(oland, 1, 3.25) },
+  { id: 'christianopel', name: '덴마크 옷을 입은 오백 명', battle: at(christianopel, 4, 5.5) },
+  { id: 'seventeen', name: '열일곱 살의 왕', lines: seventeen },
+  { id: 'vittsjo', name: '얼음 호수', battle: at(vittsjo, 8, 11) },
+  { id: 'ransom', name: '엘프스보리의 몸값', lines: ransom },
+  { id: 'forgetMeNot', name: '물망초 편지', lines: forgetMeNot },
+  { id: 'gdov', name: '호숫가의 요새 그도프', battle: at(gdov, 11, 12.5) },
+  { id: 'coldWater', name: '찬물과 불', lines: coldWater },
+  { id: 'littleBrook', name: '이 개울', lines: littleBrook },
+  { id: 'captainGars', name: '가르스 대위', lines: captainGars },
+  { id: 'riga', name: '리가의 참호', battle: at(riga, 14, 15.25) },
+  { id: 'brother', name: '동생', lines: brother },
+  { id: 'furBoots', name: '양말 두 켤레', lines: furBoots },
+  { id: 'wallhof', name: '발호프의 눈밭', battle: at(wallhof, 16, 16.25) },
+  { id: 'neutralNeck', name: '중립의 목', lines: neutralNeck },
+  { id: 'mewe', name: '메베로 가는 보급 수레', battle: at(mewe, 18, 19.5) },
+  { id: 'twoBullets', name: '보트의 총알', lines: twoBullets },
+  { id: 'dirschau', name: '디르샤우의 이틀', battle: at(dirschau, 20, 22) },
+  { id: 'neSutor', name: '의사와 총알', lines: neSutor },
+  { id: 'frozenWine', name: '언 술', lines: frozenWine },
+  { id: 'stuhm', name: '슈툼의 좁은 길', battle: at(stuhm, 23, 18.75) },
+  { id: 'greyHat', name: '빈으로 간 모자', lines: greyHat },
+  { id: 'littleGirl', name: '어린 딸', lines: littleGirl },
+  { id: 'spadeAndPrayer', name: '기도와 삽', lines: spadeAndPrayer },
+  { id: 'snowKing', name: '눈의 왕과 늙은 공작', lines: snowKing },
+  { id: 'gollnow', name: '골노의 매복', battle: at(gollnow, 24, 24.75) },
+  { id: 'decemberLetter', name: '12월의 편지', lines: decemberLetter },
+  { id: 'greifenhagen', name: '그라이펜하겐의 성탄절', battle: at(greifenhagen, 25, 31.5) },
+  { id: 'wetClothes', name: '젖은 옷', lines: wetClothes },
+  { id: 'frankfurt', name: '프랑크푸르트 안 데어 오데르', battle: at(frankfurt, 29, 34) },
+  { id: 'smithMayor', name: '시장이 된 대장장이', lines: smithMayor },
+  { id: 'magdeburg', name: '마그데부르크', lines: magdeburg },
+  { id: 'cannonAtBerlin', name: '베를린에 겨눈 대포', lines: cannonAtBerlin },
+  { id: 'burgstall', name: '부르크슈탈의 밤', battle: at(burgstall, 32, 31) },
+  { id: 'werben', name: '베르벤의 진영', battle: at(werben, 34, 35.75) },
+  { id: 'dreamHair', name: '틸리의 머리카락', lines: dreamHair },
+  { id: 'breitenfeld', name: '브라이텐펠트', battle: at(breitenfeld, 36, 34) },
+  { id: 'wurzburg', name: '마리엔베르크의 새벽', battle: at(wurzburg, 38, 39.25) },
+  { id: 'wineSoup', name: '투구에 끓인 수프', lines: wineSoup },
+  { id: 'oppenheim', name: '오펜하임, 라인강을 건너다', battle: at(oppenheim, 39, 42.25) },
+  { id: 'winterCourt', name: '마인츠의 겨울', lines: winterCourt },
+  { id: 'oldTilly', name: '늙은 틸리는 어디 있소', lines: oldTilly },
+  { id: 'lech', name: '레흐강의 배다리', battle: at(lech, 42, 41.25) },
+  { id: 'calfCannon', name: '종아리 뒤의 포탄', lines: calfCannon },
+  { id: 'munich', name: '뮌헨의 묻힌 대포', lines: munich },
+  { id: 'hungryCity', name: '굶주리는 도시', lines: hungryCity },
+  { id: 'freystadt', name: '프라이슈타트에서 돌아오는 길', battle: at(freystadt, 44, 45.75) },
+  { id: 'alteveste', name: '알테 페스테의 언덕', battle: at(alteveste, 46, 44.75) },
+  { id: 'naumburg', name: '무릎 꿇은 사람들', lines: naumburg },
+  { id: 'mist', name: '안개 속의 찬송', lines: mist },
+  { id: 'lutzen', name: '뤼첸의 안개', battle: at(lutzen, 47, 43.5) },
+  { id: 'whiteHorse', name: '흰 말', lines: whiteHorse },
+  { id: 'schoolmaster', name: '선생이 짠 관', lines: schoolmaster },
+  { id: 'riddarholm', name: '돌아온 왕', lines: riddarholm },
+];
