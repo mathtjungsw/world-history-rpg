@@ -1512,6 +1512,43 @@ function aguda(p) {
   p.paint(limb(53, 43, 4.6, 74, 35, 3.6), INK.snow, { tone: 0.9 }).paint(limb(71, 36, 4, 74, 35, 3.8), INK.hide, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
 }
 
+// ---- 양소: 금빛 날개 투구와 자줏빛 술, 바람에 날리는 아름다운 긴 수염, 자줏빛 전포, 무제가 내린 대나무 채찍, 금 장식을 두른 검은 말
+// 아름다운 수염과 우람한 모습, 대나무 채찍은 『수서』에 나온다. 투구와 전포, 말의 빛깔은 게임용 각색이다.
+
+function yangsuHead(p, team) {
+  p.paint(curve([[34, 22], [20, 13], [11, 18], [14, 29], [22, 36], [25, 49], [35, 47], [38, 30]]), INK.bronze, { tone: 0.2, detail: (x, y) => (Math.floor(y) % 5 === 0 ? -1.2 : 0.2) });
+  face(p);
+  p.paint(limb(44, 29, 2.1, 53, 31.2, 1.6), INK.hair, { tone: 0.3 }).paint(limb(58, 31.2, 1.6, 65, 28.6, 2), INK.hair, { tone: 0.3 });
+  // 왼쪽으로 날리는 세 갈래 수염
+  p.paint(curve([[44, 45], [54, 47], [64, 42], [63, 56], [57, 70], [46, 82], [30, 88], [38, 76], [42, 62]]), INK.hair, { tone: 0.5, detail: (x, y) => (Math.floor(x * 0.8 + y * 0.3) % 4 === 0 ? -1 : 0.4) });
+  p.paint(limb(51, 42.4, 1.9, 42, 50, 1.2), INK.hair, { tone: 0.6 }).paint(limb(57, 42.4, 1.9, 67, 48, 1.2), INK.hair, { tone: 0.6 });
+  p.paint(curve([[46, 7], [36, 0], [24, 0], [14, 8], [10, 22], [20, 13], [33, 9], [44, 12]]), team, { tone: 1.3, detail: plumeLine });
+  p.paint(curve([[63, 20], [75, 9], [84, 13], [79, 25], [71, 31], [66, 28]]), INK.bronze, { tone: 0.8 });
+  p.paint(curve([[28, 28], [29, 15], [38, 7], [49, 5], [61, 8], [68, 17], [69, 26], [48, 23]]), INK.bronze, { tone: 0.9, detail: (x) => (Math.floor(x) % 10 === 0 ? -1.1 : 0.2) });
+  p.paint(limb(27, 27, 2.6, 69, 24, 2.6), INK.steel, { tone: 1.1 }).paint(curve([[56, 9], [62, 17], [56, 26], [50, 18]]), INK.steel, { tone: 1.3 }).paint(ellipse(56, 17.4, 2.4, 3.2), team, { tone: 1.4 });
+}
+function yangsuBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [69, 79], [48, 82], [27, 79]]), team, { tone: 0.3, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.1) }).paint(limb(28, 78, 1.8, 68, 78, 1.8), INK.bronze, { tone: 0.9 });
+  p.paint(curve([[35, 47], [61, 47], [67, 58], [65, 71], [31, 71], [30, 57]]), INK.steel, { tone: 0.8, detail: scales });
+  for (const x of [41, 56]) p.paint(ellipse(x, 57, 6.4, 6), INK.bronze, { tone: 0.8 }).paint(ellipse(x, 57, 3.6, 3.2), INK.bronze, { tone: 1.5 });
+  p.paint(limb(32, 68, 2.6, 64, 68, 2.6), INK.leather, { tone: 0.8 }).paint(ellipse(48, 68, 3.8, 3.2), INK.bronze, { tone: 1.3 });
+}
+function yangsu(p, team) {
+  horse(p, team, INK.black, { mane: INK.black, socks: INK.snow, cloth: team });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.6, 2.8), INK.bronze, { tone: 1.2 });
+  p.place(0.76, 4, 1);
+  p.paint(curve([[42, 45], [28, 45], [14, 50], [0, 48], [-6, 58], [4, 62], [-4, 72], [12, 76], [28, 73], [40, 62]]), team, { tone: 0.7, detail: plumeLine });
+  yangsuBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.steel, { tone: 0.6, detail: scales }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.leather, { tone: 0.7 }).paint(ellipse(52, 68, 5.6, 3.2), INK.black, { tone: 0.9 });
+  p.place(0.74, 5, 5);
+  yangsuHead(p, team);
+  p.place();
+  p.paint(limb(53, 44, 4.8, 66, 42, 4), INK.steel, { tone: 0.8, detail: scales }).paint(limb(66, 42, 3.6, 72, 36, 3.4), team, { tone: 0.9 });
+  // 앞으로 내뻗은 마디 굵은 대나무 채찍
+  p.paint(limb(70, 38, 2.2, 88, 6, 1.7), INK.bamboo, { tone: 0.9, detail: (x, y) => (Math.floor(y) % 7 === 0 ? -1.6 : 0.3) }).paint(curve([[86, 6], [91, 7], [94, 18], [90, 25], [87, 15]]), INK.rome, { tone: 1.1, detail: plumeLine }).paint(ellipse(74, 34, 3.5, 3.3), INK.skin, { tone: 0.7 });
+}
+
 // ---- 이원호: 붉은 안을 댄 흰 모전 관과 뒤로 늘어진 붉은 매듭 끈, 흰 소매 좁은 옷과 금 허리띠, 큰 귀고리, 높이 든 굽은 칼, 붉은 술을 단 검은 말
 // 둥근 얼굴과 높은 코, 흰 옷, 관과 끈은 『송사』 하국전에 나온다. 칼과 말의 빛깔은 게임용 각색이다.
 
@@ -3043,6 +3080,15 @@ export const HEROES = {
     },
     // 그가 세운 나라 이름 송(宋)
     flag: { ink: INK.beifu, edge: INK.rome, mark: ['....#....', '#########', '#...#...#', '....#....', '.#######.', '....#....', '...###...', '..#.#.#..', '.#..#..#.', '#...#...#', '....#....'] },
+  },
+  yangsu: {
+    draw: yangsu,
+    bust(p, team) {
+      yangsuBody(p, team);
+      yangsuHead(p, team);
+    },
+    // 강을 내려가는 다락 다섯 층의 큰 배
+    flag: { ink: INK.sui, edge: INK.bronze, mark: ['....#....', '....###..', '....#....', '...###...', '..#.#.#..', '..#####..', '.#.#.#.#.', '.#######.', '#.#.#.#.#', '#########', '.#######.'] },
   },
   aguda: {
     draw: aguda,

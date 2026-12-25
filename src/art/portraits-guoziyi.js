@@ -43,7 +43,7 @@ const peach = (metal = G, gem = R, tie = Z) => (p) => {
   for (const side of [-1, 1]) p.paint(limb(48 + side * 24, 33, 1.4, 48 + side * 27, 72, 1.4), R, { tone: 0.7 });
 };
 // 털을 두른 회흘의 모전 모자
-const furred = (cloth = Z, fur = H, knob = R) => (p) => {
+export const furred = (cloth = Z, fur = H, knob = R) => (p) => {
   hairline(p, 34); braids(p, knob);
   p.paint(curve([[27, 28], [30, 12], [40, 2], [48, -2], [56, 2], [66, 12], [69, 28], [48, 22]]), cloth, { tone: 0.8, detail: (x) => (Math.floor(Math.abs(x - 48)) % 9 === 8 ? -1.2 : 0.1) }).paint(ellipse(48, -2, 3.6, 3.2), knob, { tone: 1.2 });
   p.paint(curve([[19, 37], [21, 25], [35, 19], [61, 19], [75, 25], [77, 37], [48, 31]]), fur, { tone: 0.8, detail: pelt });
@@ -68,9 +68,9 @@ const starry = (p) => { coiffure(N, Y)(p); for (const [x, y] of [[34, 4], [62, 4
 
 const helmetInHand = (p) => { p.paint(ellipse(80, 86, 14, 13), S, { clip: (x, y) => y < 92, tone: 0.9, detail: (x) => (Math.floor(x) % 9 === 0 ? -1.2 : 0.2) }).paint(limb(66, 92, 2.4, 94, 92, 2.4), G, { tone: 1 }).paint(curve([[80, 74], [74, 66], [80, 60], [87, 66]]), W, { tone: 1, detail: strands }); };
 const broadBlade = (p) => p.paint(limb(84, 52, 2.2, 79, 104, 2.4), L, { tone: 0.7 }).paint(shape([[79, 54], [78, 4], [85, -8], [93, 4], [92, 54]], { round: 0.1 }), S, { tone: 1.1, detail: (x) => (Math.floor(x) === 85 ? -1.4 : 0.2) }).paint(limb(75, 55, 2.6, 95, 55, 2.6), G, { tone: 1 });
-const poem = (p) => { p.paint(shape([[68, 66], [92, 62], [95, 94], [71, 98]], { round: 0.05 }), C, { tone: 1 }); for (let i = 0; i < 4; i += 1) p.line(B, 1, 74 + i * 5, 69 - i * 0.6, 76 + i * 5, 90 - i * 0.6, 1.3); };
+export const poem = (p) => { p.paint(shape([[68, 66], [92, 62], [95, 94], [71, 98]], { round: 0.05 }), C, { tone: 1 }); for (let i = 0; i < 4; i += 1) p.line(B, 1, 74 + i * 5, 69 - i * 0.6, 76 + i * 5, 90 - i * 0.6, 1.3); };
 const robeScarf = (ink) => (p) => p.paint(curve([[24, 77], [34, 71], [48, 80], [62, 71], [72, 77], [60, 87], [48, 91], [36, 87]]), ink, { tone: 0.8, detail: strands });
-const coins = (p) => { for (const [x, y] of [[74, 90], [84, 94], [82, 82], [92, 86]]) p.paint(ellipse(x, y, 5.4, 5.4), G, { tone: 1 }).paint(shape([[x - 1.6, y - 1.6], [x + 1.6, y - 1.6], [x + 1.6, y + 1.6], [x - 1.6, y + 1.6]], { round: 0 }), B, { tone: 0.4 }); };
+export const coins = (p) => { for (const [x, y] of [[74, 90], [84, 94], [82, 82], [92, 86]]) p.paint(ellipse(x, y, 5.4, 5.4), G, { tone: 1 }).paint(shape([[x - 1.6, y - 1.6], [x + 1.6, y - 1.6], [x + 1.6, y + 1.6], [x - 1.6, y + 1.6]], { round: 0 }), B, { tone: 0.4 }); };
 const headTied = (p) => p.paint(limb(28, 30, 2.4, 68, 28, 2.4), C, { tone: 1 });
 
 // ---- 묶음

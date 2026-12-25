@@ -33,13 +33,13 @@ const putou = (p, x, yy, s, cloth = B) => {
   p.paint(curve([a(-4.1, -22), a(-3.8, -25.4), a(0, -27), a(3.8, -25.4), a(4.1, -22), a(0, -23.4)]), cloth, { tone: 1 }).paint(ellipse(...a(-1.6, -27.4), 2 * s, 1.6 * s), cloth, { tone: 1.3 }).paint(ellipse(...a(1.6, -27.4), 2 * s, 1.6 * s), cloth, { tone: 0.9 });
 };
 // 둥근 깃 옷에 복두를 쓴 사람
-const lord = (p, x, y, s, ink = J, { beard = INK.hair, long = 1.4, cloth = B, skin = F, hatless = false, ...more } = {}) => {
+export const lord = (p, x, y, s, ink = J, { beard = INK.hair, long = 1.4, cloth = B, skin = F, hatless = false, ...more } = {}) => {
   const yy = y + sat(more, s), a = at(x, yy, s);
   person(p, x, y, s, ink, { hat: beard ?? INK.hair, skin, robe: true, tone: 0.5, ...more, wear: () => { if (!more.back) p.paint(curve([a(-3, -17), a(0, -15.2), a(3, -17), a(2.4, -15), a(0, -13.6), a(-2.4, -15)]), C, { tone: 0.7 }); p.paint(limb(...a(-3.6, -10), 0.7 * s, ...a(3.6, -10), 0.7 * s), B, { tone: 0.8 }).paint(ellipse(...a(0.6, -10), 0.9 * s, 0.8 * s), G, { tone: 1.2 }); } });
   if (beard && !more.back) chinBeard(p, x, yy, s, beard, long);
   if (!hatless) putou(p, x, yy, s, cloth); else p.paint(ellipse(...a(0, -27), 1.7 * s, 1.5 * s), beard ?? INK.hair, { tone: 0.6 });
 };
-const plateOf = (p, x, yy, s, metal, disc) => { const a = at(x, yy, s); p.paint(curve([a(-3.6, -16.4), a(3.6, -16.4), a(3.4, -8.8), a(-3.4, -8.8)]), metal, { tone: 0.8, detail: (u, v) => (Math.floor((v - yy) / s * 1.1 + 60) % 2 === 0 ? -0.8 : 0.4) }); for (const d of [-1.7, 1.7]) p.paint(ellipse(...a(d, -13.4), 1.4 * s, 1.4 * s), disc, { tone: 1.3 }); p.paint(limb(...a(-3.6, -9), 0.6 * s, ...a(3.6, -9), 0.6 * s), L, { tone: 0.6 }); };
+export const plateOf = (p, x, yy, s, metal, disc) => { const a = at(x, yy, s); p.paint(curve([a(-3.6, -16.4), a(3.6, -16.4), a(3.4, -8.8), a(-3.4, -8.8)]), metal, { tone: 0.8, detail: (u, v) => (Math.floor((v - yy) / s * 1.1 + 60) % 2 === 0 ? -0.8 : 0.4) }); for (const d of [-1.7, 1.7]) p.paint(ellipse(...a(d, -13.4), 1.4 * s, 1.4 * s), disc, { tone: 1.3 }); p.paint(limb(...a(-3.6, -9), 0.6 * s, ...a(3.6, -9), 0.6 * s), L, { tone: 0.6 }); };
 // 곽자의. young 검은 수염, old 흰 수염, plate 갑옷과 자줏빛 전포
 const guo = (p, x, y, s, { young = false, old = false, plate = false, ink = plate ? P : old ? P : J, ...more } = {}) => {
   const yy = y + sat(more, s), a = at(x, yy, s), hair = young ? INK.hair : old ? E : I;
@@ -49,7 +49,7 @@ const guo = (p, x, y, s, { young = false, old = false, plate = false, ink = plat
   putou(p, x, yy, s);
 };
 // 귀 덮개가 옆으로 뻗은 당나라 투구를 쓴 군사
-const tang = (p, x, y, s, { ink = M, arms = 'spear', metal = I, plume = R, disc = G, beard = null, ...more } = {}) => {
+export const tang = (p, x, y, s, { ink = M, arms = 'spear', metal = I, plume = R, disc = G, beard = null, ...more } = {}) => {
   const yy = y + sat(more, s), a = at(x, yy, s);
   person(p, x, y, s, ink, { hat: INK.hair, skin: T, robe: false, legs: L, spear: arms === 'spear', ...more, wear: () => { if (!more.back) plateOf(p, x, yy, s, metal, disc); } });
   if (beard && !more.back) chinBeard(p, x, yy, s, beard, 1.4);
@@ -70,18 +70,18 @@ const tubo = (p, x, y, s, { arms = 'spear', ...more } = {}) => {
   for (const [dy, w, t] of [[-24, 4.2, 0.6], [-26.4, 3.9, 1], [-28.8, 3.3, 0.7]]) p.paint(ellipse(...a(0, dy), w * s, 1.5 * s, -8), O, { tone: t });
   if (arms === 'sword') saber(p, ...a(5, -10), ...a(10, -25), s);
 };
-const emperor = (p, x, y, s, { ink = Y, beard = INK.hair, long = 1.4, ...more } = {}) => { lord(p, x, y, s, ink, { beard, long, ...more }); p.paint(limb(...at(x, y + sat(more, s), s)(-3.8, -23), 0.5 * s, ...at(x, y + sat(more, s), s)(3.8, -23), 0.5 * s), G, { tone: 1.3 }); };
+export const emperor = (p, x, y, s, { ink = Y, beard = INK.hair, long = 1.4, ...more } = {}) => { lord(p, x, y, s, ink, { beard, long, ...more }); p.paint(limb(...at(x, y + sat(more, s), s)(-3.8, -23), 0.5 * s, ...at(x, y + sat(more, s), s)(3.8, -23), 0.5 * s), G, { tone: 1.3 }); };
 const lady = (p, x, y, s, ink, more = {}) => woman(p, x, y, s, ink, more);
-const crowd = (p, xs, y, s, more = {}) => xs.forEach((x, i) => commoner(p, x, y + (i % 2) * 2 * s, s, [D, V, K, J, A, Q][i % 6], { look: x < 48 ? 0.8 : -0.8, ...(i % 3 === 0 ? { pose: 'raise' } : {}), ...more }));
+export const crowd = (p, xs, y, s, more = {}) => xs.forEach((x, i) => commoner(p, x, y + (i % 2) * 2 * s, s, [D, V, K, J, A, Q][i % 6], { look: x < 48 ? 0.8 : -0.8, ...(i % 3 === 0 ? { pose: 'raise' } : {}), ...more }));
 
 // ---- 물건
 
-const helmet = (p, x, y, s) => p.paint(curve([[x - 4 * s, y], [x - 3.8 * s, y - 4 * s], [x, y - 7 * s], [x + 3.8 * s, y - 4 * s], [x + 4 * s, y]]), S, { tone: 1 }).paint(limb(x - 5 * s, y, 0.6 * s, x + 5 * s, y, 0.6 * s), G, { tone: 1.2 }).paint(ellipse(x, y - 7.8 * s, 1 * s, 1.8 * s), R, { tone: 1.2 });
-const bed = (p, x, y, w, ink = Y) => { p.paint(flat(x, y, w, 6), L, { tone: 0.7 }); for (const d of [1, w - 4]) p.paint(flat(x + d, y + 6, 3, 7), L, { tone: 0 }); p.paint(flat(x + 1, y - 3.4, w - 2, 4), ink, { tone: 0.6 }); };
+export const helmet = (p, x, y, s) => p.paint(curve([[x - 4 * s, y], [x - 3.8 * s, y - 4 * s], [x, y - 7 * s], [x + 3.8 * s, y - 4 * s], [x + 4 * s, y]]), S, { tone: 1 }).paint(limb(x - 5 * s, y, 0.6 * s, x + 5 * s, y, 0.6 * s), G, { tone: 1.2 }).paint(ellipse(x, y - 7.8 * s, 1 * s, 1.8 * s), R, { tone: 1.2 });
+export const bed = (p, x, y, w, ink = Y) => { p.paint(flat(x, y, w, 6), L, { tone: 0.7 }); for (const d of [1, w - 4]) p.paint(flat(x + d, y + 6, 3, 7), L, { tone: 0 }); p.paint(flat(x + 1, y - 3.4, w - 2, 4), ink, { tone: 0.6 }); };
 const curtain = (p, x, y, w, h, ink = R, tone = 0) => p.paint(shape([[x, y], [x + w, y], [x + w + 1, y + h], [x - 1, y + h]], { round: 0 }), ink, { tone: tone + 0.3, detail: (u) => Math.sin(u * 1.3) * 0.9 });
-const door = (p, x, y, w, h, ink = R) => { for (const side of [-1, 1]) { const left = side < 0 ? x - w * 1.7 : x + w * 0.7; p.paint(flat(left, y - h, w, h), ink, { tone: side < 0 ? 0.5 : 0.1 }); for (let r = 0; r < 4; r += 1) for (let c = 0; c < 3; c += 1) p.paint(ellipse(left + w * (0.2 + c * 0.3), y - h * (0.16 + r * 0.22), 0.7, 0.7), G, { tone: 1.3 }); } };
+export const door = (p, x, y, w, h, ink = R) => { for (const side of [-1, 1]) { const left = side < 0 ? x - w * 1.7 : x + w * 0.7; p.paint(flat(left, y - h, w, h), ink, { tone: side < 0 ? 0.5 : 0.1 }); for (let r = 0; r < 4; r += 1) for (let c = 0; c < 3; c += 1) p.paint(ellipse(left + w * (0.2 + c * 0.3), y - h * (0.16 + r * 0.22), 0.7, 0.7), G, { tone: 1.3 }); } };
 const wallOf = (p, y, h, { from = 0, to = SIZE, tone = 0, ink = INK.adobe } = {}) => { p.paint(flat(from, y, to - from, h), ink, { tone: tone + 0.2, detail: (u, v) => (Math.floor(v) % 6 === 0 ? -0.8 : 0) + (cloud(u, v, 8, 4) - 0.5) }); for (let x = from; x < to - 3; x += 8) p.paint(flat(x, y - 4, 5, 5), ink, { tone: tone + 0.5 }); };
-const scrolls = (p, x, y, n, s = 1) => { for (let r = 0, left = n; left > 0; r += 1, left -= 1) for (let i = 0; i < left; i += 1) p.paint(limb(x + (r * 0.5 + i) * 4 * s, y - r * 3 * s, 1.7 * s, x + (r * 0.5 + i) * 4 * s + 2 * s, y - r * 3 * s, 1.7 * s), i % 3 === 0 ? Y : C, { tone: 0.8 }).paint(ellipse(x + (r * 0.5 + i) * 4 * s, y - r * 3 * s, 0.8 * s, 0.8 * s), L, { tone: 0.6 }); };
+export const scrolls = (p, x, y, n, s = 1) => { for (let r = 0, left = n; left > 0; r += 1, left -= 1) for (let i = 0; i < left; i += 1) p.paint(limb(x + (r * 0.5 + i) * 4 * s, y - r * 3 * s, 1.7 * s, x + (r * 0.5 + i) * 4 * s + 2 * s, y - r * 3 * s, 1.7 * s), i % 3 === 0 ? Y : C, { tone: 0.8 }).paint(ellipse(x + (r * 0.5 + i) * 4 * s, y - r * 3 * s, 0.8 * s, 0.8 * s), L, { tone: 0.6 }); };
 const furrows = (p, y) => { for (let i = -6; i < 8; i += 1) p.line(L, 0, 48 + i * 8, y, 48 + i * 18, 96, 0.9); };
 const sprout = (p, x, y, s) => { for (const d of [-1.4, 0, 1.4]) p.paint(limb(x, y, 0.4 * s, x + d * s, y - 3.4 * s, 0.4 * s), V, { tone: 0.9 }); };
 

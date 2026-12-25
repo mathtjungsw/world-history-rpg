@@ -4,7 +4,7 @@
 
 ## 1. 만들 것
 
-아래는 처음에 정한 테스트판의 범위다. 그 뒤 유방의 일생 전체, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편, 김유신 편, 계백 편, 을지문덕 편, 강감찬 편, 시몬 볼리바르 편, 술레이만 편, 벨리사리우스 편, 티무르 편, 쩐흥다오 편, 바부르 편, 도요토미 히데요시 편, 허레이쇼 넬슨 편, 투트모세 3세 편, 락슈미바이 편, 관중 편, 키루스 2세 편, 찬드라굽타 편, 카롤루스 대제 편, 주원장 편, 순디아타 케이타 편, 파차쿠티 편, 아슈르바니팔 편, 자야바르만 7세 편, 샤푸르 1세 편, 악비 편, 수보로프 편, 백기 편, 누르하치 편, 곽거병 편, 척계광 편, 유유 편, 곽자의 편, 이원호 편, 완안아골타 편으로 늘렸고, 지금의 구성은 5절에 있다.
+아래는 처음에 정한 테스트판의 범위다. 그 뒤 유방의 일생 전체, 항우 편, 한니발 편, 이순신 편, 칭기즈 칸 편, 알렉산드로스 편, 카이사르 편, 이성계 편, 조조 편, 나폴레옹 편, 이세민 편, 살라딘 편, 잔 다르크 편, 왕건 편, 오다 노부나가 편, 조지 워싱턴 편, 유비 편, 웰링턴 편, 리처드 편, 스키피오 편, 견훤 편, 베르킨게토릭스 편, 관우 편, 제갈량 편, 한신 편, 광개토대왕 편, 김유신 편, 계백 편, 을지문덕 편, 강감찬 편, 시몬 볼리바르 편, 술레이만 편, 벨리사리우스 편, 티무르 편, 쩐흥다오 편, 바부르 편, 도요토미 히데요시 편, 허레이쇼 넬슨 편, 투트모세 3세 편, 락슈미바이 편, 관중 편, 키루스 2세 편, 찬드라굽타 편, 카롤루스 대제 편, 주원장 편, 순디아타 케이타 편, 파차쿠티 편, 아슈르바니팔 편, 자야바르만 7세 편, 샤푸르 1세 편, 악비 편, 수보로프 편, 백기 편, 누르하치 편, 곽거병 편, 척계광 편, 유유 편, 곽자의 편, 이원호 편, 완안아골타 편, 양소 편으로 늘렸고, 지금의 구성은 5절에 있다.
 
 - 요관, 팽성, 해하 전투 3개와 홍문연 이야기 장면, 즉위 이후 에필로그
 - PC와 휴대폰 브라우저에서 설치 없이 실행되는 게임
@@ -53,7 +53,7 @@ data/
   chronicles.js  열전 목록
   world.js       세계지도의 땅
   regions.js     지도보기에서 확대한 지역의 땅과 강
-  scenario.js    유방 편의 장면 순서 (scenario-xiangyu.js는 항우 편, scenario-hannibal.js는 한니발 편, scenario-yisunsin.js는 이순신 편, scenario-genghis.js는 칭기즈 칸 편, scenario-alexander.js는 알렉산드로스 편, scenario-caesar.js는 카이사르 편, scenario-yiseonggye.js는 이성계 편, scenario-caocao.js는 조조 편, scenario-napoleon.js는 나폴레옹 편, scenario-lishimin.js는 이세민 편, scenario-saladin.js는 살라딘 편, scenario-jeanne.js는 잔 다르크 편, scenario-wanggeon.js는 왕건 편, scenario-nobunaga.js는 오다 노부나가 편, scenario-washington.js는 조지 워싱턴 편, scenario-liubei.js는 유비 편, scenario-wellington.js는 웰링턴 편, scenario-richard.js는 리처드 편, scenario-scipio.js는 스키피오 편, scenario-gyeonhwon.js는 견훤 편, scenario-vercingetorix.js는 베르킨게토릭스 편, scenario-guanyu.js는 관우 편, scenario-zhugeliang.js는 제갈량 편, scenario-hanxin.js는 한신 편, scenario-gwanggaeto.js는 광개토대왕 편, scenario-gimyusin.js는 김유신 편, scenario-gyebaek.js는 계백 편, scenario-eulji.js는 을지문덕 편, scenario-ganggamchan.js는 강감찬 편, scenario-bolivar.js는 시몬 볼리바르 편, scenario-suleiman.js는 술레이만 편, scenario-belisarius.js는 벨리사리우스 편, scenario-timur.js는 티무르 편, scenario-tranhungdao.js는 쩐흥다오 편, scenario-babur.js는 바부르 편, scenario-hideyoshi.js는 도요토미 히데요시 편, scenario-nelson.js는 허레이쇼 넬슨 편, scenario-thutmose.js는 투트모세 3세 편, scenario-lakshmibai.js는 락슈미바이 편, scenario-guanyiwu.js는 관중 편, scenario-cyrus.js는 키루스 2세 편, scenario-chandragupta.js는 찬드라굽타 편, scenario-charlemagne.js는 카롤루스 대제 편, scenario-zhuyuanzhang.js는 주원장 편, scenario-sundiata.js는 순디아타 케이타 편, scenario-pachacuti.js는 파차쿠티 편, scenario-ashurbanipal.js는 아슈르바니팔 편, scenario-jayavarman.js는 자야바르만 7세 편, scenario-shapur.js는 샤푸르 1세 편, scenario-yuefei.js는 악비 편, scenario-suvorov.js는 수보로프 편, scenario-baiqi.js는 백기 편, scenario-nurhaci.js는 누르하치 편, scenario-huoqubing.js는 곽거병 편, scenario-qijiguang.js는 척계광 편, scenario-liuyu.js는 유유 편, scenario-guoziyi.js는 곽자의 편, scenario-liyuanhao.js는 이원호 편, scenario-aguda.js는 완안아골타 편)
+  scenario.js    유방 편의 장면 순서 (scenario-xiangyu.js는 항우 편, scenario-hannibal.js는 한니발 편, scenario-yisunsin.js는 이순신 편, scenario-genghis.js는 칭기즈 칸 편, scenario-alexander.js는 알렉산드로스 편, scenario-caesar.js는 카이사르 편, scenario-yiseonggye.js는 이성계 편, scenario-caocao.js는 조조 편, scenario-napoleon.js는 나폴레옹 편, scenario-lishimin.js는 이세민 편, scenario-saladin.js는 살라딘 편, scenario-jeanne.js는 잔 다르크 편, scenario-wanggeon.js는 왕건 편, scenario-nobunaga.js는 오다 노부나가 편, scenario-washington.js는 조지 워싱턴 편, scenario-liubei.js는 유비 편, scenario-wellington.js는 웰링턴 편, scenario-richard.js는 리처드 편, scenario-scipio.js는 스키피오 편, scenario-gyeonhwon.js는 견훤 편, scenario-vercingetorix.js는 베르킨게토릭스 편, scenario-guanyu.js는 관우 편, scenario-zhugeliang.js는 제갈량 편, scenario-hanxin.js는 한신 편, scenario-gwanggaeto.js는 광개토대왕 편, scenario-gimyusin.js는 김유신 편, scenario-gyebaek.js는 계백 편, scenario-eulji.js는 을지문덕 편, scenario-ganggamchan.js는 강감찬 편, scenario-bolivar.js는 시몬 볼리바르 편, scenario-suleiman.js는 술레이만 편, scenario-belisarius.js는 벨리사리우스 편, scenario-timur.js는 티무르 편, scenario-tranhungdao.js는 쩐흥다오 편, scenario-babur.js는 바부르 편, scenario-hideyoshi.js는 도요토미 히데요시 편, scenario-nelson.js는 허레이쇼 넬슨 편, scenario-thutmose.js는 투트모세 3세 편, scenario-lakshmibai.js는 락슈미바이 편, scenario-guanyiwu.js는 관중 편, scenario-cyrus.js는 키루스 2세 편, scenario-chandragupta.js는 찬드라굽타 편, scenario-charlemagne.js는 카롤루스 대제 편, scenario-zhuyuanzhang.js는 주원장 편, scenario-sundiata.js는 순디아타 케이타 편, scenario-pachacuti.js는 파차쿠티 편, scenario-ashurbanipal.js는 아슈르바니팔 편, scenario-jayavarman.js는 자야바르만 7세 편, scenario-shapur.js는 샤푸르 1세 편, scenario-yuefei.js는 악비 편, scenario-suvorov.js는 수보로프 편, scenario-baiqi.js는 백기 편, scenario-nurhaci.js는 누르하치 편, scenario-huoqubing.js는 곽거병 편, scenario-qijiguang.js는 척계광 편, scenario-liuyu.js는 유유 편, scenario-guoziyi.js는 곽자의 편, scenario-liyuanhao.js는 이원호 편, scenario-aguda.js는 완안아골타 편, scenario-yangsu.js는 양소 편)
   archive/       열전에서 빼어 모아 둔 전투와 이야기의 차례 (목록은 ARCHIVE.md)
   battles/       전투별 맵, 배치, 목표, 이벤트
   stories/       대화 장면과 출처 표시
@@ -2754,6 +2754,55 @@ tests/
 - 새 진영은 완안부다. 털 술을 단 쇠투구와 두 갈래로 땋은 머리를 새로 그렸다. 나라를 세운 뒤에는 이름만 금나라로 바꾼다. 요나라는 강감찬 편, 다른 여진 부족은 이성계 편의 진영을 함께 쓴다.
 - 각색: 맵과 배치, 병력, 턴, 연달아 나가는 장수의 구성, 선택지와 그 대답. 안출호의 무당, 해동청의 매꾼, 빚진 아버지, 버들 쏘는 아이, 연경의 아낙과 이름이 전하지 않는 적의 우두머리들은 게임에서 만들었다.
 
+양소 편 (2026-12-25에 만들었다. 양소 편을 만드는 것은 사용자 확정이고, 구성과 목표는 Claude 제안이다. 한동안 중국 쪽 열전을 만든다는 요청의 아홉째 편이며, 수나라 왕조의 첫 열전이다.)
+
+| 전투 | 장수 수 | 필수 장수 | 선택 장수 (앞에서부터 추천) | 목표와 도전 |
+|---|---|---|---|---|
+| 대나무 채찍 | 5~7명 | 양소, 아버지의 옛 부하 | 우문헌, 우문흔, 양사언, 단문진, 왕궤, 양약, 종군 의원 | 하음성의 대장 격파 · 도전: 장수 전원 생존 |
+| 진주성의 북쪽 문 | 5~7명 | 양소, 단문진 | 우문헌, 우문흔, 양사언, 아버지의 옛 부하, 왕궤, 양약, 종군 의원 | 위상귀 격파 · 도전: 장수 전원 생존 |
+| 계서원의 열몇 사람 | 4~6명 | 양소, 우문헌 | 우문흔, 양사언, 단문진, 아버지의 옛 부하, 왕궤, 양약, 종군 의원 | 8턴 동안 버티기 · 도전: 장수 전원 생존 |
+| 메운 해자 | 6~8명 | 양소, 우문헌 | 우문흔, 양사언, 단문진, 아버지의 옛 부하, 왕궤, 양약, 종군 의원 | 북제 후주 격파 · 도전: 10턴 안에 승리 |
+| 낙녀채 | 5~7명 | 양소, 우문헌 | 우문흔, 양사언, 단문진, 아버지의 옛 부하, 왕궤, 양약, 종군 의원 | 낙녀채의 대장 격파 · 도전: 10턴 안에 승리 |
+| 검은 구름, 하루의 황제 | 6~8명 | 양소, 우문헌 | 우문흔, 양사언, 단문진, 아버지의 옛 부하, 왕궤, 양약, 종군 의원 | 고연종 격파 · 도전: 장수 전원 생존 |
+| 임금 없는 궁 | 6~8명 | 양소 | 우문헌, 우문흔, 양사언, 단문진, 아버지의 옛 부하, 왕궤, 양약, 종군 의원 | 모용삼장과 막다루경현 격파 · 도전: 장수 전원 생존 |
+| 강을 막은 수레바퀴 | 6~8명 | 양소, 왕궤 | 양사언, 우문흔, 위효관, 단문진, 아버지의 옛 부하, 양약, 종군 의원 | 오명철 격파 · 도전: 장수 전원 생존 |
+| 사수 어귀의 새 성 | 6~8명 | 양소 | 왕궤, 양사언, 우문흔, 위효관, 단문진, 아버지의 옛 부하, 양약, 종군 의원 | 번의 격파 · 도전: 장수 전원 생존 |
+| 우이성 | 6~8명 | 양소 | 왕궤, 양사언, 우문흔, 위효관, 단문진, 아버지의 옛 부하, 양약, 종군 의원 | 우이성의 대장 격파 · 도전: 11턴 안에 승리 |
+| 종리성 | 6~8명 | 양소 | 왕궤, 양사언, 우문흔, 위효관, 단문진, 아버지의 옛 부하, 양약, 종군 의원 | 종리성의 대장 격파 · 도전: 11턴 안에 승리 |
+| 석제의 우문주 | 6~8명 | 양소 | 양약, 아버지의 옛 부하, 우문흔, 양사언, 위효관, 단문진, 종군 의원, 이철 | 우문주 격파 · 도전: 장수 전원 생존 |
+| 이리 꼬리 여울의 밤 | 6~7명 | 양소, 유인은 | 왕장습, 이안, 파단의 활잡이, 오아함의 키잡이, 아버지의 옛 부하, 양약, 종군 의원 | 척흔 격파 · 도전: 장수 전원 생존 |
+| 쇠사슬 세 줄 | 6~8명 | 양소, 유인은 | 왕장습, 이안, 파단의 활잡이, 오아함의 키잡이, 아버지의 옛 부하, 양약, 종군 의원 | 여중숙 격파 · 도전: 장수 전원 생존 |
+| 여섯 개의 박간 | 6~8명 | 양소, 파단의 활잡이 | 유인은, 왕장습, 이안, 오아함의 키잡이, 아버지의 옛 부하, 양약, 종군 의원 | 여중숙 격파 · 도전: 장수 전원 생존 |
+| 양자진을 건너 | 6~8명 | 양소, 맥철장 | 내호아, 파단의 활잡이, 오아함의 키잡이, 사만세, 두언, 양현감, 봉덕이, 종군 의원 | 주막문 격파 · 도전: 장수 전원 생존 |
+| 스스로 태수라 부른 사람 | 6~8명 | 양소, 맥철장 | 사만세, 내호아, 두언, 파단의 활잡이, 황보적, 양현감, 봉덕이, 오아함의 키잡이, 종군 의원 | 고세흥과 포천 격파 · 도전: 장수 전원 생존 |
+| 무석의 엽략 | 6~8명 | 양소 | 사만세, 내호아, 맥철장, 두언, 파단의 활잡이, 황보적, 양현감, 봉덕이, 오아함의 키잡이, 종군 의원 | 엽략 격파 · 도전: 11턴 안에 승리 |
+| 여덟 달 버틴 자사 | 6~8명 | 양소, 황보적 | 사만세, 내호아, 맥철장, 두언, 파단의 활잡이, 양현감, 봉덕이, 오아함의 키잡이, 종군 의원 | 심현쾌 격파 · 도전: 장수 전원 생존 |
+| 송강의 큰 싸움 | 6~8명 | 양소 | 사만세, 내호아, 맥철장, 두언, 파단의 활잡이, 황보적, 양현감, 봉덕이, 오아함의 키잡이, 종군 의원 | 육맹손과 심현쾌 격파 · 도전: 장수 전원 생존 |
+| 이흡의 목책 | 6~8명 | 양소, 두언 | 사만세, 내호아, 맥철장, 파단의 활잡이, 황보적, 양현감, 봉덕이, 오아함의 키잡이, 종군 의원 | 심설과 심능 격파 · 도전: 장수 전원 생존 |
+| 절강을 메운 배 | 6~8명 | 양소, 내호아 | 파단의 활잡이, 오아함의 키잡이, 사만세, 맥철장, 두언, 양현감, 봉덕이, 종군 의원 | 고지혜 격파 · 도전: 장수 전원 생존 |
+| 영가 앞바다 | 6~8명 | 양소, 내호아 | 사만세, 맥철장, 두언, 파단의 활잡이, 황보적, 양현감, 봉덕이, 오아함의 키잡이, 종군 의원 | 고지혜 격파 · 도전: 장수 전원 생존 |
+| 사공의 산속 고을 | 6~8명 | 양소 | 사만세, 내호아, 맥철장, 두언, 파단의 활잡이, 황보적, 양현감, 봉덕이, 오아함의 키잡이, 종군 의원 | 채도인 격파 · 도전: 11턴 안에 승리 |
+| 동양의 천자 | 6~8명 | 양소, 사만세 | 내호아, 맥철장, 두언, 양현감, 파단의 활잡이, 황보적, 봉덕이, 오아함의 키잡이, 종군 의원 | 왕문진 격파 · 도전: 장수 전원 생존 |
+| 온주의 심효철 | 6~8명 | 양소, 내호아 | 맥철장, 두언, 양현감, 파단의 활잡이, 황보적, 봉덕이, 오아함의 키잡이, 종군 의원 | 심효철 격파 · 도전: 장수 전원 생존 |
+| 백 번의 산길 | 6~8명 | 양소 | 내호아, 맥철장, 두언, 양현감, 파단의 활잡이, 황보적, 봉덕이, 오아함의 키잡이, 종군 의원 | 양소가 임해로 내려가는 고개에 도착 · 도전: 장수 전원 생존 |
+| 북쪽 사람의 바닷길 | 6~8명 | 양소, 내호아 | 맥철장, 두언, 양현감, 파단의 활잡이, 황보적, 봉덕이, 오아함의 키잡이, 종군 의원 | 왕국경 격파 · 도전: 11턴 안에 승리 |
+| 하늘이 내린 기병진 | 6~8명 | 양소, 주라후 | 양묵, 이철, 양현감, 맥철장, 장손성, 계민가한, 양약, 종군 의원 | 달두가한 격파 · 도전: 장수 전원 생존 |
+| 육십 리 | 6~8명 | 양소, 양묵 | 주라후, 이철, 양현감, 맥철장, 장손성, 계민가한, 양약, 종군 의원 | 양소가 달아나는 무리의 꼬리에 도착 · 도전: 장수 전원 생존 |
+| 나란히 걸은 밤 | 6~8명 | 양소 | 주라후, 양묵, 이철, 양현감, 맥철장, 장손성, 계민가한, 양약, 종군 의원 | 아물사력 격파 · 도전: 장수 전원 생존 |
+| 굴결곡 | 6~8명 | 양소 | 주라후, 양묵, 이철, 양현감, 맥철장, 장손성, 계민가한, 양약, 종군 의원 | 다시 온 돌궐 장수 격파 · 도전: 11턴 안에 승리 |
+| 풀을 깐 배 | 6~8명 | 양소 | 양묵, 주라후, 양현감, 맥철장, 장수타, 봉덕이, 양약, 종군 의원 | 흘단귀 격파 · 도전: 장수 전원 생존 |
+| 곽산의 골짜기 | 6~8명 | 양소, 맥철장 | 양묵, 주라후, 양현감, 장수타, 봉덕이, 양약, 종군 의원 | 조자개 격파 · 도전: 장수 전원 생존 |
+| 일흔셋의 소마하 | 6~8명 | 양소, 주라후 | 양묵, 양현감, 맥철장, 장수타, 봉덕이, 양약, 종군 의원 | 소마하 격파 · 도전: 장수 전원 생존 |
+| 다시 진양 | 6~8명 | 양소 | 양묵, 주라후, 양현감, 맥철장, 장수타, 봉덕이, 양약, 종군 의원 | 한왕 양량 격파 · 도전: 장수 전원 생존 |
+
+- 이야기 41개는 종조부가 알아본 소년으로 열고, 아버지를 위한 상소, 대나무 채찍, 잣나무 움막, 다섯 층 다락배, 뜯지 않은 글, 깨진 거울, 다섯 가지 가르침, 짚단을 인 맥철장, 물에 띄운 대나무 통, 인수궁, 걷어 낸 녹각, 노름판, 태자 용과 사만세, 유욱의 자리, 잘못 간 글, 쇠뿔에 건 책, 칠백 자의 시를 거쳐 약을 먹지 않은 마지막과 화음의 무덤길로 끝난다.
+- 바탕은 『수서』 양소 열전과 여러 장수의 열전, 『자치통감』이고, 북주 때의 일은 『주서』와 함께 보았다. 봉덕이가 물에 빠진 이야기는 『구당서』에 있다. 깨진 거울은 『본사시』의 전승으로, 규염객전의 양소는 소설로 적었다.
+- 어두운 면: 싸움마다 제 군사를 벤 군법, 인수궁 공사에서 죽은 역부들, 태자 용과 촉왕 수를 쫓아낸 일, 사만세를 죽게 한 모함, 진나라 궁궐의 사람들을 상으로 받은 일, 문제의 죽음을 둘러싼 의심을 글에서 말한다. 죽이거나 다치게 하는 순간은 그리지 않는다.
+- 전투는 모두 양소가 싸우거나 지휘한 것이다. 사만세가 홀로 지난 칠백여 번의 싸움이나 한금호와 하약필의 건강 함락처럼 다른 장수가 맡은 싸움은 넣지 않았다. 보관함(data/archive)에는 양소가 이끈 전투가 없었다.
+- 새 진영은 북제, 진나라, 강남 봉기군, 한왕의 군대다. 북제의 바람막이 모자, 진나라의 술 투구, 봉기군의 대나무 삿갓과 옻칠한 관, 한왕 군의 귀 덮개 투구를 새로 그렸다. 북주와 수나라, 돌궐은 있던 진영을 함께 쓴다.
+- 이야기에만 나오던 맥철장은 이 편에서 장수로 옮겼다. 우문술, 이밀, 이정, 수 양제는 앞 편의 초상화를 함께 쓴다.
+- 각색: 맵과 배치, 병력, 턴, 연달아 나가는 장수의 구성, 선택지와 그 대답. 아버지의 옛 부하, 종군 의원과 어린 간호병, 배 목수, 뱃길잡이, 가르침을 외우는 노인, 물 긷던 사람의 모습, 돌장이, 소금 장수, 묘지기와 이름이 전하지 않는 적의 대장들은 게임에서 만들었다.
+
 ## 6. 화면과 조작
 
 - 배율은 100%, 50%, 25%이고 턴 시작은 50%다. (확정)
@@ -2795,7 +2844,7 @@ tests/
   - 세계지도는 `data/world.js`의 땅(Natural Earth 1:50m, 1도 칸)을 메르카토르 도법으로 그린다. 확대한 지도는 `data/regions.js`의 땅과 강(Natural Earth 1:10m, 지역마다 가로 150칸)이고 `tools/make-regions.mjs`로 만든다. 모두 저작권이 없는 자료이며 지금의 해안선과 강이다.
 - 연대표는 어느 세기든 길이가 같다(1년에 1픽셀, 백 년에 100픽셀). 노란 막대는 태어난 해에서 죽은 해까지 그대로 그리고, 같은 때를 산 사람은 옆 줄에 나란히 둔다. 이름은 막대 오른쪽에 태어난 해 차례로 한 줄로 세우고, 겹치면 서로 조금씩 밀어 가는 선으로 제 막대와 잇는다. (2026-12-25 사용자가 세기마다 간격이 다른 것을 물었고, 같은 길이로 바꾸는 것을 확정했다. 그 전에는 사람이 몰린 세기만 길게 늘렸다. 선으로 잇는 모양은 Claude 제안이다)
 - 열전을 더할 때는 `data/chronicles.js`에 `life`(태어나고 죽은 해, 기원전은 음수)와 `home`(지도에서 이름을 놓을 곳)을 적는다. 칠한 네모로는 이웃 지역에 들어가는 곳은 `home.region`에 지역을 적는다(허투알라는 중국 쪽). 이름표의 자리는 `src/ui/atlas.js`가 겹치지 않게 정하고, `npm test`가 여러 화면 폭에서 확인한다. `home`이 어느 지역에도 들지 않으면 도구의 지역 목록을 고쳐 다시 만든다.
-- 자리: 유방은 패현, 항우는 군사를 일으킨 강동, 한니발은 카르타고, 이순신은 한산도, 칭기즈 칸은 몽골 초원, 알렉산드로스는 펠라, 카이사르는 로마, 이성계는 함흥, 조조는 허도, 나폴레옹은 파리, 이세민은 장안, 살라딘은 다마스쿠스, 잔 다르크는 동레미, 왕건은 송악, 오다 노부나가는 나고야, 조지 워싱턴은 마운트버넌, 유비는 탁현, 웰링턴은 더블린, 리처드는 푸아티에, 스키피오는 카이사르의 로마와 겹치지 않게 리테르눔, 견훤은 완산, 베르킨게토릭스는 게르고비아, 관우는 해현, 제갈량은 융중, 한신은 회음, 광개토대왕은 국내성, 김유신은 서라벌, 계백은 사비, 을지문덕은 평양, 강감찬은 태어난 금주(서울 낙성대), 시몬 볼리바르는 카라카스, 술레이만은 이스탄불, 벨리사리우스는 태어난 게르마니아(지금의 불가리아 사파레바바냐), 티무르는 태어난 케시(지금의 우즈베키스탄 샤흐리삽스), 쩐흥다오는 살고 묻힌 반끼엡(지금의 베트남 끼엡박), 바부르는 태어난 안디잔, 히데요시는 성을 쌓은 오사카, 넬슨은 태어난 노퍽의 버넘소프, 투트모세 3세는 테베, 락슈미바이는 잔시, 관중은 영상, 키루스는 파사르가다이, 찬드라굽타는 파탈리푸트라, 카롤루스는 아헨, 주원장은 응천(난징), 순디아타는 니아니다. 니아니의 자리는 학자마다 달리 보아, 흔히 꼽는 상카라니강 가의 마을을 따랐다. 파차쿠티는 쿠스코다. 아슈르바니팔은 니네베다. 자야바르만 7세는 앙코르다. 샤푸르 1세는 크테시폰이다. 악비는 고향 탕음이다. 수보로프는 모스크바다. 백기는 고향 미현이다. 누르하치는 후금의 첫 서울 허투알라다. 곽거병은 태어난 평양현이다. 척계광은 대대로 벼슬을 이은 등주다. 유유는 태어나고 군사를 일으킨 경구다. 곽자의는 고향 화주다. 이원호는 도읍 흥경부다. 완안아골타는 군사를 모은 래류수(라림강)이고, 한국 지도의 테두리와 겹치지 않게 중국 지도로 정해 둔다. 이름표에는 짧은 이름(`short`)이 있으면 그것을 쓴다. 시몬 볼리바르는 ‘볼리바르’, 광개토대왕은 ‘광개토’, 오다 노부나가는 ‘노부나가’로 적어 좁은 화면에 들어간다. 지도는 폭 600보다 좁으면 작은 이름표를 쓴다. 이름표가 끝내 겹치면 점에서 더 먼 자리까지 넓혀 처음부터 다시 놓는다.
+- 자리: 유방은 패현, 항우는 군사를 일으킨 강동, 한니발은 카르타고, 이순신은 한산도, 칭기즈 칸은 몽골 초원, 알렉산드로스는 펠라, 카이사르는 로마, 이성계는 함흥, 조조는 허도, 나폴레옹은 파리, 이세민은 장안, 살라딘은 다마스쿠스, 잔 다르크는 동레미, 왕건은 송악, 오다 노부나가는 나고야, 조지 워싱턴은 마운트버넌, 유비는 탁현, 웰링턴은 더블린, 리처드는 푸아티에, 스키피오는 카이사르의 로마와 겹치지 않게 리테르눔, 견훤은 완산, 베르킨게토릭스는 게르고비아, 관우는 해현, 제갈량은 융중, 한신은 회음, 광개토대왕은 국내성, 김유신은 서라벌, 계백은 사비, 을지문덕은 평양, 강감찬은 태어난 금주(서울 낙성대), 시몬 볼리바르는 카라카스, 술레이만은 이스탄불, 벨리사리우스는 태어난 게르마니아(지금의 불가리아 사파레바바냐), 티무르는 태어난 케시(지금의 우즈베키스탄 샤흐리삽스), 쩐흥다오는 살고 묻힌 반끼엡(지금의 베트남 끼엡박), 바부르는 태어난 안디잔, 히데요시는 성을 쌓은 오사카, 넬슨은 태어난 노퍽의 버넘소프, 투트모세 3세는 테베, 락슈미바이는 잔시, 관중은 영상, 키루스는 파사르가다이, 찬드라굽타는 파탈리푸트라, 카롤루스는 아헨, 주원장은 응천(난징), 순디아타는 니아니다. 니아니의 자리는 학자마다 달리 보아, 흔히 꼽는 상카라니강 가의 마을을 따랐다. 파차쿠티는 쿠스코다. 아슈르바니팔은 니네베다. 자야바르만 7세는 앙코르다. 샤푸르 1세는 크테시폰이다. 악비는 고향 탕음이다. 수보로프는 모스크바다. 백기는 고향 미현이다. 누르하치는 후금의 첫 서울 허투알라다. 곽거병은 태어난 평양현이다. 척계광은 대대로 벼슬을 이은 등주다. 유유는 태어나고 군사를 일으킨 경구다. 곽자의는 고향 화주다. 이원호는 도읍 흥경부다. 완안아골타는 군사를 모은 래류수(라림강)이고, 한국 지도의 테두리와 겹치지 않게 중국 지도로 정해 둔다. 양소는 590년에 수군을 이끌고 강을 건넌 양자진이다. 이름표에는 짧은 이름(`short`)이 있으면 그것을 쓴다. 시몬 볼리바르는 ‘볼리바르’, 광개토대왕은 ‘광개토’, 오다 노부나가는 ‘노부나가’로 적어 좁은 화면에 들어간다. 지도는 폭 600보다 좁으면 작은 이름표를 쓴다. 이름표가 끝내 겹치면 점에서 더 먼 자리까지 넓혀 처음부터 다시 놓는다.
 
 이야기 화면 (2026-12-24에 배경을 다 보여 주는 것을 사용자가 정했다. 배치는 Claude 제안이다.)
 
@@ -2805,7 +2854,7 @@ tests/
 
 ## 7. 도트 그림
 
-- 모든 그림은 `src/art/`의 코드가 그린다. 색은 `palette.js`, 지형은 `terrain.js`, 유닛은 `units.js`, 초상화는 `portraits.js`와 `portraits-west.js`(지중해 쪽 인물), `portraits-joseon.js`(이순신 편), `portraits-mongol.js`(칭기즈 칸 편), `portraits-alexander.js`(알렉산드로스 편), `portraits-caesar.js`(카이사르 편), `portraits-goryeo.js`(이성계 편), `portraits-caocao.js`(조조 편), `portraits-napoleon.js`(나폴레옹 편), `portraits-tang.js`(이세민 편), `portraits-saladin.js`(살라딘 편), `portraits-jeanne.js`(잔 다르크 편), `portraits-wanggeon.js`(왕건 편), `portraits-nobunaga.js`(오다 노부나가 편), `portraits-washington.js`(조지 워싱턴 편), `portraits-liubei.js`(유비 편), `portraits-wellington.js`(웰링턴 편), `portraits-richard.js`(리처드 편), `portraits-scipio.js`(스키피오 편), `portraits-gyeonhwon.js`(견훤 편), `portraits-vercingetorix.js`(베르킨게토릭스 편), `portraits-guanyu.js`(관우 편), `portraits-zhugeliang.js`(제갈량 편), `portraits-hanxin.js`(한신 편), `portraits-gwanggaeto.js`(광개토대왕 편), `portraits-gimyusin.js`(김유신 편), `portraits-gyebaek.js`(계백 편), `portraits-eulji.js`(을지문덕 편), `portraits-ganggamchan.js`(강감찬 편), `portraits-bolivar.js`(시몬 볼리바르 편), `portraits-suleiman.js`(술레이만 편), `portraits-belisarius.js`(벨리사리우스 편), `portraits-timur.js`(티무르 편), `portraits-tranhungdao.js`(쩐흥다오 편), `portraits-babur.js`(바부르 편), `portraits-hideyoshi.js`(도요토미 히데요시 편), `portraits-nelson.js`(허레이쇼 넬슨 편), `portraits-thutmose.js`(투트모세 3세 편), `portraits-lakshmibai.js`(락슈미바이 편), `portraits-guanyiwu.js`(관중 편), `portraits-cyrus.js`(키루스 2세 편), `portraits-chandragupta.js`(찬드라굽타 편), `portraits-charlemagne.js`(카롤루스 대제 편), `portraits-zhuyuanzhang.js`(주원장 편), `portraits-sundiata.js`(순디아타 케이타 편), `portraits-pachacuti.js`(파차쿠티 편), `portraits-ashurbanipal.js`(아슈르바니팔 편), `portraits-jayavarman.js`(자야바르만 7세 편), `portraits-shapur.js`(샤푸르 1세 편), `portraits-yuefei.js`(악비 편), `portraits-suvorov.js`(수보로프 편), `portraits-baiqi.js`(백기 편), `portraits-nurhaci.js`(누르하치 편), `portraits-huoqubing.js`(곽거병 편), `portraits-qijiguang.js`(척계광 편), `portraits-liuyu.js`(유유 편), `portraits-guoziyi.js`(곽자의 편), `portraits-liyuanhao.js`(이원호 편), `portraits-aguda.js`(완안아골타 편), 함께 쓰는 얼굴과 갑옷은 `portrait-parts.js`에 있다.
+- 모든 그림은 `src/art/`의 코드가 그린다. 색은 `palette.js`, 지형은 `terrain.js`, 유닛은 `units.js`, 초상화는 `portraits.js`와 `portraits-west.js`(지중해 쪽 인물), `portraits-joseon.js`(이순신 편), `portraits-mongol.js`(칭기즈 칸 편), `portraits-alexander.js`(알렉산드로스 편), `portraits-caesar.js`(카이사르 편), `portraits-goryeo.js`(이성계 편), `portraits-caocao.js`(조조 편), `portraits-napoleon.js`(나폴레옹 편), `portraits-tang.js`(이세민 편), `portraits-saladin.js`(살라딘 편), `portraits-jeanne.js`(잔 다르크 편), `portraits-wanggeon.js`(왕건 편), `portraits-nobunaga.js`(오다 노부나가 편), `portraits-washington.js`(조지 워싱턴 편), `portraits-liubei.js`(유비 편), `portraits-wellington.js`(웰링턴 편), `portraits-richard.js`(리처드 편), `portraits-scipio.js`(스키피오 편), `portraits-gyeonhwon.js`(견훤 편), `portraits-vercingetorix.js`(베르킨게토릭스 편), `portraits-guanyu.js`(관우 편), `portraits-zhugeliang.js`(제갈량 편), `portraits-hanxin.js`(한신 편), `portraits-gwanggaeto.js`(광개토대왕 편), `portraits-gimyusin.js`(김유신 편), `portraits-gyebaek.js`(계백 편), `portraits-eulji.js`(을지문덕 편), `portraits-ganggamchan.js`(강감찬 편), `portraits-bolivar.js`(시몬 볼리바르 편), `portraits-suleiman.js`(술레이만 편), `portraits-belisarius.js`(벨리사리우스 편), `portraits-timur.js`(티무르 편), `portraits-tranhungdao.js`(쩐흥다오 편), `portraits-babur.js`(바부르 편), `portraits-hideyoshi.js`(도요토미 히데요시 편), `portraits-nelson.js`(허레이쇼 넬슨 편), `portraits-thutmose.js`(투트모세 3세 편), `portraits-lakshmibai.js`(락슈미바이 편), `portraits-guanyiwu.js`(관중 편), `portraits-cyrus.js`(키루스 2세 편), `portraits-chandragupta.js`(찬드라굽타 편), `portraits-charlemagne.js`(카롤루스 대제 편), `portraits-zhuyuanzhang.js`(주원장 편), `portraits-sundiata.js`(순디아타 케이타 편), `portraits-pachacuti.js`(파차쿠티 편), `portraits-ashurbanipal.js`(아슈르바니팔 편), `portraits-jayavarman.js`(자야바르만 7세 편), `portraits-shapur.js`(샤푸르 1세 편), `portraits-yuefei.js`(악비 편), `portraits-suvorov.js`(수보로프 편), `portraits-baiqi.js`(백기 편), `portraits-nurhaci.js`(누르하치 편), `portraits-huoqubing.js`(곽거병 편), `portraits-qijiguang.js`(척계광 편), `portraits-liuyu.js`(유유 편), `portraits-guoziyi.js`(곽자의 편), `portraits-liyuanhao.js`(이원호 편), `portraits-aguda.js`(완안아골타 편), `portraits-yangsu.js`(양소 편), 함께 쓰는 얼굴과 갑옷은 `portrait-parts.js`에 있다.
 - 강은 이웃 칸과 이어지고, 성은 위쪽 칸이 누각, 아래쪽 칸이 성벽과 성문이 된다.
 - 성을 짓는 방식은 열하나다. 전투 자료의 `build`로 정하고, 순서표에서는 `built()`로 열전 전체에 정한다. 비우면 동아시아의 성이다. 그림은 `castles.js`에 있고 모두 게임용으로 단순하게 그린 각색이다.
   - 동아시아(비움): 다진 흙벽과 기와 누각. 유방, 항우, 이순신, 이성계, 조조, 이세민 편과 칭기즈 칸 편의 금나라·초원
@@ -2882,13 +2931,14 @@ tests/
   - 곽자의: 투구를 안장에 걸고 검은 복두를 쓴 흰 수염의 노장, 자줏빛 전포와 높이 든 말채찍. 진영 깃발에는 그의 성 郭
   - 이원호: 붉은 안을 댄 흰 모전 관과 뒤로 날리는 붉은 매듭 끈, 흰 소매 좁은 옷과 금 허리띠, 높이 든 굽은 칼, 붉은 술을 단 검은 말. 진영 깃발에는 나라 이름 夏
   - 완안아골타: 금빛 꼭대기에 흰 털을 두르고 꼬리를 늘인 모자, 붉은 깃의 흰 옷과 땋은 머리, 활, 붉은 얼룩의 흰 말. 진영 깃발에는 나라 이름 金
+  - 양소: 금빛 날개 투구와 자줏빛 술, 바람에 날리는 긴 수염, 자줏빛 전포, 대나무 채찍, 금 장식을 두른 검은 말. 진영 깃발에는 다섯 층 다락배
   - 남중 진영: 청록 옷, 굽혀 묶은 상투에 새 깃, 나무 귀고리. 장수는 금테에 큰 깃을 부채처럼 편다
 - 나폴레옹 편의 병사는 샤코와 군복, 총, 대포로 따로 그린다(`units-modern.js`). 조지 워싱턴 편의 병사는 삼각모와 놋쇠 모자, 사냥 옷, 깃털 모자를 쓴다. 다른 편의 총병과 포병은 그 시대 옷을 입고 화승총과 옛 화포를 쓴다.
 - 배는 `ships.js`가 그린다. 바다 전투에서는 깃발과 돛, 갑판 위의 모습으로 배와 병과를 구별한다.
 - 진나라는 검보라색이다. 한과 초의 색은 확정 사항이고 진의 색은 Claude 제안이다. 흉노는 황토색, 제나라는 파란색이다. 카르타고는 보라, 로마는 주홍, 한니발 편의 부족은 주황이다. 조선은 파랑, 왜는 진홍, 여진은 황갈색이다. 몽골은 하늘색, 초원의 다른 부족은 적갈색, 금나라는 호박색, 호라즘은 자주색이다. 마케도니아는 남보라색, 그리스는 올리브색, 페르시아는 자홍색, 인도는 주황색이다. 갈리아와 브리타니아는 초록, 폼페이우스 편은 파랑, 이집트는 청록이다. 고려는 옅은 비색, 원나라는 보라, 홍건적은 붉은색, 왜구는 자홍, 우왕 편은 금빛이다. 조조는 짙은 파랑, 황건은 노랑, 동탁은 팥색, 다른 군벌은 연보라, 여포는 진분홍, 원소는 주황, 유비는 초록, 손권은 빨강, 오환은 갈색, 관서는 청록이다. 프랑스는 파랑, 영국은 빨강, 오스트리아는 흰색, 러시아는 초록, 프로이센은 짙은 남회색, 사르데냐는 보라, 왕당파는 옅은 금빛, 맘루크는 노랑, 오스만은 청록, 에스파냐는 주황, 연합군은 올리브색이고 투구도 진영마다 다르다. 대륙군은 짙은 파랑, 영국군은 빨강, 헤센군은 금빛, 왕당파는 초록, 누벨프랑스는 흰빛, 원주민 연합은 보라다. 리처드 편은 붉은색, 헨리 2세는 보라, 아키텐의 영주들은 금빛, 필리프 2세의 프랑스는 파랑, 키프로스는 자홍, 메시나는 청록이다. 스키피오 편의 누미디아는 올리브빛, 시리아(셀레우코스)는 물빛이다. (Claude 제안)
 - 아군 부대는 오른쪽을, 적은 왼쪽을 본다. 책략가는 깃털 부채를, 치료사는 약초 지팡이와 약상자를 들었다. (Claude 제안)
 - 전투 자료에 `theme: 'snow'`를 적으면 풀밭, 나무, 바위에 눈을 덮어 그리고, `'sand'`를 적으면 모래와 마른 나무로 그린다. `'fog'`는 안개를, `'night'`는 어둠을 맵 위에 덮는다.
-- 이야기 배경은 `scenes.js`와 `scenes-steppe.js`(칭기즈 칸 편), `scenes-hellas.js`(알렉산드로스 편), `scenes-rome.js`(카이사르 편), `scenes-goryeo.js`(이성계 편), `scenes-caocao.js`(조조 편), `scenes-napoleon.js`(나폴레옹 편), `scenes-tang.js`(이세민 편), `scenes-saladin.js`(살라딘 편), `scenes-jeanne.js`(잔 다르크 편), `scenes-wanggeon.js`(왕건 편), `scenes-nobunaga.js`(오다 노부나가 편), `scenes-washington.js`(조지 워싱턴 편), `scenes-liubei.js`(유비 편), `scenes-wellington.js`(웰링턴 편), `scenes-richard.js`(리처드 편), `scenes-scipio.js`(스키피오 편), `scenes-gyeonhwon.js`(견훤 편), `scenes-vercingetorix.js`(베르킨게토릭스 편), `scenes-guanyu.js`(관우 편), `scenes-zhugeliang.js`(제갈량 편), `scenes-hanxin.js`(한신 편), `scenes-gwanggaeto.js`(광개토대왕 편), `scenes-gimyusin.js`(김유신 편), `scenes-gyebaek.js`(계백 편), `scenes-eulji.js`(을지문덕 편), `scenes-ganggamchan.js`(강감찬 편), `scenes-bolivar.js`(시몬 볼리바르 편), `scenes-suleiman.js`(술레이만 편), `scenes-belisarius.js`(벨리사리우스 편), `scenes-timur.js`(티무르 편), `scenes-tranhungdao.js`(쩐흥다오 편), `scenes-babur.js`(바부르 편), `scenes-hideyoshi.js`(도요토미 히데요시 편), `scenes-nelson.js`(허레이쇼 넬슨 편), `scenes-thutmose.js`(투트모세 3세 편), `scenes-lakshmibai.js`(락슈미바이 편), `scenes-guanyiwu.js`(관중 편), `scenes-cyrus.js`(키루스 2세 편), `scenes-chandragupta.js`(찬드라굽타 편), `scenes-charlemagne.js`(카롤루스 대제 편), `scenes-zhuyuanzhang.js`(주원장 편), `scenes-sundiata.js`(순디아타 케이타 편), `scenes-pachacuti.js`(파차쿠티 편), `scenes-ashurbanipal.js`(아슈르바니팔 편), `scenes-jayavarman.js`(자야바르만 7세 편), `scenes-shapur.js`(샤푸르 1세 편), `scenes-yuefei.js`(악비 편), `scenes-suvorov.js`(수보로프 편), `scenes-baiqi.js`(백기 편), `scenes-nurhaci.js`(누르하치 편), `scenes-huoqubing.js`(곽거병 편), `scenes-qijiguang.js`(척계광 편), `scenes-liuyu.js`(유유 편), `scenes-guoziyi.js`(곽자의 편), `scenes-liyuanhao.js`(이원호 편), `scenes-aguda.js`(완안아골타 편)가 96×96으로 그리고 화면에 맞춰 키운다.
+- 이야기 배경은 `scenes.js`와 `scenes-steppe.js`(칭기즈 칸 편), `scenes-hellas.js`(알렉산드로스 편), `scenes-rome.js`(카이사르 편), `scenes-goryeo.js`(이성계 편), `scenes-caocao.js`(조조 편), `scenes-napoleon.js`(나폴레옹 편), `scenes-tang.js`(이세민 편), `scenes-saladin.js`(살라딘 편), `scenes-jeanne.js`(잔 다르크 편), `scenes-wanggeon.js`(왕건 편), `scenes-nobunaga.js`(오다 노부나가 편), `scenes-washington.js`(조지 워싱턴 편), `scenes-liubei.js`(유비 편), `scenes-wellington.js`(웰링턴 편), `scenes-richard.js`(리처드 편), `scenes-scipio.js`(스키피오 편), `scenes-gyeonhwon.js`(견훤 편), `scenes-vercingetorix.js`(베르킨게토릭스 편), `scenes-guanyu.js`(관우 편), `scenes-zhugeliang.js`(제갈량 편), `scenes-hanxin.js`(한신 편), `scenes-gwanggaeto.js`(광개토대왕 편), `scenes-gimyusin.js`(김유신 편), `scenes-gyebaek.js`(계백 편), `scenes-eulji.js`(을지문덕 편), `scenes-ganggamchan.js`(강감찬 편), `scenes-bolivar.js`(시몬 볼리바르 편), `scenes-suleiman.js`(술레이만 편), `scenes-belisarius.js`(벨리사리우스 편), `scenes-timur.js`(티무르 편), `scenes-tranhungdao.js`(쩐흥다오 편), `scenes-babur.js`(바부르 편), `scenes-hideyoshi.js`(도요토미 히데요시 편), `scenes-nelson.js`(허레이쇼 넬슨 편), `scenes-thutmose.js`(투트모세 3세 편), `scenes-lakshmibai.js`(락슈미바이 편), `scenes-guanyiwu.js`(관중 편), `scenes-cyrus.js`(키루스 2세 편), `scenes-chandragupta.js`(찬드라굽타 편), `scenes-charlemagne.js`(카롤루스 대제 편), `scenes-zhuyuanzhang.js`(주원장 편), `scenes-sundiata.js`(순디아타 케이타 편), `scenes-pachacuti.js`(파차쿠티 편), `scenes-ashurbanipal.js`(아슈르바니팔 편), `scenes-jayavarman.js`(자야바르만 7세 편), `scenes-shapur.js`(샤푸르 1세 편), `scenes-yuefei.js`(악비 편), `scenes-suvorov.js`(수보로프 편), `scenes-baiqi.js`(백기 편), `scenes-nurhaci.js`(누르하치 편), `scenes-huoqubing.js`(곽거병 편), `scenes-qijiguang.js`(척계광 편), `scenes-liuyu.js`(유유 편), `scenes-guoziyi.js`(곽자의 편), `scenes-liyuanhao.js`(이원호 편), `scenes-aguda.js`(완안아골타 편), `scenes-yangsu.js`(양소 편)가 96×96으로 그리고 화면에 맞춰 키운다.
 - 이야기 배경과 초상화는 도트 한 칸을 4×4로 쪼개 384×384로 그린다. 좌표는 그대로 96×96이고, `pixels.js`의 `finely(4, 그리기)` 안에서 만든 그림만 곱게 찍힌다. 지형과 유닛은 언제나 96×96이다. 초상화는 보일 크기에 따라 1배, 2배, 4배 가운데 골라 그린다.
 - 배경 속 사람은 `people.js`(선 사람, 앉은 사람, 무릎 꿇은 사람, 엎드린 사람, 누운 사람, 말 탄 사람, 코끼리, 갑옷), 동물은 `beasts.js`(소, 사슴, 낙타, 선 말), 불꽃과 연기는 `scene-parts.js`의 도구로 그린다. 새 배경도 이 도구를 쓴다.
 - 배경과 큰 초상화는 요즘 쓴 40장쯤만 기억한다. 다음 이야기 줄의 그림은 읽는 동안 미리 그리고, 도감은 화면 안의 카드부터 조금씩 나눠 그린다.
@@ -3062,6 +3112,8 @@ tests/
 | 이원호 편의 나머지 사람과 배경 | 정수리를 민 머리와 귀고리, 금박 관, 낙타 위의 투석기, 적청의 구리 가면, 왕규의 쇠채찍은 『송사』에 있다. 하란산의 흙무덤은 지금도 남아 있다 | 나머지는 각색 | |
 | 완안아골타의 생김새 | 붉은 얼룩의 흰 말로 혼동강을 건넌 일은 『금사』 태조 본기에, 흰 옷과 땋아 늘인 머리, 금 귀고리는 『대금국지』에 있다 | 모자와 얼굴, 수염은 각색 | |
 | 완안아골타 편의 나머지 사람과 배경 | 비단을 맨 지팡이, 쟁기 아홉 벌, 버들 쏘기, 눈밭의 범 가죽, 풀지 않은 투석기의 줄은 『금사』와 『삼조북맹회편』에 있다 | 나머지는 각색 | |
+| 양소의 생김새 | 아름다운 수염과 우람한 모습, 무제가 내린 대나무 채찍은 『수서』 양소 열전에 있다 | 투구와 전포, 말의 빛깔은 각색 | |
+| 양소 편의 나머지 사람과 배경 | 다섯 층 다락배, 잣나무 움막, 짚단, 대나무 통, 풀을 깐 배, 나무 인형은 『수서』와 『자치통감』에, 쇠뿔에 건 책은 『구당서』에, 반쪽 거울은 『본사시』에 있다 | 나머지는 각색 | |
 | 알렉산드로스 편의 나머지 사람 | 전부 | 없음, 전부 각색 | |
 | 칭기즈 칸 편의 나머지 사람 | 전부 | 없음, 전부 각색 | |
 | 이순신 편의 나머지 사람 | 전부 | 없음, 전부 각색 | |
@@ -3159,6 +3211,7 @@ tests/
 | 83 (구현함) | 곽자의 편 | 전투 26개를 화면에서 완주하고, 난이도 기준(73단계)을 지킴 |
 | 84 (구현함) | 이원호 편 | 전투 32개를 화면에서 완주하고, 난이도 기준(73단계)을 지킴 |
 | 85 (구현함) | 완안아골타 편 | 전투 20개를 화면에서 완주하고, 난이도 기준(73단계)을 지킴 |
+| 86 (구현함) | 양소 편 | 전투 36개를 화면에서 완주하고, 난이도 기준(73단계)을 지킴 |
 | 21 | 앞 다섯 열전의 전투 늘리기 | 기록에 남은 전투를 더해도 예전 저장을 이어서 할 수 있고, 난이도 기준(14단계)을 지킴 |
 
 ## 9. 주의할 점
