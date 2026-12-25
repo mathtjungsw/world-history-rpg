@@ -52,6 +52,7 @@ import { SUVOROV } from './portraits-suvorov.js';
 import { BAIQI } from './portraits-baiqi.js';
 import { NURHACI } from './portraits-nurhaci.js';
 import { HUOQUBING } from './portraits-huoqubing.js';
+import { QIJIGUANG } from './portraits-qijiguang.js';
 import { GWANGGAETO } from './portraits-gwanggaeto.js';
 import { VERCINGETORIX } from './portraits-vercingetorix.js';
 import { SALADIN } from './portraits-saladin.js';
@@ -545,7 +546,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR, ...SULEIMAN, ...BELISARIUS, ...TIMUR, ...TRANHUNGDAO, ...BABUR, ...HIDEYOSHI, ...NELSON, ...THUTMOSE, ...LAKSHMIBAI, ...GUANYIWU, ...CYRUS, ...CHANDRAGUPTA, ...CHARLEMAGNE, ...ZHUYUANZHANG, ...SUNDIATA, ...PACHACUTI, ...ASHURBANIPAL, ...JAYAVARMAN, ...SHAPUR, ...YUEFEI, ...SUVOROV, ...BAIQI, ...NURHACI, ...HUOQUBING };
+const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR, ...SULEIMAN, ...BELISARIUS, ...TIMUR, ...TRANHUNGDAO, ...BABUR, ...HIDEYOSHI, ...NELSON, ...THUTMOSE, ...LAKSHMIBAI, ...GUANYIWU, ...CYRUS, ...CHANDRAGUPTA, ...CHARLEMAGNE, ...ZHUYUANZHANG, ...SUNDIATA, ...PACHACUTI, ...ASHURBANIPAL, ...JAYAVARMAN, ...SHAPUR, ...YUEFEI, ...SUVOROV, ...BAIQI, ...NURHACI, ...HUOQUBING, ...QIJIGUANG };
 
 export const PORTRAITS = Object.keys(ALL);
 

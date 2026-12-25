@@ -354,6 +354,11 @@ export const people = {
     // 곽거병 편
     ...['huoqubing', 'weiqing', 'gongsunao', 'gongsunhe', 'sujian', 'liguang', 'liju', 'haoxian', 'zhangqian', 'horseDoctor', 'mengyi', 'zhaoponu', 'gaobushi', 'puduo', 'xuziwei', 'desertGuide', 'ligan', 'lubode', 'weishan', 'fuluzhi', 'yijiqian', 'zhaoanji'].map((id) => from(id, 'han')),
     ...['dingxiangKing', 'chanXiongnu', 'luogubi', 'supuKeeper', 'hunuKing', 'hunuKing2', 'yanzhiKeeper', 'zhelanKing', 'luhouKing', 'hunyePrince', 'hunyeChancellor', 'xiutuKing', 'junqiKeeper', 'juyanKeeper', 'qiutuKing', 'supuKing', 'jijuKing', 'shanhuanKing', 'fiveKing', 'hunyeRebel', 'xiutuRebel', 'zhangquH', 'bijuqi', 'leftGeneral', 'tuntouKing', 'hanKingX', 'zuoxianKing'].map((id) => from(id, 'hunnu')),
+    // 척계광 편
+    ...['qijiguang', 'yudayou', 'tanlun', 'lutang', 'liuxian', 'wuchengqi', 'armySurgeon', 'mudGuide', 'chendacheng', 'dingbangyan', 'hushouren', 'zhangyuanxun', 'lounan', 'chenhao', 'wangrulong', 'wuweizhong', 'zhaodahe', 'tangyaochen', 'wangdaokun', 'zhujiulong', 'dingmao', 'lichaoM', 'gengzongyuan', 'jinke', 'fuyingjia', 'shichen', 'luoduan', 'qijimei', 'lichengliangM'].map((id) => from(id, 'daming')),
+    ...['maohaifeng', 'shanmiao', 'gebuChief', 'longshanFirst', 'longshanSecond', 'longshanThird', 'xinheChief', 'huajieChief', 'gualingChief', 'shangfengChief', 'shangjieChief', 'zhujiaChief', 'tenglingChief', 'wulangW', 'rulang', 'jianrulang', 'hengyuChief', 'niutianChief', 'lindunChief', 'dongyingChief', 'pinghaiRider', 'pinghaiChief', 'mabiChief', 'yuxiChief', 'xianyouSouth', 'xianyouEast', 'xianyouWest', 'ladderWright', 'wangcangVan', 'caipiChief', 'spotInterpreter', 'yongningChief'].map((id) => from(id, 'wokou')),
+    ...['shangfangChief', 'wuping', 'zengyiben', 'lindaoqian'].map((id) => from(id, 'haidao')),
+    ...['qingshanChief', 'donghuli', 'changang', 'changtu', 'tumanKhan', 'subahai'].map((id) => from(id, 'mongol')),
   ]),
   xiaohe: { name: '소하', side: 'han' },
   jixin: { name: '기신', side: 'han' },
@@ -1052,4 +1057,16 @@ export const people = {
   hungrySoldier: { name: '굶주린 군사', side: 'han' },
   renan: { name: '임안', side: 'han' },
   tombMason: { name: '무덤 쌓는 석공', side: 'han' },
+  // 척계광 편의 이야기
+  qijingtong: { name: '척경통', side: 'daming' },
+  ladyWang: { name: '왕씨 부인', side: 'daming' },
+  wangzhiW: { name: '왕직', side: 'wokou' },
+  huzongxian: { name: '호종헌', side: 'daming' },
+  northSoldier: { name: '북쪽의 늙은 군사', side: 'daming' },
+  yiwuMiner: { name: '의오의 광부', side: 'daming' },
+  xinghuaElder: { name: '흥화의 노인', side: 'daming' },
+  xinghuaWoman: { name: '이름을 적는 여인', side: 'daming' },
+  chendayou: { name: '진대유', side: 'daming' },
+  zhangjuzheng: { name: '장거정', side: 'daming' },
+  noin: { name: '노인', side: 'joseon' },
 };

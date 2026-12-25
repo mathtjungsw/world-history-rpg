@@ -54,6 +54,7 @@ import { steps as suvorovSteps } from './scenario-suvorov.js';
 import { steps as baiqiSteps } from './scenario-baiqi.js';
 import { steps as nurhaciSteps } from './scenario-nurhaci.js';
 import { steps as huoqubingSteps } from './scenario-huoqubing.js';
+import { steps as qijiguangSteps } from './scenario-qijiguang.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -850,5 +851,19 @@ export const chronicles = [
     note: '아버지를 모르고 자란 열여덟 살이 팔백 기병으로 이름을 떨치고, 다섯 해 동안 기련산과 사막 북쪽까지 달리는 짧은 이야기. 흉노를 치러 나간 여섯 번의 싸움만 담았다. 싸운 곳과 상대는 무제가 상을 내리며 한 말을 따랐고, 벤 머리의 수는 이긴 쪽이 센 것이다. 굶주린 군사를 돌보지 않은 일과 이감을 쏘아 죽인 일, 산을 잃은 흉노 사람들의 노래도 이야기로 담았다. 길잡이와 의원, 이름이 전하지 않는 흉노의 대장은 지은 사람이다.',
     saveKey: 'yeoljeon-huoqubing',
     steps: huoqubingSteps,
+  },
+  {
+    id: 'qijiguang',
+    name: '척계광',
+    years: '1528~1588년',
+    life: [1528, 1588],
+    home: { name: '등주', lon: 120.8, lat: 37.8 },
+    era: '16세기, 가정제와 만력제의 명나라',
+    place: '태주, 복건의 바닷가, 남오섬, 계주의 만리장성',
+    about: '광부와 농민을 뽑아 왜구를 물리치고 만리장성을 지켰다.',
+    side: 'daming',
+    note: '책 읽기를 좋아한 가난한 장수가 열두 명이 서로 지키는 원앙진을 만들어 절강과 복건의 바다를 되찾고, 만리장성을 열여섯 해 지키는 이야기. 싸운 곳과 날짜는 『명사』와 『주해도편』, 담륜의 상소를 따랐다. 왜구에는 중국 사람이 많았고, 벤 머리의 수는 이긴 쪽이 센 것이다. 항복한 이들을 죽인 일, 물러선 군사를 벤 일, 왕직을 속여 부른 일도 이야기로 담았다. 아내가 성을 지킨 일과 아들을 베었다는 일은 전해 오는 이야기다. 이름 없는 두령과 의원, 길잡이는 지은 사람이다.',
+    saveKey: 'yeoljeon-qijiguang',
+    steps: qijiguangSteps,
   },
 ];
