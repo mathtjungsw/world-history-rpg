@@ -204,6 +204,9 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 누르하치 편. 다른 여진 부족은 고려·조선 편의 여진과, 할하와 코르친은 몽골과 같은 진영을 쓴다. 명나라 끝 무렵의 군대는 주원장(ming)과 차림이 다르다
+  manju: { name: '건주여진' },
+  daming: { name: '명나라' },
   // 백기 편. 전국시대의 나라다. 초나라는 관중 편과 같은 진영을 쓴다. 초한지의 진(qin), 한신 편의 조(zhao), 조조(wei)와는 차림이 다르다
   qinguo: { name: '진' },
   hanguo: { name: '한' },

@@ -165,7 +165,7 @@ function helmet(p, team, general) {
 }
 
 function headband(p, team, general) {
-  if (SENGOKU.has(team) || RIDERS.has(team) || ASHURIC.has(team) || BAYON.has(team) || PELTS.has(team) || IRANIC.has(team) || INDIC.has(team) || FRANKISH.has(team) || [INK.saracen, INK.khwarezm, INK.persia, INK.india, INK.babur, INK.uzbek, INK.rajput, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.parthia, INK.hatra, INK.palmyra, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia, INK.daiviet, INK.yuejia, INK.daqi, INK.dongting].includes(team) || modern.MODERN.has(team)) {
+  if (SENGOKU.has(team) || RIDERS.has(team) || ASHURIC.has(team) || BAYON.has(team) || PELTS.has(team) || IRANIC.has(team) || INDIC.has(team) || FRANKISH.has(team) || [INK.manju, INK.daming, INK.saracen, INK.khwarezm, INK.persia, INK.india, INK.babur, INK.uzbek, INK.rajput, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.parthia, INK.hatra, INK.palmyra, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia, INK.daiviet, INK.yuejia, INK.daqi, INK.dongting].includes(team) || modern.MODERN.has(team)) {
     helmet(p, team, false);
     return;
   }
@@ -313,7 +313,7 @@ function strategist(p, team, general) {
   face(p);
   if (TURBANS.has(team)) scholar(p, team, general);
   else if (CLERKS.has(team)) clerk(p, team, general);
-  else if (IRANIC.has(team) || INDIC.has(team) || FRANKISH.has(team) || team === INK.persia) helmet(p, team, general);
+  else if (IRANIC.has(team) || INDIC.has(team) || FRANKISH.has(team) || team === INK.persia || team === INK.manju) helmet(p, team, general);
   else {
     p.paint(ellipse(46, 25, 20, 16), INK.hair, { clip: (x, y) => y < 29 - (x - 46) * 0.12 || x < 34, tone: 0.3 });
     p.paint(shape([[30, 18], [33, 2], [58, 2], [62, 18]], { round: 0.6 }), INK.black, { tone: 0.8 });

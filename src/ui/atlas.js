@@ -194,7 +194,8 @@ const landLayers = (rows, from = 0) => [
 ];
 
 const inside = ([west, south, east, north], { lon, lat }) => lon >= west && lon <= east && lat >= south && lat <= north;
-export const regionOf = ({ home }) => REGIONS.find(({ box }) => inside(box, home));
+// 칠한 네모로는 이웃 지역에 들어가는 곳(만주의 허투알라)은 home.region에 지역을 적는다
+export const regionOf = ({ home }) => REGIONS.find(({ id, box }) => (home.region ? id === home.region : inside(box, home)));
 
 // 세계지도는 북쪽으로 갈수록 넓어지는 메르카토르 도법으로 그린다. 열전이 몰린 북반구가 크게 보인다. 위쪽 끝에서 몇 줄 아래인지 돌려준다.
 const stretch = (lat) => Math.log(Math.tan((45 + lat / 2) * Math.PI / 180)) * 180 / Math.PI;

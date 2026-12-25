@@ -1387,6 +1387,48 @@ function suvorov(p, team) {
   p.paint(limb(62, 52, 5.4, 74, 50, 4.8), INK.snow, { tone: 0.5 }).paint(limb(74, 50, 4.8, 81, 41, 4), INK.snow, { tone: 0.7 }).paint(ellipse(82, 38, 3.8, 3.8), INK.skin, { tone: 0.6 });
 }
 
+// ---- 누르하치: 담비 모자 위의 흰 털 술과 은으로 만든 연꽃, 담비 목도리와 무릎까지 오는 남빛 용무늬 옷, 뒤로 땋은 두 가닥 머리, 쇳빛의 긴 얼굴과 곧고 큰 코, 울라강의 흰말
+
+const sable = (x, y) => (Math.floor(x * 1.7 + y * 0.9) % 4 === 0 ? -1.2 : Math.floor(x + y * 1.6) % 5 === 0 ? 0.8 : 0.1);
+function nurhaciHead(p, team) {
+  for (const [dx, tone] of [[0, 0.2], [6, 0.8]]) for (let k = 0; k < 6; k += 1) p.paint(ellipse(24 + dx - k * 1.6, 40 + k * 5.4, 3.6 - k * 0.25, 3.8), INK.hair, { tone: tone + (k % 2 ? 0.5 : 0), detail: plumeLine });
+  face(p);
+  // 곧고 큰 코와 몇 올 되지 않는 콧수염
+  p.paint(curve([[53, 31], [57, 32], [60.4, 41], [58, 43.4], [53.6, 42.6]]), INK.skin, { tone: 1.3 }).line(INK.skin, 1, 54, 32, 54, 41, 1);
+  p.line(INK.hair, 1, 52, 45, 46, 49, 1.3).line(INK.hair, 1, 60, 45, 65, 48.4, 1.3);
+  p.paint(curve([[29, 27], [22, 38], [24, 51], [34, 50], [38, 31]]), INK.hide, { tone: 0.5, detail: sable });
+  p.paint(curve([[29, 24], [32, 12], [47, 6], [62, 11], [68, 22], [48, 19]]), team, { tone: 0.8 }).line(INK.bronze, 3, 34, 15, 61, 13, 1.4);
+  p.paint(curve([[23, 31], [26, 19], [48, 15], [69, 17], [74, 28], [48, 26]]), INK.hide, { tone: 0.7, detail: sable });
+  // 은으로 만든 연꽃 받침과 그 위의 사람 모양, 주먹만 한 흰 털 술
+  p.paint(ellipse(47, 1, 9, 8), INK.snow, { tone: 0.6, detail: plumeLine });
+  for (const [x, turn] of [[41, -32], [47, 0], [53, 32]]) p.paint(ellipse(x, 6, 2.6, 4.4, turn), INK.silver, { tone: 0.9 });
+  p.paint(ellipse(47, -6, 2, 2.2), INK.silver, { tone: 1.3 }).paint(limb(47, -4, 1.8, 47, 1, 2.4), INK.silver, { tone: 0.9 });
+}
+function nurhaciBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [70, 79], [48, 82], [26, 79]]), team, { tone: 0.1, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.1) }).paint(limb(27, 79, 2.6, 69, 79, 2.6), INK.hide, { tone: 0.5, detail: sable });
+  p.paint(curve([[35, 47], [61, 47], [66, 58], [64, 68], [32, 68], [31, 57]]), team, { tone: 0.6 });
+  // 다섯 빛깔 실로 수놓은 용
+  p.line(INK.bronze, 3, 40, 56, 45, 62, 1.8).line(INK.bronze, 3, 45, 62, 51, 57, 1.8).line(INK.bronze, 3, 51, 57, 58, 62, 1.8).line(INK.rome, 3, 41, 59, 46, 64, 1.2).line(INK.leaf, 3, 53, 61, 60, 65, 1.2).dot(INK.snow, 4, 57, 57, 3, 3);
+  p.paint(limb(32, 67, 2.4, 64, 67, 2.4), INK.silver, { tone: 0.8 }).paint(limb(40, 68, 1.6, 39, 77, 2.2), INK.snow, { tone: 0.5 }).paint(limb(57, 68, 1.4, 60, 76, 1.4), INK.steel, { tone: 0.9 });
+  p.paint(curve([[29, 49], [38, 44], [48, 47], [59, 44], [68, 49], [65, 56], [56, 53], [48, 56], [40, 53], [32, 56]]), INK.hide, { tone: 0.6, detail: sable });
+}
+function nurhaci(p, team) {
+  horse(p, team, INK.snow, { mane: INK.silver, cloth: INK.hide });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.4, 2.6), INK.rome, { tone: 1 });
+  p.paint(limb(27, 44, 4.6, 33, 59, 4), INK.leather, { tone: 0.6 }).paint(limb(26, 43, 4.6, 29, 42, 4.6), INK.silver, { tone: 0.8 });
+  for (const [x, y] of [[23, 32], [27, 30], [31, 32]]) p.line(INK.leather, 3, x, y, x + 1, y + 9, 1).paint(ellipse(x, y, 2, 3.4), INK.snow, { tone: 0.8 });
+  p.place(0.76, 4, 1);
+  nurhaciBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.cream, { tone: 0.2 }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.leather, { tone: 0.7 }).paint(ellipse(52, 68, 5.6, 3.2), INK.leather, { tone: 0.9 });
+  p.place(0.74, 5, 6);
+  nurhaciHead(p, team);
+  p.place();
+  const [x, y] = drawnBow(p, 81, 32, -12, { wood: INK.horse, tips: INK.silver });
+  p.paint(limb(36, 43, 4.8, x, y, 3.8), team, { tone: 0 }).paint(ellipse(x, y, 3.4, 3.2), INK.skin, { tone: 0.4 }).paint(ellipse(x + 1, y - 1, 1.6, 1.8), INK.snow, { tone: 1 });
+  p.paint(limb(53, 43, 4.6, 74, 35, 3.6), team, { tone: 0.5 }).paint(limb(71, 36, 4, 74, 35, 3.8), INK.hide, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
+}
+
 // ---- 백기: 두 갈래로 말린 검은 관과 턱 밑에 묶은 붉은 끈, 깜박이지 않는 흰 눈, 붉은 매듭을 단 검은 비늘 갑옷, 흰 안감을 댄 검은 망토와 아주 긴 진나라의 칼
 
 function baiqiHead(p) {
@@ -2729,6 +2771,15 @@ export const HEROES = {
     },
     // 은화에 새긴, 성벽 모양의 관과 그 위의 둥근 공
     flag: { ink: INK.sasan, edge: INK.bronze, mark: ['...###...', '..#####..', '..#####..', '...###...', '#..#.#..#', '##.###.##', '#########', '#.#.#.#.#', '#########', '.........', '#########'] },
+  },
+  nurhaci: {
+    draw: nurhaci,
+    bust(p, team) {
+      nurhaciBody(p, team);
+      nurhaciHead(p, team);
+    },
+    // 후금의 나라 이름 金
+    flag: { ink: INK.manju, edge: INK.bronze, mark: ['....#....', '...#.#...', '..#...#..', '.#.....#.', '#.#####.#', '....#....', '.#######.', '....#....', '.#..#..#.', '..#.#.#..', '#########'] },
   },
   baiqi: {
     draw: baiqi,
