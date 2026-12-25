@@ -1,0 +1,73 @@
+import { D, DUSK, G, P, X, come, fight, startle, weaken } from './kit.js';
+
+// 길잡이 안드로마코스에게 속아 늪에서 밤을 보낸 크라수스를 아침에 따라잡았다.
+export const marshDawn = fight('늪가의 아침', 'rome', `
+  mm...........
+  m............
+  ....f........
+  ..rr.........
+  .rrrr....f...
+  ..rr.........
+  .......rr....
+  ......rrrr...
+  .......rr....
+  ...f.........
+  .............`, {
+  theme: 'fog', me: [['surena', 6, 9]],
+  foe: [['lictorSu', 6, 3, 2], ['petronius', 8, 3, 1], ['crassus', 7, 1, 1, 'guard'], ['infantry', 5, 5], ['infantry', 6, 5], ['infantry', 7, 4], ['spear', 5, 3], ['spear', 9, 5], ['archer', 6, 2], ['archer', 8, 2], ['cavalry', 10, 3]],
+  size: [6, 8], spots: [[3, 10], [4, 10], [5, 9], [5, 10], [6, 10], [7, 10], [8, 10]], choose: DUSK,
+  win: 'lictorSu petronius',
+  turns: [
+    [1, [], P(null, '날이 밝았을 때 크라수스는 아직 늪과 험한 땅에 있었다. 네 대대와 기병 몇, 릭토르 다섯이 곁에 있었다.'), X('lictorSu', '장군, 막대 묶음이 물을 먹어 무겁습니다. …버리지는 않겠습니다. 이게 로마니까요.'), G('물 고인 데로는 말을 넣지 마라. 저들을 산에서 떼어 놓아야 한다.')],
+    [4, [come('infantry-1', 'infantry-2', 'spear-1', 'cavalry-1')], X('crassus', '옥타비우스의 언덕까지 열두 스타디온이다. 저기 불이 보인다. 저기까지만 가자!')],
+    [8, [weaken(0.84, 'lictorSu', 'petronius')], P(null, '적이 바로 뒤에 있어, 그는 시나카 아래의 다른 언덕으로 물러났다. 말이 못 오를 만큼 험하지는 않은 언덕이었다.')],
+  ],
+});
+
+// 옥타비우스가 산에서 내려와 파르티아군을 언덕에서 밀어내고, 방패로 크라수스를 에워쌌다.
+export const octaviusDown = fight('달려 내려온 옥타비우스', 'rome', `
+  mmm.......mmm
+  mm.........mm
+  m...........m
+  ....f...f....
+  .............
+  .............
+  ..f.......f..
+  .............
+  .............
+  .....f.......
+  .............`, {
+  me: [['surena', 6, 9]],
+  foe: [['octaviusLeg', 6, 2, 3], ['roscius', 4, 3, 1], ['infantry', 5, 4], ['infantry', 6, 4], ['infantry', 7, 4], ['spear', 3, 4], ['spear', 9, 4], ['infantry', 6, 5], ['archer', 5, 2], ['archer', 7, 2], ['crassus', 6, 1, 1, 'guard'], ['cavalry', 10, 4]],
+  size: [6, 8], spots: [[4, 9], [7, 9], [8, 9], [4, 10], [5, 10], [6, 10], [7, 10]], choose: DUSK,
+  win: { hold: 9 },
+  turns: [
+    [1, [], P(null, '옥타비우스가 먼저 몇 사람과 달려 내려왔다. 남은 이들도 저를 꾸짖으며 뒤따라 내려와 파르티아군을 언덕에서 밀어냈다.'), X('octaviusLeg', '살아서 산에 있느니 저 언덕에서 방패를 들겠다. 따라올 사람은 오라!'), G('무겁게 내려오는구나. 부딪치지 마라. 물러서며 줄을 지켜라.')],
+    [4, [come('infantry-1', 'infantry-2', 'infantry-3', 'infantry-4', 'spear-1', 'spear-2')], P(null, '그들은 방패로 크라수스를 에워싸고 외쳤다. “우리가 하나라도 살아 있는 한 파르티아의 화살은 우리 장군에게 닿지 못한다!”')],
+    [8, [], G('…저런 사람들과 더 싸우면 안 되겠다. 해가 지면 저들은 산에 닿는다. 활을 내려라. 다른 것을 쓰겠다.')],
+  ],
+});
+
+// 말고삐를 두고 벌어진 싸움. 크라수스가 누구 손에 죽었는지는 기록마다 다르다.
+export const goldenBridle = fight('금 재갈의 말', 'rome', `
+  mmm.......mmm
+  mm.........mm
+  m....f.f....m
+  .............
+  .............
+  ...f.....f...
+  .............
+  .............
+  .....f.......
+  rrrrr...rrrrr
+  .............`, {
+  me: [['surena', 6, 7], ['pomaxathres', 7, 6]],
+  foe: [['octaviusLeg', 6, 4, 3], ['petronius', 8, 4, 2], ['infantry', 5, 3], ['infantry', 7, 3], ['infantry', 6, 3], ['spear', 4, 4], ['spear', 9, 4], ['cavalry', 3, 3], ['archer', 5, 2, 0, 'guard'], ['archer', 7, 2, 0, 'guard'], ['infantry', 8, 3]],
+  size: [6, 8], spots: [[4, 7], [5, 7], [7, 7], [8, 7], [5, 6], [6, 8]], choose: 'sillaces cataphractSu abgarOs cousinSu alchaudonius bowyerSu grandDrummer camelKeeperSu vagises drummerSu healerSu',
+  win: 'octaviusLeg petronius',
+  turns: [
+    [1, [], P(null, '마부들이 크라수스를 말에 태우고 채찍질하자 옥타비우스가 고삐를 붙들었다. 페트로니우스와 다른 이들도 말을 에워쌌다. 밀고 당기다 주먹이 오갔다.'), X('octaviusLeg', '강가에서 글을 쓰자고? 말이 너무 빨리 달리는구나! 고삐를 놓아라!')],
+    [4, [come('infantry-1', 'infantry-2', 'infantry-3', 'infantry-4')], D(null, '언덕 위의 로마 사람들이 도우러 내려오기 전에, 들에 미리 준비하고 있던 이들이 먼저 이르렀다.')],
+    [8, [startle('rome'), weaken(0.84, 'octaviusLeg', 'petronius')], X('pomaxathres', '왕은 살아 있는 크라수스를 바라시오, 아니면 죽은 크라수스를 바라시오? …대답이 늦었소.')],
+  ],
+});

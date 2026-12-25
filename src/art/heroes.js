@@ -1555,6 +1555,42 @@ function xiuge(p, team) {
   p.paint(ellipse(75, 36, 3.5, 3.3), INK.skin, { tone: 0.7 });
 }
 
+// ---- 수레나: 가운데로 갈라 물결치게 빗은 머리와 금띠, 분 바른 얼굴, 금빛 비늘 갑옷과 보랏빛 비단 겉옷, 뿔과 힘줄로 지은 흰 활, 쇠비늘을 덮은 금빛 말
+// 화장한 얼굴과 메디아식 가르마, 말까지 두른 갑옷은 플루타르코스의 크라수스 전 24장에 나온다. 빛깔과 활은 게임용 각색이다.
+
+function surenaHead(p) {
+  p.paint(curve([[36, 14], [24, 22], [17, 36], [10, 50], [4, 62], [14, 66], [25, 60], [34, 48], [40, 32]]), INK.hair, { tone: 0.6, detail: lockLine });
+  p.paint(ellipse(49, 33, 17, 15.5), INK.pale, { tone: 1, contrast: 2 });
+  for (const x of [48, 59]) p.dot(INK.hair, -1, x, 33, 4, 7).dot(INK.cream, 4, x + 2, 34, 1, 2).line(INK.black, 1, x - 3, 33, x + 5, 32, 2).line(INK.hair, 0, x - 1, 28, x + 4, 28.6, 1);
+  p.line(INK.rome, 3, 54, 43, 58, 43, 2).line(INK.dawn, 4, 45, 41, 48, 41, 1).line(INK.dawn, 4, 62, 41, 64, 41, 1);
+  p.paint(limb(49, 46, 1, 54, 48, 1.6), INK.hair, { tone: 0.6 }).paint(limb(60, 46, 1, 56, 48, 1.6), INK.hair, { tone: 0.6 });
+  p.paint(curve([[56, 13], [44, 10], [33, 18], [30, 32], [27, 46], [34, 56], [40, 46], [41, 32], [48, 23], [56, 19]]), INK.hair, { tone: 0.8, detail: lockLine }).paint(curve([[55, 13], [64, 14], [70, 23], [71, 36], [67, 32], [63, 23], [56, 19]]), INK.hair, { tone: 0.5, detail: lockLine });
+  p.paint(limb(31, 26, 1.9, 56, 17, 1.9), INK.bronze, { tone: 1.3 }).paint(limb(56, 17, 1.9, 70, 25, 1.9), INK.bronze, { tone: 1.1 }).paint(ellipse(56, 16, 3, 3.4), INK.rome, { tone: 1.3 }).paint(ellipse(36, 48, 2, 2.8), INK.bronze, { tone: 1.4 });
+}
+function surenaBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [70, 80], [48, 83], [26, 80]]), team, { tone: 0.6, detail: scales }).paint(limb(27, 79, 2, 69, 79, 2), INK.bronze, { tone: 1.1 });
+  p.paint(curve([[35, 47], [61, 47], [66, 58], [64, 71], [32, 71], [30, 57]]), INK.bronze, { tone: 0.8, detail: scales });
+  p.paint(curve([[31, 48], [42, 45], [50, 52], [42, 60], [33, 72], [27, 64]]), team, { tone: 0.7 }).paint(limb(33, 68, 2.4, 64, 68, 2.4), INK.leather, { tone: 0.7 }).paint(ellipse(48, 68, 3.6, 3.2), INK.bronze, { tone: 1.3 }).paint(ellipse(46, 50, 3.2, 3.2), INK.rome, { tone: 1.1 });
+}
+function surena(p, team) {
+  horse(p, team, INK.sand, { mane: INK.snow, cloth: team, socks: INK.snow });
+  // 말의 가슴과 목을 덮은 쇠비늘
+  p.paint(curve([[56, 52], [66, 42], [74, 46], [74, 58], [68, 70], [58, 70]]), INK.steel, { tone: 0.8, detail: scales }).paint(limb(58, 70, 1.8, 72, 62, 1.8), INK.bronze, { tone: 1.1 });
+  p.paint(limb(24, 44, 4.4, 31, 58, 4), INK.leather, { tone: 0.6 });
+  for (const [x, y] of [[17, 33], [21, 30], [25, 30], [29, 32]]) p.line(INK.leather, 3, x, y, x + 1, y + 10, 1).paint(ellipse(x, y, 2, 3.6), INK.snow, { tone: 0.9 });
+  p.paint(curve([[36, 46], [24, 48], [10, 56], [0, 69], [10, 72], [22, 68], [36, 70]]), team, { tone: 0.3, detail: plumeLine });
+  p.place(0.76, 4, 1);
+  surenaBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), team, { tone: 0.8 }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.bronze, { tone: 0.9 }).paint(ellipse(52, 68, 5.6, 3.2), INK.leather, { tone: 0.9 });
+  p.place(0.74, 5, 4);
+  surenaHead(p);
+  p.place();
+  const [x, y] = drawnBow(p, 80, 32, -14, { size: 0.98, wood: INK.cream, tips: INK.rome });
+  p.paint(limb(37, 43, 4.6, x, y, 3.6), INK.bronze, { tone: 0.6, detail: scales }).paint(ellipse(x, y, 3.3, 3.2), INK.pale, { tone: 0.6 });
+  p.paint(limb(53, 44, 4.6, 74, 35, 3.6), INK.bronze, { tone: 0.9, detail: scales }).paint(ellipse(78, 33, 3.4, 3.3), INK.pale, { tone: 0.8 });
+}
+
 // ---- 양소: 금빛 날개 투구와 자줏빛 술, 바람에 날리는 아름다운 긴 수염, 자줏빛 전포, 무제가 내린 대나무 채찍, 금 장식을 두른 검은 말
 // 아름다운 수염과 우람한 모습, 대나무 채찍은 『수서』에 나온다. 투구와 전포, 말의 빛깔은 게임용 각색이다.
 
@@ -3132,6 +3168,15 @@ export const HEROES = {
     },
     // 한 사람이 두 개씩 든 횃불
     flag: { ink: INK.black, edge: INK.snow, mark: ['.#.....#.', '.##...##.', '##.....##', '###...###', '.#.....#.', '##.....##', '.#.....#.', '..#...#..', '...#.#...', '....#....', '...#.#...'] },
+  },
+  surena: {
+    draw: surena,
+    bust(p, team) {
+      surenaBody(p, team);
+      surenaHead(p);
+    },
+    // 시위를 당긴 활과 끝없이 이어지는 화살
+    flag: { ink: INK.parthia, edge: INK.bronze, mark: ['....#....', '...###...', '..#.#.#..', '....#....', '.#######.', '##..#..##', '#...#...#', '.#..#..#.', '..#.#.#..', '...###...', '....#....'] },
   },
   yangsu: {
     draw: yangsu,
