@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 2026-12-25 Codex — 5차 배속과 다음 부대 선택
+
+- src/app.js, src/render/stage.js, src/ui/battle-screen.js, src/ui/tactics.js, style.css, tests/controls.test.js 변경. 기기 설정 yeoljeon-battle-controls에 수동·자동 배속과 자동 선택 여부만 넣었다. 전투 저장 형식과 규칙은 유지한다.
+- 관련 검사 62건 통과. Chrome 계백 시험 저장에서 작은 화면과 가로·PC 배치, 대기 후 도침 선택, 마지막 부대 행동 후 턴 유지, 새로고침 후 설정과 행동 복원, 자동 전투 중 배속 변경과 승리를 확인했다.
+
 ### 2026-12-25 Codex — 4차 전장 도트와 전투 연출
 
 - src/art/terrain.js, src/render/map-view.js, src/render/effects.js, src/ui/battle-screen.js, tests/effects.test.js 변경. 이동 경로에서 흙먼지·눈·물결을 그리고 타격 시 섬광을 추가했다. 저장 형식, 전투 계산과 연출 시간은 유지했다.

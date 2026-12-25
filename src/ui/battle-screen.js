@@ -23,7 +23,6 @@ import { createPanel } from './panel.js';
 const STEP_MS = 110;
 const POPUP_MS = 750;
 const BANNER_MS = 900;
-const AUTO_PACE = 0.5; // 자동 전투의 연출 시간 배율
 
 // 받침이 있으면 ‘이’, 없으면 ‘가’를 붙인다.
 const withSubject = (name) => `${name}${(name.charCodeAt(name.length - 1) - 0xac00) % 28 ? '이' : '가'}`;
@@ -82,7 +81,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     stage.focus(unit);
   });
 
-  const pace = () => (auto ? AUTO_PACE : 1);
+  const pace = tactics.pace;
   const motion = (ms, step) => stage.motion(ms * pace(), step);
   const pause = (ms) => stage.pause(ms * pace());
 
@@ -90,8 +89,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   // needed: 함께 보여야 하는 칸
   function lookAt(cell, zoom = ZOOM_CLOSE, needed = [cell]) {
-    if (follow) return stage.focus(cell, zoom);
-    return needed.every(stage.shows) ? Promise.resolve() : stage.focus(cell);
+    if (follow) return stage.focus(cell, zoom, pace());
+    return needed.every(stage.shows) ? Promise.resolve() : stage.focus(cell, undefined, pace());
   }
 
   // ---- 화면 표시
@@ -240,6 +239,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   function setMode(next) {
     mode = next;
+    tactics.syncSpeed(auto);
     command.hide();
     SHOW[mode.name](mode);
     tactics.update(mode.name, mode.unit && typeof mode.unit === 'object' ? mode.unit : null);
@@ -322,7 +322,14 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   async function act(id, action) {
     setMode({ name: 'busy' });
     await playAction(id, action);
-    if (!finishIfOver()) setMode({ name: 'idle' });
+    if (finishIfOver()) return;
+    // 먼저 행동을 저장한다. 자동 선택은 명령이나 턴 종료를 확정하지 않는다.
+    setMode({ name: 'idle' });
+    if (tactics.advance()) {
+      const at = state.units.findIndex(u => u.id === id);
+      const next = [...state.units.slice(at+1), ...state.units.slice(0,at)].find(u => canAct(state,u));
+      if (next) select(next);
+    }
   }
 
   function askEnd() {
@@ -666,6 +673,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     } else if (event.key === '+' || event.key === '=') stage.zoomBy(1);
     else if (event.key === '-') stage.zoomBy(-1);
     else if (event.key === 'Escape') cancel();
+    else if (event.code === 'KeyV' && !event.repeat) tactics.cycle();
+    else if (event.code === 'KeyN' && !event.repeat &&
+      (mode.name === 'idle' || (mode.name === 'unit' && !getUnit(state, mode.unit).movedFrom))) selectNext();
     else return;
     event.preventDefault();
   });
