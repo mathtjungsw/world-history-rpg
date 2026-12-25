@@ -123,6 +123,8 @@ export const INK = {
   // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
   catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
   poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
+  // 완안아골타 편. 서리 같은 흰빛의 완안부
+  wanyan: ramp('1a2430 4a5a6c 8498aa b8c8d4 dfe8ee fafdff'),
   // 이원호 편. 흰 옷을 입은 서하, 주홍 옷의 북송
   tangut: ramp('2a1418 6a5a5a a89a92 d8ccbe efe6d8 fffaf0'),
   dasong: ramp('34080a 6a1410 a82a18 dc4a28 f4825a fcc4a6'),

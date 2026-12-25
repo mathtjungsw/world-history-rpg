@@ -27,11 +27,11 @@ const locksOf = (x, y) => (Math.floor(x * 1.4 + y * 0.6) % 3 === 0 ? -0.9 : 0.3)
 
 // ---- 사람
 
-const collar = (p, a, trim = C) => p.paint(curve([a(-3, -17), a(0, -15.2), a(3, -17), a(2.4, -15), a(0, -13.6), a(-2.4, -15)]), trim, { tone: 0.7 });
-const beltOf = (p, a, s, ink = G) => p.paint(limb(...a(-3.7, -10), 0.7 * s, ...a(3.7, -10), 0.7 * s), ink, { tone: 0.8 });
-const plates = (p, x, yy, s, metal) => { const a = at(x, yy, s); p.paint(curve([a(-3.6, -16.4), a(3.6, -16.4), a(3.4, -8.8), a(-3.4, -8.8)]), metal, { tone: 0.8, detail: (u, v) => (Math.floor((v - yy) / s * 1.1 + 60) % 2 === 0 || Math.floor((u - x) / s * 1.1 + 60) % 3 === 0 ? -0.8 : 0.4) }); beltOf(p, a, s, L); };
+export const collar = (p, a, trim = C) => p.paint(curve([a(-3, -17), a(0, -15.2), a(3, -17), a(2.4, -15), a(0, -13.6), a(-2.4, -15)]), trim, { tone: 0.7 });
+export const beltOf = (p, a, s, ink = G) => p.paint(limb(...a(-3.7, -10), 0.7 * s, ...a(3.7, -10), 0.7 * s), ink, { tone: 0.8 });
+export const plates = (p, x, yy, s, metal) => { const a = at(x, yy, s); p.paint(curve([a(-3.6, -16.4), a(3.6, -16.4), a(3.4, -8.8), a(-3.4, -8.8)]), metal, { tone: 0.8, detail: (u, v) => (Math.floor((v - yy) / s * 1.1 + 60) % 2 === 0 || Math.floor((u - x) / s * 1.1 + 60) % 3 === 0 ? -0.8 : 0.4) }); beltOf(p, a, s, L); };
 // 매끈하게 민 머리. person이 그린 머리카락 결을 덮는다
-const pate = (p, a, skin) => p.paint(curve([a(-3.7, -20.8), a(-3.9, -22.8), a(-2.7, -25), a(0, -25.8), a(2.7, -25), a(3.9, -22.8), a(3.7, -20.8), a(2.6, -21.4), a(0, -21.7), a(-2.6, -21.4)]), skin, { tone: 0.75, contrast: 2.4, edge: false });
+export const pate = (p, a, skin) => p.paint(curve([a(-3.7, -20.8), a(-3.9, -22.8), a(-2.7, -25), a(0, -25.8), a(2.7, -25), a(3.9, -22.8), a(3.7, -20.8), a(2.6, -21.4), a(0, -21.7), a(-2.6, -21.4)]), skin, { tone: 0.75, contrast: 2.4, edge: false });
 // 정수리를 밀고 귀 앞에만 머리를 늘어뜨린 서하 사람. armor면 쇠 미늘 갑옷
 const xia = (p, x, y, s, ink = X, { armor = null, arms = null, beard = INK.hair, long = 0.8, trim = R, skin = T, hair = INK.hair, ring = G, ...more } = {}) => {
   const yy = y + sat(more, s), a = at(x, yy, s);
@@ -60,7 +60,7 @@ const li = (p, x, y, s, { young = false, ink = young ? R : W, crown = true, ...m
   if (!more.back) p.paint(curve([a(0, -29.4), a(1.3, -27.2), a(0, -25), a(-1.3, -27.2)]), G, { tone: 1.4 }).paint(ellipse(...a(0, -27.2), 0.5 * s, 0.7 * s), R, { tone: 1.4 });
 };
 // 두 날개가 옆으로 곧게 뻗은 복두를 쓴 송나라 벼슬아치
-const clerk = (p, x, y, s, ink = R, { beard = INK.hair, long = 1.4, skin = F, ...more } = {}) => {
+export const clerk = (p, x, y, s, ink = R, { beard = INK.hair, long = 1.4, skin = F, ...more } = {}) => {
   const yy = y + sat(more, s), a = at(x, yy, s);
   person(p, x, y, s, ink, { hat: beard ?? INK.hair, skin, robe: true, tone: 0.5, ...more, wear: () => { if (!more.back) { collar(p, a, C); beltOf(p, a, s, B); } } });
   if (beard && !more.back) chinBeard(p, x, yy, s, beard, long);
@@ -75,13 +75,13 @@ const song = (p, x, y, s, { ink = M, arms = 'spear', metal = I, plume = R, beard
   if (arms === 'sword') saber(p, ...a(5, -10), ...a(10, -25), s);
 };
 // 앞머리를 밀고 털옷을 입은 거란 사람. crown이면 털모자
-const liao = (p, x, y, s, { ink = O, crown = null, armor = null, ...more } = {}) => {
+export const liao = (p, x, y, s, { ink = O, crown = null, armor = null, ...more } = {}) => {
   const a = at(x, y + sat(more, s), s); xia(p, x, y, s, ink, { trim: H, ring: A, armor, ...more });
   if (!more.back && !armor) p.paint(curve([a(-4, -16.4), a(0, -14.4), a(4, -16.4), a(3.4, -13.6), a(0, -12.4), a(-3.4, -13.6)]), H, { tone: 0.8 });
   if (crown) p.paint(curve([a(-3.7, -23.4), a(-3, -27.6), a(0, -29), a(3, -27.6), a(3.7, -23.4)]), crown, { tone: 0.9 }).paint(curve([a(-4.7, -21.8), a(-4.5, -24.6), a(0, -25.6), a(4.5, -24.6), a(4.7, -21.8), a(0, -23)]), H, { tone: 0.8, detail: (u, v) => (noise(Math.floor(u * 2), Math.floor(v * 2), 3) - 0.5) * 2 }).paint(ellipse(...a(0, -27), 0.8 * s, 1 * s), G, { tone: 1.3 });
 };
-const lady = (p, x, y, s, ink, more = {}) => woman(p, x, y, s, ink, more);
-const queen = (p, x, y, s, ink, more = {}) => { lady(p, x, y, s, ink, more); const a = at(x, y, s); p.paint(curve([a(-3.4, -25), a(-3.2, -28), a(-1.6, -27), a(0, -31), a(1.6, -27), a(3.2, -28), a(3.4, -25), a(0, -26)]), G, { tone: 1.2 }); };
+export const lady = (p, x, y, s, ink, more = {}) => woman(p, x, y, s, ink, more);
+export const queen = (p, x, y, s, ink, more = {}) => { lady(p, x, y, s, ink, more); const a = at(x, y, s); p.paint(curve([a(-3.4, -25), a(-3.2, -28), a(-1.6, -27), a(0, -31), a(1.6, -27), a(3.2, -28), a(3.4, -25), a(0, -26)]), G, { tone: 1.2 }); };
 const crowd = (p, xs, y, s, more = {}) => xs.forEach((x, i) => commoner(p, x, y + (i % 2) * 2 * s, s, [D, V, K, J, A, Q][i % 6], { look: x < 48 ? 0.8 : -0.8, ...(i % 3 === 0 ? { pose: 'raise' } : {}), ...more }));
 const troop = (p, xs, y, s, more = {}) => xs.forEach((x, i) => xia(p, x, y + (i % 2) * 1.4 * s, s, X, { armor: I, arms: 'spear', beard: null, ...more }));
 const camp = (p, xs, y, s, more = {}) => xs.forEach((x, i) => song(p, x, y + (i % 2) * 1.4 * s, s, more));
@@ -91,27 +91,27 @@ const bend = (p, x, y, s, ink, side, skin = T) => { const a = (dx, dy) => [x + s
 
 // ---- 물건
 
-const canopy = (p, x, y, w, ink = A) => { p.paint(limb(x, y, 0.8, x, y + 44, 0.9), L, { tone: 0.7 }); p.paint(curve([[x - w, y + 5], [x - w * 0.6, y - 1], [x, y - 4], [x + w * 0.6, y - 1], [x + w, y + 5], [x, y + 3]]), ink, { tone: 0.7, detail: (u) => (Math.floor((u - x) / w * 5 + 20) % 2 ? -0.5 : 0.3) }); for (let i = -3; i <= 3; i += 1) p.paint(limb(x + i * w * 0.3, y + 4, 0.5, x + i * w * 0.3, y + 7, 0.4), G, { tone: 1 }); };
+export const canopy = (p, x, y, w, ink = A) => { p.paint(limb(x, y, 0.8, x, y + 44, 0.9), L, { tone: 0.7 }); p.paint(curve([[x - w, y + 5], [x - w * 0.6, y - 1], [x, y - 4], [x + w * 0.6, y - 1], [x + w, y + 5], [x, y + 3]]), ink, { tone: 0.7, detail: (u) => (Math.floor((u - x) / w * 5 + 20) % 2 ? -0.5 : 0.3) }); for (let i = -3; i <= 3; i += 1) p.paint(limb(x + i * w * 0.3, y + 4, 0.5, x + i * w * 0.3, y + 7, 0.4), G, { tone: 1 }); };
 const helan = (p, y, tone = 0) => {
   ridge(p, INK.far, y, 24, 11, tone + 0.3);
   const line = (seed, tall) => Array.from({ length: 33 }, (_, i) => [i * 3, y + 3 - tall * (0.35 + cloud(i * 3, 10, 17, seed) * 0.8 + (noise(i, 3, seed) - 0.5) * 0.22 + (i % 2 ? 0.1 : 0))]);
   for (const [seed, tall, ink, t] of [[5, 24, INK.far, -0.1], [8, 14, K, 0]]) p.paint(shape([[-2, y + 12], ...line(seed, tall), [98, y + 12]], { round: 0 }), ink, { tone: tone + t, detail: (u, v) => (Math.floor(u * 0.45 + v * 0.8 + cloud(u, v, 6, seed) * 5) % 4 === 0 ? -1 : 0.2) + (cloud(u, v, 5, 6) - 0.5) });
 };
-const curtain = (p, x, y, w, h, ink = R, tone = 0) => p.paint(shape([[x, y], [x + w, y], [x + w + 1, y + h], [x - 1, y + h]], { round: 0 }), ink, { tone: tone + 0.3, detail: (u) => Math.sin(u * 1.3) * 0.9 });
-const wallOf = (p, y, h, { from = 0, to = SIZE, tone = 0, ink = INK.adobe } = {}) => { p.paint(flat(from, y, to - from, h), ink, { tone: tone + 0.2, detail: (u, v) => (Math.floor(v) % 6 === 0 ? -0.8 : 0) + (cloud(u, v, 8, 4) - 0.5) }); for (let x = from; x < to - 3; x += 8) p.paint(flat(x, y - 4, 5, 5), ink, { tone: tone + 0.5 }); };
+export const curtain = (p, x, y, w, h, ink = R, tone = 0) => p.paint(shape([[x, y], [x + w, y], [x + w + 1, y + h], [x - 1, y + h]], { round: 0 }), ink, { tone: tone + 0.3, detail: (u) => Math.sin(u * 1.3) * 0.9 });
+export const wallOf = (p, y, h, { from = 0, to = SIZE, tone = 0, ink = INK.adobe } = {}) => { p.paint(flat(from, y, to - from, h), ink, { tone: tone + 0.2, detail: (u, v) => (Math.floor(v) % 6 === 0 ? -0.8 : 0) + (cloud(u, v, 8, 4) - 0.5) }); for (let x = from; x < to - 3; x += 8) p.paint(flat(x, y - 4, 5, 5), ink, { tone: tone + 0.5 }); };
 const bed = (p, x, y, w, ink = Y) => { p.paint(flat(x, y, w, 6), L, { tone: 0.7 }); for (const d of [1, w - 4]) p.paint(flat(x + d, y + 6, 3, 7), L, { tone: 0 }); p.paint(flat(x + 1, y - 3.4, w - 2, 4), ink, { tone: 0.6 }); };
-const rug = (p, y, ink = R) => p.paint(shape([[16, y], [80, y], [92, 96], [4, 96]], { round: 0 }), ink, { tone: 0, detail: (x, v) => (Math.floor(x + v) % 12 === 0 || Math.floor(x - v + 96) % 12 === 0 ? 0.9 : 0) });
+export const rug = (p, y, ink = R) => p.paint(shape([[16, y], [80, y], [92, 96], [4, 96]], { round: 0 }), ink, { tone: 0, detail: (x, v) => (Math.floor(x + v) % 12 === 0 || Math.floor(x - v + 96) % 12 === 0 ? 0.9 : 0) });
 // 네모반듯하고 획이 많은 서하 글자
 const glyph = (p, x, y, s, ink = B, k = 0) => { const l = (a, b, c, d) => p.line(ink, 1, x + a * s, y + b * s, x + c * s, y + d * s, 0.2 * s + 0.35), on = (n) => (k * 7 + n * 5 + Math.floor(k / 3) * n) % 3 !== 0; l(0, 0.7, 4.4, 0.7); l(0.5, 1, 0.2, 5); if (on(1)) l(2.2, 0, 2.2, 5); else { l(2.4, 0, 2.4, 2.4); l(2.4, 2.8, 1.2, 5); l(2.6, 2.8, 4.4, 5); } if (on(2)) l(0.3, 2.5, 4.3, 2.5); if (on(3)) { l(4, 0.8, 4, 5); l(1.2, 4.7, 4, 4.7); } if (on(4)) l(1.2, 3.7, 3.4, 3.7); if (on(5)) l(3.2, 0, 3.2, 2.4); if (!on(6)) l(1.1, 0, 1.1, 2.4); };
 const script = (p, x, y, w, h, s = 1.2, ink = C) => { p.paint(shape([[x, y], [x + w, y - 0.6], [x + w, y + h - 0.6], [x, y + h]], { round: 0.02 }), ink, { tone: 1 }); let k = 0; for (let v = y + 1.6; v + 5 * s < y + h; v += 6.4 * s) for (let u = x + 1.6; u + 4.4 * s < x + w; u += 5.8 * s) glyph(p, u, v, s, B, k += 1); };
-const books = (p, x, y, n) => { for (let i = 0; i < n; i += 1) p.paint(flat(x + (i % 2), y - i * 2.6, 11, 2.4), [A, J, V, N][i % 4], { tone: 0.5 }).paint(flat(x + 9 + (i % 2), y - i * 2.6 + 0.4, 2, 1.6), C, { tone: 1 }); };
+export const books = (p, x, y, n) => { for (let i = 0; i < n; i += 1) p.paint(flat(x + (i % 2), y - i * 2.6, 11, 2.4), [A, J, V, N][i % 4], { tone: 0.5 }).paint(flat(x + 9 + (i % 2), y - i * 2.6 + 0.4, 2, 1.6), C, { tone: 1 }); };
 const lute = (p, x, y, s) => p.paint(ellipse(x, y, 4 * s, 5 * s), J, { tone: 0.9 }).paint(limb(x, y - 4 * s, 0.9 * s, x + 2 * s, y - 13 * s, 0.7 * s), L, { tone: 0.6 }).paint(limb(x + 2 * s, y - 13 * s, 0.9 * s, x + 4 * s, y - 14 * s, 0.6 * s), B, { tone: 0.8 }).line(C, 3, x, y + 3 * s, x + 1.6 * s, y - 12 * s, 0.6);
 const sheep = (p, x, y, s, ink = C) => { for (const d of [-3, -1.4, 2, 3.4]) p.paint(limb(x + d * s, y - 3 * s, 0.6 * s, x + d * s, y, 0.5 * s), INK.umber, { tone: 0 }); p.paint(ellipse(x, y - 5 * s, 5.4 * s, 3.4 * s), ink, { tone: 0.7, detail: (u, v) => (noise(Math.floor(u), Math.floor(v), 2) - 0.5) * 2 }).paint(ellipse(x + 5.4 * s, y - 6.6 * s, 2.2 * s, 1.7 * s, 20), INK.umber, { tone: 0.6 }).paint(ellipse(x + 3.8 * s, y - 7.8 * s, 1.1 * s, 0.6 * s), INK.umber, { tone: 0.3 }); };
 const mouse = (p, x, y, s, side = 1) => p.paint(ellipse(x, y, 2.6 * s, 1.5 * s), INK.ginger, { tone: 0.8 }).paint(ellipse(x + side * 2.4 * s, y - 0.4 * s, 1.2 * s, 1 * s), INK.ginger, { tone: 1.1 }).paint(ellipse(x + side * 1.8 * s, y - 1.5 * s, 0.6 * s, 0.6 * s), INK.ginger, { tone: 0.4 }).line(L, 2, x - side * 2.4 * s, y + 0.4, x - side * 5 * s, y - 0.8 * s, 0.6);
 const skull = (p, x, y, s) => p.paint(curve([[x - 3.6 * s, y - 3 * s], [x + 3.6 * s, y - 3 * s], [x + 3 * s, y + 0.6 * s], [x + 1.4 * s, y + 2 * s], [x - 1.4 * s, y + 2 * s], [x - 3 * s, y + 0.6 * s]]), C, { tone: 0.9 }).paint(ellipse(x, y - 3 * s, 3.7 * s, 1 * s), G, { tone: 1.2 }).paint(ellipse(x, y - 3 * s, 2.8 * s, 0.6 * s), J, { tone: 0.6 }).paint(ellipse(x - 1.3 * s, y - 0.4 * s, 0.9 * s, 1 * s), B, { tone: 0 }).paint(ellipse(x + 1.3 * s, y - 0.4 * s, 0.9 * s, 1 * s), B, { tone: 0 });
 const stupa = (p, x, y, s, tone = 0) => { for (const [d, w, h] of [[0, 9, 5], [-5, 7.6, 9], [-14, 6.6, 8], [-22, 5.6, 7.4], [-29.4, 4.6, 6.6], [-36, 3.6, 6]]) p.paint(flat(x - w * s, y + (d - h) * s, w * 2 * s, h * s), INK.adobe, { tone: tone + 0.4, detail: (u) => (Math.abs(u - x) < 1.2 * s && d < 0 ? -2 : 0) }).paint(flat(x - (w + 1) * s, y + (d - h) * s, (w + 1) * 2 * s, 1.4 * s), L, { tone: tone + 0.6 }); p.paint(shape([[x - 2.4 * s, y - 42 * s], [x + 2.4 * s, y - 42 * s], [x, y - 52 * s]], { round: 0.2 }), G, { tone: tone + 1 }); };
 const tomb = (p, x, y, s, tone = 0) => p.paint(curve([[x - 12 * s, y], [x - 9.6 * s, y - 9 * s], [x - 6 * s, y - 17 * s], [x - 1.4 * s, y - 23 * s], [x + 1.8 * s, y - 23 * s], [x + 6 * s, y - 16 * s], [x + 9.4 * s, y - 9 * s], [x + 12 * s, y]]), INK.adobe, { tone: tone + 0.3, detail: (u, v) => (Math.floor((y - v) / s) % 5 === 0 ? -0.9 : 0) + (cloud(u, v, 4, 3) - 0.5) * 1.6 + (u > x + 2 * s ? -0.6 : 0.2) });
-const sling = (p, x, y, s) => { for (const [a, b] of [[-5, -1.6], [5, 1.6]]) p.paint(limb(x + a * s, y, 0.9 * s, x + b * s, y - 13 * s, 0.8 * s), L, { tone: 0.6 }); p.paint(limb(x - 11 * s, y - 9 * s, 0.9 * s, x + 13 * s, y - 20 * s, 0.7 * s), Q, { tone: 0.9 }).paint(ellipse(x + 14 * s, y - 20 * s, 2.4 * s, 2 * s), L, { tone: 0.5 }).paint(ellipse(x + 14 * s, y - 21.6 * s, 1.9 * s, 1.8 * s), K, { tone: 1.1 }); };
+export const sling = (p, x, y, s) => { for (const [a, b] of [[-5, -1.6], [5, 1.6]]) p.paint(limb(x + a * s, y, 0.9 * s, x + b * s, y - 13 * s, 0.8 * s), L, { tone: 0.6 }); p.paint(limb(x - 11 * s, y - 9 * s, 0.9 * s, x + 13 * s, y - 20 * s, 0.7 * s), Q, { tone: 0.9 }).paint(ellipse(x + 14 * s, y - 20 * s, 2.4 * s, 2 * s), L, { tone: 0.5 }).paint(ellipse(x + 14 * s, y - 21.6 * s, 1.9 * s, 1.8 * s), K, { tone: 1.1 }); };
 
 export const LIYUANHAO = {
   // 변방의 시장. 푸른 일산과 두 깃발 앞의 붉은 옷 젊은이, 기둥 뒤에서 붓을 든 화가

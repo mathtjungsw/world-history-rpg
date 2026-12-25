@@ -84,11 +84,11 @@ const coiled = (cloth = O, gem = G) => (p) => {
   p.paint(ellipse(48, 18, 4, 4.4), gem, { tone: 1.2 });
 };
 // 앞머리를 밀고 양쪽 귀밑머리만 늘어뜨린 거란의 머리
-const khitanLocks = (tie = M) => (p, team, skin) => {
+export const khitanLocks = (tie = M) => (p, team, skin) => {
   p.paint(curve([[27, 38], [27, 23], [36, 12], [48, 9], [60, 12], [69, 23], [69, 38], [61, 27], [48, 23], [35, 27]]), skin, { tone: -0.2 });
   each((side) => p.paint(curve([[48 + side * 18, 21], [48 + side * 26, 26], [48 + side * 31, 48], [48 + side * 32, 76], [48 + side * 27, 80], [48 + side * 25, 52]]), INK.hair, { tone: side < 0 ? 0.7 : 0.3, detail: strands }).paint(limb(48 + side * 26, 72, 2, 48 + side * 33, 72, 2), tie, { tone: 1 }));
 };
-const khitanHat = (cloth = M, fur = H, gem = G) => (p, team, skin) => { khitanLocks(gem)(p, team, skin); p.paint(curve([[26, 30], [28, 12], [40, 3], [56, 3], [68, 12], [70, 30], [48, 23]]), cloth, { tone: 0.8 }).paint(curve([[21, 35], [23, 24], [48, 17], [73, 24], [75, 35], [48, 29]]), fur, { tone: 0.8, detail: pelt }).paint(ellipse(48, 12, 4, 4.6), gem, { tone: 1.2 }); };
+export const khitanHat = (cloth = M, fur = H, gem = G) => (p, team, skin) => { khitanLocks(gem)(p, team, skin); p.paint(curve([[26, 30], [28, 12], [40, 3], [56, 3], [68, 12], [70, 30], [48, 23]]), cloth, { tone: 0.8 }).paint(curve([[21, 35], [23, 24], [48, 17], [73, 24], [75, 35], [48, 29]]), fur, { tone: 0.8, detail: pelt }).paint(ellipse(48, 12, 4, 4.6), gem, { tone: 1.2 }); };
 // 머리를 풀고 구리 가면을 쓴 적청. 가면은 이마와 뺨을 덮고 눈과 입은 드러난다
 const bronzeMask = (p) => {
   p.paint(curve([[25, 50], [18, 30], [24, 10], [38, 0], [58, 0], [72, 10], [78, 30], [71, 50], [68, 30], [48, 20], [28, 30]]), INK.hair, { tone: 0.6, detail: strands });

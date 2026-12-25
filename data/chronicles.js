@@ -58,6 +58,7 @@ import { steps as qijiguangSteps } from './scenario-qijiguang.js';
 import { steps as liuyuSteps } from './scenario-liuyu.js';
 import { steps as guoziyiSteps } from './scenario-guoziyi.js';
 import { steps as liyuanhaoSteps } from './scenario-liyuanhao.js';
+import { steps as agudaSteps } from './scenario-aguda.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -910,5 +911,19 @@ export const chronicles = [
     note: '스물여섯에 감주를 덮친 젊은이가 머리를 깎고 글자를 만들고 황제가 되어, 삼천구와 호수천, 정천채에서 송나라를 꺾고 하곡의 모래바람 속에서 요나라 황제까지 물리치기까지. 싸움과 말은 『송사』와 『요사』, 『서하서사』를 따랐다. 묘우성의 학살과 어머니 집안의 죽음, 충신을 의심해 죽인 일, 아들의 신부를 빼앗은 일도 담았다. 조위의 그림은 『몽계필담』의 전승이고, 양치기와 글자를 배우는 아이, 인주의 우물지기는 지은 사람이다.',
     saveKey: 'yeoljeon-liyuanhao',
     steps: liyuanhaoSteps,
+  },
+  {
+    id: 'aguda',
+    name: '완안아골타',
+    years: '1068~1123년',
+    life: [1068, 1123],
+    home: { name: '래류수', lon: 125.8, lat: 45.2, region: 'china' },
+    era: '11~12세기, 요나라에 맞서 일어난 여진',
+    place: '만주의 숲과 혼동강, 황룡부, 상경, 연경',
+    about: '이천오백 명으로 일어나 요나라를 무너뜨리고 금나라를 세운 태조.',
+    side: 'wanyan',
+    note: '까마귀 세 마리를 맞힌 아이가 여진의 부족들을 하나로 묶고, 요나라 임금 앞에서 춤추기를 거절한 뒤 이천오백 명으로 일어나 출하점과 달로고성, 호보답강에서 이기고 연경에 들어가기까지. 싸움과 말은 『금사』와 『요사』를 따랐고, 송나라 사신이 본 모습은 『삼조북맹회편』에서 가져왔다. 영강주의 학살과 불탄 요나라의 능묘, 빈 성으로 돌려준 연경도 담았다. 쌍륙판의 칼은 『송막기문』의 전승이고, 무당과 매꾼, 빚진 아버지와 연경의 아낙은 지은 사람이다.',
+    saveKey: 'yeoljeon-aguda',
+    steps: agudaSteps,
   },
 ];

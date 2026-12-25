@@ -7,6 +7,7 @@ import { curve, ellipse, limb, shape } from './pixels.js';
 import { gun } from './units-modern.js';
 import { arm, body, cape, drawnBow, face, horse, legs, scales } from './unit-parts.js';
 import { chariot, tanned } from './units-nile.js';
+import { plait, ring } from './units-aguda.js';
 
 // 열전의 주인공은 병과가 같아도 전투에서 한눈에 알아보게 따로 그린다. 초상화의 차림새를 따르고, 생김새는 게임용 각색이다.
 // draw: 땅에서 싸우는 모습, bust: 배 위에 올라선 윗몸, flag: 대장선에 다는 깃발
@@ -1466,6 +1467,49 @@ function liuyu(p, team) {
   arm(p, team, [36, 53], [55, 65]);
   arm(p, team, [62, 53], [67, 54]);
   for (const [x, y] of [[40, 57], [64, 57]]) p.paint(ellipse(x, y, 4.2, 4.2), INK.steel, { tone: 1 });
+}
+
+// ---- 완안아골타: 금빛 꼭대기에 흰 담비 털을 두른 모자와 뒤로 늘인 꼬리, 색실로 묶은 땋은 머리, 금빛 비늘 위의 흰 겉옷, 멀리 쏘는 활, 붉은 얼룩이 섞인 흰 말
+// 흰 옷과 땋은 머리는 『대금국지』, 삼백이십 걸음을 넘긴 활과 붉은 얼룩의 흰 말은 『금사』 태조 본기에 나온다. 모자와 갑옷의 모양은 게임용 각색이다.
+
+const agFur = (x, y) => ((Math.floor(x * 0.7) * 3 + Math.floor(y * 0.7) * 5) % 7 < 2 ? -1 : 0.4);
+function agudaHead(p) {
+  p.paint(curve([[34, 12], [20, 10], [8, 20], [2, 36], [4, 52], [12, 46], [17, 33], [27, 26], [36, 24]]), INK.snow, { tone: 0.8, detail: agFur }).paint(curve([[2, 42], [14, 40], [5, 57]]), INK.black, { tone: 0.8 });
+  plait(p);
+  p.paint(limb(33, 27, 4, 33, 41, 3), INK.hair, { tone: 0.4 });
+  face(p);
+  p.paint(limb(44, 29, 2.1, 53, 31.4, 1.7), INK.hair, { tone: 0.3 }).paint(limb(58, 31.4, 1.7, 65, 28.4, 2.1), INK.hair, { tone: 0.3 });
+  p.paint(curve([[35, 37], [40, 44], [50, 47], [60, 46], [67, 40], [66, 50], [60, 59], [50, 60], [39, 51]]), INK.hair, { tone: 0.4, detail: (x) => (Math.floor(x) % 4 === 0 ? -0.8 : 0.3) }).paint(limb(47, 43, 1.8, 65, 43, 1.7), INK.hair, { tone: 0.6 });
+  p.paint(curve([[31, 21], [33, 6], [42, -4], [51, -6], [60, -3], [66, 6], [68, 18], [48, 16]]), INK.bronze, { tone: 0.7, detail: (x) => (Math.floor(x) % 9 === 0 ? -1.2 : 0.2) });
+  p.paint(curve([[23, 31], [25, 19], [36, 13], [52, 11], [66, 12], [73, 18], [74, 27], [62, 24], [48, 25], [34, 29]]), INK.snow, { tone: 1, detail: agFur });
+  p.paint(ellipse(56, 5, 4, 4.4), INK.snow, { tone: 1 }).paint(ellipse(56, 5, 2.4, 2.8), INK.rome, { tone: 1.3 });
+  ring(p);
+}
+function agudaBody(p) {
+  p.paint(curve([[33, 63], [63, 63], [70, 80], [48, 83], [26, 80]]), INK.snow, { tone: 0.5, detail: (x) => (Math.floor(x) % 8 === 0 ? -1.1 : 0.1) }).paint(limb(27, 79, 2, 69, 79, 2), INK.rome, { tone: 0.9 });
+  p.paint(curve([[35, 47], [61, 47], [67, 58], [65, 71], [31, 71], [30, 57]]), INK.snow, { tone: 0.8 });
+  // 왼쪽으로 여민 겉옷 사이로 보이는 금빛 비늘
+  p.paint(curve([[44, 47], [61, 47], [66, 58], [64, 68], [55, 68]]), INK.bronze, { tone: 0.9, detail: scales }).paint(limb(43, 48, 2, 56, 68, 2), INK.rome, { tone: 1 });
+  p.paint(limb(32, 68, 2.8, 64, 68, 2.8), INK.leather, { tone: 0.8 }).paint(ellipse(48, 68, 4, 3.4), INK.bronze, { tone: 1.3 });
+  p.paint(curve([[30, 49], [38, 44], [48, 48], [60, 44], [66, 49], [58, 54], [48, 53], [37, 55]]), INK.hide, { tone: 0.8, detail: agFur });
+}
+function aguda(p) {
+  horse(p, INK.rome, INK.snow, { mane: INK.ginger, cloth: INK.rome, socks: INK.ginger });
+  // 흰 털에 섞인 붉은 얼룩
+  for (const [x, y, w, h] of [[29, 63, 5, 3.6], [38, 74, 4, 3], [24, 70, 2.8, 2.4], [62, 72, 3.4, 2.6], [75, 47, 2.8, 2.2]]) p.paint(ellipse(x, y, w, h), INK.ginger, { tone: 0.8, edge: false });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.4, 2.6), INK.bronze, { tone: 1.2 });
+  p.paint(limb(27, 44, 4.6, 33, 59, 4), INK.leather, { tone: 0.6 }).paint(limb(26, 43, 4.6, 29, 42, 4.6), INK.bronze, { tone: 0.9 });
+  for (const [x, y] of [[23, 32], [27, 30], [31, 32]]) p.line(INK.leather, 3, x, y, x + 1, y + 9, 1).paint(ellipse(x, y, 2, 3.4), INK.rome, { tone: 1 });
+  p.place(0.76, 4, 1);
+  agudaBody(p);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.snow, { tone: 0.6 }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.leather, { tone: 0.7 }).paint(ellipse(52, 68, 5.6, 3.2), INK.leather, { tone: 0.9 });
+  p.place(0.74, 5, 6);
+  agudaHead(p);
+  p.place();
+  const [x, y] = drawnBow(p, 82, 31, -16, { size: 1.12, wood: INK.jujube, tips: INK.snow });
+  p.paint(limb(36, 43, 4.8, x, y, 3.8), INK.snow, { tone: 0.6 }).paint(ellipse(x, y, 3.4, 3.2), INK.skin, { tone: 0.4 }).paint(ellipse(x + 1, y - 1, 1.6, 1.8), INK.bronze, { tone: 1.2 });
+  p.paint(limb(53, 43, 4.6, 74, 35, 3.6), INK.snow, { tone: 0.9 }).paint(limb(71, 36, 4, 74, 35, 3.8), INK.hide, { tone: 0.8 }).paint(ellipse(80, 33, 3.4, 3.3), INK.skin, { tone: 0.5 });
 }
 
 // ---- 이원호: 붉은 안을 댄 흰 모전 관과 뒤로 늘어진 붉은 매듭 끈, 흰 소매 좁은 옷과 금 허리띠, 큰 귀고리, 높이 든 굽은 칼, 붉은 술을 단 검은 말
@@ -2999,6 +3043,15 @@ export const HEROES = {
     },
     // 그가 세운 나라 이름 송(宋)
     flag: { ink: INK.beifu, edge: INK.rome, mark: ['....#....', '#########', '#...#...#', '....#....', '.#######.', '....#....', '...###...', '..#.#.#..', '.#..#..#.', '#...#...#', '....#....'] },
+  },
+  aguda: {
+    draw: aguda,
+    bust(p) {
+      agudaBody(p);
+      agudaHead(p);
+    },
+    // 그가 세운 나라 이름 금(金)
+    flag: { ink: INK.black, edge: INK.bronze, mark: ['....#....', '...#.#...', '..#...#..', '.#.....#.', '#.#####.#', '....#....', '.#######.', '....#....', '.#..#..#.', '..#.#.#..', '#########'] },
   },
   liyuanhao: {
     draw: liyuanhao,
