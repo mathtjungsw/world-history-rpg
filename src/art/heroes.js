@@ -1468,6 +1468,49 @@ function liuyu(p, team) {
   for (const [x, y] of [[40, 57], [64, 57]]) p.paint(ellipse(x, y, 4.2, 4.2), INK.steel, { tone: 1 });
 }
 
+// ---- 곽자의: 투구를 안장에 걸고 검은 복두만 쓴 흰 수염의 노장, 둥근 거울 쇠를 단 명광개와 어깨에서 날리는 자줏빛 전포, 높이 든 말채찍, 흰 갈기의 밤색 말
+// 투구를 벗고 나아간 일과 말채찍은 『자치통감』의 경양 이야기에 나온다. 전포와 말의 빛깔은 게임용 각색이다.
+
+const guoWhite = (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.4);
+function guoziyiHead(p) {
+  // 뒤로 늘어진 복두의 두 끝
+  p.paint(curve([[33, 22], [22, 22], [10, 30], [4, 42], [14, 38], [24, 33], [35, 31]]), INK.black, { tone: 0.8 }).paint(curve([[33, 26], [24, 34], [18, 48], [26, 45], [36, 34]]), INK.black, { tone: 0.3 });
+  p.paint(limb(33, 27, 4, 33, 37, 3), INK.silver, { tone: 0.5, detail: guoWhite });
+  face(p);
+  for (const x of [46, 58]) p.paint(limb(x - 2, 30, 1.8, x + 5, 31, 1.4), INK.silver, { tone: 1.2 });
+  p.paint(curve([[36, 40], [45, 44], [55, 43], [66, 38], [65, 52], [60, 66], [53, 74], [46, 62], [40, 52]]), INK.silver, { tone: 0.9, detail: guoWhite });
+  p.paint(limb(50, 43, 2, 42, 50, 1.4), INK.snow, { tone: 1.2 }).paint(limb(57, 43, 2, 65, 49, 1.4), INK.snow, { tone: 1.2 });
+  p.paint(curve([[29, 27], [30, 15], [39, 8], [60, 7], [67, 15], [68, 25], [48, 21]]), INK.black, { tone: 1.1 });
+  p.paint(ellipse(41, 6, 8, 7), INK.black, { tone: 1.4 }).paint(ellipse(54, 4, 9, 7.6), INK.black, { tone: 1 }).paint(limb(29, 26, 2, 68, 23, 2), INK.bronze, { tone: 1.1 });
+}
+function guoziyiBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [69, 79], [48, 82], [27, 79]]), team, { tone: 0.3, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.1) });
+  p.paint(curve([[35, 47], [61, 47], [67, 58], [65, 71], [31, 71], [30, 57]]), INK.steel, { tone: 0.8, detail: scales });
+  for (const x of [41, 56]) p.paint(ellipse(x, 57, 6.4, 6), INK.bronze, { tone: 0.9 }).paint(ellipse(x, 57, 4, 3.6), INK.snow, { tone: 1.2 });
+  p.paint(limb(48, 48, 1.8, 48, 68, 1.8), team, { tone: 0.6 }).paint(limb(32, 68, 2.6, 64, 68, 2.6), INK.leather, { tone: 0.8 }).paint(ellipse(48, 68, 3.6, 3), INK.bronze, { tone: 1.2 });
+}
+const guoCloak = (p) => p.paint(curve([[42, 45], [28, 45], [14, 52], [2, 50], [-3, 60], [6, 64], [0, 74], [14, 76], [28, 72], [40, 62]]), INK.huanchu, { tone: 0.5, detail: plumeLine });
+const guoCollar = (p) => p.paint(curve([[31, 52], [36, 45], [48, 50], [62, 45], [66, 51], [58, 53], [48, 56], [38, 54]]), INK.huanchu, { tone: 1, detail: plumeLine });
+function guoziyi(p, team) {
+  horse(p, team, INK.leather, { mane: INK.cream, socks: INK.cream, cloth: INK.huanchu });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.4, 2.6), INK.bronze, { tone: 1.1 });
+  p.place(0.76, 4, 1);
+  guoCloak(p);
+  guoziyiBody(p, team);
+  guoCollar(p);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.steel, { tone: 0.6, detail: scales }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.leather, { tone: 0.7 }).paint(ellipse(52, 68, 5.6, 3.2), INK.black, { tone: 0.9 });
+  // 안장 뒤에 걸어 둔 투구
+  p.paint(ellipse(27, 58, 8, 8), INK.steel, { clip: (x, y) => y < 61, tone: 1.1, detail: (x) => (Math.floor(x) % 5 === 0 ? -1.2 : 0.2) }).paint(limb(19, 61, 1.8, 35, 61, 1.8), INK.bronze, { tone: 1.2 }).paint(curve([[27, 51], [22, 45], [28, 42], [32, 47]]), INK.rome, { tone: 1.1 });
+  p.place(0.74, 5, 6);
+  guoziyiHead(p);
+  p.place();
+  p.paint(limb(36, 43, 5, 46, 51, 4), INK.steel, { tone: 0.6, detail: scales }).paint(ellipse(47, 51, 3.4, 3.2), INK.skin, { tone: 0.5 });
+  // 높이 든 말채찍
+  p.paint(limb(73, 33, 1.8, 82, 10, 1.6), INK.bamboo, { tone: 0.9, detail: (x, y) => (Math.floor(y) % 5 === 0 ? -1.4 : 0.2) }).paint(curve([[81, 11], [87, 3], [95, 8], [94, 20], [89, 26], [91, 17], [89, 9], [84, 12]]), INK.leather, { tone: 0.7 }).paint(ellipse(73, 34, 2.4, 2.4), INK.rome, { tone: 1.1 });
+  p.paint(limb(53, 43, 4.8, 66, 43, 4), INK.steel, { tone: 0.8, detail: scales }).paint(limb(66, 43, 3.6, 72, 37, 3.4), INK.huanchu, { tone: 0.9 }).paint(ellipse(74, 35, 3.5, 3.3), INK.skin, { tone: 0.7 });
+}
+
 // ---- 척계광: 봉황 날개를 단 은빛 투구와 붉은 술, 푸른 안감을 댄 붉은 전포, 범 얼굴을 그린 등나무 방패(등패), 높이 든 긴 칼, 등에 꽂은 붉은 깃발
 // 등패와 긴 칼은 『기효신서』에 그려진 것이고, 투구와 전포는 게임용 각색이다.
 
@@ -2914,6 +2957,17 @@ export const HEROES = {
     },
     // 그가 세운 나라 이름 송(宋)
     flag: { ink: INK.beifu, edge: INK.rome, mark: ['....#....', '#########', '#...#...#', '....#....', '.#######.', '....#....', '...###...', '..#.#.#..', '.#..#..#.', '#...#...#', '....#....'] },
+  },
+  guoziyi: {
+    draw: guoziyi,
+    bust(p, team) {
+      guoCloak(p);
+      guoziyiBody(p, team);
+      guoCollar(p);
+      guoziyiHead(p);
+    },
+    // 그의 성 곽(郭)을 줄인 글자
+    flag: { ink: INK.huanchu, edge: INK.bronze, mark: ['..#..###.', '#####.#.#', '......#.#', '.###..##.', '.#.#..#.#', '.###..#.#', '......#.#', '.###..##.', '...#..#..', '#####.#..', '..##..#..'] },
   },
   qijiguang: {
     draw: qijiguang,

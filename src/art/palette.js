@@ -123,6 +123,10 @@ export const INK = {
   // 수보로프 편. 포툠킨이 바꾼 러시아 군복의 짙은 풀빛과 폴란드의 붉은 깃
   catherine: ramp('04261c 0a4632 12704e 24a074 6ccaa4 bcecd6'),
   poland: ramp('3c0420 700c3c a81c5c d84680 f08cb0 fcd2e0'),
+  // 곽자의 편. 연나라의 어두운 남보라, 회흘의 풀빛 모전, 토번의 검붉은 옻칠
+  dayan: ramp('12102a 26224e 443e80 6a62b0 9c96d6 d6d4f2'),
+  huihe: ramp('0a2a22 14493a 22705a 3c9a7e 7cc6ac c8eadc'),
+  tubo: ramp('300a12 5e1422 962438 c44a58 e08e92 f6d2d0'),
   // 유유 편. 북부군의 짙은 청록, 오두미도의 바랜 살굿빛, 환초의 자줏빛, 북위의 어두운 풀빛
   beifu: ramp('062028 0c3a46 14586a 217e94 52acc0 b2e2ec'),
   wudou: ramp('2e1c0c 573617 855828 b2803e d4aa6a f2dcb0'),

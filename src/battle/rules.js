@@ -204,6 +204,10 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 곽자의 편. 755~767년. 당나라는 이세민 편의 tang을 그대로 쓴다
+  dayan: { name: '연나라' }, // 안녹산과 안경서, 사사명의 군대
+  huihe: { name: '회흘' },
+  tubo: { name: '토번' },
   // 유유 편. 5세기 초 동진의 북부군과 그 적들. 남연의 선비는 후연(yan)의 차림을 그대로 쓴다
   beifu: { name: '북부군' },
   wudou: { name: '손은군' }, // 오두미도의 반란군. 뒤에는 노순군
