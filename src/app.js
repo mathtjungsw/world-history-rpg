@@ -13,7 +13,7 @@ import { createBattleScreen } from './ui/battle-screen.js';
 import { regionOf, showRegion, showTimeline, showWorld } from './ui/atlas.js';
 import { showChoices } from './ui/choices.js';
 import { createMusterScreen } from './ui/muster-screen.js';
-import { FILTERS, albumCards, drawWhenSeen, showProfile } from './ui/album-screen.js';
+import { FILTERS, findPeople, albumCards, drawWhenSeen, showProfile } from './ui/album-screen.js';
 import { createStoryScreen } from './ui/story-screen.js';
 
 const NO_STORAGE = '이 브라우저에서는 진행이 저장되지 않아요. 창을 닫으면 처음부터 시작해요.';
@@ -265,23 +265,70 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   let places = null; // 장수마다 나오는 전투. 도감을 처음 열 때 모은다
   let told = null; // 이야기에만 나오는 사람마다 나오는 이야기
 
-  function showAlbum(filter = 'all') {
+  function showAlbum(filter, prefs = { query: '', order: 'book' }) {
     places ??= appearances(books, officers);
     const owned = collection.all();
     told ??= tales(books, new Set(Object.keys(bios).filter((id) => !officers[id])));
     const list = [...listAlbum(album.all(), owned, places), ...listTold(album.heard(), told, people)];
-    const some = (id) => list.filter(FILTERS.find(([one]) => one === id)[2]);
-    const shown = some(filter);
+    const pending = books.filter(book => !owned[book.id]).map(book => ({
+      id: book.id, name: book.name, side: book.side, book, seen: [], pending: true,
+    }));
+    filter ??= list.length ? 'all' : 'pending';
+    const tabs = [...FILTERS, ['pending', '미영입']];
+    const some = id => id === 'pending' ? pending : list.filter(FILTERS.find(([key]) => id === key)[2]);
+    const pool = some(filter);
+    const panel = document.createElement('div');
+    panel.className = 'album-tools';
+    panel.innerHTML = `
+      <div class="album-count"><strong></strong><span></span></div>
+      <progress aria-label="주인공 영입 진행률"></progress>
+      <p></p>
+      <div class="album-search">
+        <input type="search" aria-label="도감 검색" placeholder="이름 · 열전 · 병과 검색">
+        <select aria-label="도감 정렬"><option value="book">열전순</option><option value="name">이름순</option></select>
+        <button type="button">초기화</button>
+      </div><output></output>`;
+    const el = key => panel.querySelector(key);
+    const count = books.length - pending.length;
+    el('strong').textContent = '주인공 영입  ' + count + ' / ' + books.length;
+    el('span').textContent = '도감 등록 ' + list.length + '명';
+    el('progress').max = books.length;
+    el('progress').value = count;
+    el('p').textContent = filter === 'pending' ? '주인공을 눌러 열전을 열어 보세요. 끝까지 진행하면 레벨 1로 영입해요.'
+      : '금빛 테두리는 내 장수예요. 인물을 누르면 능력과 만난 기록을 볼 수 있어요.';
+    const input = el('input'), sort = el('select');
+    if (!['pending','told'].includes(filter)) sort.add(new Option('레벨 높은 순','level'));
+    input.value = prefs.query;
+    sort.value = prefs.order;
+    if (!sort.value) sort.value = 'book';
+    function open(one) {
+      if (!one.pending) return showProfile(profile, one, officers, owned, bios);
+      const scroll = title.heading.closest('section').scrollTop;
+      showBook(one.book, () => {
+        showAlbum(filter, prefs);
+        title.heading.closest('section').scrollTop = scroll;
+      });
+    }
+    function render() {
+      prefs.query = input.value;
+      prefs.order = sort.value;
+      const found = findPeople(pool, officers, prefs.query, prefs.order);
+      el('output').textContent = found.length ? found.length + '명 표시 중' :
+        input.value ? '검색 결과가 없어요.' : filter === 'pending' ? '모든 주인공을 영입했어요.' : '아직 이 분류에 등록된 인물이 없어요.';
+      const cards = albumCards(found, { officers, books, open, grouped: sort.value === 'book' && filter !== 'pending' });
+      unwatch();
+      while (panel.nextSibling) panel.nextSibling.remove();
+      title.officers.append(...cards);
+      unwatch = drawWhenSeen(title.officers, 64);
+    }
+    input.oninput = sort.onchange = render;
+    el('button').onclick = () => { input.value = ''; sort.value = 'book'; render(); input.focus(); };
     showTitle({
-      heading: '장수 도감',
-      note: filter === 'owned' && list.length ? '열전을 끝까지 보면 그 주인공을 레벨 1로 얻어요. 끝낸 열전을 다시 하거나 다른 열전에 선택 장수로 데려가면 자라요.'
-        : list.length ? '색이 있는 장수가 내 장수예요. 회색은 함께 싸워 봤거나 적으로 만났거나 이야기에서 만난 사람이에요. 누르면 어떤 인물인지 볼 수 있어요.'
-        : '아직 만난 장수가 없어요. 전투를 하면 우리 편으로 싸운 장수와 적으로 만난 장수가 여기에 모여요.',
-      views: list.length ? FILTERS.map(([id, label]) => ({ label: `${label}\n${some(id).length}명`, on: id === filter, run: () => showAlbum(id) })) : [],
-      broad: true,
-      cards: albumCards(shown, { officers, books, open: (one) => showProfile(profile, one, officers, owned, bios) }),
+      layout: 'album', heading: '장수 도감', cards: [panel],
+      views: tabs.map(([id,label]) => ({ label: (id === 'all' ? '등록 인물' : label) + '\n' + some(id).length + '명', on: id === filter, run: () => showAlbum(id,prefs) })),
       items: [{ label: '뒤로', run: showHome }],
     });
+    render();
   }
 
   const reached = (record) => Boolean(record?.bonus.length) && record.bonus.every(({ done }) => done);
