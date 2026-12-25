@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "savedAt": 1700000000000,
+  "step": "leftCamp",
+  "roster": {},
+  "records": {},
+  "battle": {
+    "rows": [
+      "mm...f....mmm",
+      "m.........fmm",
+      ".ccc...f....m",
+      ".c...........",
+      ".c........f..",
+      ".ccc.........",
+      ".....f.......",
+      "f.........fmm",
+      "mm....f...mmm"
+    ],
+    "theme": "",
+    "build": "",
+    "sides": [
+      "baekje",
+      "silla"
+    ],
+    "side": "baekje",
+    "turn": 5,
+    "result": null,
+    "win": [
+      {
+        "type": "defeat",
+        "unit": "heumsun"
+      }
+    ],
+    "lose": [
+      {
+        "type": "defeat",
+        "unit": "gyebaek"
+      }
+    ],
+    "units": [
+      {
+        "id": "gyebaek",
+        "officer": "gyebaek",
+        "name": "계백",
+        "general": true,
+        "type": "spear",
+        "side": "baekje",
+        "x": 9,
+        "y": 3,
+        "level": 1,
+        "exp": 88,
+        "growth": {
+          "troops": 55,
+          "attack": 3,
+          "defense": 3,
+          "intellect": 1
+        },
+        "troops": 697,
+        "maxTroops": 1250,
+        "attack": 90,
+        "defense": 85,
+        "intellect": 82,
+        "tactics": {},
+        "ai": "advance",
+        "confused": false,
+        "movedFrom": null,
+        "acted": true
+      },
+      {
+        "id": "chungsang",
+        "officer": "chungsang",
+        "name": "충상",
+        "general": true,
+        "type": "infantry",
+        "side": "baekje",
+        "x": 8,
+        "y": 6,
+        "level": 1,
+        "exp": 69,
+        "growth": {
+          "troops": 55,
+          "attack": 3,
+          "defense": 3,
+          "intellect": 1
+        },
+        "troops": 784,
+        "maxTroops": 1100,
+        "attack": 81,
+        "defense": 79,
+        "intellect": 54,
+        "tactics": {},
+        "ai": "advance",
+        "confused": false,
+        "movedFrom": null,
+        "acted": false
+      },
+      {
+        "id": "boksin",
+        "officer": "boksin",
+        "name": "복신",
+        "general": true,
+        "type": "cavalry",
+        "side": "baekje",
+        "x": 10,
+        "y": 2,
+        "level": 1,
+        "exp": 32,
+        "growth": {
+          "troops": 50,
+          "attack": 4,
+          "defense": 2,
+          "intellect": 1
+        },
+        "troops": 0,
+        "maxTroops": 1000,
+        "attack": 85,
+        "defense": 73,
+        "intellect": 68,
+        "tactics": {},
+        "ai": "advance",
+        "confused": false,
+        "movedFrom": null,
+        "acted": false
+      },
+      {
+        "id": "dochim",
+        "officer": "dochim",
+        "name": "도침",
+        "general": true,
+        "type": "healer",
+        "side": "baekje",
+        "x": 8,
+        "y": 3,
+        "level": 1,
+        "exp": 35,
+        "growth": {
+          "troops": 48,
+          "attack": 2,
+          "defense": 3,
+          "intellect": 2
+        },
+        "troops": 0,
+        "maxTroops": 920,
+        "attack": 62,
+        "defense": 75,
+        "intellect": 80,
+        "tactics": {
+          "heal": 1
+        },
+        "ai": "advance",
+        "confused": false,
+        "movedFrom": null,
+        "acted": false
+      },
+      {
+        "id": "satak",
+        "officer": "satak",
+        "name": "사타상여",
+        "general": true,
+        "type": "horsearcher",
+        "side": "baekje",
+        "x": 10,
+        "y": 5,
+        "level": 1,
+        "exp": 61,
+        "growth": {
+          "troops": 46,
+          "attack": 3,
+          "defense": 2,
+          "intellect": 1
+        },
+        "troops": 0,
+        "maxTroops": 930,
+        "attack": 82,
+        "defense": 71,
+        "intellect": 64,
+        "tactics": {},
+        "ai": "advance",
+        "confused": false,
+        "movedFrom": null,
+        "acted": false
+      },
+      {
+        "id": "heumsun",
+        "officer": "heumsun",
+        "name": "김흠순",
+        "general": true,
+        "type": "spear",
+        "side": "silla",
+        "x": 8,
+        "y": 2,
+        "level": 8,
+        "exp": 0,
+        "growth": {
+          "troops": 55,
+          "attack": 3,
+          "defense": 3,
+          "intellect": 1
+        },
+        "troops": 1436,
+        "maxTroops": 1445,
+        "attack": 94,
+        "defense": 89,
+        "intellect": 73,
+        "tactics": {},
+        "ai": "hold",
+        "confused": false,
+        "movedFrom": null,
+        "acted": false
+      },
+      {
+        "id": "spear-1",
+        "officer": "soldierSpear",
+        "name": "신라 창병",
+        "general": false,
+        "type": "spear",
+        "side": "silla",
+        "x": 9,
+        "y": 3,
+        "level": 5,
+        "exp": 0,
+        "growth": {
+          "troops": 40,
+          "attack": 3,
+          "defense": 3,
+          "intellect": 1
+        },
+        "troops": 0,
+        "maxTroops": 980,
+        "attack": 78,
+        "defense": 80,
+        "intellect": 49,
+        "tactics": {},
+        "ai": "advance",
+        "confused": false,
+        "movedFrom": null,
+        "acted": false
+      },
+      {
+        "id": "spear-2",
+        "officer": "soldierSpear",
+        "name": "신라 창병",
+        "general": false,
+        "type": "spear",
+        "side": "silla",
+        "x": 10,
+        "y": 4,
+        "level": 4,
+        "exp": 0,
+        "growth": {
+          "troops": 40,
+          "attack": 3,
+          "defense": 3,
+          "intellect": 1
+        },
+        "troops": 215,
+        "maxTroops": 940,
+        "attack": 75,
+        "defense": 77,
+        "intellect": 48,
+        "tactics": {},
+        "ai": "advance",
+        "confused": false,
+        "movedFrom": null,
+        "acted": false
+      },
+      {
+        "id": "infantry-1",
+        "officer": "soldierInfantry",
+        "name": "신라 보병",
+        "general": false,
+        "type": "infantry",
+        "side": "silla",
+        "x": 8,
+        "y": 6,
+        "level": 4,
+        "exp": 0,
+        "growth": {
+          "troops": 40,
+          "attack": 3,
+          "defense": 3,
+          "intellect": 1
+        },
+        "troops": 0,
+        "maxTroops": 920,
+        "attack": 74,
+        "defense": 74,
+        "intellect": 48,
+        "tactics": {},
+        "ai": "advance",
+        "confused": false,
+        "movedFrom": null,
+        "acted": false
+      },
+      {
+        "id": "archer-1",
+        "officer": "soldierArcher",
+        "name": "신라 궁병",
+        "general": false,
+        "type": "archer",
+        "side": "silla",
+        "x": 10,
+        "y": 3,
+        "level": 5,
+        "exp": 0,
+        "growth": {
+          "troops": 35,
+          "attack": 3,
+          "defense": 3,
+          "intellect": 1
+        },
+        "troops": 220,
+        "maxTroops": 840,
+        "attack": 77,
+        "defense": 67,
+        "intellect": 49,
+        "tactics": {},
+        "ai": "advance",
+        "confused": false,
+        "movedFrom": null,
+        "acted": false
+      },
+      {
+        "id": "cavalry-1",
+        "officer": "soldierCavalry",
+        "name": "신라 기병",
+        "general": false,
+        "type": "cavalry",
+        "side": "silla",
+        "x": 7,
+        "y": 6,
+        "level": 5,
+        "exp": 0,
+        "growth": {
+          "troops": 40,
+          "attack": 3,
+          "defense": 3,
+          "intellect": 1
+        },
+        "troops": 81,
+        "maxTroops": 910,
+        "attack": 82,
+        "defense": 72,
+        "intellect": 49,
+        "tactics": {},
+        "ai": "advance",
+        "confused": false,
+        "movedFrom": null,
+        "acted": false
+      }
+    ],
+    "flags": [],
+    "pickups": [],
+    "start": [
+      {
+        "id": "gyebaek",
+        "type": "spear",
+        "level": 1,
+        "maxTroops": 1250
+      },
+      {
+        "id": "chungsang",
+        "type": "infantry",
+        "level": 1,
+        "maxTroops": 1100
+      },
+      {
+        "id": "boksin",
+        "type": "cavalry",
+        "level": 1,
+        "maxTroops": 1000
+      },
+      {
+        "id": "dochim",
+        "type": "healer",
+        "level": 1,
+        "maxTroops": 920
+      },
+      {
+        "id": "satak",
+        "type": "horsearcher",
+        "level": 1,
+        "maxTroops": 930
+      },
+      {
+        "id": "heumsun",
+        "type": "spear",
+        "level": 8,
+        "maxTroops": 1445
+      },
+      {
+        "id": "spear-1",
+        "type": "spear",
+        "level": 5,
+        "maxTroops": 980
+      },
+      {
+        "id": "spear-2",
+        "type": "spear",
+        "level": 4,
+        "maxTroops": 940
+      },
+      {
+        "id": "infantry-1",
+        "type": "infantry",
+        "level": 4,
+        "maxTroops": 920
+      },
+      {
+        "id": "archer-1",
+        "type": "archer",
+        "level": 5,
+        "maxTroops": 840
+      },
+      {
+        "id": "cavalry-1",
+        "type": "cavalry",
+        "level": 5,
+        "maxTroops": 910
+      }
+    ]
+  }
+}
