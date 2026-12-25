@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 2026-12-25 Codex — 10차 화면 통일과 저장 확인
+
+- src/app.js, src/ui/choices.js, src/ui/backup-menu.js, style.css 변경. 소개의 전투 진행률은 목록의 overview를 재사용한다. sure가 있는 작업은 별도 dialog에서 취소를 기본으로 확인한다. 저장 형식과 전투 규칙은 그대로다.
+- 관련 테스트 96건 통과. 독립 Chrome 시험 기록에서 PC와 휴대폰 크기, 계백 소개·이어서 하기, 덮어쓰기 취소와 실행, 불러오기, 지도·연대, 전투 골라 하기 목록, 파일 백업과 복원 취소·실행을 확인했다. 모든 열전이나 실물 휴대폰을 개별 점검하지는 않았다.
+
 ### 2026-12-25 Codex — 9차 출전 준비
 
 - src/ui/muster-screen.js, style.css, tests/muster-ui.test.js 변경. 상성은 advantage와 shipIn, 추천은 기존 recommended를 사용한다. 병력 합계는 장수만 센다. 전투·저장·추천 규칙은 유지했다.

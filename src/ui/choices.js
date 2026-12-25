@@ -2,7 +2,7 @@ import { fillArt } from '../art/index.js';
 
 const ART_SIZE = 56;
 
-function makeButton({ label, tag = '', detail = [], sure = '', art = '', primary = false, disabled = false, run }) {
+function makeButton({ label, tag = '', detail = [], sure = '', art = '', primary = false, disabled = false, context = '', run }) {
   const button = document.createElement('button');
   button.type = 'button';
   button.disabled = disabled;
@@ -27,21 +27,35 @@ function makeButton({ label, tag = '', detail = [], sure = '', art = '', primary
     text.append(small);
   }
   button.append(text);
-  let asked = !sure;
   button.addEventListener('click', () => {
-    if (asked) {
+    if (!sure) return run();
+    const dialog = document.createElement('dialog');
+    dialog.id = 'confirm-action';
+    dialog.setAttribute('aria-labelledby','confirm-title');
+    dialog.innerHTML = `
+      <h2 id="confirm-title">진행 확인</h2>
+      <p></p>
+      <button type="button" autofocus>취소</button>
+      <button type="button" class="commit"></button>`;
+    dialog.querySelector('p').textContent = [context, label, ...[detail].flat()].filter(Boolean).join('\n');
+    const [cancel, commit] = dialog.querySelectorAll('button');
+    cancel.onclick = () => dialog.close();
+    commit.textContent = sure;
+    commit.onclick = () => {
+      dialog.close();
       run();
-      return;
-    }
-    asked = true;
-    text.textContent = sure;
+    };
+    dialog.onclose = () => dialog.remove();
+    document.body.append(dialog);
+    dialog.showModal();
+    dialog.querySelector('p').scrollTop = 0;
   });
   return button;
 }
 
 // 버튼 목록을 바꾼다. items: [{ label, tag, detail, sure, art, primary, disabled, run }]
 // tag: 이름 옆에 작게 붙는 말, detail: 이름 아래 줄. 여러 줄이면 배열로 준다.
-// sure: 되돌릴 수 없는 일이면 이 말로 바꿔 한 번 더 누르게 한다.
+// sure: 되돌릴 수 없는 일이면 별도 창에서 대상과 실행할 작업을 확인한다.
 export function showChoices(root, items) {
   const hadFocus = root.contains(document.activeElement);
   root.replaceChildren(...items.map(makeButton));
