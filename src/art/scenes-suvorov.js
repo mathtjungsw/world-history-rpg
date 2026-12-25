@@ -71,7 +71,7 @@ const empress = (p, x, y, s, ink, hair = W, more = {}) => { const o = at(x, y, s
 
 // ---- 물건과 장소
 
-const rooster = (p, x, y, s, side = 1) => {
+export const rooster = (p, x, y, s, side = 1) => {
   const o = (a, b) => [x + a * side * s, y + b * s];
   for (const [a, b, c, d] of [[-4, -7, -11, -13], [-4, -6, -12, -9], [-4, -5, -11, -5]]) p.paint(limb(...o(a, b), 1.6 * s, ...o(c, d), 1 * s), V, { tone: -0.2 });
   p.paint(curve([o(-6, -7), o(-2, -9), o(2, -11), o(4, -15), o(6, -14), o(5.4, -8), o(2, -3.6), o(-3, -3.4)]), INK.ginger, { tone: 0.6, detail: (a, b) => (Math.floor((a + b) / s) % 3 === 0 ? -0.6 : 0.1) }).paint(ellipse(...o(5, -15.6), 2 * s, 1.9 * s), INK.ginger, { tone: 0.9 });

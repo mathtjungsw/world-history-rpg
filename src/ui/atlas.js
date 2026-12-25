@@ -21,7 +21,7 @@ const BLOCKED = 1e7; // 이름끼리 겹치는 자리
 const REACHES = [144, 168, 192, 216, 240];
 const NEAR = 40;
 const NAMES_ONLY = 320; // 세계지도가 이보다 좁으면 지역 이름만 적는다.
-const LOW_NAMES = 280; // 이보다도 좁으면 지역 이름표를 조금 낮게(LABEL) 한다.
+const LOW_NAMES = 280; // 이보다도 좁으면 지역과 인물 이름표를 조금 낮게(LABEL) 한다.
 // 글꼴이 달라도 겹치지 않게 이름표의 너비를 글자 수로 정한다.
 const labelWidth = (name) => [...name].reduce((sum, one) => sum + (one === ' ' ? 5 : /\d/.test(one) ? 9 : 14.5), 15);
 
@@ -236,7 +236,7 @@ export function layoutRegion(region, chronicles, room, tall = Infinity) {
   const pins = people.map((one) => ({
     x: (one.home.lon - west) / (east - west) * size.w,
     y: (north - one.home.lat) / (north - south) * size.h,
-    w: labelWidth(labelOf(one)), h: TAP, frame: { x: 0, y: 0, ...size },
+    w: labelWidth(labelOf(one)), h: width < LOW_NAMES ? LABEL : TAP, frame: { x: 0, y: 0, ...size },
   }));
   return { people, size, pins, boxes: placeLabels(pins).boxes };
 }

@@ -204,6 +204,8 @@ export const SIDES = {
   daqi: { name: '제' },
   dongting: { name: '양요군' },
   catherine: { name: '러시아' }, // 18세기의 러시아. 나폴레옹 편의 러시아(russia)와는 차림이 다르다
+  // 야율휴가 편. 965~989년. 요나라는 광개토대왕 편의 khitan을, 송나라는 이원호 편의 dasong을 그대로 쓴다
+  wugu: { name: '오고부' },
   // 양소 편. 575~604년. 북주와 수나라는 을지문덕 편의 sui를, 돌궐은 이세민 편의 turk를 그대로 쓴다
   beiqi: { name: '북제' },
   chen: { name: '진' }, // 남조의 마지막 나라. 진시황의 진(qin)과 다르다
