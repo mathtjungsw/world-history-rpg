@@ -14,6 +14,12 @@
 
 ## 작업 기록
 
+### 2026-12-25 Codex — 2차 첫 화면과 열전 선택
+
+- src/app.js, src/art/dusk.js, src/ui/library.js, src/ui/album-screen.js, style.css, sw.js, tests/library.test.js 및 문서 세 개를 변경했다. 목록은 chronicles에서 자동으로 생성한다. 추가 열전은 기존 방식으로 등록하면 된다.
+- 즐겨찾기는 별도 기기 설정 yeoljeon-favorites에 저장한다. 전투 규칙, 진행 저장, 장수 자료, 연대 간격은 유지했다.
+- 관련 자동 테스트 33개 통과. Chrome 1366×768, 390×844, 320×568, 844×390에서 검색과 정렬, 즐겨찾기, 상세 화면 복귀, 지도 및 연대 이동을 확인했다. 계백 편 시작 후 새로고침과 이어 하기도 확인했다. 실제 휴대폰과 Safari는 미확인이다.
+
 ### 2026-12-25 Codex — 1차 저장 안정성 및 백업
 
 - src/app.js, src/save.js, src/ui/battle-screen.js, src/backup.js, src/ui/backup-menu.js, style.css, sw.js, tests/backup.test.js 및 문서 세 개를 변경했다. 기존 저장 키와 버전을 유지했다. 전투 규칙과 열전 자료는 그대로다.

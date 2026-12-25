@@ -17,7 +17,7 @@ const marksOf = ({ owned, ally, foe, told }) => [told && '이야기에서 만남
 const unitOf = ({ id, side, level }, officers, roster) => createUnit({ officer: id, side, level }, officers, roster);
 
 // 보이는 카드의 초상화만, 화면이 멈추지 않게 조금씩 나눠 그린다.
-export function drawWhenSeen(root) {
+export function drawWhenSeen(root, size = 48) {
   const waiting = new Set();
   let timer = 0;
   function drawSome() {
@@ -27,7 +27,7 @@ export function drawWhenSeen(root) {
     const seen = [...waiting].filter((canvas) => { const { top, bottom } = canvas.getBoundingClientRect(); return bottom > 0 && top < innerHeight; });
     for (const canvas of seen.length ? seen : [...waiting]) {
       waiting.delete(canvas);
-      fillArt(canvas, canvas.dataset.art, 48);
+      fillArt(canvas, canvas.dataset.art, size);
       if (performance.now() > until) break;
     }
     if (waiting.size) timer = setTimeout(drawSome);
