@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 2026-12-25 Codex — 7차 장수 도감
+
+- src/app.js, src/ui/album-screen.js, index.html, style.css, tests/album.test.js 변경. 등록 인물과 영입 가능한 열전 주인공을 구별한다. 미영입은 books와 collection에서 계산하므로 새 열전이 자동 반영된다. 저장과 영입 조건은 그대로다.
+- 관련 검사 34건 통과. Chrome 독립 시험 기록에서 신규 도감, 미영입 검색과 열전 왕복, 이름 공백 검색, 레벨순, 영입 장수와 이야기 인물 상세, 작은 화면 닫기 버튼을 확인했다. 전체 인물의 상세 내용을 개별 점검하지는 않았다.
+
 ### 2026-12-25 Codex — 6차 장수 성장 표시
 
 - src/battle/growth.js, src/ui/{officer-card,battle-screen,tactics}.js, src/app.js, style.css, tests/growth.test.js 변경. 출전과 전황에서 경험치를 표시하며 결과는 레벨 상승과 획득량 순으로 정렬한다. 재도전 시 choose에 최신 roster를 넘긴다. 성장 규칙과 저장 형식은 유지했다.

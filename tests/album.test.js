@@ -8,7 +8,7 @@ import { appearances, createAlbum, listAlbum, listTold, tales } from '../src/alb
 import { everyStep } from '../src/shelf.js';
 import { recommended } from '../src/battle/muster.js';
 import { createBattle } from '../src/battle/state.js';
-import { FILTERS, profileOf } from '../src/ui/album-screen.js';
+import { FILTERS, findPeople, profileOf } from '../src/ui/album-screen.js';
 
 const books = chronicles.filter(({ steps }) => steps);
 const places = appearances(books, officers);
@@ -138,4 +138,14 @@ test('도감: 이야기에만 나오는 사람도 그 이야기를 읽으면 실
   for (const one of listTold(new Set(books.flatMap((each) => everyStep(each).map((step) => `${each.id}/${step.id}`))), told, people)) {
     for (const [title, lines] of profileOf(one, officers, {}, bios)) for (const line of lines) assert.ok(typeof line === 'string' && line && !/undefined|null/.test(line), `${one.id} ${title}`);
   }
+});
+
+test('도감 검색은 공백과 여러 열전의 만남을 반영하고 원래 순서를 유지한다', () => {
+  const team = {a:{name:'장 수',type:'archer'}, b:{name:'왕',type:'cavalry'}};
+  const list = [{id:'a',book,seen:[{book:{name:'다른 열전'}}],level:2},
+    {id:'b',book,seen:[],level:7},{id:'c',book,seen:[],name:'사관',told:true}];
+  for (const q of ['장수','궁병','다른열전']) assert.deepEqual(findPeople(list,team,q,'book'),[list[0]]);
+  assert.deepEqual(findPeople(list,team,'','level').map(o=>o.id),['b','a','c']);
+  assert.deepEqual(findPeople(list,team,'사관','name'),[list[2]]);
+  assert.equal(list[0].id,'a');
 });

@@ -1,3 +1,4 @@
+import { experienceMeter } from './officer-card.js';
 import { fillArt, portraitName } from '../art/index.js';
 import { EXP } from '../battle/growth.js';
 import { SIDES, TACTICS, TYPES } from '../battle/rules.js';
@@ -60,27 +61,48 @@ function makeTile(one, { name, type } = one) {
   const text = document.createElement('span');
   const heading = document.createElement('strong');
   heading.textContent = name;
-  text.append(heading, ...[...(one.told ? [] : [`${TYPES[type].name} 레벨\u00a0${one.level}`]), ...marksOf(one).map((mark) => mark.replaceAll(' ', '\u00a0'))].map((line) => {
+  if (!one.pending) text.append(heading, ...[...(one.told ? [] : [`${TYPES[type].name} 레벨\u00a0${one.level}`]), ...marksOf(one).map((mark) => mark.replaceAll(' ', '\u00a0'))].map((line) => {
     const small = document.createElement('small');
     small.textContent = line;
     return small;
   }));
+  if (one.pending) {
+    const link = document.createElement('small');
+    link.textContent = '열전 보기 ›';
+    text.replaceChildren(heading, link);
+  }
   tile.append(canvas, text);
   return tile;
 }
 
-// 열전마다 묶은 장수 카드들. open(장수)은 상세 정보를 연다.
-export function albumCards(list, { officers, books, open }) {
+export function findPeople(list, officers, query, order) {
+  const norm = text => text.toLowerCase().replace(/\s/g, '');
+  const term = norm(query);
+  const name = one => one.name ?? officers[one.id].name;
+  const found = list.filter(one => {
+    const type = officers[one.id]?.type;
+    return !term || [name(one), TYPES[type]?.name, one.book.name,
+      ...one.seen.map(place => place.book.name)].some(text => text && norm(text).includes(term));
+  });
+  const byName = (a,b) => name(a).localeCompare(name(b),'ko');
+  if (order === 'name') found.sort(byName);
+  if (order === 'level') found.sort((a,b) => (b.level ?? 0)-(a.level ?? 0) || byName(a,b));
+  return found;
+}
+
+export function albumCards(list, { officers, books, open, grouped = true }) {
+  function tile(one) {
+    const card = makeTile(one, officers[one.id]);
+    card.onclick = () => open(one);
+    return card;
+  }
+  if (!grouped) return list.map(tile);
   return books.flatMap((book) => {
     const here = list.filter((one) => one.book === book);
     if (!here.length) return [];
     const heading = document.createElement('h2');
     heading.textContent = `${book.name} 편 · ${here.length}명`;
-    return [heading, ...here.map((one) => {
-      const card = makeTile(one, officers[one.id]);
-      card.addEventListener('click', () => open(one));
-      return card;
-    })];
+    return [heading, ...here.map(tile)];
   });
 }
 const named = (types) => types.map((id) => TYPES[id].name).join(', ');
@@ -153,6 +175,8 @@ export function showProfile({ dialog, art, name, marks, facts }, one, officers, 
       return text;
     })];
   }));
+  dialog.querySelector('.xp-meter')?.remove();
+  if (one.owned) marks.after(experienceMeter(unitOf(one, officers, owned)));
   if (!dialog.open) dialog.showModal();
-  dialog.scrollTop = 0;
+  facts.parentElement.scrollTop = 0;
 }
