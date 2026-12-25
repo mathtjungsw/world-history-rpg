@@ -1,3 +1,5 @@
+import { createVault, dailyBackup } from './backup.js';
+import { backupMenu } from './ui/backup-menu.js';
 import { fillArt, portraitName } from './art/index.js';
 import { describeReport } from './battle/events.js';
 import { asMine, guestsIn, withGuests } from './battle/muster.js';
@@ -17,8 +19,28 @@ const NEW_VERSION = '새 판이 나왔어요. 바꿔도 진행과 레벨은 그�
 const savedTime = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
 // 처음 화면에서 열전을 고르고, 정해진 순서대로 이야기와 전투를 잇는다.
-export function startApp({ chronicles, officers, people, bios, elements, storage, installer, updater, sound }) {
+export function startApp({ chronicles, officers, people, bios, elements, storage: raw, installer, updater, sound }) {
   const { body, title, menu, profile } = elements;
+  const warning = document.createElement('button');
+  warning.id = 'save-warning';
+  warning.hidden = true;
+  warning.textContent = '저장 실패 · 창을 닫기 전에 백업하기';
+  body.append(warning);
+  const vault = createVault(raw, chronicles, count => { warning.hidden = !count; });
+  const { storage } = vault;
+  try { vault.recover(); } catch {
+    menu.title.textContent = '복구 대기 중';
+    menu.text.textContent = '저장 공간과 사이트 권한을 확인하고 다시 열어 주세요. 사이트 데이터는 지우지 마세요.';
+    showChoices(menu.choices, [{ label: '다시 열기', run: updater.reload }]);
+    menu.dialog.addEventListener('cancel', e => e.preventDefault());
+    menu.dialog.showModal();
+    return;
+  }
+  const backups = backupMenu(vault, showMenu, () => menu.dialog.close(), updater.reload, dailyBackup(vault));
+  warning.onclick = backups;
+  window.addEventListener('beforeunload', e => {
+    if (vault.dirty()) { e.preventDefault(); e.returnValue = true; }
+  });
   const story = createStoryScreen({ people, elements: elements.story, onMenu: () => openMenu() });
   const muster = createMusterScreen({ officers, elements: elements.muster, onMenu: () => openMenu() });
   const battle = createBattleScreen({ officers, story, sound, elements: elements.battle, onMenu: () => openMenu() });
@@ -93,7 +115,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       album.grow(roster);
       return { battle: null, roster: { ...book.progress.roster, ...Object.fromEntries(Object.entries(roster).filter(([id]) => !own[id])) } };
     };
-    const { roster, ...report } = await battle.play(data, {
+    await battle.play(data, {
       saved: book.progress.battle,
       roster: grown,
       onOpen: (state) => {
@@ -106,8 +128,11 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       },
       onSave: (state) => keep({ battle: state }),
       onLose: (gained) => keep(learn(gained)),
+      onWin: ({ roster, ...report }) => {
+        const won = book.isFree ? bestRecords(records, { [step.id]: report }) : { ...records, [step.id]: report };
+        keep({ ...learn(roster), records: won, ...(book.isFree && { step: 'list', roster: {} }) });
+      },
     });
-    book.progress = { ...book.progress, ...learn(roster), records: { ...records, [step.id]: book.isFree ? bestRecords(records, { [step.id]: report })[step.id] : report } };
   }
 
   async function run() {
@@ -154,7 +179,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   // 진행은 저절로 저장되므로 새로고침해도 이어진다. 저장할 수 없는 브라우저에서만 한 번 더 묻는다.
   const refresh = (able) => ({
     label: updater.ready() ? '새 판으로 바꾸기' : '새로고침',
-    sure: able ? '' : '진행이 사라져요. 그래도 새로고침',
+    sure: able && !vault.dirty() ? '' : '진행이 사라져요. 그래도 새로고침',
     run: updater.reload,
   });
 
@@ -216,6 +241,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         { label: '열전 선택', primary: !going, run: () => showBooks() },
         { label: '장수 도감', tag: count ? `내 장수 ${count}명` : '', run: () => showAlbum() },
         ...(installer.ready() ? [{ label: '앱으로 설치', run: installer.install }] : []),
+        { label: '저장 관리', run: backups },
         refresh(!going || going.one.save.available()),
       ],
     });
@@ -371,12 +397,15 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   function openMenu(text = '') {
     const able = book.save.available();
     const one = books.find(({ id }) => id === book.id);
-    showMenu('메뉴', able ? text || (updater.ready() ? NEW_VERSION : '') : NO_STORAGE, [
+    const message = [text, vault.dirty() ? '기기 저장에 실패했어요. 저장 관리에서 백업하세요.'
+      : !able ? NO_STORAGE : updater.ready() ? NEW_VERSION : ''].filter(Boolean).join('\n');
+    showMenu('메뉴', message, [
       ...(book.isFree ? [{ label: '전투 목록으로', run: () => { leave(); showFree(one); } }] : [
         { label: '저장하기', disabled: !able, run: showSave },
         { label: '불러오기', disabled: !SLOTS.some((slot) => book.save.load(slot)), run: () => showLoad(book, () => openMenu()) },
       ]),
       { label: '처음 화면으로', run: () => { leave(); showHome(); } },
+      { label: '저장 관리', run: backups },
       refresh(able),
       { label: '닫기', primary: true, run: () => menu.dialog.close() },
     ]);
@@ -395,7 +424,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         return {
           ...item,
           sure: saved ? `${slot}번에 덮어쓰기` : '',
-          // 자동 저장에는 행동을 마친 때의 모습이 들어 있다.
+          // 자동 저장에 실패한 경우에도 현재 창에 보관한 마지막 행동을 쓴다.
           run: () => openMenu(save.store(save.load(), slot) ? `${slot}번에 저장했어요.` : '저장하지 못했어요. 브라우저의 저장 공간을 확인해 주세요.'),
         };
       }),

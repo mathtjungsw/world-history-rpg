@@ -1,0 +1,194 @@
+import { SLOTS } from './save.js';
+
+const ALBUM = 'yeoljeon-album';
+const MINE = 'yeoljeon-mine';
+const LEGACY = 'yeoljeon-officers';
+const BEFORE = 'yeoljeon-backup-before';
+const RESTORING = 'yeoljeon-backup-in-progress';
+const FORMAT = 'world-history-rpg/1';
+const object = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
+const strings = (a) => Array.isArray(a) && a.every(v => typeof v === 'string');
+const natural = (n) => Number.isSafeInteger(n) && n >= 0;
+const roster = (o) => object(o) && Object.values(o).every(v => natural(v?.level) && v.level > 0 && natural(v.exp));
+const validDate = (n) => natural(n) && n <= 8640000000000000;
+const report = (r) => natural(r?.turns) && Array.isArray(r.bonus)
+  && r.bonus.every(b => typeof b?.text === 'string' && typeof b.done === 'boolean');
+
+function validBattle(b) {
+  return object(b) && natural(b.turn) && b.turn > 0 && !b.result && strings(b.rows)
+    && strings(b.sides) && b.side === b.sides[0] && Array.isArray(b.start)
+    && ['units', 'flags', 'pickups', 'win', 'lose'].every(k => Array.isArray(b[k]))
+    && b.units.length > 0 && b.units.length === b.start.length
+    && b.units.every(u => typeof u?.id === 'string' && b.start.some(s => s?.id === u.id)
+      && natural(u.troops) && natural(u.x) && natural(u.y) && u.x < (b.rows[u.y]?.length ?? 0)
+      && b.sides.includes(u.side) && object(u.tactics));
+}
+
+function valid(key, v, book) {
+  if (v?.version !== 1) return false;
+  if (key === MINE || key === LEGACY) return roster(v.officers);
+  if (key === ALBUM) return object(v.officers) && strings(v.heard ?? [])
+    && Object.values(v.officers).every(o => natural(o?.ally) && natural(o.foe) && strings(o.with) && strings(o.against));
+  if (!book || !validDate(v.savedAt) || !object(v.records) || !Object.values(v.records).every(report)
+      || !roster(v.roster ?? {}) || !roster(v.mine ?? {})) return false;
+  const free = key === book.saveKey + '-free';
+  const step = book.steps.find(s => s.id === v.step);
+  const archived = book.shelf?.some(s => s.id === v.step);
+  if (v.battle != null) return Boolean(step?.battle || archived) && validBattle(v.battle);
+  return Boolean(step || archived || v.step === (free ? 'list' : 'end'));
+}
+
+const encode = (data) => new TextEncoder().encode(JSON.stringify(data));
+async function checksum(data) {
+  const digest = await crypto.subtle.digest('SHA-256', encode(data));
+  return Array.from(new Uint8Array(digest), x => x.toString(16).padStart(2, '0')).join('');
+}
+
+// 브라우저의 다른 게임, 설정, 임시 검사 값은 복사하지 않는다.
+export function createVault(raw, books, notify = () => {}) {
+  const keys = new Map([[ALBUM, null], [MINE, null], [LEGACY, null]]);
+  for (const book of books) {
+    for (const suffix of ['', '-free', ...SLOTS.map(n => '-slot' + n)]) keys.set(book.saveKey + suffix, book);
+  }
+  const pending = new Map();
+  const storage = {
+    getItem: key => pending.get(key) ?? raw?.getItem(key) ?? null,
+    removeItem: key => raw.removeItem(key),
+    setItem(key, text) {
+      try {
+        raw.setItem(key, text);
+        if (pending.delete(key)) notify(pending.size);
+      } catch (e) {
+        // 수동 칸은 실패하면 직전 파일을 그대로 둔다. 자동 기록만 현재 창에 보관한다.
+        if (keys.has(key) && !/-slot[123]$/.test(key)) {
+          pending.set(key, text);
+          notify(pending.size);
+        }
+        throw e;
+      }
+    },
+  };
+  function inspect(data) {
+    if (data?.format !== FORMAT || !validDate(data.time) || !object(data.entries)) throw Error('format');
+    const summary = { books: new Set(), slots: 0, heroes: 0, time: data.time };
+    for (const [key, text] of Object.entries(data.entries)) {
+      if (!keys.has(key) || typeof text !== 'string') throw Error('key');
+      const value = JSON.parse(text, (name, v) => {
+        if (['__proto__', 'prototype', 'constructor'].includes(name)) throw Error('field');
+        return v;
+      });
+      const book = keys.get(key);
+      if (!valid(key, value, book)) throw Error('data');
+      if (book) summary.books.add(book.id);
+      if (/-slot[123]$/.test(key)) summary.slots++;
+      if (key === MINE) summary.heroes = Object.keys(value.officers).length;
+    }
+    return summary;
+  }
+  function snapshot() {
+    const entries = {};
+    for (const key of keys.keys()) {
+      const text = storage.getItem(key);
+      if (text != null) entries[key] = text;
+    }
+    return { format: FORMAT, time: Date.now(), entries };
+  }
+  async function pack(data) {
+    inspect(data);
+    if (!Object.keys(data.entries).length) throw Error('empty');
+    return JSON.stringify({ data, checksum: await checksum(data) });
+  }
+  async function unpack(text) {
+    const { data, checksum: sum } = JSON.parse(text);
+    if (typeof sum !== 'string' || await checksum(data) !== sum) throw Error('checksum');
+    inspect(data);
+    if (!Object.keys(data.entries).length) throw Error('empty');
+    return data;
+  }
+  function apply(entries) {
+    for (const key of keys.keys()) {
+      if (raw.getItem(key) !== (entries[key] ?? null)) raw.removeItem(key);
+    }
+    for (const [key, value] of Object.entries(entries)) {
+      if (raw.getItem(key) !== value) raw.setItem(key, value);
+    }
+  }
+  function previous() {
+    const text = raw?.getItem(BEFORE);
+    if (!text) return null;
+    const data = JSON.parse(text);
+    inspect(data);
+    return data;
+  }
+  // 복원 도중 창이 닫히면 게임이 저장을 읽기 전에 직전 상태로 돌린다.
+  function recover() {
+    if (!raw?.getItem(RESTORING)) return;
+    const old = previous();
+    if (!old) throw Error('missing');
+    apply(old.entries);
+    raw.removeItem(RESTORING);
+  }
+  function restore(data, expected) {
+    inspect(data);
+    if (pending.size || !Object.keys(data.entries).length) throw Error('unsafe');
+    const old = snapshot();
+    inspect(old);
+    if (JSON.stringify(expected.entries) !== JSON.stringify(old.entries)) throw Error('changed');
+    if (raw.getItem(RESTORING)) throw Error('busy');
+    const prior = raw.getItem(BEFORE);
+    raw.setItem(BEFORE, JSON.stringify(old));
+    try {
+      raw.setItem(RESTORING, '1');
+    } catch (e) {
+      if (prior == null) raw.removeItem(BEFORE);
+      else raw.setItem(BEFORE, prior);
+      throw e;
+    }
+    try {
+      apply(data.entries);
+      raw.removeItem(RESTORING);
+    } catch (e) {
+      recover();
+      if (prior == null) raw.removeItem(BEFORE);
+      else raw.setItem(BEFORE, prior);
+      throw e;
+    }
+  }
+  return { storage, snapshot, inspect, pack, unpack, previous, restore, recover,
+    dirty: () => pending.size > 0,
+    retry() {
+      for (const [key, value] of pending) {
+        try { storage.setItem(key, value); } catch { /* 경고 유지 */ }
+      }
+    },
+  };
+}
+
+// 하루 첫 실행 때 정상 기록 한 벌만 별도 보관한다. 진행 저장 공간을 더 쓰지 않도록
+// localStorage와 분리하고, 보조 저장소를 쓸 수 없어도 게임 실행을 막지 않는다.
+export function dailyBackup(vault) {
+  return new Promise((resolve, reject) => {
+    const data = vault.snapshot();
+    vault.inspect(data);
+    const request = indexedDB.open('world-history-rpg-backups', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('copies');
+    request.onerror = request.onblocked = reject;
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction('copies', 'readwrite');
+      const store = tx.objectStore('copies');
+      const read = store.get('daily');
+      let copy;
+      read.onsuccess = () => {
+        copy = read.result;
+        if (Object.keys(data.entries).length && (!copy || new Date(copy.time).toDateString() !== new Date(data.time).toDateString())) {
+          copy = data;
+          store.put(copy, 'daily');
+        }
+      };
+      tx.oncomplete = () => resolve(copy);
+      tx.onabort = reject;
+      db.close();
+    };
+  }).catch(() => null);
+}

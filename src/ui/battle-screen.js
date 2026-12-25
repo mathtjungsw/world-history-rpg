@@ -52,6 +52,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   let choosing = false;
   let onSave = null;
   let onLose = null;
+  let onWin = null;
   let finish = null;
   let mode = { name: 'busy' };
   // 휴대폰에서는 100%에 이동 범위가 다 보이지 않아 자동 확대를 끄고 시작한다.
@@ -559,7 +560,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     const bonus = checkBonus(state, data);
     const ups = levelUps(state).map(({ name, from, to }) => `${name}\u00a0${from}→${to}`);
     const gained = expGained(state, roster).map(({ name, exp }) => `${name}\u00a0+${exp}`);
-    if (!won) {
+    if (won) {
+      onWin({ turns: state.turn, bonus, roster: rosterOf(state) });
+    } else {
       // 져도 이 전투에서 얻은 경험치는 남는다.
       roster = { ...roster, ...rosterOf(state) };
       onLose(rosterOf(state));
@@ -656,21 +659,22 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       muster();
       return;
     }
-    const report = { turns: state.turn, bonus: checkBonus(state, data), roster: rosterOf(state) };
+    // 승리 기록은 결과창을 띄울 때 이미 저장했다.
     const done = finish;
     finish = null;
-    done(report);
+    done();
   });
 
-  // 전투를 시작하고, 이기면 결과를 돌려준다. 지면 이길 때까지 다시 한다.
+  // 승리하면 결과를 먼저 저장한 뒤 계속하기를 기다린다. 지면 이길 때까지 다시 한다.
   // choose(전에 고른 장수)는 출전 장수를 고르게 하고, onOpen(전투 상태)은 전투 화면을 연다.
   // onLose(장수들의 레벨과 경험치)는 질 때마다 부른다.
-  function play(nextData, { saved = null, roster: grown = {}, choose: ask, onOpen: show, onSave: save = () => {}, onLose: lose = () => {} }) {
+  function play(nextData, { saved = null, roster: grown = {}, choose: ask, onOpen: show, onSave: save = () => {}, onLose: lose = () => {}, onWin: win = () => {} }) {
     data = nextData;
     roster = grown;
     player = data.sides[0];
     onSave = save;
     onLose = lose;
+    onWin = win;
     choose = ask;
     onOpen = show;
     heading.textContent = data.title;

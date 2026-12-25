@@ -391,3 +391,23 @@ dialog button { width: 100%; }
   #actions button:first-child:nth-last-child(2) ~ button { grid-column: span 3; }
   #actions button { height: 44px; font-size: 14px; }
 }
+
+/* 저장에 실패한 동안은 복구 방법을 계속 보여 준다. */
+#save-warning {
+  position: fixed;
+  z-index: 20;
+  top: max(6px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 96vw;
+  padding: 6px 12px;
+  background: #6c1710;
+  border: 2px solid #ffd45e;
+  color: #fff4d7;
+  font-size: 14px;
+  min-height: 36px;
+}
+body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
+  top: calc(46px + env(safe-area-inset-top, 0px));
+}
