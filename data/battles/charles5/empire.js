@@ -43,7 +43,7 @@ export const nordlingen = fight('뇌르틀링겐의 안개', 'schmalk', `
   me: [['charles5', 6, 9], ['egmontC5', 5, 8]],
   foe: [['brunswickC5', 6, 2, 5], ['rearC5', 9, 3, 2], ['cavalry', 4, 2], ['cavalry', 8, 2], ['cavalry', 3, 3], ['spear', 7, 3], ['musket', 5, 3], ['musket', 10, 2], ['cannon', 6, 1, 0, 'hold'], ['cavalry', 10, 4]],
   size: [6, 8], spots: [[5, 7], [6, 7], [7, 7], [7, 8], [4, 8], [5, 9], [7, 9], [8, 8]], choose: DANUBE,
-  win: 'brunswickC5',
+  theme: 'fog', win: 'brunswickC5',
   turns: [
     [1, [], M(null, '1546년 10월 4일, 성 프란치스코의 날. 두 걸음 앞도 보이지 않는 안개 속에서 밤새 적의 북소리가 들렸다. 황제는 통풍이 심해 등자에 천 붕대를 걸어 발을 얹고 하루 종일 말을 탔다.'), G('안개가 걷히면 제일 먼저 보이는 게 적일지 아침밥일지 모르겠다. 강은 함부로 건너지 마라. 건너기는 쉬워도 돌아오기가 어렵다.')],
     [3, [come('cavalry-1', 'cavalry-2', 'cavalry-3')], M(null, '한낮이 다 되어 안개가 걷히자, 적은 이미 언덕 위에 줄을 서 있었다. 대부분은 건너가 싸우자고 했다.'), X('egmontC5', '폐하, 저쪽이 먼저 강으로 내려옵니다! 이러면 건너간 게 아니라 마중 나간 거지요?')],
@@ -67,7 +67,7 @@ export const elbeFord = fight('엘베강의 여울', 'schmalk', `
   me: [['charles5', 6, 9], ['aldanaC5', 5, 8]],
   foe: [['bankC5', 5, 2, 5, 'guard'], ['musket', 3, 3, 0, 'guard'], ['musket', 5, 3, 0, 'guard'], ['musket', 7, 3, 0, 'guard'], ['musket', 9, 3, 0, 'guard'], ['cannon', 4, 1, 0, 'hold'], ['infantry', 6, 3], ['infantry', 4, 3], ['cavalry', 8, 1], ['spear', 6, 2]],
   size: [5, 7], spots: [[4, 7], [5, 7], [6, 8], [7, 8], [4, 8], [7, 9], [3, 8]], choose: ELBE,
-  win: 'bankC5',
+  theme: 'fog', win: 'bankC5',
   turns: [
     [1, [], S(null, '1547년 4월 24일, 뮐베르크. 밤새 달려온 군대 앞에 폭 삼백 걸음의 엘베강이 있었다. 안개가 짙었다.'), M(null, '황제가 말했다. “이 안개는 적 가까이에만 오면 늘 나를 쫓아다니는구나.” 이윽고 안개가 걷혔다.'), G('저쪽 둑이 높다. 총병이 가슴까지 물에 들어가 둑을 쓸면, 배는 저절로 생길 것이다.')],
     [3, [come('infantry-1', 'infantry-2')], S(null, '총병들이 물에 가슴까지 잠긴 채 쏘아 댔다. 스페인 병사 여남은 명이 칼을 입에 물고 헤엄쳐 가, 적의 배를 빼앗아 끌고 왔다.'), X('aldanaC5', '수영할 줄 아는 사람! …좋아. 칼 물고도 “예” 할 줄 아는 사람!')],
@@ -92,7 +92,7 @@ export const lochauWood = fight('로하우 숲의 저녁', 'schmalk', `
   me: [['charles5', 6, 9], ['albaC5', 5, 8], ['mauriceC5', 8, 8]],
   foe: [['johnC5', 6, 1, 6], ['ernestC5', 8, 3, 4], ['cavalry', 4, 3], ['cavalry', 10, 2], ['musket', 5, 2], ['musket', 9, 2], ['spear', 6, 3], ['spear', 7, 4], ['cavalry', 3, 4], ['cannon', 5, 1, 0, 'hold'], ['infantry', 10, 4]],
   size: [6, 8], spots: [[6, 8], [7, 8], [4, 8], [5, 9], [7, 9], [9, 9], [8, 9], [4, 9]], choose: ELBE,
-  win: 'johnC5',
+  theme: 'night', win: 'johnC5',
   turns: [
     [1, [], S(null, '선제후 요한 프리드리히는 설교를 다 듣고 나서야 물러나기 시작했다. 세 시간을 쫓은 끝에 로하우 숲 어귀에서 따라잡았다. 구호는 “성 게오르크, 제국! 산티아고, 에스파냐!”였다.'), G('해가 얼마 남지 않았다. 숲에 다 들어가기 전에 옆구리를 쳐라. 알바는 오른쪽, 모리츠는 왼쪽이다.')],
     [3, [come('cavalry-1', 'cavalry-2', 'spear-1')], S(null, '헝가리 기병들은 어느 편인지 알리려고 “에스파냐!”를 외치며 달려들었다.'), X('mauriceC5', '저기 사촌 형님이 계시는군. 명절에는 서로 안 보는 게 낫겠습니다!')],

@@ -17,7 +17,7 @@ export const oliveGrove = fight('카르타고의 올리브 숲', 'corsair', `
   me: [['charles5', 3, 6], ['alarconC5', 4, 5]],
   foe: [['groveC5', 10, 4, 3], ['jaferC5', 9, 7, 2], ['cavalry', 8, 2], ['cavalry', 9, 8], ['archer', 9, 3], ['archer', 9, 5], ['infantry', 8, 6], ['cavalry', 11, 6]],
   size: [4, 6], spots: [[3, 4], [2, 5], [4, 7], [2, 7], [3, 8], [2, 4]], choose: TUNIS,
-  win: 'groveC5', build: 'islam',
+  theme: 'sand', win: 'groveC5', build: 'islam',
   turns: [
     [1, [], S(null, '1535년 6월, 군대는 옛 카르타고 터에 내려 골레타 요새로 참호를 파 들어갔다. 올리브 숲에서 날마다 기병이 쏟아져 나왔다.'), G('저들의 말은 가볍다. 쫓아가지 말고 참호 앞으로 끌어들여라. …내가 먼저 쫓아가면 누가 좀 말리고.')],
     [3, [come('cavalry-1', 'archer-1', 'infantry-1')], S(null, '황제는 “산티아고!”를 외치며 창을 들고 앞장서 달려 나갔다. 늙은 알라르콘이 물러나시라고 했으나 듣지 않았다.'), X('alarconC5', '폐하! 황제는 하나뿐이고 창은 만 자루입니다! 순서를 바꿔 쓰지 마십시오!')],
@@ -41,7 +41,7 @@ export const goletta = fight('골레타의 탑', 'corsair', `
   me: [['charles5', 6, 9], ['vastoC5', 5, 8]],
   foe: [['sinanC5', 6, 3, 4, 'hold'], ['cachidiabloC5', 7, 5, 3, 'guard'], ['musket', 5, 5, 0, 'guard'], ['musket', 8, 5, 0, 'guard'], ['cannon', 5, 2, 0, 'hold'], ['cannon', 8, 2, 0, 'hold'], ['infantry', 6, 5], ['infantry', 4, 6], ['infantry', 9, 6], ['archer', 7, 4, 0, 'guard']],
   size: [5, 7], spots: [[7, 8], [4, 8], [8, 8], [6, 8], [7, 9], [8, 9], [4, 9]], choose: TUNIS,
-  win: 'sinanC5', build: 'islam',
+  theme: 'sand', win: 'sinanC5', build: 'islam',
   turns: [
     [1, [], S(null, '7월 14일 새벽, 뭍의 대포와 도리아의 갤리선이 번갈아 골레타를 때렸다. 카치디아블로는 성벽 위를 뛰어다니며 군사를 붙들었다.'), G('성벽이 무너진 데는 가운데 문 옆이다. 총병은 멀리서 벽 위를 쓸고, 창은 문으로 붙어라.')],
     [3, [come('infantry-1', 'infantry-2', 'infantry-3')], A(null, '황제가 외쳤다. “오, 나의 병사들, 스페인의 사자들이여!”'), X('cachidiabloC5', '재를 뿌려라! 눈을 못 뜨는 사자는 고양이다!')],
@@ -65,7 +65,7 @@ export const wells = fight('우물가의 싸움', 'corsair', `
   me: [['charles5', 7, 8], ['alarconC5', 6, 8], ['albaC5', 8, 9]],
   foe: [['hayreddinC5', 7, 2, 5, 'guard'], ['sinanC5', 4, 3, 2], ['cachidiabloC5', 10, 3, 2], ['cannon', 7, 1, 0, 'hold'], ['musket', 4, 2, 0, 'guard'], ['musket', 9, 3, 0, 'guard'], ['cavalry', 12, 4], ['cavalry', 1, 4], ['infantry', 6, 4], ['infantry', 8, 4], ['archer', 11, 5]],
   size: [6, 8], spots: [[5, 7], [6, 7], [7, 7], [8, 7], [9, 8], [5, 8], [8, 8], [7, 9]], choose: TUNIS,
-  win: 'hayreddinC5', build: 'islam',
+  theme: 'sand', win: 'hayreddinC5', build: 'islam',
   turns: [
     [1, [], S(null, '7월 20일, 군대는 불볕 속을 걸었다. 바르바로사는 십만이라는 군대로 우물가의 폐허에 자리 잡고, 목마른 적을 기다렸다.'), G('물은 저 뒤에 있다. 그러니 오늘 우리 편은 겁이 아니라 목이 민다. 대열만 흩뜨리지 마라.')],
     [2, [], S(null, '황제가 “아버지” 하고 부르며 어떻게 하면 좋겠느냐고 묻자, 알라르콘은 “이긴 싸움이니 치십시오”라고 답했다. 물러나시라는 바스토 후작에게는 웃으며 말했다. “황제가 대포에 맞아 죽은 적은 없소.”')],
@@ -113,7 +113,7 @@ export const stormBridge = fight('폭풍 속의 다리', 'algiers', `
   me: [['charles5', 6, 9], ['colonnaC5', 5, 7], ['maltaC5', 4, 6]],
   foe: [['hasanC5', 5, 2, 5], ['gateC5', 4, 4, 3], ['cavalry', 3, 3], ['cavalry', 7, 3], ['infantry', 5, 4], ['infantry', 8, 3], ['archer', 6, 3], ['archer', 9, 3], ['infantry', 2, 3], ['cavalry', 9, 4]],
   size: [6, 8], spots: [[7, 8], [5, 9], [7, 9], [4, 8], [6, 8], [9, 9], [5, 8], [8, 9]], choose: ALGIERS,
-  win: 'hasanC5', build: 'islam',
+  theme: 'night', win: 'hasanC5', build: 'islam',
   turns: [
     [1, [weaken(0.94, 'charles5', 'colonnaC5', 'maltaC5')], S(null, '밤새 우박과 찬비가 쏟아져 천막이 날아가고 화승이 젖었다. 25일 새벽, 하산 아가가 성문을 열고 쳐 나왔다. 이탈리아 군사들이 무너졌다.'), G('총은 젖었다. 창과 칼로 다리목을 막아라. 달아나는 사람은 내 말 옆까지만 달아나라.')],
     [3, [come('infantry-1', 'infantry-2', 'cavalry-1', 'cavalry-2')], S(null, '몰타의 기사들이 나무다리에서 버텼다. 그들은 물러나는 적을 성문 앞까지 쫓아갔다.'), X('maltaC5', '섬사람은 비를 무서워하지 않습니다. 섬에는 비가 안 오니까 반갑기만 합니다!')],

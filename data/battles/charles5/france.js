@@ -93,7 +93,7 @@ export const metzSnow = fight('메스의 눈밭', 'lily', `
   me: [['charles5', 6, 9], ['albaC5', 5, 8], ['manriqueC5', 7, 9]],
   foe: [['guiseC5', 6, 2, 6, 'guard'], ['strozziC5', 7, 4, 4], ['musket', 4, 3, 0, 'guard'], ['musket', 8, 3, 0, 'guard'], ['cavalry', 5, 4], ['cavalry', 8, 5], ['cannon', 5, 2, 0, 'hold'], ['spear', 6, 4], ['spear', 4, 5], ['infantry', 6, 5]],
   size: [6, 8], spots: [[4, 8], [6, 8], [8, 8], [5, 9], [4, 9], [8, 9], [7, 8], [6, 10]], choose: LAST,
-  win: 'strozziC5 guiseC5',
+  theme: 'snow', win: 'strozziC5 guiseC5',
   turns: [
     [1, [], S(null, '1552년 11월, 통풍으로 누워 있던 황제가 메스 앞 진영에 왔다. 대포 소리가 열여덟 마일 밖까지 들렸다. 그러나 성은 버텼고, 겨울이 성을 도왔다.'), G('성벽보다 추위가 먼저 온다. 불 옆에 있는 사람은 자리를 바꿔 주어라. 나와 오는 적은 눈밭에서 맞자.')],
     [3, [come('strozziC5', 'cavalry-1', 'cavalry-2')], X('strozziC5', '피렌체 사람은 눈이 신기해서 매일 나옵니다. 오늘도 구경 왔소!')],
