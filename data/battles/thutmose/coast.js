@@ -15,6 +15,8 @@ export const brokenName = fight('이름이 깨진 도시', 'canaan', `
   sss........f..
   ss...f........`, {
   theme: undefined,
+  siege: { gate: [6,4], guard: 'infantry-1' },
+  aim: '튜니프 수비대장과 바닷가 도시의 우두머리 격파 · 성벽 통행 불가, 서쪽 성문 수비병 격파 시 개방',
   me: [['thutmose', 4, 1], ['nebamunC', 4, 3]],
   foe: [['tunipGarrison', 8, 4, 6, 'guard'], ['portChief', 9, 6, 4, 'guard'], ['infantry', 6, 4, 0, 'guard'], ['archer', 6, 2, 0, 'guard'], ['archer', 6, 6, 0, 'guard'], ['spear', 7, 3], ['infantry', 7, 5], ['infantry', 5, 5, 0, 'advance'], ['spear', 11, 1, 0, 'advance'], ['archer', 9, 2, 0, 'guard']],
   names: { infantry: '튜니프 보병', spear: '튜니프 창병' }, name: '바닷가 도시',

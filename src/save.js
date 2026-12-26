@@ -1,3 +1,4 @@
+import { placeDefenders } from './battle/state.js';
 // 진행 상황 저장. 저장할 수 없는 환경에서도 게임은 계속된다.
 const VERSION = 1;
 
@@ -44,7 +45,7 @@ export function usableBattle(saved, fresh) {
   // 장수를 늘어놓은 순서는 따지지 않는다.
   const shape = ({ rows, start }) => JSON.stringify([rows, [...start].sort((a, b) => (a.id < b.id ? -1 : 1))]);
   try {
-    return saved?.start && !saved.result && shape(saved) === shape(fresh) ? { ...fresh, ...saved } : null;
+    return saved?.start && !saved.result && shape(saved) === shape(fresh) ? placeDefenders({ ...fresh, ...saved }) : null;
   } catch {
     return null;
   }

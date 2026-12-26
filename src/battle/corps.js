@@ -46,7 +46,7 @@ export function corpsFactor(state,a,d) {
     case 'bow': factor *= dist === 3 ? 1.06 : dist === 1 ? .85 : 1; break;
     case 'cross': factor *= (horse ? 1.08 : 1)*(dist === 1 ? .95 : 1); break;
     case 'javelin': factor *= dist === 1 ? 1.12 : dist === 2 ? .92 : 1; break;
-    case 'siege': factor *= fort ? 1.2 : .94; break;
+    case 'siege': factor *= fort || state.siege?.guard === d.id ? 1.2 : .94; break;
     case 'tiger': factor *= plain && d.type === 'archer' ? 1.1 : wood ? .95 : 1; break;
     case 'rocket': factor *= dist === 3 ? 1.1 : dist === 1 ? .82 : 1; break;
     case 'keshig': factor *= dist === 2 ? 1.08 : dist === 1 ? .92 : 1; break;

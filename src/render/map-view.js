@@ -1,3 +1,4 @@
+import { gateAt, gateClosed, wallAt } from '../battle/state.js';
 import { previewSkill, warnedTarget } from '../battle/signature.js';
 import { drawRank } from '../battle/promotion.js';
 import { badgeName, drawArt, terrainNames, unitName } from '../art/index.js';
@@ -33,6 +34,30 @@ function troopBar(ctx, x, y, tile, share) {
   ctx.fillRect(left - 1, top - 1, width + 2, height + 2);
   ctx.fillStyle = share > 0.5 ? '#7ddc5a' : share > 0.25 ? '#ffc93c' : '#ff5a43';
   ctx.fillRect(left, top, Math.max(1, Math.round(width * share)), height);
+}
+
+// 기존 성 그림의 장식용 문을 덮고 실제로 통과할 수 있는 문만 표시한다.
+function rampart(ctx, x, y, tile) {
+  const brick = (a,b,w,h,color) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x+Math.round(a*tile/24),y+Math.round(b*tile/24),
+      Math.round((a+w)*tile/24)-Math.round(a*tile/24),
+      Math.round((b+h)*tile/24)-Math.round(b*tile/24));
+  };
+  brick(0,0,24,24,'#563e31');
+  for (let row=0;row<4;row++) {
+    const top = 7+row*4;
+    for (let start=row%2?-4:0;start<24;start+=8) {
+      const left = Math.max(0,start), width=Math.min(24,start+7)-left;
+      brick(left,top,width,3,row%2?'#bd905d':'#aa794c');
+      brick(left,top,width,1,'#d6ad75');
+    }
+  }
+  brick(0,4,24,2,'#f0cf8e');
+  for (let start=1;start<24;start+=8) {
+    brick(start,0,5,4,'#c9955f');
+    brick(start,0,5,1,'#ffe3a8');
+  }
 }
 
 function label(ctx, text, x, y, size, color) {
@@ -87,7 +112,16 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   const terrain = terrainNames(battle);
   for (let y = top; y < bottom; y += 1) {
     for (let x = left; x < right; x += 1) {
-      drawArt(ctx, terrain[y][x], originX + x * tile, originY + y * tile, tile);
+      if (battle.siege && wallAt(battle,{x,y})) {
+        rampart(ctx,px({x}),py({y}),tile);
+      } else {
+        drawArt(ctx, terrain[y][x], originX + x * tile, originY + y * tile, tile);
+        if (battle.siege && gateAt(battle,{x,y})) {
+          const closed = gateClosed(battle);
+          outline(ctx,px({x}),py({y}),tile,closed?'#ffbe58':'#7cffe6',64);
+          if (!closed) label(ctx,'개방',px({x})+tile/2,py({y})+tile/2,Math.round(tile*.29),'#8affdb');
+        }
+      }
     }
   }
 
@@ -182,6 +216,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     }
     if (done && !unit.confused) label(ctx, '✓', x+tile*.78, y+tile*.68, Math.round(tile*.32), '#fff1ab');
     if (unit.braced) label(ctx,'防',x+tile*.78,y+tile*.39,Math.round(tile*.29),'#9fe9ff');
+    if (battle.siege?.guard === unit.id) label(ctx,'성문',x+tile*.5,y+tile*.16,Math.round(tile*.28),'#ffda71');
     if (unit.bound) label(ctx,'×',x+tile*.78,y+tile*.64,Math.round(tile*.28),'#9fe9ff');
     if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.48, Math.round(tile * 0.36), POPUP_COLORS.note);
   }

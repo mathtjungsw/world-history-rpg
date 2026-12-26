@@ -14,6 +14,12 @@
 
 ## 작업 기록
 
+### Codex 성벽 통행 수정 및 전체 검토
+
+- data/battles/thutmose/coast.js의 brokenName에만 siege를 지정했다. src/battle/state.js와 discipline.js, overview.js, corps.js, src/render/map-view.js, src/save.js에서 통행과 수비, 서문 표시, 이전 전투 복원을 처리한다. tests/gate.test.js에 회귀 검사를 추가했다.
+- 기존 저장을 모사해 Chrome 390·1280 화면과 서문 표시를 확인했다. 관련 검사 포함 229개 통과. 기본 자동으로 71편 1,910전 완주, 해당 전투 5패 후 10턴 승리. 6~9패 범위 밖 737전이 있어 난이도 전반은 추가 조정 여지가 있다.
+- tools/review-walls.mjs, docs/walls.md, docs/walls.csv에 전체 검토를 남겼다. 나머지 지도는 변경하지 않았다. 향후 다른 지도에서 siege를 쓸 때 모든 c가 벽이고 성문은 별도 평지 한 칸인 경우에만 적용한다.
+
 ### 2026-12-26 Claude: 바인나웅 편
 
 - 브랜치: `claude/bayinnaung` (아직 main에 병합하지 않았다)

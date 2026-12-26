@@ -9,7 +9,9 @@ import { SIDES, TACTICS, TERRAIN, TYPES, shipOf } from './rules.js';
 // 전투 상태는 함수가 없는 단순한 자료라서 그대로 저장하고 불러올 수 있다.
 
 export const distance = (a, b) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
-export const terrainAt = (state, { x, y }) => TERRAIN[state.rows[y]?.[x]] ?? null;
+const gate = { ...TERRAIN['.'], name: '성문', cover: .25 };
+export const terrainAt = (state, cell) => gateAt(state,cell) && gateClosed(state)
+  ? gate : TERRAIN[state.rows[cell.y]?.[cell.x]] ?? null;
 // 배의 갑판 위에서는 같은 지형을 다른 이름으로 부른다. 효과는 같다.
 const DECK_NAMES = { '.': '갑판', f: '엉킨 돛', m: '돛대', c: '뒷갑판' };
 export const terrainName = (state, { x, y }) =>
@@ -24,8 +26,21 @@ export function getUnit(state, id) {
   return unit;
 }
 
+export const wallAt = (state, cell) => !!state.siege && state.rows[cell.y]?.[cell.x] === 'c';
+export const gateAt = (state, cell) => !!state.siege && state.siege.gate[0] === cell.x && state.siege.gate[1] === cell.y;
+export const gateClosed = state => !!state.siege && inBattle(getUnit(state,state.siege.guard));
+
+export function placeDefenders(state) {
+  if (state.siege) for (const u of state.units) {
+    if (wallAt(state,u) && u.side === state.sides[1] && u.ai === 'guard') u.rampart = true;
+  }
+  return state;
+}
+
 export const canEnter = (state, unit, cell) => {
   const terrain = terrainAt(state, cell);
+  if (wallAt(state,cell)) return false;
+  if (gateAt(state,cell) && unit.side === state.sides[0] && gateClosed(state)) return false;
   return terrain !== null && Boolean(terrain.water) === Boolean(unit.afloat) && !terrain.blocks.includes(unit.type);
 };
 
@@ -116,6 +131,10 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
     for (const id of condition.units ?? (condition.unit ? [condition.unit] : [])) getUnit(state, id);
   }
   // 시작할 때의 모습. 레벨이 얼마나 올랐는지, 저장이 이 자료와 맞는지 볼 때 쓴다.
+  if (data.siege) {
+    state.siege = structuredClone(data.siege);
+    placeDefenders(state);
+  }
   directOrders(state, false);
   warnSkills(state);
   state.start = state.units.map(({ id, type, level, maxTroops }) => ({ id, type, level, maxTroops }));
