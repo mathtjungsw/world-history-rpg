@@ -481,7 +481,31 @@ function cannon(p, team, general) {
   else modern.crew(p, man);
 }
 
-const DRAW = { musket, cannon, infantry, spear, archer, cavalry, horsearcher, elephant, chariot, strategist, healer };
+function shield(p, team, general) {
+  infantry(p, team, general);
+  p.paint(shape([[10,39],[33,33],[55,39],[54,74],[33,85],[11,74]]), INK.bronze);
+  p.paint(shape([[15,43],[33,38],[50,43],[49,71],[33,80],[16,71]]), team);
+  p.paint(limb(33,41,2,33,77,2), INK.bronze);
+  p.paint(ellipse(33,57,10,10), INK.steel);
+  p.paint(ellipse(33,57,6,6), INK.bronze);
+}
+
+function mountain(p, team, general) {
+  if (general) cape(p, team);
+  p.paint(ellipse(26,52,15,21), INK.leather);
+  p.paint(ellipse(24,39,15,8), INK.cream);
+  legs(p);
+  body(p, team, INK.leather);
+  face(p);
+  helmet(p, team, general);
+  p.paint(limb(34,45,3,57,66,3), INK.cream);
+  p.paint(limb(81,24,2,71,81,2), INK.leather);
+  p.paint(shape([[61,31],[72,21],[83,19],[94,28],[81,26],[71,28]]), INK.steel);
+  arm(p, team, [62,53], [76,60]);
+  arm(p, team, [32,51], [42,61]);
+}
+
+const DRAW = { shield, mountain, musket, cannon, infantry, spear, archer, cavalry, horsearcher, elephant, chariot, strategist, healer };
 
 const drawing = (team, type) => (modern.MODERN.has(team) && modern[type]) || (NILE.has(team) && nile[type]) || (INDIC.has(team) && indic[type]) || (MANDE.has(team) && mande[type]) || (ANDEAN.has(team) && andean[type]) || (isAztec(team) && aztec[type]) || (ASHURIC.has(team) && ashuric[type]) || (BAYON.has(team) && bayon[type]) || (SUVANNA.has(team) && suvanna(team, type)) || (team === INK.lion && lions[type]) || ((ZHOU.has(team) || WARRING.has(team)) && type === 'chariot' && zhouChariot) || (team === INK.herd && type === 'elephant' && wild) || DRAW[type];
 

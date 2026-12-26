@@ -42,7 +42,7 @@ export function previewSkill(state,u,t) {
     if (!mist && targets.length===3) break;
   }
   return targets.map((one,i)=>{
-    const damage=mist ? 0 : strike(state,u,one,u.troops,i===0 ? 1 : dragon ? .5 : .3);
+    const damage=mist ? 0 : strike(state,u,one,u.troops,i===0 ? 1 : dragon ? .5 : .3,false);
     return {id:one.id,x:one.x,y:one.y,damage,left:one.troops-damage,bind:mist};
   });
 }

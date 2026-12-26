@@ -29,6 +29,7 @@ export const EFFECTS = {
 };
 
 const WEAPONS = {
+  shield: 'ram', mountain: 'thrust',
   spear: 'thrust', elephant: 'ram', archer: 'arrows', horsearcher: 'arrows', chariot: 'arrows', musket: 'shot', cannon: 'cannon',
   strategist: 'gust', healer: 'ram',
   panok: 'cannon', turtle: 'cannon', tekko: 'cannon', frigate: 'cannon', liner: 'cannon', gunboat: 'shot', atake: 'shot',

@@ -973,6 +973,7 @@ const FILES = [
   'src/battle/rules.js',
   'src/battle/signature.js',
   'src/battle/state.js',
+  'src/battle/training.js',
   'src/collection.js',
   'src/install.js',
   'src/main.js',

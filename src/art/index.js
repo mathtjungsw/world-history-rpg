@@ -18,6 +18,14 @@ import { drawFlag, drawPerson, drawUnit, heroes } from './units.js';
 
 // 11×11 병과 아이콘
 const ICONS = {
+  shield: [
+    '....###....', '.#########.', '.####.####.', '.####.####.', '.##.....##.', '.####.####.',
+    '..###.###..', '..###.###..', '...#####...', '....###....', '.....#.....',
+  ],
+  mountain: [
+    '...........', '.....#.....', '....###....', '....#.#....', '...##.##...', '...#...#...',
+    '..###.###..', '..#######..', '.#########.', '###########', '...........',
+  ],
   infantry: [
     '.........##', '........###', '.......###.', '......###..', '.....###...', '.#..###....',
     '.#####.....', '..###......', '.#####.....', '###..#.....', '##.........',
@@ -123,7 +131,7 @@ export const unitName = (unit, { sides }) =>
   ['unit', unit.side, unit.type, unit.general ? 'general' : 'soldier', unit.side === sides[0] ? 'own' : 'foe', unit.afloat ? 'sea' : 'land',
     ...(heroes.includes(unit.officer) ? [unit.officer] : [])].join(':');
 export const badgeName = (unit) => `badge:${unit.side}:${unit.type}`;
-export const portraitName = (unit) => `portrait:${unit.officer}:${unit.side}`;
+export const portraitName = (unit) => unit.officer?.startsWith('drill-') ? unitName(unit, { sides: ['han', 'chu'] }) : `portrait:${unit.officer}:${unit.side}`;
 
 const terrainGrids = new WeakMap();
 export function terrainNames({ rows, theme, build }) {

@@ -88,7 +88,9 @@ function learn(state, unit, target, kind) {
 }
 
 export function wait(state, id) {
-  finish(state, ready(state, id));
+  const unit = ready(state, id);
+  if (unit.type === 'shield' && !unit.afloat) unit.braced = true;
+  finish(state, unit);
 }
 
 // 차례를 상대에게 넘긴다. 새 차례에 회복한 유닛 목록을 돌려준다.
@@ -108,6 +110,7 @@ export function endTurn(state) {
   if (state.result) return healed;
   for (const unit of state.units) {
     if (unit.side !== state.side || !inBattle(unit)) continue;
+    if (unit.braced) delete unit.braced;
     unit.acted = unit.confused;
     const amount = Math.min(
       unit.maxTroops - unit.troops,

@@ -15,7 +15,8 @@ import { forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.
 import { checkBonus, outcomeOf, startEvents, victoryOf } from '../battle/events.js';
 import { canLearn, EXP, expFor, growthReport, rosterOf } from '../battle/growth.js';
 import { reachable } from '../battle/movement.js';
-import { COMBAT, SIDES, TACTICS } from '../battle/rules.js';
+import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
+import { trainingOfficers } from '../battle/training.js';
 import { createBattle, getUnit, inBattle, unitAt } from '../battle/state.js';
 import { ZOOM_CLOSE, ZOOM_TURN } from '../render/camera.js';
 import { EFFECTS, weaponOf } from '../render/effects.js';
@@ -115,6 +116,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       rangeText(unit),
     ];
     if (unit.confused) notes.push('혼란');
+    if (unit.braced) notes.push('방패 방어 중 · 일반 공격 피해 30% 감소');
+    else if (TYPES[unit.type].trait) notes.push(TYPES[unit.type].trait);
     if (unit.bound) notes.push('팔진도 · 이번 차례 이동 불가');
     if (skillOf(unit)) notes.push(skillNote(unit));
     return notes.join(' · ');
@@ -188,7 +191,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         { ...button('signature', skillOf(unit).name + (unit.signature.used ? ' 0/1' : ' 1/1')), special:true },
       ] : []),
       ...Object.keys(unit.tactics).map(name => button(name, countLabel(unit, name))),
-      { label: '대기', run: () => act(unit.id, { type: 'wait' }) },
+      { label: unit.type === 'shield' ? '방패 대기' : '대기', run: () => act(unit.id, { type: 'wait' }) },
       ...(unit.movedFrom ? [{ label: '이동 취소', run: cancel }] : []),
     ];
   }
@@ -555,6 +558,10 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     const unit = getUnit(state, id);
     if (action.type === 'wait') {
       wait(state, id);
+      if (unit.braced) {
+        sound.play('ram', pace());
+        await popup(unit, '방패 방어', 'note');
+      }
       return;
     }
     const target = getUnit(state, action.target);
@@ -693,6 +700,11 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     else setMode({ name: 'idle' });
   }
 
+  function trainingReport() {
+    const lead = getUnit(state, 'lead');
+    return lead.name + ' · ' + Math.min(state.turn, data.limit) + '턴 · 생존 ' + lead.troops + '명';
+  }
+
   function finishIfOver() {
     if (!state.result) return false;
     auto = false;
@@ -700,6 +712,15 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     const won = state.result === 'win';
     sound.play(won ? 'win' : 'lose');
     result.title.textContent = won ? victoryOf(data).title : '패배';
+    if (data.training) {
+      result.title.textContent = won ? '훈련 성공' : '훈련 실패';
+      result.text.textContent = trainingReport() + '\n' + data.goal;
+      result.again.textContent = '훈련장으로';
+      showGrowth(result.dialog, []);
+      result.dialog.showModal();
+      result.dialog.scrollTop = 0;
+      return true;
+    }
     const bonus = checkBonus(state, data);
     const gains = growthReport(state, roster);
     if (won) {
@@ -728,7 +749,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       picked = await choose(picked, roster);
       choosing = false;
     }
-    open(createBattle(data, officers, roster, picked));
+    open(createBattle(data, data.training ? trainingOfficers : officers, roster, picked));
   }
 
   async function open(next, resumed = false) {
@@ -801,14 +822,14 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   result.dialog.addEventListener('cancel', (event) => event.preventDefault());
   result.again.addEventListener('click', () => {
     result.dialog.close();
-    if (state.result === 'lose') {
+    if (!data.training && state.result === 'lose') {
       muster();
       return;
     }
     // 승리 기록은 결과창을 띄울 때 이미 저장했다.
     const done = finish;
     finish = null;
-    done();
+    done(data.training ? (state.result === 'win' ? '성공 · ' : '실패 · ') + trainingReport() : undefined);
   });
 
   // 승리하면 결과를 먼저 저장한 뒤 계속하기를 기다린다. 지면 이길 때까지 다시 한다.
@@ -824,7 +845,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     choose = ask;
     onOpen = show;
     heading.textContent = data.title;
-    const kept = pickedIn(data, officers, saved);
+    const kept = saved && pickedIn(data, officers, saved);
     const resumed = kept && usableBattle(saved, createBattle(data, officers, roster, kept));
     picked = kept ?? [];
     return new Promise((resolve) => {

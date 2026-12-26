@@ -4,6 +4,8 @@ import { officers } from '../../data/officers.js';
 // 전투 중 병종과 저장값은 그대로 두고 출전 레벨을 읽어 표시한다.
 export const levels = [1, 20, 50];
 export const paths = {
+  shield: ['방패병', '중장방패병', '근위방패병'],
+  mountain: ['산악병', '숙련산악병', '정예산악병'],
   infantry: ['보병', '중보병', '근위보병'],
   spear: ['창병', '장창병', '정예창병'],
   cavalry: ['기병', '중장기병', '정예기병'],
