@@ -990,6 +990,7 @@ const FILES = [
   'src/ui/atlas.js',
   'src/ui/backup-menu.js',
   'src/ui/battle-screen.js',
+  'src/ui/battle-wake.js',
   'src/ui/choices.js',
   'src/ui/command.js',
   'src/ui/library.js',
