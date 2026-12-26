@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 2026-12-26 Codex 전투 중 화면 켜짐 유지
+
+- src/ui/battle-wake.js와 battle-screen.js에서 전투 시작·복귀 시 화면 유지를 요청하고 결과 표시·이탈·백그라운드 전환 시 해제한다. sw.js 캐시 목록에 추가했다. 게임 저장 형식은 유지했다.
+- tests/battle-wake.test.js 및 PWA·훈련장·모바일 뒤로가기 16개 검사 통과. Chrome의 실제 화면 유지 API로 훈련 시작·자동 전투 종료·메뉴 이탈을 확인했고 pagehide/pageshow 이벤트로 복귀를 재현했다. 실물 휴대폰 절전 모드는 확인하지 않았다.
+
 ### 2026-12-26 Codex 18~23차 공통·지역 병종
 
 - src/battle/corps.js가 배정과 전술 수치의 원본이다. state·discipline·combat·promotion·movement, 훈련장·전황·편성·도감·효과·군기 도트, sw.js, tests/corps.test.js를 갱신했다. 기존 열전과 장수 원본은 건드리지 않았다. [배정표](docs/corps.md) 참조.

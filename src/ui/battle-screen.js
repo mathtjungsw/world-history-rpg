@@ -1,3 +1,4 @@
+import { createBattleWake } from './battle-wake.js';
 import { previewSkill, SIGNATURE_LEVEL, skillOf, skillTargets, skillNote, warningText } from '../battle/signature.js';
 import { unitNote, directOrders, fieldName, FIELD_LEVEL, rangeText } from '../battle/discipline.js';
 import { countLabel, learned, reward } from '../battle/lessons.js';
@@ -55,6 +56,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   let roster = {};
   let picked = []; // 플레이어가 고른 장수
   let choose = null;
+  const wake = createBattleWake();
   let onOpen = null;
   let choosing = false;
   let onSave = null;
@@ -707,6 +709,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   function finishIfOver() {
     if (!state.result) return false;
+    wake(false);
     auto = false;
     setMode({ name: 'over' });
     const won = state.result === 'win';
@@ -754,6 +757,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   async function open(next, resumed = false) {
     onOpen(next);
+    wake(true);
     auto = false;
     state = null;
     menu.disabled = true;
@@ -857,6 +861,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   // 끝내지 않고 떠난다. 내가 고를 차례에만 부르므로 이어지는 연출이 없고, play()는 끝나지 않은 채로 버려진다.
   function leave() {
+    wake(false);
     finish = null;
     choosing = false;
     mode = { name: 'busy' };
