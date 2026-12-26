@@ -1095,9 +1095,15 @@ export const chronicles = [
   },
 ];
 
+import { riverRows } from '../src/battle/rivers.js';
+
 for (const book of chronicles) {
   for (const [i,step] of (book.steps ?? []).entries()) {
     const siege = sieges[book.id + '/' + step.id];
+    if (step.battle && !siege && !step.battle.siege) {
+      const rows = riverRows(step.battle, book.id + '/' + step.id);
+      if (rows !== step.battle.rows) book.steps[i] = { ...step, battle: { ...step.battle, rows } };
+    }
     if (siege) book.steps[i] = { ...step, battle: { ...step.battle, siege } };
   }
 }

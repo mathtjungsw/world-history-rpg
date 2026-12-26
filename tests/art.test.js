@@ -76,7 +76,7 @@ test('모든 장수에게 초상화가 있고 서로 다르다', () => {
 });
 
 test('임시 맵의 모든 지형을 빈틈없이 그린다', () => {
-  const rows = [...sampleBattle.rows, 'sssssswwssssss', 'swwsssssssssws'];
+  const rows = [...sampleBattle.rows, 'sssssswwssssss', 'swwsssssssssws', 'rdnbBNrdnbBNrr'];
   const names = new Set(['', 'snow', 'sand', 'deck', 'fog', 'night'].flatMap((theme) => rows.flatMap((row, y) => [...row].map((mark, x) => terrainName(rows, x, y, theme)))));
   assert.deepEqual(new Set([...names].map((name) => name.split(':')[1])), new Set(Object.keys(TERRAIN)));
   for (const name of names) {

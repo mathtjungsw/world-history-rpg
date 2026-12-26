@@ -297,10 +297,52 @@ const DECK = {
 // 갑판 옆의 바다는 물가의 풀과 모래 대신 뱃전의 나무가 보인다.
 const HULL = new Map([[INK.grass, INK.horse], [INK.sand, INK.leather]]);
 
-const DRAW = { '.': plain, f: forest, m: mountain, r: river, c: castle, s: (look) => river(look, INK.sea), w: (look) => river(look, INK.sea, true) };
+// 강둑과 강둑 사이를 잇는 널다리와 나룻배. 세로 방향은 좌표를 바꿔 그린다.
+function crossing(look, vertical, ferry) {
+  const p = river(look, INK.sea);
+  const line = (ink,t,x,y,u,v,w) => vertical ? p.line(ink,t-1,y,x,v,u,w) : p.line(ink,t-1,x,y,u,v,w);
+  const wood = INK.leather;
+  if (ferry) {
+    line(INK.sand,4,0,40,95,40,2);
+    for (const x of [8,87]) {
+      line(wood,0,x,26,x,58,7);
+      line(wood,5,x,25,x,28,6);
+    }
+    for (let y=-16; y<=16; y++) {
+      const end = 35 - Math.round(y*y/12);
+      line(wood, Math.abs(y)>13 ? 0 : Math.abs(y)>10 ? 5 : 2,48-end,48+y,48+end,48+y,2);
+    }
+    for (const x of [32,48,64]) line(wood,4,x,37,x,59,4);
+    line(wood,0,32,22,67,74,5);
+    line(INK.sand,5,32,21,67,73,3);
+    line(INK.sand,4,64,69,70,78,6);
+  } else {
+    for (let x=0; x<96; x+=12) {
+      line(wood,0,x+6,25,x+6,76,12);
+      line(wood,3+(x/12)%2,x+5,26,x+5,68,10);
+      line(INK.sand,4,x+2,28,x+2,67,2);
+    }
+    for (const y of [24,69]) {
+      line(wood,0,0,y+2,95,y+2,7);
+      line(wood,4,0,y-1,95,y-1,4);
+      for (const x of [9,48,86]) {
+        line(wood,1,x,y-8,x,y+4,8);
+        line(INK.sand,5,x,y-8,x,y-7,8);
+      }
+    }
+  }
+  return p;
+}
+
+const DRAW = {
+  d: look => river(look, INK.sea, true),
+  b: look => crossing(look,false,false), B: look => crossing(look,true,false),
+  n: look => crossing(look,false,true), N: look => crossing(look,true,true),
+  '.': plain, f: forest, m: mountain, r: river, c: castle, s: (look) => river(look, INK.sea), w: (look) => river(look, INK.sea, true) };
 
 // 이웃 칸에 따라 모양이 달라지는 지형과, 서로 이어지는 지형
-const JOINED = { r: 'rsw', s: 'rsw', w: 'rsw', c: 'c' };
+const WATER = 'rswdbBnN';
+const JOINED = { ...Object.fromEntries([...WATER].map(mark => [mark,WATER])), c: 'c' };
 const AROUND = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
 
 // 눈 덮인 땅. 풀은 눈으로 바꾸고, 나무와 바위는 빛을 받는 윗면에만 눈을 얹는다.

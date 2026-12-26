@@ -34,6 +34,9 @@ export function ground(state, cell) {
   const p = passageAt(state,cell);
   if (p) return passageText(state,p);
   const notes = [wallAt(state,cell) ? '성벽 · 통행 불가 · 수비 궁병 사거리 +1' : terrainName(state, cell)];
+  if (t.name === '깊은 강') notes.push('육군 통행 불가');
+  if (['얕은 강(여울)', '다리', '나루터'].includes(t.name)) notes.push('이동력 ' + t.cost);
+  if (t.name === '얕은 강(여울)') notes.push('코끼리·대포·전차 통행 불가');
   if (t.cover) notes.push('엄폐 ' + Math.round(t.cover * 100) + '%');
   if (t.guard !== 1) notes.push('방어력 ×' + t.guard);
   if (t.heal) notes.push('턴 회복 ' + Math.round(t.heal * 100) + '%');
