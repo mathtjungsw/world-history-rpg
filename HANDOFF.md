@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 25차 전장 방향 전환
+
+- src/battle/actions.js에서 이동·취소·공격·반격·기술 방향을 반영한다. src/ui/battle-screen.js와 src/render/map-view.js는 이동 구간별 방향을 그린다. src/art/index.js에서 진영은 유지하고 도트 반전만 바꾼다. 기존 저장에 방향이 없으면 종전 진영별 방향을 쓴다.
+- tests/battle.test.js 추가 검사 포함 286개 통과. 장시간 전수 편성 2건, 난이도·미술 전체 검사는 제외했다. Chrome 390px 시험 배치에서 양쪽 도트 반전과 2배속 자동 2턴 복귀 확인. 전투 수치와 열전 자료는 그대로다.
+
 ### 24차 긴급 수정 · 적군 턴 멈춤
 
 - 71b627a의 ‘이름이 깨진 도시’ 1턴 자동 전투에서 openTurn의 지역 변수 announce가 턴 안내 함수를 가려 ReferenceError가 발생하는 현상을 Chrome에서 재현했다. src/ui/battle-screen.js의 성문 알림 콜백을 showOpenedPassages로 분리했다. 저장 형식과 전투 규칙은 유지했다.

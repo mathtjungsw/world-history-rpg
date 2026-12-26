@@ -195,7 +195,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     ctx.globalAlpha = unit.side === battle.side && unit.acted && !view.places.has(unit.id) ? 0.5 : 1;
     const named = view.names && unit.general && camera.zoom !== ZOOM_MAP && !view.places.has(unit.id);
     const inset = named && unit.name.length > 4 ? Math.round(tile * .28) : 0;
-    const sprite = [nameOf(unit, battle), x + Math.floor(inset/2), y + inset, tile - inset];
+    const sprite = [nameOf(unit, battle, place.facing), x + Math.floor(inset/2), y + inset, tile - inset];
     // 발밑에 계단 모양 접지 그림자와 진영색 받침을 둔다.
     const step = Math.max(1, Math.round(tile/32));
     const base = y + Math.round(tile*.82);

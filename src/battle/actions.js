@@ -20,6 +20,19 @@ function ready(state, id) {
 export const canAct = (state, unit) =>
   !state.result && unit.side === state.side && inBattle(unit) && !unit.acted;
 
+// 왼쪽은 -1, 오른쪽은 1. 수직 구간은 마지막 수평 이동 방향을 유지한다.
+export function pathFacing(path, index, initial) {
+  for (let i = index; i > 0; i--) {
+    const dx = path[i].x - path[i-1].x;
+    if (dx) return Math.sign(dx);
+  }
+  return initial;
+}
+
+export function faceTarget(unit, target) {
+  if (target.x !== unit.x) unit.facing = Math.sign(target.x - unit.x);
+}
+
 // 지나간 길을 돌려준다.
 export function moveUnit(state, id, x, y) {
   const unit = ready(state, id);
@@ -27,7 +40,8 @@ export function moveUnit(state, id, x, y) {
   const path = pathTo(reachable(state, id), x, y);
   if (!path) throw new Error(`${unit.name}이(가) 갈 수 없는 칸이다`);
   if (path.length > 1) {
-    unit.movedFrom = { x: unit.x, y: unit.y };
+    unit.movedFrom = { x: unit.x, y: unit.y, facing: unit.facing ?? null };
+    unit.facing = pathFacing(path, path.length - 1, unit.facing ?? null);
     Object.assign(unit, { x, y });
   }
   return path;
@@ -46,6 +60,8 @@ export function attack(state, attackerId, defenderId) {
   const defender = getUnit(state, defenderId);
   if (!attackTargets(state, attackerId).includes(defender)) throw new Error('공격할 수 없는 상대다');
   const outcome = forecastAttack(state, attackerId, defenderId);
+  faceTarget(attacker, defender);
+  if (outcome.counter) faceTarget(defender, attacker);
   defender.troops = outcome.defenderLeft;
   for (const hit of outcome.extra) getUnit(state, hit.id).troops = hit.left;
   attacker.troops = outcome.attackerLeft;
@@ -63,6 +79,7 @@ export function useTactic(state, casterId, name, targetId) {
     if (!hits.length || (caster.side!==state.sides[0] && warnedTarget(state,caster)!==target)) {
       throw new Error('고유 기술을 쓸 수 없는 상대다');
     }
+    faceTarget(caster, target);
     caster.signature.used = true;
     caster.signature.warning = null;
     for (const hit of hits) {
@@ -76,6 +93,7 @@ export function useTactic(state, casterId, name, targetId) {
   }
   if (!tacticTargets(state, casterId, name).includes(target)) throw new Error('책략을 쓸 수 없는 상대다');
   const outcome = forecastTactic(state, casterId, name, targetId);
+  faceTarget(caster, target);
   target.troops += outcome.change;
   if (outcome.confuse) target.confused = true;
   caster.tactics[name] -= 1;

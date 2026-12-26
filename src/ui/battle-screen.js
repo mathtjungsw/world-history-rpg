@@ -12,7 +12,7 @@ import { usableBattle } from '../save.js';
 import { decide, nextToAct } from '../ai/decide.js';
 import { prepareArt, fillArt, portraitName } from '../art/index.js';
 import { approaches } from '../battle/approach.js';
-import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
+import { attack, canAct, endTurn, faceTarget, pathFacing, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
 import { forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
 import { checkBonus, outcomeOf, startEvents, victoryOf } from '../battle/events.js';
 import { canLearn, EXP, expFor, growthReport, rosterOf } from '../battle/growth.js';
@@ -395,14 +395,15 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   async function playMove(unit, cell) {
     const path = moveUnit(state, unit.id, cell.x, cell.y);
     if (path.length < 2) return;
-    view.places.set(unit.id, path[0]);
+    const initial = unit.movedFrom.facing;
+    view.places.set(unit.id, { ...path[0], facing: pathFacing(path, 1, initial) });
     const camera = lookAt(cell);
     await motion(STEP_MS * (path.length - 1), (t) => {
       const at = t * (path.length - 1);
       view.trail = { path, at };
       const index = Math.min(path.length - 2, Math.floor(at));
       const [a, b] = [path[index], path[index + 1]];
-      view.places.set(unit.id, { x: a.x + (b.x - a.x) * (at - index), y: a.y + (b.y - a.y) * (at - index) });
+      view.places.set(unit.id, { facing: pathFacing(path, index + 1, initial), x: a.x + (b.x - a.x) * (at - index), y: a.y + (b.y - a.y) * (at - index) });
     });
     view.trail = null;
     view.places.delete(unit.id);
@@ -582,6 +583,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       return;
     }
     const target = getUnit(state, action.target);
+    faceTarget(unit, target);
     if (action.name === 'signature') {
       await playSignature(unit,target);
       return;

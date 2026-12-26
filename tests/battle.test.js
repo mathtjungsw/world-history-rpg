@@ -3,11 +3,32 @@ import { test } from 'node:test';
 import { sampleBattle } from '../data/battles/sample.js';
 import { officers } from '../data/officers.js';
 import { approaches } from '../src/battle/approach.js';
-import { attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../src/battle/actions.js';
+import { pathFacing, attack, canAct, endTurn, moveUnit, undoMove, useTactic, wait } from '../src/battle/actions.js';
 import { advantage, attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../src/battle/combat.js';
 import { pathTo, reachable } from '../src/battle/movement.js';
 import { TACTICS, TYPES } from '../src/battle/rules.js';
 import { createBattle, distance, getUnit, inBattle, terrainAt, unitAt } from '../src/battle/state.js';
+
+import { unitName } from '../src/art/index.js';
+
+test('좌우 방향은 이동 구간과 공격·반격을 따르고 취소하면 복원한다', () => {
+  const s = make(['.....','.....'], [['a','inf','han',3,0],['e','inf','chu',0,0]]);
+  const [a,e] = s.units;
+  assert.match(unitName(a,s), /:own:/);
+  assert.match(unitName(e,s), /:foe:/);
+  moveUnit(s,'a',2,0);
+  assert.match(unitName(a,s), /:foe:/);
+  undoMove(s,'a');
+  assert.match(unitName(a,s), /:own:/);
+  moveUnit(s,'a',1,0);
+  attack(s,'a','e');
+  assert.equal(a.facing,-1);
+  assert.equal(e.facing,1);
+  assert.match(unitName(e,s), /:own:/);
+  assert.match(unitName(JSON.parse(JSON.stringify(a)),s), /:foe:/);
+  const path = [{x:1},{x:1},{x:0},{x:0},{x:1}];
+  assert.deepEqual(path.map((_,i)=>pathFacing(path,i,1)),[1,1,-1,-1,1]);
+});
 
 const base = { troops: 1000, attack: 50, defense: 50, intellect: 50, tactics: {} };
 const crew = {

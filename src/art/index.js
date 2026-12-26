@@ -127,8 +127,8 @@ const ICONS = {
   ],
 };
 
-export const unitName = (unit, { sides }) =>
-  ['unit', unit.side, unit.type, unit.general ? 'general' : 'soldier', unit.side === sides[0] ? 'own' : 'foe', unit.afloat ? 'sea' : 'land',
+export const unitName = (unit, { sides }, facing = unit.facing) =>
+  ['unit', unit.side, unit.type, unit.general ? 'general' : 'soldier', (facing ?? (unit.side === sides[0] ? 1 : -1)) < 0 ? 'foe' : 'own', unit.afloat ? 'sea' : 'land',
     ...(unit.corps ? [heroes.includes(unit.officer) ? unit.officer : '',unit.corps] : heroes.includes(unit.officer) ? [unit.officer] : [])].join(':');
 export const badgeName = (unit) => `badge:${unit.side}:${unit.type}`;
 export const portraitName = (unit) => unit.officer?.startsWith('drill-') ? unitName(unit, { sides: ['han', 'chu'] }) : `portrait:${unit.officer}:${unit.side}`;
