@@ -126,6 +126,15 @@ export const INK = {
   // 얀 소비에스키 편. 풀빛 도는 청록 크림 칸국, 짙은 남보라 코사크
   krym: ramp('06281e 0e4a36 1c7256 38a07c 7cd0ae d2f2e4'),
   kozak: ramp('12143c 262a68 404a9a 6674c6 a2aee6 e0e6fc'),
+  // 바인나웅 편. 루비빛 따웅우, 옥빛 한타와디, 풀빛 아바, 남빛 샨, 바다빛 아라칸, 금빛 아유타야, 보랏빛 란나, 솔빛 란상
+  taungoo: ramp('4a0410 8a0c1e c8202c ee5648 faa084 fdd8c8'),
+  hanthawaddy: ramp('04302e 0a5450 148480 3cb4a8 8cd8cc d6f2ec'),
+  ava: ramp('16300a 2c5612 4a841e 78b23c b0d87c e2f4c6'),
+  shan: ramp('0e1646 1e2c78 3650b0 6080d8 a2b8ee dfe8fb'),
+  arakan: ramp('042a44 08486e 1070a0 3ca0cc 88cce8 d4eefa'),
+  ayutthaya: ramp('3c2600 6e4a04 a87810 d8a830 f0d078 fcf0c8'),
+  lanna: ramp('2a0c44 4c1a76 743aaa 9e68d0 caa4ea ecdcfa'),
+  lanxang: ramp('0a2c1c 144c30 207650 4aa47a 90d0ae d8f2e2'),
   // 구스타브 아돌프 편. 스웨덴의 푸른빛, 덴마크의 빨강, 짙은 풀빛 러시아, 진홍 폴란드, 검은 금빛 황제군, 보랏빛 가톨릭 동맹, 붉은 흙빛 에스파냐
   vasa: ramp('04203c 0a3c6c 0f62a4 2a8ed0 74bcea cfeafa'),
   oldenburg: ramp('3a0606 6e1010 a81e1c d83c34 f2837a fdd6d0'),

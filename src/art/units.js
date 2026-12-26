@@ -6,6 +6,7 @@ import { HEROES } from './heroes.js';
 import { SHIPS } from './ships.js';
 import * as modern from './units-modern.js';
 import { camelSling } from './units-liyuanhao.js';
+import { SUVANNA, hired, suvanna } from './units-bayinnaung.js';
 import { BAYON, bayon, bayonHat, bronzed } from './units-khmer.js';
 import { ASHURIC, ashuric, ashuricHat, lions, sunned } from './units-ashur.js';
 import { ANDEAN, andean, andeanHat, weathered } from './units-inca.js';
@@ -173,7 +174,7 @@ function helmet(p, team, general) {
 }
 
 function headband(p, team, general) {
-  if (SENGOKU.has(team) || RIDERS.has(team) || ASHURIC.has(team) || BAYON.has(team) || PELTS.has(team) || IRANIC.has(team) || INDIC.has(team) || FRANKISH.has(team) || [INK.bahri, INK.cairo, INK.ilkhan, INK.templar, INK.hospitaller, INK.teutonic, INK.antioch, INK.cilicia, INK.krym, INK.kozak, INK.vasa, INK.oldenburg, INK.muscovy, INK.rzecz, INK.ferdinand, INK.liga, INK.tercio, INK.kaiser, INK.corsair, INK.algiers, INK.cleves, INK.lily, INK.schmalk, INK.bijapur, INK.portugal, INK.abbasid, INK.umayyad, INK.sogd, INK.syria, INK.manju, INK.daming, INK.wokou, INK.haidao, INK.dayan, INK.huihe, INK.tubo, INK.beifu, INK.wudou, INK.huanchu, INK.tuoba, INK.saracen, INK.khwarezm, INK.persia, INK.india, INK.babur, INK.uzbek, INK.rajput, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.parthia, INK.hatra, INK.palmyra, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia, INK.daiviet, INK.yuejia, INK.daqi, INK.dongting, INK.tangut, INK.dasong, INK.wanyan, INK.beiqi, INK.chen, INK.jiangnan, INK.hanwang, INK.wugu, INK.mithrid].includes(team) || modern.MODERN.has(team)) {
+  if (SENGOKU.has(team) || RIDERS.has(team) || ASHURIC.has(team) || BAYON.has(team) || SUVANNA.has(team) || PELTS.has(team) || IRANIC.has(team) || INDIC.has(team) || FRANKISH.has(team) || [INK.bahri, INK.cairo, INK.ilkhan, INK.templar, INK.hospitaller, INK.teutonic, INK.antioch, INK.cilicia, INK.krym, INK.kozak, INK.vasa, INK.oldenburg, INK.muscovy, INK.rzecz, INK.ferdinand, INK.liga, INK.tercio, INK.kaiser, INK.corsair, INK.algiers, INK.cleves, INK.lily, INK.schmalk, INK.bijapur, INK.portugal, INK.abbasid, INK.umayyad, INK.sogd, INK.syria, INK.manju, INK.daming, INK.wokou, INK.haidao, INK.dayan, INK.huihe, INK.tubo, INK.beifu, INK.wudou, INK.huanchu, INK.tuoba, INK.saracen, INK.khwarezm, INK.persia, INK.india, INK.babur, INK.uzbek, INK.rajput, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.frank, INK.crusader, INK.valois, INK.england, INK.burgundy, INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina, INK.osman, INK.hungary, INK.hospital, INK.habsburg, INK.safavid, INK.byzantium, INK.sasan, INK.parthia, INK.hatra, INK.palmyra, INK.vandal, INK.goth, INK.mutiny, INK.timur, INK.iran, INK.georgia, INK.daiviet, INK.yuejia, INK.daqi, INK.dongting, INK.tangut, INK.dasong, INK.wanyan, INK.beiqi, INK.chen, INK.jiangnan, INK.hanwang, INK.wugu, INK.mithrid].includes(team) || modern.MODERN.has(team)) {
     helmet(p, team, false);
     return;
   }
@@ -529,7 +530,7 @@ function mountain(p, team, general) {
 
 const DRAW = { shield, mountain, musket, cannon, infantry, spear, archer, cavalry, horsearcher, elephant, chariot, strategist, healer };
 
-const drawing = (team, type) => (modern.MODERN.has(team) && modern[type]) || (NILE.has(team) && nile[type]) || (INDIC.has(team) && indic[type]) || (MANDE.has(team) && mande[type]) || (ANDEAN.has(team) && andean[type]) || (isAztec(team) && aztec[type]) || (ASHURIC.has(team) && ashuric[type]) || (BAYON.has(team) && bayon[type]) || (team === INK.lion && lions[type]) || ((ZHOU.has(team) || WARRING.has(team)) && type === 'chariot' && zhouChariot) || (team === INK.herd && type === 'elephant' && wild) || DRAW[type];
+const drawing = (team, type) => (modern.MODERN.has(team) && modern[type]) || (NILE.has(team) && nile[type]) || (INDIC.has(team) && indic[type]) || (MANDE.has(team) && mande[type]) || (ANDEAN.has(team) && andean[type]) || (isAztec(team) && aztec[type]) || (ASHURIC.has(team) && ashuric[type]) || (BAYON.has(team) && bayon[type]) || (SUVANNA.has(team) && suvanna(team, type)) || (team === INK.lion && lions[type]) || ((ZHOU.has(team) || WARRING.has(team)) && type === 'chariot' && zhouChariot) || (team === INK.herd && type === 'elephant' && wild) || DRAW[type];
 
 // 전용 모습이 있는 장수. 열전의 주인공은 병과가 같아도 다르게 그린다.
 export const heroes = Object.keys(HEROES);
@@ -615,7 +616,7 @@ export function drawUnit(side, type, general, flip = false, sea = !DRAW[type], h
   if (!HEROES[hero] && MANDE.has(INK[side])) p.recolor(deep);
   if (!HEROES[hero] && (ANDEAN.has(INK[side]) || isAztec(INK[side]))) p.recolor(weathered);
   if (!HEROES[hero] && ASHURIC.has(INK[side])) p.recolor(sunned(INK[side]));
-  if (!HEROES[hero] && BAYON.has(INK[side])) p.recolor(bronzed);
+  if (!HEROES[hero] && (BAYON.has(INK[side]) || (SUVANNA.has(INK[side]) && !hired(INK[side], type)))) p.recolor(bronzed);
   if (!HEROES[hero] && (NILE.has(INK[side]) || INDIC.has(INK[side]))) p.recolor(tanned);
   if (corps[branch]) standard(p, corps[branch], INK[side]);
   return p.finish(1).shadow(46, 85, { cavalry: 40, horsearcher: 40, elephant: 42, cannon: 40, chariot: 42 }[type] ?? 30, 5, INK.black);

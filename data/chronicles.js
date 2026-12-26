@@ -69,6 +69,7 @@ import { steps as charles5Steps } from './scenario-charles5.js';
 import { steps as baibarsSteps } from './scenario-baibars.js';
 import { steps as gustavSteps } from './scenario-gustav.js';
 import { steps as sobieskiSteps } from './scenario-sobieski.js';
+import { steps as bayinnaungSteps } from './scenario-bayinnaung.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1076,5 +1077,19 @@ export const chronicles = [
     note: '폭풍 속에 태어난 아이가 형을 잃고, 포드하이체의 흙벽에서 버티고, 호침에서 이겨 왕이 되고, 빈으로 달려가 후사르를 이끌고 산을 내려오는 이야기. 소비에스키가 몸소 싸우거나 이끈 싸움만 전투로 담았다. 코르존, 살방디, 코이에, 테이섬, 파머, 발리셰프스키의 전기와 왕이 왕비에게 보낸 편지를 바탕으로 했다. 젊은 날 스웨덴 왕에게 맹세한 일과 파르카니의 패배도 빼지 않았다.',
     saveKey: 'yeoljeon-sobieski',
     steps: sobieskiSteps,
+  },
+  {
+    id: 'bayinnaung',
+    name: '바인나웅',
+    years: '1516~1581년',
+    life: [1516, 1581],
+    home: { name: '따웅우', lon: 96.43, lat: 18.94, region: 'southeast' },
+    era: '16세기, 갈라진 버마가 다시 하나가 되던 때',
+    place: '이라와디의 강과 샨의 산, 치앙마이와 아유타야',
+    about: '왕의 젖형제에서 왕국 없는 왕을 지나 가장 넓은 나라를 만든 사람.',
+    side: 'taungoo',
+    note: '종려나무 아래에서 왕자와 함께 자란 아이가 뗏목을 부수고 이겨 “왕의 형”이 되고, 왕을 잃은 뒤 코끼리 결투로 나라를 되찾아 흰 코끼리를 찾아 아유타야까지 가는 이야기. 바인나웅이 몸소 싸우거나 이끈 싸움만 전투로 담았다. 하비와 페이어의 『버마사』, 버마 연대기 흐마난 야자윈의 시암 원정 대목, 우드의 『시암사』, 핀투의 여행기를 바탕으로 했다.',
+    saveKey: 'yeoljeon-bayinnaung',
+    steps: bayinnaungSteps,
   },
 ];
