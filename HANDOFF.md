@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 24차 공성전 상세계획 · 구현 대기
+
+- DEVELOPMENT_PLAN.md 11절과 docs/siege-24.csv에 139전의 순서·유형·검증 기준을 작성하고 IMPROVEMENTS.md를 연결했다. 46전 안에 시범 5전이 포함된다. 원본 검토표와 열전명·전투 ID·기준 수치를 대조했다.
+- 계획 문서만 변경했다. 게임과 배포 설정은 그대로이며, 구현은 다음 업데이트 지시 후 시작한다. 시작 전 새로 추가된 열전과 기존 기준선의 차이를 확인한다.
+
 ### Codex 성벽 통행 수정 및 전체 검토
 
 - data/battles/thutmose/coast.js의 brokenName에만 siege를 지정했다. src/battle/state.js와 discipline.js, overview.js, corps.js, src/render/map-view.js, src/save.js에서 통행과 수비, 서문 표시, 이전 전투 복원을 처리한다. tests/gate.test.js에 회귀 검사를 추가했다.
