@@ -1,4 +1,5 @@
-import { exercises, recruits, trainingBattle } from './battle/training.js';
+import { corps } from './battle/corps.js';
+import { stages, groups, trainingBattle } from './battle/training.js';
 import { TYPES } from './battle/rules.js';
 import { installMobileBack } from './ui/mobile-back.js';
 import { paintDusk } from './art/dusk.js';
@@ -239,21 +240,38 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
 
   let trainingStage = null;
   const reports = new Map();
-  function showTraining(stage = exercises[0]) {
+  let trainingGroup = 0;
+  function showTraining(stage = stages[0]) {
+    const tabs = document.createElement('div');
+    tabs.className = 'training-groups';
+    groups.forEach(([label],index) => {
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.textContent = label;
+      tab.setAttribute('aria-pressed', String(index === trainingGroup));
+      tab.onclick = () => {
+        trainingGroup = index;
+        showTraining(stage);
+        title.officers.querySelector('[aria-pressed=true]').focus();
+      };
+      tabs.append(tab);
+    });
     showTitle({
       layout: 'training', heading: '병종 훈련장',
       note: stage.goal + '\n열전 저장과 성장에 영향이 없어요.',
-      views: exercises.map(one => ({
+      cards: [tabs], broad: true,
+      views: stages.map(one => ({
         label: one.title, on: one === stage, run: () => showTraining(one),
       })),
       items: [
-        ...recruits.map(type => {
-          const troop = TYPES[type];
+        ...groups[trainingGroup][1].map(type => {
+          const c = corps[type];
+          const troop = c ?? TYPES[type];
           const key = stage.title + type;
           return {
             label: troop.name + ' 출전', tag: '이동 ' + troop.move + ' · 사거리 ' + troop.range,
-            art: 'unit:han:' + type + ':general:own:land',
-            detail: [troop.trait ?? '기병에 강함 · 숲 비용 2 · 산 3', reports.get(key)].filter(Boolean),
+            art: c ? 'unit:' + c.side + ':' + c.type + ':general:own:land::' + c.id : 'unit:han:' + type + ':general:own:land',
+            detail: [c && officers[c.officer].name + ' · 반격 ' + c.reply + ' · ' + c.names.slice(1).join(' → '), troop.trait ?? '기병에 강함 · 숲 비용 2 · 산 3', reports.get(key)].filter(Boolean),
             run: async () => {
               trainingStage = stage;
               const report = await battle.play(trainingBattle(stage, type), { onOpen: () => showScreen('battle') });

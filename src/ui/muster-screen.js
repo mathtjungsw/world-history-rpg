@@ -137,8 +137,9 @@ export function createMusterScreen({ officers, elements, onMenu }) {
       const foes = data.units.filter(p => p.side !== own).map(p => createUnit(p, officers, {}, shipIn(data,p)));
       const levels = foes.map(u => u.level);
       const counts = new Map();
-      for (const {name,type} of foes) {
-        const label = name.includes(TYPES[type].name) ? name : name + '(' + TYPES[type].name + ')';
+      for (const foe of foes) {
+        const {name,type} = foe;
+        const label = foe.corps ? name + '(' + promotion(foe).name + ')' : name.includes(TYPES[type].name) ? name : name + '(' + TYPES[type].name + ')';
         counts.set(label,(counts.get(label) ?? 0)+1);
       }
       enemy.textContent = '적 ' + foes.length + '부대 · 레벨 ' + Math.min(...levels) + '~' + Math.max(...levels)

@@ -1,3 +1,4 @@
+import { assignment, corps } from './corps.js';
 import { signatures, warnSkills } from './signature.js';
 import { directOrders } from './discipline.js';
 import { training } from './lessons.js';
@@ -43,11 +44,13 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
   const kept = grown && grown.level >= least;
   const level = kept ? grown.level : least;
   const stats = statsAt(officer, level);
+  const branch = corps[officer.corps ?? assignment[place.officer]];
   return {
     id: place.id ?? place.officer,
     officer: place.officer,
     name: place.name ?? officer.name,
     general: !officer.soldier,
+    ...(branch && branch.type === officer.type && (ship ? { landCorps: branch.id } : { corps: branch.id })),
     ...(!officer.soldier && Object.hasOwn(signatures,place.officer) && { signature:{used:false} }),
     type: ship ? place.ship ?? shipOf(officer, ship) : officer.type,
     ...(ship && { afloat: true }),
@@ -78,6 +81,7 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
 // picked: 고른 장수. 주지 않으면 추천하는 장수가 나간다.
 export function createBattle(data, officers, roster = {}, picked = recommended(data, officers)) {
   const state = {
+    ...(data.training && { autoCorps: true }),
     rows: [...data.rows],
     theme: data.theme ?? '', // 'snow'면 눈 덮인 땅, 'sand'면 사막, 'night'면 밤, 'fog'면 안개 낀 땅, 'deck'이면 배의 갑판으로 그린다
     build: data.build ?? '', // 성을 짓는 방식. 'west' 유럽, 'classic' 그리스와 로마, 'islam' 이슬람, 'levant' 옛 서아시아, 'indic' 옛 인도, 비우면 동아시아

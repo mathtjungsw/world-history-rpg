@@ -37,6 +37,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
   sheet.innerHTML = `
     <h2>전투 목표</h2><p class="mission"></p>
     <label class="advance"><input type="checkbox"> 행동 후 다음 부대 자동 선택</label>
+    <label class="corps-auto"><input type="checkbox"> 자동 전투도 양측 특수 병종 전술 사용 · 불리하면 해제</label>
     <label class="skill-auto"><input type="checkbox"> 이번 전투 고유 기술 자동 사용 · 적 2부대 이상</label>
     <p class="skill-warning"></p>
     <div class="unit-card"><canvas width="64" height="64" aria-hidden="true"></canvas>
@@ -62,6 +63,12 @@ export function createTactics(canvas, stage, view, inspect, save) {
   function persist() {
     try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch { /* 이번 실행에만 적용 */ }
   }
+  const corpsAuto = el('.corps-auto input');
+  corpsAuto.onchange = () => {
+    if (mode !== 'idle') return;
+    state.autoCorps = corpsAuto.checked;
+    save();
+  };
   const skillAuto = el('.skill-auto input');
   skillAuto.onchange = () => {
     if (mode !== 'idle') return;
@@ -147,6 +154,9 @@ export function createTactics(canvas, stage, view, inspect, save) {
     const alive = state.units.filter(inBattle);
     const friendly = alive.filter(u => u.side === player);
     el('.skill-auto').hidden = !friendly.some(u=>skillOf(u));
+    el('.corps-auto').hidden = !alive.some(u=>u.corps && !u.officer.startsWith('drill-'));
+    corpsAuto.checked = !!state.autoCorps;
+    corpsAuto.disabled = mode !== 'idle';
     skillAuto.checked = !!state.autoSkill;
     skillAuto.disabled = mode!=='idle';
     el('.skill-warning').textContent = warningText(state);
