@@ -1,3 +1,5 @@
+import { exercises, recruits, trainingBattle } from './battle/training.js';
+import { TYPES } from './battle/rules.js';
 import { installMobileBack } from './ui/mobile-back.js';
 import { paintDusk } from './art/dusk.js';
 import { createLibrary, overview } from './ui/library.js';
@@ -235,6 +237,37 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     title.heading.closest('section').scrollTop = 0;
   }
 
+  let trainingStage = null;
+  const reports = new Map();
+  function showTraining(stage = exercises[0]) {
+    showTitle({
+      layout: 'training', heading: '병종 훈련장',
+      note: stage.goal + '\n열전 저장과 성장에 영향이 없어요.',
+      views: exercises.map(one => ({
+        label: one.title, on: one === stage, run: () => showTraining(one),
+      })),
+      items: [
+        ...recruits.map(type => {
+          const troop = TYPES[type];
+          const key = stage.title + type;
+          return {
+            label: troop.name + ' 출전', tag: '이동 ' + troop.move + ' · 사거리 ' + troop.range,
+            art: 'unit:han:' + type + ':general:own:land',
+            detail: [troop.trait ?? '기병에 강함 · 숲 비용 2 · 산 3', reports.get(key)].filter(Boolean),
+            run: async () => {
+              trainingStage = stage;
+              const report = await battle.play(trainingBattle(stage, type), { onOpen: () => showScreen('battle') });
+              reports.set(key, report);
+              trainingStage = null;
+              showTraining(stage);
+            },
+          };
+        }),
+        { label: '뒤로', back: true, run: showHome },
+      ],
+    });
+  }
+
   function showHome() {
     // 하던 열전이 여럿이면 가장 최근에 한 것을 잇는다.
     const [going] = books.flatMap((one) => {
@@ -255,6 +288,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: going.run }] : []),
         { label: '열전 선택', primary: !going, run: () => showBooks() },
+        { label: '병종 훈련장', run: () => showTraining() },
         { label: '장수 도감', run: () => showAlbum() },
         ...(installer.ready() ? [{ label: '앱으로 설치', run: installer.install }] : []),
         { label: '저장 관리', run: backups },
@@ -487,6 +521,17 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   }
 
   function openMenu(text = '') {
+    if (trainingStage) {
+      showMenu('병종 훈련장', trainingStage.goal, [
+        { label: '훈련 계속', back: true, run: () => menu.dialog.close() },
+        { label: '훈련장으로', run: () => {
+          leave();
+          showTraining(trainingStage);
+          trainingStage = null;
+        } },
+      ]);
+      return;
+    }
     const able = book.save.available();
     const one = books.find(({ id }) => id === book.id);
     const message = [text, vault.dirty() ? '기기 저장에 실패했어요. 저장 관리에서 백업하세요.'

@@ -1,5 +1,5 @@
 import { skillOf, skillNote } from '../battle/signature.js';
-import { fieldNote, rangeText } from '../battle/discipline.js';
+import { unitNote, rangeText } from '../battle/discipline.js';
 import { lessonNote } from '../battle/lessons.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { experienceMeter } from './officer-card.js';
@@ -162,7 +162,7 @@ export function profileOf(one, officers, owned, bios) {
     ]]] : []),
     ['병과', [
       `${type.name} · ${rangeText(unit)}`,
-      ...(fieldNote(unit) ? [fieldNote(unit)] : []),
+      ...(unitNote(unit) ? [unitNote(unit)] : []),
       ...(type.strong ? [`강한 상대: ${named(type.strong)}`] : []),
       ...(weak.length ? [`약한 상대: ${named(weak)}`] : []),
     ]],

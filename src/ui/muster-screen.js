@@ -1,4 +1,4 @@
-import { fieldNote, rangeText } from '../battle/discipline.js';
+import { unitNote, rangeText } from '../battle/discipline.js';
 import { promotion } from '../battle/promotion.js';
 import { advantage } from '../battle/combat.js';
 import { musterOf, recommended } from '../battle/muster.js';
@@ -148,10 +148,10 @@ export function createMusterScreen({ officers, elements, onMenu }) {
         const info = card.querySelector('span');
         const reach = document.createElement('small');
         reach.textContent = rangeText(unit);
-        if (fieldNote(unit)) {
+        if (unitNote(unit)) {
           const note = document.createElement('small');
           note.className = 'rank-note';
-          note.textContent = fieldNote(unit);
+          note.textContent = unitNote(unit);
           info.append(note);
         }
         info.insertBefore(reach, info.querySelector('.xp-meter'));

@@ -295,19 +295,21 @@ export const SIDES = {
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
 // reach: 책략이 더 멀리 닿는 칸 수
 export const TYPES = {
+  shield: { name: '방패병', move: 3, range: 1, strong: ['cavalry'], trait: '방패 대기 시 다음 차례까지 일반 공격 피해 30% 감소' },
+  mountain: { name: '산악병', move: 4, range: 1, strong: [], trait: '숲 이동 비용 1 · 산 2 · 기병에 약함' },
   infantry: { name: '보병', move: 4, range: 1, strong: ['cavalry'] },
-  cavalry: { name: '기병', move: 6, range: 1, strong: ['archer', 'horsearcher', 'musket', 'cannon'] },
+  cavalry: { name: '기병', move: 6, range: 1, strong: ['mountain', 'archer', 'horsearcher', 'musket', 'cannon'] },
   // 긴 창을 두 손으로 쥔 밀집대. 맞붙으면 가장 강하지만 느리고, 화살과 코끼리에 약하다.
-  spear: { name: '창병', move: 3, range: 1, strong: ['infantry', 'cavalry', 'chariot'] },
+  spear: { name: '창병', move: 3, range: 1, strong: ['shield', 'mountain', 'infantry', 'cavalry', 'chariot'] },
   // 말을 달리며 활을 쏜다. 기병처럼 산에 들어가지 못하고, 바짝 붙어 싸우는 기병에게 약하다.
-  horsearcher: { name: '궁기병', move: 5, range: 2, strong: ['infantry', 'spear'] },
-  archer: { name: '궁병', move: 4, range: 2, strong: ['infantry', 'elephant', 'spear'] },
+  horsearcher: { name: '궁기병', move: 5, range: 2, strong: ['shield', 'mountain', 'infantry', 'spear'] },
+  archer: { name: '궁병', move: 4, range: 2, strong: ['shield', 'mountain', 'infantry', 'elephant', 'spear'] },
   // 총과 대포. 보병을 멀리서 무너뜨리지만 달려드는 기병에게 약하다. 포병은 세 칸까지 치는 대신 느리고, 산과 강에 대포를 끌고 갈 수 없다.
-  musket: { name: '총병', move: 4, range: 2, strong: ['infantry', 'spear', 'archer', 'elephant'] },
-  cannon: { name: '포병', move: 3, range: 3, strong: ['infantry', 'musket', 'spear', 'elephant'] },
+  musket: { name: '총병', move: 4, range: 2, strong: ['shield', 'mountain', 'infantry', 'spear', 'archer', 'elephant'] },
+  cannon: { name: '포병', move: 3, range: 3, strong: ['shield', 'mountain', 'infantry', 'musket', 'spear', 'elephant'] },
   elephant: { name: '코끼리', move: 4, range: 1, strong: ['cavalry', 'spear'] },
   // 말 두 마리가 끄는 수레에서 활을 쏜다. 평지에서는 기병만큼 빠르지만 숲에서는 아주 느리고, 산과 강에는 바퀴가 들어가지 못한다.
-  chariot: { name: '전차', move: 6, range: 2, strong: ['infantry', 'archer'] },
+  chariot: { name: '전차', move: 6, range: 2, strong: ['shield', 'mountain', 'infantry', 'archer'] },
   strategist: { name: '책략가', move: 4, range: 2, reach: 1 },
   healer: { name: '치료사', move: 4, range: 1, reach: 1 },
   // 배. 바다에서만 쓴다. 판옥선은 대포로 두 칸까지 치고, 거북선과 세키부네는 바로 옆에서 싸운다.
@@ -338,8 +340,8 @@ export const shipOf = ({ type, sea }, usual) => sea ?? (['strategist', 'healer']
 // fire: 화계 피해 배율, heal: 턴마다 회복하는 비율, blocks: 들어갈 수 없는 병과, slow: 이동 비용이 따로 정해진 병과, water: 배만 다니는 곳
 export const TERRAIN = {
   '.': { name: '평지', cost: 1, cover: 0, guard: 1, fire: 1, heal: 0, blocks: [] },
-  f: { name: '숲', cost: 2, cover: 0.2, guard: 1, fire: 1.5, heal: 0, blocks: [], slow: { chariot: 4 } },
-  m: { name: '산', cost: 3, cover: 0.3, guard: 1, fire: 1, heal: 0, blocks: ['cavalry', 'horsearcher', 'elephant', 'cannon', 'chariot'] },
+  f: { name: '숲', cost: 2, cover: 0.2, guard: 1, fire: 1.5, heal: 0, blocks: [], slow: { mountain: 1, chariot: 4 } },
+  m: { name: '산', slow: { mountain: 2 }, cost: 3, cover: 0.3, guard: 1, fire: 1, heal: 0, blocks: ['cavalry', 'horsearcher', 'elephant', 'cannon', 'chariot'] },
   r: { name: '강', cost: 3, cover: 0, guard: 0.8, fire: 1, heal: 0, blocks: ['elephant', 'cannon', 'chariot'] },
   c: { name: '성', cost: 1, cover: 0.4, guard: 1, fire: 1, heal: 0.05, blocks: [] },
   s: { name: '바다', cost: 1, cover: 0, guard: 1, fire: 1, heal: 0, blocks: [], water: true },

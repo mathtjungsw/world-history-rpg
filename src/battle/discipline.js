@@ -16,6 +16,8 @@ export function discipline(unit) {
 
 export const fieldName = unit => drills[discipline(unit)]?.split(' · ')[0];
 
+export const unitNote = unit => TYPES[unit.type]?.trait ?? fieldNote(unit);
+
 export function fieldNote(unit) {
   const type = discipline(unit);
   if (!type) return '';

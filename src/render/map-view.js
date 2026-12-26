@@ -181,6 +181,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
       rows.forEach((text,i) => ctx.fillText(text, x+tile/2, y+line+step*(i+.5), tile-3*line));
     }
     if (done && !unit.confused) label(ctx, '✓', x+tile*.78, y+tile*.68, Math.round(tile*.32), '#fff1ab');
+    if (unit.braced) label(ctx,'防',x+tile*.78,y+tile*.39,Math.round(tile*.29),'#9fe9ff');
     if (unit.bound) label(ctx,'×',x+tile*.78,y+tile*.64,Math.round(tile*.28),'#9fe9ff');
     if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.48, Math.round(tile * 0.36), POPUP_COLORS.note);
   }
