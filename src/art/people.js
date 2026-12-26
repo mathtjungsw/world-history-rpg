@@ -298,17 +298,17 @@ export function recliner(p, x, y, size, ink, { hat = INK.leather, skin = INK.ski
 }
 
 // 걸어가는 코끼리. 오른쪽을 본다. (x, y)는 발바닥의 가운데고 등의 높이는 약 22×size다
-export function elephant(p, x, y, size, { cloth = INK.carthage, tone = 0 } = {}) {
+export function elephant(p, x, y, size, { cloth = INK.carthage, tone = 0, hide = INK.hide } = {}) {
   const at = (dx, dy) => [x + dx * size, y + dy * size];
   const wrinkle = (px, py) => (Math.abs(((py - y) / size + Math.sin((px - x) / size * 0.7) * 0.8 + 60) % 2.6) < 0.4 ? -0.6 : 0.08);
   const leg = (dx, foot, light) => {
-    p.paint(limb(...at(dx, -10), 3.3 * size, ...at(foot, -1.8), 2.5 * size), INK.hide, { tone: tone + light, detail: wrinkle }).paint(ellipse(...at(foot + 0.2, -0.9), 2.8 * size, 1.1 * size), INK.hide, { tone: tone + light + 0.1 });
+    p.paint(limb(...at(dx, -10), 3.3 * size, ...at(foot, -1.8), 2.5 * size), hide, { tone: tone + light, detail: wrinkle }).paint(ellipse(...at(foot + 0.2, -0.9), 2.8 * size, 1.1 * size), hide, { tone: tone + light + 0.1 });
     for (const n of [-1.2, 0.3, 1.8]) p.paint(ellipse(...at(foot + n, -0.6), 0.5 * size, 0.6 * size), INK.cream, { tone: tone + light, edge: false });
   };
-  p.paint(limb(...at(-13, -17), 0.7 * size, ...at(-15.6, -9), 0.45 * size), INK.hide, { tone: tone - 0.6 }).paint(ellipse(...at(-15.8, -8), 0.8 * size, 1.6 * size), INK.hair, { tone: 0.2 });
+  p.paint(limb(...at(-13, -17), 0.7 * size, ...at(-15.6, -9), 0.45 * size), hide, { tone: tone - 0.6 }).paint(ellipse(...at(-15.8, -8), 0.8 * size, 1.6 * size), INK.hair, { tone: 0.2 });
   leg(-6, -4.6, -0.9);
   leg(7, 9, -0.9);
-  p.paint(ellipse(...at(0, -14.6), 13.6 * size, 8.4 * size), INK.hide, { tone, detail: wrinkle });
+  p.paint(ellipse(...at(0, -14.6), 13.6 * size, 8.4 * size), hide, { tone, detail: wrinkle });
   leg(-9, -10, 0);
   leg(5, 4.4, 0);
   if (cloth) {
@@ -316,11 +316,11 @@ export function elephant(p, x, y, size, { cloth = INK.carthage, tone = 0 } = {})
     p.paint(limb(...at(-7.6, -12.4), 0.55 * size, ...at(0, -10.2), 0.55 * size), INK.bronze, { tone: 1 }).paint(limb(...at(0, -10.2), 0.55 * size, ...at(7, -12.4), 0.55 * size), INK.bronze, { tone: 1 });
   }
   // 코와 엄니, 머리, 귀, 눈
-  p.paint(limb(...at(19, -13), 2.6 * size, ...at(21.4, -6), 1.7 * size), INK.hide, { tone: tone + 0.2, detail: wrinkle }).paint(limb(...at(21.4, -6), 1.7 * size, ...at(24, -3.4), 1.1 * size), INK.hide, { tone: tone + 0.3 });
-  p.paint(ellipse(...at(15, -17), 6.6 * size, 7 * size), INK.hide, { tone: tone + 0.3, contrast: 2.8 });
+  p.paint(limb(...at(19, -13), 2.6 * size, ...at(21.4, -6), 1.7 * size), hide, { tone: tone + 0.2, detail: wrinkle }).paint(limb(...at(21.4, -6), 1.7 * size, ...at(24, -3.4), 1.1 * size), hide, { tone: tone + 0.3 });
+  p.paint(ellipse(...at(15, -17), 6.6 * size, 7 * size), hide, { tone: tone + 0.3, contrast: 2.8 });
   p.paint(curve([at(17.6, -12.6), at(20, -9.6), at(24.6, -9.8), at(25.4, -11), at(21, -11.4), at(19, -14)]), INK.cream, { tone: 0.8 });
-  p.paint(curve([at(9.6, -22), at(13.4, -21), at(14.4, -15), at(12, -9.4), at(7.6, -11), at(6.4, -17)]), INK.hide, { tone: tone + 0.6 }).paint(curve([at(9.8, -19.6), at(12, -18.8), at(12.6, -14.6), at(11, -11.4), at(8.6, -12.6), at(8, -16.6)]), INK.skin, { tone: -1.4, edge: false });
-  p.paint(ellipse(...at(17.6, -17.4), 0.75 * size, 0.7 * size), INK.black, { tone: -2, edge: false }).paint(limb(...at(16.4, -19), 0.3 * size, ...at(18.8, -18.7), 0.3 * size), INK.hide, { tone: -1, edge: false });
+  p.paint(curve([at(9.6, -22), at(13.4, -21), at(14.4, -15), at(12, -9.4), at(7.6, -11), at(6.4, -17)]), hide, { tone: tone + 0.6 }).paint(curve([at(9.8, -19.6), at(12, -18.8), at(12.6, -14.6), at(11, -11.4), at(8.6, -12.6), at(8, -16.6)]), INK.skin, { tone: -1.4, edge: false });
+  p.paint(ellipse(...at(17.6, -17.4), 0.75 * size, 0.7 * size), INK.black, { tone: -2, edge: false }).paint(limb(...at(16.4, -19), 0.3 * size, ...at(18.8, -18.7), 0.3 * size), hide, { tone: -1, edge: false });
 }
 
 // 받침대에 세워 둔 갑옷 한 벌

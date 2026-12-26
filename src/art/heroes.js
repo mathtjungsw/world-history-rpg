@@ -1,5 +1,6 @@
 import { INK } from './palette.js';
 import { crew, squareBeard, sunned, tassels, tresses } from './units-ashur.js';
+import { dha, spire } from './units-bayinnaung.js';
 import { bronzed, flowered, lobe, phkak, torso as khmerTorso, tusker } from './units-khmer.js';
 import { tocapu, weathered } from './units-inca.js';
 import { barbs, chimalli, earspool, macuahuitl, plume, shanks } from './units-aztec.js';
@@ -2993,7 +2994,71 @@ function jayavarman(p, team) {
   p.recolor(bronzed);
 }
 
+// ---- 바인나웅: 금빛 머리 장식을 한 싸움 코끼리와 목에 앉은 몰이꾼, 공작 깃을 꽂은 뾰족한 투구, 네 손가락의 반지, 겹겹의 흰 양산, 치켜든 휜 칼
+// 반지 네 개와 코끼리 결투는 하비가 옮긴 연대기에, 흰 양산은 버마 임금의 물건으로 널리 전한다. 생김새는 게임용 각색이다.
+function peacockPlumes(p) {
+  for (const [x, y, turn] of [[25, 3, -40], [33, -4, -20], [65, -5, 18], [73, 1, 38]]) p.paint(ellipse(x, y, 4, 12, turn), INK.leaf, { tone: 0.6, detail: (a, b) => (Math.floor(a + b * 1.4 + 90) % 4 === 0 ? -1.2 : 0.4) }).paint(ellipse(x + turn * 0.12, y - 6, 3, 3.6, turn), INK.bronze, { tone: 1.1 }).paint(ellipse(x + turn * 0.12, y - 6, 1.5, 1.9, turn), INK.water, { tone: 0.4, edge: false });
+}
+function bayinnaungHead(p, team) {
+  peacockPlumes(p);
+  face(p);
+  p.paint(curve([[48, 41], [55, 38.6], [62, 40], [66, 43], [60, 42.4], [55, 41.4], [51, 44]]), INK.hair, { tone: 0.4, edge: false });
+  spire(p, team, INK.bronze, 3, INK.leaf);
+}
+function bayinnaungBody(p, team) {
+  p.paint(curve([[33, 47], [63, 47], [68, 58], [64, 70], [32, 70], [28, 58]]), team, { tone: 0.3, detail: scales });
+  for (const side of [-1, 1]) for (const [k, ink] of [[1, team], [0, INK.bronze]]) p.paint(curve([[48 + side * 10, 47 + k * 4], [48 + side * 20, 45 + k * 4], [48 + side * 29, 40 + k * 4], [48 + side * 27, 53 + k * 4], [48 + side * 16, 57 + k * 4]]), ink, { tone: side < 0 ? 0.4 : 0.9, detail: (x) => (Math.floor(x) % 5 === 0 ? -1.1 : 0.3) });
+  p.paint(curve([[35, 47], [48, 53], [61, 47], [65, 51], [56, 59], [48, 61], [40, 59], [31, 51]]), INK.bronze, { tone: 1 }).paint(ellipse(48, 62, 5, 5), INK.bronze, { tone: 1.2 }).paint(ellipse(48, 62, 2.8, 2.8), INK.leaf, { tone: 1.2 });
+}
+function whiteUmbrella(p, x, y, height, size) {
+  p.paint(limb(x, y, 1.4, x, y + height, 1.6), INK.bronze, { tone: 0.9 });
+  for (const [dy, half] of [[17, 15], [8, 11], [0, 7]]) p.paint(curve([[x - half * size, y + (dy + 6) * size], [x - half * 0.6 * size, y + dy * size], [x, y + (dy - 3) * size], [x + half * 0.6 * size, y + dy * size], [x + half * size, y + (dy + 6) * size], [x, y + (dy + 4) * size]]), INK.snow, { tone: 0.8, detail: (a) => (Math.floor(a - x + 60) % 5 === 0 ? -1 : 0.3) }).paint(limb(x - half * size, y + (dy + 6) * size, 1.1, x + half * size, y + (dy + 6) * size, 1.1), INK.bronze, { tone: 1.1 });
+  p.paint(ellipse(x, y - 4 * size, 1.8, 3), INK.bronze, { tone: 1.3 });
+}
+function bayinnaungFist(p, [x, y]) {
+  p.paint(ellipse(x, y, 4.4, 4.2), INK.skin, { tone: 0.6 });
+  for (const [dx, ink] of [[-3, INK.rome], [-1, INK.leaf], [1, INK.water], [3, INK.yellow]]) p.dot(ink, 3, x + dx, y - 1, 1, 2);
+}
+function bayinnaung(p, team) {
+  whiteUmbrella(p, 10, 8, 30, 0.72);
+  tusker(p, team, {
+    crown: true, trunk: 'up', cloth: team,
+    riders() {
+      dha(p, 53, 30, 0.62);
+      p.place(0.52, 7, 4);
+      bayinnaungBody(p, team);
+      bayinnaungHead(p, team);
+      p.paint(limb(62, 53, 5.6, 84, 48, 4.6), team, { tone: 0.8, detail: scales });
+      bayinnaungFist(p, [88, 47]);
+      p.place();
+    },
+  });
+  // 코끼리의 목에 앉은 몰이꾼
+  p.place(0.3, 52, 11);
+  p.paint(curve([[36, 47], [60, 47], [66, 74], [30, 74]]), INK.snow, { tone: 0.4 });
+  face(p);
+  p.paint(curve([[27, 28], [27, 17], [36, 9], [54, 8], [67, 14], [70, 25], [54, 22], [40, 26]]), INK.snow, { tone: 0.8 });
+  p.paint(limb(62, 56, 5, 82, 62, 4), INK.skin, { tone: 0.5 });
+  p.place();
+  p.paint(curve([[24, 41], [38, 39], [52, 41], [52, 53], [38, 58], [24, 54]]), INK.bronze, { tone: 0.6, detail: flowered }).paint(ellipse(38, 48, 5, 5), INK.rome, { tone: 0.8 }).paint(ellipse(38, 48, 2.4, 2.4), INK.bronze, { tone: 1.4 });
+  p.recolor(bronzed);
+}
+
 export const HEROES = {
+  bayinnaung: {
+    draw: bayinnaung,
+    bust(p, team) {
+      whiteUmbrella(p, 16, 2, 70, 0.9);
+      bayinnaungBody(p, team);
+      bayinnaungHead(p, team);
+      dha(p, 78, 52, 0.9);
+      p.paint(limb(62, 53, 5.8, 74, 53, 4.8), team, { tone: 0.8, detail: scales });
+      bayinnaungFist(p, [78, 50]);
+      p.recolor(bronzed);
+    },
+    // 페구를 세운 자리에 내려앉았다는 금빛 오리 힌타
+    flag: { ink: INK.taungoo, edge: INK.bronze, dots: INK.bronze, mark: ['..###....', '.####....', '###.#....', '..###....', '...##...#', '...##..##', '..#######', '.#######.', '.######..', '..####...', '..#..#...'] },
+  },
   charlemagne: {
     draw: charlemagne,
     bust(p, team) {

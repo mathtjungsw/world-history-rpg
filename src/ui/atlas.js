@@ -304,13 +304,13 @@ const yearName = (year) => (year < 0 ? `기원전 ${-year}년` : `${year || 1}�
 
 const AXIS = 78;
 const BAR = 6; // 산 동안을 나타내는 막대의 너비
-const LANE = BAR + 3; // 막대와 막대 사이
+const LANE = BAR + 2; // 막대와 막대 사이
 const APART = LABEL + 3; // 이름과 이름 사이
 const LEAD = 22; // 막대와 이름을 잇는 선이 지나갈 자리
 
 // 태어난 해 순서로 위에서 아래로 놓는다. 어느 세기든 길이가 같고, 막대는 산 동안 그대로다.
 // 이름은 한 줄로 세우고, 겹치면 서로 조금씩 밀어서 저마다 태어난 해에 되도록 가깝게 둔다.
-export function layoutTimeline(chronicles, scale = 1) {
+export function layoutTimeline(chronicles, scale = 1.1) {
   const start = Math.floor(Math.min(...chronicles.map(({ life }) => life[0])) / 100) * 100;
   const end = Math.ceil(Math.max(...chronicles.map(({ life }) => life[1])) / 100) * 100;
   const place = (year) => Math.round((year - start) * scale);

@@ -207,6 +207,14 @@ export const SIDES = {
   // 얀 소비에스키 편. 1651~1691년. 폴란드(rzecz), 스웨덴(vasa), 러시아(muscovy)는 구스타브 아돌프 편, 오스만(osman)은 술레이만 편의 진영을 함께 쓴다
   krym: { name: '크림 칸국' },
   kozak: { name: '코사크' },
+  taungoo: { name: '따웅우' },
+  hanthawaddy: { name: '한타와디' },
+  ava: { name: '아바' },
+  shan: { name: '샨' },
+  arakan: { name: '아라칸' },
+  ayutthaya: { name: '아유타야' },
+  lanna: { name: '란나' },
+  lanxang: { name: '란상' },
   // 구스타브 아돌프 편. 1611~1632년. 넬슨 편의 덴마크(denmark), 나폴레옹 편의 러시아, 카를 5세 편의 황제군(kaiser)과는 때와 차림이 다르다
   vasa: { name: '스웨덴' },
   oldenburg: { name: '덴마크' },
