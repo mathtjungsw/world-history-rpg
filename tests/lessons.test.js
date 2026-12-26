@@ -87,7 +87,7 @@ test('모든 성장 장수는 10레벨부터 기존 책략을 보존하고 하�
   }
 });
 
-test('시나리오 하한은 적용하고 영입 장수는 자신의 실제 레벨을 쓴다',()=>{
+test('열전 장수와 영입 장수 모두 자신의 실제 레벨을 쓴다',()=>{
   const battle=chronicles.find(b=>b.id==='liubang').steps.find(s=>s.battle).battle;
   const picked=recommended(battle,officers);
   picked[picked.length-1]='gyebaek';
@@ -100,7 +100,8 @@ test('시나리오 하한은 적용하고 영입 장수는 자신의 실제 레�
   const forced=structuredClone(data);
   forced.units[0].level=10;
   const u=getUnit(createBattle(forced,officers,{liubang:{level:1,exp:0}}),'liubang');
-  assert.equal(u.tactics.heal,3);
+  assert.equal(u.level,1);
+  assert.equal(u.tactics.heal,2);
   assert.equal(learned(u,10),false);
 });
 

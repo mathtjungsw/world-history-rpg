@@ -3,12 +3,13 @@ import { applyLesson } from './lessons.js';
 export const EXP = {
   level: 300, // 레벨 하나에 필요한 경험치
   hit: 10, // 공격, 화계, 혼란, 회복
+  defend: 3, // 높은 레벨의 적에게 피격되고 반격할 수 없을 때
   counter: 3, // 반격
   defeat: 15, // 상대를 퇴각시켰을 때 더함
-  higher: 0.1, // 상대 레벨이 1 높을 때마다 더 받는 비율
-  highest: 1.5,
-  lower: 0.2, // 상대 레벨이 1 낮을 때마다 덜 받는 비율
-  lowest: 0.1,
+  higher: 0.25, // 레벨 차이의 제곱에 곱하는 가산 계수
+  highest: 101,
+  lower: 0.15, // 상대 레벨이 1 낮을 때마다 덜 받는 비율
+  lowest: 0.4,
 };
 
 const STATS = ['troops', 'attack', 'defense', 'intellect'];
@@ -22,16 +23,26 @@ export function statsAt(officer, level) {
 // 레벨이 많이 낮은 상대에게서는 경험치를 조금만 얻는다.
 export function levelRate(own, foe) {
   const gap = foe - own;
-  return gap >= 0 ? Math.min(EXP.highest, 1 + gap * EXP.higher) : Math.max(EXP.lowest, 1 + gap * EXP.lower);
+  if (gap <= 0) return Math.max(EXP.lowest, 1 + gap * EXP.lower);
+  // 격차가 큰 장수도 직접 교전하면 따라갈 수 있게 한다.
+  const rate = 1 + gap * gap * EXP.higher;
+  return Math.min(EXP.highest, rate);
 }
 
 export const canLearn = (state, unit) => unit.general && unit.side === state.sides[0] && Boolean(unit.growth);
 
-// kind: 'hit' | 'counter'. 회복은 상대가 아군이라 레벨 차이를 따지지 않는다.
+export function gapBonus(unit, target) {
+  if (unit.side === target.side || target.level <= unit.level) return 0;
+  return Math.round(EXP.hit * (levelRate(unit.level, target.level) - 1));
+}
+
+// kind: 'hit' | 'counter' | 'defend'. 회복은 상대가 아군이라 레벨 차이를 따지지 않는다.
 export function expFor(state, unit, target, kind, defeated = false) {
   if (!canLearn(state, unit)) return 0;
   const rate = target.side === unit.side ? 1 : levelRate(unit.level, target.level);
-  return Math.max(1, Math.round((EXP[kind] + (defeated ? EXP.defeat : 0)) * rate));
+  const base = EXP[kind] + (defeated ? EXP.defeat : 0);
+  if (rate > 1) return base + gapBonus(unit, target);
+  return Math.max(1, Math.round(base * rate));
 }
 
 // 경험치를 더하고 { id, exp, levels, troops }를 돌려준다. troops는 레벨이 올라 늘어난 병력이다.

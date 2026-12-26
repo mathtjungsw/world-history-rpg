@@ -67,6 +67,8 @@ export function attack(state, attackerId, defenderId) {
   attacker.troops = outcome.attackerLeft;
   const gains = [learn(state, attacker, defender, 'hit')];
   if (outcome.counter) gains.push(learn(state, defender, attacker, 'counter'));
+  else if (defender.level < attacker.level && outcome.damage > 0)
+    gains.push(learn(state, defender, attacker, 'defend'));
   finish(state, attacker);
   return { ...outcome, gains: gains.filter(Boolean) };
 }

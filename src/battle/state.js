@@ -60,11 +60,10 @@ export const shipIn = (data, place) => (data.sea && !place.ashore ? data.ship ??
 export function createUnit(place, officers, roster = {}, ship = null, ally = false) {
   const officer = officers[place.officer];
   if (!officer) throw new Error(`없는 장수: ${place.officer}`);
-  const least = place.level ?? officer.level ?? 1;
+  const initial = place.level ?? officer.level ?? 1;
   const grown = officer.soldier ? null : roster[place.officer];
-  // 자료에 적은 레벨보다 낮으면 그 레벨로 올려 준다.
-  const kept = grown && grown.level >= least;
-  const level = kept ? grown.level : least;
+  // 아군은 처음 합류할 때만 배치 레벨을 사용한다.
+  const level = grown?.level ?? initial;
   const stats = statsAt(officer, level);
   const branch = corps[officer.corps ?? assignment[place.officer]];
   return {
@@ -80,7 +79,7 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
     x: place.x,
     y: place.y,
     level,
-    exp: kept ? grown.exp : 0,
+    exp: grown?.exp ?? 0,
     growth: officer.growth ? { ...officer.growth } : null,
     troops: place.troops ?? stats.troops,
     maxTroops: place.troops ?? stats.troops,

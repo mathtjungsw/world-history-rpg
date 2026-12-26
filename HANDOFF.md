@@ -14,6 +14,14 @@
 
 ## 작업 기록
 
+### 27차 장수 성장
+
+27차에서 열전 진행에 따른 아군 레벨 자동 보정을 없앴다. 첫 합류 때만 시작 레벨을 적용하고 이후에는 미출전 장수까지 레벨과 경험치를 유지한다. 기존 전투 저장 복원 시에만 구형 시작 상태를 대조한다. 강적 교전 가산과 반격 불가 시 방어 경험치를 적용하고 약한 적 감액을 완화했다. 출전 및 재도전, 전투 예상치와 모의전에도 반영했다.
+
+- 선별 테스트 290건 통과. PC와 모바일 크기에서 계백 Lv.2 대 Lv.7 공격 예상 73과 패배 후 경험치 210 → 283 유지 확인.
+- 추천 편성 71편 1,910전의 별도 자동 모의전에서 재도전 한도를 120회로 늘려 모두 통과했다. 목표 6~9패 미만 1,508전, 초과 145전으로 난이도 기준 미충족. 기존 검사 기준은 유지한다.
+- 40패 초과는 alexander issos 47, lishimin hulaoScout 56, saladin sicilians 74, jeanne margny 111, liubei zhangfeiBridge 43, wellington badajozBreach 41, richard emmausSpring 45, richard jaffaLanding 43. 아군 보호 위주 모의전에서도 마지막 전투는 40회 내 통과하지 못했다.
+
 ### 26차 출전 전 인물 소개
 
 - src/app.js, src/ui/muster-screen.js, src/ui/album-screen.js, style.css에서 이름·초상화 버튼과 편성 버튼을 분리하고 도감의 bios와 기존 대화상자를 재사용했다. 명단에서 소개를 봐도 도감 만남 기록과 저장은 변하지 않는다.

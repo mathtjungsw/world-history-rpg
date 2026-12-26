@@ -32,7 +32,7 @@ export function musterOf(data, officers) {
 }
 
 // 내 장수를 고를 수 있는 장수에 더한 전투 자료. 이미 나오는 사람은 아군이든 적이든 더하지 않는다.
-// 그 열전의 장수와 달리 전투의 하한 레벨로 올려 주지 않고 내가 키운 레벨로 싸운다.
+// 영입 장수는 내 장수 기록을 사용한다.
 export function withGuests(data, officers, owned) {
   if (!data.muster) return data;
   const there = new Set([...data.units, ...data.muster.choose].map(({ officer }) => officer));
@@ -45,7 +45,7 @@ export const guestsIn = (data, roster) => Object.fromEntries(
   (data.muster?.choose ?? []).filter(({ officer, guest }) => guest && roster[officer]).map(({ officer }) => [officer, roster[officer]]),
 );
 
-// 끝낸 열전의 전투를 골라 다시 할 때의 자료. 주인공도 하한 레벨로 올려 주지 않고 내가 키운 레벨로 싸운다.
+// 끝낸 열전의 전투를 골라 다시 할 때 주인공의 최초 레벨은 1이다.
 export function asMine(data, hero) {
   const lower = (place) => (place.officer === hero ? { ...place, level: 1 } : place);
   const [ours] = data.sides;
@@ -88,4 +88,18 @@ export function pickedIn(data, officers, saved) {
   const started = new Set(saved.start.map((one) => one?.id));
   const picked = data.muster.choose.map(({ officer }) => officer).filter((officer) => started.has(officer));
   return picked.length >= muster.min && picked.length <= muster.max ? picked : null;
+}
+
+// 후보로만 등장해도 처음 합류한 레벨을 기억한다. 영입 장수는 별도 명단에서 관리한다.
+export function joinedRoster(data, officers, roster, legacy = false) {
+  const next = { ...roster };
+  const allies = data.units.filter(p => p.side === data.sides[0]);
+  for (const p of [...allies, ...(data.muster?.choose ?? []).map(chosenAs(data))]) {
+    const officer = officers[p.officer];
+    if (p.guest || officer.soldier) continue;
+    const level = p.level ?? officer.level ?? 1;
+    const old = next[p.officer];
+    if (!old || (legacy && old.level < level)) next[p.officer] = {level, exp:0};
+  }
+  return next;
 }

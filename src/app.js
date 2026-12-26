@@ -8,7 +8,7 @@ import { createVault, dailyBackup } from './backup.js';
 import { backupMenu } from './ui/backup-menu.js';
 import { fillArt, portraitName } from './art/index.js';
 import { describeReport } from './battle/events.js';
-import { asMine, guestsIn, withGuests } from './battle/muster.js';
+import { asMine, guestsIn, joinedRoster, withGuests } from './battle/muster.js';
 import { appearances, createAlbum, listAlbum, listTold, tales } from './album.js';
 import { createCollection } from './collection.js';
 import { SLOTS, bestRecords, catchUp, createSave, isWon } from './save.js';
@@ -117,12 +117,14 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     const data = withGuests(battleData, officers, mine);
     // 내 장수의 레벨은 따로 모으고, 나머지 장수의 레벨은 그 열전의 진행에 남긴다.
     const mineIn = (roster) => ({ ...guestsIn(data, roster), ...(heroIsMine && roster[book.id] && { [book.id]: roster[book.id] }) });
-    const grown = { ...book.progress.roster, ...mineIn(mine) };
+    const joined = joinedRoster(data, officers, book.progress.roster);
+    if (heroIsMine) delete joined[book.id];
+    const grown = { ...joined, ...mineIn(mine) };
     const learn = (roster) => {
       const own = mineIn(roster);
       collection.grow(own);
       album.grow(roster);
-      return { battle: null, roster: { ...book.progress.roster, ...Object.fromEntries(Object.entries(roster).filter(([id]) => !own[id])) } };
+      return { battle: null, roster: { ...joined, ...book.progress.roster, ...Object.fromEntries(Object.entries(roster).filter(([id]) => !own[id])) } };
     };
     await battle.play(data, {
       saved: book.progress.battle,
@@ -314,7 +316,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         ...(installer.ready() ? [{ label: '앱으로 설치', run: installer.install }] : []),
         { label: '저장 관리', run: backups },
         { label: '게임 방법', run: () => showMenu('게임 방법',
-          '열전 선택에서 인물을 고르세요. 짧은 이야기로 시작하려면 계백 편을 추천해요.\n\n출전할 장수를 골라 부대를 누르고, 이동할 칸과 행동을 선택하세요. 턴 종료를 누르면 적이 움직여요.\n\n휴대폰 뒤로가기로 열린 창을 닫거나 이전 대사로 돌아가요. 전투 중에는 선택을 취소하고, 첫 화면에서는 게임을 닫지 않아요.\n\n배속 버튼으로 1·2·4배속을 바꿔요. 수동과 자동 전투 속도는 따로 기억해요. 전황에서 다음 부대 자동 선택을 켤 수 있어요. PC에서는 N으로 다음 부대, V로 배속을 바꿔요.\n\n패배해도 경험치가 남아요. 열전을 끝내면 주인공을 내 장수로 얻어요.',
+          '열전 선택에서 인물을 고르세요. 짧은 이야기로 시작하려면 계백 편을 추천해요.\n\n출전할 장수를 골라 부대를 누르고, 이동할 칸과 행동을 선택하세요. 턴 종료를 누르면 적이 움직여요.\n\n휴대폰 뒤로가기로 열린 창을 닫거나 이전 대사로 돌아가요. 전투 중에는 선택을 취소하고, 첫 화면에서는 게임을 닫지 않아요.\n\n배속 버튼으로 1·2·4배속을 바꿔요. 수동과 자동 전투 속도는 따로 기억해요. 전황에서 다음 부대 자동 선택을 켤 수 있어요. PC에서는 N으로 다음 부대, V로 배속을 바꿔요.\n\n장수는 합류한 뒤 전투 경험치로만 성장해요. 높은 레벨의 적과 싸우면 차이가 클수록 경험치를 더 받아요. 패배해도 경험치가 남아요. 열전을 끝내면 주인공을 내 장수로 얻어요.',
           [{ label: '닫기', run: () => menu.dialog.close() }]) },
         refresh(!going || going.one.save.available()),
       ],
@@ -497,7 +499,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     showTitle({
       layout: 'replay',
       heading: `${one.name} 편 · 전투 골라 하기`,
-      note: `내 장수: ${one.name} · 레벨 ${mine.level}\n적의 레벨이 비슷한 전투부터 하면 잘 자라요. 져도 경험치는 남아요.`,
+      note: `내 장수: ${one.name} · 레벨 ${mine.level}\n높은 레벨의 적과 싸울수록 경험치를 더 받아요. 져도 경험치는 남아요.`,
       items: [
         ...fights.map((step, index) => {
           const { battle: data } = step;

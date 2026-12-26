@@ -5,6 +5,7 @@ import { officers } from '../data/officers.js';
 import { decide, nextToAct } from '../src/ai/decide.js';
 import { attack, endTurn, moveUnit, useTactic, wait } from '../src/battle/actions.js';
 import { startEvents } from '../src/battle/events.js';
+import { joinedRoster } from '../src/battle/muster.js';
 import { rosterOf } from '../src/battle/growth.js';
 import { createBattle } from '../src/battle/state.js';
 
@@ -35,6 +36,7 @@ for (const { name, title, id, steps } of chronicles.filter((book) => book.steps)
   test(`난이도: ${title ?? name ?? id}. 자동 전투로는 ${LOSSES}번 넘게 지면서 키워야 이긴다`, () => {
     let roster = {};
     for (const { battle } of steps.filter((step) => step.battle)) {
+      roster = joinedRoster(battle, officers, roster);
       let lost = 0;
       for (;;) {
         const state = autoplay(battle, roster);

@@ -1,3 +1,4 @@
+import { joinedRoster } from '../src/battle/muster.js';
 import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { decide, nextToAct } from '../src/ai/decide.js';
@@ -53,6 +54,7 @@ export function simulate(data, roster, picked, capture, turnCap = 40) {
 export function campaign(book) {
   let roster = {};
   return battles(book).map(({id,battle:data},i) => {
+    roster = joinedRoster(data, officers, roster);
     const row = { book:book.id, hero:book.name, index:i+1, id, title:data.title, sea:!!data.sea,
       losses:0, turns:0, bonus:0, goals:0, dealt:0, taken:0, attacks:0, safe:0, casts:0 };
     for (;;) {

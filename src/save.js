@@ -1,4 +1,5 @@
-import { placeDefenders } from './battle/state.js';
+import { joinedRoster } from './battle/muster.js';
+import { createBattle, placeDefenders } from './battle/state.js';
 // 진행 상황 저장. 저장할 수 없는 환경에서도 게임은 계속된다.
 const VERSION = 1;
 
@@ -41,6 +42,12 @@ export function createSave(storage, key) {
 }
 
 // 전투 자료나 규칙이 바뀌었으면 예전 전투 상태는 쓰지 않고 처음부터 한다.
+// 먼저 직접 키운 기록을 대조한다. 구버전에서 이미 시작한 전투만 종전 시작값으로 한 번 더 검사한다.
+export function resumeBattle(saved, data, officers, roster, picked) {
+  const restore = team => usableBattle(saved, createBattle(data, officers, team, picked));
+  return restore(roster) ?? restore(joinedRoster(data, officers, roster, true));
+}
+
 export function usableBattle(saved, fresh) {
   // 장수를 늘어놓은 순서는 따지지 않는다.
   const shape = ({ rows, start }) => JSON.stringify([rows, [...start].sort((a, b) => (a.id < b.id ? -1 : 1))]);

@@ -8,14 +8,14 @@ import { showGrowth } from './officer-card.js';
 import { createTactics } from './tactics.js';
 import { ground } from '../battle/overview.js';
 import { musterOf, pickedIn } from '../battle/muster.js';
-import { usableBattle } from '../save.js';
+import { resumeBattle } from '../save.js';
 import { decide, nextToAct } from '../ai/decide.js';
 import { prepareArt, fillArt, portraitName } from '../art/index.js';
 import { approaches } from '../battle/approach.js';
 import { attack, canAct, endTurn, faceTarget, pathFacing, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
 import { forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
 import { checkBonus, outcomeOf, startEvents, victoryOf } from '../battle/events.js';
-import { canLearn, EXP, expFor, growthReport, rosterOf } from '../battle/growth.js';
+import { canLearn, EXP, expFor, gapBonus, growthReport, rosterOf } from '../battle/growth.js';
 import { reachable } from '../battle/movement.js';
 import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
 import { trainingOfficers } from '../battle/training.js';
@@ -136,13 +136,17 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   function forecastText({ unit: id, action, target: targetId }) {
     const unit = getUnit(state, id);
     const target = getUnit(state, targetId);
+    const learned = (defeated) => {
+      if (!canLearn(state, unit)) return '';
+      const bonus = gapBonus(unit, target);
+      return ` · 경험치 +${expFor(state, unit, target, 'hit', defeated)}` + (bonus ? ` (가산 ${bonus} 포함)` : '');
+    };
     if (action === 'signature') {
       const hits = previewSkill(state, unit, target);
       const lines = hits.map(h => getUnit(state,h.id).name + (h.bind ? ' · 이동 봉쇄' :
         ' −' + h.damage + (h.left ? ' (잔여 ' + h.left + ')' : ' 퇴각')));
-      return [...lines, hits[0].bind ? '다음 차례 공격 가능' : '반격 없음', '사용 후 0/1회'].join('\n');
+      return [...lines, hits[0].bind ? '다음 차례 공격 가능' : '반격 없음', '사용 후 0/1회' + learned(hits.some(h => h.id === target.id && !h.left))].join('\n');
     }
-    const learned = (defeated) => (canLearn(state, unit) ? ` · 경험치 +${expFor(state, unit, target, 'hit', defeated)}` : '');
     const left = (count) => (count > 0 ? `남은 병력 ${count}` : '퇴각');
     if (action === 'attack') {
       const { advantage, damage, defenderLeft, counter, attackerLeft, extra } = forecastAttack(state, id, targetId);
@@ -569,6 +573,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     });
     view.marks = [];
     await applied;
+    await Promise.all(gains.map(showExp));
     await showLevels(gains);
   }
 
@@ -605,7 +610,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
           const other = getUnit(state, extra.id);
           return [hit(other, extra.damage), showFall(other)];
         });
-        return Promise.all([...effects, hit(target, fight.damage), showFall(target), ...fight.gains.filter((gain) => gain.id === id).map(showExp)]);
+        return Promise.all([...effects, hit(target, fight.damage), showFall(target), ...fight.gains.filter((gain) => !fight.counter || gain.id === id).map(showExp)]);
       });
       const { counter, gains } = fight;
       if (counter) {
@@ -869,7 +874,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     onOpen = show;
     heading.textContent = data.title;
     const kept = saved && pickedIn(data, officers, saved);
-    const resumed = kept && usableBattle(saved, createBattle(data, officers, roster, kept));
+    const resumed = kept && resumeBattle(saved, data, officers, roster, kept);
     picked = kept ?? [];
     return new Promise((resolve) => {
       finish = resolve;

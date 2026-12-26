@@ -19,7 +19,7 @@ test('전 장수의 단일 경로에 누락·분기·순환·중복 문턱이 �
   for (const bad of [[1,20,20],[1,50,20],[1,20],[0,20,50]]) assert.equal(checkPath(paths.spear,bad),false);
 });
 
-test('시나리오 하한과 영입 레벨을 따르고 기존 수치와 저장을 건드리지 않는다',()=>{
+test('실제 육성 레벨을 따르고 기존 수치와 저장을 건드리지 않는다',()=>{
   for (const [level,rank] of [[1,0],[19,0],[20,1],[21,1],[49,1],[50,2],[51,2],[900,2]]) {
     const unit=createUnit({officer:'liubang',level:1},officers,{liubang:{level,exp:12}});
     const before=structuredClone(unit);
@@ -30,7 +30,8 @@ test('시나리오 하한과 영입 레벨을 따르고 기존 수치와 저장�
     assert.equal(candidates([unit],promotion(unit).name,'').length,1);
     assert.deepEqual(unit,before);
   }
-  const forced=createUnit({officer:'liubang',level:50},officers,{liubang:{level:1,exp:0}});
+  assert.equal(promotion(createUnit({officer:'liubang',level:50},officers,{liubang:{level:1,exp:0}})).rank,0);
+  const forced=createUnit({officer:'liubang',level:50},officers);
   assert.equal(promotion(forced).rank,2);
   assert.deepEqual(advances(forced,50),[]);
   assert.deepEqual(advances(forced,19),paths[forced.type].slice(1));
