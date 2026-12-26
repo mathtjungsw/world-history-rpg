@@ -1,3 +1,4 @@
+import { corpsOf } from '../battle/corps.js';
 import { INK } from '../art/palette.js';
 import { ANDEAN } from '../art/units-inca.js';
 import { MODERN } from '../art/units-modern.js';
@@ -40,7 +41,9 @@ const WEAPONS = {
 };
 
 // 그 부대가 공격할 때의 효과. 총검을 단 근대의 보병은 찌르고, 안데스의 궁병은 돌팔매를 던지며, 서하의 포병은 낙타 위 투석기로 돌을 쏜다.
-export function weaponOf({ type, side, general }) {
+export function weaponOf(unit) {
+  const { type, side, general } = unit;
+  if (corpsOf(unit)) return corpsOf(unit).weapon;
   if (type === 'infantry' && !general && MODERN.has(INK[side])) return 'thrust';
   if (type === 'archer' && ANDEAN.has(INK[side])) return 'stones';
   if (type === 'cannon' && side === 'tangut') return 'stones';

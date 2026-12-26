@@ -3,6 +3,7 @@ import { canEnter, distance, getUnit, inBattle, terrainAt, unitAt } from './stat
 
 // 그 병과가 그 칸에 들어서는 데 드는 이동 비용
 const costAt = (state, unit, cell) => {
+  if (!unit.basicOrders && unit.corps === 'gaema' && state.rows[cell.y][cell.x] === 'f') return 3;
   const { cost, slow } = terrainAt(state, cell);
   return slow?.[unit.type] ?? cost;
 };

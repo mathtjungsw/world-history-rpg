@@ -1,5 +1,5 @@
 import { previewSkill, SIGNATURE_LEVEL, skillOf, skillTargets, skillNote, warningText } from '../battle/signature.js';
-import { directOrders, fieldName, FIELD_LEVEL, rangeText } from '../battle/discipline.js';
+import { unitNote, directOrders, fieldName, FIELD_LEVEL, rangeText } from '../battle/discipline.js';
 import { countLabel, learned, reward } from '../battle/lessons.js';
 import { advances, classNameOf, promotion } from '../battle/promotion.js';
 import { showGrowth } from './officer-card.js';
@@ -117,7 +117,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     ];
     if (unit.confused) notes.push('혼란');
     if (unit.braced) notes.push('방패 방어 중 · 일반 공격 피해 30% 감소');
-    else if (TYPES[unit.type].trait) notes.push(TYPES[unit.type].trait);
+    else if (unit.corps || TYPES[unit.type].trait) notes.push(unitNote(unit));
     if (unit.bound) notes.push('이동 봉쇄 · 이번 차례 이동 불가');
     if (skillOf(unit)) notes.push(skillNote(unit));
     return notes.join(' · ');
@@ -686,7 +686,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   }
 
   async function passTurn() {
-    directOrders(state, false);
+    directOrders(state, false, !auto || state.autoCorps);
     let healed = endTurn(state);
     if (finishIfOver()) return;
     await openTurn(healed);

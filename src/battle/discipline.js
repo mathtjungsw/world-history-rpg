@@ -1,3 +1,4 @@
+import { corpsOf, activeCorps } from './corps.js';
 import { TYPES } from './rules.js';
 
 export const FIELD_LEVEL = 40;
@@ -14,25 +15,32 @@ export function discipline(unit) {
   return unit.general && !unit.afloat && unit.drill && drills[unit.type] ? unit.type : null;
 }
 
-export const fieldName = unit => drills[discipline(unit)]?.split(' · ')[0];
+export const fieldName = unit => discipline(unit) === 'archer' && corpsOf(unit)?.range === 3 ? '정밀 사격' : drills[discipline(unit)]?.split(' · ')[0];
 
-export const unitNote = unit => TYPES[unit.type]?.trait ?? fieldNote(unit);
+export const unitNote = unit => [unit.basicOrders ? '자동 기본 전술 · 병종 특성 끔' : corpsOf(unit)?.trait ?? TYPES[unit.type]?.trait, fieldNote(unit)].filter(Boolean).join(' · ');
 
 export function fieldNote(unit) {
   const type = discipline(unit);
   if (!type) return '';
-  return (unit.level < FIELD_LEVEL ? '레벨 ' + FIELD_LEVEL + ' · ' : '') + '직접 지휘 · ' + drills[type];
+  let note = drills[type];
+  if (type === 'archer' && corpsOf(unit)) {
+    note = corpsOf(unit).range === 3 ? '정밀 사격 · 거리 3 일반 공격 +5%' : '장거리 사격 · 사거리 3칸';
+  }
+  return (unit.level < FIELD_LEVEL ? '레벨 ' + FIELD_LEVEL + ' · ' : '') + '직접 지휘 · ' + note;
 }
 
-// 명령을 내리는 동안만 적용한다. 자동 전투는 기본 공격과 기본 이동을 사용한다.
-export function directOrders(state, enabled) {
-  for (const u of state.units) if (u.drill) u.direct = enabled;
+// 40레벨 특성은 직접 지휘에만, 병종 전술은 양측에 함께 적용한다.
+export function directOrders(state, enabled, special = enabled || state.autoCorps) {
+  for (const u of state.units) {
+    if (u.drill) u.direct = enabled;
+    if (u.corps) u.basicOrders = !special;
+  }
 }
 
 export const active = u => u.direct && u.level >= FIELD_LEVEL ? discipline(u) : null;
-export const movement = u => u.bound ? 0 : TYPES[u.type].move + (active(u) === 'cavalry' ? 1 : 0);
-export const counterRange = u => TYPES[u.type].range;
-export const reach = u => counterRange(u) + (active(u) === 'archer' ? 1 : 0);
+export const movement = u => u.bound ? 0 : (activeCorps(u)?.move ?? TYPES[u.type].move) + (active(u) === 'cavalry' ? 1 : 0);
+export const counterRange = u => activeCorps(u)?.reply ?? TYPES[u.type].range;
+export const reach = u => active(u) === 'archer' ? 3 : activeCorps(u)?.range ?? TYPES[u.type].range;
 export const extent = u => active(u) === 'infantry' ? 2 : reach(u);
 export function canStrike(u, target, origin = u) {
   const dx = Math.abs(origin.x - target.x), dy = Math.abs(origin.y - target.y);
@@ -42,5 +50,5 @@ export function canStrike(u, target, origin = u) {
 export function rangeText(u) {
   return '이동 ' + movement(u) + ' · 사거리 ' + reach(u)
     + (active(u) === 'infantry' ? ' + 대각선' : '')
-    + (active(u) === 'archer' ? ' · 반격 ' + counterRange(u) : '');
+    + (reach(u) !== counterRange(u) ? ' · 반격 ' + counterRange(u) : '');
 }

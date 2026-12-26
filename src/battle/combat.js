@@ -1,3 +1,4 @@
+import { activeCorps, corpsFactor } from './corps.js';
 import { active, canStrike, counterRange } from './discipline.js';
 import { COMBAT, TACTICS, TYPES } from './rules.js';
 import { distance, getUnit, inBattle, terrainAt, unitAt } from './state.js';
@@ -22,7 +23,8 @@ const limitDamage = (raw, target) => Math.min(target.troops, Math.max(1, Math.ro
 export function strike(state, attacker, defender, troops, scale, normal = true) {
   const terrain = terrainAt(state, defender);
   return limitDamage(
-    troops * COMBAT.power * scale
+    troops * COMBAT.power * scale * (normal ? corpsFactor(state, attacker, defender) : 1)
+      * (normal && active(attacker) === 'archer' && activeCorps(attacker)?.range === 3 && distance(attacker, defender) === 3 ? 1.05 : 1)
       * (normal && defender.braced && defender.type === 'shield' && !defender.afloat ? .7 : 1) * advantage(attacker, defender) * levelEdge(attacker, defender)
       * (attacker.attack / (defender.defense * terrain.guard)) * (1 - terrain.cover),
     defender,

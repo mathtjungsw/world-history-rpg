@@ -962,6 +962,7 @@ const FILES = [
   'src/battle/actions.js',
   'src/battle/approach.js',
   'src/battle/combat.js',
+  'src/battle/corps.js',
   'src/battle/discipline.js',
   'src/battle/events.js',
   'src/battle/growth.js',

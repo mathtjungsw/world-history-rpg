@@ -1,8 +1,19 @@
+import { corps } from './corps.js';
 import { TYPES } from './rules.js';
 
 export const recruits = ['infantry', 'shield', 'mountain'];
 export const trainingOfficers = Object.fromEntries([...recruits, 'archer', 'cavalry'].map(type =>
   ['drill-' + type, { name: TYPES[type].name, type, level: 1, troops: 1000, attack: 100, defense: 100, intellect: 50, tactics: {} }]));
+
+export const groups = [
+  ['기본',recruits], ['공통',['light','heavy','bow','cross','javelin','siege']],
+  ['삼국·한국',['tiger','white','gaema','flower','rocket']],
+  ['동아시아',['keshig','samurai']], ['유럽',['legion','phalanx','english','guard']],
+  ['서남·남아시아',['immortal','janissary','tusk']],
+];
+for (const c of Object.values(corps)) {
+  trainingOfficers['drill-'+c.id] = { ...trainingOfficers['drill-infantry'], name:c.name, type:c.type, corps:c.id };
+}
 
 export const exercises = [
   {
@@ -21,6 +32,12 @@ export const exercises = [
     enemy: 'cavalry', start: 1, foe: 7, limit: 6, win: { type: 'rout', side: 'chu' },
   },
 ];
+
+export const stages = [...exercises, {
+  title:'성 공략', goal:'8턴 안에 성을 지키는 궁병을 격파하세요.',
+  rows:['fff...fff','...m.m...','.......c.','...m.m...','fff...fff'],
+  enemy:'archer', start:1, foe:7, limit:8, win:{type:'rout',side:'chu'},
+}];
 
 export function trainingBattle(stage, type) {
   const { title, goal, rows, start, enemy, foe, win, limit } = stage;

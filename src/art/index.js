@@ -129,7 +129,7 @@ const ICONS = {
 
 export const unitName = (unit, { sides }) =>
   ['unit', unit.side, unit.type, unit.general ? 'general' : 'soldier', unit.side === sides[0] ? 'own' : 'foe', unit.afloat ? 'sea' : 'land',
-    ...(heroes.includes(unit.officer) ? [unit.officer] : [])].join(':');
+    ...(unit.corps ? [heroes.includes(unit.officer) ? unit.officer : '',unit.corps] : heroes.includes(unit.officer) ? [unit.officer] : [])].join(':');
 export const badgeName = (unit) => `badge:${unit.side}:${unit.type}`;
 export const portraitName = (unit) => unit.officer?.startsWith('drill-') ? unitName(unit, { sides: ['han', 'chu'] }) : `portrait:${unit.officer}:${unit.side}`;
 
@@ -149,9 +149,9 @@ function blank(size) {
 }
 
 function pixelsOf(name) {
-  const [kind, a, b, c, d, e, f] = name.split(':');
+  const [kind, a, b, c, d, e, f, corps] = name.split(':');
   if (kind === 'terrain') return drawTerrain(a, b, c, d);
-  if (kind === 'unit') return drawUnit(a, b, c === 'general', d === 'foe', e === 'sea', f);
+  if (kind === 'unit') return drawUnit(a, b, c === 'general', d === 'foe', e === 'sea', f, corps);
   if (kind === 'flag') return drawFlag(a);
   if (kind === 'person') return drawPerson(a);
   if (kind === 'scene') return drawScene(a);

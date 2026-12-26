@@ -1,3 +1,4 @@
+import { corps, corpsOf } from './corps.js';
 import { TYPES } from './rules.js';
 import { officers } from '../../data/officers.js';
 
@@ -8,8 +9,8 @@ export const paths = {
   mountain: ['산악병', '숙련산악병', '정예산악병'],
   infantry: ['보병', '중보병', '근위보병'],
   spear: ['창병', '장창병', '정예창병'],
-  cavalry: ['기병', '중장기병', '정예기병'],
-  archer: ['궁병', '장궁병', '명궁병'],
+  cavalry: ['기병', '숙련기병', '정예기병'],
+  archer: ['궁병', '숙련궁병', '명궁병'],
   strategist: ['책략가', '군사', '대군사'],
   healer: ['치료사', '의원', '명의'],
   horsearcher: ['궁기병', '숙련궁기병', '정예궁기병'],
@@ -29,7 +30,7 @@ export function checkPath(names, gates = levels) {
 
 function pathOf(unit) {
   const base = officers[unit.officer]?.type ?? unit.type;
-  return personal[unit.officer] ?? paths[base];
+  return corpsOf(unit)?.names ?? corps[unit.landCorps]?.names ?? personal[unit.officer] ?? paths[base];
 }
 
 const rankAt = level => levels.findLastIndex(l => level >= l);
@@ -55,7 +56,7 @@ export function promotion(unit) {
 
 export function classNameOf(unit) {
   const label = promotion(unit)?.label ?? TYPES[unit.type]?.name;
-  if (unit.afloat) return label;
+  if (unit.afloat || corpsOf(unit)) return label;
   const regional = unit.side === 'rome' && unit.type === 'infantry' ? '군단병'
     : unit.side === 'macedon' && unit.type === 'spear' ? '팔랑크스' : '';
   return regional ? regional + ' · ' + label : label;

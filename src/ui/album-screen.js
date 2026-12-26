@@ -1,4 +1,5 @@
 import { skillOf, skillNote } from '../battle/signature.js';
+import { assignment } from '../battle/corps.js';
 import { unitNote, rangeText } from '../battle/discipline.js';
 import { lessonNote } from '../battle/lessons.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
@@ -55,7 +56,7 @@ export function drawWhenSeen(root, size = 48) {
   };
 }
 
-const albumClass = (one, type) => classNameOf({ general:true, officer:one.id, level:one.level, type });
+const albumClass = (one, type) => classNameOf({ general:true, officer:one.id, corps:assignment[one.id], level:one.level, type });
 
 function makeTile(one, { name, type } = one) {
   const tile = document.createElement('button');
