@@ -168,7 +168,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
       const skills = Object.keys(u.tactics).map(id => countLabel(u, id));
       const route = el('.rank-route');
       route.hidden = !path;
-      route.textContent = path ? [path.route, path.detail, skillNote(u), u.bound ? '팔진도 · 이동 불가, 공격 가능' : '', unitNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : ''].filter(Boolean).join('\n') : '';
+      route.textContent = path ? [path.route, path.detail, skillNote(u), u.bound ? '이동 봉쇄 · 이동 불가, 공격 가능' : '', unitNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : ''].filter(Boolean).join('\n') : '';
       el('.training').hidden = !canLearn(state,u);
       if (canLearn(state,u)) el('.training').replaceChildren(experienceMeter(u));
       el('progress').max = u.maxTroops;

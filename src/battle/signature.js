@@ -1,3 +1,4 @@
+import { extraSkills } from './roles.js';
 import { distance, inBattle, unitAt } from './state.js';
 import { strike } from './combat.js';
 import { TYPES } from './rules.js';
@@ -5,6 +6,7 @@ import { TYPES } from './rules.js';
 export const SIGNATURE_LEVEL = 30;
 // 기술과 대사는 게임용 각색이다.
 export const signatures = {
+  ...extraSkills,
   guanyu: { name:'청룡참', effect:'dragon', line:'한 칼로 길을 연다!', rule:'육상 인접 적 공격 · 바로 뒤 적에 50% 피해' },
   zhugeliang: { name:'팔진도', effect:'formation', line:'안개 속에 길을 감추어라.', rule:'3칸 이내 목표와 상하좌우 적의 다음 이동 봉쇄 · 공격 가능' },
   yisunsin: { name:'학익진', effect:'wings', line:'양 날개를 펴라. 일제히 쏘아라!', rule:'함선 사거리 내 적선과 인접 적선 최대 2척에 각각 30% 피해' },
@@ -15,29 +17,33 @@ export function skillNote(u) {
   const skill = skillOf(u);
   if (!skill) return '';
   const status = u.level < SIGNATURE_LEVEL ? '레벨 30에 습득' : u.signature.used ? '사용 완료'
-    : !terrainOK(u) ? (u.officer==='yisunsin' ? '해전 전용' : '육상 전용') : '준비 1/1회';
+    : !terrainOK(u) ? (naval(u) ? '해전 전용' : '육상 전용') : '준비 1/1회';
   return skill.name + ' · ' + status + ' · ' + skill.rule;
 }
 
-const terrainOK = u => u.officer==='yisunsin' ? u.afloat : u.officer!=='guanyu' || !u.afloat;
+const naval = u => ['wings','fleet'].includes(skillOf(u)?.effect);
+const binds = u => ['formation','snare'].includes(skillOf(u)?.effect);
+const terrainOK = u => naval(u) ? u.afloat : binds(u) || !u.afloat;
 export const readySkill = u => !!skillOf(u) && !u.signature.used && u.level>=SIGNATURE_LEVEL &&
   inBattle(u) && !u.confused && terrainOK(u);
-const range = u => u.officer==='guanyu' ? 1 : u.officer==='zhugeliang' ? 3 : TYPES[u.type].range;
+const range = u => binds(u) ? 3 : naval(u) || skillOf(u).effect === 'volley' ? TYPES[u.type].range : 1;
 
 export function skillTargets(state, u) {
   if (!readySkill(u)) return [];
   return state.units.filter(t => t.side!==u.side && inBattle(t) && distance(u,t)<=range(u) &&
-    (u.officer!=='yisunsin' || t.afloat));
+    (!naval(u) || t.afloat));
 }
 
 export function previewSkill(state,u,t) {
   if (!skillTargets(state,u).includes(t)) return [];
-  const dragon = u.officer==='guanyu', mist = u.officer==='zhugeliang';
-  const offsets = dragon ? [[t.x-u.x,t.y-u.y]] : [[0,-1],[1,0],[0,1],[-1,0]];
+  const { effect } = skillOf(u);
+  const dragon = effect === 'dragon' || effect === 'rush', mist = binds(u);
+  const x = t.x-u.x, y = t.y-u.y;
+  const offsets = dragon ? [[x,y]] : effect === 'pincer' ? [[-y,x],[y,-x]] : [[0,-1],[1,0],[0,1],[-1,0]];
   const targets = [t];
   for (const [dx,dy] of offsets) {
     const other=unitAt(state,t.x+dx,t.y+dy);
-    if (!other || other.side===u.side || (u.officer==='yisunsin' && !other.afloat)) continue;
+    if (!other || other.side===u.side || (naval(u) && !other.afloat)) continue;
     targets.push(other);
     if (!mist && targets.length===3) break;
   }
