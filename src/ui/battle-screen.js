@@ -514,10 +514,10 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   }
 
   async function playAction(id, action) {
-    const announce = watchPassages();
+    const showOpenedPassages = watchPassages();
     const found = state.pickups.filter(({ taken }) => !taken);
     await playEffect(id, action);
-    await announce();
+    await showOpenedPassages();
     for (const { id: name, x, y, taken } of found) {
       if (!taken) continue;
       const { label, talk } = data.pickups.find((one) => one.id === name);
@@ -661,9 +661,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       return [popup(unit, `+${amount}`, 'heal'), showEffect('heal', unit)];
     }));
     if (!own) return;
-    const announce = watchPassages();
+    const showOpenedPassages = watchPassages();
     const event = startEvents(state, data);
-    await announce();
+    await showOpenedPassages();
     stage.redraw();
     await tell(event?.talk);
   }

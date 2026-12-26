@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 24차 긴급 수정 · 적군 턴 멈춤
+
+- 71b627a의 ‘이름이 깨진 도시’ 1턴 자동 전투에서 openTurn의 지역 변수 announce가 턴 안내 함수를 가려 ReferenceError가 발생하는 현상을 Chrome에서 재현했다. src/ui/battle-screen.js의 성문 알림 콜백을 showOpenedPassages로 분리했다. 저장 형식과 전투 규칙은 유지했다.
+- 저장소 루트에서 Python Playwright와 Chrome으로 python tests/turn-browser.py 실행. 390px, 2배속에서 이어하기 후 자동 전투와 수동 턴 종료 모두 적군 행동을 거쳐 2턴 아군 차례로 복귀했다. 공성전·PWA 검사 16개 통과.
+
 ### 24차 공성전 구현 · 2026-12-26
 
 - data/chronicles.js에서 열전 ID와 단계 ID로 data/sieges.js를 결합한다. Claude가 열전 자료를 추가할 때 기존 키를 바꾸지 말고 해당 지도의 크기·배치·사건을 바꿀 때는 벽 번호와 문지기도 다시 확인한다. 원본 시나리오의 대사와 승패 규칙은 유지했다.
