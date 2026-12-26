@@ -1,3 +1,4 @@
+import { closed } from '../battle/siege.js';
 import { createBattleWake } from './battle-wake.js';
 import { previewSkill, SIGNATURE_LEVEL, skillOf, skillTargets, skillNote, warningText } from '../battle/signature.js';
 import { unitNote, directOrders, fieldName, FIELD_LEVEL, rangeText } from '../battle/discipline.js';
@@ -500,9 +501,23 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     }
   }
 
+  function watchPassages() {
+    const locked = (state.siege?.passages ?? (state.siege ? [state.siege] : [])).filter(p=>closed(state,p));
+    return async () => {
+      for (const p of locked) if (!closed(state,p)) {
+        const [x,y] = p.cells?.[0] ?? p.gate;
+        const text = (p.name ?? '서쪽 성문') + ' 개방';
+        tactics.record(text);
+        await popup({x,y},text,'note');
+      }
+    };
+  }
+
   async function playAction(id, action) {
+    const announce = watchPassages();
     const found = state.pickups.filter(({ taken }) => !taken);
     await playEffect(id, action);
+    await announce();
     for (const { id: name, x, y, taken } of found) {
       if (!taken) continue;
       const { label, talk } = data.pickups.find((one) => one.id === name);
@@ -646,7 +661,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       return [popup(unit, `+${amount}`, 'heal'), showEffect('heal', unit)];
     }));
     if (!own) return;
+    const announce = watchPassages();
     const event = startEvents(state, data);
+    await announce();
     stage.redraw();
     await tell(event?.talk);
   }

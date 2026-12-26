@@ -1,3 +1,4 @@
+import { siegeText, closed, passageAt } from '../battle/siege.js';
 import { skillOf, skillNote, warningText } from '../battle/signature.js';
 import { countLabel, lessonNote } from '../battle/lessons.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
@@ -132,7 +133,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
     state = next;
     player = data.sides[0];
     lead = data.focus;
-    el('.mission').textContent = data.goal.split(' · ').join('\n');
+    el('.mission').dataset.goal = data.goal.split(' · ').join('\n');
     el('ol').textContent = '아직 교전이 없어요.';
     radar.width = state.rows[0].length * 12;
     radar.height = state.rows.length * 12;
@@ -149,6 +150,8 @@ export function createTactics(canvas, stage, view, inspect, save) {
   }
   function update(nextMode, acting) {
     mode = nextMode;
+    const mission = el('.mission');
+    mission.textContent = [mission.dataset.goal, siegeText(state)].filter(Boolean).join('\n');
     risk.disabled = report.disabled = mode === 'busy' || mode === 'over';
     overlay();
     const alive = state.units.filter(inBattle);
@@ -212,7 +215,8 @@ export function createTactics(canvas, stage, view, inspect, save) {
     const n = 12;
     state.rows.forEach((row,y) => {
       for (let x=0;x<row.length;x++) {
-        ctx.fillStyle = swatches[row[x]] ?? '#444';
+        const p = state.siege && passageAt(state,{x,y});
+        ctx.fillStyle = p ? (closed(state,p) ? '#ffbe58' : '#7cffe6') : swatches[row[x]] ?? '#444';
         ctx.fillRect(x*n,y*n,n,n);
       }
     });

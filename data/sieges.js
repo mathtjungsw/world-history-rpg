@@ -1,0 +1,206 @@
+// 벽 번호는 0부터 시작하는 행 × 지도 너비 + 열. 통로는 [열, 행] 좌표다.
+// 성문의 첫 칸은 기존 틈, 추가 칸은 인접한 벽을 연 곳이다. 돌파구는 모두 벽에서 연다.
+export const sieges = {
+  // 칭기즈 칸 · 사마르칸트 전투
+  'genghis/samarkand': {"version":1,"walls":[10,11,12,13,14,24,25,29,39,54,69,99,114,129,144,145,149,160,161,162,163,164],"passages":[{"name":"서쪽 성문","cells":[[9,5]],"turn":5}]},
+  // 이세민 · 안시성의 토산
+  'lishimin/ansiMound': {"version":1,"walls":[0,1,2,3,4,5,6,14,20,28,34,42,48,56,62,70,84,90,98,104,112,118,126,132,140,141,142,143,144,145,146],"passages":[{"name":"돌파구","cells":[[6,5]]}]},
+  // 살라딘 · 빌베이스의 낮은 담
+  'saladin/bilbays': {"version":1,"walls":[30,31,32,33,34,44,48,58,72,86,100,104,114,115,116,117,118],"passages":[{"name":"동쪽 성문","cells":[[6,5],[6,4],[6,6]]}]},
+  // 살라딘 · 야곱의 여울
+  'saladin/jacobsFord': {"version":1,"walls":[34,35,36,38,48,52,66,94,104,108,118,119,120,122],"passages":[{"name":"서쪽 성문","cells":[[6,5],[6,4],[6,6]]},{"name":"동쪽 돌파구","cells":[[10,5],[9,5]],"turn":8,"breach":true},{"name":"측면 돌파구","cells":[[9,2],[9,8]],"breach":true}]},
+  // 살라딘 · 베이루트의 사흘
+  'saladin/beirut': {"version":1,"walls":[34,35,36,49,79,94,109,110,111],"passages":[{"name":"동쪽 성문","cells":[[7,4],[7,3],[7,5]]},{"name":"측면 돌파구","cells":[[7,2],[4,4],[7,7]],"breach":true}]},
+  // 살라딘 · 카우카브의 진흙
+  'saladin/kawkab': {"version":1,"walls":[30,31,33,34,43,47,56,60],"passages":[{"name":"남쪽 성문","cells":[[6,5],[5,5],[7,5]],"guard":"infantry-2"},{"name":"측면 돌파구","cells":[[6,2],[4,5],[8,5]],"breach":true}]},
+  // 잔 다르크 · 생루 요새
+  'jeanne/saintLoup': {"version":1,"walls":[17,18,19,20,30,33,46,59,69,72,82,83,84,85],"passages":[{"name":"서쪽 성문","cells":[[4,4],[4,3]],"guard":"infantry-1"}]},
+  // 왕건 · 마리성의 수오
+  'wanggeon/mariseong': {"version":1,"walls":[34,35,36,37,38,52,66,80,90,91,92,93,94],"passages":[{"name":"서쪽 성문","cells":[[6,4],[6,3],[6,5]],"guard":"spear-1"}]},
+  // 유비 · 고당을 잃던 날
+  'liubei/gaotang': {"version":1,"walls":[5,6,7,8,9,20,24,35,39,65,66,68,69],"passages":[{"name":"남쪽 성문","cells":[[7,4]]},{"name":"측면 돌파구","cells":[[5,3],[9,3]],"breach":true}]},
+  // 웰링턴 · 세링가파탐의 여섯 분
+  'wellington/seringapatam': {"version":1,"walls":[13,27,41,55,69,111,125,139,153],"passages":[{"name":"돌파구","cells":[[7,5]]}]},
+  // 리처드 · 샤토루의 열흘
+  'richard/chateauroux': {"version":1,"walls":[0,1,2,3,13,16,26,29,30,39,52,65,78,81,82,91,94,104,105,106,107],"passages":[{"name":"동쪽 성문","cells":[[4,4],[4,3],[4,5]]}]},
+  // 리처드 · 비단 이불의 쇠뇌
+  'richard/silkQuilt': {"version":1,"walls":[49,50,51,64,77,90,100,101,102,103],"passages":[{"name":"서쪽 성문","cells":[[9,5],[9,4],[9,6]]},{"name":"성벽 틈","cells":[[9,3]],"turn":9,"breach":true}]},
+  // 리처드 · 카도크의 화살
+  'richard/gaillon': {"version":1,"walls":[33,85],"passages":[{"name":"진입로","cells":[[7,4],[7,3],[7,5]]},{"name":"측면 돌파구","cells":[[6,2],[6,6]],"breach":true}]},
+  // 한신 · 임치의 늦은 성문
+  'hanxin/linziGate': {"version":1,"walls":[3,4,5,6,7,8,9,16,22,29,35,42,43,44,46,47,48],"passages":[{"name":"남쪽 성문","cells":[[6,3]]}]},
+  // 술레이만 · 베오그라드의 아랫성
+  'suleiman/lowerTown': {"version":1,"walls":[19,20,21,22,23,24,25,31,32,37,38,51,64,77,83,89,90,96,97,101,102],"passages":[{"name":"서쪽 성문","cells":[[5,4],[5,3],[5,5]]}]},
+  // 술레이만 · 로도스, 잉글랜드 보루
+  'suleiman/englishBastion': {"version":1,"walls":[7,8,21,34,76,90,105,119,120,134,135,136],"passages":[{"name":"돌파구","cells":[[6,4],[6,3]],"turn":3}]},
+  // 술레이만 · 왕들의 도시
+  'suleiman/fehervar': {"version":1,"walls":[7,8,9,10,11,12,21,22,26,27,35,41,55,69,83,91,97,105,106,110,111,119,120,121,122,123,124],"passages":[{"name":"서쪽 성문","cells":[[7,4],[7,3],[7,5]],"turn":4}]},
+  // 술레이만 · 호숫가의 바위산, 반
+  'suleiman/van': {"version":1,"walls":[20,21,22,23,24,33,34,38,39,47,53,67,75,81,89,90,94,95,104,105,106,107,108],"passages":[{"name":"서쪽 성문","cells":[[5,4]],"turn":9}]},
+  // 벨리사리우스 · 부서지지 않는 저수조
+  'belisarius/cistern': {"version":1,"walls":[7,8,9,10,11,12,13,21,27,34,35,41,48,55,62,69,83,90,97,104,105,111,119,125,133,134,135,136,137,138,139],"passages":[{"name":"서쪽 성문","cells":[[6,5]],"turn":3}]},
+  // 누르하치 · 아르타이의 산성
+  'nurhaci/jecen': {"version":1,"walls":[31,32,33,43,67,79,80,81],"passages":[{"name":"진입로","cells":[[7,4]],"guard":"spear-1"}]},
+  // 유유 · 가면 망하는 날
+  'liuyu/guangguFall': {"version":1,"walls":[4,5,6,7,8,16,20,28,32,40,44,52,53,56],"passages":[{"name":"남쪽 성문","cells":[[6,4]],"guard":"spear-1"},{"name":"사다리","cells":[[7,4]],"turn":4,"breach":true}]},
+  // 곽자의 · 정변군의 주만경
+  'guoziyi/jingbianFort': {"version":1,"walls":[4,5,6,7,16,19,28,31,40,42,43],"passages":[{"name":"남쪽 성문","cells":[[5,3]],"guard":"spear-1"}]},
+  // 곽자의 · 경양의 기병 이천
+  'guoziyi/jingyangRing': {"version":1,"walls":[46,47,48,49,50,51,60,65,74,79,88,89,90,92,93],"passages":[{"name":"남쪽 성문","cells":[[7,6]]}]},
+  // 이원호 · 묘우성의 열린 문
+  'liyuanhao/maoniuCity': {"version":1,"walls":[5,6,7,8,17,20,29,32,41,42,44],"passages":[{"name":"남쪽 성문","cells":[[7,3]],"turn":7}]},
+  // 이원호 · 승평채의 엿새
+  'liyuanhao/chengpingSix': {"version":1,"walls":[17,18,19,20,21,30,34,43,47,56,60],"passages":[{"name":"남쪽 성문","cells":[[6,4],[5,4],[7,4]]}]},
+  // 이원호 · 인주의 마른 우물
+  'liyuanhao/linzhouSiege': {"version":1,"walls":[4,5,6,7,8,17,21,30,34,43,44,46,47],"passages":[{"name":"남쪽 성문","cells":[[6,3]]}]},
+  // 이원호 · 정천채의 끊긴 물
+  'liyuanhao/dingchuanDitch': {"version":1,"walls":[33,34,35,36,47,50,61,64,75],"passages":[{"name":"남쪽 성문","cells":[[7,5],[6,5],[8,5]]}]},
+  // 크리슈나데바라야 · 콘다비두의 두 달
+  'krishnadevaraya/kondavidu': {"version":1,"walls":[17,18,19,20,21,22,23,24,31,38,45,52,59,60,61,62,64,65,66],"passages":[{"name":"남쪽 성문","cells":[[7,4]],"turn":4}]},
+  // 바인나웅 · 프롬의 성문
+  'bayinnaung/prome': {"version":1,"walls":[4,5,6,7,8,9,16,17,22,23,29,36,42,49,55,56,61,62,69,70,74],"passages":[{"name":"남쪽 성문","cells":[[7,5],[6,5],[8,5]],"turn":7}]},
+  // 바인나웅 · 보석 신발의 왕
+  'bayinnaung/dalla': {"version":1,"walls":[20,21,22,23,33,36,46,49,59,60,62],"passages":[{"name":"남쪽 성문","cells":[[9,4]],"guard":"spear-1"}]},
+  // 칭기즈 칸 · 울자강 전투
+  'genghis/ulja': {"version":1,"walls":[23,24,25,26,37,40,51,54,65,67,68],"passages":[{"name":"진입로","cells":[[10,4]]}]},
+  // 이성계 · 요성 공성전
+  'yiseonggye/yoseong': {"version":1,"walls":[7,8,9,10,11,12,13,14,28,29,44,59,74,104,119,134,148,149,157,158,159,160,161,162,163,164],"passages":[{"name":"서쪽 성문","cells":[[6,5],[6,4],[6,6]]},{"name":"측면 돌파구","cells":[[6,0],[6,1],[6,2],[6,3],[14,5],[6,7],[6,8],[6,9],[6,10]],"breach":true}]},
+  // 조조 · 호양의 등제
+  'caocao/huyang': {"version":1,"walls":[19,20,21,22,23,32,36,49,58,62,71,72,73,74,75],"passages":[{"name":"서쪽 성문","cells":[[6,3]],"guard":"spear-1"}]},
+  // 조조 · 오소의 불길
+  'caocao/wuchao': {"version":1,"walls":[38,52,66,80,94,108],"passages":[{"name":"진입로","cells":[[6,5]]}]},
+  // 살라딘 · 낙타가 실어 온 배
+  'saladin/aila': {"version":1,"walls":[56,57,58,59,69,72,82,95,96,97,98],"passages":[{"name":"동쪽 성문","cells":[[7,6]],"guard":"archer-2"}]},
+  // 살라딘 · 아자즈의 칼날
+  'saladin/azaz': {"version":1,"walls":[5,6,7,8,9,19,23,33,37],"passages":[{"name":"남쪽 성문","cells":[[7,3],[6,3],[8,3]]},{"name":"측면 돌파구","cells":[[5,3],[9,3]],"breach":true}]},
+  // 살라딘 · 마시야프의 노인
+  'saladin/masyaf': {"version":1,"walls":[4,5,6,7,8,17,21,30,34],"passages":[{"name":"남쪽 성문","cells":[[6,3],[5,3],[7,3]]},{"name":"측면 돌파구","cells":[[4,3],[8,3]],"breach":true}]},
+  // 살라딘 · 신자르의 밤
+  'saladin/sinjar': {"version":1,"walls":[30,31,32,33,34,43,47,56,60,73,82,86,95,96,97,98,99],"passages":[{"name":"서쪽 성문","cells":[[4,5]]}]},
+  // 살라딘 · 마야파리킨
+  'saladin/mayyafariqin': {"version":1,"walls":[5,6,7,8,18,21,31,34,44,45,47],"passages":[{"name":"남쪽 성문","cells":[[7,3]],"guard":"infantry-2"}]},
+  // 살라딘 · 티베리아스의 한 시간
+  'saladin/tiberias': {"version":1,"walls":[32,33,34,35,36,37,38,46,52,60,66,80,88,94,102,108,116,117,118,119,120,121,122],"passages":[{"name":"서쪽 성문","cells":[[4,5]],"guard":"spear-1"}]},
+  // 살라딘 · 부르자이의 세 차례
+  'saladin/burzey': {"version":1,"walls":[4,5,6,7,8,17,21,30,34,43,47],"passages":[{"name":"남쪽 성문","cells":[[6,3],[5,3],[7,3]]}]},
+  // 살라딘 · 야파의 무너진 벽
+  'saladin/jaffaWall': {"version":1,"walls":[16,17,18,19,20,28,29,33,41,46,54,67,72,80,81,85,94,95,96,97,98],"passages":[{"name":"돌파구","cells":[[7,4]],"turn":4}]},
+  // 왕건 · 용주
+  'wanggeon/yongju': {"version":1,"walls":[31,32,33,34,35,45,59,63,73,87,91,101,102,103,104],"passages":[{"name":"동쪽 성문","cells":[[7,5]]},{"name":"측면 돌파구","cells":[[7,3],[7,7]],"breach":true}]},
+  // 왕건 · 근품성
+  'wanggeon/geunpum': {"version":1,"walls":[16,17,18,19,20,21,22,29,35,42,48,55,56,60,61,69,73,83,85],"passages":[{"name":"남쪽 성문","cells":[[6,6]],"guard":"spear-1"},{"name":"측면 돌파구","cells":[[4,6],[8,6]],"breach":true}]},
+  // 왕건 · 넘지 못한 삼년산성
+  'wanggeon/samnyeon': {"version":1,"walls":[16,17,18,19,20,21,22,23,24,30,38,44,52,58,72,80,86,87,88,89,90,91,92,93,94],"passages":[{"name":"동쪽 성문","cells":[[10,4]],"guard":"spear-2"}]},
+  // 왕건 · 일모산성
+  'wanggeon/ilmosan': {"version":1,"walls":[16,17,18,19,20,21,22,29,35,42,48,55,56,60,61],"passages":[{"name":"남쪽 성문","cells":[[6,4],[5,4],[7,4]]}]},
+  // 오다 노부나가 · 미쓰쿠리 성의 하룻밤
+  'nobunaga/mitsukuri': {"version":1,"walls":[4,5,6,7,8],"passages":[{"name":"남쪽 성문","cells":[[6,3],[5,3],[7,3]]}]},
+  // 오다 노부나가 · 데즈쓰야마의 하루
+  'nobunaga/tezutsu': {"version":1,"walls":[4,5,6,7,8,17,21,30,34,43,47,56,57,59,60],"passages":[{"name":"남쪽 성문","cells":[[6,4]],"guard":"spear-3"}]},
+  // 오다 노부나가 · 비바람 속의 에치젠
+  'nobunaga/fuchu': {"version":1,"walls":[34,35,36,37,48,51,62,65,79,90,93,104,105,106,107],"passages":[{"name":"서쪽 성문","cells":[[6,5]]}]},
+  // 조지 워싱턴 · 9번 보루, 규칙대로
+  'washington/redoubt9': {"version":1,"walls":[14,15,16,17,18,25,29,36,40,47,51,58,59,62],"passages":[{"name":"진입로","cells":[[5,5],[6,5]]}]},
+  // 조지 워싱턴 · 10번 보루, 총알 없이
+  'washington/redoubt10': {"version":1,"walls":[13,14,15,16,17,23,27,33,37,43,47,53,56,57],"passages":[{"name":"진입로","cells":[[5,5],[4,5]]}]},
+  // 리처드 · 피에르뷔피에르의 열이틀
+  'richard/pierreBuffiere': {"version":1,"walls":[22,23,24,33,37,50,76,85,89,100,101,102],"passages":[{"name":"북쪽 성문","cells":[[8,4],[8,3],[8,5]]},{"name":"측면 돌파구","cells":[[8,1],[8,2],[11,4],[8,6],[8,7]],"breach":true}]},
+  // 견훤 · 넘지 못한 대야성
+  'gyeonhwon/daeya901': {"version":1,"walls":[24,25,26,27,38,41,52,55,66,69,83,94,97,108,111,122,125,136,137,138,139],"passages":[{"name":"서쪽 성문","cells":[[10,5]]}]},
+  // 견훤 · 구사의 산성
+  'gyeonhwon/gusa': {"version":1,"walls":[16,17,18,19,20,21,22,29,35,42,48,55,56,60,61],"passages":[{"name":"남쪽 성문","cells":[[6,4],[5,4],[7,4]],"guard":"spear-1"}]},
+  // 견훤 · 진례성 앞에서
+  'gyeonhwon/jinrye': {"version":1,"walls":[25,26,27,28,40,43,55,58,73,85,88,100,103,115,116,117,118],"passages":[{"name":"서쪽 성문","cells":[[10,4]],"guard":"archer-1"}]},
+  // 견훤 · 겨울의 거창
+  'gyeonhwon/geochang': {"version":1,"walls":[20,21,22,23,24,34,38,52,62,66,76,80,90,91,92,93,94],"passages":[{"name":"서쪽 성문","cells":[[6,3]],"guard":"spear-1"}]},
+  // 견훤 · 불타는 근품성
+  'gyeonhwon/geunpumBurn': {"version":1,"walls":[16,17,18,19,20,21,22,29,35,42,48,55,56,60,61,69,73,82,83,85,86],"passages":[{"name":"남쪽 성문","cells":[[6,6]]}]},
+  // 제갈량 · 금안교를 건넌 수레
+  'zhugeliang/jinyanLure': {"version":1,"walls":[21,22,23,24,34,37,47,50,63,73,76,86,89,99,100,101,102],"passages":[{"name":"서쪽 성문","cells":[[8,4]],"guard":"infantry-1"}]},
+  // 제갈량 · 진창의 스무 날
+  'zhugeliang/chencangSiege': {"version":1,"walls":[7,8,9,10,11,20,24,32,33,37,38,45,51,64,71,77,84,85,89,90,98,102,111,112,113,114,115],"passages":[{"name":"서쪽 성문","cells":[[6,4]]}]},
+  // 한신 · 알여의 하열
+  'hanxin/yanyuPass': {"version":1,"walls":[46,94],"passages":[{"name":"서쪽 성문","cells":[[9,5],[9,4],[9,6]]},{"name":"측면 돌파구","cells":[[9,3],[9,7]],"breach":true}]},
+  // 광개토대왕 · 아리수를 건너다
+  'gwanggaeto/arisu': {"version":1,"walls":[51,52,53,54,65,68,82,93,96,107,108,109,110],"passages":[{"name":"서쪽 성문","cells":[[9,5]]}]},
+  // 술레이만 · 쾨세그, 여덟 개의 깃발
+  'suleiman/koszeg': {"version":1,"walls":[9,10,11,12,22,23,26,27,36,41,50,55,69,78,83,92,97,106,107,110,111,121,122,123,124],"passages":[{"name":"서쪽 성문","cells":[[8,4]]}]},
+  // 바부르 · 사마르칸트의 다리 앞
+  'babur/avenueBridge': {"version":1,"walls":[11,12,13,24,25,38,52,94,108,122,123,137,138,139],"passages":[{"name":"서쪽 성문","cells":[[10,5],[10,4]]}]},
+  // 도요토미 히데요시 · 미쓰쿠리에 켠 오백 횃불
+  'hashiba/mitsukuriTorch': {"version":1,"walls":[4,5,6,7,8,18,22,32,36,46,47,49,50],"passages":[{"name":"남쪽 성문","cells":[[6,3]]}]},
+  // 도요토미 히데요시 · 비바람 속의 에치젠
+  'hashiba/fuchu': {"version":1,"walls":[34,35,36,37,48,51,62,65,79,90,93,104,105,106,107],"passages":[{"name":"서쪽 성문","cells":[[6,5]]}]},
+  // 도요토미 히데요시 · 센고쿠보리의 불꽃
+  'hashiba/sengokubori': {"version":1,"walls":[5,6,7,8,9,19,23,32,33,37,38,46,52,60,66,74,80,88,89,93,94,103,106,107],"passages":[{"name":"남쪽 성문","cells":[[7,7],[6,7]]}]},
+  // 투트모세 3세 · 다시 찾은 누게스
+  'thutmose/nuges': {"version":1,"walls":[34,35,36,37,48,51,65,76,79,90,91,92,93],"passages":[{"name":"서쪽 성문","cells":[[6,4]]}]},
+  // 투트모세 3세 · 바닷길의 에르카투
+  'thutmose/erkatu': {"version":1,"walls":[49,50,51,52,63,66,80,91,94,105,106,107,108],"passages":[{"name":"서쪽 성문","cells":[[7,5]]}]},
+  // 수보로프 · 오차코프의 목덜미
+  'suvorov/ochakovSortie': {"version":1,"walls":[0,1,2,3,4,14,28,42,56,57,58,59,60],"passages":[{"name":"동쪽 성문","cells":[[4,2],[4,1],[4,3]]}]},
+  // 누르하치 · 말을 밧줄로 끌어 올리고
+  'nurhaci/joogiya': {"version":1,"walls":[28,29,30,31,39,42,53,61,64,72,73,74,75],"passages":[{"name":"서쪽 성문","cells":[[6,4]],"guard":"infantry-1"}]},
+  // 누르하치 · 연기 속의 열두 사람
+  'nurhaci/donggo': {"version":1,"walls":[7,8,9,10,11,19,23,35,83,91,95,103,104,105,106,107],"passages":[{"name":"서쪽 성문","cells":[[7,4],[7,3],[7,5]],"guard":"infantry-1"},{"name":"측면 돌파구","cells":[[7,2],[7,6]],"breach":true}]},
+  // 누르하치 · 다시 옹골로성으로
+  'nurhaci/onggoloAgain': {"version":1,"walls":[8,9,10,11,12,21,25,34,38,86,90,99,103,112,113,114,115,116],"passages":[{"name":"서쪽 성문","cells":[[8,4],[8,3],[8,5]],"guard":"spear-1"}]},
+  // 누르하치 · 별이 떨어진 밤
+  'nurhaci/wanggiya': {"version":1,"walls":[33,34,35,36,46,49,62,72,75,85,86,87,88],"passages":[{"name":"서쪽 성문","cells":[[7,4]],"guard":"spear-1"}]},
+  // 누르하치 · 갑옷 없이 달려가다
+  'nurhaci/joogiyaAgain': {"version":1,"walls":[31,32,33,45,69,79,80,81],"passages":[{"name":"서쪽 성문","cells":[[6,4],[6,3],[6,5]]},{"name":"측면 돌파구","cells":[[6,2],[9,4],[6,6]],"breach":true}]},
+  // 누르하치 · 와훈오모의 수레 벽
+  'nurhaci/wahunCamp': {"version":1,"walls":[33,34,35,36,46,49,62,72,75,85,86,87,88],"passages":[{"name":"진입로","cells":[[7,4]],"guard":"infantry-1"}]},
+  // 곽거병 · 하늘에 제사하는 금인
+  'huoqubing/goldenIdol': {"version":1,"walls":[4,5,6,7,8,17,21,30,34,43,44,46,47],"passages":[{"name":"남쪽 성문","cells":[[6,3]],"guard":"spear-1"}]},
+  // 척계광 · 기한 한 달
+  'qijiguang/oneMonth': {"version":1,"walls":[16,17,18,19,28,31,43,52],"passages":[{"name":"남쪽 성문","cells":[[6,4],[5,4],[7,4]]},{"name":"측면 돌파구","cells":[[4,3]],"breach":true}]},
+  // 척계광 · 백수양의 주씨네 집
+  'qijiguang/baishuiyang': {"version":1,"walls":[30,31,32,33,34,43,47,56,60,69,70,72,73],"passages":[{"name":"남쪽 성문","cells":[[6,5]],"guard":"spear-1"}]},
+  // 척계광 · 우전의 밤
+  'qijiguang/oxField': {"version":1,"walls":[17,18,19,20,21,30,34,43,47,56,57,59,60],"passages":[{"name":"남쪽 성문","cells":[[6,4]],"guard":"spear-1"}]},
+  // 척계광 · 남오에 오르다
+  'qijiguang/nanaoLanding': {"version":1,"walls":[28,29,30,31,40,43,52,55,64,65,67],"passages":[{"name":"남쪽 성문","cells":[[6,5]]}]},
+  // 척계광 · 오평의 누각
+  'qijiguang/wupingHall': {"version":1,"walls":[16,17,19,28,31,40,43,52,53,55],"passages":[{"name":"남쪽 성문","cells":[[6,4]]},{"name":"측면 돌파구","cells":[[6,1]],"breach":true}]},
+  // 유유 · 산음을 되찾다
+  'liuyu/shanyinRoad': {"version":1,"walls":[4,5,6,7,16,19,28,31,40,43,52,53,55],"passages":[{"name":"남쪽 성문","cells":[[6,4]],"guard":"spear-1"}]},
+  // 유유 · 영가의 강가
+  'liuyu/yongjiaRiver': {"version":1,"walls":[16,17,18,19,28,31,40,43,52,55],"passages":[{"name":"남쪽 성문","cells":[[6,4],[5,4]]}]},
+  // 유유 · 비어 있는 임구성
+  'liuyu/linquCity': {"version":1,"walls":[16,17,18,19,28,31,40,43,52,53,55],"passages":[{"name":"남쪽 성문","cells":[[6,4]],"guard":"spear-1"}]},
+  // 유유 · 양양까지 쫓아서
+  'liuyu/xiangyangChase': {"version":1,"walls":[5,6,8,17,20,29,32],"passages":[{"name":"남쪽 성문","cells":[[7,3],[6,3],[8,3]]},{"name":"측면 돌파구","cells":[[7,0],[5,3]],"breach":true}]},
+  // 이원호 · 양주로 가는 문
+  'liyuanhao/liangzhouGate': {"version":1,"walls":[4,5,6,7,16,19,28,31,40],"passages":[{"name":"남쪽 성문","cells":[[6,3],[5,3],[7,3]]}]},
+  // 이원호 · 보안군의 구리 가면
+  'liyuanhao/baoanMask': {"version":1,"walls":[5,6,7,8,18,21,31,34,44,45,47],"passages":[{"name":"남쪽 성문","cells":[[7,3]]}]},
+  // 이원호 · 득승사의 남쪽 진영
+  'liyuanhao/deshengTemple': {"version":1,"walls":[5,6,7,8,19,22,33,36,47,48,50],"passages":[{"name":"진입로","cells":[[7,3]],"guard":"spear-1"}]},
+  // 완안아골타 · 투구 없는 스물셋
+  'aguda/womuhanWall': {"version":1,"walls":[4,5,6,7,16,19,28,31],"passages":[{"name":"남쪽 성문","cells":[[6,3],[5,3],[7,3]]},{"name":"측면 돌파구","cells":[[4,3]],"breach":true}]},
+  // 완안아골타 · 영강주의 동쪽 문
+  'aguda/ningjiangFall': {"version":1,"walls":[4,5,6,7,8,17,21,30,34,43,46,47,56,57,59],"passages":[{"name":"남쪽 성문","cells":[[6,4]],"guard":"infantry-1"}]},
+  // 양소 · 대나무 채찍
+  'yangsu/heyinWall': {"version":1,"walls":[4,5,6,7,8,17,21,30,34,43,47],"passages":[{"name":"남쪽 성문","cells":[[6,3],[7,3],[5,3]],"guard":"infantry-1"}]},
+  // 양소 · 쇠사슬 세 줄
+  'yangsu/ironChains': {"version":1,"walls":[30,34,43,47,56,57,59,60],"passages":[{"name":"남쪽 성문","cells":[[6,4]],"guard":"spear-1"}]},
+  // 양소 · 여덟 달 버틴 자사
+  'yangsu/suzhouRelief': {"version":1,"walls":[4,5,6,7,8,17,21,30,34,43,44,46,47],"passages":[{"name":"남쪽 성문","cells":[[6,3]]}]},
+  // 양소 · 이흡의 목책
+  'yangsu/yisheStockade': {"version":1,"walls":[27,31,39,43,51,52,54,55],"passages":[{"name":"진입로","cells":[[5,4]],"guard":"infantry-1"}]},
+  // 양소 · 온주의 심효철
+  'yangsu/wenzhouXiaoche': {"version":1,"walls":[29,30,31,32,41,44,53,56,67,68],"passages":[{"name":"남쪽 성문","cells":[[6,5],[5,5]],"guard":"spear-1"}]},
+  // 양소 · 북쪽 사람의 바닷길
+  'yangsu/quanzhouSurprise': {"version":1,"walls":[4,5,7,8,17,21,30,34,43,44,46,47],"passages":[{"name":"남쪽 성문","cells":[[6,3]]},{"name":"측면 돌파구","cells":[[6,0]],"breach":true}]},
+  // 양소 · 풀을 깐 배
+  'yangsu/grassBoats': {"version":1,"walls":[3,4,5,6,7,16,20,29,33,42,46],"passages":[{"name":"남쪽 성문","cells":[[5,3],[4,3],[6,3]]}]},
+  // 야율휴가 · 막주로 가는 길
+  'xiuge/mozhouChase': {"version":1,"walls":[4,5,6,7,8,17,21,30,34,43,44,46,47],"passages":[{"name":"남쪽 성문","cells":[[6,3]],"guard":"archer-3"}]},
+  // 야율휴가 · 미신의 삼백 명
+  'xiuge/mixinThree': {"version":1,"walls":[4,5,6,7,8,17,21,30,34,43,44,46,47],"passages":[{"name":"남쪽 성문","cells":[[6,3]]}]},
+  // 구스타브 아돌프 · 섬 위의 성, 보리홀름
+  'gustav/oland': {"version":1,"walls":[18,19,20,21,22,31,35,43,44,48,49,57,61,70,71,74],"passages":[{"name":"남쪽 성문","cells":[[7,5],[8,5]],"guard":"spear-1"}]},
+  // 바인나웅 · 치앙마이의 붉은 벽
+  'bayinnaung/chiangmai': {"version":1,"walls":[3,4,5,6,7,8,9,10,17,24,31,38,45,52,59,63,64,65],"passages":[{"name":"남쪽 성문","cells":[[5,4],[4,4],[6,4]],"guard":"spear-1"}]},
+};

@@ -1,3 +1,4 @@
+import { updatePassages } from './siege.js';
 import { previewSkill, warnedTarget, warnSkills } from './signature.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from './combat.js';
 import { canLearn, expFor, gainExp } from './growth.js';
@@ -126,6 +127,7 @@ export function endTurn(state) {
 }
 
 function finish(state, unit) {
+  if (state.siege) updatePassages(state);
   unit.movedFrom = null;
   unit.acted = true;
   if (inBattle(unit)) {

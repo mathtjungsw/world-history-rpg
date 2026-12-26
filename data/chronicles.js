@@ -1,3 +1,4 @@
+import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
 import { steps } from './scenario.js';
 import { steps as alexanderSteps } from './scenario-alexander.js';
@@ -1093,3 +1094,10 @@ export const chronicles = [
     steps: bayinnaungSteps,
   },
 ];
+
+for (const book of chronicles) {
+  for (const [i,step] of (book.steps ?? []).entries()) {
+    const siege = sieges[book.id + '/' + step.id];
+    if (siege) book.steps[i] = { ...step, battle: { ...step.battle, siege } };
+  }
+}

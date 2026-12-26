@@ -146,6 +146,17 @@ export function decide(state, id, { rash = false } = {}) {
     const far = costs.get(`${home.x},${home.y}`) ?? Infinity;
     if (!goal || far < goal.far) goal = { far, costs };
   }
+  // 아직 적에게 갈 수 없으면 개방 예정 지점으로 이동한다.
+  if (goal.far === Infinity && state.siege?.passages) {
+    for (const p of state.siege.passages) {
+      if (!p.turn || p.open) continue;
+      for (const [x,y] of p.cells) {
+        const costs = travelCosts(state,unit,{x,y});
+        const far = costs.get(`${home.x},${home.y}`) ?? Infinity;
+        if (far < goal.far) goal = {far,costs};
+      }
+    }
+  }
   if (goal.far === Infinity) return stay;
   const rank = (cell) => (goal.costs.get(`${cell.x},${cell.y}`) ?? Infinity) - cover(cell) / 1000 + dangers.get(cell) / 100;
   const next = cells.reduce((a, b) => (rank(b) < rank(a) ? b : a));

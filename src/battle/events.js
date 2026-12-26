@@ -1,3 +1,4 @@
+import { updatePassages } from './siege.js';
 import { getUnit, inBattle } from './state.js';
 
 // 그 진영 전부, 또는 units에 적은 부대만. except에 적은 부대는 뺀다.
@@ -38,6 +39,7 @@ const EFFECTS = {
 
 // 이번 턴의 사건을 일으키고 돌려준다. 없으면 null
 export function startEvents(state, data) {
+  if (state.siege) updatePassages(state,true);
   const event = data.turns?.find(({ turn }) => turn === state.turn) ?? null;
   for (const effect of event?.effects ?? []) EFFECTS[effect.type](state, effect);
   return event;

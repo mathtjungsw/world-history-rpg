@@ -1,3 +1,4 @@
+import { closed, passageAt } from './siege.js';
 // 같은 병과 안의 고정 병종. 명칭과 수치는 게임용 각색이다.
 // officer, 기초 병과, 진영, 승급 경로, 이동, 사거리, 반격, 일반 공격 효과, 연출, 문양
 const rows = {
@@ -36,7 +37,8 @@ export const activeCorps = u => u.basicOrders ? null : corpsOf(u);
 export function corpsFactor(state,a,d) {
   if (!a.corps && !d.corps) return 1;
   const dist = Math.abs(a.x-d.x)+Math.abs(a.y-d.y);
-  const tile = state.rows[d.y][d.x];
+  const p = passageAt(state,d);
+  const tile = p && !closed(state,p) ? '.' : state.rows[d.y][d.x];
   const plain = tile === '.', wood = tile === 'f', fort = tile === 'c';
   const horse = d.type === 'cavalry' || d.type === 'horsearcher';
   let factor = 1;
@@ -46,7 +48,10 @@ export function corpsFactor(state,a,d) {
     case 'bow': factor *= dist === 3 ? 1.06 : dist === 1 ? .85 : 1; break;
     case 'cross': factor *= (horse ? 1.08 : 1)*(dist === 1 ? .95 : 1); break;
     case 'javelin': factor *= dist === 1 ? 1.12 : dist === 2 ? .92 : 1; break;
-    case 'siege': factor *= fort || state.siege?.guard === d.id ? 1.2 : .94; break;
+    case 'siege': {
+      factor *= (p ? closed(state,p) : fort) ? 1.2 : .94;
+      break;
+    }
     case 'tiger': factor *= plain && d.type === 'archer' ? 1.1 : wood ? .95 : 1; break;
     case 'rocket': factor *= dist === 3 ? 1.1 : dist === 1 ? .82 : 1; break;
     case 'keshig': factor *= dist === 2 ? 1.08 : dist === 1 ? .92 : 1; break;

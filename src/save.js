@@ -45,7 +45,11 @@ export function usableBattle(saved, fresh) {
   // 장수를 늘어놓은 순서는 따지지 않는다.
   const shape = ({ rows, start }) => JSON.stringify([rows, [...start].sort((a, b) => (a.id < b.id ? -1 : 1))]);
   try {
-    return saved?.start && !saved.result && shape(saved) === shape(fresh) ? placeDefenders({ ...fresh, ...saved }) : null;
+    if (!saved?.start || saved.result || shape(saved) !== shape(fresh)) return null;
+    const resumed = { ...fresh, ...saved };
+    // 신규 공성전의 구버전 저장은 현재 전투가 끝날 때까지 원래 지형으로 진행한다.
+    if (fresh.siege?.version && !saved.siege) delete resumed.siege;
+    return placeDefenders(resumed);
   } catch {
     return null;
   }

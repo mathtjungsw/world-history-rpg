@@ -1,4 +1,5 @@
-import { gateAt, gateClosed, wallAt } from '../battle/state.js';
+import { passageAt } from '../battle/siege.js';
+import { gateClosed, wallAt } from '../battle/state.js';
 import { previewSkill, warnedTarget } from '../battle/signature.js';
 import { drawRank } from '../battle/promotion.js';
 import { badgeName, drawArt, terrainNames, unitName } from '../art/index.js';
@@ -112,15 +113,30 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   const terrain = terrainNames(battle);
   for (let y = top; y < bottom; y += 1) {
     for (let x = left; x < right; x += 1) {
-      if (battle.siege && wallAt(battle,{x,y})) {
+      const p = battle.siege && passageAt(battle,{x,y});
+      if (p) {
+        const locked = gateClosed(battle,{x,y});
+        const a = px({x}), b = py({y});
+        if (p.breach && locked) rampart(ctx,a,b,tile);
+        else if (p.breach || battle.rows[y][x] === 'c') {
+          ctx.fillStyle = '#ac9569';
+          ctx.fillRect(a,b,tile,tile);
+          ctx.fillStyle = '#68594b';
+          for (const i of [1,3,6]) ctx.fillRect(a+i*tile/8,b+(i%3+5)*tile/8,tile/6,tile/9);
+        } else drawArt(ctx,terrain[y][x],a,b,tile);
+        if (locked) {
+          ctx.fillStyle = '#704224';
+          for (const i of [1,3,5,7]) ctx.fillRect(a+i*tile/9,b+tile*.1,tile*.12,tile*.8);
+          ctx.fillStyle = '#382619';
+          ctx.fillRect(a,b+tile*.44,tile,tile*.12);
+        }
+        outline(ctx,a,b,tile,locked?'#ffbe58':'#7cffe6',64);
+        const text = locked ? (p.turn ? p.turn+'턴' : '성문') : p.name==='돌파구'||p.breach ? '돌파구' : '개방';
+        label(ctx,text,a+tile/2,b+tile/2,Math.round(tile*.29),locked?'#ffdc78':'#8affdb');
+      } else if (battle.siege && wallAt(battle,{x,y})) {
         rampart(ctx,px({x}),py({y}),tile);
       } else {
         drawArt(ctx, terrain[y][x], originX + x * tile, originY + y * tile, tile);
-        if (battle.siege && gateAt(battle,{x,y})) {
-          const closed = gateClosed(battle);
-          outline(ctx,px({x}),py({y}),tile,closed?'#ffbe58':'#7cffe6',64);
-          if (!closed) label(ctx,'개방',px({x})+tile/2,py({y})+tile/2,Math.round(tile*.29),'#8affdb');
-        }
       }
     }
   }
@@ -216,7 +232,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     }
     if (done && !unit.confused) label(ctx, '✓', x+tile*.78, y+tile*.68, Math.round(tile*.32), '#fff1ab');
     if (unit.braced) label(ctx,'防',x+tile*.78,y+tile*.39,Math.round(tile*.29),'#9fe9ff');
-    if (battle.siege?.guard === unit.id) label(ctx,'성문',x+tile*.5,y+tile*.16,Math.round(tile*.28),'#ffda71');
+    if (battle.siege?.guard === unit.id || unit.gateDuty) label(ctx,'성문',x+tile*.5,y+tile*.16,Math.round(tile*.28),'#ffda71');
     if (unit.bound) label(ctx,'×',x+tile*.78,y+tile*.64,Math.round(tile*.28),'#9fe9ff');
     if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.48, Math.round(tile * 0.36), POPUP_COLORS.note);
   }

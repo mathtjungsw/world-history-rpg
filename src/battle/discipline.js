@@ -38,7 +38,7 @@ export function directOrders(state, enabled, special = enabled || state.autoCorp
 }
 
 export const active = u => u.direct && u.level >= FIELD_LEVEL ? discipline(u) : null;
-export const movement = u => u.bound || u.rampart ? 0 : (activeCorps(u)?.move ?? TYPES[u.type].move) + (active(u) === 'cavalry' ? 1 : 0);
+export const movement = u => u.bound || u.rampart || u.gateDuty ? 0 : (activeCorps(u)?.move ?? TYPES[u.type].move) + (active(u) === 'cavalry' ? 1 : 0);
 export const counterRange = u => activeCorps(u)?.reply ?? TYPES[u.type].range;
 export const reach = u => active(u) === 'archer' || (u.rampart && u.type === 'archer') ? 3 : activeCorps(u)?.range ?? TYPES[u.type].range;
 export const extent = u => active(u) === 'infantry' ? 2 : reach(u);

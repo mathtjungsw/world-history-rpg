@@ -1,6 +1,7 @@
 import { reachable } from './movement.js';
 import { canStrike, extent } from './discipline.js';
-import { gateAt, gateClosed, wallAt, inBattle, terrainAt, terrainName } from './state.js';
+import { passageAt, passageText } from './siege.js';
+import { wallAt, inBattle, terrainAt, terrainName } from './state.js';
 
 // 현재 배치에서 한 적이 움직인 뒤 일반 공격할 수 있는 칸의 합집합.
 // 다른 적의 선행 이동, 턴 이벤트, 책략과 반격은 예측하지 않는다.
@@ -30,7 +31,8 @@ export function dangerCells(state, player) {
 
 export function ground(state, cell) {
   const t = terrainAt(state, cell);
-  if (gateAt(state,cell)) return gateClosed(state) ? '서쪽 성문 · 엄폐 25% · 수비병 격파 후 통과' : '서쪽 성문 · 통과 가능';
+  const p = passageAt(state,cell);
+  if (p) return passageText(state,p);
   const notes = [wallAt(state,cell) ? '성벽 · 통행 불가 · 수비 궁병 사거리 +1' : terrainName(state, cell)];
   if (t.cover) notes.push('엄폐 ' + Math.round(t.cover * 100) + '%');
   if (t.guard !== 1) notes.push('방어력 ×' + t.guard);
