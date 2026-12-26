@@ -6,8 +6,33 @@ import { createInstaller } from '../src/install.js';
 import { appHeight } from '../src/viewport.js';
 import { createUpdater } from '../src/update.js';
 
+test('시작 파일을 두 번 재시도하고 성공한 경우에만 한 번 시작한다', async () => {
+  const script = read('index.html').toString().split('<script type="module">')[1].split('</script>')[0];
+  for (const failures of [0, 1, 2, 3]) {
+    const urls = new Set();
+    let started = 0, retry;
+    const element = { setAttribute() {}, removeAttribute() {}, replaceChildren(button) { retry = button; } };
+    await vm.runInNewContext(script.replace('import(url)', 'load(url)'), {
+      document: { getElementById: () => element, createElement: () => ({}) },
+      Date: { now: () => urls.size },
+      console: { error() {} },
+      setTimeout: (fn, delay) => { if (delay < 20000) fn(); }, clearTimeout() {},
+      async load(url) {
+        urls.add(url);
+        if (urls.size <= failures) throw Error('연결 끊김');
+        return { start() { started++; } };
+      },
+    });
+    assert.equal(urls.size, Math.min(3, failures + 1));
+    assert.equal(started, failures === 3 ? 0 : 1);
+    assert.equal(retry?.textContent, failures === 3 ? '다시 시도' : undefined);
+  }
+});
+
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root));
+
+const cacheName = 'world-history-rpg-' + read('index.html').toString().match(/game\.js\?v=([a-f0-9]{12})/)[1];
 
 // sw.js를 가짜 브라우저에서 실행한다.
 function worker({ online = true, kept = {}, status = 200 } = {}) {
@@ -51,12 +76,10 @@ const page = (path, more) => ({ request: { method: 'GET', url: `https://example.
 test('오프라인용 파일 목록은 실제 파일과 같다', async () => {
   const { fire, stores } = worker();
   await fire('install');
-  const listed = [...stores.get('world-history-rpg-1').keys()].sort();
-  const code = ['src', 'data'].flatMap((folder) => readdirSync(new URL(folder, root), { recursive: true, withFileTypes: true })
-    .filter((one) => one.isFile())
-    .map((one) => `${one.parentPath ?? one.path}/${one.name}`.replaceAll('\\', '/'))
-    .map((path) => path.slice(path.lastIndexOf(`/${folder}/`) + 1)))
-    .filter((path) => path !== 'data/battles/sample.js'); // 시험에만 쓴다.
+  const listed = [...stores.get(cacheName).keys()].sort();
+  const [bundle] = read('index.html').toString().match(/game\.js\?v=[a-f0-9]{12}/);
+  const code = [bundle];
+  assert.ok(read('sw.js').toString().includes(bundle));
   const icons = readdirSync(new URL('icons', root)).map((name) => `icons/${name}`);
   assert.deepEqual(listed, ['./', 'manifest.webmanifest', 'style.css', ...icons, ...code].sort());
   for (const path of listed) assert.ok(existsSync(new URL(path, root)), path);
@@ -66,17 +89,17 @@ test('예전 판의 저장 파일만 지우고 다른 사이트의 것은 그대
   const { fire, stores } = worker();
   await fire('install');
   await fire('activate');
-  assert.deepEqual([...stores.keys()].sort(), ['other-game-1', 'world-history-rpg-1']);
+  assert.deepEqual([...stores.keys()].sort(), ['other-game-1', cacheName]);
 });
 
 test('인터넷이 있으면 새 파일을 받아 담고, 없으면 담아 둔 파일을 쓴다', async () => {
   const url = 'https://example.com/game/src/main.js';
   const live = worker({ kept: { [url]: 'old' } });
   assert.equal((await live.fire('fetch', page('src/main.js'))).value.ok, true);
-  assert.equal(live.stores.get('world-history-rpg-1').get(url), 'new');
+  assert.equal(live.stores.get(cacheName).get(url), 'new');
   const missing = worker({ kept: { [url]: 'old' }, status: 404 });
   await missing.fire('fetch', page('src/main.js'));
-  assert.equal(missing.stores.get('world-history-rpg-1').get(url), 'old', '오류 화면은 담지 않는다');
+  assert.equal(missing.stores.get(cacheName).get(url), 'old', '오류 화면은 담지 않는다');
   const off = worker({ online: false, kept: { [url]: 'old', './': 'home' } });
   assert.equal((await off.fire('fetch', page('src/main.js'))).value, 'old');
   assert.equal((await off.fire('fetch', page('?a=1', { mode: 'navigate' }))).value, 'home');
@@ -156,4 +179,14 @@ test('설치한 앱: 휴대폰이 화면 높이를 상태 표시줄까지 넣어
   assert.equal(appHeight({ inner: 894, screen: SCREEN, installed: true }), 894, '맞게 알려 주면 그대로 쓴다');
   assert.equal(appHeight({ inner: SCREEN, visual: 918, screen: SCREEN, installed: true }), 918);
   assert.equal(appHeight({ inner: SCREEN, screen: SCREEN, installed: false }), SCREEN, '브라우저에서는 그대로 쓴다');
+});
+
+test('같은 버전의 게임은 저장한 파일로 즉시 시작하고 다른 버전과 섞지 않는다', async () => {
+  const [file] = read('index.html').toString().match(/game\.js\?v=[a-f0-9]{12}/);
+  const kept = { ['https://example.com/game/' + file]: 'saved' };
+  const live = worker({ kept });
+  assert.equal((await live.fire('fetch', page(file))).value, 'saved');
+  assert.equal((await live.fire('fetch', page('game.js?v=next'))).value.ok, true);
+  const down = worker({ kept: { './': 'home' }, status: 503 });
+  assert.equal((await down.fire('fetch', page('', { mode: 'navigate' }))).value, 'home');
 });

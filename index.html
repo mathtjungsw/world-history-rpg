@@ -122,6 +122,46 @@
   <div id="menu-choices" class="choices"></div>
 </dialog>
 <noscript>이 게임을 하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
-<script type="module" src="src/main.js"></script>
+<script type="module">
+const file = './game.js?v=e8977cacefaa';
+const note = document.getElementById('title-note');
+const choices = document.getElementById('title-choices');
+function failed(message, error) {
+  console.error(error);
+  note.textContent = message;
+  const button = document.createElement('button');
+  button.textContent = '다시 시도';
+  button.className = 'primary';
+  button.onclick = () => location.reload();
+  choices.replaceChildren(button);
+}
+async function boot() {
+  note.setAttribute('role', 'status');
+  for (let attempt = 0; attempt < 3; attempt++) {
+    note.textContent = attempt ? '다시 불러오는 중… (' + attempt + '/2)' : '열전을 불러오는 중…';
+    let timer, game;
+    try {
+      // 실패한 모듈 주소는 브라우저가 기억한다. 늦게 도착한 모듈은 실행하지 않는다.
+      const url = attempt ? file + '&retry=' + Date.now() : file;
+      game = await Promise.race([
+        import(url),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error('시간 초과')), 20000);
+        }),
+      ]);
+    } catch (error) {
+      if (attempt === 2) return failed('게임을 불러오지 못했어요. 연결을 확인해 주세요.', error);
+      await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+      continue;
+    } finally {
+      clearTimeout(timer);
+    }
+    note.removeAttribute('role');
+    game.start();
+    return;
+  }
+}
+boot().catch(error => failed('게임을 시작하지 못했어요. 다시 시도해 주세요.', error));
+</script>
 </body>
 </html>

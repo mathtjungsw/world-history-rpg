@@ -1,5 +1,7 @@
 # 세계사 열전 공동작업
 
+- 열전 자료나 게임 코드를 수정하면 npm ci로 도구를 준비하고 npm run build 후 game.js, index.html, sw.js 변경분을 원본과 함께 커밋한다. npm run check-build로 일치 여부를 확인한다. game.js는 직접 편집하지 않는다.
+
 - world-history-rpg 저장소 안에서만 작업한다. 계정 정보와 다른 게임 자료는 읽거나 공유하지 않는다.
 - 작업 전에 현재 브랜치와 미저장 변경, 원격 main 및 열린 PR을 확인한다. 이전 작업이 PR에만 있으면 그 변경까지 확인한다. 로컬 변경을 덮어쓰거나 강제 푸시하지 않는다.
 - 시작할 때 IMPROVEMENTS.md와 HANDOFF.md를 읽는다. 한국어로 쉽게 설명하고, 사용자가 정한 방향과 제안을 구분한다.
