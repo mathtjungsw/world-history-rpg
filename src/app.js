@@ -1,3 +1,4 @@
+import { interlude, needsInterlude } from './interlude.js';
 import { corps } from './battle/corps.js';
 import { stages, groups, trainingBattle } from './battle/training.js';
 import { TYPES } from './battle/rules.js';
@@ -152,10 +153,16 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     for (; at < steps.length; at += 1) {
       const step = steps[at];
       if (isWon(book.progress, step)) continue;
-      keep(book.progress.step === step.id ? {} : { step: step.id, battle: null });
+      keep(book.progress.step === step.id ? {} : { step: step.id, battle: null, introduced: null });
       const { records } = book.progress;
       if (step.battle) {
-        await fight(step, step.battle, book.progress.again);
+        const bridge = interlude(book.id, steps[at - 1], step, records);
+        if (bridge && needsInterlude(book.progress, step)) {
+          showScreen('story');
+          await story.play(bridge.lines, { chapter: bridge.chapter });
+        }
+        if (bridge && book.progress.introduced !== step.id) keep({ introduced: step.id });
+        await fight(step, bridge?.battle ?? step.battle, book.progress.again);
       } else {
         showScreen('story');
         album.hear(book, [step]);
