@@ -955,6 +955,7 @@ const FILES = [
   'src/battle/muster.js',
   'src/battle/overview.js',
   'src/battle/rules.js',
+  'src/battle/roles.js',
   'src/battle/state.js',
   'src/battle/training.js',
   'src/collection.js',

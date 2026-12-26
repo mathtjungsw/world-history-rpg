@@ -201,6 +201,10 @@ function infantry(p, team, general) {
   if (ROMAN.has(team)) {
     p.paint(shape([[16, 40], [30, 36], [44, 40], [44, 78], [30, 82], [16, 78]], { round: 0.9 }), INK.bronze);
     p.paint(shape([[19, 43], [30, 39], [41, 43], [41, 75], [30, 79], [19, 75]], { round: 0.9 }), team, { tone: 0.3 });
+    // 군단병의 방패에 양쪽 금빛 날개를 그린다.
+    for (const s of [-1,1]) for (let i=0;i<3;i++) {
+      p.paint(limb(30+s*4,56+i*4,1.3,30+s*(10-i),48+i*5,1.4), INK.bronze, { tone: .8 });
+    }
     p.paint(limb(30, 45, 1.6, 30, 73, 1.6), INK.bronze, { tone: 0.4 }).paint(ellipse(30, 59, 5, 6), INK.bronze, { tone: 0.6 });
     return;
   }
@@ -247,6 +251,11 @@ function archer(p, team, general) {
 
 // 두 손으로 긴 창(사리사)을 겨누고, 작은 방패는 목에 건다.
 function spear(p, team, general) {
+  // 팔랑크스의 뒤 대열을 겹친 장창으로 표현한다.
+  if (team === INK.macedon) for (const x of [44,60]) {
+    p.paint(limb(x,77,1.5,x+26,13,1.5), INK.leather);
+    p.paint(shape([[x+30,3],[x+30,14],[x+22,12]]), INK.steel);
+  }
   if (general) cape(p, team);
   legs(p);
   body(p, team, general ? INK.bronze : [INK.macedon, INK.greek, INK.seleucid].includes(team) ? INK.cream : INK.leather);

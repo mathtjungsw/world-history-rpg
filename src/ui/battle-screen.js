@@ -118,7 +118,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     if (unit.confused) notes.push('혼란');
     if (unit.braced) notes.push('방패 방어 중 · 일반 공격 피해 30% 감소');
     else if (TYPES[unit.type].trait) notes.push(TYPES[unit.type].trait);
-    if (unit.bound) notes.push('팔진도 · 이번 차례 이동 불가');
+    if (unit.bound) notes.push('이동 봉쇄 · 이번 차례 이동 불가');
     if (skillOf(unit)) notes.push(skillNote(unit));
     return notes.join(' · ');
   };
@@ -425,7 +425,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   async function showEffect(kind, from, to = from, step = () => {}) {
     const one = { kind, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t: 0 };
     view.effects.push(one);
-    if (['dragon','formation','wings'].includes(kind) &&
+    if (['dragon','formation','wings','rush','volley','pincer'].includes(kind) &&
         matchMedia('(prefers-reduced-motion: reduce)').matches) {
       one.t = EFFECTS[kind].impact;
       step(one.t);
@@ -518,7 +518,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   async function playSignature(unit,target) {
     const skill = skillOf(unit);
     const hits = previewSkill(state,unit,target);
-    const close = skill.effect==='dragon' || Math.min(canvas.clientWidth,canvas.clientHeight)>=435;
+    const close = ['dragon','rush'].includes(skill.effect) || Math.min(canvas.clientWidth,canvas.clientHeight)>=435;
     const center = skill.effect==='wings' ? {x:(target.x+unit.x)/2, y:(target.y+unit.y)/2} : target;
     await lookAt(center, close ? ZOOM_CLOSE : ZOOM_TURN, [unit,...hits]);
     const portrait = document.createElement('canvas');
@@ -537,7 +537,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     sound.play(skill.effect,pace());
     let applied, gains;
     view.marks = hits.map(h=>({x:h.x,y:h.y,kind:'skill'}));
-    const end = skill.effect==='dragon' ? hits.at(-1) : target;
+    const end = ['dragon','rush'].includes(skill.effect) ? hits.at(-1) : target;
     await showEffect(skill.effect,unit,end,t=>{
       if (t < EFFECTS[skill.effect].impact || applied) return;
       const outcome = useTactic(state,unit.id,'signature',target.id);

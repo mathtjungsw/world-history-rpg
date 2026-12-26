@@ -9,6 +9,9 @@ import { MODERN } from '../art/units-modern.js';
 // impact  그 가운데 맞는 순간(0~1). 이때 상대가 흔들리고 피해가 뜬다.
 // melee   몸을 내밀며 치는가
 export const EFFECTS = {
+  rush: { ms: 720, impact: .58 },
+  pincer: { ms: 820, impact: .6 },
+  volley: { ms: 900, impact: .58 },
   dragon: { ms: 860, impact: .54 },
   formation: { ms: 960, impact: .56 },
   wings: { ms: 980, impact: .6 },
@@ -85,6 +88,40 @@ const SPARK = ['#ffffff', '#ffe27a', '#ffb63c'];
 
 // a와 b는 때리는 쪽과 맞는 쪽의 가운데, way는 그 방향의 길이 1인 화살표
 const DRAW = {
+  rush(put,{a,b,way},t) {
+    const d = hypot(b.x-a.x,b.y-a.y)*part(t,0,.62);
+    for (let i=0;i<24;i++) {
+      const at = d-i*1.6;
+      if (at<0 || i<40*(t-.55)) continue;
+      for (const sign of [-1,1]) {
+        const gap = sign*i*.59;
+        put(a.x+at*way.x-gap*way.y,a.y+at*way.y+gap*way.x,6-i*.17,i%3?'#ff9245':'#fff6a6');
+      }
+    }
+  },
+  pincer(put,{b,way},t) {
+    for (const sign of [-1,1]) for (let i=0;i<18;i++) {
+      const angle = PI*(part(t-i*.014,0,.65)-.5);
+      const r = 40-part(t,.42,.86)*34;
+      const x = r*sin(angle), y = sign*r*cos(angle);
+      if (t < .014*i || t > .75+.014*i) continue;
+      put(b.x+way.x*x-way.y*y,b.y+way.y*x+way.x*y,7-i*.27,i<4?'#fff4bb':'#fd6574');
+    }
+  },
+  volley(put,{a,b},t) {
+    for(let i=-2;i<=2;i++) {
+      const f = part(t-abs(i)*.06,0,.56);
+      const x = a.x+(b.x-a.x)*f+i*6*f;
+      const y = a.y+(b.y-a.y)*f-sin(f*PI)*(31+i*5);
+      if(f<1) {
+        streak(put,x,y,x-(b.x-a.x)*.13,y-(b.y-a.y)*.13+cos(f*PI)*12,3,'#ed7431');
+        put(x,y,5,'#fff9bd');
+      } else {
+        const r=part(t,.56+abs(i)*.06,.99);
+        for(let j=0;j<8;j++) put(x+cos(j*PI/4)*r*21,y+sin(j*PI/4)*r*21,6-r*5,'#ffcc65');
+      }
+    }
+  },
   dragon(put, {a,b,way}, t) {
     // 굽이치는 비늘과 뿔, 턱수염을 참격 방향으로 회전한다.
     const point = (d,h) => [a.x+way.x*d-way.y*h, a.y+way.y*d+way.x*h];
