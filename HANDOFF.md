@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 26차 출전 전 인물 소개
+
+- src/app.js, src/ui/muster-screen.js, src/ui/album-screen.js, style.css에서 이름·초상화 버튼과 편성 버튼을 분리하고 도감의 bios와 기존 대화상자를 재사용했다. 명단에서 소개를 봐도 도감 만남 기록과 저장은 변하지 않는다.
+- 기본 명단 인물 2,051명 소개 누락 없음. Python Playwright와 Chrome으로 python tests/muster-browser.py 실행. 320·390·1280px에서 소개 열람, 정원 마감, 영입 장수, 검색·정렬과 위치 유지, 모바일 뒤로가기, 전투 진입을 점검했다. 회귀 검사 286개 통과. 장시간 전수 편성 2건과 난이도·미술 전체 검사는 제외했다.
+
 ### 25차 전장 방향 전환
 
 - src/battle/actions.js에서 이동·취소·공격·반격·기술 방향을 반영한다. src/ui/battle-screen.js와 src/render/map-view.js는 이동 구간별 방향을 그린다. src/art/index.js에서 진영은 유지하고 도트 반전만 바꾼다. 기존 저장에 방향이 없으면 종전 진영별 방향을 쓴다.

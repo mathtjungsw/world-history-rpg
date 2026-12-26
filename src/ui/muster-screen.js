@@ -31,7 +31,7 @@ export function candidates(units, query, order) {
 }
 
 // 전투 전에 출전 장수를 고르는 화면
-export function createMusterScreen({ officers, elements, onMenu }) {
+export function createMusterScreen({ officers, elements, onMenu, onBiography }) {
   const { heading, rule, enemy, must, choose, chooseTitle, guests, guestTitle, foeNote, status, suggest, go, menu } = elements;
   let current = null;
 
@@ -64,7 +64,7 @@ export function createMusterScreen({ officers, elements, onMenu }) {
   status.after(lineup);
   const directions = document.createElement('p');
   directions.className = 'match-note';
-  directions.textContent = '공격 배율은 해당 적 병과를 일반 공격할 때의 상성이에요. 표시가 없으면 기본 배율이에요.';
+  directions.textContent = '초상화나 이름을 누르면 인물 소개를 볼 수 있어요. 능력치나 출전·대기 표시를 눌러 편성하세요.\n공격 배율은 해당 적 병과를 일반 공격할 때의 상성이에요. 표시가 없으면 기본 배율이에요.';
   enemy.after(directions);
 
   function renderList() {
@@ -86,8 +86,10 @@ export function createMusterScreen({ officers, elements, onMenu }) {
     const full = count >= muster.max;
     for (const [officer, card] of cards) {
       const on = picked.has(officer);
-      card.setAttribute('aria-pressed', String(on));
-      card.disabled = full && !on;
+      const pick = card.querySelector('.pick-officer');
+      pick.setAttribute('aria-pressed', String(on));
+      pick.disabled = full && !on;
+      card.classList.toggle('selected', on);
       card.querySelector('em').textContent = on ? '출전' : '대기';
     }
     const selected = current.units.filter(u => picked.has(u.officer));
@@ -102,7 +104,7 @@ export function createMusterScreen({ officers, elements, onMenu }) {
     lineup.hidden = !selected.length;
     const troops = [...current.fixed,...selected].reduce((sum,u) => sum + u.troops,0);
     const hint = count < muster.min ? `${muster.min - count}명을 더 골라야 해요.`
-      : full ? '교체하려면 선택한 이름을 누르세요.' : `${muster.max - count}명까지 더 고를 수 있어요.`;
+      : full ? '교체하려면 아래 이름 옆 ×를 누르세요.' : `${muster.max - count}명까지 더 고를 수 있어요.`;
     status.textContent = `출전 ${muster.must.length + count}명 / ${muster.least}~${muster.most}명 · 장수 병력 ${troops.toLocaleString('ko-KR')}\n${hint}`;
     go.disabled = count < muster.min;
   }
@@ -145,7 +147,7 @@ export function createMusterScreen({ officers, elements, onMenu }) {
       enemy.textContent = '적 ' + foes.length + '부대 · 레벨 ' + Math.min(...levels) + '~' + Math.max(...levels)
         + '\n' + [...counts].map(([name,n]) => n > 1 ? name + ' ×' + n : name).join(', ');
       function cardFor(unit, required) {
-        const card = makeCard(required ? 'div' : 'button', unit, required ? '필수' : '');
+        const card = makeCard('div', unit, required ? '필수' : '');
         const info = card.querySelector('span');
         const reach = document.createElement('small');
         reach.textContent = rangeText(unit);
@@ -168,14 +170,28 @@ export function createMusterScreen({ officers, elements, onMenu }) {
           badge.textContent = '추천';
           info.querySelector('strong').after(badge);
         }
+        for (const part of card.querySelectorAll('canvas, strong')) {
+          const link = document.createElement('button');
+          link.type = 'button';
+          link.className = part.tagName === 'CANVAS' ? 'bio-portrait' : 'bio-name';
+          link.setAttribute('aria-label', unit.name + ' 인물 소개');
+          link.setAttribute('aria-haspopup', 'dialog');
+          link.onclick = () => onBiography(unit);
+          part.replaceWith(link);
+          link.append(part);
+        }
         return card;
       }
       chooseTitle.textContent = '선택 장수 · ' + muster.min + '~' + muster.max + '명 고르기';
       must.replaceChildren(...fixed.map(u => cardFor(u,true)));
       const cards = new Map(units.map(unit => {
         const card = cardFor(unit,false);
-        card.type = 'button';
-        card.onclick = () => toggle(unit.officer);
+        const pick = document.createElement('button');
+        pick.type = 'button';
+        pick.className = 'pick-officer';
+        pick.setAttribute('aria-label', unit.name + ' 출전 선택');
+        pick.onclick = () => toggle(unit.officer);
+        card.append(pick);
         return [unit.officer, card];
       }));
       search.value = order.value = '';

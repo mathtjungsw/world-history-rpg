@@ -17,7 +17,7 @@ import { createBattleScreen } from './ui/battle-screen.js';
 import { regionOf, showRegion, showTimeline, showWorld } from './ui/atlas.js';
 import { showChoices } from './ui/choices.js';
 import { createMusterScreen } from './ui/muster-screen.js';
-import { FILTERS, findPeople, albumCards, drawWhenSeen, showProfile } from './ui/album-screen.js';
+import { FILTERS, findPeople, albumCards, drawWhenSeen, showBiography, showProfile } from './ui/album-screen.js';
 import { createStoryScreen } from './ui/story-screen.js';
 
 const NO_STORAGE = '이 브라우저에서는 진행이 저장되지 않아요. 창을 닫으면 처음부터 시작해요.';
@@ -48,7 +48,10 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     if (vault.dirty()) { e.preventDefault(); e.returnValue = true; }
   });
   const story = createStoryScreen({ people, elements: elements.story, onMenu: () => openMenu() });
-  const muster = createMusterScreen({ officers, elements: elements.muster, onMenu: () => openMenu() });
+  const muster = createMusterScreen({
+    officers, elements: elements.muster, onMenu: () => openMenu(),
+    onBiography: unit => showBiography(profile, unit, bios),
+  });
   const battle = createBattleScreen({ officers, story, sound, elements: elements.battle, onMenu: () => openMenu() });
 
   // 고른 열전과 그 진행. 저장할 수 없는 브라우저에서는 books에만 남는다.

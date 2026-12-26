@@ -173,6 +173,22 @@ export function profileOf(one, officers, owned, bios) {
   ].filter(([, lines]) => lines.length);
 }
 
+// 편성 화면에서는 도감 기록을 바꾸지 않고 해당 인물의 소개만 읽는다.
+export function showBiography({ dialog, art, name, marks, facts }, unit, bios) {
+  dialog.classList.remove('met');
+  fillArt(art, portraitName(unit), 112);
+  name.textContent = unit.name;
+  marks.replaceChildren();
+  dialog.querySelector('.xp-meter')?.remove();
+  const term = document.createElement('dt');
+  term.textContent = '인물';
+  const text = document.createElement('dd');
+  text.textContent = bios[unit.officer] || '아직 등록된 인물 소개가 없어요.';
+  facts.replaceChildren(term, text);
+  dialog.showModal();
+  facts.parentElement.scrollTop = 0;
+}
+
 export function showProfile({ dialog, art, name, marks, facts }, one, officers, owned, bios) {
   dialog.classList.toggle('met', !one.owned);
   fillArt(art, portraitName({ officer: one.id, side: one.side }), 112);
