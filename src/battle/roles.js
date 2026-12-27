@@ -8,6 +8,7 @@ const roles = {
 };
 
 const assignments = {
+  ieyasu: ['snare','미카와의 그물','길을 비워 두어라. 들어오면 닫는다.'],
   liubang: ['snare','사면초가','사방에서 고향의 노래를 불러라.'],
   xiangyu: ['rush','패왕돌격','나를 따라 적진을 뚫어라!'],
   hannibal: ['pincer','포위섬멸','양익을 좁혀라. 지금이다!'],

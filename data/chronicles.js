@@ -1,3 +1,4 @@
+import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
 import { steps } from './scenario.js';
@@ -1092,6 +1093,16 @@ export const chronicles = [
     note: '종려나무 아래에서 왕자와 함께 자란 아이가 뗏목을 부수고 이겨 “왕의 형”이 되고, 왕을 잃은 뒤 코끼리 결투로 나라를 되찾아 흰 코끼리를 찾아 아유타야까지 가는 이야기. 바인나웅이 몸소 싸우거나 이끈 싸움만 전투로 담았다. 하비와 페이어의 『버마사』, 버마 연대기 흐마난 야자윈의 시암 원정 대목, 우드의 『시암사』, 핀투의 여행기를 바탕으로 했다.',
     saveKey: 'yeoljeon-bayinnaung',
     steps: bayinnaungSteps,
+  },
+  {
+    id: 'ieyasu', name: '도쿠가와 이에야스', short: '이에야스',
+    years: '1543~1616년', life: [1543, 1616],
+    home: { name: '오카자키', lon: 137.16, lat: 34.96 },
+    era: '일본 전국 시대와 에도 시대', place: '오카자키, 하마마쓰, 세키가하라, 에도, 오사카',
+    about: '볼모로 집을 떠난 소년. 거듭 살아 돌아와 쇼군 자리를 아들에게 물려주었다.',
+    side: 'tokugawa',
+    note: '적에게 쌀을 빼앗기지 않는 법, 진 싸움에서 살아 돌아오는 법, 마침내 손에 넣은 자리를 내주는 법. 세 번의 귀향을 따라 미카와에서 에도까지 간다.',
+    saveKey: 'yeoljeon-ieyasu', steps: ieyasuSteps,
   },
 ];
 

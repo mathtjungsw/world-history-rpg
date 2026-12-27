@@ -194,6 +194,9 @@ export const NOBUNAGA = {
   iwakuraLord: person({ frame: [21, 74, 12], brow: 0.6, open: 3, thick: 3, nose: 13, chin: 6, lip: 3, wear: lace(B), hat: k(B, ring(K)) }),
   hayashiYa: person({ skin: T, frame: [20, 73, 11], brow: 1.8, open: 5, thick: 3, mouth: 'smile', nose: 12, lip: 4, under: bow, wear: lace(L), hat: jingasa(I) }),
   // 금빛 갑옷의 이에야스
+  hidetada: person({ skin: T, frame: [22, 74, 13], brow: 1.1, open: 4, thick: 3, nose: 12, lip: 2, under: spear, wear: lace(INK.tokugawa), hat: k(K, spade()) }),
+  masazumi: person({ frame: [19, 75, 9], brow: 0.6, open: 3, thick: 2, nose: 10, lip: 3, chin: 4, wear: lace(INK.iron), hat: forelock }),
+  sanadaN: person({ skin: T, frame: [22, 74, 12], brow: 2, open: 5, thick: 3, nose: 11, beard: 2, lip: 2, under: spear, wear: lace(INK.rome), hat: k(INK.rome, antlers) }),
   ieyasu: person({ frame: [23, 74, 15], brow: 0.4, open: 4, thick: 3, nose: 11, chin: 3, lip: 3, wear: lace(B), hat: k(B, (p) => { for (const side of [-1, 1]) p.paint(curve([[48, 26], [48 + side * 9, 10], [48 + side * 26, 2], [48 + side * 30, -6], [48 + side * 10, 0], [48, 12]], { round: 0.5 }), INK.leaf, { tone: 1 }); }) }),
   // 이를 검게 물들이고 눈썹을 그린 귀족 차림
   yoshimoto: person({ skin: F, frame: [23, 75, 14], brow: -0.4, open: 3, thick: 2, mouth: 'smile', nose: 12, chin: 3, lip: 2, wear: vest(R, W, B), hat: eboshi, over: (p) => { for (const x of [38, 58]) p.paint(ellipse(x, 34, 4, 2.4), INK.hair, { tone: 0.6, edge: false }); } }),
@@ -262,6 +265,7 @@ export const NOBUNAGA = {
   nomuraTango: person({ skin: T, frame: [23, 74, 15], brow: 0.8, open: 3, thick: 4, mouth: 'frown', nose: 11, beard: 2, lip: 3, wear: lace(L), hat: k(L, fan(INK.daimyo)) }),
   nonoichiChief: person({ skin: T, frame: [21, 73, 13], brow: 2, open: 5, thick: 4, mouth: 'shout', nose: 10, beard: 3, under: gun, wear: gown(L), hat: band(INK.ikko) }),
   // 나루미에서 다카텐진까지
+  asahinaY: person({ skin: T, frame: [21, 76, 13], brow: 1.7, open: 4, thick: 3, nose: 11, beard: 3, lip: 2, under: spear, wear: lace(I), hat: k(I, disc(INK.bronze)) }),
   okabe: person({ skin: T, frame: [22, 76, 13], brow: 1.4, open: 3, thick: 4, nose: 13, beard: 5, lip: 5, hair: INK.silver, under: spear, wear: lace(I), hat: k(K, disc(INK.imagawa)), over: scarred(60, 50) }),
   igaChief: person({ skin: T, frame: [20, 74, 10], brow: 1.8, open: 4, thick: 3, nose: 12, under: bow, wear: gown(INK.night), hat: (p) => { wrapCap(p, INK.night); p.paint(curve([[26, 56], [48, 52], [70, 56], [66, 74], [48, 82], [30, 74]]), INK.night, { tone: 0.8 }); } }),
   imafuku: person({ skin: T, frame: [22, 74, 14], brow: 1.6, open: 4, thick: 4, mouth: 'frown', nose: 11, beard: 2, lip: 4, under: spear, wear: lace(K), hat: k(I, bar(R)) }),

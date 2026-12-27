@@ -46,6 +46,55 @@ export const temple = (p, x, y, size, tone = 0) => {
 };
 
 export const NOBUNAGA = {
+  // 이에야스 편. 문과 보퉁이, 등불, 문고를 되풀이해 등장시킨다.
+  ieChild() {
+    const p = sky(INK.dawn, y=>y/25);
+    ridge(p,INK.far,51,19,4);
+    p.paint(flat(0,53,96,43),INK.sand,{tone:.4});
+    keep(p,53,56,.38,2);
+    for (const x of [10,86]) p.paint(flat(x-9,0,18,96),INK.leather,{tone:-1});
+    p.paint(flat(0,0,96,12),INK.leather);
+    person(p,44,81,.75,INK.tokugawa);
+    p.paint(ellipse(56,79,6,4),INK.oda).line(INK.cream,2,56,74,56,82,1);
+    return p;
+  },
+  ieRice() {
+    const p = starry();
+    ridge(p,INK.night,59,22,2);
+    p.paint(flat(0,59,96,37),INK.rock,{tone:-1});
+    keep(p,72,53,.45,2);
+    for (const [x,y,k] of [[56,62,.65],[42,71,.85],[24,86,1.15]]) {
+      person(p,x,y,k,INK.tokugawa,{hat:INK.black});
+      p.paint(ellipse(x-6*k,y-14*k,6*k,8*k),INK.sand,{tone:1});
+      for(const v of [11,17]) p.line(INK.leather,1,x-11*k,y-v*k,x-k,y-v*k,1);
+    }
+    return p;
+  },
+  ieLamp() {
+    const p = room({night:true});
+    person(p,48,67,1.27,INK.tokugawa);
+    table(p,66,28);
+    lamp(p,26,52);
+    p.paint(flat(39,62,22,4),INK.cream);
+    for(let i=0;i<7;i++) p.line(INK.iron,0,41+i*2.8,62,41+i*2.8,65,1);
+    return p;
+  },
+  ieDesk() {
+    const p = room();
+    for (const x of [3,65]) {
+      p.paint(flat(x,21,28,48),INK.leather,{tone:-1});
+      for(let j=0;j<4;j++) for(let i=0;i<6;i++) {
+        const ink=[INK.tokugawa,INK.oda,INK.iron,INK.sand][(i+j)%4];
+        p.paint(flat(x+2+4*i,23+j*12,4,9),ink,{tone:1}).dot(INK.cream,3,x+4+i*4,26+j*12,1,3);
+      }
+    }
+    person(p,48,67,1.28,INK.tokugawa);
+    table(p,68,26);
+    for(let i=0;i<3;i++) p.paint(flat(30+i,65-3*i,17,3),INK.wei,{tone:i});
+    p.paint(ellipse(62,64,8,5),INK.oda).line(INK.cream,2,62,58,62,68,1);
+    return p;
+  },
+  ieCamp: () => camp(INK.tokugawa),
   // 오와리의 들과 작은 성
   owariPlain() {
     const p = sky(INK.water, (y) => 2.4 + y / 40);

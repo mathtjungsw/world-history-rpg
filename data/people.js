@@ -4,6 +4,7 @@ import { officers } from './officers.js';
 const from = (id, side) => [id, { name: officers[id].name, side }];
 
 export const people = {
+  asahinaY: {name: officers.asahinaY.name, side: 'imagawa'},
   ...Object.fromEntries([
     from('liubang', 'han'), from('zhangliang', 'han'), from('fankuai', 'han'), from('xiahouying', 'han'), from('zhoubo', 'han'),
     from('hanxin', 'han'), from('guanying', 'han'), from('caocan', 'han'), from('chenping', 'han'),
@@ -109,7 +110,7 @@ export const people = {
     ...['jindoChief'].map((id) => from(id, 'warlord')),
     ...['dalgoChief'].map((id) => from(id, 'jurchen')),
     // 오다 노부나가 편
-    ...['nobunaga', 'murai', 'shibata', 'otaG', 'maeda', 'kawajiri', 'niwa', 'iwamuro', 'sakumaM', 'genba', 'yanada', 'sakumaN', 'hanbei', 'hosokawa', 'akechi', 'ikeda', 'sassa', 'gamo', 'ieyasu', 'kyusaku', 'moriY', 'nobuharu', 'sakaiU', 'inaba', 'hayashiS', 'tadatsugu', 'nobutada', 'manabe', 'hori', 'tadaoki', 'matsunaga', 'kanbei', 'shikanosuke', 'takigawa', 'yasuke', 'ranmaru', 'nobukatsu', 'kiso', 'moriN', 'inoko'].map((id) => from(id, 'oda')),
+    ...['nobunaga', 'murai', 'shibata', 'otaG', 'maeda', 'kawajiri', 'niwa', 'iwamuro', 'sakumaM', 'genba', 'yanada', 'sakumaN', 'hanbei', 'hosokawa', 'akechi', 'ikeda', 'sassa', 'gamo', 'kyusaku', 'moriY', 'nobuharu', 'sakaiU', 'inaba', 'hayashiS', 'tadatsugu', 'nobutada', 'manabe', 'hori', 'tadaoki', 'matsunaga', 'kanbei', 'shikanosuke', 'takigawa', 'yasuke', 'ranmaru', 'nobukatsu', 'kiso', 'moriN', 'inoko'].map((id) => from(id, 'oda')),
     ...['sakaiJinsuke', 'hayashiYa', 'mitsukuriChief', 'yoshiaki', 'rokkaku', 'kojoin', 'yoshitsugu', 'igaChief'].map((id) => from(id, 'daimyo')),
     ...['tajimi'].map((id) => from(id, 'saito')),
     ...['magara'].map((id) => from(id, 'azai')),
@@ -231,7 +232,7 @@ export const people = {
     ...['biharKhanL', 'ibrahimL', 'dawudKhanL', 'bibanA', 'marufF', 'makhdumB', 'basantR'].map((id) => from(id, 'india')),
     ...['sangaR', 'hasanMewati', 'silhadi', 'mediniR'].map((id) => from(id, 'rajput')),
     // 도요토미 히데요시 편
-    ...['hashiba', 'hidenaga', 'hachisuka', 'tani', 'nakagawa', 'takayama', 'kiyomasaK', 'fukushimaM', 'katagiriK', 'kasuyaT', 'hiranoN', 'ishidaM', 'otaniY', 'miyabeK', 'sengokuH', 'maenoN', 'horioY', 'yamauchiK', 'nakamuraK', 'asanoN', 'katoM', 'hitotsuN', 'watanabeK', 'sugiharaI', 'hidetsuguT', 'ukitaH', 'maedaT', 'kobayakawaT', 'kurodaN', 'iiN', 'ikedaT'].map((id) => from(id, 'toyotomi')),
+    ...['sanadaN','hashiba', 'hidenaga', 'hachisuka', 'tani', 'nakagawa', 'takayama', 'kiyomasaK', 'fukushimaM', 'katagiriK', 'kasuyaT', 'hiranoN', 'ishidaM', 'otaniY', 'miyabeK', 'sengokuH', 'maenoN', 'horioY', 'yamauchiK', 'nakamuraK', 'asanoN', 'katoM', 'hitotsuN', 'watanabeK', 'sugiharaI', 'hidetsuguT', 'ukitaH', 'maedaT', 'kobayakawaT', 'kurodaN', 'iiN', 'ikedaT'].map((id) => from(id, 'toyotomi')),
     ...['besshoY', 'hayashiSM', 'kikkawaM', 'besshoJ'].map((id) => from(id, 'mori')),
     ...['iseS', 'atsujiS'].map((id) => from(id, 'akechi')),
     ...['sajiS', 'shibataKM', 'menjuI', 'haraN', 'sakumaMori'].map((id) => from(id, 'shibata')),
@@ -239,7 +240,7 @@ export const people = {
     ...['oyaS', 'otaSakon'].map((id) => from(id, 'ikko')),
     ...['akutaA', 'kumaiE'].map((id) => from(id, 'shimazu')),
     ...['matsudaY', 'mamiyaY', 'otaU', 'hirosawaS'].map((id) => from(id, 'hojo')),
-    ...['honda'].map((id) => from(id, 'tokugawa')),
+    ...['honda','ieyasu','hidetada','masazumi'].map((id) => from(id, 'tokugawa')),
     // 넬슨 편
     ...['nelson', 'despardE', 'polsonJ', 'dancerT', 'lawrieJ', 'mounseyJ', 'hintonM', 'dixonC', 'kingJ', 'cunninghamC', 'andrewsG', 'hosteW', 'nisbetJ', 'jeffersonM', 'villettesW', 'duncanJ', 'stuartC', 'hallowellB', 'serocoldW', 'paoliP', 'fremantleT', 'cockburnG', 'hardyT', 'culverhouseJ', 'prestonDA', 'collingwoodC', 'troubridgeT', 'saumarezJ', 'berryE', 'millerR', 'fearneyW', 'piersonC', 'sykesJ', 'bowenR', 'thompsonTB', 'hoodSam', 'foleyT', 'louisT', 'ballA', 'peardS', 'parkerET', 'riouE', 'gravesR', 'blighW', 'stewartCol', 'murrayNav', 'goreJ', 'fyersW', 'somervilleP', 'cotgraveI', 'harveyE', 'blackwoodH', 'adairC', 'pascoJ', 'beattyW', 'scottA', 'pellewI', 'yuleJ', 'pollardJ'].map((id) => from(id, 'britain')),
     ...['bartoloCaptain', 'ayssaJ', 'stuartJac', 'cordovaJ', 'geraldinoT', 'winthuysenF', 'tyrasonM', 'moleCaptain', 'gutierrezA', 'cisnerosB'].map((id) => from(id, 'spain')),

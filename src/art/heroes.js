@@ -3044,7 +3044,33 @@ function bayinnaung(p, team) {
   p.recolor(bronzed);
 }
 
+// 이에야스의 금빛 시다 잎 투구와 세 잎 무늬 부채
+function ieyasuBust(p, team) {
+  body(p,team,INK.black);
+  arm(p,team,[36,54],[27,66]);
+  face(p);
+  p.paint(ellipse(48,22,21,13),INK.black,{tone:1});
+  p.line(INK.bronze,3,29,27,70,27,3);
+  for (const sign of [-1,1]) {
+    p.line(INK.bronze,2,48,25,48+sign*26,4,3);
+    for(let i=1;i<=5;i++) {
+      const x=48+sign*i*4, y=25-i*3.3;
+      p.line(INK.bronze,3,x,y,x+sign*2,y-7,2);
+      p.line(INK.bronze,2,x,y,x+sign*8,y-1,2);
+    }
+  }
+  p.line(INK.hair,1,48,41,61,41,2);
+  p.paint(limb(75,70,2,79,38,2),INK.leather,{tone:1});
+  p.paint(ellipse(79,37,12,14),INK.bronze,{tone:1});
+  for (const [x,y] of [[79,32],[74,40],[84,40]]) p.paint(ellipse(x,y,3,3.5),team,{tone:1});
+  arm(p,team,[61,54],[76,59]);
+}
 export const HEROES = {
+  ieyasu: {
+    draw(p,team) { legs(p); ieyasuBust(p,team); },
+    bust: ieyasuBust,
+    flag: { ink: INK.tokugawa, edge: INK.bronze, dots: INK.cream, mark: ['....###....','...#####...','...#####...','....###....','.....#.....','.###.#.###.','#####.#####','#####.#####','.###...###.','...........','...........'] },
+  },
   bayinnaung: {
     draw: bayinnaung,
     bust(p, team) {
