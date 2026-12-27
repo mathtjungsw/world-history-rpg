@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>병종 도감 · 세계사 열전 C7</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f7efd9;background:#101a1e;font:15px/1.6 system-ui,sans-serif;word-break:keep-all}
+main{max-width:840px;margin:auto;padding:18px 14px 45px}
+nav,header,footer,figcaption{display:flex;justify-content:space-between;align-items:center;gap:5px}
+header,footer{border-bottom:1px solid #515045;color:#edc07b;font-size:13px;padding:12px 0}
+footer{border:0;border-top:1px solid #515045;margin-top:24px}
+h1,h2{font-family:serif;margin:16px 0 4px;line-height:1.3}h1{font-size:26px}h2{font-size:20px;margin-top:27px}
+p{color:#bdccd0;margin:4px 0 12px;font-size:14px}
+button{flex:1;padding:0 2px;color:#d8e3e1;background:#1e2b31;border:1px solid #46575e;font:14px system-ui;min-height:44px;cursor:pointer;border-radius:6px}
+button[aria-pressed=true]{background:#433620;color:#ffdd96;border-color:#d5a452}
+a{color:#ffd690;text-underline-offset:4px}
+canvas{display:block;image-rendering:pixelated}
+#stage{display:flex;align-items:center;gap:16px;background:#223136;border:1px solid #45545b;border-radius:9px;margin:12px 0;overflow:hidden}
+#stage canvas{width:45%;max-width:256px;background:radial-gradient(ellipse,#edddbf,#aa9579)}
+#stage.sea canvas,#cards .sea canvas{background:radial-gradient(ellipse,#92c6cd,#497584)}
+#stage h2{margin:0 0 4px}#stage p{margin-bottom:5px}
+#stage a{font-size:13px}
+#controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+select,input{font:inherit;min-width:0;background:#16272c;color:#eee2c4;padding:8px;border:1px solid #566772;border-radius:6px}
+#find{width:100%;margin:15px 0 8px}
+#groups{display:flex;flex-wrap:wrap;gap:5px}
+#groups button{min-width:64px}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+#cards canvas{width:100%;background:radial-gradient(ellipse,#ddd2b7,#a3937f)}
+#cards button{padding:0 0 6px;overflow:hidden;line-height:1.35}
+#cards button[aria-pressed=true]{outline:2px solid #ffce70}
+#cards span{display:block;margin:6px 0 3px}
+small{font-size:12px;color:#a4cacc}
+#cards small{color:#d8bb83}
+@media(max-width:520px){#cards{grid-template-columns:repeat(3,minmax(0,1fr))}#stage{gap:9px}#cards button{font-size:13px}}
+</style>
+<main>
+<header><b>세계사 열전　 /　 C7</b><a href="compare.png">전체 비교 사진</a></header>
+<h1>병종 도감</h1>
+<p>육상 13종 · 함선 12종 · 고유 병종 20종 · 승선 모습 2종</p>
+<div id="stage"><canvas width="128" height="128"></canvas><div><small id="tag"></small><h2 id="name"></h2><p id="gear"></p><a id="save">현재 자세 PNG ↓</a></div></div>
+<nav id="controls"><select id="direction" aria-label="방향"></select><select id="action" aria-label="동작"></select><button id="play">재생</button></nav>
+<input id="find" aria-label="병종 검색" type="search" placeholder="병종이나 장비 찾기">
+<div id="groups"></div>
+<p id="count" aria-live="polite"></p>
+<div id="cards"></div>
+<p>병종을 누르면 위에서 방향과 동작을 볼 수 있어요. 목록은 측면 기본 자세입니다. 전투 규칙과 저장 기록에 영향을 주지 않는 시연입니다.</p>
+<footer><a href="../c6/">C6 동작 연습장</a><a href="../../">게임으로 돌아가기</a></footer>
+</main>
+<script src="../c1/figures.js?c7"></script>
+<script src="../c2/body.js?c7"></script>
+<script src="../c3/gear.js?c7"></script>
+<script src="../c4/mount.js?c7"></script>
+<script src="../c5/oriented.js?c7"></script>
+<script type="module" src="gallery.js"></script>
+</html>

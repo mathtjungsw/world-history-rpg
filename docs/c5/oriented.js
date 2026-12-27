@@ -1,17 +1,17 @@
 // Draw the far equipment before the torso and the near equipment last.
 // The non-weapon hand carries the shield, including when the figure turns away.
-function oriented(type,dir,attack=false,motion=null){
+function oriented(type,dir,attack=false,motion=null,style=null){
  const {reach=0,windup=0,guardUp=0,cheer=0,release=false,pull=0}=motion??{}
  const mix=(a,b,f)=>a+(b-a)*f
  const mirror=dir>4,d=mirror?8-dir:dir
  const rear=d<2,side=d===2,angle=d===1?-1:d===3?1:0
  const pose=rear?2:side?(attack?3:1):0
  const view={mirror,motion,headOffset:angle?2:side?3:0,eyeOffset:angle?1.5:side?4:0}
- const mount=type===1?warhorse(pose,true,0,motion?.gait??-1,angle):null
+ const mount=type===1?warhorse(pose,style?.heavy??true,style?.coat??0,motion?.gait??-1,angle):null
  function gear(c,t,p,x,y){
   const kit=equipment(c,t,p,x,y,angle,motion)
   const {line,hand,bracer,blade,helmet,shield}=kit.parts
-  const sword=t===0,bow=t===3
+  const sword=t===0||style?.sword,bow=t===3||style?.bow
   const sign=(mirror?-1:1)*(rear?-1:1)
   const width=side?11:angle?23:25
   const offset=side?15:angle?5:0
@@ -100,6 +100,8 @@ function oriented(type,dir,attack=false,motion=null){
   return {
    behind(){
     kit.behind()
+    style?.behind?.(c,x,y,rear)
+    if(style?.weapon)return
     if(rear&&bow)archery()
     else if(!bow&&(side||angle)){
      if(nearWeapon)guard()
@@ -109,6 +111,8 @@ function oriented(type,dir,attack=false,motion=null){
    overArmor(){kit.overArmor()},
    finish(head){
     helmet(head)
+    style?.helmet?.(c,head,y)
+    if(style?.weapon){style.weapon(c,x,y,kit.parts,rear,side,angle);return}
     if(bow){if(!rear)archery();return}
     if(!side&&!angle){guard();weapon()}
     else {
