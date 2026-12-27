@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "yoshitsune": [
+    "rush",
+    "산길의기습",
+    "고삐를 짧게 잡아라!"
+  ],
     "alpArslan": [
     "volley",
     "기마연사",

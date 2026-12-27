@@ -113,6 +113,7 @@ kimsimin b - 28486e
 weiqing p B 633647
 gwonyul f - 8a4131
 alpArslan b r 276b73
+yoshitsune p w 324677
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

@@ -102,6 +102,7 @@ kimsimin helm short black 28486e tan 검푸른 군복과 철제 투구
 weiqing helm short black 633647 tan 검붉은 술과 철제 투구
 gwonyul helm greyjaw grey 8a4131 tan 짙은 붉은 갑옷과 희끗한 수염
 alpArslan helm full black 276b73 bronze 원뿔형 투구와 길게 기른 수염
+yoshitsune knot moustache black 324677 tan 검은 상투와 청람색 갑옷
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

@@ -87,6 +87,12 @@ const ruff = (p) => { for (let x = 30; x <= 66; x += 6) p.paint(ellipse(x, 77 + 
 const T = INK.tan, F = INK.pale, U = INK.mahogany, B = INK.bronze, K = INK.black, I = INK.iron, S = INK.steel, L = INK.leather, W = INK.snow, R = INK.rome;
 
 export const NOBUNAGA = {
+  yoshitsune: person({frame:[20,72,9],brow:1.8,open:4,nose:13,lip:4,wear:lace(INK.steel),hat:k(INK.iron,ring())}),
+  yoshitsuneGuard: person({frame:[24,75,14],brow:1.6,open:3,nose:11,lip:2,wear:lace(INK.steel),hat:k(INK.iron,ring())}),
+  yoshitsuneBow: person({frame:[19,74,10],brow:.8,open:4,nose:10,under:bow,wear:lace(INK.iron),hat:jingasa(INK.night)}),
+  yoshitsuneScout: person({frame:[21,74,11],brow:1.7,open:5,nose:12,under:spear,wear:lace(INK.bronze),hat:band(INK.cream)}),
+  yoshitsuneAid: person({frame:[21,75,11],brow:.7,open:3,nose:14,beard:5,under:scroll,wear:gown(INK.night),hat:wrapped(INK.leaf)}),
+
   kenshin: person({frame:[21,76,12],brow:1.8,open:4,nose:13,lip:4,wear:vest(INK.cream,INK.iron),hat:wrapped(INK.snow)}),
   kenshinGuard: person({frame:[23,74,14],brow:1.6,open:3,nose:11,lip:2,wear:lace(INK.steel),hat:k(INK.iron,ring())}),
   kenshinBow: person({frame:[20,73,10],brow:.8,open:4,nose:10,under:bow,wear:lace(INK.iron),hat:jingasa(INK.night)}),

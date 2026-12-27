@@ -42,6 +42,7 @@ yeon jangbogo gwanggaeto eulji gimyusin gyebaek gangisik|고구려 · 신라 · 
 wanggeon gyeonhwon ganggamchan yiseonggye yungwan|후삼국 · 고려 · 조선 건국기|bow|cloth|brim|22597e|korea2|추정|활을 중심으로 그렸다. 모자와 옷은 여러 왕조를 아우르는 간략한 표현이다.
 kimsimin gwonyul|조선 임진왜란|bow|cloth|brim|28486e|korea2|추정|보병의 활과 전립을 택했다.
 yisunsin|조선 수군|panok|cloth|cap|26427a|turtle|유형|판옥선의 상부 구조와 갑판을 강조했다. 포와 군기의 수는 축약했다.
+yoshitsune|일본 헤이안 말기|bow|scale|brim|324677|japan|추정|겐페이 시대의 활과 갑옷을 조합했다.
 nobunaga hashiba ieyasu kenshin shingen|일본 전국시대|match|scale|brim|573775|japan|유형|화승총을 든 아시가루를 선택했다. 총신과 삿갓 형태는 축약했다.
 alpArslan|셀주크|bow|mail|cone|276b73|islam|추정|활과 사슬갑옷, 원뿔형 투구를 조합했다.
 saladin baibars|아이유브 · 맘루크|sword|mail|wrap|18695d|islam|추정|사슬갑옷을 입은 검병이다. 개별 왕조의 투구와 방패 세부는 추정이다.

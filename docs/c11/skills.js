@@ -2949,5 +2949,26 @@ export const skills={
     447
    ]
   ]
+ },
+ "yoshitsune": {
+  "effect": "rush",
+  "name": "산길의기습",
+  "line": "고삐를 짧게 잡아라!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    954
+   ],
+   [
+    1,
+    0,
+    477
+   ]
+  ]
  }
 }

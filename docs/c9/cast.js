@@ -771,5 +771,12 @@ export const cast={
   "type": "horsearcher",
   "unit": "궁기병",
   "bio": "호라산에서 일어나 만지케르트에서 동로마 황제를 생포한 셀주크 술탄."
+ },
+ "yoshitsune": {
+  "index": 110,
+  "name": "미나모토노 요시쓰네",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "겐페이 전쟁에서 산길과 뱃길을 번갈아 누빈 겐지의 지휘관."
  }
 }
