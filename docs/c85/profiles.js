@@ -17,6 +17,7 @@ caesar scipio|로마 공화정|sword|mail|crest|a73232|rome2|유형|검과 긴 �
 vercingetorix|갈리아|spear|cloth|cap|356c59|gaul2|유형|창과 타원형 방패를 선택했다. 문양은 창작이다.
 belisarius|동로마|bow|scale|cone|763668|byzantine|추정|6세기 동로마군의 궁수를 대표로 삼았다. 장비 구성은 여러 시대의 자료를 단순화했다.
 charlemagne|프랑크|spear|cloth|cone|325999|frank|유형|군역 규정에 보이는 창과 방패를 선택했다. 투구 재질은 특정하지 않았다.
+zizka|15세기 보헤미아|sword|mail|cone|38677b|europe|추정|보병용 철모와 검을 사용하고 진영색은 각색했다.
 vladIII|15세기 왈라키아|sword|mail|cone|8c2437|europe|추정|검과 사슬갑옷을 사용하고 진영색은 각색했다.
 guiscard williamI|노르만|spear|mail|cone|435694|carol europe|추정|사슬갑옷과 원뿔형 투구에 긴 창을 들었다. 방패의 색과 무늬는 창작이다.
 richard edwardI|서유럽 중세|sword|mail|cone|aa3734|carol europe|추정|사슬갑옷과 검 위주로 구성했다. 후대 전신 판금갑옷은 쓰지 않았다.

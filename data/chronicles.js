@@ -19,6 +19,7 @@ import { book as mehmedII } from './scenario-mehmedII.js';
 import { book as frederick } from './scenario-frederick.js';
 import { book as nader } from './scenario-nader.js';
 import { book as edwardI } from './scenario-edwardI.js';
+import { book as zizka } from './scenario-zizka.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1137,6 +1138,7 @@ export const chronicles = [
   frederick,
   nader,
   edwardI,
+  zizka,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';

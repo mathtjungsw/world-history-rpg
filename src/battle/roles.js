@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "zizka": [
+    "snare",
+    "수레장벽",
+    "바퀴를 묶고 틈을 닫아라!"
+  ],
     "edwardI": [
     "rush",
     "장창돌파",

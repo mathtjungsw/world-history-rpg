@@ -270,6 +270,7 @@ export const INK = {
   wallachia: ramp('330e1b 621728 8c2437 b7424c e37a6b ffd9ab'),
   epirus: ramp('142132 284558 3c667d 548ca2 82b7c5 d2e9e9'),
   afshar: ramp('361919 76342a ac3831 c85239 e88e65 f7cf95'),
+  hussites: ramp('112538 254457 38677b 659bb0 a3cfdb e6f6fa'),
   normans: ramp('142039 243975 435694 5978bb 91addf d3e2ff'),
   ndwandwe: ramp('102235 20435a 356780 598eaa 90c1cd d4f2ee'),
   zulu: ramp('301b12 653218 9e5528 c78340 e5b577 ffeaca'),

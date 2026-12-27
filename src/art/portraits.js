@@ -804,6 +804,14 @@ for (const [rank,suffix] of ['Guard','Bow','Scout','Aid'].entries()) {
     lip:rank===0?5:1,beard:rank===3?3:null,wear:rank===3?robe:(p,t)=>armor(p,t,metal),
     hat:rank%2?headcloth(metal):(p,t)=>warHelmet(p,t,metal)});
 }
+
+ALL.zizka = campaignPerson({frame:[22,77,12],skin:INK.pale,brow:2,open:2,nose:13,beard:7,hair:INK.silver,wear:(p,t)=>armor(p,t,INK.iron),hat:(p,t)=>warHelmet(p,t,INK.steel)});
+for (const [rank,suffix] of ['Guard','Bow','Scout','Aid'].entries()) {
+  const metal=[INK.iron,INK.steel,INK.bronze,INK.silver][rank];
+  ALL['zizka'+suffix]=campaignPerson({frame:[22-rank,75-rank,13-rank],brow:1.8-rank*.23,open:3+rank%2,nose:14-rank,
+    lip:rank===0?5:1,beard:rank===3?3:null,wear:rank===3?robe:(p,t)=>armor(p,t,metal),
+    hat:rank%2?headcloth(metal):(p,t)=>warHelmet(p,t,metal)});
+}
 export const PORTRAITS = Object.keys(ALL);
 
 // Portrait age is a gallery illustration, never a level or a historical date.

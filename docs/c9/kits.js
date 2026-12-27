@@ -96,6 +96,7 @@ mehmedII s b 952e39
 frederick s w 203d69
 nader s r ac3831
 edwardI p B 9e3541
+zizka s - 38677b
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "zizka": "수레를 잇고 보병을 지휘한 보헤미아 후스파 장군.",
+  "zizkaGuard": "얀 지슈카 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "zizkaBow": "얀 지슈카 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "zizkaScout": "얀 지슈카 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "zizkaAid": "얀 지슈카 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "edwardI": "승리를 좇다가 아버지를 잃을 뻔한 왕자는 훗날 섬 북쪽으로 끝없이 진군한다.",
   "edwardIGuard": "에드워드 1세 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "edwardIBow": "에드워드 1세 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

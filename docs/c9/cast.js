@@ -652,5 +652,12 @@ export const cast={
   "type": "cavalry",
   "unit": "기병",
   "bio": "승리를 좇다가 아버지를 잃을 뻔한 왕자는 훗날 섬 북쪽으로 끝없이 진군한다."
+ },
+ "zizka": {
+  "index": 93,
+  "name": "얀 지슈카",
+  "type": "infantry",
+  "unit": "보병",
+  "bio": "수레를 잇고 보병을 지휘한 보헤미아 후스파 장군."
  }
 }
