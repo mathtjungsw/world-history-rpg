@@ -1,0 +1,306 @@
+import { lookup } from '../../docs/c85/profiles.js';
+import { pen, ink, wood, gold, shine } from '../../docs/c7/pen.js';
+import { soldier } from '../../docs/c7/soldier.js';
+import { vehicle } from '../../docs/c7/vehicles.js';
+import { pose } from '../../docs/c6/motion.js';
+
+// A campaign supplies the date. In mixed armies, faction-specific equipment takes priority.
+const nile = {
+  kemet:['linen','wig'], kadesh:['linen','braid'], canaan:['linen','braid'],
+  mitanni:['bronze','cone'], shasu:['cloth','wrap'],
+};
+const hues = {
+  linen:['#8f7054','#d9c49b','#fff4d5'], bronze:['#794127','#bc7436','#ffd077'],
+  scale:['#332733','#654346','#d49a56'], mail:['#262434','#5f6270','#b4b5af'],
+  plate:['#313342','#788798','#e7f1eb'], leather:['#4f3026','#96613b','#e6b877'],
+  cotton:['#876e57','#d9bc83','#ffedae'], quilt:['#84522e','#c78746','#fdd882'],
+};
+const bySide = {
+  greek:'alexander', pompey:'caesar', wa:'nobunaga', khwarezm:'saladin',
+  byzantium:'basilII', steppe:'genghis', persia:'cyrus',
+  rome:'caesar', carthage:'hannibal', macedon:'alexander', gaul:'vercingetorix',
+  inca:'pachacuti', mexica:'itzcoatl', zulu:'shaka', ndwandwe:'shaka',
+  mongol:'genghis', tang:'lishimin', goguryeo:'gwanggaeto', silla:'gimyusin',
+  wu:'zhouyu', wei:'caocao', shu:'liubei', joseon:'yisunsin',
+  oda:'nobunaga', tokugawa:'ieyasu', toyotomi:'hashiba',
+};
+const tones = {
+  egypt:['#74311e','#b86235','#efac66'], south:['#402021','#743826','#bd7248'],
+  warm:['#713a27','#c78150','#ffce88'], light:['#944632','#e49c64','#ffdc9d'],
+};
+export function clothing(book,side,r,ally,general){
+  const egypt = book==='thutmose' && Object.hasOwn(nile,side);
+  const key = ally || egypt ? book : bySide[side] ?? book;
+  const row = lookup.get(key);
+  if(!row) return null;
+  let [dress,hat] = egypt ? nile[side] : [row.dress,row.hat];
+  const south = key==='shaka', native = ['itzcoatl','pachacuti'].includes(key);
+  if(south) dress='leather';
+  if(key==='sundiata')hat='wrap';
+  if(key==='nelson')hat='tricorne';
+  if(key==='washington' && side==='hessian')hat='brim';
+  if(key==='guanyiwu'||key==='baiqi')dress='bronze';
+  if(key==='alexander' && side==='tribe'){dress='cloth';hat='cap';}
+  if(key==='ashurbanipal' && !ally){dress='linen';hat='band';}
+  if(r.id==='janissary')hat='wrap';
+  if(r.id==='samurai')hat='cone';
+  if(key==='ashurbanipal' && r.type==='archer')dress='cloth';
+  const support = ['healer','strategist'].includes(r.type);
+  if(support && !egypt && !native && !south) {
+    dress='cloth';
+    if(['cone','visor','crest'].includes(hat))hat='cap';
+  }
+  const cloth=ally?['#102e54','#23589a','#72bfe7']:['#561922','#a6382c','#ff9663'];
+  const skin=egypt?tones.egypt:south||key==='sundiata'?tones.south:
+    ['coat','plate','mail'].includes(dress)?tones.light:tones.warm;
+  const metal=egypt||dress==='bronze'||['baiqi','guanyiwu','pachacuti'].includes(key)?hues.bronze:hues.plate;
+  return {key,side,dress,hat,cloth,skin,metal,body:hues[dress]??cloth,general,egypt,native,south};
+}
+
+function head(c,x,y,p){
+  const {oval,line,dot,poly}=pen(c);
+  const {hat,cloth,skin,metal,general}=p;
+  const hair='#281c25', trim=general?gold:cloth[2];
+  oval(ink,x,y-11,15,16); oval(skin[0],x,y-11,13,14);
+  oval(skin[1],x+2,y-12,11,13);
+  line(skin[2],x+10,y-15,x+11,y-10,3);
+  dot(skin[1],x+12,y-11,3,4);dot(ink,x+5,y-12,4,4);
+  line(ink,x+2,y-15,x+11,y-13,2);line(skin[0],x+5,y-4,x+11,y-4,2);
+  oval(hair,x-1,y-23,15,9);
+  if(hat==='wig'||hat==='braid'){
+    poly(hair,[x-16,y-22],[x-3,y-21],[x-1,y+1],[x-19,y+2]);
+    for(let j=-15;j<-3;j+=4)for(let k=-20;k<1;k+=4)dot('#674238',x+j,y+k,2,2);
+    if(hat==='braid')poly(hair,[x-1,y-5],[x+11,y],[x+7,y+11],[x+1,y+6]);
+  }else if(['cone','visor','crest'].includes(hat)){
+    const m=p.dress==='scale'?p.body:metal;
+    poly(m[1],[x-17,y-17],[x-13,y-28],[x,y-37],[x+13,y-27],[x+17,y-17]);
+    line(m[2],x-12,y-23,x-1,y-33,3);
+    poly(m[0],[x-16,y-18],[x-6,y-17],[x-4,y+1],[x-16,y+3]);
+    for(let i=0;i<4;i++)line(m[1],x-14,y-15+i*4,x-7,y-14+i*4,2);
+    if(hat==='crest')for(let j=-14;j<=10;j+=2)line('#ae3426',x+j,y-31,x+j-3,y-40+Math.round(j*j/28),3);
+    if(hat==='visor')line(m[1],x,y-6,x+13,y-6,8);
+  }else if(hat==='wrap'){
+    oval(ink,x,y-24,18,12);oval(cloth[1],x,y-24,16,10);
+    for(let j=0;j<3;j++)line(shine,x-14,y-26+4*j,x+14,y-32+4*j,2);
+    line(cloth[1],x-14,y-17,x-20,y+6,6);
+  }else if(hat==='brim'||hat==='tricorne'){
+    poly(ink,[x-22,y-20],[x-17,y-30],[x-8,y-25],[x+1,y-36],[x+10,y-25],[x+21,y-29],[x+19,y-19]);
+  }else if(hat==='shako'||hat==='cap'){
+    const top=y-(hat==='cap'?31:40);
+    poly(cloth[0],[x-14,y-19],[x-15,top],[x+12,top],[x+14,y-19]);
+    line(cloth[2],x-12,top+2,x+10,top+2,2);
+    if(hat==='shako')dot(ink,x+7,y-20,12,4);
+  }
+  if(hat==='cone'||hat==='visor'||hat==='crest'){
+    const tone=p.dress==='scale'?p.body:metal;
+    for(let j=0;j<7;j++)dot(tone[2],x-12+j*4,y-21,2,2);
+    line(tone[2],x,y-35,x+2,y-21,2);
+  }
+  if(p.key==='genghis'||p.key==='subutai'||p.key==='timur'){
+    for(let j=-16;j<=14;j+=3)line(j%2?'#906044':'#d1aa70',x+j,y-19,x+j,y-26+(j%3),4);
+  }
+  line(ink,x-16,y-18,x+15,y-18,6);
+  line(general?gold:cloth[1],x-15,y-19,x+14,y-19,3);
+  dot(trim,x+5,y-21,5,5);
+  if(hat==='feather'||p.south||general){
+    for(let j=0;j<(hat==='feather'?4:1);j++){
+      const u=x-10-j*5;
+      line(ink,x-8,y-20,u-6,y-38+j*3,6);
+      line(j%2?cloth[2]:shine,x-8,y-20,u-6,y-38+j*3,3);
+    }
+  }
+}
+
+function body(c,x,y,p,m,mounted){
+  const {rod,line,poly,dot,oval}=pen(c);
+  const {cloth,skin,dress,egypt,south}=p;
+  const bare=(egypt && p.side==='kemet')||south;
+  const light=bare||dress==='linen'||p.native;
+  const [shade,base,lit]=bare?skin:p.body;
+  const hem=mounted?30:46;
+  if(!mounted)for(const s of [-1,1]){
+    const u=x+s*(14+(m.step||0)*.8),v=111-Math.max(0,s*(m.lift||0));
+    rod(x+s*9,y+34,u,v,11,light?skin[1]:'#493635');
+    line(light?skin[2]:'#8d6753',x+s*9,y+35,u,v-4,2);
+    if(!light)for(let j=0;j<3;j++)line(shade,u-5,v-6-j*4,u+5,v-8-j*4,2);
+    line(ink,u-5,v,u+10,v,8);line(light?wood:'#462830',u-4,v,u+8,v,4);
+    if(light)line('#6b402c',u-4,v-6,u+5,v-5,2);
+  }
+  poly(base,[x-18,y+5],[x-7,y-2],[x+9,y-2],[x+18,y+4],[x+13,y+28],[x-14,y+28]);
+  for(let j=0;j<4;j++)line(shade,x-16+j,y+7,x-13+j,y+26,2);
+  line(lit,x+13,y+7,x+10,y+25,2);
+  if(['bronze','mail','scale','quilt','cotton'].includes(dress)){
+    const step=dress==='mail'?4:7;
+    for(let v=0;v<4;v++)for(let j=-12;j<11;j+=step){
+      const u=x+j+(v%2)*2;
+      line(shade,u,y+7+5*v,u+step-1,y+7+5*v,2);
+      dot(lit,u+1,y+5+5*v,step-2,2);
+    }
+  }else if(dress==='coat'){
+    line(shine,x+13,y+4,x-12,y+24,4);
+    for(let j=0;j<4;j++)dot(gold,x+6,y+7+j*5,2,2);
+  }else if(bare){
+    line(skin[0],x-5,y+18,x+8,y+19,2);
+    line(cloth[1],x-13,y+3,x+12,y+25,4);
+  }
+  const skirt=bare&&!south?hues.linen:p.body;
+  poly(skirt[1],[x-14,y+25],[x+14,y+25],[x+20,y+hem],[x-21,y+hem]);
+  for(let j=-13;j<14;j+=6)line(skirt[0],x+j,y+29,x+j*1.3,y+hem-1,2);
+  if(egypt&&!mounted)poly(skirt[2],[x-5,y+26],[x+14,y+26],[x+22,y+43],[x+1,y+49]);
+  if(!mounted){
+    line(skirt[0],x-17,y+hem-4,x+17,y+hem-4,2);
+    for(let j=-16;j<17;j+=4)dot(skirt[2],x+j,y+hem-3,2,2);
+    if(egypt)for(let j=0;j<4;j++)line('#c7a270',x+12-j*4,y+30,x+19-j*5,y+42,1);
+  }
+  line(ink,x-15,y+26,x+15,y+26,8);line(cloth[1],x-15,y+26,x+15,y+26,5);
+  line(cloth[2],x-15,y+24,x+14,y+24,2);dot(gold,x+2,y+23,6,6);
+  for(const s of [-1,1]){
+    line(cloth[0],x+s*14,y+3,x,y+10,6);
+    line(cloth[2],x+s*14,y+2,x,y+9,3);
+    if(p.general)line(gold,x+s*13,y+7,x,y+14,2);
+  }
+  if(mounted)oval(ink,x+4,y+33,7,3);
+}
+
+
+function shield(c,x,y,p,large){
+  const {dot,oval,poly,line}=pen(c);
+  const {cloth,metal}=p;
+  const w=large?21:16,h=large?28:21;
+  if(p.egypt){
+    // Hide stretched over a timber frame, curved at the top.
+    for(const [j,k] of [[0,ink],[2,'#7d4226'],[4,'#dca565']]){
+      oval(k,x,y-h+12,w-j,13-j);dot(k,x-w+j,y-h+12,2*(w-j)+1,h*2-11-j);
+    }
+    for(let j=0;j<5;j++)oval('#875239',x+(j%2?7:-6),y-12+j*6,j%3+2,3);
+    line('#ffdc94',x-w+4,y-h+11,x-w+4,y+h-5,2);
+    line(cloth[1],x-w+2,y+h-6,x+w-2,y+h-6,4);
+    for(let j=-1;j<=1;j++)for(let k=-8;k<17;k+=6)dot('#ffe4a2',x+j*(w-2),y+k,2,2);
+    dot(ink,x-3,y-h+6,7,4);
+  }else if(p.south){
+    oval(ink,x,y,15,30);oval('#f4deb2',x,y,13,28);
+    for(let j=-3;j<=3;j++)line('#603e30',x-9,y+j*5,x+9,y+j*5,3);
+    line(wood,x,y-34,x,y+34,3);
+  }else{
+    if(large||p.key==='caesar'||p.key==='scipio'){
+      poly(cloth[1],[x-w,y-h],[x+w,y-h],[x+w,y+h],[x-w,y+h]);
+    }else{
+      oval(ink,x,y,w+2,h+2);oval(metal[1],x,y,w,h);oval(cloth[1],x,y,w-3,h-3);
+    }
+    for(const s of [-1,1])line(p.native?shine:gold,x+s*(w-5),y-10,x,y+4,3);
+    oval(ink,x,y,6);oval(p.native?wood:metal[2],x,y,4);
+  }
+}
+
+export function foot(r,p,d,a,i,m,portrait){
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=128;
+  const c=canvas.getContext('2d'),{line,oval,rod,dot,poly}=pen(c);
+  if(d===6){c.translate(128,0);c.scale(-1,1);}
+  if(a===5)c.globalAlpha=1-i*.11;
+  const x=56+(m.lean||0),y=43+(m.bob||0),go=m.reach||0;
+  const {cloth,skin,metal}=p;
+  const arm=(s,u,v)=>{
+    rod(x+s*15,y+8,x+s*21,y+19,10,p.egypt||p.south?skin[1]:cloth[1]);
+    rod(x+s*21,y+19,u,v,7,skin[1]);
+    oval(ink,u,v,5);oval(skin[1],u,v,4);
+  };
+  oval('#241c2b55',57,114,35,4);
+  if(r.type==='archer'){
+    rod(x-15,y+20,x-29,y-17,9,wood);
+    for(let j=0;j<3;j++)line(shine,x-30+j*4,y-16,x-35+j*4,y-28,2);
+  }
+  if(r.id==='phalanx'||r.id==='javelin')for(let j=0;j<3;j++){
+    const a=x-20-j*8;
+    rod(a-2,y+44,a+13,13+j*4,3);
+    poly(metal[1],[a+10,15+j*4],[a+16,5+j*4],[a+17,16+j*4]);
+  }
+  body(c,x,y,p,m,false);
+  if(portrait)portrait(c,x+4,y);
+  else head(c,x+4,y,p);
+  if(r.id==='white')line(shine,x-12,y+6,x+12,y+20,4);
+  if(r.id==='samurai')for(const s of [-1,1])line(gold,x+4+s*8,y-25,x+4+s*21,y-38,4);
+  const u=x+25+go*6,v=y+21-(m.cheer||0)*17;
+  if(r.type==='archer' && r.id!=='cross'){
+    const pull=18*(m.pull||0);
+    arm(1,u,v);arm(-1,u-16-pull,v);
+    for(const s of [-1,1]){
+      rod(u,v,u-3,v+s*19,3);rod(u-3,v+s*19,u-13,v+s*30,3);
+      line(shine,u-13,v+s*30,u-16-pull,v);
+    }
+    if(!m.release){line(wood,u-17-pull,v,u+20-pull,v,2);dot(metal[1],u+19-pull,v-2,4,4);}
+  }else if(r.type==='musket'||r.id==='cross'){
+    arm(-1,x-8,v+7);arm(1,u,v);
+    const z=v-17+16*go;
+    rod(x-16,v+12,u+22,z,7);
+    if(r.id==='cross')for(const s of [-1,1]){
+      rod(u+22,z,u+10,z+21*s,3);line(shine,u+10,z+21*s,x+4,v+6);
+    }else{
+      rod(u,v-10+go*11,u+30,z-3,4,metal[1]);
+      if(r.id==='guard')dot(gold,x+7,y-37,5,6);
+    }
+  }else if(['healer','strategist'].includes(r.type)){
+    arm(1,u,v);arm(-1,x-17,y+29);
+    const k=r.type==='healer'?'#448059':cloth[1];
+    poly(k,[x-30,y+18],[x-11,y+18],[x-9,y+36],[x-31,y+36]);
+    line(shine,x-28,y+21,x-13,y+21,2);
+    rod(u-3,v+34,u+4,v-31,4);
+    if(r.type==='healer'){
+      for(let j=-1;j<=1;j++)oval('#78bc59',u+4+j*5,v-29-Math.abs(j)*3,4,6);
+    }else{
+      line(gold,u+4,v-31,u+20,v-29,6);
+      line('#fff0c3',x-23,y+23,x-14,y+32,5);
+    }
+  }else{
+    const spear=r.type==='spear'||r.id==='javelin'||p.south;
+    const tip=Math.min(119,u+10+19*go-(m.windup||0)*14),top=v-(spear?46:36)+go*32;
+    m.origin?.(c,tip,top);
+    arm(1,u,v);
+    if(spear){
+      rod(u-9,v+29,tip,top,3);
+      poly(p.native?'#4a3531':metal[1],[tip-6,top+6],[tip+3,top-9],[tip+5,top+6]);
+      if(['phalanx','white','javelin'].includes(r.id))line(r.id==='white'?shine:cloth[1],tip,top+8,tip-16,top+4,4);
+    }else if(p.native){
+      rod(u,v,tip,top,8);
+      if(p.key==='itzcoatl')for(let j=0;j<5;j++){
+        const px=tip+(u-tip)*j/6,py=top+(v-top)*j/6;
+        for(const s of [-1,1])dot('#16212b',px+s*6-2,py,5,4);
+      }else oval('#ac6335',tip,top,9);
+    }else{
+      rod(u,v,tip,top,6,metal[1]);line(metal[2],u,v-4,tip,top,2);
+      if(r.type==='mountain')poly(metal[1],[tip-5,top],[tip+9,top-6],[tip+12,top+9],[tip,top+12]);
+      else line(gold,u-5,v-10,u+10,v-4,3);
+    }
+    const sx=x-18+Math.round((m.guardUp||0)*16),sy=y+28-(m.guardUp||0)*12;
+    arm(-1,sx,sy);
+    if(p.dress!=='coat'||r.type==='shield')shield(c,sx,sy,p,r.type==='shield'||r.id==='legion');
+  }
+  return canvas;
+}
+
+export function periodFrame(r,p,d,a,i){
+  const mounted=['cavalry','horsearcher'].includes(r.type);
+  const m=pose(a,i,mounted?1:0);
+  if(r.type==='chariot'||r.type==='elephant'){
+    if(p.side==='herd')return vehicle(r,d,a,i,m,()=>{});
+    return vehicle({...r,standard:p.cloth[1],hub:p.metal[1]},d,a,i,m,(c,x,y)=>{
+      c.save();c.translate(x,y);c.scale(d===6?-.55:.55,.55);
+      body(c,0,-24,p,m,true);head(c,2,-24,p);
+      if(r.type==='chariot'){
+        const {rod,line}=pen(c);
+        for(const s of [-1,1]){
+          rod(25,-11,16,-11+s*17,3);line(shine,16,-11+s*17,4,-11);
+        }
+      }
+      c.restore();
+    });
+  }
+  if(mounted)return soldier(r,d,a,i,m,style=>{
+    style.heavy=['heavy','gaema','tiger'].includes(r.id)||p.dress==='plate';
+    style.body=(c,t,v,x,y)=>body(c,x,y,p,m,true);
+    style.face=(c,x,y)=>head(c,x,y,p);
+    if(!r.branch)style.helmet=null;
+    style.plume=false;style.lightKit=true;
+  });
+  return foot(r,p,d,a,i,m);
+}

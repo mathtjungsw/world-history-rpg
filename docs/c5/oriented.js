@@ -102,7 +102,7 @@ function oriented(type,dir,attack=false,motion=null,style=null){
   return {
    customHead:!!style?.face,
    behind(){
-    kit.behind()
+    if(!style?.lightKit)kit.behind()
     style?.behind?.(c,x,y,rear)
     if(style?.weapon)return
     if(rear&&bow)archery()
@@ -111,7 +111,7 @@ function oriented(type,dir,attack=false,motion=null,style=null){
      else if(!forward)weapon()
     }
    },
-   overArmor(){kit.overArmor()},
+   overArmor(){if(!style?.lightKit)kit.overArmor()},
    finish(head){
     if(style?.face)style.face(c,head,y)
     else helmet(head,style?.plume)

@@ -811,6 +811,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     await prepareArt(next,data);
     state = next;
     view.backdrop=data.backdrop;
+    view.campaign=data.campaign ?? data.focus;
     view.environment=environmentOf({...data,rows:state.rows});
     stage.setAmbient(view.unitMotion || (view.weather && !!view.environment));
     tactics.reset(state, data);

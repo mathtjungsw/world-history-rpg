@@ -51,7 +51,7 @@ export function vehicle(r,d,a,i,m,commander=null){
    const f=j*Math.PI/4+(walk?t*.5:0)
    line(gold,u,b,u+w*Math.cos(f),b+size*Math.sin(f),2)
   }
-  oval(ink,u,b,4);oval(steel,u,b,2)
+  oval(ink,u,b,4);oval(r.hub??steel,u,b,2)
  }
  const id=r.id
  if(r.afloat){
@@ -146,7 +146,7 @@ export function vehicle(r,d,a,i,m,commander=null){
    oval(ink,59,75,34,25);oval(skin,59,74,33,24)
    rim(36,55,42,28,id==='tusk'?red:blue)
    box(-5,18,14,20,11,id==='tusk'?gold:wood)
-   crew(-4,0,31,red);flag(commander?-26:-19,61,id==='tusk'?gold:blue)
+   crew(-4,0,31,red);flag(commander?-26:-19,61,r.standard??(id==='tusk'?gold:blue))
    if(v>=0)head()
   }else{
    const side=s<0?1:-1
@@ -163,7 +163,7 @@ export function vehicle(r,d,a,i,m,commander=null){
      dot(shine,...pt(47,f,24),2)
      beam([35,f,17],[-6,0,22],2)
     }
-    crew(-12,0,9,red);flag(commander?-33:-28,43,blue)
+    crew(-12,0,9,red);flag(commander?-33:-28,43,r.standard??blue)
     m.origin?.(c,...pt(23,0,24+go*9))
     beam([-12,0,25],[23,0,24+go*9],2,gold)
    }else if(id==='siege'){

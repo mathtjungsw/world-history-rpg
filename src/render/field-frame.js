@@ -7,6 +7,8 @@ import { vehicle } from '../../docs/c7/vehicles.js'
 import { styles, stance, keyAt, cue } from '../../docs/c11/cues.js'
 import { EFFECTS } from './effects.js'
 
+import { clothing, periodFrame } from './period.js'
+
 const scenes = new WeakMap()
 export function actionFrame(unit,view,place) {
   const fall=view.falls?.get(unit.id), hurt=view.flashes.get(unit.id)
@@ -31,7 +33,8 @@ export function fieldFrame(battle,unit,view,place,facing,animate,effect) {
   const key=skill?keyAt(skill,effect.t):0
   const [a,i]=animate?actionFrame(unit,view,place):[0,0]
   const ally=unit.side===battle.sides[0]
-  const id=[ally,r.id,h?.id,level,d,a,i,skill?.effect,key].join('/')
+  const period=!h && !r.afloat && r.type!=='cannon' && r.id!=='rocket' && view.campaign
+  const id=[period,unit.side,!!unit.general,ally,r.id,h?.id,level,d,a,i,skill?.effect,key].join('/')
   let cache=scenes.get(battle)
   if(!cache)scenes.set(battle,cache=new Map())
   if(!cache.has(id)){
@@ -42,10 +45,12 @@ export function fieldFrame(battle,unit,view,place,facing,animate,effect) {
       const p=ctx.getTransform().transformPoint({x,y})
       origin=[p.x/128,p.y/128]
     }
+    const uniform=period && clothing(period,unit.side,r,ally,unit.general)
     const pic=r.afloat && motion ? vehicle(r,d,action,frame,motion)
       : h && !r.afloat ? promoted({officer:h.id,level,motion},d,action,frame)
+      : uniform ? periodFrame(r,uniform,d,action,frame)
       : drawUnit(unit,d,action,frame)
-    if(!h && !r.afloat)tint(pic,ally?'275697':'aa3931','88929f',0)
+    if(!h && !r.afloat && !uniform)tint(pic,ally?'275697':'aa3931','88929f',0)
     if(cache.size>=96)cache.delete(cache.keys().next().value)
     cache.set(id,{pic,origin})
   }

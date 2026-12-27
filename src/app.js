@@ -129,7 +129,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       return { battle: null, roster: { ...joined, ...book.progress.roster, ...Object.fromEntries(Object.entries(roster).filter(([id]) => !own[id])) } };
     };
     const backdrop = fields[book.id]?.[step.id];
-    await battle.play(backdrop ? {...data, backdrop} : data, {
+    await battle.play({...data, backdrop, campaign:book.id}, {
       saved: book.progress.battle,
       roster: grown,
       onOpen: (state) => {

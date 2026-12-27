@@ -1,4 +1,5 @@
 import {resolve} from './kits.js'
+import {clothing,foot} from '../../src/render/period.js'
 import {pen,gold,steel,ink,shine} from '../c7/pen.js'
 import {pose} from '../c6/motion.js'
 import {soldier} from '../c7/soldier.js?c11'
@@ -70,8 +71,10 @@ export function hero(unit,d=2,a=0,i=0,headArtist=null){
  if(!h)return drawUnit(unit,d,a,i)
  const r=artFor({type:h.type,corps:h.branch}),m=unit.motion??pose(a,i,h.coat>=0?1:0)
  const face=(c,x,y)=>headArtist?headArtist(c,h,x,y,m,a,i):portrait(c,h,x,y,44,true)
+ if(h.id==='shaka')return foot(r,clothing(h.id,'zulu',r,true,true),d,a,i,m,face)
  if(['elephant','chariot','cannon'].includes(h.type)){
-  return vehicle(r,d,a,i,m,(c,x,y)=>{
+  const carriage=h.id==='thutmose'?{...r,hub:'#bd7e3b',standard:h.color}:r
+  return vehicle(carriage,d,a,i,m,(c,x,y)=>{
    const {rim,rod,oval}=pen(c)
    rim(x-10,y-15,20,16,h.color)
    if(h.type==='elephant')m.origin?.(c,x+14,y-21)

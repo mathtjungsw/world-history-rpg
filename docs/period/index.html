@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세계사 열전 · 시대별 병사 비교</title>
+<style>
+*{box-sizing:border-box}body{background:#0e1521;color:#e9eff6;margin:0 auto;padding:16px 10px 40px;max-width:580px;font:16px/1.55 system-ui;word-break:keep-all}
+a,h1{color:#ffdb93}h1{font-size:1.45rem;margin:6px 0}p{margin:8px 0;color:#becce0}
+nav{display:flex;position:sticky;top:0;background:#0e1521;padding:10px 0;gap:6px}
+button{flex:1;font:inherit;font-weight:700;color:inherit;background:#1e2d44;border:1px solid #56698a;border-radius:8px;padding:10px}
+[aria-pressed=true]{color:#241705;background:#ffda91;border-color:#f1ca7f}
+img{display:block;width:100%;image-rendering:pixelated;border-radius:6px}
+small{display:block;color:#c9daed;margin:1em 0}
+</style>
+<a href="../../">← 게임으로</a>
+<h1>같은 병종, 다른 시대</h1>
+<p>버튼으로 같은 자리의 병사들을 비교해 보세요.</p>
+<nav><button aria-pressed="false">수정 전</button><button aria-pressed="true">수정 후</button></nav>
+<p>왼쪽부터 보병 · 창병 · 궁병 순입니다. 맨 오른쪽은 전차병, 치료사 또는 총병입니다.</p>
+<img src="after.png" width="390" style="height:auto;aspect-ratio:390/865" alt="수정 후 시대별 병사 모습">
+<small>전장에 쓰이는 128픽셀 그림을 같은 방향과 배율로 모았습니다. 비교용 병종 예시로 실제 전투의 편성과 다를 수 있습니다. 파랑과 빨강은 아군과 적군을 뜻합니다.</small>
+<p>이집트 신왕국 병사는 아마포 허리옷과 가죽 방패를, 미탄니는 청동빛 방호구를 강조했습니다. 특정 개인의 복장은 게임용 해석입니다.</p>
+<a href="https://www.worldhistory.org/article/1035/weapons-in-ancient-egypt/">고대 이집트의 무기와 방패 자료</a>
+<script>
+const picture=document.querySelector('img'), choices=document.querySelectorAll('button')
+choices.forEach((button,i)=>button.onclick=()=>{
+  picture.src=i?'after.png':'before.png'
+  picture.alt=button.textContent+' 시대별 병사 모습'
+  choices.forEach(choice=>choice.setAttribute('aria-pressed',String(choice===button)))
+})
+</script>
+</html>
