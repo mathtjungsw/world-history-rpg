@@ -1546,3 +1546,5 @@
 ## 이전 기록
 
 - Codex가 공동 지침과 기획 메모를 독립 저장소에 정리했다.
+
+- 전장 11차 전후 비교. 직전 eec05ec과 1c52b88의 동일한 시험 저장, 2턴 50% 배율. [초원](docs/scenery11/field-compare.png) · [설원](docs/scenery11/snow-compare.png). 이후 디자인 변경도 같은 조건의 전후 사진을 함께 제공한다.
