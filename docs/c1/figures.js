@@ -1,5 +1,5 @@
 // C1 original 64px study. Coordinates are local to the figure, feet at y=59.
-function figure(type,pose,size=64,body=null){
+function figure(type,pose,size=64,body=null,gear=null){
  const scale=size/64, unit=1/scale, fine=size>=128, rich=size>=192
  const px=v=>Math.round(v*scale)
  const canvas=document.createElement('canvas')
@@ -148,8 +148,10 @@ function figure(type,pose,size=64,body=null){
  if(!body&&!ride){boot(25,58,side?-7:-1);boot(36,58,hit?9:side?6:2)}
  if(!body&&ride&&side)boot(29,45,2)
  const x=ride&&side?28:hit?34:31,y=body?(ride?18:hit?23:21):ride?18:general?23:25
- if((general||ride)&&!back)cape(x,y,ride?17:31)
- if(bow){
+ const kit=gear?.(c,type,pose,x*2,y*2)
+ if(kit)kit.behind()
+ else if((general||ride)&&!back)cape(x,y,ride?17:31)
+ if(!kit&&bow){
   line(edge,x-10,y+8,x-17,y-12,4)
   for(let i=0;i<3;i++)line(gold[3],x-16+i*2,y-11,x-18+i*2,y-16+i)
  }
@@ -208,7 +210,8 @@ function figure(type,pose,size=64,body=null){
   }
  }
  }
- if(back&&(general||ride))cape(x,y,ride?22:31)
+ if(kit)kit.overArmor()
+ else if(back&&(general||ride))cape(x,y,ride?22:31)
  if(ride&&!side&&!back){
     c.save();c.translate(0,px(3))
     poly(edge,24,24,30,29,34,29,40,24,38,39,35,46,29,46,26,39)
@@ -264,6 +267,11 @@ function figure(type,pose,size=64,body=null){
    }
   }
  }else plates(head-6,y-8,13,3,metal)
+ if(kit){
+  if(body)c.restore()
+  kit.finish(head*2)
+  return canvas
+ }
  oval(metal[1],head,y-10,6,4);oval(metal[2],head-1,y-11,4,3)
  line(metal[4],head-3,y-12,head-1,y-13)
  band(bow?blue:metal,head-7,y-11,15,5)
