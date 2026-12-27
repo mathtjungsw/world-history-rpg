@@ -300,8 +300,8 @@ const DECK = {
 const HULL = new Map([[INK.grass, INK.horse], [INK.sand, INK.leather]]);
 
 // 강둑과 강둑 사이를 잇는 널다리와 나룻배. 세로 방향은 좌표를 바꿔 그린다.
-function crossing(look, vertical, ferry) {
-  const p = river(look, INK.sea);
+function crossing(look, vertical, ferry, overlay=false) {
+  const p = overlay ? new Pixels() : river(look, INK.sea);
   const line = (ink,t,x,y,u,v,w) => vertical ? p.line(ink,t-1,y,x,v,u,w) : p.line(ink,t-1,x,y,u,v,w);
   const wood = INK.leather;
   if (ferry) {
@@ -360,6 +360,8 @@ const COVER = {
 // build는 성을 짓는 방식과 건물 번호다. 'west0'처럼 적고, 비우면 동아시아의 성이다.
 export function drawTerrain(mark, look, theme, build, overlay = false) {
   if (theme === 'deck' && DECK[mark]) return DECK[mark](JOINED[mark] ? look : Number(look));
+  if (overlay && 'bBnN'.includes(mark))
+    return crossing(look,'BN'.includes(mark),'nN'.includes(mark),true);
   if (overlay && (mark === 'f' || mark === 'm')) {
     const objects = DRAW[mark](Number(look), true);
     if (COVER[theme]) objects.recolor(COVER[theme]);

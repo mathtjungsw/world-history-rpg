@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GROUND_SIZE, paintForest, paintRidges, groundPixels, prepareGround, groundOf } from '../src/art/ground.js';
+import { GROUND_SIZE, paintRiver, paintForest, paintRidges, groundPixels, prepareGround, groundOf } from '../src/art/ground.js';
 import { drawTerrain } from '../src/art/terrain.js';
 import { terrainLayer } from '../src/art/index.js';
 import { chronicles } from '../data/chronicles.js';
@@ -114,5 +114,31 @@ test('숲은 이웃한 숲으로 이어지고 좁은 통로와 산·성·강을 
       else assert.equal(colored,0);
     }
     assert.ok(data[(32*w+GROUND_SIZE)*4]);
+  }
+});
+
+test('여울은 깊은 강보다 밝고 강둑이 땅이나 바다를 침범하지 않는다',()=>{
+  const rows=['.rd.','fmcs','bBnN'],w=4*GROUND_SIZE;
+  const fixed=()=>.5;
+  for(const theme of ['','snow','sand']) {
+    const data=new Uint8ClampedArray(w*3*GROUND_SIZE*4);
+    for(const _ of paintRiver(rows,theme,w,data,fixed,fixed,fixed,fixed)) {}
+    const green=(x,y)=>data[(y*w+x)*4+1];
+    for(let y=0;y<3*GROUND_SIZE;y++) for(let x=0;x<w;x++) {
+      if(!'rdbBnN'.includes(rows[Math.floor(y/GROUND_SIZE)][Math.floor(x/GROUND_SIZE)]))
+        assert.equal(green(x,y),0);
+    }
+    let delta=0;
+    for(let y=10;y<40;y++) delta+=green(96,y)-green(160,y);
+    assert.ok(delta>30*35);
+    for(let x=32;x<w;x+=GROUND_SIZE) assert.ok(green(x,160)>0);
+  }
+});
+
+test('가로·세로 다리와 나룻배는 물이 비치는 별도 그림이다',()=>{
+  for(const mark of 'bBnN') {
+    const a=drawTerrain(mark,'11111111','','',true).toRGBA();
+    assert.ok(a.some((v,i)=>i%4===3 && v===0));
+    assert.ok(a.some((v,i)=>i%4===3 && v===255));
   }
 });

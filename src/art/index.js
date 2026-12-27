@@ -287,7 +287,7 @@ export function terrainLayer(state) {
   if (!layers.has(names)) {
     layers.set(names, names.map((row,y) => row.map((name,x) => {
       const mark = state.rows[y][x];
-      if (mark === '.' || mark === 'm' || mark === 'f') return null;
+      if ('.mfrd'.includes(mark)) return null;
       return mark === 'c' ? name : name.replace('terrain:', 'cover:');
     })));
   }

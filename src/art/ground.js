@@ -127,13 +127,15 @@ export function* groundPixels(rows,theme='') {
     yield* paintRidges(rows,theme,width,height,data,patch,rough,fine,random);
   if (rows.some(row=>row.includes('f')))
     yield* paintForest(rows,theme,width,data,patch,fine,random);
+  if (rows.some(row=>/[rdbBnN]/.test(row)))
+    yield* paintRiver(rows,theme,width,data,patch,rough,fine,random);
   return {width,height,data};
 }
 
 // 한 전장의 지면만 보관한다. 확대나 카메라 이동에는 재생성하지 않는다.
 let current;
 export async function prepareGround(state) {
-  if (state.theme==='deck' || !state.rows.some(row=>/[.fm]/.test(row))) return;
+  if (state.theme==='deck' || !state.rows.some(row=>/[.fmrdbBnN]/.test(row))) return;
   if (groundOf(state)) return;
   const key=state.rows.join('/');
   if (current?.key===key && current.theme===state.theme) {
@@ -305,5 +307,72 @@ export function* paintForest(rows,theme,width,data,patch,fine,random) {
       leaves(x-r*.13,y-r*.33,r*.49,r*.43,.77);
     }
     if(++count%40===0) yield;
+  }
+}
+
+// 강둑은 육지와 맞닿은 쪽에서만 안으로 깎는다. 도하로는 물 위에 따로 그린다.
+export function* paintRiver(rows,theme,width,data,patch,rough,fine,random) {
+  const wet='rdbBnNsw';
+  const bank=theme==='snow'?[182,192,181]:theme==='sand'?[204,166,107]:[154,132,86];
+  const wave=noise(width,rows.length*S*4+40,11,random);
+  for(let j=0;j<rows.length;j++) {
+    for(let i=0;i<rows[j].length;i++) {
+      const mark=rows[j][i];
+      if(!'rdbBnN'.includes(mark)) continue;
+      const ford=mark==='r';
+      const land=(dx,dy)=>{
+        const c=rows[j+dy]?.[i+dx];
+        return c!==undefined && !wet.includes(c);
+      };
+      const l=land(-1,0),r=land(1,0),t=land(0,-1),b=land(0,1);
+      const corners=[land(-1,-1),land(1,-1),land(-1,1),land(1,1)];
+      for(let v=0;v<S;v++) for(let u=0;u<S;u++) {
+        const x=i*S+u,y=j*S+v,k=(y*width+x)*4;
+        const left=u<S/2,up=v<S/2;
+        const a=left?u+.5:S-u-.5,h=up?v+.5:S-v-.5;
+        const side=left?l:r,end=up?t:b;
+        let gap=Math.min(l?u+.5:64,r?S-u-.5:64,t?v+.5:64,b?S-v-.5:64);
+        if(side && end && a<25 && h<25) gap=25-Math.hypot(25-a,25-h);
+        else if(!side && !end && corners[(up?0:2)+(left?0:1)]) gap=Math.min(gap,Math.hypot(a,h));
+        const c=rough(x,y),f=fine(x,y),p=patch(x,y);
+        const depth=gap-8+(c-.5)*8+(f-.5)*3+(p-.5)*6;
+        if(depth < -5) {
+          if(depth>-10 && c>.58 && f>.52 && theme!=='snow' && theme!=='sand') {
+            const blade=random()*46;
+            data[k]=47+blade; data[k+1]=68+blade; data[k+2]=30+blade*.4;
+          }
+          continue;
+        }
+        const grain=random()-.5;
+        if(depth<0) {
+          const shade=grain*47+(f-.5)*38+(f>.64 && c>.5 ? (grain>.1?41:-41) : 0)+(depth>-1.5?-46:depth>-3?20:0);
+          const blend=clamp((depth+5)/2.5);
+          for(let z=0;z<3;z++) data[k+z]=mix(data[k+z],bank[z]+shade,blend);
+          continue;
+        }
+        const line=y*4+c*9+p*13;
+        const ripple=wave(x,line);
+        const surf=clamp(1-depth/12);
+        const glint=clamp((ripple-.73)*6);
+        let tone=(ripple-.5)*31+(c-.5)*16+(p-.5)*23+grain*10;
+        if(depth<1.4) tone+=50+f*45;
+        if(ford) {
+          const pebble=f>.77 && c>.54;
+          tone+=glint*49;
+          data[k]=55+tone+surf*47+(pebble?52:0);
+          data[k+1]=148+tone+surf*24+(pebble?13:0);
+          data[k+2]=159+tone+surf*6-(pebble?17:0);
+        } else {
+          const crest=(y+Math.sin(x*.29+c)*1.75+4*p+2*c)%11;
+          if(crest<1.6 && ripple>.43) tone+=67+glint*35;
+          else if(crest<3) tone-=14;
+          tone+=glint*42;
+          data[k]=26+tone+surf*30;
+          data[k+1]=76+tone+surf*48;
+          data[k+2]=106+tone+surf*31;
+        }
+      }
+    }
+    yield;
   }
 }
