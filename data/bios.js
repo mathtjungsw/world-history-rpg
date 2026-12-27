@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "vladIII": "세 번 권좌에 오르고 두 번 쫓겨난 왈라키아 군주가 마지막 겨울을 맞는다.",
+  "vladIIIGuard": "블라드 3세 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "vladIIIBow": "블라드 3세 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "vladIIIScout": "블라드 3세 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "vladIIIAid": "블라드 3세 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "naresuan": "볼모로 머물던 왕도에 군대를 이끌고 돌아온 아유타야의 왕.",
   "naresuanGuard": "나레수안 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "naresuanBow": "나레수안 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

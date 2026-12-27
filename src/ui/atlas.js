@@ -307,7 +307,7 @@ export function showRegion(root, region, chronicles, pick) {
 const yearName = (year) => (year < 0 ? `기원전 ${-year}년` : `${year || 1}년`);
 
 const AXIS = 78;
-const BAR = 6; // 산 동안을 나타내는 막대의 너비
+const BAR = 4; // 산 동안을 나타내는 막대의 너비
 const LANE = BAR + 2; // 막대와 막대 사이
 const APART = LABEL + 3; // 이름과 이름 사이
 const LEAD = 18; // 막대와 이름을 잇는 선이 지나갈 자리
@@ -365,7 +365,7 @@ export function showTimeline(root, chronicles, pick) {
     return line;
   }), leads, ...names.flatMap(({ one, x, y, w, h, lane, top, life }) => {
     const bar = document.createElement('i');
-    Object.assign(bar.style, { left: `${AXIS + lane}px`, top: `${top}px`, height: `${life}px` });
+    Object.assign(bar.style, { width: `${BAR}px`, left: `${AXIS + lane}px`, top: `${top}px`, height: `${life}px` });
     return [bar, makeName(one, { x: AXIS + x, y, w, h }, pick)];
   }));
   root.replaceChildren(sheet);

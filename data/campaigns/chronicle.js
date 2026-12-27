@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  vlReturn: 1.75, vlFagaras: 0.5, vlDanube: 2.25, vlNight: 1.75, vlBosnia: 1, vlLast: 0.75,
   zyTian: 0.25, zyBo: 0, zyChang: 0, zyWest: -1, zyHan: 0, zyJi: 1.5,
   lbYang: 1.5, lbChang: 3, lbYan: 3.5, lbPu: 2.75, lbDing: 3.75, lbJu: 3, lbAmbush: 4.5, lbXiapi: 3.5, lbHao: 4.5, lbXun: 4.5, lbZang: 6, lbFinal: 5.5,
   nrSittaung: 6.5, nrCapital: 15.25, nrSarai: 8, nrLongvek: 9, nrPegu: 12, nrToungoo: 7.25,
@@ -52,7 +53,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const foe = enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
   const count = key==='abydos'||key==='convoy'?3:4;
@@ -68,6 +69,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if (['pune','surat','suratAgain','dindori'].includes(key)) guards[2][0]='musket';
   if (['lbYang','lbPu','lbDing','lbXun','lbFinal'].includes(key)) guards.push(['cavalry',10,5]);
   if (key==='zyChang'||key==='zyHan') guards.push(['cavalry',10,5]);
+  if (id==='vladIII' && foe==='osman') guards[2][0]='musket';
   if (id==='naresuan') {
     guards[2][0]='musket';
     if (key==='nrLongvek') guards.push(['spear',8,4]);
@@ -91,7 +93,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const team = id==='zhaoyun'?['liubei','zhangfei','zhugeliang','huangzhong']:id==='lvbu'?['gaoshun','chengong','chenglian','zhangliao']:['Guard','Bow','Scout','Aid'].map(s=>id+s);
   if (allies[key]) team.unshift(allies[key]);
   return at({
-    build:({guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
+    build:({vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
     ...(id==='shivaji' && {region:'india'}),
     title, rows, sides:[side,foe], sideNames:{[side]:era,[foe]:enemy}, focus:id,
     ...(sea && {sea,ship}), ...((map==='snow'||map==='sasuBank')&&{theme:'snow'}),
@@ -107,6 +109,8 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  vlNight:['vladIIIScout','횃불이 옮겨 갔습니다. 저 천막도 비어 있습니다!'],
+  vlLast:['vladIIIGuard','숲으로 들어간 병사들이 길을 잃었습니다. 조금만 더 깃발을 세워 두십시오.'],
   zyTian:['liubei','우리 말들이 달리는 동안 보병은 저 언덕 하나 넘기도 벅차네. 자네가 그 간격을 메워 주게.'],
   zyWest:['zhangfei','자네 몫의 배를 따로 묶어 두었네. 강주에서 갈라지면 성도에서 다시 만나세.'],
   zyJi:[null,'군량을 실은 수레가 하나씩 고개를 넘었다. 한참을 기다려도 마지막 수레에서는 바퀴 소리가 나지 않았다.'],
@@ -142,7 +146,7 @@ export function chronicle(info, source, intro, chapters, ending) {
   for (const [index,chapter] of chapters.entries()){
     const [id,title,map,,,summary,line] = chapter;
     const tell = id==='gqokli'?oral:record;
-    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(source,null,summary,{scene:scenes[map]});
+    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(source,null,summary,{scene:id==='vlNight'?'night':scenes[map]});
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[adapted(...exchanges[id])]:[]),say(line)]},
       {id,name:title,battle:field(info,chapter,index)});
   }

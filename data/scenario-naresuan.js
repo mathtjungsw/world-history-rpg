@@ -3,7 +3,6 @@ import { chronicle } from './campaigns/chronicle.js';
 export const book = chronicle({
   "id": "naresuan",
   "name": "나레수안",
-  "short": "나레수안",
   "years": "1555~1605년",
   "life": [
     1555,

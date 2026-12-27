@@ -3,7 +3,6 @@ import { chronicle } from './campaigns/chronicle.js';
 export const book = chronicle({
   "id": "yungwan",
   "name": "윤관",
-  "short": "윤관",
   "years": "?~1111년",
   "life": [
     1104,

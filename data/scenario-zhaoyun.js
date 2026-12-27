@@ -3,7 +3,6 @@ import { chronicle } from './campaigns/chronicle.js';
 export const book = chronicle({
   "id": "zhaoyun",
   "name": "조운",
-  "short": "조운",
   "years": "?~229년",
   "life": [
     191,

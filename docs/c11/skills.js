@@ -2346,5 +2346,41 @@ export const skills={
     589
    ]
   ]
+ },
+ "vladIII": {
+  "effect": "formation",
+  "name": "야습의횃불",
+  "line": "불빛을 쫓는 동안 길을 끊어라!",
+  "rule": "3칸 이내 적과 상하좌우 적의 다음 이동 봉쇄 · 공격 가능",
+  "ms": 960,
+  "impact": 0.56,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    null
+   ],
+   [
+    0,
+    -1,
+    null
+   ],
+   [
+    1,
+    0,
+    null
+   ],
+   [
+    0,
+    1,
+    null
+   ],
+   [
+    -1,
+    0,
+    null
+   ]
+  ]
  }
 }

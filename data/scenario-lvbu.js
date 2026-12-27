@@ -3,7 +3,6 @@ import { chronicle } from './campaigns/chronicle.js';
 export const book = chronicle({
   "id": "lvbu",
   "name": "여포",
-  "short": "여포",
   "years": "?~198년",
   "life": [
     191,

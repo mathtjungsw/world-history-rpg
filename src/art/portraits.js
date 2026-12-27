@@ -788,6 +788,22 @@ for (const [rank, suffix] of ['', 'Guard', 'Bow', 'Scout', 'Aid'].entries()) {
     hat:rank===4||rank===2?headcloth(null):(p,t)=>warHelmet(p,t,metal),
   });
 }
+
+// 왈라키아 왕공의 붉은 모자와 구슬 띠
+function princeCap(p,team) {
+  hairline(p,32);
+  p.paint(ellipse(48,19,23,13),team);
+  p.paint(limb(25,26,4,71,26,4),INK.bronze);
+  for(let x=28;x<71;x+=5) p.paint(ellipse(x,26,1.6,1.6),INK.cream);
+  p.paint(ellipse(48,23,5,6),INK.bronze).paint(ellipse(48,23,2.8,4),INK.rome);
+}
+ALL.vladIII = campaignPerson({frame:[20,76,11],skin:INK.skin,brow:2,open:5,nose:14,lip:7,wear:robe,hat:princeCap});
+for (const [rank,suffix] of ['Guard','Bow','Scout','Aid'].entries()) {
+  const metal=[INK.iron,INK.steel,INK.bronze,INK.silver][rank];
+  ALL['vladIII'+suffix]=campaignPerson({frame:[23-rank,76-rank,13-rank],brow:1.8-rank*.23,open:3+rank%2,nose:12-rank,
+    lip:rank===0?5:1,beard:rank===3?3:null,wear:rank===3?robe:(p,t)=>armor(p,t,metal),
+    hat:rank%2?headcloth(metal):(p,t)=>warHelmet(p,t,metal)});
+}
 export const PORTRAITS = Object.keys(ALL);
 
 // Portrait age is a gallery illustration, never a level or a historical date.

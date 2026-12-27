@@ -88,6 +88,7 @@ export const SIDES = {
   akechi: { name: '아케치' },
   toyotomi: { name: '도요토미' },
   shibata: { name: '시바타' },
+  wallachia: { name: '왈라키아' },
   normans: { name: '노르만' },
   ndwandwe: { name: '은드완드웨' },
   zulu: { name: '줄루' },

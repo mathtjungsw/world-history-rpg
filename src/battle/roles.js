@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "vladIII": [
+    "snare",
+    "야습의횃불",
+    "불빛을 쫓는 동안 길을 끊어라!"
+  ],
     "zhaoyun": [
     "rush",
     "은창돌파",

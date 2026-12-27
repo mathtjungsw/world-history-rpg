@@ -3,7 +3,7 @@ import { adapted, record, oral } from './stories/lines.js';
 const voice = text => adapted('gangisik', text);
 const source = '삼국사기 고구려본기 영양왕 9년';
 export const book = {
-  id:'gangisik', name:'강이식', years:'?~?, 598년에 활약', life:[598,598],
+  id:'gangisik', name:'강이식', years:'?~?, 598년에 활약', life:[590,618],
   home:{name:'평양',lon:125.75,lat:39.03}, era:'고구려', place:'평양, 요서, 임유관',
   side:'goguryeo', saveKey:'yeoljeon-gangisik',
   about:'같은 철군을 두고 엇갈린 기록 속에서 한 장군의 이름을 찾는다.',
