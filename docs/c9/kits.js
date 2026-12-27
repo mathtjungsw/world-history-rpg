@@ -91,6 +91,7 @@ naresuan p e b89232
 lvbu h r 9d2538
 zhaoyun p w 547ea9
 vladIII s b 8c2437
+pyrrhus p b 3c667d
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

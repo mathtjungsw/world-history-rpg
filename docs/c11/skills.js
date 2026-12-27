@@ -2382,5 +2382,26 @@ export const skills={
     null
    ]
   ]
+ },
+ "pyrrhus": {
+  "effect": "rush",
+  "name": "독수리의 창",
+  "line": "창끝이 열리면 나를 따르라!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    954
+   ],
+   [
+    1,
+    0,
+    477
+   ]
+  ]
  }
 }

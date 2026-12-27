@@ -268,6 +268,7 @@ export const INK = {
   toyotomi: ramp('3a1404 702a08 ab4610 e06a1e f59a52 fdd3a6'),
   shibata: ramp('14181c 2a3138 465059 6a7682 98a4ae d2dae0'),
   wallachia: ramp('330e1b 621728 8c2437 b7424c e37a6b ffd9ab'),
+  epirus: ramp('142132 284558 3c667d 548ca2 82b7c5 d2e9e9'),
   normans: ramp('142039 243975 435694 5978bb 91addf d3e2ff'),
   ndwandwe: ramp('102235 20435a 356780 598eaa 90c1cd d4f2ee'),
   zulu: ramp('301b12 653218 9e5528 c78340 e5b577 ffeaca'),

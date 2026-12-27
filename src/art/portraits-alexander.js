@@ -225,6 +225,12 @@ function mane(p, hair) {
 }
 
 export const ALEXANDER = {
+  pyrrhus: make({body:'bronze',hair:INK.leather,whisker:'short',look:{brow:1.9,open:5,nose:13,thick:4},hat:'corinthian',metal:INK.bronze,behind:['spear']}),
+  pyrrhusGuard: make({body:'linen',face:{wide:22,jaw:14},look:{brow:.7,open:4},hat:'phrygian',extra:['shield']}),
+  pyrrhusBow: make({body:'plain',skin:INK.tan,face:{wide:19,jaw:10},look:{brow:1.4,open:4,nose:11},hat:'band',style:'crop'}),
+  pyrrhusScout: make({body:'iron',skin:INK.tan,look:{brow:2.3,nose:12,open:4},hat:'boeotian',metal:INK.steel}),
+  pyrrhusAid: make({body:'plain',hair:INK.silver,whisker:'full',long:6,look:{brow:.3,nose:11},extra:['scroll']}),
+  pyrrhusElephant: make({body:'scale',whisker:'full',long:3,look:{brow:1.2,nose:13,open:4},hat:'band',extra:['shield']}),
   // 사자 갈기 같은 머리, 조금 기울인 목, 먼 곳을 보는 눈. 플루타르코스 4장. 흰 깃 두 개는 16장
   alexander(p, team) {
     p.paint(ellipse(9, 22, 7, 24, -14), INK.cream, { tone: 0.6, detail: strands }).paint(ellipse(87, 22, 7, 24, 14), INK.cream, { tone: 0.2, detail: strands });

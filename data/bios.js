@@ -73,6 +73,12 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+  pyrrhusElephant:'이탈리아 원정에서 코끼리를 지휘하는 가상의 장수.',
+    "pyrrhus": "이기고 돌아올 때마다 함께 돌아올 병사가 줄어드는 에페이로스 왕의 원정.",
+  "pyrrhusGuard": "피로스 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "pyrrhusBow": "피로스 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "pyrrhusScout": "피로스 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "pyrrhusAid": "피로스 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "vladIII": "세 번 권좌에 오르고 두 번 쫓겨난 왈라키아 군주가 마지막 겨울을 맞는다.",
   "vladIIIGuard": "블라드 3세 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "vladIIIBow": "블라드 3세 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

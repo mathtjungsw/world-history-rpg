@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  pyIpsus: 0.75, pyPant: 0, pyHer: 0, pyAsc: 0.5, pyEryx: 3, pyFleet: 5.5, pyMam: 3.25, pyBen: 4.25, pyGal: 2.75, pySpa: 3.5, pyArg: 3,
   vlReturn: 1.75, vlFagaras: 0.5, vlDanube: 2.25, vlNight: 1.75, vlBosnia: 1, vlLast: 0.75,
   zyTian: 0.25, zyBo: 0, zyChang: 0, zyWest: -1, zyHan: 0, zyJi: 1.5,
   lbYang: 1.5, lbChang: 3, lbYan: 3.5, lbPu: 2.75, lbDing: 3.75, lbJu: 3, lbAmbush: 4.5, lbXiapi: 3.5, lbHao: 4.5, lbXun: 4.5, lbZang: 6, lbFinal: 5.5,
@@ -52,14 +53,14 @@ const titles = {
 function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
-  const ship = id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const ship = id==='pyrrhus'?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
+  const foe = id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
   const count = key==='abydos'||key==='convoy'?3:4;
-  const target = sea?'nuseon':'infantry';
-  const flank = sea?'kwaeseon':'spear';
-  const bow = sea?'nuseon':'archer';
+  const target = sea?(id==='pyrrhus'?'quinquereme':'nuseon'):'infantry';
+  const flank = sea?(id==='pyrrhus'?'trireme':'kwaeseon'):'spear';
+  const bow = sea?target:'archer';
   const guards = [[target,9,4,1,key==='kalka'?'advance':'hold',leader],[flank,7,3,0,'advance','선봉대'],[bow,8,6],[flank,5,3],[target,6,5]];
   if (id==='subutai' || key==='kleidion') guards.pop();
   if (['mohi','buZu','tongPass','bachman'].includes(key)) guards.splice(2,1);
@@ -91,14 +92,15 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const bonus = task==='hold'?alive(side):within(task==='reach'?6:8);
   const help = task==='reach'?name+' 부대가 동쪽 끝의 표시 칸에서 행동을 마치면 됩니다.':objective;
   const team = id==='zhaoyun'?['liubei','zhangfei','zhugeliang','huangzhong']:id==='lvbu'?['gaoshun','chengong','chenglian','zhangliao']:['Guard','Bow','Scout','Aid'].map(s=>id+s);
+  if (['pyHer','pyAsc','pyBen'].includes(key)) team.unshift('pyrrhusElephant');
   if (allies[key]) team.unshift(allies[key]);
   return at({
-    build:({vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
+    build:({pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
     ...(id==='shivaji' && {region:'india'}),
     title, rows, sides:[side,foe], sideNames:{[side]:era,[foe]:enemy}, focus:id,
     ...(sea && {sea,ship}), ...((map==='snow'||map==='sasuBank')&&{theme:'snow'}),
     goal:'목표: '+objective+' · '+name+' 퇴각 시 패배 · 도전: '+bonus[0].text,
-    units:[...own(side,1,[id,1,4]),...foes(foe,level,{cavalry:'기병',musket:'총병',infantry:'보병',spear:'창병',archer:'궁병',nuseon:'전선',kwaeseon:'쾌선'},guards)],
+    units:[...own(side,1,[id,1,4]),...foes(foe,level,{quinquereme:'오단노선',trireme:'삼단노선',cavalry:'기병',musket:'총병',infantry:'보병',spear:'창병',archer:'궁병',nuseon:'전선',kwaeseon:'쾌선'},guards)],
     muster:{size:[3,4],spots:[[2,3],[2,5],[1,6]],choose:pick(team.join(' '))},
     win,lose:fall(id),bonus,
     ...(['hold','reach'].includes(task)&&{victory:{title:task==='hold'?'방어 성공':'목적지 도착',verb:task==='hold'?'지켜 냄':'돌파'}}),
@@ -109,6 +111,9 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  pyHer:['pyrrhusElephant','강에서 올라온 말들이 코끼리 냄새를 맡고 고삐를 잡아당깁니다. 우리 기병도 길을 비워야 합니다.'],
+  pyAsc:['pyrrhusGuard','고향에서 함께 온 병사들이 전부 이 방패 한 장 그늘에 앉을 만큼 남았습니다.'],
+  pyArg:['pyrrhusScout','들어오는 병사도 나가는 수레도 한 문에서 얽혔습니다. 전령이 반대로 알아들었습니다!'],
   vlNight:['vladIIIScout','횃불이 옮겨 갔습니다. 저 천막도 비어 있습니다!'],
   vlLast:['vladIIIGuard','숲으로 들어간 병사들이 길을 잃었습니다. 조금만 더 깃발을 세워 두십시오.'],
   zyTian:['liubei','우리 말들이 달리는 동안 보병은 저 언덕 하나 넘기도 벅차네. 자네가 그 간격을 메워 주게.'],

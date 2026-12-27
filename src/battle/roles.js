@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "pyrrhus": [
+    "rush",
+    "독수리의 창",
+    "창끝이 열리면 나를 따르라!"
+  ],
     "vladIII": [
     "snare",
     "야습의횃불",

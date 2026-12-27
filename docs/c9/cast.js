@@ -617,5 +617,12 @@ export const cast={
   "type": "cavalry",
   "unit": "기병",
   "bio": "세 번 권좌에 오르고 두 번 쫓겨난 왈라키아 군주가 마지막 겨울을 맞는다."
+ },
+ "pyrrhus": {
+  "index": 88,
+  "name": "피로스",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "이기고 돌아올 때마다 함께 돌아올 병사가 줄어드는 에페이로스 왕의 원정."
  }
 }
