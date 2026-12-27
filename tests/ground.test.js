@@ -45,7 +45,7 @@ test('산과 숲, 강 가장자리에서 바탕이 비치고 설원에서도 물
   }
 });
 
-test('재시작 시 바닥 한 장을 재사용하며 갑판과 해상 전용 지도에는 생성하지 않는다', async t => {
+test('재시작 시 바닥 한 장을 재사용하며 해상과 갑판 지형을 구분한다', async t => {
   const canvas={getContext:()=>({putImageData(){}})};
   const before=Object.getOwnPropertyDescriptors(globalThis);
   t.after(()=>{
@@ -67,11 +67,19 @@ test('재시작 시 바닥 한 장을 재사용하며 갑판과 해상 전용 �
   const copy=structuredClone(state);
   await prepareGround(copy);
   assert.equal(groundOf(copy),canvas);
-  for (const other of [{rows:['.fm'],theme:'deck'},{rows:['ssw'],theme:''}]) {
-    await prepareGround(other);
-    assert.equal(groundOf(other),null);
-  }
+  const dry={rows:['.fm'],theme:'deck'};
+  await prepareGround(dry);
+  assert.equal(groundOf(dry),null);
   assert.equal(count,1);
+  const sea={rows:['ssw'],theme:''};
+  await prepareGround(sea);
+  assert.deepEqual(terrainLayer(sea).names,[[null,null,null]]);
+  const deck={rows:['sf.mc'],theme:'deck'};
+  await prepareGround(deck);
+  const [tiles]=terrainLayer(deck).names;
+  assert.equal(tiles[0],null);
+  assert.ok(tiles.slice(1).every(name=>name.startsWith('terrain:')));
+  assert.equal(count,3);
 });
 
 test('모든 열전의 지형 그림 이름과 바탕 크기 확인', () => {
@@ -140,5 +148,27 @@ test('가로·세로 다리와 나룻배는 물이 비치는 별도 그림이다
     const a=drawTerrain(mark,'11111111','','',true).toRGBA();
     assert.ok(a.some((v,i)=>i%4===3 && v===0));
     assert.ok(a.some((v,i)=>i%4===3 && v===255));
+  }
+});
+
+test('바다 물결은 복원해도 같고 거센 물살에는 흰 파도가 더 많다',()=>{
+  const rows=['ssww','ssww'];
+  const {width,height,data}=paint(rows);
+  assert.deepEqual(data,paint([...rows]).data);
+  const white=[0,0];
+  for(let y=0;y<height;y++) for(let x=0;x<width;x++) {
+    const k=(y*width+x)*4;
+    assert.equal(data[k+3],255);
+    if(data[k]>96) white[Number(x>=width/2)]++;
+  }
+  assert.ok(white[1]>white[0]+width*height*.02);
+});
+
+test('뱃전 바깥에만 바다를 그리고 돛과 돛대 칸은 비운다',()=>{
+  const rows=['sssss','.mfcs'];
+  const {width,height,data}=paint(rows,'deck');
+  for(let y=0;y<height;y++) for(let x=0;x<width;x++) {
+    const water=rows[Math.floor(y/GROUND_SIZE)][Math.floor(x/GROUND_SIZE)]==='s';
+    assert.equal(data[(y*width+x)*4+3],water?255:0);
   }
 });

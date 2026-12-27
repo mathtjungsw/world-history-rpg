@@ -251,7 +251,13 @@ function castle(sides) {
 }
 
 // 돛배의 갑판. 뱃머리에서 뱃고물로 길게 깐 널에 못 자국이 있다.
-const boards = (x, y) => (Math.floor(y) % 12 === 0 ? -1.7 : Math.floor(x + (Math.floor(y / 12) % 3) * 31) % 96 === 5 ? -1.5 : (cloud(x * 0.3, y * 2, 9, 6) - 0.5) * 0.9);
+function boards(x,y) {
+  const row=Math.floor(y/12), seam=(Math.floor(x)+row*35)%96;
+  if(Math.floor(y)%12===0 || seam===5) return -1.8;
+  if(Math.floor(y)%12===1) return .65;
+  if((seam===2||seam===9) && Math.floor(y)%12===6) return -2;
+  return (cloud(x*.3,y*2,9,6)-.5)*1.3+(noise(row,1,5)-.5)*.7-.35;
+}
 const DECK = {
   '.'(seed) {
     const p = new Pixels().paint(FULL, INK.sand, { tone: -0.3, detail: boards });

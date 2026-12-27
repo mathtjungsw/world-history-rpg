@@ -289,6 +289,8 @@ export function terrainLayer(state) {
   if (!layers.has(names)) {
     layers.set(names, names.map((row,y) => row.map((name,x) => {
       const mark = state.rows[y][x];
+      if ('sw'.includes(mark)) return null;
+      if (state.theme==='deck') return name;
       if ('.mfrd'.includes(mark)) return null;
       return mark === 'c' ? name : name.replace('terrain:', 'cover:');
     })));

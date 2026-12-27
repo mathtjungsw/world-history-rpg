@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 2026-12-27 전장 그래픽 리마스터 6차
+
+- 이전 단계에서 남겨둔 바다·해안·갑판을 대상으로 선정. src/art/ground.js에서 육지와 해상의 물결을 연결하고 거센 물살에 흰 파도 강조. src/art/index.js와 terrain.js에서 갑판 널과 뱃전, 돛대 분리. 규칙 및 저장 형식 유지. game.js, index.html, sw.js 갱신.
+- tests/ground.test.js 포함 선별 검사 316건 통과, 빌드 일치. 명량 전투 Chrome 390×844와 1280×800에서 격자 및 이어하기 확인. docs/sea6/에 명량, 시데, 르두타블 비교 사진 6장. 실제 기기 성능과 전체 난이도 모의전 미측정.
+
 ### 2026-12-27 전장 그래픽 리마스터 5차
 
 - src/art/fort.js, index.js, castles.js, terrain.js 및 src/render/map-view.js에서 성벽 방향과 망루·재질, 성문·개방로·돌파구, 건물 주변 포장과 음영 개선. 부대 위에 개방 턴 표시. 이동·개방 규칙 및 저장 형식 유지. game.js, index.html, sw.js 재빌드.

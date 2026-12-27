@@ -65,6 +65,12 @@ export function* groundPixels(rows,theme='') {
   const random=randomFor(rows);
   const broad=noise(width,height,115,random), patch=noise(width,height,39,random);
   const rough=noise(width,height,13,random), fine=noise(width,height,4,random);
+  // 갑판의 돛대와 돛은 육상의 산과 숲과 같은 기호를 쓴다.
+  const oceanOnly=theme==='deck' || rows.every(row=>/^[sw]+$/.test(row));
+  if(oceanOnly) {
+    yield* paintWater(rows,theme,width,data,patch,rough,fine,random,'sw');
+    return {width,height,data};
+  }
   const {maps,stride}=surroundings(rows);
   const [dark,light,earth,stone]=theme==='snow'?snow:theme==='sand'?sand:temperate;
   const grass=theme!=='snow' && theme!=='sand';
@@ -129,13 +135,16 @@ export function* groundPixels(rows,theme='') {
     yield* paintForest(rows,theme,width,data,patch,fine,random);
   if (rows.some(row=>/[rdbBnN]/.test(row)))
     yield* paintRiver(rows,theme,width,data,patch,rough,fine,random);
+  if (rows.some(row=>/[sw]/.test(row)))
+    yield* paintWater(rows,theme,width,data,patch,rough,fine,random,'sw');
   return {width,height,data};
 }
 
 // 한 전장의 지면만 보관한다. 확대나 카메라 이동에는 재생성하지 않는다.
 let current;
 export async function prepareGround(state) {
-  if (state.theme==='deck' || !state.rows.some(row=>/[.fmrdbBnN]/.test(row))) return;
+  const needed=state.theme==='deck'?/[sw]/:/[.fmrdbBnNsw]/;
+  if (!state.rows.some(row=>needed.test(row))) return;
   if (groundOf(state)) return;
   const key=state.rows.join('/');
   if (current?.key===key && current.theme===state.theme) {
@@ -312,13 +321,18 @@ export function* paintForest(rows,theme,width,data,patch,fine,random) {
 
 // 강둑은 육지와 맞닿은 쪽에서만 안으로 깎는다. 도하로는 물 위에 따로 그린다.
 export function* paintRiver(rows,theme,width,data,patch,rough,fine,random) {
+  yield* paintWater(rows,theme,width,data,patch,rough,fine,random,'rdbBnN');
+}
+
+// 강과 바다는 같은 해안선을 사용한다. 바다는 지도 전체 좌표로 긴 파도와 포말을 잇는다.
+function* paintWater(rows,theme,width,data,patch,rough,fine,random,marks) {
   const wet='rdbBnNsw';
   const bank=theme==='snow'?[182,192,181]:theme==='sand'?[204,166,107]:[154,132,86];
   const wave=noise(width,rows.length*S*4+40,11,random);
   for(let j=0;j<rows.length;j++) {
     for(let i=0;i<rows[j].length;i++) {
       const mark=rows[j][i];
-      if(!'rdbBnN'.includes(mark)) continue;
+      if(!marks.includes(mark)) continue;
       const ford=mark==='r';
       const land=(dx,dy)=>{
         const c=rows[j+dy]?.[i+dx];
@@ -335,7 +349,15 @@ export function* paintRiver(rows,theme,width,data,patch,rough,fine,random) {
         if(side && end && a<25 && h<25) gap=25-Math.hypot(25-a,25-h);
         else if(!side && !end && corners[(up?0:2)+(left?0:1)]) gap=Math.min(gap,Math.hypot(a,h));
         const c=rough(x,y),f=fine(x,y),p=patch(x,y);
-        const depth=gap-8+(c-.5)*8+(f-.5)*3+(p-.5)*6;
+        const sea=mark==='s'||mark==='w';
+        const hull=theme==='deck';
+        const depth=hull ? gap-6 : gap-8+(c-.5)*8+(f-.5)*3+(p-.5)*6;
+        if(sea) data[k+3]=255;
+        if(hull && depth<0) {
+          const rim=gap<1||gap>5?-44:gap<2?58:0;
+          data[k]=119+rim; data[k+1]=72+rim; data[k+2]=41+rim;
+          continue;
+        }
         if(depth < -5) {
           if(depth>-10 && c>.58 && f>.52 && theme!=='snow' && theme!=='sand') {
             const blade=random()*46;
@@ -355,8 +377,22 @@ export function* paintRiver(rows,theme,width,data,patch,rough,fine,random) {
         const surf=clamp(1-depth/12);
         const glint=clamp((ripple-.73)*6);
         let tone=(ripple-.5)*31+(c-.5)*16+(p-.5)*23+grain*10;
-        if(depth<1.4) tone+=50+f*45;
-        if(ford) {
+        if(depth<1.4 && !sea) tone+=50+f*45;
+        if(sea) {
+          const rapid=mark==='w';
+          const shallow=clamp(1-depth/26);
+          const swell=Math.sin(x*.084+p*5+y*.023)*3+Math.sin(x*.23+y*.08)*1.2;
+          const phase=(y+12+swell+5*c+9*p)%(rapid?12:21);
+          const foam=depth<1+f*1.6 || (depth<6 && ripple>.76);
+          let shine=tone+glint*42+shallow*12;
+          if(rapid) {
+            shine+=phase<2.5 && ripple>.36 ? 58+f*41+ripple*20 : phase<5 ? -20 : 0;
+          } else if(phase<1.5 && ripple>.53) shine+=26;
+          if(foam) shine+=41+grain*38;
+          data[k]=(rapid?28:13)+shine+shallow*21;
+          data[k+1]=(rapid?74:96)+shine+shallow*41+p*14;
+          data[k+2]=(rapid?111:142)+shine+shallow*14;
+        } else if(ford) {
           const pebble=f>.77 && c>.54;
           tone+=glint*49;
           data[k]=55+tone+surf*47+(pebble?52:0);
