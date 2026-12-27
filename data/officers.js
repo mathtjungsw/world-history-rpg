@@ -3,6 +3,782 @@
 // tactics는 전투마다 쓸 수 있는 횟수다.
 // 능력치는 level(없으면 1)일 때의 값이고, 레벨이 1 오를 때마다 growth만큼 는다.
 export const officers = {
+    "zhouyuGuard": {
+    "name": "방패대장",
+    "type": "spear",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "zhouyuBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "zhouyuScout": {
+    "name": "길잡이",
+    "type": "cavalry",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "zhouyuAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
+  "yeon": {
+    "name": "연개소문",
+    "type": "cavalry",
+    "troops": 1090,
+    "attack": 91,
+    "defense": 83,
+    "intellect": 87,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 3
+    }
+  },
+  "yeonGuard": {
+    "name": "방패대장",
+    "type": "spear",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "yeonBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "yeonScout": {
+    "name": "길잡이",
+    "type": "cavalry",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "yeonAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
+  "guiscard": {
+    "name": "로베르트 기스카르",
+    "type": "cavalry",
+    "troops": 1090,
+    "attack": 91,
+    "defense": 83,
+    "intellect": 87,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 3
+    }
+  },
+  "guiscardGuard": {
+    "name": "방패대장",
+    "type": "spear",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "guiscardBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "guiscardScout": {
+    "name": "길잡이",
+    "type": "cavalry",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "guiscardAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
+  "sunce": {
+    "name": "손책",
+    "type": "cavalry",
+    "troops": 1090,
+    "attack": 91,
+    "defense": 83,
+    "intellect": 87,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 3
+    }
+  },
+  "sunceGuard": {
+    "name": "방패대장",
+    "type": "spear",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "sunceBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "sunceScout": {
+    "name": "길잡이",
+    "type": "cavalry",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "sunceAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
+  "basilII": {
+    "name": "바실리오스 2세",
+    "type": "infantry",
+    "troops": 1090,
+    "attack": 91,
+    "defense": 83,
+    "intellect": 87,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 3
+    }
+  },
+  "basilIIGuard": {
+    "name": "방패대장",
+    "type": "spear",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "basilIIBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "basilIIScout": {
+    "name": "길잡이",
+    "type": "cavalry",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "basilIIAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
+  "shivaji": {
+    "name": "시바지",
+    "type": "cavalry",
+    "troops": 1090,
+    "attack": 91,
+    "defense": 83,
+    "intellect": 87,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 3
+    }
+  },
+  "shivajiGuard": {
+    "name": "방패대장",
+    "type": "spear",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "shivajiBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "shivajiScout": {
+    "name": "길잡이",
+    "type": "cavalry",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "shivajiAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
+  "williamI": {
+    "name": "정복왕 윌리엄",
+    "type": "cavalry",
+    "troops": 1090,
+    "attack": 91,
+    "defense": 83,
+    "intellect": 87,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 3
+    }
+  },
+  "williamIGuard": {
+    "name": "방패대장",
+    "type": "spear",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "williamIBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "williamIScout": {
+    "name": "길잡이",
+    "type": "cavalry",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "williamIAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
+  "subutaiGuard": {
+    "name": "방패대장",
+    "type": "spear",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "subutaiBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "subutaiScout": {
+    "name": "길잡이",
+    "type": "cavalry",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "subutaiAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
+  "jangbogo": {
+    "name": "장보고",
+    "type": "archer",
+    "troops": 1090,
+    "attack": 91,
+    "defense": 83,
+    "intellect": 87,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 3
+    }
+  },
+  "jangbogoGuard": {
+    "name": "방패대장",
+    "type": "spear",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "jangbogoBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "jangbogoScout": {
+    "name": "길잡이",
+    "type": "infantry",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "jangbogoAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
+  "shaka": {
+    "name": "샤카",
+    "type": "spear",
+    "troops": 1090,
+    "attack": 91,
+    "defense": 83,
+    "intellect": 87,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 3
+    }
+  },
+  "shakaGuard": {
+    "name": "방패대장",
+    "type": "spear",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "shakaBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "shakaScout": {
+    "name": "길잡이",
+    "type": "infantry",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "shakaAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
   liubang: { name: '유방', type: 'infantry', troops: 1000, attack: 70, defense: 75, intellect: 75, tactics: { heal: 2 }, growth: { troops: 60, attack: 2, defense: 3, intellect: 2 } },
   fankuai: { name: '번쾌', type: 'infantry', troops: 1100, attack: 90, defense: 80, intellect: 45, tactics: {}, growth: { troops: 60, attack: 4, defense: 2, intellect: 1 } },
   xiahouying: { name: '하후영', type: 'cavalry', troops: 900, attack: 78, defense: 72, intellect: 60, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },

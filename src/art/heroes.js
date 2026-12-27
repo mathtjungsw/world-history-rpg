@@ -3769,3 +3769,80 @@ export const HEROES = {
     flag: { ink: INK.toyotomi, edge: INK.bronze, mark: ['....##...', '....#....', '...###...', '..#####..', '..#####..', '...###...', '..#####..', '.#######.', '.#######.', '.#######.', '..#####..'] },
   },
 };
+
+// 열전 73~82. 함선에서는 같은 상반신을 축소하고 육전에서는 무기와 말까지 붙인다.
+function riverCaptain(p, cloth) {
+  face(p);
+  p.paint(ellipse(48,20,21,13),INK.hair);
+  p.paint(limb(27,24,5,67,23,4),cloth,{tone:.8});
+  p.paint(curve([[30,24],[16,16],[5,20],[19,23],[10,33],[31,28]]),cloth);
+  p.paint(ellipse(54,23,3,3),INK.bronze);
+}
+function zuluHead(p) {
+  face(p);
+  p.paint(ellipse(48,19,20,13),INK.hair);
+  p.paint(limb(28,24,3,67,23,3),INK.leather);
+  for (const x of [26,34]) p.paint(ellipse(x,13,3,12,-22),INK.cream);
+}
+function ducalHelm(p, metal) {
+  face(p);
+  p.paint(shape([[28,27],[31,15],[49,3],[65,15],[68,27]]),metal,{tone:.5});
+  p.paint(limb(28,26,2,68,26,2),INK.bronze);
+  p.paint(limb(54,25,2,55,38,2),metal,{tone:1});
+}
+const commanders = {
+  zhouyu: [INK.wu, INK.cream, riverCaptain, null, 'fan'],
+  yeon: [INK.goguryeo, INK.iron, gwanggaetoHead, INK.black, 'blade'],
+  guiscard: [INK.normans, INK.steel, ducalHelm, INK.horse, 'lance'],
+  sunce: [INK.wu, INK.rome, xiangyuHead, INK.snow, 'lance'],
+  basilII: [INK.byzantium, INK.silla, charlemagneHead, null, 'sword'],
+  shivaji: [INK.maratha, INK.maratha, baburHead, INK.snow, 'sword'],
+  williamI: [INK.normans, INK.iron, ducalHelm, INK.black, 'lance'],
+  subutai: [INK.mongol, INK.mongol, genghisHead, INK.horse, 'lance'],
+  jangbogo: [INK.silla, INK.mongol, riverCaptain, null, 'bow'],
+  shaka: [INK.zulu, INK.leather, zuluHead, null, 'short'],
+};
+for (const [id,[ink,trim,head,mount,weapon]] of Object.entries(commanders)) {
+  const shield = weapon==='short';
+  const bust = (p,team) => {
+    if (!shield) cape(p,trim);
+    body(p,team,shield?INK.leather:INK.iron);
+    p.paint(limb(34,48,3,59,65,3),trim,{tone:1});
+    p.paint(ellipse(45,55,4,4),INK.bronze);
+    head(p,trim);
+    if (shield) p.recolor(deep);
+  };
+  HEROES[id]={
+    bust,
+    draw(p,team) {
+      if (mount) {
+        horse(p,team,mount,{cloth:trim});
+        p.place(.76,2,3);
+      } else legs(p);
+      bust(p,team);
+      if (mount) {
+        p.place();
+        p.paint(limb(42,53,5,48,64,4),INK.leather).paint(ellipse(50,67,6,3),INK.black);
+      }
+      const x=mount?54:66, y=mount?48:60;
+      arm(p,team,[x-9,y-8],[x,y]);
+      if (weapon==='bow') drawnBow(p,x+4,y-4,0,{size:.78});
+      else if (weapon==='fan') {
+        for(let j=-2;j<=2;j++) p.paint(limb(x,y,1,x+6+j*5,y-19+Math.abs(j)*2,4),INK.cream,{tone:.6});
+      } else if (weapon==='sword') {
+        p.paint(limb(x,y,3,x+22,y-28,.5),INK.steel,{tone:1});
+        p.paint(limb(x-3,y-8,2,x+8,y+1,2),INK.bronze);
+      } else {
+        p.paint(limb(x-14,y+18,2,x+18,y-25,2),INK.leather);
+        p.paint(limb(x+17,y-24,weapon==='blade'?6:3,x+26,y-37,.4),INK.steel,{tone:1});
+      }
+      if (shield || id==='williamI' || id==='guiscard') {
+        p.paint(ellipse(26,57,13,24,-10),shield?INK.cream:trim);
+        p.paint(limb(23,36,2,29,78,2),shield?INK.leather:INK.bronze);
+        for(const dy of [-8,0,8]) p.paint(limb(19,57+dy,1.6,33,56+dy,1.6),ink);
+      }
+      if (shield) p.recolor(deep);
+    },
+    flag: {ink,edge:INK.bronze,dots:INK.cream,mark:['.....#.....','....###....','...##.##...','..##...##..','.##..#..##.','##..###..##','.##..#..##.','..##...##..','...##.##...','....###....','.....#.....']},
+  };
+}

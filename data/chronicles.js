@@ -1,3 +1,13 @@
+import { book as zhouyu } from './scenario-zhouyu.js';
+import { book as yeon } from './scenario-yeon.js';
+import { book as guiscard } from './scenario-guiscard.js';
+import { book as sunce } from './scenario-sunce.js';
+import { book as basilII } from './scenario-basilII.js';
+import { book as shivaji } from './scenario-shivaji.js';
+import { book as williamI } from './scenario-williamI.js';
+import { book as subutai } from './scenario-subutai.js';
+import { book as jangbogo } from './scenario-jangbogo.js';
+import { book as shaka } from './scenario-shaka.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1104,6 +1114,7 @@ export const chronicles = [
     note: '적에게 쌀을 빼앗기지 않는 법, 진 싸움에서 살아 돌아오는 법, 마침내 손에 넣은 자리를 내주는 법. 세 번의 귀향을 따라 미카와에서 에도까지 간다.',
     saveKey: 'yeoljeon-ieyasu', steps: ieyasuSteps,
   },
+  zhouyu, yeon, guiscard, sunce, basilII, shivaji, williamI, subutai, jangbogo, shaka,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';

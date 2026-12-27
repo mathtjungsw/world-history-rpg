@@ -299,6 +299,26 @@ function archer(p, team, general, branch) {
 }
 
 // 두 손으로 긴 창(사리사)을 겨누고, 작은 방패는 목에 건다.
+// 소가죽 방패, 짧은 창, 머리띠. 샤카 편 두 진영에 공통으로 사용한다.
+function nguni(p,team,general,type){
+  legs(p);
+  p.paint(curve([[32,44],[62,44],[58,65],[67,76],[29,76],[37,65]]),INK.leather);
+  p.paint(limb(33,50,3,62,65,3),team,{tone:1});
+  face(p);
+  p.paint(ellipse(47,19,20,12),INK.hair);
+  p.paint(limb(28,24,4,67,22,4),team,{tone:1});
+  if (general) p.paint(ellipse(33,11,3,10,-20),INK.cream);
+  arm(p,INK.skin,[59,50],[70,58]);
+  if (type==='archer') drawnBow(p,72,51,0,{size:.8});
+  else {
+    p.paint(limb(65,74,2,78,33,2),INK.leather);
+    p.paint(limb(78,33,4,84,16,.4),INK.steel);
+    p.paint(ellipse(29,58,14,24,-8),team);
+    for(const dy of [-11,-4,4,11]) p.paint(limb(21,58+dy,1,36,56+dy,2),INK.cream);
+    p.paint(limb(26,33,2,32,82,2),INK.leather);
+  }
+  p.recolor(deep);
+}
 function spear(p, team, general) {
   // 팔랑크스의 뒤 대열을 겹친 장창으로 표현한다.
   if (team === INK.macedon) for (const x of [44,60]) {
@@ -663,7 +683,8 @@ export function drawUnit(side, type, general, flip = false, sea = !DRAW[type], h
     return p.finish(1).shadow(48, 84, 46, 4, INK.black);
   }
   const draw = HEROES[hero]?.draw ?? drawing(INK[side], type);
-  if (draw === archer) draw(p, INK[side], general, branch);
+  if (!HEROES[hero] && ['zulu','ndwandwe'].includes(side) && ['spear','infantry','archer','healer'].includes(type)) nguni(p,INK[side],general,type);
+  else if (draw === archer) draw(p, INK[side], general, branch);
   else draw(p, INK[side], general);
   if (!HEROES[hero] && MANDE.has(INK[side])) p.recolor(deep);
   if (!HEROES[hero] && (ANDEAN.has(INK[side]) || isAztec(INK[side]))) p.recolor(weathered);

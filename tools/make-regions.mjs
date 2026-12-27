@@ -21,6 +21,7 @@ const REGIONS = [
   { id: 'easteurope', name: '동유럽', view: [10, 41, 54, 62], box: [15, 46, 50, 60], rivers: 4 },
   { id: 'americas', name: '아메리카', short: '미주', view: [-107, 2, -48, 47], box: [-105, 3, -52, 46], rivers: 3 },
   { id: 'westafrica', name: '서아프리카', tiny: '서아프', view: [-19, 3.5, 6, 21], box: [-17.5, 5, 4, 19], rivers: 5 },
+  { id: 'southafrica', name: '남아프리카', tiny: '남아프', view: [15, -36, 40, -19], box: [17, -35, 36, -22], rivers: 5 },
   { id: 'andes', name: '안데스', view: [-84, -22, -60, 2], box: [-81, -20, -64, 0], rivers: 5 },
 ];
 

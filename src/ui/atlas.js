@@ -12,7 +12,7 @@ const [WEST, EAST] = [-104, 150]; // 세계지도에서 보이는 경도
 const REACH = 32; // 누를 수 있는 가장 작은 크기. 한국처럼 작게 칠한 곳도 둘레까지 누를 수 있다.
 const WIDEST = 560;
 // 세계지도에서 지역을 칠하는 색. 이름표와 이음줄도 같은 색이다.
-const COLORS = { korea: '#6db8ff', japan: '#ff9ab0', china: '#ff6f4d', steppe: '#c9a0ff', india: '#ff9f6e', levant: '#ffd45e', mediterranean: '#55d6bb', europe: '#9bdc5a', americas: '#ffa850', westafrica: '#f0e07a', andes: '#5ce0e6', southeast: '#7de0b0', easteurope: '#8fa8ff' };
+const COLORS = { southafrica: '#eab881', korea: '#6db8ff', japan: '#ff9ab0', china: '#ff6f4d', steppe: '#c9a0ff', india: '#ff9f6e', levant: '#ffd45e', mediterranean: '#55d6bb', europe: '#9bdc5a', americas: '#ffa850', westafrica: '#f0e07a', andes: '#5ce0e6', southeast: '#7de0b0', easteurope: '#8fa8ff' };
 const SHAKES = 60; // 엉킨 이름을 떼었다가 다시 놓아 보는 횟수
 const HARDER = 480; // 이름끼리 겹친 것이 남았을 때 더 해 보는 횟수
 const TANGLED = 150 ** 2; // 선 하나가 엇갈리는 것을 150만큼 멀어지는 것과 같게 본다.
@@ -208,9 +208,10 @@ export function layoutWorld(chronicles, room, tall = Infinity) {
   const width = Math.min(room, WIDEST, tall * (EAST - WEST) / ROWS);
   const scale = width / (EAST - WEST);
   const regions = REGIONS.map((region) => ({ ...region, count: chronicles.filter((one) => regionOf(one) === region).length })).filter(({ count }) => count);
-  const size = { w: width, h: ROWS * scale };
+  const pad = Math.max(0,(335-ROWS*scale)/2);
+  const size = { w: width, h: ROWS * scale + pad*2, pad };
   const areas = regions.map(({ box: [west, south, east, north] }) =>
-    ({ x: (west - WEST) * scale, y: rowAt(north) * scale, w: (east - west) * scale, h: (rowAt(south) - rowAt(north)) * scale }));
+    ({ x: (west - WEST) * scale, y: pad + rowAt(north) * scale, w: (east - west) * scale, h: (rowAt(south) - rowAt(north)) * scale }));
   // 좁은 화면에서도 이름이 겹치지 않게 긴 지역 이름은 짧게(short) 적는다.
   // 아주 좁으면 옆에 적는 인물 수도 빼고 더 짧은 이름(tiny)을 쓴다.
   const texts = regions.map(({ name, short, tiny, count }) => (width < NAMES_ONLY ? tiny ?? short ?? name : `${short ?? name} ${count}`));
@@ -231,11 +232,13 @@ export function areaAt(areas, x, y) {
 export function layoutRegion(region, chronicles, room, tall = Infinity) {
   const width = Math.min(room, WIDEST, tall * COLS / region.rows);
   const [west, south, east, north] = region.view;
-  const size = { w: width, h: region.rows * width / COLS };
+  const height = region.rows * width / COLS;
+  const pad = region.id==='china'?Math.max(0,(430-height)/2):0;
+  const size = { w: width, h: height + pad*2, pad };
   const people = chronicles.filter((one) => regionOf(one)?.id === region.id);
   const pins = people.map((one) => ({
     x: (one.home.lon - west) / (east - west) * size.w,
-    y: (north - one.home.lat) / (north - south) * size.h,
+    y: pad + (north - one.home.lat) / (north - south) * height,
     w: labelWidth(labelOf(one)), h: width < LOW_NAMES ? LABEL : TAP, frame: { x: 0, y: 0, ...size },
   }));
   return { people, size, pins, boxes: placeLabels(pins).boxes };
@@ -255,6 +258,7 @@ function showSheet(root, { size, canvas, shapes, names }) {
     for (const [key, value] of Object.entries(values)) shape.setAttribute(key, value);
     return shape;
   }));
+  if (size.pad) Object.assign(canvas.style,{top:size.pad+'px',height:(size.h-size.pad*2)+'px'});
   sheet.append(canvas, lines, ...names);
   root.replaceChildren(sheet);
   return sheet;
@@ -310,7 +314,7 @@ const LEAD = 18; // 막대와 이름을 잇는 선이 지나갈 자리
 
 // 태어난 해 순서로 위에서 아래로 놓는다. 어느 세기든 길이가 같고, 막대는 산 동안 그대로다.
 // 이름은 한 줄로 세우고, 겹치면 서로 조금씩 밀어서 저마다 태어난 해에 되도록 가깝게 둔다.
-export function layoutTimeline(chronicles, scale = 1.1) {
+export function layoutTimeline(chronicles, scale = 1.8) {
   const start = Math.floor(Math.min(...chronicles.map(({ life }) => life[0])) / 100) * 100;
   const end = Math.ceil(Math.max(...chronicles.map(({ life }) => life[1])) / 100) * 100;
   const place = (year) => Math.round((year - start) * scale);

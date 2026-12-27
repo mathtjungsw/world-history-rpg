@@ -75,6 +75,16 @@ gustav s w 315783
 sobieski p R 992e3a
 bayinnaung p e 934525
 ieyasu s - 443675
+zhouyu f - b53837
+yeon d B 384972
+guiscard p r 933836
+sunce p w bb542c
+basilII s - 733978
+shivaji s w da7324
+williamI p b 365f86
+subutai p r 286863
+jangbogo b - 286899
+shaka p - 9e5528
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

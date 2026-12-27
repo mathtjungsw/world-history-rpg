@@ -15,6 +15,7 @@ caesar scipio|로마 공화정|sword|mail|crest|a73232|rome2|유형|검과 긴 �
 vercingetorix|갈리아|spear|cloth|cap|356c59|gaul2|유형|창과 타원형 방패를 선택했다. 문양은 창작이다.
 belisarius|동로마|bow|scale|cone|763668|byzantine|추정|6세기 동로마군의 궁수를 대표로 삼았다. 장비 구성은 여러 시대의 자료를 단순화했다.
 charlemagne|프랑크|spear|cloth|cone|325999|frank|유형|군역 규정에 보이는 창과 방패를 선택했다. 투구 재질은 특정하지 않았다.
+guiscard williamI|노르만|spear|mail|cone|435694|carol europe|추정|사슬갑옷과 원뿔형 투구에 긴 창을 들었다. 방패의 색과 무늬는 창작이다.
 richard|서유럽 십자군|sword|mail|cone|aa3734|carol europe|추정|사슬갑옷과 검 위주로 구성했다. 후대 전신 판금갑옷은 쓰지 않았다.
 jeanne|백년전쟁기 프랑스|sword|plate|visor|34569c|plate2|유형|15세기 유럽 판금갑옷을 반영한 중무장 병사다. 잔 다르크 개인의 갑옷 복원은 아니다.
 charles5 gustav|근세 유럽 보병|gun|coat|brim|784741|musk|추정|화승총을 든 보병이다. 17세기 자료를 참고한 공통 표현으로, 16세기 총기와 세부 차이가 있다.
@@ -24,14 +25,14 @@ nelson|영국 해군|liner|coat|cap|254678|nelson|유형|트라팔가르 해전�
 guanyiwu|춘추시대 제나라|spear|scale|cap|995535|china|유물|주대 청동 창날을 참고했다. 몸통 갑옷은 재질을 단정하지 않았다.
 baiqi|전국시대 진나라|spear|scale|cap|414960|qin2 china|추정|청동 창날을 선택했다. 백기보다 뒤인 진시황릉 출토 무기는 비교 자료로만 사용했다.
 liubang xiangyu hanxin huoqubing|초한전쟁 · 전한|cross|scale|cap|903c35|han|추정|한대 쇠뇌의 방아쇠 유물을 참고했다. 초한전쟁까지의 소급과 활몸 크기는 추정이다.
-caocao liubei guanyu zhugeliang|후한 말 · 삼국|cross|scale|cap|28688a|han|추정|쇠뇌병을 대표로 골랐다. 한대 출토품을 참고했고 각 세력의 복식과 문양은 창작이다.
+zhouyu sunce caocao liubei guanyu zhugeliang|후한 말 · 삼국|cross|scale|cap|28688a|han|추정|쇠뇌병을 대표로 골랐다. 한대 출토품을 참고했고 각 세력의 복식과 문양은 창작이다.
 liuyu yangsu lishimin guoziyi|남북조 · 수 · 당|spear|scale|cone|94393b|china2|추정|당대 무장 묘용의 갑옷 실루엣을 참고했다. 앞선 시기의 병사도 공통 양식으로 단순화했다.
 yuefei|남송|cross|scale|cone|285f72|east2|유형|송대 쇠뇌병을 선택했다. 대형 공성 쇠뇌와 구분해 휴대용으로 그렸다.
 zhuyuanzhang qijiguang|명|spear|scale|brim|934237|ming2|추정|명대 보병의 창을 선택했다. 척계광 시대의 자료를 초기 명군에도 제한적으로 적용했다.
 nurhaci|후금|rider|scale|cone|a95d2c|ming|추정|만주 기마궁수의 외형을 공통 기병으로 표현했다. 후대 청대 자료와 구분한다.
 liyuanhao aguda xiuge|서하 · 금 · 요|rider|scale|cone|633c77|liao mong|추정|요대 출토 화살과 기마궁술 자료를 참고했다. 서하와 금의 마구는 추정이다.
-genghis timur|몽골 · 티무르|rider|cloth|cap|29746a|mong|추정|기마궁술을 중심으로 그렸다. 티무르 군대의 복식은 몽골과 구별할 근거가 더 필요하다.
-gwanggaeto eulji gimyusin gyebaek|고구려 · 신라 · 백제|bow|scale|cone|385888|korea korea2|추정|활과 갑옷을 조합했다. 신라 철갑 유물을 다른 두 나라의 갑옷과 동일하다고 보지는 않는다.
+subutai genghis timur|몽골 · 티무르|rider|cloth|cap|29746a|mong|추정|기마궁술을 중심으로 그렸다. 티무르 군대의 복식은 몽골과 구별할 근거가 더 필요하다.
+yeon jangbogo gwanggaeto eulji gimyusin gyebaek|고구려 · 신라 · 백제|bow|scale|cone|385888|korea korea2|추정|활과 갑옷을 조합했다. 신라 철갑 유물을 다른 두 나라의 갑옷과 동일하다고 보지는 않는다.
 wanggeon gyeonhwon ganggamchan yiseonggye|후삼국 · 고려 · 조선 건국기|bow|cloth|brim|22597e|korea2|추정|활을 중심으로 그렸다. 모자와 옷은 여러 왕조를 아우르는 간략한 표현이다.
 yisunsin|조선 수군|panok|cloth|cap|26427a|turtle|유형|판옥선의 상부 구조와 갑판을 강조했다. 포와 군기의 수는 축약했다.
 nobunaga hashiba ieyasu|일본 전국시대|match|scale|brim|573775|japan|유형|화승총을 든 아시가루를 선택했다. 총신과 삿갓 형태는 축약했다.
@@ -39,8 +40,11 @@ saladin baibars|아이유브 · 맘루크|sword|mail|wrap|18695d|islam|추정|�
 suleiman|오스만|sword|mail|wrap|973333|islam|유형|사슬과 보강판을 쓰던 군대 중 사슬갑옷 검병을 선택했다. 예니체리 총병과 구분했다.
 abumuslim|호라산|spear|cloth|wrap|403849|abbas persia|추정|봉기군의 나무 무기 기록도 있다. 여기서는 동이란의 방패 자료와 창을 조합한 추정 병사를 그렸다.
 chandragupta|마우리아|bow|linen|wrap|a95722|india|유형|고대 인도 보병의 긴 활을 참고했다. 활의 실제 길이는 화면에 맞춰 줄였다.
+shivaji|마라타|sword|cloth|wrap|da7324|india2 rocket|추정|서인도 기병의 검과 두건을 선택했다. 자료의 연대가 다르므로 복식의 색과 장식을 단정하지 않는다.
 babur krishnadevaraya|무굴 초기 · 비자야나가라|sword|mail|wrap|955b21|islam india2|추정|검과 방패를 든 병사다. 후대 무굴 갑옷은 비교 자료이며 남인도 복식은 추가 검토 대상이다.
 lakshmibai|19세기 인도 잔시|sword|cloth|wrap|ac5028|rocket|추정|인도 탈와르의 휜 날을 참고했다. 소장품은 손잡이만 19세기이며 잔시군의 실물은 아니다.
+basilII|중세 동로마|sword|mail|cone|733978|byzantine carol|추정|중세 검과 사슬갑옷의 조합을 택했다.
+shaka|줄루|spear|cloth|band|9e5528|zulu|추정|짧은 창과 머리띠를 강조했다. 색상과 의복은 각색이다.
 sundiata|말리|bow|cloth|cap|965327|mal2|추정|서아프리카 군대의 활을 참고했다. 순디아타 시대의 복식과 색은 확인되지 않아 단순화했다.
 jayavarman|크메르|spear|linen|band|9b481e|khmer|유형|바욘 부조의 창과 방패를 든 병사를 참고했다. 상의와 문양은 창작이다.
 tranhungdao|대월 쩐 왕조|boat|cloth|cap|923936|viet|추정|바익당강 수전의 배를 골랐다. 선형과 노의 수는 소형 목선으로 단순화했다.

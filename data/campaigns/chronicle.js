@@ -1,0 +1,128 @@
+import { at, own, foes, pick, beat, fall, within, alive, weaken } from '../battles/army.js';
+import { adapted, oral, record, note } from '../stories/lines.js';
+import { jianglingRear } from '../battles/liubei/jing.js';
+
+// 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
+const enemyBonus = {
+  crossing: 2.75, moling: 2, wan: 4.5, xunyang: 8.75, jiangxia: 7, chibi: 8.5, yiling: 9, jiangling: 8,
+  sasu: 2,
+  civitate: 0.75, bari: 2, palermo: 1.75, dyrrhachium: 0.75,
+  niuzhu: 0.5, shen: 1.5, quA: 0, kuaiji: 0.25, huanzu: 0,
+  trajan: 1.5, abydos: 1, kleidion: 2,
+  pratapgad: 0.75, panhala: 2, pune: 0.5, surat: 6.25,
+  valDunes: 0.75, hastings: -1, exeter: 0,
+  georgia: 2.75, kalka: -1, sanFeng: 0.5, mohi: 2.5,
+  cheonghae: 3, convoy: 3,
+  gqokli: 2.5, mhlatuze: 2.75,
+};
+
+const maps = {
+  pass: 'mmm...mmm.mm mm...mmm...m m..f...f..mm ...m........ ......f..... .f...m...... m...ff..m... mmm....mm..m m..mmm...mmm',
+  grove:'ff..f..ff... .f...ff...ff ...f..ff.... .f..f....ff. ......f....f ...f....f... f....f...... ..fff..ff..f ff...ff...ff',
+  hill:'mm...f...mmm .mm....f.... .....mm...f. ...f......f. .....f...... f..m....f... .....ff..... m...m.....mm mm..ff..f..m',
+  ridge:'....ff..mmmm ..ff....mm.. ....m....f.. ..f....f.... ....f....... ..f...ff.... ...mm....... .ff.....m..f m....f...mmm',
+  coast:'..f...m..f.. ....m....ff. .f....f..... .....f...f.. ............ ...f....f... ............ ..sss....sss ssssssssssss',
+  fort:'mm..f...ff.. .......cccc. ..f....c.... ....f....... .......c.... ....f....... .f.....c.... .......cccc. .mmm..f...ff',
+  snow:'m...ff.....m ..f....f.... .....f....f. .......f.... ..f......... ....f..f.... .......f.... ...f....ff.. mm...f....mm',
+  river:'....rr...ff. .f...rr..... .....r...ff. ..f.....f... .....rr..... ...f..r..... ............ ..ff.rr..ff. ....rr...f..',
+  ford:'...rr....m.. ..f.rr....ff .....rr..... ............ ...f...r.... ......rr.... ..f......... ....rr...ff. m..rr.....m.',
+  sea:'..sssssss... .ssssssssss. ssssssssssss ssssssssssss ssssssssssss ssssssssssss ssssssssssss .ssssssssss. ..sssssssss.',
+  fire:'.sssssss.... sssssssssss. ssssssssssss ssssssssssss ssssssssssss ssssssssssss ssssssssssss ..ssssssssss ...ssssssss.',
+  strait:'...ssssss... ..ssssssss.. ssssssssssss ssssssssssss ssssssssssss ssssssssssss ssssssssssss ..ssssssss.. ....ssss....',
+};
+const scenes = { sea:'sea', strait:'moonSea', fire:'fireSea', pass:'cliff', hill:'frontier', snow:'snow', coast:'sea', river:'river', ford:'river', wall:'night', fort:'night', ridge:'cliff', grove:'village' };
+
+// 같은 전역을 다른 인물의 시점에서 볼 때도 이미 등록된 장수를 쓴다.
+const allies = {
+  crossing:'sunce', moling:'sunce', wan:'sunce', xunyang:'sunce',
+  jiangxia:'huanggai', chibi:'huanggai', jiangling:'ganning',
+  niuzhu:'zhouyu', quA:'zhouyu', huanzu:'zhouyu', georgia:'jebe', kalka:'jebe',
+};
+const titles = {
+  sasu:'방효태 본진', shen:'태사자 일행', jiangling:'조인의 본진', chibi:'조조의 기함',
+  hastings:'해럴드의 군기', kalka:'선발대 본진', kleidion:'목책 수비대', pune:'숙소 경비대',
+  pratapgad:'비자푸르 본진', dyrrhachium:'황제의 본진', cheonghae:'두목의 배',
+};
+function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
+  const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
+  const sea = ['sea','fire','strait'].includes(map);
+  const ship = id==='jangbogo'?'kwaeseon':'nuseon';
+  const foe = id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const level = index*2+2;
+  const leader = titles[key] ?? (sea?'기함':'지휘대');
+  const count = key==='abydos'||key==='convoy'?3:4;
+  const target = sea?'nuseon':'infantry';
+  const flank = sea?'kwaeseon':'spear';
+  const bow = sea?'nuseon':'archer';
+  const guards = [[target,9,4,1,key==='kalka'?'advance':'hold',leader],[flank,7,3,0,'advance','선봉대'],[bow,8,6],[flank,5,3],[target,6,5]];
+  if (id==='subutai' || key==='kleidion') guards.pop();
+  if (key==='mohi') guards.splice(2,1);
+  if ((index && task!=='hold' && !['kalka','mohi'].includes(key)) || key==='exeter') guards.push([bow,9,2]);
+  if (task==='hold' && key==='exeter') guards.push([target,8,5]);
+  if (key==='sasu'||key==='hastings') guards.push(['cavalry',10,5]);
+  if (key==='pune'||key==='surat') guards[2][0]='musket';
+  if (key==='georgia'||key==='mohi') guards.at(-1)[0]='cavalry';
+  if (['wan','xunyang','yiling','jiangling'].includes(key)) guards.push(['archer',8,4],['spear',4,5]);
+  if (key==='crossing') guards.push(['archer',8,4],['cavalry',4,5]);
+  if (key==='kalka') guards.push(['spear',8,5]);
+  if (key==='convoy') guards.push(['kwaeseon',5,5]);
+  const first = target+'-1', second = flank+'-1';
+  const goals = {
+    pair:[leader+' 및 선봉대 격파',beat(first,second)],
+    strike:[leader+' 격파',beat(first)],
+    reach:['동쪽 끝 표시 칸 도착',[{type:'reach',unit:id,cells:[[11,3],[11,4],[11,5]]}]],
+    hold:[count+'턴 버티거나 적 전멸',[{type:'after',turn:count},{type:'rout',side:foe}]],
+  };
+  const [objective,win] = goals[task];
+  const bonus = task==='hold'?alive(side):within(task==='reach'?6:8);
+  const help = task==='reach'?name+' 부대가 동쪽 끝의 표시 칸에서 행동을 마치면 됩니다.':objective;
+  const team = ['Guard','Bow','Scout','Aid'].map(s=>id+s);
+  if (allies[key]) team.unshift(allies[key]);
+  return at({
+    build:({guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
+    ...(id==='shivaji' && {region:'india'}),
+    title, rows, sides:[side,foe], sideNames:{[side]:era,[foe]:enemy}, focus:id,
+    ...(sea && {sea,ship}), ...(map==='snow'&&{theme:'snow'}),
+    goal:'목표: '+objective+' · '+name+' 퇴각 시 패배 · 도전: '+bonus[0].text,
+    units:[...own(side,1,[id,1,4]),...foes(foe,level,{cavalry:'기병',musket:'총병',infantry:'보병',spear:'창병',archer:'궁병',nuseon:'전선',kwaeseon:'쾌선'},guards)],
+    muster:{size:[3,4],spots:[[2,3],[2,5],[1,6]],choose:pick(team.join(' '))},
+    win,lose:fall(id),bonus,
+    ...(['hold','reach'].includes(task)&&{victory:{title:task==='hold'?'방어 성공':'목적지 도착',verb:task==='hold'?'지켜 냄':'돌파'}}),
+    turns:[{turn:1,talk:[{...note(help),by:id}]},{turn:map==='fire'?3:2,talk:[adapted(id,cry)],
+      effects:map==='fire'?[weaken(.65,first,second)]:key==='kleidion'?[weaken(.8,first)]:[]}],
+  },Math.max(1,level-3),enemyBonus[key]);
+}
+
+// 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
+const exchanges = {
+  crossing:['sunce','네 집에서 처음 지도를 펼치던 날이 생각나나? 잔으로 눌러 둔 자리가 바로 이 나루였지.'],
+  chibi:['huanggai','조조에게 항복을 청하는 글을 보냈소. 불붙인 배를 몰고 가는 일도 내가 맡겠소.'],
+  jiangling:['ganning','이릉에서 날 구하러 왔던 사람이오. 오늘은 내가 그대 앞에 서겠소.'],
+  sasu:['yeonScout','평양 쪽 봉화는 아직 꺼지지 않았습니다. 사수에 나온 당군의 진영이 길게 늘어졌습니다.'],
+  bari:['guiscardGuard','바다로 눈을 돌릴 때마다 수평선에서 돛이 하나씩 더 솟습니다.'],
+  niuzhu:['zhouyu','자네 아버지 때부터 군량 장부를 쓰던 이가 왔네. 빈 장부를 건네기가 부끄럽더군.'],
+  trajan:['basilIIScout','마차가 바위 틈에 끼었습니다. 뒤에서는 벌써 화살이 날아옵니다!'],
+  panhala:['shivajiGuard','저희가 뒤를 맡겠습니다. 성에 닿거든 포성으로 알려 주십시오.'],
+  hastings:['williamIGuard','공작님! 뒤쪽에서 벌써 바닷가로 말을 돌립니다. 공작님이 쓰러졌답니다!'],
+  kalka:['jebe','정찰대가 마지막 깃발까지 세고 왔다. 저들이 건너온 길이 꼬박 하루 거리야.'],
+  cheonghae:['jangbogoBow','대장님, 작은 배 아래서 뭔가 움직입니다. 쏘아도 되겠습니까?'],
+  gqokli:['shakaScout','물이 거의 떨어졌습니다. 아래로 내려가는 발자국이 자꾸 늘어납니다.'],
+};
+// 각 장은 고정 ID, 전투명, 지형, 임무, 상대, 사료 요약, 독백, 전장 대사 순서다.
+export function chronicle(info, source, intro, chapters, ending) {
+  const say = text=>adapted(info.id,text);
+  const [name,text,voice,question,a,yes,b,no] = intro;
+  const steps = [{id:'opening',name,lines:[
+    record(source,null,text,{scene:({jangbogo:'moonSea',guiscard:'sea',zhouyu:'river',yeon:'night',williamI:'night',sunce:'river',subutai:'frontier',shivaji:'cliff',basilII:'alps'})[info.id]??'village'}),say(voice),
+    adapted(null,question,{choices:[{text:a,reply:[say(yes)]},{text:b,reply:[say(no)]}]}),
+  ]}];
+  for (const [index,chapter] of chapters.entries()){
+    const [id,title,map,,,summary,line] = chapter;
+    const tell = id==='gqokli'?oral:record;
+    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(source,null,summary,{scene:scenes[map]});
+    steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[adapted(...exchanges[id])]:[]),say(line)]},
+      {id,name:title,battle:field(info,chapter,index)});
+  }
+  steps.push({id:'farewell',name:ending[0],lines:[adapted(null,ending[0],{scene:'night'}),say(ending[2]),record(source,null,ending[1])]});
+  return {...info,steps};
+}

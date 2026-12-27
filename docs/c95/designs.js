@@ -64,6 +64,16 @@ gustav cocked fork blond 37583e fair 녹색 군모와 황금빛 턱수염
 sobieski fur moustache brown 9d4450 fair 자주색 모자와 긴 콧수염
 bayinnaung temple moustache black b28b30 bronze 층을 쌓은 금관과 붉은 테
 ieyasu rays moustache black ad7f30 tan 넓은 금빛 잎 장식과 짧은 콧수염
+zhouyu tails none black b53837 fair 두건과 흰 부채
+yeon helm fork black 384972 tan 검은 투구와 갈라진 수염
+guiscard cheek full blond 933836 fair 볼가리개와 금발의 수염
+sunce helm none black bb542c tan 붉은 술과 젊은 얼굴
+basilII crown full brown 733978 fair 자주색 관과 짙은 수염
+shivaji wrap point black da7324 bronze 주황 두건과 뾰족한 수염
+williamI cheek short brown 365f86 fair 코가리개와 짧은 수염
+subutai fur short black 286863 bronze 털테와 굵은 눈썹
+jangbogo tails moustache black 286899 tan 바다빛 머리띠와 콧수염
+shaka rays none black 9e5528 dark 흰 깃과 가죽 띠
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

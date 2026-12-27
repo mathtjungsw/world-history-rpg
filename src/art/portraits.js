@@ -564,6 +564,219 @@ const DRAW = {
 
 const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR, ...SULEIMAN, ...BELISARIUS, ...TIMUR, ...TRANHUNGDAO, ...BABUR, ...HIDEYOSHI, ...NELSON, ...THUTMOSE, ...LAKSHMIBAI, ...GUANYIWU, ...CYRUS, ...CHANDRAGUPTA, ...CHARLEMAGNE, ...ZHUYUANZHANG, ...SUNDIATA, ...PACHACUTI, ...ASHURBANIPAL, ...JAYAVARMAN, ...SHAPUR, ...YUEFEI, ...SUVOROV, ...BAIQI, ...NURHACI, ...HUOQUBING, ...QIJIGUANG, ...LIUYU, ...GUOZIYI, ...LIYUANHAO, ...AGUDA, ...YANGSU, ...XIUGE, ...SURENA, ...ABUMUSLIM, ...KRISHNADEVARAYA, ...ITZCOATL, ...CHARLES5, ...BAIBARS, ...GUSTAV, ...SOBIESKI, ...BAYINNAUNG };
 
+import { person as campaignPerson } from './portraits-goryeo.js';
+import { pagri as campaignWrap } from './portraits-timur.js';
+import { folded as headcloth } from './portraits-caocao.js';
+for (const [id,[book,rank]] of Object.entries({
+  "zhouyuGuard": [
+    0,
+    1
+  ],
+  "zhouyuBow": [
+    0,
+    2
+  ],
+  "zhouyuScout": [
+    0,
+    3
+  ],
+  "zhouyuAid": [
+    0,
+    4
+  ],
+  "yeon": [
+    1,
+    0
+  ],
+  "yeonGuard": [
+    1,
+    1
+  ],
+  "yeonBow": [
+    1,
+    2
+  ],
+  "yeonScout": [
+    1,
+    3
+  ],
+  "yeonAid": [
+    1,
+    4
+  ],
+  "guiscard": [
+    2,
+    0
+  ],
+  "guiscardGuard": [
+    2,
+    1
+  ],
+  "guiscardBow": [
+    2,
+    2
+  ],
+  "guiscardScout": [
+    2,
+    3
+  ],
+  "guiscardAid": [
+    2,
+    4
+  ],
+  "sunce": [
+    3,
+    0
+  ],
+  "sunceGuard": [
+    3,
+    1
+  ],
+  "sunceBow": [
+    3,
+    2
+  ],
+  "sunceScout": [
+    3,
+    3
+  ],
+  "sunceAid": [
+    3,
+    4
+  ],
+  "basilII": [
+    4,
+    0
+  ],
+  "basilIIGuard": [
+    4,
+    1
+  ],
+  "basilIIBow": [
+    4,
+    2
+  ],
+  "basilIIScout": [
+    4,
+    3
+  ],
+  "basilIIAid": [
+    4,
+    4
+  ],
+  "shivaji": [
+    5,
+    0
+  ],
+  "shivajiGuard": [
+    5,
+    1
+  ],
+  "shivajiBow": [
+    5,
+    2
+  ],
+  "shivajiScout": [
+    5,
+    3
+  ],
+  "shivajiAid": [
+    5,
+    4
+  ],
+  "williamI": [
+    6,
+    0
+  ],
+  "williamIGuard": [
+    6,
+    1
+  ],
+  "williamIBow": [
+    6,
+    2
+  ],
+  "williamIScout": [
+    6,
+    3
+  ],
+  "williamIAid": [
+    6,
+    4
+  ],
+  "subutaiGuard": [
+    7,
+    1
+  ],
+  "subutaiBow": [
+    7,
+    2
+  ],
+  "subutaiScout": [
+    7,
+    3
+  ],
+  "subutaiAid": [
+    7,
+    4
+  ],
+  "jangbogo": [
+    8,
+    0
+  ],
+  "jangbogoGuard": [
+    8,
+    1
+  ],
+  "jangbogoBow": [
+    8,
+    2
+  ],
+  "jangbogoScout": [
+    8,
+    3
+  ],
+  "jangbogoAid": [
+    8,
+    4
+  ],
+  "shaka": [
+    9,
+    0
+  ],
+  "shakaGuard": [
+    9,
+    1
+  ],
+  "shakaBow": [
+    9,
+    2
+  ],
+  "shakaScout": [
+    9,
+    3
+  ],
+  "shakaAid": [
+    9,
+    4
+  ]
+})) {
+  const metal = [INK.bronze, INK.iron, INK.steel, INK.silver, INK.iron][rank];
+  const plain = book === 9 || rank === 4;
+  const hat = book === 9 ? (p, team) => {
+    hairline(p,29);
+    p.paint(limb(25,30,3,71,30,3), team);
+    if (!rank) p.paint(ellipse(60,17,4,14,20),INK.cream);
+  } : book === 5 ? campaignWrap({cloth:null,gem:INK.bronze})
+    : plain || book === 8 || rank === 2 ? headcloth(null) : (p,t)=>warHelmet(p,t,metal);
+  ALL[id] = campaignPerson({
+    frame:[19+(book+rank)%4,72+rank,10+(book+2*rank)%4],
+    skin:book===9?INK.mahogany:book===5?INK.umber:INK.skin,
+    brow:1.6-rank*.25, nose:10+book%3, open:rank===1?3:4,
+    beard:!rank && [2,4,5].includes(book)?1:null, lip:rank===1||(!rank&&[1,8].includes(book))?2:null,
+    wear:plain?robe:(p,t)=>armor(p,t,metal), hat,
+  });
+}
 export const PORTRAITS = Object.keys(ALL);
 
 // Portrait age is a gallery illustration, never a level or a historical date.

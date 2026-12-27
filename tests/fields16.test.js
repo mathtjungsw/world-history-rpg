@@ -23,10 +23,14 @@ test('열전별 전투 연결, 장식 재사용, 화공 시점, 원본 지형 �
     assert.equal(frames[0],frames[1]);
     battle.turn=3;
     paint();
-    assert.equal(frames[1]!==frames[2],['redCliff','wuchao'].includes(id));
+    assert.equal(frames[1]!==frames[2],style.ignite===3);
     if(style.ignite)assert.ok(data.turns.find(e=>e.turn===style.ignite));
     assert.deepEqual(battle.rows,data.rows);
     count++;
   }
-  assert.equal(count,19);
+  assert.equal(count,20);
+  assert.equal(fields.zhouyu.chibi.ignite,3);
+  assert.equal(fields.caocao.chibi.ignite,1);
+  assert.equal(fields.liubei.redCliff.ignite,3);
+  assert.equal(fields.caocao.wuchao.ignite,3);
 });

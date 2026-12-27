@@ -1,6 +1,7 @@
 // 열전과 전투 ID를 함께 사용한다. 아래 그림은 전투 자료의 사건을 표현한 장식이다.
 const mud = {kind:'waterloo'};
 export const fields = {
+  zhouyu:{chibi:{kind:'fireboats',ignite:3,naval:true}},
   caocao:{
     chibi:{kind:'fireboats',ignite:1}, guanduSiege:{kind:'towers'},
     wuchao:{kind:'stores',ignite:3}, changban:{kind:'flight'}

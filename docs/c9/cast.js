@@ -505,5 +505,75 @@ export const cast={
   "type": "infantry",
   "unit": "보병",
   "bio": "이마가와의 볼모로 자라 노부나가와 손잡은 미카와의 주인. 참고 기다려 1603년 에도 막부를 열었다."
+ },
+ "zhouyu": {
+  "index": 72,
+  "name": "주유",
+  "type": "archer",
+  "unit": "궁병",
+  "bio": "적벽에서 조조를 막아 낸 동오의 대도독. 음악에도 밝았고 서른여섯에 죽었다."
+ },
+ "yeon": {
+  "index": 73,
+  "name": "연개소문",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "평양성 안에서 권력을 쥔 사람이 성 밖 사수에서 맞은 겨울."
+ },
+ "guiscard": {
+  "index": 74,
+  "name": "로베르트 기스카르",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "남쪽 끝의 작은 영지를 발판으로 바다 건너 황제에게 도전한다."
+ },
+ "sunce": {
+  "index": 75,
+  "name": "손책",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "빌린 병사로 출발해 강동을 얻고 스무 살도 안 된 동생에게 맡긴다."
+ },
+ "basilII": {
+  "index": 76,
+  "name": "바실리오스 2세",
+  "type": "infantry",
+  "unit": "보병",
+  "bio": "패주를 겪은 황제가 다시 그 산길을 돌아온다."
+ },
+ "shivaji": {
+  "index": 77,
+  "name": "시바지",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "산성 사이를 달리던 기병이 자기 이름으로 관을 쓴다."
+ },
+ "williamI": {
+  "index": 78,
+  "name": "정복왕 윌리엄",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "어린 공작을 쫓던 말발굽이 해협 건너 왕국까지 이어진다."
+ },
+ "subutai": {
+  "index": 79,
+  "name": "수부타이",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "대장장이 집안에서 난 몽골의 으뜸 장군. 중국에서 헝가리까지 수십 나라의 땅에서 싸웠다."
+ },
+ "jangbogo": {
+  "index": 80,
+  "name": "장보고",
+  "type": "archer",
+  "unit": "궁병",
+  "bio": "사람이 팔려 가던 물길을 지키기 위해 완도에 진을 세운다."
+ },
+ "shaka": {
+  "index": 81,
+  "name": "샤카",
+  "type": "spear",
+  "unit": "창병",
+  "bio": "구전 속 언덕과 강을 따라 줄루 왕국이 커지는 과정을 걷는다."
  }
 }

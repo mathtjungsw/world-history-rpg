@@ -1,4 +1,5 @@
 export const sources={
+ "zulu":"https://www.ulwaziprogramme.org/shaka/",
  "carol": "https://www.metmuseum.org/essays/arms-and-armor-in-medieval-europe",
  "liao": "https://sites.asiasociety.org/arts/liao/pdf/stbo_intro.pdf#page=1",
  "rocket": "https://www.metmuseum.org/art/collection/search/24328",
