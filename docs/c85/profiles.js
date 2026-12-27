@@ -25,7 +25,7 @@ nelson|영국 해군|liner|coat|cap|254678|nelson|유형|트라팔가르 해전�
 guanyiwu|춘추시대 제나라|spear|scale|cap|995535|china|유물|주대 청동 창날을 참고했다. 몸통 갑옷은 재질을 단정하지 않았다.
 baiqi|전국시대 진나라|spear|scale|cap|414960|qin2 china|추정|청동 창날을 선택했다. 백기보다 뒤인 진시황릉 출토 무기는 비교 자료로만 사용했다.
 liubang xiangyu hanxin huoqubing|초한전쟁 · 전한|cross|scale|cap|903c35|han|추정|한대 쇠뇌의 방아쇠 유물을 참고했다. 초한전쟁까지의 소급과 활몸 크기는 추정이다.
-zhouyu sunce caocao liubei guanyu zhugeliang lvbu|후한 말 · 삼국|cross|scale|cap|28688a|han|추정|쇠뇌병을 대표로 골랐다. 한대 출토품을 참고했고 각 세력의 복식과 문양은 창작이다.
+zhouyu sunce caocao liubei guanyu zhugeliang lvbu zhaoyun|후한 말 · 삼국|cross|scale|cap|28688a|han|추정|쇠뇌병을 대표로 골랐다. 한대 출토품을 참고했고 각 세력의 복식과 문양은 창작이다.
 liuyu yangsu lishimin guoziyi|남북조 · 수 · 당|spear|scale|cone|94393b|china2|추정|당대 무장 묘용의 갑옷 실루엣을 참고했다. 앞선 시기의 병사도 공통 양식으로 단순화했다.
 yuefei|남송|cross|scale|cone|285f72|east2|유형|송대 쇠뇌병을 선택했다. 대형 공성 쇠뇌와 구분해 휴대용으로 그렸다.
 zhuyuanzhang qijiguang|명|spear|scale|brim|934237|ming2|추정|명대 보병의 창을 선택했다. 척계광 시대의 자료를 초기 명군에도 제한적으로 적용했다.

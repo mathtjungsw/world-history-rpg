@@ -89,6 +89,7 @@ yungwan p B 296181
 gangisik s - 853934
 naresuan p e b89232
 lvbu h r 9d2538
+zhaoyun p w 547ea9
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

@@ -12,6 +12,7 @@ import { book as yungwan } from './scenario-yungwan.js';
 import { book as gangisik } from './scenario-gangisik.js';
 import { book as naresuan } from './scenario-naresuan.js';
 import { book as lvbu } from './scenario-lvbu.js';
+import { book as zhaoyun } from './scenario-zhaoyun.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1123,6 +1124,7 @@ export const chronicles = [
   gangisik,
   naresuan,
   lvbu,
+  zhaoyun,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';

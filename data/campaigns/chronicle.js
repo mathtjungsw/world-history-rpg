@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  zyTian: 0.25, zyBo: 0, zyChang: 0, zyWest: -1, zyHan: 0, zyJi: 1.5,
   lbYang: 1.5, lbChang: 3, lbYan: 3.5, lbPu: 2.75, lbDing: 3.75, lbJu: 3, lbAmbush: 4.5, lbXiapi: 3.5, lbHao: 4.5, lbXun: 4.5, lbZang: 6, lbFinal: 5.5,
   nrSittaung: 6.5, nrCapital: 15.25, nrSarai: 8, nrLongvek: 9, nrPegu: 12, nrToungoo: 7.25,
   ykRetreat: 1.75, ykWinter: 0.5, ykPath: 3.25, ykGate: 3.5,
@@ -51,7 +52,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const foe = key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
   const count = key==='abydos'||key==='convoy'?3:4;
@@ -66,6 +67,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if (key==='sasu'||key==='hastings') guards.push(['cavalry',10,5]);
   if (['pune','surat','suratAgain','dindori'].includes(key)) guards[2][0]='musket';
   if (['lbYang','lbPu','lbDing','lbXun','lbFinal'].includes(key)) guards.push(['cavalry',10,5]);
+  if (key==='zyChang'||key==='zyHan') guards.push(['cavalry',10,5]);
   if (id==='naresuan') {
     guards[2][0]='musket';
     if (key==='nrLongvek') guards.push(['spear',8,4]);
@@ -86,7 +88,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const [objective,win] = goals[task];
   const bonus = task==='hold'?alive(side):within(task==='reach'?6:8);
   const help = task==='reach'?name+' 부대가 동쪽 끝의 표시 칸에서 행동을 마치면 됩니다.':objective;
-  const team = id==='lvbu'?['gaoshun','chengong','chenglian','zhangliao']:['Guard','Bow','Scout','Aid'].map(s=>id+s);
+  const team = id==='zhaoyun'?['liubei','zhangfei','zhugeliang','huangzhong']:id==='lvbu'?['gaoshun','chengong','chenglian','zhangliao']:['Guard','Bow','Scout','Aid'].map(s=>id+s);
   if (allies[key]) team.unshift(allies[key]);
   return at({
     build:({guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
@@ -99,12 +101,15 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
     win,lose:fall(id),bonus,
     ...(['hold','reach'].includes(task)&&{victory:{title:task==='hold'?'방어 성공':'목적지 도착',verb:task==='hold'?'지켜 냄':'돌파'}}),
     turns:[{turn:1,talk:[{...note(help),by:id}]},{turn:map==='fire'?3:2,talk:[adapted(id,cry)],
-      effects:map==='fire'?[weaken(.65,first,second)]:key==='kleidion'?[weaken(.8,first)]:[]}],
+      effects:map==='fire'?[weaken(.65,first,second)]:key==='zyHan'?[weaken(.75,second)]:key==='kleidion'?[weaken(.8,first)]:[]}],
   },Math.max(1,level-3),enemyBonus[key]);
 }
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  zyTian:['liubei','우리 말들이 달리는 동안 보병은 저 언덕 하나 넘기도 벅차네. 자네가 그 간격을 메워 주게.'],
+  zyWest:['zhangfei','자네 몫의 배를 따로 묶어 두었네. 강주에서 갈라지면 성도에서 다시 만나세.'],
+  zyJi:[null,'군량을 실은 수레가 하나씩 고개를 넘었다. 한참을 기다려도 마지막 수레에서는 바퀴 소리가 나지 않았다.'],
   lbYan:['chenglian','장군의 말이 워낙 빨라 발굽 소리를 놓치면 흙먼지를 따라가야 합니다.'],
   lbAmbush:['chengong','길가에 버린 곡식이 너무 많습니다. 조조가 그토록 넉넉할 리 없어요.'],
   lbZang:['gaoshun','장군께서 직접 나서셨다가 빈손으로 돌아오시면 세상이 어떻게 보겠습니까.'],
