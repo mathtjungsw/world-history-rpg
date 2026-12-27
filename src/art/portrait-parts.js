@@ -53,6 +53,8 @@ export function armor(p, team, metal) {
 
 // 얼굴. wide는 볼 너비, chin은 턱 끝 높이, jaw는 턱 너비다.
 export function head(p, ink, { wide = 21, chin = 73, jaw = 10 } = {}) {
+  if(p.age==='young'){chin-=1.6;jaw*=.87;wide-=.6}
+  if(p.age==='elder'){chin+=.8;jaw+=.8}
   p.paint(limb(48, 62, 9.5, 48, 76, 10.5), ink, { tone: -0.9 });
   p.paint(ellipse(48 - wide, 49, 4, 7), ink).paint(ellipse(48 + wide, 49, 4, 7), ink, { tone: -0.5 });
   for (const side of [-1, 1]) p.paint(ellipse(48 + side * (wide + 0.8), 49, 1.6, 4), ink, { tone: -0.9, edge: false });
@@ -77,9 +79,20 @@ const flat = { edge: false };
 
 // brow: 눈썹 바깥쪽이 올라간 정도, open: 눈 높이, thick: 눈썹 굵기
 export function features(p, ink, { brow = 1, open = 4, thick = 2, mouth = 'calm', nose = 11, lash = false } = {}) {
+  if(p.age==='young'){open+=.85;thick*=.83;nose-=.7}
+  if(p.age==='elder'){open=Math.max(2,open-.8);brow-=.35}
+  if(p.expression==='resolve'){brow=1.85;mouth='frown';open=Math.max(2,open-.55);thick+=.5}
+  if(p.expression==='smile'){brow=-.48;mouth='smile';open=Math.max(2,open-.65)}
+
   for (const side of [-1, 1]) {
     const x = 48 + side * 10;
     const out = (dx) => x + side * dx; // 얼굴 바깥쪽이 +다
+    if(p.age==='elder'){
+      stroke(p,ink,-1.65,[out(3),50],[out(5.5),49.7],[out(7.3),50.6],.52);
+      stroke(p,ink,-1.3,[out(-3),52],[out(.5),53],[out(4.4),52],.55);
+      stroke(p,ink,-1.6,[out(-4),57],[out(-2),59.5],[out(-1),63],.64);
+      stroke(p,ink,-1.2,[out(-8),36],[out(-4),35],[out(0),35.6],.48);
+    }
     const mid = 46 + open * 0.52;
     const almond = curve([[out(-4.8), mid + 0.9], [out(-2), 45.8], [out(1.8), 45.6], [out(5), mid - 0.3], [out(2.2), 46 + open], [out(-2), 46 + open]]);
     const inside = (px, py) => Math.abs((px - x) / 4.9) ** 2.2 + Math.abs((py - mid) / (open / 2 + 0.3)) ** 2.2 < 1;

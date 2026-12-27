@@ -159,7 +159,7 @@ function pixelsOf(name) {
   if (kind === 'flag') return drawFlag(a, Number(b)||0);
   if (kind === 'person') return drawPerson(a);
   if (kind === 'scene') return drawScene(a);
-  return drawPortrait(a, b);
+  return drawPortrait(a, b, c, d);
 }
 
 // 도트 한 칸을 times×times로 쪼개 그린다.

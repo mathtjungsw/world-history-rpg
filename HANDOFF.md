@@ -1,8 +1,15 @@
 # 세계사 열전 인수인계
 
+## 전장 14차 · 장수 초상화와 인물 도감 완료
+
+[모바일 전후 비교](docs/ui14/). 장수 도감 → 주인공 초상화에서 미영입 인물도 확인. 전장 모습과 복식 검색, 청년·중년·노년과 기본·결의·미소. 연령은 게임용 상상도이며 실제 나이, 레벨, 저장에 연결하지 않는다. 대화의 느낌표 끝 대사에는 결의 표정을 쓴다. 다음은 15차 시나리오와 대화 연출.
+
+Codex. src/art의 초상화 모듈, src/app.js, src/ui/album-screen.js·story-screen.js, 생성본, style.css, docs/ui14 및 tests/portrait14.test.js. 72명 × 9개 조합 비교와 도감·편성 관련 테스트 14건 통과. 모바일 초상 전환, 검색, 편성 소개에서 복귀와 전투 진입 확인. 전장 모습은 C9.5 기본 자세다.
+
+
 ## 전장 13차 · 전투 화면과 시작 화면 완료
 
-[모바일 전후 비교](docs/ui13/). 목재와 금속 메뉴, 양피지 정보창, 장수 초상 명령창, 병력 눈금과 이동 범위, 결과 보고. 시작 화면은 별빛과 범선, 앱 아이콘은 책과 나침반으로 변경했다. 다음은 14차 장수 초상화와 인물 도감.
+[모바일 전후 비교](docs/ui13/). 목재와 금속 메뉴, 양피지 정보창, 장수 초상 명령창, 병력 눈금과 이동 범위, 결과 보고. 시작 화면은 별빛과 범선, 앱 아이콘은 책과 나침반으로 변경했다. 다음은 15차 시나리오와 대화 연출.
 
 Codex. style.css, src/art/dusk.js, src/ui/command.js·battle-screen.js, src/render/map-view.js·readability.js, icons와 tools/make-icons.mjs, 앱 설치 파일과 빌드 산출물, tests/command.test.js·pwa.test.js. npm run icons 후 npm run build, check-build. 관련 테스트 40건 통과. 출전 명단 인물 소개 및 복귀와 전투 진입 확인. 저장 형식·전투 판정 유지.
 

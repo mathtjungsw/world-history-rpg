@@ -18,7 +18,7 @@ import { createBattleScreen } from './ui/battle-screen.js';
 import { regionOf, showRegion, showTimeline, showWorld } from './ui/atlas.js';
 import { showChoices } from './ui/choices.js';
 import { createMusterScreen } from './ui/muster-screen.js';
-import { FILTERS, findPeople, albumCards, drawWhenSeen, showBiography, showProfile } from './ui/album-screen.js';
+import { openPortraits, FILTERS, findPeople, albumCards, drawWhenSeen, showBiography, showProfile } from './ui/album-screen.js';
 import { createStoryScreen } from './ui/story-screen.js';
 
 const NO_STORAGE = '이 브라우저에서는 진행이 저장되지 않아요. 창을 닫으면 처음부터 시작해요.';
@@ -356,10 +356,15 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       <progress aria-label="주인공 영입 진행률"></progress>
       <p></p>
       <div class="album-search">
-        <input type="search" aria-label="도감 검색" placeholder="이름 · 열전 · 병과 검색">
+        <input type="search" aria-label="도감 검색" placeholder="이름 · 열전 · 병과 · 복식">
         <select aria-label="도감 정렬"><option value="book">열전순</option><option value="name">이름순</option></select>
         <button type="button">초기화</button>
       </div><output></output>`;
+    const gallery=document.createElement('button');
+    gallery.className='open-portraits';
+    gallery.textContent='주인공 초상화';
+
+    panel.append(gallery);
     const el = key => panel.querySelector(key);
     const count = books.length - pending.length;
     el('strong').textContent = '주인공 영입  ' + count + ' / ' + books.length;
@@ -385,6 +390,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       prefs.query = input.value;
       prefs.order = sort.value;
       const found = findPeople(pool, officers, prefs.query, prefs.order);
+      const first=prefs.query.trim()?found.find(one=>books.some(book=>book.id===one.id)):null;
+      gallery.onclick=()=>openPortraits(profile,books,bios,first?.id);
       el('output').textContent = found.length ? found.length + '명 표시 중' :
         input.value ? '검색 결과가 없어요.' : filter === 'pending' ? '모든 주인공을 영입했어요.' : '아직 이 분류에 등록된 인물이 없어요.';
       const cards = albumCards(found, { officers, books, open, grouped: sort.value === 'book' && filter !== 'pending' });

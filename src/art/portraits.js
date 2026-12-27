@@ -1,3 +1,4 @@
+import {kits} from '../../docs/c9/kits.js';
 import { INK } from './palette.js';
 import { Pixels, curve, ellipse, limb, shape } from './pixels.js';
 import { strands, tuft, background, robe, armor, head, features, moustache, hairline, warHelmet } from './portrait-parts.js';
@@ -565,10 +566,32 @@ const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALE
 
 export const PORTRAITS = Object.keys(ALL);
 
-export function drawPortrait(officer, side) {
+// Portrait age is a gallery illustration, never a level or a historical date.
+const steelHair = INK.hair.map((rgb,i)=>rgb.map((v,k)=>Math.round(v*.24+INK.silver[i][k]*.76)));
+const heraldry=new Map();
+function banner(h){
+  if(!heraldry.has(h.id)){
+    const base=[1,3,5].map(i=>parseInt(h.color.slice(i,i+2),16));
+    heraldry.set(h.id,[.24,.46,.76,1,1.35,1.7].map(f=>base.map(v=>Math.min(255,Math.round(f*v)))));
+  }
+  return heraldry.get(h.id);
+}
+export function drawPortrait(officer, side, age='adult', expression='normal') {
   const p = new Pixels({ mirror: side !== 'han' });
   const bust = new Pixels({ mirror: side !== 'han' });
-  background(p, INK[side]);
+  const hero=kits.get(officer);
+  bust.age=age;
+  bust.expression=expression;
+  background(p,hero?banner(hero):INK[side]);
   ALL[officer](bust, INK[side]);
+  if(age==='elder'){
+    for(let i=0;i<bust.ink.length;i++){
+      if(bust.ink[i]!==INK.hair)continue;
+      const x=i%bust.size/bust.fine,y=Math.floor(i/bust.size)/bust.fine;
+      // Keep eyelashes and pupils dark.
+      if(y>43&&y<54&&Math.abs(x-48)<17)continue;
+      bust.ink[i]=steelHair;
+    }
+  }
   return p.over(bust.finish(1));
 }

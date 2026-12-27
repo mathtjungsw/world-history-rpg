@@ -1,3 +1,5 @@
+import {kits} from '../../docs/c9/kits.js';
+import {pilots,field} from '../../docs/c95/faces.js';
 import { skillOf, skillNote } from '../battle/signature.js';
 import { assignment } from '../battle/corps.js';
 import { unitNote, rangeText } from '../battle/discipline.js';
@@ -88,7 +90,7 @@ export function findPeople(list, officers, query, order) {
   const name = one => one.name ?? officers[one.id].name;
   const found = list.filter(one => {
     const type = officers[one.id]?.type;
-    return !term || [name(one), TYPES[type]?.name, type && !one.pending && albumClass(one, type), one.book.name,
+    return !term || [name(one), pilots[one.id], TYPES[type]?.name, type && !one.pending && albumClass(one, type), one.book.name,
       ...one.seen.map(place => place.book.name)].some(text => text && norm(text).includes(term));
   });
   const byName = (a,b) => name(a).localeCompare(name(b),'ko');
@@ -174,9 +176,9 @@ export function profileOf(one, officers, owned, bios) {
 }
 
 // 편성 화면에서는 도감 기록을 바꾸지 않고 해당 인물의 소개만 읽는다.
-export function showBiography({ dialog, art, name, marks, facts }, unit, bios) {
+export function showBiography({ dialog, art, name, marks, facts }, unit, bios,settings) {
   dialog.classList.remove('met');
-  fillArt(art, portraitName(unit), 112);
+  portraitControls(dialog,art,unit,settings);
   name.textContent = unit.name;
   marks.replaceChildren();
   dialog.querySelector('.xp-meter')?.remove();
@@ -185,13 +187,13 @@ export function showBiography({ dialog, art, name, marks, facts }, unit, bios) {
   const text = document.createElement('dd');
   text.textContent = bios[unit.officer] || '아직 등록된 인물 소개가 없어요.';
   facts.replaceChildren(term, text);
-  dialog.showModal();
+  if(!dialog.open)dialog.showModal();
   facts.parentElement.scrollTop = 0;
 }
 
 export function showProfile({ dialog, art, name, marks, facts }, one, officers, owned, bios) {
   dialog.classList.toggle('met', !one.owned);
-  fillArt(art, portraitName({ officer: one.id, side: one.side }), 112);
+  portraitControls(dialog,art,{officer:one.id,side:one.side});
   name.textContent = one.name ?? officers[one.id].name;
   marks.replaceChildren(...marksOf(one).map((text) => {
     const mark = document.createElement('li');
@@ -211,4 +213,69 @@ export function showProfile({ dialog, art, name, marks, facts }, one, officers, 
   if (one.owned) marks.after(experienceMeter(unitOf(one, officers, owned)));
   if (!dialog.open) dialog.showModal();
   facts.parentElement.scrollTop = 0;
+}
+
+
+function portraitControls(dialog,art,unit,settings={}){
+  art.setAttribute('aria-label',(unit.name??kits.get(unit.officer)?.name??'인물')+' 초상화');
+  art.removeAttribute('aria-hidden');
+  dialog.querySelector('.portrait-tools')?.remove();
+  dialog.querySelector('.hero-nav')?.remove();
+  const base=portraitName(unit);
+  if(!base.startsWith('portrait:')){fillArt(art,base,112);return}
+  const tools=document.createElement('div');
+  tools.className='portrait-tools';
+  let {age='adult',expression='normal'}=settings;
+  const paint=()=>fillArt(art,age==='adult'&&expression==='normal'?base:base+':'+age+':'+expression,144);
+  function group(title,values,selected,change){
+    const row=document.createElement('div');
+    row.setAttribute('role','group');row.setAttribute('aria-label',title);
+    for(const [value,label] of Object.entries(values)){
+      const button=document.createElement('button');
+      button.type='button';button.textContent=label;
+      button.setAttribute('aria-pressed',value===selected);
+      button.onclick=()=>{
+        for(const other of row.children)other.setAttribute('aria-pressed',other===button);
+        change(value);Object.assign(settings,{age,expression});paint();
+      };
+      row.append(button);
+    }
+    tools.append(row);
+  }
+  group('나이',{young:'청년',adult:'중년',elder:'노년'},age,v=>age=v);
+  group('표정',{normal:'기본',resolve:'결의',smile:'미소'},expression,v=>expression=v);
+  const note=document.createElement('small');
+  note.textContent='나이와 표정은 게임용 상상도예요.';
+  tools.append(note);
+  if(kits.has(unit.officer)){
+    const row=document.createElement('aside');
+    const sprite=field({officer:unit.officer},2);
+    sprite.setAttribute('aria-label','전장 모습');
+    const text=document.createElement('span');
+    text.textContent=pilots[unit.officer];
+    row.append(sprite,text);tools.append(row);
+  }
+  dialog.querySelector('#profile-marks').after(tools);
+  paint();
+}
+
+export function openPortraits(profile,books,bios,start){
+  const settings={};
+  const heroes=books.filter(b=>kits.has(b.id)).sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+  const nav=document.createElement('div');
+  nav.className='hero-nav';
+  nav.innerHTML='<button type="button" aria-label="이전 인물">‹</button><select aria-label="주인공 선택" id="hero-pick"></select><button type="button" aria-label="다음 인물" id="next-hero">›</button>';
+  const [prev,pick,next]=nav.children;
+  for(const h of heroes)pick.add(new Option(h.name,h.id));
+  function show(){
+    const h=heroes[pick.selectedIndex];
+    showBiography(profile,{officer:h.id,name:h.name,side:h.side},bios,settings);
+    profile.art.before(nav);
+    profile.art.setAttribute("aria-label",h.name+" 초상화");
+    profile.facts.parentElement.scrollTop=0;
+  }
+  const move=step=>{pick.selectedIndex=(pick.selectedIndex+heroes.length+step)%heroes.length;show()};
+  prev.onclick=()=>move(-1);next.onclick=()=>move(1);pick.onchange=show;
+  pick.value=heroes.find(h=>h.id===start)?.id??heroes[0].id;
+  show();
 }

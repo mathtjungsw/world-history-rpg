@@ -55,14 +55,17 @@ export function createStoryScreen({ people, elements, onMenu }) {
     if (log.open) log.close();
     entries.replaceChildren();
   }
-  const portraitOf = (by) => portraitName({ officer: by, side: people[by].side });
+  const portraitOf = ({by,text}) => {
+    const mood=/[!！]$/.test((text??'').trim())?':adult:resolve':'';
+    return portraitName({officer:by,side:people[by].side})+mood;
+  };
 
   // 다음 줄에서 바뀌는 배경과 초상화를 읽는 동안 미리 그려 둔다.
   function warmNext() {
     const wanted = [];
     for (const line of current.lines.slice(current.at + 1, current.at + 4)) {
       if (line.scene) wanted.push([`scene:${line.scene}`, SCENE_SIZE]);
-      if (people[line.by]) wanted.push([portraitOf(line.by), screenPixels(speaker.clientWidth || 100)]);
+      if (people[line.by]) wanted.push([portraitOf(line), screenPixels(speaker.clientWidth || 100)]);
     }
     warmArt(wanted);
   }
@@ -94,7 +97,7 @@ export function createStoryScreen({ people, elements, onMenu }) {
     speaker.hidden = !person;
     name.textContent = person?.name ?? '';
     if (person) {
-      fillArt(speaker, portraitOf(now.by), speaker.clientWidth);
+      fillArt(speaker, portraitOf(now), speaker.clientWidth);
       speaker.setAttribute('aria-label', `${person.name} 초상화`);
     }
     source.textContent = now.from ? now.from.filter(Boolean).join(' · ') : '';

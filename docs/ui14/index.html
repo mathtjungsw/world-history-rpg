@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>장수 도감 비교 · 세계사 열전</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1621;color:#ffe7bc;font:15px system-ui,sans-serif}main{max-width:480px;margin:auto}nav{position:sticky;top:0;padding:6px;background:#0c1621}div,header{display:flex;align-items:center;gap:5px;justify-content:space-between}header{margin:4px 4px 9px}a{color:#ffdd95}button{font:inherit;background:#1b3843;color:#ecf4ef;border:1px solid #466371;height:44px;border-radius:6px;flex:1;padding:0;font-size:14px}button[aria-pressed=true]{background:#ffdb96;color:#2d2115}img{width:100%;display:block;height:auto}footer{padding:12px;line-height:1.6}
+</style>
+<main><nav><header><strong>장수 도감 · 전후 비교</strong><a href="../../">게임 열기</a></header>
+<div><button>13차</button><button>14차</button><button>청년</button><button>중년</button><button>노년</button></div></nav>
+<img alt="장수 도감" width="390" height="844">
+<footer>제갈량의 청년·중년·노년은 게임용 상상도예요. 본편의 장수 도감에서 주인공 초상화를 눌러 72명을 살펴보세요.</footer></main>
+<script>
+const names=['album-old','album-new','young-new','hero-new','elder-new']
+const image=document.querySelector('img'),buttons=Array.from(document.querySelectorAll('button'))
+let current=1,start
+function show(i){
+ current=i
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ image.alt=(i>1?'제갈량 ':'장수 도감 ')+buttons[i].textContent
+ image.src=names[i]+'.png'
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(i))
+image.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null
+image.ontouchend=e=>{
+ if(!start||e.touches.length||window.visualViewport?.scale>1)return
+ const dx=e.changedTouches[0].clientX-start.clientX
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)*2)show((current+(dx<0?1:4))%5)
+}
+show(location.hash==='#hero'?3:1)
+</script></html>

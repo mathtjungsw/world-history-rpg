@@ -1163,3 +1163,32 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
   #battle #command:has(p:not([hidden])) .order-unit:not([hidden]){display:none}
   #battle #command p{max-height:clamp(62px,15dvh,92px);padding:3px 6px;font-size:13px;line-height:1.2}
 }
+
+/* 14차 인물 도감 */
+#title[data-layout=album] .card{background:linear-gradient(145deg,#152e39,#101924 50%);color:#fff2d7}
+#title[data-layout=album] .album-tools{border:1px solid #987748;background:linear-gradient(115deg,#253942,#142832);border-radius:8px}
+#title[data-layout=album] .open-portraits{width:100%;height:44px;margin-top:7px;border:1px solid #d4b172;color:#ffe3aa;background:linear-gradient(#235055,#103034)}
+#title[data-layout=album] .open-portraits::before{content:"✦";margin-right:9px}
+#title[data-layout=album] .tile{background:linear-gradient(150deg,#304550,#192832);border:1px solid #a28a60;border-radius:7px;height:auto}
+#title[data-layout=album] .tile strong{overflow-wrap:anywhere;color:#ffebbc;line-height:1.36}
+#title[data-layout=album] .tile.met canvas,#profile.met #profile-art{filter:none;opacity:1}
+#title[data-layout=album] .tile canvas{border-radius:50%;border:2px solid #d1ad73;box-shadow:0 0 0 2px #0a1a22}
+#profile,#profile.met{width:min(470px,96vw);background:linear-gradient(155deg,#193540,#101d27 73%);border:1px solid #d8ad67;padding:14px}
+#profile .profile-body{overscroll-behavior:contain;padding:2px 4px 6px}
+#profile #profile-art{width:144px;height:144px;border:2px solid #f6cb81;border-radius:50%;box-shadow:0 0 0 3px #805e36,0 8px 18px #07151d}
+#profile #profile-name{color:#ffe3ad;overflow-wrap:anywhere;font-size:23px;line-height:1.35;margin:10px auto 4px}
+#profile #profile-marks:empty{display:none}
+#profile .portrait-tools>div,#profile .hero-nav{display:flex;gap:5px;margin:6px 0}
+#profile .hero-nav{margin:0 0 16px}
+#profile .hero-nav button{width:44px;font-size:24px}
+#profile .hero-nav select{flex:1;min-width:0;background:#101f2a;color:#ffebc4;border:1px solid #897558;border-radius:5px;padding:0 6px;font:inherit}
+#profile .portrait-tools button,#profile .hero-nav button{background:#233945;color:#f4ead4;border:1px solid #516671;height:41px;min-width:0;padding:0}
+#profile .portrait-tools button{flex:1;font-size:15px}
+#profile .portrait-tools button[aria-pressed=true]{background:#ffda91;border-color:#ffe0a9;color:#38250f;font-weight:700}
+#profile .portrait-tools small{color:#bccdd3;font-size:13px}
+#profile .portrait-tools aside{display:flex;align-items:center;gap:10px;text-align:left;color:#ffe3ac;font-size:14px;line-height:1.45;border-block:1px solid #796644;margin:10px auto;padding:3px 4px}
+#profile aside canvas{width:68px;height:68px;flex:none;image-rendering:pixelated}
+#profile dt{color:#ffdb8b;border-left:3px solid #c79d60;padding-left:8px;margin:17px 0 5px}
+#profile dd{line-height:1.6;overflow-wrap:anywhere;word-break:keep-all}
+#profile dt:first-child+dd{background:linear-gradient(120deg,#f9e9c5,#e7cfa4);padding:12px;color:#332317;border-radius:5px}
+@media(max-height:620px){#profile #profile-art{width:92px;height:92px}#profile .hero-nav{margin-bottom:9px}}
