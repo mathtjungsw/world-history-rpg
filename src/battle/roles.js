@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "tecumseh": [
+    "volley",
+    "숲의일제사격",
+    "나무 사이로 신호를 보내라!"
+  ],
     "shingen": [
     "pincer",
     "풍림화산",

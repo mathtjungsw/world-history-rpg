@@ -3,6 +3,87 @@
 // tactics는 전투마다 쓸 수 있는 횟수다.
 // 능력치는 level(없으면 1)일 때의 값이고, 레벨이 1 오를 때마다 growth만큼 는다.
 export const officers = {
+    "tecumseh": {
+    "name": "테쿰세",
+    "type": "musket",
+    "troops": 1090,
+    "attack": 91,
+    "defense": 83,
+    "intellect": 87,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 3
+    }
+  },
+  "tecumsehGuard": {
+    "name": "호위대장",
+    "type": "infantry",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "tecumsehBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "tecumsehScout": {
+    "name": "길잡이",
+    "type": "musket",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "tecumsehAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
     "leonidas": {
     "name": "레오니다스 1세",
     "type": "spear",

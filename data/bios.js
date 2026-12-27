@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "tecumseh": "쇼니 출신으로 여러 원주민 공동체의 토지와 자치를 지키려 연합을 추진했다.",
+  "tecumsehGuard": "테쿰세 휘하의 호위대장. 몸으로 길목을 지키는 가상의 지휘관이다.",
+  "tecumsehBow": "테쿰세 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "tecumsehScout": "테쿰세 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "tecumsehAid": "테쿰세 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "leonidas": "페르시아군에 맞서 테르모필레의 좁은 길을 지킨 스파르타 왕.",
   "leonidasGuard": "레오니다스 1세 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "leonidasBow": "레오니다스 1세 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

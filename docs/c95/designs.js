@@ -97,6 +97,7 @@ bruce crown short brown 285689 fair 푸른 전포와 짧은 갈색 수염
 leonidas helm full black 9a3231 tan 청동 투구와 붉은 망토
 tupacInca sun none black a44631 bronze 태양 장식과 붉은 직물
 shingen horn moustache black 962f35 tan 흰 장식털과 붉은 투구
+tecumseh band none black 753289 bronze 붉은 머리띠와 어깨에 두른 천
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

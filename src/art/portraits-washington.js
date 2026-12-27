@@ -122,6 +122,12 @@ Object.assign(EXTRA, {
 });
 
 export const WASHINGTON = {
+  tecumseh: man({skin:INK.tan,frame:[21,76,12],brow:1.8,open:4,thick:3,nose:14,extra:'ears',hair:'hair',hat:'scarfed:rome',wear:'blanket:nations:cream'}),
+  tecumsehGuard: man({skin:INK.tan,frame:[23,75,13],brow:1.6,open:3,nose:12,hair:'hair',hat:'bare:long',wear:'blanket:leaf:cream'}),
+  tecumsehBow: man({skin:INK.tan,frame:[19,72,10],brow:1.1,open:5,nose:10,hair:'hair',hat:'scarfed:cream',wear:'blanket:rome:leaf'}),
+  tecumsehScout: man({skin:INK.tan,frame:[20,74,12],brow:1.7,open:4,nose:13,hair:'hair',hat:'bare:long',wear:'coat:leather:cream'}),
+  tecumsehAid: man({skin:INK.tan,frame:[22,76,14],brow:.5,open:3,nose:12,hair:'silver',hat:'scarfed:leaf',wear:'blanket:leather:rome'}),
+
   frederick: man({frame:[20,76,11],skin:INK.pale,brow:1.4,open:5,nose:15,thick:3,extra:'star',hair:'silver',hat:'tricorn:black',wear:'coat:prussia:rome'}),
   frederickGuard: man({frame:[22,74,12],brow:1.1,open:3,nose:11,hair:'sandy',hat:'tricorn:cream',wear:'coat:prussia:cream'}),
   frederickBow: man({frame:[23,77,15],brow:1.9,open:4,nose:12,hair:'silver',hat:'tricorn:rome',wear:'coat:prussia:rome'}),
