@@ -8,7 +8,7 @@ nader|아프샤르 왕조|gun|cloth|cap|ac3831|islam|추정|총과 천으로 된
 tecumseh|쇼니 연합|gun|cloth|band|753289|us|추정|천으로 된 옷과 머리띠, 교역으로 얻은 총을 조합했다.
 washington|북미 대륙군|gun|coat|tricorne|274c79|us|유형|머스킷과 군복을 입은 대륙군 보병. 부대마다 달랐던 피복을 한 가지로 줄였다.
 bolivar|남아메리카 독립군|gun|coat|shako|345486|bol|추정|독립군 총병을 골랐다. 모자와 군복 색은 특정 연대의 복원이 아니다.
-thutmose|이집트 신왕국|bow|linen|band|31878a|egypt|유물|신왕국 활을 기준으로 가벼운 옷차림의 궁수를 그렸다. 전차병과 보병의 장비를 분리했다.
+thutmose ramesses|이집트 신왕국|bow|linen|band|31878a|egypt|유물|신왕국 활을 기준으로 가벼운 옷차림의 궁수를 그렸다. 전차병과 보병의 장비를 분리했다.
 ashurbanipal|신아시리아|bow|scale|cone|894526|assy|유형|궁성 부조에 등장하는 공성전 궁수를 참고했다. 작은 갑옷 조각의 재료는 단정하지 않았다.
 cyrus|아케메네스 페르시아|spear|cloth|cap|79395f|byz persia|추정|창과 방패를 든 보병으로 표현했다. 후대 페르시아 자료의 장식을 줄여 적용했다.
 surena shapur|파르티아 · 사산조|rider|coat|cap|93404b|par|유형|두 왕조에 공통으로 보이는 기마 전통을 궁기병으로 표현했다. 중장창기병은 별도 병과다.

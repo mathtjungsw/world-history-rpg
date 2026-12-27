@@ -39,6 +39,7 @@ import { book as alpArslan } from './scenario-alpArslan.js';
 import { book as yoshitsune } from './scenario-yoshitsune.js';
 import { book as masamuneD } from './scenario-masamuneD.js';
 import { book as themistocles } from './scenario-themistocles.js';
+import { book as ramesses } from './scenario-ramesses.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1177,6 +1178,7 @@ export const chronicles = [
   yoshitsune,
   masamuneD,
   themistocles,
+  ramesses,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';

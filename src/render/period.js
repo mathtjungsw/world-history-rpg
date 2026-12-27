@@ -7,7 +7,7 @@ import { pose } from '../../docs/c6/motion.js';
 // A campaign supplies the date. In mixed armies, faction-specific equipment takes priority.
 const nile = {
   kemet:['linen','wig'], kadesh:['linen','braid'], canaan:['linen','braid'],
-  mitanni:['bronze','cone'], shasu:['cloth','wrap'],
+  hatti:['bronze','cone'], mitanni:['bronze','cone'], shasu:['cloth','wrap'],
 };
 const hues = {
   linen:['#8f7054','#d9c49b','#fff4d5'], bronze:['#794127','#bc7436','#ffd077'],
@@ -29,7 +29,7 @@ const tones = {
   warm:['#713a27','#c78150','#ffce88'], light:['#944632','#e49c64','#ffdc9d'],
 };
 export function clothing(book,side,r,ally,general){
-  const egypt = book==='thutmose' && Object.hasOwn(nile,side);
+  const egypt = ['thutmose','ramesses'].includes(book) && Object.hasOwn(nile,side);
   const key = ally || egypt ? book : bySide[side] ?? book;
   const row = lookup.get(key);
   if(!row) return null;

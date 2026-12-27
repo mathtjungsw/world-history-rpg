@@ -151,6 +151,7 @@ export const SIDES = {
   kemet: { name: '이집트' }, // 기원전 15세기의 이집트. 클레오파트라 때의 이집트(egypt)와는 차림이 다르다
   kadesh: { name: '카데시' },
   canaan: { name: '가나안' }, // 전투마다 sideNames에 도시의 이름을 적는다
+  hatti: { name: '히타이트' },
   mitanni: { name: '미탄니' },
   shasu: { name: '샤수' },
   herd: { name: '코끼리 떼' },

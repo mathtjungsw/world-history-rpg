@@ -116,6 +116,7 @@ alpArslan b r 276b73
 yoshitsune p w 324677
 masamuneD p w 263859
 themistocles p - 276595
+ramesses b v 205b99
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

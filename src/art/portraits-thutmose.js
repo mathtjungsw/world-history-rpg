@@ -158,6 +158,11 @@ const E = (more) => person({ skin: T, ...more, over: more.over ? both(kohl, more
 export const THUTMOSE = {
   // ---- 이집트
   // 데이르 엘바하리 조각상의 부드러운 얼굴과 매부리코. 싸움터의 푸른 관
+  ramesses: E({frame:[22,75,12],brow:1.2,open:4,nose:16,thick:3,under:reins,wear:linen(T,INK.cream,collar()),hat:warCrown}),
+  ramessesGuard: E({frame:[22,74,12],brow:1.1,open:3,nose:12,under:hideShield,wear:linen(T),hat:wig({long:50})}),
+  ramessesBow: E({frame:[20,71,10],brow:.5,open:5,nose:13,wear:linen(T),hat:wig({long:61,band:INK.rome})}),
+  ramessesScout: E({frame:[19,73,9],brow:1.6,open:4,nose:12,under:reins,wear:scaled(INK.leather,INK.kemet),hat:wig({long:52,band:INK.cream})}),
+  ramessesAid: E({frame:[21,74,13],brow:.6,open:4,nose:15,under:scroll,wear:linen(T),hat:wig({long:64}),over:wrinkles}),
   thutmose: E({ frame: [20, 73, 10], brow: 0.4, open: 5, thick: 2, mouth: 'smile', nose: 14, under: khopesh, wear: scaled(INK.bronze, INK.kemet, collar()), hat: warCrown }),
   tjaneni: E({ frame: [18, 74, 8], brow: -0.4, open: 5, thick: 1, nose: 12, under: scroll, wear: linen(T), hat: wig({ long: 58 }) }),
   thutyG: E({ frame: [21, 75, 12], brow: 0.8, open: 3, thick: 3, mouth: 'smile', nose: 13, chin: 2, under: staff, wear: linen(T, INK.cream, collar([INK.rome, INK.kemet, INK.bronze])), hat: wig({ long: 70, band: INK.bronze, wide: 1 }), over: wrinkles }),

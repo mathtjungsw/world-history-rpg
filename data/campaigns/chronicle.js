@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  rrSher: 4.75, rrCamp: 9, rrTurn: 7.5, rrJer: 10.5, rrDap: 9, rrAgain: 9.5,
   tmMar: 4.75, tmOne: 3.5, tmTwo: 0, tmThree: 0.75, tmSal: -0.75, tmAnd: 9.5,
   dmSoma: 0.5, dmOde: 0.75, dmNih: 0.75, dmBridge: 0.5, dmKori: 1.5, dmSuri: 0.5, dmSuka: 0.5, dmShiro: 1, dmMatsu: 2.5, dmDom: 0.75, dmTen: 1.5,
   myUji: 3.5, myMiku: 1.25, myIchi: 0.75, myYashi: 0.75, myDan: 3, myHome: 2.5,
@@ -94,7 +95,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   ] : map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='themistocles'?'trireme':id==='themistocles'?'trireme':['alfred','yoshitsune'].includes(id)?'kwaeseon':['pyrrhus','pompey'].includes(id)?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = id==='themistocles'?(key==='tmAnd'?'opposition':'persia'):['dmShiro','dmMatsu'].includes(key)?'uesugi':['dmDom','dmTen'].includes(key)?'toyotomi':id==='yoshitsune'?(['myUji','myHome'].includes(key)?'wa':'heike'):id==='gwonyul'?'wa':id==='weiqing'?'hunnu':id==='kimsimin'?(key==='ksNorth'?'jurchen':'wa'):id==='tecumseh'?'continental':['tsOne','tsTwo','tsThree','tsFour'].includes(key)?'uesugi':key==='tsSur'?'imagawa':['tsHoj','tsOdaw','tsMi'].includes(key)?'hojo':['tsMika','tsNoda'].includes(key)?'tokugawa':id==='tupacInca'?(key==='tyCol'?'colla':'sinchi'):id==='leonidas'?'persia':id==='bruce'?(enemy.includes('잉글랜드')||enemy.includes('펨브로크')||key==='rbCar'||key==='rbBy'?'england':'opposition'):key==='ljWang'?'zheng':['ljGu','ljDing','ljYin'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const foe = id==='ramesses'?(key==='rrSher'?'opposition':key==='rrJer'?'canaan':'hatti'):id==='themistocles'?(key==='tmAnd'?'opposition':'persia'):['dmShiro','dmMatsu'].includes(key)?'uesugi':['dmDom','dmTen'].includes(key)?'toyotomi':id==='yoshitsune'?(['myUji','myHome'].includes(key)?'wa':'heike'):id==='gwonyul'?'wa':id==='weiqing'?'hunnu':id==='kimsimin'?(key==='ksNorth'?'jurchen':'wa'):id==='tecumseh'?'continental':['tsOne','tsTwo','tsThree','tsFour'].includes(key)?'uesugi':key==='tsSur'?'imagawa':['tsHoj','tsOdaw','tsMi'].includes(key)?'hojo':['tsMika','tsNoda'].includes(key)?'tokugawa':id==='tupacInca'?(key==='tyCol'?'colla':'sinchi'):id==='leonidas'?'persia':id==='bruce'?(enemy.includes('잉글랜드')||enemy.includes('펨브로크')||key==='rbCar'||key==='rbBy'?'england':'opposition'):key==='ljWang'?'zheng':['ljGu','ljDing','ljYin'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
   const count = ['ksLast','gyFire'].includes(key)?5:key==='abydos'||key==='convoy'?3:4;
@@ -155,6 +156,12 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
     if(key==='aaMan'||key==='aaKar') guards[1][0]='cavalry';
   }
   if(['dmDom','dmTen','dmShiro'].includes(key)) guards[2][0]='musket';
+  if(id==='ramesses'){
+    if(index>0) guards.push(['archer',6,4],['spear',5,5]);
+    if(foe==='hatti') guards[1][0]='chariot';
+    if(['rrCamp','rrTurn'].includes(key)) guards[0][0]='chariot';
+    guards.push(['archer',4,5],['spear',8,4]);
+  }
   if(key==='eiFalkirk') guards.push(['spear',4,5]);
   if (id==='nader') {
     guards[3][0]='musket';
@@ -182,7 +189,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if (key==='crossing') guards.push(['archer',8,4],['cavalry',4,5]);
   if (key==='kalka') guards.push(['spear',8,5]);
   if (key==='convoy') guards.push(['kwaeseon',5,5]);
-  const enemyUnits = foes(foe,level,{cannon:'포병',quinquereme:'오단노선',trireme:'삼단노선',cavalry:'기병',horsearcher:'궁기병',musket:'총병',infantry:'보병',spear:'창병',archer:id==='tupacInca'?'돌팔매병':'궁병',nuseon:'전선',kwaeseon:'쾌선'},guards);
+  const enemyUnits = foes(foe,level,{chariot:'전차',cannon:'포병',quinquereme:'오단노선',trireme:'삼단노선',cavalry:'기병',horsearcher:'궁기병',musket:'총병',infantry:'보병',spear:'창병',archer:id==='tupacInca'?'돌팔매병':'궁병',nuseon:'전선',kwaeseon:'쾌선'},guards);
   const [{id:first},{id:second}] = enemyUnits;
   const goals = {
     pair:[leader+' 및 선봉대 격파',beat(first,second)],
@@ -197,7 +204,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if (['pyHer','pyAsc','pyBen'].includes(key)) team.unshift('pyrrhusElephant');
   if (allies[key]) team.unshift(allies[key]);
   return at({
-    build:({alpArslan:'islam',weiqing:'yurt',tecumseh:'west',tupacInca:'inca',bruce:'west',alfred:'west',pompey:key==='gpJer'?'levant':'classic',staufen:'west',marius:'classic',zizka:'west',edwardI:key==='eiQaqun'?'islam':'west',nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
+    build:({ramesses:'levant',alpArslan:'islam',weiqing:'yurt',tecumseh:'west',tupacInca:'inca',bruce:'west',alfred:'west',pompey:key==='gpJer'?'levant':'classic',staufen:'west',marius:'classic',zizka:'west',edwardI:key==='eiQaqun'?'islam':'west',nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
     ...(id==='shivaji' && {region:'india'}),
     ...(jinju && {siege:{version:1,walls:[3,15,27,63,75,87],
       passages:[{name:'동쪽 성문',cells:[[3,3],[3,4]],turn:key==='ksJin'?2:1}]}}),
@@ -215,6 +222,8 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  rrCamp:['ramessesScout','라 군단의 깃발이 쓰러졌습니다. 강 건너에 적의 본대가 보입니다!'],
+  rrAgain:['ramessesGuard','지난번에 허물었던 자리가 새 벽돌로 메워져 있습니다.'],
   tmSal:['themistoclesGuard','아리스테이데스가 포위망을 지나왔습니다. 이제 물러날 길은 없습니다.'],
   tmThree:['themistoclesBow','저쪽 배의 왼쪽 노가 절반이나 부러졌습니다. 우리 배로 끌겠습니다.'],
   dmBridge:['masamuneDGuard','노장의 깃발이 보이지 않습니다. 다리를 건넌 병사들이 주군을 찾습니다.'],

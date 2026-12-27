@@ -70,6 +70,7 @@ export const INK = {
   kemet: ramp('08205a 0e3a86 1658b4 2c80d8 68aeee bce0fa'),
   kadesh: ramp('34100a 662010 9a361a c85630 e88c62 f8ccb2'),
   canaan: ramp('2c2208 5a470d 8a6e17 b89a2a dac25e f3e6b2'),
+  hatti: ramp('32161d 62251c a03a21 c65b32 eb9865 fbd387'),
   mitanni: ramp('220c36 44196a 6a2e9c 944cc8 bc86e2 e4c8f6'),
   shasu: ramp('2a1a10 54361f 825836 aa7e50 cea87c eed8b8'),
   jhansi: ramp('3c1002 762406 b63e0a ee6212 fb965a fed2b2'),

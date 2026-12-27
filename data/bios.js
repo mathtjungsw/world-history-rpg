@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "ramesses": "카데시의 싸움을 신전 벽에 새기고 히타이트와 평화를 맺은 파라오.",
+  "ramessesGuard": "람세스 2세 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "ramessesBow": "람세스 2세 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "ramessesScout": "람세스 2세 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "ramessesAid": "람세스 2세 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "themistocles": "아테네의 은광 수입으로 함대를 키운 정치가이자 지휘관.",
   "themistoclesGuard": "테미스토클레스 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "themistoclesBow": "테미스토클레스 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

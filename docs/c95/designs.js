@@ -105,6 +105,7 @@ alpArslan helm full black 276b73 bronze 원뿔형 투구와 길게 기른 수염
 yoshitsune knot moustache black 324677 tan 검은 상투와 청람색 갑옷
 masamuneD horn moustache black 263859 tan 초승달 장식과 남색 갑옷
 themistocles helm full black 276595 tan 청동 투구와 푸른 외투
+ramesses blue none black 205b99 bronze 푸른 왕관과 넓은 금빛 목걸이
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

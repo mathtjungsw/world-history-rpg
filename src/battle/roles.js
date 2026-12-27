@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "ramesses": [
+    "volley",
+    "태양의화살",
+    "전차를 돌려 시위를 당겨라!"
+  ],
     "themistocles": [
     "rush",
     "뱃머리의창",

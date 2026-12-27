@@ -792,5 +792,12 @@ export const cast={
   "type": "spear",
   "unit": "창병",
   "bio": "아테네의 은광 수입으로 함대를 키운 정치가이자 지휘관."
+ },
+ "ramesses": {
+  "index": 113,
+  "name": "람세스 2세",
+  "type": "chariot",
+  "unit": "전차",
+  "bio": "카데시의 싸움을 신전 벽에 새기고 히타이트와 평화를 맺은 파라오."
  }
 }
