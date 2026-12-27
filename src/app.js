@@ -63,7 +63,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       save: createSave(storage, chronicle.saveKey),
       progress: null,
       // 끝낸 열전에서 전투만 골라 다시 하는 곳. 하던 전투와 전투마다 가장 잘한 기록을 따로 저장한다.
-      free: { ...chronicle, isFree: true, save: createSave(storage, `${chronicle.saveKey}-free`), progress: null },
+      free: { ...chronicle, steps: chronicle.exercises ?? chronicle.steps, isFree: true, save: createSave(storage, `${chronicle.saveKey}-free`), progress: null },
     }));
   let book = null;
 
@@ -440,7 +440,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   function goalsOf({ id }) {
     const one = books.find((each) => each.id === id);
     const { records } = freeOf(one);
-    const fights = one.steps.filter(({ battle: data }) => data);
+    const fights = one.free.steps.filter(({ battle: data }) => data);
     return `도전 목표 ${fights.filter((step) => reached(records[step.id])).length}/${fights.length}`;
   }
 
@@ -501,10 +501,11 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     bookInfo.innerHTML = '<span></span><div class="book-meter"><b></b><span></span><progress aria-label="전투 진행률"></progress></div>';
     bookInfo.firstChild.textContent = [one.years, one.era, one.place].filter(Boolean).join(' · ');
     const meter = bookInfo.querySelector('progress');
-    meter.max = total;
+    meter.hidden = !total;
+    meter.max = total || 1;
     meter.value = count;
     bookInfo.querySelector('b').textContent = status;
-    meter.previousElementSibling.textContent = '전투 ' + count + ' / ' + total;
+    meter.previousElementSibling.textContent = total ? '전투 ' + count + ' / ' + total : '이야기 전용';
     const note = mine ? [goalsOf(one), '내 장수 · ' + one.name + ' 레벨 ' + mine.level] : [one.note];
     if (going) note.push('이어서 할 곳 · ' + placeOf(one, saved));
     if (!one.save.available()) note.push(NO_STORAGE);
@@ -515,7 +516,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       art: portrait(one),
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: () => begin(one, saved) }] : []),
-        ...(mine ? [{ label: '전투 골라 하기', detail: ['원하는 전투를 다시 하며 내 장수를 키워요.'], primary: !going, run: () => showFree(one) }] : []),
+        ...(mine ? [{ label: one.exercises ? '가상 전투 골라 하기' : '전투 골라 하기', detail: [one.exercises ? '실제 참전 기록과 구분한 가상 전투입니다.' : '원하는 전투를 다시 하며 내 장수를 키워요.'], primary: !going, run: () => showFree(one) }] : []),
         {
           label: going || mine ? '처음부터' : '시작하기',
           detail: mine ? ['내 장수로 이야기부터 다시 해요.'] : [],
@@ -534,7 +535,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   function showFree(one, seen) {
     const now = freeOf(one);
     const mine = collection.all()[one.id];
-    const fights = one.steps.filter(({ battle: data }) => data);
+    const fights = one.free.steps.filter(({ battle: data }) => data);
     showTitle({
       layout: 'replay',
       heading: `${one.name} 편 · 전투 골라 하기`,

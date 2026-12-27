@@ -138,10 +138,11 @@ export function createLibrary(raw, title) {
         name.append(node('strong','',one.name), node('span','',one.era), node('small','',one.years));
         const details = node('span','book-meter');
         const meter = node('progress','');
-        meter.max = total;
+        meter.hidden = !total;
+        meter.max = total || 1;
         meter.value = count;
         meter.setAttribute('aria-label',one.name + ' 전투 진행률');
-        details.append(node('span','',status),node('span','',count + ' / ' + total + '전'),meter);
+        details.append(node('span','',status),node('span','',total ? count + ' / ' + total + '전' : '이야기 전용'),meter);
         button.append(head(one),name,node('span','blurb',one.about),details);
         const star = node('button','favorite');
         star.setAttribute('aria-label',one.name + ' 즐겨찾기');

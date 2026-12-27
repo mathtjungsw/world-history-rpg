@@ -1,3 +1,4 @@
+import { adapted, record } from './stories/lines.js';
 import { chronicle } from './campaigns/chronicle.js';
 
 export const book = chronicle({
@@ -17,7 +18,7 @@ export const book = chronicle({
   "place": "청해진, 완도, 당",
   "about": "사람이 팔려 가던 물길을 지키기 위해 완도에 진을 세운다.",
   "side": "silla",
-  "note": "당에서 군인으로 활동한 장보고는 신라인들이 해적에게 붙잡혀 노비로 팔리는 현실을 접했다. 한국민족문화대백과사전 청해진 바탕. 대화와 부대 편성은 각색.",
+  "note": "이야기 전용 열전입니다. 끝까지 읽으면 장보고를 영입하고 가상 해전 두 편을 할 수 있어요. 당에서 군인으로 활동한 장보고는 신라인들이 해적에게 붙잡혀 노비로 팔리는 현실을 접했다. 한국민족문화대백과사전 청해진 바탕. 대화와 부대 편성은 각색.",
   "saveKey": "yeoljeon-jangbogo"
 }, "한국민족문화대백과사전 청해진", [
   "당에서 들은 말",
@@ -36,7 +37,7 @@ export const book = chronicle({
     "pair",
     "해적선단",
     "828년 흥덕왕의 허락을 받은 장보고는 완도에 청해진을 설치했다. 해적을 막는 임무를 맡았다.",
-    "저 배에 누가 타고 있는지 모른다. 뱃전을 부수기 전에 노부터 묶어라.",
+    "물길을 지키려면 먼저 이곳에 사람들이 안심하고 닻을 내릴 수 있어야 한다.",
     "바깥쪽 두 해적선을 끊어 가운데 항로를 열어라."
   ],
   [
@@ -54,3 +55,19 @@ export const book = chronicle({
   "장보고는 신무왕의 즉위를 도왔다. 뒤에 왕실과 갈등이 커졌고 염장에게 살해됐다. 그의 죽음과 청해진 폐지의 시점은 기록마다 차이가 있다.",
   "오늘도 저 등불을 보고 오는 배가 있을 것이다. 기름을 채워 다오."
 ]);
+
+book.exercises = book.steps.filter(s => s.battle).map(s => ({...s,name:'가상 해전 · '+s.name}));
+const say = text => adapted('jangbogo',text);
+book.steps = book.steps.map(s => {
+  if (s.id==='cheonghae') return {id:s.id,name:'포구의 장부',lines:[
+    adapted(null,'군사가 펼친 장부에는 배의 크기와 짐의 무게만 적혀 있었다.',{scene:'sea'}),
+    say('떠날 때 몇 사람이었고 돌아올 때 몇 사람인지도 적어 다오.'),
+    adapted(null,'한 줄이 더 생겼다. 그해부터 배가 돌아올 때마다 장보고는 그 줄부터 짚었다.')]};
+  if (s.id==='convoyStory') return {id:s.id,name:'바다 건너 온 벗',lines:[
+    record('한국민족문화대백과사전 정년',null,'청해진이 바닷길의 거점으로 자리를 잡았다. 당에서 함께 군인으로 지냈던 정년이 관직을 잃고 장보고를 찾아왔다.',{scene:'moonSea'}),
+    say('멀리서 오는 배는 돛만 봐도 알겠는데, 네가 그 배를 타고 올 줄은 몰랐다.')]};
+  if (s.id==='convoy') return {id:s.id,name:'정년에게 맡긴 군사',lines:[
+    record('한국민족문화대백과사전 정년',null,'왕위 다툼에서 밀린 김우징을 돕기 위해 장보고는 군사 오천 명을 정년 등에게 맡겼다. 정년은 김양 등과 함께 왕경으로 진군했다.',{scene:'night'}),
+    say('오늘은 내가 네 이름을 장부에 적는다. 돌아오면 네 손으로 돌아온 날을 적어라.')]};
+  return s;
+});
