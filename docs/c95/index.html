@@ -31,9 +31,9 @@ figcaption{justify-content:center;padding:7px 2px;color:#f3cf96;font-weight:bold
 #list span{margin:auto}
 @media(max-width:410px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}#list button{flex-direction:row;gap:2px;font-size:12px}#list canvas{width:38%}}
 </style>
-<main><header>세계사 열전　/　C9.5<a href="compare.png">5명 비교 사진</a></header>
-<h1>전장에서 알아보는 얼굴</h1>
-<p>장수를 골라 이전 얼굴과 새 옆얼굴을 비교해 보세요.</p>
+<main><header>세계사 열전　/　C9.5<a href="compare.png?robe">9명 비교 사진</a></header>
+<h1>전장에서 알아보는 장수</h1>
+<p>장수를 골라 이전 모습과 새 도트을 비교해 보세요.</p>
 <div id="list"></div>
 <h2 id="name"></h2><p id="detail"></p>
 <section>
@@ -43,12 +43,12 @@ figcaption{justify-content:center;padding:7px 2px;color:#f3cf96;font-weight:bold
 <p>풀색 바탕은 48픽셀 크기 비교용입니다.</p>
 <aside><button id="flip">왼쪽 보기</button><select id="action" aria-label="동작"></select>
 <button id="play">동작 재생</button><button id="step">한 장씩 보기</button></aside>
-<p>도감과 대화의 초상화는 그대로 두고 전장용 얼굴만 새로 그렸습니다. 색과 장식은 인물을 구별하기 위한 게임용 표현입니다.</p>
+<p>도감과 대화의 초상화는 그대로 두고 전장용 얼굴을 새로 그렸습니다. 책략가 5명은 학자풍 복식으로 표현했습니다. 색과 장식은 인물을 구별하기 위한 게임용 표현입니다.</p>
 <footer><a href="../c9/">C9 전체 장수</a><a href="../../">게임으로 돌아가기</a></footer></main>
 <script src="../c1/figures.js?c9"></script>
 <script src="../c2/body.js?c9"></script>
 <script src="../c3/gear.js?c9"></script>
 <script src="../c4/mount.js?c9"></script>
 <script src="../c5/oriented.js?c9"></script>
-<script type="module" src="gallery.js"></script>
+<script type="module" src="gallery.js?robe"></script>
 </html>

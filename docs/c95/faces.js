@@ -1,15 +1,22 @@
+import {scholar,robes} from './scholar.js'
+import {kits} from '../c9/kits.js'
 import {pen,ink,gold,shine} from '../c7/pen.js'
 import {hero} from '../c9/art.js?c95'
 
 export const pilots={
+ zhugeliang:'푸른 띠를 두른 밝은 학자복과 백우선',
+ eulji:'짙은 청색 겉옷과 단정한 검은 관',
+ ganggamchan:'자주색 겉옷과 옥 장식 관모',
+ guanyiwu:'황토색 겉옷과 높은 갈색 관',
+ abumuslim:'검은 겉옷과 청록색 허리띠, 두건',
  guanyu:'붉은 뺨과 길게 갈라지는 수염, 뒤로 묶은 녹색 두건',
- zhugeliang:'높은 윤건과 푸른 띠, 가늘고 긴 턱수염',
  yisunsin:'붉은 술이 달린 투구와 목가리개, 짧은 수염',
  napoleon:'양끝이 올라간 검은 이각모와 삼색 장식, 짙은 옆머리',
  itzcoatl:'청록색 깃과 계단 무늬 머리띠, 둥근 귀 장식'
 }
 export function field(unit,d=2,a=0,i=0){
  if(!Object.hasOwn(pilots,unit.officer))throw Error('C9.5 시안에 없는 장수')
+ if(robes[unit.officer])return scholar(kits.get(unit.officer),d,a,i,profile)
  return hero(unit,d,a,i,profile)
 }
 
@@ -45,8 +52,8 @@ function profile(c,h,x,y,m,action,i){
  line(ink,2,-13,10,-11,2)
  if(action===4&&i>=1&&i<4)line(black,5,-9,10,-8,2)
  else{dot(ink,4,-11,7,4);dot(shine,5,-10,3,2);dot(ink,8,-10,2,3);dot(skin[2],4,-8,2)}
- if(g||z||yi){
-  const end=g?23:8
+ if(g||z||yi||robes[h.id]){
+  const end=g?23:robes[h.id]?13:8
   if(z){
    poly(black,[3,-2],[11,-1],[9,6],[5+wind,16],[6,7])
    line(glint,7,1,7,7)
@@ -73,6 +80,22 @@ function profile(c,h,x,y,m,action,i){
   line(ink,-14,-16,13,-16,6);line('#275478',-14,-16,13,-16,4)
   dot(gold,6,-18,4,4);dot('#1e7584',7,-17,2)
   poly('#386588',[-12,-17],[-17,-14],[-21,-2+wind],[-15,-6],[-11,-12])
+ }else if(h.id==='abumuslim'){
+  oval(ink,-1,-18,15,10);oval('#3a394b',-1,-19,14,8)
+  for(let j=0;j<3;j++)line('#656073',-13,-17-j*3,11,-14-j*3,2)
+  line(ink,-13,-13,12,-16,4);line('#51a398',-13,-14,11,-17,2)
+  poly('#313043',[-14,-17],[-10,-14],[-11,4],[-17,6])
+ }else if(robes[h.id]){
+  const high=h.id==='guanyiwu',wing=h.id==='ganggamchan'
+  if(wing)poly(ink,[-11,-17],[-26,-24],[-27,-20],[-11,-14])
+  const top=high?-32:-27
+  poly(high?'#512e22':hair,[-13,-14],[-10,top],[8,top],[12,-14])
+  line(glint,-7,top+2,-9,-18,3)
+  line(ink,-14,-15,13,-15,6)
+  line(robes[h.id][4],-13,-16,12,-16,2)
+  if(wing){oval(gold,6,-16,4);oval(teal,6,-16,2)}
+  if(high)line(gold,-14,top+6,12,top+6,2)
+  if(wing||high)line('#948b85',3,1,5,9,2)
  }else if(yi){
   poly('#972829',[-1,-26],[-6,-34],[-16,-32],[-23,-24+wind],[-14,-28],[-6,-27])
   line('#f25c33',-14,-31,-7,-32,2)

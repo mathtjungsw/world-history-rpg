@@ -1,3 +1,4 @@
+import {robes} from '../docs/c95/scholar.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {people} from '../docs/c85/people.js'
@@ -33,4 +34,11 @@ test('아메리카 전통 장비와 근대 기병을 구분',()=>{
   assert.equal(kits.get(id).mount,'도보')
  }
  assert.equal(kits.get('washington').type,'cavalry')
+})
+
+test('C9.5 책략가 주인공의 학자복 지정',()=>{
+ for(const [id,h] of kits){
+  assert.equal(Object.hasOwn(robes,id),h.type==='strategist',id)
+  if(robes[id])assert.equal(robes[id].length,5)
+ }
 })

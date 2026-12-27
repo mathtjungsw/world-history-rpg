@@ -1,10 +1,10 @@
-import {pilots,field} from './faces.js'
+import {pilots,field} from './faces.js?robe'
 import {kits} from '../c9/kits.js'
 import {hero,ready} from '../c9/art.js?c95'
 import {actions} from '../c6/motion.js'
 const el=id=>document.getElementById(id),frames=new Map()
 const views=[...document.querySelectorAll('figure')].map(f=>[...f.querySelectorAll('canvas')])
-let officer='guanyu',d=2,i=0,timer
+let officer='zhugeliang',d=2,i=0,timer
 await ready
 function show(){
  if(!frames.has(i))frames.set(i,[hero,field].map(draw=>draw({officer},d,el('action').selectedIndex,i)))
