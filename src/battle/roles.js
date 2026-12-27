@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "kenshin": [
+    "rush",
+    "설국의창",
+    "눈길을 헤쳐 선봉에 선다!"
+  ],
     "staufen": [
     "rush",
     "황제의기창",

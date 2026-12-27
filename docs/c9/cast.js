@@ -673,5 +673,12 @@ export const cast={
   "type": "cavalry",
   "unit": "기병",
   "bio": "이탈리아 도시들과 맞서다 협상에 나선 붉은 수염의 황제."
+ },
+ "kenshin": {
+  "index": 96,
+  "name": "우에스기 겐신",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "에치고에서 간토와 호쿠리쿠로 출병한 전국시대의 무장."
  }
 }

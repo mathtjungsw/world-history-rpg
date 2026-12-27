@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "kenshin": "에치고에서 간토와 호쿠리쿠로 출병한 전국시대의 무장.",
+  "kenshinGuard": "우에스기 겐신 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "kenshinBow": "우에스기 겐신 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "kenshinScout": "우에스기 겐신 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "kenshinAid": "우에스기 겐신 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "staufen": "이탈리아 도시들과 맞서다 협상에 나선 붉은 수염의 황제.",
   "staufenGuard": "프리드리히 1세 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "staufenBow": "프리드리히 1세 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

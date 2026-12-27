@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  ukJin: 1.5, ukToc: 3.5, ukOne: 4, ukTwo: 2.25, ukThree: 1.5, ukNum: 1, ukUma: 0, ukOda: 7, ukFour: 5, ukKar: 4.75, ukUsu: 5, ukMat: 4.5, ukToy: 0.75, ukNan: 7.75, ukTed: 7.25,
   fbDor: 0.25, fbDam: 2.5, fbTor: 1.5, fbRome: 1.25, fbMil: 1.5, fbCre: 5.5, fbMilTwo: 2.5, fbAnc: 6.5, fbAlex: 9, fbLeg: 6.75, fbIco: 3.5,
   gmNum: 1, gmMut: 1, gmSic: 4, gmZam: 1.5, gmCap: 0, gmMol: 1.25, gmDusk: 2, gmDawn: 1, gmCir: -1, gmAqu: 6.5, gmAix: 2, gmVer: 0.75, gmTol: 1.75, gmOst: 1.75,
   jzNek: 4, jzSud: 4, jzMla: 2, jzPor: 2, jzVit: 3, jzPra: 0, jzRab: 1, jzKut: -2, jzNeb: -1, jzBrod: 0, jzHor: 0, jzStr: -0.75, jzMal: -1, jzPri: -1,
@@ -61,7 +62,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='pyrrhus'?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = ['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const foe = ['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
   const count = key==='abydos'||key==='convoy'?3:4;
@@ -73,6 +74,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if(['jzNek','jzSud','jzMla'].includes(key)) guards[1][0]='cavalry';
   if(id==='marius' && foe==='numidia' && map!=='fort') guards[1][0]='cavalry';
   if(['fbIco','fbDor'].includes(key)) guards[1][0]='horsearcher';
+  if(['ukToy','ukNan','ukTed'].includes(key)) guards[2][0]='musket';
   if(key==='eiFalkirk') guards.push(['spear',4,5]);
   if (id==='nader') {
     guards[3][0]='musket';
@@ -130,6 +132,9 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  ukFour:['kenshinScout','강 저편 부대가 돌아오고 있습니다. 본진에 닿아도 퇴로가 끊기면 끝입니다.'],
+  ukUsu:['kenshinGuard','비탈을 내려간 자들이 다시 올라오지 못합니다. 병사들이 깃발을 찾습니다.'],
+  ukToy:['kenshinBow','예전에 진보의 깃발이 있던 곳에 잇코잇키의 무리가 모였습니다.'],
   fbAnc:['staufenScout','몬테포르치오에서 우리 군이 이겼습니다! 로마로 향하는 길이 열렸습니다.'],
   fbLeg:['staufenGuard','황제의 말이 쓰러졌다! 주군을 찾는 동안 이 길로 부상자를 보내라.'],
   fbIco:['staufenBow','공작의 깃발이 성문에 닿았습니다. 들판에서 먼지가 다시 일어납니다.'],

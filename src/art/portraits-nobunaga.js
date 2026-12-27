@@ -87,6 +87,12 @@ const ruff = (p) => { for (let x = 30; x <= 66; x += 6) p.paint(ellipse(x, 77 + 
 const T = INK.tan, F = INK.pale, U = INK.mahogany, B = INK.bronze, K = INK.black, I = INK.iron, S = INK.steel, L = INK.leather, W = INK.snow, R = INK.rome;
 
 export const NOBUNAGA = {
+  kenshin: person({frame:[21,76,12],brow:1.8,open:4,nose:13,lip:4,wear:vest(INK.cream,INK.iron),hat:wrapped(INK.snow)}),
+  kenshinGuard: person({frame:[23,74,14],brow:1.6,open:3,nose:11,lip:2,wear:lace(INK.steel),hat:k(INK.iron,ring())}),
+  kenshinBow: person({frame:[20,73,10],brow:.8,open:4,nose:10,under:bow,wear:lace(INK.iron),hat:jingasa(INK.night)}),
+  kenshinScout: person({frame:[22,72,11],brow:1.7,open:5,nose:12,under:spear,wear:lace(INK.bronze),hat:band(INK.cream)}),
+  kenshinAid: person({frame:[22,76,11],brow:.7,open:3,nose:14,beard:5,under:scroll,wear:gown(INK.night),hat:wrapped(INK.leaf)}),
+
   // 붉은 끈으로 세워 묶은 머리, 높은 코와 옅은 수염, 바다를 건너온 가슴 갑옷과 검은 망토
   nobunaga: person({
     skin: F, frame: [19, 76, 8], brow: 1.4, open: 4, thick: 2, nose: 15, chin: 4, lip: 3,

@@ -82,6 +82,7 @@ export const SIDES = {
   saito: { name: '사이토' },
   azai: { name: '아자이' },
   asakura: { name: '아사쿠라' },
+  uesugi: { name: '우에스기' },
   takeda: { name: '다케다' },
   ikko: { name: '혼간지' },
   mori: { name: '모리' },
