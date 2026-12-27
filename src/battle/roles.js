@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "gwonyul": [
+    "snare",
+    "목책방진",
+    "발을 묶고 화살을 아껴라!"
+  ],
     "weiqing": [
     "pincer",
     "양익포위",

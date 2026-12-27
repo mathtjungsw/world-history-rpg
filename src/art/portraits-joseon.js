@@ -88,6 +88,47 @@ export function monk(p, team) {
 }
 
 export const JOSEON = {
+  gwonyul(p,team) {
+    studded(p,team);
+    head(p,INK.skin,{wide:23,chin:77,jaw:13});
+    features(p,INK.skin,{brow:0.9,open:3,thick:3,nose:14});
+    goatee(p,INK.silver,14);
+    moustache(p,5);
+    joseonHelmet(p,INK.rome,INK.iron);
+  },
+  gwonyulGuard(p,team) {
+    studded(p,team);
+    head(p,INK.skin,{wide:22,chin:76,jaw:15});
+    features(p,INK.skin,{brow:1.8,open:4,thick:3,nose:13});
+    goatee(p,INK.hair,5);
+    moustache(p,4);
+    joseonHelmet(p,INK.iron,INK.bronze);
+  },
+  gwonyulBow(p,team) {
+    studded(p,team);
+    head(p,INK.skin,{wide:20,chin:75,jaw:10});
+    features(p,INK.skin,{brow:1.6,open:5,thick:3,nose:12});
+    goatee(p,INK.hair,4);
+    moustache(p,1);
+    felt(p,team,INK.cream);
+  },
+  gwonyulScout(p,team) {
+    studded(p,team);
+    head(p,INK.skin,{wide:21,chin:74,jaw:11});
+    features(p,INK.skin,{brow:2,open:3,thick:3,nose:11});
+    goatee(p,INK.hair,2);
+    moustache(p,2);
+    felt(p,INK.leather,INK.rome);
+  },
+  gwonyulAid(p,team) {
+    studded(p,team);
+    head(p,INK.skin,{wide:19,chin:73,jaw:12});
+    features(p,INK.skin,{brow:0.8,open:4,thick:3,nose:10});
+    goatee(p,INK.silver,11);
+    moustache(p,6);
+    felt(p,INK.leaf,INK.cream);
+  },
+
   kimsimin(p,team) {
     studded(p,team);
     head(p,INK.skin,{wide:22,chin:76,jaw:13});
