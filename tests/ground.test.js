@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GROUND_SIZE, paintRidges, groundPixels, prepareGround, groundOf } from '../src/art/ground.js';
+import { GROUND_SIZE, paintForest, paintRidges, groundPixels, prepareGround, groundOf } from '../src/art/ground.js';
 import { drawTerrain } from '../src/art/terrain.js';
 import { terrainLayer } from '../src/art/index.js';
 import { chronicles } from '../data/chronicles.js';
@@ -62,7 +62,7 @@ test('재시작 시 바닥 한 장을 재사용하며 갑판과 해상 전용 �
   const {names}=terrainLayer(state);
   assert.equal(names[0][0],null);
   assert.equal(names[0][2],null);
-  assert.ok(names[0][1].startsWith('cover:'));
+  assert.equal(names[0][1],null);
   assert.ok(names[1][2].startsWith('terrain:c:'));
   const copy=structuredClone(state);
   await prepareGround(copy);
@@ -95,5 +95,24 @@ test('능선은 경계를 잇고 한 칸 길, 성과 물 위에는 바위를 그
   for(const d of [-1,0,1]) {
     assert.ok(at(size+d,16)>0);
     assert.ok(at(20,size+d)>0);
+  }
+});
+
+test('숲은 이웃한 숲으로 이어지고 좁은 통로와 산·성·강을 침범하지 않는다',()=>{
+  const rows=['ff.f','mcfr','ff.f'];
+  const w=4*GROUND_SIZE;
+  for(const theme of ['','snow','sand']) {
+    const data=new Uint8ClampedArray(w*3*GROUND_SIZE*4);
+    const fixed=()=>.5;
+    for(const _ of paintForest(rows,theme,w,data,fixed,fixed,fixed)) {}
+    for(let y=0;y<3;y++) for(let x=0;x<4;x++) {
+      let colored=0;
+      for(let j=0;j<GROUND_SIZE;j++) for(let i=0;i<GROUND_SIZE;i++) {
+        if(data[((y*GROUND_SIZE+j)*w+x*GROUND_SIZE+i)*4]) colored++;
+      }
+      if(rows[y][x]==='f') assert.ok(colored>900);
+      else assert.equal(colored,0);
+    }
+    assert.ok(data[(32*w+GROUND_SIZE)*4]);
   }
 });

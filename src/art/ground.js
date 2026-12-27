@@ -125,6 +125,8 @@ export function* groundPixels(rows,theme='') {
   }
   if (rows.some(row=>row.includes('m')))
     yield* paintRidges(rows,theme,width,height,data,patch,rough,fine,random);
+  if (rows.some(row=>row.includes('f')))
+    yield* paintForest(rows,theme,width,data,patch,fine,random);
   return {width,height,data};
 }
 
@@ -222,5 +224,86 @@ export function* paintRidges(rows,theme,width,height,data,patch,rough,fine,rando
       }
     }
     if(y%32===0) yield;
+  }
+}
+
+// 숲 전체에 묘목과 큰 나무를 섞고 뒤쪽부터 겹친다. 이웃 숲으로만 가지가 넘어간다.
+export function* paintForest(rows,theme,width,data,patch,fine,random) {
+  const snow=theme==='snow', sand=theme==='sand', trees=[];
+  function pixel(x,y) {
+    return x>=0 && x<width && y>=0 && rows[Math.floor(y/S)]?.[Math.floor(x/S)]==='f'
+      ? (y*width+x)*4 : -1;
+  }
+  for(let j=0;j<rows.length;j++) for(let i=0;i<rows[j].length;i++) {
+    if(rows[j][i]!=='f') continue;
+    const ox=i*S,oy=j*S;
+    for(let v=0;v<3;v++) for(let u=0;u<3;u++) {
+      let x=ox+Math.round(11+21*u+(random()-.5)*13);
+      let y=oy+Math.round(11+20*v+(random()-.5)*12);
+      const density=patch(x,y);
+      const pine=random()<(snow ? .8 : sand ? .04 : .1+density*.35);
+      const small=(u!==1 || v!==1) && random()<.24;
+      let r=Math.round((small?5:10)+random()*5+density*2);
+      const left=u===0 && rows[j][i-1]!=='f', right=u===2 && rows[j][i+1]!=='f';
+      const top=v===0 && rows[j-1]?.[i]!=='f', bottom=v===2 && rows[j+1]?.[i]!=='f';
+      if(left || right || top || bottom) {
+        r=Math.min(r,8+Math.floor(random()*5));
+        if(left) x=Math.max(x,ox+r+1);
+        if(right) x=Math.min(x,ox+S-r-2);
+        if(top) y=Math.max(y,oy+Math.ceil(r*(pine?1.54:1))+1);
+        if(bottom) y=Math.min(y,oy+S-Math.ceil(r*1.18)-1);
+      }
+      if(u===0 && !left) x-=2;
+      if(u===2 && !right) x+=2;
+      const base=y+Math.floor(r*(pine?1.18:1));
+      trees.push({x,y,r,pine,base,warm:random()*26+density*18});
+      for(let b=-6;b<=6;b++) for(let a=-r;a<=r;a++) {
+        if(a*a/(r*r)+b*b/36>1) continue;
+        const k=pixel(x+a+4,base+b);
+        if(k>=0) for(let c=0;c<3;c++) data[k+c]*=.57;
+      }
+    }
+  }
+  trees.sort((a,b)=>a.base-b.base);
+  let count=0;
+  for(const {x,y,r,pine,base,warm} of trees) {
+    for(let py=y;py<=base;py++) for(let dx=-1;dx<=1;dx++) {
+      const k=pixel(x+dx,py);
+      if(k>=0) {
+        data[k]=dx?48:107; data[k+1]=dx?37:76; data[k+2]=dx?22:43;
+      }
+    }
+    // 각 잎 무리의 왼쪽 위에 햇빛을 주고 아래쪽에는 짙은 그림자를 둔다.
+    function leaves(cx,cy,rx,ry,light) {
+      for(let py=Math.floor(cy-ry);py<=cy+ry;py++) for(let px=Math.floor(cx-rx);px<=cx+rx;px++) {
+        const k=pixel(px,py);
+        if(k<0) continue;
+        const a=(px-cx)/rx,b=(py-cy)/ry;
+        const grain=random()-.5, n=fine(px,py)-.5;
+        const d=a*a+b*b-n*.48-grain*.29;
+        if(d>1) continue;
+        const l=light-a*.25-b*.41-d*.33+n*.54+grain*.32;
+        const t=Math.round(clamp(l)*8)/8;
+        const frost=snow && l>.4;
+        data[k]=frost?119+t*123:18+t*(65+warm)+(sand?38:0);
+        data[k+1]=frost?144+t*109:42+t*(100+warm*.55)+(sand?14:0);
+        data[k+2]=frost?163+t*91:25+t*(40-warm*.46)+(pine?9:0);
+      }
+    }
+    if(pine) {
+      for(let i=0;i<4;i++) {
+        const w=r*(.84-i*.16);
+        leaves(x,y+r*(.41-i*.48),w,r*.48,.42+i*.07);
+      }
+    } else {
+      leaves(x,y,r,r*.83,.32);
+      for(let i=0;i<7;i++) {
+        const angle=i*2.4, size=r*(.34+random()*.26);
+        const dy=Math.sin(angle)*.5;
+        leaves(x+Math.cos(angle)*r*.53,y+dy*r,size,size*.88,.51-dy*.29);
+      }
+      leaves(x-r*.13,y-r*.33,r*.49,r*.43,.77);
+    }
+    if(++count%40===0) yield;
   }
 }
