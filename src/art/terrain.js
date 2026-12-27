@@ -1,4 +1,4 @@
-import { HOUSES, castle as farCastle } from './castles.js';
+import { paving, HOUSES, castle as farCastle } from './castles.js';
 import { INK } from './palette.js';
 import { FULL, Pixels, SIZE, cloud, curve, ellipse, flat, limb, noise, shape, speck, foliage } from './pixels.js';
 
@@ -202,7 +202,7 @@ function castle(sides) {
   const p = new Pixels();
   p.paint(FULL, INK.stone, {
     tone: 0.5,
-    detail: (x, y) => (cloud(x, y, 12, 9) - 0.5) * 1.3 + (speck(x, y, 9) - 0.5) * 0.6,
+    detail: (x, y) => (cloud(x, y, 12, 9) - 0.5) * 1.3 + paving(x,y)*.75 + (speck(x, y, 9) - 0.5) * 0.6,
   });
   if (s) {
     const hall = new Pixels();
@@ -210,10 +210,15 @@ function castle(sides) {
     for (const x of [20, 35, 57, 72]) hall.paint(limb(x + 2, 54, 2.6, x + 2, 82, 2.6), INK.leather, { tone: 0.5 });
     hall.paint(flat(41, 60, 14, 22), INK.leather, { tone: -0.4, detail: (x) => (Math.floor(x) % 5 === 0 ? -1 : 0) });
     hall.paint(flat(14, 82, 68, 6, -0.3), INK.stone, { tone: 0.6 });
+    hall.darken(flat(13,54,70,7));
+    for(const x of [25,63]) {
+      hall.dot(INK.terracotta,2,x,61,9,13);
+      hall.dot(INK.bronze,3,x,60,9,2).dot(INK.bronze,3,x,73,9,2);
+    }
     roof(hall, 48, 34, 18, 42, 21);
     hall.paint(flat(32, 24, 32, 11), INK.cream, { tone: -0.8 });
     roof(hall, 48, 9, 12, 32, 18);
-    p.darken(ellipse(50, 87, 42, 6)).over(hall.finish(1));
+    p.darken(ellipse(53, 84, 42, 10)).darken(ellipse(50, 87, 42, 6)).over(hall.finish(1));
     // 성의 바깥쪽 가장자리에는 낮은 담을 두른다.
     if (!n) p.paint(flat(0, 0, SIZE, 6, -0.3), INK.stone, { detail: layers });
     if (!w) p.paint(flat(0, 0, 6, SIZE), INK.stone, { detail: layers });

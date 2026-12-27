@@ -1,3 +1,4 @@
+import { fortName } from '../art/fort.js';
 import { passageAt } from '../battle/siege.js';
 import { gateClosed, wallAt } from '../battle/state.js';
 import { previewSkill, warnedTarget } from '../battle/signature.js';
@@ -35,30 +36,6 @@ function troopBar(ctx, x, y, tile, share) {
   ctx.fillRect(left - 1, top - 1, width + 2, height + 2);
   ctx.fillStyle = share > 0.5 ? '#7ddc5a' : share > 0.25 ? '#ffc93c' : '#ff5a43';
   ctx.fillRect(left, top, Math.max(1, Math.round(width * share)), height);
-}
-
-// 기존 성 그림의 장식용 문을 덮고 실제로 통과할 수 있는 문만 표시한다.
-function rampart(ctx, x, y, tile) {
-  const brick = (a,b,w,h,color) => {
-    ctx.fillStyle = color;
-    ctx.fillRect(x+Math.round(a*tile/24),y+Math.round(b*tile/24),
-      Math.round((a+w)*tile/24)-Math.round(a*tile/24),
-      Math.round((b+h)*tile/24)-Math.round(b*tile/24));
-  };
-  brick(0,0,24,24,'#563e31');
-  for (let row=0;row<4;row++) {
-    const top = 7+row*4;
-    for (let start=row%2?-4:0;start<24;start+=8) {
-      const left = Math.max(0,start), width=Math.min(24,start+7)-left;
-      brick(left,top,width,3,row%2?'#bd905d':'#aa794c');
-      brick(left,top,width,1,'#d6ad75');
-    }
-  }
-  brick(0,4,24,2,'#f0cf8e');
-  for (let start=1;start<24;start+=8) {
-    brick(start,0,5,4,'#c9955f');
-    brick(start,0,5,1,'#ffe3a8');
-  }
 }
 
 function label(ctx, text, x, y, size, color) {
@@ -110,6 +87,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   const px = (cell) => originX + Math.round(cell.x * tile);
   const py = (cell) => originY + Math.round(cell.y * tile);
 
+  const gates = [];
   const { ground, names: terrain } = terrainLayer(battle);
   if (ground) {
     ctx.save();
@@ -123,24 +101,13 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
       if (p) {
         const locked = gateClosed(battle,{x,y});
         const a = px({x}), b = py({y});
-        if (p.breach && locked) rampart(ctx,a,b,tile);
-        else if (p.breach || battle.rows[y][x] === 'c') {
-          ctx.fillStyle = '#ac9569';
-          ctx.fillRect(a,b,tile,tile);
-          ctx.fillStyle = '#68594b';
-          for (const i of [1,3,6]) ctx.fillRect(a+i*tile/8,b+(i%3+5)*tile/8,tile/6,tile/9);
-        } else if (terrain[y][x]) drawArt(ctx,terrain[y][x],a,b,tile);
-        if (locked) {
-          ctx.fillStyle = '#704224';
-          for (const i of [1,3,5,7]) ctx.fillRect(a+i*tile/9,b+tile*.1,tile*.12,tile*.8);
-          ctx.fillStyle = '#382619';
-          ctx.fillRect(a,b+tile*.44,tile,tile*.12);
-        }
+        const part = locked ? (p.breach ? '' : 'gate') : (p.breach || p.name==='돌파구' ? 'breach' : 'open');
+        drawArt(ctx,fortName(battle,x,y,part),a,b,tile);
         outline(ctx,a,b,tile,locked?'#ffbe58':'#7cffe6',64);
         const text = locked ? (p.turn ? p.turn+'턴' : '성문') : p.name==='돌파구'||p.breach ? '돌파구' : '개방';
-        label(ctx,text,a+tile/2,b+tile/2,Math.round(tile*.29),locked?'#ffdc78':'#8affdb');
+        gates.push({x,y,a,b,text,locked});
       } else if (battle.siege && wallAt(battle,{x,y})) {
-        rampart(ctx,px({x}),py({y}),tile);
+        drawArt(ctx,fortName(battle,x,y),px({x}),py({y}),tile);
       } else if (terrain[y][x]) {
         drawArt(ctx, terrain[y][x], originX + x * tile, originY + y * tile, tile);
       }
@@ -240,9 +207,17 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     }
     if (done && !unit.confused) label(ctx, '✓', x+tile*.78, y+tile*.68, Math.round(tile*.32), '#fff1ab');
     if (unit.braced) label(ctx,'防',x+tile*.78,y+tile*.39,Math.round(tile*.29),'#9fe9ff');
-    if (battle.siege?.guard === unit.id || unit.gateDuty) label(ctx,'성문',x+tile*.5,y+tile*.16,Math.round(tile*.28),'#ffda71');
+
     if (unit.bound) label(ctx,'×',x+tile*.78,y+tile*.64,Math.round(tile*.28),'#9fe9ff');
     if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.48, Math.round(tile * 0.36), POPUP_COLORS.note);
+  }
+
+  // 문지기와 개방 예정 턴이 겹칠 때도 상태를 읽을 수 있도록 부대 위에 표시한다.
+  for(const gate of gates) {
+    const occupied = battle.units.find(u=>u.troops>0 && u.x===gate.x && u.y===gate.y);
+    const named = occupied?.general && view.names && camera.zoom!==ZOOM_MAP;
+    const offset = !occupied ? .5 : named ? .66 : .16;
+    label(ctx,gate.text,gate.a+tile/2,gate.b+tile*offset,Math.round(tile*.28),gate.locked?'#ffdc78':'#8affdb');
   }
 
   // 공격할 수 있는 적은 부대 위에도 붉은 테두리를 둘러 멀리서도 보이게 한다.

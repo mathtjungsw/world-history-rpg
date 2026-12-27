@@ -1,3 +1,4 @@
+import { drawFort } from './fort.js';
 import { INK } from './palette.js';
 import { SIZE, finely } from './pixels.js';
 import { drawPortrait } from './portraits.js';
@@ -151,6 +152,7 @@ function blank(size) {
 
 function pixelsOf(name) {
   const [kind, a, b, c, d, e, f, corps] = name.split(':');
+  if (kind === 'fort') return drawFort(a,b,c,d);
   if (kind === 'terrain' || kind === 'cover') return drawTerrain(a, b, c, d, kind === 'cover');
   if (kind === 'unit') return drawUnit(a, b, c === 'general', d === 'foe', e === 'sea', f, corps);
   if (kind === 'flag') return drawFlag(a);

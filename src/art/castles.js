@@ -11,6 +11,7 @@ const blocks = (wide, high) => (x, y) => {
   if (y % high < 1 || along % wide < 1) return -1.1;
   return (noise(Math.floor((along % SIZE) / wide), row, 17) - 0.5) * 0.9;
 };
+export const paving = blocks(24,12);
 const big = blocks(16, 8);
 const small = blocks(8, 5);
 const rows = (x, y) => (Math.floor(y) % 4 === 0 ? -0.9 : 0.15); // 기와의 줄
@@ -813,12 +814,12 @@ export function castle(sides, name, pick = 0) {
   const p = new Pixels();
   p.paint(FULL, ink, {
     tone: tone + 0.3,
-    detail: (x, y) => (cloud(x, y, 12, 9) - 0.5) * 1.1 + (speck(x, y, 9) - 0.5) * 0.6,
+    detail: (x, y) => (cloud(x, y, 12, 9) - 0.5) * 1.1 + paving(x,y)*.75 + (speck(x, y, 9) - 0.5) * 0.6,
   });
   if (s) {
     const house = new Pixels();
     houses[pick](house);
-    p.darken(ellipse(50, 87, 42, 6)).over(house.finish(1));
+    p.darken(ellipse(53, 84, 42, 10)).darken(ellipse(50, 87, 42, 6)).over(house.finish(1));
     if (!n) p.paint(flat(0, 0, SIZE, 6, -0.3), ink, { tone, detail });
     if (!w) p.paint(flat(0, 0, 6, SIZE), ink, { tone, detail });
     if (!e) p.paint(flat(SIZE - 6, 0, 6, SIZE), ink, { tone, detail });

@@ -14,6 +14,11 @@
 
 ## 작업 기록
 
+### 2026-12-27 전장 그래픽 리마스터 5차
+
+- src/art/fort.js, index.js, castles.js, terrain.js 및 src/render/map-view.js에서 성벽 방향과 망루·재질, 성문·개방로·돌파구, 건물 주변 포장과 음영 개선. 부대 위에 개방 턴 표시. 이동·개방 규칙 및 저장 형식 유지. game.js, index.html, sw.js 재빌드.
+- tests/fort.test.js 포함 선별 315건 통과, 106개 공성전의 벽 연결 확인, 빌드 일치. Chrome 390×844 및 1280×800 저수조 전투 설정 확인. docs/fort5/에 진창, 저수조, 이름이 깨진 도시 전후 사진 6장. 실제 기기와 전체 난이도 모의전은 미검증.
+
 ### 2026-12-27 전장 그래픽 리마스터 4차
 
 - src/art/ground.js에서 강둑과 물결을 연결한다. src/art/index.js와 terrain.js에서 다리와 나룻배만 물 위에 겹친다. 여울은 청록색, 깊은 강은 진한 물빛과 흰 파도. 해상과 갑판, 이동 규칙 및 저장 형식은 유지했다. game.js, index.html, sw.js 갱신.
