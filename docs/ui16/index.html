@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세계사 열전 · 16차 해전 비교</title>
+<style>
+body{margin:auto;max-width:460px;background:#0e1626;color:#ffe2a3;text-align:center;font:16px system-ui}
+h1{font-size:18px;margin:10px}button{background:#23344f;color:white;border:0;border-radius:7px;padding:12px;font:inherit}
+[aria-pressed=true]{background:#ffda91;color:#241900}img{display:block;margin:8px auto;max-width:100%;max-height:calc(100dvh - 120px)}
+</style>
+<h1>이순신전 · 16차 해전 배경</h1>
+<button data-field="명량">명량</button>
+<button data-field="한산도">한산도</button>
+<button data-mode="old">변경 전</button>
+<button data-mode="new">변경 후</button>
+<img src="명량-new.png" alt="명량 변경 후">
+<script>
+let field='명량',mode='new';
+const buttons=document.querySelectorAll('button'),photo=document.querySelector('img');
+function show(){
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.field===field||b.dataset.mode===mode));
+  photo.src=field+'-'+mode+'.png';
+  photo.alt=field+(mode==='old'?' 변경 전':' 변경 후');
+}
+for(const b of buttons)b.onclick=()=>{
+  field=b.dataset.field||field;
+  mode=b.dataset.mode||mode;
+  show();
+};
+show();
+</script></html>

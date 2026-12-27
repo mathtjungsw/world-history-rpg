@@ -3,6 +3,7 @@ import {styles} from '../../docs/c11/cues.js';
 import {fieldFrame} from './field-frame.js';
 import { motionFrame, hoofDust } from './unit-motion.js';
 import {namePlate,drawRange} from './readability.js';
+import { drawBackdrop } from './backdrop.js';
 import { drawEnvironment } from './environment.js';
 import { fortName } from '../art/fort.js';
 import { passageAt } from '../battle/siege.js';
@@ -132,6 +133,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     }
   }
 
+  if (view.backdrop) drawBackdrop(ctx,camera,battle,view.backdrop);
   if (AIR[battle.theme]) {
     ctx.fillStyle = battle.theme==='fog' && view.environment && view.weather!==false
       ? 'rgba(208,224,238,.26)' : AIR[battle.theme];

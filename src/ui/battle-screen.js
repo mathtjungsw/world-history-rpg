@@ -810,6 +810,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     panel.show('그림을 준비하고 있어요.', []);
     await prepareArt(next,data);
     state = next;
+    view.backdrop=data.backdrop;
     view.environment=environmentOf({...data,rows:state.rows});
     stage.setAmbient(view.unitMotion || (view.weather && !!view.environment));
     tactics.reset(state, data);

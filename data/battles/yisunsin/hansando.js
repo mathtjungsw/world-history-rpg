@@ -9,6 +9,7 @@ export const hansando = {
   title: '한산도 대첩',
   goal: '목표: 와키자카 야스하루 격파 · 이순신이 퇴각하면 패배 · 도전: 장수 전원 생존',
   sea: true,
+  backdrop: { kind: 'islands' },
   rows: [
     'mmmmmsssssmmmmm',
     'mmfmmsssssmmfmm',

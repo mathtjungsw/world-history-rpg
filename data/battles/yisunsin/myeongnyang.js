@@ -10,6 +10,7 @@ export const myeongnyang = {
   title: '명량 대첩',
   goal: '목표: 구루시마 미치후사 격파 · 이순신이 퇴각하면 패배 · 도전: 안위 생존',
   sea: true,
+  backdrop: { kind: 'strait', reverseTurn: 4 },
   rows: [
     'mmmmmmmmmmmmmmm',
     'mmfmmmmmmmmfmmm',
