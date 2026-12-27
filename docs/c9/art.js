@@ -9,9 +9,16 @@ import {render} from '../c85/art.js?c11'
 import {lookup} from '../c85/profiles.js'
 import {drawUnit} from '../c7/art.js'
 
-const sheet=new Image()
-sheet.src=new URL('faces.png',import.meta.url)
-export const ready=sheet.decode()
+// Only the archived galleries await this sheet. Field portraits are drawn by C9.5.
+let sheet, loading
+export const ready={then(resolve,reject){
+ if(!sheet){
+  sheet=new Image()
+  sheet.src=new URL('faces.png',import.meta.url)
+  loading=sheet.decode()
+ }
+ return loading.then(resolve,reject)
+}}
 export function portrait(c,h,x,y,size=96,head=false){
  c.imageSmoothingEnabled=false
  const sx=96*(h.index%9),sy=96*Math.floor(h.index/9)

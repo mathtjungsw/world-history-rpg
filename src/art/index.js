@@ -330,7 +330,6 @@ export async function prepareArt(state,data=state) {
   await prepareGround(state,data);
   const names = new Set([
     ...terrainLayer(state).names.flat().filter(Boolean),
-    ...state.units.map((unit) => unitName(unit, state)),
   ]);
   let rested = performance.now();
   for (const name of names) {

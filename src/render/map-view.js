@@ -1,4 +1,5 @@
-import { motionFrame, posedName, hoofDust } from './unit-motion.js';
+import {fieldFrame} from './field-frame.js';
+import { motionFrame, hoofDust } from './unit-motion.js';
 import {namePlate,drawRange} from './readability.js';
 import { drawEnvironment } from './environment.js';
 import { fortName } from '../art/fort.js';
@@ -6,7 +7,7 @@ import { passageAt } from '../battle/siege.js';
 import { gateClosed, wallAt } from '../battle/state.js';
 import { previewSkill, warnedTarget } from '../battle/signature.js';
 import { drawRank } from '../battle/promotion.js';
-import { badgeName, drawArt, terrainLayer, unitName } from '../art/index.js';
+import { badgeName, drawArt, terrainLayer } from '../art/index.js';
 import { ZOOM_MAP } from './camera.js';
 import { drawEffect, drawTrail } from './effects.js';
 
@@ -63,7 +64,8 @@ function flash(ctx, name, x, y, tile, share) {
   glare.width = tile;
   glare.height = tile;
   const over = glare.getContext('2d');
-  drawArt(over, name, 0, 0, tile);
+  if(typeof name==='string') drawArt(over,name,0,0,tile);
+  else over.drawImage(name,0,0,tile,tile);
   over.globalCompositeOperation = 'source-atop';
   over.fillStyle = '#fff6e0';
   over.fillRect(0, 0, tile, tile);
@@ -171,7 +173,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   }
 
   if (view.trail) drawTrail(ctx, view.trail, battle, camera);
-  const nameOf = camera.zoom === ZOOM_MAP ? badgeName : unitName;
+  const casts=new Map();
   for (const unit of battle.units) {
     const troops = view.troops.get(unit.id) ?? unit.troops;
     const falling=animate && view.falls?.has(unit.id);
@@ -189,7 +191,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     const inset=plate ? Math.max(0,plate.height-Math.round(tile*.095)) : 0;
     const facing=place.facing ?? unit.facing ?? (unit.side===battle.sides[0]?1:-1);
     const frame=animate ? motionFrame(unit,view,place,facing) : null;
-    const sprite = [posedName(nameOf(unit,battle,place.facing),frame?.pose),
+    const sprite = [camera.zoom===ZOOM_MAP ? badgeName(unit) : null,
       x+Math.floor(inset/2)+Math.round(tile*(frame?.dx??0)), y+inset+Math.round(tile*(frame?.dy??0)), tile-inset];
     if(frame) ctx.globalAlpha*=frame.alpha;
     // 발밑에 계단 모양 접지 그림자와 진영색 받침을 둔다.
@@ -207,7 +209,22 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     ctx.fillStyle = unit.side === battle.sides[0] ? '#72e4ff' : '#ff8065';
     for (const side of [-1,1]) ctx.fillRect(middle+side*span-step,base-step,step*2,step*2);
     if(frame?.dust!=null) hoofDust(ctx,middle,base,tile,facing,frame.dust);
-    drawArt(ctx, ...sprite);
+    if(camera.zoom===ZOOM_MAP) drawArt(ctx,...sprite);
+    else {
+      const effect=view.effects.find(e=>e.caster===unit.id);
+      const {pic,origin,fx}=fieldFrame(battle,unit,view,place,facing,animate,effect);
+      const [,left,top,size]=sprite;
+      sprite[0]=pic;
+      ctx.save();
+      ctx.imageSmoothingEnabled=true;
+      ctx.drawImage(pic,left,top,size,size);
+      ctx.restore();
+      if(fx!=null){
+        const from=origin?{x:(left-originX+origin[0]*size)/tile-.5,
+          y:(top-originY+origin[1]*size)/tile-.5}:effect.from;
+        casts.set(effect,{...effect,from,t:fx});
+      }
+    }
     ctx.globalAlpha = 1;
     if(falling) continue;
     const hurt = view.flashes.get(unit.id);
@@ -275,7 +292,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
       }
     }
   }
-  for (const effect of view.effects) drawEffect(ctx, effect, camera);
+  for (const effect of view.effects) drawEffect(ctx, casts.get(effect)??effect, camera);
 
   for (const popup of view.popups) {
     const punch = popup.kind === 'damage' ? 1 + .24*Math.max(0,1-popup.t*4) : 1;

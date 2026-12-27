@@ -3,6 +3,17 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const result = await build({
+  // The original C1–5 galleries load classic scripts. Scope them inside the soldier module.
+  plugins: [{name:'field-art',setup(builder){
+    // Gallery cache-busting suffixes must not bundle duplicate copies.
+    builder.onResolve({filter:/[.]js[?]c[0-9]+$/}, ({path,resolveDir})=>
+      builder.resolve(path.split('?')[0],{resolveDir,kind:'import-statement'}))
+    builder.onLoad({filter:/[\\/]c7[\\/]soldier\.js$/}, ({path})=>{
+      const parts=['c1/figures','c2/body','c3/gear','c4/mount','c5/oriented']
+      return {contents:[...parts.map(name=>readFileSync('docs/'+name+'.js','utf8')),
+        readFileSync(path,'utf8')].join('\n')}
+    })
+  }}],
   entryPoints: ['src/main.js'], bundle: true, write: false, charset: 'utf8',
   format: 'esm', target: 'es2020', minify: true, legalComments: 'inline',
 });

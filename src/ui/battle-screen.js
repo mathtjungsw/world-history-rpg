@@ -435,7 +435,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   // 효과 하나를 보여 준다. step은 진행(0~1)을 받는다.
   async function showEffect(kind, from, to = from, step = () => {}) {
-    const one = { kind, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t: 0 };
+    const one = { kind, caster:from.id, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t: 0 };
     view.effects.push(one);
     if (['dragon','formation','wings','rush','volley','pincer'].includes(kind) &&
         matchMedia('(prefers-reduced-motion: reduce)').matches) {
