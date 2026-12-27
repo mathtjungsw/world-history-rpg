@@ -259,6 +259,7 @@ function coat(p, team, general, straps = true) {
   if (general) {
     p.paint(limb(37, 50, 2.6, 60, 65, 2.6), dress.plume, { tone: 0.8 });
     for (const x of [35, 62]) p.paint(ellipse(x, 49, 6, 3.4), INK.bronze, { tone: 1 }).line(INK.bronze, 2, x - 4, 52, x + 4, 52, 2);
+    for(const x of [35,62]) for(const dx of [-3,0,3]) p.line(INK.bronze,3,x+dx,52,x+dx,56);
   } else if (straps) {
     p.paint(limb(37, 49, 1.9, 59, 66, 1.9), dress.belt, { tone: 0.6 }).paint(limb(59, 49, 1.9, 37, 66, 1.9), dress.belt, { tone: 0.8 });
     p.paint(ellipse(48, 57.5, 3, 3), INK.bronze, { tone: 0.8 });

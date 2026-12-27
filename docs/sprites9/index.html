@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세계사 열전 · 캐릭터 도트</title>
+<style>
+body{background:#101725;color:#f7eed8;font:16px/1.55 system-ui;margin:20px auto;max-width:760px}
+h1,p{margin:12px}h1{font-size:23px}p{color:#cbd4df}section{margin:18px 8px;background:#192337;border:1px solid #38495e;border-radius:10px;overflow:hidden}
+h2{margin:12px;color:#f5d890;font-size:18px}img{width:100%;display:block;image-rendering:pixelated}a{color:#f5d890}
+button{width:45%;margin:0 0 12px 3%;background:#29354d;color:white;border:1px solid #6e809b;border-radius:6px;font:inherit;min-height:44px}
+button[aria-pressed=true]{background:#efce88;color:#1b2130;font-weight:bold}figure{margin:0}figcaption{padding:8px 12px;font-size:14px}
+</style>
+<h1>세계사 열전 · 캐릭터 도트 9차</h1>
+<p>변경 전과 개선 후를 번갈아 눌러 같은 자세로 비교하세요. 그림을 누르면 원본 크기로 열립니다.</p>
+<section><h2>병종별 자세와 장비</h2><p>보병 · 창병 · 궁병 / 기병 · 궁기병 · 방패병</p><figure><figcaption>9차 개선 후</figcaption><a href="after0.png"><img loading="lazy" src="after0.png" alt="병종별 자세와 장비 9차 개선 후"></a></figure>
+<figure><figcaption>변경 전</figcaption><a href="before0.png"><img loading="lazy" src="before0.png" alt="병종별 자세와 장비 변경 전"></a></figure>
+</section>
+<section><h2>장수별 외형</h2><p>유방 · 항우 · 조조 / 관우 · 카이사르 · 나폴레옹</p><figure><figcaption>9차 개선 후</figcaption><a href="after1.png"><img loading="lazy" src="after1.png" alt="장수별 외형 9차 개선 후"></a></figure>
+<figure><figcaption>변경 전</figcaption><a href="before1.png"><img loading="lazy" src="before1.png" alt="장수별 외형 변경 전"></a></figure>
+</section>
+<section><h2>진영별 복식</h2><p>로마 · 카르타고 · 몽골 / 프랑스 · 조선 · 오다</p><figure><figcaption>9차 개선 후</figcaption><a href="after2.png"><img loading="lazy" src="after2.png" alt="진영별 복식 9차 개선 후"></a></figure>
+<figure><figcaption>변경 전</figcaption><a href="before2.png"><img loading="lazy" src="before2.png" alt="진영별 복식 변경 전"></a></figure>
+</section>
+<section><h2>정도의 봄</h2><p>전투 화면 · 조조 열전</p><figure><figcaption>9차 개선 후</figcaption><a href="after3.png"><img loading="lazy" src="after3.png" alt="정도의 봄 9차 개선 후"></a></figure>
+<figure><figcaption>변경 전</figcaption><a href="before3.png"><img loading="lazy" src="before3.png" alt="정도의 봄 변경 전"></a></figure>
+</section>
+<section><h2>요관 전투</h2><p>전투 화면 · 유방 열전</p><figure><figcaption>9차 개선 후</figcaption><a href="after4.png"><img loading="lazy" src="after4.png" alt="요관 전투 9차 개선 후"></a></figure>
+<figure><figcaption>변경 전</figcaption><a href="before4.png"><img loading="lazy" src="before4.png" alt="요관 전투 변경 전"></a></figure>
+</section>
+<p><a href="../../">세계사 열전 실행하기</a></p>
+<script>
+for(const section of document.querySelectorAll('section')){
+ const figures=[...section.querySelectorAll('figure')];
+ const buttons=figures.map((figure,i)=>{
+  const button=document.createElement('button');
+  button.textContent=figure.querySelector('figcaption').textContent;
+  figure.querySelector('figcaption').hidden=true;
+  section.insertBefore(button,figures[0]);
+  button.onclick=()=>figures.forEach((item,j)=>{
+    item.hidden=i!==j;
+    buttons[j].setAttribute('aria-pressed',String(i===j));
+  });
+  return button;
+ });
+ buttons[0].click();
+}
+</script></html>

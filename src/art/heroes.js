@@ -34,6 +34,9 @@ function liubangRobe(p, team) {
   p.paint(curve([[36, 47], [60, 47], [67, 62], [72, 80], [60, 82], [48, 79], [36, 82], [24, 80], [30, 62]]), team, { detail: (x) => (Math.floor(x) % 9 === 0 ? -1 : 0) });
   p.paint(shape([[43, 47], [49, 60], [55, 47]], { round: 0.3 }), INK.cream, { tone: 0.4 });
   p.paint(limb(24, 79, 2.2, 48, 78, 2.2), INK.bronze, { tone: 0.5 }).paint(limb(48, 78, 2.2, 72, 79, 2.2), INK.bronze, { tone: 0.5 });
+  for(const x of [30,38,56,64]) {
+    p.line(INK.bronze,3,x,76,x+2,73).line(INK.bronze,3,x+2,73,x+4,76);
+  }
   // 가슴에 수놓은 용
   p.paint(curve([[36, 58], [42, 53], [47, 59], [54, 54], [61, 58], [56, 60], [47, 65], [41, 59]]), INK.bronze, { tone: 1 });
   p.paint(limb(32, 68, 3, 65, 68, 3), INK.black, { tone: 0.8 }).paint(ellipse(48, 68, 4, 3.6), INK.leaf, { tone: 1 });
@@ -81,6 +84,7 @@ function xiangyuBody(p, team) {
 
 function xiangyu(p, team) {
   horse(p, team, INK.black, { mane: INK.snow, socks: INK.snow, cloth: team });
+  p.line(INK.bronze,4,27,57,32,63,2).line(INK.bronze,4,32,63,37,57,2);
   // 말 이마의 흰 털과 붉은 술, 금빛 가슴걸이
   p.paint(ellipse(82, 36, 2, 4.6, 40), INK.snow, { tone: 0.8 }).paint(curve([[76, 22], [70, 14], [76, 8], [82, 14], [80, 23]]), INK.rome, { tone: 0.6 });
   for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.6, 2.6), INK.bronze, { tone: 1 });
@@ -599,9 +603,11 @@ function caocaoBody(p, team) {
 function caocao(p, team) {
   // 말 뒤로 날리는 붉은 겉옷
   p.paint(curve([[34, 38], [20, 36], [8, 44], [-2, 40], [2, 54], [-2, 66], [12, 62], [24, 64], [38, 58]]), INK.rome, { tone: 0.5, detail: (x, y) => (Math.floor(y + x * 0.3) % 7 < 1.4 ? -1 : 0.1) });
+  p.line(INK.bronze,4,4,56,17,55).line(INK.bronze,4,17,55,23,51);
   horse(p, team, INK.black, { mane: INK.hair, cloth: INK.snow });
   for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.6, 2.6), INK.bronze, { tone: 1 });
   p.paint(curve([[76, 22], [70, 14], [76, 8], [82, 14], [80, 23]]), INK.rome, { tone: 0.6 });
+  p.line(INK.wei,2,28,62,32,66,2).line(INK.wei,2,32,66,49,66,2);
   p.place(0.76, 4, 1);
   caocaoBody(p, team);
   p.place();
@@ -1026,6 +1032,7 @@ function jeanne(p, team) {
   p.paint(limb(13, 3.4, 1.1, 30, 1, 1.1), team, { tone: 0.6 }).paint(limb(14, 26, 1.1, 32, 24.4, 1.1), team, { tone: 0.6 }).paint(limb(66, 26, 1.1, 77, 24.4, 1.1), team, { tone: 0.6 });
   for (const [x, y] of [[11, 10], [20, 19], [73, 9], [69, 19]]) lily(p, x, y, 1.1);
   p.paint(limb(68, 64, 1.7, 80, 6, 1.7), INK.leather, { tone: 0.9 }).paint(shape([[81, 0], [84, 5], [80, 10], [78, 4]], { round: 0.6 }), INK.steel, { tone: 0.9 });
+  p.line(INK.bronze,4,4,56,17,55).line(INK.bronze,4,17,55,23,51);
   horse(p, team, INK.black, { mane: INK.hair, cloth: INK.snow });
   p.place(0.74, 4, 4);
   jeanneBody(p, team);

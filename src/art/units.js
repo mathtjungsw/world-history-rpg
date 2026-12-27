@@ -47,6 +47,10 @@ function westHelmet(p, team, general) {
   }
   p.paint(curve([[28, 27], [28, 42], [33, 49], [39, 47], [38, 38], [40, 28]]), metal, { tone: -0.2 });
   p.paint(ellipse(47, 25, 20, 17), metal, { clip: (x, y) => y < 28 });
+  if(ROMAN.has(team)) {
+    p.line(metal,4,31,21,41,13,2).line(metal,4,41,13,51,12,2);
+    p.line(metal,3,31,33,36,42,2).dot(INK.bronze,4,32,31,3,3);
+  }
   if (team === INK.carthage) p.paint(curve([[34, 14], [44, 1], [50, 1], [60, 14]], { round: 0.8 }), metal, { edge: false });
   p.paint(limb(28, 28, 2.6, 68, 27, 2.6), TRIBAL.has(team) ? INK.bronze : team, { tone: 0.6 });
 }
@@ -164,7 +168,12 @@ function helmet(p, team, general) {
   }
   p.paint(curve([[27, 27], [27, 42], [32, 50], [40, 49], [38, 38], [40, 28]]), INK.iron, { detail: scales });
   p.paint(ellipse(47, 25, 20.5, 17), INK.iron, { clip: (x, y) => y < 29, detail: (x) => (Math.floor(x + 1) % 9 === 0 ? -1.2 : 0) });
-  p.paint(limb(28, 29, 2.6, 67, 28, 2.6), INK.bronze);
+  p.paint(limb(28, 29, 2.6, 67, 28, 2.6), general?INK.bronze:INK.iron);
+  const rim=general?INK.bronze:INK.steel;
+  p.line(rim,3,28,27,66,26);
+  p.line(rim,2,43,10,41,24,2);
+  for(let x=31;x<=64;x+=8) p.dot(rim,4,x,28,2,2);
+  p.line(INK.iron,0,35,31,37,43,2).line(INK.iron,3,31,33,33,42);
   if (general) {
     p.paint(limb(46, 9, 3.2, 46, 5, 2.2), INK.bronze);
     p.paint(ellipse(58, 23, 4, 4), INK.bronze, { tone: 0.6 });
@@ -194,15 +203,21 @@ function infantry(p, team, general) {
   body(p, team, general ? INK.bronze : INK.iron);
   // 창
   p.paint(limb(77, 20, 1.7, 77, 84, 1.7), INK.leather, { tone: 0.8 });
+  p.paint(curve([[76,18],[67,21],[63,28],[71,26],[69,32],[78,24]]),team,{tone:.35});
+  p.line(INK.leather,4,76,23,76,80);
   p.paint(ellipse(77, 21, 4.5, 5), team);
   p.paint(shape([[77, 1], [82, 11], [79, 18], [75, 18], [72, 11]], { round: 0.9 }), INK.steel);
   face(p);
   helmet(p, team, general);
   arm(p, team, [62, 53], [76, 60]);
+  p.line(INK.steel,4,77,4,77,16).line(INK.steel,1,78,9,78,15);
+  p.line(INK.bronze,3,74,23,79,23,2);
   // 방패
   if (ROMAN.has(team)) {
     p.paint(shape([[16, 40], [30, 36], [44, 40], [44, 78], [30, 82], [16, 78]], { round: 0.9 }), INK.bronze);
     p.paint(shape([[19, 43], [30, 39], [41, 43], [41, 75], [30, 79], [19, 75]], { round: 0.9 }), team, { tone: 0.3 });
+    for(const x of [20,38]) for(const y of [45,71]) p.dot(INK.bronze,4,x,y,2,2);
+    p.line(INK.bronze,4,20,43,30,40).line(INK.bronze,4,30,40,39,43);
     // 군단병의 방패에 양쪽 금빛 날개를 그린다.
     for (const s of [-1,1]) for (let i=0;i<3;i++) {
       p.paint(limb(30+s*4,56+i*4,1.3,30+s*(10-i),48+i*5,1.4), INK.bronze, { tone: .8 });
@@ -217,6 +232,10 @@ function infantry(p, team, general) {
   }
   p.paint(ellipse(30, 63, 14, 16), INK.bronze);
   p.paint(ellipse(30, 63, 11, 13), team, { tone: 0.3 });
+  for(const [dx,dy] of [[0,11],[0,-11],[9,0],[-9,0]]) {
+    p.dot(INK.bronze,4,29+dx,62+dy,2,2);
+    p.line(INK.bronze,2,30+dx*.8,63+dy*.8,30+dx*.42,63+dy*.42);
+  }
   p.paint(ellipse(30, 63, 4.4, 4.8), INK.bronze, { tone: 0.5 });
 }
 
@@ -259,6 +278,7 @@ function archer(p, team, general, branch) {
   const bow = [[73, 24], [82, 33], [86, 45], [86, 57], [82, 69], [73, 78]];
   p.line(INK.cream, 4, 73, 25, 60, 57).line(INK.cream, 4, 60, 57, 73, 77);
   bow.slice(1).forEach(([x, y], i) => p.paint(limb(bow[i][0], bow[i][1], 2.6, x, y, 2.6), INK.bronze, { edge: false }));
+  for(const [x,y] of [[76,29],[84,43],[84,60],[76,72]]) p.dot(INK.leather,0,x,y,4,3);
   p.line(INK.cream, 3, 58, 56, 90, 51, 2);
   p.paint(shape([[95, 50], [87, 47], [88, 55]], { round: 0 }), INK.steel, { tone: 0.5 });
   arm(p, team, [62, 53], [83, 52]);
@@ -508,6 +528,12 @@ function shield(p, team, general) {
   infantry(p, team, general);
   p.paint(shape([[10,39],[33,33],[55,39],[54,74],[33,85],[11,74]]), INK.bronze);
   p.paint(shape([[15,43],[33,38],[50,43],[49,71],[33,80],[16,71]]), team);
+  for(const direction of [-1,1]) {
+    for(const offset of [0,7,14]) {
+      p.line(INK.bronze,3,33+direction*4,57+offset*.45,33+direction*14,46+offset,2);
+    }
+    for(const y of [42,69]) p.dot(INK.bronze,4,32+direction*16,y,2,2);
+  }
   p.paint(limb(33,41,2,33,77,2), INK.bronze);
   p.paint(ellipse(33,57,10,10), INK.steel);
   p.paint(ellipse(33,57,6,6), INK.bronze);
@@ -619,7 +645,24 @@ export function drawUnit(side, type, general, flip = false, sea = !DRAW[type], h
   if (!HEROES[hero] && (BAYON.has(INK[side]) || (SUVANNA.has(INK[side]) && !hired(INK[side], type)))) p.recolor(bronzed);
   if (!HEROES[hero] && (NILE.has(INK[side]) || INDIC.has(INK[side]))) p.recolor(tanned);
   if (corps[branch]) standard(p, corps[branch], INK[side]);
-  return p.finish(1).shadow(46, 85, { cavalry: 40, horsearcher: 40, elephant: 42, cannon: 40, chariot: 42 }[type] ?? 30, 5, INK.black);
+  // 재질별 반사광은 원본 도트를 만들 때 한 번만 계산한다.
+  for(let i=0;i<p.ink.length;i++) {
+    const ink=p.ink[i];
+    if((ink!==INK.iron && ink!==INK.steel && ink!==INK.bronze)||p.tone[i]<0) continue;
+    const x=i%p.size, y=Math.floor(i/p.size);
+    const band=Math.floor((x+y*.46)/p.fine)%19;
+    if(band<3 && p.tone[i]>=1) p.tone[i]=Math.min(4,p.tone[i]+2);
+    else if(band>13 && p.tone[i]>0) p.tone[i]--;
+  }
+  const span={ cavalry:40, horsearcher:40, elephant:42, cannon:40, chariot:42 }[type] ?? 27;
+  p.finish(1);
+  // 발끝에 짙은 접지 그림자를 두고 양옆으로 흐리게 한다.
+  const center=flip?50:46;
+  p.each(ellipse(center,85,span,4.6), i=>{
+    const x=(i%p.size+.5)/p.fine;
+    if(!p.ink[i]) p.set(i,INK.black,-1,Math.round(40+85*Math.max(0,1-Math.abs(x-center)/span)));
+  });
+  return p;
 }
 
 // 산 위에 세운 깃발
