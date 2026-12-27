@@ -715,5 +715,12 @@ export const cast={
   "type": "infantry",
   "unit": "보병",
   "bio": "메스번의 패주를 딛고 스코틀랜드의 독립을 인정받은 브루스 가문의 왕."
+ },
+ "leonidas": {
+  "index": 102,
+  "name": "레오니다스 1세",
+  "type": "spear",
+  "unit": "창병",
+  "bio": "페르시아군에 맞서 테르모필레의 좁은 길을 지킨 스파르타 왕."
  }
 }

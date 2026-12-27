@@ -105,6 +105,7 @@ pompey s - 2a4c82
 alfred s - 437060
 lijingTang f - 334964
 bruce p - 285689
+leonidas p - 9a3231
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

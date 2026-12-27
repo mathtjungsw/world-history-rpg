@@ -276,6 +276,7 @@ export const INK = {
   wessex: ramp('132823 265243 437060 709c76 a8c88e fff0b0'),
   danes: ramp('301f28 58313e 8c4051 b76662 e49983 ffeaaa'),
   scotland: ramp('121e36 1e3555 285689 4973ad 94beda e6f4ff'),
+  sparta: ramp('320d13 651e28 9a3231 c84f42 e48466 ffd299'),
   normans: ramp('142039 243975 435694 5978bb 91addf d3e2ff'),
   ndwandwe: ramp('102235 20435a 356780 598eaa 90c1cd d4f2ee'),
   zulu: ramp('301b12 653218 9e5528 c78340 e5b577 ffeaca'),

@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "leonidas": "페르시아군에 맞서 테르모필레의 좁은 길을 지킨 스파르타 왕.",
+  "leonidasGuard": "레오니다스 1세 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "leonidasBow": "레오니다스 1세 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "leonidasScout": "레오니다스 1세 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "leonidasAid": "레오니다스 1세 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "bruce": "메스번의 패주를 딛고 스코틀랜드의 독립을 인정받은 브루스 가문의 왕.",
   "bruceGuard": "로버트 1세 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "bruceBow": "로버트 1세 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

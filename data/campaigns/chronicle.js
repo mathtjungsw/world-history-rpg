@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  leGate: 5.25, leChange: 2.5, leLast: 3,
   rbMet: 3, rbDal: 1, rbTur: 0.5, rbTro: 3, rbLou: 2.75, rbInv: 0, rbElg: -1, rbBal: 1.25, rbUry: 0.75, rbAber: -1, rbBrand: 0, rbDun: -1.5, rbPer: -1.75, rbBan: 2, rbDay: 0.5, rbCar: -0.75, rbBy: -2,
   ljWang: 6.5, ljJin: 6, ljKui: 7.75, ljAmb: 5.25, ljQing: 0.25, ljJiang: 6, ljDang: 4.75, ljGu: 0.25, ljDing: 4, ljYin: 2.25, ljWest: 1.75,
   afNot: 1, afRead: 1.75, afAsh: 0.5, afBas: 1, afMer: 1, afWil: 1, afSeven: 1, afWare: 1, afExe: -0.75, afChip: 0, afMarsh: 0.25, afEdi: -2, afFour: 8, afRoch: 1.5, afDev: 1, afLea: 9,
@@ -36,6 +37,9 @@ const enemyBonus = {
 };
 
 const maps = {
+  hotGate:'mmmmmmmmmmmm mmmmmmmmmmmm ..mmmmmm.... ....m....... ............ ............ ...sssss.... ssssssssssss ssssssssssss',
+  hotRidge:'mmmmmmmmmmmm mmmmmm..mmmm .f.mmm...... ....m....... ............ ....s....... ..sss......s ssssssssssss ssssssssssss',
+  hotBeach:'mmmmmmmmmmmm mm...mmmmmmm .......mm... ....f....... ............ ............ ....ss.....s ssssssssssss ssssssssssss',
   pass: 'mmm...mmm.mm mm...mmm...m m..f...f..mm ...m........ ......f..... .f...m...... m...ff..m... mmm....mm..m m..mmm...mmm',
   grove:'ff..f..ff... .f...ff...ff ...f..ff.... .f..f....ff. ......f....f ...f....f... f....f...... ..fff..ff..f ff...ff...ff',
   hill:'mm...f...mmm .mm....f.... .....mm...f. ...f......f. .....f...... f..m....f... .....ff..... m...m.....mm mm..ff..f..m',
@@ -50,7 +54,7 @@ const maps = {
   fire:'.sssssss.... sssssssssss. ssssssssssss ssssssssssss ssssssssssss ssssssssssss ssssssssssss ..ssssssssss ...ssssssss.',
   strait:'...ssssss... ..ssssssss.. ssssssssssss ssssssssssss ssssssssssss ssssssssssss ssssssssssss ..ssssssss.. ....ssss....',
 };
-const scenes = { sea:'sea', strait:'moonSea', fire:'fireSea', pass:'cliff', hill:'frontier', sasuBank:'snow', snow:'snow', coast:'sea', river:'river', ford:'river', wall:'night', fort:'night', ridge:'cliff', grove:'village' };
+const scenes = { hotGate:'cliff', hotRidge:'cliff', hotBeach:'sea', sea:'sea', strait:'moonSea', fire:'fireSea', pass:'cliff', hill:'frontier', sasuBank:'snow', snow:'snow', coast:'sea', river:'river', ford:'river', wall:'night', fort:'night', ridge:'cliff', grove:'village' };
 
 // 같은 전역을 다른 인물의 시점에서 볼 때도 이미 등록된 장수를 쓴다.
 const allies = {
@@ -69,7 +73,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='alfred'?'kwaeseon':['pyrrhus','pompey'].includes(id)?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = id==='bruce'?(enemy.includes('잉글랜드')||enemy.includes('펨브로크')||key==='rbCar'||key==='rbBy'?'england':'opposition'):key==='ljWang'?'zheng':['ljGu','ljDing','ljYin'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const foe = id==='leonidas'?'persia':id==='bruce'?(enemy.includes('잉글랜드')||enemy.includes('펨브로크')||key==='rbCar'||key==='rbBy'?'england':'opposition'):key==='ljWang'?'zheng':['ljGu','ljDing','ljYin'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
   const count = key==='abydos'||key==='convoy'?3:4;
@@ -97,6 +101,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if(['rbMet','rbLou','rbBan','rbDay'].includes(key)) guards[1][0]='cavalry';
   if(['rbTur','rbBal','rbUry','rbAber'].includes(key)) guards.pop();
   if(key==='rbUry') guards.splice(2,1);
+  if(key==='leLast') guards.push(['archer',10,5]);
   if(key==='eiFalkirk') guards.push(['spear',4,5]);
   if (id==='nader') {
     guards[3][0]='musket';
@@ -154,6 +159,9 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  leGate:['leonidasGuard','아까 도착한 테스피아이 사람들도 돌담을 쌓고 있습니다.'],
+  leChange:['leonidasScout','산길에서 포키스 병사들이 보낸 연락입니다. 해가 지면 다시 올라가겠습니다.'],
+  leLast:[null,'밤에 떠난 정찰병이 돌아왔다. 그는 왕에게만 낮은 목소리로 산 너머에서 본 일을 말했다.'],
   rbMet:['bruceGuard','주군, 미처 말에 안장을 얹지 못했습니다. 제 말을 타십시오.'],
   rbLou:['bruceScout','메스번에서 우리를 덮쳤던 그 깃발입니다. 이번에는 아직 도랑 너머에 있습니다.'],
   rbDay:['bruceGuard','어제 부러진 도끼 자루는 맡아 두었습니다. 오늘은 긴 창을 여기 두겠습니다.'],

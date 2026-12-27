@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "leonidas": [
+    "rush",
+    "밀집창진",
+    "옆사람의 방패에 붙어라!"
+  ],
     "bruce": [
     "rush",
     "가시창벽",

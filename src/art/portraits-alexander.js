@@ -225,6 +225,12 @@ function mane(p, hair) {
 }
 
 export const ALEXANDER = {
+  leonidas: make({body:'bronze',hair:INK.leather,whisker:'full',long:5,look:{brow:2.2,open:4,nose:13,thick:4},hat:'corinthian',metal:INK.bronze,behind:['spear']}),
+  leonidasGuard: make({body:'linen',face:{wide:22,jaw:14},look:{brow:.7,open:4},hat:'corinthian',extra:['shield']}),
+  leonidasBow: make({body:'plain',skin:INK.tan,face:{wide:21,jaw:12},look:{brow:1.4,open:4,nose:11},hat:'band',style:'crop'}),
+  leonidasScout: make({body:'bronze',skin:INK.tan,look:{brow:2.3,nose:12,open:4},hat:'boeotian',metal:INK.steel}),
+  leonidasAid: make({body:'plain',hair:INK.silver,whisker:'full',long:6,look:{brow:.7,nose:14},extra:['scroll']}),
+
   pyrrhus: make({body:'bronze',hair:INK.leather,whisker:'short',look:{brow:1.9,open:5,nose:13,thick:4},hat:'corinthian',metal:INK.bronze,behind:['spear']}),
   pyrrhusGuard: make({body:'linen',face:{wide:22,jaw:14},look:{brow:.7,open:4},hat:'phrygian',extra:['shield']}),
   pyrrhusBow: make({body:'plain',skin:INK.tan,face:{wide:19,jaw:10},look:{brow:1.4,open:4,nose:11},hat:'band',style:'crop'}),
