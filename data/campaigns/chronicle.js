@@ -146,7 +146,7 @@ const titles = {
   hastings:'해럴드의 군기', kalka:'선발대 본진', kleidion:'목책 수비대', pune:'숙소 경비대',
   pratapgad:'비자푸르 본진', dyrrhachium:'황제의 본진', cheonghae:'두목의 배',
 };
-function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
+function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index) {
   const jinju = key==='ksJin'||key==='ksLast';
   const rows = ['gyWood','gyFire'].includes(key) ? [
     'mmmmm...mm..','..mm.....f..','...mf.......','...f........','............',
@@ -350,7 +350,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
     muster:{size:[3,4],spots:[[2,3],[2,5],[1,6]],choose:pick(team.join(' '))},
     win,lose:fall(id),bonus,
     ...(['hold','reach'].includes(task)&&{victory:{title:task==='hold'?'방어 성공':'목적지 도착',verb:task==='hold'?'지켜 냄':'돌파'}}),
-    turns:[{turn:1,talk:[{...note(help),by:id}]},{turn:map==='fire'?3:2,talk:[adapted(id,cry)],
+    turns:[{turn:1,talk:[{...note(help),by:id}]},{turn:map==='fire'?3:2,talk:[adapted(id,order || cry)],
       effects:map==='fire'?[weaken(.65,first,second)]:key==='gyFire'?[weaken(.8,second)]:key==='ljQing'?[weaken(.8,first,second)]:key==='zfBridge'?[weaken(.9,second)]:key==='zyHan'?[weaken(.75,second)]:key==='kleidion'?[weaken(.8,first)]:[]}],
   },Math.max(1,level-3),enemyBonus[key]);
 }
@@ -467,7 +467,8 @@ const exchanges = {
   cheonghae:['jangbogoBow','대장님, 작은 배 아래서 뭔가 움직입니다. 쏘아도 되겠습니까?'],
   gqokli:['shakaScout','물이 거의 떨어졌습니다. 아래로 내려가는 발자국이 자꾸 늘어납니다.'],
 };
-// 각 장은 고정 ID, 전투명, 지형, 임무, 상대, 사료 요약, 독백, 전장 대사 순서다.
+// 각 장은 ID, 제목, 지형, 임무, 상대, 사료 요약, 주인공의 답, 전장 지시, 답에 앞선 대화 순서다.
+// 대화는 [화자 ID 또는 null, 본문] 배열이다. 기존 장면 ID와 전투 순서는 유지한다.
 export function chronicle(info, source, intro, chapters, ending) {
   const say = text=>adapted(info.id,text);
   const [name,text,voice,question,a,yes,b,no] = intro;
@@ -477,16 +478,17 @@ export function chronicle(info, source, intro, chapters, ending) {
   ]}];
   let index = 0;
   for (const chapter of chapters){
-    const [id,title,map,,,summary,line] = chapter;
+    const [id,title,map,,,summary,line,,dialogue=[]] = chapter;
+    const conversation = dialogue.map(([speaker,words])=>adapted(speaker,words));
     if(map==='story'){
-      steps.push({id,name:title,lines:[record(source,null,summary,{scene:'river'}),say(line)]});
+      steps.push({id,name:title,lines:[record(source,null,summary,{scene:'river'}),...conversation,say(line)]});
       continue;
     }
     const tell = id==='gqokli'?oral:record;
     const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(source,null,summary,{scene:['vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
-    steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[adapted(...exchanges[id])]:[]),say(line)]},
+    steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[adapted(...exchanges[id])]:[]),...conversation,say(line)]},
       {id,name:title,battle:field(info,chapter,index++)});
   }
-  steps.push({id:'farewell',name:ending[0],lines:[adapted(null,ending[0],{scene:'night'}),say(ending[2]),record(source,null,ending[1])]});
+  steps.push({id:'farewell',name:ending[0],lines:[adapted(null,ending[3] || ending[0],{scene:'night'}),say(ending[2]),record(source,null,ending[1])]});
   return {...info,steps};
 }
