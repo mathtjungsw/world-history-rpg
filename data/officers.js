@@ -3,6 +3,87 @@
 // tactics는 전투마다 쓸 수 있는 횟수다.
 // 능력치는 level(없으면 1)일 때의 값이고, 레벨이 1 오를 때마다 growth만큼 는다.
 export const officers = {
+    "marius": {
+    "name": "가이우스 마리우스",
+    "type": "infantry",
+    "troops": 1090,
+    "attack": 91,
+    "defense": 83,
+    "intellect": 87,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 3
+    }
+  },
+  "mariusGuard": {
+    "name": "방패대장",
+    "type": "spear",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "mariusBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "mariusScout": {
+    "name": "길잡이",
+    "type": "cavalry",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "mariusAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
     "zizka": {
     "name": "얀 지슈카",
     "type": "infantry",

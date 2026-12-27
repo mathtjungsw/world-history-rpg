@@ -13,7 +13,7 @@ cyrus|아케메네스 페르시아|spear|cloth|cap|79395f|byz persia|추정|창�
 surena shapur|파르티아 · 사산조|rider|coat|cap|93404b|par|유형|두 왕조에 공통으로 보이는 기마 전통을 궁기병으로 표현했다. 중장창기병은 별도 병과다.
 alexander pyrrhus|마케도니아와 에페이로스|spear|bronze|crest|275789|greek|추정|그리스계 창과 둥근 방패를 든 보병이다. 사리사 장창 대형의 길이와 방패를 재현한 모습은 아니다.
 hannibal|카르타고|spear|bronze|cap|267778|carthage|유형|다양한 출신의 한니발 군대에서 창을 든 보병을 선택했다. 모든 부대가 같은 장비를 쓴 것은 아니다.
-caesar scipio|로마 공화정|sword|mail|crest|a73232|rome2|유형|검과 긴 방패를 든 군단병이다. 후기 제정기의 장비를 피하고 두 시대의 차이는 단순화했다.
+caesar scipio marius|로마 공화정|sword|mail|crest|a73232|rome2|유형|검과 긴 방패를 든 군단병이다. 후기 제정기의 장비를 피하고 두 시대의 차이는 단순화했다.
 vercingetorix|갈리아|spear|cloth|cap|356c59|gaul2|유형|창과 타원형 방패를 선택했다. 문양은 창작이다.
 belisarius|동로마|bow|scale|cone|763668|byzantine|추정|6세기 동로마군의 궁수를 대표로 삼았다. 장비 구성은 여러 시대의 자료를 단순화했다.
 charlemagne|프랑크|spear|cloth|cone|325999|frank|유형|군역 규정에 보이는 창과 방패를 선택했다. 투구 재질은 특정하지 않았다.

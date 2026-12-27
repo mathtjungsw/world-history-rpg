@@ -42,6 +42,12 @@ function vercingetorix(p, team) {
 }
 
 export const CAESAR = {
+  marius: make({...officer,metal:INK.bronze,hair:INK.silver,face:{wide:23,chin:76,jaw:15},look:{brow:1.9,open:3,nose:14,thick:4},extra:['wrinkles']}),
+  mariusGuard: make({...line,metal:INK.steel,face:{wide:21,chin:75,jaw:13},look:{brow:1.5,open:4,nose:10}}),
+  mariusBow: make({body:'linen',style:'crop',hair:INK.leather,face:{wide:20,jaw:10},look:{brow:.7,open:3,nose:12}}),
+  mariusScout: make({...officer,metal:INK.iron,face:{wide:19,jaw:10},look:{brow:1.7,open:5,nose:11}}),
+  mariusAid: make({body:'plain',style:'curls',hair:INK.silver,face:{wide:22,jaw:13},look:{brow:.9,open:4,nose:13},extra:['wrinkles']}),
+
   caesar,
   pompey,
   vercingetorix,

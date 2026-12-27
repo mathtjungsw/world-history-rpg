@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "marius": [
+    "rush",
+    "군단집결",
+    "흩어진 깃발을 내게로!"
+  ],
     "zizka": [
     "snare",
     "수레장벽",

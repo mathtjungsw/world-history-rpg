@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "marius": "누미디아와 북방에서 싸우고 일곱 번 집정관이 된 로마 장군.",
+  "mariusGuard": "가이우스 마리우스 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "mariusBow": "가이우스 마리우스 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "mariusScout": "가이우스 마리우스 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "mariusAid": "가이우스 마리우스 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "zizka": "수레를 잇고 보병을 지휘한 보헤미아 후스파 장군.",
   "zizkaGuard": "얀 지슈카 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "zizkaBow": "얀 지슈카 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

@@ -659,5 +659,12 @@ export const cast={
   "type": "infantry",
   "unit": "보병",
   "bio": "수레를 잇고 보병을 지휘한 보헤미아 후스파 장군."
+ },
+ "marius": {
+  "index": 94,
+  "name": "가이우스 마리우스",
+  "type": "infantry",
+  "unit": "보병",
+  "bio": "누미디아와 북방에서 싸우고 일곱 번 집정관이 된 로마 장군."
  }
 }
