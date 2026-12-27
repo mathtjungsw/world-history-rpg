@@ -701,5 +701,12 @@ export const cast={
   "type": "infantry",
   "unit": "보병",
   "bio": "습지에서 병력을 다시 모아 웨식스를 지켜 낸 색슨 왕."
+ },
+ "lijingTang": {
+  "index": 100,
+  "name": "이정",
+  "type": "strategist",
+  "unit": "책략가",
+  "bio": "돌궐을 밤에 습격해 힐리 카간을 무너뜨린 당나라 으뜸의 전략가."
  }
 }

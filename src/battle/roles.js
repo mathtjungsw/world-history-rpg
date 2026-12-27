@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "lijingTang": [
+    "snare",
+    "퇴로봉쇄",
+    "돌아갈 길부터 헤아려라!"
+  ],
     "alfred": [
     "rush",
     "방패벽진격",
