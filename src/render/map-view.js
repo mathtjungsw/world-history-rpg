@@ -1,3 +1,4 @@
+import {namePlate,drawRange} from './readability.js';
 import { drawEnvironment } from './environment.js';
 import { fortName } from '../art/fort.js';
 import { passageAt } from '../battle/siege.js';
@@ -29,14 +30,17 @@ function outline(ctx, x, y, tile, color, share = 24) {
 }
 
 function troopBar(ctx, x, y, tile, share) {
-  const height = Math.max(3, Math.round(tile / 14));
+  const height = Math.max(3, Math.round(tile / 13));
   const width = Math.round(tile * 0.8);
   const left = x + Math.round((tile - width) / 2);
   const top = y + tile - height - Math.max(1, Math.round(tile / 48));
-  ctx.fillStyle = '#1b1210';
+  ctx.fillStyle = '#171624';
   ctx.fillRect(left - 1, top - 1, width + 2, height + 2);
   ctx.fillStyle = share > 0.5 ? '#7ddc5a' : share > 0.25 ? '#ffc93c' : '#ff5a43';
-  ctx.fillRect(left, top, Math.max(1, Math.round(width * share)), height);
+  const filled=Math.max(1, Math.round(width * share));
+  ctx.fillRect(left,top,filled,height);
+  ctx.fillStyle='#ffffff66';
+  ctx.fillRect(left,top,filled,Math.max(1,Math.round(height/4)));
 }
 
 function label(ctx, text, x, y, size, color) {
@@ -140,25 +144,27 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   const goals = battle.win.flatMap(({ type, cells }) => (type === 'reach' ? cells : [])).map(([x, y]) => ({ x, y, kind: 'goal' }));
   for (const one of battle.pickups) if (!one.taken) drawArt(ctx, `person:${one.id}`, px(one), py(one), tile);
 
-  for (const cell of view.danger ?? []) {
-    const x = px(cell), y = py(cell);
-    ctx.fillStyle = 'rgba(175,23,34,.32)';
-    ctx.fillRect(x,y,tile,tile);
-    ctx.strokeStyle = 'rgba(255,144,115,.78)';
-    ctx.lineWidth = Math.max(1, tile/32);
-    ctx.beginPath();
-    for (let i=0; i<4; i++) {
-      const d = tile*i/4;
-      ctx.moveTo(x+d,y); ctx.lineTo(x,y+d);
-      ctx.moveTo(x+tile,y+d); ctx.lineTo(x+d,y+tile);
-    }
-    ctx.stroke();
-  }
+  drawRange(ctx,camera,view.marks);
+  drawRange(ctx,camera,view.danger,true);
   for (const mark of [...goals, ...view.marks]) {
+    if(mark.kind==='move') continue;
     const [fill, edge] = MARKS[mark.kind];
     ctx.fillStyle = fill;
     ctx.fillRect(px(mark), py(mark), tile, tile);
     outline(ctx, px(mark), py(mark), tile, edge, 64);
+  }
+
+  if (view.selection) {
+    const x = px(view.selection), y = py(view.selection);
+    outline(ctx,x,y,tile,'#472e14',13);
+    outline(ctx, x, y, tile, '#ffd45e',26);
+    const edge = Math.max(2, Math.round(tile/16));
+    for (const dx of [-1,1]) for (const dy of [-1,1]) {
+      const cx = dx > 0 ? x : x+tile, cy = dy > 0 ? y : y+tile;
+      ctx.fillStyle = '#fff7b0';
+      ctx.fillRect(cx,cy,dx*edge*3,dy*edge);
+      ctx.fillRect(cx,cy,dx*edge,dy*edge*3);
+    }
   }
 
   if (view.trail) drawTrail(ctx, view.trail, battle, camera);
@@ -171,15 +177,22 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     const y = py(place);
     if (x + tile < 0 || y + tile < 0 || x > viewW || y > viewH) continue;
     // 이번 차례에 행동을 마친 유닛은 흐리게 보인다. 연출이 끝날 때까지는 또렷하게 둔다.
-    ctx.globalAlpha = unit.side === battle.side && unit.acted && !view.places.has(unit.id) ? 0.5 : 1;
     const named = view.names && unit.general && camera.zoom !== ZOOM_MAP && !view.places.has(unit.id);
-    const inset = named && unit.name.length > 4 ? Math.round(tile * .28) : 0;
+    const done = unit.side === battle.side && unit.acted && !view.places.has(unit.id);
+    ctx.globalAlpha=done ? .52 : 1;
+    const ally=unit.side===battle.sides[0];
+    const plate=named && namePlate(unit,tile,pixelRatio,ally,done);
+    const inset=plate ? Math.max(0,plate.height-Math.round(tile*.095)) : 0;
     const sprite = [nameOf(unit, battle, place.facing), x + Math.floor(inset/2), y + inset, tile - inset];
     // 발밑에 계단 모양 접지 그림자와 진영색 받침을 둔다.
     const step = Math.max(1, Math.round(tile/32));
     const base = y + Math.round(tile*.82);
     const middle = x + Math.round(tile/2);
-    const span = Math.round(tile*.34);
+    const span = Math.round((tile-inset)*.36);
+    ctx.fillStyle=unit.afloat?'#aeeafa59':'#19162747';
+    ctx.beginPath();
+    ctx.ellipse(middle+step,base+step,span+step*3,step*4,0,0,Math.PI*2);
+    ctx.fill();
     ctx.fillStyle = '#15142580';
     ctx.fillRect(middle-span,base-step*2,span*2,step*4);
     ctx.fillRect(middle-span-step*2,base-step,span*2+step*4,step*2);
@@ -191,29 +204,13 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     if (hurt) flash(ctx, ...sprite, hurt);
     drawRank(ctx, x, y, tile, unit);
     troopBar(ctx, x, y, tile, troops / unit.maxTroops);
-    const done = unit.side === battle.side && unit.acted && !view.places.has(unit.id);
-    if (named) {
-      // 긴 이름은 두 줄로 나눠 인접한 칸을 가리지 않고 모두 표시한다.
-      const letters = Array.from(unit.name);
-      const split = Math.ceil(letters.length / 2);
-      const rows = letters.length <= 4 ? [unit.name] :
-        [letters.slice(0,split).join('').trim(), letters.slice(split).join('').trim()];
-      const size = Math.round(Math.min(tile * (rows.length === 2 ? .21 : .24), 15 * pixelRatio));
-      const step = Math.ceil(size * 1.12);
-      const height = step * rows.length;
-      ctx.fillStyle = unit.side === battle.sides[0] ? '#0d3149e6' : '#551c21e6';
-      ctx.fillRect(x+line,y+line,tile-2*line,height);
-      ctx.fillStyle = done ? '#b5b9c3' : '#fff5dc';
-      ctx.font = `bold ${size}px system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      rows.forEach((text,i) => ctx.fillText(text, x+tile/2, y+line+step*(i+.5), tile-3*line));
-    }
+    if(plate) ctx.drawImage(plate,x,y);
+    const statusY=y+Math.max(tile*.39,(plate?.height??0)+tile*.12);
     if (done && !unit.confused) label(ctx, '✓', x+tile*.78, y+tile*.68, Math.round(tile*.32), '#fff1ab');
-    if (unit.braced) label(ctx,'防',x+tile*.78,y+tile*.39,Math.round(tile*.29),'#9fe9ff');
+    if (unit.braced) label(ctx,'防',x+tile*.78,statusY,Math.round(tile*.29),'#9fe9ff');
 
     if (unit.bound) label(ctx,'×',x+tile*.78,y+tile*.64,Math.round(tile*.28),'#9fe9ff');
-    if (unit.confused) label(ctx, '?', x + tile * 0.82, y + tile * 0.48, Math.round(tile * 0.36), POPUP_COLORS.note);
+    if (unit.confused) label(ctx, '?', x + tile * 0.82, statusY, Math.round(tile * 0.36), POPUP_COLORS.note);
   }
 
   // 문지기와 개방 예정 턴이 겹칠 때도 상태를 읽을 수 있도록 부대 위에 표시한다.
@@ -225,7 +222,24 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   }
 
   // 공격할 수 있는 적은 부대 위에도 붉은 테두리를 둘러 멀리서도 보이게 한다.
-  for (const mark of view.marks) if (mark.kind === 'attack') outline(ctx, px(mark), py(mark), tile, '#ff3b2a', 12);
+  for (const mark of view.marks) if (mark.kind === 'attack') {
+    const x=px(mark), y=py(mark);
+    outline(ctx,x,y,tile,'#ff563a',32);
+    const r=Math.max(2,Math.round(tile*.095));
+    for(const dir of [-1,1]) {
+      const edge=dir===1?x:x+tile;
+      ctx.beginPath();
+      ctx.moveTo(edge,y+tile/2-r);
+      ctx.lineTo(edge+dir*r*1.4,y+tile/2);
+      ctx.lineTo(edge,y+tile/2+r);
+      ctx.closePath();
+      ctx.fillStyle='#fff4ce';
+      ctx.fill();
+      ctx.strokeStyle='#a50f13';
+      ctx.lineWidth=Math.max(1,tile/40);
+      ctx.stroke();
+    }
+  }
 
   for (const mark of view.marks) if (mark.kind === 'secondary') {
     const x = px(mark), y = py(mark);
@@ -251,18 +265,6 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
       }
     }
   }
-  if (view.selection) {
-    const x = px(view.selection), y = py(view.selection);
-    outline(ctx, x, y, tile, '#ffd45e');
-    const edge = Math.max(2, Math.round(tile/16));
-    for (const dx of [-1,1]) for (const dy of [-1,1]) {
-      const cx = dx > 0 ? x : x+tile, cy = dy > 0 ? y : y+tile;
-      ctx.fillStyle = '#fff7b0';
-      ctx.fillRect(cx,cy,dx*edge*3,dy*edge);
-      ctx.fillRect(cx,cy,dx*edge,dy*edge*3);
-    }
-  }
-
   for (const effect of view.effects) drawEffect(ctx, effect, camera);
 
   for (const popup of view.popups) {

@@ -173,7 +173,10 @@ function render(name, times) {
 // 전투 화면의 지형과 유닛은 언제나 96×96이다.
 const sources = new Map();
 function source(name) {
-  if (!sources.has(name)) sources.set(name, render(name, 1));
+  if (!sources.has(name)) {
+    if(sources.size>=320) sources.delete(sources.keys().next().value);
+    sources.set(name,render(name,1));
+  }
   return sources.get(name);
 }
 
@@ -256,10 +259,25 @@ function resized(name, size) {
 
 // 같은 이름과 크기는 한 번만 만들어 두고 다시 쓴다.
 const cache = new Map();
+// 배율을 자주 바꿔도 확대 그림의 총 면적을 약 4백만 픽셀 이내로 유지한다.
+const maxArea=4*1024*1024;
+let cacheArea=0;
 export function drawArt(ctx, name, x, y, size) {
   const key = `${name}@${size}`;
-  if (!cache.has(key)) cache.set(key, resized(name, size));
-  ctx.drawImage(cache.get(key), x, y);
+  let image=cache.get(key);
+  if(image) cache.delete(key);
+  else {
+    image=resized(name,size);
+    cacheArea+=image.width*image.height;
+    while(cacheArea>maxArea && cache.size) {
+      const first=cache.keys().next().value;
+      const old=cache.get(first);
+      cacheArea-=old.width*old.height;
+      cache.delete(first);
+    }
+  }
+  cache.set(key,image);
+  ctx.drawImage(image,x,y);
 }
 
 // 캔버스 하나를 그림 하나로 채운다. size는 CSS 픽셀이다.
@@ -280,6 +298,7 @@ export function fillArt(canvas, name, size, ratio) {
 // 화면 해상도가 바뀌면 예전 크기의 그림을 버린다. 원본은 남긴다.
 export function clearArtCache() {
   cache.clear();
+  cacheArea=0;
 }
 
 // 평지 위에서 기존 타일의 풀색을 걷어 내고 물가만 겹친다.

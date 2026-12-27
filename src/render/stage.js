@@ -2,6 +2,8 @@ import { clearArtCache } from '../art/index.js';
 import { Camera, ZOOM_LEVELS } from './camera.js';
 
 const GLIDE_MS = 260;
+// 터치 좌표, 확대, 캔버스에 같은 배율을 적용한다.
+export const battleRatio = ratio => Math.min(2,ratio||1);
 
 // 캔버스 크기, 카메라 이동, 움직임의 시간을 맡는다. 무엇을 그릴지는 paint가 정한다.
 export function createStage({ canvas, paint, onZoom }) {
@@ -12,6 +14,7 @@ export function createStage({ canvas, paint, onZoom }) {
   let glide = null;
   let frame = 0;
   let pixelRatio = 1;
+  let idleDelay=100;
   let ambient=false, timer=0, background=false;
   function schedule() {
     clearTimeout(timer);
@@ -21,10 +24,11 @@ export function createStage({ canvas, paint, onZoom }) {
           background=true;
           frame=requestAnimationFrame(tick);
         }
-      },100);
+      },idleDelay);
   }
   function setAmbient(enabled) {
     ambient=enabled;
+    idleDelay=100;
     schedule();
   }
   document.addEventListener('visibilitychange',schedule);
@@ -45,7 +49,10 @@ export function createStage({ canvas, paint, onZoom }) {
       if (t === 1) tween.stop();
     }
     if (tweens.size) redraw();
+    const start=onlyAmbient ? performance.now() : 0;
     paint(ctx, camera, pixelRatio, lessMotion.matches ? 0 : now, onlyAmbient);
+    // 배경만 움직일 때 그리기가 늦어지면 다음 프레임을 늦춘다. 입력과 전투 연출은 즉시 처리한다.
+    if(onlyAmbient) idleDelay=Math.min(320,Math.max(100,idleDelay*.65+(performance.now()-start)*2));
     schedule();
   }
 
@@ -103,7 +110,7 @@ export function createStage({ canvas, paint, onZoom }) {
 
   function resize() {
     const box = canvas.getBoundingClientRect();
-    const ratio = window.devicePixelRatio || 1;
+    const ratio = battleRatio(window.devicePixelRatio);
     const width = Math.max(1, Math.round(box.width * ratio));
     const height = Math.max(1, Math.round(box.height * ratio));
     if (ratio === pixelRatio && canvas.width === width && canvas.height === height) return;
