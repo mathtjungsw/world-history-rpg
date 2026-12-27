@@ -107,6 +107,7 @@ lijingTang f - 334964
 bruce p - 285689
 leonidas p - 9a3231
 tupacInca c - a44631
+shingen p B 962f35
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

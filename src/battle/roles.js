@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "shingen": [
+    "pincer",
+    "풍림화산",
+    "움직일 때가 왔다!"
+  ],
     "tupacInca": [
     "pincer",
     "산길협공",

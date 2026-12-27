@@ -30,6 +30,7 @@ import { book as lijingTang } from './scenario-lijingTang.js';
 import { book as bruce } from './scenario-bruce.js';
 import { book as leonidas } from './scenario-leonidas.js';
 import { book as tupacInca } from './scenario-tupacInca.js';
+import { book as shingen } from './scenario-shingen.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1159,6 +1160,7 @@ export const chronicles = [
   bruce,
   leonidas,
   tupacInca,
+  shingen,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';
