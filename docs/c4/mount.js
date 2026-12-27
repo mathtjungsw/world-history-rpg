@@ -9,7 +9,7 @@ const coats=[
  ['#141322','#322b40','#575366','#928f9b','#c8c2bc','#fff4da'],
  ['#10111c','#191827','#252637','#3d435a','#60728a','#91a8b7']
 ]
-function warhorse(pose,heavy=true,coat=0,frame=-1){
+function warhorse(pose,heavy=true,coat=0,frame=-1,angle=0){
  const side=pose===1||pose===3,rear=pose===2,attack=pose===3
  const run=side&&frame>=0,phase=run?frame%8:0
  const lift=run?[1,-1,-2,-1,0,-1,-2,0][phase]:0
@@ -140,6 +140,64 @@ function warhorse(pose,heavy=true,coat=0,frame=-1){
   dot(ink,105,51,6,3);dot(white,108,51,2)
   ctx.restore()
  }
+ // Three-quarter view. Stagger the far hooves and layer neck and rump by depth.
+ function diagonal(){
+  const north=angle<0
+  function shank(x,y,end,dy){
+   const joint=x+(end-x)*.4-3
+   path(ink,10,x,y,joint,dy-16,end,dy-4)
+   path(p[2],7,x,y,joint,dy-16,end,dy-4)
+   line(p[4],x-2,y,joint-2,dy-16,2)
+   dot(ink,end-4,dy-5,10,6);dot(iron[3],end-3,dy-4,6)
+  }
+  shank(55,75,51,north?111:100)
+  shank(82,75,90,north?101:113)
+  shank(35,78,29,north?119:108)
+  shank(70,78,73,north?107:120)
+  if(!north)tail(36,67)
+  if(north)neck()
+  muscle(58,79,35,18)
+  muscle(43,north?82:74,18,16)
+  lamellar(29,north?75:66,30,3,1)
+  strap(33,north?82:72,51,91,76,83)
+  for(let i=0;i<29;i++){
+   const b=65+Math.round(i*angle*.24)
+   dot(ink,46+i,b,1,23);dot('#8c1f22',46+i,b+2,1,18);dot(gold,46+i,b+19)
+  }
+  if(north)tail(39,83)
+ }
+ function neck(){
+  const north=angle<0
+  const a=north?88:91,b=north?41:62
+  path(ink,23,73,78,a-7,b)
+  path(p[3],19,73,78,a-7,b)
+  for(let i=0;i<5;i++)line(ink,a-9-i*2,b+3+i*4,a-18-i*2,b+8+i*4,4)
+  lamellar(a-19,b+3,18,3,-2)
+  for(let i of [-8,5]){
+   line(ink,a+i,b-3,a+i-3,b-16,6)
+   line(p[4],a+i,b-4,a+i-3,b-13,2)
+  }
+  muscle(a,b,13,13)
+  const s=1
+  line(ink,a+3,b,a+14,b+s*14,15)
+  line(p[3],a+3,b,a+14,b+s*14,12)
+  oval(ink,a+15,b+s*14,8,6);oval(p[2],a+15,b+s*14,7,5)
+  line(iron[1],a-2,b-7*s,a+16,b+9*s,7)
+  line(iron[4],a-2,b-8*s,a+16,b+8*s,3)
+  strap(a-9,b-4,a,b+9*s,a+12,b+14*s)
+  strap(a+9,b+15*s,a+18,b+8*s)
+  dot(ink,a+3,b,5,3);dot(white,a+5,b)
+  dot(ink,a+18,b+13*s,3,2)
+  boss(a-3,b+6*s)
+  if(north){
+   line(iron[1],a-5,b-7,a-12,b+8,6)
+   line(iron[2],a-8,b+1,a-12,b+11,4)
+  }
+  else{
+   lamellar(65,79,21,3)
+   strap(a+10,b+15,83,83,49,68)
+  }
+ }
  function facing(){
   leg(56,false,true);leg(70,true,true)
   muscle(63,78,22,22)
@@ -173,11 +231,13 @@ function warhorse(pose,heavy=true,coat=0,frame=-1){
    ctx=c
    // Keep saddle and rider in the same coordinate system throughout the stride.
    ctx.translate(0,-lift)
-   if(side)profile()
+   if(angle)diagonal()
+   else if(side)profile()
    else facing()
   },
   tack(c){
    ctx=c
+   if(angle){if(angle>0)neck();return}
    if(side){
     const end=attack?71:66
     path(ink,3,112,end,100,end+9,84,76,60,74,48,67)

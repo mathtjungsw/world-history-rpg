@@ -1,10 +1,11 @@
 // C1 original 64px study. Coordinates are local to the figure, feet at y=59.
-function figure(type,pose,size=64,body=null,gear=null,mount=null){
+function figure(type,pose,size=64,body=null,gear=null,mount=null,view=null){
  const scale=size/64, unit=1/scale, fine=size>=128, rich=size>=192
  const px=v=>Math.round(v*scale)
  const canvas=document.createElement('canvas')
  canvas.width=canvas.height=size
  const c=canvas.getContext('2d')
+ if(view?.mirror){c.translate(128,0);c.scale(-1,1)}
  const edge='#100f19', gold=['#4b281c','#955321','#df993a','#ffe495','#fff6cb'],
  iron=['#272032','#414257','#707b8b','#b1bfc4','#ecf4df'],
  blue=['#101839','#162c61','#1d5496','#2987c0','#78cbda'],
@@ -227,7 +228,7 @@ function figure(type,pose,size=64,body=null,gear=null,mount=null){
     }
     c.restore()
  }
- const head=x+(side?3:0)
+ const head=x+(view?.headOffset??(side?3:0))
  if(body){
   // Keep the helmet anchored above the collar.
   c.save()
@@ -237,7 +238,7 @@ function figure(type,pose,size=64,body=null,gear=null,mount=null){
  }
  oval(edge,head,y-6,7,8)
  if(!back){
-  const a=head+(side?3:0)
+  const a=head+(view?.eyeOffset??(side?3:0))
   dot(hide[3],a-4,y-7,9,6);dot(hide[4],a-2,y-6,5,4)
   dot(edge,a-3,y-6,3);dot(edge,a+1,y-6,3);
   dot('#fff2cc',a-3,y-5);dot('#fff2cc',a+2,y-5);

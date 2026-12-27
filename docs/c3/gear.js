@@ -1,5 +1,5 @@
 // C3. The hand is the origin for the weapon and its grip.
-function equipment(ctx,type,pose,x,y){
+function equipment(ctx,type,pose,x,y,angle=0){
  const lord=type===0,rider=type===1,bow=type===3,back=pose===2,hit=pose===3,side=pose===1||hit
  const dark='#110f1c',silver=['#181623','#313044','#55576b','#8795a6','#bdcdd1','#f4f9de'],
  gold=['#281624','#583022','#965324','#d88c35','#ffce60','#fff1ad'],
@@ -25,7 +25,7 @@ function equipment(ctx,type,pose,x,y){
   dot(p[5],a-1,b-2,2)
  }
  function cloak(){
-  const h=rider?(back?44:36):64,drift=side?(rider?-22:-29):0
+  const h=rider?(back?44:36):64,drift=angle?(back?-10:-18):side?(rider?-22:-29):0
   for(let j=0;j<h;j++){
    const t=j/h,w=Math.round(14+11*t),m=x+drift*Math.pow(t,1.4)
    for(let i=-w;i<=w;i++){
@@ -81,7 +81,7 @@ function equipment(ctx,type,pose,x,y){
    const b=y-19+Math.round(Math.abs(i)*.16)
    dot(dark,a+i,b,1,5);dot(p[3],a+i,b+1,1,2);dot(gold[4],a+i,b+1)
   }
-  const crest=a+(side?5:0)
+  const crest=a+(angle?(back?10:4):side?5:0)
   boss(crest,y-18,lord||rider?4:2,gold)
   dot(rider?blue[4]:red[3],crest-1,y-19,3,3);dot(gold[5],crest-1,y-19)
  }
@@ -120,8 +120,7 @@ function equipment(ctx,type,pose,x,y){
    for(let i=0;i<3;i++)line(red[3-i],a+dx*neck,b+dy*neck,a+dx*(neck-10)-i*2,b+dy*(neck-10)+9,2)
   }
  }
- function shield(){
-  const a=x-20,b=y+25
+ function shield(a=x-20,b=y+25){
   for(let i=-21;i<=21;i++)for(let j=-19;j<=19;j++){
    const r=Math.hypot(i/21,j/19),theta=Math.atan2(i,j)
    if(r>1)continue
@@ -174,6 +173,7 @@ function equipment(ctx,type,pose,x,y){
   }
  }
  return {
+  parts:{line,disc,hand,bracer,blade,shield,helmet,quiver},
   behind(){
    if(!back&&(lord||rider))cloak()
    if(!back&&bow)quiver()

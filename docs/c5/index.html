@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>여덟 방향 · 세계사 열전 C5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f7efd9;background:#101a1e;font:15px/1.6 system-ui,sans-serif;word-break:keep-all}
+main{max-width:530px;margin:auto;padding:18px 14px 45px}
+nav,header,footer,figcaption{display:flex;justify-content:space-between;align-items:center;gap:5px}
+header,footer{border-bottom:1px solid #515045;color:#edc07b;font-size:13px;padding:12px 0}
+footer{border:0;border-top:1px solid #515045;margin-top:24px}
+h1,h2{font-family:serif;margin:16px 0 4px;line-height:1.3}h1{font-size:26px}h2{font-size:20px;margin-top:27px}
+p{color:#bdccd0;margin:4px 0 12px;font-size:14px}
+button{flex:1;padding:0 2px;color:#d8e3e1;background:#1e2b31;border:1px solid #46575e;font:14px system-ui;min-height:44px;cursor:pointer;border-radius:6px}
+button[aria-pressed=true]{background:#433620;color:#ffdd96;border-color:#d5a452}
+nav+nav{margin-top:6px}a{color:#f1ca84;text-underline-offset:4px}
+#ring,#field{display:grid;position:relative;margin:12px auto;border-radius:9px;overflow:hidden;aspect-ratio:1}
+#ring{aspect-ratio:auto;grid-template-columns:repeat(3,1fr);gap:3px}
+#ring button{background:radial-gradient(ellipse,#e0d2b7,#ae987c);position:relative;min-width:0;padding:0;border:0;border-radius:3px}
+#ring button[aria-pressed=true]{box-shadow:inset 0 0 0 4px #ffd36a;background:#f8e5bf}
+#ring button span{display:block;padding:0 0 5px;font:bold 12px system-ui;color:#33200e}
+#ring canvas{width:100%;max-width:150px;margin:auto}
+#center{background:#243131;display:grid;align-content:center;text-align:center;color:#ffdd96}
+#center b{font-size:21px}
+#field{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);background:linear-gradient(#12291935,#12291935),url(../c1/field.webp) center/cover}
+#field button{background:#0001;border:1px solid #16221755;border-radius:0;color:white;text-shadow:0 1px 4px black}
+#field button.target{border:2px solid #ffb197;background:#731c1d55;font-weight:bold}
+#field canvas{position:absolute;width:20%;pointer-events:none;filter:drop-shadow(0 2px 2px #0006)}
+#status{color:#ffdb91}#png{display:block;text-align:center;padding:6px}
+</style>
+<main>
+<header><b>세계사 열전　 /　 C5</b><a href="compare.png">전체 방향 사진</a></header>
+<h1>여덟 방향으로 돌아보기</h1>
+<p>자세를 누르면 아래 전장의 부대도 같은 방향을 봅니다.</p>
+<nav id="type" aria-label="병종"></nav>
+<nav id="stance" aria-label="자세"></nav>
+<div id="ring"></div>
+<a id="png">선택한 자세 PNG 저장 ↓</a>
+<h2>이동과 공격 방향</h2>
+<p id="hint"></p>
+<nav id="mode" aria-label="시연 동작"></nav>
+<div id="field"></div>
+<nav><span id="status" aria-live="polite"></span><button style="max-width:110px" id="reset">중앙 복귀</button></nav>
+<p>방향 확인용 전장입니다. 사거리와 피해 계산은 생략했습니다. 본편의 저장 데이터에는 영향을 주지 않습니다.</p>
+<footer><a href="../c4/">C4 군마와 기수</a><a href="../../">게임으로 돌아가기</a></footer>
+</main>
+<script src="../c1/figures.js?c5"></script>
+<script src="../c2/body.js?c5"></script>
+<script src="../c3/gear.js?c5"></script>
+<script src="../c4/mount.js?c5"></script>
+<script src="oriented.js"></script>
+<script type="module">
+import {compass,readFacing,toward,route} from './directions.js'
+const el=id=>document.getElementById(id)
+const names=['중갑 장수','중장기병','일반 보병','궁병']
+const state={type:0,stance:0,mode:0}
+const cache=new Map()
+let pos={x:2,y:2},dir=readFacing({facing:1}),target=null,job=0
+function picture(d){
+ const key=[state.type,d,state.stance].join('-')
+ if(!cache.has(key))cache.set(key,oriented(state.type,d,!!state.stance))
+ return cache.get(key)
+}
+function paint(){
+ for(const id in state)Array.from(el(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===state[id]))
+ el('ring').replaceChildren(...[7,0,1,6,-1,2,5,4,3].map(d=>{
+  if(d===-1){
+   const middle=document.createElement('div')
+   middle.id='center'
+   middle.innerHTML='<b>'+compass[dir]+'</b>'+names[state.type]
+   return middle
+  }
+  const b=document.createElement('button'),label=document.createElement('span')
+  label.textContent=compass[d]
+  b.append(picture(d),label)
+  b.setAttribute('aria-pressed',dir===d)
+  b.onclick=()=>{job++;dir=d;target=null;paint()}
+  return b
+ }))
+ const a=el('png')
+ a.href=picture(dir).toDataURL()
+ a.download=names[state.type]+'-'+compass[dir]+(state.stance?'-공격':'-대기')+'.png'
+ el('hint').textContent=state.mode?'공격할 칸을 누르세요. 대각선도 조준할 수 있어요.':'이동할 칸을 누르세요. 가로로 먼저 움직이고 세로로 꺾습니다.'
+ draw(pos.x,pos.y)
+}
+const unit=document.createElement('canvas')
+unit.width=unit.height=128
+function draw(x,y){
+ const c=unit.getContext('2d')
+ c.clearRect(0,0,128,128);c.drawImage(picture(dir),0,0)
+ unit.style.left=x*20+'%';unit.style.top=y*20+'%'
+ el('status').textContent=names[state.type]+' · '+compass[dir]+'쪽'
+ cells.forEach(({b,spot})=>{
+  b.classList.toggle('target',spot===target)
+  b.textContent=spot===target?'목표':''
+ })
+}
+async function select(spot){
+ const token=++job
+ target=null
+ if(spot.x===pos.x&&spot.y===pos.y){state.stance=0;paint();return}
+ if(state.mode){
+  target=spot;state.stance=1;dir=toward(pos,spot,dir);paint();return
+ }
+ state.stance=0
+ for(const next of route(pos,spot)){
+  dir=toward(pos,next,dir)
+  paint()
+  const start=performance.now()
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   for(;;){
+    const now=await new Promise(requestAnimationFrame)
+    if(job!==token)return
+    const t=Math.min(1,(now-start)/210)
+    draw(pos.x+(next.x-pos.x)*t,pos.y+(next.y-pos.y)*t)
+    if(t===1)break
+   }
+  }
+  pos=next
+ }
+ paint()
+}
+const cells=Array.from({length:25},(_,i)=>{
+ const b=document.createElement('button'),spot={x:i%5,y:Math.floor(i/5)}
+ b.setAttribute('aria-label',(spot.y+1)+'행 '+(spot.x+1)+'열')
+ b.onclick=()=>select(spot)
+ el('field').append(b)
+ return {b,spot}
+})
+el('field').append(unit)
+for(const [id,options] of Object.entries({type:names,stance:['대기 자세','공격 자세'],mode:['이동','공격 대상 선택']})){
+ options.forEach((text,i)=>{
+  const b=document.createElement('button');b.textContent=text
+  b.onclick=()=>{
+   job++;state[id]=i;target=null
+   if(id==='mode')state.stance=i
+   paint()
+  }
+  el(id).append(b)
+ })
+}
+el('reset').onclick=()=>{job++;pos={x:2,y:2};dir=2;target=null;state.stance=0;state.mode=0;paint()}
+paint()
+</script>
+</html>

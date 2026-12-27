@@ -1,5 +1,5 @@
 // 128px body. All seams, rims and specular highlights follow the plate curvature.
-function armor(c,type,pose,cx,cy){
+function armor(c,type,pose,cx,cy,angle=0){
  const lord=type===0,rider=type===1,bow=type===3,back=pose===2,attack=pose===3,side=pose===1||attack
  const black='#100f19', steel=['#141321','#262139','#3e4157','#646e87','#97abbc','#d2e0dc','#fffae0'],
  brass=['#251620','#553025','#854620','#c07a2b','#e7ae49','#ffe594','#ffffdf'],
@@ -52,15 +52,16 @@ function armor(c,type,pose,cx,cy){
  }
  if(!rider){
   for(const d of [-1,1]){
+   const depth=angle*d>0?-8:0
    const hip=62+d*8
    const heel=62+d*(attack?25:side?21:15)+(attack?2:0)
    const knee=heel-d*(attack&&d>0?-2:4)
-   limb(hip,cy+30,knee,94,fabric,12)
-   limb(knee,95,heel,114,steel,10)
-   shell(knee,91,6,5,7,1,plate)
-   shell(knee+(heel-knee)*.5,103,5,4,7,1,steel,(heel-knee)*.5)
-   rod(brass[4],heel-5,111,heel+4,111)
-   foot(heel,118,side?1:d)
+   limb(hip,cy+30,knee,94+depth,fabric,12)
+   limb(knee,95+depth,heel,114+depth,steel,10)
+   shell(knee,91+depth,6,5,7,1,plate)
+   shell(knee+(heel-knee)*.5,103+depth,5,4,7,1,steel,(heel-knee)*.5)
+   rod(brass[4],heel-5,111+depth,heel+4,111+depth)
+   foot(heel,118+depth,angle||side?1:d)
   }
   for(let d of [-1,1]){
    shell(62+d*7,cy+27,7,10,17,2,steel,d*7,5)
@@ -87,7 +88,7 @@ function armor(c,type,pose,cx,cy){
    foot(cx+d*23,cy+51,d)
   }
  }
- const waist=rider?cx:62,turn=side?4:0,wide=bow?14:17
+ const waist=rider?cx:62,turn=angle?6:side?4:0,wide=bow?14:17
  // Undersuit, broad breastplate, overlapping belly lames and belt.
  shell(cx,cy-1,wide,11,28,2,fabric,waist-cx)
  shell(cx,cy,wide,wide-4,14,3,plate,(waist-cx)*.5)
@@ -117,7 +118,7 @@ function armor(c,type,pose,cx,cy){
  pixel(black,waist+turn-4,cy+25,9,7);pixel(brass[4],waist+turn-3,cy+26,7,5)
  pixel(brass[1],waist+turn-2,cy+27,5,3);pixel(brass[6],waist+turn,cy+28)
  for(let d of [1,-1]){
-  const shoulder=cx+d*(wide-(side?4:1)),y=cy+(side&&d<0?2:0)
+  const shoulder=cx+d*(wide-(side?4:1)),y=cy+(angle?-d*angle*3:side&&d<0?2:0)
   const elbow=shoulder+5*d
   limb(shoulder,y+7,elbow,y+21,fabric,10)
   if(d<0&&!bow){
