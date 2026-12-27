@@ -110,7 +110,7 @@ function oriented(type,dir,attack=false,motion=null,style=null){
    },
    overArmor(){kit.overArmor()},
    finish(head){
-    helmet(head)
+    helmet(head,style?.plume)
     style?.helmet?.(c,head,y)
     if(style?.weapon){style.weapon(c,x,y,kit.parts,rear,side,angle);return}
     if(bow){if(!rear)archery();return}

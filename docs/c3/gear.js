@@ -49,9 +49,9 @@ function equipment(ctx,type,pose,x,y,angle=0,motion=null){
   }
   boss(x,b,2,gold)
  }
- function helmet(a){
+ function helmet(a,plume=true){
   const p=bow?blue:metal
-  if(lord||rider){
+  if(plume&&(lord||rider)){
    const top=Math.max(2,y-40)
    for(let i=0;i<5;i++){
     const u=a-13-i,v=top+2+i

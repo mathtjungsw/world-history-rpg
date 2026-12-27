@@ -1,5 +1,5 @@
 import {pen,ink,gold,shine,steel,red,blue,wood} from './pen.js'
-export function soldier(r,d,a,i,m){
+export function soldier(r,d,a,i,m,decorate=null){
  const id=r.id,t=r.type
  const mounted=['cavalry','horsearcher'].includes(t)
  const base=mounted?1:t==='archer'?3:t==='infantry'?0:2
@@ -117,5 +117,6 @@ export function soldier(r,d,a,i,m){
   }
  }
  if(['shield','legion','immortal','mountain','musket','healer','strategist'].includes(t)||['cross','legion','immortal','javelin','guard','janissary','phalanx','white','spear'].includes(id))style.weapon=special
+ decorate?.(style)
  return oriented(base,d,a===2,m,style)
 }
