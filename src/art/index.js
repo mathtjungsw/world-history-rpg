@@ -279,7 +279,7 @@ export function clearArtCache() {
   cache.clear();
 }
 
-// 평지 위에서 기존 타일의 풀색을 걷어 내고 나무, 바위와 물가만 겹친다.
+// 평지 위에서 기존 타일의 풀색을 걷어 내고 나무와 물가만 겹친다.
 export function terrainLayer(state) {
   const names = terrainNames(state);
   const ground = groundOf(state);
@@ -287,7 +287,7 @@ export function terrainLayer(state) {
   if (!layers.has(names)) {
     layers.set(names, names.map((row,y) => row.map((name,x) => {
       const mark = state.rows[y][x];
-      if (mark === '.') return null;
+      if (mark === '.' || mark === 'm') return null;
       return mark === 'c' ? name : name.replace('terrain:', 'cover:');
     })));
   }

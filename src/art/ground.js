@@ -123,6 +123,8 @@ export function* groundPixels(rows,theme='') {
     paintRow(y);
     if ((y+1)%32===0) yield;
   }
+  if (rows.some(row=>row.includes('m')))
+    yield* paintRidges(rows,theme,width,height,data,patch,rough,fine,random);
   return {width,height,data};
 }
 
@@ -156,4 +158,69 @@ export async function prepareGround(state) {
 
 export function groundOf(state) {
   return current && current.rows===state.rows && current.theme===state.theme ? current.canvas : null;
+}
+
+// 산악 칸 안쪽에서만 높이를 투영한다. 인접한 산 사이에는 경계를 두지 않는다.
+export function* paintRidges(rows,theme,width,height,data,patch,rough,fine,random) {
+  const snow=theme==='snow', sand=theme==='sand';
+  const scale=noise(width+height,height,24,random);
+  const split=noise(width+height,height,8,random);
+  const ridge=v=>1-Math.abs(v*2-1);
+  const heights=new Float32Array(width*height);
+  for (let j=0;j<rows.length;j++) {
+    for (let i=0;i<rows[j].length;i++) {
+      if (rows[j][i]!=='m') continue;
+      const edges=[];
+      for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++) {
+        const mark=rows[j+dy]?.[i+dx];
+        if(mark && mark!=='m') edges.push([dx,dy]);
+      }
+      for(let y=j*S;y<(j+1)*S;y++) for(let x=i*S;x<(i+1)*S;x++) {
+        const u=x%S+.5,v=y%S+.5;
+        let dist=40;
+        for(const [dx,dy] of edges) {
+          const a=dx<0?u:dx>0?S-u:0,b=dy<0?v:dy>0?S-v:0;
+          dist=Math.min(dist,Math.sqrt(a*a+b*b));
+        }
+        const r=rough(x,y),f=fine(x,y);
+        const edge=dist+13*(r-.5)+5*(f-.5)-7;
+        if(edge<=0) continue;
+        const t=x+y*.18+r*6+patch(x,y)*19;
+        const mass=patch(x,y)*26+ridge(scale(t,y*.88))*22;
+        heights[y*width+x]=Math.min(edge*1.27,5+mass*.81)
+          +ridge(split(t,y*.8))*2.6+f*1.4+r*3;
+      }
+    }
+    yield;
+  }
+  // 위쪽 줄부터 암벽을 쌓아 앞쪽 사면이 뒤쪽을 가리게 한다.
+  const top=new Int32Array(width).fill(-1);
+  for(let y=0;y<height;y++) {
+    for(let x=0;x<width;x++) {
+      const k=y*width+x,h=heights[k];
+      if(!h) { top[x]=-1; continue; }
+      let py=Math.max(0,y-Math.floor(h*.75));
+      if(y>=S && rows[Math.floor(y/S)-1][Math.floor(x/S)]!=='m')
+        py=Math.max(py,y-y%S+Math.floor(rough(x,y-y%S)*9));
+      py=Math.min(py,y);
+      const dx=(x+1<width && heights[k+1]||h)-(x && heights[k-1]||h);
+      const dy=(heights[k+width]||h)-(heights[k-width]||h);
+      const light=(dx*.82+dy*.46+1.1)/Math.sqrt(4+dx*dx+dy*dy);
+      const seam=x && x+1<width ? Math.max(0,heights[k+1]+heights[k-1]-2*h) : 0;
+      const tone=46+h*1.5+light*72-seam*16+38*(rough(x,y)-.5);
+      const cap=snow && h+9*light>23;
+      const moss=!snow && !sand && h<17 && rough(x,y)+fine(x,y)*.5>.81;
+      const start=top[x]<0?py:Math.min(py,top[x]+1);
+      top[x]=py;
+      for(let row=start;row<=py;row++) {
+        const at=(row*width+x)*4;
+        const shade=4*Math.round((tone+(random()-.5)*33-(py-row)*10)/4);
+        const v=cap?shade*.59+105:moss?shade*.73:snow?shade*.75+29:shade;
+        data[at]=v+(snow?-9:sand?30:7);
+        data[at+1]=v+(moss?20:sand?8:0);
+        data[at+2]=v+(snow?8:moss?-29:sand?-20:-14);
+      }
+    }
+    if(y%32===0) yield;
+  }
 }

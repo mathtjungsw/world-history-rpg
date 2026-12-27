@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { GROUND_SIZE, groundPixels, prepareGround, groundOf } from '../src/art/ground.js';
+import { GROUND_SIZE, paintRidges, groundPixels, prepareGround, groundOf } from '../src/art/ground.js';
 import { drawTerrain } from '../src/art/terrain.js';
 import { terrainLayer } from '../src/art/index.js';
 import { chronicles } from '../data/chronicles.js';
@@ -61,6 +61,7 @@ test('재시작 시 바닥 한 장을 재사용하며 갑판과 해상 전용 �
   await prepareGround(state);
   const {names}=terrainLayer(state);
   assert.equal(names[0][0],null);
+  assert.equal(names[0][2],null);
   assert.ok(names[0][1].startsWith('cover:'));
   assert.ok(names[1][2].startsWith('terrain:c:'));
   const copy=structuredClone(state);
@@ -79,5 +80,20 @@ test('모든 열전의 지형 그림 이름과 바탕 크기 확인', () => {
     const {names}=terrainLayer(battle);
     assert.ok(names.length*GROUND_SIZE<=768 && names[0].length*GROUND_SIZE<=960);
     assert.ok(names.flat().every(name=>name.startsWith('terrain:')));
+  }
+});
+
+test('능선은 경계를 잇고 한 칸 길, 성과 물 위에는 바위를 그리지 않는다',()=>{
+  const rows=['mm.mm','mc.rm','mm.mm','.....','mm.mm'];
+  const size=GROUND_SIZE, w=size*5;
+  const data=new Uint8ClampedArray(w*w*4);
+  const fixed=()=>.5;
+  for(const _ of paintRidges(rows,'',w,w,data,fixed,fixed,fixed,fixed)) {}
+  const at=(x,y)=>data[(y*w+x)*4];
+  for(let y=0;y<w;y++) for(let x=0;x<w;x++)
+    if(rows[Math.floor(y/size)][Math.floor(x/size)]!=='m') assert.equal(at(x,y),0);
+  for(const d of [-1,0,1]) {
+    assert.ok(at(size+d,16)>0);
+    assert.ok(at(20,size+d)>0);
   }
 });
