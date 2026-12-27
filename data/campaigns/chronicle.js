@@ -10,7 +10,7 @@ const enemyBonus = {
   zuLang: 3.75, luKang: 1.5, hengDang: 0, niuzhu: 3.25, zeSouth: 2.5, xueLi: 8.25, niuBack: 4.75, zeArrow: 4.5, shen: 6.5, quA: 4, kuaiji: 4.5, jingCi: 2.5, wanRaid: 6, xiSai: 2.5, huanzu: 2.5,
   serdica: 1, trajan: -2, abydos: 0, vidin: -2, vardar: 0.5, kleidion: 1.25,
   pratapgad: 0.75, panhala: 2, pune: 0.5, surat: 6.25, suratAgain: 2.5, dindori: 3,
-  valDunes: 0.75, hastings: -1, exeter: 0,
+  valDunes: 0.75, domfront: 2, alencon: 2.25, varaville: 3.5, hastings: 1.75, exeter: 0.5, yorkRelief: 0.5, gerberoi: 1.5, mantes: 0.5,
   georgia: 2.75, kalka: -1, sanFeng: 0.5, mohi: 2.5,
   cheonghae: 3, convoy: 3,
   gqokli: 2.5, mhlatuze: 2.75,
