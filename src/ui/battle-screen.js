@@ -787,7 +787,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     menu.disabled = true;
     turnLabel.textContent = '';
     panel.show('그림을 준비하고 있어요.', []);
-    await prepareArt(next);
+    await prepareArt(next,data);
     state = next;
     tactics.reset(state, data);
     stage.open(state.rows[0].length, state.rows.length);

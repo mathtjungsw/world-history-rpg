@@ -808,7 +808,19 @@ STYLES.stockade = {
 export const HOUSES = { west: [0, 1, 2, 2], classic: [0, 1, 1, 1], islam: [0, 1, 1], levant: [0, 1, 1, 1], indic: [0, 1, 1, 1], timber: [0, 1, 1, 1], mud: [0, 1, 1, 1], inca: [0, 1, 1, 1], aztec: [0, 1, 1, 1], ashur: [0, 1, 1, 1], khmer: [0, 1, 1, 1], yurt: [0, 1, 1, 2], greatwall: [0, 1, 1, 2], stockade: [0, 1, 1, 2] };
 
 // sides는 이웃 여덟 칸(위부터 시계 방향), pick은 건물 번호다.
-export function castle(sides, name, pick = 0) {
+// 두 채와 우물로 된 작은 마당. 실제 성문과 바깥 성벽에는 그리지 않는다.
+export function courtyard(p,paint) {
+  for(const [x,y,size] of [[4,4,.56],[37,32,.59]]) {
+    const house=new Pixels().place(size,x,y);
+    paint(house);
+    p.darken(ellipse(x+52*size,y+84*size,39*size,10*size)).over(house.finish(1));
+  }
+  p.darken(ellipse(21,81,12,5));
+  p.paint(ellipse(19,76,10,7),INK.stone,{tone:.2});
+  p.paint(ellipse(19,74,6,3),INK.water,{tone:-.7});
+}
+
+export function castle(sides, name, pick = 0, village=false) {
   const { ink, tone = 0, detail, merlon, band, tower, gate, houses } = STYLES[name];
   const [n, , e, , s, , w] = [...sides].map((mark) => mark === '1');
   const p = new Pixels();
@@ -817,9 +829,12 @@ export function castle(sides, name, pick = 0) {
     detail: (x, y) => (cloud(x, y, 12, 9) - 0.5) * 1.1 + paving(x,y)*.75 + (speck(x, y, 9) - 0.5) * 0.6,
   });
   if (s) {
-    const house = new Pixels();
-    houses[pick](house);
-    p.darken(ellipse(53, 84, 42, 10)).darken(ellipse(50, 87, 42, 6)).over(house.finish(1));
+    if(village) courtyard(p,houses[pick]);
+    else {
+      const house = new Pixels();
+      houses[pick](house);
+      p.darken(ellipse(53, 84, 42, 10)).darken(ellipse(50, 87, 42, 6)).over(house.finish(1));
+    }
     if (!n) p.paint(flat(0, 0, SIZE, 6, -0.3), ink, { tone, detail });
     if (!w) p.paint(flat(0, 0, 6, SIZE), ink, { tone, detail });
     if (!e) p.paint(flat(SIZE - 6, 0, 6, SIZE), ink, { tone, detail });

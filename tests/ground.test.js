@@ -80,6 +80,12 @@ test('재시작 시 바닥 한 장을 재사용하며 해상과 갑판 지형을
   assert.equal(tiles[0],null);
   assert.ok(tiles.slice(1).every(name=>name.startsWith('terrain:')));
   assert.equal(count,3);
+  await prepareGround(state,{region:'east',season:'spring'});
+  await prepareGround(copy,{region:'east',season:'spring'});
+  assert.equal(count,4);
+  await prepareGround(copy,{region:'east',season:'autumn'});
+  await prepareGround(copy,{region:'steppe',season:'autumn'});
+  assert.equal(count,6);
 });
 
 test('모든 열전의 지형 그림 이름과 바탕 크기 확인', () => {

@@ -153,6 +153,7 @@ function blank(size) {
 function pixelsOf(name) {
   const [kind, a, b, c, d, e, f, corps] = name.split(':');
   if (kind === 'fort') return drawFort(a,b,c,d);
+  if (kind === 'village') return drawTerrain(a,b,c,d,false,true);
   if (kind === 'terrain' || kind === 'cover') return drawTerrain(a, b, c, d, kind === 'cover');
   if (kind === 'unit') return drawUnit(a, b, c === 'general', d === 'foe', e === 'sea', f, corps);
   if (kind === 'flag') return drawFlag(a);
@@ -292,7 +293,13 @@ export function terrainLayer(state) {
       if ('sw'.includes(mark)) return null;
       if (state.theme==='deck') return name;
       if ('.mfrd'.includes(mark)) return null;
-      return mark === 'c' ? name : name.replace('terrain:', 'cover:');
+      if(mark==='c') {
+        const inside=state.rows[y+1]?.[x]==='c';
+        const houses=!state.build || !name.endsWith('0');
+        if(inside && houses && (x+2*y)%3!==1) return name.replace('terrain:', 'village:');
+        return name;
+      }
+      return name.replace('terrain:', 'cover:');
     })));
   }
   return { ground, names: layers.get(names) };
@@ -300,8 +307,8 @@ export function terrainLayer(state) {
 const layers = new WeakMap();
 
 // 전투에 나오는 그림을 미리 그린다. 화면이 멈추지 않게 조금씩 나눠 한다.
-export async function prepareArt(state) {
-  await prepareGround(state);
+export async function prepareArt(state,data=state) {
+  await prepareGround(state,data);
   const names = new Set([
     ...terrainLayer(state).names.flat().filter(Boolean),
     ...state.units.map((unit) => unitName(unit, state)),

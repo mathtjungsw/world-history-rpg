@@ -1,4 +1,4 @@
-import { paving, HOUSES, castle as farCastle } from './castles.js';
+import { courtyard, paving, HOUSES, castle as farCastle } from './castles.js';
 import { INK } from './palette.js';
 import { FULL, Pixels, SIZE, cloud, curve, ellipse, flat, limb, noise, shape, speck, foliage } from './pixels.js';
 
@@ -197,7 +197,7 @@ function tower(p, x) {
 }
 
 // 아래쪽 칸은 성문이 있는 성벽, 위쪽 칸은 성 안의 누각이다.
-function castle(sides) {
+function castle(sides,village=false) {
   const [n, , e, , s, , w] = [...sides].map((mark) => mark === '1');
   const p = new Pixels();
   p.paint(FULL, INK.stone, {
@@ -205,20 +205,28 @@ function castle(sides) {
     detail: (x, y) => (cloud(x, y, 12, 9) - 0.5) * 1.3 + paving(x,y)*.75 + (speck(x, y, 9) - 0.5) * 0.6,
   });
   if (s) {
-    const hall = new Pixels();
-    hall.paint(flat(20, 54, 56, 28), INK.cream, { tone: -0.5 });
-    for (const x of [20, 35, 57, 72]) hall.paint(limb(x + 2, 54, 2.6, x + 2, 82, 2.6), INK.leather, { tone: 0.5 });
-    hall.paint(flat(41, 60, 14, 22), INK.leather, { tone: -0.4, detail: (x) => (Math.floor(x) % 5 === 0 ? -1 : 0) });
-    hall.paint(flat(14, 82, 68, 6, -0.3), INK.stone, { tone: 0.6 });
-    hall.darken(flat(13,54,70,7));
-    for(const x of [25,63]) {
-      hall.dot(INK.terracotta,2,x,61,9,13);
-      hall.dot(INK.bronze,3,x,60,9,2).dot(INK.bronze,3,x,73,9,2);
+    if(village) courtyard(p,house=>{
+      house.paint(flat(16,48,64,36),INK.cream);
+      for(const x of [16,40,70]) house.paint(flat(x,48,6,36),INK.leather);
+      house.paint(flat(43,60,16,24),INK.leather);
+      roof(house,48,26,21,46,28);
+    });
+    else {
+      const hall = new Pixels();
+      hall.paint(flat(20, 54, 56, 28), INK.cream, { tone: -0.5 });
+      for (const x of [20, 35, 57, 72]) hall.paint(limb(x + 2, 54, 2.6, x + 2, 82, 2.6), INK.leather, { tone: 0.5 });
+      hall.paint(flat(41, 60, 14, 22), INK.leather, { tone: -0.4, detail: (x) => (Math.floor(x) % 5 === 0 ? -1 : 0) });
+      hall.paint(flat(14, 82, 68, 6, -0.3), INK.stone, { tone: 0.6 });
+      hall.darken(flat(13,54,70,7));
+      for(const x of [25,63]) {
+        hall.dot(INK.terracotta,2,x,61,9,13);
+        hall.dot(INK.bronze,3,x,60,9,2).dot(INK.bronze,3,x,73,9,2);
+      }
+      roof(hall, 48, 34, 18, 42, 21);
+      hall.paint(flat(32, 24, 32, 11), INK.cream, { tone: -0.8 });
+      roof(hall, 48, 9, 12, 32, 18);
+      p.darken(ellipse(53, 84, 42, 10)).darken(ellipse(50, 87, 42, 6)).over(hall.finish(1));
     }
-    roof(hall, 48, 34, 18, 42, 21);
-    hall.paint(flat(32, 24, 32, 11), INK.cream, { tone: -0.8 });
-    roof(hall, 48, 9, 12, 32, 18);
-    p.darken(ellipse(53, 84, 42, 10)).darken(ellipse(50, 87, 42, 6)).over(hall.finish(1));
     // 성의 바깥쪽 가장자리에는 낮은 담을 두른다.
     if (!n) p.paint(flat(0, 0, SIZE, 6, -0.3), INK.stone, { detail: layers });
     if (!w) p.paint(flat(0, 0, 6, SIZE), INK.stone, { detail: layers });
@@ -369,7 +377,7 @@ const COVER = {
 };
 
 // build는 성을 짓는 방식과 건물 번호다. 'west0'처럼 적고, 비우면 동아시아의 성이다.
-export function drawTerrain(mark, look, theme, build, overlay = false) {
+export function drawTerrain(mark, look, theme, build, overlay = false, village = false) {
   if (theme === 'deck' && DECK[mark]) return DECK[mark](JOINED[mark] ? look : Number(look));
   if (overlay && 'bBnN'.includes(mark))
     return crossing(look,'BN'.includes(mark),'nN'.includes(mark),true);
@@ -378,8 +386,11 @@ export function drawTerrain(mark, look, theme, build, overlay = false) {
     if (COVER[theme]) objects.recolor(COVER[theme]);
     return objects;
   }
-  const art = build ? farCastle(look, build.slice(0, -1), Number(build.at(-1))) : DRAW[mark](JOINED[mark] ? look : Number(look));
+  const art = build ? farCastle(look, build.slice(0, -1), Number(build.at(-1)), village) : village ? castle(look,true) : DRAW[mark](JOINED[mark] ? look : Number(look));
   // 풀밭 부분을 비워 지도의 연속된 바탕이 물가와 숲 사이에도 보이게 한다.
+  if(theme==='snow' && mark==='c' && look[4]==='1') {
+    art.recolor((ink,tone)=> (ink===INK.roof || ink===INK.terracotta) && tone>=2 ? INK.snow : ink);
+  }
   if (overlay) art.recolor(ink => ink === INK.grass ? null : ink);
   if (COVER[theme]) art.recolor(COVER[theme]);
   return art;

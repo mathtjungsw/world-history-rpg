@@ -1,4 +1,5 @@
 // 지도 좌표에서만 색을 정한다. 이동·확대·저장 복원으로 풀이나 돌의 위치가 바뀌지 않는다.
+import {landscape, landscapes, seasons} from './landscape.js';
 export const GROUND_SIZE = 64;
 const S = GROUND_SIZE;
 const clamp = x => Math.max(0,Math.min(1,x));
@@ -27,9 +28,9 @@ function noise(width,height,period,random) {
 }
 
 // 주변 칸이 바닥에 드리우는 그늘, 자갈밭, 흙, 물가의 습기. 8픽셀 간격으로 계산한다.
-function surroundings(rows) {
+function surroundings(rows,dry) {
   const stride = rows[0].length*8+1;
-  const maps = Array.from({length:4},()=>new Float32Array(stride*(rows.length*8+1)));
+  const maps = Array.from({length:dry?5:4},()=>new Float32Array(stride*(rows.length*8+1)));
   for (let y=0;y<rows.length;y++) for (let x=0;x<rows[y].length;x++) {
     const c=rows[y][x];
     if (c==='.') continue;
@@ -43,6 +44,7 @@ function surroundings(rows) {
           maps[0][k]=Math.max(maps[0][k],shadow*(tree ? .95 : rock ? .78 : .6));
         }
         if (tree) continue;
+        if(dry && 'rdbBnN'.includes(c)) maps[4][k]=Math.max(maps[4][k],1-r/1.5);
         const channel=rock?1:fort?2:3;
         maps[channel][k]=Math.max(maps[channel][k],1-r/(rock?1.45:fort?1.25:1.1));
       }
@@ -59,7 +61,7 @@ const temperate = [[64,86,42],[165,166,82],[173,143,89],[133,122,91]];
 const sand = [[151,112,63],[229,201,132],[188,144,85],[141,111,75]];
 const snow = [[127,149,156],[238,240,230],[181,178,154],[122,134,138]];
 
-export function* groundPixels(rows,theme='') {
+export function* groundPixels(rows,theme='',style={}) {
   const width=rows[0].length*S,height=rows.length*S;
   const data=new Uint8ClampedArray(width*height*4);
   const random=randomFor(rows);
@@ -71,8 +73,14 @@ export function* groundPixels(rows,theme='') {
     yield* paintWater(rows,theme,width,data,patch,rough,fine,random,'sw');
     return {width,height,data};
   }
-  const {maps,stride}=surroundings(rows);
-  const [dark,light,earth,stone]=theme==='snow'?snow:theme==='sand'?sand:temperate;
+  const {region,season}=style;
+  const dry=region==='arid'||region==='nile';
+  const {maps,stride}=surroundings(rows,dry);
+  const colors=theme==='snow'?snow:theme==='sand'&&!dry?sand:landscapes[region]??temperate;
+  const [earth,stone]=colors.slice(2);
+  const tintGrass=seasons[season] && !dry && theme!=='snow' && theme!=='sand';
+  const [dark,light]=tintGrass?colors.slice(0,2).map((rgb,i)=>rgb.map((v,j)=>mix(v,seasons[season][i][j],.72))):colors;
+  const reeds=[66,116,54], meadow=[158,175,68];
   const grass=theme!=='snow' && theme!=='sand';
   function tint(x,y,value) {
     if(x<0||x>=width||y<0||y>=height) return;
@@ -87,6 +95,8 @@ export function* groundPixels(rows,theme='') {
       const gravel=sample(maps[1],k,stride,fx,fy);
       const worn=sample(maps[2],k,stride,fx,fy);
       const bank=sample(maps[3],k,stride,fx,fy);
+      const wet=dry && theme!=='snow'
+        ? smooth(clamp(sample(maps[4],k,stride,fx,fy)*(region==='nile'?1.6:1)-.2)) : 0;
       const a=broad(x,y), b=patch(x,y), c=rough(x,y), d=fine(x,y);
       const grain=random()-.5;
       const uneven=(c-.5)*.37+(d-.5)*.21+grain*.12;
@@ -96,7 +106,10 @@ export function* groundPixels(rows,theme='') {
       const detail=(d-.5)*16+grain*17-shade*19;
       const at=(y*width+x)*4;
       for (let z=0;z<3;z++) {
-        const base=mix(dark[z],light[z],brightness);
+        let base=mix(dark[z],light[z],brightness);
+        if(wet>0) {
+          base=mix(base,mix(reeds[z],meadow[z],brightness),wet);
+        }
         const color=mix(mix(base,earth[z],soil),stone[z],stones)+detail;
         data[at+z]=Math.round(color/4)*4;
       }
@@ -132,7 +145,7 @@ export function* groundPixels(rows,theme='') {
   if (rows.some(row=>row.includes('m')))
     yield* paintRidges(rows,theme,width,height,data,patch,rough,fine,random);
   if (rows.some(row=>row.includes('f')))
-    yield* paintForest(rows,theme,width,data,patch,fine,random);
+    yield* paintForest(rows,theme,width,data,patch,fine,random,style);
   if (rows.some(row=>/[rdbBnN]/.test(row)))
     yield* paintRiver(rows,theme,width,data,patch,rough,fine,random);
   if (rows.some(row=>/[sw]/.test(row)))
@@ -142,16 +155,16 @@ export function* groundPixels(rows,theme='') {
 
 // 한 전장의 지면만 보관한다. 확대나 카메라 이동에는 재생성하지 않는다.
 let current;
-export async function prepareGround(state) {
+export async function prepareGround(state,dataSpec=state) {
   const needed=state.theme==='deck'?/[sw]/:/[.fmrdbBnNsw]/;
   if (!state.rows.some(row=>needed.test(row))) return;
-  if (groundOf(state)) return;
-  const key=state.rows.join('/');
+  const style=landscape(dataSpec);
+  const key=style.region+':'+style.season+':'+state.rows.join('/');
   if (current?.key===key && current.theme===state.theme) {
     current.rows=state.rows;
     return;
   }
-  const task=groundPixels(state.rows,state.theme);
+  const task=groundPixels(state.rows,state.theme,style);
   let start=performance.now(),step=task.next();
   while (!step.done) {
     if (performance.now()-start>12) {
@@ -239,7 +252,9 @@ export function* paintRidges(rows,theme,width,height,data,patch,rough,fine,rando
 }
 
 // 숲 전체에 묘목과 큰 나무를 섞고 뒤쪽부터 겹친다. 이웃 숲으로만 가지가 넘어간다.
-export function* paintForest(rows,theme,width,data,patch,fine,random) {
+export function* paintForest(rows,theme,width,data,patch,fine,random,{region,season}={}) {
+  const palms=['arid','nile','india','tropical'].includes(region);
+  const bamboo=region==='east'||region==='tropical';
   const snow=theme==='snow', sand=theme==='sand', trees=[];
   function pixel(x,y) {
     return x>=0 && x<width && y>=0 && rows[Math.floor(y/S)]?.[Math.floor(x/S)]==='f'
@@ -252,7 +267,7 @@ export function* paintForest(rows,theme,width,data,patch,fine,random) {
       let x=ox+Math.round(11+21*u+(random()-.5)*13);
       let y=oy+Math.round(11+20*v+(random()-.5)*12);
       const density=patch(x,y);
-      const pine=random()<(snow ? .8 : sand ? .04 : .1+density*.35);
+      const pine=random()<(snow ? .8 : palms ? 0 : sand ? .04 : region==='europe' ? .53 : .1+density*.35);
       const small=(u!==1 || v!==1) && random()<.24;
       let r=Math.round((small?5:10)+random()*5+density*2);
       const left=u===0 && rows[j][i-1]!=='f', right=u===2 && rows[j][i+1]!=='f';
@@ -266,6 +281,8 @@ export function* paintForest(rows,theme,width,data,patch,fine,random) {
       }
       if(u===0 && !left) x-=2;
       if(u===2 && !right) x+=2;
+      if(!snow && ['savanna','steppe','highland'].includes(region)) r=Math.round(r*.77);
+      if(!snow && region==='tropical') r+=2;
       const base=y+Math.floor(r*(pine?1.18:1));
       trees.push({x,y,r,pine,base,warm:random()*26+density*18});
       for(let b=-6;b<=6;b++) for(let a=-r;a<=r;a++) {
@@ -299,9 +316,47 @@ export function* paintForest(rows,theme,width,data,patch,fine,random) {
         data[k]=frost?119+t*123:18+t*(65+warm)+(sand?38:0);
         data[k+1]=frost?144+t*109:42+t*(100+warm*.55)+(sand?14:0);
         data[k+2]=frost?163+t*91:25+t*(40-warm*.46)+(pine?9:0);
+        if(!snow && !pine) {
+          if(season==='autumn') {
+            data[k]=66+t*164; data[k+1]=29+t*(53+warm*2); data[k+2]=20+t*18;
+          } else if(season==='spring') {
+            data[k]+=40*t; data[k+1]+=35*t;
+            if(warm>28 && t>.6) {data[k]=218;data[k+1]=132+t*57;data[k+2]=116+t*72;}
+          } else if(season==='winter') {
+            data[k]=43+t*79; data[k+1]=42+t*61; data[k+2]=36+t*49;
+          } else if(region==='tropical'||season==='summer') {
+            data[k]*=.72; data[k+2]+=15;
+          }
+        }
       }
     }
-    if(pine) {
+    if(!snow && palms && (warm>19 || region==='nile')) {
+      // 각 잎을 아래로 휘게 그리고 그늘에서 볕이 드는 순으로 겹친다.
+      for(let j=0;j<9;j++) {
+        const angle=j*2.4+warm;
+        for(let i=0;i<r+2;i++) {
+          const u=i/r;
+          const px=Math.round(x+Math.cos(angle)*i);
+          const py=Math.round(y+Math.sin(angle)*i*.8-r*.44+u*u*r*.52);
+          for(let d=-1;d<=2;d++) {
+            const k=pixel(px,py+d);
+            if(k<0) continue;
+            const l=(d===-1?1:d===0 ? .72 : .22)*(.7+.3*Math.cos(angle));
+            data[k]=27+105*l;data[k+1]=62+105*l;data[k+2]=31+24*l;
+          }
+        }
+      }
+    } else if(!snow && bamboo && warm<15 && !pine && !season) {
+      for(let i=-2;i<=2;i++) {
+        const xx=x+i*3, tip=y-r+(i*i);
+        for(let yy=tip;yy<base;yy++) {
+          const k=pixel(xx,yy);
+          if(k>=0){data[k]=99;data[k+1]=122;data[k+2]=46;}
+        }
+        leaves(xx,tip+4,4,7,.69);
+        leaves(xx+2,y+2,4,6,.55);
+      }
+    } else if(pine) {
       for(let i=0;i<4;i++) {
         const w=r*(.84-i*.16);
         leaves(x,y+r*(.41-i*.48),w,r*.48,.42+i*.07);
