@@ -1,0 +1,26 @@
+<!doctype html><html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세계사 열전 · 17차 화면 비교</title>
+<style>
+body{margin:auto;max-width:480px;background:#0e1626;color:#ffe3ad;text-align:center;font:16px system-ui}
+h1{font-size:18px;margin:9px}select,button{background:#263751;color:white;border:1px solid #53647a;border-radius:7px;padding:10px;font:inherit}
+nav{display:flex;justify-content:center;gap:6px} [aria-pressed=true]{background:#ffda91;color:#241900}
+img{display:block;margin:8px auto;max-width:100%;max-height:calc(100dvh - 105px)}
+</style>
+<h1>세계사 열전 · 17차 화면 비교</h1>
+<nav><select aria-label="화면 선택">
+<option value="report">전황 설정</option><option value="help">게임 방법</option><option value="list">열전 선택</option><option value="save">저장 관리</option><option value="album">장수 도감</option>
+</select><button id="old">변경 전</button><button id="new">변경 후</button></nav>
+<img src="report-new.png" alt="전황 설정 변경 후">
+<script>
+const menu=document.querySelector('select'),pic=document.querySelector('img'),buttons=document.querySelectorAll('button');
+let mode='new';
+function refresh(){
+ pic.src=menu.value+'-'+mode+'.png';
+ pic.alt=menu.selectedOptions[0].text+' '+document.getElementById(mode).textContent;
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.id===mode));
+}
+for(const b of buttons)b.onclick=()=>{mode=b.id;refresh()};
+menu.onchange=refresh;
+refresh();
+</script></html>

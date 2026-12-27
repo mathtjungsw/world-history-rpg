@@ -193,12 +193,16 @@ function painting(name, pixels) {
   if (paintings.delete(key)) painted -= image.width ** 2;
   paintings.set(key, image); // 맨 뒤가 가장 요즘 것이다
   painted += image.width ** 2;
+  trimPaintings(PAINTING_ROOM);
+  return image;
+}
+
+function trimPaintings(limit) {
   for (const [old, { width }] of paintings) {
-    if (painted <= PAINTING_ROOM) break;
+    if (painted <= limit) break;
     paintings.delete(old);
     painted -= width ** 2;
   }
-  return image;
 }
 
 // 곧 보일 배경과 초상화를 틈이 날 때 하나씩 미리 그린다. wanted는 [이름, 화면 픽셀 수]의 목록이고, 새로 부르면 앞의 것은 그만둔다.
@@ -206,11 +210,12 @@ const idle = globalThis.requestIdleCallback ?? ((run) => setTimeout(run, 60));
 let warming = 0;
 export function warmArt(wanted) {
   const turn = (warming += 1);
-  const left = [...wanted];
+  const left = [...new Map(wanted.map(item=>[item[0],item])).values()];
+  if (!left.length) return;
   const next = () => {
     if (turn !== warming || !left.length) return;
     painting(...left.shift());
-    idle(next);
+    if (left.length) idle(next);
   };
   idle(next);
 }
@@ -339,4 +344,14 @@ export async function prepareArt(state,data=state) {
       rested = performance.now();
     }
   }
+}
+
+// 앱을 숨기면 확대본을 비우고 최근 초상화와 배경만 남긴다.
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) return;
+    warming++;
+    clearArtCache();
+    trimPaintings(PAINTING_ROOM / 4);
+  });
 }

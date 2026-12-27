@@ -40,13 +40,14 @@ export function createTactics(canvas, stage, view, inspect, save) {
   sheet.className = 'field-sheet';
   sheet.innerHTML = `
     <h2>전투 목표</h2><p class="mission"></p>
+    <h2>전투 설정</h2><div class="field-options">
     <label class="advance motion-toggle"><input type="checkbox"> 부대 움직임</label>
     <label class="advance weather-toggle"><input type="checkbox"> 전장 환경 효과</label>
     <label class="advance grid-toggle"><input type="checkbox"> 전장 격자선 표시</label>
     <label class="advance auto-next"><input type="checkbox"> 행동 후 다음 부대 자동 선택</label>
     <label class="corps-auto"><input type="checkbox"> 자동 전투도 양측 특수 병종 전술 사용 · 불리하면 해제</label>
     <label class="skill-auto"><input type="checkbox"> 이번 전투 고유 기술 자동 사용 · 적 2부대 이상</label>
-    <p class="skill-warning"></p>
+    </div><p class="skill-warning"></p>
     <div class="unit-card"><canvas width="64" height="64" aria-hidden="true"></canvas>
       <div><strong></strong><p></p></div>
       <div class="vitals"></div><progress aria-label="남은 병력"></progress>

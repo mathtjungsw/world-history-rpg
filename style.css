@@ -1210,3 +1210,59 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
   #life-map { width:min(32%,320px); justify-self:start; margin-left:6px; flex-wrap:wrap; gap:4px; }
   #life-map canvas { display:none; }
 }
+
+/* 17차 · 열전, 설정과 기록 창에서 같은 선택색과 터치 크기를 쓴다. */
+:root { --ink-panel:linear-gradient(135deg,#1b3040,#121e31 80%); --lit:#ffdc9c; --jade:#75dac6; }
+:is(#menu,#field-report,#result,#story-log,#confirm-action)[open] {
+  background:var(--ink-panel); border:1px solid var(--brass); border-radius:12px;
+  box-shadow:0 15px 50px #03091385; overflow-wrap:anywhere;
+}
+:is(#menu,#field-report,#result,#story-log,#confirm-action)::backdrop { background:#030916a8; }
+:is(#menu,#result,#story-log,#confirm-action) h2 { font-size:22px; line-height:1.35; color:var(--lit); }
+:is(#menu,#result,#field-report,#story-log,#confirm-action) button { border-radius:8px; min-height:44px; }
+#menu.guide[open] { display:flex; flex-direction:column; gap:12px; max-height:92dvh; overflow:hidden; }
+#menu.guide .choices { flex:none; margin:0; display:grid; grid-template-columns:1fr; }
+.guide-list { min-height:0; overflow:auto; overscroll-behavior:contain; text-align:left; }
+.guide-list details { background:#0d192b; border:1px solid #405369; border-radius:8px; margin-bottom:6px; }
+.guide-list summary { cursor:pointer; color:#e7edf3; font-weight:650; padding:12px; min-height:46px; }
+.guide-list summary::marker { color:var(--jade); }
+.guide-list details[open] { border-color:var(--brass); background:#1b3841; }
+.guide-list details[open] summary { color:var(--lit); }
+#menu .guide-list p { margin:0; border:none; padding:10px 14px 14px; line-height:1.65; }
+#menu.guide .choices button { background:var(--highlight); color:#26180c; font-weight:700; }
+.field-sheet .field-options { display:grid; gap:6px; }
+.field-sheet .field-options label:not([hidden]) {
+  display:flex; align-items:center; gap:10px; min-height:44px; padding:8px 10px; margin:0;
+  color:#ced9ea; font-size:14px; background:#101d30; border:1px solid #41536b; border-radius:8px; cursor:pointer;
+}
+.field-sheet .field-options label:has(:checked) { background:#16363e; border-color:#438480; color:#fff0d3; }
+.field-options input { flex:none; width:19px; height:19px; accent-color:var(--jade); }
+.field-sheet h2 { color:var(--lit); font-size:16px; }
+#field-report form { background:#101b2c; border-top:1px solid #425364; }
+#title .open-volume { border-radius:10px; background:var(--ink-panel); grid-template-columns:auto minmax(0,1fr); }
+#title .volume:has(.favorite[aria-pressed=true]) .open-volume,
+#title .open-volume:is(:hover,:focus-visible) { border-color:#f8ca7c; background:linear-gradient(130deg,#24505a,#16263c); }
+#title .identity { overflow-wrap:anywhere; padding-right:29px; }
+#title .identity strong { color:var(--lit); line-height:1.35; }
+#title .favorite { border-radius:50%; color:#c0d3df; }
+#title .favorite[aria-pressed=true] { color:#ffd373; background:#0b1c2c; }
+#title .book-meter { color:var(--jade); }
+#title .book-meter progress::-webkit-progress-value { background:var(--jade); }
+#title .catalog-tools :is(select,input), #title .library input { font-size:16px; border-radius:8px; }
+#title .catalog-info { flex-wrap:wrap; gap:4px; }
+#title .catalog-info button { min-height:44px; }
+#title .tile { border-radius:10px; overflow-wrap:anywhere; }
+#title .tile strong { color:var(--lit); }
+#life-map { height:auto; min-height:44px; }
+@media(max-height:450px) {
+  #menu.guide[open] { gap:6px; padding:8px 12px; }
+  #menu.guide h2 { font-size:18px; }
+  #life-map { width:min(29%,270px); min-height:0; padding:4px 6px; }
+  #life-map span { font-size:12px; }
+  #life-map span::first-line { font-size:13px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  :is(#menu,#result,#field-report,#confirm-action,#story-log)[open] { animation:unfold17 .14s ease-out; }
+  @keyframes unfold17 { from {opacity:.5;transform:translateY(5px)} to {opacity:1;transform:none} }
+  button { transition:background-color .12s,border-color .12s,box-shadow .12s; }
+}

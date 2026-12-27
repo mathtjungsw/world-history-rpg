@@ -71,6 +71,7 @@ export function createStoryScreen({ people, elements, onMenu }) {
     entries.scrollTop = entries.scrollHeight;
   };
   function clearLog() {
+    warmArt([]);
     if (log.open) log.close();
     entries.replaceChildren();
   }
