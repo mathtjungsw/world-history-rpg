@@ -5,6 +5,8 @@ const MINE = 'yeoljeon-mine';
 const LEGACY = 'yeoljeon-officers';
 const BEFORE = 'yeoljeon-backup-before';
 const RESTORING = 'yeoljeon-backup-in-progress';
+const DB = 'world-history-rpg-backups';
+const SETTINGS = ['yeoljeon-favorites', 'yeoljeon-story-large', 'yeoljeon-battle-controls', 'world-history-sound'];
 const FORMAT = 'world-history-rpg/1';
 const object = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const strings = (a) => Array.isArray(a) && a.every(v => typeof v === 'string');
@@ -154,7 +156,40 @@ export function createVault(raw, books, notify = () => {}) {
       throw e;
     }
   }
-  return { storage, snapshot, inspect, pack, unpack, previous, restore, recover,
+  // 삭제 대상은 이 게임이 소유한 키만 지정한다. 손상된 기록도 초기화할 수 있다.
+  const resetKeys = [...keys.keys(), BEFORE, RESTORING, ...SETTINGS];
+  for (const { saveKey } of books) {
+    resetKeys.push(saveKey + '-test', saveKey + '-free-test', ...SLOTS.map(n => saveKey + '-free-slot' + n));
+  }
+  function resetState() {
+    if (!raw) throw Error('storage');
+    return JSON.stringify([resetKeys.map(k => raw.getItem(k)), [...pending]]);
+  }
+  let resetting = false;
+  async function reset(expected, clearCopy = clearDaily) {
+    if (resetting || raw?.getItem(RESTORING)) throw Error('busy');
+    resetting = true;
+    const removed = [];
+    try {
+      await clearCopy(() => {
+        if (resetState() !== expected) throw Error('changed');
+        for (const k of resetKeys) {
+          const value = raw.getItem(k);
+          if (value === null) continue;
+          raw.removeItem(k);
+          removed.push([k, value]);
+        }
+      });
+      pending.clear();
+      notify(0);
+    } catch (e) {
+      for (const [k, value] of removed) if (raw.getItem(k) === null) raw.setItem(k, value);
+      throw e;
+    } finally {
+      resetting = false;
+    }
+  }
+  return { storage, snapshot, inspect, pack, unpack, previous, restore, recover, resetState, reset,
     dirty: () => pending.size > 0,
     retry() {
       for (const [key, value] of pending) {
@@ -170,7 +205,7 @@ export function dailyBackup(vault) {
   return new Promise((resolve, reject) => {
     const data = vault.snapshot();
     vault.inspect(data);
-    const request = indexedDB.open('world-history-rpg-backups', 1);
+    const request = indexedDB.open(DB, 1);
     request.onupgradeneeded = () => request.result.createObjectStore('copies');
     request.onerror = request.onblocked = reject;
     request.onsuccess = () => {
@@ -191,4 +226,32 @@ export function dailyBackup(vault) {
       db.close();
     };
   }).catch(() => null);
+}
+
+// 자동 백업 삭제 요청이 성공한 뒤에만 본 기록을 지운다.
+// 다른 창이 저장했다면 같은 트랜잭션에서 백업 삭제도 취소한다.
+function clearDaily(removeLocal) {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB, 1);
+    let blocked = false;
+    request.onblocked = () => { blocked = true; reject(Error('busy')); };
+    request.onerror = () => reject(request.error);
+    request.onupgradeneeded = () => request.result.createObjectStore('copies');
+    request.onsuccess = () => {
+      const db = request.result;
+      if (blocked) { db.close(); return; }
+      try {
+        const tx = db.transaction('copies', 'readwrite');
+        let failure;
+        tx.oncomplete = () => resolve();
+        tx.onabort = () => reject(failure ?? tx.error);
+        const clear = tx.objectStore('copies').clear();
+        clear.onsuccess = () => {
+          try { removeLocal(); }
+          catch (e) { failure = e; tx.abort(); }
+        };
+      } catch (e) { reject(e); }
+      finally { db.close(); }
+    };
+  });
 }

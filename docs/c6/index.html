@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부대 동작 · 세계사 열전 C6</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f7efd9;background:#101a1e;font:15px/1.6 system-ui,sans-serif;word-break:keep-all}
+main{max-width:530px;margin:auto;padding:18px 14px 45px}
+nav,header,footer,figcaption{display:flex;justify-content:space-between;align-items:center;gap:5px}
+header,footer{border-bottom:1px solid #515045;color:#edc07b;font-size:13px;padding:12px 0}
+footer{border:0;border-top:1px solid #515045;margin-top:24px}
+h1,h2{font-family:serif;margin:16px 0 4px;line-height:1.3}h1{font-size:26px}h2{font-size:20px;margin-top:27px}
+p{color:#bdccd0;margin:4px 0 12px;font-size:14px}
+button{flex:1;padding:0 2px;color:#d8e3e1;background:#1e2b31;border:1px solid #46575e;font:14px system-ui;min-height:44px;cursor:pointer;border-radius:6px}
+button[aria-pressed=true]{background:#433620;color:#ffdd96;border-color:#d5a452}
+a{color:#f1ca84;text-underline-offset:4px}
+canvas{display:block;width:100%;image-rendering:pixelated}
+#field{border-radius:9px}
+#stage{position:relative;margin:12px 0 6px}
+#label{position:absolute;top:8px;left:8px;background:#101a1ede;color:#ffe3a1;font-size:14px;padding:4px 11px;border-radius:4px}
+#slider{width:100%;height:26px;accent-color:#dbad64;margin:0}
+#play{flex:1.6;color:#ffdc87}
+select{font:inherit;height:44px;background:#1e2b31;color:inherit;border:1px solid #45545b;border-radius:6px;padding:4px;max-width:100%}
+.options{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:6px;margin:7px 0}
+#info{display:flex;justify-content:space-between;font-size:13px;color:#ddd1ae}
+#detail{background:radial-gradient(ellipse,#ddd4bd,#a99d85);border-radius:6px;max-width:256px;margin:10px auto}
+#strip{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#strip button{background:#b4ab92;padding:0;border:2px solid transparent;min-width:0}
+#strip button[aria-pressed=true]{background:#ead5ab;border-color:#f4bc53}
+label{display:flex;align-items:center;font-size:14px;min-height:44px}
+input[type=checkbox]{accent-color:#efca72;width:18px;height:18px}
+</style>
+<main>
+<header><b>세계사 열전　 /　 C6</b><a href="compare.png">공격 동작 모아보기</a></header>
+<h1>전투 동작 연습장</h1>
+<p>파란 받침이 아군입니다. 한 차례 공방을 보거나 동작을 골라 한 장씩 살펴보세요.</p>
+<nav id="type" aria-label="병종"></nav>
+<div class="options">
+<select id="action" aria-label="동작"></select>
+<select id="dir" aria-label="방향"></select>
+<select id="speed" aria-label="재생 속도"><option value=".25">¼배속</option><option value=".5" selected>½배속</option><option value="1">1배속</option><option value="2">2배속</option></select>
+</div>
+<div id="stage"><canvas id="field" width="384" height="324" aria-label="전투 시연"></canvas><span id="label"></span></div>
+<div id="info"><span id="status"></span><span id="count"></span></div>
+<input type="range" id="slider" aria-label="재생 위치" min="0" value="0">
+<nav><button id="prev">이전 장</button><button id="play">재생</button><button id="next">다음 장</button></nav>
+<nav><label><input type="checkbox" id="short">자동 전투 간소화</label><label><input type="checkbox" id="loop" checked>반복</label></nav>
+<h2>자세 확대</h2>
+<p id="caption"></p>
+<canvas id="detail" width="128" height="128" aria-label="현재 자세"></canvas>
+<div id="strip"></div>
+<p>원하는 자세를 누르면 그 장면에서 멈춥니다. 공방은 동작 확인용으로 구성한 장면이며 사거리와 피해량은 계산하지 않습니다.</p>
+<footer><a href="../c5/">C5 방향 시연</a><a href="../../">게임으로 돌아가기</a></footer>
+</main>
+<script src="../c1/figures.js?c6"></script>
+<script src="../c2/body.js?c6"></script>
+<script src="../c3/gear.js?c6"></script>
+<script src="../c4/mount.js?c6"></script>
+<script src="../c5/oriented.js?c6"></script>
+<script type="module" src="player.js"></script>
+</html>

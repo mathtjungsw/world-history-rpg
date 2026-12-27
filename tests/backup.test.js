@@ -113,3 +113,41 @@ test('모든 열전의 첫 전투와 완료 기록을 한 파일로 옮긴다', 
   assert.equal(other.inspect(other.snapshot()).books.size, chronicles.length);
   assert.deepEqual(other.snapshot().entries, file.entries);
 });
+
+test('전체 초기화는 열전·슬롯·설정·복원 기록과 미저장 진행만 지우며 백업 파일은 복원 가능하다', async () => {
+  const {raw, vault, save} = fixture();
+  save.store(current);
+  for (const n of [1,2,3]) save.store(before,n);
+  const file=await vault.pack(vault.snapshot());
+  const extra=['yeoljeon-album','yeoljeon-officers','yeoljeon-mine','yeoljeon-backup-before',
+    'yeoljeon-story-large','yeoljeon-favorites','yeoljeon-battle-controls','world-history-sound',
+    key+'-free',key+'-test',key+'-free-slot1',chronicles[0].saveKey];
+  for (const k of extra) raw.setItem(k,'invalid');
+  raw.block=k=>k===key;
+  save.store(before);
+  assert.ok(vault.dirty());
+  raw.block=null;
+  await vault.reset(vault.resetState(), async remove=>remove());
+  for (const k of extra) assert.equal(raw.getItem(k),null);
+  assert.deepEqual(vault.snapshot().entries,{});
+  assert.equal(vault.dirty(),false);
+  assert.equal(raw.getItem('other-game'),'untouched');
+  vault.restore(await vault.unpack(file),vault.snapshot());
+  assert.equal(save.load().battle.turn,1);
+  assert.equal(save.load(3).step,before.step);
+});
+
+test('초기화 확인 후 변경, 자동 백업 삭제 실패, 저장소 오류 시 기록 보존',async()=>{
+  const {raw,vault,save}=fixture();
+  save.store(before);
+  const old=vault.resetState();
+  save.store(current,1);
+  await assert.rejects(vault.reset(old,async remove=>remove()),/changed/);
+  const expected=vault.resetState();
+  await assert.rejects(vault.reset(expected,async remove=>{remove();throw Error('abort');}),/abort/);
+  assert.equal(vault.resetState(),expected);
+  const del=raw.removeItem;
+  raw.removeItem=k=>{if(k===key+'-slot1')throw Error('blocked');del(k);};
+  await assert.rejects(vault.reset(expected,async remove=>remove()),/blocked/);
+  assert.equal(vault.resetState(),expected);
+});

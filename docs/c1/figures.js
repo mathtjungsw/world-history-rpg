@@ -149,7 +149,8 @@ function figure(type,pose,size=64,body=null,gear=null,mount=null,view=null){
  else if(ride)horse()
  if(!body&&!ride){boot(25,58,side?-7:-1);boot(36,58,hit?9:side?6:2)}
  if(!body&&ride&&side)boot(29,45,2)
- const x=ride&&side?28:hit?34:31,y=body?(ride?18:hit?23:21):ride?18:general?23:25
+ const x=(ride&&side?28:hit?34:31)+(view?.motion?.lean??0)/2
+ const y=(body?(ride?18:hit?23:21):ride?18:general?23:25)+(view?.motion?.bob??0)/2
  const kit=gear?.(c,type,pose,x*2,y*2)
  if(kit)kit.behind()
  else if((general||ride)&&!back)cape(x,y,ride?17:31)

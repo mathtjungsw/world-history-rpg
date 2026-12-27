@@ -1,5 +1,5 @@
 // C3. The hand is the origin for the weapon and its grip.
-function equipment(ctx,type,pose,x,y,angle=0){
+function equipment(ctx,type,pose,x,y,angle=0,motion=null){
  const lord=type===0,rider=type===1,bow=type===3,back=pose===2,hit=pose===3,side=pose===1||hit
  const dark='#110f1c',silver=['#181623','#313044','#55576b','#8795a6','#bdcdd1','#f4f9de'],
  gold=['#281624','#583022','#965324','#d88c35','#ffce60','#fff1ad'],
@@ -27,7 +27,7 @@ function equipment(ctx,type,pose,x,y,angle=0){
  function cloak(){
   const h=rider?(back?44:36):64,drift=angle?(back?-10:-18):side?(rider?-22:-29):0
   for(let j=0;j<h;j++){
-   const t=j/h,w=Math.round(14+11*t),m=x+drift*Math.pow(t,1.4)
+   const t=j/h,w=Math.round(14+11*t),m=x+(drift+(motion?.wind??0))*Math.pow(t,1.4)
    for(let i=-w;i<=w;i++){
     const u=i/w,fold=Math.cos(u*10+Math.sin(t*4)*.55)
     let level=Math.round(2+fold-.75*u+.4*Math.sin(5*t))

@@ -11,7 +11,7 @@ const coats=[
 ]
 function warhorse(pose,heavy=true,coat=0,frame=-1,angle=0){
  const side=pose===1||pose===3,rear=pose===2,attack=pose===3
- const run=side&&frame>=0,phase=run?frame%8:0
+ const run=frame>=0,phase=run?frame%8:0
  const lift=run?[1,-1,-2,-1,0,-1,-2,0][phase]:0
  const p=coats[coat],ink='#100f1b',gold='#f4bc58',white='#fff1bd'
  const iron=['#141522','#232337','#3e4256','#626c84','#9eadbd','#e3efe3']
@@ -61,7 +61,8 @@ function warhorse(pose,heavy=true,coat=0,frame=-1,angle=0){
  }
  function leg(base,front,far){
   const standing=front?(attack&&!far?[14,92,4,101]:[far?-4:2,99,far?-8:4,118]):[-6,99,far?3:-7,118]
-  const straight=[front?1:-1,99,front?2:-2,far?113:118]
+  const stride=run?Math.sin(phase*Math.PI/4+(front?0:Math.PI)+(far?1.3:0)):0
+  const straight=[front?1:-1,99-Math.round(4*stride),front?2:-2,(far?113:118)-Math.round(Math.max(0,stride)*11)]
   const [kx,ky,hx,hy]=!side?straight:run?(front?fore:hind)[(phase+(far?7:0))%8]:standing
   const knee=base+kx,foot=base+hx,ankle=foot+(knee-foot)*.17
   const end=hy+lift,m=far?1:2
@@ -144,6 +145,11 @@ function warhorse(pose,heavy=true,coat=0,frame=-1,angle=0){
  function diagonal(){
   const north=angle<0
   function shank(x,y,end,dy){
+   if(run){
+    const f=(phase+(x<60?4:0)+(y===75?1:0))*Math.PI/4
+    end+=Math.round(9*Math.sin(f))
+    dy-=Math.round(10*Math.max(0,Math.cos(f)))
+   }
    const joint=x+(end-x)*.4-3
    path(ink,10,x,y,joint,dy-16,end,dy-4)
    path(p[2],7,x,y,joint,dy-16,end,dy-4)

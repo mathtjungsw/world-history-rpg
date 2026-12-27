@@ -1,5 +1,5 @@
 // 128px body. All seams, rims and specular highlights follow the plate curvature.
-function armor(c,type,pose,cx,cy,angle=0){
+function armor(c,type,pose,cx,cy,angle=0,motion=null){
  const lord=type===0,rider=type===1,bow=type===3,back=pose===2,attack=pose===3,side=pose===1||attack
  const black='#100f19', steel=['#141321','#262139','#3e4157','#646e87','#97abbc','#d2e0dc','#fffae0'],
  brass=['#251620','#553025','#854620','#c07a2b','#e7ae49','#ffe594','#ffffdf'],
@@ -52,10 +52,12 @@ function armor(c,type,pose,cx,cy,angle=0){
  }
  if(!rider){
   for(const d of [-1,1]){
-   const depth=angle*d>0?-8:0
+   const step=motion?.step??0
+   const lift=Math.max(0,d*(motion?.lift??0))
+   const depth=(angle*d>0?-8:0)-lift
    const hip=62+d*8
-   const heel=62+d*(attack?25:side?21:15)+(attack?2:0)
-   const knee=heel-d*(attack&&d>0?-2:4)
+   const heel=62+d*(attack?25:side?21:15)+(attack?2:0)+d*step
+   const knee=heel-d*(attack&&d>0?-2:4)+Math.round(lift*.65)
    limb(hip,cy+30,knee,94+depth,fabric,12)
    limb(knee,95+depth,heel,114+depth,steel,10)
    shell(knee,91+depth,6,5,7,1,plate)

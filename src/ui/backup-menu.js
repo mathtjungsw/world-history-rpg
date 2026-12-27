@@ -56,6 +56,33 @@ export function backupMenu(vault, show, close, reload, daily) {
     };
     input.click();
   }
+  function confirmReset() {
+    let expected;
+    try { expected = vault.resetState(); }
+    catch { open('저장소에 접근할 수 없어 초기화를 시작하지 않았어요.'); return; }
+    const warning = [
+      '초기화 전에 반드시 백업하세요.',
+      '이 브라우저의 모든 열전 진행, 자동·수동 저장, 전투 기록, 도감, 내 장수, 즐겨찾기, 설정, 자동 백업과 복원 직전 기록까지 삭제됩니다.',
+      '삭제 후에는 되돌릴 수 없어요. 내려받은 백업 파일은 남지만 즐겨찾기와 설정은 파일에 포함되지 않아요.',
+      '다른 세계사 열전 창을 닫고 다운로드한 파일을 확인해 주세요.',
+    ].join('\n\n');
+    show('게임 데이터 초기화', warning, [
+      { label: '백업 파일 받기', primary: true, run: download },
+      { label: '취소', back: true, run: back.run },
+      { label: '전체 데이터 삭제', danger: true, context: warning, sure: '모두 삭제하고 초기화', async run() {
+        show('초기화 중', '저장 기록을 삭제하고 처음 화면으로 돌아갑니다.', []);
+        try {
+          await daily;
+          await vault.reset(expected);
+          copy = null;
+          reload();
+        } catch (e) {
+          open(e?.message === 'changed' ? '진행이나 설정이 바뀌어 초기화를 취소했어요. 다시 백업해 주세요.'
+            : '초기화를 완료하지 못했어요. 다른 게임 창을 닫고 브라우저 저장소 권한을 확인해 주세요.');
+        }
+      } },
+    ]);
+  }
   function open(note = '') {
     let old;
     try { old = vault.previous(); } catch { /* 백업 내보내기는 계속 제공한다. */ }
@@ -75,6 +102,7 @@ export function backupMenu(vault, show, close, reload, daily) {
         label: '복원 직전으로 되돌리기', detail: date.format(old.time), disabled: dirty,
         run() { try { preview(old); } catch { open(error); } },
       }] : []),
+      { label: '게임 데이터 초기화', detail: '초기화 전에 반드시 백업하세요.', danger: true, run: confirmReset },
       parent ? { label: '뒤로', back: true, run: parent } : { label: '닫기', run: close },
     ]);
   }

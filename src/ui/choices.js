@@ -2,11 +2,12 @@ import { fillArt } from '../art/index.js';
 
 const ART_SIZE = 56;
 
-function makeButton({ label, tag = '', detail = [], sure = '', art = '', primary = false, disabled = false, context = '', run }) {
+function makeButton({ label, tag = '', detail = [], sure = '', art = '', primary = false, danger = false, disabled = false, context = '', run }) {
   const button = document.createElement('button');
   button.type = 'button';
   button.disabled = disabled;
   button.classList.toggle('primary', primary);
+  button.classList.toggle('danger', danger);
   button.classList.toggle('wide', Boolean(art || detail.length));
   if (art) {
     const canvas = document.createElement('canvas');
