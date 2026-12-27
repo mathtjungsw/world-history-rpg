@@ -18,3 +18,9 @@ test('선봉대 격파와 약화는 병종 변경 뒤에도 배치된 선봉대�
   }
   assert.ok(checked>10);
 });
+
+test('다테 마사무네의 오사카성 남쪽은 육전이다',()=>{
+  const battle=chronicles.find(x=>x.id==='masamuneD').steps.find(x=>x.id==='dmTen').battle;
+  assert.ok(battle.units.some(u=>u.officer==='soldierInfantry'));
+  assert.ok(battle.units.every(u=>!u.ship));
+});

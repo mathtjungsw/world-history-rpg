@@ -4,7 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
-  dmSoma: 0.5, dmOde: 0.75, dmNih: 0.75, dmBridge: 0.5, dmKori: 1.5, dmSuri: 0.5, dmSuka: 0.5, dmShiro: 1, dmMatsu: 2.5, dmDom: 0.75, dmTen: 7.5,
+  dmSoma: 0.5, dmOde: 0.75, dmNih: 0.75, dmBridge: 0.5, dmKori: 1.5, dmSuri: 0.5, dmSuka: 0.5, dmShiro: 1, dmMatsu: 2.5, dmDom: 0.75, dmTen: 1.5,
   myUji: 3.5, myMiku: 1.25, myIchi: 0.75, myYashi: 0.75, myDan: 3, myHome: 2.5,
   aaEast: 4, aaKar: 2.5, aaGha: 2.75, aaRey: 4.75, aaGeo: 3.75, aaAkh: 2.5, aaAni: 2, aaVan: 3.75, aaUrf: 7, aaAle: 9, aaMan: 5, aaBar: 6,
   gyYong: 7.25, gyIchi: 4, gyDok: 9, gyTrail: 7, gyWood: 9, gyFire: 7, gyUl: 5.25,
