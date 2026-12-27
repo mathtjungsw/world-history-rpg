@@ -29,7 +29,7 @@ for (const {id,name,steps} of chronicles) test(name + ' · 출처, 도트, 기�
   assert.ok(officers[id] && !officers[id].soldier, id + ' 장수 누락');
   assert.ok(heroes.includes(id) && PORTRAITS.includes(id), id + ' 도트 누락');
   assert.ok(steps.some(step => step.lines?.some(line =>
-    line.from?.[0] === '기록' && line.from?.[1]?.trim())), id + ' 출처 누락');
+    ['기록','해설'].includes(line.from?.[0]) && line.from?.[1]?.trim())), id + ' 출처 누락');
   assert.ok(skill?.name && skill.rule && skill.line, id + ' 고유 기술 누락');
   assert.ok(table.includes('| ' + name + ' | ' + skill.name + ' | ' + skill.rule + ' |'), id + ' 배정표 확인');
   assert.ok(EFFECTS[skill.effect] && SOUNDS[skill.effect], id + ' 연출 누락');

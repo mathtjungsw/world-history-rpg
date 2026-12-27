@@ -1,5 +1,5 @@
 import { at, own, foes, pick, beat, fall, within, alive, weaken } from '../battles/army.js';
-import { adapted, oral, record, note } from '../stories/lines.js';
+import { adapted, commentary, disputed, oral, record, note } from '../stories/lines.js';
 import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
@@ -471,9 +471,13 @@ const exchanges = {
 // 대화는 [화자 ID 또는 null, 본문] 배열이다. 기존 장면 ID와 전투 순서는 유지한다.
 export function chronicle(info, source, intro, chapters, ending) {
   const say = text=>adapted(info.id,text);
+  // 자료명 대신 붙였던 인물별 종합 요약은 해설로 내보낸다. 개별 장면의 전승·이설이 우선이다.
+  const summaryOfLife = source === info.name + ' 생애와 전쟁 기록';
+  const explain = summaryOfLife ? commentary : record;
+  const titleOfSource = summaryOfLife ? info.name + ' 편' : source;
   const [name,text,voice,question,a,yes,b,no] = intro;
   const steps = [{id:'opening',name,lines:[
-    record(source,null,text,{scene:({jangbogo:'moonSea',guiscard:'sea',zhouyu:'river',yeon:'night',williamI:'night',sunce:'river',subutai:'frontier',shivaji:'cliff',basilII:'alps'})[info.id]??'village'}),say(voice),
+    explain(titleOfSource,null,text,{scene:({jangbogo:'moonSea',guiscard:'sea',zhouyu:'river',yeon:'night',williamI:'night',sunce:'river',subutai:'frontier',shivaji:'cliff',basilII:'alps'})[info.id]??'village'}),say(voice),
     adapted(null,question,{choices:[{text:a,reply:[say(yes)]},{text:b,reply:[say(no)]}]}),
   ]}];
   let index = 0;
@@ -481,14 +485,17 @@ export function chronicle(info, source, intro, chapters, ending) {
     const [id,title,map,,,summary,line,,dialogue=[]] = chapter;
     const conversation = dialogue.map(([speaker,words])=>adapted(speaker,words));
     if(map==='story'){
-      steps.push({id,name:title,lines:[record(source,null,summary,{scene:'river'}),...conversation,say(line)]});
+      const first = info.id === 'hodong'
+        ? oral('삼국사기 고구려본기 · 호동 설화',null,summary,{scene:'river'})
+        : explain(titleOfSource,null,summary,{scene:'river'});
+      steps.push({id,name:title,lines:[first,...conversation,say(line)]});
       continue;
     }
-    const tell = id==='gqokli'?oral:record;
-    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(source,null,summary,{scene:['vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
+    const tell = id==='gqokli' ? oral : ['ep130x13','frZorn'].includes(id) ? disputed : explain;
+    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[adapted(...exchanges[id])]:[]),...conversation,say(line)]},
       {id,name:title,battle:field(info,chapter,index++)});
   }
-  steps.push({id:'farewell',name:ending[0],lines:[adapted(null,ending[3] || ending[0],{scene:'night'}),say(ending[2]),record(source,null,ending[1])]});
+  steps.push({id:'farewell',name:ending[0],lines:[adapted(null,ending[3] || ending[0],{scene:'night'}),say(ending[2]),explain(titleOfSource,null,ending[1])]});
   return {...info,steps};
 }

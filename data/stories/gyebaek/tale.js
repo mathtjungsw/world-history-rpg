@@ -1,11 +1,11 @@
-import { adapted, record } from '../lines.js';
+import { adapted, oral, record } from '../lines.js';
 
 // 계백 편의 이야기. 계백에 대한 옛 기록은 황산벌로 나간 뒤의 며칠뿐이다. 그 앞은 백제본기의 나라 이야기를 따라가고, 계백이 그 자리에 있던 것과 한 말은 각색으로 밝힌다.
 const R = (book) => (by, text, more) => record(book, by, text, more);
 const BAEK = R('삼국사기 백제본기');
 const SIL = R('삼국사기 신라본기');
 const LIVES = R('삼국사기 열전');
-const TALE = R('부여와 논산의 전설');
+const TALE = (by, text, more) => oral('부여와 논산의 전설', by, text, more);
 const X = adapted;
 const ask = (text, ...choices) => X(null, text, { choices: choices.map(([words, ...reply]) => ({ text: words, reply })) });
 

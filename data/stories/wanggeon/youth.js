@@ -1,4 +1,4 @@
-import { adapted, record } from '../lines.js';
+import { adapted, oral, record } from '../lines.js';
 
 // 태어나기 전 이야기부터 918년 6월까지. 『고려사』 태조세가와 후비전, 최응전, 『삼국사기』 궁예전을 따른다.
 // 도선 이야기는 의종 때 김관의가 쓴 『편년통록』의 전설이다. 『고려사』 고려세계에 실렸고, 이제현은 믿기 어렵다고 했다.
@@ -7,7 +7,7 @@ const lives = (by, text, more) => record('고려사 열전', by, text, more);
 const queens = (by, text, more) => record('고려사 후비전', by, text, more);
 const samguk = (by, text, more) => record('삼국사기', by, text, more);
 // 도선과 집터 이야기는 김관의의 『편년통록』에 실린 전설을 『고려사』가 옮겨 적은 것이다.
-const legend = (by, text, more) => record('고려사 고려세계에 옮긴 옛 전설', by, text, more);
+const legend = (by, text, more) => oral('고려사 고려세계에 옮긴 옛 전설', by, text, more);
 
 export const milletField = [
   legend(null, '신라의 힘이 다해 가던 때, 송악 남쪽에 왕륭이 새집을 지었다. 지나가던 스님이 그 집을 보고 혼잣말을 했다.', { scene: 'songakHouse' }),

@@ -85,7 +85,7 @@
     <progress id="story-progress" aria-label="장면 진행"></progress>
     <div id="story-page">
       <canvas id="speaker" role="img" hidden></canvas>
-      <div id="talk-head"><strong id="speaker-name"></strong><span id="source"></span></div>
+      <div id="talk-head"><strong id="speaker-name"></strong><button type="button" id="source" aria-haspopup="dialog"></button></div>
       <p id="line" aria-live="polite"></p>
       <div id="choices" role="group" aria-label="선택"></div>
     </div>
@@ -123,7 +123,7 @@
 </dialog>
 <noscript>이 게임을 하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
 <script type="module">
-const file = './game.js?v=f49e41242636';
+const file = './game.js?v=91c82753603b';
 const note = document.getElementById('title-note');
 const choices = document.getElementById('title-choices');
 function failed(message, error) {

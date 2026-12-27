@@ -1,8 +1,18 @@
 import { journey } from './journey.js';
+import { references } from '../../data/history/refs.js';
 import { fillArt, portraitName, screenPixels, warmArt } from '../art/index.js';
 
 const SCENE_SIZE = 384; // 배경 그림의 가로세로 픽셀. 화면에 맞춰 늘리는 일은 CSS가 한다.
 const HAZE = 16;
+const meaning = {
+  기록: '문헌이나 자료가 전하는 내용을 옮겼어요. 읽기 쉽게 줄이거나 풀어 쓴 문장도 있어요.',
+  해설: '사건의 배경이나 흐름을 이해하기 쉽게 정리했어요. 당사자가 남긴 말과 구분해 읽어 주세요.',
+  이설: '자료마다 전하는 내용이 다르거나 평가가 갈리는 대목이에요.',
+  전승: '후대에 전해진 설화나 일화예요. 실제로 일어났는지 확정하기 어려워요.',
+  소설: '문학 작품에서 가져온 장면이에요. 실제 기록과 인물의 역할이나 사건 순서가 다를 수 있어요.',
+  각색: '게임을 위해 만든 대사나 장면이에요. 인물이 실제로 남긴 말로 인용하지 마세요.',
+  안내: '게임에서 할 일이나 진행 방법을 설명해요.',
+};
 
 // 대화 장면. 전투 중에는 맵 위에 겹쳐 보여 준다.
 // 한 줄: { by, text, from: [종류, 편명], scene, choices: [{ text, reply: [줄...] }] }
@@ -15,6 +25,39 @@ export function createStoryScreen({ people, elements, onMenu }) {
   const log = document.getElementById('story-log');
   const entries = log.querySelector('#log-lines');
   const heading = log.querySelector('#log-heading');
+  source.onclick = event => {
+    event.stopPropagation();
+    if (!current) return;
+    const { book, lines, at } = current;
+    const [kind, ...sourceNames] = lines[at].from;
+    heading.textContent = kind + ' · 이 장면 읽는 법';
+    const help = document.createElement('p');
+    help.textContent = meaning[kind];
+    entries.replaceChildren(help);
+    if (sourceNames.length) {
+      const origin = document.createElement('strong');
+      origin.textContent = sourceNames.join(' · ');
+      entries.append(origin);
+    }
+    const reading = references[book?.id];
+    if (reading) {
+      const more = document.createElement('article');
+      const label = document.createElement('strong');
+      label.textContent = book.name + ' 편 입문 자료';
+      const link = document.createElement('a');
+      link.className = 'source-link';
+      link.href = reading[1];
+      link.textContent = reading[0] + ' ↗';
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      const info = document.createElement('p');
+      info.textContent = '인물과 시대를 더 알아볼 수 있는 자료예요. 인터넷에 연결하면 새 창에서 열려요.';
+      more.append(label, info, link);
+      entries.append(more);
+    }
+    log.showModal();
+    entries.scrollTop = 0;
+  };
   const ribbon = document.createElement('button');
   ribbon.id = 'life-map';
   const seal = document.createElement('canvas');
@@ -141,7 +184,7 @@ export function createStoryScreen({ people, elements, onMenu }) {
     meter.max = current.lines.length;
     meter.value = current.at+1;
     root.querySelector('#position').textContent = meter.value + ' / ' + meter.max;
-    current.history.push({who:person?.name ?? '해설', origin:source.textContent, text:now.text});
+    current.history.push({who:person?.name, origin:source.textContent, text:now.text});
     page.scrollTop = 0;
     choices.replaceChildren(...(now.choices ?? []).map(({ text, reply }) => {
       const button = document.createElement('button');

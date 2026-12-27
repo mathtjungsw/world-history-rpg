@@ -1,8 +1,8 @@
-import { adapted, record } from '../lines.js';
+import { adapted, oral, record } from '../lines.js';
 
 // 1540년대부터 1567년까지. 오와리의 바보에서 기후의 주인까지. 『신장공기』 첫 권을 따른다.
 const K = (by, text, more) => record('신장공기', by, text, more);
-const legend = (by, text, more) => record('옛 전설', by, text, more);
+const legend = (by, text, more) => oral('옛 전설', by, text, more);
 
 export const bigFool = [
   K(null, '오와리의 작은 성 나고야. 성주의 아들 노부나가는 열예닐곱이 되도록 아침저녁으로 말을 달리고, 봄부터 가을까지 강에서 헤엄을 쳤다. 활과 철포도 스승을 모셔 익혔다.', { scene: 'foolStreet' }),

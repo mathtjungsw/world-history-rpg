@@ -1,9 +1,9 @@
-import { adapted, record } from '../lines.js';
+import { adapted, oral, record } from '../lines.js';
 
 // 1568년부터 1575년까지. 교토로 올라간 뒤 나가시노까지. 『신장공기』 권1~권8을 따른다.
 const K = (by, text, more) => record('신장공기', by, text, more);
 const frois = (by, text, more) => record('프로이스 일본사', by, text, more);
-const legend = (by, text, more) => record('옛 전설', by, text, more);
+const legend = (by, text, more) => oral('옛 전설', by, text, more);
 
 export const wanderingShogun = [
   K(null, '장군이 교토에서 살해된 뒤, 그 아우 요시아키는 절을 빠져나와 떠돌았다. 롯카쿠도 아사쿠라도 그를 교토로 데려다주지 않았다. 세 해 만에 호소카와 후지타카가 기후로 왔다.', { scene: 'shogunHall' }),
@@ -71,7 +71,7 @@ export const gunSmiths = [
 export const azukiBag = [
   K(null, '1570년 4월. 가네가사키를 얻고 에치젠으로 들어갈 참에 소식이 왔다. 누이 오이치의 남편 아자이 나가마사가 등을 돌려 뒤를 막는다는 것이었다.', { scene: 'odaTent' }),
   K('nobunaga', '아자이는 틀림없는 집안사람이고, 북오미를 다 맡겼으니 부족할 것이 없다. 헛소문일 것이다.'),
-  record('아사쿠라 가기의 옛 전설', null, '그때 오이치가 보낸 진중 선물이 닿았다. 팥을 넣은 자루였는데, 양쪽 끝이 모두 끈으로 묶여 있었다.'),
+  oral('아사쿠라 가기의 옛 전설', null, '그때 오이치가 보낸 진중 선물이 닿았다. 팥을 넣은 자루였는데, 양쪽 끝이 모두 끈으로 묶여 있었다.'),
   adapted('nobunaga', '…양쪽이 막힌 자루라.', {
     choices: [
       { text: '“앞은 아사쿠라, 뒤는 아자이.”', reply: [adapted('hashiba', '그 자루 속의 팥이 저희군요. 묶은 끈이 조여지기 전에 나가야 합니다.')] },

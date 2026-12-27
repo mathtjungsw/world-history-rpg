@@ -64,8 +64,8 @@ function read(list) {
   for(const line of list) {
     lines++;
     const [type,source] = line.from;
-    assert.ok(line.text?.trim() && ['기록','전승','소설','각색','안내'].includes(type),'대사나 출처 누락');
-    assert.equal(['기록','전승','소설'].includes(type),Boolean(source?.trim()),line.text);
+    assert.ok(line.text?.trim() && ['기록','해설','이설','전승','소설','각색','안내'].includes(type),'대사나 출처 누락');
+    assert.equal(['기록','해설','이설','전승','소설'].includes(type),Boolean(source?.trim()),line.text);
     for(const id of [line.by,line.focus]) if(id) assert.ok(people[id] && portraits.has(id),'화자·초상화 '+id);
     if(line.scene) assert.ok(scenes.has(line.scene),'배경 '+line.scene);
     for(const choice of line.choices??[]) read(choice.reply);

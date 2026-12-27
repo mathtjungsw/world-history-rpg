@@ -1,4 +1,4 @@
-import { adapted as X, record } from '../lines.js';
+import { adapted as X, oral, record } from '../lines.js';
 
 // 벨리사리우스 편의 뒤 이야기. 537년 로마 포위부터 565년까지. 『비사』는 프로코피우스가 몰래 적은 책으로, 미움이 짙어 그대로 믿기 어려운 곳이 많다.
 const R = (book) => (by, text, more) => record(book, by, text, more);
@@ -6,7 +6,7 @@ const P = R('프로코피우스, 전쟁사');
 const H = R('프로코피우스, 비사');
 const M = R('마혼, 벨리사리우스전');
 const B = R('베리, 후기 로마 제국사');
-const L = R('후대의 전설');
+const L = (by, text, more) => oral('후대의 전설', by, text, more);
 const ask = (text, ...choices) => X(null, text, { choices: choices.map(([words, ...reply]) => ({ text: words, reply })) });
 
 export const crustOfBread = [

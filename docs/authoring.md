@@ -26,7 +26,8 @@
 | 열전 | data/chronicles.js에서 id, name, 긴 이름의 short, years, life, home, era, place, about, side, note, saveKey, steps를 연결한다. home은 지도에 쓰는 연고지다. regionOf와 세계·지역 지도, 연대 보기에서 확인한다. |
 | 순서 | data/scenario-인물ID.js에 고정된 단계 id와 name, lines 또는 battle을 둔다. 기존 id와 saveKey는 유지한다. end, list 및 키 구분용 슬래시 사용을 피한다. 신규 저장 키는 yeoljeon-인물ID 형식으로 다른 편의 자동·수동·자유 전투·백업 키와 겹치지 않게 한다. |
 | 장수와 화자 | data/officers.js, data/people.js, data/bios/와 data/bios.js를 대조한다. 이야기에서만 만나는 인물도 도감에 나오려면 소개가 필요하다. 배경과 초상화는 src/art/scenes.js, src/art/portraits.js 및 개별 모듈에서 연결하고 전투 도트는 src/art/heroes.js와 src/art/units.js에서 확인한다. 신규 진영이면 규칙·팔레트·깃발도 확인한다. |
-| 대사 | data/stories/lines.js의 기록·전승·소설·각색·안내를 구분한다. 기록·전승·소설에는 편명을 적고 창작 대사는 각색으로 표시한다. 첫 줄에 scene을 주며 선택지 답변과 결과별 대사도 검사한다. 유방전의 event, focus, farewell, expression은 필요한 장면에만 쓴다. |
+| 대사 | data/stories/lines.js의 기록·해설·이설·전승·소설·각색·안내를 구분한다. 앞의 다섯 종류에는 근거 이름이나 편명을 적는다. 창작 대사는 각색, 게임 목표는 안내다. 여러 자료의 요약은 commentary, 해석이 갈리는 대목은 disputed로 쓴다. 전승과 소설은 각각 oral과 fiction을 쓴다. 첫 줄에 scene을 주며 선택지 답변과 결과별 대사도 검사한다. 유방전의 event, focus, farewell, expression은 필요한 장면에만 쓴다. |
+| 참고 자료 | 인물별 입문 링크는 해당 docs 문서에도 있는 주소를 data/history/refs.js에 등록한다. 개별 사건의 사료 근거와 입문 자료를 구분한다. |
 | 전투 연결 | 연속 전투의 1턴에서는 첫 안내 앞에 배경 설명을 넣는다. 필요하면 data/interludes.js의 열전ID/단계ID 키로 보강한다. src/interlude.js가 대사를 옮기므로 사건 효과까지 옮기거나 같은 대사를 두 번 넣지 않는다. |
 | 지도 | 가로 15칸, 세로 12칸 이내로 만든다. data/chronicles.js에서 data/sieges.js와 src/battle/rivers.js를 반영한 최종 맵을 확인한다. 성문·수비대·나루·상륙·탈출 칸과 실제 이동 경로가 맞아야 한다. 장식은 src/render/fields.js 등에서 분리하며 통행 판정을 바꾸지 않는다. |
 | 출전과 성장 | 주인공과 필수 대사·사건·목표 대상은 필수 배치한다. 고정 병종과 단일 승급 경로를 유지한다. data/battles/army.js의 at에서 아군 레벨은 처음 합류할 때만 쓴다. 기존 장수를 단계별로 자동 보정하지 않는다. 다른 열전 영입 장수의 레벨과 경험치를 존중한다. |

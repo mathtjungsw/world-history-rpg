@@ -1,5 +1,8 @@
 // 대사 한 줄을 만드는 도구. 기록에는 책이나 편의 이름을 적는다.
 export const record = (book, by, text, more) => ({ by, text, from: ['기록', book], ...more });
+// 자료의 제목에 ‘전설’이 있어도 학술서일 수 있다. 장면을 쓸 때 성격을 지정한다.
+export const commentary = (book, by, text, more) => ({ by, text, from: ['해설', book], ...more });
+export const disputed = (book, by, text, more) => ({ by, text, from: ['이설', book], ...more });
 export const novel = (by, text, more) => ({ by, text, from: ['소설', '초한지'], ...more });
 // 『초한지』가 아닌 소설이나 서사시
 export const fiction = (book, by, text, more) => ({ by, text, from: ['소설', book], ...more });

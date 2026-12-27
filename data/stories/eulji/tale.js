@@ -1,4 +1,4 @@
-import { adapted, record } from '../lines.js';
+import { adapted, commentary, oral, record } from '../lines.js';
 
 // 을지문덕 편의 이야기. 옛 책에 남은 을지문덕은 612년 여름의 몇 달뿐이고, 태어난 곳과 죽은 해도 전하지 않는다.
 // 전쟁의 흐름은 『삼국사기』와 『수서』를 따르고, 어린 시절과 일곱 스님은 전설로, 문덕이 그 자리에 있던 것과 한 말은 각색으로 밝힌다.
@@ -7,7 +7,7 @@ const EUL = R('삼국사기 을지문덕전');
 const GO = R('삼국사기 고구려본기');
 const SUI = (part) => R(`수서 ${part}`);
 const JA = R('자치통감 권181');
-const TALE = R('평안도의 전설');
+const TALE = (by, text, more) => oral('평안도의 전설', by, text, more);
 const X = adapted;
 const ask = (text, ...choices) => X(null, text, { choices: choices.map(([words, ...reply]) => ({ text: words, reply })) });
 
@@ -127,7 +127,7 @@ export const sevenMonks = [
   TALE(null, '물이 얕은 줄 안 군사들이 앞다투어 뛰어들었다. 그러나 강은 깊었고, 많은 군사가 빠져 죽었다고 한다.'),
   X('sevenMonk', '저희는 물이 얕다고 말한 적이 없습니다. 그저 건넜을 뿐이지요.'),
   TALE(null, '뒷날 사람들은 일곱 스님을 기려 안주 고을에 절을 짓고 칠불사라 불렀다. 살수는 지금의 청천강이라고 본다.'),
-  X(null, '둑을 터뜨려 물로 쓸어 버렸다는 이야기도 널리 알려져 있지만, 『삼국사기』와 『수서』에는 그런 말이 없다. 적힌 것은 “절반이 건넜을 때 뒤를 쳤다”는 말뿐이다.'),
+  commentary('삼국사기 · 수서', null, '둑을 터뜨려 물로 쓸어 버렸다는 이야기도 널리 알려져 있지만, 『삼국사기』와 『수서』에는 그런 말이 없다. 적힌 것은 “절반이 건넜을 때 뒤를 쳤다”는 말뿐이다.'),
 ];
 
 export const nightAfter = [

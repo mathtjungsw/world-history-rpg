@@ -54,8 +54,8 @@ const allLines = allSteps.flatMap((step) => everyLine(step.battle
 
 test('모든 대사에 출처 표시가 있고, 기록에는 편명이 있다', () => {
   for (const { text, from } of allLines) {
-    assert.ok(['기록', '전승', '소설', '각색', '안내'].includes(from[0]), text);
-    assert.equal(['기록', '전승', '소설'].includes(from[0]), Boolean(from[1]), text);
+    assert.ok(['기록', '해설', '이설', '전승', '소설', '각색', '안내'].includes(from[0]), text);
+    assert.equal(['기록', '해설', '이설', '전승', '소설'].includes(from[0]), Boolean(from[1]), text);
   }
 });
 
