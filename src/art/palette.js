@@ -273,6 +273,8 @@ export const INK = {
   hussites: ramp('112538 254457 38677b 659bb0 a3cfdb e6f6fa'),
   empireFB: ramp('372011 684016 a56b29 d89837 efc163 fff0b0'),
   uesugi: ramp('13192c 233553 344b75 617cac 9eb4d8 e0eaf9'),
+  wessex: ramp('132823 265243 437060 709c76 a8c88e fff0b0'),
+  danes: ramp('301f28 58313e 8c4051 b76662 e49983 ffeaaa'),
   normans: ramp('142039 243975 435694 5978bb 91addf d3e2ff'),
   ndwandwe: ramp('102235 20435a 356780 598eaa 90c1cd d4f2ee'),
   zulu: ramp('301b12 653218 9e5528 c78340 e5b577 ffeaca'),

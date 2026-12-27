@@ -19,6 +19,7 @@ belisarius|동로마|bow|scale|cone|763668|byzantine|추정|6세기 동로마군
 charlemagne|프랑크|spear|cloth|cone|325999|frank|유형|군역 규정에 보이는 창과 방패를 선택했다. 투구 재질은 특정하지 않았다.
 zizka|15세기 보헤미아|sword|mail|cone|38677b|europe|추정|보병용 철모와 검을 사용하고 진영색은 각색했다.
 vladIII|15세기 왈라키아|sword|mail|cone|8c2437|europe|추정|검과 사슬갑옷을 사용하고 진영색은 각색했다.
+alfred|9세기 웨식스|sword|mail|cone|437060|europe|추정|장비는 사슬갑옷과 검을 든 전사로 단순화했다.
 guiscard williamI|노르만|spear|mail|cone|435694|carol europe|추정|사슬갑옷과 원뿔형 투구에 긴 창을 들었다. 방패의 색과 무늬는 창작이다.
 richard edwardI staufen|서유럽 중세|sword|mail|cone|aa3734|carol europe|추정|사슬갑옷과 검 위주로 구성했다. 후대 전신 판금갑옷은 쓰지 않았다.
 jeanne|백년전쟁기 프랑스|sword|plate|visor|34569c|plate2|유형|15세기 유럽 판금갑옷을 반영한 중무장 병사다. 잔 다르크 개인의 갑옷 복원은 아니다.

@@ -91,6 +91,7 @@ staufen crown full brown a56b29 fair 붉은 수염과 황금빛 망토
 kenshin wrap moustache black 344b75 tan 흰 두건과 남색 갑옷
 zhangfei helm full black 31384b tan 검은 수염과 먹빛 투구
 pompey band none brown 2a4c82 fair 푸른 망토와 짧은 곱슬머리
+alfred crown short brown 437060 fair 금빛 머리띠와 녹색 겉옷
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

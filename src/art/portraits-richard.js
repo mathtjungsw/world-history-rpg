@@ -26,6 +26,12 @@ const queen = (over, gem) => (p) => { wimple(p, INK.snow, over); coronet(p, 20, 
 const both = (...draw) => (p, team, skin) => draw.forEach((one) => one(p, team, skin));
 
 export const RICHARD = {
+  alfred: person({skin:INK.pale,frame:[21,76,12],brow:1.4,open:4,nose:14,beard:4,hair:INK.leather,lip:3,wear:fur(INK.leaf),hat:crowned(INK.leather,INK.leaf)}),
+  alfredGuard: person({frame:[21,76,13],brow:1.5,open:3,nose:11,beard:4,wear:tabard(INK.iron,INK.rome),hat:nasals(INK.steel,INK.rome)}),
+  alfredBow: person({frame:[19,75,12],brow:1.4,open:4,nose:10,under:bow,wear:tabard(INK.rome,INK.cream),hat:nasals(INK.iron,INK.leaf)}),
+  alfredScout: person({frame:[20,74,12],brow:2,open:5,nose:11,under:spear,wear:fur(INK.water),hat:nasals(INK.bronze,INK.iron)}),
+  alfredAid: person({frame:[23,76,13],brow:.5,open:3,nose:14,beard:6,hair:INK.silver,under:book,wear:gown(INK.leaf),hat:mitres(INK.cream)}),
+
   staufen: person({skin:INK.pale,frame:[22,77,14],brow:1.4,open:4,nose:14,beard:7,hair:INK.leather,lip:3,wear:tabard(INK.bronze,INK.iron),hat:crowned(INK.bronze,INK.rome)}),
   staufenGuard: person({frame:[22,74,12],brow:1.5,open:3,nose:11,beard:4,wear:tabard(INK.iron,INK.rome),hat:nasals(INK.steel,INK.rome)}),
   staufenBow: person({frame:[20,74,11],brow:1.4,open:4,nose:10,under:bow,wear:tabard(INK.rome,INK.cream),hat:nasals(INK.iron,INK.leaf)}),

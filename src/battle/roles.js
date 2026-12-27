@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "alfred": [
+    "rush",
+    "방패벽진격",
+    "방패를 맞대고 한 걸음씩!"
+  ],
     "pompey": [
     "rush",
     "대군단진격",
