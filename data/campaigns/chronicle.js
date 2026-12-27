@@ -23,6 +23,7 @@ const maps = {
   ridge:'....ff..mmmm ..ff....mm.. ....m....f.. ..f....f.... ....f....... ..f...ff.... ...mm....... .ff.....m..f m....f...mmm',
   coast:'..f...m..f.. ....m....ff. .f....f..... .....f...f.. ............ ...f....f... ............ ..sss....sss ssssssssssss',
   fort:'mm..f...ff.. .......cccc. ..f....c.... ....f....... .......c.... ....f....... .f.....c.... .......cccc. .mmm..f...ff',
+  sasuBank:'m...ff..rrrr ..f....rr... .....f...rrr .......f..rr ..f........r ....f..f...r .......f..rr ...f....rrr. mm...f.rr...',
   snow:'m...ff.....m ..f....f.... .....f....f. .......f.... ..f......... ....f..f.... .......f.... ...f....ff.. mm...f....mm',
   river:'....rr...ff. .f...rr..... .....r...ff. ..f.....f... .....rr..... ...f..r..... ............ ..ff.rr..ff. ....rr...f..',
   ford:'...rr....m.. ..f.rr....ff .....rr..... ............ ...f...r.... ......rr.... ..f......... ....rr...ff. m..rr.....m.',
@@ -30,7 +31,7 @@ const maps = {
   fire:'.sssssss.... sssssssssss. ssssssssssss ssssssssssss ssssssssssss ssssssssssss ssssssssssss ..ssssssssss ...ssssssss.',
   strait:'...ssssss... ..ssssssss.. ssssssssssss ssssssssssss ssssssssssss ssssssssssss ssssssssssss ..ssssssss.. ....ssss....',
 };
-const scenes = { sea:'sea', strait:'moonSea', fire:'fireSea', pass:'cliff', hill:'frontier', snow:'snow', coast:'sea', river:'river', ford:'river', wall:'night', fort:'night', ridge:'cliff', grove:'village' };
+const scenes = { sea:'sea', strait:'moonSea', fire:'fireSea', pass:'cliff', hill:'frontier', sasuBank:'snow', snow:'snow', coast:'sea', river:'river', ford:'river', wall:'night', fort:'night', ridge:'cliff', grove:'village' };
 
 // 같은 전역을 다른 인물의 시점에서 볼 때도 이미 등록된 장수를 쓴다.
 const allies = {
@@ -82,7 +83,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
     build:({guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
     ...(id==='shivaji' && {region:'india'}),
     title, rows, sides:[side,foe], sideNames:{[side]:era,[foe]:enemy}, focus:id,
-    ...(sea && {sea,ship}), ...(map==='snow'&&{theme:'snow'}),
+    ...(sea && {sea,ship}), ...((map==='snow'||map==='sasuBank')&&{theme:'snow'}),
     goal:'목표: '+objective+' · '+name+' 퇴각 시 패배 · 도전: '+bonus[0].text,
     units:[...own(side,1,[id,1,4]),...foes(foe,level,{cavalry:'기병',musket:'총병',infantry:'보병',spear:'창병',archer:'궁병',nuseon:'전선',kwaeseon:'쾌선'},guards)],
     muster:{size:[3,4],spots:[[2,3],[2,5],[1,6]],choose:pick(team.join(' '))},
@@ -98,7 +99,7 @@ const exchanges = {
   crossing:['sunce','네 집에서 처음 지도를 펼치던 날이 생각나나? 잔으로 눌러 둔 자리가 바로 이 나루였지.'],
   chibi:['huanggai','조조에게 항복을 청하는 글을 보냈소. 불붙인 배를 몰고 가는 일도 내가 맡겠소.'],
   jiangling:['ganning','이릉에서 날 구하러 왔던 사람이오. 오늘은 내가 그대 앞에 서겠소.'],
-  sasu:['yeonScout','평양 쪽 봉화는 아직 꺼지지 않았습니다. 사수에 나온 당군의 진영이 길게 늘어졌습니다.'],
+  sasu:['yeonScout','강굽이에 배들이 붙었습니다. 물가에서 짐을 지고 오르는 병사들과 본진 사이가 벌어졌습니다!'],
   bari:['guiscardGuard','바다로 눈을 돌릴 때마다 수평선에서 돛이 하나씩 더 솟습니다.'],
   niuzhu:['zhouyu','자네 아버지 때부터 군량 장부를 쓰던 이가 왔네. 빈 장부를 건네기가 부끄럽더군.'],
   trajan:['basilIIScout','마차가 바위 틈에 끼었습니다. 뒤에서는 벌써 화살이 날아옵니다!'],
