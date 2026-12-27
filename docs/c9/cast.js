@@ -624,5 +624,12 @@ export const cast={
   "type": "cavalry",
   "unit": "기병",
   "bio": "이기고 돌아올 때마다 함께 돌아올 병사가 줄어드는 에페이로스 왕의 원정."
+ },
+ "mehmedII": {
+  "index": 89,
+  "name": "메흐메트 2세",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "육지로 배를 옮긴 술탄. 성을 얻고도 넘지 못한 강과 산이 있었다."
  }
 }

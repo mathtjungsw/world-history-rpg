@@ -81,6 +81,7 @@ lvbu helm none black 9d2538 tan 붉은 말과 금빛 투구
 zhaoyun helm none black 547ea9 fair 흰 술과 은빛 투구
 vladIII fur moustache black 8c2437 fair 붉은 모자와 진주 장식
 pyrrhus wing short brown 3c667d fair 청동 투구와 푸른 망토
+mehmedII wrap short brown 952e39 fair 흰 터번과 진홍색 예복
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

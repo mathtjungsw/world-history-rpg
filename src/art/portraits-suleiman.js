@@ -183,6 +183,11 @@ const jug = (p) => { for (const [x, h] of [[13, 34], [84, 30]]) p.paint(limb(x, 
 export const SULEIMAN = {
   // ---- 술탄과 그의 사람
   // 긴 얼굴에 매부리코, 큰 터번과 왜가리 깃
+  mehmedII: person({skin:INK.tan,frame:[22,76,13],brow:1.3,open:3,thick:4,nose:15,beard:4,lip:4,wear:kaftan(INK.rome,INK.cream,INK.hide),hat:kavuk({cap:INK.iron,gem:INK.rome})}),
+  mehmedIIGuard: person({skin:INK.tan,frame:[23,75,14],brow:1.6,open:4,nose:11,beard:5,wear:mirror(INK.iron),hat:tower({cap:INK.rome})}),
+  mehmedIIBow: person({skin:INK.pale,frame:[19,74,11],brow:1,open:3,nose:12,lip:4,under:musket,wear:kaftan(INK.leaf,INK.bronze),hat:bork()}),
+  mehmedIIScout: person({skin:INK.tan,frame:[21,74,11],brow:2,open:4,nose:13,lip:4,under:scimitar,wear:mirror(INK.leaf),hat:tower({cap:INK.leaf})}),
+  mehmedIIAid: person({skin:INK.tan,frame:[20,76,12],brow:0.6,open:3,nose:12,beard:8,hair:INK.iron,under:book,wear:kaftan(INK.sea,INK.bronze),hat:kavuk({cap:INK.sea})}),
   suleiman: person({ skin: INK.tan, frame: [20, 75, 9], brow: 0.8, open: 4, thick: 3, nose: 14, beard: 5, lip: 3, under: scimitar, wear: kaftan(INK.rome, INK.bronze, INK.hide), hat: kavuk({ gem: INK.leaf }) }),
   piriM: person({ skin: INK.tan, frame: [21, 75, 10], brow: 0, open: 3, thick: 3, nose: 14, beard: 12, hair: INK.snow, lip: 5, under: book, wear: kaftan(INK.leaf, INK.bronze), hat: tower({ cap: INK.leaf }), over: wrinkles }),
   ahmedH: person({ skin: INK.tan, frame: [23, 74, 14], brow: 2, open: 4, thick: 4, mouth: 'frown', nose: 13, beard: 3, lip: 4, under: mace, wear: mirror(INK.jin), hat: tower({ cap: INK.jin, gem: INK.rome }) }),

@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  mmCity: 1, mmMorava: 0, mmSilver: 0.5, mmBelgrade: 7, mmNight: 7.25, mmLesbos: 5.5, mmJajce: 6.5, mmEuboea: 3.5, mmEast: 3, mmMoldavia: 3, mmShkoder: 4,
   pyIpsus: 0.75, pyPant: 0, pyHer: 0, pyAsc: 0.5, pyEryx: 3, pyFleet: 5.5, pyMam: 3.25, pyBen: 4.25, pyGal: 2.75, pySpa: 3.5, pyArg: 3,
   vlReturn: 1.75, vlFagaras: 0.5, vlDanube: 2.25, vlNight: 1.75, vlBosnia: 1, vlLast: 0.75,
   zyTian: 0.25, zyBo: 0, zyChang: 0, zyWest: -1, zyHan: 0, zyJi: 1.5,
@@ -54,7 +55,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='pyrrhus'?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const foe = key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
   const count = key==='abydos'||key==='convoy'?3:4;
@@ -71,6 +72,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if (['lbYang','lbPu','lbDing','lbXun','lbFinal'].includes(key)) guards.push(['cavalry',10,5]);
   if (key==='zyChang'||key==='zyHan') guards.push(['cavalry',10,5]);
   if (id==='vladIII' && foe==='osman') guards[2][0]='musket';
+  if (key==='mmNight') guards.push(['cavalry',10,5],['cavalry',4,5]);
   if (id==='naresuan') {
     guards[2][0]='musket';
     if (key==='nrLongvek') guards.push(['spear',8,4]);
@@ -95,7 +97,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if (['pyHer','pyAsc','pyBen'].includes(key)) team.unshift('pyrrhusElephant');
   if (allies[key]) team.unshift(allies[key]);
   return at({
-    build:({pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
+    build:({mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
     ...(id==='shivaji' && {region:'india'}),
     title, rows, sides:[side,foe], sideNames:{[side]:era,[foe]:enemy}, focus:id,
     ...(sea && {sea,ship}), ...((map==='snow'||map==='sasuBank')&&{theme:'snow'}),
@@ -111,6 +113,9 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  mmNight:['mehmedIIScout','우리말로 길을 묻던 기병들이 갑자기 칼을 뽑았습니다. 천막 사이로 들어왔습니다!'],
+  mmCity:['mehmedIIBow','장전이 끝났습니다. 포성이 멎으면 성벽 아래로 전진할까요?'],
+  mmBelgrade:['mehmedIIGuard','장막은 그대로 두겠습니다. 마지막 수레가 진을 벗어나고 있습니다.'],
   pyHer:['pyrrhusElephant','강에서 올라온 말들이 코끼리 냄새를 맡고 고삐를 잡아당깁니다. 우리 기병도 길을 비워야 합니다.'],
   pyAsc:['pyrrhusGuard','고향에서 함께 온 병사들이 전부 이 방패 한 장 그늘에 앉을 만큼 남았습니다.'],
   pyArg:['pyrrhusScout','들어오는 병사도 나가는 수레도 한 문에서 얽혔습니다. 전령이 반대로 알아들었습니다!'],
@@ -151,7 +156,7 @@ export function chronicle(info, source, intro, chapters, ending) {
   for (const [index,chapter] of chapters.entries()){
     const [id,title,map,,,summary,line] = chapter;
     const tell = id==='gqokli'?oral:record;
-    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(source,null,summary,{scene:id==='vlNight'?'night':scenes[map]});
+    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(source,null,summary,{scene:['vlNight','mmNight'].includes(id)?'night':scenes[map]});
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[adapted(...exchanges[id])]:[]),say(line)]},
       {id,name:title,battle:field(info,chapter,index)});
   }

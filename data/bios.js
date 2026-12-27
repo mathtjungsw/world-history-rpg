@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "mehmedII": "육지로 배를 옮긴 술탄. 성을 얻고도 넘지 못한 강과 산이 있었다.",
+  "mehmedIIGuard": "메흐메트 2세 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "mehmedIIBow": "메흐메트 2세 휘하의 예니체리 총병. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "mehmedIIScout": "메흐메트 2세 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "mehmedIIAid": "메흐메트 2세 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
   pyrrhusElephant:'이탈리아 원정에서 코끼리를 지휘하는 가상의 장수.',
     "pyrrhus": "이기고 돌아올 때마다 함께 돌아올 병사가 줄어드는 에페이로스 왕의 원정.",
   "pyrrhusGuard": "피로스 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",

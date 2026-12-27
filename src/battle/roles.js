@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "mehmedII": [
+    "snare",
+    "쇠사슬너머",
+    "물길이 막히면 땅으로 옮겨라!"
+  ],
     "pyrrhus": [
     "rush",
     "독수리의 창",
