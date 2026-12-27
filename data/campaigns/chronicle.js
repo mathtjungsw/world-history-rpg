@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  ksNorth: 5.5, ksSa: 3.5, ksTen: 4.5, ksGeo: 5.5, ksHae: 5.75, ksJin: 10.5, ksLast: 8.75,
   tcBuc: 1.5, tcRec: 8, tcMau: 6.75, tcFall: 7, tcBrown: 4.75, tcMag: 4.5, tcDet: 7.75, tcMei: 4.75, tcThames: 6.5,
   tsSu: 0.5, tsAn: 0.25, tsNag: 1.5, tsUchi: 5, tsOda: 3, tsShi: 2.5, tsUe: 3, tsSalt: 4, tsFuka: 3, tsTo: 5.25, tsKat: 3, tsOne: 5, tsTwo: 5, tsThree: 2, tsFour: 3.5, tsMin: -0.5, tsSur: 1, tsHoj: -3, tsOdaw: 1.25, tsMi: 0, tsMika: -1, tsNoda: -3,
   tyQ: 1.75, tyAng: 3.5, tyXau: 1.5, tyHua: 3, tyCha: 0, tyPal: -2, tyChi: -1, tyCan: 0.25, tyFor: -2, tyCol: 0.5,
@@ -61,6 +62,7 @@ const scenes = { hotGate:'cliff', hotRidge:'cliff', hotBeach:'sea', sea:'sea', s
 
 // 같은 전역을 다른 인물의 시점에서 볼 때도 이미 등록된 장수를 쓴다.
 const allies = {
+  ksSa:'gwakjaeu',
   crossing:'sunce', moling:'sunce', wan:'sunce', xunyang:'sunce',
   jiangxia:'huanggai', chibi:'huanggai', jiangling:'ganning',
   niuzhu:'zhouyu', quA:'zhouyu', huanzu:'zhouyu', georgia:'jebe', kalka:'jebe',
@@ -73,13 +75,20 @@ const titles = {
   pratapgad:'비자푸르 본진', dyrrhachium:'황제의 본진', cheonghae:'두목의 배',
 };
 function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
-  const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
+  const jinju = key==='ksJin'||key==='ksLast';
+  const rows = jinju ? [
+    '...c.....mm.', '...c..ff....', '...c.......f', '............', '...c........',
+    '...c........', '...c...f....', 'rrrcrrrrrrrr', 'dddddddddddd',
+  ] : key==='ksTen' ? [
+    '...f.rr.....','.....rr.....','..f..rr.....','.....bb.....','.....bb.....',
+    '.....rr.....','.....rr.....','..f..rr..f..','.....rr.....',
+  ] : map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='alfred'?'kwaeseon':['pyrrhus','pompey'].includes(id)?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = id==='tecumseh'?'continental':['tsOne','tsTwo','tsThree','tsFour'].includes(key)?'uesugi':key==='tsSur'?'imagawa':['tsHoj','tsOdaw','tsMi'].includes(key)?'hojo':['tsMika','tsNoda'].includes(key)?'tokugawa':id==='tupacInca'?(key==='tyCol'?'colla':'sinchi'):id==='leonidas'?'persia':id==='bruce'?(enemy.includes('잉글랜드')||enemy.includes('펨브로크')||key==='rbCar'||key==='rbBy'?'england':'opposition'):key==='ljWang'?'zheng':['ljGu','ljDing','ljYin'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const foe = id==='kimsimin'?(key==='ksNorth'?'jurchen':'wa'):id==='tecumseh'?'continental':['tsOne','tsTwo','tsThree','tsFour'].includes(key)?'uesugi':key==='tsSur'?'imagawa':['tsHoj','tsOdaw','tsMi'].includes(key)?'hojo':['tsMika','tsNoda'].includes(key)?'tokugawa':id==='tupacInca'?(key==='tyCol'?'colla':'sinchi'):id==='leonidas'?'persia':id==='bruce'?(enemy.includes('잉글랜드')||enemy.includes('펨브로크')||key==='rbCar'||key==='rbBy'?'england':'opposition'):key==='ljWang'?'zheng':['ljGu','ljDing','ljYin'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
-  const count = key==='abydos'||key==='convoy'?3:4;
+  const count = key==='ksLast'?5:key==='abydos'||key==='convoy'?3:4;
   const target = sea?(id==='alfred'?'kwaeseon':['pyrrhus','pompey'].includes(id)?'quinquereme':'nuseon'):'infantry';
   const flank = ['frederick','nader'].includes(id)?'cavalry':sea?(['pyrrhus','pompey'].includes(id)?'trireme':'kwaeseon'):'spear';
   const bow = ['frederick','nader','tecumseh'].includes(id)?'musket':sea?target:'archer';
@@ -114,6 +123,12 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
     if(index>=3) guards.push(['musket',5,5],['infantry',7,5]);
     if(key==='tcThames') guards[1][0]='cavalry';
   }
+  if(id==='kimsimin' && key!=='ksNorth') guards[2][0]='musket';
+  if(id==='kimsimin') {
+    const ranged=key==='ksNorth'?'archer':'musket';
+    guards.push([ranged,4,5],[ranged,8,4],['infantry',6,3]);
+  }
+  if(jinju) guards.push(['musket',4,2],['infantry',5,4]);
   if(key==='eiFalkirk') guards.push(['spear',4,5]);
   if (id==='nader') {
     guards[3][0]='musket';
@@ -158,6 +173,8 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   return at({
     build:({tecumseh:'west',tupacInca:'inca',bruce:'west',alfred:'west',pompey:key==='gpJer'?'levant':'classic',staufen:'west',marius:'classic',zizka:'west',edwardI:key==='eiQaqun'?'islam':'west',nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
     ...(id==='shivaji' && {region:'india'}),
+    ...(jinju && {siege:{version:1,walls:[3,15,27,63,75,87],
+      passages:[{name:'동쪽 성문',cells:[[3,3],[3,4]],turn:key==='ksJin'?2:1}]}}),
     title, rows, sides:[side,foe], sideNames:{[side]:era,[foe]:enemy}, focus:id,
     ...(sea && {sea,ship}), ...((map==='snow'||map==='sasuBank')&&{theme:'snow'}),
     goal:'목표: '+objective+' · '+name+' 퇴각 시 패배 · 도전: '+bonus[0].text,
@@ -172,6 +189,9 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  ksSa:['gwakjaeu','의령에서 온 우리 군사가 샛길을 맡겠소. 붉은 옷이 보이거든 우리 편인 줄 아시오.'],
+  ksJin:['kimsiminBow','성첩마다 화살을 나눴습니다. 새로 오신 분들은 빈 화살통을 걷어 주고 계십니다.'],
+  ksLast:[null,'한 바퀴를 다 돌아온 목사가 방금 떠났던 자리에서 여전히 같은 얼굴을 보았다.'],
   tcBrown:['tecumsehScout','수레에서 축이 삐걱대는 소리가 먼저 들립니다. 저 길을 택한 것이 맞습니다.'],
   tcThames:['tecumsehGuard','늪 건너로 가는 무리가 아직 보입니다. 마지막 사람이 사라질 때까지 여기 남겠습니다.'],
   tsUe:[null,'전령 하나가 두 사람의 이름을 불렀다. 대답 대신 빈 말 두 필이 진영으로 돌아왔다.'],

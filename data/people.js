@@ -6,6 +6,11 @@ const from = (id, side) => [id, { name: officers[id].name, side }];
 export const people = {
   asahinaY: {name: officers.asahinaY.name, side: 'imagawa'},
   ...Object.fromEntries([
+    from('kimsimin', 'joseon'),
+    from('kimsiminGuard', 'joseon'),
+    from('kimsiminBow', 'joseon'),
+    from('kimsiminScout', 'joseon'),
+    from('kimsiminAid', 'joseon'),
     from('tecumseh', 'nations'),
     from('tecumsehGuard', 'nations'),
     from('tecumsehBow', 'nations'),

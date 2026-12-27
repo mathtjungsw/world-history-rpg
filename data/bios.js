@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "kimsimin": "진주 백성과 관군을 모아 임진왜란 첫 진주성 전투를 지휘한 무신.",
+  "kimsiminGuard": "김시민 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "kimsiminBow": "김시민 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "kimsiminScout": "김시민 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "kimsiminAid": "김시민 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "tecumseh": "쇼니 출신으로 여러 원주민 공동체의 토지와 자치를 지키려 연합을 추진했다.",
   "tecumsehGuard": "테쿰세 휘하의 호위대장. 몸으로 길목을 지키는 가상의 지휘관이다.",
   "tecumsehBow": "테쿰세 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

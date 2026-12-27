@@ -743,5 +743,12 @@ export const cast={
   "type": "musket",
   "unit": "총병",
   "bio": "쇼니 출신으로 여러 원주민 공동체의 토지와 자치를 지키려 연합을 추진했다."
+ },
+ "kimsimin": {
+  "index": 106,
+  "name": "김시민",
+  "type": "archer",
+  "unit": "궁병",
+  "bio": "진주 백성과 관군을 모아 임진왜란 첫 진주성 전투를 지휘한 무신."
  }
 }

@@ -88,6 +88,47 @@ export function monk(p, team) {
 }
 
 export const JOSEON = {
+  kimsimin(p,team) {
+    studded(p,team);
+    head(p,INK.skin,{wide:22,chin:76,jaw:13});
+    features(p,INK.skin,{brow:1.7,open:3,thick:3,nose:14});
+    goatee(p,INK.hair,9);
+    moustache(p,5);
+    joseonHelmet(p,team,INK.steel);
+  },
+  kimsiminGuard(p,team) {
+    studded(p,team);
+    head(p,INK.skin,{wide:23,chin:75,jaw:15});
+    features(p,INK.skin,{brow:2.1,open:4,thick:3,nose:13});
+    goatee(p,INK.hair,6);
+    moustache(p,4);
+    joseonHelmet(p,INK.iron,INK.bronze);
+  },
+  kimsiminBow(p,team) {
+    studded(p,team);
+    head(p,INK.skin,{wide:19,chin:74,jaw:10});
+    features(p,INK.skin,{brow:1.2,open:5,thick:3,nose:12});
+    goatee(p,INK.hair,2);
+    moustache(p,1);
+    felt(p,team,INK.cream);
+  },
+  kimsiminScout(p,team) {
+    studded(p,team);
+    head(p,INK.skin,{wide:20,chin:73,jaw:11});
+    features(p,INK.skin,{brow:1.5,open:3,thick:3,nose:11});
+    goatee(p,INK.hair,4);
+    moustache(p,2);
+    felt(p,INK.leather,INK.rome);
+  },
+  kimsiminAid(p,team) {
+    studded(p,team);
+    head(p,INK.skin,{wide:21,chin:72,jaw:12});
+    features(p,INK.skin,{brow:0.6,open:4,thick:3,nose:10});
+    goatee(p,INK.silver,14);
+    moustache(p,6);
+    felt(p,INK.leaf,INK.cream);
+  },
+
   // 단아하고 조심스러운 얼굴 (『징비록』)
   yisunsin(p, team) {
     p.paint(curve([[2, 104], [6, 70], [20, 60], [76, 60], [90, 70], [94, 104]]), INK.rome, { tone: -0.9, detail: (x) => (Math.floor(x) % 9 === 0 ? -0.8 : 0) });

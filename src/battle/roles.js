@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "kimsimin": [
+    "volley",
+    "성루일제사격",
+    "사거리 안에 들면 함께 쏴라!"
+  ],
     "tecumseh": [
     "volley",
     "숲의일제사격",

@@ -109,6 +109,7 @@ leonidas p - 9a3231
 tupacInca c - a44631
 shingen p B 962f35
 tecumseh g - 753289
+kimsimin b - 28486e
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()
