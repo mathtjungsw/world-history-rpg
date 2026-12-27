@@ -201,6 +201,16 @@ function infantry(p, team, general) {
   if (general) cape(p, team);
   legs(p);
   body(p, team, general ? INK.bronze : INK.iron);
+  if (['wind','strike','cheer'].includes(p.pose)) {
+    face(p);
+    helmet(p, team, general);
+    const down=p.pose==='strike';
+    const x=down?78:69, y=down?55:35;
+    arm(p,team,[62,53],[x,y]);
+    p.paint(limb(x,y,3,down?93:80,down?69:4,2),INK.steel);
+    p.line(INK.steel,4,x,y,down?94:81,down?67:4,2);
+    p.line(INK.bronze,3,x-5,y+(down?5:-3),x+6,y+(down?-5:2),3);
+  } else {
   // 창
   p.paint(limb(77, 20, 1.7, 77, 84, 1.7), INK.leather, { tone: 0.8 });
   p.paint(curve([[76,18],[67,21],[63,28],[71,26],[69,32],[78,24]]),team,{tone:.35});
@@ -212,6 +222,7 @@ function infantry(p, team, general) {
   arm(p, team, [62, 53], [76, 60]);
   p.line(INK.steel,4,77,4,77,16).line(INK.steel,1,78,9,78,15);
   p.line(INK.bronze,3,74,23,79,23,2);
+  }
   // 방패
   if (ROMAN.has(team)) {
     p.paint(shape([[16, 40], [30, 36], [44, 40], [44, 78], [30, 82], [16, 78]], { round: 0.9 }), INK.bronze);
@@ -250,7 +261,8 @@ function archer(p, team, general, branch) {
   }
   legs(p);
   body(p, team, INK.leather);
-  arm(p, team, [36, 54], [57, 59]);
+  const pull=p.pose==='wind'?39:p.pose==='strike'?72:60;
+  arm(p, team, [36, 54], [pull-3, 59]);
   face(p);
   if (branch === 'cross' || branch === 'javelin') {
     helmet(p, team, general);
@@ -276,11 +288,13 @@ function archer(p, team, general, branch) {
   headband(p, team, general);
   // 활과 화살
   const bow = [[73, 24], [82, 33], [86, 45], [86, 57], [82, 69], [73, 78]];
-  p.line(INK.cream, 4, 73, 25, 60, 57).line(INK.cream, 4, 60, 57, 73, 77);
+  p.line(INK.cream, 4, 73, 25, pull, 57).line(INK.cream, 4, pull, 57, 73, 77);
   bow.slice(1).forEach(([x, y], i) => p.paint(limb(bow[i][0], bow[i][1], 2.6, x, y, 2.6), INK.bronze, { edge: false }));
   for(const [x,y] of [[76,29],[84,43],[84,60],[76,72]]) p.dot(INK.leather,0,x,y,4,3);
-  p.line(INK.cream, 3, 58, 56, 90, 51, 2);
+  if(p.pose!=='strike') {
+  p.line(INK.cream, 3, pull-2, 56, 90, 51, 2);
   p.paint(shape([[95, 50], [87, 47], [88, 55]], { round: 0 }), INK.steel, { tone: 0.5 });
+  }
   arm(p, team, [62, 53], [83, 52]);
 }
 
@@ -296,13 +310,19 @@ function spear(p, team, general) {
   body(p, team, general ? INK.bronze : [INK.macedon, INK.greek, INK.seleucid].includes(team) ? INK.cream : INK.leather);
   face(p);
   helmet(p, team, general);
+  if(p.pose==='strike'){
+    p.paint(limb(6,56,2,89,50,2),INK.leather);
+    p.paint(shape([[95,49],[81,46],[82,55]]),INK.steel);
+    p.line(team,2,78,48,78,56,4);
+  } else {
   // 화면을 비스듬히 가로지르는 창과 뒤끝의 청동 물미
   p.paint(limb(3, 74, 1.9, 88, 25, 1.7), INK.leather, { tone: 0.9 }).paint(limb(2, 75, 2.4, 9, 71, 2.2), INK.bronze, { tone: 0.8 });
   p.paint(shape([[96, 20], [90, 29], [83, 31], [84, 23]], { round: 0.8 }), INK.steel, { tone: 0.6 }).paint(ellipse(81, 29, 3.2, 3.2), team, { tone: 0.6 });
+  }
   p.paint(ellipse(37, 61, 13, 13), INK.bronze).paint(ellipse(37, 61, 10, 10), team, { tone: 0.3 });
   for (let i = 0; i < 8; i += 1) p.line(INK.bronze, 4, 37 + Math.cos(i * 0.785) * 4, 61 + Math.sin(i * 0.785) * 4, 37 + Math.cos(i * 0.785) * 8, 61 + Math.sin(i * 0.785) * 8, 1);
   p.paint(ellipse(37, 61, 3.4, 3.4), INK.bronze, { tone: 0.9 });
-  arm(p, team, [61, 53], [68, 38]);
+  arm(p, team, [61, 53], p.pose==="strike"?[72,51]:[68, 38]);
 }
 
 // 발끝까지 내려오는 옷
@@ -416,10 +436,15 @@ function cavalry(p, team, general) {
   face(p);
   helmet(p, team, general);
   p.place();
+  if(p.pose==='strike'){
+    p.paint(limb(22,46,2,87,42,2),INK.leather);
+    p.paint(shape([[95,41],[82,37],[83,46]]),INK.steel);
+  } else {
   // 긴 창
   p.paint(limb(28, 58, 1.7, 86, 20, 1.7), INK.leather, { tone: 0.8 });
   p.paint(ellipse(83, 22, 4, 4), team);
   p.paint(shape([[95, 13], [90, 23], [84, 21], [87, 15]], { round: 0.8 }), INK.steel);
+  }
   arm(p.place(0.74, 5, 0), team, [58, 53], [66, 60]);
   p.place();
 }
@@ -630,8 +655,9 @@ function standard(p, branch, team) {
   });
 }
 
-export function drawUnit(side, type, general, flip = false, sea = !DRAW[type], hero = null, branch = null) {
+export function drawUnit(side, type, general, flip = false, sea = !DRAW[type], hero = null, branch = null, pose = '') {
   const p = new Pixels({ mirror: flip });
+  p.pose = pose;
   if (sea) {
     SHIPS[type](p, INK[side], general, HEROES[hero]);
     return p.finish(1).shadow(48, 84, 46, 4, INK.black);
@@ -666,11 +692,11 @@ export function drawUnit(side, type, general, flip = false, sea = !DRAW[type], h
 }
 
 // 산 위에 세운 깃발
-export function drawFlag(side) {
+export function drawFlag(side, wind=0) {
   const p = new Pixels();
   for (const [x, y] of [[62, 14], [22, 24], [42, 6]]) {
     p.paint(limb(x, y, 1.8, x, y + 58, 1.8), INK.leather, { tone: 0.8 });
-    p.paint(curve([[x + 2, y + 3], [x + 14, y + 1], [x + 27, y + 5], [x + 24, y + 14], [x + 27, y + 24], [x + 14, y + 21], [x + 2, y + 24]], { round: 0.5 }), INK[side], {
+    p.paint(curve([[x + 2, y + 3], [x + 14, y + 1], [x + 27, y + 5 + wind], [x + 24, y + 14 + wind], [x + 27, y + 24 + wind], [x + 14, y + 21], [x + 2, y + 24]], { round: 0.5 }), INK[side], {
       detail: (px) => (Math.floor(px) % 8 < 2 ? -0.9 : 0),
     });
     p.paint(ellipse(x, y - 1, 3, 3), INK.bronze, { tone: 0.6 });

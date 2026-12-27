@@ -41,6 +41,10 @@
 
 전투 자료의 선택 항목 `region`은 east, europe, steppe, arid, nile, tropical, india, mediterranean, highland, savanna, lake 가운데 하나다. 지정하지 않으면 전투 제목에 따른 예외, 건축 양식과 세력을 참고해 미술 양식을 정한다. 원정 지역이 기본값과 다르면 전투에 직접 지정한다. `season`은 spring, summer, autumn, winter를 지원한다. 기존 snow 지형이 우선하며, 계절을 지정하지 않으면 제목에 명시된 계절 또는 지역 기본색을 쓴다. 역사적 날씨를 재현한 자료는 아니다.
 
+### 부대 움직임
+
+전투 중 전황 설정에서 ‘부대 움직임’을 끄면 추가 동작을 생략한다. 전장 환경 효과와 따로 저장한다. 자동 전투와 기기의 동작 줄이기 설정에서는 추가 동작과 승리 대기를 생략한다. [병종별 시연](docs/motion10/index.html)
+
 ### 전장 환경 효과
 
 전황에서 **전장 환경 효과**를 끄면 움직이는 배경 효과가 사라지고 원래 지형과 밤·안개 색조가 남는다. 이 설정은 브라우저에 저장된다. 기기에서 동작 줄이기를 사용하면 효과는 정지 상태로 표시된다. [전투별 비교 영상](https://mathtjungsw.github.io/world-history-rpg/docs/weather7/)

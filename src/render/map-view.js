@@ -1,3 +1,4 @@
+import { motionFrame, posedName, hoofDust } from './unit-motion.js';
 import {namePlate,drawRange} from './readability.js';
 import { drawEnvironment } from './environment.js';
 import { fortName } from '../art/fort.js';
@@ -138,7 +139,9 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     }
   }
 
-  for (const flag of battle.flags) drawArt(ctx, flag.art ?? `flag:${flag.side}`, px(flag), py(flag), tile);
+  const animate=view.animating && camera.zoom!==ZOOM_MAP;
+  const wind=animate ? Math.round(3*Math.sin(view.weatherTime*.006)) : 0;
+  for (const flag of battle.flags) drawArt(ctx, flag.art ?? `flag:${flag.side}:${wind}`, px(flag), py(flag), tile);
 
   // 탈출하는 칸은 늘 보인다.
   const goals = battle.win.flatMap(({ type, cells }) => (type === 'reach' ? cells : [])).map(([x, y]) => ({ x, y, kind: 'goal' }));
@@ -171,7 +174,8 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   const nameOf = camera.zoom === ZOOM_MAP ? badgeName : unitName;
   for (const unit of battle.units) {
     const troops = view.troops.get(unit.id) ?? unit.troops;
-    if (troops <= 0) continue;
+    const falling=animate && view.falls?.has(unit.id);
+    if (troops <= 0 && !falling) continue;
     const place = view.places.get(unit.id) ?? unit;
     const x = px(place);
     const y = py(place);
@@ -183,7 +187,11 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     const ally=unit.side===battle.sides[0];
     const plate=named && namePlate(unit,tile,pixelRatio,ally,done);
     const inset=plate ? Math.max(0,plate.height-Math.round(tile*.095)) : 0;
-    const sprite = [nameOf(unit, battle, place.facing), x + Math.floor(inset/2), y + inset, tile - inset];
+    const facing=place.facing ?? unit.facing ?? (unit.side===battle.sides[0]?1:-1);
+    const frame=animate ? motionFrame(unit,view,place,facing) : null;
+    const sprite = [posedName(nameOf(unit,battle,place.facing),frame?.pose),
+      x+Math.floor(inset/2)+Math.round(tile*(frame?.dx??0)), y+inset+Math.round(tile*(frame?.dy??0)), tile-inset];
+    if(frame) ctx.globalAlpha*=frame.alpha;
     // 발밑에 계단 모양 접지 그림자와 진영색 받침을 둔다.
     const step = Math.max(1, Math.round(tile/32));
     const base = y + Math.round(tile*.82);
@@ -198,8 +206,10 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     ctx.fillRect(middle-span-step*2,base-step,span*2+step*4,step*2);
     ctx.fillStyle = unit.side === battle.sides[0] ? '#72e4ff' : '#ff8065';
     for (const side of [-1,1]) ctx.fillRect(middle+side*span-step,base-step,step*2,step*2);
+    if(frame?.dust!=null) hoofDust(ctx,middle,base,tile,facing,frame.dust);
     drawArt(ctx, ...sprite);
     ctx.globalAlpha = 1;
+    if(falling) continue;
     const hurt = view.flashes.get(unit.id);
     if (hurt) flash(ctx, ...sprite, hurt);
     drawRank(ctx, x, y, tile, unit);

@@ -20,6 +20,7 @@ export function battleControls(saved) {
     automatic: speeds.includes(saved?.automatic) ? saved.automatic : 2,
     advance: saved?.advance === true,
     grid: saved?.grid !== false,
+    unitMotion: saved?.unitMotion !== false,
     weather: saved?.weather !== false,
   };
 }
@@ -39,6 +40,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
   sheet.className = 'field-sheet';
   sheet.innerHTML = `
     <h2>전투 목표</h2><p class="mission"></p>
+    <label class="advance motion-toggle"><input type="checkbox"> 부대 움직임</label>
     <label class="advance weather-toggle"><input type="checkbox"> 전장 환경 효과</label>
     <label class="advance grid-toggle"><input type="checkbox"> 전장 격자선 표시</label>
     <label class="advance auto-next"><input type="checkbox"> 행동 후 다음 부대 자동 선택</label>
@@ -82,10 +84,13 @@ export function createTactics(canvas, stage, view, inspect, save) {
   };
   const weather=el('.weather-toggle input');
   view.weather=weather.checked=prefs.weather;
-  weather.onchange=()=>{
+  const movement=el('.motion-toggle input');
+  view.unitMotion=movement.checked=prefs.unitMotion;
+  movement.onchange=weather.onchange=()=>{
+    view.unitMotion=prefs.unitMotion=movement.checked;
     view.weather=prefs.weather=weather.checked;
     persist();
-    stage.setAmbient(view.weather && !!view.environment);
+    stage.setAmbient(view.unitMotion || (view.weather && !!view.environment));
     stage.redraw();
   };
   const grid = el('.grid-toggle input');

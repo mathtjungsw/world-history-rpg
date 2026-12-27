@@ -235,8 +235,8 @@ const DRAW = {
   },
   arrows(put, { a, b, far }, t) {
     for (let i = 0; i < 5; i += 1) {
-      const start = i * 0.05;
-      const go = part(t, start, start + 0.52);
+      const start = .20 + i * .035;
+      const go = part(t, start, start + 0.42);
       const to = { x: b.x + (spread(i, 6) - 0.5) * 26, y: b.y + (spread(i, 7) - 0.5) * 24 + 4 };
       const from = { x: a.x, y: a.y - 4 + (i - 2.5) * 5 };
       const height = 12 + far * 7;
@@ -250,7 +250,7 @@ const DRAW = {
       streak(put, x - dx * 18, y - dy * 18, x, y, 2, '#d9ab66');
       streak(put, x - dx * 19, y - dy * 19, x - dx * 14, y - dy * 14, 2, '#ffffff');
       put(x, y, 4, '#eef3f6');
-      burst(put, to.x, to.y, part(t, start + 0.52, start + 0.78), SPARK, { count: 5, reach: 10, size: 3 });
+      burst(put, to.x, to.y, part(t, start + 0.42, start + 0.66), SPARK, { count: 5, reach: 10, size: 3 });
     }
   },
   stones(put, { a, b, far }, t) {

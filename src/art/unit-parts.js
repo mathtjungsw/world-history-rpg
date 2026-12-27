@@ -35,12 +35,15 @@ export function cape(p,team) {
 
 export function legs(p) {
   // 앞발은 앞으로, 뒷발은 뒤로 디뎌 두 신발 사이에 여백을 둔다.
-  for(const [x,foot,tone] of [[39,34,-.55],[56,60,.16]]) {
-    p.paint(limb(x,69,6,foot,81,4.6),INK.leather,{tone});
-    p.paint(shape([[foot-5,79],[foot+3,79],[foot+9,82],[foot+8,86],[foot-5,86]],{round:.5}),INK.black,{tone:tone+.35});
-    p.line(INK.leather,3,foot-4,79,foot+4,79);
-    p.line(INK.iron,2,foot+3,82,foot+6,83);
-    p.line(INK.black,-1,foot-5,86,foot+7,86);
+  const step=p.pose==='left'?1:p.pose==='right'?-1:0;
+  for(const [x,rest,tone] of [[39,34,-.55],[56,60,.16]]) {
+    const lift=step && (x===39)===(step>0) ? 6 : 0;
+    const foot=rest+(x===39?1:-1)*step*7;
+    p.paint(limb(x,69,6,foot,81-lift,4.6),INK.leather,{tone});
+    p.paint(shape([[foot-5,79-lift],[foot+3,79-lift],[foot+9,82-lift],[foot+8,86-lift],[foot-5,86-lift]],{round:.5}),INK.black,{tone:tone+.35});
+    p.line(INK.leather,3,foot-4,79-lift,foot+4,79-lift);
+    p.line(INK.iron,2,foot+3,82-lift,foot+6,83-lift);
+    p.line(INK.black,-1,foot-5,86-lift,foot+7,86-lift);
   }
 }
 
@@ -74,11 +77,16 @@ export function horse(p, team, coat, { mane = INK.hair, socks, cloth = team } = 
   function leg(x,knee,ankle,hoof,front,far) {
     const tone=far?-1:.18;
     const y=front?65:63;
-    p.paint(limb(x,y,6,knee,73,3.3),coat,{tone});
-    p.paint(limb(knee,73,2.8,ankle,81,2.25),coat,{tone});
-    p.paint(limb(ankle,81,2.4,hoof,84,2.4),socks||coat,{tone});
-    p.paint(shape([[hoof-3,83],[hoof+2,82],[hoof+5,86],[hoof-3,86]],{round:.25}),INK.black);
-    p.dot(INK.iron,1,hoof,84,3,1);
+    const stride=(p.pose==='left'?1:p.pose==='right'?-1:0)*(far?-1:1);
+    const lift=stride>0?7:0;
+    knee+=stride*4;
+    ankle+=stride*8;
+    hoof+=stride*10;
+    p.paint(limb(x,y,6,knee,73-lift*.45,3.3),coat,{tone});
+    p.paint(limb(knee,73-lift*.45,2.8,ankle,81-lift,2.25),coat,{tone});
+    p.paint(limb(ankle,81-lift,2.4,hoof,84-lift,2.4),socks||coat,{tone});
+    p.paint(shape([[hoof-3,83-lift],[hoof+2,82-lift],[hoof+5,86-lift],[hoof-3,86-lift]],{round:.25}),INK.black);
+    p.dot(INK.iron,1,hoof,84-lift,3,1);
   }
   p.paint(curve([[24,49],[11,50],[6,55],[5,68],[1,74],[9,71],[8,78],[14,70],[15,59],[25,55]]),mane,{tone:.4});
   p.line(mane,3,7,66,12,55).line(mane,2,10,70,14,57);

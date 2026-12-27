@@ -69,12 +69,13 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   // 휴대폰에서는 100%에 이동 범위가 다 보이지 않아 자동 확대를 끄고 시작한다.
   let follow = !matchMedia('(pointer: coarse)').matches;
   let auto = false;
-  const view = { marks: [], selection: null, places: new Map(), troops: new Map(), popups: [], effects: [], flashes: new Map() };
+  const view = { falls:new Map(), marks: [], selection: null, places: new Map(), troops: new Map(), popups: [], effects: [], flashes: new Map() };
 
   const stage = createStage({
     canvas,
     paint: (ctx, camera, ratio, time, background) => {
       view.weatherTime=time;
+      view.animating=view.unitMotion && !auto && time>0;
       if (state) drawMap(ctx, camera, state, view, ratio);
       if(background) return;
       command.place(camera, ratio);
@@ -382,7 +383,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   async function act(id, action) {
     setMode({ name: 'busy' });
     await playAction(id, action);
-    if (finishIfOver()) return;
+    if (await finishIfOver()) return;
     // 먼저 행동을 저장한다. 자동 선택은 명령이나 턴 종료를 확정하지 않는다.
     setMode({ name: 'idle' });
     if (tactics.advance()) {
@@ -410,7 +411,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       view.trail = { path, at };
       const index = Math.min(path.length - 2, Math.floor(at));
       const [a, b] = [path[index], path[index + 1]];
-      view.places.set(unit.id, { facing: pathFacing(path, index + 1, initial), x: a.x + (b.x - a.x) * (at - index), y: a.y + (b.y - a.y) * (at - index) });
+      view.places.set(unit.id, { stride:at, facing: pathFacing(path, index + 1, initial), x: a.x + (b.x - a.x) * (at - index), y: a.y + (b.y - a.y) * (at - index) });
     });
     view.trail = null;
     view.places.delete(unit.id);
@@ -462,6 +463,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         // 맞붙는 부대는 몸을 내밀고, 멀리서 쏘는 부대는 쏜 힘에 밀린다.
         if (melee) view.places.set(unit.id, moved(a, Math.sin(Math.min(1, t / (impact * 2)) * Math.PI) * 0.4));
         else view.places.set(unit.id, moved(a, -Math.sin(Math.min(1, t / 0.3) * Math.PI) * 0.09));
+        Object.assign(view.places.get(unit.id),{kind,t,impact});
       }
       if (t < impact) return;
       landed ??= land();
@@ -481,7 +483,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   async function showFall(unit) {
     if (inBattle(unit)) return;
     sound.play('fall', pace());
-    await showEffect('fall', unit);
+    await showEffect('fall', unit, unit, t=>view.falls.set(unit.id,t));
+    view.falls.delete(unit.id);
   }
 
   // 바로 옆에 뜨는 피해와 겹치지 않게 조금 위에 띄운다.
@@ -717,13 +720,13 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   async function passTurn() {
     directOrders(state, false, !auto || state.autoCorps);
     let healed = endTurn(state);
-    if (finishIfOver()) return;
+    if (await finishIfOver()) return;
     await openTurn(healed);
     for (let unit = nextToAct(state); unit; unit = nextToAct(state)) {
       if (await playPlan(unit)) return;
     }
     healed = endTurn(state);
-    if (finishIfOver()) return;
+    if (await finishIfOver()) return;
     await openTurn(healed);
     if (auto) playAuto();
     else setMode({ name: 'idle' });
@@ -734,11 +737,21 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     return lead.name + ' · ' + Math.min(state.turn, data.limit) + '턴 · 생존 ' + lead.troops + '명';
   }
 
-  function finishIfOver() {
+  async function finishIfOver() {
     if (!state.result) return false;
     wake(false);
     stage.setAmbient(false);
     view.environment=null;
+    const celebrate=!auto && view.unitMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    async function showResult() {
+      if(celebrate && won) {
+        view.winner=player;
+        await motion(640,t=>{view.victory=t;});
+        view.victory=null;
+        stage.redraw();
+      }
+      result.dialog.showModal();
+    }
     auto = false;
     setMode({ name: 'over' });
     const won = state.result === 'win';
@@ -749,7 +762,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       result.text.textContent = trainingReport() + '\n' + data.goal;
       result.again.textContent = '훈련장으로';
       showGrowth(result.dialog, []);
-      result.dialog.showModal();
+      await showResult();
       result.dialog.scrollTop = 0;
       return true;
     }
@@ -768,7 +781,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     ].join('\n');
     result.again.textContent = won ? '계속하기' : '다시 하기';
     showGrowth(result.dialog, gains);
-    result.dialog.showModal();
+    await showResult();
     result.dialog.scrollTop = 0;
     return true;
   }
@@ -795,7 +808,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     await prepareArt(next,data);
     state = next;
     view.environment=environmentOf({...data,rows:state.rows});
-    stage.setAmbient(view.weather && !!view.environment);
+    stage.setAmbient(view.unitMotion || (view.weather && !!view.environment));
     tactics.reset(state, data);
     stage.open(state.rows[0].length, state.rows.length);
     if (resumed) {

@@ -151,12 +151,12 @@ function blank(size) {
 }
 
 function pixelsOf(name) {
-  const [kind, a, b, c, d, e, f, corps] = name.split(':');
+  const [kind, a, b, c, d, e, f, corps, pose] = name.split(':');
   if (kind === 'fort') return drawFort(a,b,c,d);
   if (kind === 'village') return drawTerrain(a,b,c,d,false,true);
   if (kind === 'terrain' || kind === 'cover') return drawTerrain(a, b, c, d, kind === 'cover');
-  if (kind === 'unit') return drawUnit(a, b, c === 'general', d === 'foe', e === 'sea', f, corps);
-  if (kind === 'flag') return drawFlag(a);
+  if (kind === 'unit') return drawUnit(a, b, c === 'general', d === 'foe', e === 'sea', f, corps, pose);
+  if (kind === 'flag') return drawFlag(a, Number(b)||0);
   if (kind === 'person') return drawPerson(a);
   if (kind === 'scene') return drawScene(a);
   return drawPortrait(a, b);
