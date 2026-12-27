@@ -100,19 +100,59 @@ test('저장 공간 부족과 창 종료로 복원이 중단되면 원상 복구
   assert.deepEqual(vault.snapshot().entries, original.entries);
 });
 
-test('모든 열전의 첫 전투와 완료 기록을 한 파일로 옮긴다', async () => {
+test('전투와 이야기 전용 열전의 진행 및 완료 기록을 한 파일로 옮긴다', async () => {
   const { vault } = fixture();
   for (const one of chronicles) {
-    const first = one.steps.find(s => s.battle);
+    const first = one.steps.find(s => s.battle) ?? one.steps[0];
     const save = createSave(vault.storage, one.saveKey);
-    save.store({ step: first.id, records: {}, roster: {}, battle: createBattle(first.battle, officers) });
-    save.store({ step: 'end', records: { [first.id]: { turns: 2, bonus: [{ text: '목표', done: true }] } } }, 3);
+    const battle = first.battle ? createBattle(first.battle, officers) : null;
+    const records = battle ? { [first.id]: { turns: 2, bonus: [{ text: '목표', done: true }] } } : {};
+    assert.ok(save.store({ step: first.id, records: {}, roster: {}, battle }), one.id);
+    assert.ok(save.store({ step: 'end', records }, 3), one.id);
   }
   const file = await vault.unpack(await vault.pack(vault.snapshot()));
   const other = fixture().vault;
   other.restore(file, other.snapshot());
   assert.equal(other.inspect(other.snapshot()).books.size, chronicles.length);
   assert.deepEqual(other.snapshot().entries, file.entries);
+});
+
+test('진행 중인 별도 재현과 이야기로 바뀐 옛 본편 전투도 백업하고 복원한다', async () => {
+  const { vault, save } = fixture();
+  save.store(current);
+  for (const one of chronicles) {
+    for (const exercise of one.exercises ?? []) {
+      const progress = { step: exercise.id, records: {}, roster: {}, battle: createBattle(exercise.battle, officers) };
+      const free = one.saveKey + '-free';
+      assert.ok(createSave(vault.storage, free).store(progress));
+      if (one.steps.some(s => s.id === exercise.id && s.lines)) {
+        assert.ok(createSave(vault.storage, one.saveKey).store(progress, 1));
+      }
+      const file = await vault.unpack(await vault.pack(vault.snapshot()));
+      const other = fixture().vault;
+      other.restore(file, other.snapshot());
+      assert.deepEqual(other.snapshot().entries, file.entries);
+      const resumed = createSave(other.storage, free).load();
+      assert.equal(resumed.step, exercise.id);
+      assert.deepEqual(resumed.battle, progress.battle);
+    }
+  }
+});
+
+test('별도 재현이 있어도 다른 이야기 ID나 손상된 전투 상태는 허용하지 않는다', () => {
+  const { vault } = fixture();
+  const one = chronicles.find(b => b.id === 'jangbogo');
+  const free = createSave(vault.storage, one.saveKey + '-free');
+  const exercise = one.exercises[0];
+  const battle = createBattle(exercise.battle, officers);
+  for (const invalid of [
+    { step: 'opening', battle },
+    { step: 'gqokli', battle },
+    { step: exercise.id, battle: { ...battle, turn: 0 } },
+  ]) {
+    assert.ok(free.store({ ...invalid, records: {} }));
+    assert.throws(() => vault.inspect(vault.snapshot()), /data/);
+  }
 });
 
 test('전체 초기화는 열전·슬롯·설정·복원 기록과 미저장 진행만 지우며 백업 파일은 복원 가능하다', async () => {

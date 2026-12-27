@@ -36,8 +36,10 @@ function valid(key, v, book) {
   const free = key === book.saveKey + '-free';
   const step = book.steps.find(s => s.id === v.step);
   const archived = book.shelf?.some(s => s.id === v.step);
-  if (v.battle != null) return Boolean(step?.battle || archived) && validBattle(v.battle);
-  return Boolean(step || archived || v.step === (free ? 'list' : 'end'));
+  // 별도 재현은 자유 전투에 있다. 예전에 본편에서 하던 같은 ID의 전투는 지금 이야기로 이어진다.
+  const exercise = (free || step?.lines) && book.exercises?.some(s => s.id === v.step && s.battle);
+  if (v.battle != null) return Boolean(step?.battle || archived || exercise) && validBattle(v.battle);
+  return Boolean(step || archived || exercise || v.step === (free ? 'list' : 'end'));
 }
 
 const encode = (data) => new TextEncoder().encode(JSON.stringify(data));
