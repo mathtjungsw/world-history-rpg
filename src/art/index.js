@@ -2,6 +2,7 @@ import { INK } from './palette.js';
 import { SIZE, finely } from './pixels.js';
 import { drawPortrait } from './portraits.js';
 import { drawScene } from './scenes.js';
+import { prepareGround, groundOf } from './ground.js';
 import { drawTerrain, terrainName } from './terrain.js';
 import { drawFlag, drawPerson, drawUnit, heroes } from './units.js';
 
@@ -150,7 +151,7 @@ function blank(size) {
 
 function pixelsOf(name) {
   const [kind, a, b, c, d, e, f, corps] = name.split(':');
-  if (kind === 'terrain') return drawTerrain(a, b, c, d);
+  if (kind === 'terrain' || kind === 'cover') return drawTerrain(a, b, c, d, kind === 'cover');
   if (kind === 'unit') return drawUnit(a, b, c === 'general', d === 'foe', e === 'sea', f, corps);
   if (kind === 'flag') return drawFlag(a);
   if (kind === 'person') return drawPerson(a);
@@ -278,10 +279,27 @@ export function clearArtCache() {
   cache.clear();
 }
 
+// 평지 위에서 기존 타일의 풀색을 걷어 내고 나무, 바위와 물가만 겹친다.
+export function terrainLayer(state) {
+  const names = terrainNames(state);
+  const ground = groundOf(state);
+  if (!ground) return { names };
+  if (!layers.has(names)) {
+    layers.set(names, names.map((row,y) => row.map((name,x) => {
+      const mark = state.rows[y][x];
+      if (mark === '.') return null;
+      return mark === 'c' ? name : name.replace('terrain:', 'cover:');
+    })));
+  }
+  return { ground, names: layers.get(names) };
+}
+const layers = new WeakMap();
+
 // 전투에 나오는 그림을 미리 그린다. 화면이 멈추지 않게 조금씩 나눠 한다.
 export async function prepareArt(state) {
+  await prepareGround(state);
   const names = new Set([
-    ...terrainNames(state).flat(),
+    ...terrainLayer(state).names.flat().filter(Boolean),
     ...state.units.map((unit) => unitName(unit, state)),
   ]);
   let rested = performance.now();

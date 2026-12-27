@@ -2,7 +2,7 @@ import { passageAt } from '../battle/siege.js';
 import { gateClosed, wallAt } from '../battle/state.js';
 import { previewSkill, warnedTarget } from '../battle/signature.js';
 import { drawRank } from '../battle/promotion.js';
-import { badgeName, drawArt, terrainNames, unitName } from '../art/index.js';
+import { badgeName, drawArt, terrainLayer, unitName } from '../art/index.js';
 import { ZOOM_MAP } from './camera.js';
 import { drawEffect, drawTrail } from './effects.js';
 
@@ -110,7 +110,13 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   const px = (cell) => originX + Math.round(cell.x * tile);
   const py = (cell) => originY + Math.round(cell.y * tile);
 
-  const terrain = terrainNames(battle);
+  const { ground, names: terrain } = terrainLayer(battle);
+  if (ground) {
+    ctx.save();
+    ctx.imageSmoothingEnabled = tile < ground.width / cols;
+    ctx.drawImage(ground, originX, originY, tile * cols, tile * rows);
+    ctx.restore();
+  }
   for (let y = top; y < bottom; y += 1) {
     for (let x = left; x < right; x += 1) {
       const p = battle.siege && passageAt(battle,{x,y});
@@ -123,7 +129,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
           ctx.fillRect(a,b,tile,tile);
           ctx.fillStyle = '#68594b';
           for (const i of [1,3,6]) ctx.fillRect(a+i*tile/8,b+(i%3+5)*tile/8,tile/6,tile/9);
-        } else drawArt(ctx,terrain[y][x],a,b,tile);
+        } else if (terrain[y][x]) drawArt(ctx,terrain[y][x],a,b,tile);
         if (locked) {
           ctx.fillStyle = '#704224';
           for (const i of [1,3,5,7]) ctx.fillRect(a+i*tile/9,b+tile*.1,tile*.12,tile*.8);
@@ -135,7 +141,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
         label(ctx,text,a+tile/2,b+tile/2,Math.round(tile*.29),locked?'#ffdc78':'#8affdb');
       } else if (battle.siege && wallAt(battle,{x,y})) {
         rampart(ctx,px({x}),py({y}),tile);
-      } else {
+      } else if (terrain[y][x]) {
         drawArt(ctx, terrain[y][x], originX + x * tile, originY + y * tile, tile);
       }
     }
@@ -146,13 +152,15 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     ctx.fillRect(originX + left * tile, originY + top * tile, (right - left) * tile, (bottom - top) * tile);
   }
 
-  ctx.fillStyle = 'rgba(30, 20, 10, 0.22)';
   const line = Math.max(1, Math.round(tile / 96));
-  for (let x = left; x <= right; x += 1) {
-    ctx.fillRect(originX + x * tile, originY + top * tile, line, (bottom - top) * tile);
-  }
-  for (let y = top; y <= bottom; y += 1) {
-    ctx.fillRect(originX + left * tile, originY + y * tile, (right - left) * tile, line);
+  if (view.grid !== false) {
+    ctx.fillStyle = 'rgba(30, 20, 10, 0.16)';
+    for (let x = left; x <= right; x += 1) {
+      ctx.fillRect(originX + x * tile, originY + top * tile, line, (bottom - top) * tile);
+    }
+    for (let y = top; y <= bottom; y += 1) {
+      ctx.fillRect(originX + left * tile, originY + y * tile, (right - left) * tile, line);
+    }
   }
 
   for (const flag of battle.flags) drawArt(ctx, flag.art ?? `flag:${flag.side}`, px(flag), py(flag), tile);

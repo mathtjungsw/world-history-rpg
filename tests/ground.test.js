@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { GROUND_SIZE, groundPixels, prepareGround, groundOf } from '../src/art/ground.js';
+import { drawTerrain } from '../src/art/terrain.js';
+import { terrainLayer } from '../src/art/index.js';
+import { chronicles } from '../data/chronicles.js';
+
+function paint(rows, theme) {
+  const task = groundPixels(rows,theme);
+  let step;
+  do { step = task.next(); } while (!step.done);
+  return step.value;
+}
+
+test('같은 지도 복원은 같은 지면이며 계절과 위치에 따라 달라진다', () => {
+  const rows = Object.freeze(['.mf.', '....', '.rc.']);
+  const {width,height,data} = paint(rows);
+  assert.equal(width,4*GROUND_SIZE);
+  assert.equal(height,3*GROUND_SIZE);
+  assert.deepEqual(paint([...rows]).data,data);
+  assert.ok(data.every((v,i) => i%4!==3 || v===255));
+  for (const theme of ['sand','snow']) assert.notDeepEqual(paint(rows,theme).data,data);
+  assert.notDeepEqual(data.slice(0,GROUND_SIZE*4),data.slice(GROUND_SIZE*4,GROUND_SIZE*8));
+});
+
+test('아무 지형이 없는 평야에서 칸 경계가 다른 곳보다 도드라지지 않는다', () => {
+  const {width,height,data} = paint(Array(6).fill('........'));
+  for (const axis of ['x','y']) {
+    let edge=0,inside=0,n=0;
+    for (let y=1;y<height;y++) for (let x=1;x<width;x++) {
+      const k=(y*width+x)*4+1;
+      const gap=Math.abs(data[k]-data[k-(axis==='x'?4:width*4)]);
+      if ((axis==='x'?x:y)%GROUND_SIZE===0) { edge+=gap; n++; }
+      else inside+=gap;
+    }
+    assert.ok(edge/n < 1.25*inside/((height-1)*(width-1)-n));
+  }
+});
+
+test('산과 숲, 강 가장자리에서 바탕이 비치고 설원에서도 물체가 남는다', () => {
+  for (const theme of ['','sand','snow']) for (const [id,look] of [['m','2'],['f','1'],['r','10001000']]) {
+    const pixels=drawTerrain(id,look,theme,'',true).toRGBA();
+    assert.ok(pixels.some((v,i)=>i%4===3 && v===0));
+    assert.ok(pixels.some((v,i)=>i%4===3 && v===255));
+  }
+});
+
+test('재시작 시 바닥 한 장을 재사용하며 갑판과 해상 전용 지도에는 생성하지 않는다', async t => {
+  const canvas={getContext:()=>({putImageData(){}})};
+  const before=Object.getOwnPropertyDescriptors(globalThis);
+  t.after(()=>{
+    for (const k of ['document','ImageData']) {
+      if (before[k]) Object.defineProperty(globalThis,k,before[k]);
+      else delete globalThis[k];
+    }
+  });
+  let count=0;
+  globalThis.document={createElement(){count++;return canvas;}};
+  globalThis.ImageData=class {};
+  const state={rows:['.fm','r.c'],theme:''};
+  await prepareGround(state);
+  const {names}=terrainLayer(state);
+  assert.equal(names[0][0],null);
+  assert.ok(names[0][1].startsWith('cover:'));
+  assert.ok(names[1][2].startsWith('terrain:c:'));
+  const copy=structuredClone(state);
+  await prepareGround(copy);
+  assert.equal(groundOf(copy),canvas);
+  for (const other of [{rows:['.fm'],theme:'deck'},{rows:['ssw'],theme:''}]) {
+    await prepareGround(other);
+    assert.equal(groundOf(other),null);
+  }
+  assert.equal(count,1);
+});
+
+test('모든 열전의 지형 그림 이름과 바탕 크기 확인', () => {
+  for (const book of chronicles) for (const {battle} of book.steps ?? []) {
+    if (!battle) continue;
+    const {names}=terrainLayer(battle);
+    assert.ok(names.length*GROUND_SIZE<=768 && names[0].length*GROUND_SIZE<=960);
+    assert.ok(names.flat().every(name=>name.startsWith('terrain:')));
+  }
+});

@@ -19,6 +19,7 @@ export function battleControls(saved) {
     manual: speeds.includes(saved?.manual) ? saved.manual : 1,
     automatic: speeds.includes(saved?.automatic) ? saved.automatic : 2,
     advance: saved?.advance === true,
+    grid: saved?.grid !== false,
   };
 }
 
@@ -37,7 +38,8 @@ export function createTactics(canvas, stage, view, inspect, save) {
   sheet.className = 'field-sheet';
   sheet.innerHTML = `
     <h2>전투 목표</h2><p class="mission"></p>
-    <label class="advance"><input type="checkbox"> 행동 후 다음 부대 자동 선택</label>
+    <label class="advance grid-toggle"><input type="checkbox"> 전장 격자선 표시</label>
+    <label class="advance auto-next"><input type="checkbox"> 행동 후 다음 부대 자동 선택</label>
     <label class="corps-auto"><input type="checkbox"> 자동 전투도 양측 특수 병종 전술 사용 · 불리하면 해제</label>
     <label class="skill-auto"><input type="checkbox"> 이번 전투 고유 기술 자동 사용 · 적 2부대 이상</label>
     <p class="skill-warning"></p>
@@ -76,7 +78,14 @@ export function createTactics(canvas, stage, view, inspect, save) {
     state.autoSkill = skillAuto.checked;
     save();
   };
-  const advance = el('.advance input');
+  const grid = el('.grid-toggle input');
+  view.grid = grid.checked = prefs.grid;
+  grid.onchange = () => {
+    view.grid = prefs.grid = grid.checked;
+    persist();
+    stage.redraw();
+  };
+  const advance = el('.auto-next input');
   advance.checked = prefs.advance;
   advance.onchange = () => {
     prefs.advance = advance.checked;

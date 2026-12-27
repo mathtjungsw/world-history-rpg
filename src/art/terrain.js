@@ -67,13 +67,14 @@ export function tree(p, x, y, size, seed) {
   }
 }
 
-function forest(seed) {
-  const ground = grass(seed, -0.7);
+function forest(seed, overlay = false) {
+  const ground = overlay ? new Pixels() : grass(seed, -0.7);
   const spots = seed % 2
     ? [[27, 38, 0.92], [70, 44, 1], [20, 80, 0.95], [50, 89, 1.05], [79, 88, 0.85]]
     : [[24, 45, 1], [62, 36, 0.9], [79, 66, 0.86], [44, 74, 1.05], [18, 90, 0.85], [72, 91, 0.96]];
   for (const [x, y, size] of spots) {
-    ground.darken(ellipse(x + 6, y - 2, 19 * size, 8 * size));
+    if (overlay) ground.shadow(x+5,y-1,17*size,6*size,INK.leaf);
+    else ground.darken(ellipse(x + 6, y - 2, 19 * size, 8 * size));
     const one = new Pixels();
     tree(one, x, y, size, seed + x);
     ground.over(one.finish(1));
@@ -99,9 +100,10 @@ function peak(points, ridge, seed) {
   };
 }
 
-function mountain(seed) {
-  const ground = grass(seed, -0.4);
-  ground.darken(ellipse(52, 86, 44, 8));
+function mountain(seed, overlay = false) {
+  const ground = overlay ? new Pixels() : grass(seed, -0.4);
+  if (overlay) ground.shadow(52,86,43,8,INK.rock);
+  else ground.darken(ellipse(52, 86, 44, 8));
   const rocks = new Pixels();
   const flip = seed % 2 ? 1 : 0;
   rocks.mirror = Boolean(flip);
@@ -356,9 +358,16 @@ const COVER = {
 };
 
 // build는 성을 짓는 방식과 건물 번호다. 'west0'처럼 적고, 비우면 동아시아의 성이다.
-export function drawTerrain(mark, look, theme, build) {
+export function drawTerrain(mark, look, theme, build, overlay = false) {
   if (theme === 'deck' && DECK[mark]) return DECK[mark](JOINED[mark] ? look : Number(look));
+  if (overlay && (mark === 'f' || mark === 'm')) {
+    const objects = DRAW[mark](Number(look), true);
+    if (COVER[theme]) objects.recolor(COVER[theme]);
+    return objects;
+  }
   const art = build ? farCastle(look, build.slice(0, -1), Number(build.at(-1))) : DRAW[mark](JOINED[mark] ? look : Number(look));
+  // 풀밭 부분을 비워 지도의 연속된 바탕이 물가와 숲 사이에도 보이게 한다.
+  if (overlay) art.recolor(ink => ink === INK.grass ? null : ink);
   if (COVER[theme]) art.recolor(COVER[theme]);
   return art;
 }
