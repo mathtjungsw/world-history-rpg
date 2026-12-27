@@ -8,7 +8,7 @@ const plate='3e4157 646e87 97abbc 854620 c07a2b e7ae49 55576b 8795a6 bdcdd1 9653
 function shade(hex,v){
  return [16,8,0].map(s=>{const n=parseInt(hex,16)>>s&255;return Math.round(v<1?n*v:n+(255-n)*(v-1))})
 }
-function tint(canvas,color,metal,pattern){
+export function tint(canvas,color,metal,pattern){
  const c=canvas.getContext('2d'),im=c.getImageData(0,0,128,128),b=im.data
  const colors=new Map()
  for(const [keys,tone] of [[cloth,color],[plate,metal]])for(const h of keys){

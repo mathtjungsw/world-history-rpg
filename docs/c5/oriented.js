@@ -98,6 +98,7 @@ function oriented(type,dir,attack=false,motion=null,style=null){
   const nearWeapon=side?mirror:angle?sign<0:true
   const forward=attack&&!bow
   return {
+   customHead:!!style?.face,
    behind(){
     kit.behind()
     style?.behind?.(c,x,y,rear)
@@ -110,7 +111,8 @@ function oriented(type,dir,attack=false,motion=null,style=null){
    },
    overArmor(){kit.overArmor()},
    finish(head){
-    helmet(head,style?.plume)
+    if(style?.face)style.face(c,head,y)
+    else helmet(head,style?.plume)
     style?.helmet?.(c,head,y)
     if(style?.weapon){style.weapon(c,x,y,kit.parts,rear,side,angle);return}
     if(bow){if(!rear)archery();return}
@@ -123,5 +125,5 @@ function oriented(type,dir,attack=false,motion=null,style=null){
    }
   }
  }
- return figure(type,pose,128,(...args)=>armor(...args,angle,motion),gear,mount,view)
+ return figure(type,pose,128,style?.body??((...args)=>armor(...args,angle,motion)),gear,mount,view)
 }

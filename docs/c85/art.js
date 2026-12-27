@@ -5,7 +5,7 @@ import {paint} from '../c8/art.js'
 
 export const labels={mac:'흑요석 날 목검',mace:'청동 곤봉',bow:'활',sword:'검',spear:'창',cross:'쇠뇌',gun:'머스킷',match:'화승총',boat:'목선',panok:'판옥선',liner:'전열함',rider:'궁기병',lance:'창기병'}
 const gear={rider:'horsearcher',lance:'cavalry',liner:'sea-liner',panok:'sea-panok'}
-export function render(profile,d=2,a=0,i=0){
+export function render(profile,d=2,a=0,i=0,commander=null){
  const {weapon:w,dress,hat,color:k,ids}=profile
  if(gear[w])return paint(roster.find(r=>r.id===gear[w]),({lance:'easteurope',panok:'korea',liner:'europe'})[w]??({surena:'levant',nurhaci:'china'})[ids[0]]??'steppe',w==='rider'?1:2,d,a,i)
  const canvas=document.createElement('canvas')
@@ -66,6 +66,9 @@ export function render(profile,d=2,a=0,i=0){
  if(dress==='quilt'||dress==='cotton')for(let j=-3;j<=3;j++){
   line(k,x+j*5,y+43,x+j*5+2,y+46,2);line(k,x+j*5+2,y+46,x+j*5+5,y+43,2)
  }
+ if(commander)commander(c,x+Math.round(side*4),y+9)
+ else defaultHead()
+ function defaultHead(){
  const head=x+Math.round(side*4),h=y-3
  oval(ink,head,h,14,15);oval(back?dark:tan,head,h,12,13)
  if(!back){
@@ -99,6 +102,7 @@ export function render(profile,d=2,a=0,i=0){
   line('#ffedbd99',head-5,h-15,head-9,h-10,2)
  }
  if(hat==='band'||hat==='feather')for(let j=-2;j<=2;j++)dot(shine,head+j*5,h-7,2,3)
+ }
  const u=x+Math.round(20*side)+5,v=y+26-(m.cheer||0)*13+dy/2
  function arm(s,tx,ty){
   rod(x+s*16,y+14,x+s*21,y+25,10,material)
@@ -140,6 +144,7 @@ export function render(profile,d=2,a=0,i=0){
   }else if(hat==='wrap'){
    rod(u,v-4,tip-4,top+10,5,steel);rod(tip-4,top+10,tip+2,top,4,steel)
   }else rod(u,v-4,tip,top,6,steel)
+  if(profile.shield===false){arm(-1,x-12,y+33);return canvas}
   const sx=x-18+Math.round((m.guardUp||0)*14),sy=y+30-Math.round((m.guardUp||0)*10)
   arm(-1,sx,sy)
   if(ids.includes('caesar')||w==='mace'){

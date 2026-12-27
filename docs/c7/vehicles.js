@@ -3,7 +3,7 @@ import {pen,ink,gold,shine,steel,red,blue,wood} from './pen.js'
 
 // Project longitudinal, lateral and vertical coordinates independently.
 // The hull, oars, wheels and deck fittings share one heading.
-export function vehicle(r,d,a,i,m){
+export function vehicle(r,d,a,i,m,commander=null){
  const canvas=document.createElement('canvas')
  canvas.width=canvas.height=128
  const c=canvas.getContext('2d'),{line,oval,poly,rod,rim,spark,dot}=pen(c)
@@ -37,6 +37,7 @@ export function vehicle(r,d,a,i,m){
  }
  const crew=(x,y,z,k)=>{
   const [u,b]=pt(x,y,z+(m.cheer||0)*5)
+  if(commander)return commander(c,u,b)
   rim(u-6,b-12,12,13,k)
   oval(ink,u,b-17,8);oval('#dc9458',u,b-16,5)
   oval(k,u,b-21,7,4);line(gold,u-7,b-19,u+7,b-19,2)
@@ -144,7 +145,7 @@ export function vehicle(r,d,a,i,m){
    oval(ink,59,75,34,25);oval(skin,59,74,33,24)
    rim(36,55,42,28,id==='tusk'?red:blue)
    box(-5,18,14,20,11,id==='tusk'?gold:wood)
-   crew(-4,0,31,red);flag(-19,61,id==='tusk'?gold:blue)
+   crew(-4,0,31,red);flag(commander?-26:-19,61,id==='tusk'?gold:blue)
    if(v>=0)head()
   }else{
    const side=s<0?1:-1
@@ -161,7 +162,7 @@ export function vehicle(r,d,a,i,m){
      dot(shine,...pt(47,f,24),2)
      beam([35,f,17],[-6,0,22],2)
     }
-    crew(-12,0,9,red);flag(-28,43,blue)
+    crew(-12,0,9,red);flag(commander?-33:-28,43,blue)
     beam([-12,0,25],[23,0,24+go*9],2,gold)
    }else if(id==='siege'){
     for(const k of [-1,1])beam([-23,k*10,6],[0,0,32],4)

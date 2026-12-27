@@ -230,6 +230,10 @@ function figure(type,pose,size=64,body=null,gear=null,mount=null,view=null){
     c.restore()
  }
  const head=x+(view?.headOffset??(side?3:0))
+ if(kit?.customHead){
+  kit.finish(head*2)
+  return canvas
+ }
  if(body){
   // Keep the helmet anchored above the collar.
   c.save()
