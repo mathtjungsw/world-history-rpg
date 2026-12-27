@@ -2991,5 +2991,26 @@ export const skills={
     477
    ]
   ]
+ },
+ "themistocles": {
+  "effect": "rush",
+  "name": "뱃머리의창",
+  "line": "방패 사이에 틈을 주지 마라!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    1490
+   ],
+   [
+    1,
+    0,
+    745
+   ]
+  ]
  }
 }

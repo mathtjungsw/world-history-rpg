@@ -225,6 +225,12 @@ function mane(p, hair) {
 }
 
 export const ALEXANDER = {
+  themistocles: make({body:'bronze',hair:INK.leather,whisker:'full',long:7,look:{brow:1.5,open:4,nose:13,thick:4},hat:'corinthian',metal:INK.bronze,behind:['spear']}),
+  themistoclesGuard: make({body:'linen',face:{wide:23,jaw:11},look:{brow:.7,open:4},hat:'phrygian',extra:['shield']}),
+  themistoclesBow: make({body:'plain',skin:INK.tan,face:{wide:20,jaw:13},look:{brow:1.4,open:4,nose:11},hat:'band',style:'crop'}),
+  themistoclesScout: make({body:'linen',skin:INK.tan,look:{brow:2.3,nose:12,open:4},hat:'boeotian',metal:INK.steel}),
+  themistoclesAid: make({body:'plain',hair:INK.silver,whisker:'full',long:6,look:{brow:1.1,nose:15},extra:['scroll']}),
+
   leonidas: make({body:'bronze',hair:INK.leather,whisker:'full',long:5,look:{brow:2.2,open:4,nose:13,thick:4},hat:'corinthian',metal:INK.bronze,behind:['spear']}),
   leonidasGuard: make({body:'linen',face:{wide:22,jaw:14},look:{brow:.7,open:4},hat:'corinthian',extra:['shield']}),
   leonidasBow: make({body:'plain',skin:INK.tan,face:{wide:21,jaw:12},look:{brow:1.4,open:4,nose:11},hat:'band',style:'crop'}),

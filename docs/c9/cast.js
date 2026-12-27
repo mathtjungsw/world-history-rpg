@@ -785,5 +785,12 @@ export const cast={
   "type": "cavalry",
   "unit": "기병",
   "bio": "한쪽 눈을 잃은 오슈의 젊은 다이묘. 오다와라에 늦게 와 흰 옷을 입고 항복했다. 뒷날 센다이를 세웠다."
+ },
+ "themistocles": {
+  "index": 112,
+  "name": "테미스토클레스",
+  "type": "spear",
+  "unit": "창병",
+  "bio": "아테네의 은광 수입으로 함대를 키운 정치가이자 지휘관."
  }
 }

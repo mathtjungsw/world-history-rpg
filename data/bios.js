@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "themistocles": "아테네의 은광 수입으로 함대를 키운 정치가이자 지휘관.",
+  "themistoclesGuard": "테미스토클레스 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "themistoclesBow": "테미스토클레스 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "themistoclesScout": "테미스토클레스 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "themistoclesAid": "테미스토클레스 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
   "masamuneDGuard": "다테 마사무네 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "masamuneDBow": "다테 마사무네 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
   "masamuneDScout": "다테 마사무네 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",

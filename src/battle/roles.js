@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "themistocles": [
+    "rush",
+    "뱃머리의창",
+    "방패 사이에 틈을 주지 마라!"
+  ],
     "masamuneD": [
     "rush",
     "초승달돌격",

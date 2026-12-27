@@ -233,9 +233,12 @@ export function layoutRegion(region, chronicles, room, tall = Infinity) {
   const width = Math.min(room, WIDEST, tall * COLS / region.rows);
   const [west, south, east, north] = region.view;
   const height = region.rows * width / COLS;
-  const pad = region.id==='china'?Math.max(0,(430-height)/2):0;
-  const size = { w: width, h: height + pad*2, pad };
   const people = chronicles.filter((one) => regionOf(one)?.id === region.id);
+  const rowHeight = width < LOW_NAMES ? LABEL : TAP;
+  const area = people.reduce((sum, one) => sum + (labelWidth(labelOf(one)) + GAP) * (rowHeight + GAP), 0);
+  const minHeight = Math.max(region.id === 'china' ? 430 : 0, Math.ceil(area * 1.95 / width));
+  const pad = Math.max(0, (minHeight - height) / 2);
+  const size = { w: width, h: height + pad*2, pad };
   const pins = people.map((one) => ({
     x: (one.home.lon - west) / (east - west) * size.w,
     y: pad + (north - one.home.lat) / (north - south) * height,
