@@ -1,7 +1,9 @@
 // C1 original 64px study. Coordinates are local to the figure, feet at y=59.
-function figure(type,pose){
+function figure(type,pose,size=64){
+ const scale=size/64, unit=1/scale, fine=size>=128, rich=size>=192
+ const px=v=>Math.round(v*scale)
  const canvas=document.createElement('canvas')
- canvas.width=canvas.height=64
+ canvas.width=canvas.height=size
  const c=canvas.getContext('2d')
  const edge='#100f19', gold=['#4b281c','#955321','#df993a','#ffe495','#fff6cb'],
  iron=['#272032','#414257','#707b8b','#b1bfc4','#ecf4df'],
@@ -10,30 +12,49 @@ function figure(type,pose){
  hide=['#301b23','#593032','#884531','#c6844a','#fed181']
  const general=type===0,ride=type===1,bow=type===3,back=pose===2,hit=pose===3,side=pose===1||hit
  const metal=general?gold:iron,cloth=ride?red:blue
- function dot(k,x,y,w=1,h=1){c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),w,h)}
+ function dot(k,x,y,w=1,h=1){c.fillStyle=k;c.fillRect(px(x),px(y),Math.max(1,px(x+w)-px(x)),Math.max(1,px(y+h)-px(y)))}
  function line(k,x,y,X,Y,r=1){
-  const len=Math.max(1,Math.abs(X-x),Math.abs(Y-y))
+  const len=Math.ceil(scale*Math.max(1,Math.abs(X-x),Math.abs(Y-y)))
   for(let j=0;j<=len;j++)dot(k,x+(X-x)*j/len,y+(Y-y)*j/len,r,r)
  }
  function poly(k,...a){
   const ys=a.filter((_,i)=>i%2)
-  for(let y=Math.min(...ys);y<=Math.max(...ys);y++){
+  for(let y=Math.min(...ys);y<=Math.max(...ys);y+=unit){
    const cross=[]
    for(let i=0;i<a.length;i+=2){
     const j=(i+2)%a.length,l=a[i+1],r=a[j+1]
     if((l>y)!==(r>y))cross.push(a[i]+(a[j]-a[i])*(y-l)/(r-l))
    }
    cross.sort((a,b)=>a-b)
-   for(let i=0;i<cross.length;i+=2)line(k,Math.ceil(cross[i]),y,Math.floor(cross[i+1]),y)
+   for(let i=0;i<cross.length;i+=2){
+    if(size===64)line(k,Math.ceil(cross[i]),y,Math.floor(cross[i+1]),y)
+    else dot(k,cross[i],y,cross[i+1]-cross[i]+unit,unit)
+   }
   }
  }
  function oval(k,x,y,w,h){
-  for(let i=-h;i<=h;i++){let a=Math.round(w*Math.sqrt(1-(i/h)**2));dot(k,x-a,y+i,2*a+1)}
+  for(let i=-px(h);i<=px(h);i++){
+   const a=Math.round(px(w)*Math.sqrt(1-(i/px(h))**2))
+   c.fillStyle=k
+   c.fillRect(px(x)-a,px(y)+i,2*a+1,1)
+  }
  }
  function band(p,x,y,w,h){
   dot(edge,x,y,w,h);dot(p[0],x+1,y+1,w-2,h-2)
   dot(p[2],x+2,y+1,w-4,h-3);dot(p[3],x+2,y+1,w-4)
   dot(p[1],x+w-4,y+2,2,h-3);dot(p[4],x+3,y+1,2)
+  if(size>64){
+   dot(p[1],x+1,y+h-1-unit,w-2,unit)
+   dot(p[4],x+1,y+1,unit,h-2)
+   if(fine&&w>=7){
+    for(const u of [x+1.5,x+w-2.5]){
+     dot(edge,u,y+h/2,1,1)
+     dot(p[4],u,y+h/2,unit,unit)
+    }
+    dot(p[3],x+3,y+2,unit,h-3)
+   }
+   if(rich)line(p[0],x+2,y+h-1.8,x+w-2,y+h-1.8,unit)
+  }
  }
  function plates(x,y,w,n,p){
   for(let i=0;i<n;i++){
@@ -42,6 +63,16 @@ function figure(type,pose){
     dot(p[j>w*.66?0:1],x+j,y+i*3+1,3,2)
     dot(p[j>w*.66?2:3],x+j,y+i*3+1,2)
     dot(p[2],x+j+1,y+i*3+2)
+    if(size>64){
+     const u=x+j,v=y+i*3
+     dot(p[0],u+2.5,v+1,unit,2)
+     dot(p[4],u+.5,v+1,unit,unit)
+     if(fine)dot(p[3],u+.5,v+1.5,unit,1)
+     if(rich){
+      dot(edge,u+1.5,v+1.5,unit,unit)
+      dot(p[2],u+.3,v+2.6,2,unit)
+     }
+    }
    }
   }
  }
@@ -60,6 +91,8 @@ function figure(type,pose){
   line(cloth[3],x-5,y+5,tail+5,b-6);line(cloth[0],x+3,y+8,x+7,b-6,2)
   for(let i of [0,3]){
    line(gold[2],tail+2,b-2-i,x-4,b-4-i);line(gold[3],x-4,b-4-i,x+6,b-2-i)
+   if(size>64)line(gold[4],tail+3,b-2-i,x-4,b-4-i,unit)
+   if(fine)for(let j=-2;j<6;j+=2)dot(gold[4],x+j,b-5+j*.2,unit,unit)
   }
   if(back)for(let i=0;i<2;i++){
    const a=5-i*3;for(let s of [-1,1]){line(gold[3],x,y+9-a,x+s*a,y+9);line(gold[2],x+s*a,y+9,x,y+9+a)}
@@ -86,6 +119,22 @@ function figure(type,pose){
    line(iron[2],51,23,58,31,3);line(iron[4],52,23,59,31)
    dot(edge,54,27,3,2);dot(gold[4],55,27)
    line(gold[2],56,33,61,30);line(edge,58,35,40,37);line(gold[2],40,36,33,28)
+   if(size>64){
+    line(hide[3],12,37,17,34,unit)
+    line(edge,47,24,50,27,unit)
+    line(gold[3],49,25,56,32,unit)
+    dot(iron[4],54.5,27,unit,unit)
+    line(edge,59,33,60,34,unit)
+    for(let i=0;i<4;i++)line(hide[1],5+i,46-i,9+i,37-i,unit)
+    if(fine){
+     line(iron[3],49,21,51,24,unit)
+     line(red[2],43,28,47,21,unit)
+     for(let i=0;i<6;i++)dot(gold[3],15+i*4,43,1,1)
+     line(gold[2],55,34,51,38,unit)
+     line(gold[3],51,38,42,37,unit)
+     if(rich)for(let j=0;j<4;j++)line(iron[1],46+j,23,43+j,26,unit)
+    }
+   }
   }else{
    for(let x of [25,38])boot(x,58,x<30?-1:1)
    oval(edge,32,39,13,13);oval(hide[2],32,38,12,12)
@@ -141,13 +190,33 @@ function figure(type,pose){
   plates(x-12,y+7,9,2,gold)
   band(hide,x-9,y+13,7,6)
  }
+ if(size>64 && !back){
+  for(const d of [-1,1]){
+   const u=x+(side?7:9)*d
+   line(metal[4],u-3,y+2,u,y+1,unit)
+   line(metal[1],u-3,y+3,u+3,y+3,unit)
+   if(fine){
+    line(metal[3],u-4,y+2,u-4,y+4,unit)
+    line(metal[0],u+3,y+2,u+4,y+4,unit)
+   }
+  }
+  if(!ride){
+   line(cloth[3],x+1,y+16,x+1,y+22,unit)
+   for(const d of [-1,1])line(gold[2],x,y+23,x+d*2,y+21,unit)
+  }
+ }
  if(back&&(general||ride))cape(x,y,ride?22:31)
  if(ride&&!side&&!back){
-    c.save();c.translate(0,3)
+    c.save();c.translate(0,px(3))
     poly(edge,24,24,30,29,34,29,40,24,38,39,35,46,29,46,26,39)
     poly(iron[2],26,28,32,32,38,28,36,39,34,44,30,44)
     line(iron[4],32,30,32,41);dot(edge,28,34,3,2);dot(edge,34,34,3,2)
     band(gold,28,39,9,5)
+    if(size>64){
+     dot(gold[4],29,34,unit,unit);dot(gold[4],35,34,unit,unit)
+     line(gold[2],28,31,32,34,unit);line(gold[2],36,31,32,34,unit)
+     if(fine)for(const a of [30,34])dot(edge,a,44,1,1)
+    }
     c.restore()
  }
  const head=x+(side?3:0)
@@ -160,11 +229,46 @@ function figure(type,pose){
   dot(hide[1],a-1,y-3,3)
   dot(hide[2],a,y-5,1,2)
   if(general||ride)poly(edge,a-4,y-3,a,y-2,a+4,y-3,a+1,y+3)
+  if(size>64){
+   // Brow, cheek and chin at the target pixel pitch.
+   poly('#af693d',a-4,y-5,a-2,y-4,a,y-1,a-4,y-2)
+   line(hide[2],a-3,y-6.7,a,y-6,unit)
+   line(hide[2],a+3,y-6.7,a+1,y-6,unit)
+   for(const d of [-1,1]){
+    const u=a+2*d
+    dot('#fff2c8',u-.75,y-5.6,2,1)
+    dot(edge,u+(side?.5:0),y-5.7,unit,1.3)
+    if(fine)line(edge,u-1,y-6-d*.4,u+1,y-6+d*.4,unit)
+   }
+   line('#ffedd1',a+.5,y-5,a+1,y-4,unit)
+   line(hide[1],a-1,y-2.6,a+2,y-2.6,unit)
+   if(general||ride){
+    line(edge,a,y-3.5,a-3,y-2,unit)
+    line(edge,a+1,y-3.5,a+3,y-2,unit)
+    if(fine)for(let j=-2;j<=2;j++)line(iron[0],a+j,y-1.5,a+j*.55+1,y+1.5-Math.abs(j)*.5,unit)
+   }
+   if(rich){
+    dot('#ffdda1',a-2,y-4,1.3,unit)
+    line(hide[2],a+2,y-4,a+3,y-4.7,unit)
+    dot('#ffd4a0',a,y-2,1,unit)
+   }
+  }
  }else plates(head-6,y-8,13,3,metal)
  oval(metal[1],head,y-10,6,4);oval(metal[2],head-1,y-11,4,3)
  line(metal[4],head-3,y-12,head-1,y-13)
  band(bow?blue:metal,head-7,y-11,15,5)
  dot(gold[3],head-1,y-13,2,6)
+ if(size>64){
+  for(const d of [-1,1]){
+   line(metal[3],head+d,y-13,head+4*d,y-11,unit)
+   line(metal[1],head+2*d,y-13,head+5*d,y-11,unit)
+   if(fine)for(let j=2;j<=6;j+=2)dot(gold[4],head+d*j,y-9,unit,unit)
+  }
+  oval(gold[0],head,y-10,1.5,1.5)
+  oval(gold[3],head,y-10,1,1)
+  dot(ride?blue[2]:red[2],head-.5,y-10.5,1,1)
+  if(rich)dot(gold[4],head-.5,y-10.5,unit,unit)
+ }
  if(!back){
   for(const d of side?[-1]:[-1,1]){
    const u=head+d*6
@@ -176,6 +280,11 @@ function figure(type,pose){
   const top=Math.max(0,y-21)
   poly(edge,head,y-13,head-3,top+1,head-10,top,head-15,top+8,head-7,top+4)
   line(red[2],head-2,y-15,head-6,top+2,2);line(red[3],head-6,top+2,head-12,top+5,2)
+  if(size>64){
+   line(red[4],head-3,y-15,head-7,top+1,unit)
+   line(red[3],head-7,top+1,head-14,top+6,unit)
+   if(fine)line(red[1],head-6,top+3,head-13,top+7,unit)
+  }
  }
  if(back&&bow){
   line(edge,x-12,y+14,x+5,y-4,7)
@@ -197,6 +306,14 @@ function figure(type,pose){
   line(edge,x-13,by+3,hand,by,5);line(blue[3],x-13,by+4,hand,by+1,2)
   line(edge,hand,by,61,by);line(gold[3],hand,by-1,60,by-1)
   poly(iron[4],63,by,57,by-3,57,by+3);band(hide,hand-3,by-2,6,5)
+  if(size>64){
+   line(iron[1],57,by,62,by,unit)
+   for(const d of [-1,1]){
+    line(gold[4],bx+1,by,bx-2,by+d*12,unit)
+    if(fine)for(let j=4;j<9;j+=1.5)line(hide[1],bx-j*.25,by+d*j,bx+2-j*.25,by+d*j,unit)
+    if(rich)line(iron[3],hand+4,by,hand+1,by+2*d,unit)
+   }
+  }
  }else{
   const hx=x+11,hy=hit?y+7:y+13
   line(edge,x+6,y+6,hx-2,hy-2,6)
@@ -206,6 +323,12 @@ function figure(type,pose){
    const tx=hit?61:53,ty=hit?47:6
    line(edge,hx-2,hy-2,tx-2,ty,5);line(iron[2],hx-1,hy,tx-1,ty,3)
    line(iron[4],hx,hy,tx,ty);line(gold[2],hx-4,hy+(hit?3:-2),hx+4,hy+(hit?-4:1),2)
+   if(size>64){
+    line(iron[4],hx+1,hy,tx+1,ty,unit)
+    line(iron[1],hx-.8,hy,tx-.8,ty,unit)
+    if(fine)line(iron[3],hx+.5,hy,tx+.5,ty,unit)
+    if(rich)for(const t of [.34,.62,.85])dot('#ffffff',hx+(tx-hx)*t,hy+(ty-hy)*t,1.5,unit)
+   }
   }else{
    const tx=hit?61:ride?46:50,ty=hit?hy:ride?2:7
    const ax=hit?6:hx-4,ay=hit?hy:ride?44:57
@@ -219,6 +342,11 @@ function figure(type,pose){
    oval(edge,m,y+12,9,11);oval(gold[2],m,y+12,8,10);oval(blue[1],m,y+12,7,9)
    for(let i=-1;i<=1;i++)line(blue[3],m+i*4,y+5,m+i*4,y+19)
    oval(edge,m,y+12,4,4);oval(iron[2],m,y+12,3,3);dot(iron[4],m-1,y+10,2,2)
+   if(size>64)for(let i=0;i<(fine?16:8);i++){
+    const angle=i*Math.PI/(fine?8:4)
+    dot(gold[4],m+7.6*Math.cos(angle),y+12+9.5*Math.sin(angle),unit,unit)
+    if(rich)line(blue[3],m+4*Math.cos(angle),y+12+4*Math.sin(angle),m+6*Math.cos(angle),y+12+7*Math.sin(angle),unit)
+   }
   }
  }
  return canvas

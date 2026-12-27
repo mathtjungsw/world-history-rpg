@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네 가지 해상도 · 세계사 열전</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10191d;color:#f6f0df;font:15px/1.55 system-ui,sans-serif;word-break:keep-all}
+main{max-width:810px;margin:auto;padding:18px 14px 50px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:5px}
+header,footer{font-size:13px;color:#eac17c;padding:10px 0;border-bottom:1px solid #475052}
+h1,h2{font-family:serif;line-height:1.25;margin:20px 0 6px}
+h1{font-size:26px}h2{font-size:21px;margin-top:30px}
+p{color:#becace;margin:7px 0 13px;font-size:14px}a{color:#f3c985;text-underline-offset:4px}
+button{color:inherit;background:#1b292f;border:1px solid #47575e;border-radius:6px;flex:1;min-height:44px;font:inherit;font-size:14px;cursor:pointer;padding:0 2px}
+button[aria-pressed=true]{background:#473925;color:#ffdf96;border-color:#d5a653}
+nav+nav{margin-top:6px}
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+figure{margin:0;overflow:hidden;background:#213036;border-radius:8px}
+figcaption{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;color:#ffe0a0;font:bold 14px/1.5 monospace}
+figcaption a{font:12px system-ui;color:#ccd8d9;padding:6px 0}
+canvas{display:block;image-rendering:pixelated}
+figure canvas{width:100%;height:auto;background:radial-gradient(ellipse,#e2d9bf,#aba08a)}
+#ground{overflow:auto;border-radius:8px;margin:12px 0;background:#1e2e33}
+#ground canvas{margin:auto}
+footer{border:0;margin-top:26px;border-top:1px solid #475052}
+@media(min-width:720px){#grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<main>
+<header><b>세계사 열전　/　C1</b><a href="./">10차와 비교하기</a></header>
+<h1>도트 해상도 비교</h1>
+<p>같은 자세를 네 가지 해상도로 그렸습니다. 64가 기존 C1입니다. 각 그림 아래에서 투명 배경 원본을 받을 수 있어요.</p>
+<nav id="type" aria-label="병종"></nav>
+<nav id="pose" aria-label="자세"></nav>
+<div id="grid"></div>
+<h2>전장에서 보는 크기</h2>
+<p>왼쪽부터 64, 96, 128, 192입니다. 위에서 고른 자세를 같은 위치와 배율로 비교하세요.</p>
+<nav id="terrain" aria-label="전장"></nav>
+<nav id="zoom" aria-label="배율"></nav>
+<div id="ground"><canvas id="field" aria-label="네 가지 해상도의 전장 비교"></canvas></div>
+<p id="note"></p>
+<footer><a href="sheet.png">네 병종 한눈에 보기</a><a href="../../">게임으로 돌아가기</a></footer>
+</main>
+<script src="figures.js?res=1"></script>
+<script>
+const el=id=>document.getElementById(id)
+const sizes=[64,96,128,192],types=['중갑 장수','중장기병','일반 보병','궁병'],poses=['정면','측면','후면','공격']
+const state={type:0,pose:1,terrain:0,zoom:0}
+const images=['field','gate','snow'].map(name=>{const img=new Image();img.src=name+'.webp';return img})
+const cache=new Map()
+function sprite(i,j,s){
+ const key=[i,j,s].join('-')
+ if(!cache.has(key))cache.set(key,figure(i,j,s))
+ return cache.get(key)
+}
+function render(){
+ const {type,pose,terrain,zoom}=state
+ for(const id of Object.keys(state))Array.from(el(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===state[id]))
+ const cards=sizes.map(size=>{
+  const card=document.createElement('figure'),pic=sprite(type,pose,size)
+  pic.setAttribute('aria-label',types[type]+' '+poses[pose]+' '+size)
+  const caption=document.createElement('figcaption'),link=document.createElement('a')
+  link.href=pic.toDataURL();link.download='c1-'+types[type]+'-'+poses[pose]+'-'+size+'.png'
+  link.textContent='PNG ↓'
+  caption.append(size+'×'+size,link)
+  card.append(pic,caption)
+  return card
+ })
+ el('grid').replaceChildren(...cards)
+ battlefield()
+}
+function battlefield(){
+ const {type,pose,terrain,zoom}=state, tile=zoom?96:48
+ const width=Math.max(tile*4,Math.min(el('terrain').clientWidth,tile*7))
+ const field=el('field'),ctx=field.getContext('2d'),height=tile+52
+ const ratio=Math.max(1,window.devicePixelRatio)
+ field.width=Math.round(width*ratio);field.height=Math.round(height*ratio)
+ field.style.width=width+'px';field.style.height=height+'px'
+ ctx.scale(ratio,ratio)
+ const bg=images[terrain]
+ if(!bg.naturalWidth)return
+ const crop=Math.min(288,576*height/width)
+ ctx.drawImage(bg,0,(288-crop)/2,576,crop,0,0,width,height)
+ ctx.fillStyle='#10191de0';ctx.fillRect(0,0,width,24)
+ ctx.textAlign='center';ctx.font='bold 13px monospace'
+ sizes.forEach((s,i)=>{
+  const x=Math.round(width*(i+.5)/4)
+  ctx.fillStyle='#ffe5b1';ctx.fillText(s,x,17)
+  ctx.imageSmoothingEnabled=false
+  ctx.drawImage(sprite(type,pose,s),x-tile/2,32,tile,tile)
+  ctx.fillStyle='#142025';ctx.fillRect(x-tile*.33,tile+32,tile*.66,5)
+  ctx.fillStyle='#90d26b';ctx.fillRect(x-tile*.33+1,tile+33,tile*.54,3)
+ })
+ el('note').textContent=types[type]+' · '+poses[pose]+' · 한 칸 '+tile+'px'+(width>el('ground').clientWidth?' · 좌우로 밀기':'')
+}
+for(const [id,labels] of Object.entries({type:types,pose:poses,terrain:['초원','성벽','설원'],zoom:['기본 50%','확대 100%']})){
+ labels.forEach((label,i)=>{
+  const b=document.createElement('button')
+  b.textContent=label;b.onclick=()=>{state[id]=i;render()}
+  el(id).append(b)
+ })
+}
+render()
+Promise.all(images.map(img=>img.decode())).then(battlefield)
+window.addEventListener('resize',battlefield)
+</script>
+</html>
