@@ -397,7 +397,7 @@ const DRAW = {
 };
 
 // one: { kind, from, to, t }. from과 to는 칸이고, tile·originX·originY는 화면의 배율과 자리다.
-export function drawEffect(ctx, { kind, from, to, t }, { tile, originX, originY }) {
+export function drawEffect(ctx, { kind, from, to, t, clock=t, crest, water=false, shield=false, classic=false, compact=false }, { tile, originX, originY }) {
   if (!(t > 0 && t < 1)) return;
   const scale = tile / UNIT;
   const middle = ({ x, y }) => ({ x: (x + 0.5) * UNIT, y: (y + 0.5) * UNIT });
@@ -433,7 +433,11 @@ export function drawEffect(ctx, { kind, from, to, t }, { tile, originX, originY 
       }
     }
   }
-  DRAW[kind](put, { a, b, far: long / UNIT, way: long ? { x: (b.x - a.x) / long, y: (b.y - a.y) / long } : { x: 1, y: 0 } }, t);
+  const way=long?{x:(b.x-a.x)/long,y:(b.y-a.y)/long}:{x:1,y:0};
+  const frame={a,b,far:long/UNIT,way};
+  if(!classic && !compact) detail(put,frame,kind,t,clock,crest,water,shield);
+  DRAW[kind](put,frame,t);
+
 }
 
 // 경로 위의 지난 위치를 따라 흔적을 그린다. 방향을 바꿔도 모서리를 건너뛰지 않는다.
@@ -457,6 +461,119 @@ export function drawTrail(ctx, {path, at}, battle, {tile, originX, originY}) {
       ctx.fillStyle = water ? (i%2 ? '#e6ffffdf' : '#87dcfaaa') :
         snow ? '#effaffcf' : battle.theme === 'deck' ? '#dfb97c99' : (i%2 ? '#ffdf99b0' : '#c99557af');
       ctx.fillRect(left,top,width,water ? dot : width);
+    }
+  }
+}
+
+// Pixel trails use the same clock as the actual hit, even when a skill retimes its flight.
+function detail(put,{a,b,way:w,far},kind,t,clock,crest,water,shield){
+  const age=(clock-EFFECTS[kind].impact)*EFFECTS[kind].ms/240;
+  const xy=(d,h)=>[b.x+w.x*d-w.y*h,b.y+w.y*d+w.x*h];
+  if(kind==='slash'||kind==='thrust'){
+    const blade=kind==='slash';
+    for(let i=0;i<28;i++){
+      const u=(t-.18-i*.009)/.24;
+      if(u<0||u>1.4)continue;
+      const h=blade?22*(u-1):0, d=blade?4-28*(1-u)**2:36*(u-1);
+      for(const sign of [-1,1]){
+        const at=xy(d,h+sign*(blade?2:4+i*.16));
+        put(...at,8-i*.19,blade?'#247edc66':'#e8481877');
+        put(...at,4-i*.1,blade?'#96faff':'#ffe98c');
+      }
+    }
+  }
+  if(kind==='arrows'){
+    for(let i=0;i<5;i++){
+      const u=(t-.2-i*.035)/.42;
+      if(u<=0||u>1.2)continue;
+      const end={x:b.x+(spread(i,6)-.5)*26,y:b.y+(spread(i,7)-.5)*24+4};
+      for(let j=0;j<12;j++){
+        const v=u-j*.016;
+        if(v>0&&v<1)put(...arc({x:a.x,y:a.y-4+(i-2.5)*5},end,v,12+far*7),3-j*.16,j<5?'#fff1bccc':'#fff2b259');
+      }
+    }
+  }
+  if(kind==='fire'&&age>=0){
+    const heat=part(clock,.42,1);
+    for(let i=0;i<10;i++){
+      const u=(heat*2+spread(i,4))%1;
+      const x=b.x+30*(spread(i,8)-.5)+8*u;
+      put(x,b.y-8-27*u,6+10*u,u>.65?'#30273938':'#51333588');
+      put(x+sin(12*u+i)*4,b.y+9-36*u,4-2*u,i%2?'#ffb32a':'#ff662a');
+    }
+  }
+  if(!water && (kind==='rush'||kind==='ram') && t<.86){
+    for(let i=0;i<9;i++){
+      const u=t-i*.045;
+      if(u<0)continue;
+      const v=part(u,0,.62);
+      put(a.x+(b.x-a.x)*v,a.y+(b.y-a.y)*v+12+sin(7*i)*6,10-i*.8,i%2?'#ecd5a388':'#8d684999');
+    }
+  }
+  if(age>=0&&age<1&&(water||shield||kind==='fall')){
+    const gold=kind==='fall';
+    for(let i=0;i<14;i++){
+      const side=i%2?1:-1;
+      const x=side*(4+age*(9+20*spread(i,5)));
+      const y=10-(water?1:0)*5-(11+spread(i,8)*23)*4*age*(1-age);
+      streak(put,b.x+x,b.y+y,b.x+x*.82,b.y+y+4,water?4:2,water?'#57d9ff':'#ff9d32');
+      put(b.x+x,b.y+y,water?3:2,water?'#edffff':'#fffac4');
+    }
+    if(gold)for(const sign of [-1,1]){
+      const r=10+age*13;
+      streak(put,b.x-r,b.y+sign*r,b.x+r,b.y-sign*r,5-3*age,'#ffcd51');
+      star(put,b.x,b.y,12*(1-age),'#fffbe0');
+    }
+  }
+  if(crest){
+    const {index,color}=crest;
+    const count=4+index%6, offset=floor(index/6)*PI/36;
+    const r=12+12*sin(PI*t);
+    // The seal opens at the weapon, then breaks into rays at the target.
+    const center=age<0?a:b;
+    if(age>=0 && age<1){
+      const accents={dragon:'#5affd5',formation:'#96deff',wings:'#7cecff',rush:'#ffb14d',pincer:'#ff8792',volley:'#ffe789'};
+      const accent=accents[kind]??'#ffe6aa';
+      // Paired brush strokes sweep along the attack axis and leave the target readable.
+      for(const side of [-1,1]){
+        let prev;
+        for(let j=0;j<=20;j++){
+          const u=j/20;
+          const bend=kind==='dragon'?sin(u*PI*2)*8:kind==='pincer'?12:kind==='formation'?0:4;
+          const width=sin(u*PI)*(10+bend+4*age);
+          const distance=min(96,far*UNIT);
+          const pos=xy((u-1)*distance+age*11,side*width);
+          if(prev&&j>age*20){
+            streak(put,...prev,...pos,6,accent+'55');
+            streak(put,...prev,...pos,2,j%5?accent:'#fff8c7');
+          }
+          prev=pos;
+        }
+      }
+      for(let i=0;i<count;i++){
+        const angle=i*2*PI/count+offset;
+        const at=r=>[b.x+cos(angle)*r,b.y+sin(angle)*r];
+        const r=24+age*10;
+        streak(put,...at(r),...at(r+10*(1-age)),3,accent);
+        put(...at(r+10*(1-age)),3,'#fff6cb');
+      }
+    }
+    for(let i=0;i<count;i++){
+      const angle=i*2*PI/count+offset+t*(index%2?1:-1)*.85;
+      const point=(radius,turn=0)=>[center.x+cos(angle+turn)*radius,center.y+sin(angle+turn)*radius];
+      const radius=age<0?r*.72:18+12*min(1,age);
+      if(age>1)continue;
+      const edge=point(radius+6, .16);
+      streak(put,...point(radius-3),...edge,5,color);
+      streak(put,...edge,...point(radius+2,.36),2,'#ffe99e');
+      put(...point(radius-3),3,'#fffce0');
+    }
+    if(age<0){
+      const u=part(clock,0,EFFECTS[kind].impact);
+      for(let i=0;i<14;i++){
+        const v=max(0,u-i*.023);
+        put(...arc(a,b,v,10+index%5*3),5-i*.23,i<3?'#fffac4':color);
+      }
     }
   }
 }

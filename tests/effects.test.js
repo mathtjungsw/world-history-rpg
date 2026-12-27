@@ -80,3 +80,29 @@ test('이동 흔적은 실제 경로를 따르고 지형에 따라 색이 다르
   assert.notDeepEqual(footprints, marks(1.5,'..','snow'));
   assert.deepEqual(footprints, marks(1.5,'..'));
 });
+
+test('전장 12차에서 저동작 표시와 종전 효과는 같고, 장수별 문양은 구분된다',async()=>{
+  const {kits}=await import('../docs/c9/kits.js');
+  const {skills}=await import('../docs/c11/skills.js');
+  const render=options=>{
+    const boxes=[];
+    const ctx={fillRect(...rect){boxes.push([...rect,this.fillStyle])}};
+    drawEffect(ctx,{from:{x:1,y:2},to:{x:3,y:2},...options},view);
+    return JSON.stringify(boxes);
+  };
+  const marks=new Set();
+  for(const [id,crest] of kits){
+    const {effect:kind,impact:t}=skills[id];
+    const args={kind,t,crest};
+    const before=render({...args,classic:true});
+    assert.equal(render({...args,compact:true}),before);
+    const after=render(args);
+    assert.notEqual(after,before);
+    marks.add(after);
+  }
+  assert.equal(marks.size,kits.size);
+  for(const kind of ['fire','arrows','ram','thrust','slash','fall','cannon']){
+    const args={kind,t:EFFECTS[kind].impact+.04,water:kind==='cannon',shield:kind==='slash'};
+    assert.notEqual(render(args),render({...args,classic:true}),kind);
+  }
+});

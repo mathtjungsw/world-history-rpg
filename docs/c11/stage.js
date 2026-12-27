@@ -36,7 +36,7 @@ function terrain(sea){
  return canvas
 }
 const scenes=[terrain(false),terrain(true)]
-export function stage(canvas,id,d){
+export function stage(canvas,id,d,classic=true){
  const c=canvas.getContext('2d'),skill=skills[id],sea=!!skill.ship
  const cache=new Map(),enemy=roster.find(r=>r.id===(sea?'sea-seki':'infantry'))
  const get=k=>{
@@ -72,7 +72,7 @@ export function stage(canvas,id,d){
      c.fillRect(Math.round(u+(last.x-u)*progress),Math.round(v+(last.y-v)*progress-22*Math.sin(progress*Math.PI)),j<3?5:2,3)
     }
    }
-   drawEffect(c,{kind:skill.effect,from:point(...start),to:point(last.x,last.y),t:event.fx},{tile:68,originX:0,originY:0})
+   drawEffect(c,{kind:skill.effect,from:point(...start),to:point(last.x,last.y),t:event.fx,clock:t,classic,crest:kits.get(id),water:sea},{tile:68,originX:0,originY:0})
    if(event.phase===1){
     c.strokeStyle='#fff4ad';c.lineWidth=2;c.beginPath();c.arc(u,v,4+event.fx*6,0,Math.PI*2);c.stroke()
    }

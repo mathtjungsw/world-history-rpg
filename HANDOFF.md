@@ -1,8 +1,15 @@
 # 세계사 열전 인수인계
 
+## 전장 12차 · 전투 연출 완료
+
+[모바일 전후 비교](docs/fx12/) · [청룡참](docs/fx12/preview.png). 검·창·화살·돌격·방패·화공·함포 효과와 72명 고유 기술의 색과 문양. 치명타 판정이 없으므로 실제 퇴각에만 금빛 마무리 표시. 자동 전투는 추가 효과 생략, 결과 표시 최소 450ms. 다음은 13차 전투 UI 전면 개편.
+
+Codex. src/render/effects.js, map-view.js, src/ui/battle-screen.js, 생성본, docs/c11/stage.js, docs/fx12, tests/effects.test.js. 관련 16건과 빌드 일치 통과. Chrome 모바일 비교 79장면 타격 프레임 대조, 320·390·430px 조작 확인. 훈련 장면의 피해는 C11 연습값이며 실제 전투 규칙과 저장은 유지.
+
+
 ## 전장 11.5차 · 소품 보완 완료
 
-천막·보급 수레 확대, 눈 쌓인 지붕과 짐, 접지 그림자, 굽은 논밭과 풀 가장자리, 큰 소품의 길 위 배치 제외. [초원 비교](docs/scenery115/field-compare.png) · [설원 비교](docs/scenery115/snow-compare.png). 다음은 12차 전투 이펙트와 고유 기술.
+천막·보급 수레 확대, 눈 쌓인 지붕과 짐, 접지 그림자, 굽은 논밭과 풀 가장자리, 큰 소품의 길 위 배치 제외. [초원 비교](docs/scenery115/field-compare.png) · [설원 비교](docs/scenery115/snow-compare.png). 다음은 13차 전투 UI 전면 개편.
 
 Codex. src/art/scenery.js, tests/scenery.test.js, 생성본과 비교 사진. 1,923개 전투 배치 검사 포함 22건 통과, 빌드 일치. 390×844 Chrome에서 2턴 50% 비교. 규칙·저장 변경 없음.
 

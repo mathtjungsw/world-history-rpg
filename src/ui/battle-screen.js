@@ -75,6 +75,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     canvas,
     paint: (ctx, camera, ratio, time, background) => {
       view.weatherTime=time;
+      view.compactEffects=auto || !view.unitMotion || time===0;
       view.animating=view.unitMotion && !auto && time>0;
       if (state) drawMap(ctx, camera, state, view, ratio);
       if(background) return;
@@ -424,7 +425,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     view.popups.push(one);
     // 글자는 내용을 전하므로 움직임을 줄인 기기에서도 같은 시간 동안 보여 준다.
     const started = performance.now();
-    const length = POPUP_MS * pace();
+    const length = Math.max(auto ? 450 : 0, POPUP_MS * pace());
     const rising = stage.motion(length, (t) => { one.t = t; });
     await rising;
     await stage.pause(Math.max(1, length - (performance.now() - started)));
@@ -435,7 +436,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   // 효과 하나를 보여 준다. step은 진행(0~1)을 받는다.
   async function showEffect(kind, from, to = from, step = () => {}) {
-    const one = { kind, caster:from.id, from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t: 0 };
+    const one = { kind, caster:from.id, water:!!to.afloat, shield:to.type==='shield', from: { x: from.x, y: from.y }, to: { x: to.x, y: to.y }, t: 0 };
     view.effects.push(one);
     if (['dragon','formation','wings','rush','volley','pincer'].includes(kind) &&
         matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -458,7 +459,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     const moved = (cell, share) => ({ x: cell.x + ((b.x - a.x) / size) * share, y: cell.y + ((b.y - a.y) / size) * share });
     let landed = null;
     sound.play(kind, pace());
-    await showEffect(kind, a, b, (t) => {
+    await showEffect(kind, unit, target, (t) => {
       if (harms) {
         // 맞붙는 부대는 몸을 내밀고, 멀리서 쏘는 부대는 쏜 힘에 밀린다.
         if (melee) view.places.set(unit.id, moved(a, Math.sin(Math.min(1, t / (impact * 2)) * Math.PI) * 0.4));

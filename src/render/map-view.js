@@ -1,3 +1,5 @@
+import {kits} from '../../docs/c9/kits.js';
+import {styles} from '../../docs/c11/cues.js';
 import {fieldFrame} from './field-frame.js';
 import { motionFrame, hoofDust } from './unit-motion.js';
 import {namePlate,drawRange} from './readability.js';
@@ -219,10 +221,10 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
       ctx.imageSmoothingEnabled=true;
       ctx.drawImage(pic,left,top,size,size);
       ctx.restore();
-      if(fx!=null){
+      if(effect && Object.hasOwn(styles,effect.kind)){
         const from=origin?{x:(left-originX+origin[0]*size)/tile-.5,
           y:(top-originY+origin[1]*size)/tile-.5}:effect.from;
-        casts.set(effect,{...effect,from,t:fx});
+        casts.set(effect,{...effect,from,t:fx??effect.t,clock:effect.t,crest:kits.get(unit.officer),water:unit.afloat||effect.water});
       }
     }
     ctx.globalAlpha = 1;
@@ -292,7 +294,10 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
       }
     }
   }
-  for (const effect of view.effects) drawEffect(ctx, casts.get(effect)??effect, camera);
+  for (const effect of view.effects) {
+    const current=casts.get(effect)??effect;
+    drawEffect(ctx,view.compactEffects?{...current,compact:true}:current,camera);
+  }
 
   for (const popup of view.popups) {
     const punch = popup.kind === 'damage' ? 1 + .24*Math.max(0,1-popup.t*4) : 1;
