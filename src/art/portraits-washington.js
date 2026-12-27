@@ -122,6 +122,11 @@ Object.assign(EXTRA, {
 });
 
 export const WASHINGTON = {
+  frederick: man({frame:[20,76,11],skin:INK.pale,brow:1.4,open:5,nose:15,thick:3,extra:'star',hair:'silver',hat:'tricorn:black',wear:'coat:prussia:rome'}),
+  frederickGuard: man({frame:[22,74,12],brow:1.1,open:3,nose:11,hair:'sandy',hat:'tricorn:cream',wear:'coat:prussia:cream'}),
+  frederickBow: man({frame:[23,77,15],brow:1.9,open:4,nose:12,hair:'silver',hat:'tricorn:rome',wear:'coat:prussia:rome'}),
+  frederickScout: man({frame:[18,71,10],brow:1.2,open:5,nose:10,hair:'sandy',hat:'tricorn:leaf',wear:'coat:prussia:leaf'}),
+  frederickAid: man({frame:[20,75,13],brow:.4,open:3,nose:14,hair:'silver',hat:'bare:tail',wear:'coat:prussia:cream'}),
   // 분을 바른 머리를 뒤로 묶고, 푸른 외투에 푸른 띠를 두른 주인공
   washington(p) {
     p.paint(curve(body), INK.france, { tone: -0.2, detail: (x) => (Math.floor(x) % 15 === 0 ? -0.8 : 0) });

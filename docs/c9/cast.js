@@ -631,5 +631,12 @@ export const cast={
   "type": "cavalry",
   "unit": "기병",
   "bio": "육지로 배를 옮긴 술탄. 성을 얻고도 넘지 못한 강과 산이 있었다."
+ },
+ "frederick": {
+  "index": 90,
+  "name": "프리드리히 대왕",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "첫 전투에서 달아난 왕이 일곱 해의 전쟁 끝에 남은 병사들의 이름을 센다."
  }
 }

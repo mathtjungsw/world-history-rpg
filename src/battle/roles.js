@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "frederick": [
+    "snare",
+    "사선대형",
+    "한쪽 날개에 힘을 모아라!"
+  ],
     "mehmedII": [
     "snare",
     "쇠사슬너머",
