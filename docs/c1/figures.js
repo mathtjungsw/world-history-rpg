@@ -1,5 +1,5 @@
 // C1 original 64px study. Coordinates are local to the figure, feet at y=59.
-function figure(type,pose,size=64,body=null,gear=null){
+function figure(type,pose,size=64,body=null,gear=null,mount=null){
  const scale=size/64, unit=1/scale, fine=size>=128, rich=size>=192
  const px=v=>Math.round(v*scale)
  const canvas=document.createElement('canvas')
@@ -144,7 +144,8 @@ function figure(type,pose,size=64,body=null,gear=null){
   }
  }
  oval('#19131ac7',31,59,ride&&side?25:17,2)
- if(ride)horse()
+ if(ride&&mount)mount.base(c)
+ else if(ride)horse()
  if(!body&&!ride){boot(25,58,side?-7:-1);boot(36,58,hit?9:side?6:2)}
  if(!body&&ride&&side)boot(29,45,2)
  const x=ride&&side?28:hit?34:31,y=body?(ride?18:hit?23:21):ride?18:general?23:25
@@ -212,7 +213,8 @@ function figure(type,pose,size=64,body=null,gear=null){
  }
  if(kit)kit.overArmor()
  else if(back&&(general||ride))cape(x,y,ride?22:31)
- if(ride&&!side&&!back){
+ if(ride&&mount)mount.tack(c)
+ else if(ride&&!side&&!back){
     c.save();c.translate(0,px(3))
     poly(edge,24,24,30,29,34,29,40,24,38,39,35,46,29,46,26,39)
     poly(iron[2],26,28,32,32,38,28,36,39,34,44,30,44)
