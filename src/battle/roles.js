@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "staufen": [
+    "rush",
+    "황제의기창",
+    "독수리 깃발 아래로!"
+  ],
     "marius": [
     "rush",
     "군단집결",

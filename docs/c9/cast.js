@@ -666,5 +666,12 @@ export const cast={
   "type": "infantry",
   "unit": "보병",
   "bio": "누미디아와 북방에서 싸우고 일곱 번 집정관이 된 로마 장군."
+ },
+ "staufen": {
+  "index": 95,
+  "name": "프리드리히 1세",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "이탈리아 도시들과 맞서다 협상에 나선 붉은 수염의 황제."
  }
 }

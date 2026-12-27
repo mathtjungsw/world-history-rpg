@@ -87,6 +87,7 @@ nader fur full black ac3831 bronze 붉은 모자와 검은 수염
 edwardI crown short brown 9e3541 fair 금관과 붉은 겉옷
 zizka helm full white 38677b fair 철모와 회색 수염
 marius helm none grey a64231 fair 회색 머리와 붉은 군단장 망토
+staufen crown full brown a56b29 fair 붉은 수염과 황금빛 망토
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

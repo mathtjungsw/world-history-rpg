@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "staufen": "이탈리아 도시들과 맞서다 협상에 나선 붉은 수염의 황제.",
+  "staufenGuard": "프리드리히 1세 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "staufenBow": "프리드리히 1세 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "staufenScout": "프리드리히 1세 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "staufenAid": "프리드리히 1세 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "marius": "누미디아와 북방에서 싸우고 일곱 번 집정관이 된 로마 장군.",
   "mariusGuard": "가이우스 마리우스 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "mariusBow": "가이우스 마리우스 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

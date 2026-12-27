@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  fbDor: 0.25, fbDam: 2.5, fbTor: 1.5, fbRome: 1.25, fbMil: 1.5, fbCre: 5.5, fbMilTwo: 2.5, fbAnc: 6.5, fbAlex: 9, fbLeg: 6.75, fbIco: 3.5,
   gmNum: 1, gmMut: 1, gmSic: 4, gmZam: 1.5, gmCap: 0, gmMol: 1.25, gmDusk: 2, gmDawn: 1, gmCir: -1, gmAqu: 6.5, gmAix: 2, gmVer: 0.75, gmTol: 1.75, gmOst: 1.75,
   jzNek: 4, jzSud: 4, jzMla: 2, jzPor: 2, jzVit: 3, jzPra: 0, jzRab: 1, jzKut: -2, jzNeb: -1, jzBrod: 0, jzHor: 0, jzStr: -0.75, jzMal: -1, jzPri: -1,
   eiNorth: 1, eiLewes: 0.5, eiDawn: 0.25, eiEvesham: -1, eiMarsh: 1.5, eiPort: 0, eiGurdon: 0.25, eiSiege: 3, eiQaqun: 2.5, eiBerwick: 0.5, eiFalkirk: 0, eiCaer: 2, eiStirling: 0,
@@ -71,6 +72,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if (id==='frederick' && index>=12) guards.push(['cavalry',4,5],['musket',8,4]);
   if(['jzNek','jzSud','jzMla'].includes(key)) guards[1][0]='cavalry';
   if(id==='marius' && foe==='numidia' && map!=='fort') guards[1][0]='cavalry';
+  if(['fbIco','fbDor'].includes(key)) guards[1][0]='horsearcher';
   if(key==='eiFalkirk') guards.push(['spear',4,5]);
   if (id==='nader') {
     guards[3][0]='musket';
@@ -112,7 +114,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if (['pyHer','pyAsc','pyBen'].includes(key)) team.unshift('pyrrhusElephant');
   if (allies[key]) team.unshift(allies[key]);
   return at({
-    build:({marius:'classic',zizka:'west',edwardI:key==='eiQaqun'?'islam':'west',nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
+    build:({staufen:'west',marius:'classic',zizka:'west',edwardI:key==='eiQaqun'?'islam':'west',nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
     ...(id==='shivaji' && {region:'india'}),
     title, rows, sides:[side,foe], sideNames:{[side]:era,[foe]:enemy}, focus:id,
     ...(sea && {sea,ship}), ...((map==='snow'||map==='sasuBank')&&{theme:'snow'}),
@@ -128,6 +130,9 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  fbAnc:['staufenScout','몬테포르치오에서 우리 군이 이겼습니다! 로마로 향하는 길이 열렸습니다.'],
+  fbLeg:['staufenGuard','황제의 말이 쓰러졌다! 주군을 찾는 동안 이 길로 부상자를 보내라.'],
+  fbIco:['staufenBow','공작의 깃발이 성문에 닿았습니다. 들판에서 먼지가 다시 일어납니다.'],
   gmMut:['mariusScout','우리가 따라잡은 부대마다 물부터 찾습니다. 강은 적의 말발굽 너머에 있습니다.'],
   gmMol:['mariusGuard','달팽이를 찾다가 바위 뒤로 길이 이어지는 걸 봤답니다. 제가 먼저 가 보겠습니다.'],
   gmCir:['mariusBow','유구르타가 피 묻은 칼을 내보이며 우리 장군을 베었다고 외칩니다!'],
