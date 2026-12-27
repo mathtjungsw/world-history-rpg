@@ -1,9 +1,12 @@
+import {designs} from './designs.js'
+import {complexions,details,locks} from './details.js'
 import {scholar,robes} from './scholar.js'
 import {kits} from '../c9/kits.js'
 import {pen,ink,gold,shine} from '../c7/pen.js'
 import {hero} from '../c9/art.js?c95'
 
 export const pilots={
+ ...Object.fromEntries(Object.entries(designs).map(([id,v])=>[id,v.note])),
  zhugeliang:'푸른 띠를 두른 밝은 학자복과 백우선',
  eulji:'짙은 청색 겉옷과 단정한 검은 관',
  ganggamchan:'자주색 겉옷과 옥 장식 관모',
@@ -25,13 +28,15 @@ function profile(c,h,x,y,m,action,i){
  const {dot,line,oval,poly}=pen(c)
  const g=h.id==='guanyu',z=h.id==='zhugeliang',yi=h.id==='yisunsin',n=h.id==='napoleon'
  const wind=Math.round((m.wind||0)*.6)
- const skin=g?['#722431','#bc4029','#f4723c','#ffa851']:
+ const model=designs[h.id]
+ const skin=model?complexions[model.skin]:g?['#722431','#bc4029','#f4723c','#ffa851']:
   n?['#8b4835','#ce8559','#ffbc81','#ffe1a5']:
   h.id==='itzcoatl'?['#71302c','#ae552c','#df8043','#ffbd6b']:
   ['#733033','#b8643a','#ed9956','#ffd48d']
- const black='#141321',hair='#302435',glint='#615160',teal='#13715a'
+ const black='#141321', [hair,glint]=model?locks(model):['#302435','#615160'],teal='#13715a'
  c.save()
  c.translate(Math.round(x),Math.max((g?31:35),Math.round(y)))
+ if(h.type==='elephant')c.scale(.8,.8)
  if(n){
   // The gun carriage masks most of the torso, keep the collar and epaulettes visible.
   poly('#22365a',[-12,4],[-5,-1],[6,-1],[12,6],[9,12],[-10,12])
@@ -52,6 +57,7 @@ function profile(c,h,x,y,m,action,i){
  line(ink,2,-13,10,-11,2)
  if(action===4&&i>=1&&i<4)line(black,5,-9,10,-8,2)
  else{dot(ink,4,-11,7,4);dot(shine,5,-10,3,2);dot(ink,8,-10,2,3);dot(skin[2],4,-8,2)}
+ if(model){details(c,h.id,model,wind);c.restore();return}
  if(g||z||yi||robes[h.id]){
   const end=g?23:robes[h.id]?13:8
   if(z){

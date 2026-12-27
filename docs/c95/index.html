@@ -30,11 +30,19 @@ figcaption{justify-content:center;padding:7px 2px;color:#f3cf96;font-weight:bold
 #list button{overflow-wrap:anywhere;align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:6px;padding:3px 2px 7px;font-size:13px}
 #list span{margin:auto}
 @media(max-width:410px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}#list button{flex-direction:row;gap:2px;font-size:12px}#list canvas{width:38%}}
+input{min-width:0;flex:1;padding:10px;background:#233339;color:inherit;border:1px solid #667674;border-radius:6px;font:inherit}
+.pick{display:flex;gap:6px;align-items:center}
+.pick select{width:45%;min-width:0}
+.pick a{font-size:13px}
+#list button[hidden]{display:none}
+#list canvas{aspect-ratio:1}
+h2{margin-top:14px}
+@media(max-width:480px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}#list button{flex-direction:column}#list canvas{width:100%}}
 </style>
-<main><header>세계사 열전　/　C9.5<a href="compare.png?robe">9명 비교 사진</a></header>
+<main><header>세계사 열전　/　C9.5<a href="compare.png?all">72명 전체 그림</a></header>
 <h1>전장에서 알아보는 장수</h1>
-<p>장수를 골라 이전 모습과 새 도트을 비교해 보세요.</p>
-<div id="list"></div>
+<p>본편 초상화에서 특징을 골라 72명의 옆얼굴을 새로 그렸습니다.</p>
+<div class="pick"><select id="pick" aria-label="장수 선택"></select><button id="next">다음 장수</button><a href="#find">목록 찾기</a></div>
 <h2 id="name"></h2><p id="detail"></p>
 <section>
 <figure><figcaption>C9 · 이전</figcaption><canvas width="128" height="128"></canvas><div><canvas width="48" height="48"></canvas></div></figure>
@@ -44,11 +52,14 @@ figcaption{justify-content:center;padding:7px 2px;color:#f3cf96;font-weight:bold
 <aside><button id="flip">왼쪽 보기</button><select id="action" aria-label="동작"></select>
 <button id="play">동작 재생</button><button id="step">한 장씩 보기</button></aside>
 <p>도감과 대화의 초상화는 그대로 두고 전장용 얼굴을 새로 그렸습니다. 책략가 5명은 학자풍 복식으로 표현했습니다. 색과 장식은 인물을 구별하기 위한 게임용 표현입니다.</p>
+<h2 id="find">장수 찾기</h2>
+<div class="pick"><input type="search" id="query" placeholder="이름·병종 검색" aria-label="이름 또는 병종"><select id="scope" aria-label="그림 구분"><option>전체 72명</option><option>신규 63명</option><option>기존 9명</option></select></div>
+<p id="count" aria-live="polite"></p><div id="list"></div>
 <footer><a href="../c9/">C9 전체 장수</a><a href="../../">게임으로 돌아가기</a></footer></main>
 <script src="../c1/figures.js?c9"></script>
 <script src="../c2/body.js?c9"></script>
 <script src="../c3/gear.js?c9"></script>
 <script src="../c4/mount.js?c9"></script>
 <script src="../c5/oriented.js?c9"></script>
-<script type="module" src="gallery.js?robe"></script>
+<script type="module" src="gallery.js?all"></script>
 </html>
