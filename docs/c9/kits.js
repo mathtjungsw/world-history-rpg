@@ -85,6 +85,7 @@ williamI p b 365f86
 subutai p r 286863
 jangbogo b - 286899
 shaka p - 9e5528
+yungwan p B 296181
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

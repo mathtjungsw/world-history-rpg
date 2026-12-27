@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "yungwan": [
+    "rush",
+    "별무반돌격",
+    "보병이 연 길을 기병이 잇는다!"
+  ],
     "zhouyu": [
     "snare",
     "동풍화진",

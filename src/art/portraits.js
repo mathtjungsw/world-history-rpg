@@ -777,6 +777,17 @@ for (const [id,[book,rank]] of Object.entries({
     wear:plain?robe:(p,t)=>armor(p,t,metal), hat,
   });
 }
+// 윤관과 별무반. 장수는 짙은 눈썹과 수염, 치료관과 궁수는 두건으로 구분한다.
+for (const [rank, suffix] of ['', 'Guard', 'Bow', 'Scout', 'Aid'].entries()) {
+  const metal = [INK.steel, INK.iron, INK.steel, INK.silver, INK.iron][rank];
+  ALL['yungwan'+suffix] = campaignPerson({
+    frame:[22-rank,71+rank,10+(3+2*rank)%4], skin:INK.skin,
+    brow:1.8-rank*.27, nose:12, open:rank===1?3:4,
+    beard:rank===0?1:null, lip:rank===1?2:null,
+    wear:rank===4?robe:(p,t)=>armor(p,t,metal),
+    hat:rank===4||rank===2?headcloth(null):(p,t)=>warHelmet(p,t,metal),
+  });
+}
 export const PORTRAITS = Object.keys(ALL);
 
 // Portrait age is a gallery illustration, never a level or a historical date.

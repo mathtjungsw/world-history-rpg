@@ -8,6 +8,7 @@ import { book as williamI } from './scenario-williamI.js';
 import { book as subutai } from './scenario-subutai.js';
 import { book as jangbogo } from './scenario-jangbogo.js';
 import { book as shaka } from './scenario-shaka.js';
+import { book as yungwan } from './scenario-yungwan.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1115,6 +1116,7 @@ export const chronicles = [
     saveKey: 'yeoljeon-ieyasu', steps: ieyasuSteps,
   },
   zhouyu, yeon, guiscard, sunce, basilII, shivaji, williamI, subutai, jangbogo, shaka,
+  yungwan,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';

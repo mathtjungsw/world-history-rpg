@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "yungwan": "패전에서 돌아온 문신이 기병을 길러 아홉 성을 쌓고, 다시 그 성을 내어 준다.",
+  "yungwanGuard": "윤관 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "yungwanBow": "윤관 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "yungwanScout": "윤관 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "yungwanAid": "윤관 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "zhouyuGuard": "주유 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "zhouyuBow": "주유 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
   "zhouyuScout": "주유 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",

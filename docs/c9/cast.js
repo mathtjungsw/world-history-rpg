@@ -575,5 +575,12 @@ export const cast={
   "type": "spear",
   "unit": "창병",
   "bio": "구전 속 언덕과 강을 따라 줄루 왕국이 커지는 과정을 걷는다."
+ },
+ "yungwan": {
+  "index": 82,
+  "name": "윤관",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "패전에서 돌아온 문신이 기병을 길러 아홉 성을 쌓고, 다시 그 성을 내어 준다."
  }
 }

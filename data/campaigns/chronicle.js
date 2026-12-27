@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  ykRetreat: 1.75, ykWinter: 0.5, ykPath: 3.25, ykGate: 3.5,
   crossing: 2.75, moling: 2, huShu: 7.75, jiangCheng: 10.5, wan: 9.75, xunyang: 13.25, shaXian: 20, maBao: 25.75, dengLong: 24.5, jiangxia: 23.5, chibi: 26, yiling: 27.5, jiangling: 25.75,
   sasu: 2,
   civitate: 0.75, reggio: 1, bari: 1.75, palermo: 3.25, salerno: 2.5, dyrrhachium: 1.5, corfu: 1.5,
@@ -96,6 +97,8 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  ykPath:['yungwanScout','원수님! 숲 너머에서 우리 말을 들었습니다. 척준경이 이쪽으로 오고 있습니다!'],
+  ykGate:['yungwanGuard','남쪽에 군사가 끝없이 모입니다. 말을 달려 나가자는 병사도 있습니다.'],
   crossing:['sunce','네 집에서 처음 지도를 펼치던 날이 생각나나? 잔으로 눌러 둔 자리가 바로 이 나루였지.'],
   chibi:['huanggai','조조에게 항복을 청하는 글을 보냈소. 불붙인 배를 몰고 가는 일도 내가 맡겠소.'],
   jiangling:['ganning','이릉에서 날 구하러 왔던 사람이오. 오늘은 내가 그대 앞에 서겠소.'],
