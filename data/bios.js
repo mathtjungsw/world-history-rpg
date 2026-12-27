@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "edwardI": "승리를 좇다가 아버지를 잃을 뻔한 왕자는 훗날 섬 북쪽으로 끝없이 진군한다.",
+  "edwardIGuard": "에드워드 1세 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "edwardIBow": "에드워드 1세 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "edwardIScout": "에드워드 1세 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "edwardIAid": "에드워드 1세 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "nader": "무너진 왕조를 일으켜 세운 군인이 그 왕조의 마지막 왕관을 가져간다.",
   "naderGuard": "나디르 샤 휘하의 총병대장. 머스킷으로 길목을 지키는 가상의 지휘관이다.",
   "naderBow": "나디르 샤 휘하의 포병대장. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

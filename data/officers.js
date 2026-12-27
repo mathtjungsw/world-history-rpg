@@ -3,6 +3,87 @@
 // tactics는 전투마다 쓸 수 있는 횟수다.
 // 능력치는 level(없으면 1)일 때의 값이고, 레벨이 1 오를 때마다 growth만큼 는다.
 export const officers = {
+    "edwardI": {
+    "name": "에드워드 1세",
+    "type": "cavalry",
+    "troops": 1090,
+    "attack": 91,
+    "defense": 83,
+    "intellect": 87,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 3
+    }
+  },
+  "edwardIGuard": {
+    "name": "방패대장",
+    "type": "spear",
+    "troops": 990,
+    "attack": 81,
+    "defense": 84,
+    "intellect": 64,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 3,
+      "intellect": 1
+    }
+  },
+  "edwardIBow": {
+    "name": "활잡이",
+    "type": "archer",
+    "troops": 870,
+    "attack": 79,
+    "defense": 68,
+    "intellect": 78,
+    "tactics": {
+      "confuse": 1
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "edwardIScout": {
+    "name": "길잡이",
+    "type": "cavalry",
+    "troops": 965,
+    "attack": 83,
+    "defense": 72,
+    "intellect": 61,
+    "tactics": {},
+    "growth": {
+      "troops": 50,
+      "attack": 3,
+      "defense": 2,
+      "intellect": 1
+    }
+  },
+  "edwardIAid": {
+    "name": "치료관",
+    "type": "healer",
+    "troops": 820,
+    "attack": 51,
+    "defense": 65,
+    "intellect": 94,
+    "tactics": {
+      "heal": 4
+    },
+    "growth": {
+      "troops": 50,
+      "attack": 2,
+      "defense": 2,
+      "intellect": 3
+    }
+  },
     "nader": {
     "name": "나디르 샤",
     "type": "cavalry",

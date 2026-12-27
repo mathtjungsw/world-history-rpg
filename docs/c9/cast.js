@@ -645,5 +645,12 @@ export const cast={
   "type": "cavalry",
   "unit": "기병",
   "bio": "무너진 왕조를 일으켜 세운 군인이 그 왕조의 마지막 왕관을 가져간다."
+ },
+ "edwardI": {
+  "index": 92,
+  "name": "에드워드 1세",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "승리를 좇다가 아버지를 잃을 뻔한 왕자는 훗날 섬 북쪽으로 끝없이 진군한다."
  }
 }

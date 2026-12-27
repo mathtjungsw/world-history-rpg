@@ -19,7 +19,7 @@ belisarius|동로마|bow|scale|cone|763668|byzantine|추정|6세기 동로마군
 charlemagne|프랑크|spear|cloth|cone|325999|frank|유형|군역 규정에 보이는 창과 방패를 선택했다. 투구 재질은 특정하지 않았다.
 vladIII|15세기 왈라키아|sword|mail|cone|8c2437|europe|추정|검과 사슬갑옷을 사용하고 진영색은 각색했다.
 guiscard williamI|노르만|spear|mail|cone|435694|carol europe|추정|사슬갑옷과 원뿔형 투구에 긴 창을 들었다. 방패의 색과 무늬는 창작이다.
-richard|서유럽 십자군|sword|mail|cone|aa3734|carol europe|추정|사슬갑옷과 검 위주로 구성했다. 후대 전신 판금갑옷은 쓰지 않았다.
+richard edwardI|서유럽 중세|sword|mail|cone|aa3734|carol europe|추정|사슬갑옷과 검 위주로 구성했다. 후대 전신 판금갑옷은 쓰지 않았다.
 jeanne|백년전쟁기 프랑스|sword|plate|visor|34569c|plate2|유형|15세기 유럽 판금갑옷을 반영한 중무장 병사다. 잔 다르크 개인의 갑옷 복원은 아니다.
 charles5 gustav|근세 유럽 보병|gun|coat|brim|784741|musk|추정|화승총을 든 보병이다. 17세기 자료를 참고한 공통 표현으로, 16세기 총기와 세부 차이가 있다.
 sobieski|폴란드·리투아니아|lance|plate|cone|982e45|pole|유형|기병창을 든 후사르를 선택했다. 말 장식과 갑주 형태는 공통 기병 그림을 사용한다.

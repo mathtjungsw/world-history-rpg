@@ -26,6 +26,12 @@ const queen = (over, gem) => (p) => { wimple(p, INK.snow, over); coronet(p, 20, 
 const both = (...draw) => (p, team, skin) => draw.forEach((one) => one(p, team, skin));
 
 export const RICHARD = {
+  edwardI: person({skin:INK.pale,frame:[20,78,11],brow:1.4,open:4,nose:14,beard:3,hair:INK.leather,lip:3,wear:tabard(INK.rome,INK.bronze),hat:crowned(INK.leather,INK.water)}),
+  edwardIGuard: person({frame:[23,75,13],brow:1.5,open:3,nose:11,beard:4,wear:tabard(INK.iron,INK.rome),hat:nasals(INK.steel,INK.rome)}),
+  edwardIBow: person({frame:[19,73,10],brow:1.4,open:4,nose:10,under:bow,wear:tabard(INK.rome,INK.cream),hat:nasals(INK.iron,INK.leaf)}),
+  edwardIScout: person({frame:[21,72,11],brow:2,open:5,nose:11,under:spear,wear:fur(INK.rome),hat:nasals(INK.bronze,INK.iron)}),
+  edwardIAid: person({frame:[22,75,12],brow:.5,open:3,nose:14,beard:6,hair:INK.silver,under:book,wear:gown(INK.leaf),hat:mitres(INK.cream)}),
+
   // ---- 리처드와 함께한 사람
   chabot: person({ frame: [21, 74, 12], brow: 1.2, open: 3, thick: 3, nose: 14, beard: 4, hair: INK.silver, lip: 4, wear: tabard(INK.bronze, INK.rome), hat: nasals(INK.iron, INK.rome), over: wrinkles }),
   johnPoitiers: person({ skin: INK.pale, frame: [20, 74, 10], brow: 0, open: 4, thick: 2, mouth: 'smile', nose: 13, hair: INK.silver, lip: null, under: cross0, wear: gown(INK.qin), hat: mitres(INK.snow), over: wrinkles }),
