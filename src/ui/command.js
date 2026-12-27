@@ -4,8 +4,8 @@ const GAP = 6;
 const KEEP = 2; // 이만큼 더 나아질 때만 자리를 옮겨 깜박이지 않게 한다
 const STEP = 24; // 자리를 찾는 간격(픽셀)의 최솟값
 const FAR = 0.3; // 부대에서 한 칸 멀어질 때마다 더하는 값
-const WEIGHT = { move: 1, attack: 24, secondary: 22, help: 24, unit: 5 };
-const OWN = 40; // 고른 부대 자신
+const WEIGHT = { move: 1, attack: 90, skill: 90, secondary: 40, help: 90, unit: 5 };
+const OWN = 150; // 고른 부대 자신
 
 // 메뉴를 둘 자리를 고른다. 모든 값은 화면 픽셀이고 칸은 맵의 칸 번호다.
 // view: { width, height, tile, originX, originY }, size: 메뉴 크기, last: 지금 자리의 key
@@ -32,7 +32,7 @@ export function placeMenu({ view, size, cell, marks, last }) {
     const away = Math.abs(x - cell.x) + Math.abs(y - cell.y);
     // 바로 앞의 칸일수록 자주 누르므로 더 비워 둔다.
     const near = kind === 'move' ? Math.max(0, 8 - away * 2.5) : 0;
-    return { x: originX + x * tile, y: originY + y * tile, weight: WEIGHT[kind] + near };
+    return { x: originX + x * tile, y: originY + y * tile, weight: (WEIGHT[kind] ?? 1) + near };
   });
   weights.push({ x: unitX, y: unitY, weight: OWN });
 
@@ -65,6 +65,14 @@ export function placeMenu({ view, size, cell, marks, last }) {
 export function createCommand(root) {
   const text = root.querySelector('p');
   const list = root.querySelector('div');
+  const identity=document.createElement('strong');
+  identity.className='order-unit';
+  const face=document.createElement('canvas');
+  face.width=face.height=72;
+  face.setAttribute('aria-hidden','true');
+  const name=document.createElement('span');
+  identity.append(face,name);
+  root.prepend(identity);
   let cell = null;
   let marks = [];
   let spot = null;
@@ -76,8 +84,16 @@ export function createCommand(root) {
   }
 
   // buttons: [{ label, run, primary, disabled }]
-  function show({ at, note = '', avoid = [], buttons }) {
+  function show({ at, unit, note = '', avoid = [], buttons }) {
     cell = at;
+    identity.hidden=!unit;
+    if(unit){
+      name.textContent=unit.name+' · 레벨 '+unit.level;
+      const portrait=document.getElementById('portrait');
+      const ctx=face.getContext('2d');
+      ctx.clearRect(0,0,72,72);
+      ctx.drawImage(portrait,0,0,72,72);
+    }
     marks = avoid;
     root.classList.toggle('area-preview', avoid.some(mark => mark.kind === 'secondary'));
     spot = null;

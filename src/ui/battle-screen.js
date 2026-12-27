@@ -241,7 +241,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         { label: `다음 부대 (${waiting().length})`, disabled: Boolean(unit.movedFrom) || waiting().length < 2, run: selectNext },
         { label: unit.movedFrom ? '이동 취소' : '취소', run: cancel },
       ], unit);
-      command.show({ at: { x: unit.x, y: unit.y }, avoid: [...view.marks, ...others(id)], buttons: unitButtons(unit) });
+      command.show({ unit, at: { x: unit.x, y: unit.y }, avoid: [...view.marks, ...others(id)], buttons: unitButtons(unit) });
     },
     target: ({ unit: id, action }) => {
       const kind = action === 'heal' ? 'help' : 'attack';
@@ -278,7 +278,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       }
       panel.show(`${name}의 ${actionName(now.action)}${hint}\n${again}을 한 번 더 눌러도 돼요.`, buttons, view.selection);
       command.show({
-        at: { x, y },
+        unit:view.selection, at: { x, y },
         note: now.action === 'signature' ? forecastText(now) : forecastText(now).replace(': ', '\n').replaceAll(' · ', '\n'),
         avoid: [...view.marks, { x: view.selection.x, y: view.selection.y, kind: 'attack' }, ...others(now.unit)],
         buttons,
@@ -757,6 +757,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     setMode({ name: 'over' });
     const won = state.result === 'win';
     sound.play(won ? 'win' : 'lose');
+    result.dialog.dataset.outcome=won?'victory':'defeat';
+    result.dialog.dataset.battle=data.title;
     result.title.textContent = won ? victoryOf(data).title : '패배';
     if (data.training) {
       result.title.textContent = won ? '훈련 성공' : '훈련 실패';

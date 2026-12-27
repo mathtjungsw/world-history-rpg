@@ -1,8 +1,15 @@
 # 세계사 열전 인수인계
 
+## 전장 13차 · 전투 화면과 시작 화면 완료
+
+[모바일 전후 비교](docs/ui13/). 목재와 금속 메뉴, 양피지 정보창, 장수 초상 명령창, 병력 눈금과 이동 범위, 결과 보고. 시작 화면은 별빛과 범선, 앱 아이콘은 책과 나침반으로 변경했다. 다음은 14차 장수 초상화와 인물 도감.
+
+Codex. style.css, src/art/dusk.js, src/ui/command.js·battle-screen.js, src/render/map-view.js·readability.js, icons와 tools/make-icons.mjs, 앱 설치 파일과 빌드 산출물, tests/command.test.js·pwa.test.js. npm run icons 후 npm run build, check-build. 관련 테스트 40건 통과. 출전 명단 인물 소개 및 복귀와 전투 진입 확인. 저장 형식·전투 판정 유지.
+
+
 ## 전장 12차 · 전투 연출 완료
 
-[모바일 전후 비교](docs/fx12/) · [청룡참](docs/fx12/preview.png). 검·창·화살·돌격·방패·화공·함포 효과와 72명 고유 기술의 색과 문양. 치명타 판정이 없으므로 실제 퇴각에만 금빛 마무리 표시. 자동 전투는 추가 효과 생략, 결과 표시 최소 450ms. 다음은 13차 전투 UI 전면 개편.
+[모바일 전후 비교](docs/fx12/) · [청룡참](docs/fx12/preview.png). 검·창·화살·돌격·방패·화공·함포 효과와 72명 고유 기술의 색과 문양. 치명타 판정이 없으므로 실제 퇴각에만 금빛 마무리 표시. 자동 전투는 추가 효과 생략, 결과 표시 최소 450ms. 다음은 14차 장수 초상화와 인물 도감.
 
 Codex. src/render/effects.js, map-view.js, src/ui/battle-screen.js, 생성본, docs/c11/stage.js, docs/fx12, tests/effects.test.js. 관련 16건과 빌드 일치 통과. Chrome 모바일 비교 79장면 타격 프레임 대조, 320·390·430px 조작 확인. 훈련 장면의 피해는 C11 연습값이며 실제 전투 규칙과 저장은 유지.
 

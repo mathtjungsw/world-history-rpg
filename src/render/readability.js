@@ -75,7 +75,7 @@ export function drawRange(ctx,camera,cells,danger=false) {
   for(const cell of group) {
     const x=originX+tile*cell.x,y=originY+tile*cell.y;
     if(x+tile<=0||y+tile<=0||x>=viewW||y>=viewH) continue;
-    ctx.fillStyle=danger?'rgba(180,20,38,.24)':'rgba(35,149,235,.34)';
+    ctx.fillStyle=danger?'rgba(180,20,38,.24)':'rgba(28,146,228,.31)';
     ctx.fillRect(x,y,tile,tile);
     if(danger) {
       for(let i=0;i<2;i++) {
@@ -90,7 +90,18 @@ export function drawRange(ctx,camera,cells,danger=false) {
       ctx.fillRect(x+tile/2-width,y+tile/2-width,2*width,2*width);
     }
     const m=cell.mask;
-    ctx.fillStyle=danger?'#ff7257':'#7decff';
+    if(!danger && tile>=40){
+      ctx.fillStyle='#eeffff';
+      const arm=width*3;
+      for(const [h,v,dx,dy] of [[1,8,0,0],[1,2,1,0],[4,8,0,1],[4,2,1,1]]){
+        if((m&h)&&(m&v)){
+          const a=x+dx*(tile-arm),b=y+dy*(tile-arm);
+          ctx.fillRect(a,b+dy*(arm-width*2),arm,width*2);
+          ctx.fillRect(a+dx*(arm-width*2),b,width*2,arm);
+        }
+      }
+    }
+    ctx.fillStyle=danger?'#ff7257':'#99f6ff';
     if(m&1) ctx.fillRect(x,y,tile,width);
     if(m&2) ctx.fillRect(x+tile-width,y,width,tile);
     if(m&4) ctx.fillRect(x,y+tile-width,tile,width);

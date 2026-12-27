@@ -45,6 +45,14 @@ function troopBar(ctx, x, y, tile, share) {
   ctx.fillRect(left,top,filled,height);
   ctx.fillStyle='#ffffff66';
   ctx.fillRect(left,top,filled,Math.max(1,Math.round(height/4)));
+  if(tile>=42){
+    ctx.fillStyle='#14202e80';
+    for(let i=1;i<4;i++)ctx.fillRect(left+Math.round(width*i/4),top,Math.max(1,Math.round(tile/85)),height);
+    if(share<=.25){
+      ctx.fillStyle='#ffeed0';
+      ctx.fillRect(left,top,Math.min(2,filled),height);
+    }
+  }
 }
 
 function label(ctx, text, x, y, size, color) {

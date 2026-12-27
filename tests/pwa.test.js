@@ -80,7 +80,12 @@ test('오프라인용 파일 목록은 실제 파일과 같다', async () => {
   const [bundle] = read('index.html').toString().match(/game\.js\?v=[a-f0-9]{12}/);
   const code = [bundle];
   assert.ok(read('sw.js').toString().includes(bundle));
-  const icons = readdirSync(new URL('icons', root)).map((name) => `icons/${name}`);
+  const paths = readdirSync(new URL('icons', root)).map(name=>'icons/'+name).sort();
+  const icons = [...new Set([
+    ...JSON.parse(read('manifest.webmanifest')).icons.map(icon=>icon.src),
+    ...Array.from(read('index.html').toString().matchAll(/href="(icons\/[^"]+)"/g),m=>m[1]),
+  ])];
+  assert.deepEqual(icons.map(url=>url.split('?')[0]).sort(),paths);
   assert.deepEqual(listed, ['./', 'manifest.webmanifest', 'style.css', ...icons, ...code].sort());
   for (const path of listed) assert.ok(existsSync(new URL(path, root)), path);
 });

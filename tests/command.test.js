@@ -53,3 +53,12 @@ test('조금 나아지는 정도로는 행동 메뉴를 옮기지 않는다', ()
   const next = placeMenu({ view: { ...view, originX: -4 }, size, cell, marks: [], last: first.key });
   assert.equal(next.key, first.key);
 });
+
+test('기술 범위와 지원 대상도 명령창을 피한다',()=>{
+  const view={width:390,height:580,tile:48,originX:0,originY:0};
+  const cell={x:3,y:4};
+  const marks=['skill','secondary','help','attack'].map((kind,i)=>({kind,x:3+i%2,y:5+Math.floor(i/2)}));
+  const spot=placeMenu({view,size,cell,marks});
+  assert.ok(Number.isFinite(spot.cost));
+  for(const target of marks)assert.equal(covered(spot,view,target),0);
+});

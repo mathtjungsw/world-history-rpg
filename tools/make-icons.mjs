@@ -1,13 +1,6 @@
-// 앱 아이콘을 코드로 그려 icons/에 저장한다. 초상화를 고쳤을 때만 다시 실행한다: npm run icons
+// 세계사 열전 · 별자리 나침반과 펼친 책. npm run icons
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
-import { SIZE } from '../src/art/pixels.js';
-import { drawPortrait } from '../src/art/portraits.js';
-
-const GOLD = [255, 212, 94];
-const DARK = [106, 18, 24];
-const face = drawPortrait('liubang', 'han').toRGBA();
-
 function chunk(name, data) {
   const body = Buffer.concat([Buffer.from(name), data]);
   let crc = ~0;
@@ -22,19 +15,40 @@ function chunk(name, data) {
   return Buffer.concat([size, body, check]);
 }
 
-// 초상화를 정수배로 키워 가운데에 놓고, 남는 자리는 금색 테와 붉은 바탕으로 채운다.
-function icon(size, times, line = 0) {
-  const shown = SIZE * times;
-  const start = Math.floor((size - shown) / 2);
+// Work on a shared pixel grid. Keep the maskable emblem inside the safe circle.
+function emblem(x,y){
+  const u=Math.abs(x),v=y+6,r=Math.hypot(u,v);
+  const edge=0x9d5924,gold=0xf2b54f,glint=0xffedab,ink=0x091e2c;
+  let color=r<19?0x124858:r<25?0x0c3444:ink;
+  if(r>=16&&r<19)color=r>=18?edge:r<17?gold:glint;
+  if(r>13&&r<16&&Math.abs(Math.sin(12*Math.atan2(v,x)))<.32)color=gold;
+  if(u+Math.abs(v)<15&&Math.abs(u-Math.abs(v))<2)color=gold;
+  if(u/5+Math.abs(v)/21<=1||Math.abs(v)/5+u/22<=1){
+    color=u>Math.abs(v)?(v<0?glint:gold):(x<0?glint:gold);
+  }
+  if(r<4.5)color=ink;
+  if(r<3.2)color=0xe45435;
+  if(r<1.5)color=glint;
+  const lip=Math.round(10-6*Math.sin(u/24*2.2));
+  if(u<=24&&y>=lip-1&&y<=lip+13){
+    color=ink;
+    if(y>=lip+3&&y<=lip+12)color=y>=lip+11?edge:gold;
+    if(u<=21&&y>=lip&&y<lip+10)color=y<lip+7?(x<0?0xfff2bf:0xffdf8c):0xcb853d;
+    if(y===lip+8&&u<21)color=glint;
+    if(u<1.5)color=0x76371c;
+  }
+  if(u<=2&&y>=16&&y<26-u)color=x<0?0xff7046:0xd33c26;
+  return color;
+}
+function icon(size,masked=false) {
+  const extent=masked?78:60;
   const rows = [];
   for (let y = 0; y < size; y += 1) {
     const row = Buffer.alloc(1 + size * 3);
     for (let x = 0; x < size; x += 1) {
-      const [px, py] = [x - start, y - start];
-      const gap = Math.max(-px, -py, px - shown + 1, py - shown + 1);
-      const at = (Math.floor(py / times) * SIZE + Math.floor(px / times)) * 4;
-      const color = gap > line ? DARK : gap > 0 ? GOLD : face.subarray(at, at + 3);
-      row.set(color, 1 + x * 3);
+      const at=n=>Math.round(((n+.5)/size-.5)*extent);
+      const rgb=emblem(at(x),at(y));
+      row.writeUIntBE(rgb,1+x*3,3);
     }
     rows.push(row);
   }
@@ -49,8 +63,5 @@ function icon(size, times, line = 0) {
 }
 
 mkdirSync('icons', { recursive: true });
-writeFileSync('icons/icon-192.png', icon(192, 2));
-writeFileSync('icons/icon-512.png', icon(512, 5, 8));
-// 휴대폰이 둥글게 자를 수 있어 가운데 80% 안에 그림을 둔다.
-writeFileSync('icons/icon-maskable-512.png', icon(512, 4));
-writeFileSync('icons/icon-180.png', icon(180, 2));
+for(const size of [180,192,512])writeFileSync('icons/icon-'+size+'.png',icon(size));
+writeFileSync('icons/icon-maskable-512.png',icon(512,true));

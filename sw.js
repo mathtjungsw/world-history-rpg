@@ -1,5 +1,5 @@
 // npm run build가 게임 파일의 버전을 갱신한다.
-const BUNDLE = 'game.js?v=3c1795a99490';
+const BUNDLE = 'game.js?v=3c865f676a28';
 const PREFIX = 'world-history-rpg-';
 const CACHE = `${PREFIX}${BUNDLE.split("=")[1]}`;
 
@@ -7,10 +7,10 @@ const FILES = [
   './',
   'style.css',
   'manifest.webmanifest',
-  'icons/icon-180.png',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
-  'icons/icon-maskable-512.png',
+  'icons/icon-180.png?v=13',
+  'icons/icon-192.png?v=13',
+  'icons/icon-512.png?v=13',
+  'icons/icon-maskable-512.png?v=13',
   BUNDLE,
 ];
 
