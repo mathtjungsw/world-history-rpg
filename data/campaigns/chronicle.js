@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  lbYang: 1.5, lbChang: 3, lbYan: 3.5, lbPu: 2.75, lbDing: 3.75, lbJu: 3, lbAmbush: 4.5, lbXiapi: 3.5, lbHao: 4.5, lbXun: 4.5, lbZang: 6, lbFinal: 5.5,
   nrSittaung: 6.5, nrCapital: 15.25, nrSarai: 8, nrLongvek: 9, nrPegu: 12, nrToungoo: 7.25,
   ykRetreat: 1.75, ykWinter: 0.5, ykPath: 3.25, ykGate: 3.5,
   crossing: 2.75, moling: 2, huShu: 7.75, jiangCheng: 10.5, wan: 9.75, xunyang: 13.25, shaXian: 20, maBao: 25.75, dengLong: 24.5, jiangxia: 23.5, chibi: 26, yiling: 27.5, jiangling: 25.75,
@@ -50,7 +51,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const foe = key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
   const count = key==='abydos'||key==='convoy'?3:4;
@@ -64,6 +65,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if (task==='hold' && key==='exeter') guards.push([target,8,5]);
   if (key==='sasu'||key==='hastings') guards.push(['cavalry',10,5]);
   if (['pune','surat','suratAgain','dindori'].includes(key)) guards[2][0]='musket';
+  if (['lbYang','lbPu','lbDing','lbXun','lbFinal'].includes(key)) guards.push(['cavalry',10,5]);
   if (id==='naresuan') {
     guards[2][0]='musket';
     if (key==='nrLongvek') guards.push(['spear',8,4]);
@@ -84,7 +86,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const [objective,win] = goals[task];
   const bonus = task==='hold'?alive(side):within(task==='reach'?6:8);
   const help = task==='reach'?name+' 부대가 동쪽 끝의 표시 칸에서 행동을 마치면 됩니다.':objective;
-  const team = ['Guard','Bow','Scout','Aid'].map(s=>id+s);
+  const team = id==='lvbu'?['gaoshun','chengong','chenglian','zhangliao']:['Guard','Bow','Scout','Aid'].map(s=>id+s);
   if (allies[key]) team.unshift(allies[key]);
   return at({
     build:({guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
@@ -103,6 +105,10 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  lbYan:['chenglian','장군의 말이 워낙 빨라 발굽 소리를 놓치면 흙먼지를 따라가야 합니다.'],
+  lbAmbush:['chengong','길가에 버린 곡식이 너무 많습니다. 조조가 그토록 넉넉할 리 없어요.'],
+  lbZang:['gaoshun','장군께서 직접 나서셨다가 빈손으로 돌아오시면 세상이 어떻게 보겠습니까.'],
+  lbFinal:['chengong','바깥에 진을 치십시오. 성은 제가 지키겠습니다. 그래야 안팎에서 서로 도울 수 있습니다.'],
   nrSarai:['naresuanScout','앞서 달린 코끼리들이 먼지에 가려졌습니다! 양산 아래로 모일까요?'],
   nrPegu:['naresuanGuard','북쪽에도 횃불입니다. 저들이 길을 닫으면 우린 성과 구원군 사이에 갇힙니다.'],
   ykPath:['yungwanScout','원수님! 숲 너머에서 우리 말을 들었습니다. 척준경이 이쪽으로 오고 있습니다!'],

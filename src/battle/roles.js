@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "lvbu": [
+    "pincer",
+    "적토질풍",
+    "내 말고삐를 놓아라!"
+  ],
     "naresuan": [
     "rush",
     "왕상돌진",
