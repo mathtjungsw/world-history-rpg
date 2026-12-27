@@ -764,5 +764,12 @@ export const cast={
   "type": "strategist",
   "unit": "책략가",
   "bio": "용인 패전 뒤 이치와 독산성을 지키고 행주산성에서 연합 방어를 지휘했다."
+ },
+ "alpArslan": {
+  "index": 109,
+  "name": "알프 아르슬란",
+  "type": "horsearcher",
+  "unit": "궁기병",
+  "bio": "호라산에서 일어나 만지케르트에서 동로마 황제를 생포한 셀주크 술탄."
  }
 }

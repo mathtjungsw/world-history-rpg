@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "alpArslan": [
+    "volley",
+    "기마연사",
+    "돌아서며 쏴라!"
+  ],
     "gwonyul": [
     "snare",
     "목책방진",

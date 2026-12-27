@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "alpArslan": "호라산에서 일어나 만지케르트에서 동로마 황제를 생포한 셀주크 술탄.",
+  "alpArslanGuard": "알프 아르슬란 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "alpArslanBow": "알프 아르슬란 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "alpArslanScout": "알프 아르슬란 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "alpArslanAid": "알프 아르슬란 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "gwonyul": "용인 패전 뒤 이치와 독산성을 지키고 행주산성에서 연합 방어를 지휘했다.",
   "gwonyulGuard": "권율 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "gwonyulBow": "권율 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

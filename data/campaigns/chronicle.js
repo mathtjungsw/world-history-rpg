@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  aaEast: 4, aaKar: 2.5, aaGha: 2.75, aaRey: 4.75, aaGeo: 3.75, aaAkh: 2.5, aaAni: 2, aaVan: 3.75, aaUrf: 7, aaAle: 9, aaMan: 5, aaBar: 6,
   gyYong: 7.25, gyIchi: 4, gyDok: 9, gyTrail: 7, gyWood: 9, gyFire: 7, gyUl: 5.25,
   wqLong: 3.5, wqYan: 2, wqHe: 6.25, wqYou: 4, wqFirst: 3.5, wqAgain: 9.5, wqRing: 8.5, wqNight: 9.5,
   ksNorth: 5.5, ksSa: 3.5, ksTen: 4.5, ksGeo: 5.5, ksHae: 5.75, ksJin: 10.5, ksLast: 8.75,
@@ -145,6 +146,11 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
     if(index) guards.push(['musket',8,4],['infantry',5,5]);
     if(key==='gyFire') guards.push(['infantry',5,4]);
   }
+  if(id==='alpArslan') {
+    guards.push(['archer',4,5],['infantry',8,4]);
+    guards.push(['archer',5,5],['archer',6,3]);
+    if(key==='aaMan'||key==='aaKar') guards[1][0]='cavalry';
+  }
   if(key==='eiFalkirk') guards.push(['spear',4,5]);
   if (id==='nader') {
     guards[3][0]='musket';
@@ -187,7 +193,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if (['pyHer','pyAsc','pyBen'].includes(key)) team.unshift('pyrrhusElephant');
   if (allies[key]) team.unshift(allies[key]);
   return at({
-    build:({weiqing:'yurt',tecumseh:'west',tupacInca:'inca',bruce:'west',alfred:'west',pompey:key==='gpJer'?'levant':'classic',staufen:'west',marius:'classic',zizka:'west',edwardI:key==='eiQaqun'?'islam':'west',nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
+    build:({alpArslan:'islam',weiqing:'yurt',tecumseh:'west',tupacInca:'inca',bruce:'west',alfred:'west',pompey:key==='gpJer'?'levant':'classic',staufen:'west',marius:'classic',zizka:'west',edwardI:key==='eiQaqun'?'islam':'west',nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
     ...(id==='shivaji' && {region:'india'}),
     ...(jinju && {siege:{version:1,walls:[3,15,27,63,75,87],
       passages:[{name:'동쪽 성문',cells:[[3,3],[3,4]],turn:key==='ksJin'?2:1}]}}),
@@ -205,6 +211,9 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  aaRey:['alpArslanScout','마른 들판이 어제부터 늪이 됐습니다. 물이 얕은 곳을 따라가겠습니다.'],
+  aaMan:['alpArslanBow','같은 곳에 작년에 왔습니다만 이번엔 성에서 들판 쪽으로 적의 깃발이 옮겨 갔습니다.'],
+  aaBar:[null,'접견을 청하는 말이 전해졌다. 장막 안에 남은 이들이 술탄의 자리를 마련했다.'],
   gyYong:['gwonyulGuard','명부는 젖었지만 광주에서 따라온 얼굴은 기억합니다. 지나가는 이들을 불러 세우겠습니다.'],
   gyTrail:['gwonyulScout','나무 울타리가 타고 있습니다. 돌아갈 때 쓰려던 솥까지 버리고 떠났습니다.'],
   gyFire:[null,'비탈 아래에서 화살 묶음이 올라왔다. 사람들은 서로의 얼굴을 확인할 겨를도 없이 다음 사람에게 건넸다.'],

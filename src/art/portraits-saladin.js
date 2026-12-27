@@ -111,6 +111,12 @@ export const sword = (p) => p.paint(limb(10, 6, 2.6, 22, 94, 3.2), INK.steel, { 
 export const scimitar = (p) => p.paint(curve([[92, 2], [86, 24], [84, 50], [88, 76], [82, 78], [77, 50], [80, 24]]), INK.steel, { tone: 0.8 }).paint(limb(76, 78, 2.2, 92, 76, 2.2), INK.bronze, { tone: 0.9 });
 
 export const SALADIN = {
+  alpArslan: person({skin:INK.tan,frame:[23,77,14],brow:1.8,open:4,nose:13,beard:7,lip:6,wear:scaled(INK.iron),hat:spires(INK.bronze,INK.water)}),
+  alpArslanGuard: person({skin:INK.tan,frame:[21,76,11],brow:1.1,open:4,nose:12,beard:4,under:spear,wear:scaled(INK.steel),hat:spires(INK.iron,INK.cream)}),
+  alpArslanBow: person({skin:INK.tan,frame:[20,73,11],brow:1.6,open:5,nose:10,under:bow,wear:sleeve(INK.leaf),hat:winds(INK.cream,{cap:INK.water})}),
+  alpArslanScout: person({skin:INK.tan,frame:[22,74,12],brow:1.4,open:3,nose:14,lip:5,wear:sleeve(INK.water),hat:spires(INK.steel,INK.leaf)}),
+  alpArslanAid: person({frame:[19,76,10],brow:.8,open:3,nose:12,beard:7,hair:INK.silver,under:book,wear:gown(INK.leather),hat:winds(INK.leaf,{cap:INK.cream})}),
+
   // 노란 터번 밑의 쇠그물, 누비 갑옷, 차분하고 슬픈 눈
   saladin: person({
     skin: INK.tan, frame: [20, 74, 9], brow: -0.3, open: 4, thick: 3, nose: 13, beard: 3, lip: 3, under: scimitar, wear: quilt(INK.yellow),

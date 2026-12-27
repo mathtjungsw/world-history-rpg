@@ -101,6 +101,7 @@ tecumseh band none black 753289 bronze 붉은 머리띠와 어깨에 두른 천
 kimsimin helm short black 28486e tan 검푸른 군복과 철제 투구
 weiqing helm short black 633647 tan 검붉은 술과 철제 투구
 gwonyul helm greyjaw grey 8a4131 tan 짙은 붉은 갑옷과 희끗한 수염
+alpArslan helm full black 276b73 bronze 원뿔형 투구와 길게 기른 수염
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

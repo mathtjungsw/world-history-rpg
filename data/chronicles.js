@@ -35,6 +35,7 @@ import { book as tecumseh } from './scenario-tecumseh.js';
 import { book as kimsimin } from './scenario-kimsimin.js';
 import { book as weiqing } from './scenario-weiqing.js';
 import { book as gwonyul } from './scenario-gwonyul.js';
+import { book as alpArslan } from './scenario-alpArslan.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1169,6 +1170,7 @@ export const chronicles = [
   kimsimin,
   weiqing,
   gwonyul,
+  alpArslan,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';
