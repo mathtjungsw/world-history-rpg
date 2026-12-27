@@ -11,7 +11,7 @@ const enemyBonus = {
   serdica: 1, trajan: -2, abydos: 0, vidin: -2, vardar: 0.5, kleidion: 1.25,
   pratapgad: 0.75, panhala: 2, pune: 0.5, surat: 6.25, suratAgain: 2.5, dindori: 3,
   valDunes: 0.75, domfront: 2, alencon: 2.25, varaville: 3.5, hastings: 1.75, exeter: 0.5, yorkRelief: 0.5, gerberoi: 1.5, mantes: 0.5,
-  georgia: 2.75, kalka: -1, sanFeng: 0.5, mohi: 2.5,
+  huanzhou: -1, chanHe: -1.5, yuYu: 0, georgia: -2, buZu: -2, kalka: -4.75, tongPass: -4, sanFeng: -5, bianSiege: -0.5, huangLong: -3.5, bachman: -6, mohi: 0,
   cheonghae: 3, convoy: 3,
   gqokli: 2.5, mhlatuze: 2.75,
 };
@@ -57,7 +57,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const bow = sea?'nuseon':'archer';
   const guards = [[target,9,4,1,key==='kalka'?'advance':'hold',leader],[flank,7,3,0,'advance','선봉대'],[bow,8,6],[flank,5,3],[target,6,5]];
   if (id==='subutai' || key==='kleidion') guards.pop();
-  if (key==='mohi') guards.splice(2,1);
+  if (['mohi','buZu','tongPass','bachman'].includes(key)) guards.splice(2,1);
   if ((index && task!=='hold' && !['kalka','mohi'].includes(key)) || key==='exeter') guards.push([bow,9,2]);
   if (task==='hold' && key==='exeter') guards.push([target,8,5]);
   if (key==='sasu'||key==='hastings') guards.push(['cavalry',10,5]);
