@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createAlbum } from '../src/album.js';
 import { createVault } from '../src/backup.js';
-import { createSave } from '../src/save.js';
+import { createSave, ownedParty, resumeBattle, retrySnapshot } from '../src/save.js';
+import { asMine, withGuests, pickedIn, joinedRoster } from '../src/battle/muster.js';
 import { chronicles } from '../data/chronicles.js';
 import { createBattle } from '../src/battle/state.js';
 import { officers } from '../data/officers.js';
@@ -25,6 +26,74 @@ function fixture() {
   const vault = createVault(raw, chronicles);
   return { raw, vault, save: createSave(vault.storage, key) };
 }
+
+test('다른 창의 진행을 덮지 않고 이 창의 미저장 전투를 파일에 보관한다', async () => {
+  const { raw, vault, save } = fixture();
+  const other = createSave(createVault(raw, chronicles).storage, key);
+  save.store(before);
+  other.store({ ...before, step: 'end' });
+  vault.snapshot(); // 저장 관리와 백업 미리보기는 덮어쓰기 동의가 아니다.
+  assert.equal(save.store(current), false);
+  assert.ok(vault.conflict());
+  vault.retry();
+  assert.equal(other.load().step, 'end');
+  const file = await vault.unpack(await vault.pack(vault.snapshot()));
+  assert.equal(JSON.parse(file.entries[key]).battle.turn, 1);
+  assert.equal(save.load(1), null);
+  other.store(before, 1);
+  assert.equal(save.store(current, 1), false);
+  assert.equal(other.load(1).battle, null);
+});
+
+test('용량 부족 중 다른 창에서 저장하면 실패분 재시도도 다른 창의 진도를 지킨다', () => {
+  const { raw, vault, save } = fixture();
+  save.store(before);
+  raw.block = k => k === key;
+  assert.equal(save.store(current), false);
+  raw.block = null;
+  const other = createSave(createVault(raw, chronicles).storage, key);
+  other.store({ ...before, step: 'end' });
+  vault.retry();
+  assert.equal(other.load().step, 'end');
+  assert.equal(save.load().battle.turn, 1);
+  assert.ok(vault.conflict());
+});
+
+test('다른 창에서 초기화·복원을 알리면 예전 메모리로 기록을 되살리지 않는다', () => {
+  for (const event of [{key, newValue: null}, {key:'yeoljeon-backup-in-progress', newValue:'1'}]) {
+    const { raw, vault, save } = fixture();
+    vault.externalChange({ key:'other-game', newValue:null });
+    vault.externalChange({ key:key + '-test', newValue:null });
+    assert.equal(vault.conflict(), false);
+    vault.externalChange(event);
+    assert.equal(save.store(current), false);
+    assert.equal(raw.getItem(key), null);
+    assert.equal(save.store(current, 1), false);
+    assert.ok(vault.conflict());
+  }
+});
+
+test('구버전 재도전 명단은 시작 레벨이 일치하는 주인공과 초빙 장수만 복구한다', () => {
+  const one = chronicles.find(b => b.id === 'ney');
+  const battle = one.steps.find(s => s.id === 'ep165x11').battle;
+  const old = { ney:{level:1,exp:0}, yisunsin:{level:1,exp:0} };
+  const now = { ney:{level:4,exp:110}, yisunsin:{level:17,exp:236} };
+  const data = withGuests(asMine(battle, one.id), officers, old);
+  const joined = joinedRoster(data,officers,{});
+  const saved = createBattle(data, officers, { ...joined, ...now }, ['neyGuard','yisunsin']);
+  const picked = pickedIn(data,officers,saved);
+  assert.equal(resumeBattle(saved,data,officers,{...joined,...old},picked), null);
+  const progress = { mine:old, battle:saved };
+  const fixed = retrySnapshot(progress, data, one.id, now);
+  assert.deepEqual(fixed, now);
+  const roster = { ...joined, ...ownedParty(data, one.id, fixed) };
+  assert.ok(resumeBattle(saved,data,officers,roster,picked));
+  assert.deepEqual(retrySnapshot(progress,data,false,now).ney,old.ney);
+  assert.deepEqual(retrySnapshot(progress,data,one.id,{ ney:{level:5,exp:0} }),old);
+  assert.equal(progress.mine.ney.level,1);
+  saved.rows = ['x'];
+  assert.equal(resumeBattle(saved,data,officers,roster,picked), null);
+});
 
 test('자동 저장 실패 후에도 최신 전투를 수동 칸과 파일에 담고 다시 저장한다', async () => {
   const { raw, vault, save } = fixture();

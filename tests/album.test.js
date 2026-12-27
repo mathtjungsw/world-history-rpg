@@ -3,9 +3,12 @@ import test from 'node:test';
 import { bios } from '../data/bios.js';
 import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
+import { portraitName } from '../src/art/index.js';
 import { PORTRAITS } from '../src/art/portraits.js';
 import { people } from '../data/people.js';
 import { appearances, createAlbum, listAlbum, listTold, tales } from '../src/album.js';
+import { createCollection } from '../src/collection.js';
+import { SIDES } from '../src/battle/rules.js';
 import { everyStep } from '../src/shelf.js';
 import { recommended } from '../src/battle/muster.js';
 import { createBattle } from '../src/battle/state.js';
@@ -61,6 +64,82 @@ test('도감: 예전 저장에서 만난 장수를 찾고, 레벨은 내려가�
   assert.equal(met.lvbu, undefined);
   album.grow({ dianwei: { level: 95, exp: 0 } });
   assert.equal(album.all().dianwei.ally, 95);
+});
+
+test('도감: 모든 주인공을 영입하면 각 열전에 한 번씩 나오고, 전투 없는 열전의 장수도 검색하고 소개를 볼 수 있다', () => {
+  const owned = Object.fromEntries(books.map(({ id }) => [id, { level: 1, exp: 0 }]));
+  const list = listAlbum({}, owned, places, books);
+  assert.deepEqual(some(list, 'owned'), Object.keys(owned));
+  assert.deepEqual(some(list, 'ally'), []);
+  assert.deepEqual(some(list, 'foe'), []);
+  assert.deepEqual(some(list, 'told'), []);
+  for (const hero of books.filter(b => !b.steps.some(s => s.battle))) {
+    const one = list.find(({ id }) => id === hero.id);
+    assert.equal(one.book, hero);
+    assert.equal(one.side, hero.side);
+    assert.deepEqual(one.seen, []);
+    assert.ok(findPeople(list, officers, hero.name, 'book').includes(one));
+    assert.ok(PORTRAITS.includes(hero.id));
+    assert.equal(portraitName({ officer: one.id, side: one.side }), `portrait:${hero.id}:${hero.side}`);
+    const facts = Object.fromEntries(profileOf(one, officers, owned, bios));
+    assert.deepEqual(facts['인물'], [bios[hero.id]]);
+    assert.deepEqual(facts['소속'], [SIDES[hero.side].name]);
+    assert.ok(!facts['함께 싸운 전투'] && !facts['적으로 만난 전투']);
+  }
+});
+
+test('도감: 전투 이력이 없는 기존 영입 저장을 그대로 읽고 미영입 주인공을 임의로 추가하지 않는다', () => {
+  const storage = box();
+  const saved = JSON.stringify({ version: 1, officers: { kimjong: { level: 12, exp: 35 } } });
+  storage.setItem('yeoljeon-mine', saved);
+  const owned = createCollection(storage, books.map(b => b.id)).all();
+  const list = listAlbum(createAlbum(storage).all(), owned, places, books);
+  assert.deepEqual(some(list, 'all'), ['kimjong']);
+  assert.deepEqual(some(list, 'owned'), ['kimjong']);
+  const facts = Object.fromEntries(profileOf(list[0], officers, owned, bios));
+  assert.match(facts['능력'][0], /레벨 12 .*경험치 35\//);
+  assert.equal(storage.getItem('yeoljeon-mine'), saved);
+  assert.equal(storage.getItem('yeoljeon-album'), null);
+});
+
+test('도감: 두 창의 만남과 읽은 이야기를 합치고, 늦게 저장한 창이 높은 레벨을 덮지 않는다', () => {
+  const storage = box();
+  const first = createAlbum(storage);
+  const other = createAlbum(storage);
+  const battle = (side, level) => ({ sides: ['han', 'chu'], units: [{ officer: 'guanyu', general: true, side, level }] });
+  first.meet('xiaopei', battle('han', 1), 'caocao');
+  assert.equal(other.all().guanyu.ally, 1);
+  first.grow({ guanyu: { level: 17 } });
+  first.hear({ id: 'caocao' }, [{ id: 'opening' }]);
+  other.meet('xiapiHill', battle('chu', 8), 'liubei');
+  other.grow({ guanyu: { level: 3 } });
+  other.hear({ id: 'liubei' }, [{ id: 'opening' }]);
+  for (const album of [first, other, createAlbum(storage)]) {
+    assert.deepEqual(album.all().guanyu, { ally: 17, foe: 8, with: ['caocao/xiaopei'], against: ['liubei/xiapiHill'] });
+    assert.deepEqual(album.heard(), new Set(['caocao/opening', 'liubei/opening']));
+  }
+  storage.kept.clear();
+  other.hear({ id: 'kimjong' }, [{ id: 'opening' }]);
+  assert.deepEqual(first.all(), {});
+  assert.deepEqual(first.heard(), new Set(['kimjong/opening']));
+});
+
+test('도감: 일시적인 저장 실패 중 다른 창에서 저장해도 새 기록 둘 다 남고 만남은 중복되지 않는다', () => {
+  const storage = box();
+  let blocked = true;
+  const album = createAlbum({ ...storage, setItem(key, value) {
+    if (blocked) throw Error('저장 불가');
+    storage.setItem(key, value);
+  } });
+  const state = createBattle(step.battle, officers);
+  album.meet(step.id, state, book.id);
+  assert.deepEqual(album.all().caocao.with, ['caocao/xiaopei']);
+  createAlbum(storage).grow({ guanyu: { level: 25 } });
+  blocked = false;
+  album.meet(step.id, state, book.id);
+  const restored = createAlbum(storage).all();
+  assert.equal(restored.guanyu.ally, 25);
+  assert.deepEqual(restored.caocao.with, ['caocao/xiaopei']);
 });
 
 test('도감: 모든 열전의 장수마다 상세 정보가 빈칸 없이 나온다', () => {

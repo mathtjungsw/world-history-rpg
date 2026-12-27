@@ -10,10 +10,10 @@ import { createVault, dailyBackup } from './backup.js';
 import { backupMenu } from './ui/backup-menu.js';
 import { fillArt, portraitName } from './art/index.js';
 import { describeReport } from './battle/events.js';
-import { asMine, guestsIn, joinedRoster, withGuests } from './battle/muster.js';
+import { asMine, joinedRoster, withGuests } from './battle/muster.js';
 import { appearances, createAlbum, listAlbum, listTold, tales } from './album.js';
 import { createCollection } from './collection.js';
-import { SLOTS, bestRecords, catchUp, createSave, isWon } from './save.js';
+import { SLOTS, bestRecords, catchUp, createSave, isWon, ownedParty, retrySnapshot } from './save.js';
 import { skipShelf } from './shelf.js';
 import { createBattleScreen } from './ui/battle-screen.js';
 import { regionOf, showRegion, showTimeline, showWorld } from './ui/atlas.js';
@@ -34,7 +34,10 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   warning.hidden = true;
   warning.textContent = '저장 실패 · 창을 닫기 전에 백업하기';
   body.append(warning);
-  const vault = createVault(raw, chronicles, count => { warning.hidden = !count; });
+  const vault = createVault(raw, chronicles, (count, conflict) => {
+    warning.hidden = !count && !conflict;
+    warning.textContent = conflict ? '다른 창에서 기록 변경 · 저장 관리' : '저장 실패 · 창을 닫기 전에 백업하기';
+  });
   const { storage } = vault;
   try { vault.recover(); } catch {
     menu.title.textContent = '복구 대기 중';
@@ -44,6 +47,9 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     menu.dialog.showModal();
     return;
   }
+  window.addEventListener('storage', e => {
+    if (raw && e.storageArea === raw) vault.externalChange(e);
+  });
   const backups = backupMenu(vault, showMenu, () => menu.dialog.close(), updater.reload, dailyBackup(vault));
   warning.onclick = () => backups();
   window.addEventListener('beforeunload', e => {
@@ -90,7 +96,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     }
   }
   // 끝까지 본 열전의 이야기는 모두 읽은 것으로 본다.
-  for (const one of books) if (collection.all()[one.id]) album.hear(one, one.steps);
+  const recruited = collection.all();
+  for (const one of books) if (recruited[one.id]) album.hear(one, one.steps);
   let atHome = false; // 처음 화면이 보이는 중인지
 
   const portrait = ({ id, side }) => portraitName({ officer: id, side });
@@ -114,11 +121,14 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   // 전투 하나를 이길 때까지 한다. heroIsMine: 그 열전의 주인공이 내 장수인지
   async function fight(step, battleData, heroIsMine) {
     // 하던 전투를 이어서 할 때는 그 전투를 시작할 때의 내 장수를 그대로 쓴다.
-    if (!book.progress.battle || !book.progress.mine) keep({ mine: collection.all() });
-    const { mine, records } = book.progress;
-    const data = withGuests(battleData, officers, mine);
+    const { records } = book.progress;
+    const owned = collection.all();
+    const data = withGuests(battleData, officers, book.progress.battle && book.progress.mine || owned);
+    const hero = heroIsMine && book.id;
+    const mine = retrySnapshot(book.progress, data, hero, owned);
+    keep({ mine });
     // 내 장수의 레벨은 따로 모으고, 나머지 장수의 레벨은 그 열전의 진행에 남긴다.
-    const mineIn = (roster) => ({ ...guestsIn(data, roster), ...(heroIsMine && roster[book.id] && { [book.id]: roster[book.id] }) });
+    const mineIn = (roster) => ownedParty(data, hero, roster);
     const joined = joinedRoster(data, officers, book.progress.roster);
     if (heroIsMine) delete joined[book.id];
     const grown = { ...joined, ...mineIn(mine) };
@@ -126,7 +136,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       const own = mineIn(roster);
       collection.grow(own);
       album.grow(roster);
-      return { battle: null, roster: { ...joined, ...book.progress.roster, ...Object.fromEntries(Object.entries(roster).filter(([id]) => !own[id])) } };
+      return { battle: null, mine: { ...book.progress.mine, ...own },
+        roster: { ...joined, ...book.progress.roster, ...Object.fromEntries(Object.entries(roster).filter(([id]) => !own[id])) } };
     };
     const backdrop = fields[book.id]?.[step.id];
     await battle.play({...data, backdrop, campaign:book.id}, {
@@ -138,9 +149,10 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       },
       choose: (before, currentRoster) => {
         showScreen('muster');
-        return muster.pick(data, currentRoster, mine, before);
+        return muster.pick(data, currentRoster, book.progress.mine, before);
       },
-      onSave: (state) => keep({ battle: state }),
+      // 이동을 취소할 수 있는 동안에도 수동 칸에는 이 창에서 마지막으로 마친 행동까지만 저장한다.
+      onSave: (state) => keep({ battle: structuredClone(state) }),
       onLose: (gained) => keep(learn(gained)),
       onWin: ({ roster, ...report }) => {
         const won = book.isFree ? bestRecords(records, { [step.id]: report }) : { ...records, [step.id]: report };
@@ -186,8 +198,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   }
 
   // 끝낸 열전의 전투 하나를 다시 한다. 졌던 전투를 다시 고르면 함께 싸운 장수의 레벨도 이어진다.
-  async function beginFree(one, step) {
-    const now = freeOf(one);
+  async function beginFree(one, step, now) {
     book = one.free;
     book.progress = now;
     if (now.step !== step.id) keep({ step: step.id, battle: null, roster: {} });
@@ -322,7 +333,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       const [story, free] = [latest(one), freeOf(one)];
       return [
         ...(stepOf(one, story) ? [{ one, saved: story, run: () => begin(one, story) }] : []),
-        ...(stepOf(one, free) ? [{ one, saved: free, run: () => beginFree(one, stepOf(one, free)) }] : []),
+        ...(stepOf(one.free, free) ? [{ one: one.free, saved: free, run: () => beginFree(one, stepOf(one.free, free), free) }] : []),
       ];
     }).sort((a, b) => (b.saved.savedAt ?? 0) - (a.saved.savedAt ?? 0));
     const owned = collection.all();
@@ -365,7 +376,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     places ??= appearances(books, officers);
     const owned = collection.all();
     told ??= tales(books, new Set(Object.keys(bios).filter((id) => !officers[id])));
-    const list = [...listAlbum(album.all(), owned, places), ...listTold(album.heard(), told, people)];
+    const list = [...listAlbum(album.all(), owned, places, books), ...listTold(album.heard(), told, people)];
     const pending = books.filter(book => !owned[book.id]).map(book => ({
       id: book.id, name: book.name, side: book.side, book, seen: [], pending: true,
     }));
@@ -525,7 +536,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
           sure: going ? '하던 진행을 지우고 처음부터' : '',
           run: () => begin(one, { step: one.steps[0].id, battle: null, records: {}, roster: {}, ...(mine && { again: true }) }),
         },
-        { label: '불러오기', disabled: !SLOTS.some((slot) => one.save.load(slot)), run: () => showLoad(one, () => menu.dialog.close()) },
+        { label: '불러오기', disabled: !SLOTS.some((slot) => one.save.load(slot)), run: () => showLoad(one, going, () => menu.dialog.close()) },
         { label: '뒤로', back: true, run: back },
       ],
     });
@@ -554,7 +565,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
             primary: paused,
             context: one.name + ' 편',
             sure: now.battle && !paused ? '하던 전투를 그만두고 이 전투 하기' : '',
-            run: () => beginFree(one, step),
+            run: () => beginFree(one, step, now),
           };
         }),
         { label: '뒤로', back: true, run: () => showBook(one) },
@@ -625,7 +636,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     showMenu('메뉴', [book.name + ' 편 · ' + placeOf(book,book.progress), message].filter(Boolean).join('\n'), [
       ...(book.isFree ? [{ label: '전투 목록으로', run: () => { leave(); showFree(one); } }] : [
         { label: '저장하기', disabled: !able, run: showSave },
-        { label: '불러오기', disabled: !SLOTS.some((slot) => book.save.load(slot)), run: () => showLoad(book, () => openMenu()) },
+        { label: '불러오기', disabled: !SLOTS.some((slot) => book.save.load(slot)), run: () => showLoad(book, true, () => openMenu()) },
       ]),
       { label: '처음 화면으로', run: () => { leave(); showHome(); } },
       { label: '저장 관리', run: () => backups(() => openMenu()) },
@@ -648,15 +659,14 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
           ...item,
           sure: saved ? `${slot}번에 덮어쓰기` : '',
           // 자동 저장에 실패한 경우에도 현재 창에 보관한 마지막 행동을 쓴다.
-          run: () => openMenu(save.store(save.load(), slot) ? `${slot}번에 저장했어요.` : '저장하지 못했어요. 브라우저의 저장 공간을 확인해 주세요.'),
+          run: () => openMenu(save.store(book.progress, slot) ? `${slot}번에 저장했어요.` : '저장하지 못했어요. 다른 창의 변경과 저장 공간을 확인해 주세요.'),
         };
       }),
       { label: '뒤로', back: true, run: () => openMenu() },
     ]);
   }
 
-  function showLoad(one, back) {
-    const going = Boolean(stepOf(one, latest(one)));
+  function showLoad(one, going, back) {
     showMenu('불러오기', one.name + ' 편 · 불러올 기록을 선택하세요.', [
       ...SLOTS.map((slot) => {
         const { saved, ...item } = slotItem(one, slot);

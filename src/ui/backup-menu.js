@@ -87,22 +87,26 @@ export function backupMenu(vault, show, close, reload, daily) {
     let old;
     try { old = vault.previous(); } catch { /* 백업 내보내기는 계속 제공한다. */ }
     const dirty = vault.dirty();
+    const changed = vault.conflict();
     show('저장 관리', [
       note || '진행과 수동 저장, 도감, 내 장수를 한 파일에 보관해요. 다른 기기에서도 불러올 수 있어요.',
-      dirty ? '기기에 저장하지 못한 진행이 있어요. 창을 닫기 전에 파일로 보관하세요.' : '',
+      changed ? '다른 창에서 기록을 바꿨어요. 이전 진행으로 덮어쓰지 않았어요. 이 창의 진행을 보관하려면 먼저 백업 파일을 받고 게임을 다시 열어 주세요.'
+        : dirty ? '기기에 저장하지 못한 진행이 있어요. 창을 닫기 전에 파일로 보관하세요.' : '',
     ].filter(Boolean).join('\n\n'), [
       { label: '백업 파일 받기', primary: true, run: download },
-      ...(dirty ? [{ label: '기기에 다시 저장', run() { vault.retry(); open(vault.dirty() ? '' : '기기에 저장했어요.'); } }] : []),
-      { label: '파일에서 복원', disabled: dirty, run: choose },
-      ...(copy ? [{
-        label: '자동 백업 불러오기', detail: date.format(copy.time), disabled: dirty,
-        run() { try { preview(copy); } catch { open(error); } },
-      }] : []),
-      ...(old && Object.keys(old.entries).length ? [{
-        label: '복원 직전으로 되돌리기', detail: date.format(old.time), disabled: dirty,
-        run() { try { preview(old); } catch { open(error); } },
-      }] : []),
-      { label: '게임 데이터 초기화', detail: '초기화 전에 반드시 백업하세요.', danger: true, run: confirmReset },
+      ...(changed ? [{ label: '다시 열기', sure: '이 창의 미저장 진행을 닫고 다시 열기', run: reload }] : [
+        ...(dirty ? [{ label: '기기에 다시 저장', run() { vault.retry(); open(vault.dirty() ? '' : '기기에 저장했어요.'); } }] : []),
+        { label: '파일에서 복원', disabled: dirty, run: choose },
+        ...(copy ? [{
+          label: '자동 백업 불러오기', detail: date.format(copy.time), disabled: dirty,
+          run() { try { preview(copy); } catch { open(error); } },
+        }] : []),
+        ...(old && Object.keys(old.entries).length ? [{
+          label: '복원 직전으로 되돌리기', detail: date.format(old.time), disabled: dirty,
+          run() { try { preview(old); } catch { open(error); } },
+        }] : []),
+        { label: '게임 데이터 초기화', detail: '초기화 전에 반드시 백업하세요.', danger: true, run: confirmReset },
+      ]),
       parent ? { label: '뒤로', back: true, run: parent } : { label: '닫기', run: close },
     ]);
   }

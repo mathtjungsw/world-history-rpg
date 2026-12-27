@@ -15,30 +15,59 @@ const isMet = (one) => Boolean(one) && ['ally', 'foe'].every((key) => Number.isI
 export function createAlbum(storage) {
   let met = {};
   let heard = new Set();
-  let stored = '';
-  try {
-    stored = storage.getItem(KEY);
-    const saved = JSON.parse(stored);
-    if (saved?.version === VERSION) {
-      met = Object.fromEntries(Object.entries(saved.officers).filter(([, one]) => isMet(one)));
-      heard = new Set([saved.heard ?? []].flat().filter((id) => typeof id === 'string'));
+  let stored = null;
+  const pending = new Map();
+  const stories = new Set();
+
+  function readLatest() {
+    try {
+      const text = storage.getItem(KEY) ?? null;
+      if (text !== stored) {
+        const saved = text === null ? { version: VERSION, officers: {} } : JSON.parse(text);
+        if (saved?.version !== VERSION || !saved.officers || typeof saved.officers !== 'object' || Array.isArray(saved.officers)) return false;
+        met = Object.fromEntries(Object.entries(saved.officers).filter(([, one]) => isMet(one)));
+        heard = new Set([saved.heard ?? []].flat().filter((id) => typeof id === 'string'));
+        stored = text;
+      }
+      return true;
+    } catch {
+      return false;
     }
-  } catch {
-    // 저장이 없거나 깨졌으면 빈 채로 시작한다.
+  }
+
+  // 다른 창에서 쌓은 기록 위에 이 창의 새 만남과 성장만 보탠다.
+  // 기기에 저장하지 못한 동안에도 이번 창에서는 새 기록을 볼 수 있다.
+  function refresh() {
+    const readable = readLatest();
+    for (const [id, added] of pending) {
+      const one = (met[id] ??= blank());
+      for (const side of ['ally', 'foe']) one[side] = Math.max(one[side], added[side]);
+      for (const key of ['with', 'against']) {
+        for (const step of added[key]) if (!one[key].includes(step)) one[key].push(step);
+      }
+    }
+    for (const id of stories) heard.add(id);
+    return readable;
   }
 
   function note(officer, mine, level, step) {
-    const one = (met[officer] ??= blank());
+    if (!pending.has(officer)) pending.set(officer, blank());
+    const one = pending.get(officer);
     const [best, list] = mine ? ['ally', one.with] : ['foe', one.against];
     one[best] = Math.max(one[best], level);
     if (step && !list.includes(step)) list.push(step);
   }
+  function readStories(book, steps) {
+    for (const { id, battle } of steps) if (!battle) stories.add(`${book.id}/${id}`);
+  }
   function keep() {
+    if (!refresh()) return;
     const next = JSON.stringify({ version: VERSION, officers: met, heard: [...heard] });
-    if (next === stored) return;
-    stored = next;
     try {
-      storage.setItem(KEY, next);
+      if (next !== stored) storage.setItem(KEY, next);
+      stored = next;
+      pending.clear();
+      stories.clear();
     } catch {
       // 저장하지 못해도 게임은 계속한다.
     }
@@ -46,11 +75,17 @@ export function createAlbum(storage) {
   const grown = (roster = {}) => Object.entries(roster).forEach(([officer, { level }]) => note(officer, true, level));
 
   return {
-    all: () => structuredClone(met),
-    heard: () => new Set(heard),
+    all() {
+      refresh();
+      return structuredClone(met);
+    },
+    heard() {
+      refresh();
+      return new Set(heard);
+    },
     // 이야기를 읽었다. steps: 그 열전에서 읽은 차례들
     hear(book, steps) {
-      for (const { id, battle } of steps) if (!battle) heard.add(`${book.id}/${id}`);
+      readStories(book, steps);
       keep();
     },
     // 전투를 시작할 때 나온 장수를 적는다.
@@ -67,7 +102,7 @@ export function createAlbum(storage) {
     recall(book, officers, saved) {
       const { steps } = book;
       const at = steps.findIndex(({ id }) => id === saved.step);
-      this.hear(book, saved.step === 'end' ? steps : steps.slice(0, at + 1));
+      readStories(book, saved.step === 'end' ? steps : steps.slice(0, at + 1));
       for (const { id, battle } of everyStep(book)) {
         if (!battle || !(saved.records?.[id] || (saved.step === id && saved.battle))) continue;
         for (const { officer, side, level } of battle.units) {
@@ -105,19 +140,24 @@ export function sayingOf(officer, places) {
 }
 
 // 도감에 실을 장수. 처음 만난 열전 순서로 늘어놓고, 가진 장수는 전투에 나오지 않았어도 싣는다.
-export function listAlbum(met, owned, places) {
-  const ids = [...new Set([...Object.keys(owned), ...Object.keys(met)])].filter((id) => places[id]);
+export function listAlbum(met, owned, places, books = []) {
+  // 이야기 전용 주인공도 영입하면 자기 열전에 싣는다. 전투 이력은 따로 남긴다.
+  const home = new Map(books.filter(book => owned[book.id]).map(book => [book.id, book]));
+  const ids = [...new Set([...Object.keys(owned), ...Object.keys(met)])].filter(id => home.has(id) || Object.hasOwn(places, id));
   return ids.map((id) => {
     const one = met[id] ?? blank();
-    const seen = places[id].filter(({ book, step, mine }) => {
+    const battles = places[id] ?? [];
+    const seen = battles.filter(({ book, step, mine }) => {
       const history = mine ? one.with : one.against;
       if (history.includes(book.id + '/' + step)) return true;
       // 구버전은 같은 장수·진영·전투 ID가 여러 열전에 있을 수 있다.
       // 원본은 두고, 출처가 모호한 항목은 저장에서 복원된 만남만 보여 준다.
-      return history.includes(step) && !places[id].some(other =>
+      return history.includes(step) && !battles.some(other =>
         other.mine === mine && other.step === step && other.book.id !== book.id);
     });
-    const first = (owned[id] && places[id].find(({ book }) => book.id === id)) || seen[0] || places[id].find(({ mine }) => mine) || places[id][0];
+    const own = home.get(id);
+    const first = (owned[id] && battles.find(({ book }) => book.id === id)) || (own && { book: own, side: own.side })
+      || seen[0] || battles.find(({ mine }) => mine) || battles[0];
     return { id, owned: Boolean(owned[id]), ally: one.ally > 0, foe: one.foe > 0, level: owned[id]?.level ?? (one.ally || one.foe || 1), allyLevel: one.ally, foeLevel: one.foe, book: first.book, side: first.side, data: first.data, seen };
   });
 }

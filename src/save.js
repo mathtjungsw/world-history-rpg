@@ -1,10 +1,30 @@
-import { joinedRoster } from './battle/muster.js';
+import { guestsIn, joinedRoster } from './battle/muster.js';
 import { createBattle, placeDefenders } from './battle/state.js';
 // 진행 상황 저장. 저장할 수 없는 환경에서도 게임은 계속된다.
 const VERSION = 1;
 
 // 직접 저장하는 칸
 export const SLOTS = [1, 2, 3];
+
+// 열전 안의 동료와 다른 열전에서 데려온 내 장수는 서로 다른 성장 기록을 쓴다.
+export function ownedParty(data, hero, roster) {
+  return { ...guestsIn(data, roster), ...(hero && roster[hero] && { [hero]: roster[hero] }) };
+}
+
+// 구버전은 패배 뒤 바로 재도전하면 이전 시도의 명단을 저장했다.
+// 같은 출전자의 시작 레벨과 영입 기록이 일치할 때만 보완한다. 전장 대조는 그대로 거친다.
+export function retrySnapshot(progress, data, hero, owned) {
+  const { battle, mine } = progress;
+  if (!battle || !mine) return owned;
+  if (!Array.isArray(battle.start)) return mine;
+  const next = { ...mine };
+  const party = ownedParty(data, hero, mine);
+  for (const start of battle.start) {
+    const id = start?.id;
+    if (party[id]?.level < start?.level && owned[id]?.level === start.level) next[id] = owned[id];
+  }
+  return next;
+}
 
 // slot을 주지 않으면 저절로 저장되는 자리를 쓴다.
 export function createSave(storage, key) {

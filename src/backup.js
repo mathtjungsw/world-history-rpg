@@ -55,18 +55,48 @@ export function createVault(raw, books, notify = () => {}) {
     for (const suffix of ['', '-free', ...SLOTS.map(n => '-slot' + n)]) keys.set(book.saveKey + suffix, book);
   }
   const pending = new Map();
+  // 한 창이 마지막으로 열거나 저장한 원본과 비교한다. 파일 미리보기는 기준을 바꾸지 않는다.
+  const observed = new Map();
+  const conflicts = new Set();
+  let replaced = false;
+  const conflict = () => replaced || conflicts.size > 0;
+  const signal = () => notify(pending.size, conflict());
+  function externalChange({ key, newValue }) {
+    // 다른 창이 전체 복원·초기화를 시작하면 구버전 메모리로 다시 쓰지 않는다.
+    if (key === RESTORING || key === null || (keys.has(key) && newValue === null)) {
+      replaced = true;
+      signal();
+    }
+  }
   const storage = {
-    getItem: key => pending.get(key) ?? raw?.getItem(key) ?? null,
+    getItem(key) {
+      if (pending.has(key)) return pending.get(key);
+      const text = raw?.getItem(key) ?? null;
+      if (keys.has(key)) observed.set(key, text);
+      return text;
+    },
     removeItem: key => raw.removeItem(key),
     setItem(key, text) {
+      const tracked = keys.has(key);
+      const slot = /-slot[123]$/.test(key);
       try {
+        if (tracked && raw) {
+          const current = raw.getItem(key);
+          if (!observed.has(key)) observed.set(key, current);
+          if (replaced || raw.getItem(RESTORING) || current !== observed.get(key)) {
+            if (!slot) conflicts.add(key);
+            throw Error('changed');
+          }
+        }
         raw.setItem(key, text);
-        if (pending.delete(key)) notify(pending.size);
+        if (tracked) observed.set(key, text);
+        conflicts.delete(key);
+        if (pending.delete(key)) signal();
       } catch (e) {
         // 수동 칸은 실패하면 직전 파일을 그대로 둔다. 자동 기록만 현재 창에 보관한다.
-        if (keys.has(key) && !/-slot[123]$/.test(key)) {
+        if (tracked && !slot) {
           pending.set(key, text);
-          notify(pending.size);
+          signal();
         }
         throw e;
       }
@@ -92,7 +122,7 @@ export function createVault(raw, books, notify = () => {}) {
   function snapshot() {
     const entries = {};
     for (const key of keys.keys()) {
-      const text = storage.getItem(key);
+      const text = pending.get(key) ?? raw?.getItem(key);
       if (text != null) entries[key] = text;
     }
     return { format: FORMAT, time: Date.now(), entries };
@@ -134,7 +164,7 @@ export function createVault(raw, books, notify = () => {}) {
   }
   function restore(data, expected) {
     inspect(data);
-    if (pending.size || !Object.keys(data.entries).length) throw Error('unsafe');
+    if (conflict() || pending.size || !Object.keys(data.entries).length) throw Error('unsafe');
     const old = snapshot();
     inspect(old);
     if (JSON.stringify(expected.entries) !== JSON.stringify(old.entries)) throw Error('changed');
@@ -151,6 +181,7 @@ export function createVault(raw, books, notify = () => {}) {
     try {
       apply(data.entries);
       raw.removeItem(RESTORING);
+      observed.clear();
     } catch (e) {
       recover();
       if (prior == null) raw.removeItem(BEFORE);
@@ -169,7 +200,7 @@ export function createVault(raw, books, notify = () => {}) {
   }
   let resetting = false;
   async function reset(expected, clearCopy = clearDaily) {
-    if (resetting || raw?.getItem(RESTORING)) throw Error('busy');
+    if (conflict() || resetting || raw?.getItem(RESTORING)) throw Error('busy');
     resetting = true;
     const removed = [];
     try {
@@ -183,7 +214,8 @@ export function createVault(raw, books, notify = () => {}) {
         }
       });
       pending.clear();
-      notify(0);
+      observed.clear();
+      signal();
     } catch (e) {
       for (const [k, value] of removed) if (raw.getItem(k) === null) raw.setItem(k, value);
       throw e;
@@ -192,7 +224,7 @@ export function createVault(raw, books, notify = () => {}) {
     }
   }
   return { storage, snapshot, inspect, pack, unpack, previous, restore, recover, resetState, reset,
-    dirty: () => pending.size > 0,
+    dirty: () => pending.size > 0, conflict, externalChange,
     retry() {
       for (const [key, value] of pending) {
         try { storage.setItem(key, value); } catch { /* 경고 유지 */ }
