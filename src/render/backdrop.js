@@ -1,3 +1,4 @@
+import { paintField } from './fields.js';
 // 격자와 부대 아래에 두는 각색 배경. 전투 난수나 저장 상태를 쓰지 않는다.
 const size = 48;
 const layers = new WeakMap();
@@ -102,7 +103,7 @@ function islands(ctx,rows) {
 }
 
 export function drawBackdrop(ctx,camera,battle,style) {
-  const reverse=battle.turn>=style.reverseTurn;
+  const reverse=battle.turn>=(style.reverseTurn ?? style.ignite);
   let layer=layers.get(battle);
   if (!layer || layer.reverse!==reverse || layer.style!==style) {
     const canvas=document.createElement('canvas');
@@ -110,7 +111,8 @@ export function drawBackdrop(ctx,camera,battle,style) {
     canvas.height=battle.rows.length*size;
     const brush=canvas.getContext('2d');
     if(style.kind==='strait') strait(brush,battle.rows,reverse);
-    if(style.kind==='islands') islands(brush,battle.rows);
+    else if(style.kind==='islands') islands(brush,battle.rows);
+    else paintField(brush,battle.rows,style,reverse,mask,noise,size);
     layers.set(battle,layer={canvas,reverse,style});
   }
   const {originX,originY,tile,cols,rows}=camera;

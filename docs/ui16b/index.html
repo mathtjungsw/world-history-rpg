@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세계사 열전 · 역사 전장 12장면</title>
+<style>
+body{margin:auto;max-width:520px;background:#0e1626;color:#ffe3ad;text-align:center;font:16px system-ui}
+h1{font-size:19px;margin:10px}select,button{background:#263751;color:white;border:1px solid #53647a;border-radius:7px;padding:10px;font:inherit}
+select{max-width:92%;width:330px}nav{margin:8px 0} [aria-pressed=true]{background:#ffda91;color:#241900}
+figure{margin:0;overflow:hidden;position:relative}img{display:block;width:100%}figure.detail{aspect-ratio:390/410}figure.detail img{position:absolute;top:50%;transform:translateY(-50%)}
+p{color:#cad6e4;font-size:14px;margin:10px 16px;line-height:1.6}
+</style>
+<h1>세계사 열전 · 역사 전장 12장면</h1>
+<select aria-label="전장 선택"></select>
+<nav><button id="prev" aria-label="이전 전장">‹</button>
+<button id="old">변경 전</button>
+<button id="after">변경 후</button>
+<button id="next" aria-label="다음 전장">›</button></nav>
+<figure class="detail"><img alt=""></figure>
+<p></p>
+<button id="full">전체 화면 보기</button>
+<p>같은 전투 4턴을 축소해 촬영했습니다. 배경은 게임용 각색이며 이동과 전투 판정은 그대로입니다.</p>
+<script>
+const scenes=[
+['chibi','조조 · 적벽의 불길','강가의 화선과 수면에 번지는 불빛'],
+['redCliff','유비 · 적벽의 동남풍','3턴 화공에 맞춰 불붙는 배'],
+['guanduSiege','조조 · 관도의 토산','토산 위에 세운 망루와 깃발'],
+['wuchao','조조 · 오소의 불길','3턴에 불타는 군량 창고'],
+['changban','조조 · 당양의 장판','다리로 향하는 피란 행렬과 수레'],
+['zhangfeiBridge','유비 · 다리 위의 장비','끊어진 장판교와 피란 행렬'],
+['alps','한니발 · 알프스의 좁은 길','산길을 둘러싼 눈 덮인 봉우리'],
+['cannae','한니발 · 칸나이 전투','평원을 가로지르는 흙먼지'],
+['cannaeRiver','스키피오 · 칸나이를 빠져나온 저녁','저녁빛이 어린 흙먼지'],
+['pyramids','나폴레옹 · 피라미드의 그늘','모래빛 들판과 피라미드 원경'],
+['hougoumont','나폴레옹 · 우구몽 농장','진흙에 패인 수레바퀴 자국과 농가'],
+['laHaye','웰링턴 · 라에생트의 마지막 총알','담장 안의 붉은 지붕과 젖은 길']];
+const select=document.querySelector('select'),img=document.querySelector('img'),get=id=>document.getElementById(id);
+for(const [id,name] of scenes)select.add(new Option(name,id));
+let mode='after';
+function show(){
+ const [id,name,desc]=scenes[select.selectedIndex];
+ img.src=id+'-'+mode+'.png';
+ img.alt=name+' '+get(mode).textContent;
+ document.querySelector('p').textContent=desc;
+ for(const key of ['old','after'])get(key).setAttribute('aria-pressed',String(mode===key));
+}
+select.onchange=show;
+for(const key of ['old','after'])get(key).onclick=()=>{mode=key;show()};
+for(const key of ['prev','next'])get(key).onclick=()=>{
+ select.selectedIndex=(select.selectedIndex+scenes.length+(key==='next'?1:-1))%scenes.length;
+ show();
+};
+get('full').onclick=()=>{get('full').textContent=img.parentNode.classList.toggle('detail')?'전체 화면 보기':'전장만 보기'};
+show();
+</script></html>

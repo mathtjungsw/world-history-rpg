@@ -1,3 +1,4 @@
+import { fields } from './render/fields.js';
 import { interlude, needsInterlude } from './interlude.js';
 import { corps } from './battle/corps.js';
 import { stages, groups, trainingBattle } from './battle/training.js';
@@ -127,7 +128,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       album.grow(roster);
       return { battle: null, roster: { ...joined, ...book.progress.roster, ...Object.fromEntries(Object.entries(roster).filter(([id]) => !own[id])) } };
     };
-    await battle.play(data, {
+    const backdrop = fields[book.id]?.[step.id];
+    await battle.play(backdrop ? {...data, backdrop} : data, {
       saved: book.progress.battle,
       roster: grown,
       onOpen: (state) => {
