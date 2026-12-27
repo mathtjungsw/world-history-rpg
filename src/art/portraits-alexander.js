@@ -308,7 +308,7 @@ export const ALEXANDER = {
   pythia: make({ body: 'plain', skin: INK.pale, hair: INK.iron, style: 'long', face: { wide: 18, jaw: 8 }, look: { brow: 0, open: 3, thick: 1, lash: true }, hat: 'laurel' }),
   ada: make({ body: 'persian', hair: INK.iron, style: 'long', face: { wide: 20, jaw: 9 }, look: { brow: 0.2, open: 4, thick: 2, lash: true, mouth: 'smile' }, hat: 'diadem', extra: ['earrings'] }),
   sisygambis: make({ body: 'persian', hair: INK.silver, style: 'short', face: { wide: 18, jaw: 8 }, look: { brow: 0, open: 3, thick: 1, lash: true }, hat: 'veil', extra: ['earrings', 'wrinkles'] }),
-  tutor: make({ body: 'himation', hair: INK.silver, whisker: 'full', long: 8, style: 'none', face: { wide: 22, jaw: 12 }, look: { brow: -1, open: 4, thick: 3, mouth: 'smile' }, extra: ['wrinkles'], hat: 'petasos' }),
+  alexanderTutor: make({ body: 'himation', hair: INK.silver, whisker: 'full', long: 8, style: 'none', face: { wide: 22, jaw: 12 }, look: { brow: -1, open: 4, thick: 3, mouth: 'smile' }, extra: ['wrinkles'], hat: 'petasos' }),
   thais: make({ body: 'plain', skin: INK.pale, hair: INK.leather, style: 'curls', face: { wide: 18, jaw: 7 }, look: { brow: 1.2, open: 5, thick: 1, lash: true, mouth: 'smile' }, hat: 'ivy', extra: ['torch'] }),
   roxane: make({ body: 'fur', hair: INK.hair, style: 'long', skin: INK.pale, face: { wide: 18, jaw: 7 }, look: { brow: 0.6, open: 5, thick: 1, lash: true, mouth: 'smile' }, hat: 'veil', extra: ['earrings'] }),
   taxiles: make({ body: 'indian', skin: INK.tan, hair: INK.iron, whisker: 'full', long: 10, look: { brow: -0.4, open: 3, thick: 3, mouth: 'smile' }, hat: 'crownTurban', extra: ['earrings'] }),

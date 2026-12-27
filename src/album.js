@@ -2,7 +2,7 @@ import { everyStep } from './shelf.js';
 
 // 장수 도감. 우리 편으로 함께 싸웠거나 적으로 만난 장수를 모든 열전에 걸쳐 적어 둔다.
 // 한 사람은 { ally, foe, with, against } 꼴이다.
-// ally, foe: 우리 편일 때와 적일 때의 가장 높은 레벨(없으면 0), with, against: 그 전투들의 id
+// ally, foe: 우리 편일 때와 적일 때의 가장 높은 레벨(없으면 0), with, against: 열전/전투 키(구버전은 전투 id)
 // 이야기에만 나오는 사람은 읽은 이야기(heard)에서 찾는다. 이야기 하나는 '열전/이야기' 꼴로 적는다.
 const KEY = 'yeoljeon-album';
 const VERSION = 1;
@@ -54,8 +54,8 @@ export function createAlbum(storage) {
       keep();
     },
     // 전투를 시작할 때 나온 장수를 적는다.
-    meet(step, { units, sides }) {
-      for (const { officer, general, side, level } of units) if (general) note(officer, side === sides[0], level, step);
+    meet(step, { units, sides }, bookId) {
+      for (const { officer, general, side, level } of units) if (general) note(officer, side === sides[0], level, bookId ? bookId + '/' + step : step);
       keep();
     },
     // 전투를 마친 우리 편의 레벨. roster: { 장수: { level } }
@@ -71,7 +71,7 @@ export function createAlbum(storage) {
       for (const { id, battle } of everyStep(book)) {
         if (!battle || !(saved.records?.[id] || (saved.step === id && saved.battle))) continue;
         for (const { officer, side, level } of battle.units) {
-          if (!officers[officer].soldier) note(officer, side === battle.sides[0], level ?? officers[officer].level ?? 1, id);
+          if (!officers[officer].soldier) note(officer, side === battle.sides[0], level ?? officers[officer].level ?? 1, book.id + '/' + id);
         }
       }
       grown(saved.roster);
@@ -109,7 +109,14 @@ export function listAlbum(met, owned, places) {
   const ids = [...new Set([...Object.keys(owned), ...Object.keys(met)])].filter((id) => places[id]);
   return ids.map((id) => {
     const one = met[id] ?? blank();
-    const seen = places[id].filter(({ step, mine }) => (mine ? one.with : one.against).includes(step));
+    const seen = places[id].filter(({ book, step, mine }) => {
+      const history = mine ? one.with : one.against;
+      if (history.includes(book.id + '/' + step)) return true;
+      // 구버전은 같은 장수·진영·전투 ID가 여러 열전에 있을 수 있다.
+      // 원본은 두고, 출처가 모호한 항목은 저장에서 복원된 만남만 보여 준다.
+      return history.includes(step) && !places[id].some(other =>
+        other.mine === mine && other.step === step && other.book.id !== book.id);
+    });
     const first = (owned[id] && places[id].find(({ book }) => book.id === id)) || seen[0] || places[id].find(({ mine }) => mine) || places[id][0];
     return { id, owned: Boolean(owned[id]), ally: one.ally > 0, foe: one.foe > 0, level: owned[id]?.level ?? (one.ally || one.foe || 1), allyLevel: one.ally, foeLevel: one.foe, book: first.book, side: first.side, data: first.data, seen };
   });

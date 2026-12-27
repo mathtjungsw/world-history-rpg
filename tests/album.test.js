@@ -3,6 +3,7 @@ import test from 'node:test';
 import { bios } from '../data/bios.js';
 import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
+import { PORTRAITS } from '../src/art/portraits.js';
 import { people } from '../data/people.js';
 import { appearances, createAlbum, listAlbum, listTold, tales } from '../src/album.js';
 import { everyStep } from '../src/shelf.js';
@@ -56,7 +57,7 @@ test('도감: 예전 저장에서 만난 장수를 찾고, 레벨은 내려가�
   const met = album.all();
   assert.equal(met.dianwei.ally, 80);
   assert.deepEqual(met.dianwei.with, []);
-  assert.deepEqual([met.caocao.with, met.zhangfei.against], [['xiaopei'], ['xiaopei']]);
+  assert.deepEqual([met.caocao.with, met.zhangfei.against], [['caocao/xiaopei'], ['caocao/xiaopei']]);
   assert.equal(met.lvbu, undefined);
   album.grow({ dianwei: { level: 95, exp: 0 } });
   assert.equal(album.all().dianwei.ally, 95);
@@ -157,4 +158,31 @@ test('도감은 영입 레벨과 다음 승급을 보여 주며 기존 병종과
   assert.match(facts['승급'][0], /중보병.*근위보병.*1레벨 남음/);
   assert.equal(facts['승급'][1], '보병 (1) → 중보병 (20) → 근위보병 (50)');
   for (const query of ['보병','중보병']) assert.deepEqual(findPeople(list, officers, query),list);
+});
+
+test('다른 열전의 같은 전투 ID로 도감 기록이 번지지 않는다',()=>{
+  const storage=box();
+  const group=places.caocao.filter(p=>p.step==='xiapiHill');
+  const origin=group.find(p=>p.book.id==='liubei');
+  assert.ok(group.some(p=>p.book.id==='guanyu' && p.mine===origin.mine));
+  const state=createBattle(origin.data,officers);
+  const album=createAlbum(storage);
+  const seen=()=>listAlbum(createAlbum(storage).all(),{},places)
+    .find(p=>p.id==='caocao').seen.map(p=>p.book.id);
+  album.meet(origin.step,state);
+  assert.deepEqual(seen(),[]);
+  album.meet(origin.step,state,origin.book.id);
+  assert.deepEqual(seen(),['liubei']);
+  album.recall(group.find(p=>p.book.id==='guanyu').book,officers,
+    {step:'xiapiHill',battle:state,records:{},roster:{}});
+  assert.deepEqual(seen(),['liubei','guanyu']);
+});
+
+test('동명이인과 두 선생의 등장 열전, 초상화와 소개를 구분한다',()=>{
+  const expected={alexanderTutor:'alexander',tutor:'saladin',gungyeKang:'wanggeon',gangssi:'yiseonggye'};
+  const stories=tales(books,new Set(Object.keys(expected)));
+  for(const [id,bookId] of Object.entries(expected)){
+    assert.ok(people[id] && bios[id] && PORTRAITS.includes(id),id);
+    assert.deepEqual([...new Set(stories[id].map(p=>p.book.id))],[bookId]);
+  }
 });

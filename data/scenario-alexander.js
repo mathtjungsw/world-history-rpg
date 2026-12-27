@@ -9,6 +9,10 @@ import { ada, babylon, behind, bronze, cloak, cyprus, eagle, fire, helmet, islan
 import { blackRobes, boat, farewell, farthest, hyphasis, kinsmen, likeAKing, massagaEve, oxus, patroklos, riverNights, spear, stain, taxiles, wagons, waterPoured, whiteTunic, wings, worldAfter } from './stories/alexander/east.js';
 import { crown, decoy, hellespont, horse, longing, regent, rumor, sacredBand, sky, sunlight, teacher, timokleia, wedding } from './stories/alexander/rise.js';
 
+// 기존 출전 순서와 저장은 유지하고 추천만 바꾼다.
+const phalanx = at(chaeroneia, 3, -53, 'kleitos perdikkas parmenion eumenes krateros antipatros ptolemaios');
+phalanx.muster.suggest = ['kleitos','perdikkas','eumenes','krateros'];
+
 // 알렉산드로스 편의 순서. id는 저장에 쓰므로 바꾸지 않는다.
 export const steps = built('classic', [
   { id: 'horse', name: '그림자를 무서워한 말', lines: horse },
@@ -16,7 +20,7 @@ export const steps = built('classic', [
   { id: 'regent', name: '왕의 인장', lines: regent },
   { id: 'maidoi', name: '마이도이 원정', battle: at(maidoi, 1, -54.75) },
   { id: 'sacred-band', name: '신성대', lines: sacredBand },
-  { id: 'chaeroneia', name: '카이로네이아 전투', battle: at(chaeroneia, 3, -53, 'kleitos perdikkas parmenion eumenes krateros antipatros ptolemaios') },
+  { id: 'chaeroneia', name: '카이로네이아 전투', battle: phalanx },
   { id: 'wedding', name: '의자에서 의자로', lines: wedding },
   { id: 'crown', name: '스무 살의 왕', lines: crown },
   { id: 'haimos', name: '하이모스 고개 전투', battle: at(haimos, 4, -2.5) },

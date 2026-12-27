@@ -134,7 +134,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       roster: grown,
       onOpen: (state) => {
         showScreen('battle');
-        album.meet(step.id, state);
+        album.meet(step.id, state, book.id);
       },
       choose: (before, currentRoster) => {
         showScreen('muster');

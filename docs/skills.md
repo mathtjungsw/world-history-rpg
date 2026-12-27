@@ -7,7 +7,7 @@
 1. data/chronicles.js의 열전 ID와 data/officers.js의 주인공 ID를 맞춘다. 실제 기록에 해당하는 대사에 from 배열로 자료명을 적고 창작 대사는 각색으로 구분한다.
 2. src/art/portraits.js의 초상화 목록과 src/art/units.js의 전투 도트 목록에 주인공이 있는지 확인한다.
 3. src/battle/roles.js의 assignments에 ID별로 역할, 기술명, 대사를 적는다. rush는 직선 돌파, pincer는 좌우 포위, volley는 일제 사격, snare는 이동 봉쇄, fleet는 함선 포격이다. 아직 배정하지 않은 주인공도 일반 전투가 가능하다.
-4. 새 파일은 sw.js에 등록한다. node --test tests/registration.test.js tests/signature.test.js tests/effects.test.js tests/pwa.test.js 로 확인한다. 별도 판정을 추가했다면 대상·피해·사용 횟수와 예고를 검증한다. 표도 함께 갱신한다.
+4. 새 JS 모듈은 본편에서 import하고 npm run build로 묶는다. 독립 정적 파일만 sw.js 캐시 등록을 검토한다. [열전 제작 안내](authoring.md)의 고증·초상화·기술 목록 갱신 절차도 따른다. node --test tests/registration.test.js tests/signature.test.js tests/effects.test.js tests/pwa.test.js 로 확인한다. 별도 판정을 추가했다면 대상·피해·사용 횟수와 예고를 검증한다. 표도 함께 갱신한다.
 
 ## 지역별 외형
 

@@ -96,7 +96,7 @@ export const island = [
 
 export const cyprus = [
   plut(null, '왕은 모닥불 곁에 앉은 두 사람을 단검으로 쓰러뜨리고, 불붙은 나무를 들고 돌아왔다. 늙은 스승은 살아서 산을 내려왔다.', { scene: 'nightFires' }),
-  adapted('tutor', '보았지? 내가 뭐랬나. 자네는 아킬레우스고, 나는 포이닉스라니까.'),
+  adapted('alexanderTutor', '보았지? 내가 뭐랬나. 자네는 아킬레우스고, 나는 포이닉스라니까.'),
   arrian(null, '시돈으로 돌아오니 페니키아의 배 여든 척이 와 있었다. 이소스의 소식을 들은 키프로스의 왕들도 백이십 척쯤을 이끌고 찾아왔다.', { scene: 'greekShips' }),
   adapted('pnytagoras', '살라미스의 왕 프니타고라스입니다. 예전 일을 덮어 주신다면 제 오단노선으로 갚겠습니다.'),
   arrian(null, '이제 바다에서도 수가 앞섰다. 티로스는 항구 어귀를 배로 틀어막고 나오지 않았다. 싸울 날을 노리면서.', { scene: 'tyre' }),

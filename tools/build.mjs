@@ -14,6 +14,7 @@ const result = await build({
         readFileSync(path,'utf8')].join('\n')}
     })
   }}],
+  logOverride: { 'duplicate-object-key': 'error' },
   entryPoints: ['src/main.js'], bundle: true, write: false, charset: 'utf8',
   format: 'esm', target: 'es2020', minify: true, legalComments: 'inline',
 });

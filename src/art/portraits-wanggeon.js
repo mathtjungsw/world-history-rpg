@@ -199,7 +199,7 @@ export const WANGGEON = {
   ossi: person({ frame: [18, 70, 8], brow: 0.2, open: 6, thick: 1, mouth: 'smile', nose: 10, lash: true, wear: gown(INK.water), hat: (p) => lady(p, INK.cream) }),
   ajitae: person({ skin: F, frame: [18, 73, 8], brow: 2.2, open: 3, thick: 2, mouth: 'smile', nose: 14, lip: 6, under: scroll, wear: round(INK.xia), hat: black(INK.xia) }),
   changgeun: person({ frame: [21, 74, 11], brow: -0.6, open: 5, thick: 2, nose: 13, chin: 9, lip: 5, wear: round(INK.tang), hat: black(INK.tang) }),
-  gangssi: person({ skin: F, frame: [19, 72, 7], brow: 0.8, open: 4, thick: 1, nose: 11, lash: true, wear: gown(INK.rome), hat: (p) => { lady(p, INK.rome); p.paint(shape([[32, 12], [38, -2], [48, -8], [58, -2], [64, 12], [48, 8]], { round: 0.4 }), INK.bronze, { tone: 1 }); } }),
+  gungyeKang: person({ skin: F, frame: [19, 72, 7], brow: 0.8, open: 4, thick: 1, nose: 11, lash: true, wear: gown(INK.rome), hat: (p) => { lady(p, INK.rome); p.paint(shape([[32, 12], [38, -2], [48, -8], [58, -2], [64, 12], [48, 8]], { round: 0.4 }), INK.bronze, { tone: 1 }); } }),
   hamhong: person({ frame: [20, 75, 9], brow: -1, open: 4, thick: 2, mouth: 'frown', nose: 13, chin: 12, lip: 5, hair: INK.silver, under: scroll, wear: round(INK.stone), hat: black(), over: wrinkles }),
   gyeongeum: person({ skin: T, frame: [21, 73, 13], brow: 1, open: 5, thick: 3, nose: 11, beard: 1, lip: 2, wear: plate(INK.leather), hat: worn('wrap') }),
   gwonyeol: person({ frame: [20, 74, 10], brow: 0.6, open: 3, thick: 3, nose: 13, chin: 6, lip: 4, under: scroll, wear: round(INK.leaf), hat: bokdu }),

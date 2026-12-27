@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createAlbum } from '../src/album.js';
 import { createVault } from '../src/backup.js';
 import { createSave } from '../src/save.js';
 import { chronicles } from '../data/chronicles.js';
@@ -150,4 +151,19 @@ test('초기화 확인 후 변경, 자동 백업 삭제 실패, 저장소 오류
   raw.removeItem=k=>{if(k===key+'-slot1')throw Error('blocked');del(k);};
   await assert.rejects(vault.reset(expected,async remove=>remove()),/blocked/);
   assert.equal(vault.resetState(),expected);
+});
+
+
+test('도감 백업은 옛 전투 ID와 열전별 전투 키를 모두 보존한다',async()=>{
+  const from=fixture().vault;
+  const to=fixture().vault;
+  const album=createAlbum(from.storage);
+  const state=createBattle(step.battle,officers);
+  album.meet(step.id,state);
+  album.meet(step.id,state,book.id);
+  const data=await to.unpack(await from.pack(from.snapshot()));
+  to.restore(data,to.snapshot());
+  const restored=createAlbum(to.storage).all();
+  assert.deepEqual(restored,album.all());
+  assert.deepEqual(restored[book.id].with,[step.id,book.id+'/'+step.id]);
 });

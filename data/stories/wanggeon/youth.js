@@ -138,7 +138,7 @@ export const halfBeans = [
 
 export const ladyKang = [
   samguk(null, '궁예의 부인 강씨는 임금이 옳지 못한 일을 많이 하는 것을 보고 얼굴빛을 바로 하고 말렸다.', { scene: 'taebongNight' }),
-  adapted('gangssi', '처음 군사를 일으키실 때, 당신은 밥 한 그릇도 군사들과 나누어 드셨습니다. 그분은 어디로 가셨습니까.'),
+  adapted('gungyeKang', '처음 군사를 일으키실 때, 당신은 밥 한 그릇도 군사들과 나누어 드셨습니다. 그분은 어디로 가셨습니까.'),
   samguk(null, '궁예는 듣지 않고 오히려 부인을 의심했다. 부인과 두 아들이 그의 손에 죽었다. 그 뒤로 의심과 노여움이 더해져 죄 없이 죽는 사람이 끊이지 않았다.'),
   adapted('wanggeon', '바른말을 한 사람이 죽었다. 이제 이 나라에서 누가 입을 열겠는가.'),
 ];
