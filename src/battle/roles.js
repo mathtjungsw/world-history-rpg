@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "tupacInca": [
+    "pincer",
+    "산길협공",
+    "양쪽 능선에 신호를 보내라!"
+  ],
     "leonidas": [
     "rush",
     "밀집창진",

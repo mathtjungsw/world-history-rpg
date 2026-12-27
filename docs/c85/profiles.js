@@ -2,7 +2,7 @@
 // ids | tradition | weapon | dress | headdress | cloth | source | scope | caption
 export const rows=`
 itzcoatl|메시카 · 테노치티틀란|mac|cotton|feather|178175|az|유형|목재에 흑요석 날을 끼운 마쿠아우이틀과 누비 면갑. 깃과 원형 방패 문양은 창작이다.
-pachacuti|잉카|mace|quilt|band|ae4230|inca2 inca|유물|청동 곤봉 머리와 누빈 옷, 나무 방패를 조합했다. 곤봉은 장식 세부를 단순화했다.
+pachacuti tupacInca|잉카|mace|quilt|band|ae4230|inca2 inca|유물|청동 곤봉 머리와 누빈 옷, 나무 방패를 조합했다. 곤봉은 장식 세부를 단순화했다.
 frederick|18세기 프로이센|gun|coat|tricorne|203d69|gun|추정|짙은 청색 군복과 삼각모, 머스킷을 사용했다.
 nader|아프샤르 왕조|gun|cloth|cap|ac3831|islam|추정|총과 천으로 된 겉옷을 조합했다. 모자와 색은 각색이다.
 washington|북미 대륙군|gun|coat|tricorne|274c79|us|유형|머스킷과 군복을 입은 대륙군 보병. 부대마다 달랐던 피복을 한 가지로 줄였다.

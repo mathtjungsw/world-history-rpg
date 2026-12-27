@@ -5176,6 +5176,7 @@ export const officers = {
   kitaMansa: { name: '키타의 왕', type: 'archer', troops: 1040, attack: 92, defense: 87, intellect: 78, tactics: { fire: 1 }, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
   kitaKeeper: { name: '키타의 산지기', type: 'spear', troops: 1110, attack: 91, defense: 91, intellect: 68, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
   // 파차쿠티 편. 능력치와 병과는 게임용 각색이다. 안데스에는 말이 없어 기병이 없고, 활 자리의 장수는 돌팔매를 던진다.
+  tupacInca: { name: '투팍 잉카 유팡키', type: 'infantry', troops: 1080, attack: 91, defense: 84, intellect: 86, tactics: { confuse: 1 }, growth: { troops: 50, attack: 3, defense: 3, intellect: 3 } },
   pachacuti: { name: '파차쿠티', type: 'infantry', troops: 1150, attack: 95, defense: 89, intellect: 92, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   // 잉카와 뒤에 벗이 된 찬카
   apuMayta: { name: '아푸 마이타', type: 'infantry', troops: 1110, attack: 92, defense: 88, intellect: 80, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },

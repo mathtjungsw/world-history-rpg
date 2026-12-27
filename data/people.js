@@ -1076,7 +1076,7 @@ export const people = {
   potter: { name: '센카의 도공', side: 'sinchi' },
   cuyoCapac: { name: '쿠요의 우두머리', side: 'sinchi' },
   chasqui: { name: '달리기꾼 차스키', side: 'inca' },
-  tupacInca: { name: '투팍 잉카', side: 'inca' },
+  tupacInca: { name: officers.tupacInca.name, side: 'inca' },
   grandson: { name: '어린 와이나 카팍', side: 'inca' },
   // 주원장 편의 이야기
   boyZhongba: { name: '어린 중팔', side: 'ming' },
