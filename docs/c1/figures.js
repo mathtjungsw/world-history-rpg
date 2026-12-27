@@ -1,5 +1,5 @@
 // C1 original 64px study. Coordinates are local to the figure, feet at y=59.
-function figure(type,pose,size=64){
+function figure(type,pose,size=64,body=null){
  const scale=size/64, unit=1/scale, fine=size>=128, rich=size>=192
  const px=v=>Math.round(v*scale)
  const canvas=document.createElement('canvas')
@@ -145,14 +145,16 @@ function figure(type,pose,size=64){
  }
  oval('#19131ac7',31,59,ride&&side?25:17,2)
  if(ride)horse()
- if(!ride){boot(25,58,side?-7:-1);boot(36,58,hit?9:side?6:2)}
- if(ride&&side)boot(29,45,2)
- const x=ride&&side?28:hit?34:31,y=ride?18:general?23:25
+ if(!body&&!ride){boot(25,58,side?-7:-1);boot(36,58,hit?9:side?6:2)}
+ if(!body&&ride&&side)boot(29,45,2)
+ const x=ride&&side?28:hit?34:31,y=body?(ride?18:hit?23:21):ride?18:general?23:25
  if((general||ride)&&!back)cape(x,y,ride?17:31)
  if(bow){
   line(edge,x-10,y+8,x-17,y-12,4)
   for(let i=0;i<3;i++)line(gold[3],x-16+i*2,y-11,x-18+i*2,y-16+i)
  }
+ if(body) body(c,type,pose,x*2,y*2)
+ else {
  if(!ride){
   plates(x-10,y+13,21,4,metal)
   band(cloth,x-3,y+14,7,12);line(cloth[3],x-1,y+16,x-1,y+23);dot(gold[3],x-1,y+21,3)
@@ -205,6 +207,7 @@ function figure(type,pose,size=64){
    for(const d of [-1,1])line(gold[2],x,y+23,x+d*2,y+21,unit)
   }
  }
+ }
  if(back&&(general||ride))cape(x,y,ride?22:31)
  if(ride&&!side&&!back){
     c.save();c.translate(0,px(3))
@@ -220,6 +223,13 @@ function figure(type,pose,size=64){
     c.restore()
  }
  const head=x+(side?3:0)
+ if(body){
+  // Keep the helmet anchored above the collar.
+  c.save()
+  c.translate(px(head),px(y))
+  c.scale(.91,.91)
+  c.translate(-px(head),-px(y))
+ }
  oval(edge,head,y-6,7,8)
  if(!back){
   const a=head+(side?3:0)
@@ -286,6 +296,7 @@ function figure(type,pose,size=64){
    if(fine)line(red[1],head-6,top+3,head-13,top+7,unit)
   }
  }
+ if(body)c.restore()
  if(back&&bow){
   line(edge,x-12,y+14,x+5,y-4,7)
   line(hide[2],x-11,y+15,x+6,y-3,5)
@@ -315,10 +326,19 @@ function figure(type,pose,size=64){
    }
   }
  }else{
-  const hx=x+11,hy=hit?y+7:y+13
+  const hx=x+(body?14:11),hy=hit?y+7:y+13
+  if(body){
+   const ex=x+9,ey=hit?y+10:y+12
+   line(edge,x+5,y+5,ex-2,ey-2,5)
+   line(cloth[2],x+6,y+6,ex-1,ey-1,3)
+   line(edge,ex-2,ey-2,hx-2,hy-2,5)
+   line(metal[1],ex-1,ey-1,hx-1,hy-1,3)
+   line(metal[3],ex-1,ey-1,hx-1,hy-1,1)
+  }else{
   line(edge,x+6,y+6,hx-2,hy-2,6)
   line(cloth[2],x+7,y+7,hx-1,hy,3)
   line(metal[3],x+8,y+7,hx,hy)
+  }
   if(general){
    const tx=hit?61:53,ty=hit?47:6
    line(edge,hx-2,hy-2,tx-2,ty,5);line(iron[2],hx-1,hy,tx-1,ty,3)
@@ -336,7 +356,15 @@ function figure(type,pose,size=64){
    if(hit)poly(iron[4],63,ty+1,55,ty-2,55,ty+4)
    else poly(iron[4],tx+2,ty-2,tx-2,ty+7,tx+4,ty+6)
   }
-  band(hide,hx-2,hy-1,6,6)
+  if(body){
+   oval(edge,hx,hy,2.7,2.7)
+   oval(hide[2],hx,hy,2,2)
+   for(let i=-1;i<=1;i++)line(hide[4],hx-1.5,hy+i,hx+.5,hy+i,unit)
+   if(general){
+    line(edge,hx-2,hy+3,hx,hy,1)
+    oval(gold[3],hx-2,hy+3,.8,.8)
+   }
+  }else band(hide,hx-2,hy-1,6,6)
   if(!general&&!ride&&!back){
    const m=x-10
    oval(edge,m,y+12,9,11);oval(gold[2],m,y+12,8,10);oval(blue[1],m,y+12,7,9)
