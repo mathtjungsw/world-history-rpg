@@ -1,0 +1,103 @@
+import {pen,ink,gold,shine} from '../c7/pen.js'
+import {hero} from '../c9/art.js?c95'
+
+export const pilots={
+ guanyu:'붉은 뺨과 길게 갈라지는 수염, 뒤로 묶은 녹색 두건',
+ zhugeliang:'높은 윤건과 푸른 띠, 가늘고 긴 턱수염',
+ yisunsin:'붉은 술이 달린 투구와 목가리개, 짧은 수염',
+ napoleon:'양끝이 올라간 검은 이각모와 삼색 장식, 짙은 옆머리',
+ itzcoatl:'청록색 깃과 계단 무늬 머리띠, 둥근 귀 장식'
+}
+export function field(unit,d=2,a=0,i=0){
+ if(!Object.hasOwn(pilots,unit.officer))throw Error('C9.5 시안에 없는 장수')
+ return hero(unit,d,a,i,profile)
+}
+
+// All coordinates start at the collar. The body renderer mirrors the whole pose.
+function profile(c,h,x,y,m,action,i){
+ const {dot,line,oval,poly}=pen(c)
+ const g=h.id==='guanyu',z=h.id==='zhugeliang',yi=h.id==='yisunsin',n=h.id==='napoleon'
+ const wind=Math.round((m.wind||0)*.6)
+ const skin=g?['#722431','#bc4029','#f4723c','#ffa851']:
+  n?['#8b4835','#ce8559','#ffbc81','#ffe1a5']:
+  h.id==='itzcoatl'?['#71302c','#ae552c','#df8043','#ffbd6b']:
+  ['#733033','#b8643a','#ed9956','#ffd48d']
+ const black='#141321',hair='#302435',glint='#615160',teal='#13715a'
+ c.save()
+ c.translate(Math.round(x),Math.max((g?31:35),Math.round(y)))
+ if(n){
+  // The gun carriage masks most of the torso, keep the collar and epaulettes visible.
+  poly('#22365a',[-12,4],[-5,-1],[6,-1],[12,6],[9,12],[-10,12])
+  line(gold,-11,4,-5,3,3);line(shine,-10,3,-6,2);line(shine,3,2,6,9,3)
+  for(let k=0;k<3;k++)dot(gold,-1,5+3*k,2)
+ }
+ poly(skin[0],[-8,-9],[5,-8],[6,2],[-3,5],[-9,2])
+ line(skin[1],-5,-4,-4,1,4)
+ // One visible eye, a stepped nose and jaw. No portrait sampling.
+ poly(ink,[-13,-16],[-8,-21],[7,-21],[12,-16],[12,-10],[13,-6],[11,-5],[11,1],[6,3],[-4,1],[-12,-5])
+ poly(skin[1],[-8,-16],[9,-17],[11,-13],[11,-9],[12,-6],[10,-6],[10,0],[6,1],[-4,-3])
+ dot(skin[2],2,-14,8,8);dot(skin[2],6,-7,6,2);dot(skin[3],10,-8,2,2)
+ dot(skin[2],5,-4,5,4);dot(skin[0],7,-4,5,1)
+ dot(skin[3],6,-6,3,1);line(skin[0],0,-10,3,-6,2)
+ poly(hair,[-12,-16],[-1,-16],[-2,-8],[-6,-6],[-6,-1],[-12,-3])
+ line(glint,-11,-12,-10,-5,2)
+ oval(ink,-4,-8,3,4);oval(skin[2],-4,-8,2,3);dot(skin[0],-5,-9,2,3)
+ line(ink,2,-13,10,-11,2)
+ if(action===4&&i>=1&&i<4)line(black,5,-9,10,-8,2)
+ else{dot(ink,4,-11,7,4);dot(shine,5,-10,3,2);dot(ink,8,-10,2,3);dot(skin[2],4,-8,2)}
+ if(g||z||yi){
+  const end=g?23:8
+  if(z){
+   poly(black,[3,-2],[11,-1],[9,6],[5+wind,16],[6,7])
+   line(glint,7,1,7,7)
+  }else{
+  poly(black,[-3,-6],[1,-3],[7,-1],[11,-3],[11,5],[6+wind,end],[4+wind,end-4],[1+wind,end-2],[-1,5])
+  line(hair,1,0,4+wind,end-6,3);line(glint,1,0,2,5)
+  line(hair,8,2,6+wind,end-5,2)
+  }
+  line(ink,10,-5,3,-3,2);line(ink,4,-4,0,0,2)
+  dot(skin[1],8,-2,3)
+ }
+ if(g){
+  poly('#0b433b',[-11,-18],[-17,-16],[-22,-4+wind],[-16,-8],[-14,2+wind],[-10,-9])
+  line('#379460',-14,-12,-18,-7,2)
+  poly(teal,[-14,-15],[-12,-24],[-6,-29],[6,-29],[11,-24],[13,-16])
+  line('#51a967',-9,-24,-4,-27,3);line('#90c86c',-4,-27,4,-27,2)
+  line('#084434',-5,-23,10,-17,3)
+  line(black,-14,-14,14,-16,5);line('#34945d',-14,-15,13,-17,3)
+  dot(gold,6,-18,4,3)
+ }else if(z){
+  poly('#e2dfcb',[-13,-15],[-12,-22],[-6,-31],[0,-32],[9,-29],[12,-17])
+  poly('#7692a6',[-12,-18],[-7,-28],[-3,-31],[-6,-20],[1,-16])
+  line('#fff7cf',2,-29,7,-26,2);line('#607187',-4,-24,8,-20,2)
+  line(ink,-14,-16,13,-16,6);line('#275478',-14,-16,13,-16,4)
+  dot(gold,6,-18,4,4);dot('#1e7584',7,-17,2)
+  poly('#386588',[-12,-17],[-17,-14],[-21,-2+wind],[-15,-6],[-11,-12])
+ }else if(yi){
+  poly('#972829',[-1,-26],[-6,-34],[-16,-32],[-23,-24+wind],[-14,-28],[-6,-27])
+  line('#f25c33',-14,-31,-7,-32,2)
+  poly('#475170',[-15,-14],[-12,-23],[-5,-28],[3,-28],[11,-23],[14,-14])
+  line('#92adc5',-10,-21,-5,-25,3);line(gold,1,-28,5,-16,2)
+  oval(ink,-2,-28,4,3);oval(gold,-2,-28,3,2)
+  poly('#253857',[-15,-15],[-6,-14],[-6,-4],[-10,3],[-18,1])
+  for(let j=0;j<3;j++)line('#7594b9',-15,-11+4*j,-8,-10+4*j,2)
+  line(ink,-15,-15,17,-16,5);line(gold,-14,-16,16,-17,2)
+  dot(shine,4,-18,3);line('#b63726',-14,-10,-16,4,3)
+ }else if(n){
+  poly('#171d31',[-21,-17],[-17,-22],[-9,-23],[-4,-28],[5,-28],[14,-22],[20,-21],[17,-16],[6,-14],[-13,-14])
+  line('#535671',-16,-20,-5,-21,2);line('#424461',-4,-26,4,-26,2)
+  line('#b7894f',-16,-16,15,-17)
+  oval('#be372d',-7,-21,4);oval(shine,-7,-21,3);oval('#204494',-7,-21,2)
+  line('#332734',-5,-13,-3,-7,2)
+ }else{
+  for(let j=-3;j<=2;j++){
+   const u=-5+j*5,v=-34+Math.abs(j)*3
+   line(ink,-6,-17,u,v,5);line(j%2?'#219980':'#1d586e',-6,-17,u,v,3)
+   dot(j%2?'#ef6b34':'#74dcac',u-1,v-1,3,3)
+  }
+  poly('#136257',[-14,-13],[-13,-21],[12,-20],[14,-14])
+  for(let j=-12;j<12;j+=6){dot(gold,j,-19,4,3);dot(shine,j+3,-17,2,3)}
+  oval(ink,-5,-4,5);oval(gold,-5,-4,4);oval(teal,-5,-4,2)
+ }
+ c.restore()
+}

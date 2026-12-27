@@ -57,11 +57,11 @@ function commandWeapon(h,m){
  }
 }
 // A guest commander keeps the same design. Only the facing is mirrored.
-export function hero(unit,d=2,a=0,i=0){
+export function hero(unit,d=2,a=0,i=0,headArtist=null){
  const h=resolve(unit)
  if(!h)return drawUnit(unit,d,a,i)
  const r=artFor({type:h.type,corps:h.branch}),m=pose(a,i,h.coat>=0?1:0)
- const face=(c,x,y)=>portrait(c,h,x,y,44,true)
+ const face=(c,x,y)=>headArtist?headArtist(c,h,x,y,m,a,i):portrait(c,h,x,y,44,true)
  if(['elephant','chariot','cannon'].includes(h.type)){
   return vehicle(r,d,a,i,m,(c,x,y)=>{
    const {rim,rod,oval}=pen(c)
@@ -71,7 +71,8 @@ export function hero(unit,d=2,a=0,i=0){
    }else if(h.weapon==='p')rod(x+14,y+3,x+16,12,3)
    else oval(gold,x,y-8,3)
    if(d===6){c.save();c.translate(2*x,0);c.scale(-1,1)}
-   portrait(c,h,x,h.type==='elephant'?Math.max(35,y-12):y-12,32,true)
+   if(headArtist)face(c,x,y-12)
+   else portrait(c,h,x,h.type==='elephant'?Math.max(35,y-12):y-12,32,true)
    if(d===6)c.restore()
   })
  }
