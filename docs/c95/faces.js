@@ -17,10 +17,11 @@ export const pilots={
  napoleon:'양끝이 올라간 검은 이각모와 삼색 장식, 짙은 옆머리',
  itzcoatl:'청록색 깃과 계단 무늬 머리띠, 둥근 귀 장식'
 }
-export function field(unit,d=2,a=0,i=0){
+export function field(unit,d=2,a=0,i=0,decorate=null){
  if(!Object.hasOwn(pilots,unit.officer))throw Error('C9.5 시안에 없는 장수')
- if(robes[unit.officer])return scholar(kits.get(unit.officer),d,a,i,profile)
- return hero(unit,d,a,i,profile)
+ const paint=decorate?((...args)=>{decorate(...args);profile(...args)}):profile
+ if(robes[unit.officer])return scholar(kits.get(unit.officer),d,a,i,paint)
+ return hero(unit,d,a,i,paint)
 }
 
 // All coordinates start at the collar. The body renderer mirrors the whole pose.
