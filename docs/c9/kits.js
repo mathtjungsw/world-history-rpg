@@ -87,6 +87,7 @@ jangbogo b - 286899
 shaka p - 9e5528
 yungwan p B 296181
 gangisik s - 853934
+naresuan p e b89232
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

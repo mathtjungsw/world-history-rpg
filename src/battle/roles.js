@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "naresuan": [
+    "rush",
+    "왕상돌진",
+    "내 코끼리의 걸음에 맞춰라!"
+  ],
   gangisik: ['snare','요서 봉쇄','비가 그칠 때까지 이 길은 닫아 둔다.'],
     "yungwan": [
     "rush",

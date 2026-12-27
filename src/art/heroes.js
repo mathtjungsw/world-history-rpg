@@ -3859,3 +3859,14 @@ for (const [id, [pose, side]] of Object.entries({
 }
 
 HEROES.gangisik = { ...HEROES.gwanggaeto, flag: { ...HEROES.gwanggaeto.flag, ink: INK.goguryeo } };
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "naresuan": [
+    "bayinnaung",
+    "ayutthaya"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}

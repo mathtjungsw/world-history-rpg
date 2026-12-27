@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "naresuan": "볼모로 머물던 왕도에 군대를 이끌고 돌아온 아유타야의 왕.",
+  "naresuanGuard": "나레수안 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
+  "naresuanBow": "나레수안 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "naresuanScout": "나레수안 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "naresuanAid": "나레수안 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "yungwan": "패전에서 돌아온 문신이 기병을 길러 아홉 성을 쌓고, 다시 그 성을 내어 준다.",
   "yungwanGuard": "윤관 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "yungwanBow": "윤관 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

@@ -2278,5 +2278,26 @@ export const skills={
     null
    ]
   ]
+ },
+ "naresuan": {
+  "effect": "rush",
+  "name": "왕상돌진",
+  "line": "내 코끼리의 걸음에 맞춰라!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    1192
+   ],
+   [
+    1,
+    0,
+    596
+   ]
+  ]
  }
 }
