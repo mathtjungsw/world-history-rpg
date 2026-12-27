@@ -40,6 +40,24 @@ import { book as yoshitsune } from './scenario-yoshitsune.js';
 import { book as masamuneD } from './scenario-masamuneD.js';
 import { book as themistocles } from './scenario-themistocles.js';
 import { book as ramesses } from './scenario-ramesses.js';
+import { book as gimchunchu } from './scenario-gimchunchu.js';
+import { book as luxun } from './scenario-luxun.js';
+import { book as simayi } from './scenario-simayi.js';
+import { book as hamilcar } from './scenario-hamilcar.js';
+import { book as spartacus } from './scenario-spartacus.js';
+import { book as zhangliao } from './scenario-zhangliao.js';
+import { book as jeongji } from './scenario-jeongji.js';
+import { book as akbar } from './scenario-akbar.js';
+import { book as banchao } from './scenario-banchao.js';
+import { book as garibaldi } from './scenario-garibaldi.js';
+import { book as leloi } from './scenario-leloi.js';
+import { book as peterI } from './scenario-peterI.js';
+import { book as charlesXII } from './scenario-charlesXII.js';
+import { book as hodong } from './scenario-hodong.js';
+import { book as haraldIII } from './scenario-haraldIII.js';
+import { book as khalid } from './scenario-khalid.js';
+import { book as choiyeong } from './scenario-choiyeong.js';
+import { book as jiangwei } from './scenario-jiangwei.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1179,6 +1197,24 @@ export const chronicles = [
   masamuneD,
   themistocles,
   ramesses,
+  gimchunchu,
+  luxun,
+  simayi,
+  hamilcar,
+  spartacus,
+  zhangliao,
+  jeongji,
+  akbar,
+  banchao,
+  garibaldi,
+  leloi,
+  peterI,
+  charlesXII,
+  hodong,
+  haraldIII,
+  khalid,
+  choiyeong,
+  jiangwei,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';

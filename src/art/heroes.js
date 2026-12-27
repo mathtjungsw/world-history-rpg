@@ -4239,3 +4239,219 @@ for (const [id, [pose, side]] of Object.entries({
 }
 
 HEROES.ramesses.flag.mark = ['....###....','...#####...','...#####...','....###....','...........','##...#...##','.#########.','..#######..','.....#.....','....###....','...#####...'];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "gimchunchu": [
+    "gimyusin",
+    "silla"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.gimchunchu.flag.mark = ["..#######..", ".#.......#.", ".#.#..##.#.", ".#...##..#.", ".#.##..#.#.", ".#..##...#.", ".#.#####.#.", ".#.#..#..#.", ".#...#.#.#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "luxun": [
+    "zhugeliang",
+    "wu"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.luxun.flag.mark = ["..#######..", ".#.......#.", ".#.#.#...#.", ".#..#....#.", ".#.###...#.", ".#.#.....#.", ".#...#...#.", ".#.##....#.", ".#..##...#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "simayi": [
+    "zhugeliang",
+    "wei"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.simayi.flag.mark = ["..#######..", ".#.......#.", ".#.#.#.#.#.", ".#..#.#..#.", ".#.#####.#.", ".#.#.#...#.", ".#..#..#.#.", ".#.####..#.", ".#.#..##.#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "hamilcar": [
+    "hannibal",
+    "carthage"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.hamilcar.flag.mark = ["..#######..", ".#.......#.", ".#.#.##..#.", ".#..##...#.", ".#....#..#.", ".#.##....#.", ".#..###..#.", ".#...#...#.", ".#.##.#..#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "spartacus": [
+    "caesar",
+    "mutiny"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.spartacus.flag.mark = ["..#######..", ".#.......#.", ".#.#.###.#.", ".#..###..#.", ".#...#.#.#.", ".#.###...#.", ".#.#..##.#.", ".#..#.#..#.", ".#.....#.#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "zhangliao": [
+    "caocao",
+    "wei"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.zhangliao.flag.mark = ["..#######..", ".#.......#.", ".#.##....#.", ".#.#.....#.", ".#..#....#.", ".#.......#.", ".#.##....#.", ".#.#.....#.", ".#..#....#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "jeongji": [
+    "yiseonggye",
+    "goryeo"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.jeongji.flag.mark = ["..#######..", ".#.......#.", ".#.##..#.#.", ".#.#..#..#.", ".#..#.##.#.", ".#...#...#.", ".#.###.#.#.", ".#.#.##..#.", ".#..####.#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "akbar": [
+    "babur",
+    "babur"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.akbar.flag.mark = ["..#######..", ".#.......#.", ".#.##.#..#.", ".#.#.#...#.", ".#..###..#.", ".#..#....#.", ".#....#..#.", ".#.###...#.", ".#.#.##..#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "banchao": [
+    "huoqubing",
+    "han"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.banchao.flag.mark = ["..#######..", ".#.......#.", ".#.##.##.#.", ".#.#.##..#.", ".#.#...#.#.", ".#..##...#.", ".#...###.#.", ".#....#..#.", ".#.###.#.#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "garibaldi": [
+    "bolivar",
+    "redshirts"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.garibaldi.flag.mark = ["..#######..", ".#.......#.", ".#.###...#.", ".#.##....#.", ".#.#.#...#.", ".#.#.....#.", ".#..##...#.", ".#..#....#.", ".#...#...#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "leloi": [
+    "tranhungdao",
+    "daiviet"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.leloi.flag.mark = ["..#######..", ".#.......#.", ".#.###.#.#.", ".#.##.#..#.", ".#.#.###.#.", ".#.#.#...#.", ".#.#...#.#.", ".#..###..#.", ".#..#.##.#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "peterI": [
+    "gustav",
+    "russia"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.peterI.flag.mark = ["..#######..", ".#.......#.", ".#.####..#.", ".#.###...#.", ".#.##.#..#.", ".#.##....#.", ".#.#.##..#.", ".#.#.#...#.", ".#.#..#..#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "charlesXII": [
+    "gustav",
+    "vasa"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.charlesXII.flag.mark = ["..#######..", ".#.......#.", ".#.#####.#.", ".#.####..#.", ".#.###.#.#.", ".#.###...#.", ".#.##.##.#.", ".#.##.#..#.", ".#.##..#.#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "hodong": [
+    "gwanggaeto",
+    "goguryeo"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.hodong.flag.mark = ["..#######..", ".#.......#.", ".#.......#.", ".#.......#.", ".#.......#.", ".#.......#.", ".#.......#.", ".#.......#.", ".#.......#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "haraldIII": [
+    "alfred",
+    "norseKing"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.haraldIII.flag.mark = ["..#######..", ".#.......#.", ".#.....#.#.", ".#....#..#.", ".#....##.#.", ".#...#...#.", ".#...#.#.#.", ".#...##..#.", ".#...###.#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "khalid": [
+    "abumuslim",
+    "arab"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.khalid.flag.mark = ["..#######..", ".#.......#.", ".#....#..#.", ".#...#...#.", ".#...##..#.", ".#..#....#.", ".#..#.#..#.", ".#..##...#.", ".#..###..#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "choiyeong": [
+    "yiseonggye",
+    "goryeo"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.choiyeong.flag.mark = ["..#######..", ".#.......#.", ".#....##.#.", ".#...##..#.", ".#..#..#.#.", ".#..##...#.", ".#..####.#.", ".#.#..#..#.", ".#.#.#.#.#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "jiangwei": [
+    "zhaoyun",
+    "shu"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+HEROES.jiangwei.flag.mark = ["..#######..", ".#.......#.", ".#...#...#.", ".#..#....#.", ".#..##...#.", ".#.#.....#.", ".#.#.#...#.", ".#.##....#.", ".#.###...#.", ".#.......#.", "..#######.."];

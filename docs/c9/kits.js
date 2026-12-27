@@ -117,6 +117,24 @@ yoshitsune p w 324677
 masamuneD p w 263859
 themistocles p - 276595
 ramesses b v 205b99
+gimchunchu f - 903961
+luxun f - 235e81
+simayi f - 38436e
+hamilcar p w 316655
+spartacus s - 965337
+zhangliao p w 214672
+jeongji s - 236474
+akbar p w 247858
+banchao p w 983226
+garibaldi g - ab3024
+leloi s - 914133
+peterI g - 266244
+charlesXII g - 255998
+hodong b - 943431
+haraldIII s - 463872
+khalid p w 946434
+choiyeong s - 813141
+jiangwei p w 337046
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

@@ -106,6 +106,24 @@ yoshitsune knot moustache black 324677 tan 검은 상투와 청람색 갑옷
 masamuneD horn moustache black 263859 tan 초승달 장식과 남색 갑옷
 themistocles helm full black 276595 tan 청동 투구와 푸른 외투
 ramesses blue none black 205b99 bronze 푸른 왕관과 넓은 금빛 목걸이
+gimchunchu knot moustache black 903961 tan 신라 복식과 지휘관의 장비
+luxun knot none black 235e81 tan 청색 옷깃과 상투
+simayi board point grey 38436e tan 관과 뾰족한 수염
+hamilcar helm moustache black 316655 tan 카르타고 복식과 지휘관의 장비
+spartacus helm moustache black 965337 tan 검투사봉기 복식과 지휘관의 장비
+zhangliao helm moustache black 214672 tan 위 복식과 지휘관의 장비
+jeongji helm moustache black 236474 tan 고려 복식과 지휘관의 장비
+akbar wrap moustache black 247858 bronze 푸른 터번과 콧수염
+banchao helm moustache black 983226 tan 후한 복식과 지휘관의 장비
+garibaldi curl full grey ab3024 fair 붉은 셔츠와 회색 수염
+leloi helm moustache black 914133 tan 대월 복식과 지휘관의 장비
+peterI cocked moustache black 266244 tan 러시아 복식과 지휘관의 장비
+charlesXII cocked none blond 255998 fair 푸른 군복과 밝은 머리
+hodong knot none black 943431 tan 묶은 머리와 붉은 옷깃
+haraldIII helm full blond 463872 fair 투구와 긴 턱수염
+khalid wrap full black 946434 bronze 밝은 두건과 짙은 턱수염
+choiyeong helm greyjaw grey 813141 tan 회색 턱수염과 붉은 갑주
+jiangwei helm moustache black 337046 tan 촉 복식과 지휘관의 장비
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

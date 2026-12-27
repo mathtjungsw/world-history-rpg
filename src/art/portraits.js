@@ -812,6 +812,37 @@ for (const [rank,suffix] of ['Guard','Bow','Scout','Aid'].entries()) {
     lip:rank===0?5:1,beard:rank===3?3:null,wear:rank===3?robe:(p,t)=>armor(p,t,metal),
     hat:rank%2?headcloth(metal):(p,t)=>warHelmet(p,t,metal)});
 }
+// 열전 118~130의 신규 장수. 기존 장수는 원래 그림을 유지한다.
+import { man as uniformPortrait } from './portraits-napoleon.js';
+const campaignFaces = [
+  ['hamilcar',22,13,5], ['spartacus',24,15,3], ['jeongji',21,14,4],
+  ['akbar',22,12,5], ['banchao',20,12,4], ['garibaldi',22,12,5],
+  ['leloi',21,13,3], ['peterI',19,12,4], ['charlesXII',20,10,3],
+  ['hodong',18,9,5], ['haraldIII',24,14,4], ['khalid',23,12,4],
+];
+for (const [i,[hero,width,jaw,eyes]] of campaignFaces.entries()) {
+  for (const [rank,suffix] of ['','Guard','Bow','Scout','Aid'].entries()){
+    const id=hero+suffix;
+    const frame=[width-(rank%2),72+rank,jaw];
+    const look={frame,brow:2-i*.09-rank*.16,open:eyes,nose:10+(i+rank)%6};
+    if(['garibaldi','peterI','charlesXII'].includes(hero)){
+      const coat=({garibaldi:'rome',peterI:'russia',charlesXII:'vasa'})[hero];
+      ALL[id]=uniformPortrait({...look,skin:INK.pale,hair:hero==='charlesXII'?'straw':hero==='garibaldi'?'hazel':'hair',
+        thick:rank%3+2,whisker:hero==='charlesXII'||rank===2?undefined:'w',
+        hat:rank===4||hero==='garibaldi'?'bare:short':'bicorne:snow',wear:'coat:'+coat+':cream'});
+      continue;
+    }
+    const metal=i<2?INK.bronze:INK.steel;
+    const wrapped=['akbar','khalid'].includes(hero);
+    const plain=rank===4||hero==='hodong'||hero==='spartacus';
+    ALL[id]=campaignPerson({...look,
+      skin:wrapped?INK.tan:hero==='haraldIII'?INK.pale:INK.skin,
+      beard:rank||hero==='hodong'?null:hero==='haraldIII'?10:4+i%5,
+      wear:plain?robe:(p,t)=>armor(p,t,metal),
+      hat:wrapped?campaignWrap({cloth:null,gem:INK.bronze}):plain||rank===2?headcloth(null):(p,t)=>warHelmet(p,t,metal)});
+  }
+}
+
 export const PORTRAITS = Object.keys(ALL);
 
 // Portrait age is a gallery illustration, never a level or a historical date.

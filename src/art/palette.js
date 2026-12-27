@@ -137,6 +137,8 @@ export const INK = {
   lanna: ramp('2a0c44 4c1a76 743aaa 9e68d0 caa4ea ecdcfa'),
   lanxang: ramp('0a2c1c 144c30 207650 4aa47a 90d0ae d8f2e2'),
   // 구스타브 아돌프 편. 스웨덴의 푸른빛, 덴마크의 빨강, 짙은 풀빛 러시아, 진홍 폴란드, 검은 금빛 황제군, 보랏빛 가톨릭 동맹, 붉은 흙빛 에스파냐
+  redshirts: ramp('310e16 6a191a 9c2a21 c54429 e3743b ffc989'),
+  norseKing: ramp('221a32 38325a 514379 7763a3 a598d5 e4d6f9'),
   vasa: ramp('04203c 0a3c6c 0f62a4 2a8ed0 74bcea cfeafa'),
   oldenburg: ramp('3a0606 6e1010 a81e1c d83c34 f2837a fdd6d0'),
   muscovy: ramp('0c2416 1a4428 2a6a3e 46945a 84c290 d4eed6'),

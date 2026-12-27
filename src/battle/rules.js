@@ -234,6 +234,8 @@ export const SIDES = {
   lanna: { name: '란나' },
   lanxang: { name: '란상' },
   // 구스타브 아돌프 편. 1611~1632년. 넬슨 편의 덴마크(denmark), 나폴레옹 편의 러시아, 카를 5세 편의 황제군(kaiser)과는 때와 차림이 다르다
+  redshirts: { name: '붉은 셔츠대' },
+  norseKing: { name: '노르웨이' },
   vasa: { name: '스웨덴' },
   oldenburg: { name: '덴마크' },
   muscovy: { name: '러시아' },
