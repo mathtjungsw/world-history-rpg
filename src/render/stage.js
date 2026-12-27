@@ -12,12 +12,31 @@ export function createStage({ canvas, paint, onZoom }) {
   let glide = null;
   let frame = 0;
   let pixelRatio = 1;
+  let ambient=false, timer=0, background=false;
+  function schedule() {
+    clearTimeout(timer);
+    if(ambient && !document.hidden && !lessMotion.matches && !frame)
+      timer=setTimeout(()=>{
+        if(!document.hidden && ambient && !frame && !lessMotion.matches) {
+          background=true;
+          frame=requestAnimationFrame(tick);
+        }
+      },100);
+  }
+  function setAmbient(enabled) {
+    ambient=enabled;
+    schedule();
+  }
+  document.addEventListener('visibilitychange',schedule);
+  lessMotion.addEventListener?.('change',schedule);
 
   function redraw() {
+    background=false;
     if (!frame) frame = requestAnimationFrame(tick);
   }
 
   function tick(now) {
+    const onlyAmbient=background;
     frame = 0;
     for (const tween of [...tweens]) {
       tween.start ??= now;
@@ -26,7 +45,8 @@ export function createStage({ canvas, paint, onZoom }) {
       if (t === 1) tween.stop();
     }
     if (tweens.size) redraw();
-    paint(ctx, camera, pixelRatio);
+    paint(ctx, camera, pixelRatio, lessMotion.matches ? 0 : now, onlyAmbient);
+    schedule();
   }
 
   // ms 동안 step(0~1)을 부른다. done은 끝나거나 멈추면 풀린다.
@@ -92,7 +112,8 @@ export function createStage({ canvas, paint, onZoom }) {
     canvas.width = width;
     canvas.height = height;
     camera.resize(width, height, ratio);
-    paint(ctx, camera, pixelRatio);
+    paint(ctx, camera, pixelRatio, lessMotion.matches ? 0 : performance.now(), false);
+    schedule();
   }
 
   // 새 맵을 연다. 캔버스가 화면에 보이는 상태에서 불러야 한다.
@@ -108,6 +129,7 @@ export function createStage({ canvas, paint, onZoom }) {
 
   return {
     camera,
+    setAmbient,
     open,
     redraw,
     motion,

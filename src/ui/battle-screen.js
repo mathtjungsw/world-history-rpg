@@ -22,6 +22,7 @@ import { trainingOfficers } from '../battle/training.js';
 import { createBattle, getUnit, inBattle, unitAt } from '../battle/state.js';
 import { ZOOM_CLOSE, ZOOM_TURN } from '../render/camera.js';
 import { EFFECTS, weaponOf } from '../render/effects.js';
+import { environmentOf } from '../render/environment.js';
 import { drawMap } from '../render/map-view.js';
 import { createStage } from '../render/stage.js';
 import { createCommand } from './command.js';
@@ -72,8 +73,10 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   const stage = createStage({
     canvas,
-    paint: (ctx, camera, ratio) => {
+    paint: (ctx, camera, ratio, time, background) => {
+      view.weatherTime=time;
       if (state) drawMap(ctx, camera, state, view, ratio);
+      if(background) return;
       command.place(camera, ratio);
       if (state) tactics.paint(camera);
     },
@@ -734,6 +737,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   function finishIfOver() {
     if (!state.result) return false;
     wake(false);
+    stage.setAmbient(false);
+    view.environment=null;
     auto = false;
     setMode({ name: 'over' });
     const won = state.result === 'win';
@@ -789,6 +794,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     panel.show('그림을 준비하고 있어요.', []);
     await prepareArt(next,data);
     state = next;
+    view.environment=environmentOf({...data,rows:state.rows});
+    stage.setAmbient(view.weather && !!view.environment);
     tactics.reset(state, data);
     stage.open(state.rows[0].length, state.rows.length);
     if (resumed) {
@@ -886,6 +893,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   // 끝내지 않고 떠난다. 내가 고를 차례에만 부르므로 이어지는 연출이 없고, play()는 끝나지 않은 채로 버려진다.
   function leave() {
     wake(false);
+    stage.setAmbient(false);
+    view.environment=null;
     finish = null;
     choosing = false;
     mode = { name: 'busy' };

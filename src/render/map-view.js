@@ -1,3 +1,4 @@
+import { drawEnvironment } from './environment.js';
 import { fortName } from '../art/fort.js';
 import { passageAt } from '../battle/siege.js';
 import { gateClosed, wallAt } from '../battle/state.js';
@@ -115,10 +116,13 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   }
 
   if (AIR[battle.theme]) {
-    ctx.fillStyle = AIR[battle.theme];
+    ctx.fillStyle = battle.theme==='fog' && view.environment && view.weather!==false
+      ? 'rgba(208,224,238,.26)' : AIR[battle.theme];
     ctx.fillRect(originX + left * tile, originY + top * tile, (right - left) * tile, (bottom - top) * tile);
   }
 
+  if(view.weather!==false && view.environment)
+    drawEnvironment(ctx,camera,view.environment,view.weatherTime??0);
   const line = Math.max(1, Math.round(tile / 96));
   if (view.grid !== false) {
     ctx.fillStyle = 'rgba(30, 20, 10, 0.16)';
