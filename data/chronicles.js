@@ -33,6 +33,7 @@ import { book as tupacInca } from './scenario-tupacInca.js';
 import { book as shingen } from './scenario-shingen.js';
 import { book as tecumseh } from './scenario-tecumseh.js';
 import { book as kimsimin } from './scenario-kimsimin.js';
+import { book as weiqing } from './scenario-weiqing.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1165,6 +1166,7 @@ export const chronicles = [
   shingen,
   tecumseh,
   kimsimin,
+  weiqing,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';

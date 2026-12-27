@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "weiqing": [
+    "pincer",
+    "양익포위",
+    "두 날개를 펼쳐라!"
+  ],
     "kimsimin": [
     "volley",
     "성루일제사격",
