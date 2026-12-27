@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {books,battles} from '../tools/simulate.mjs';
-import {scenery} from '../src/art/scenery.js';
+import {scenery,paintScenery} from '../src/art/scenery.js';
 
 test('전장 소품은 평지에만 놓고 출입구와 목표를 비운다',()=>{
   let maps=0, decorated=0;
@@ -34,4 +34,18 @@ test('이어하기와 이동 후에도 시나리오 기준으로 배치를 유�
   const first=scenery(data);
   assert.ok(first.length>0);
   assert.deepEqual(scenery({...data,units:[{x:7,y:8}]},data),first);
+});
+
+test('11.5차 큰 소품과 그림자는 옆 칸으로 넘어가지 않는다',()=>{
+  let x,y;
+  const c={
+    save(){x=y=0},restore(){},scale(){},
+    translate(a,b){x+=a;y+=b},
+    fillRect(a,b,w,h){
+      assert.ok(x+a>=0&&y+b>=0&&x+a+w<=64&&y+b+h<=64);
+    }
+  };
+  for(const kind of ['tent','cart','farm','paddy','reed','banner','rock','well','relic','ruin','fence']){
+    for(let i=0;i<48;i++)paintScenery(c,[{x:0,y:0,kind,side:kind==='reed'?i%4:2+i%2,seed:i/48,snow:i%3===0}],64);
+  }
 });

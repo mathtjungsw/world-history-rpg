@@ -62,6 +62,10 @@ export function scenery(state,data=state,style=landscape(data)){
     else if(!dry&&!snow&&pick<.34)kind=field?'paddy':'farm';
     else kind=pick<.68?'relic':'rock';
     if((kind==='cart'||kind==='well')&&['highland','lake'].includes(style.region))kind='rock';
+    // Leave the wheel ruts open. Put the largest props by shelter or a settlement.
+    const onRoad=road && (road.dx ? y===road.y&&x>=road.x&&x<road.x+road.n
+      : x===road.x&&y>=road.y&&y<road.y+road.n);
+    if(onRoad)kind='relic';
     const side=water>=0?water:rand()<.5?2:3;
     pool.push({kind,x,y,side,snow,dry,seed:rand(),priority:rand()+(town||water>=0 ? .52 : edge||ridge ? .26 : 0)});
   }
@@ -111,9 +115,30 @@ export function paintScenery(c,parts,size){
     }
     const dark='#443324',wood='#936237',sun='#dbab69',shade='#251b1a70';
     const pale=p.snow?'#fff8e1':'#d6caab',stone='#928877';
-    c.translate(p.side===0?50:p.side===1?14:18+Math.floor(rand()*29),p.side===2?18:p.side===3?59:34);
-    c.globalAlpha=.91;
-    dot(shade,-9,-2,22,3);dot('#33261740',-6,1,20,2);
+    const plot=['farm','paddy'].includes(p.kind);
+    const large=plot||['cart','tent'].includes(p.kind);
+    const cx=large?29+Math.floor(rand()*7):p.side===0?50:p.side===1?14:18+Math.floor(rand()*29);
+    const cy=large?(p.side===2?34:55):p.side===2?20:p.side===3?57:34;
+    c.translate(cx,cy);
+    const oval=(color,x,y,w,h)=>{
+      for(let i=-h;i<=h;i++){
+        const r=Math.round(w*Math.sqrt(1-i*i/(h*h)));
+        dot(color,x-r,y+i,2*r+1);
+      }
+    };
+    const light=p.snow?'#f7fbff':'#ffe2aa';
+    const seedGrass=()=>{
+      const x=Math.floor(rand()*43)-21,y=Math.floor(rand()*6)-2;
+      dot(p.snow?'#dae2e4':p.dry?'#c7a26a':'#677138',x,y,2,2);
+      dot(p.snow?'#fafafa':'#cfc173',x+1,y-1);
+    };
+    if(!plot){
+      const radius=large?19:10;
+      oval('#241b161e',large?5:2,-1,radius+1,large?7:4);
+      oval(shade,large?4:1,-1,radius,large?4:2);
+      oval('#1c191958',0,-1,radius-2,1);
+    }
+    c.globalAlpha=.95;
     const rock=(x,y,r)=>{
       for(let j=0;j<r;j++){
         const w=r+Math.floor(j*.7);
@@ -134,12 +159,33 @@ export function paintScenery(c,parts,size){
           line('#465028',i,0,x,y);line(p.snow?pale:'#b9ae59',i+1,-1,x+1,y);
           if(i%4===0)dot('#79522f',x,y,2,4);
         }break;
-      case 'farm':case 'paddy':
-        dot('#71532a88',-14,-14,28,14);
-        for(let j=0;j<4;j++){
-          dot(p.kind==='paddy'?'#82a39b':'#cca257',-13,-13+j*3,26,2);
-          for(let i=-12;i<13;i+=4){dot('#53602e',i,-14+j*3,2,3);dot('#cbd174',i,-14+j*3)}
-        }break;
+      case 'farm':case 'paddy': {
+        // Following the contour gives each terrace a grassy lip and a shaded bank.
+        const wet=p.kind==='paddy', tilt=rand()>.5?1:-1;
+        const tone=wet?'#789587':'#916435';
+        for(let row=0;row<3;row++){
+          const start=-24+Math.floor(rand()*6),end=20+Math.floor(rand()*5);
+          for(let x=start;x<=end;x++){
+            const y=-23+row*8+Math.round(tilt*x*.105+1.6*Math.sin(x/10+row*.38));
+            const edge=Math.min(x-start,end-x);
+            const depth=Math.min(7,edge+2);
+            dot('#44381f70',x,y+1,1,depth+2);
+            dot(tone,x,y,1,depth);
+            dot(wet?'#b2b891':'#ac8e4c',x,y+depth-1);
+            if(edge<3||rand()<.12)continue;
+            if(wet)dot('#c5d3ab',x,y+2);
+            if((x+row)%3===0){
+              for(const j of [1,4]){
+                dot('#3a5026',x,y+j,2,2);
+                dot(wet?'#7d9a39':'#cc9837',x,y+j-2,1,3);
+                dot(wet?'#bad468':'#f6d770',x-1,y+j-2);
+              }
+            }
+          }
+        }
+        for(let i=0;i<22;i++)seedGrass();
+        break;
+      }
       case 'fence':
         for(const y of [-8,-4]){dot(dark,-12,y,25,3);dot(sun,-12,y,25)}
         for(const x of [-11,-1,9]){dot(dark,x,-11,3,12);dot(wood,x,-10,2,10);dot(sun,x,-11,2)}break;
@@ -147,19 +193,51 @@ export function paintScenery(c,parts,size){
         dot(dark,-8,-7,17,8);dot(stone,-7,-6,15,5);dot(pale,-8,-8,17,3);dot('#253038',-5,-8,11,2);
         for(const x of [-8,7])dot(dark,x,-15,2,11);
         dot(wood,-10,-16,21,3);dot(sun,-10,-16,21);dot(sun,1,-13,1,6);break;
-      case 'tent':
-        for(let j=0;j<15;j++){
-          dot(dark,-4-Math.floor(j*.62),j-15,9+j);
-          dot('#a58158',-4-Math.floor(j*.62),j-15,7+j);
-          dot(pale,-4-Math.floor(j*.62),j-15,1+j);
-          if(j>5)dot(dark,-5-Math.floor((j-6)/3),j-15,1+Math.floor((j-6)*.65));
+      case 'tent': {
+        // Ridge tent, lit from the upper left. Ropes terminate at two stakes.
+        for(let i=0;i<21;i++){
+          const x=-7-Math.round(i*.68),y=-25+i;
+          dot(dark,x,y,19+Math.round(i*1.09),2);
+          dot('#986947',x+1,y,17+Math.round(i*1.09));
+          dot(i%5===0?'#ebcc97':'#cb9c67',-6+Math.round(i*.46),y,16);
+          dot(p.snow?'#e9e6d8':'#efcf99',x+1,y,1+Math.floor(i*1.13));
+          if(i>5)dot('#423226',-8-Math.floor((i-6)*.32),y,1+Math.floor((i-6)*.58));
         }
-        line(sun,-4,-15,4,-15);break;
-      case 'cart':
-        line(dark,5,-5,14,-2,2);dot(dark,-11,-10,19,7);dot(wood,-10,-9,17,5);
-        for(const x of [-9,-2]){dot('#684828',x,-14,7,7);dot(sun,x,-14,6,5);dot(wood,x+3,-14,1,5)}
-        dot(sun,-10,-7,17);
-        for(const x of [-7,4]){dot(dark,x-3,-5,7,5);dot(dark,x-2,-6,5,7);dot(sun,x-1,-4,3,3);dot(wood,x,-3)}break;
+        for(const x of [-6,1,8])line('#8a6042',x,-24,x+10,-5);
+        dot(light,-7,-26,19,2);
+        line(light,-7,-24,-20,-5);
+        line('#704833',-7,-21,-13,-4);
+        dot('#73533c',-20,-4,41,3);dot('#b58755',-19,-4,23,2);
+        dot('#342720',-12,-5,9,4);
+        for(const d of [-1,1]){
+          line('#dcc295',d*15,-15,d*25,0);
+          dot(dark,d*25,-3,2,5);
+        }
+        if(p.snow)dot(light,3,-5,17,2);
+        break;
+      }
+      case 'cart': {
+        const wheel=(x,y)=>{
+          oval('#392820',x,y,6,7);oval('#bb8749',x,y,5,6);oval('#4b3827',x,y,4,5);
+          for(const d of [-1,1])line(sun,x-3,y-3*d,x+3,y+3*d);
+          dot(wood,x-1,y-5,2,11);dot(light,x-1,y-1,3,3);
+        };
+        wheel(4,-11);
+        for(const y of [-12,-7])line('#614029',5,y,24,y+5,2);
+        dot(dark,-18,-17,27,11);
+        for(const x of [-16,-5]){
+          dot(dark,x,-24,11,11);dot('#be884a',x+1,-23,9,9);
+          dot(light,x+1,-23,9,2);dot('#805631',x+4,-23,2,10);
+          dot('#916335',x+1,-19,9);
+        }
+        for(const y of [-15,-12,-9]){
+          dot(wood,-17,y,25,2);dot(sun,-17,y,25);
+        }
+        for(const x of [-16,5])dot(dark,x,-16,2,10);
+        wheel(-6,-5);
+        if(p.snow)dot(light,-16,-24,20,2);
+        break;
+      }
       case 'banner':
         dot(dark,-4,-17,2,18);dot(sun,-4,-17,1,16);
         for(let i=0;i<13;i++){const y=-16+Math.round(Math.sin(i/3));dot('#642c23',i-2,y,1,9);dot('#aa4830',i-2,y,1,7);dot(sun,i-2,y+1)}
@@ -169,6 +247,7 @@ export function paintScenery(c,parts,size){
         line(dark,4,-11,10,-15,2);line(pale,4,-11,10,-15);
         dot(dark,-3,-8,11,8);dot(wood,-2,-7,9,6);dot(sun,2,-7,1,6);dot(pale,1,-5,3,2);break;
     }
+    if(large&&!plot)for(let i=0;i<12;i++)seedGrass();
     c.restore();
   }
 }

@@ -1,5 +1,12 @@
 # 세계사 열전 인수인계
 
+## 전장 11.5차 · 소품 보완 완료
+
+천막·보급 수레 확대, 눈 쌓인 지붕과 짐, 접지 그림자, 굽은 논밭과 풀 가장자리, 큰 소품의 길 위 배치 제외. [초원 비교](docs/scenery115/field-compare.png) · [설원 비교](docs/scenery115/snow-compare.png). 다음은 12차 전투 이펙트와 고유 기술.
+
+Codex. src/art/scenery.js, tests/scenery.test.js, 생성본과 비교 사진. 1,923개 전투 배치 검사 포함 22건 통과, 빌드 일치. 390×844 Chrome에서 2턴 50% 비교. 규칙·저장 변경 없음.
+
+
 ## 전장 11차 · 자연물과 전장 소품
 
 - Codex. src/art/scenery.js, ground.js, tests/scenery.test.js, ground.test.js 및 생성본. 같은 시나리오의 평지에만 배경을 합성한다. 도로와 소품은 통행·방어·점령 효과가 없다. [대흥산](docs/scenery11/field.png) · [달로고성](docs/scenery11/snow.png)
