@@ -680,5 +680,12 @@ export const cast={
   "type": "cavalry",
   "unit": "기병",
   "bio": "에치고에서 간토와 호쿠리쿠로 출병한 전국시대의 무장."
+ },
+ "zhangfei": {
+  "index": 97,
+  "name": "장비",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "장판에서 다리를 끊고 홀로 적을 막은 맹장. 부하를 거칠게 다루다가 잠든 사이 죽임을 당했다."
  }
 }

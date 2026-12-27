@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  zfFall: 0, zfBack: 0, zfBridge: 0.5, zfBai: -1, zfYan: -0.5, zfRoad: -3, zfQu: -4, zfGu: 0,
   ukJin: 1.5, ukToc: 3.5, ukOne: 4, ukTwo: 2.25, ukThree: 1.5, ukNum: 1, ukUma: 0, ukOda: 7, ukFour: 5, ukKar: 4.75, ukUsu: 5, ukMat: 4.5, ukToy: 0.75, ukNan: 7.75, ukTed: 7.25,
   fbDor: 0.25, fbDam: 2.5, fbTor: 1.5, fbRome: 1.25, fbMil: 1.5, fbCre: 5.5, fbMilTwo: 2.5, fbAnc: 6.5, fbAlex: 9, fbLeg: 6.75, fbIco: 3.5,
   gmNum: 1, gmMut: 1, gmSic: 4, gmZam: 1.5, gmCap: 0, gmMol: 1.25, gmDusk: 2, gmDawn: 1, gmCir: -1, gmAqu: 6.5, gmAix: 2, gmVer: 0.75, gmTol: 1.75, gmOst: 1.75,
@@ -54,6 +55,7 @@ const allies = {
   niuzhu:'zhouyu', quA:'zhouyu', huanzu:'zhouyu', georgia:'jebe', kalka:'jebe',
 };
 const titles = {
+  zfYan:'엄안의 본진', zfQu:'장합의 본진', zfBack:'여포의 본진',
   sasu:'방효태 본진', shen:'태사자 일행', jiangling:'조인의 본진', chibi:'조조의 기함',
   hastings:'해럴드의 군기', kalka:'선발대 본진', kleidion:'목책 수비대', pune:'숙소 경비대',
   pratapgad:'비자푸르 본진', dyrrhachium:'황제의 본진', cheonghae:'두목의 배',
@@ -62,7 +64,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='pyrrhus'?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = ['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const foe = ['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
   const count = key==='abydos'||key==='convoy'?3:4;
@@ -75,6 +77,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if(id==='marius' && foe==='numidia' && map!=='fort') guards[1][0]='cavalry';
   if(['fbIco','fbDor'].includes(key)) guards[1][0]='horsearcher';
   if(['ukToy','ukNan','ukTed'].includes(key)) guards[2][0]='musket';
+  if(key==='zfBridge') guards[1][0]='cavalry';
   if(key==='eiFalkirk') guards.push(['spear',4,5]);
   if (id==='nader') {
     guards[3][0]='musket';
@@ -112,7 +115,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const [objective,win] = goals[task];
   const bonus = task==='hold'?alive(side):within(task==='reach'?6:8);
   const help = task==='reach'?name+' 부대가 동쪽 끝의 표시 칸에서 행동을 마치면 됩니다.':objective;
-  const team = id==='zhaoyun'?['liubei','zhangfei','zhugeliang','huangzhong']:id==='lvbu'?['gaoshun','chengong','chenglian','zhangliao']:['Guard','Bow','Scout','Aid'].map(s=>id+s);
+  const team = id==='zhangfei'?['liubei','guanyu','zhaoyun','zhugeliang']:id==='zhaoyun'?['liubei','zhangfei','zhugeliang','huangzhong']:id==='lvbu'?['gaoshun','chengong','chenglian','zhangliao']:['Guard','Bow','Scout','Aid'].map(s=>id+s);
   if (['pyHer','pyAsc','pyBen'].includes(key)) team.unshift('pyrrhusElephant');
   if (allies[key]) team.unshift(allies[key]);
   return at({
@@ -126,12 +129,16 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
     win,lose:fall(id),bonus,
     ...(['hold','reach'].includes(task)&&{victory:{title:task==='hold'?'방어 성공':'목적지 도착',verb:task==='hold'?'지켜 냄':'돌파'}}),
     turns:[{turn:1,talk:[{...note(help),by:id}]},{turn:map==='fire'?3:2,talk:[adapted(id,cry)],
-      effects:map==='fire'?[weaken(.65,first,second)]:key==='zyHan'?[weaken(.75,second)]:key==='kleidion'?[weaken(.8,first)]:[]}],
+      effects:map==='fire'?[weaken(.65,first,second)]:key==='zfBridge'?[weaken(.7,second)]:key==='zyHan'?[weaken(.75,second)]:key==='kleidion'?[weaken(.8,first)]:[]}],
   },Math.max(1,level-3),enemyBonus[key]);
 }
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  zfFall:[null,'성 밖에서 발굽 소리가 났다. 여포의 이름을 처음 외친 쪽은 성안의 병사였다.'],
+  zfBridge:['liubei','뒤에 더 남길 병력이 없네. 말 스무 필로 얼마나 버틸 수 있겠나?'],
+  zfYan:[null,'성벽 위의 병사가 외쳤다. 우리 태수께서는 명을 받으실 분이 이미 계시오!'],
+  zfQu:[null,'정찰병이 흙바닥에 작은 돌을 줄지어 놓았다. 산길 모퉁이를 짚은 손가락 하나가 앞뒤를 갈랐다.'],
   ukFour:['kenshinScout','강 저편 부대가 돌아오고 있습니다. 본진에 닿아도 퇴로가 끊기면 끝입니다.'],
   ukUsu:['kenshinGuard','비탈을 내려간 자들이 다시 올라오지 못합니다. 병사들이 깃발을 찾습니다.'],
   ukToy:['kenshinBow','예전에 진보의 깃발이 있던 곳에 잇코잇키의 무리가 모였습니다.'],

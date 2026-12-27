@@ -89,6 +89,7 @@ zizka helm full white 38677b fair 철모와 회색 수염
 marius helm none grey a64231 fair 회색 머리와 붉은 군단장 망토
 staufen crown full brown a56b29 fair 붉은 수염과 황금빛 망토
 kenshin wrap moustache black 344b75 tan 흰 두건과 남색 갑옷
+zhangfei helm full black 31384b tan 검은 수염과 먹빛 투구
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

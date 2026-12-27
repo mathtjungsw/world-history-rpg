@@ -23,6 +23,7 @@ import { book as zizka } from './scenario-zizka.js';
 import { book as marius } from './scenario-marius.js';
 import { book as staufen } from './scenario-staufen.js';
 import { book as kenshin } from './scenario-kenshin.js';
+import { book as zhangfei } from './scenario-zhangfei.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1145,6 +1146,7 @@ export const chronicles = [
   marius,
   staufen,
   kenshin,
+  zhangfei,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';

@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "zhangfei": [
+    "rush",
+    "장판의포효",
+    "나 장익덕이 여기 있다!"
+  ],
     "kenshin": [
     "rush",
     "설국의창",
