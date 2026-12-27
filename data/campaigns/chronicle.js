@@ -8,7 +8,7 @@ const enemyBonus = {
   sasu: 2,
   civitate: 0.75, reggio: 1, bari: 1.75, palermo: 3.25, salerno: 2.5, dyrrhachium: 1.5, corfu: 1.5,
   zuLang: 3.75, luKang: 1.5, hengDang: 0, niuzhu: 3.25, zeSouth: 2.5, xueLi: 8.25, niuBack: 4.75, zeArrow: 4.5, shen: 6.5, quA: 4, kuaiji: 4.5, jingCi: 2.5, wanRaid: 6, xiSai: 2.5, huanzu: 2.5,
-  trajan: 1.5, abydos: 1, kleidion: 2,
+  serdica: 1, trajan: -2, abydos: 0, vidin: -2, vardar: 0.5, kleidion: 1.25,
   pratapgad: 0.75, panhala: 2, pune: 0.5, surat: 6.25,
   valDunes: 0.75, hastings: -1, exeter: 0,
   georgia: 2.75, kalka: -1, sanFeng: 0.5, mohi: 2.5,
