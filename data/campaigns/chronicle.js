@@ -4,7 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
-  crossing: 2.75, moling: 2, wan: 4.5, xunyang: 8.75, jiangxia: 7, chibi: 8.5, yiling: 9, jiangling: 8,
+  crossing: 2.75, moling: 2, huShu: 7.75, jiangCheng: 10.5, wan: 9.75, xunyang: 13.25, shaXian: 20, maBao: 25.75, dengLong: 24.5, jiangxia: 23.5, chibi: 26, yiling: 27.5, jiangling: 25.75,
   sasu: 2,
   civitate: 0.75, bari: 2, palermo: 1.75, dyrrhachium: 0.75,
   niuzhu: 0.5, shen: 1.5, quA: 0, kuaiji: 0.25, huanzu: 0,
