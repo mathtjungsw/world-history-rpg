@@ -8,6 +8,7 @@ const roles = {
 };
 
 const assignments = {
+  gangisik: ['snare','요서 봉쇄','비가 그칠 때까지 이 길은 닫아 둔다.'],
     "yungwan": [
     "rush",
     "별무반돌격",

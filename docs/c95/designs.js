@@ -75,6 +75,7 @@ subutai fur short black 286863 bronze 털테와 굵은 눈썹
 jangbogo tails moustache black 286899 tan 바다빛 머리띠와 콧수염
 shaka rays none black 9e5528 dark 흰 깃과 가죽 띠
 yungwan helm full black 296181 tan 남색 투구와 무성한 수염
+gangisik helm full grey 853934 tan 붉은 투구 술과 흰 수염
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

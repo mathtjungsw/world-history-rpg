@@ -2242,5 +2242,41 @@ export const skills={
     477
    ]
   ]
+ },
+ "gangisik": {
+  "effect": "formation",
+  "name": "요서 봉쇄",
+  "line": "비가 그칠 때까지 이 길은 닫아 둔다.",
+  "rule": "3칸 이내 적과 상하좌우 적의 다음 이동 봉쇄 · 공격 가능",
+  "ms": 960,
+  "impact": 0.56,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    null
+   ],
+   [
+    0,
+    -1,
+    null
+   ],
+   [
+    1,
+    0,
+    null
+   ],
+   [
+    0,
+    1,
+    null
+   ],
+   [
+    -1,
+    0,
+    null
+   ]
+  ]
  }
 }

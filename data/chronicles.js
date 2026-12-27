@@ -9,6 +9,7 @@ import { book as subutai } from './scenario-subutai.js';
 import { book as jangbogo } from './scenario-jangbogo.js';
 import { book as shaka } from './scenario-shaka.js';
 import { book as yungwan } from './scenario-yungwan.js';
+import { book as gangisik } from './scenario-gangisik.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1117,6 +1118,7 @@ export const chronicles = [
   },
   zhouyu, yeon, guiscard, sunce, basilII, shivaji, williamI, subutai, jangbogo, shaka,
   yungwan,
+  gangisik,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';

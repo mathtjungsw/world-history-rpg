@@ -441,6 +441,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     const one = books.find((each) => each.id === id);
     const { records } = freeOf(one);
     const fights = one.free.steps.filter(({ battle: data }) => data);
+    if (!fights.length) return '다른 열전에서 초빙해 키울 수 있어요.';
     return `도전 목표 ${fights.filter((step) => reached(records[step.id])).length}/${fights.length}`;
   }
 
@@ -516,11 +517,11 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       art: portrait(one),
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: () => begin(one, saved) }] : []),
-        ...(mine ? [{ label: !total ? '가상 전투 골라 하기' : '전투 골라 하기', detail: [!total ? '실제 참전 기록과 구분한 가상 전투입니다.' : one.exercises ? '본편 전투와 전승 재현을 따로 고를 수 있어요.' : '원하는 전투를 다시 하며 내 장수를 키워요.'], primary: !going, run: () => showFree(one) }] : []),
+        ...(mine && one.free.steps.length ? [{ label: !total ? '가상 전투 골라 하기' : '전투 골라 하기', detail: [!total ? '실제 참전 기록과 구분한 가상 전투입니다.' : one.exercises ? '본편 전투와 전승 재현을 따로 고를 수 있어요.' : '원하는 전투를 다시 하며 내 장수를 키워요.'], primary: !going, run: () => showFree(one) }] : []),
         {
           label: going || mine ? '처음부터' : '시작하기',
           detail: mine ? ['내 장수로 이야기부터 다시 해요.'] : [],
-          primary: !going && !mine,
+          primary: !going && (!mine || !one.free.steps.length),
           context: one.name + ' 편 · ' + (going ? placeOf(one, saved) : ''),
           sure: going ? '하던 진행을 지우고 처음부터' : '',
           run: () => begin(one, { step: one.steps[0].id, battle: null, records: {}, roster: {}, ...(mine && { again: true }) }),

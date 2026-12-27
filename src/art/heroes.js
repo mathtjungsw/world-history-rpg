@@ -3857,3 +3857,5 @@ for (const [id, [pose, side]] of Object.entries({
   const base = HEROES[pose];
   HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
 }
+
+HEROES.gangisik = { ...HEROES.gwanggaeto, flag: { ...HEROES.gwanggaeto.flag, ink: INK.goguryeo } };

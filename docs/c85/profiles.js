@@ -32,7 +32,7 @@ zhuyuanzhang qijiguang|명|spear|scale|brim|934237|ming2|추정|명대 보병의
 nurhaci|후금|rider|scale|cone|a95d2c|ming|추정|만주 기마궁수의 외형을 공통 기병으로 표현했다. 후대 청대 자료와 구분한다.
 liyuanhao aguda xiuge|서하 · 금 · 요|rider|scale|cone|633c77|liao mong|추정|요대 출토 화살과 기마궁술 자료를 참고했다. 서하와 금의 마구는 추정이다.
 subutai genghis timur|몽골 · 티무르|rider|cloth|cap|29746a|mong|추정|기마궁술을 중심으로 그렸다. 티무르 군대의 복식은 몽골과 구별할 근거가 더 필요하다.
-yeon jangbogo gwanggaeto eulji gimyusin gyebaek|고구려 · 신라 · 백제|bow|scale|cone|385888|korea korea2|추정|활과 갑옷을 조합했다. 신라 철갑 유물을 다른 두 나라의 갑옷과 동일하다고 보지는 않는다.
+yeon jangbogo gwanggaeto eulji gimyusin gyebaek gangisik|고구려 · 신라 · 백제|bow|scale|cone|385888|korea korea2|추정|활과 갑옷을 조합했다. 신라 철갑 유물을 다른 두 나라의 갑옷과 동일하다고 보지는 않는다.
 wanggeon gyeonhwon ganggamchan yiseonggye yungwan|후삼국 · 고려 · 조선 건국기|bow|cloth|brim|22597e|korea2|추정|활을 중심으로 그렸다. 모자와 옷은 여러 왕조를 아우르는 간략한 표현이다.
 yisunsin|조선 수군|panok|cloth|cap|26427a|turtle|유형|판옥선의 상부 구조와 갑판을 강조했다. 포와 군기의 수는 축약했다.
 nobunaga hashiba ieyasu|일본 전국시대|match|scale|brim|573775|japan|유형|화승총을 든 아시가루를 선택했다. 총신과 삿갓 형태는 축약했다.
