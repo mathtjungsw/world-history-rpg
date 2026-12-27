@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "pompey": [
+    "rush",
+    "대군단진격",
+    "독수리 깃발을 앞으로!"
+  ],
     "zhangfei": [
     "rush",
     "장판의포효",

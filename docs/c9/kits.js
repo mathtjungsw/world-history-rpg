@@ -101,6 +101,7 @@ marius s - a64231
 staufen p B a56b29
 kenshin p w 344b75
 zhangfei p B 31384b
+pompey s - 2a4c82
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

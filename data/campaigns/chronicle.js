@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  gpAes: 3.25, gpSen: 2.25, gpSpo: 0, gpPra: 0.5, gpUti: -1, gpLau: -1, gpVal: -1.75, gpSuc: 0.75, gpMem: 0, gpClu: -2, gpOsc: -3, gpKor: 0, gpLyc: 0, gpCau: -3, gpAba: 0, gpJer: -1, gpBru: -0.5, gpDyr: -3.5, gpPha: 0,
   zfFall: 0, zfBack: 0, zfBridge: 0.5, zfBai: -1, zfYan: -0.5, zfRoad: -3, zfQu: -4, zfGu: 0,
   ukJin: 1.5, ukToc: 3.5, ukOne: 4, ukTwo: 2.25, ukThree: 1.5, ukNum: 1, ukUma: 0, ukOda: 7, ukFour: 5, ukKar: 4.75, ukUsu: 5, ukMat: 4.5, ukToy: 0.75, ukNan: 7.75, ukTed: 7.25,
   fbDor: 0.25, fbDam: 2.5, fbTor: 1.5, fbRome: 1.25, fbMil: 1.5, fbCre: 5.5, fbMilTwo: 2.5, fbAnc: 6.5, fbAlex: 9, fbLeg: 6.75, fbIco: 3.5,
@@ -55,6 +56,7 @@ const allies = {
   niuzhu:'zhouyu', quA:'zhouyu', huanzu:'zhouyu', georgia:'jebe', kalka:'jebe',
 };
 const titles = {
+  gpDyr:'포위군 본진', gpPha:'카이사르 본대', gpLyc:'왕의 호위대',
   zfYan:'엄안의 본진', zfQu:'장합의 본진', zfBack:'여포의 본진',
   sasu:'방효태 본진', shen:'태사자 일행', jiangling:'조인의 본진', chibi:'조조의 기함',
   hastings:'해럴드의 군기', kalka:'선발대 본진', kleidion:'목책 수비대', pune:'숙소 경비대',
@@ -63,13 +65,13 @@ const titles = {
 function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
-  const ship = id==='pyrrhus'?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = ['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const ship = ['pyrrhus','pompey'].includes(id)?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
+  const foe = ['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
   const count = key==='abydos'||key==='convoy'?3:4;
-  const target = sea?(id==='pyrrhus'?'quinquereme':'nuseon'):'infantry';
-  const flank = ['frederick','nader'].includes(id)?'cavalry':sea?(id==='pyrrhus'?'trireme':'kwaeseon'):'spear';
+  const target = sea?(['pyrrhus','pompey'].includes(id)?'quinquereme':'nuseon'):'infantry';
+  const flank = ['frederick','nader'].includes(id)?'cavalry':sea?(['pyrrhus','pompey'].includes(id)?'trireme':'kwaeseon'):'spear';
   const bow = ['frederick','nader'].includes(id)?'musket':sea?target:'archer';
   const guards = [[target,9,4,1,key==='kalka'?'advance':'hold',leader],[flank,7,3,0,'advance','선봉대'],[bow,8,6],[flank,5,3],[target,6,5]];
   if (id==='frederick' && index>=12) guards.push(['cavalry',4,5],['musket',8,4]);
@@ -78,6 +80,9 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if(['fbIco','fbDor'].includes(key)) guards[1][0]='horsearcher';
   if(['ukToy','ukNan','ukTed'].includes(key)) guards[2][0]='musket';
   if(key==='zfBridge') guards[1][0]='cavalry';
+  if(['gpSen','gpPha','gpSuc'].includes(key)) guards[1][0]='cavalry';
+  if(['gpAes','gpSen','gpSpo','gpCau'].includes(key)) guards.push(['archer',5,5]);
+  if(key==='gpClu'||key==='gpPha') guards.pop();
   if(key==='eiFalkirk') guards.push(['spear',4,5]);
   if (id==='nader') {
     guards[3][0]='musket';
@@ -115,11 +120,11 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const [objective,win] = goals[task];
   const bonus = task==='hold'?alive(side):within(task==='reach'?6:8);
   const help = task==='reach'?name+' 부대가 동쪽 끝의 표시 칸에서 행동을 마치면 됩니다.':objective;
-  const team = id==='zhangfei'?['liubei','guanyu','zhaoyun','zhugeliang']:id==='zhaoyun'?['liubei','zhangfei','zhugeliang','huangzhong']:id==='lvbu'?['gaoshun','chengong','chenglian','zhangliao']:['Guard','Bow','Scout','Aid'].map(s=>id+s);
+  const team = id==='pompey'?['afranius','petreius','ahenobarbus','scipioMetellus']:id==='zhangfei'?['liubei','guanyu','zhaoyun','zhugeliang']:id==='zhaoyun'?['liubei','zhangfei','zhugeliang','huangzhong']:id==='lvbu'?['gaoshun','chengong','chenglian','zhangliao']:['Guard','Bow','Scout','Aid'].map(s=>id+s);
   if (['pyHer','pyAsc','pyBen'].includes(key)) team.unshift('pyrrhusElephant');
   if (allies[key]) team.unshift(allies[key]);
   return at({
-    build:({staufen:'west',marius:'classic',zizka:'west',edwardI:key==='eiQaqun'?'islam':'west',nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
+    build:({pompey:key==='gpJer'?'levant':'classic',staufen:'west',marius:'classic',zizka:'west',edwardI:key==='eiQaqun'?'islam':'west',nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
     ...(id==='shivaji' && {region:'india'}),
     title, rows, sides:[side,foe], sideNames:{[side]:era,[foe]:enemy}, focus:id,
     ...(sea && {sea,ship}), ...((map==='snow'||map==='sasuBank')&&{theme:'snow'}),
@@ -135,6 +140,10 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  gpLau:[null,'구원하러 왔던 도시에서 연기가 올랐다. 눈앞의 군대만 보고 뒤에 숨은 군대를 놓쳤다.'],
+  gpOsc:['afranius','페르페르나가 로마에서 온 편지들을 갖고 있답니다. 봉인을 보면 누가 적과 통했는지 알 수 있겠지요.'],
+  gpDyr:[null,'포위군 진영을 빠져나온 두 사람이 해안의 미완성 방벽을 모래 위에 그렸다.'],
+  gpPha:['scipioMetellus','우리 기병 뒤로 보병이 보입니다. 저 병력은 처음부터 저곳에 있었습니까?'],
   zfFall:[null,'성 밖에서 발굽 소리가 났다. 여포의 이름을 처음 외친 쪽은 성안의 병사였다.'],
   zfBridge:['liubei','뒤에 더 남길 병력이 없네. 말 스무 필로 얼마나 버틸 수 있겠나?'],
   zfYan:[null,'성벽 위의 병사가 외쳤다. 우리 태수께서는 명을 받으실 분이 이미 계시오!'],
@@ -207,7 +216,7 @@ export function chronicle(info, source, intro, chapters, ending) {
   for (const [index,chapter] of chapters.entries()){
     const [id,title,map,,,summary,line] = chapter;
     const tell = id==='gqokli'?oral:record;
-    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(source,null,summary,{scene:['vlNight','mmNight'].includes(id)?'night':scenes[map]});
+    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(source,null,summary,{scene:['vlNight','mmNight','gpLyc'].includes(id)?'night':scenes[map]});
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[adapted(...exchanges[id])]:[]),say(line)]},
       {id,name:title,battle:field(info,chapter,index)});
   }
