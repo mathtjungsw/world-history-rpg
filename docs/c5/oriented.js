@@ -54,6 +54,7 @@ function oriented(type,dir,attack=false,motion=null,style=null){
     line(ink,startX,startY,tipX,tipY,4)
     line('#b57237',startX,startY,tipX,tipY,2)
    }
+   motion?.origin?.(c,tipX,tipY)
    blade(h,v,tipX,tipY,sword);hand(h,v)
   }
   function guard(){
@@ -93,6 +94,7 @@ function oriented(type,dir,attack=false,motion=null,style=null){
    line(ink,draw,dy,tx,ty,3);line(gold,draw,dy,tx,ty)
    line('#eff2eb',tx,ty,tx-(d%4?5:0),ty-(side?0:5*bend),4)
    }
+   motion?.origin?.(c,grip,v)
    hand(grip,v);hand(draw,dy)
   }
   const nearWeapon=side?mirror:angle?sign<0:true

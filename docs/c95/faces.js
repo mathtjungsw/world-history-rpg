@@ -1,9 +1,9 @@
 import {designs} from './designs.js'
 import {complexions,details,locks} from './details.js'
-import {scholar,robes} from './scholar.js'
+import {scholar,robes} from './scholar.js?c11'
 import {kits} from '../c9/kits.js'
 import {pen,ink,gold,shine} from '../c7/pen.js'
-import {hero} from '../c9/art.js?c95'
+import {hero} from '../c9/art.js?c11'
 
 export const pilots={
  ...Object.fromEntries(Object.entries(designs).map(([id,v])=>[id,v.note])),
@@ -20,7 +20,7 @@ export const pilots={
 export function field(unit,d=2,a=0,i=0,decorate=null){
  if(!Object.hasOwn(pilots,unit.officer))throw Error('C9.5 시안에 없는 장수')
  const paint=decorate?((...args)=>{decorate(...args);profile(...args)}):profile
- if(robes[unit.officer])return scholar(kits.get(unit.officer),d,a,i,paint)
+ if(robes[unit.officer])return scholar(kits.get(unit.officer),d,a,i,paint,unit.motion)
  return hero(unit,d,a,i,paint)
 }
 

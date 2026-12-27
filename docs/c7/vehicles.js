@@ -57,6 +57,7 @@ export function vehicle(r,d,a,i,m,commander=null){
  if(r.afloat){
   const [kind,tiers,n]=vessels[r.type],galley=kind==='galley',sail=kind==='sail'
   const L=kind==='boat'?34:galley?50:45,W=galley?12:18
+  m.origin?.(c,...pt(L-5,0,4))
   const hull=[[L,0],[L-14,W],[-L+8,W],[-L,0],[-L+8,-W],[L-14,-W]]
   for(let j=0;j<4;j++){
    const [u,b]=pt(-L+j*8,0,-11)
@@ -163,6 +164,7 @@ export function vehicle(r,d,a,i,m,commander=null){
      beam([35,f,17],[-6,0,22],2)
     }
     crew(-12,0,9,red);flag(commander?-33:-28,43,blue)
+    m.origin?.(c,...pt(23,0,24+go*9))
     beam([-12,0,25],[23,0,24+go*9],2,gold)
    }else if(id==='siege'){
     for(const k of [-1,1])beam([-23,k*10,6],[0,0,32],4)
@@ -179,6 +181,7 @@ export function vehicle(r,d,a,i,m,commander=null){
     crew(-28,0,10,blue)
     beam([-16,0,10],[39-go*6,0,21],13,steel)
     oval(ink,...pt(39-go*6,0,21),6)
+    m.origin?.(c,...pt(39-go*6,0,21))
     spark(...pt(43,0,21),go)
    }
    wheel(-9,side*16,-8,15)

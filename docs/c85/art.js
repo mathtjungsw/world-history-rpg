@@ -11,7 +11,7 @@ export function render(profile,d=2,a=0,i=0,commander=null){
  const canvas=document.createElement('canvas')
  canvas.width=canvas.height=128
  const c=canvas.getContext('2d'),{line,poly,oval,rod,dot,spark}=pen(c)
- const m=pose(a,i,0),back=d<2||d===7,b=m.bob||0,go=m.reach||0
+ const m=profile.motion??pose(a,i,0),back=d<2||d===7,b=m.bob||0,go=m.reach||0
  const side=Math.abs(Math.sin(d*Math.PI/4)),dy=Math.round(-Math.cos(d*Math.PI/4)*12)
  const x=60+(m.lean||0),y=37+b,tan='#d99159',pale='#f6dfae',dark='#492938'
  const material={cotton:'#edd49e',quilt:'#daba7b',linen:'#ede2c9',bronze:'#c18140',mail:'#676680',scale:'#555669',plate:'#919eb6'}[dress]||k
@@ -109,6 +109,7 @@ export function render(profile,d=2,a=0,i=0,commander=null){
   rod(x+s*21,y+25,tx,ty,7,light?tan:wood);oval(ink,tx,ty,5);oval(tan,tx,ty,4)
  }
  const tip=Math.min(116,u+12+Math.round(go*17)),top=Math.max(7,v-36+dy/2+go*24)
+ m.origin?.(c,tip,top)
  if(w==='bow'){
   const draw=(m.pull||0)*18
   arm(1,u,v);arm(-1,u-19-draw,v)

@@ -62,6 +62,7 @@ export function soldier(r,d,a,i,m,decorate=null){
    const cross=id==='cross'
    const bx=x+16+vx*(cross?24:29),by=y+10+vy*28-(1-ready)*16
    const ax=x-16,ay=y+24
+   m.origin?.(c,bx,by)
    rod(ax,ay,bx,by,cross?5:7)
    if(cross){
     for(const k of [-1,1]){
@@ -93,6 +94,7 @@ export function soldier(r,d,a,i,m,decorate=null){
    hand(u,v);return
   }
   const tx=Math.min(114,u+9+ready*(30*vx-9)),ty=8+(v+vy*38-8)*ready
+  m.origin?.(c,tx,ty)
   if(t==='mountain'){
    rod(u-4,v+13,tx,ty+6,4)
    poly(steel,[tx-11,ty+3],[tx+6,ty],[tx+12,ty+13],[tx-3,ty+8])

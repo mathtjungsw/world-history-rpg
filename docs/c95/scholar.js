@@ -9,12 +9,12 @@ export const robes={
  guanyiwu:['#654133','#a57849','#d6b979','#382526','#e4ce96'],
  abumuslim:['#171a29','#323344','#53556b','#126359','#82c8a9']
 }
-export function scholar(h,d,a,i,face){
+export function scholar(h,d,a,i,face,motion){
  const pic=document.createElement('canvas')
  pic.width=pic.height=128
  const c=pic.getContext('2d'),{line,poly,oval,dot,rod}=pen(c)
  const [shade,base,lit,belt,trim]=robes[h.id]
- const m=pose(a,i,0),wind=m.wind||0,step=m.step||0,reach=m.reach||0
+ const m=motion??pose(a,i,0),wind=m.wind||0,step=m.step||0,reach=m.reach||0
  const x=57+(m.lean||0),y=40+(m.bob||0),sway=Math.round(wind*.6+step*.35)
  if(d===6){c.translate(128,0);c.scale(-1,1)}
  if(a===5)c.globalAlpha=1-i*.11
@@ -61,6 +61,7 @@ export function scholar(h,d,a,i,face){
  line(belt,cuff+1,y+14,cuff+5,y+18,2)
  face(c,h,x+3,y,m,a,i)
  const lean=3+Math.round(10*reach-5*(m.guardUp||0))
+ m.origin?.(c,hx+lean,hy-28)
  rod(hx-3,hy+7,hx+lean,hy-9,3)
  const spread=h.id==='zhugeliang'?3:2
  for(let j=-spread;j<=spread;j++){

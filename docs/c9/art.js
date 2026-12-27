@@ -1,11 +1,11 @@
 import {resolve} from './kits.js'
 import {pen,gold,steel,ink,shine} from '../c7/pen.js'
 import {pose} from '../c6/motion.js'
-import {soldier} from '../c7/soldier.js'
-import {vehicle} from '../c7/vehicles.js?c9'
+import {soldier} from '../c7/soldier.js?c11'
+import {vehicle} from '../c7/vehicles.js?c11'
 import {artFor} from '../c7/registry.js'
 import {tint} from '../c8/art.js?c9'
-import {render} from '../c85/art.js?c9'
+import {render} from '../c85/art.js?c11'
 import {lookup} from '../c85/profiles.js'
 import {drawUnit} from '../c7/art.js'
 
@@ -45,6 +45,7 @@ function commandWeapon(h,m){
   const {rod,poly,line}=pen(c)
   const a=x+24,b=y+19-13*(m.cheer||0),go=m.reach||0
   const u=Math.min(114,a+10+20*go),v=14+go*38
+  m.origin?.(c,u,v)
   bracer(x+10,y+12,a,b);rod(a-14,b+28,u,v,4)
   if(h.weapon==='d'){
    poly(steel,[u-3,v+9],[u-6,v-6],[u+1,v-11],[u+9,v-6],[u+8,v+4],[u+2,v+13])
@@ -60,12 +61,13 @@ function commandWeapon(h,m){
 export function hero(unit,d=2,a=0,i=0,headArtist=null){
  const h=resolve(unit)
  if(!h)return drawUnit(unit,d,a,i)
- const r=artFor({type:h.type,corps:h.branch}),m=pose(a,i,h.coat>=0?1:0)
+ const r=artFor({type:h.type,corps:h.branch}),m=unit.motion??pose(a,i,h.coat>=0?1:0)
  const face=(c,x,y)=>headArtist?headArtist(c,h,x,y,m,a,i):portrait(c,h,x,y,44,true)
  if(['elephant','chariot','cannon'].includes(h.type)){
   return vehicle(r,d,a,i,m,(c,x,y)=>{
    const {rim,rod,oval}=pen(c)
    rim(x-10,y-15,20,16,h.color)
+   if(h.type==='elephant')m.origin?.(c,x+14,y-21)
    if(h.weapon==='b'){
     for(let j of [-1,1])rod(x+19,y-8,x+12,y-8+j*13,2)
    }else if(h.weapon==='p')rod(x+14,y+3,x+16,12,3)
@@ -77,7 +79,7 @@ export function hero(unit,d=2,a=0,i=0,headArtist=null){
   })
  }
  if(['m','c'].includes(h.weapon)||['nelson','wellington','suvorov'].includes(h.id)){
-  const profile={...lookup.get(h.id),shield:h.weapon!=='s',weapon:({m:'mac',c:'mace'})[h.weapon]??'sword',color:h.color,dress:['m','c'].includes(h.weapon)?lookup.get(h.id).dress:'coat'}
+  const profile={motion:unit.motion,...lookup.get(h.id),shield:h.weapon!=='s',weapon:({m:'mac',c:'mace'})[h.weapon]??'sword',color:h.color,dress:['m','c'].includes(h.weapon)?lookup.get(h.id).dress:'coat'}
   return render(profile,d,a,i,face)
  }
  const pic=soldier(r,d,a,i,m,s=>{
