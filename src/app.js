@@ -159,7 +159,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         const bridge = interlude(book.id, steps[at - 1], step, records);
         if (bridge && needsInterlude(book.progress, step)) {
           showScreen('story');
-          await story.play(bridge.lines, { chapter: bridge.chapter });
+          await story.play(bridge.lines, { book, at, chapter: bridge.chapter });
         }
         if (bridge && book.progress.introduced !== step.id) keep({ introduced: step.id });
         await fight(step, bridge?.battle ?? step.battle, book.progress.again);
@@ -167,7 +167,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         showScreen('story');
         album.hear(book, [step]);
         const { lines } = step;
-        await story.play(typeof lines === 'function' ? lines(records, summary(book, records)) : lines, { chapter: step.name || book.name + ' 편' });
+        await story.play(typeof lines === 'function' ? lines(records, summary(book, records)) : lines, { book, at, chapter: step.name || book.name + ' 편' });
       }
     }
     keep({ step: 'end' });

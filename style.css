@@ -1192,3 +1192,21 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
 #profile dd{line-height:1.6;overflow-wrap:anywhere;word-break:keep-all}
 #profile dt:first-child+dd{background:linear-gradient(120deg,#f9e9c5,#e7cfa4);padding:12px;color:#332317;border-radius:5px}
 @media(max-height:620px){#profile #profile-art{width:92px;height:92px}#profile .hero-nav{margin-bottom:9px}}
+
+#life-map {
+  position:relative; grid-area:1/1; align-self:start; justify-self:center;
+  margin-top:max(8px,env(safe-area-inset-top)); width:min(94%,540px);
+  display:flex; align-items:center; gap:10px; text-align:left;
+  padding:5px 12px 5px 6px; color:#ffdfa0; border:1px solid #b9965c;
+  background:linear-gradient(105deg,#122236fa,#172332e8); box-shadow:0 4px 15px #0006;
+}
+#life-map canvas { width:48px; height:48px; image-rendering:pixelated; }
+#life-map span { white-space:pre-line; font-size:13px; line-height:1.5; color:#d6dae1; overflow-wrap:anywhere; }
+#life-map span::first-line { font-size:16px; color:#ffe0a5; font-weight:bold; }
+#life-map b { margin-left:auto; flex:none; font-size:14px; }
+#story.farewell #scene { filter:sepia(.6) saturate(.55) brightness(.8); }
+#story.farewell #life-map { background:#241c19ef; }
+@media (orientation:landscape) {
+  #life-map { width:min(32%,320px); justify-self:start; margin-left:6px; flex-wrap:wrap; gap:4px; }
+  #life-map canvas { display:none; }
+}

@@ -1,3 +1,4 @@
+import { journey } from './journey.js';
 import { fillArt, portraitName, screenPixels, warmArt } from '../art/index.js';
 
 const SCENE_SIZE = 384; // 배경 그림의 가로세로 픽셀. 화면에 맞춰 늘리는 일은 CSS가 한다.
@@ -13,6 +14,23 @@ export function createStoryScreen({ people, elements, onMenu }) {
   const size = root.querySelector('#text-size');
   const log = document.getElementById('story-log');
   const entries = log.querySelector('#log-lines');
+  const heading = log.querySelector('#log-heading');
+  const ribbon = document.createElement('button');
+  ribbon.id = 'life-map';
+  const seal = document.createElement('canvas');
+  const caption = document.createElement('span');
+  const action = document.createElement('b');
+  action.textContent = '지도 · 연표 ›';
+  ribbon.append(seal, caption, action);
+  root.append(ribbon);
+  ribbon.onclick = event => {
+    event.stopPropagation();
+    const {book, index} = current;
+    heading.textContent = book.name + ' · 생애 연표';
+    entries.replaceChildren(...journey(book, index));
+    log.showModal();
+    entries.scrollTop = 0;
+  };
   const key = 'yeoljeon-story-large';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const hasMore = () => page.scrollTop + page.clientHeight < page.scrollHeight - 2;
@@ -39,6 +57,7 @@ export function createStoryScreen({ people, elements, onMenu }) {
   };
   root.querySelector('#read-log').onclick = event => {
     event.stopPropagation();
+    heading.textContent = '대화록';
     entries.replaceChildren(...current.history.map(({who, origin, text}) => {
       const item = document.createElement('article');
       const heading = document.createElement('strong');
@@ -55,8 +74,8 @@ export function createStoryScreen({ people, elements, onMenu }) {
     if (log.open) log.close();
     entries.replaceChildren();
   }
-  const portraitOf = ({by,text}) => {
-    const mood=/[!！]$/.test((text??'').trim())?':adult:resolve':'';
+  const portraitOf = ({by,text,expression}) => {
+    const mood=expression ? ":adult:"+expression : /[!！]$/.test((text??'').trim())?':adult:resolve':'';
     return portraitName({officer:by,side:people[by].side})+mood;
   };
 
@@ -91,6 +110,21 @@ export function createStoryScreen({ people, elements, onMenu }) {
       scene.animate([{opacity:.45},{opacity:1}], {duration:320, easing:'ease-out'});
     }
     const person = people[now.by];
+    const {book, index, at, lines} = current;
+    ribbon.hidden = !book;
+    if (book) {
+      const end = index === book.steps.length-1 && at === lines.length-1;
+      const debut = person && !lines.slice(0,at).some(item => item.by === now.by);
+      const id = now.focus || (now.farewell || end ? book.id : person ? now.by : book.id);
+      seal.hidden = !people[id];
+      if (!seal.hidden) fillArt(seal, portraitOf({...now, by:id}), 64);
+      const event = now.event || (now.farewell ? '추모 · '+book.name : end ? book.name+'전 · 끝' :
+        debut ? '등장 · '+person.name : book.name+'전 · '+(index+1)+'장');
+      caption.textContent = event+'\n'+book.era;
+      root.classList.toggle('farewell', Boolean(now.farewell || end));
+      if (!reduce.matches && (debut || now.event || now.farewell || end || !at))
+        ribbon.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:300});
+    } else root.classList.remove('farewell');
     if (person && !reduce.matches && now.by !== current.lines[current.at-1]?.by) {
       speaker.animate([{opacity:.35, transform:'translateY(6px)'},{opacity:1,transform:'none'}], {duration:180});
     }
@@ -184,9 +218,9 @@ export function createStoryScreen({ people, elements, onMenu }) {
       current = null;
       root.hidden = true;
     },
-    play(lines, { overlay = false, chapter = '전투 중 대화' } = {}) {
+    play(lines, { book, at: index, overlay = false, chapter = '전투 중 대화' } = {}) {
       return new Promise((done) => {
-        current = { lines: [...lines], at: 0, done, history: [], steps: [] };
+        current = { book, index, lines: [...lines], at: 0, done, history: [], steps: [] };
         root.querySelector('#chapter').textContent = chapter;
         root.hidden = false;
         root.classList.toggle('overlay', overlay);

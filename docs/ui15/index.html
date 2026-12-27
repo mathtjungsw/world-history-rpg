@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세계사 열전 · 15차 대화 비교</title>
+<style>
+body{margin:0 auto;max-width:440px;background:#0e1626;color:#ffdc9a;text-align:center;font:16px system-ui}
+h1{font-size:19px;margin:10px}button{background:#23344f;color:white;border:0;border-radius:7px;padding:12px;font:inherit}
+[aria-pressed=true]{background:#ffda91;color:#241900}img{display:block;margin:8px auto;max-width:100%;max-height:calc(100dvh - 112px)}
+</style>
+<h1>세계사 열전 · 15차 대화 연출</h1>
+<button data-file="hero.old">변경 전</button>
+<button data-file="hero" aria-pressed="true">변경 후</button>
+<button data-file="start">첫 장면</button>
+<button data-file="map">연표</button>
+<img src="hero.png" alt="유방전 휴대폰 화면">
+<script>
+const buttons=document.querySelectorAll('button');
+for(const b of buttons)b.onclick=()=>{
+  for(const option of buttons)option.setAttribute('aria-pressed',String(option===b));
+  document.querySelector('img').src=b.dataset.file+'.png';
+}
+</script></html>

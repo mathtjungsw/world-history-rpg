@@ -8,7 +8,7 @@ export const epilogue = (records, summary) => [
   record('고조본기', 'lvhou', '폐하께서 돌아가신 뒤 소상국마저 죽으면, 누구에게 그 자리를 맡기면 좋겠습니까?'),
   record('고조본기', 'liubang', '조참이 좋소. 그다음은 왕릉인데, 조금 고지식하니 진평이 돕게 하시오. 주발은 무게가 있고 꾸밈이 없소. 유씨를 편안하게 할 사람은 반드시 주발일 것이오.'),
   record('고조본기', null, '여후가 그다음을 묻자 유방은 말했다. “그 뒤의 일은 당신도 알 바가 아니오.”'),
-  record('고조본기', null, '기원전 195년 4월, 유방은 장락궁에서 세상을 떠났다.', { scene: 'night' }),
+  record('고조본기', null, '기원전 195년 4월, 유방은 장락궁에서 세상을 떠났다.', { farewell: true, scene: 'night' }),
   record('번역등관열전', null, '팽성에서 살아남은 아들이 뒤를 이어 혜제가 되었다. 혜제와 여후는 하후영의 은혜를 잊지 않고, 궁궐 북쪽에서 으뜸가는 집을 내리며 ‘나와 가깝다’는 이름을 붙였다.', { scene: 'palace' }),
   adapted('xiahouying', records.pengcheng?.bonus[0]?.done
     ? '그날 강가에서 두 분을 태운 일은 지금 생각해도 잘한 일입니다.'
