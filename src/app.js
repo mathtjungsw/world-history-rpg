@@ -63,7 +63,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       save: createSave(storage, chronicle.saveKey),
       progress: null,
       // 끝낸 열전에서 전투만 골라 다시 하는 곳. 하던 전투와 전투마다 가장 잘한 기록을 따로 저장한다.
-      free: { ...chronicle, steps: chronicle.exercises ?? chronicle.steps, isFree: true, save: createSave(storage, `${chronicle.saveKey}-free`), progress: null },
+      free: { ...chronicle, steps: [...chronicle.steps.filter(s=>s.battle), ...(chronicle.exercises ?? [])], isFree: true, save: createSave(storage, `${chronicle.saveKey}-free`), progress: null },
     }));
   let book = null;
 
@@ -516,7 +516,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       art: portrait(one),
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: () => begin(one, saved) }] : []),
-        ...(mine ? [{ label: one.exercises ? '가상 전투 골라 하기' : '전투 골라 하기', detail: [one.exercises ? '실제 참전 기록과 구분한 가상 전투입니다.' : '원하는 전투를 다시 하며 내 장수를 키워요.'], primary: !going, run: () => showFree(one) }] : []),
+        ...(mine ? [{ label: !total ? '가상 전투 골라 하기' : '전투 골라 하기', detail: [!total ? '실제 참전 기록과 구분한 가상 전투입니다.' : one.exercises ? '본편 전투와 전승 재현을 따로 고를 수 있어요.' : '원하는 전투를 다시 하며 내 장수를 키워요.'], primary: !going, run: () => showFree(one) }] : []),
         {
           label: going || mine ? '처음부터' : '시작하기',
           detail: mine ? ['내 장수로 이야기부터 다시 해요.'] : [],

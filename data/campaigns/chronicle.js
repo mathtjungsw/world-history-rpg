@@ -13,7 +13,7 @@ const enemyBonus = {
   valDunes: 0.75, domfront: 2, alencon: 2.25, varaville: 3.5, hastings: 1.75, exeter: 0.5, yorkRelief: 0.5, gerberoi: 1.5, mantes: 0.5,
   huanzhou: -1, chanHe: -1.5, yuYu: 0, georgia: -2, buZu: -2, kalka: -4.75, tongPass: -4, sanFeng: -5, bianSiege: -0.5, huangLong: -3.5, bachman: -6, mohi: 0,
   cheonghae: 3, convoy: 3,
-  gqokli: 2.5, mhlatuze: 2.75,
+  gqokli: 2.5, mhlatuze: 8.25,
 };
 
 const maps = {
