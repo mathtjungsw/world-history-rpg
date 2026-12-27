@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "masamuneD": [
+    "rush",
+    "초승달돌격",
+    "달이 기울기 전에 돌파한다!"
+  ],
     "yoshitsune": [
     "rush",
     "산길의기습",

@@ -6,6 +6,11 @@ const from = (id, side) => [id, { name: officers[id].name, side }];
 export const people = {
   asahinaY: {name: officers.asahinaY.name, side: 'imagawa'},
   ...Object.fromEntries([
+    from('masamuneD', 'dateClan'),
+    from('masamuneDGuard', 'dateClan'),
+    from('masamuneDBow', 'dateClan'),
+    from('masamuneDScout', 'dateClan'),
+    from('masamuneDAid', 'dateClan'),
     from('yoshitsune', 'genji'),
     from('yoshitsuneGuard', 'genji'),
     from('yoshitsuneBow', 'genji'),
@@ -981,7 +986,6 @@ export const people = {
   omandokoro: { name: '오만도코로', side: 'toyotomi' },
   asahiH: { name: '아사히히메', side: 'toyotomi' },
   yoshihisaS: { name: '시마즈 요시히사', side: 'shimazu' },
-  masamuneD: { name: '다테 마사무네', side: 'hojo' },
   keinenM: { name: '게이넨', side: 'toyotomi' },
   gangHang: { name: '강항', side: 'joseon' },
   // 넬슨 편의 이야기

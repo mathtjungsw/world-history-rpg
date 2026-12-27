@@ -279,6 +279,7 @@ export const INK = {
   sparta: ramp('320d13 651e28 9a3231 c84f42 e48466 ffd299'),
   seljuk: ramp('0f1e29 1a404a 276b73 3c9497 81c4bf e6f3e0'),
   genji: ramp('13192c 233553 324677 617cac 9eb4d8 e0eaf9'), heike: ramp('311320 692432 a63842 d25540 f09664 ffd899'),
+  dateClan: ramp('101722 172537 263859 516085 91a4ba e0eaf9'),
   normans: ramp('142039 243975 435694 5978bb 91addf d3e2ff'),
   ndwandwe: ramp('102235 20435a 356780 598eaa 90c1cd d4f2ee'),
   zulu: ramp('301b12 653218 9e5528 c78340 e5b577 ffeaca'),

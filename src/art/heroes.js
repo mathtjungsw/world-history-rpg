@@ -4200,3 +4200,16 @@ for (const [id, [pose, side]] of Object.entries({
 }
 
 HEROES.yoshitsune.flag.mark = ['.....#.....','....###....','...#####...','....###....','.....#.....','..#..#..#..','.###.#.###.','..#######..','.....#.....','....###....','...........'];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 장비와 얼굴은 kits와 designs에서 구분한다.
+for (const [id, [pose, side]] of Object.entries({
+  "masamuneD": [
+    "nobunaga",
+    "dateClan"
+  ]
+})) {
+  const base = HEROES[pose];
+  HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
+}
+
+HEROES.masamuneD.flag.mark = ['...........','...........','..........#','.........##','........###','#.....####.','.########..','..######...','...........','...........','...........'];

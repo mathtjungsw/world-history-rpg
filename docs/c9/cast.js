@@ -778,5 +778,12 @@ export const cast={
   "type": "cavalry",
   "unit": "기병",
   "bio": "겐페이 전쟁에서 산길과 뱃길을 번갈아 누빈 겐지의 지휘관."
+ },
+ "masamuneD": {
+  "index": 111,
+  "name": "다테 마사무네",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "한쪽 눈을 잃은 오슈의 젊은 다이묘. 오다와라에 늦게 와 흰 옷을 입고 항복했다. 뒷날 센다이를 세웠다."
  }
 }

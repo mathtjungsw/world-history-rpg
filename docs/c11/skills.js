@@ -2970,5 +2970,26 @@ export const skills={
     477
    ]
   ]
+ },
+ "masamuneD": {
+  "effect": "rush",
+  "name": "초승달돌격",
+  "line": "달이 기울기 전에 돌파한다!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    954
+   ],
+   [
+    1,
+    0,
+    477
+   ]
+  ]
  }
 }

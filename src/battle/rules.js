@@ -84,6 +84,7 @@ export const SIDES = {
   asakura: { name: '아사쿠라' },
   uesugi: { name: '우에스기' },
   genji: { name: '미나모토' }, heike: { name: '다이라' },
+  dateClan: { name: '다테' },
   takeda: { name: '다케다' },
   ikko: { name: '혼간지' },
   mori: { name: '모리' },
