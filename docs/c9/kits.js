@@ -104,6 +104,7 @@ zhangfei p B 31384b
 pompey s - 2a4c82
 alfred s - 437060
 lijingTang f - 334964
+bruce p - 285689
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

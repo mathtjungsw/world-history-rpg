@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  rbMet: 3, rbDal: 1, rbTur: 0.5, rbTro: 3, rbLou: 2.75, rbInv: 0, rbElg: -1, rbBal: 1.25, rbUry: 0.75, rbAber: -1, rbBrand: 0, rbDun: -1.5, rbPer: -1.75, rbBan: 2, rbDay: 0.5, rbCar: -0.75, rbBy: -2,
   ljWang: 6.5, ljJin: 6, ljKui: 7.75, ljAmb: 5.25, ljQing: 0.25, ljJiang: 6, ljDang: 4.75, ljGu: 0.25, ljDing: 4, ljYin: 2.25, ljWest: 1.75,
   afNot: 1, afRead: 1.75, afAsh: 0.5, afBas: 1, afMer: 1, afWil: 1, afSeven: 1, afWare: 1, afExe: -0.75, afChip: 0, afMarsh: 0.25, afEdi: -2, afFour: 8, afRoch: 1.5, afDev: 1, afLea: 9,
   gpAes: 3.25, gpSen: 2.25, gpSpo: 0, gpPra: 0.5, gpUti: -1, gpLau: -1, gpVal: -1.75, gpSuc: 0.75, gpMem: 0, gpClu: -2, gpOsc: -3, gpKor: 0, gpLyc: 0, gpCau: -3, gpAba: 0, gpJer: -1, gpBru: -0.5, gpDyr: -3.5, gpPha: 0,
@@ -68,7 +69,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='alfred'?'kwaeseon':['pyrrhus','pompey'].includes(id)?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = key==='ljWang'?'zheng':['ljGu','ljDing','ljYin'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const foe = id==='bruce'?(enemy.includes('잉글랜드')||enemy.includes('펨브로크')||key==='rbCar'||key==='rbBy'?'england':'opposition'):key==='ljWang'?'zheng':['ljGu','ljDing','ljYin'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
   const count = key==='abydos'||key==='convoy'?3:4;
@@ -93,6 +94,9 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
     if(key==='ljQing') guards.push(['kwaeseon',4,5],['nuseon',8,4]);
     else guards.push(['archer',4,5],['spear',8,4]);
   }
+  if(['rbMet','rbLou','rbBan','rbDay'].includes(key)) guards[1][0]='cavalry';
+  if(['rbTur','rbBal','rbUry','rbAber'].includes(key)) guards.pop();
+  if(key==='rbUry') guards.splice(2,1);
   if(key==='eiFalkirk') guards.push(['spear',4,5]);
   if (id==='nader') {
     guards[3][0]='musket';
@@ -134,7 +138,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if (['pyHer','pyAsc','pyBen'].includes(key)) team.unshift('pyrrhusElephant');
   if (allies[key]) team.unshift(allies[key]);
   return at({
-    build:({alfred:'west',pompey:key==='gpJer'?'levant':'classic',staufen:'west',marius:'classic',zizka:'west',edwardI:key==='eiQaqun'?'islam':'west',nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
+    build:({bruce:'west',alfred:'west',pompey:key==='gpJer'?'levant':'classic',staufen:'west',marius:'classic',zizka:'west',edwardI:key==='eiQaqun'?'islam':'west',nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
     ...(id==='shivaji' && {region:'india'}),
     title, rows, sides:[side,foe], sideNames:{[side]:era,[foe]:enemy}, focus:id,
     ...(sea && {sea,ship}), ...((map==='snow'||map==='sasuBank')&&{theme:'snow'}),
@@ -150,6 +154,10 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  rbMet:['bruceGuard','주군, 미처 말에 안장을 얹지 못했습니다. 제 말을 타십시오.'],
+  rbLou:['bruceScout','메스번에서 우리를 덮쳤던 그 깃발입니다. 이번에는 아직 도랑 너머에 있습니다.'],
+  rbDay:['bruceGuard','어제 부러진 도끼 자루는 맡아 두었습니다. 오늘은 긴 창을 여기 두겠습니다.'],
+  rbBy:['bruceScout','바위 아래에서 길 하나를 찾았습니다. 기병은 못 가도 걸어서라면 오를 수 있습니다.'],
   ljQing:[null,'강물에 떠내려오는 깃발이 보였다. 이효공이 출전할 때 앞세웠던 깃발이었다.'],
   ljDang:['lishiji','적의 쇠사슬을 그대로 두고 단양에 먼저 이르면 뒤에서 올라오는 군량이 저기에 걸리겠군요.'],
   ljYin:['zhanggongjin','조정은 이미 항복을 허락했습니다. 저 장막에 들어간 우리 사신에게는 무슨 말을 하시겠습니까?'],

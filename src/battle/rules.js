@@ -96,6 +96,7 @@ export const SIDES = {
   empireFB: { name: '신성 로마 제국' },
   wessex: { name: '웨식스' },
   danes: { name: '데인인' },
+  scotland: { name: '스코틀랜드' },
   normans: { name: '노르만' },
   ndwandwe: { name: '은드완드웨' },
   zulu: { name: '줄루' },

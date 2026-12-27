@@ -93,6 +93,7 @@ zhangfei helm full black 31384b tan 검은 수염과 먹빛 투구
 pompey band none brown 2a4c82 fair 푸른 망토와 짧은 곱슬머리
 alfred crown short brown 437060 fair 금빛 머리띠와 녹색 겉옷
 lijingTang helm greyjaw grey 334964 tan 철제 투구와 긴 회색 수염
+bruce crown short brown 285689 fair 푸른 전포와 짧은 갈색 수염
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

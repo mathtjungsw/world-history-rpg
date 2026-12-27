@@ -27,6 +27,7 @@ import { book as zhangfei } from './scenario-zhangfei.js';
 import { book as pompey } from './scenario-pompey.js';
 import { book as alfred } from './scenario-alfred.js';
 import { book as lijingTang } from './scenario-lijingTang.js';
+import { book as bruce } from './scenario-bruce.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1153,6 +1154,7 @@ export const chronicles = [
   pompey,
   alfred,
   lijingTang,
+  bruce,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';

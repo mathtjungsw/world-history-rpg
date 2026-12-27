@@ -708,5 +708,12 @@ export const cast={
   "type": "strategist",
   "unit": "책략가",
   "bio": "돌궐을 밤에 습격해 힐리 카간을 무너뜨린 당나라 으뜸의 전략가."
+ },
+ "bruce": {
+  "index": 101,
+  "name": "로버트 1세",
+  "type": "infantry",
+  "unit": "보병",
+  "bio": "메스번의 패주를 딛고 스코틀랜드의 독립을 인정받은 브루스 가문의 왕."
  }
 }

@@ -2715,5 +2715,26 @@ export const skills={
     null
    ]
   ]
+ },
+ "bruce": {
+  "effect": "rush",
+  "name": "가시창벽",
+  "line": "창끝이 갈라지지 않게!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    1192
+   ],
+   [
+    1,
+    0,
+    596
+   ]
+  ]
  }
 }
