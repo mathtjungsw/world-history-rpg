@@ -69,6 +69,11 @@ const G = INK.babur, U = INK.uzbek, R = INK.rajput;
 
 export const BABUR = {
   // ---- 바부르와 식구들
+  nader: person({...T,skin:INK.tan,frame:[23,76,14],brow:1.8,open:4,thick:4,nose:15,beard:8,lip:5,wear:plated(INK.iron,G),hat:felt({crown:INK.rome,brim:INK.black,gem:G,plume:INK.cream})}),
+  naderGuard: person({...M,frame:[23,75,12],brow:1.2,open:4,nose:12,lip:4,wear:mirror(INK.iron),hat:khud({metal:INK.iron,trim:G})}),
+  naderBow: person({...T,frame:[20,75,11],brow:1.5,open:3,nose:11,beard:4,wear:coat(INK.rome,G),hat:felt({crown:INK.iron,brim:INK.hide})}),
+  naderScout: person({...M,frame:[19,73,10],brow:2,open:4,nose:12,lip:3,wear:coat(INK.iron,G),hat:felt({crown:INK.rome,brim:INK.iron})}),
+  naderAid: person({...T,frame:[21,76,12],brow:.4,open:4,nose:14,beard:6,hair:INK.silver,under:flask,wear:coat(INK.leaf,G),hat:royal({cloth:INK.cream,peak:INK.leaf})}),
   babur: person({ ...T, skin: INK.skin, frame: [21, 75, 11], brow: 0.8, open: 5, thick: 3, mouth: 'smile', chin: 11, lip: 6, under: memoir, wear: plated(INK.bronze, G), hat: royal(), over: scarred(35, 52) }),
   gulnarB: person({ ...T, frame: [19, 71, 9], brow: 0, open: 6, thick: 1, mouth: 'smile', nose: 9, lash: true, under: melon, wear: linen(INK.adobe), hat: strawBack(G) }),
   aisanD: person({ ...M, frame: [20, 74, 11], brow: 1.4, open: 3, thick: 2, mouth: 'calm', hair: INK.silver, lash: true, under: staffStick, wear: furs(INK.rome, INK.hide), hat: boqta(INK.rome, INK.water), over: wrinkles }),

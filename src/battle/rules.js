@@ -90,6 +90,7 @@ export const SIDES = {
   shibata: { name: '시바타' },
   wallachia: { name: '왈라키아' },
   epirus: { name: '에페이로스' },
+  afshar: { name: '아프샤르' },
   normans: { name: '노르만' },
   ndwandwe: { name: '은드완드웨' },
   zulu: { name: '줄루' },

@@ -94,6 +94,7 @@ vladIII s b 8c2437
 pyrrhus p b 3c667d
 mehmedII s b 952e39
 frederick s w 203d69
+nader s r ac3831
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

@@ -4,6 +4,7 @@ import { jianglingRear } from '../battles/liubei/jing.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
+  nsMash: 2.5, nsHer: 1.75, nsDam: 1, nsMur: 1, nsZar: 2.5, nsWest: 0, nsHer2: 1, nsBag: 0, nsSam: 0, nsKirk: 0, nsGanja: 0.5, nsYeg: -1, nsQand: -3, nsKhy: 0, nsKarnal: -3, nsKhiva: -1, nsMos: 0, nsSiege: 0.25, nsLast: -2,
   frMoll: 8.75, frChot: 6.75, frPrag44: 10, frHohen: 14.75, frSoor: 13, frPirna: 14.25, frLobo: 15.75, frPrag57: 19.5, frKolin: 18, frRoss: 16.75, frLeuth: 17.5, frOlm: 24, frZorn: 21, frHoch: 19.75, frKun: 17, frDres: 16.75, frLieg: 16.25, frTorg: 16.5, frBurk: 14.5,
   mmCity: 1, mmMorava: 0, mmSilver: 0.5, mmBelgrade: 7, mmNight: 7.25, mmLesbos: 5.5, mmJajce: 6.5, mmEuboea: 3.5, mmEast: 3, mmMoldavia: 3, mmShkoder: 4,
   pyIpsus: 0.75, pyPant: 0, pyHer: 0, pyAsc: 0.5, pyEryx: 3, pyFleet: 5.5, pyMam: 3.25, pyBen: 4.25, pyGal: 2.75, pySpa: 3.5, pyArg: 3,
@@ -56,15 +57,20 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   const rows = map==='wall' ? [...jianglingRear.rows] : maps[map].split(' ');
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='pyrrhus'?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
-  const foe = id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
+  const foe = id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition';
   const level = index*2+2;
   const leader = titles[key] ?? (sea?'기함':'지휘대');
   const count = key==='abydos'||key==='convoy'?3:4;
   const target = sea?(id==='pyrrhus'?'quinquereme':'nuseon'):'infantry';
-  const flank = id==='frederick'?'cavalry':sea?(id==='pyrrhus'?'trireme':'kwaeseon'):'spear';
-  const bow = id==='frederick'?'musket':sea?target:'archer';
+  const flank = ['frederick','nader'].includes(id)?'cavalry':sea?(id==='pyrrhus'?'trireme':'kwaeseon'):'spear';
+  const bow = ['frederick','nader'].includes(id)?'musket':sea?target:'archer';
   const guards = [[target,9,4,1,key==='kalka'?'advance':'hold',leader],[flank,7,3,0,'advance','선봉대'],[bow,8,6],[flank,5,3],[target,6,5]];
   if (id==='frederick' && index>=12) guards.push(['cavalry',4,5],['musket',8,4]);
+  if (id==='nader') {
+    guards[3][0]='musket';
+    if (key==='nsKarnal') guards.push(['elephant',10,5]);
+    if (index>=2) guards.push(['cavalry',4,5],['musket',8,4]);
+  }
   if (id==='frederick') { guards[3][0]='musket';guards[4][0]=['frPrag44','frHoch','frBurk'].includes(key)?'cannon':'infantry'; }
   if (id==='subutai' || key==='kleidion') guards.pop();
   if (['mohi','buZu','tongPass','bachman'].includes(key)) guards.splice(2,1);
@@ -100,7 +106,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
   if (['pyHer','pyAsc','pyBen'].includes(key)) team.unshift('pyrrhusElephant');
   if (allies[key]) team.unshift(allies[key]);
   return at({
-    build:({frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
+    build:({nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
     ...(id==='shivaji' && {region:'india'}),
     title, rows, sides:[side,foe], sideNames:{[side]:era,[foe]:enemy}, focus:id,
     ...(sea && {sea,ship}), ...((map==='snow'||map==='sasuBank')&&{theme:'snow'}),
@@ -116,6 +122,10 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry], index) {
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
 const exchanges = {
+  nsDam:['naderGuard','사격 신호를 기다리느라 손이 굳었습니다. 말의 눈이 보일 만큼 가까워졌습니다.'],
+  nsSam:['naderAid','수통은 비었습니다. 강까지 갈 수 있는 길도 적이 막았습니다.'],
+  nsKarnal:['naderBow','코끼리들이 다가옵니다. 먼저 쏘면 연기에 가려 다음 줄을 볼 수 없습니다.'],
+  nsMos:['naderScout','성벽 위에서 밤새 흙을 나릅니다. 어제 무너뜨렸던 자리를 벌써 메우고 있습니다.'],
   frMoll:['frederickScout','슈베린 원수의 전갈입니다. 기병을 따라 이곳을 떠나시랍니다!'],
   frChot:['frederickGuard','몰비츠에서 돌아온 병사들입니다. 오늘은 폐하의 말을 바로 뒤에서 볼 수 있겠군요.'],
   frRoss:['frederickBow','포차가 언덕 뒤에 도착했습니다. 적은 아직 행군 대형입니다.'],

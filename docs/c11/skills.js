@@ -2475,5 +2475,26 @@ export const skills={
     null
    ]
   ]
+ },
+ "nader": {
+  "effect": "rush",
+  "name": "호라산돌파",
+  "line": "기병이 먼저 고개를 넘는다!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    954
+   ],
+   [
+    1,
+    0,
+    477
+   ]
+  ]
  }
 }

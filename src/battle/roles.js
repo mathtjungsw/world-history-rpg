@@ -8,6 +8,11 @@ const roles = {
 };
 
 const assignments = {
+    "nader": [
+    "rush",
+    "호라산돌파",
+    "기병이 먼저 고개를 넘는다!"
+  ],
     "frederick": [
     "snare",
     "사선대형",

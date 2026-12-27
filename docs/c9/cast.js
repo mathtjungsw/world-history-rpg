@@ -638,5 +638,12 @@ export const cast={
   "type": "cavalry",
   "unit": "기병",
   "bio": "첫 전투에서 달아난 왕이 일곱 해의 전쟁 끝에 남은 병사들의 이름을 센다."
+ },
+ "nader": {
+  "index": 91,
+  "name": "나디르 샤",
+  "type": "cavalry",
+  "unit": "기병",
+  "bio": "무너진 왕조를 일으켜 세운 군인이 그 왕조의 마지막 왕관을 가져간다."
  }
 }

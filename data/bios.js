@@ -73,6 +73,11 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+    "nader": "무너진 왕조를 일으켜 세운 군인이 그 왕조의 마지막 왕관을 가져간다.",
+  "naderGuard": "나디르 샤 휘하의 총병대장. 머스킷으로 길목을 지키는 가상의 지휘관이다.",
+  "naderBow": "나디르 샤 휘하의 포병대장. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
+  "naderScout": "나디르 샤 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
+  "naderAid": "나디르 샤 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.",
     "frederick": "첫 전투에서 달아난 왕이 일곱 해의 전쟁 끝에 남은 병사들의 이름을 센다.",
   "frederickGuard": "프리드리히 대왕 휘하의 전열대장. 일제 사격으로 길목을 지키는 가상의 지휘관이다.",
   "frederickBow": "프리드리히 대왕 휘하의 포병대장. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
