@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101726">
+<title>전장 비교 · 세계사 열전</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101726;color:#fff6da;font:16px system-ui,sans-serif}
+main{max-width:570px;margin:auto;padding:12px 0 24px}
+header,nav,footer{margin:0 12px}
+header{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:20px;margin:0}
+small{color:#b9c7da}
+nav{display:flex;gap:6px;margin-block:10px}
+button{flex:1;min-height:44px;border-radius:8px;background:#1d2b41;border:1px solid #485975;color:#e7edff;font:inherit;font-weight:600;cursor:pointer}
+button[aria-pressed=true]{background:#ffda8d;color:#282113;border-color:#ffda8d}
+figure{position:relative;margin:0;aspect-ratio:390/480;overflow:hidden;background:#182133;--cut:50%}
+img{position:absolute;width:202.051282%;top:-9.583333%;left:0;pointer-events:none;user-select:none}
+#after{left:-102.051282%;clip-path:inset(0 0 0 calc(50.507614% + var(--cut)*.49492386))}
+input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y pinch-zoom}
+figure:focus-within{outline:2px solid #ffda8d;outline-offset:-2px}
+#bar{position:absolute;inset:0 auto 0 var(--cut);width:2px;background:white;box-shadow:0 0 4px #000;pointer-events:none}
+#bar:after{content:'◀ ▶';white-space:nowrap;position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:22px;padding:10px 7px;background:#101726e8;border:2px solid white;font-size:13px}
+label{position:absolute;top:8px;padding:4px 9px;background:#101726e8;border-radius:5px;font-size:14px;pointer-events:none}
+#old{left:8px}#new{right:8px}
+footer{text-align:center;color:#c5d1e3;font-size:14px;line-height:1.6}
+a{display:inline-block;color:#ffda8d;padding:12px}
+</style>
+<main>
+<header><h1>전장 비교</h1><small>2턴 · 같은 위치 · 50% 배율</small></header>
+<nav aria-label="전장 선택"><button aria-pressed="true">초원</button><button aria-pressed="false">설원</button></nav>
+<figure aria-label="전장 변경 전후">
+<img id="before" src="field-compare.png" alt="초원 11차와 11.5차 전장 비교">
+<img id="after" src="field-compare.png" alt="">
+<label id="old">11차</label><label id="new">11.5차</label>
+<div id="bar"></div>
+<input type="range" aria-label="왼쪽 개선 전과 오른쪽 개선 후의 경계" min="0" max="100" value="50">
+</figure>
+<nav aria-label="비교 방식"><button>전 · 11차</button><button>반반</button><button>후 · 11.5차</button></nav>
+<footer>사진 위에서 좌우로 밀거나 버튼을 눌러 봐.<br>두 손가락으로 확대할 수 있어.<br>
+<a href="field-compare.png">비교 원본</a><a href="../../">게임 열기</a></footer>
+</main>
+<script>
+const [terrain,mode]=document.querySelectorAll('nav')
+const slider=document.querySelector('input'),scene=document.querySelector('figure')
+function show(value){
+  slider.value=value
+  scene.style.setProperty('--cut',value+'%')
+  document.querySelector('#bar').hidden=value===0||value===100
+  document.querySelector('#old').hidden=value<22
+  document.querySelector('#new').hidden=value>76
+  slider.setAttribute('aria-valuetext','개선 전 '+value+'%, 개선 후 '+(100-value)+'%')
+  Array.from(mode.children).forEach((b,i)=>b.setAttribute('aria-pressed',value===100-i*50))
+}
+slider.oninput=()=>show(slider.valueAsNumber)
+Array.from(mode.children).forEach((b,i)=>b.onclick=()=>show(100-i*50))
+function select(){
+  const snow=location.hash==='#snow'
+  const url=(snow?'snow':'field')+'-compare.png'
+  Array.from(terrain.children).forEach((b,i)=>b.setAttribute('aria-pressed',!!i===snow))
+  document.querySelectorAll('img').forEach(img=>img.src=url)
+  document.querySelector('#before').alt=(snow?'설원':'초원')+' 11차와 11.5차 전장 비교'
+  document.querySelector('a').href=url
+}
+terrain.children[0].onclick=()=>location.hash='field'
+terrain.children[1].onclick=()=>location.hash='snow'
+window.onhashchange=select
+select()
+show(50)
+</script>
+</html>

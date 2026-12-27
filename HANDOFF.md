@@ -1555,3 +1555,5 @@ Codex. src/art/scenery.js, tests/scenery.test.js, 생성본과 비교 사진. 1,
 - Codex가 공동 지침과 기획 메모를 독립 저장소에 정리했다.
 
 - 전장 11차 전후 비교. 직전 eec05ec과 1c52b88의 동일한 시험 저장, 2턴 50% 배율. [초원](docs/scenery11/field-compare.png) · [설원](docs/scenery11/snow-compare.png). 이후 디자인 변경도 같은 조건의 전후 사진을 함께 제공한다.
+
+- [11차와 11.5차 모바일 비교](docs/scenery115/index.html). 전·반반·후 및 좌우 슬라이더, #snow 설원 바로가기. Chrome 모바일 너비 320·390·430px 확인. 이후 전후 비교에도 휴대폰용 링크를 함께 제공한다.
