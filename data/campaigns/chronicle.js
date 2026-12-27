@@ -7,7 +7,7 @@ const enemyBonus = {
   crossing: 2.75, moling: 2, huShu: 7.75, jiangCheng: 10.5, wan: 9.75, xunyang: 13.25, shaXian: 20, maBao: 25.75, dengLong: 24.5, jiangxia: 23.5, chibi: 26, yiling: 27.5, jiangling: 25.75,
   sasu: 2,
   civitate: 0.75, reggio: 1, bari: 1.75, palermo: 3.25, salerno: 2.5, dyrrhachium: 1.5, corfu: 1.5,
-  niuzhu: 0.5, shen: 1.5, quA: 0, kuaiji: 0.25, huanzu: 0,
+  zuLang: 3.75, luKang: 1.5, hengDang: 0, niuzhu: 3.25, zeSouth: 2.5, xueLi: 8.25, niuBack: 4.75, zeArrow: 4.5, shen: 6.5, quA: 4, kuaiji: 4.5, jingCi: 2.5, wanRaid: 6, xiSai: 2.5, huanzu: 2.5,
   trajan: 1.5, abydos: 1, kleidion: 2,
   pratapgad: 0.75, panhala: 2, pune: 0.5, surat: 6.25,
   valDunes: 0.75, hastings: -1, exeter: 0,
