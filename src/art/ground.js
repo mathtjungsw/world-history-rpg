@@ -1,3 +1,4 @@
+import {scenery,paintScenery} from './scenery.js';
 // 지도 좌표에서만 색을 정한다. 이동·확대·저장 복원으로 풀이나 돌의 위치가 바뀌지 않는다.
 import {landscape, landscapes, seasons} from './landscape.js';
 export const GROUND_SIZE = 64;
@@ -159,7 +160,8 @@ export async function prepareGround(state,dataSpec=state) {
   const needed=state.theme==='deck'?/[sw]/:/[.fmrdbBnNsw]/;
   if (!state.rows.some(row=>needed.test(row))) return;
   const style=landscape(dataSpec);
-  const key=style.region+':'+style.season+':'+state.rows.join('/');
+  const props=scenery(state,dataSpec,style);
+  const key=style.region+':'+style.season+':'+state.rows.join('/')+JSON.stringify(props);
   if (current?.key===key && current.theme===state.theme) {
     current.rows=state.rows;
     return;
@@ -179,6 +181,7 @@ export async function prepareGround(state,dataSpec=state) {
   const context=canvas.getContext('2d');
   if (!context) return; // 메모리가 부족할 때 기존 타일로 그린다.
   context.putImageData(new ImageData(data,width,height),0,0);
+  if(props.length)paintScenery(context,props,S);
   current={key,rows:state.rows,theme:state.theme,canvas};
 }
 

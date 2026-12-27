@@ -46,7 +46,7 @@ test('산과 숲, 강 가장자리에서 바탕이 비치고 설원에서도 물
 });
 
 test('재시작 시 바닥 한 장을 재사용하며 해상과 갑판 지형을 구분한다', async t => {
-  const canvas={getContext:()=>({putImageData(){}})};
+  const canvas={getContext:()=>({putImageData(){},save(){},restore(){},translate(){},scale(){},transform(){},fillRect(){}})};
   const before=Object.getOwnPropertyDescriptors(globalThis);
   t.after(()=>{
     for (const k of ['document','ImageData']) {
