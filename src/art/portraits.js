@@ -843,6 +843,77 @@ for (const [i,[hero,width,jaw,eyes]] of campaignFaces.entries()) {
   }
 }
 
+const laterFaces = [
+  ["alaung", 182, false],
+  ["quangTrung", 181, false],
+  ["lautaro", 180, false],
+  ["cuauhtemoc", 179, false],
+  ["cortesC5", 178, true],
+  ["nzinga", 177, false],
+  ["menelikII", 176, false],
+  ["samori", 175, false],
+  ["ahmoseI", 174, false],
+  ["piye", 173, false],
+  ["uzunAq", 172, false],
+  ["tipu", 171, true],
+  ["bajirao", 170, false],
+  ["ghazniM", 169, false],
+  ["jalal", 168, true],
+  ["batu", 167, false],
+  ["jebe", 166, true],
+  ["ney", 165, true],
+  ["savoyE", 164, false],
+  ["hunyadi", 163, false],
+  ["guesclin", 162, false],
+  ["blackPrince", 161, false],
+  ["skanderbeg", 160, false],
+  ["trajan", 159, false],
+  ["germanicus", 158, false],
+  ["sulla", 157, true],
+  ["antonius", 156, true],
+  ["yuanKhan", 155, false],
+  ["moriM", 154, false],
+  ["honda", 153, true],
+  ["shimazu", 152, true],
+  ["sanadaN", 151, true],
+  ["xuda", 150, true],
+  ["xuerengui", 149, true],
+  ["limu", 148, false],
+  ["wangjian", 147, false],
+  ["xuhuang", 146, true],
+  ["xiahouyuan", 145, true],
+  ["dengai", 144, false],
+  ["lvmeng", 143, true],
+  ["zhanghe", 142, true],
+  ["sunjian", 141, false],
+  ["eungha", 140, false],
+  ["giryong", 139, false],
+  ["gwakjaeu", 138, true],
+  ["sinrip", 137, false],
+  ["daejo", 136, false],
+  ["heukchi", 135, true],
+  ["ansiLord", 134, true],
+  ["kimjong", 133, false],
+];
+for (const [hero,n,existing] of laterFaces) {
+  for (const [rank,suffix] of ['','Guard','Bow','Scout','Aid'].entries()) {
+    if (!rank && existing) continue;
+    const face={frame:[18+n%6,71+rank,9+Math.floor(n/6)%7],open:3+(n+rank)%3,
+      brow:.35+((n+3*rank)%13)*.13,nose:10+(n+rank)%6};
+    const id=hero+suffix;
+    if([164,165,171].includes(n)){
+      ALL[id]=uniformPortrait({...face,skin:INK.pale,hair:'hazel',thick:3,hat:rank===4?'bare:short':'bicorne:snow',wear:'coat:france:cream'});
+      continue;
+    }
+    const warm=n>=168 && n!==181 && n!==178;
+    const plain=rank===4||[133,175,176,177,179,180].includes(n);
+    const metal=n>=147&&n<=148||n>=156&&n<=159||n===173||n===174?INK.bronze:INK.steel;
+    ALL[id]=campaignPerson({...face,skin:n>=175&&n<=177?INK.umber:warm?INK.tan:INK.skin,
+      beard:rank||[177,179,180].includes(n)?null:3+n%6,
+      hat:n>=168&&n<=172?campaignWrap({cloth:null,gem:INK.bronze}):plain||rank===2?headcloth(null):(p,t)=>warHelmet(p,t,metal),
+      wear:plain?robe:(p,t)=>armor(p,t,metal)});
+  }
+}
 export const PORTRAITS = Object.keys(ALL);
 
 // Portrait age is a gallery illustration, never a level or a historical date.

@@ -11,7 +11,7 @@ const COLS = 150; // 지역의 가로 칸 수
 const REGIONS = [
   { id: 'korea', name: '한국', view: [121.5, 32.8, 132.5, 42.6], box: [124, 33, 130.4, 43], rivers: 7 },
   { id: 'japan', name: '일본', view: [129, 30.4, 143, 42.6], box: [130.6, 30.5, 142, 42], rivers: 7 },
-  { id: 'china', name: '중국과 이웃', short: '중국', view: [90, 18.5, 126, 51], box: [98, 19, 123.6, 51], rivers: 4 },
+  { id: 'china', name: '중국과 이웃', short: '중국', view: [90, 18.5, 130, 51], box: [98, 19, 123.6, 51], rivers: 4 },
   { id: 'southeast', name: '동남아시아', short: '동남아', view: [92, 3, 113, 24], box: [97, 7, 109.4, 18.6], rivers: 5 },
   { id: 'steppe', name: '중앙아시아', tiny: '중앙아', view: [52, 28, 89, 51], box: [56, 31.5, 88, 48], rivers: 5 },
   { id: 'india', name: '인도', view: [63, 5, 97, 33], box: [67, 7, 92, 30.5], rivers: 5 },
@@ -21,8 +21,8 @@ const REGIONS = [
   { id: 'easteurope', name: '동유럽', view: [10, 41, 54, 62], box: [15, 46, 50, 60], rivers: 4 },
   { id: 'americas', name: '아메리카', short: '미주', view: [-107, 2, -48, 47], box: [-105, 3, -52, 46], rivers: 3 },
   { id: 'westafrica', name: '서아프리카', tiny: '서아프', view: [-19, 3.5, 6, 21], box: [-17.5, 5, 4, 19], rivers: 5 },
-  { id: 'southafrica', name: '남아프리카', tiny: '남아프', view: [15, -36, 40, -19], box: [17, -35, 36, -22], rivers: 5 },
-  { id: 'andes', name: '안데스', view: [-84, -22, -60, 2], box: [-81, -20, -64, 0], rivers: 5 },
+  { id: 'southafrica', name: '동남부 아프리카', short: '동남부', tiny: '동남부', view: [10, -36, 48, 19], box: [11, -35, 46, 18], rivers: 5 },
+  { id: 'andes', name: '안데스', view: [-84, -41, -60, 2], box: [-81, -40, -64, 0], rivers: 5 },
 ];
 
 const folder = process.argv[2];

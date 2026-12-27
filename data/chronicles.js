@@ -58,6 +58,56 @@ import { book as haraldIII } from './scenario-haraldIII.js';
 import { book as khalid } from './scenario-khalid.js';
 import { book as choiyeong } from './scenario-choiyeong.js';
 import { book as jiangwei } from './scenario-jiangwei.js';
+import { book as kimjong } from './scenario-kimjong.js';
+import { book as ansiLord } from './scenario-ansiLord.js';
+import { book as heukchi } from './scenario-heukchi.js';
+import { book as daejo } from './scenario-daejo.js';
+import { book as sinrip } from './scenario-sinrip.js';
+import { book as gwakjaeu } from './scenario-gwakjaeu.js';
+import { book as giryong } from './scenario-giryong.js';
+import { book as eungha } from './scenario-eungha.js';
+import { book as sunjian } from './scenario-sunjian.js';
+import { book as zhanghe } from './scenario-zhanghe.js';
+import { book as lvmeng } from './scenario-lvmeng.js';
+import { book as dengai } from './scenario-dengai.js';
+import { book as xiahouyuan } from './scenario-xiahouyuan.js';
+import { book as xuhuang } from './scenario-xuhuang.js';
+import { book as wangjian } from './scenario-wangjian.js';
+import { book as limu } from './scenario-limu.js';
+import { book as xuerengui } from './scenario-xuerengui.js';
+import { book as xuda } from './scenario-xuda.js';
+import { book as sanadaN } from './scenario-sanadaN.js';
+import { book as shimazu } from './scenario-shimazu.js';
+import { book as honda } from './scenario-honda.js';
+import { book as moriM } from './scenario-moriM.js';
+import { book as yuanKhan } from './scenario-yuanKhan.js';
+import { book as antonius } from './scenario-antonius.js';
+import { book as sulla } from './scenario-sulla.js';
+import { book as germanicus } from './scenario-germanicus.js';
+import { book as trajan } from './scenario-trajan.js';
+import { book as skanderbeg } from './scenario-skanderbeg.js';
+import { book as blackPrince } from './scenario-blackPrince.js';
+import { book as guesclin } from './scenario-guesclin.js';
+import { book as hunyadi } from './scenario-hunyadi.js';
+import { book as savoyE } from './scenario-savoyE.js';
+import { book as ney } from './scenario-ney.js';
+import { book as jebe } from './scenario-jebe.js';
+import { book as batu } from './scenario-batu.js';
+import { book as jalal } from './scenario-jalal.js';
+import { book as ghazniM } from './scenario-ghazniM.js';
+import { book as bajirao } from './scenario-bajirao.js';
+import { book as tipu } from './scenario-tipu.js';
+import { book as uzunAq } from './scenario-uzunAq.js';
+import { book as piye } from './scenario-piye.js';
+import { book as ahmoseI } from './scenario-ahmoseI.js';
+import { book as samori } from './scenario-samori.js';
+import { book as menelikII } from './scenario-menelikII.js';
+import { book as nzinga } from './scenario-nzinga.js';
+import { book as cortesC5 } from './scenario-cortesC5.js';
+import { book as cuauhtemoc } from './scenario-cuauhtemoc.js';
+import { book as lautaro } from './scenario-lautaro.js';
+import { book as quangTrung } from './scenario-quangTrung.js';
+import { book as alaung } from './scenario-alaung.js';
 import { steps as ieyasuSteps } from './scenario-ieyasu.js';
 import { sieges } from './sieges.js';
 import { archive } from './archive/index.js';
@@ -1215,6 +1265,56 @@ export const chronicles = [
   khalid,
   choiyeong,
   jiangwei,
+  kimjong,
+  ansiLord,
+  heukchi,
+  daejo,
+  sinrip,
+  gwakjaeu,
+  giryong,
+  eungha,
+  sunjian,
+  zhanghe,
+  lvmeng,
+  dengai,
+  xiahouyuan,
+  xuhuang,
+  wangjian,
+  limu,
+  xuerengui,
+  xuda,
+  sanadaN,
+  shimazu,
+  honda,
+  moriM,
+  yuanKhan,
+  antonius,
+  sulla,
+  germanicus,
+  trajan,
+  skanderbeg,
+  blackPrince,
+  guesclin,
+  hunyadi,
+  savoyE,
+  ney,
+  jebe,
+  batu,
+  jalal,
+  ghazniM,
+  bajirao,
+  tipu,
+  uzunAq,
+  piye,
+  ahmoseI,
+  samori,
+  menelikII,
+  nzinga,
+  cortesC5,
+  cuauhtemoc,
+  lautaro,
+  quangTrung,
+  alaung,
 ];
 
 import { riverRows } from '../src/battle/rivers.js';

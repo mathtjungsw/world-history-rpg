@@ -124,6 +124,56 @@ haraldIII helm full blond 463872 fair 투구와 긴 턱수염
 khalid wrap full black 946434 bronze 밝은 두건과 짙은 턱수염
 choiyeong helm greyjaw grey 813141 tan 회색 턱수염과 붉은 갑주
 jiangwei helm moustache black 337046 tan 촉 복식과 지휘관의 장비
+kimjong board greyjaw grey 758232 tan 관과 흰 턱수염
+ansiLord helm full black 773282 tan 성을 지키는 투구와 수염
+heukchi helm point black 328260 tan 긴 턱수염
+daejo fur full black 824932 tan 북방의 털모자
+sinrip helm moustache black 323382 tan 군용 투구와 콧수염
+gwakjaeu wrap point black 4a8232 tan 홍의와 두건
+giryong helm moustache black 823261 tan 군용 투구와 콧수염
+eungha helm none black 327882 tan 활잡이의 가벼운 투구
+sunjian helm moustache black 827432 tan 군용 투구와 콧수염
+zhanghe helm moustache black 5d3282 tan 군용 투구와 콧수염
+lvmeng knot short black 328246 tan 짧은 수염과 상투
+dengai helm moustache black 823236 tan 군용 투구와 콧수염
+xiahouyuan helm moustache black 324d82 tan 군용 투구와 콧수염
+xuhuang helm moustache black 648232 tan 군용 투구와 콧수염
+wangjian helm greyjaw grey 82327c tan 노장의 회색 수염
+limu helm full black 328270 tan 단단한 투구와 턱수염
+xuerengui helm moustache black 825932 tan 군용 투구와 콧수염
+xuda helm moustache black 423282 tan 군용 투구와 콧수염
+sanadaN horn none black 3a8232 tan 사슴뿔 장식
+shimazu helm greyjaw grey 823251 tan 노장의 흰 수염
+honda horn moustache black 326882 tan 뿔 장식 투구
+moriM helm moustache black 7f8232 tan 군용 투구와 콧수염
+yuanKhan fur full black 6d3282 tan 털모자와 수염
+antonius curl none black 328256 fair 곱슬머리
+sulla curl none grey 823f32 fair 짧은 잿빛 머리
+germanicus curl none blond 323d82 fair 밝은 곱슬머리
+trajan laurel none grey 548232 fair 월계관
+skanderbeg helm full grey 82326b fair 긴 수염
+blackPrince helm moustache black 328281 tan 군용 투구와 콧수염
+guesclin helm moustache black 826932 tan 군용 투구와 콧수염
+hunyadi helm moustache black 523282 tan 군용 투구와 콧수염
+savoyE curl none grey 32823b fair 말린 옆머리
+ney curl none blond 823240 fair 밝은 곱슬머리
+jebe fur short black 325882 tan 기마궁수의 털모자
+batu fur moustache black 6f8232 tan 털모자와 콧수염
+jalal wrap full black 7d3282 tan 두건과 턱수염
+ghazniM wrap full black 328266 bronze 두건과 검은 수염
+bajirao wrap moustache black 824f32 bronze 터번과 콧수염
+tipu wrap moustache black 383282 bronze 터번과 콧수염
+uzunAq wrap full grey 448232 tan 흰색 수염과 두건
+piye blue none black 82325b bronze 푸른 왕관
+ahmoseI blue none black 327282 bronze 금빛 이마 장식
+samori wrap full grey 827a32 bronze 두건과 흰 수염
+menelikII wrap full black 623282 bronze 왕관형 두건과 검은 수염
+nzinga wrap none black 32824b bronze 여왕의 두건
+cortesC5 helm full black 823432 fair 투구와 수염
+cuauhtemoc knot none black 324782 bronze 검은 머리와 장식
+lautaro knot none black 5f8232 bronze 검은 머리
+quangTrung knot short black 823276 tan 상투와 짧은 수염
+alaung wrap moustache black 328276 tan 왕의 두건
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

@@ -336,7 +336,6 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: going.run }] : []),
         { label: '열전 선택', primary: !going, run: () => showBooks() },
-        { label: '병종 훈련장', run: () => showTraining() },
         { label: '장수 도감', run: () => showAlbum() },
         ...(installer.ready() ? [{ label: '앱으로 설치', run: installer.install }] : []),
         { label: '저장 관리', run: backups },
