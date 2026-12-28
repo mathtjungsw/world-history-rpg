@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  jalal:'frontier', ghazniM:'frontier', bajirao:'frontier', uzunAq:'frontier',
   hunyadi:'frontier', jebe:'frontier', batu:'frontier', nzinga:'frontier',
   germanicus:'frontier', trajan:'frontier', skanderbeg:'frontier', blackPrince:'frontier', guesclin:'frontier',
   honda:'frontier', moriM:'frontier', yuanKhan:'frontier', antonius:'frontier', sulla:'frontier',
@@ -44,7 +45,7 @@ function tradition(book,step,unit,own) {
   if(book==='piye' && !own)return 'nile';
   if(book==='ahmoseI' && step==='ep174x2' && !own)return 'kush';
   if(!own && ['mamluk','maratha','mysore','ottoman','osman'].includes(unit.side))return 'regional';
-  if(book==='tipu' && !own)return 'line';
+  if(book==='tipu' && !own)return step==='ep171x4'||unit.side==='opposition'?'regional':'line';
   if(!own && foreignColumns.has(step))return 'line';
   return campaigns[book]??null;
 }
@@ -74,6 +75,7 @@ function arm(book,step,u,group,own,hero) {
   if(type==='musket'||type==='archer'){
     if(type==='musket' && (group==='regional'||group==='frontier'))return 'musket';
     if(group==='andes')return 'sling';
+    if(!own && type==='archer' && (book==='tipu'||(book==='uzunAq' && ['ep172Center','ep172x2'].includes(step))))return 'musket';
     if(!own && portugueseGunners.has(step))return 'musket';
     // 사나다마루의 보루 사격과 사천 수비군의 조총. 초빙한 장수의 무기는 바꾸지 않는다.
     if(type==='archer' && own && !hero && ((book==='sanadaN' && step==='ep151x1') ||

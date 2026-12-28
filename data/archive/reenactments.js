@@ -4,6 +4,13 @@ import { adapted, commentary, fiction, record } from '../stories/lines.js';
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 const accounts = {
+  ghazniM:{
+    ep169x5:['가상 재현','열린 문 안에서',[
+      commentary('나짐 · 가즈니의 술탄 마흐무드',null,'마투라의 수비대는 싸우지 않고 항복했다. 그러나 성안의 사원은 약탈과 파괴를 피하지 못했다.',{scene:'village'}),
+      adapted('ghazniMGuard','문을 열면 집이 무사하리라고 믿은 사람들이 길에 나와 있습니다.'),
+      adapted('ghazniM','우리가 보낸 보고에는 싸우지 않았다고 한 줄이면 되겠지. 저들은 오늘을 어떻게 적겠느냐.'),
+    ]],
+  },
   hunyadi: {
     ep163x0:['가상 재현','주교의 전갈이 끊긴 날',[
       commentary('루비콘 · 후냐디의 1442년 전역',null,'후냐디가 남쪽 국경을 지키는 동안 주교가 이끌던 군대는 마로스센팀레에서 패했다. 메지드가 약탈한 짐을 이끌고 철문 고개로 돌아가려 했다.',{scene:'frontier'}),

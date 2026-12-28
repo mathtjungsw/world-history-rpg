@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>보팔의 두 겨울과 다섯 사람의 전장 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　168~172편</span><a href="../../">게임 열기</a></header>
+<h1>보팔을 두 번 찾은 바지 라오</h1>
+<p>두 번째 겨울에는 니잠이 호수를 등지고 포를 세웠어요. 같은 전장의 이전 지도와 바뀐 지도를 번갈아 보세요. 오른쪽 물가를 따라 병사들이 지나갈 곳이 좁아졌어요. 호숫가의 세부 배치는 전술을 보여 주기 위한 각색이에요.</p>
+<div class="compare" role="group" aria-label="보팔 전체 지도 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 지도</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 지도</label>
+<figure class="then"><img src="beforeMap.png" alt="숲과 산에 둘러싸인 이전 보팔 지도"></figure>
+<figure class="now"><img src="bajiraoMap.png" alt="오른쪽에 호수가 펼쳐진 새 보팔 지도"></figure>
+</div>
+<h2>바지 라오 1세 · 남쪽으로 보낸 편지</h2>
+<p>1736년 겨울에는 야르 무함마드를 상대로 싸웠어요. 이듬해 겨울에는 니잠이 원군을 기다리는 사이, 바지 라오가 동생에게 편지를 보냈어요.</p>
+<div class="duo">
+<figure><b>호숫가의 포위망</b><img loading="lazy" src="bajiraoField.png" alt="호숫가의 포위망 게임 화면"></figure>
+<figure><b>적과 아군이 쓴 편지 두 통</b><img loading="lazy" src="bajiraoTurn.png" alt="적과 아군이 쓴 편지 두 통 게임 화면"></figure>
+</div>
+<h2>잘랄 웃딘 · 한 필의 말</h2>
+<p>북소리에 맞춰 일제히 말에 올라 달린 군대예요. 승리의 기쁨은 한 필의 말을 어떻게 나눌지 다투면서 오래가지 못했어요.</p>
+<div class="duo">
+<figure><b>파르완의 북소리</b><img loading="lazy" src="jalalTurn.png" alt="파르완의 북소리 게임 화면"></figure>
+<figure><b>말에서 내린 기병</b><img loading="lazy" src="jalalAfter.png" alt="말에서 내린 기병 게임 화면"></figure>
+<figure><b>승리한 밤의 다툼</b><img loading="lazy" src="history.png" alt="승리한 밤의 다툼 게임 화면"></figure>
+<figure><b>연합군이 갈라진 이유</b><img loading="lazy" src="question.png" alt="연합군이 갈라진 이유 게임 화면"></figure>
+</div>
+<h2>가즈니의 마흐무드 · 문이 열린 뒤</h2>
+<p>마투라에서는 수비대가 싸우지 않고 항복했어요. 이 도시에서 일어난 일은 이야기로 읽고, 이전 전투는 별도 재현에서 이어 할 수 있어요.</p>
+<div class="duo">
+<figure><b>마투라의 열린 문</b><img loading="lazy" src="ghazniMStory.png" alt="마투라의 열린 문 게임 화면"></figure>
+<figure><b>로코트의 눈 덮인 퇴로</b><img loading="lazy" src="ghazniMTurn.png" alt="로코트의 눈 덮인 퇴로 게임 화면"></figure>
+</div>
+<h2>티푸 술탄 · 길 위의 폭발</h2>
+<p>폴릴루르에서 동인도회사군의 행렬이 흐트러졌어요. 베일리가 기다리던 부대와 실제로 나타난 부대가 어떻게 달랐을까요?</p>
+<div class="duo">
+<figure><b>탄약 수레가 터진 순간</b><img loading="lazy" src="tipuTurn.png" alt="탄약 수레가 터진 순간 게임 화면"></figure>
+<figure><b>폴릴루르에서 달라진 조건</b><img loading="lazy" src="tipuAfter.png" alt="폴릴루르에서 달라진 조건 게임 화면"></figure>
+</div>
+<h2>우준 하산 · 자한 샤의 진영</h2>
+<p>추위가 닥쳐 흑양군이 흩어졌어요. 하산은 아침에 두 방향에서 진영을 덮쳤어요. 그 뒤에도 도시마다 누구의 명령을 따를지가 남았지요.</p>
+<div class="duo">
+<figure><b>두 길에서 시작한 기습</b><img loading="lazy" src="uzunAqTurn.png" alt="두 길에서 시작한 기습 게임 화면"></figure>
+<figure><b>승전 뒤의 물음</b><img loading="lazy" src="uzunAqAfter.png" alt="승전 뒤의 물음 게임 화면"></figure>
+</div>
+<nav><a href="../../">게임으로 가기</a><a href="../ui-group7/">후냐디부터 바투 칸까지</a><a href="../ui-bars/">연대보기 전후 비교</a></nav>
+</html>
