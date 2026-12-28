@@ -186,6 +186,7 @@ import { steps as ismailSteps } from './scenario-ismail.js';
 import { steps as shershahSteps } from './scenario-shershah.js';
 import { steps as tuobataoSteps } from './scenario-tuobatao.js';
 import { steps as licunxuSteps } from './scenario-licunxu.js';
+import { steps as rajendraSteps } from './scenario-rajendra.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1366,6 +1367,18 @@ export const chronicles = [
     note: '다섯 살 아이가 술자리에서 「백년가」를 듣고, 스무 해 뒤 같은 언덕으로 돌아오는 이야기. 장종이 몸소 싸우거나 현장에서 이끈 싸움만 전투로 담았다. 『구오대사』 장종기를 뼈대로 삼고 『자치통감』과 『신오대사』로 견주었다. 화살 세 대의 유언은 전해지는 이야기로 따로 표시했다. 둑이 터져 물에 잠긴 마을과 굶주린 군사들의 기록도 빼지 않았다. 박판 치는 아록을 비롯한 다섯 사람은 게임을 위해 지었다.',
     saveKey: 'yeoljeon-licunxu',
     steps: licunxuSteps,
+  },
+  {
+    id: 'rajendra', name: '라젠드라 1세',
+    years: '?~1044년', life: [975, 1044],
+    home: { name: '강가이콘다촐라푸람', lon: 79.45, lat: 11.21 },
+    era: '남인도의 촐라 왕조, 11세기 전반',
+    place: '카베리강 들판, 데칸의 성들, 서쪽 산맥과 고다바리',
+    about: '남인도를 누비고 갠지스의 물을 가져오게 해 새 도읍의 못에 담은 왕.',
+    side: 'chola',
+    note: '왕세자가 데칸의 성들을 하나씩 넘고, 왕이 되어 산맥과 큰 강을 건너는 이야기. 왕이 몸소 이끌었다고 볼 근거가 있는 싸움만 전투로 담고, 장군들이 맡은 갠지스와 바다 원정은 이야기로 넣었다. 왕의 비문과 티루발랑가두 동판을 뼈대로 삼고, 맞은편 서찰루키아와 스리랑카의 기록도 함께 실었다. 태어난 해는 전하지 않는다. 비문 새기는 마루단을 비롯한 네 사람은 게임을 위해 지었다.',
+    saveKey: 'yeoljeon-rajendra',
+    steps: rajendraSteps,
   },
 ];
 

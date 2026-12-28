@@ -143,6 +143,13 @@ export const SIDES = {
   // 이존욱 편. 유수광과 진주, 926년의 반란군은 연나라(dayan), 거란은 khitan의 차림을 그대로 쓴다
   hedong: { name: '진나라' }, // 진양의 사타 군대. 923년부터 후당
   houliang: { name: '양나라' }, // 주온이 세운 후량
+  // 라젠드라 1세 편
+  chola: { name: '촐라' },
+  kalyani: { name: '서찰루키아' },
+  alupa: { name: '툴루바' },
+  pandya: { name: '판디야' },
+  chera: { name: '케랄라' },
+  odra: { name: '오타' },
   byzantium: { name: '동로마' }, // 6세기의 동로마. 옛 로마(rome)와는 차림이 다르다
   sasan: { name: '사산 페르시아' },
   vandal: { name: '반달' },

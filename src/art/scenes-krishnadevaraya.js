@@ -263,3 +263,4 @@ export const KRISHNADEVARAYA = {
     poet(p, 72, 94, 1.8, INK.india, { hair: E, beard: E, look: -0.8, left: [-4, -13], right: [4, -9] }); poet(p, 89, 90, 1.35, A, { look: -0.8, pose: 'fold' }); p.paint(ellipse(68, 91.8, 3, 1.3), G, { tone: 1.4 }); for (const [x, y] of [[20, 94], [32, 95], [46, 93], [56, 96]]) p.paint(ellipse(x, y, 1.6, 1), Y, { tone: 1 }); return p;
   },
 };
+export { boulders, castleElephant, flag, garlands, goat, gopura, letters, parasol, pillar, swordK, temple };

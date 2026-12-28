@@ -173,6 +173,7 @@ ismail wrap moustache copper 6b3aa8 fair 붉은 막대가 솟은 두건과 붉�
 shershah wrap full black 2b48b0 bronze 끝을 어깨로 늘인 흰 터번과 검은 깃, 넓은 수염
 tuobatao fur short black 5f7f3a tan 털테를 두른 바람막이 모자와 한쪽으로 접은 풀빛 겉옷, 붕대 감은 손
 licunxu helm short black b8862c bronze 새 깃을 세운 검은 투구와 어깨에 건 갈대 다발, 귀에 익은 노래를 적은 붉은 띠
+rajendra tower moustache black c8452a deep 호랑이를 새긴 층층의 금관과 붉은 비단, 허리에 찬 작은 물항아리
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

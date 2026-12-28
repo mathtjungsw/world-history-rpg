@@ -237,4 +237,10 @@ export const sieges = {
   'licunxu/zhenzhou': {"version":1,"walls":[2,3,4,5,6,7,8,9,10,15,23,28,36,41,49,54,55,56,57,59,60,61,62],"passages":[{"name":"진주성 남문","cells":[[6,4]],"guard":"spear-1"}]},
   'licunxu/yangliuDitch': {"version":1,"walls":[116,117,118,120,121,122,130,136,144,150,158,159,160,161,162,163,164],"passages":[{"name":"덜 말라 무너진 벽","cells":[[7,8]],"turn":3,"breach":true}]},
   'licunxu/xingjiao': {"version":1,"walls":[42,43,47,48,91,92,93,95,96,98,99,100,101,102,103],"passages":[{"name":"흥교문","cells":[[6,7]],"guard":"spear-1"},{"name":"반란군이 넘은 담","cells":[[3,7]],"turn":5,"breach":true}]},
+  'rajendra/tuluva': {"version":1,"walls":[44,45,46,57,59],"passages":[{"name":"후추 창고의 문","cells":[[6,4]],"guard":"harborRJ"}]},
+  'rajendra/vanavasi': {"version":1,"walls":[29,30,31,33,34,35,42,48,55,61,68,69,70,72,73,74],"passages":[{"name":"바나바시 남문","cells":[[6,5]],"guard":"gateVanRJ"}]},
+  'rajendra/kollipakkai': {"version":1,"walls":[29,30,31,32,33,34,35,42,48,55,61,68,69,70,72,73,74],"passages":[{"name":"가시나무 성벽의 문","cells":[[6,5]],"guard":"thornRJ"}]},
+  'rajendra/mannai': {"version":1,"walls":[16,17,18,19,20,21,22,23,24,25,30,39,44,53,58,67,72,73,74,75,78,79,80,81],"passages":[{"name":"만나이의 요새 문","cells":[[6,5]],"guard":"spear-1"},{"name":"만나이의 요새 옆문","cells":[[7,5]],"guard":"spear-2"}]},
+  'rajendra/pandya': {"version":1,"walls":[18,19,20,31,33],"passages":[{"name":"열려 있는 산성 문","cells":[[6,2]]}]},
+  'rajendra/kandalur': {"version":1,"walls":[46,47,48,49,50,60,64,74,78,88,89,91,92],"passages":[{"name":"살라이의 앞문","cells":[[6,6]],"guard":"spear-1"}]},
 };

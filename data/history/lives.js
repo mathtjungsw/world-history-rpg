@@ -11,6 +11,7 @@ import { ismailLife } from './group-ismail.js';
 import { shershahLife } from './group-shershah.js';
 import { tuobataoLife } from './group-tuobatao.js';
 import { licunxuLife } from './group-licunxu.js';
+import { rajendraLife } from './group-rajendra.js';
 
 // 영입 후 열람하는 인물별 해설. 본편 세이브나 승리 보고서를 합치지 않는다.
 export const lives = {
@@ -18,6 +19,7 @@ export const lives = {
   shershah:shershahLife,
   tuobatao:tuobataoLife,
   licunxu:licunxuLife,
+  rajendra:rajendraLife,
   ...seventhLives, ...ninthLives, ...sixthLives, ...fifthLives,
   ...fourthLives,
   ...thirdLives,
