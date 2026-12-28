@@ -13,7 +13,7 @@ names = {'liubang':'유방','yisunsin':'이순신','gimchunchu':'김춘추'}
 fixtures = json.loads(subprocess.check_output(['node','--input-type=module','-e',"""
 import {chronicles} from './data/chronicles.js';
 const fixtures = {};
-for(const [hero,step] of Object.entries({liubang:'xingyang-after',yisunsin:'luck',gimchunchu:'ep115x1'})){
+for(const [hero,step] of Object.entries({liubang:'xingyang-after',yisunsin:'luck',gimchunchu:'farewell'})){
   const b=chronicles.find(b=>b.id===hero);
   const previous=b.steps.slice(0,b.steps.findIndex(s=>s.id===step));
   fixtures[hero]=Object.fromEntries(previous.filter(s=>s.battle).map(s=>[s.id,{
@@ -77,7 +77,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
           if (manual) localStorage.setItem('yeoljeon-'+hero+'-slot1', JSON.stringify({
             ...save,step:'uprising',records:{}
           }));
-        }""", [hero,step,slot,fixtures[hero]])
+        }""", [hero,step,slot,{} if step=='ep115Rabbit' else fixtures[hero]])
         page.reload()
         page.locator('.pick').filter(has_text=names[hero]).wait_for()
 
@@ -174,7 +174,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     expect(page.locator('#line')).to_have_text(original)
     assert snapshot()==saved
 
-    seed('gimchunchu','ep115x1')
+    seed('gimchunchu','ep115Rabbit')
     open_book('gimchunchu')
     saved = snapshot()
     expect(listing.locator('button')).to_have_count(2)
@@ -186,14 +186,18 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     button('닫기').click()
     assert snapshot()==saved
     page.get_by_text('이어서 하기',exact=True).first.click()
-    for _ in range(3):
-        page.locator('#skip').click()
+    page.locator('#skip').click()
+    expect(page.locator('#story')).to_be_visible()
+    seed('gimchunchu','farewell')
+    page.locator('.pick').filter(has_text=names['gimchunchu']).click()
+    page.get_by_text('이어서 하기',exact=True).first.click()
+    page.locator('#skip').click()
     expect(page.locator('#story')).to_be_hidden()
     entry.click()
     saved = snapshot()
-    expect(listing.locator('button')).to_have_count(5)
+    expect(listing.locator('button')).to_have_count(20)
     select('farewell')
-    expect(heading).to_have_text('사비에 닿은 뒤')
+    expect(heading).to_have_text('돌려보낼 수 없는 답장')
     button('목록').click()
     button('닫기').click()
     assert snapshot()==saved

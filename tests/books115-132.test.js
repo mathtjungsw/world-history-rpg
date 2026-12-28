@@ -21,8 +21,11 @@ test('115~132편의 순서, 저장 키, 각 전투 직전 이야기와 배치 �
 
 test('김춘추와 호동의 이야기 저장 및 아크바르 중간 이야기', () => {
   for (const b of books.filter(b=>['gimchunchu','hodong'].includes(b.id))) {
-    assert.equal(b.steps.length,5);
-    for (const s of b.steps) {
+    if(b.id==='gimchunchu'){
+      assert.deepEqual(b.steps.filter(s=>s.battle).map(s=>s.id),['ep115Irye','ep115South','ep115Wang']);
+      for(const id of ['opening','ep115x0','ep115x1','ep115x2','farewell'])assert.ok(chapter(b.id,id).lines);
+    }else assert.equal(b.steps.length,5);
+    for (const s of b.steps.filter(s=>s.lines)) {
       assert.ok(s.lines && !s.battle);
       assert.equal(catchUp({step:s.id,roster:{},records:{},battle:null},b.steps).step,s.id);
     }

@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  gimchunchu:'frontier', luxun:'frontier', simayi:'frontier', hamilcar:'frontier',
   quangTrung:'frontier', alaung:'frontier',
   jalal:'frontier', ghazniM:'frontier', bajirao:'frontier', uzunAq:'frontier',
   hunyadi:'frontier', jebe:'frontier', batu:'frontier', nzinga:'frontier',

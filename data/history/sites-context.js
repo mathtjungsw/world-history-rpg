@@ -5,7 +5,6 @@ const emperor = sg(1,'무제기');
 const liu = sg(32,'선주전');
 const guan = sg(36,'관장마황조전');
 const yu = sg(54,'주유전');
-const lu = sg(58,'육손전');
 const liao = sg(17,'장료전');
 const gao = shi(8,'고조본기');
 const xiang = shi(7,'항우본기');
@@ -56,9 +55,10 @@ export const contextSites = {
   'lvmeng/ep143x7':hefei(),
   'liubei/xiaoting':yiling('촉한 황제',liu),
   'liubei/maanshan':yiling('촉한 황제',liu),
-  'luxun/ep116x4':yiling('오군 대도독',lu),
-  'luxun/ep116x5':yiling('오군 대도독',lu),
-  'luxun/ep116x6':yiling('오군 대도독',lu),
+  'luxun/ep116x4':yiling(),
+  'luxun/ep116Probe':yiling(),
+  'luxun/ep116x5':yiling(),
+  'luxun/ep116x6':yiling(),
   'gimchunchu/ep115x0':{name:'김춘추의 고구려 교섭',aliases:['고구려 사행'],history:[642,'642년 무렵','고구려','원군을 청한 신라 사신',silla]},
   'gimchunchu/ep115x1':{name:'나당 동맹',aliases:['김춘추의 당나라 교섭'],history:[648,'648년','당나라 장안','당 태종을 만난 신라 사신',silla]},
   'cortesC5/ep178x5':mexico(),

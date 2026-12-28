@@ -4,6 +4,18 @@ import { adapted, commentary, fiction, record } from '../stories/lines.js';
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 const accounts = {
+  luxun:{
+    ep116x3:['가상 재현','의도의 새 관인',[
+      commentary('삼국지 권58 · 육손전',null,'유비가 임명한 의도태수 번우가 달아나고 여러 성의 관리가 항복했다. 새 태수 육손은 귀순한 이들에게 줄 관인을 청했다. 따로 부대를 보내 치른 전투도 있었다.',{scene:'village'}),
+      adapted(null,'관인을 바친 관리가 나룻배 삯을 내달라는 청을 듣고 빈 손바닥만 내려다본다.'),
+      adapted('luxun','도장을 받아 온 우리가 이 사람 삯도 묶어 뒀군. 새 관인이 오기까지는 내가 맡겠소.'),
+    ]],
+    ep116x8:['가상 재현','배에 오르는 소리',[
+      commentary('삼국지 권58 · 육손전',null,'위군은 양양을 지키러 급히 돌아갔다. 그사이 제갈근이 배를 정돈했다. 육손이 줄을 갖춰 승선할 때까지 위군은 공격할 틈을 잡지 못했다.',{scene:'river'}),
+      adapted(null,'제갈근이 손짓했다. “먼저 온 배마다 자리를 비워 뒀소. 이젠 타도 되겠지요?”'),
+      adapted('luxun','장군부터 타시면 뒤에서 자꾸 밀 겁니다. 우리 둘이 저 마지막 배를 함께 탑시다.'),
+    ]],
+  },
   quangTrung:{
     ep181x4:['가상 재현','함성이 멎은 뒤',[
       commentary('베트남사 · 하호이 포위',null,'떠이선군이 함성을 울리며 항복을 권했다. 수비대는 싸우기 전에 무기를 내려놓았다. 꽝쭝은 응옥호이로 가기 전 하루를 기다렸다.',{scene:'night'}),

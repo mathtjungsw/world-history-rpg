@@ -71,7 +71,7 @@ test('이야기 전용 열전은 마지막 줄에서 열던 탐구도 다음 장
   const b = book('gimchunchu');
   const here = reviewArchive(b,{step:'ep115x0',records:{}});
   assert.deepEqual(ids(here),['opening']);
-  const next = reviewArchive(b,{step:'ep115x1',records:{}});
+  const next = reviewArchive(b,{step:'ep115Rabbit',records:{}});
   const content = next.at(-1).read();
   assert.match(content.inquiry.question,/김유신/);
   assert.equal(content.inquiry.result,null);

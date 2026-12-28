@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>효정에서 불이 번진 길 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　115~118편</span><a href="../../">게임 열기</a></header>
+<h1>효정에서 불이 번진 길</h1>
+<p>육손의 첫 공격이 막힌 뒤, 병사들은 왜 저마다 마른 풀을 한 줌씩 챙겼을까요? 아래 버튼을 번갈아 눌러 숲과 강 사이로 난 길을 찾아보세요.</p>
+<div class="compare" role="group" aria-label="효정의 불길 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 전장</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 전장</label>
+<figure class="then"><img src="beforeField.png" alt="언덕이 흩어진 이전 효정 전장"></figure>
+<figure class="now"><img src="luxunField.png" alt="북쪽 산줄기와 남쪽 물길 사이에 촉군이 있는 새 전장"></figure>
+</div>
+<p>둘째 턴에는 불길이 번져 적 선봉대의 병력이 줄어요. 지도와 전투 수치는 게임에 맞게 구성했어요.</p>
+<h2>육손 · 강과 산 사이</h2>
+<p>전체 지도를 펼쳐 보면 숲이 길을 따라 이어져요. 노란 테두리가 있는 두 부대가 이번 작전의 목표예요.</p>
+<div class="duo">
+<figure><b>이전 전체 지도</b><img loading="lazy" src="beforeMap.png" alt="이전 전체 지도 게임 화면"></figure>
+<figure><b>새 전체 지도</b><img loading="lazy" src="luxunMap.png" alt="새 전체 지도 게임 화면"></figure>
+</div>
+<h2>육손 · 싸우지 않고 떠난 곳</h2>
+<p>양양으로 공격할 듯 움직인 육손은 제갈근의 배를 어떻게 돌려보냈을까요? 본편에서 기록을 읽고, 예전의 탈출 임무는 가상 재현에서 해 볼 수 있어요.</p>
+<div class="duo">
+<figure><b>배에 오르는 소리</b><img loading="lazy" src="afterXiangyang.png" alt="배에 오르는 소리 게임 화면"></figure>
+<figure><b>위군의 눈을 돌린 까닭</b><img loading="lazy" src="ep116x8Question.png" alt="위군의 눈을 돌린 까닭 게임 화면"></figure>
+</div>
+<h2>김춘추 · 토끼의 꾀</h2>
+<p>고구려에 갇힌 사신은 뜻밖의 우화를 듣습니다. 이야기를 다 읽고 역사 탐구에서 그 안에 담긴 뜻을 골라 보세요.</p>
+<div class="duo">
+<figure><b>나무에 걸어 둔 간</b><img loading="lazy" src="history.png" alt="나무에 걸어 둔 간 게임 화면"></figure>
+<figure><b>옛 땅을 돌려주겠다는 약속</b><img loading="lazy" src="question.png" alt="옛 땅을 돌려주겠다는 약속 게임 화면"></figure>
+</div>
+<h2>김춘추 · 부자가 향한 이례성</h2>
+<p>금돌성에서 승전 소식을 기다리던 왕은 그해 가을 태자와 함께 이례성을 공격했어요. 전황을 열면 기록과 게임 속 효과를 나란히 볼 수 있어요.</p>
+<div class="duo">
+<figure><b>김춘추와 태자 법민</b><img loading="lazy" src="gimchunchuField.png" alt="김춘추와 태자 법민 게임 화면"></figure>
+<figure><b>두 문 앞에서</b><img loading="lazy" src="gimchunchuTurn.png" alt="두 문 앞에서 게임 화면"></figure>
+</div>
+<h2>사마의 · 양평의 장마</h2>
+<p>비가 그치자 위군은 흙산을 쌓았어요. 성 밖에서 날아드는 돌과 쇠뇌 화살이 전세에 어떤 영향을 미칠까요?</p>
+<div class="duo">
+<figure><b>물가를 끼고 선 양평성</b><img loading="lazy" src="simayiField.png" alt="물가를 끼고 선 양평성 게임 화면"></figure>
+<figure><b>장마 끝에 시작한 사격</b><img loading="lazy" src="simayiTurn.png" alt="장마 끝에 시작한 사격 게임 화면"></figure>
+</div>
+<h2>하밀카르 · 바그라다스 도하</h2>
+<p>다리를 지키는 군대를 피해서 강어귀로 향했어요. 모래톱을 건넌 뒤에 앞줄이 물러나자 적은 도망친다고 생각했지요.</p>
+<div class="duo">
+<figure><b>물 위로 드러난 길</b><img loading="lazy" src="hamilcarField.png" alt="물 위로 드러난 길 게임 화면"></figure>
+<figure><b>앞줄이 물러난 까닭</b><img loading="lazy" src="hamilcarAfter.png" alt="앞줄이 물러난 까닭 게임 화면"></figure>
+</div>
+<h2>기록을 다시 읽는 법</h2>
+<p>지난 장 복습에서 내 전투와 기록 속 결과를 비교해 보세요. 완독 뒤에는 장수 도감에서 그 사람과 얽힌 인물들의 장면으로 돌아갈 수 있어요.</p>
+<div class="duo">
+<figure><b>효정에서 실제로 일어난 일</b><img loading="lazy" src="luxunReview.png" alt="효정에서 실제로 일어난 일 게임 화면"></figure>
+<figure><b>사마의 곁에 있던 사람들</b><img loading="lazy" src="simayi1.png" alt="사마의 곁에 있던 사람들 게임 화면"></figure>
+</div>
+<nav><a href="../../">게임으로 가기</a><a href="../ui-group10/">테노치티틀란의 수로 비교</a><a href="../ui-bars/">연대보기 전후 비교</a></nav>
+</html>

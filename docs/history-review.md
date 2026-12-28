@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) 총 50편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 다음은 11묶음 115~118편이다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) 총 54편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 다음은 12묶음 119~123편이다.
 
 ## 133~182편
 
@@ -82,10 +82,10 @@
 
 |묶음|편|인물|본편 임무|조사|이야기|전장|검증|근거·보류·반영 기록|
 |---|---|---|---:|---|---|---|---|---|
-|11|115|김춘추|0|대기|대기|대기|대기|[H7 관계 4줄](history-h7.md) · [H8 탐구 1개](history-h8.md) · [H12 인물](history-h12-portraits.md)|
-|11|116|육손|9|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-china.md) · [H5 결과 4건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 4개](history-h8.md) · [H12 인물](history-h12-portraits.md)|
-|11|117|사마의|9|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-china.md) · [H12 인물](history-h12-portraits.md)|
-|11|118|하밀카르 바르카|9|대기|대기|대기|대기||
+|11|115|김춘추|3|완료|완료|완료|완료|[사건표](gimchunchu.md) · [적용·검증](history-group11.md) · [H7 관계 4줄](history-h7.md) · [H8 탐구 1개](history-h8.md) · [H12 인물](history-h12-portraits.md)|
+|11|116|육손|11|완료|완료|완료|완료|[사건표](luxun.md) · [적용·검증](history-group11.md) · [H3 기본 편성 대조](history-h3-china.md) · [H5 결과 4건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 4개](history-h8.md) · [H12 인물](history-h12-portraits.md)|
+|11|117|사마의|15|완료|완료|완료|완료|[사건표](simayi.md) · [적용·검증](history-group11.md) · [H3 기본 편성 대조](history-h3-china.md) · [H12 인물](history-h12-portraits.md)|
+|11|118|하밀카르 바르카|18|완료|완료|완료|완료|[사건표](hamilcar.md) · [적용·검증](history-group11.md)|
 |12|119|스파르타쿠스|8|대기|대기|대기|대기|[H4 시점 8건](history-h4.md)|
 |12|120|장료|11|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-china.md) · [H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 4줄](history-h7.md) · [H8 탐구 1개](history-h8.md) · [H13 전용 임무](history-h13.md)|
 |12|121|정지|7|대기|대기|대기|대기||
