@@ -21,7 +21,7 @@ const bySide = {
   greek:'alexander', pompey:'caesar', wa:'nobunaga', khwarezm:'saladin',
   byzantium:'basilII', steppe:'genghis', persia:'cyrus',
   rome:'caesar', carthage:'hannibal', macedon:'alexander', gaul:'vercingetorix',
-  inca:'pachacuti', mexica:'itzcoatl', zulu:'shaka', ndwandwe:'shaka',
+  castile:'richard', inca:'pachacuti', mexica:'itzcoatl', zulu:'shaka', ndwandwe:'shaka',
   mongol:'genghis', tang:'lishimin', goguryeo:'gwanggaeto', silla:'gimyusin',
   wu:'zhouyu', wei:'caocao', shu:'liubei', joseon:'yisunsin',
   oda:'nobunaga', tokugawa:'ieyasu', toyotomi:'hashiba',

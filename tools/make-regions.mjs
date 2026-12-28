@@ -17,6 +17,7 @@ const REGIONS = [
   { id: 'india', name: '인도', view: [63, 5, 97, 33], box: [67, 7, 92, 30.5], rivers: 5 },
   { id: 'levant', name: '중동', view: [25, 20, 60, 41], box: [31.3, 22, 55, 37], rivers: 5 },
   { id: 'mediterranean', name: '지중해', view: [6, 29.5, 33, 47.5], box: [9.4, 32, 31, 44], rivers: 4 },
+  { id: 'maghreb', name: '이베리아와 마그레브', short: '마그레브', view: [-15, 26, 9, 44], box: [-13, 27, 7, 42.5], rivers: 5 },
   { id: 'europe', name: '서유럽', view: [-11.5, 42, 11, 56.5], box: [-11, 44.2, 9.2, 57], rivers: 5 },
   { id: 'easteurope', name: '동유럽', view: [10, 41, 54, 62], box: [15, 46, 50, 60], rivers: 4 },
   { id: 'americas', name: '아메리카', short: '미주', view: [-107, 2, -48, 47], box: [-105, 3, -52, 46], rivers: 3 },

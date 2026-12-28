@@ -157,6 +157,13 @@ export const SIDES = {
   odoacer: { name: '오도아케르군' },
   // 클로비스 1세 편. 서고트는 고트(goth)를 쓴다
   merovi: { name: '프랑크' },
+  // 유수프 이븐 타슈핀 편
+  murabit: { name: '무라비트' },
+  sus: { name: '수스' },
+  zenata: { name: '제나타' },
+  ghomara: { name: '산지 부족' },
+  castile: { name: '카스티야' },
+  sevilla: { name: '세비야' },
   syagrius: { name: '시아그리우스군' },
   thoring: { name: '튀링겐' },
   alaman: { name: '알라만' },

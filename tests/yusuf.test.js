@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chronicles } from '../data/chronicles.js';
+import { officers } from '../data/officers.js';
+import { yusufAftermath, yusufEvents, yusufInquiry, yusufLife, yusufOutcomes, yusufStoryInquiry } from '../data/history/group-yusuf.js';
+import { YUSUF as faces } from '../src/art/portraits-yusuf.js';
+import { YUSUF as scenes } from '../src/art/scenes-yusuf.js';
+import { drawPortrait } from '../src/art/portraits.js';
+import { drawScene } from '../src/art/scenes.js';
+import { finely } from '../src/art/pixels.js';
+import { createBattle, getUnit } from '../src/battle/state.js';
+import { musterOf, pickedIn, withGuests } from '../src/battle/muster.js';
+import { interlude } from '../src/interlude.js';
+import { catchUp } from '../src/save.js';
+
+const book = chronicles.find(b=>b.id==='yusuf');
+const fights = book.steps.filter(s=>s.battle);
+const fight = id => fights.find(s=>s.id===id).battle;
+function* groups(list, size, at=0) {
+  if (!size) { yield []; return; }
+  for (let i=at; i<=list.length-size; i++) for (const tail of groups(list,size-1,i+1)) yield [list[i],...tail];
+}
+
+test('유수프 이븐 타슈핀 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
+  assert.deepEqual([fights.length,book.steps.length],[16,43]);
+  const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
+  for (const {id,battle} of fights) {
+    const {choose,min,max} = musterOf(battle,officers);
+    const pool = choose.map(p=>p.officer);
+    assert.ok(min<max,id);
+    for (let size=min;size<=max;size++) for (const picked of groups(pool,size)) {
+      const state = createBattle(battle,officers,{},picked);
+      assert.equal(getUnit(state,'yusuf').side,'murabit');
+      assert.deepEqual(pickedIn(battle,officers,state),picked);
+    }
+    const data = withGuests(battle,officers,owned);
+    const guest = data.muster.choose.find(p=>p.guest);
+    for (let i=0;i<max;i++) {
+      const chosen = pool.slice(0,max);
+      chosen[i] = guest.officer;
+      createBattle(data,officers,owned,chosen);
+    }
+  }
+});
+
+test('무타미드와 다우드는 기록에 나온 싸움에 서고, 장군이 대신 이끈 싸움은 이야기로 둔다', () => {
+  const mine = id => createBattle(fight(id),officers).units.filter(u=>u.side!==fight(id).sides[1]).map(u=>u.officer);
+  const pool = id => [...mine(id),...musterOf(fight(id),officers).choose.map(p=>p.officer)];
+  for (const {id} of fights) {
+    assert.ok(mine(id).includes('yusuf'),id);
+    assert.equal(pool(id).includes('mutamidYU'),['zallaqa','aledo'].includes(id),id);
+    assert.equal(pool(id).includes('abubakrYU'),id==='sus',id);
+  }
+  assert.ok(mine('zallaqa').includes('dawudYU'));
+  for (const id of ['safirRiver','lastChamberlain','goldPlates','riverFire','farTitle']) assert.ok(book.steps.find(s=>s.id===id).lines,id);
+});
+
+test('모든 단계의 시점과 전투별 결과·뒷장면·질문, 연속 전투의 도입과 완독 저장', () => {
+  assert.deepEqual(Object.keys(yusufEvents.yusuf).sort(),book.steps.map(s=>s.id).sort());
+  const keys = fights.map(s=>'yusuf/'+s.id).sort();
+  for (const group of [yusufOutcomes,yusufAftermath,yusufInquiry]) assert.deepEqual(Object.keys(group).sort(),keys);
+  for (const key of Object.keys(yusufStoryInquiry)) assert.ok(book.steps.some(s=>s.lines && 'yusuf/'+s.id===key),key);
+  for (const [,,id] of yusufLife.ties) assert.ok(book.steps.some(s=>s.id===id),id);
+  for (const [i,step] of book.steps.entries()) {
+    const prev = book.steps[i-1];
+    if (step.battle && prev.battle) assert.ok(interlude('yusuf',prev,step).lines.length,step.id);
+  }
+  const records = Object.fromEntries(fights.map(s=>[s.id,{turns:5,bonus:[]}]));
+  assert.equal(catchUp({step:'end',records},book.steps).step,'end');
+});
+
+test('유수프 이븐 타슈핀 편의 장면과 초상화는 빈 곳 없이 그려진다', () => {
+  const used = new Set(book.steps.flatMap(s=>s.lines ?? []).map(l=>l.scene).filter(n=>n?.startsWith('yu')));
+  assert.deepEqual([...used].sort(),Object.keys(scenes).sort());
+  const solid = (draw,name) => { for (const scale of [1,4]) assert.ok(finely(scale,draw).toRGBA().every((v,i)=>i%4!==3 || v===255),name); };
+  for (const name of Object.keys(scenes)) solid(()=>drawScene(name),name);
+  for (const id of Object.keys(faces)) solid(()=>drawPortrait(id,'murabit'),id);
+});

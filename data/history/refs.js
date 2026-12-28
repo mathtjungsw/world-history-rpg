@@ -266,5 +266,9 @@ export const references = {
   "clovis": [
     "투르의 그레고리우스 『프랑크사』 · 어니스트 브레하우트 영역",
     "https://www.gutenberg.org/ebooks/74955"
+  ],
+  "yusuf": [
+    "이븐 아비 자르 『루드 알키르타스』 · 보미에 프랑스어역",
+    "https://archive.org/stream/roudhelkartashis00ibnauoft/roudhelkartashis00ibnauoft_djvu.txt"
   ]
 };

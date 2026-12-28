@@ -18,6 +18,7 @@ import { licunxuLife } from './group-licunxu.js';
 import { rajendraLife } from './group-rajendra.js';
 import { theodoricLife } from './group-theodoric.js';
 import { clovisLife } from './group-clovis.js';
+import { yusufLife } from './group-yusuf.js';
 
 // 영입 후 열람하는 인물별 해설. 본편 세이브나 승리 보고서를 합치지 않는다.
 export const lives = {
@@ -28,6 +29,7 @@ export const lives = {
   rajendra:rajendraLife,
   theodoric:theodoricLife,
   clovis:clovisLife,
+  yusuf:yusufLife,
   ...seventhLives, ...eighthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
   ...fourthLives,
   ...thirdLives,

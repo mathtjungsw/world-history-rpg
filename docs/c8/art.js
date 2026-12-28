@@ -57,6 +57,7 @@ export function paint(r,key,e,d,a,i){
     case 'easteurope':for(let j=0;j<4;j++)line(shine,x-10,h-j,x-22+j*3,h-8-j*2,3);break
     case 'americas':if(e===2)poly(ink,[x-18,h-8],[x,h-3],[x+17,h-9],[x+11,h+2],[x-11,h+2]);else fan(4,5,k);break
     case 'westafrica':band(14,-6,gold);for(let j=-10;j<=10;j+=5)oval(k,x+j,h-6,2);break
+    case 'maghreb':for(let j=0;j<3;j++)band(15-j*2,-j*4,j%2?shine:'#3f6fc0');line(ink,x-15,h-4,x-20,h+6,5);line('#3f6fc0',x-15,h-4,x-20,h+6,3);break
     case 'andes':for(let j=-12;j<=12;j+=4)line(j%8?k:gold,x+j,h,x+j,h+6,3);break
    }
    band(14,0,e===0?gold:e===1?k:steel)
