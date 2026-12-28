@@ -2,6 +2,7 @@
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  lvmeng:'frontier', dengai:'frontier', xiahouyuan:'frontier', xuhuang:'frontier', wangjian:'frontier',
   gwakjaeu:'frontier', giryong:'frontier', eungha:'frontier', sunjian:'frontier', zhanghe:'frontier',
   kimjong:'frontier', ansiLord:'frontier', heukchi:'frontier', daejo:'frontier', sinrip:'frontier',
   thutmose:'nile', ramesses:'nile', ahmoseI:'nile', piye:'kush',
@@ -65,6 +66,7 @@ function arm(book,step,u,group,own,hero) {
   if(type==='musket'||type==='archer'){
     if(type==='musket' && (group==='regional'||group==='frontier'))return 'musket';
     if(group==='andes')return 'sling';
+    if(type==='archer' && own && book==='lvmeng' && step==='ep143Ruxu')return 'cross';
     if(group==='expedition')return 'cross';
     if(group==='line' && step==='greatSquares' && side==='britain')return 'guard';
     return ['line','rifle','mysore'].includes(group)?'musket':'bow';

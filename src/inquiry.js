@@ -1,3 +1,4 @@
+import { thirdInquiries } from '../data/history/group3.js';
 import { secondInquiries } from '../data/history/group2.js';
 import { eastInquiries } from '../data/history/inquiry-east.js';
 import { hanInquiries } from '../data/history/inquiry-han.js';
@@ -8,6 +9,7 @@ import { ismailInquiry } from '../data/history/group-ismail.js';
 import { outcomes } from '../data/history/outcomes.js';
 
 export const battleInquiries = {
+  ...thirdInquiries,
   ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry };
 
 // 전투 직전의 연결 대화도 전투와 같은 단계 ID를 사용한다. 전투 뒤 장면임을 따로 확인한다.

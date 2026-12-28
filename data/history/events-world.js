@@ -1,23 +1,12 @@
 // 기원전은 음수, 연대 미상·서로 다른 편년은 null. 원문 비교는 docs/history-h4-world.md에 남긴다.
 const chinese = (title, path) => [title, 'https://zh.wikisource.org/wiki/' + path];
-const qin = chinese('사기 권6 · 진시황본기', '史記/卷006');
 const zhao = chinese('사기 권43 · 조세가', '史記/卷043');
 const limu = chinese('사기 권81 · 염파인상여열전', '史記/卷081');
 const annals6 = chinese('자치통감 권6 · 진기', '資治通鑑/卷006');
-const annals7 = chinese('자치통감 권7 · 진기', '資治通鑑/卷007');
 const tacitus = (section, path) => ['타키투스 『연대기』 ' + section, 'https://classics.mit.edu/Tacitus/annals.' + path + '.html'];
 const war = (title, slug) => ['History of War · ' + title, 'https://www.historyofwar.org/articles/' + slug + '.html'];
 
 export const worldEvents = {
-  wangjian: {
-    ep147x0: [-236, '기원전 236년', '조나라 알여', '진군 장수', qin],
-    ep147x1: [-236, '기원전 236년', '조나라 업 일대', '업 공략에 나선 진군 장수', qin],
-    ep147x2: [-229, '기원전 229년', '정형 고개', '진나라 상지군 지휘관', annals6],
-    ep147x3: [-228, '기원전 228년', '조나라 수도 한단', '조나라 원정군 지휘관', annals6],
-    ep147x4: [-227, '기원전 227년', '역수 서쪽', '연나라 원정군 지휘관', qin],
-    ep147x5: [-224, '기원전 224년', '초나라 평여 방면', '초나라 원정에 복귀한 장군', annals7],
-    ep147x6: [null, '기원전 224년 무렵 · 이설', '기남', '초군을 추격한 진군 지휘관', annals7],
-  },
   limu: {
     ep148x0: [null, '전국 시대 말기 · 연도 미상', '대군·안문', '조나라 북방 수비대장', limu],
     ep148x1: [null, '전국 시대 말기 · 연도 미상', '조나라 북쪽 변경', '다시 부임한 북방 지휘관', limu],

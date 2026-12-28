@@ -1,6 +1,8 @@
+import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  ...thirdReferences,
   ...secondReferences,
   "gangisik": [
     "한국민족문화대백과사전 · 강이식",
@@ -261,26 +263,6 @@ export const references = {
   "sinrip": [
     "한국민족문화대백과사전 · 신립",
     "https://encykorea.aks.ac.kr/Article/E0032901"
-  ],
-  "lvmeng": [
-    "위키백과 · 여몽",
-    "https://en.wikipedia.org/wiki/Lü_Meng"
-  ],
-  "dengai": [
-    "위키백과 · 등애",
-    "https://en.wikipedia.org/wiki/Deng_Ai"
-  ],
-  "xiahouyuan": [
-    "위키백과 · 하후연",
-    "https://en.wikipedia.org/wiki/Xiahou_Yuan"
-  ],
-  "xuhuang": [
-    "위키백과 · 서황",
-    "https://en.wikipedia.org/wiki/Xu_Huang"
-  ],
-  "wangjian": [
-    "위키백과 · 왕전",
-    "https://en.wikipedia.org/wiki/Wang_Jian_(Qin)"
   ],
   "limu": [
     "위키백과 · 이목",

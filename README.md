@@ -1,6 +1,6 @@
 # 세계사 열전
 
-[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [138~142편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group2/) · [곽재우부터 장합까지](docs/history-group2.md) · [133~137편 휴대폰 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group1/) · [여섯 임무와 완독 해설](docs/history-group1.md)
+[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [143~147편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group3/) · [여몽부터 왕전까지](docs/history-group3.md) · [138~142편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group2/) · [곽재우부터 장합까지](docs/history-group2.md) · [133~137편 휴대폰 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group1/) · [여섯 임무와 완독 해설](docs/history-group1.md)
 
 [휴대폰용 H14 전체 지도 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-h14/) · [전술 사건과 난이도 안내](docs/history-h14.md)
 

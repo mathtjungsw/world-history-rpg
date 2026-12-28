@@ -11,7 +11,7 @@ import { decide } from '../src/ai/decide.js';
 import { resumeBattle } from '../src/save.js';
 
 const battles = new Map(chronicles.slice(72).flatMap(book =>
-  book.steps.filter(s=>s.battle).map(s=>[book.id+'/'+s.id,s.battle])));
+  [...book.steps,...(book.exercises??[]).filter(s=>s.battle?.priorRoute)].filter(s=>s.battle).map(s=>[book.id+'/'+s.id,s.battle])));
 const route = key => createBattle(battles.get(key),officers);
 const save = state => JSON.parse(JSON.stringify(state));
 const command = state => getUnit(state,state.route.unit);
