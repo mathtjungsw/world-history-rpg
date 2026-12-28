@@ -1,0 +1,50 @@
+import { at } from './battles/army.js';
+import { blackCloth, borrowedClothes, chickpeas, coldWater, emptyPulpit, hostageGate, nameOmen, rainDuel, stirrup, stoneLetter, sweatLetter, turbanSpear, twoLocks, uncleMark, wideRiver } from './stories/abdrahman/west.js';
+import { badrLetter, bathStick, blackBanner, blindMan, brotherGold, cranes, drunkFlag, fourHundred, lastCloth, mosque, nightMarket, palmGarden, schoolmaster, shutGate, threeTrades, twoSons } from './stories/abdrahman/north.js';
+import { bembezar, carmona, musara, raqwaq, toledo, toledo2 } from './battles/abdrahman/west.js';
+import { cazlona, pyrenees, zaragoza, zaragoza2 } from './battles/abdrahman/north.js';
+
+// 압드 알라흐만 1세 편의 순서. 그가 몸소 군대를 이끈 싸움만 전투로 담고, 알마르와니가 유수프를 이긴 싸움과 장군을 보낸 원정, 적이 달아난 원정은 이야기로 적는다(docs/abdrahman.md).
+export const steps = [
+  { id: 'uncleMark', name: '큰할아버지의 안장', lines: uncleMark },
+  { id: 'blackCloth', name: '눈을 닦던 검은 천', lines: blackCloth },
+  { id: 'wideRiver', name: '돌아오너라', lines: wideRiver },
+  { id: 'twoLocks', name: '두 갈래 머리', lines: twoLocks },
+  { id: 'coldWater', name: '얼굴에 부은 물', lines: coldWater },
+  { id: 'stoneLetter', name: '돌에 적은 시', lines: stoneLetter },
+  { id: 'nameOmen', name: '탐맘이라는 이름', lines: nameOmen },
+  { id: 'sweatLetter', name: '땀나는 답장', lines: sweatLetter },
+  { id: 'turbanSpear', name: '창에 맨 터번', lines: turbanSpear },
+  { id: 'chickpeas', name: '풋병아리콩', lines: chickpeas },
+  { id: 'musara', name: '희생제의 아침', battle: at(musara, 1, 1) },
+  { id: 'borrowedClothes', name: '나누어 준 옷', lines: borrowedClothes },
+  { id: 'stirrup', name: '닿지 않은 등자', lines: stirrup },
+  { id: 'emptyPulpit', name: '빠진 이름', lines: emptyPulpit },
+  { id: 'rainDuel', name: '가랑비', lines: rainDuel },
+  { id: 'toledo', name: '강이 감싼 톨레도', battle: at(toledo, 2, 7) },
+  { id: 'hostageGate', name: '금방이라는 말', lines: hostageGate },
+  { id: 'toledo2', name: '다시 닫힌 문', battle: at(toledo2, 3, 8) },
+  { id: 'blackBanner', name: '상자에 든 깃발', lines: blackBanner },
+  { id: 'carmona', name: '칼집을 태운 불', battle: at(carmona, 4, 8) },
+  { id: 'nightMarket', name: '밤의 장터', lines: nightMarket },
+  { id: 'threeTrades', name: '좁은 옷', lines: threeTrades },
+  { id: 'drunkFlag', name: '단단한 매듭', lines: drunkFlag },
+  { id: 'raqwaq', name: '깨어 보니 깃발', battle: at(raqwaq, 5, 13) },
+  { id: 'fourHundred', name: '문밖의 사백 명', lines: fourHundred },
+  { id: 'schoolmaster', name: '산으로 간 선생', lines: schoolmaster },
+  { id: 'bembezar', name: '벰베사르강의 말', battle: at(bembezar, 6, 14) },
+  { id: 'palmGarden', name: '덜 단 석류', lines: palmGarden },
+  { id: 'shutGate', name: '열리지 않은 문', lines: shutGate },
+  { id: 'cranes', name: '내려앉은 학', lines: cranes },
+  { id: 'zaragoza', name: '에브로강의 사라고사', battle: at(zaragoza, 7, 17) },
+  { id: 'pyrenees', name: '산 밑의 이븐 벨라스코트', battle: at(pyrenees, 8, 15) },
+  { id: 'bathStick', name: '목욕탕의 장작', lines: bathStick },
+  { id: 'zaragoza2', name: '투석기 서른여섯 대', battle: at(zaragoza2, 9, 17) },
+  { id: 'brotherGold', name: '동생에게 보낸 금화', lines: brotherGold },
+  { id: 'blindMan', name: '숟가락을 찾는 사람', lines: blindMan },
+  { id: 'cazlona', name: '붉은 강의 카즐로나', battle: at(cazlona, 10, 22) },
+  { id: 'badrLetter', name: '쓰지 못한 답장', lines: badrLetter },
+  { id: 'mosque', name: '길이가 다른 기둥', lines: mosque },
+  { id: 'twoSons', name: '콧수염을 꼬는 버릇', lines: twoSons },
+  { id: 'lastCloth', name: '맨 안쪽의 천', lines: lastCloth },
+];

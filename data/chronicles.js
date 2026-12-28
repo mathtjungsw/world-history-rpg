@@ -190,6 +190,7 @@ import { steps as rajendraSteps } from './scenario-rajendra.js';
 import { steps as theodoricSteps } from './scenario-theodoric.js';
 import { steps as clovisSteps } from './scenario-clovis.js';
 import { steps as yusufSteps } from './scenario-yusuf.js';
+import { steps as abdrahmanSteps } from './scenario-abdrahman.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1418,6 +1419,18 @@ export const chronicles = [
     note: '얼굴을 가린 사막 사람이 사촌에게 땅을 넘겨받아 흙을 이겨 도시를 짓고, 바다 건너의 부름을 받는다. 그가 몸소 군대를 이끌었다고 적은 싸움만 전투로 담고, 장군을 보낸 싸움은 이야기로 넣었다. 『루드 알키르타스』와 이븐 할둔을 견주어 따랐고, 이름이 전하지 않는 적장은 지었다. 나무 그릇과 통역 하룬을 비롯한 다섯 사람은 게임을 위해 지었다.',
     saveKey: 'yeoljeon-yusuf',
     steps: yusufSteps,
+  },
+  {
+    id: 'abdrahman', name: '압드 알라흐만 1세', short: '압드 알라흐만',
+    years: '731~788년', life: [731, 788],
+    home: { name: '코르도바', lon: -4.78, lat: 37.89 },
+    era: '8세기, 갈라진 안달루스',
+    place: '코르도바, 톨레도, 카르모나, 사라고사, 피레네',
+    about: '집안을 잃고 바다를 건너 안달루스에 나라를 세운 우마이야 왕자.',
+    side: 'umayyad',
+    note: '유프라테스강을 헤엄쳐 건넌 왕자가 다섯 해를 떠돌다 낯선 땅에 닿는다. 그가 몸소 군대를 이끈 싸움만 전투로 담고, 장군을 보낸 싸움과 적이 달아난 원정은 이야기로 넣었다. 『아흐바르 마즈무아』를 따르고 마카리와 도지로 견주었으며, 책마다 해가 달라 ‘무렵’이라고 적었다. 검은 천과 노새지기 와디, 매잡이 유누스, 의원 루브나는 게임을 위해 지었다.',
+    saveKey: 'yeoljeon-abdrahman',
+    steps: abdrahmanSteps,
   },
 ];
 

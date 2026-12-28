@@ -157,6 +157,11 @@ export const SIDES = {
   odoacer: { name: '오도아케르군' },
   // 클로비스 1세 편. 서고트는 고트(goth)를 쓴다
   merovi: { name: '프랑크' },
+  // 압드 알라흐만 1세 편
+  fihr: { name: '피흐르' },
+  yaman: { name: '예멘 사람들' },
+  ansar: { name: '사라고사' },
+  vascon: { name: '바스콘' },
   // 유수프 이븐 타슈핀 편
   murabit: { name: '무라비트' },
   sus: { name: '수스' },

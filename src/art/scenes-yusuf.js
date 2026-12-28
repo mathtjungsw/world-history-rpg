@@ -62,18 +62,18 @@ function great(p, x, y, s) {
   for (let k = -3; k <= 3; k += 1) p.line(C, 4, x + k * 4.2 * s, y - 9.6 * s, x + k * 3 * s, y - 0.6 * s, 0.7 * s);
 }
 // 네모난 마그레브의 첨탑
-const tower = (p, x, y, h, s = 1, tone = 0.2, ink = J) => {
+export const tower = (p, x, y, h, s = 1, tone = 0.2, ink = J) => {
   p.paint(flat(x - 4 * s, y - h, 8 * s, h), ink, { tone, detail: (a, b) => (Math.floor(b / s) % 6 === 0 ? -0.6 : 0.1) }).paint(flat(x - 4.6 * s, y - h - 1.4 * s, 9.2 * s, 2 * s), ink, { tone: tone + 0.5 }).paint(flat(x - 2 * s, y - h - 6 * s, 4 * s, 5 * s), ink, { tone: tone - 0.1 });
   spot(p, x, y - h - 7.4 * s, 1.3 * s, G, 1.2); for (const dy of [6, 14]) p.paint(flat(x - 1 * s, y - h + dy * s, 2 * s, 4 * s), B, { tone: 0.2 });
 };
-const mosque = (p, x, y, s, { tone = 0, ink = J, h = 34 } = {}) => {
+export const mosque = (p, x, y, s, { tone = 0, ink = J, h = 34 } = {}) => {
   p.paint(flat(x - 14 * s, y - 12 * s, 28 * s, 12 * s), ink, { tone, detail: (a, b) => (cloud(a, b * 2, 6, 3) - 0.5) * 1.2 });
   for (let k = -3; k <= 3; k += 1) p.paint(shape([[x + (k * 4 - 1.4) * s, y - 12 * s], [x + k * 4 * s, y - 14.4 * s], [x + (k * 4 + 1.4) * s, y - 12 * s]], { round: 0.1 }), ink, { tone: tone + 0.5 });
   for (const dx of [-7, 0]) p.paint(curve([[x + (dx - 2) * s, y], [x + (dx - 2.4) * s, y - 5 * s], [x + dx * s, y - 8.4 * s], [x + (dx + 2.4) * s, y - 5 * s], [x + (dx + 2) * s, y]]), L, { tone: -0.8 });
   tower(p, x + 10 * s, y, h * s, s, tone + 0.3, ink);
 };
 // 붉은 돌과 흰 돌을 번갈아 쌓은 말굽 아치
-function horseshoes(p, y, w = 24, { from = -12, to = 100, inside = B, tone = 0, wall = D } = {}) {
+export function horseshoes(p, y, w = 24, { from = -12, to = 100, inside = B, tone = 0, wall = D } = {}) {
   p.paint(flat(from, y - 62, to - from, 62), wall, { tone: tone - 0.2, detail: (a, b) => (cloud(a, b, 9, 5) - 0.5) * 0.8 });
   // 아치 위의 무늬 띠와 작은 창
   p.paint(flat(from, y - 50, to - from, 5), M, { tone: tone + 0.3, detail: (a, b) => (Math.abs(((a + 48) % 8) - 4) + Math.abs(b - y + 47.5) < 2.6 ? 1.6 : 0) }).paint(flat(from, y - 44.6, to - from, 1.4), G, { tone: tone + 0.6 });
@@ -86,7 +86,7 @@ function horseshoes(p, y, w = 24, { from = -12, to = 100, inside = B, tone = 0, 
   }
 }
 // 흙벽으로 둘러싼 방
-function room({ night = false, window = null, ink = J } = {}) {
+export function room({ night = false, window = null, ink = J } = {}) {
   const p = new Pixels();
   p.paint(FULL, ink, { tone: night ? -1.1 : -0.1, detail: (x, y) => (cloud(x, y * 2, 9, 4) - 0.5) * 0.9 + (night ? 1.1 - Math.hypot(x - 48, y - 46) / 42 : 0) });
   p.paint(flat(0, 48, SIZE, 4), M, { tone: night ? -0.6 : 0.3, detail: (x, y) => (Math.abs((x % 8) - 4) + Math.abs(y - 50) < 2.6 ? 1.6 : 0) });
@@ -95,12 +95,12 @@ function room({ night = false, window = null, ink = J } = {}) {
   p.paint(flat(0, 60, SIZE, 36), L, { tone: night ? -0.9 : -0.1, detail: (x, y) => (cloud(x * 0.7, y * 2, 8, 6) - 0.5) * 1.4 });
   return p;
 }
-const lamp = (p, x, y) => { p.paint(limb(x, y - 14, 0.4, x, y - 4, 0.4), G, { tone: 0.4 }).paint(shape([[x - 3, y - 4], [x + 3, y - 4], [x + 2, y + 2], [x - 2, y + 2]], { round: 0.2 }), G, { tone: 1 }); spot(p, x, y - 1, 1.5, INK.dawn, 2.6); };
-const jarR = (p, x, y, s, ink = INK.terracotta) => p.paint(curve([[x - 2.4 * s, y], [x - 4.6 * s, y - 6 * s], [x - 2 * s, y - 10 * s], [x - 2.4 * s, y - 12.4 * s], [x + 2.4 * s, y - 12.4 * s], [x + 2 * s, y - 10 * s], [x + 4.6 * s, y - 6 * s], [x + 2.4 * s, y]]), ink, { tone: 0.6 });
-const oven = (p, x, y, s, lit = true) => { p.paint(curve([[x - 9 * s, y], [x - 8 * s, y - 8 * s], [x, y - 13 * s], [x + 8 * s, y - 8 * s], [x + 9 * s, y]]), J, { tone: 0.5, detail: (a, b) => (cloud(a, b, 4, 2) - 0.5) }).paint(curve([[x - 3.6 * s, y], [x - 3.6 * s, y - 4 * s], [x, y - 6.6 * s], [x + 3.6 * s, y - 4 * s], [x + 3.6 * s, y]]), B, { tone: 0.2 }); if (lit) flame(p, x, y - 0.6 * s, 0.34 * s); };
-const loaf = (p, x, y, s) => p.paint(ellipse(x, y, 4 * s, 2 * s), Y, { tone: 0.8 }).line(Y, 0, x - 2 * s, y - 0.6 * s, x + 2 * s, y - 0.8 * s, 0.4 * s);
-const river = (p, y, h, bend = 0, ink = A, tone = 0) => p.paint(shape([[-4, y], [24, y + bend], [52, y - bend], [76, y + bend], [100, y], [100, y + h], [76, y + h + bend], [52, y + h - bend], [24, y + h + bend], [-4, y + h]], { round: 0.4 }), ink, { tone, detail: (a, b) => (cloud(a * 0.4, b * 2.6, 8, 5) - 0.5) * 2.6 });
-const atlas = (p, y) => snowPeaks(p, y, 7);
+export const lamp = (p, x, y) => { p.paint(limb(x, y - 14, 0.4, x, y - 4, 0.4), G, { tone: 0.4 }).paint(shape([[x - 3, y - 4], [x + 3, y - 4], [x + 2, y + 2], [x - 2, y + 2]], { round: 0.2 }), G, { tone: 1 }); spot(p, x, y - 1, 1.5, INK.dawn, 2.6); };
+export const jarR = (p, x, y, s, ink = INK.terracotta) => p.paint(curve([[x - 2.4 * s, y], [x - 4.6 * s, y - 6 * s], [x - 2 * s, y - 10 * s], [x - 2.4 * s, y - 12.4 * s], [x + 2.4 * s, y - 12.4 * s], [x + 2 * s, y - 10 * s], [x + 4.6 * s, y - 6 * s], [x + 2.4 * s, y]]), ink, { tone: 0.6 });
+export const oven = (p, x, y, s, lit = true) => { p.paint(curve([[x - 9 * s, y], [x - 8 * s, y - 8 * s], [x, y - 13 * s], [x + 8 * s, y - 8 * s], [x + 9 * s, y]]), J, { tone: 0.5, detail: (a, b) => (cloud(a, b, 4, 2) - 0.5) }).paint(curve([[x - 3.6 * s, y], [x - 3.6 * s, y - 4 * s], [x, y - 6.6 * s], [x + 3.6 * s, y - 4 * s], [x + 3.6 * s, y]]), B, { tone: 0.2 }); if (lit) flame(p, x, y - 0.6 * s, 0.34 * s); };
+export const loaf = (p, x, y, s) => p.paint(ellipse(x, y, 4 * s, 2 * s), Y, { tone: 0.8 }).line(Y, 0, x - 2 * s, y - 0.6 * s, x + 2 * s, y - 0.8 * s, 0.4 * s);
+export const river = (p, y, h, bend = 0, ink = A, tone = 0) => p.paint(shape([[-4, y], [24, y + bend], [52, y - bend], [76, y + bend], [100, y], [100, y + h], [76, y + h + bend], [52, y + h - bend], [24, y + h + bend], [-4, y + h]], { round: 0.4 }), ink, { tone, detail: (a, b) => (cloud(a * 0.4, b * 2.6, 8, 5) - 0.5) * 2.6 });
+export const atlas = (p, y) => snowPeaks(p, y, 7);
 const strait = (p, y, { ink = A, tone = 0, land = O } = {}) => { p.paint(curve([[52, y + 2], [60, y - 5], [68, y - 11], [76, y - 7], [84, y - 9], [99, y - 3], [99, y + 2]]), land, { tone: tone - 0.4 }); waves(p, ink, y, tone); };
 const sand = (p, y, tone = 0) => dunes(p, y, tone);
 
