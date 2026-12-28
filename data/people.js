@@ -1,9 +1,11 @@
 import { officers } from './officers.js';
+import { relief } from './campaigns/relief.js';
 
 // 이야기에 나오는 사람. 전투에 나오는 장수는 officers.js의 이름을 쓴다.
 const from = (id, side) => [id, { name: officers[id].name, side }];
 
 export const people = {
+  ...Object.fromEntries(relief.map(({id,side}) => from(id,side))),
   asahinaY: {name: officers.asahinaY.name, side: 'imagawa'},
   ...Object.fromEntries([
     from('alaung', 'taungoo'),

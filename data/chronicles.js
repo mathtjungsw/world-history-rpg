@@ -255,7 +255,7 @@ export const chronicles = [
     place: '몽골 초원, 금나라, 중앙아시아',
     about: '버려진 소년에서 온 초원을 하나로 묶은 몽골의 대칸.',
     side: 'mongol',
-    note: '그림자밖에 벗이 없던 소년에서 온 초원의 대칸까지, 말과 활로 세상을 달린 칭기즈 칸의 한평생',
+    note: '그림자밖에 벗이 없던 소년에서 온 초원의 대칸까지. 네 용사와 두 아들이 맡은 싸움은 본편에서 이야기로 읽고, 완독 후 따로 재현할 수 있다.',
     saveKey: 'yeoljeon-genghis',
     steps: genghisSteps,
   },
@@ -530,7 +530,7 @@ export const chronicles = [
     place: '융중, 적벽, 성도, 노수, 기산, 진창, 오장원',
     about: '초가에서 나와 유비의 나라를 세우고, 맡은 뒷일에 평생을 바친 촉한의 승상.',
     side: 'shu',
-    note: '밭 갈던 선비가 세 번 찾아온 사람을 따라나서, 불과 안개와 바람으로 싸우고, 맹획을 일곱 번 놓아주고, 다섯 해 동안 북쪽으로 나아가는 이야기. 주인공이 책략가인 첫 열전이다. 『삼국지』의 부지런한 승상과 『삼국지연의』의 신비한 군사를 갈라서 보여 준다',
+    note: '유비의 세 번의 방문에서 오장원까지. 적벽의 동맹과 형주의 군량을 맡은 제갈량을 따라간다. 박망파와 짚배 등은 기록과 소설을 비교해 읽고 완독 후 따로 재현할 수 있다.',
     saveKey: 'yeoljeon-zhugeliang',
     steps: zhugeliangSteps,
   },
@@ -1318,6 +1318,8 @@ export const chronicles = [
 ];
 
 import { riverRows } from '../src/battle/rivers.js';
+import { separateReenactments } from './archive/reenactments.js';
+import { applyCampaignLevels } from './campaigns/levels-after-reenactments.js';
 
 for (const book of chronicles) {
   for (const [i,step] of (book.steps ?? []).entries()) {
@@ -1328,4 +1330,7 @@ for (const book of chronicles) {
     }
     if (siege) book.steps[i] = { ...step, battle: { ...step.battle, siege } };
   }
+  // 기존 전장의 강과 성문을 적용한 뒤 분리해야 진행 중인 전투도 같은 지도에서 이어진다.
+  separateReenactments(book);
+  applyCampaignLevels(book);
 }

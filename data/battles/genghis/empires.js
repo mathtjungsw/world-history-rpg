@@ -183,7 +183,7 @@ export const otrar = {
   lose: fall('genghis'),
   bonus: alive('mongol'),
   turns: [
-    { turn: 1, talk: [yuan(null, '서역이 사신을 죽이자 칭기즈 칸이 군사를 이끌고 친히 나섰다. 먼저 오트라르성을 에워쌌다. 상인과 사신들이 목숨을 잃은 바로 그 성이었다.'), adapted('ogedei', '저 성주가 상인들의 물건을 탐내지 않았다면, 우리는 지금쯤 비단값을 흥정하고 있었을 텐데요.')] },
+    { turn: 1, talk: [record('신원사 권3 태조', null, '칭기즈 칸의 본대가 부하라로 향하는 동안 차가타이와 우구데이가 오트라르를 포위했다.'), adapted('ogedei', '저 성주가 상인들의 물건을 탐내지 않았다면, 우리는 지금쯤 비단값을 흥정하고 있었을 텐데요.')] },
     { turn: 5, effects: [weaken(0.8, 'archer-1', 'archer-2', 'archer-3', 'archer-4'), come('infantry-1', 'infantry-2', 'infantry-3')], talk: [shin(null, '성은 여러 달을 버텼다. 마침내 차가타이와 우구데이가 성을 빼앗고 성주 이날추크를 사로잡아 칭기즈 칸에게 보냈다.')] },
   ],
   focus: 'genghis',

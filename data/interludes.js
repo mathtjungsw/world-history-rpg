@@ -229,11 +229,8 @@ export const leads = {
   "zhugeliang/bambooBridge": "무공수 위에 대나무로 엮은 다리가 놓였다.",
   "zhugeliang/cartPit": "수레 너머에서 칼날이 번뜩였다. 저들이 바라는 것은 성급한 추격이었다.",
   "zhugeliang/flyingKnives": "적의 손을 떠난 칼이 멀리서도 사람을 맞혔다.",
-  "zhugeliang/jinyanLure": "금안교를 건넌 적의 시선이 수레 한 대에 쏠렸다.",
-  "zhugeliang/linglingLure": "형주 남쪽의 여러 고을이 차례로 주인을 바꾸었다. 이제 영릉의 차례였다.",
   "zhugeliang/mumenArrows": "목문으로 난 좁은 길은 뒤쫓는 이에게도 쫓기는 이에게도 위험했다.",
   "zhugeliang/threeRebels": "남중의 장수들을 갈라놓으려면 먼저 그들이 누구를 믿는지 알아야 했다.",
-  "zhugeliang/upriver": "강을 따라 오르는 제갈량의 길은 먼저 떠난 유비에게로 이어졌다.",
   "zhugeliang/wineCamp": "세 번째 맞대결을 앞두고 술이 놓인 진영에 글 한 장이 올라왔다."
 };
 

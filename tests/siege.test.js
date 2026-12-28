@@ -13,7 +13,8 @@ import { usableBattle } from '../src/save.js';
 
 const data = key => {
   const [book,step] = key.split('/');
-  return chronicles.find(b=>b.id===book).steps.find(s=>s.id===step).battle;
+  const one = chronicles.find(b=>b.id===book);
+  return [...one.steps,...(one.exercises??[])].find(s=>s.id===step && s.battle).battle;
 };
 const make = key => createBattle(data(key), officers);
 

@@ -103,7 +103,7 @@ export function createAlbum(storage) {
       const { steps } = book;
       const at = steps.findIndex(({ id }) => id === saved.step);
       readStories(book, saved.step === 'end' ? steps : steps.slice(0, at + 1));
-      for (const { id, battle } of everyStep(book)) {
+      for (const { id, battle } of [...everyStep(book), ...(book.exercises ?? [])]) {
         if (!battle || !(saved.records?.[id] || (saved.step === id && saved.battle))) continue;
         for (const { officer, side, level } of battle.units) {
           if (!officers[officer].soldier) note(officer, side === battle.sides[0], level ?? officers[officer].level ?? 1, book.id + '/' + id);
@@ -119,10 +119,12 @@ export function createAlbum(storage) {
 export function appearances(books, officers) {
   const places = {};
   for (const book of books) {
-    for (const { id: step, battle: data } of everyStep(book)) {
+    for (const { id: step, battle: data } of [...everyStep(book), ...(book.exercises ?? [])]) {
       if (!data) continue;
       const [ours] = data.sides;
-      for (const { officer, side } of [...data.units, ...(data.muster?.choose ?? []).map(({ officer }) => ({ officer, side: ours }))]) {
+      // 이전 출전·초빙 기록도 도감에서 찾는다. 실제 만남 여부는 저장된 전투 ID로 판단한다.
+      const choices = new Set([...(data.muster?.choose ?? []), ...(data.muster?.former ?? [])].map(p => p.officer));
+      for (const { officer, side } of [...data.units, ...[...choices].map(officer => ({ officer, side: ours }))]) {
         if (!officers[officer].soldier) (places[officer] ??= []).push({ book, step, title: data.title, mine: side === ours, side, data });
       }
     }
@@ -156,7 +158,7 @@ export function listAlbum(met, owned, places, books = []) {
         other.mine === mine && other.step === step && other.book.id !== book.id);
     });
     const own = home.get(id);
-    const first = (owned[id] && battles.find(({ book }) => book.id === id)) || (own && { book: own, side: own.side })
+    const first = (owned[id] && battles.find(({ book,step }) => book.id === id && !book.exercises?.some(s => s.id === step))) || (own && { book: own, side: own.side })
       || seen[0] || battles.find(({ mine }) => mine) || battles[0];
     return { id, owned: Boolean(owned[id]), ally: one.ally > 0, foe: one.foe > 0, level: owned[id]?.level ?? (one.ally || one.foe || 1), allyLevel: one.ally, foeLevel: one.foe, book: first.book, side: first.side, data: first.data, seen };
   });

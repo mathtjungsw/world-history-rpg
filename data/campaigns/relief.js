@@ -1,0 +1,91 @@
+// 시기와 전선에 따른 기본 후보. 전투 순번 대신 저장 ID를 써서 새 장을 끼워도 경계가 이동하지 않는다.
+// 근거와 판단을 유보한 전역은 docs/history-h3-china.md, docs/history-h3-command.md 참조.
+const only = keys => ({ only: keys.split(' ') });
+const except = keys => ({ except: keys.split(' ') });
+const afterGaegyeong = except('ep131x9 ep131x10 ep131x11 ep131x12 ep131x13 ep131x14 ep131x15');
+const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5');
+const yiling = only('ep116x4 ep116x5 ep116x6');
+const greece = only('gpDyr gpPha');
+const positions = [
+  ['jiangwei','강유','shu',[
+    ['전위대장','zhangyiBoqi',only('ep132x6')],
+    ['관문 수비장','wangping',only('ep132x0 ep132x1')],
+    ['후위대장','liaohua',except('ep132x12 ep132x13')],
+    ['창병 교위','zhangyiBogong',except('ep132x12 ep132x13')],
+  ]],
+  ['choiyeong','최영','goryeo',[
+    ['기병 별장','anu',afterGaegyeong],
+    ['군사 참모','gimdeukbae',afterGaegyeong],
+    ['호위 별장','yibangsil',afterGaegyeong],
+    ['궁수 별장','gimgwi',except('ep131x10 ep131x11 ep131x12 ep131x13 ep131x14 ep131x15')],
+  ]],
+  ['zhangliao','장료','wei',[
+    ['선봉대장','yuejin',except('ep120x7 ep120x8 ep120x9 ep120x10')],
+    ['궁수 대장','lidian',except('ep120x10')],
+    ['전위대장','xuhuang',except('ep120x10')],
+    ['호위대장','caoren',except('ep120x10')],
+  ]],
+  ['simayi','사마의','wei',[
+    ['기병 교위','zhanghe',except('ep117x5 ep117x6 ep117x7 ep117x8')],
+    ['호위 기장','simashi',beforeJingchu],
+    ['정찰 기장','simazhao',beforeJingchu],
+  ]],
+  ['luxun','육손','wu',[
+    ['기마 궁수장','handang',yiling],
+    ['호위대장','xusheng',yiling],
+    ['선봉대장','panzhang',only('ep116x4 ep116x5 ep116x6 ep116x7')],
+    ['정찰 기장','zhuran',only('ep116x4 ep116x5 ep116x6 ep116x7 ep116x8')],
+  ]],
+  ['zhaoyun','조운','shu',[
+    ['전위대장','liubei',except('zyWest zyJi')],
+    ['기병 교위','zhangfei',except('zyJi')],
+    ['궁수 대장','huangzhong',only('zyHan')],
+    ['행군 참모','zhugeliang',except('zyTian zyBo zyJi')],
+  ]],
+  ['zhangfei','장비','shu',[
+    ['전위대장','liubei',only('zfBack zfBridge')],
+    ['기병 교위','zhaoyun',except('zfFall zfBack zfRoad')],
+    ['행군 참모','zhugeliang',except('zfFall zfBack')],
+    ['후위 기장','guanyu',only('zfFall zfBack')],
+  ]],
+  ['lvbu','여포','lu',[
+    ['군사 참모','chengong',except('lbYang lbChang lbYan lbHao')],
+    ['기병 교위','zhangliao',except('lbYang')],
+    ['호위 기장','chenglian',except('lbFinal')],
+  ]],
+  ['shingen','다케다 신겐','takeda',[
+    ['선봉 기장','yamagata',except('tsSu tsAn tsNag')],
+    ['기마대장','katsuyori',only('tsMin tsSur tsHoj tsOdaw tsMi tsMika tsNoda')],
+    ['창대장','okabe',only('tsHoj tsOdaw tsMi tsMika tsNoda')],
+  ]],
+  ['lijingTang','이정','tang',[
+    ['보병 교위','zhanggongjin',only('ljDing ljYin')],
+    ['기마 궁수장','lishimin',only('ljWang')],
+    ['기병 교위','yuchijingde',only('ljWang')],
+    ['선봉대장','lishiji',only('ljDang ljGu ljYin')],
+  ]],
+  ['pompey','폼페이우스','pompey',[
+    ['선임 백인대장','ahenobarbus',greece],
+    ['보병 지휘관','scipioMetellus',only('gpPha')],
+    ['군단 부관','afranius',only('gpLau gpVal gpSuc gpMem gpClu gpOsc gpLyc gpCau gpAba gpJer gpDyr gpPha')],
+    ['후위대장','petreius',greece],
+  ]],
+];
+
+export const relief = positions.flatMap(([book,hero,side,posts]) =>
+  posts.map(([name,model,rule]) => ({
+    id: book+'Relief_'+model, book, side, name, model, ...rule,
+    bio: hero+' 휘하의 '+name+'. 전투 편성을 위해 만든 가상의 지휘관이다.',
+  })));
+
+// 예전 저장에서 진행 중인 전투만 원래 편성으로 복원한다. 후보 순서, 병과와 최초 합류 레벨은 그대로 둔다.
+export function historicalFormation(book, key, battle) {
+  const replacements = relief.filter(r => r.book === book && (r.only ? !r.only.includes(key) : r.except.includes(key)));
+  if (!replacements.length) return battle;
+  const { choose: former } = battle.muster;
+  const choose = former.map(unit => {
+    const post = replacements.find(r => r.model === unit.officer);
+    return post ? { ...unit, officer: post.id } : unit;
+  });
+  return { ...battle, muster: { ...battle.muster, former, choose } };
+}

@@ -6,7 +6,7 @@ import { angelica, autumnWind, deadChasesLiving, emptyCity, farmingSoldiers, jie
 import { buns, heartOfWar, heavensMajesty, mapOfLvkai, poisonSprings, showTheCamp } from './stories/zhugeliang/south.js';
 import { arrowCount, baidiPromise, crossbowSilk, daughterOfHuang, ladder, quietYear, songOfLiangfu, strictLaw, thirdVisit, windAltar } from './stories/zhugeliang/young.js';
 
-// 제갈량 편의 순서. id는 저장에 쓰므로 바꾸지 않는다. 제갈량이 직접 이끈 전투만 넣었고, 셋은 유비 편에서 만든 전투를 다시 쓴다.
+// 기존 전투 ID는 보존한다. 본편과 별도 재현의 구분은 archive/reenactments.js에서 적용한다.
 export const steps = [
   { id: 'songOfLiangfu', name: '무릎을 안고 부르는 노래', lines: songOfLiangfu },
   { id: 'daughterOfHuang', name: '황승언의 딸', lines: daughterOfHuang },

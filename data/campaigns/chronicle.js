@@ -1,6 +1,7 @@
 import { at, own, foes, pick, beat, fall, within, alive, weaken } from '../battles/army.js';
 import { adapted, commentary, disputed, oral, record, note } from '../stories/lines.js';
 import { jianglingRear } from '../battles/liubei/jing.js';
+import { historicalFormation } from './relief.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
 const enemyBonus = {
@@ -146,6 +147,20 @@ const titles = {
   hastings:'해럴드의 군기', kalka:'선발대 본진', kleidion:'목책 수비대', pune:'숙소 경비대',
   pratapgad:'비자푸르 본진', dyrrhachium:'황제의 본진', cheonghae:'두목의 배',
 };
+// 시기별 후보로 추천 출전하는 경우의 적 레벨. 기존 전투를 이어갈 때의 병력은 위 값으로 재현한다.
+const adjustedBonus = {
+  lbDing:4.75, lbJu:4.75, lbAmbush:6.25, lbXiapi:6, lbHao:6.5, lbXun:5.75, lbZang:7,
+  zyWest:-2, zyHan:-1, zyJi:5.25,
+  zfBack:-0.5, zfBridge:0.75, zfBai:0, zfYan:-0.75, zfRoad:-0.75, zfQu:-2.75,
+  gpSuc:2, gpMem:0.25, gpOsc:-2.25, gpLyc:-0.25, gpCau:-2.25, gpAba:-0.75, gpJer:-1.25, gpBru:-1.25, gpDyr:-4.25, gpPha:-1.25,
+  ljQing:-0.5, ljDang:5.75, ljDing:4.25, ljYin:1.25, ljWest:2,
+  tsShi:3, tsUe:4, tsTo:5.5, tsKat:4, tsOne:5.5, tsTwo:6, tsThree:4.5, tsFour:5.5, tsMin:0.5, tsSur:1.25, tsHoj:-2.25, tsOdaw:2, tsMi:0.5, tsMika:-2.25, tsNoda:-3.5,
+  ep117x6:0.5, ep117x7:-0.5,
+  ep120x7:-4, ep120x8:-6.25, ep120x9:-6.75, ep120x10:-8.25,
+  ep131x11:-1.5, ep131x12:-2, ep131x14:6.5, ep131x15:4,
+  ep132x6:-0.25, ep132x7:-0.25, ep132x10:3, ep132x11:0.25, ep132x13:2, ep132x14:-1,
+};
+
 function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index) {
   const jinju = key==='ksJin'||key==='ksLast';
   const rows = ['gyWood','gyFire'].includes(key) ? [
@@ -338,7 +353,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
   const team = id==='jiangwei'?['liaohua', 'zhangyiBogong', 'zhangyiBoqi', 'wangping']:id==='choiyeong'?['anu', 'gimgwi', 'gimdeukbae', 'yibangsil']:id==='zhangliao'?['yuejin', 'lidian', 'xuhuang', 'caoren']:id==='simayi'?['simashi', 'simazhao', 'zhanghe', 'feiyao']:id==='luxun'?['zhuran', 'panzhang', 'handang', 'xusheng']:id==='weiqing'?['gongsunao','gongsunhe','sujian','liju']:id==='shingen'?['yamagata','baba','katsuyori','okabe']:id==='tupacInca'?['amaruTupac','paucarUsnu','lloqueYupanqui','villacUma']:id==='lijingTang'?['lishiji','zhanggongjin','lishimin','yuchijingde']:id==='pompey'?['afranius','petreius','ahenobarbus','scipioMetellus']:id==='zhangfei'?['liubei','guanyu','zhaoyun','zhugeliang']:id==='zhaoyun'?['liubei','zhangfei','zhugeliang','huangzhong']:id==='lvbu'?['gaoshun','chengong','chenglian','zhangliao']:['Guard','Bow','Scout','Aid'].map(s=>id+s);
   if (['pyHer','pyAsc','pyBen'].includes(key)) team.unshift('pyrrhusElephant');
   if (allies[key]) team.unshift(allies[key]);
-  return at({
+  const fieldData = {
     build:({ramesses:'levant',alpArslan:'islam',weiqing:'yurt',tecumseh:'west',tupacInca:'inca',bruce:'west',alfred:'west',pompey:key==='gpJer'?'levant':'classic',staufen:'west',marius:'classic',zizka:'west',edwardI:key==='eiQaqun'?'islam':'west',nader:'islam',frederick:'west',mehmedII:'west',pyrrhus:'classic',vladIII:'west',guiscard:'west',williamI:'west',basilII:'classic',shaka:'mud',shivaji:'indic',subutai:'yurt'})[id],
     ...(id==='shivaji' && {region:'india'}),
     ...(jinju && {siege:{version:1,walls:[3,15,27,63,75,87],
@@ -352,7 +367,11 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
     ...(['hold','reach'].includes(task)&&{victory:{title:task==='hold'?'방어 성공':'목적지 도착',verb:task==='hold'?'지켜 냄':'돌파'}}),
     turns:[{turn:1,talk:[{...note(help),by:id}]},{turn:map==='fire'?3:2,talk:[adapted(id,order || cry)],
       effects:map==='fire'?[weaken(.65,first,second)]:key==='gyFire'?[weaken(.8,second)]:key==='ljQing'?[weaken(.8,first,second)]:key==='zfBridge'?[weaken(.9,second)]:key==='zyHan'?[weaken(.75,second)]:key==='kleidion'?[weaken(.8,first)]:[]}],
-  },Math.max(1,level-3),enemyBonus[key]);
+  };
+  const ownLevel = Math.max(1,level-3);
+  const battle = at(fieldData,ownLevel,adjustedBonus[key] ?? enemyBonus[key]);
+  if (Object.hasOwn(adjustedBonus,key)) battle.formerUnits = at(fieldData,ownLevel,enemyBonus[key]).units;
+  return battle;
 }
 
 // 전투 전 막사의 대화는 각색이며 실제 출전 명단을 강제하지 않는다.
@@ -491,10 +510,10 @@ export function chronicle(info, source, intro, chapters, ending) {
       steps.push({id,name:title,lines:[first,...conversation,say(line)]});
       continue;
     }
-    const tell = id==='gqokli' ? oral : ['ep130x13','frZorn'].includes(id) ? disputed : explain;
+    const tell = id==='gqokli' ? oral : ['ep130x13','frZorn','ep116x8','ep132x4','ep117x4'].includes(id) ? disputed : explain;
     const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[adapted(...exchanges[id])]:[]),...conversation,say(line)]},
-      {id,name:title,battle:field(info,chapter,index++)});
+      {id,name:title,battle:historicalFormation(info.id,id,field(info,chapter,index++))});
   }
   steps.push({id:'farewell',name:ending[0],lines:[adapted(null,ending[3] || ending[0],{scene:'night'}),say(ending[2]),explain(titleOfSource,null,ending[1])]});
   return {...info,steps};

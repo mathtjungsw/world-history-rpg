@@ -130,7 +130,9 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
       const muster = musterOf(data, officers);
       const own = data.sides[0];
       heading.textContent = data.title;
-      rule.textContent = [`${muster.scale} · 장수 ${muster.least}~${muster.most}명`, data.goal].join('\n');
+      const history = data.muster.legacy ? '저장 당시의 편성으로 이어갑니다.'
+        : data.muster.former ? '당시 참전이 불분명하거나 어려운 자리는 가상 지휘관이 맡아요.' : '';
+      rule.textContent = [`${muster.scale} · 장수 ${muster.least}~${muster.most}명`, data.goal, history].filter(Boolean).join('\n');
       const build = place => createUnit(place, officers, roster, shipIn(data, place), true);
       const fixed = muster.must.map(build);
       const units = muster.choose.map(build);
@@ -150,7 +152,7 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
         const card = makeCard('div', unit, required ? '필수' : '');
         const info = card.querySelector('span');
         const reach = document.createElement('small');
-        reach.textContent = rangeText(unit);
+        reach.textContent = (officers[unit.officer].fictional ? '가상 지휘관 · ' : '') + rangeText(unit);
         if (unitNote(unit)) {
           const note = document.createElement('small');
           note.className = 'rank-note';

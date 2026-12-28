@@ -1,3 +1,5 @@
+import { relief } from './campaigns/relief.js';
+
 // 능력치와 병력 수는 모두 게임용 각색이며 역사 기록의 수치가 아니다.
 // soldier는 이름 없는 부대다. 초상화는 src/art/portraits.js에서 같은 이름으로 찾는다.
 // tactics는 전투마다 쓸 수 있는 횟수다.
@@ -12182,3 +12184,5 @@ export const officers = {
   lagunBN: { name: '빈냐 라군', type: 'cavalry', troops: 1150, attack: 95, defense: 89, intellect: 80, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
   lawaBN: { name: '빈냐 롸', type: 'archer', troops: 1160, attack: 95, defense: 90, intellect: 82, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
 };
+
+for (const { id, model, name } of relief) officers[id] = { ...officers[model], name, fictional: true };

@@ -144,6 +144,7 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
   directOrders(state, false);
   warnSkills(state);
   state.start = state.units.map(({ id, type, level, maxTroops }) => ({ id, type, level, maxTroops }));
+  if (data.muster?.former || data.formerUnits) state.formationVersion = 1;
   for (const { by } of state.pickups) getUnit(state, by);
   return state;
 }

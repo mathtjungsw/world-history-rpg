@@ -31,6 +31,16 @@ export function musterOf(data, officers) {
   return data.muster ? { ...sizeOf(data, officers), choose: data.muster.choose.map(chosenAs(data)) } : null;
 }
 
+// 옛 기본 후보가 새 버전에서는 초빙 대상일 수 있다. 초빙 명단을 붙이기 전에 원래 후보와 적 레벨을 복원한다.
+export function lineupForSave(data, saved) {
+  if (!Array.isArray(saved?.start) || saved.formationVersion || !(data.muster?.former || data.formerUnits)) return data;
+  const { formerUnits, ...rest } = data;
+  const { former, ...muster } = data.muster;
+  const units = formerUnits ? data.units.map((u,i) =>
+    u.side === data.sides[0] ? u : { ...u, level: formerUnits[i].level }) : data.units;
+  return { ...rest, units, muster: { ...muster, choose: former ?? muster.choose, legacy: true } };
+}
+
 // 내 장수를 고를 수 있는 장수에 더한 전투 자료. 이미 나오는 사람은 아군이든 적이든 더하지 않는다.
 // 영입 장수는 내 장수 기록을 사용한다.
 export function withGuests(data, officers, owned) {

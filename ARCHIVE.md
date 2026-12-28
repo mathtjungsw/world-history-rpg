@@ -4,6 +4,15 @@
 
 모두 그 열전의 주인공이 직접 싸우지도, 그 자리에서 지휘하지도 않은 전투다.
 
+## H3에서 본편 이야기와 나란히 보존한 8전
+
+앞의 251개와 별도다. [분리 설정](data/archive/reenactments.js)은 원래 전투의 지도·성문·ID를 유지한다. 같은 ID의 새 이야기는 본편에, 전투는 완독 후 전투 목록에 남는다. [직접 참전 판단과 원문](docs/history-h3-participation.md)
+
+|열전|소설 재현|가상 재현|
+|---|---|---|
+|제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
+|칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
+
 ## 이에야스 편에서 다시 쓴 지도
 
 마루네(marune)는 공격 측으로 전환했다. 미카타가하라(mikata)는 적의 위치와 하마마쓰 귀환 지점을, 다카텐진(takatenjin)은 산성 지도를 가져왔다. 원본은 그대로 두고 data/battles/ieyasu.js에서 진영과 편성, 성문, 대화를 별도로 구성한다.

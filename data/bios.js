@@ -1,5 +1,6 @@
 // 도감에 나오는 사람 소개. { id: 한두 문장 }
 // 책과 유물에서 확인되는 일을 적고, 소설에만 나오거나 게임에서 만든 사람과 이름이 전하지 않는 사람은 그렇다고 밝힌다.
+import { relief } from './campaigns/relief.js';
 import liubang from './bios/liubang.js';
 import xiangyu from './bios/xiangyu.js';
 import hannibal from './bios/hannibal.js';
@@ -73,6 +74,7 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+  ...Object.fromEntries(relief.map(({id,bio}) => [id,bio])),
     "alaung": "아바가 무너졌을 때 무쏘보의 촌장은 마을 둘레에 목책을 세우고 저항을 시작했다.",
   "alaungGuard": "알라웅파야 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "alaungBow": "알라웅파야 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",

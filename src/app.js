@@ -10,7 +10,8 @@ import { createVault, dailyBackup } from './backup.js';
 import { backupMenu } from './ui/backup-menu.js';
 import { fillArt, portraitName } from './art/index.js';
 import { describeReport } from './battle/events.js';
-import { asMine, joinedRoster, withGuests } from './battle/muster.js';
+import { asMine, joinedRoster, lineupForSave, withGuests } from './battle/muster.js';
+import { campaignProgress, originalLevels } from '../data/campaigns/levels-after-reenactments.js';
 import { appearances, createAlbum, listAlbum, listTold, tales } from './album.js';
 import { createCollection } from './collection.js';
 import { SLOTS, bestRecords, catchUp, createSave, isWon, ownedParty, retrySnapshot } from './save.js';
@@ -69,7 +70,9 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       save: createSave(storage, chronicle.saveKey),
       progress: null,
       // 끝낸 열전에서 전투만 골라 다시 하는 곳. 하던 전투와 전투마다 가장 잘한 기록을 따로 저장한다.
-      free: { ...chronicle, steps: [...chronicle.steps.filter(s=>s.battle), ...(chronicle.exercises ?? [])], isFree: true, save: createSave(storage, `${chronicle.saveKey}-free`), progress: null },
+      free: { ...chronicle, steps: [...chronicle.steps.filter(s=>s.battle).map(step =>
+        step.battle.formerUnits ? { ...step, battle: originalLevels(chronicle, step.battle) } : step), ...(chronicle.exercises ?? [])],
+        isFree: true, save: createSave(storage, `${chronicle.saveKey}-free`), progress: null },
     }));
   let book = null;
 
@@ -123,7 +126,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     // 하던 전투를 이어서 할 때는 그 전투를 시작할 때의 내 장수를 그대로 쓴다.
     const { records } = book.progress;
     const owned = collection.all();
-    const data = withGuests(battleData, officers, book.progress.battle && book.progress.mine || owned);
+    const data = withGuests(lineupForSave(battleData, book.progress.battle), officers, book.progress.battle && book.progress.mine || owned);
     const hero = heroIsMine && book.id;
     const mine = retrySnapshot(book.progress, data, hero, owned);
     keep({ mine });
@@ -161,7 +164,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     });
   }
 
-  async function run() {
+  async function run(resume) {
+    if (resume) await fight(resume, resume.battle, book.progress.again);
     const { steps } = book;
     let at = Math.max(0, steps.findIndex(({ id }) => id === book.progress.step));
     for (; at < steps.length; at += 1) {
@@ -176,7 +180,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
           await story.play(bridge.lines, { book, at, chapter: bridge.chapter });
         }
         if (bridge && book.progress.introduced !== step.id) keep({ introduced: step.id });
-        await fight(step, bridge?.battle ?? step.battle, book.progress.again);
+        const data = bridge?.battle ?? step.battle;
+        await fight(step, book.progress.levelPlan === 'original' ? originalLevels(book,data) : data, book.progress.again);
       } else {
         showScreen('story');
         album.hear(book, [step]);
@@ -193,7 +198,21 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   // from.again: 이미 얻은 주인공으로 처음부터 다시 하는 중이다. 주인공이 내 장수로 싸우고 자란다.
   function begin(one, from) {
     book = one;
-    book.progress = from;
+    book.progress = campaignProgress(one,from);
+    const resume = from.battle && one.exercises?.find(step => step.id === from.step);
+    if (resume) {
+      showTitle({
+        layout: 'book', heading: resume.name, art: portrait(one),
+        note: '이 전투는 별도 재현으로 옮겼어요. 저장한 ' + from.battle.turn + '턴부터 마치거나 본편 이야기를 읽을 수 있어요.',
+        items: [
+          { label: '저장한 전투 이어하기', primary: true, run: () => run(resume) },
+          { label: '본편 이야기로 이동', sure: '이 전투의 진행만 지우고 이야기로 이동', run: () => { keep({battle:null}); run(); } },
+          { label: '뒤로', back: true, run: () => showBook(one) },
+        ],
+      });
+      bookInfo.hidden = true;
+      return;
+    }
     run();
   }
 
@@ -527,7 +546,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       art: portrait(one),
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: () => begin(one, saved) }] : []),
-        ...(mine && one.free.steps.length ? [{ label: !total ? '가상 전투 골라 하기' : '전투 골라 하기', detail: [!total ? '실제 참전 기록과 구분한 가상 전투입니다.' : one.exercises ? '본편 전투와 전승 재현을 따로 고를 수 있어요.' : '원하는 전투를 다시 하며 내 장수를 키워요.'], primary: !going, run: () => showFree(one) }] : []),
+        ...(mine && one.free.steps.length ? [{ label: !total ? '가상 전투 골라 하기' : '전투 골라 하기', detail: [!total ? '실제 참전 기록과 구분한 가상 전투입니다.' : one.exercises ? '본편 전투와 별도 재현을 따로 고를 수 있어요.' : '원하는 전투를 다시 하며 내 장수를 키워요.'], primary: !going, run: () => showFree(one) }] : []),
         {
           label: going || mine ? '처음부터' : '시작하기',
           detail: mine ? ['내 장수로 이야기부터 다시 해요.'] : [],
@@ -553,11 +572,11 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       note: `내 장수: ${one.name} · 레벨 ${mine.level}\n높은 레벨의 적과 싸울수록 경험치를 더 받아요. 져도 경험치는 남아요.`,
       items: [
         ...fights.map((step, index) => {
-          const { battle: data } = step;
+          const paused = now.step === step.id;
+          const data = lineupForSave(step.battle, paused ? now.battle : null);
           const [ours] = data.sides;
           const levels = data.units.filter(({ side }) => side !== ours).map(({ officer, level }) => level ?? officers[officer].level ?? 1);
           const [low, high] = [Math.min(...levels), Math.max(...levels)];
-          const paused = now.step === step.id;
           return {
             label: `${index + 1}. ${step.name}`,
             tag: `적 레벨 ${low === high ? low : `${low}~${high}`}`,

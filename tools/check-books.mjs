@@ -23,7 +23,7 @@ const keys = new Set(['album','mine','officers','backup-before','backup-in-progr
 const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
 const errors = [];
 let guestSorties=0, formations=0;
-let fights=0, stories=0, lines=0, events=0;
+let fights=0, replays=0, stories=0, lines=0, events=0;
 function check(key,run) {
   try { run(); } catch(e) { errors.push(key+' · '+e.message); }
 }
@@ -82,15 +82,17 @@ for(const b of chronicles) {
   }
 }
 for(const book of books) {
-  const {id,steps,shelf=[]}=book;
+  const {id,steps,shelf=[],exercises=[]}=book;
   check(id,()=>{
     assert.ok(officers[id] && people[id] && bios[id] && signatures[id] && portraits.has(id) && heroes.includes(id),'주인공 등록 확인');
     assert.ok(book.home?.name && Number.isFinite(book.home.lat) && Number.isFinite(book.home.lon) && regionOf(book) && book.era && book.years && book.place && book.life?.length===2 && book.life.every(Number.isFinite),'지도·시대 누락');
     unique([...steps,...shelf,{id:'end'}].map(s=>s.id));
+    unique(exercises.map(s=>s.id));
+    for (const s of exercises) assert.ok(s.battle && steps.some(t => t.id===s.id && !t.battle),'별도 재현과 본편 이야기 '+s.id);
     for(const s of shelf) assert.ok(steps.some(t=>t.id===s.next),'보관된 차례의 다음 ID '+s.id);
   });
   let roster={};
-  for(const step of steps) check(id+'/'+step.id,()=>{
+  for(const step of [...steps,...exercises]) check(id+'/'+step.id,()=>{
     const data=step.battle;
     if(!data) {
       stories++;
@@ -99,7 +101,8 @@ for(const book of books) {
       read(text);
       return;
     }
-    fights++;
+    if(exercises.includes(step)) { replays++; roster={}; }
+    else fights++;
     assert.ok(data.rows.length<=12 && data.rows[0].length<=15,'전장 크기');
     if(lineups && data.muster) checkLineups(data);
     roster=joinedRoster(data,officers,roster);
@@ -149,5 +152,5 @@ for(const book of books) {
     checkBonus(state,data);
   });
 }
-console.log({books:books.length,stories,fights,events,lines,guestSorties,formations,errors:errors.length});
+console.log({books:books.length,stories,fights,replays,events,lines,guestSorties,formations,errors:errors.length});
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}

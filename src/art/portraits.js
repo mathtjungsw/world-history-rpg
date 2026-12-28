@@ -1,4 +1,5 @@
 import {kits} from '../../docs/c9/kits.js';
+import { relief } from '../../data/campaigns/relief.js';
 import { INK } from './palette.js';
 import { Pixels, curve, ellipse, limb, shape } from './pixels.js';
 import { strands, tuft, background, robe, armor, head, features, moustache, hairline, warHelmet } from './portrait-parts.js';
@@ -913,6 +914,14 @@ for (const [hero,n,existing] of laterFaces) {
       hat:n>=168&&n<=172?campaignWrap({cloth:null,gem:INK.bronze}):plain||rank===2?headcloth(null):(p,t)=>warHelmet(p,t,metal),
       wear:plain?robe:(p,t)=>armor(p,t,metal)});
   }
+}
+for (const [i,{id,side,name}] of relief.entries()) {
+  const scholar = name.endsWith('참모');
+  const metal = side === 'pompey' ? INK.bronze : INK.steel;
+  ALL[id] = campaignPerson({frame:[18+i%5,72+i%4,10+i%6],open:3+i%3,brow:.35+(i%9)*.1,
+    nose:10+i%5,skin:INK.skin,beard:i%2?null:4+i%5,
+    hat:scholar?headcloth(null):(p,t)=>warHelmet(p,t,metal),
+    wear:scholar?robe:(p,t)=>armor(p,t,metal)});
 }
 export const PORTRAITS = Object.keys(ALL);
 
