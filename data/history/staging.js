@@ -1,5 +1,15 @@
 // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
 const staging = {
+  honda:{opening:['young','normal','village'],ep153x0:['young','normal'],ep153Kami:['young','resolve'],
+    ep153x2:['adult','resolve','cliff'],ep153x3:['adult','normal','night'],ep153x5:['adult','resolve'],ep153Plea:['adult','normal','night'],farewell:['elder','normal']},
+  moriM:{opening:['young','normal'],ep154x0:['young','resolve'],ep154x1:['adult','resolve','siege'],
+    ep154x3:['adult','resolve','sea'],ep154Loss:['elder','normal','night'],ep154Arrow:['elder','normal','village']},
+  yuanKhan:{ep155Guo:['adult','resolve'],ep155Boats:['adult','normal','river'],ep155Letter:['adult','normal','night'],
+    ep155Camp:['elder','resolve','frontier'],ep155x3:['elder','resolve'],ep155North:['elder','normal','frontier'],farewell:['elder','normal']},
+  antonius:{ep156Jerusalem:['young','normal'],ep156x3:['adult','resolve'],ep156Forum:['adult','resolve'],
+    ep156Tarsus:['adult','normal','river'],ep156x8:['adult','resolve','sea'],ep156Last:['adult','normal','night']},
+  sulla:{ep157Seal:['adult','normal','village'],ep157Bovanum:['adult','resolve'],ep157x3:['adult','resolve','night'],
+    ep157x7:['adult','resolve'],ep157Lists:['adult','normal','night'],ep157Citizen:['elder','normal']},
   limu:{opening:['adult','normal','frontier'],ep148x0:['adult','normal','frontier'],ep148Return:['adult','normal','village'],
     ep148Decoy:['adult','resolve','frontier'],ep148x1:['adult','resolve'],ep148Fangcheng:['adult','resolve','siege'],
     ep148Famine:['elder','normal','village'],ep148x5:['elder','resolve','cliff']},

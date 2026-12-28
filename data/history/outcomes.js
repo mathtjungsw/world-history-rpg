@@ -1,3 +1,4 @@
+import { fifthOutcomes } from './group5.js';
 import { fourthOutcomes } from './group4.js';
 import { thirdOutcomes } from './group3.js';
 import { secondOutcomes } from './group2.js';
@@ -13,5 +14,5 @@ export const outcomes = {
   ...fourthOutcomes,
   ...thirdOutcomes,
   ...secondOutcomes,
-  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes
+  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...fifthOutcomes
 };

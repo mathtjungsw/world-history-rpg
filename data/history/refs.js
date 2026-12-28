@@ -1,8 +1,10 @@
+import { fifthReferences } from './group5.js';
 import { fourthReferences } from './group4.js';
 import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -265,26 +267,6 @@ export const references = {
   "sinrip": [
     "한국민족문화대백과사전 · 신립",
     "https://encykorea.aks.ac.kr/Article/E0032901"
-  ],
-  "honda": [
-    "위키백과 · 혼다 다다카쓰",
-    "https://en.wikipedia.org/wiki/Honda_Tadakatsu"
-  ],
-  "moriM": [
-    "위키백과 · 모리 모토나리",
-    "https://en.wikipedia.org/wiki/Mōri_Motonari"
-  ],
-  "yuanKhan": [
-    "위키백과 · 쿠빌라이 칸",
-    "https://en.wikipedia.org/wiki/Kublai_Khan"
-  ],
-  "antonius": [
-    "위키백과 · 안토니우스",
-    "https://en.wikipedia.org/wiki/Mark_Antony"
-  ],
-  "sulla": [
-    "위키백과 · 술라",
-    "https://en.wikipedia.org/wiki/Sulla"
   ],
   "germanicus": [
     "위키백과 · 게르마니쿠스",
