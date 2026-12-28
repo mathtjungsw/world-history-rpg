@@ -15,6 +15,7 @@ import { liaoEvents } from './events-liao.js';
 import { contextEvents } from './events-context.js';
 import { ismailEvents } from './group-ismail.js';
 import { shershahEvents } from './group-shershah.js';
+import { tuobataoEvents } from './group-tuobatao.js';
 import { sites } from './sites.js';
 
 export const historyEvents = {
@@ -22,7 +23,7 @@ export const historyEvents = {
   ...fourthEvents,
   ...secondEvents,
   ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,
-  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents
+  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents
 };
 
 // 사건 검색에서 보완한 시점도 이야기·출전·복습에 같은 자료로 표시한다.

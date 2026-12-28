@@ -933,6 +933,14 @@ export const people = {
     ...['vilhalobosSS', 'correaSS'].map((id) => from(id, 'portugal')),
     ...['rohtasSS', 'puranSS', 'jaitaSS', 'kumpaSS', 'kiratSS'].map((id) => from(id, 'rajput')),
     ...['fazliSS', 'babaBegSS', 'zamanSS', 'convoySS', 'haidarSS', 'hindalSS'].map((id) => from(id, 'babur')),
+    // 탁발도 편
+    ...['tuobatao', 'tuobaqiTW', 'doudaitianTW', 'weijuanTW', 'changsunhanTW', 'heduoluoTW', 'cuihaoTW', 'qiuduiTW', 'tuobajianTW', 'tuobapiTW', 'gubiTW', 'qiujuanTW', 'xijinTW', 'yifuTW', 'yuanheTW', 'chenjianTW', 'huangTW', 'lixiaoboTW', 'changsunzhenTW', 'healerTW', 'hunterTW', 'groomTW', 'masonTW', 'haroTW'].map((id) => from(id, 'tuoba')),
+    ...['daetanTW', 'yuzhijinTW', 'tarkhanTW', 'elderTW', 'rearTW'].map((id) => from(id, 'rouran')),
+    ...['helianchangTW', 'huliTW', 'heliandingTW', 'wushibaTW'].map((id) => from(id, 'helian')),
+    ...['sallyTW', 'gaoshaoTW'].map((id) => from(id, 'yan')),
+    ...['bailongTW', 'chiefTW', 'xueyongzongTW'].map((id) => from(id, 'tribe')),
+    ...['mujianTW', 'donglaiTW'].map((id) => from(id, 'juqu')),
+    ...['chenxianTW', 'xuanmoTW', 'huzhiTW', 'zangzhiTW', 'shenpuTW'].map((id) => from(id, 'beifu')),
   ]),
   xiaohe: { name: '소하', side: 'han' },
   jixin: { name: '기신', side: 'han' },
@@ -1970,4 +1978,12 @@ export const people = {
   churamanSS: { name: '대신 추라만', side: 'rajput' },
   begaSS: { name: '황후 베가 베굼', side: 'babur' },
   travelerSS: { name: '길 가는 상인', side: 'sur' },
+  // 탁발도 편의 이야기
+  nurseTW: { name: '보모 두씨', side: 'tuoba' },
+  zhangyuanTW: { name: '별 읽는 장연', side: 'tuoba' },
+  liujieTW: { name: '상서령 유결', side: 'tuoba' },
+  gaoyunTW: { name: '고윤', side: 'tuoba' },
+  junTW: { name: '어린 황손 탁발준', side: 'tuoba' },
+  monkTW: { name: '장안의 승려 혜안', side: 'tuoba' },
+  zhangchangTW: { name: '장창', side: 'beifu' },
 };

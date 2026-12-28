@@ -249,6 +249,9 @@ export const fieldSettings = {
   'shershah/groveVillage':[140], 'shershah/kutbBengal':[115], 'shershah/surajgarh':[115], 'shershah/garhiPass':[108], 'shershah/rohtasGate':[115],
   'shershah/banaras':[115], 'shershah/jaunpur':[115], 'shershah/chausa':[108], 'shershah/convoy':[115], 'shershah/bilgram':[140],
   'shershah/gakkhar':[140], 'shershah/raisin':[175], 'shershah/samel':[115], 'shershah/kalinjar':[140],
+  'tuobatao/yunzhong':[108], 'tuobatao/solstice':[140], 'tuobatao/tongwan':[108], 'tuobatao/lishui':[115], 'tuobatao/chungu':[108],
+  'tuobatao/helong':[115], 'tuobatao/hugu':[115], 'tuobatao/bailong':[90], 'tuobatao/guzang':[108], 'tuobatao/egen':[80],
+  'tuobatao/fenqu':[140], 'tuobatao/xuanhu':[115], 'tuobatao/huatai':[108], 'tuobatao/xuyi':[155],
   // 4단계 네 번째 묶음. 별도 재현 없이 본편 순서로 연속 육성.
   'limu/ep148Decoy':[108],
   'limu/ep148x1':[116],

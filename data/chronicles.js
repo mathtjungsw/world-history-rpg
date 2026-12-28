@@ -184,6 +184,7 @@ import { steps as sobieskiSteps } from './scenario-sobieski.js';
 import { steps as bayinnaungSteps } from './scenario-bayinnaung.js';
 import { steps as ismailSteps } from './scenario-ismail.js';
 import { steps as shershahSteps } from './scenario-shershah.js';
+import { steps as tuobataoSteps } from './scenario-tuobatao.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1340,6 +1341,18 @@ export const chronicles = [
     note: '가는 곳마다 흙벽부터 쌓던 사람이 기장 한 줌을 받아 들고 시작해, 다섯 해 동안 북인도의 길을 바꾸는 이야기. 셰르 샤가 몸소 싸우거나 현장에서 이끈 싸움만 전투로 담았다. 압바스 칸 사르와니의 『타리히 셰르 샤히』 영역본을 뼈대로 카눈고의 연구와 무굴·포르투갈 쪽 기록을 견주었고, 로타스와 라이신에서 깨진 약속은 그대로 적었다. 태어난 해는 1486년 무렵과 1472년 무렵의 두 설이 있다. 이장과 흙손을 비롯한 다섯 사람은 게임을 위해 지었다.',
     saveKey: 'yeoljeon-shershah',
     steps: shershahSteps,
+  },
+  {
+    id: 'tuobatao', name: '탁발도',
+    years: '408~452년', life: [408, 452],
+    home: { name: '평성', lon: 113.3, lat: 40.08, region: 'china' },
+    era: '남북조가 갈라지던 5세기 전반',
+    place: '음산과 사막 북쪽, 통만성과 고장성, 황하와 장강 사이',
+    about: '열여섯에 황제가 되어 말 위에서 화북을 하나로 묶은 북위의 태무제.',
+    side: 'tuoba',
+    note: '말머리에 에워싸인 소년 황제가 새 글자 천 자를 만들고도 ‘그친다’는 글자 하나는 비워 두는 이야기. 태무제가 몸소 싸우거나 현장에서 이끈 싸움만 전투로 담았다. 『위서』를 뼈대로 삼고 남쪽의 『송서』와 『자치통감』으로 견주었다. 싸움과 명령에 휩쓸려 죽은 사람들의 기록도 빼지 않았다. 유연을 뒤쫓은 443년의 결과처럼 『위서』 안에서도 엇갈리는 일은 이설로 두었다. 글자책을 든 하로를 비롯한 다섯 사람은 게임을 위해 지었다.',
+    saveKey: 'yeoljeon-tuobatao',
+    steps: tuobataoSteps,
   },
 ];
 

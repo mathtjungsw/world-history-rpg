@@ -3150,6 +3150,44 @@ function shershah(p, team) {
   p.recolor(tanned);
 }
 
+// ---- 탁발도: 어깨까지 드리운 풀빛 바람막이 모자와 털테, 털 두른 목, 붕대를 감은 손, 겨드랑이에 낀 긴 창, 흰 발의 검은 말
+// 화살을 맞고 손을 다치고도 다시 말에 오른 이야기는 『위서』 세조기 427년에 있다. 옷과 말의 빛깔은 게임용 각색이다.
+
+const foxFur = (x, y) => (Math.floor(x * 0.9 + y * 0.7) % 3 === 0 ? -1.2 : Math.floor(x - y) % 4 === 0 ? 0.9 : 0.1);
+function tuobataoHead(p) {
+  p.paint(curve([[32, 18], [21, 27], [13, 43], [8, 63], [21, 69], [33, 62], [38, 42], [42, 26]]), INK.tuoba, { tone: 0.2, detail: plumeLine }).line(INK.bronze, 2, 9, 61, 21, 66, 2);
+  face(p);
+  p.line(INK.hair, -1, 45, 28, 52, 30, 3).line(INK.hair, -1, 57, 30, 64, 28, 3);
+  p.paint(limb(50, 43, 1.2, 45, 44.4, 0.9), INK.hair, { tone: 0.6 }).paint(limb(57, 43, 1.2, 62, 44, 0.9), INK.hair, { tone: 0.6 });
+  p.recolor(tanned);
+  p.paint(curve([[27, 28], [25, 12], [34, 0], [48, -6], [62, 0], [70, 13], [70, 25], [48, 21]]), INK.tuoba, { tone: 0.9, detail: (x, y) => (Math.floor(x * 0.7 - y * 0.2) % 8 === 0 ? -0.9 : 0.1) });
+  p.paint(limb(27, 26, 4.4, 70, 23, 4.4), INK.hide, { tone: 1.1, detail: foxFur });
+  p.paint(ellipse(57, 11, 5, 5.4), INK.bronze, { tone: 1.3 }).paint(ellipse(57, 11, 2.4, 2.8), INK.rome, { tone: 1.2 });
+}
+function tuobataoBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [70, 80], [48, 83], [26, 80]]), team, { tone: 0.4, detail: plumeLine }).paint(limb(27, 79, 2, 69, 79, 2), INK.hide, { tone: 0.9 });
+  p.paint(curve([[35, 47], [61, 47], [67, 58], [65, 71], [31, 71], [30, 57]]), INK.steel, { tone: 0.9, detail: scales });
+  p.paint(limb(32, 68, 2.8, 64, 68, 2.8), INK.leather, { tone: 0.8 }).paint(ellipse(48, 68, 4, 3.4), INK.bronze, { tone: 1.3 });
+  p.paint(curve([[29, 49], [38, 43], [48, 48], [60, 43], [67, 49], [59, 56], [48, 54], [36, 57]]), INK.hide, { tone: 0.9, detail: foxFur });
+}
+function tuobatao(p, team) {
+  horse(p, team, INK.black, { mane: INK.hair, socks: INK.snow, cloth: team });
+  p.paint(curve([[36, 46], [25, 48], [12, 55], [3, 67], [13, 70], [24, 66], [36, 68]]), team, { tone: 0.3, detail: plumeLine }).line(INK.hide, 3, 4, 67, 23, 66, 3);
+  // 뒤에서 앞으로 길게 뻗은 창
+  p.paint(limb(6, 62, 1.8, 84, 37, 1.8), INK.leather, { tone: 0.9 });
+  p.place(0.76, 4, 1);
+  tuobataoBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), team, { tone: 0.8 }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.leather, { tone: 0.9 }).paint(ellipse(52, 68, 5.6, 3.2), INK.leather, { tone: 0.9 });
+  p.place(0.76, 4, 3);
+  tuobataoHead(p);
+  p.place();
+  p.paint(limb(52, 56, 1.8, 84, 37, 1.8), INK.leather, { tone: 1.1 }).paint(shape([[82, 34], [95, 30], [86, 40]], { round: 0.4 }), INK.steel, { tone: 1.4 }).paint(curve([[80, 38], [76, 44], [80, 52], [84, 44]]), INK.rome, { tone: 0.8, detail: plumeLine });
+  p.paint(limb(38, 45, 4.6, 48, 53, 4), INK.steel, { tone: 1, detail: scales }).paint(limb(48, 53, 3.8, 57, 51, 3.4), team, { tone: 0.8 });
+  // 화살에 다친 손을 감은 흰 천
+  p.paint(ellipse(60, 51, 4.6, 4.2), INK.snow, { tone: 1 }).line(INK.stone, 1, 57, 49, 63, 50, 1).line(INK.stone, 1, 57, 52, 63, 53, 1).paint(ellipse(61, 51, 1.4, 1.2), INK.rome, { tone: 0.6 });
+}
+
 export const HEROES = {
   ieyasu: {
     draw(p,team) { legs(p); ieyasuBust(p,team); },
@@ -3836,6 +3874,15 @@ export const HEROES = {
     },
     // 카불의 산기슭에서 헤아린 튤립
     flag: { ink: INK.babur, edge: INK.yellow, mark: ['.#..#..#.', '.##.#.##.', '.#######.', '.#######.', '..#####..', '...###...', '....#....', '#...#...#', '##..#..##', '.##.#.##.', '..#####..'] },
+  },
+  tuobatao: {
+    draw: tuobatao,
+    bust(p, team) {
+      tuobataoBody(p, team);
+      tuobataoHead(p);
+    },
+    // 비워 둔 글자 한 칸
+    flag: { ink: INK.tuoba, edge: INK.hide, mark: ['#########', '#.......#', '#.......#', '#.......#', '#.......#', '#.......#', '#.......#', '#.......#', '#########', '....#....', '..#####..'] },
   },
   shershah: {
     draw: shershah,

@@ -136,6 +136,10 @@ export const SIDES = {
   habsburg: { name: '합스부르크' },
   safavid: { name: '사파비' },
   sur: { name: '수르' },
+  // 탁발도 편. 북연은 후연(yan), 산호와 하동 설씨는 부족(tribe), 유송은 북부군(beifu)의 차림을 그대로 쓴다
+  rouran: { name: '유연' },
+  helian: { name: '하나라' }, // 혁련발발이 세운 흉노의 나라
+  juqu: { name: '북량' },
   byzantium: { name: '동로마' }, // 6세기의 동로마. 옛 로마(rome)와는 차림이 다르다
   sasan: { name: '사산 페르시아' },
   vandal: { name: '반달' },
