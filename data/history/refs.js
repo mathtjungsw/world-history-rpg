@@ -1,3 +1,4 @@
+import { twelfthReferences } from './group12.js';
 import { eleventhReferences } from './group11.js';
 import { tenthReferences } from './group10.js';
 import { eighthReferences } from './group8.js';
@@ -10,7 +11,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -181,26 +182,6 @@ export const references = {
   "ramesses": [
     "위키백과 · 람세스 2세",
     "https://en.wikipedia.org/wiki/Ramesses_II"
-  ],
-  "spartacus": [
-    "위키백과 · 스파르타쿠스",
-    "https://en.wikipedia.org/wiki/Spartacus"
-  ],
-  "zhangliao": [
-    "위키백과 · 장료",
-    "https://en.wikipedia.org/wiki/Zhang_Liao"
-  ],
-  "jeongji": [
-    "한국민족문화대백과사전 · 정지",
-    "https://encykorea.aks.ac.kr/Article/E0050940"
-  ],
-  "akbar": [
-    "위키백과 · 아크바르",
-    "https://en.wikipedia.org/wiki/Akbar"
-  ],
-  "banchao": [
-    "위키백과 · 반초",
-    "https://en.wikipedia.org/wiki/Ban_Chao"
   ],
   "garibaldi": [
     "위키백과 · 주세페 가리발디",

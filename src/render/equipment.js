@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  spartacus:'frontier', zhangliao:'frontier', jeongji:'frontier', akbar:'frontier', banchao:'frontier',
   gimchunchu:'frontier', luxun:'frontier', simayi:'frontier', hamilcar:'frontier',
   quangTrung:'frontier', alaung:'frontier',
   jalal:'frontier', ghazniM:'frontier', bajirao:'frontier', uzunAq:'frontier',
@@ -57,7 +58,7 @@ function tradition(book,step,unit,own) {
 function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
-    if(book==='quangTrung'||book==='alaung')return type==='kwaeseon'?'cutter':'warship';
+    if(book==='quangTrung'||book==='alaung'||book==='jeongji')return type==='kwaeseon'?'cutter':'warship';
     if(book==='blackPrince' && step==='ep161Winchelsea')return 'cog';
     if(group==='mexico')return 'canoe';
     if(group==='expedition')return type==='kwaeseon'?'canoe':'brig';
@@ -87,6 +88,8 @@ function arm(book,step,u,group,own,hero) {
     if(type==='archer' && own && !hero && ((book==='sanadaN' && step==='ep151x1') ||
         (book==='shimazu' && step==='ep152x3') || (book==='honda' && step==='ep153x4')))return 'musket';
     if(type==='archer' && own && book==='lvmeng' && step==='ep143Ruxu')return 'cross';
+    if(type==='archer' && own && !hero && book==='banchao' && step==='ep123x1')return 'cross';
+    if(type==='archer' && !own && book==='akbar' && ['ep122Mine','ep122x4'].includes(step))return 'musket';
     if(group==='expedition')return 'cross';
     if(group==='line' && step==='greatSquares' && side==='britain')return 'guard';
     return ['line','rifle','mysore'].includes(group)?'musket':'bow';

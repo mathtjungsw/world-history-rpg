@@ -9,6 +9,48 @@ import { licunxuSites } from './group-licunxu.js';
 import { rajendraSites } from './group-rajendra.js';
 
 // 같은 전투의 이명은 함께 찾되 시기나 국면이 다른 포위는 별개 항목으로 둔다.
+const twelfthSites={
+  'spartacus/ep119x0':{name:'카푸아 탈출',aliases:['검투사 봉기','제3차 노예 전쟁','Capua']},
+  'spartacus/ep119x1':{name:'베수비오산 전투',aliases:['베수비우스','베수비오','Vesuvius']},
+  'spartacus/ep119x4':{name:'무티나 전투',aliases:['무티나','모데나','Mutina']},
+  'spartacus/ep119x6':{name:'크라수스의 참호 돌파',aliases:['크라수스','참호','봉쇄선']},
+  'spartacus/ep119x7':{name:'스파르타쿠스의 최후',aliases:['크라수스','마지막 결전','제3차 노예 전쟁']},
+  'zhangliao/ep120Pei':{name:'소패 공격',aliases:['고순','유비','여포','小沛']},
+  'zhangliao/ep120x1':{name:'동해 창희 포위',aliases:['동해군','삼공산','창희','하후연']},
+  'zhangliao/ep120YeFirst':{name:'업성 공격 (203년)',aliases:['업성','업현','원상','鄴']},
+  'zhangliao/ep120Ye':{name:'업성 포위 (204년)',aliases:['업성','업현','심배','장하','鄴']},
+  'zhangliao/ep120x4':{name:'조국과 상산의 귀순',aliases:['흑산','손경','상산']},
+  'zhangliao/ep120Nanpi':{name:'남피 전투',aliases:['남피','원담','南皮']},
+  'zhangliao/ep120x5':{name:'백랑산 전투',aliases:['백랑산','오환','답돈','白狼山']},
+  'zhangliao/ep120Supply':{name:'잠산 대치',aliases:['천주산','진란','우금']},
+  'zhangliao/ep120x6':{name:'천주산 공격',aliases:['잠산','진란','매성']},
+  'zhangliao/ep120Ruxu':{name:'유수구의 선봉',aliases:['유수구','장패','濡須口']},
+  'zhangliao/ep120x10':{name:'동구 전투',aliases:['해릉','여범','조휴','洞口']},
+  'jeongji/ep121x0':{name:'순천·낙안 전투',aliases:['순천','낙안','왜구']},
+  'jeongji/ep121x1':{name:'순천·낙안 전투',aliases:['순천','낙안','승전보']},
+  'jeongji/ep121x2':{name:'옥과 미라사 전투',aliases:['미라사','동복','지용기']},
+  'jeongji/ep121x3':{name:'옥과 미라사 전투',aliases:['영광','광주','동복']},
+  'jeongji/ep121x5':{name:'전라도순문사의 임무',aliases:['순문사','화순']},
+  'jeongji/ep121Jinpo':{name:'진포 해전 (1382년)',aliases:['진포','정지의 진포 해전']},
+  'jeongji/ep121Gunsan':{name:'군산도 추격',aliases:['군산도','진포 해전']},
+  'jeongji/ep121x6':{name:'관음포 해전',aliases:['관음포 대첩','남해','박두양']},
+  'jeongji/ep121Namwon':{name:'남원 전투',aliases:['남원','팔라현','왜구']},
+  'akbar/ep122x0':{name:'제2차 파니파트 전투',aliases:['파니파트','파니팟','Panipat','헤무']},
+  'akbar/ep122Mine':{name:'치토르의 폭파갱',aliases:['치토르 포위','치토르가르','Chittor']},
+  'akbar/ep122x4':{name:'치토르 포위',aliases:['치토르가르','자이말','Chittor']},
+  'akbar/ep122x5':{name:'란탐보르 포위',aliases:['란탐보르','Ranthambore']},
+  'akbar/ep122x8':{name:'아마다바드 전투',aliases:['아메다바드','사바르마티','구자라트','Ahmedabad']},
+  'akbar/ep122Drums':{name:'아마다바드 전투',aliases:['아메다바드','구자라트','Ahmedabad']},
+  'akbar/ep122x10':{name:'아시르가르 포위',aliases:['아시르가르','칸데시','Asirgarh']},
+  'banchao/ep123x1':{name:'선선의 흉노 사절 습격',aliases:['선선','흉노','鄯善']},
+  'banchao/ep123x2':{name:'소륵 반탁성 방어',aliases:['소륵','반탁성','疏勒']},
+  'banchao/ep123First':{name:'사차 원정 (84년)',aliases:['사차','莎車']},
+  'banchao/ep123x5':{name:'사차의 거짓 철군',aliases:['사차','구자','莎車']},
+  'banchao/ep123x6':{name:'총령 너머의 월지군',aliases:['총령','월지','대월지']},
+  'banchao/ep123Yanqi':{name:'언기 원정',aliases:['언기','갈대다리','焉耆']},
+  'banchao/ep123x7':{name:'언기 원정 이후의 서역',aliases:['언기','서역도호']}
+};
+
 const eleventhSites={
   'gimchunchu/ep115Irye':{name:'이례성 공격',aliases:['이례성','백제 부흥 운동']},
   'gimchunchu/ep115South':{name:'사비 남령 전투',aliases:['사비 남쪽 고개','백제 부흥 운동']},
@@ -51,7 +93,7 @@ const eighthSites={
   'uzunAq/ep172x2':{name:'오틀루크벨리 전투',aliases:['오틀룩벨리의 언덕','오틀룩벨리','Otlukbeli']}
 };
 
-export const sites = { ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites };
+export const sites = { ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites };
 
 // 도입이 해당 임무와 같은 사건 자료를 쓰는 경우에만 위치를 공유한다.
 export function siteFor(book,step) {

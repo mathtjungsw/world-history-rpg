@@ -1,3 +1,4 @@
+import { twelfthGroupField } from './group12-fields.js';
 import { eleventhGroupField } from './group11-fields.js';
 import { tenthGroupField } from './group10-fields.js';
 import { eighthGroupField } from './group8-fields.js';
@@ -77,6 +78,7 @@ export function installFieldRevision(book) {
     data=eighthGroupField(key,data);
     data=tenthGroupField(key,data);
     data=eleventhGroupField(key,data);
+    data=twelfthGroupField(key,data);
     const phases=tacticalEvents[key];
     if (phases) {
       const turns=[...data.turns,...phases].sort((a,b)=>a.turn-b.turn);
