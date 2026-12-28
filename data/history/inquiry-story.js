@@ -1,3 +1,4 @@
+import { sixthStories } from './group6.js';
 import { fifthStories } from './group5.js';
 import { fourthStories } from './group4.js';
 import { thirdStories } from './group3.js';
@@ -8,7 +9,7 @@ import { shershahStoryInquiry } from './group-shershah.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
-  ...fifthStories,
+  ...sixthStories, ...fifthStories,
   ...fourthStories,
   ...thirdStories,
   ...secondStories,

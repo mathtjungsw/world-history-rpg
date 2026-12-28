@@ -656,6 +656,49 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
   margin:0 auto 22px; height:44px; background:#222e48; border:1px solid #806847;
   color:#ffdf9d; font:inherit; border-radius:4px; padding:0 10px;
 }
+
+/* 연대보기. 세기별 명단은 필요한 부분만 펼치고 비율대로 보기의 시간축은 유지한다. */
+.years-tools {
+  position:sticky; top:0; z-index:3; display:grid; grid-template-columns:minmax(0,1fr) auto auto;
+  gap:5px; padding:6px 0; background:#19243b; box-shadow:0 4px 8px #09132655;
+}
+.years-tools .era-jump { position:static; width:100%; min-width:0; margin:0; font-size:14px; }
+#title-atlas :is(.years-tools button,.century-head,.century-person,.century-all) {
+  position:static; height:auto; min-height:44px; white-space:normal; line-height:1.35;
+  border-color:#516481; border-radius:6px; overflow-wrap:anywhere;
+}
+#title-atlas .years-tools button { padding:0 12px; }
+#title-atlas .years-tools button[aria-pressed=true] {
+  background:var(--highlight); color:#291f19; border-color:#f1cd89;
+}
+.century-summary { display:flex; align-items:center; justify-content:space-between; font-size:13px; color:#ced7e3; padding-left:4px; }
+#title-atlas .years-body button.century-all { border:0; background:none; color:#ffdb92; }
+.century-list { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; padding-bottom:6px; }
+#title-atlas .years-body button.century-head {
+  display:grid; grid-template-columns:minmax(7.6em,auto) 1fr 3.1em 12px; align-items:center;
+  gap:12px; padding:9px 14px; text-align:left; scroll-margin-top:64px; background:#202e46;
+}
+.century-head strong { font-size:15px; }
+.century-head span { text-align:right; font-variant-numeric:tabular-nums; color:#f7d696; }
+.century-head::after { content:''; width:7px; height:7px; border:solid #efd09b; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); }
+.century-head[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg); }
+#title-atlas .years-body button.century-head[aria-expanded=true] { border-color:#e3ba72; color:#ffdb95; background:#303c51; }
+.century-meter { height:4px; border-radius:4px; background:linear-gradient(to right,#d5ae6b var(--share),#3a4960 var(--share)); }
+.century-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(45%,155px),1fr)); gap:6px; padding:1px 0 6px; }
+#title-atlas .years-body button.century-person {
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:center; text-align:left;
+  padding:9px 10px; gap:3px; background:#111c31; border-color:#405470; scroll-margin-top:64px;
+}
+.century-person strong { color:#fff1d5; font-size:15px; }
+.century-person span { font-size:12px; font-weight:400; color:#cad6e8; }
+.century-person small { color:#ffdb91; font-weight:500; }
+.century-person[data-time=assumed] small { color:#86e3d8; }
+#title-atlas .years-body button:is(.century-head,.century-person):is(:hover,:focus-visible) { border-color:#ffd680; color:#ffda8f; background:#293951; }
+.years-body .timeline { margin-top:18px; }
+@media(max-width:370px) {
+  #title-atlas .years-tools button { padding:0 7px; font-size:13px; }
+  #title-atlas .years-body button.century-head { gap:7px; padding:9px 10px; }
+}
 @media(max-width:380px) {
   .catalog-info span:nth-child(2):not(:empty) { order:4; width:100%; }
   .catalog-tools select { font-size:13px; padding:0 3px; }

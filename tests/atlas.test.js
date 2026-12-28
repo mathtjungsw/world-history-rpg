@@ -4,7 +4,7 @@ import { chronicles } from '../data/chronicles.js';
 import { lifespan, yearIndex } from '../src/history-time.js';
 import { COLS, REGIONS } from '../data/regions.js';
 import { LAND, WORLD } from '../data/world.js';
-import { areaAt, layoutRegion, layoutTimeline, layoutWorld, regionOf } from '../src/ui/atlas.js';
+import { areaAt, centuryGroups, layoutRegion, layoutTimeline, layoutWorld, regionOf } from '../src/ui/atlas.js';
 
 const apart = (a, b) => a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
 const isLand = (lon, lat) => {
@@ -126,4 +126,26 @@ test('연대보기: 막대도 이름도 서로 겹치지 않고, 이름은 태�
     assert.ok(Math.abs(name.y - name.top) <= 150, `${name.one.name}: ${name.y - name.top}만큼 밀림`);
     assert.ok(name.x + name.w <= 300 - 78, `${name.one.name}: 좁은 휴대폰에서도 들어간다`);
   });
+});
+
+test('접은 세기의 인원 합계, 펼친 인물과 비율대로 본 인물이 일치한다', () => {
+  const groups = centuryGroups(chronicles);
+  const people = groups.flatMap(g=>g.people);
+  assert.deepEqual(people.map(p=>p.one.id),layoutTimeline(chronicles).names.map(n=>n.one.id));
+  assert.equal(new Set(people.map(p=>p.one.id)).size,chronicles.length);
+  for (const {key,people} of groups) {
+    assert.ok(people.length);
+    for (const {one,time} of people) {
+      assert.deepEqual(time,lifespan(one));
+      assert.equal(Math.floor(yearIndex(time.start)/100),key);
+    }
+  }
+  assert.ok(groups.find(g=>g.label==='17세기').people.some(p=>p.one.id==='peterI'));
+});
+
+test('세기 경계에서 0년 없이 100년과 101년, 기원전 연도도 구별한다', () => {
+  const rows=[101,1,-1,100,-101,-100].map(n=>({id:'y'+n,life:[n,n],years:String(n)}));
+  assert.deepEqual(centuryGroups(rows).map(g=>[g.label,g.people.map(p=>p.time.start)]),[
+    ['기원전 2세기',[-101]],['기원전 1세기',[-100,-1]],['1세기',[1,100]],['2세기',[101]],
+  ]);
 });

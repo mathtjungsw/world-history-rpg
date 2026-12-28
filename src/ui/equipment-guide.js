@@ -25,6 +25,11 @@ function caption({campaign,chapter,sea},group){
   if(campaign==='limu')return chapter==='ep148x0'?'안문에서 추격을 금한 이목이 직접 맞붙었다고 가정한 재현이에요.':'이목은 말 타기와 활쏘기를 익히게 했어요. 흉노를 유인할 때는 양 날개를 펼칠 공간을 살펴보세요.';
   if(campaign==='xuerengui')return chapter==='ep149x2'?'천산에서 활을 쏜 일은 둘째 턴에 따로 일어나요. 설인귀의 평소 병종은 창병이에요.':'창병의 공격 거리와 궁병이 지원할 수 있는 자리를 비교해 보세요. 설인귀의 활솜씨는 천산에서 따로 다뤄요.';
   if(campaign==='xuda')return chapter==='ep150x7'?'황제가 떠난 대도에서 교전을 가정한 재현이에요.':'서달은 강을 건너 성을 포위하고, 성을 구하러 온 군대와도 싸웠어요. 아군 기병이 먼저 나가면 뒤에서 도울 부대가 어디까지 닿는지 살피세요.';
+  if(campaign==='germanicus')return '창과 방패를 든 군단과 보조군이에요. 게르만 출신 병사도 로마군에서 싸웠어요.';
+  if(campaign==='trajan')return '기념기둥에 보이는 군단병과 보조군을 참고해 창과 활을 구별해요. 성벽과 배다리의 위치는 전장에 맞춰 구성했어요.';
+  if(campaign==='skanderbeg')return '갑옷과 창을 갖춘 기병과 보병이에요. 전장마다 달라지는 상대는 깃발과 진영 이름으로 확인하세요.';
+  if(campaign==='blackPrince')return chapter==='ep161Winchelsea'?'윈첼시에서 배를 맞대고 싸운 중세 선단이에요.':'활을 든 궁수들과 무장한 기사들이에요. 말에서 내려 싸운 기사도 병종 표시는 유지해요.';
+  if(campaign==='guesclin')return '기병도 때로는 말에서 내려 전열을 지켰어요. 화면의 말과 창은 전투에서 쓰는 병종을 알려 줘요.';
   if(campaign==='honda')return chapter==='ep153x4'?'나가시노 연합군의 화승식 조총을 아군 궁병의 모습으로 보여 줘요. 궁병의 사거리와 규칙은 그대로예요.':'창과 활을 든 무사들이에요. 다다카쓰의 잠자리 베는 창 이야기는 후대의 전승이에요.';
   if(campaign==='moriM')return '성 밖을 오간 무사와 뱃사람을 함께 다뤄요. 활과 창은 병종을 알아보도록 단순화했어요.';
   if(campaign==='yuanKhan')return '몽골군 외에 여러 지역에서 온 병사들이 동원됐어요. 수송에 쓴 뗏목과 가죽 주머니는 도강 이야기에서 볼 수 있어요.';

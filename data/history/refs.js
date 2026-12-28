@@ -1,10 +1,11 @@
+import { sixthReferences } from './group6.js';
 import { fifthReferences } from './group5.js';
 import { fourthReferences } from './group4.js';
 import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...fifthReferences,
+  ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -267,26 +268,6 @@ export const references = {
   "sinrip": [
     "한국민족문화대백과사전 · 신립",
     "https://encykorea.aks.ac.kr/Article/E0032901"
-  ],
-  "germanicus": [
-    "위키백과 · 게르마니쿠스",
-    "https://en.wikipedia.org/wiki/Germanicus"
-  ],
-  "trajan": [
-    "위키백과 · 트라야누스",
-    "https://en.wikipedia.org/wiki/Trajan"
-  ],
-  "skanderbeg": [
-    "위키백과 · 스칸데르베그",
-    "https://en.wikipedia.org/wiki/Skanderbeg"
-  ],
-  "blackPrince": [
-    "위키백과 · 흑태자 에드워드",
-    "https://en.wikipedia.org/wiki/Edward_the_Black_Prince"
-  ],
-  "guesclin": [
-    "위키백과 · 베르트랑 뒤 게클랭",
-    "https://en.wikipedia.org/wiki/Bertrand_du_Guesclin"
   ],
   "hunyadi": [
     "위키백과 · 야노시 후냐디",

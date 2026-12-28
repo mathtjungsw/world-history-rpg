@@ -28,7 +28,10 @@ function emit(path, content) {
 emit('game.js', source);
 for (const path of ['index.html', 'sw.js']) {
   const text = readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
-  if (!/game\.js\?v=[a-f0-9]{12}/.test(text)) throw Error(path);
+  if (/^(?:<<<<<<< |=======\s*$|>>>>>>> )/m.test(text) ||
+      (text.match(/game\.js\?v=[a-f0-9]{12}/g) ?? []).length !== 1) {
+    throw Error(path + '의 병합 상태와 게임 버전 표시를 확인하세요.');
+  }
   emit(path, text.replace(/game\.js\?v=[a-f0-9]{12}/, 'game.js?v=' + version));
 }
 console.log(version, Buffer.byteLength(source));

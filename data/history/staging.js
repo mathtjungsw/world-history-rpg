@@ -1,5 +1,15 @@
 // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
 const staging = {
+  germanicus:{opening:['adult','normal','frontier'],ep158Mazaei:['young','resolve'],ep158x0:['young','resolve','siege'],
+    ep158Mutiny:['adult','normal','night'],ep158Graves:['adult','normal','frontier'],ep158Storm:['adult','normal','sea'],ep158Crown:['adult','normal','village']},
+  trajan:{opening:['adult','normal','river'],ep159x0:['adult','resolve'],ep159Heights:['adult','resolve','siege'],
+    ep159Crown:['elder','normal','village'],ep159Quake:['elder','normal','night'],ep159Gulf:['elder','normal','sea'],ep159x5:['elder','resolve','desert']},
+  skanderbeg:{ep160Treaty:['adult','normal','village'],ep160x2:['adult','resolve'],ep160Gaeta:['adult','normal','sea'],
+    ep160x5:['adult','resolve'],ep160Rome:['elder','normal','village'],ep160Relief:['elder','resolve']},
+  blackPrince:{opening:['young','normal'],ep161x0:['young','resolve'],ep161x1:['young','resolve'],ep161Night:['young','resolve','night'],
+    ep161Winchelsea:['young','resolve','sea'],ep161x4:['adult','resolve'],ep161x6:['adult','normal','siege']},
+  guesclin:{ep162x0:['young','resolve'],ep162x2:['adult','resolve'],ep162Pay:['adult','normal','night'],
+    ep162Sword:['adult','normal','village'],ep162Brest:['adult','resolve','sea'],ep162x7:['elder','normal','siege']},
   honda:{opening:['young','normal','village'],ep153x0:['young','normal'],ep153Kami:['young','resolve'],
     ep153x2:['adult','resolve','cliff'],ep153x3:['adult','normal','night'],ep153x5:['adult','resolve'],ep153Plea:['adult','normal','night'],farewell:['elder','normal']},
   moriM:{opening:['young','normal'],ep154x0:['young','resolve'],ep154x1:['adult','resolve','siege'],
