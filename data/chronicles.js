@@ -183,6 +183,7 @@ import { steps as gustavSteps } from './scenario-gustav.js';
 import { steps as sobieskiSteps } from './scenario-sobieski.js';
 import { steps as bayinnaungSteps } from './scenario-bayinnaung.js';
 import { steps as ismailSteps } from './scenario-ismail.js';
+import { steps as shershahSteps } from './scenario-shershah.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1327,6 +1328,18 @@ export const chronicles = [
     note: '숨어 지내던 아이가 말을 탄 채 겨울 강으로 들어가 왕이 되고, 한 번도 지지 않다가 사슬에 묶인 대포 앞에 서는 이야기. 이스마일이 몸소 싸우거나 현장에서 이끈 싸움만 전투로 담았다. 하산 룸루의 『아흐산 앗타와리흐』 영역본을 뼈대로 삼고, 페르시아를 여행한 상인들의 글과 『타리히 라시디』로 견주었다.',
     saveKey: 'yeoljeon-ismail',
     steps: ismailSteps,
+  },
+  {
+    id: 'shershah', name: '셰르 샤',
+    years: '1486?~1545년', life: [1486, 1545],
+    home: { name: '사사람', lon: 84.03, lat: 24.95, region: 'india' },
+    era: '16세기 전반, 무굴 황제가 떠나고 큰길에 숙소가 서던 때',
+    place: '비하르의 숲과 갠지스강, 소금산맥과 마르와르의 모래땅, 칼린자르의 바위산',
+    about: '아버지의 밥상에서 문가에 앉던 아들이 후마윤을 밀어내고 세운 수리 왕조의 첫 왕.',
+    side: 'sur',
+    note: '가는 곳마다 흙벽부터 쌓던 사람이 기장 한 줌을 받아 들고 시작해, 다섯 해 동안 북인도의 길을 바꾸는 이야기. 셰르 샤가 몸소 싸우거나 현장에서 이끈 싸움만 전투로 담았다. 압바스 칸 사르와니의 『타리히 셰르 샤히』 영역본을 뼈대로 카눈고의 연구와 무굴·포르투갈 쪽 기록을 견주었고, 로타스와 라이신에서 깨진 약속은 그대로 적었다. 태어난 해는 1486년 무렵과 1472년 무렵의 두 설이 있다. 이장과 흙손을 비롯한 다섯 사람은 게임을 위해 지었다.',
+    saveKey: 'yeoljeon-shershah',
+    steps: shershahSteps,
   },
 ];
 

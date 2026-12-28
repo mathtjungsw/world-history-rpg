@@ -152,7 +152,7 @@ function spired(metal, cloth, soft = false) {
 }
 
 // 이슬람 쪽의 책략가와 의원은 흰 터번에 진영 색 띠를 두른다.
-export const TURBANS = new Set([INK.bahri, INK.cairo, INK.corsair, INK.algiers, INK.bijapur, INK.abbasid, INK.umayyad, INK.sogd, INK.syria, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.osman, INK.safavid, INK.timur, INK.iran, INK.babur, INK.uzbek, INK.saracen]);
+export const TURBANS = new Set([INK.bahri, INK.cairo, INK.corsair, INK.algiers, INK.bijapur, INK.abbasid, INK.umayyad, INK.sogd, INK.syria, INK.ayyubid, INK.fatimid, INK.zengid, INK.nizari, INK.osman, INK.safavid, INK.timur, INK.iran, INK.babur, INK.sur, INK.uzbek, INK.saracen]);
 export function scholar(p, team, general) {
   spired(null, INK.snow, true)(p, team, false);
   p.paint(limb(27, 28, 2, 68, 26, 2), general ? INK.bronze : team, { tone: 0.7 });
@@ -506,4 +506,18 @@ function dongting(p, team, general) {
   }
 }
 
-export const HEADGEAR = new Map([...MINGIC, ...MANJU, ...HUNNU, ...WOKOU, ...NANBEI, ...ANSHI, ...SONGXIA, ...JINGUO, ...SUIYE, ...OGU, ...ARSAKID, ...MUSAWWIDA, ...DAKHNI, ...DZIKIEPOLA, ...SUVANNIC, ...NORDSTERN, ...KAISERZEIT, ...BAHRIYA, [INK.silla, silla], [INK.bidam, silla], ...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.baekje, baekje], [INK.yamato, yamato], [INK.gaya, gaya], [INK.khitan, wuhuan], [INK.buyeo, buyeo], [INK.goryeo, goryeo], [INK.nanzhong, nanzhong], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid], [INK.osman, osman], [INK.hungary, hungary], [INK.hospital, burgonet], [INK.habsburg, plumed], [INK.safavid, qizilbash], [INK.byzantium, byzantium], [INK.sasan, sasan], [INK.parthia, parthia], [INK.hatra, hatra], [INK.palmyra, palmyra], [INK.yuejia, yuejia], [INK.daqi, daqi], [INK.dongting, dongting], [INK.vandal, longhair(INK.sand, INK.bronze)], [INK.goth, longhair(INK.ginger, INK.steel)], [INK.mutiny, mutiny], [INK.timur, timurid], [INK.iran, spired(INK.steel, INK.sand)], [INK.georgia, georgia], [INK.daiviet, daiviet], [INK.babur, mughal], [INK.uzbek, uzbek], [INK.rajput, rajput], [INK.saracen, spired(INK.bronze, INK.cream)]]);
+// 수르: 끝을 어깨로 길게 늘어뜨린 아프간 터번. 장수는 뾰족한 투구에 감고 목에 쇠그물을 드리운다.
+function afghan(p, team, general) {
+  const folds = (x, y) => { const t = y * 1.1 + Math.abs(x - 48) * 0.4; return ((t % 5) + 5) % 5 < 1.1 ? -1.4 : 0.2; };
+  if (general) {
+    p.paint(curve([[30, 26], [22, 38], [22, 52], [32, 56], [39, 46], [40, 28]]), INK.steel, { tone: 0.2, detail: scaly });
+    p.paint(curve([[34, 14], [42, 2], [48, -9], [54, 2], [61, 13]]), INK.steel, { tone: 0.8 }).paint(ellipse(48, -9, 1.9, 2.2), INK.bronze, { tone: 1.2 });
+  } else {
+    p.paint(curve([[31, 24], [19, 32], [15, 46], [18, 59], [26, 55], [27, 43], [37, 32]]), INK.cream, { tone: 0.1, detail: ribs }).paint(limb(17, 56, 1.6, 26, 53, 1.6), team, { tone: 0.8 });
+    p.paint(curve([[38, 11], [48, -2], [58, 10]]), team, { tone: 0.7 });
+  }
+  p.paint(curve([[25, 30], [23, 18], [32, 9], [47, 6], [62, 8], [71, 18], [72, 28], [58, 26], [42, 28]]), general ? team : INK.cream, { tone: 0.6, detail: folds });
+  p.paint(limb(28, 27, 1.8, 69, 25, 1.8), general ? INK.bronze : team, { tone: 0.8 });
+}
+
+export const HEADGEAR = new Map([...MINGIC, ...MANJU, ...HUNNU, ...WOKOU, ...NANBEI, ...ANSHI, ...SONGXIA, ...JINGUO, ...SUIYE, ...OGU, ...ARSAKID, ...MUSAWWIDA, ...DAKHNI, ...DZIKIEPOLA, ...SUVANNIC, ...NORDSTERN, ...KAISERZEIT, ...BAHRIYA, [INK.silla, silla], [INK.bidam, silla], ...[...SENGOKU].map((team) => [team, team === INK.ikko ? ikko : sengoku]), [INK.valois, late], [INK.england, late], [INK.burgundy, late], [INK.ayyubid, spired(INK.steel, INK.cream)], [INK.zengid, spired(INK.iron)], [INK.fatimid, spired(INK.bronze, INK.snow, true)], [INK.nizari, spired(INK.black, INK.snow, true)], [INK.frank, frankish], [INK.crusader, frankish], ...[INK.angevin, INK.plantagenet, INK.aquitaine, INK.capet, INK.cyprus, INK.messina].map((team) => [team, frankish]), [INK.goguryeo, goguryeo], [INK.baekje, baekje], [INK.yamato, yamato], [INK.gaya, gaya], [INK.khitan, wuhuan], [INK.buyeo, buyeo], [INK.goryeo, goryeo], [INK.nanzhong, nanzhong], [INK.hubaekje, hubaekje], [INK.royal, goryeo], [INK.redturban, redCloth], [INK.yellow, yellowCloth], [INK.wuhuan, wuhuan], [INK.macedon, macedon], [INK.greek, greek], [INK.persia, persia], [INK.india, india], [INK.egypt, greek], [INK.numidia, numidian], [INK.seleucid, seleucid], [INK.osman, osman], [INK.hungary, hungary], [INK.hospital, burgonet], [INK.habsburg, plumed], [INK.safavid, qizilbash], [INK.byzantium, byzantium], [INK.sasan, sasan], [INK.parthia, parthia], [INK.hatra, hatra], [INK.palmyra, palmyra], [INK.yuejia, yuejia], [INK.daqi, daqi], [INK.dongting, dongting], [INK.vandal, longhair(INK.sand, INK.bronze)], [INK.goth, longhair(INK.ginger, INK.steel)], [INK.mutiny, mutiny], [INK.timur, timurid], [INK.iran, spired(INK.steel, INK.sand)], [INK.georgia, georgia], [INK.daiviet, daiviet], [INK.babur, mughal], [INK.sur, afghan], [INK.uzbek, uzbek], [INK.rajput, rajput], [INK.saracen, spired(INK.bronze, INK.cream)]]);

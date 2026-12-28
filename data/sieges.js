@@ -210,4 +210,11 @@ export const sieges = {
   'ismail/yazd': {"version":1,"walls":[1,2,3,4,5,6,7,8,9,10,11,14,18,20,24,27,31,33,37,40,50,53,55,56,60,61,63,66,76,79,80,81,82,86,87,88,89],"passages":[{"name":"남쪽 성문","cells":[[6,6],[5,6],[7,6]],"guard":"spear-1"}]},
   'ismail/kharput': {"version":1,"walls":[4,5,6,7,8,17,21,30,34,56,57,59,60],"passages":[{"name":"남쪽 성문","cells":[[6,4]],"guard":"spear-1"},{"name":"빈 성문 길","cells":[[4,3],[8,3]],"turn":6,"breach":true}]},
   'ismail/darband': {"version":1,"walls":[3,4,5,6,7,8,9,10,16,23,29,36,42,49,55,58,60,61,62],"passages":[{"name":"남쪽 성문","cells":[[7,4]],"guard":"spear-1"},{"name":"불에 내려앉은 망루","cells":[[5,4],[4,4]],"turn":6,"breach":true}]},
+  // 셰르 샤 · 관문과 다섯 성
+  'shershah/garhiPass': {"version":1,"walls":[34,40,49,55,79,85,94,100],"passages":[{"name":"배에서 지키는 서쪽 문","cells":[[4,4]],"guard":"vilhalobosSS"},{"name":"배에서 지키는 동쪽 문","cells":[[10,4]],"guard":"correaSS"}]},
+  'shershah/rohtasGate': {"version":1,"walls":[3,4,5,6,7,8,9,15,23,28,36,41,49,54,55,56,57,59,60,61,62],"passages":[{"name":"남쪽 산문","cells":[[6,4]],"guard":"spear-1"}]},
+  'shershah/banaras': {"version":1,"walls":[14,15,16,17,18,19,20,21,27,34,40,47,53,60,66,67,69,71,72,73],"passages":[{"name":"남쪽 성문","cells":[[5,5]],"guard":"spear-1"},{"name":"사다리를 건 남쪽 벽","cells":[[3,5]],"turn":6,"breach":true}]},
+  'shershah/jaunpur': {"version":1,"walls":[3,4,5,6,7,8,9,16,22,27,28,29,35,36,37,40,50,53,63,66,67,69,70,72,73,75,76],"passages":[{"name":"남쪽 성문","cells":[[6,5]],"guard":"spear-1"},{"name":"사다리를 건 남쪽 벽","cells":[[3,5],[9,5]],"turn":7,"breach":true}]},
+  'shershah/raisin': {"version":1,"walls":[2,3,4,5,6,7,8,9,10,15,23,27,37,40,50,53,63,66,67,69,70,72,73,75,76],"passages":[{"name":"남쪽 성문","cells":[[6,5]],"guard":"spear-1"},{"name":"놋쇠 박격포가 뚫은 벽","cells":[[3,5],[9,5]],"turn":6,"breach":true}]},
+  'shershah/kalinjar': {"version":1,"walls":[2,3,4,5,6,7,8,9,10,14,24,27,37,40,50,53,54,56,57,59,60,62,63],"passages":[{"name":"남쪽 성문","cells":[[6,4]],"guard":"spear-1"},{"name":"흙산에서 허문 성가퀴","cells":[[3,4],[9,4]],"turn":7,"breach":true}]},
 };

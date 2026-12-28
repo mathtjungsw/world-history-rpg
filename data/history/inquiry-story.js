@@ -4,6 +4,7 @@ import { thirdStories } from './group3.js';
 import { secondStories } from './group2.js';
 // 일반 이야기의 마지막 대사까지 읽었을 때만 표시한다. 전투 결과를 빌려 쓰지 않는다.
 import { ismailStoryInquiry } from './group-ismail.js';
+import { shershahStoryInquiry } from './group-shershah.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
@@ -72,4 +73,5 @@ export const storyInquiries = {
     1, sg('09','하후연전')
   ],
   ...ismailStoryInquiry,
+  ...shershahStoryInquiry,
 };

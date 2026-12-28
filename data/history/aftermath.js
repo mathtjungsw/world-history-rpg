@@ -7,13 +7,14 @@ import { eastAftermath } from './aftermath-east.js';
 import { westAftermath } from './aftermath-west.js';
 import { hanAftermath } from './aftermath-han.js';
 import { ismailAftermath } from './group-ismail.js';
+import { shershahAftermath } from './group-shershah.js';
 
 // 본편 열전 ID/전투 단계 ID → 전투 직후의 창작 장면. 화자가 null이면 지문이다.
 export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...fifthAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
@@ -54,4 +55,5 @@ export const afterScenes = {
   'liubang/gaixia': 'night', 'liubang/tongdi': 'snow', 'liubang/baideng': 'snow',
   'liubang/dongyuan': 'siege',
   'ismail/baku': 'siege', 'ismail/kurFord': 'river', 'ismail/kharput': 'snow', 'ismail/mervGate': 'night', 'ismail/chaldiran': 'river',
+  'shershah/chausa': 'river', 'shershah/convoy': 'river', 'shershah/garhiPass': 'cliff', 'shershah/groveVillage': 'village', 'shershah/kalinjar': 'siege',
 };

@@ -170,6 +170,7 @@ lautaro woven none black 94383a bronze 붉은 직물 머리띠와 길게 늘어�
 quangTrung knot short black 823276 tan 자주색 띠로 묶은 상투와 짧은 수염
 alaung wrap moustache black 328276 tan 왕의 두건
 ismail wrap moustache copper 6b3aa8 fair 붉은 막대가 솟은 두건과 붉은 콧수염
+shershah wrap full black 2b48b0 bronze 끝을 어깨로 늘인 흰 터번과 검은 깃, 넓은 수염
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

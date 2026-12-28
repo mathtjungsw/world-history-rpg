@@ -3113,6 +3113,43 @@ function ieyasuBust(p, team) {
   for (const [x,y] of [[79,32],[74,40],[84,40]]) p.paint(ellipse(x,y,3,3.5),team,{tone:1});
   arm(p,team,[61,54],[76,59]);
 }
+// ---- 셰르 샤: 끝자락을 어깨로 늘어뜨린 흰 터번과 검은 깃, 넓은 수염, 쪽빛 전포 위의 쇠가슴막이, 칼과 삽
+// 날마다 흙벽을 쌓은 이야기는 기록에 있고 삽을 함께 든 모습과 옷은 게임용 각색이다.
+
+const surFolds = (x, y) => { const t = y * 1.05 + Math.abs(x - 47) * 0.45; return ((t % 5) + 5) % 5 < 1.1 ? -1.5 : 0.2; };
+function shershahHead(p) {
+  p.paint(curve([[32, 24], [20, 33], [14, 48], [15, 65], [24, 63], [27, 46], [38, 33]]), INK.cream, { tone: 0.3, detail: plumeLine }).line(INK.bronze, 2, 15, 60, 25, 58, 2);
+  face(p);
+  beard(p, [[37, 41], [43, 45], [50, 44], [59, 45], [64, 40], [64, 50], [58, 58], [49, 60], [41, 55]]);
+  p.paint(limb(49, 44, 1.6, 43, 47, 1.2), INK.hair, { tone: 0.9 }).paint(limb(57, 44, 1.6, 63, 46, 1.2), INK.hair, { tone: 0.9 });
+  p.recolor(tanned);
+  for (const [k, tone] of [[6, 0.4], [0, 1.1]]) p.paint(curve([[41, 9], [35, -4 + k], [22, -11 + k * 1.4], [9, -6 + k * 1.6], [20, -3 + k * 1.4], [31, 5 + k], [37, 13]]), INK.black, { tone, detail: plumeLine });
+  p.paint(curve([[40, 10], [48, -4], [57, 9]]), INK.sur, { tone: 1.1 }).paint(ellipse(48, -4, 2, 2.4), INK.bronze, { tone: 1.2 });
+  p.paint(curve([[26, 29], [23, 17], [33, 8], [48, 5], [63, 8], [71, 18], [71, 27], [57, 25], [41, 27]]), INK.snow, { tone: 0.7, detail: surFolds });
+  p.paint(limb(28, 27, 1.8, 69, 25, 1.8), INK.bronze, { tone: 1 }).paint(ellipse(56, 16, 3.8, 4.6), INK.bronze, { tone: 1 }).paint(ellipse(56, 16, 2.2, 3), INK.yellow, { tone: 1.2 });
+}
+function shershahBody(p, team) {
+  p.paint(curve([[35, 48], [28, 62], [22, 81], [36, 84], [43, 64]]), team, { tone: 0.2, detail: plumeLine }).paint(curve([[60, 48], [68, 62], [74, 80], [61, 84], [55, 64]]), team, { tone: 0.6, detail: plumeLine }).line(INK.bronze, 3, 23, 80, 36, 82, 2).line(INK.bronze, 3, 61, 82, 73, 79, 2);
+  body(p, team, INK.steel);
+  p.paint(shape([[39, 48], [57, 48], [58, 61], [38, 61]], { round: 0.2 }), INK.steel, { tone: 0.9, detail: (x, y) => (Math.floor(x) === 48 || Math.floor(y) % 6 === 0 ? -1 : 0.3) }).line(INK.bronze, 3, 39, 48, 57, 48, 1.6).line(INK.bronze, 3, 38, 61, 58, 61, 1.6);
+  p.paint(limb(33, 67, 3, 63, 67, 3), INK.rome, { tone: 0.6 }).paint(curve([[58, 67], [64, 69], [66, 82], [60, 81]]), INK.rome, { tone: 0.4, detail: plumeLine });
+}
+function shershah(p, team) {
+  // 어깨에 걸친 삽
+  p.paint(limb(17, 24, 2, 40, 80, 2), INK.leather, { tone: 0.8 }).paint(limb(36, 82, 1.8, 45, 78, 1.8), INK.leather, { tone: 0.9 });
+  p.paint(shape([[3, 9], [19, 2], [24, 19], [18, 28], [8, 24]], { round: 0.3 }), INK.iron, { tone: 0.9, detail: (x, y) => (Math.abs(x - 6 - y * 0.45) < 1 ? 1.2 : 0) }).paint(curve([[3, 9], [19, 2], [20, 8], [13, 9], [6, 14]]), INK.leather, { tone: 0.5 });
+  legs(p);
+  shershahBody(p, team);
+  shershahHead(p);
+  // 가늘게 휜 칼
+  p.paint(curve([[74, 57], [84, 38], [91, 18], [92, 2], [96, 18], [92, 38], [80, 59]]), INK.steel, { tone: 1.2 }).line(INK.steel, 1, 79, 52, 91, 24, 1);
+  p.paint(limb(71, 55, 2, 82, 60, 2), INK.bronze, { tone: 1.2 }).paint(limb(75, 59, 2.2, 71, 69, 1.8), INK.leather, { tone: 0.6 });
+  arm(p, team, [62, 53], [75, 62]);
+  p.paint(limb(65, 57, 3.6, 72, 61, 3.4), INK.steel, { tone: 0.8 });
+  arm(p, team, [35, 53], [29, 61]);
+  p.recolor(tanned);
+}
+
 export const HEROES = {
   ieyasu: {
     draw(p,team) { legs(p); ieyasuBust(p,team); },
@@ -3799,6 +3836,15 @@ export const HEROES = {
     },
     // 카불의 산기슭에서 헤아린 튤립
     flag: { ink: INK.babur, edge: INK.yellow, mark: ['.#..#..#.', '.##.#.##.', '.#######.', '.#######.', '..#####..', '...###...', '....#....', '#...#...#', '##..#..##', '.##.#.##.', '..#####..'] },
+  },
+  shershah: {
+    draw: shershah,
+    bust(p, team) {
+      shershahBody(p, team);
+      shershahHead(p);
+    },
+    // 흙벽 위에 세운 삽
+    flag: { ink: INK.sur, edge: INK.sand, mark: ['...#####...', '.....#.....', '.....#.....', '.....#.....', '...#####...', '...#####...', '...#####...', '....###....', '#.#..#..#.#', '###########', '###.###.###'] },
   },
   ismail: {
     draw: ismailHero,

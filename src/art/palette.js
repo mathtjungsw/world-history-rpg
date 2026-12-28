@@ -64,6 +64,7 @@ export const INK = {
   jochi: ramp('3a1202 6e2a04 a84c08 dc7a16 f4a952 fddcaa'),
   georgia: ramp('360818 681030 9c1c48 c83664 e67a9a f8c6d4'),
   daiviet: ramp('162a06 2f5208 4f8210 78b41e aad85a e0f5b0'),
+  sur: ramp('101a48 1c2e7a 2b48b0 4a6cde 90a8f2 d2dcfc'),
   babur: ramp('05281a 0b4a30 14744c 22a26c 60cc98 b4efd2'),
   uzbek: ramp('14123c 262266 423a98 6456ca 9488e6 d0caf8'),
   rajput: ramp('38040e 6c0a20 a21436 cf2a50 ee6c86 fbbcc8'),
