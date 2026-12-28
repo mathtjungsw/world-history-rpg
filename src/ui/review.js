@@ -3,6 +3,8 @@ import { drawWhenSeen } from './album-screen.js';
 import { timeNotes } from './journey.js';
 import { voiceLabel, voiceNote } from './voice.js';
 import { references } from '../../data/history/refs.js';
+import { siteFor } from '../../data/history/sites.js';
+import { eventMap } from './event-map.js';
 
 function node(tag, cls, text) {
   const el = document.createElement(tag);
@@ -72,6 +74,14 @@ function reviewDetail(book,chapter,people) {
   if (moment) {
     page.append(node('p','review-place',moment.where+'\n'+moment.who));
     page.append(more('시기와 장소의 근거',...timeNotes(book,index)));
+    const step = book.steps[index];
+    if (siteFor(book,step)?.loc) {
+      const map = more('전장 지도');
+      map.ontoggle = () => {
+        if (map.open && map.childElementCount === 1) map.append(eventMap(book,step));
+      };
+      page.append(map);
+    }
   }
   if (report) {
     const score = node('section','review-score');
@@ -112,7 +122,7 @@ function reviewDetail(book,chapter,people) {
 }
 
 // 독립된 읽기 창. 본편 메뉴·대사·전투는 그 아래에 그대로 둔다.
-export function openReview(book,archives,people) {
+export function openReview(book,archives,people,first) {
   const dialog = node('dialog');
   dialog.id = 'review';
   dialog.setAttribute('aria-labelledby','review-heading');
@@ -238,4 +248,5 @@ export function openReview(book,archives,people) {
   };
   showList();
   dialog.showModal();
+  if (first && rows.includes(first)) showPage(first);
 }

@@ -8,11 +8,19 @@ import { qinEvents } from './events-qin.js';
 import { romeEvents } from './events-rome.js';
 import { liaoEvents } from './events-liao.js';
 import { contextEvents } from './events-context.js';
+import { sites } from './sites.js';
 
 export const historyEvents = {
   ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,
   ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents
 };
+
+// 사건 검색에서 보완한 시점도 이야기·출전·복습에 같은 자료로 표시한다.
+for (const [key,site] of Object.entries(sites)) {
+  if (!site.history) continue;
+  const [book,id] = key.split('/');
+  historyEvents[book] = { ...historyEvents[book], [id]:site.history };
+}
 
 // [연도 또는 null, 표시할 시기, 사건 장소, 당시 역할, [자료 이름, URL]]
 // 이전 임무의 시점을 복사하지 않는다. 같은 임무의 도입 장면과 출전만 한 기록을 공유한다.

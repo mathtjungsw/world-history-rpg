@@ -7,6 +7,15 @@ import { chronicles } from '../data/chronicles.js';
 const rows = chronicles.map(b => overview(b));
 const find = (values, stars = []) => matches(rows, { query: '', ...values }, new Set(stars));
 
+test('목록에서는 인물 필터를 유지하며 제목이 다른 사건도 찾는다', () => {
+  for (const q of ['워 털 루','Waterloo']) {
+    const found = find({query:q});
+    for (const id of ['ney','wellington','napoleon']) assert.ok(found.some(row=>row.one.id===id));
+    assert.deepEqual(find({query:q,state:'즐겨찾기'},['ney']).map(row=>row.one.id),['ney']);
+  }
+  assert.ok(find({query:'울돌목'}).some(row=>row.one.id==='yisunsin'));
+});
+
 test('이름과 지역을 검색하고 즐겨찾기와 조합한다', () => {
   const [yi] = find({ query: '이 순신' });
   assert.equal(yi.one.id, 'yisunsin');

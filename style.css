@@ -1477,3 +1477,60 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
   #review select { width:40%; }
   #review .review-tabs { flex:1; }
 }
+
+/* 사건 연표와 지도 */
+.search-events {
+  display:block; padding:9px 12px; height:auto; min-height:46px; width:100%; margin-bottom:12px;
+  border-color:#6bbcb0; background:#16383e; color:#adf3df; overflow-wrap:anywhere;
+}
+.event-tools { display:grid; grid-template-columns:minmax(0,1fr) minmax(165px,.35fr) 146px; gap:8px; }
+.event-tools :is(select,input) {
+  color:#f5e8cd; font:inherit; font-size:15px; background:#101c2d; border:1px solid #576c85;
+  border-radius:7px; min-width:0; width:100%; height:46px; padding:0 10px;
+}
+.event-tools input::placeholder { color:#b9c9d9; }
+.event-tools button { height:46px; font-weight:600; }
+.suggestions { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+.suggestions button { background:#192b40; color:#d9e7ee; border-color:#455c73; padding:0 14px; height:44px; }
+:is(.event-tools,.suggestions) [aria-pressed=true] {
+  background:#194044; color:#a9f0df; border-color:#6bbcb0; font-weight:700;
+}
+#title .event-hint { margin:10px 0 0; color:#b7cddd; font-size:14px; line-height:1.55; }
+.event-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr)); align-items:start; gap:14px; }
+.event-card {
+  border:1px solid #4c6176; border-top:2px solid #c39a62; padding:15px; min-width:0; overflow-wrap:anywhere;
+  background:linear-gradient(135deg,#20374c,#111c2e 85%); border-radius:10px; color:#f4eddc;
+}
+.event-meta { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+.event-face { flex:none; width:56px; height:56px; border:1px solid #aa8d65; border-radius:6px; image-rendering:pixelated; }
+.event-meta h2 { font-size:20px; line-height:1.35; color:#fff1d2; margin:2px 0 5px; }
+.event-meta small { color:#9de8d9; font-size:14px; font-weight:600; }
+#title .event-meta p { color:#d1deee; font-size:14px; margin:0; }
+.event-actions { display:flex; gap:8px; margin-top:10px; }
+.event-actions + .event-notes { margin-top:10px; }
+.event-actions button { flex:1; min-height:44px; height:auto; padding:10px 6px; }
+.event-actions button:first-child { border-color:#af905f; color:#ffde98; background:#40352b; }
+.event-actions button:disabled { color:#adc2d4; background:#182538; opacity:1; border-color:#35465a; }
+.event-actions button:last-child:enabled { border-color:#71c0ab; color:#a1f1db; background:#143639; }
+.event-notes { border-top:1px solid #38516b; }
+.event-notes summary { cursor:pointer; color:#ffe0a6; font-size:15px; padding:12px 0; min-height:44px; }
+.event-notes .source-link { display:block; color:#ffda97; text-underline-offset:4px; padding:10px 0; min-height:44px; font-size:14px; }
+.event-more,.event-top { margin:14px 8px 0 0; min-width:120px; }
+.event-top { background:transparent; }
+.event-map { overflow-wrap:anywhere; }
+.event-map canvas { display:block; width:100%; border:1px solid #637f87; border-radius:6px; margin:2px 0 8px; }
+:is(#title,#review,#log-lines) .event-map p { margin:5px 0; font-size:.95em; line-height:1.55; }
+.event-map .map-site { color:#a7f6df; font-weight:600; }
+.event-map .map-home { color:#ffda97; }
+:is(#title,#review,#log-lines) .map-note { color:#becfe2; font-size:.87em; }
+.event-map button { min-height:44px; width:100%; padding:7px; margin:6px 0; font-size:14px; }
+#title .event-role { margin:5px 0; border-top:1px solid #38516b; padding-top:10px; color:#e0e8f4; white-space:pre-line; line-height:1.55; }
+@media(max-width:680px) {
+  .event-tools { grid-template-columns:1.3fr 1fr; gap:6px; }
+  .event-tools input { grid-column:1/-1; }
+  .event-tools select { font-size:14px; padding:0 4px; }
+  .suggestions button { flex:1 0 auto; font-size:14px; padding:0 6px; }
+  #title #title-views:has(:nth-child(4)) button { font-size:clamp(12px,3.5vw,15px); padding-inline:1px; }
+  .event-card { padding:12px; }
+  #title[data-layout=library] .card:has(.event-tools) { padding-top:8px; row-gap:10px; }
+}

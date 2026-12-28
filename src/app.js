@@ -11,6 +11,7 @@ import { paintDusk } from './art/dusk.js';
 import { createLibrary, overview } from './ui/library.js';
 import { reviewArchive } from './review.js';
 import { openReview } from './ui/review.js';
+import { showEvents } from './ui/event-browser.js';
 import { createVault, dailyBackup } from './backup.js';
 import { backupMenu } from './ui/backup-menu.js';
 import { fillArt, portraitName } from './art/index.js';
@@ -273,6 +274,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   // ---- 처음 화면
 
   const library = createLibrary(raw, title);
+  let stopEvents = ()=>{};
   const sky = new ResizeObserver(() => {
     if (title.scene.clientWidth) paintDusk(title.scene);
   });
@@ -290,6 +292,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
 
   // cards: 보여 줄 장수 카드, broad: 넓게 펼칠지, views: 위에 나란히 놓는 보기 버튼 [{ label, on, run }], atlas: 지도나 연대표를 그리는 함수
   function showTitle({ home = false, layout = '', heading, note = '', art = '', cards = [], broad = false, views = [], atlas = null, items }) {
+    stopEvents();
+    stopEvents = ()=>{};
     showScreen('title');
     atHome = home;
     titleBack = items.find(item => item.back)?.run;
@@ -512,7 +516,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     return `도전 목표 ${fights.filter((step) => reached(records[step.id])).length}/${fights.length}`;
   }
 
-  let view = 'list'; // 열전을 고르는 방법: 목록, 지도, 연대표
+  let view = 'list';
+  let eventState = {query:'',period:'',mapped:false};
 
   // seen: 방금 보고 온 열전. 그 이름이 보이는 곳으로 되돌린다. region: 지도보기에서 확대해 볼 지역. 없으면 세계지도다.
   function showBooks(seen, region = seen && regionOf(chronicles.find(({ id }) => id === seen))) {
@@ -523,10 +528,10 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       showBooks();
     };
     showTitle({
-      layout: view === 'list' ? 'library' : 'atlas',
+      layout: view === 'list' || view === 'events' ? 'library' : 'atlas',
       heading: '열전 선택',
-      note: { map: zoomed ? `${region.name} · 이름을 누르면 자세히 나와요.` : '지역을 누르면 지도가 커져요.', years: '금색 실선은 생애, 금색 점선은 추정, 청록 점선은 게임상 가정이에요. 사망 연도 미상은 마지막 활동까지만 표시해요.' }[view],
-      views: [['list', '목록보기'], ['map', '지도보기'], ['years', '연대보기']]
+      note: { map: zoomed ? `${region.name} · 인물의 연고지를 표시해요.` : '인물의 연고지 지도예요. 전장은 사건 연표에서 확인하세요.', years: '금색 실선은 생애, 금색 점선은 추정, 청록 점선은 게임상 가정이에요. 사망 연도 미상은 마지막 활동까지만 표시해요.' }[view],
+      views: [['list', '목록보기'], ['events','사건 연표'], ['map', '지도보기'], ['years', '연대보기']]
         .map(([id, label]) => ({ label, on: view === id, run: pick(id) })),
       atlas: { map: (root) => (zoomed ? showRegion(root, region, chronicles, open) : showWorld(root, chronicles, (one) => {
         showBooks(undefined, one);
@@ -555,7 +560,17 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     if (view === 'list') {
       const owned = collection.all();
       const rows = books.map(one => overview(one, latest(one), owned[one.id]));
-      back = library.list(rows, open, seen);
+      back = library.list(rows, open, seen, query=>{
+        eventState = {query,period:'',mapped:false};
+        pick('events')();
+      });
+    } else if (view === 'events') {
+      const cache = new Map();
+      const archive = one => {
+        if (!cache.has(one.id)) cache.set(one.id,reviewArchive(one,latest(one)));
+        return cache.get(one.id);
+      };
+      stopEvents = showEvents(library.root,books,eventState,open,archive,people);
     } else if (seen) back = title.atlas.querySelector(`[data-id="${seen}"]`);
     back?.scrollIntoView({ block: 'center', inline: 'nearest' });
     back?.focus({ preventScroll: true });

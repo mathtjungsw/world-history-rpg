@@ -2,6 +2,7 @@ import { drawWhenSeen } from './album-screen.js';
 import { regionOf } from './atlas.js';
 import { portraitName } from '../art/index.js';
 import { lifespan, lifeLabel } from '../history-time.js';
+import { eventsFor, fold, matchesEvent } from '../event-index.js';
 
 const node = (tag, cls, text = '') => {
   const el = document.createElement(tag);
@@ -25,14 +26,15 @@ export function overview(one, saved, owned) {
   return { one, region, count: status === '완료' ? battles.length : count, total: battles.length, status };
 }
 
-const normalize = s => s.toLowerCase().replace(/\s/g, '');
 export function matches(rows, filters, stars) {
   const { query, area, age, state, order } = filters;
+  const q = fold(query);
   const found = rows.filter(({ one, status, region }) => {
     if (area && area !== region) return false;
     if (age && Math.floor(lifespan(one).start / 500) !== Number(age)) return false;
     if (state === '즐겨찾기' ? !stars.has(one.id) : state && state !== status) return false;
-    return normalize([one.name, one.place, one.era, region].join(' ')).includes(normalize(query));
+    return !q || [one.name,one.place,one.era,region].some(s=>s && fold(s).includes(q))
+      || eventsFor(one).some(event=>matchesEvent(event,q));
   });
   if (order === '이름순') found.sort((a,b) => a.one.name.localeCompare(b.one.name,'ko'));
   if (order === '시대순') found.sort((a,b) => lifespan(a.one).start - lifespan(b.one).start);
@@ -81,11 +83,11 @@ export function createLibrary(raw, title) {
     stop = drawWhenSeen(shelf, 72);
   }
 
-  function list(rows, open, seen) {
+  function list(rows, open, seen, showEvents) {
     const tools = node('div','catalog-tools');
     const search = node('input','');
     search.type = 'search';
-    search.placeholder = '인물 · 나라 · 지역 검색';
+    search.placeholder = '인물 · 나라 · 지역 · 사건 검색';
     search.setAttribute('aria-label',search.placeholder);
     search.value = filters.query;
     search.oninput = () => { filters.query = search.value; render(); };
@@ -121,11 +123,17 @@ export function createLibrary(raw, title) {
     top.onclick = () => { shell.scrollTop = 0; search.focus({ preventScroll: true }); };
     info.append(amount, message, reset, top);
     const grid = node('div','catalog-grid');
-    root.append(tools, info, grid);
+    const events = node('button','search-events');
+    events.onclick = ()=>showEvents(filters.query);
+    root.append(tools, info, events, grid);
 
     function render() {
       stop();
       const found = matches(rows,filters,stars);
+      const q = fold(filters.query);
+      const hits = q ? found.filter(r=>eventsFor(r.one).some(event=>matchesEvent(event,q))) : [];
+      events.hidden = !hits.length;
+      events.textContent = '‘'+filters.query.trim()+'’ 사건 연표에서 찾기 ›';
       amount.textContent = found.length + ' / ' + rows.length + '편';
       message.textContent = filters.age || filters.order === '시대순' ? '출생 연도 기준 · 생년 미상은 게임상 가정' : '';
       grid.replaceChildren();
@@ -168,5 +176,5 @@ export function createLibrary(raw, title) {
     render();
     return [...grid.querySelectorAll('[data-id]')].find(el => el.dataset.id === seen);
   }
-  return { clear, home, list };
+  return { clear, home, list, root };
 }
