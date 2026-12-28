@@ -1,3 +1,4 @@
+import { fourthAftermath } from './group4.js';
 import { thirdAftermath } from './group3.js';
 import { secondAftermath } from './group2.js';
 import { koreaAftermath } from './aftermath-korea.js';
@@ -8,6 +9,7 @@ import { ismailAftermath } from './group-ismail.js';
 
 // 본편 열전 ID/전투 단계 ID → 전투 직후의 창작 장면. 화자가 null이면 지문이다.
 export const aftermath = {
+  ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
   ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath,
@@ -15,6 +17,11 @@ export const aftermath = {
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
 export const afterScenes = {
+  'limu/ep148Decoy':'frontier','limu/ep148Fangcheng':'siege','limu/ep148x5':'night',
+  'xuerengui/ep149x2':'cliff','xuerengui/ep149Gibeol':'sea','xuerengui/ep149x4':'siege',
+  'xuda/ep150x0':'river','xuda/ep150x3':'river','xuda/ep150x4':'siege','xuda/ep150Taiyuan':'night',
+  'sanadaN/ep151x0':'night','sanadaN/ep151x1':'siege','sanadaN/ep151Echizen':'night',
+  'shimazu/ep152Jinju':'siege','shimazu/ep152x3':'siege','shimazu/ep152x4':'fireSea',
   'lvmeng/ep143Ruxu':'river','lvmeng/ep143x8':'night','dengai/ep144Lejia':'night','dengai/ep144x2':'night',
   'dengai/ep144Wucheng':'cliff','xiahouyuan/ep145Fuhan':'siege','xiahouyuan/ep145x8':'cliff',
   'xuhuang/ep146x6':'river','xuhuang/ep146x8':'siege','wangjian/ep147Ji':'siege',

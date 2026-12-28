@@ -1,20 +1,8 @@
 // 기원전은 음수, 연대 미상·서로 다른 편년은 null. 원문 비교는 docs/history-h4-world.md에 남긴다.
-const chinese = (title, path) => [title, 'https://zh.wikisource.org/wiki/' + path];
-const zhao = chinese('사기 권43 · 조세가', '史記/卷043');
-const limu = chinese('사기 권81 · 염파인상여열전', '史記/卷081');
-const annals6 = chinese('자치통감 권6 · 진기', '資治通鑑/卷006');
 const tacitus = (section, path) => ['타키투스 『연대기』 ' + section, 'https://classics.mit.edu/Tacitus/annals.' + path + '.html'];
 const war = (title, slug) => ['History of War · ' + title, 'https://www.historyofwar.org/articles/' + slug + '.html'];
 
 export const worldEvents = {
-  limu: {
-    ep148x0: [null, '전국 시대 말기 · 연도 미상', '대군·안문', '조나라 북방 수비대장', limu],
-    ep148x1: [null, '전국 시대 말기 · 연도 미상', '조나라 북쪽 변경', '다시 부임한 북방 지휘관', limu],
-    ep148x2: [null, '기원전 244년 또는 243년 · 이설', '연나라 무수·방성', '조나라 원정군 지휘관', limu],
-    ep148x3: [-233, '기원전 233년', '의안·비하', '조나라 대장군', annals6],
-    ep148x4: [-232, '기원전 232년', '번오', '조나라 무안군', zhao],
-    ep148x5: [-229, '기원전 229년', '한단 방어 전선', '사마상과 함께 맞선 조군 대장', annals6],
-  },
   germanicus: {
     ep158x0: [9, '서기 9년', '달마티아 스플로눔', '로마군 공성 지휘관', ['카시우스 디오 『로마사』 56권 11장', 'https://lexundria.com/dio/56/cy']],
     ep158x1: [14, '서기 14년', '라인강 동쪽 마르시족 땅', '라인강 군단 사령관', tacitus('1권 49~51장', '1.i')],

@@ -4,6 +4,20 @@ import { adapted, commentary, fiction, record } from '../stories/lines.js';
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 const accounts = {
+  limu: {
+    ep148x0:['가상 재현','쏘지 않은 화살',[
+      commentary('사기 권81 · 이목 대목',null,'흉노가 들어올 때마다 봉화를 살피고 사람들을 안으로 거두었다. 몇 해를 그렇게 싸우지 않고도 잃는 것이 없었다. 흉노도, 변경의 조나라 병사들도 이목을 겁쟁이라 했다.',{scene:'frontier'}),
+      adapted('limuBow','제 화살통이 나갈 때나 돌아올 때나 꼭 같은 무게입니다. 이것도 장부에 적습니까?'),
+      adapted('limu','그 옆에 한 줄 더 쓰게. 성 밖에서 풀을 베던 열두 명, 열두 명이 다 돌아왔다고.'),
+    ]],
+  },
+  xuda: {
+    ep150x7:['가상 재현','텅 빈 궁문을 지키다',[
+      commentary('명사 권125 · 서달전',null,'원 황제가 북쪽으로 떠난 뒤 서달은 제화문에서 해자를 메우고 성에 들어갔다. 항복하지 않은 관리들을 죽이고 창고를 봉한 뒤 궁문에 군사를 세웠다.',{scene:'siege'}),
+      adapted('xudaGuard','원 황제가 떠났다는데, 저희가 막아야 할 사람이 누굽니까?'),
+      adapted('xuda','짐을 짊어지고 나오는 우리 군사다. 창고의 장부부터 가져오게.'),
+    ]],
+  },
   lvmeng: {
     ep143x6:['가상 재현','성문 밖에서 펼친 편지',[
       commentary('삼국지 권54 여몽전',null,'학보가 나오자 여몽은 그를 배로 이끌고 손권의 편지를 보여 주었다. 유비가 공안에, 관우가 익양에 있다는 것을 그제야 안 학보는 몹시 부끄러워했다.',{scene:'river'}),
