@@ -926,6 +926,13 @@ export const people = {
     ...['alwandIS', 'qarchaghayIS', 'muradIS', 'islamishIS', 'aliTurkmanIS', 'beqarIS'].map((id) => from(id, 'steppe')),
     ...['janWafaIS', 'qambarUIS'].map((id) => from(id, 'uzbek')),
     ...['selimIS', 'malkocIS', 'mahalIS'].map((id) => from(id, 'osman')),
+    // 셰르 샤 편
+    ...['shershah', 'nizamSS', 'khawasSS', 'jalalSS', 'adilSS', 'qutbSonSS', 'haibatSS', 'isaNiaziSS', 'isaHajibSS', 'shujaatSS', 'habibSS', 'qutbLodiSS', 'sarmastSS', 'azamSS', 'jalalJaluSS', 'hajiSS', 'husainJSS', 'barmazidSS', 'daryaSS', 'khalilSS', 'mahmudGSS', 'healerSS', 'hunterSS', 'diggerSS', 'scribeSS', 'maheshSS'].map((id) => from(id, 'sur')),
+    ...['headmanSS', 'sarangSS', 'adamSS'].map((id) => from(id, 'tribe')),
+    ...['kutbBSS', 'ibrahimBSS'].map((id) => from(id, 'india')),
+    ...['vilhalobosSS', 'correaSS'].map((id) => from(id, 'portugal')),
+    ...['rohtasSS', 'puranSS', 'jaitaSS', 'kumpaSS', 'kiratSS'].map((id) => from(id, 'rajput')),
+    ...['fazliSS', 'babaBegSS', 'zamanSS', 'convoySS', 'haidarSS', 'hindalSS'].map((id) => from(id, 'babur')),
   ]),
   xiaohe: { name: '소하', side: 'han' },
   jixin: { name: '기신', side: 'han' },
@@ -1956,4 +1963,11 @@ export const people = {
   envoyIS: { name: '사절 캄바르', side: 'safavid' },
   merchantIS: { name: '카이세리의 상인', side: 'osman' },
   tahmaspIS: { name: '어린 타흐마스프', side: 'safavid' },
+  // 셰르 샤 편의 이야기
+  hasanSS: { name: '아버지 하산 칸', side: 'sur' },
+  lohaniSS: { name: '어린 잘랄 칸 로하니', side: 'india' },
+  malikaSS: { name: '라드 말리카', side: 'sur' },
+  churamanSS: { name: '대신 추라만', side: 'rajput' },
+  begaSS: { name: '황후 베가 베굼', side: 'babur' },
+  travelerSS: { name: '길 가는 상인', side: 'sur' },
 };

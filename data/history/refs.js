@@ -407,5 +407,9 @@ export const references = {
   "ismail": [
     "튀르키예 종교재단 이슬람백과 · 샤 이스마일",
     "https://islamansiklopedisi.org.tr/sah-ismail"
+  ],
+  "shershah": [
+    "카눈고 『셰르 샤』 (1921년)",
+    "https://archive.org/details/in.ernet.dli.2015.52228"
   ]
 };

@@ -5,6 +5,9 @@ export const fieldSettings = {
   'ismail/mantash':[140], 'ismail/kurFord':[115], 'ismail/jabani':[115], 'ismail/baku':[115], 'ismail/sharur':[140],
   'ismail/almaQulaq':[140], 'ismail/gulkhandan':[140], 'ismail/firuzkuh':[140], 'ismail/usta':[140], 'ismail/yazd':[175],
   'ismail/kharput':[175], 'ismail/darband':[155], 'ismail/mervGate':[175], 'ismail/mahmudi':[125], 'ismail/chaldiran':[125],
+  'shershah/groveVillage':[140], 'shershah/kutbBengal':[115], 'shershah/surajgarh':[115], 'shershah/garhiPass':[108], 'shershah/rohtasGate':[115],
+  'shershah/banaras':[115], 'shershah/jaunpur':[115], 'shershah/chausa':[108], 'shershah/convoy':[115], 'shershah/bilgram':[140],
+  'shershah/gakkhar':[140], 'shershah/raisin':[175], 'shershah/samel':[115], 'shershah/kalinjar':[140],
   // 4단계 세 번째 묶음. 선택 재현을 거치지 않고 시작부터 키운 편성 기준.
   'lvmeng/ep143Shanyue':[85,1],
   'lvmeng/ep143Danyang':[92],

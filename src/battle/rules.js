@@ -135,6 +135,7 @@ export const SIDES = {
   hospital: { name: '성 요한 기사단' },
   habsburg: { name: '합스부르크' },
   safavid: { name: '사파비' },
+  sur: { name: '수르' },
   byzantium: { name: '동로마' }, // 6세기의 동로마. 옛 로마(rome)와는 차림이 다르다
   sasan: { name: '사산 페르시아' },
   vandal: { name: '반달' },
