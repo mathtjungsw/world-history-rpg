@@ -285,6 +285,8 @@ export const sieges = {
   'samudragupta/devarashtra': {"version":1,"walls":[4,5,6,7,8,9,10,18,24,32,38,46,47,48,50,51,52],"passages":[{"name":"곳간 문","cells":[[7,3]]}]},
   'samudragupta/pishtapura': {"version":1,"walls":[2,3,4,5,6,7,8,9,10,11,16,25,30,39,44,45,46,48,49,51,52,53],"passages":[{"name":"피슈타푸라의 서쪽 문","cells":[[5,3]]},{"name":"피슈타푸라의 동쪽 문","cells":[[8,3]]}]},
   'samudragupta/vengi': {"version":1,"walls":[7,8,9,10,11,12,13,21,27,35,41,49,50,52,53,54,55],"passages":[{"name":"벵기의 남쪽 문","cells":[[9,3]]}]},
+  'ezana/seda': {"version":1,"walls":[40,41,42,43,44,53,57,66,70,79,80,82,83],"passages":[{"name":"벽돌 마을의 남쪽 문","cells":[[3,6]]}]},
+  'ezana/kasu': {"version":1,"walls":[56,57,58,59,60,69,73,82,86,95,96,98,99],"passages":[{"name":"오래된 담의 남쪽 문","cells":[[6,7]]}]},
   'theodoric/singidunum': {"version":1,"walls":[14,15,16,17,18,19,20,21,22,27,35,40,48,53,61,66,74,79,80,81,82,83,85,86,87],"passages":[{"name":"싱기두눔의 문","cells":[[6,6]],"guard":"gateTH"}]},
   'theodoric/stobi': {"version":1,"walls":[28,29,30,31,32,33,34,41,47,54,60,67,73,80,81,82,84,85,86],"passages":[{"name":"스토비의 문","cells":[[5,6]],"guard":"centurionTH"}]},
   'theodoric/isonzo': {"version":1,"walls":[28,29,30,31,32,33,34,35,36,41,49,54,62,67,68,69,73,74,75],"passages":[{"name":"강가 진의 왼쪽 입구","cells":[[5,5]]},{"name":"강가 진의 가운데 입구","cells":[[6,5]]},{"name":"강가 진의 오른쪽 입구","cells":[[7,5]]}]},

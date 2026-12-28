@@ -1,10 +1,11 @@
 import { INK } from './palette.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
+import { AKSUMITE } from './units-ezana.js';
 import { arm, cape, drawnBow, face, horse, legs } from './unit-parts.js';
 
 // 순디아타 편의 군사들. 진흙으로 무늬를 물들인 무명옷과 사냥꾼의 모자, 쇠가죽 방패, 가죽 주머니 부적은
 // 말리의 사냥꾼과 니제르강 가에서 나온 흙 인형의 기수를 떠올려 그렸고, 진영의 구별은 게임용 각색이다.
-export const MANDE = new Set([INK.mali, INK.sosso, INK.hillfolk, INK.diaghan, INK.kita]);
+export const MANDE = new Set([INK.mali, INK.sosso, INK.hillfolk, INK.diaghan, INK.kita, ...AKSUMITE.map(([ink]) => ink)]);
 export const deep = (ink) => (ink === INK.skin ? INK.mahogany : ink);
 
 const wound = (x, y) => (Math.floor(y + x * 0.4 + 40) % 6 < 1.4 ? -1.4 : 0.3);
@@ -60,7 +61,7 @@ function cowrie(p, team, general) {
   for (const [x, y] of [[33, 24], [42, 22], [51, 21], [60, 22], [37, 15], [47, 13], [57, 14]]) p.paint(ellipse(x, y, 2.4, 3), INK.snow, { tone: 0.8 }).dot(INK.leather, 0, x, y - 1, 1, 3);
   if (general) p.paint(shape([[38, 8], [42, -5], [47, 5], [51, -7], [55, 5], [60, -4], [60, 9]], { round: 0.3 }), INK.bronze, { tone: 1 });
 }
-const HATS = new Map([[INK.mali, hunter], [INK.sosso, smith], [INK.hillfolk, bare], [INK.diaghan, veil], [INK.kita, cowrie]]);
+const HATS = new Map([[INK.mali, hunter], [INK.sosso, smith], [INK.hillfolk, bare], [INK.diaghan, veil], [INK.kita, cowrie], ...AKSUMITE]);
 export const mandeHat = (p, team, general) => HATS.get(team)(p, team, general);
 
 // 무릎까지 오는 무명 웃옷과 가죽 부적. 장수는 솜을 누빈 갑옷을 입는다.

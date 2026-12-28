@@ -2002,6 +2002,44 @@ function thutmose(p, team) {
   p.recolor(tanned);
 }
 
+// ---- 에자나: 이마에서 뒤로 넘겨 묶은 흰 머릿수건과 금띠의 원반, 술 달린 초록 옷, 등 뒤의 밀 이삭 두 줄기, 긴 창과 둥근 방패
+// 머릿수건과 술 달린 옷, 창, 왕을 양옆에서 감싸는 밀 이삭은 그의 금화에 나온다. 색과 자세한 무늬는 게임용 각색이다.
+function ezanaHead(p) {
+  p.paint(curve([[29, 27], [26, 38], [29, 47], [36, 48], [38, 31]]), INK.hair, { tone: 0.4 });
+  for (const [x, y] of [[8, 42], [14, 52]]) p.paint(curve([[29, 24], [20, 28], [x, y], [x + 7, y + 3], [29, 36]]), INK.snow, { tone: 0.2, detail: plumeLine });
+  face(p);
+  p.paint(curve([[42, 44], [50, 48], [62, 45], [62, 50], [55, 53.6], [46, 51]]), INK.hair, { tone: 0.4 });
+  p.paint(curve([[25, 30], [23, 15], [34, 3], [50, 0], [65, 5], [72, 17], [72, 27], [53, 22], [38, 27]]), INK.snow, { tone: 0.7, detail: (x, y) => (Math.floor(Math.atan2(y - 34, x - 22) * 16 + 60) % 3 === 0 ? -1.2 : 0.3) });
+  p.paint(limb(24, 29, 3.4, 72, 25, 3.4), INK.bronze, { tone: 1.1, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.2 : 0.3) });
+  p.paint(ellipse(56, 13, 6, 6), INK.bronze, { tone: 1.4 }).paint(ellipse(56, 13, 3, 3), INK.rome, { tone: 1.1 });
+  p.paint(ellipse(34, 45, 3, 4), INK.bronze, { tone: 1.3 });
+}
+function ezanaBody(p, team) {
+  p.paint(curve([[34, 47], [62, 47], [67, 60], [71, 80], [58, 78], [48, 81], [38, 78], [25, 80], [29, 60]]), team, { tone: 0.6, detail: (x) => (Math.floor(x) % 7 === 0 ? -1 : 0.2) });
+  for (const [a, b] of [[[36, 48], [58, 78]], [[60, 48], [42, 78]]]) p.paint(limb(...a, 1.9, ...b, 1.9), INK.bronze, { tone: 1, detail: (x, y) => (Math.floor(y) % 3 === 0 ? -1.3 : 0.4) });
+  for (let k = 0; k < 8; k += 1) p.paint(limb(28 + k * 5.6, 78, 1.2, 28 + k * 5.6, 83, 1), INK.bronze, { tone: k % 2 ? 0.6 : 1.1 });
+  p.paint(curve([[36, 47], [48, 45], [60, 47], [56, 54], [48, 57], [40, 54]]), INK.bronze, { tone: 1.1, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.4 : 0.4) }).paint(limb(31, 66, 2.6, 66, 66, 2.6), INK.snow, { tone: 0.9 });
+}
+// 등에 꽂은 밀 이삭 두 줄기
+function wheatPair(p) {
+  for (const [x, top, lean] of [[11, 17, -3], [22, 9, 0]]) {
+    p.paint(limb(36, 66, 1.3, x + lean * 0.4, top + 22, 1.1), INK.bamboo, { tone: 0.9 });
+    for (let k = 0; k < 6; k += 1) for (const e of [-1, 1]) p.paint(ellipse(x + lean * 0.4 + e * 3 - (k * lean) / -14, top + 22 - k * 4.4, 2.4, 3.6, e * 28), INK.yellow, { tone: 1 - (k % 2) * 0.3 });
+    p.line(INK.yellow, 4, x + lean * 0.4 - 3, top + 2, x + lean * 0.6 - 5, top - 6, 0.9).line(INK.yellow, 4, x + lean * 0.4 + 3, top + 2, x + lean * 0.6 + 4, top - 6, 0.9);
+  }
+}
+function ezana(p, team) {
+  wheatPair(p);
+  legs(p, team);
+  ezanaBody(p, team);
+  ezanaHead(p);
+  p.paint(limb(6, 78, 1.9, 86, 27, 1.8), INK.leather, { tone: 0.8 }).paint(shape([[98, 19], [92, 31], [82, 35], [80, 25]], { round: 0.7 }), INK.bronze, { tone: 1.2 }).paint(ellipse(79, 31.4, 3.4, 3.4), team, { tone: 0.9 });
+  p.paint(ellipse(33, 65, 14.6, 16), INK.leather, { tone: 0.4 }).paint(ellipse(33, 65, 11.8, 13.2), INK.snow, { tone: 0.6 }).paint(ellipse(33, 60, 3.6, 3.8), INK.bronze, { tone: 1.3 });
+  p.paint(curve([[25, 65], [27.4, 71], [33, 73.6], [38.6, 71], [41, 65], [36.6, 69], [33, 70], [29.4, 69]]), INK.bronze, { tone: 1.2 });
+  arm(p, team, [61, 53], [69, 38]);
+  p.recolor(deep);
+}
+
 // ---- 사무드라굽타: 구슬 줄을 두른 꼭 맞는 모자, 바다빛 긴 웃옷과 바지, 등에 멘 활처럼 굽은 비나, 큰 활, 뒤에 세운 가루다 깃대
 // 모자와 웃옷, 활, 새가 앉은 깃대와 비나는 모두 그의 금화에 나온다. 색과 자세한 무늬는 게임용 각색이다.
 function samudraguptaHead(p, team) {
@@ -4173,6 +4211,17 @@ export const HEROES = {
     },
     // 바이욘의 웃는 얼굴
     flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
+  },
+  ezana: {
+    draw: ezana,
+    bust(p, team) {
+      wheatPair(p);
+      ezanaBody(p, team);
+      ezanaHead(p);
+      p.recolor(deep);
+    },
+    // 금화의 원반과 초승달, 그 아래 밀 이삭 두 줄기
+    flag: { ink: INK.aksum, edge: INK.bronze, mark: ['...###...', '...###...', '#...#...#', '##.....##', '.#######.', '..#####..', '#...#...#', '##..#..##', '.##.#.##.', '..#####..', '....#....'] },
   },
   samudragupta: {
     draw: samudragupta,

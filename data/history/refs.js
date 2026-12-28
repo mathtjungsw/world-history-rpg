@@ -282,5 +282,9 @@ export const references = {
   "samudragupta": [
     "알라하바드 기둥 글 · 플리트 영역 『굽타 비문집』(1888)",
     "https://archive.org/stream/in.ernet.dli.2015.180677/2015.180677.Corpus-Inscriptionum-Indicarum--Vol-3_djvu.txt"
+  ],
+  "ezana": [
+    "에자나의 비문 · 버지 영역 『에티오피아 역사』(1928)",
+    "https://archive.org/stream/in.ernet.dli.2015.499166/2015.499166.history-of_djvu.txt"
   ]
 };

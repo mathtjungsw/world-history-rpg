@@ -33,7 +33,7 @@ function cap(p, x, y, s, kind, ink = L, trim = G) {
   if (kind === 'cowry') for (const [a, b] of [[-3, -23], [-1, -23.4], [1, -23.4], [3, -23], [-2, -25.6], [0, -26], [2, -25.6]]) p.paint(ellipse(...at(a, b), 0.62 * s, 0.8 * s), W, { tone: 1, edge: false });
 }
 // 만딩 사람. 짙은 갈색 살빛. on 모자 종류, band 모자 색, beard 수염 색
-function folk(p, x, y, s, ink = C, { on = null, band = null, trim = G, beard = null, long = 0.3, print = false, chain = false, ...more } = {}) {
+export function folk(p, x, y, s, ink = C, { on = null, band = null, trim = G, beard = null, long = 0.3, print = false, chain = false, ...more } = {}) {
   const dy = more.sit ? 6.4 * s : 0;
   person(p, x, y, s, ink, { skin: M, hat: INK.hair, robe: true, boots: L, ...(print && !more.back ? { wear: printed(x, y + dy, s, more.sit) } : {}), ...more });
   if (on) cap(p, x, y + dy, s, on, band ?? ink, trim);
@@ -41,7 +41,7 @@ function folk(p, x, y, s, ink = C, { on = null, band = null, trim = G, beard = n
   if (chain) for (const a of [-1.9, -0.7, 0.7, 1.9]) p.paint(ellipse(x + a * s, y + dy + (-14.6 + (Math.abs(a) < 1 ? 0.8 : 0)) * s, 0.62 * s, 0.7 * s), chain === true ? G : chain, { tone: 1, edge: false });
   if (beard) bristle(p, x, y + dy, s, beard, long);
 }
-const lady = (p, x, y, s, ink, band = ink, more = {}) => {
+export const lady = (p, x, y, s, ink, band = ink, more = {}) => {
   folk(p, x, y, s, ink, { on: 'wrap', band, print: true, chain: true, look: 0.6, ...more });
   const dy = more.sit ? 6.4 * s : 0;
   if (!more.back) for (const side of [-1, 1]) p.paint(ellipse(x + side * 3.7 * s, y + dy - 18.4 * s, 0.6 * s, 0.8 * s), G, { tone: 1.2, edge: false });
@@ -88,12 +88,12 @@ function baobab(p, x, y, s, { leaf = INK.leaf, roots = false, tone = 0 } = {}) {
   if (leaf) for (const [a, b, r] of [[-12, -43, 5], [2, -50, 6], [12, -44, 5]]) p.paint(ellipse(x + a * s, y + b * s, r * 1.4 * s, r * 0.6 * s), leaf, { tone: tone + 0.7, detail: (c, d) => (cloud(c, d, 3, 9) - 0.5) * 2.4 });
 }
 // 우산처럼 퍼진 아카시아
-const acacia = (p, x, y, s, tone = 0) => {
+export const acacia = (p, x, y, s, tone = 0) => {
   p.paint(limb(x, y, 1.1 * s, x + 1 * s, y - 12 * s, 0.8 * s), L, { tone }).paint(limb(x + 1 * s, y - 11 * s, 0.7 * s, x - 7 * s, y - 18 * s, 0.4 * s), L, { tone }).paint(limb(x + 1 * s, y - 11 * s, 0.7 * s, x + 9 * s, y - 18 * s, 0.4 * s), L, { tone });
   p.paint(curve([[x - 15 * s, y - 17 * s], [x - 9 * s, y - 21 * s], [x + 1 * s, y - 23 * s], [x + 11 * s, y - 21 * s], [x + 16 * s, y - 17 * s], [x, y - 16 * s]]), INK.leaf, { tone: tone + 0.2, detail: (a, b) => (cloud(a, b, 3, 4) - 0.5) * 2.4 });
 };
 // 진흙 벽에 짚을 인 둥근 집
-function hut(p, x, y, s, { tone = 0, door = true, burnt = false } = {}) {
+export function hut(p, x, y, s, { tone = 0, door = true, burnt = false } = {}) {
   p.paint(shape([[x - 9 * s, y - 13 * s], [x + 9 * s, y - 13 * s], [x + 9.4 * s, y], [x - 9.4 * s, y]], { round: 0.1 }), D, { tone: tone + 0.2 - (burnt ? 1.4 : 0), detail: (a, b) => (cloud(a, b, 4, 3) - 0.5) * 1.4 - (a - x) / (16 * s) });
   if (door) p.paint(curve([[x - 2.8 * s, y], [x - 2.8 * s, y - 8 * s], [x, y - 9.6 * s], [x + 2.8 * s, y - 8 * s], [x + 2.8 * s, y]]), B, { tone: 0.2 });
   if (burnt) { for (const [a, b] of [[-9, -19], [-4, -24], [2, -26], [7, -20]]) p.paint(limb(x + a * s, y - 12 * s, 0.7 * s, x + b * 0 + (a * 0.4) * s, y + b * s, 0.5 * s), B, { tone: 0.6 }); return; }

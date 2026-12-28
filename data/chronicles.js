@@ -193,6 +193,7 @@ import { steps as yusufSteps } from './scenario-yusuf.js';
 import { steps as abdrahmanSteps } from './scenario-abdrahman.js';
 import { steps as suppiluliumaSteps } from './scenario-suppiluliuma.js';
 import { steps as samudraguptaSteps } from './scenario-samudragupta.js';
+import { steps as ezanaSteps } from './scenario-ezana.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1457,6 +1458,18 @@ export const chronicles = [
     note: '아버지가 여러 왕자 가운데 한 사람을 끌어안고 나라를 맡긴다. 신하 하리셰나가 돌기둥에 새긴 글을 뼈대로 삼아, 이름이 나오고 땅을 짐작할 수 있는 왕들과의 싸움만 전투로 담았다. 글에는 해와 싸움의 경과가 없어 연도와 순서는 가정이고, 땅의 자리에 의견이 갈리면 전투 안에서 밝혔다. 밧줄을 맡은 비라카와 활잡이 단야 같은 몇 사람은 게임을 위해 지었다.',
     saveKey: 'yeoljeon-samudragupta',
     steps: samudraguptaSteps,
+  },
+  {
+    id: 'ezana', name: '에자나',
+    years: '330~360년 무렵 활동기', life: [310, 361],
+    home: { name: '악숨', lon: 38.72, lat: 14.13 },
+    era: '4세기, 악숨 왕국의 에티오피아 고원',
+    place: '악숨, 알라하, 케말케 여울, 나일강 가',
+    about: '돌에 숫자를 새긴 왕. 못 건넌다던 강 앞에 서다.',
+    side: 'aksum',
+    note: '형의 등받이 없는 의자를 물려받은 왕이 고원과 강 너머로 군대를 이끈다. 왕이 스스로 돌에 새긴 비문을 뼈대로 삼아, 왕이 군대와 함께 갔다고 적힌 싸움만 전투로 담은 짧은 열전이다. 비문에는 해와 싸움의 경과가 거의 없어 연도와 순서는 가정이고, 자리를 모르는 땅은 모른다고 밝혔다. 모든 수를 두 번 적는 서기 히스바와 석수 타클라 같은 몇 사람은 게임을 위해 지었다.',
+    saveKey: 'yeoljeon-ezana',
+    steps: ezanaSteps,
   },
 ];
 
