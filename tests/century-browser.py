@@ -35,13 +35,16 @@ def expected_people():
     """], cwd=Path(__file__).resolve().parents[1]))
     by_century, births = {}, {}
 
-    def key(year):
-        return (year-1 if year > 0 else year)//100
+    def index(year):
+        return year-1 if year > 0 else year
 
     for hero, start, end in spans:
-        births.setdefault(key(start), set()).add(hero)
-        for century in range(key(start), key(end)+1):
-            by_century.setdefault(century, set()).add(hero)
+        first, last = index(start), index(end)
+        births.setdefault(first//100, set()).add(hero)
+        for century in range(first//100, last//100+1):
+            by_century.setdefault(century, {})[hero] = [
+                max(0, first-century*100), min(100, last+1-century*100)
+            ]
     return by_century, births
 
 
@@ -50,7 +53,7 @@ def check_layout(page):
       const errors=[];
       const nodes=document.querySelectorAll(
         'html,#title,#title-views,#title-atlas,.years-tools,.years-body,.century-list,.century-head,'+
-        '.century-grid,.century-grid button[data-id],.timeline,.span-century,.span-head,.span-lanes,'+
+        '.century-grid,.century-grid button[data-id],.timeline,.span-century,.span-head,.span-chart,.span-lanes,'+
         '.span-grid,.span-grid button[data-id],[aria-label="연대 이동"]');
       for (const el of nodes) {
         const r=el.getBoundingClientRect();
@@ -73,11 +76,90 @@ def check_layout(page):
           }
         }
       }
-      verify(document.querySelectorAll('.span-head,.century-head'));
-      for (const grid of document.querySelectorAll('.span-grid,.century-grid'))
-        verify(grid.querySelectorAll('button[data-id]'));
+      verify(document.querySelectorAll('.span-head,.century-head,.span-grid button[data-id],.century-grid button[data-id]'));
       for (const lanes of document.querySelectorAll('.span-lanes'))
-        verify(lanes.querySelectorAll('i[data-person]'));
+        verify(lanes.querySelectorAll('i[data-person]:not(.span-link)'));
+      return errors.slice(0,8);
+    }""")
+    assert not issues, issues
+
+
+def check_chart(page, expected, opened):
+    # 펼친 세기마다 같은 사람의 생애선이 같은 가로 위치에서 이어져야 한다.
+    periods = {str(key): expected[key] for key in opened}
+    issues = page.locator('.timeline > .span-century').evaluate_all("""(rows,periods)=>{
+      const errors=[],positions=new Map();
+      const rect=el=>el.getBoundingClientRect();
+      const centre=r=>(r.left+r.right)/2;
+      for (const section of rows) {
+        const key=section.dataset.century;
+        if (!(key in periods)) continue;
+        const head=rect(section.querySelector('button.span-head'));
+        const chart=section.querySelector('.span-chart');
+        const lanes=rect(chart.querySelector('.span-lanes'));
+        const grid=rect(chart.querySelector('.span-grid'));
+        const bounds=rect(chart),outer=rect(section);
+        if (bounds.top<head.bottom-1 || bounds.width<outer.width*.95 ||
+            grid.width<bounds.width*.95 || lanes.width<bounds.width*.95 ||
+            Math.abs(grid.left-lanes.left)>bounds.width*.05+1)
+          errors.push(['도표 너비 또는 세기 제목',key,outer.width,bounds.width,lanes.width,grid.width]);
+        const bars=new Map([...chart.querySelectorAll('.span-lanes i[data-person]:not(.span-link)')]
+          .map(el=>[el.dataset.person,rect(el)]));
+        const links=new Map([...chart.querySelectorAll('.span-link[data-person]')]
+          .map(el=>[el.dataset.person,rect(el)]));
+        for (const button of chart.querySelectorAll('.span-grid button[data-id]')) {
+          const id=button.dataset.id, box=rect(button), bar=bars.get(id);
+          if (!bar) { errors.push(['생애선 누락',key,id]); continue; }
+          const x=centre(bar),scale=(x-lanes.left)/lanes.width;
+          if (positions.has(id) && Math.abs(positions.get(id)-scale)*lanes.width>1)
+            errors.push(['세기 경계에서 좌우 이동',key,id,scale,positions.get(id)]);
+          positions.set(id,scale);
+          const [begin,end]=periods[key][id];
+          const y=year=>lanes.top+year*lanes.height/100;
+          if (Math.abs(bar.top-y(begin))>2 || Math.abs(bar.bottom-y(end))>2)
+            errors.push(['생애 구간',key,id,begin,end,bar.top-y(begin),bar.bottom-y(end)]);
+          if (box.left<bounds.left-1 || box.right>bounds.right+1 ||
+              box.top<bounds.top-1 || box.bottom>bounds.bottom+1)
+            errors.push(['이름이 도표 밖으로 나감',key,id]);
+          if (box.left>x+1 || box.right<x-1)
+            errors.push(['이름 아래에 해당 인물의 막대가 없음',key,id,x,box.left,box.right]);
+          // 이름이 세로로 비켜난 경우에만 같은 x에서 빈 구간을 잇는 선이 필요하다.
+          const gapTop=Math.min(box.bottom,bar.bottom),gapBottom=Math.max(box.top,bar.top);
+          if (gapBottom-gapTop>1) {
+            const link=links.get(id);
+            if (!link || Math.abs(centre(link)-x)>2 || link.top>gapTop+2 || link.bottom<gapBottom-2)
+              errors.push(['이름과 생애선 사이가 끊김',key,id,gapTop,gapBottom]);
+          }
+          if ((end===1 && box.top<bar.bottom-1) || (begin===99 && box.bottom>bar.top+1))
+            errors.push(['세기 첫해나 끝해의 짧은 막대가 가려짐',key,id]);
+          const label=button.querySelector('strong')||button;
+          if (getComputedStyle(label).writingMode!=='horizontal-tb' ||
+              label.scrollWidth>label.clientWidth+1 || label.scrollHeight>label.clientHeight+1)
+            errors.push(['가로 이름 잘림',key,id,label.textContent]);
+          if (box.width<24 || box.height<24) errors.push(['터치 영역',key,id,box.width,box.height]);
+        }
+      }
+      return errors.slice(0,8);
+    }""", periods)
+    assert not issues, issues
+
+
+def check_touch(cards):
+    # 한 이름씩 실제 화면 안으로 옮긴 뒤, 막대·연결선이나 다른 이름이 터치를 가로채는지 본다.
+    issues = cards.evaluate_all("""nodes=>{
+      const panel=document.querySelector('#title'), before=panel.scrollTop,errors=[];
+      try {
+        for (const el of nodes) {
+          el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+          const r=el.getBoundingClientRect(),y=r.top+r.height/2;
+          for (const x of [r.left+8,r.left+r.width/2,r.right-8]) {
+            const target=document.elementFromPoint(x,y);
+            if (!el.contains(target))
+              errors.push([el.closest('[data-century]').dataset.century,el.dataset.id,
+                           target?.closest('button')?.dataset.id||target?.className,x,y]);
+          }
+        }
+      } finally { panel.scrollTop=before; }
       return errors.slice(0,8);
     }""")
     assert not issues, issues
@@ -94,7 +176,7 @@ def check_scaled(page, expected, opened):
         key:Number(row.dataset.century),height:row.getBoundingClientRect().height,
         label:head?.querySelector('span')?.textContent,
         state:head?.getAttribute('aria-expanded'),
-        cards:list('.span-grid button[data-id]','id'),lanes:list('.span-lanes i[data-person]','person')
+        cards:list('.span-grid button[data-id]','id'),lanes:list('.span-lanes i[data-person]:not(.span-link)','person')
       };
     })""")
     keys = [row['key'] for row in rows]
@@ -108,14 +190,17 @@ def check_scaled(page, expected, opened):
         sizes[showing].append(row['height'])
         cards, lanes = row['cards'], row['lanes']
         assert len(cards) == len(set(cards)) and len(lanes) == len(set(lanes)), row
-        assert set(cards) == (expected[key] if showing else set()), (row, expected.get(key))
-        assert set(lanes) == expected.get(key, set()), (row, expected.get(key))
+        inhabitants = set(expected.get(key, {}))
+        assert set(cards) == (inhabitants if showing else set()), (row, inhabitants)
+        assert set(lanes) == inhabitants, (row, inhabitants)
     for heights in sizes.values():
         if heights:
             assert min(heights) > 0 and max(heights)-min(heights) <= 1, heights
     if all(sizes.values()):
         assert min(sizes[True]) > max(sizes[False]), sizes
     check_layout(page)
+    if opened:
+        check_chart(page, expected, opened)
 
 
 def test_view(browser, url, version, screenshots, width, height, spans, births):
@@ -172,6 +257,12 @@ def test_view(browser, url, version, screenshots, width, height, spans, births):
         expect(head(key)).to_have_attribute('aria-expanded', 'true')
         expect(head(key)).to_be_in_viewport()
 
+    def settle():
+        page.evaluate("""async()=>{
+          await document.fonts.ready;
+          for(let i=0; i<3; i++) await new Promise(requestAnimationFrame);
+        }""")
+
     try:
         page.goto(url)
         page.get_by_text('열전 선택', exact=True).first.click()
@@ -182,9 +273,28 @@ def test_view(browser, url, version, screenshots, width, height, spans, births):
         check_scaled(page, spans, set())
         capture('overview')
         click('모두 펼치기')
+        settle()
         check_scaled(page, spans, set(spans))
+        check_touch(page.locator('.span-chart .span-grid button[data-id]:visible'))
         click('모두 접기')
         check_scaled(page, spans, set())
+        # 16세기에는 여러 인물이 한꺼번에 등장한다. 인원은 등록된 열전에서 계산한다.
+        go_to(15)
+        settle()
+        dense = group(15).locator('.span-grid button[data-id]:visible')
+        expect(dense).to_have_count(len(spans[15]))
+        check_scaled(page, spans, {15})
+        capture('16')
+        if width == 390:
+            for w, h in [(320, 700), (844, 390), (width, height)]:
+                page.set_viewport_size(dict(width=w, height=h))
+                settle()
+                mode(True)
+                check_scaled(page, spans, {15})
+                check_touch(dense)
+                go_to(15)
+                capture(f'16-{w}x{h}')
+        click('모두 접기')
         head(16).click()
         check_scaled(page, spans, {16})
         head(16).click()
@@ -194,21 +304,21 @@ def test_view(browser, url, version, screenshots, width, height, spans, births):
         check_scaled(page, spans, {16, 17})
         for key in (16, 17):
             expect(group(key).locator('.span-grid button[data-id="peterI"]')).to_have_count(1)
-            first_row = group(key).locator('.span-grid button[data-id]').evaluate_all("""nodes=>{
-              const boxes=nodes.map(el=>el.getBoundingClientRect());
-              return boxes.filter(r=>Math.abs(r.top-boxes[0].top)<1).length;
-            }""")
-            assert first_row >= 2, (key, first_row)
-            expect(group(key).locator('.span-lanes i[data-person="peterI"]')).to_be_visible()
-        positions = page.locator('.span-lanes i[data-person="peterI"]').evaluate_all(
+            expect(group(key).locator('.span-lanes i[data-person="peterI"]:not(.span-link)')).to_be_visible()
+        positions = page.locator('.span-lanes i[data-person="peterI"]:not(.span-link)').evaluate_all(
             "nodes=>nodes.map(el=>el.getBoundingClientRect().left)")
         assert len(positions) == 2 and abs(positions[0]-positions[1]) <= 1, positions
         capture('18')
+        expect(group(16).locator('.span-person[data-id="peterI"]')).to_contain_text('↓')
         peter = group(17).locator('.span-grid button[data-id="peterI"]')
+        expect(peter).to_contain_text('↑')
         expect(peter).to_contain_text('표트르 대제')
         peter.evaluate("el=>el.scrollIntoView({block:'center',inline:'nearest'})")
         previous = in_front(peter)
-        peter.click()
+        if mobile:
+            peter.tap()
+        else:
+            peter.click()
         expect(page.locator('#title-name')).to_have_text('표트르 대제 편')
         if mobile:
             page.go_back()
@@ -219,6 +329,8 @@ def test_view(browser, url, version, screenshots, width, height, spans, births):
         expect(peter).to_be_focused()
         current = in_front(peter)
         assert abs(current-previous) <= 3, (current, previous)
+        if mobile:
+            expect(page.locator('.span-person.trace[data-id="peterI"]')).to_have_count(2)
         capture('back')
         click('간단히')
         mode(False)
@@ -234,7 +346,9 @@ def test_view(browser, url, version, screenshots, width, height, spans, births):
         go_to(-16)
         ahmose = group(-16).locator('.span-grid button[data-id="ahmoseI"]')
         expect(ahmose).to_contain_text('아흐모세')
-        expect(ahmose).to_contain_text('게임상 가정')
+        assert ahmose.evaluate("""el=>[el.innerText,el.getAttribute('aria-label'),el.title]
+            .join(' ').includes('게임상 가정')""")
+        ahmose.evaluate("el=>el.scrollIntoView({block:'center'})")
         in_front(ahmose)
         capture('ahmose')
         check_scaled(page, spans, {-16})

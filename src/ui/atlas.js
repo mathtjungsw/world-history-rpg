@@ -1,3 +1,4 @@
+import { laneCenters, placeSpanNames } from './span-layout.js';
 import { COLS, REGIONS } from '../../data/regions.js';
 import { LAND, WORLD } from '../../data/world.js';
 import { lifespan, lifeLabel, assumptionLabel, yearIndex } from '../history-time.js';
@@ -384,24 +385,18 @@ export function spanCenturies(chronicles) {
   return groups;
 }
 
-function spanName(person,pick) {
-  const {one,time,from,to,begin,end} = person;
+function spanName({one,time,from,to},pick,key) {
   const button = textNode('button','','span-person');
   button.dataset.id = one.id;
   button.dataset.time = time.kind;
-  const dates = time.kind==='assumed' ? yearName(yearIndex(time.start))+' 출생으로 가정' : one.years;
-  button.title = [one.name,lifeLabel(one),assumptionLabel(one)].filter(Boolean).join(' · ');
-  button.append(textNode('strong',one.name),textNode('span',dates));
-  if (from !== to) button.append(textNode('small',centuryLabel(from)+' → '+centuryLabel(to)));
-  if (time.kind==='assumed') button.append(textNode('small',lifeLabel(one)+' · 게임상 가정'));
-  else if (time.kind==='estimated') button.append(textNode('small','추정'));
-  const track = textNode('span','','span-track');
-  track.setAttribute('aria-hidden','true');
-  const mark = textNode('i','',time.kind);
-  mark.style.left = begin+'%';
-  mark.style.width = (end-begin)+'%';
-  track.append(mark);
-  button.append(track);
+  const assumed = time.kind==='assumed';
+  const date = assumed ? yearName(yearIndex(time.start)).replace('년','')+'~'+Math.abs(time.end)+'년' : one.years;
+  const range = from===to ? '' : centuryLabel(from)+' → '+centuryLabel(to);
+  button.title = [one.name,lifeLabel(one),assumptionLabel(one),range].filter(Boolean).join(' · ');
+  button.setAttribute('aria-label',button.title);
+  const years = (from<key ? '↑ ' : '') + date + (to>key ? ' ↓' : '');
+  button.append(textNode('strong',one.name),textNode('span',years));
+  if (assumed) button.append(textNode('small',time.open?'게임상 가정 · 활동기까지':'게임상 가정'));
   button.onclick = () => pick(one,button);
   return button;
 }
@@ -413,17 +408,21 @@ function showTimeline(content,chronicles,open,state,jumpOptions) {
   const all = textNode('button','','century-all');
   const keys = state.spans;
   const lanes = Math.max(1,...groups.flatMap(g=>g.people.map(p=>p.lane+1)));
+  const centers = laneCenters(lanes);
   sheet.style.setProperty('--lanes',lanes);
-  summary.append(textNode('span','두 세기에 살면 양쪽에 표시'),all);
+  summary.append(textNode('span','↑ 앞 세기부터 · ↓ 다음 세기까지'),all);
   const rows = groups.map(({key,label,people}) => {
     const row = textNode('section','','span-century');
     row.dataset.century = key;
+    const chart = textNode('div','','span-chart');
     const axis = textNode('div','','span-lanes');
     axis.setAttribute('aria-hidden','true');
-    for (const {one,time,lane,begin,end} of people) {
-      const line = textNode('i','',time.kind);
+    for (const {one,time,lane,begin,end,from,to} of people) {
+      const line = textNode('i',time.kind==='unknown'?'•':'',time.kind);
       line.dataset.person = one.id;
-      Object.assign(line.style,{left:(100*lane/lanes)+'%',top:begin+'%',height:(end-begin)+'%'});
+      line.classList.toggle('from-earlier',from<key);
+      line.classList.toggle('into-later',to>key);
+      Object.assign(line.style,{left:(100*centers[lane])+'%',top:begin+'%',height:(end-begin)+'%'});
       axis.append(line);
     }
     const head = textNode('button','','span-head');
@@ -435,20 +434,31 @@ function showTimeline(content,chronicles,open,state,jumpOptions) {
     grid.id = 'span-' + key;
     head.setAttribute('aria-controls',grid.id);
     head.disabled = !people.length;
-    row.append(axis,head,grid);
+    chart.append(axis,grid);
+    row.append(head,chart);
     sheet.append(row);
+    const tags = [];
     function expand(on) {
       on = on && !!people.length;
-      if (on && !grid.childElementCount) grid.append(...people.map(p=>spanName(p,open)));
+      if (on && !tags.length) {
+        for (const person of people) {
+          const button = spanName(person,open,key);
+          const link = textNode('div','','span-link');
+          link.dataset.person = person.one.id;
+          link.setAttribute('aria-hidden','true');
+          grid.append(link,button);
+          tags.push({button,link,x:centers[person.lane],begin:person.begin,end:person.end});
+        }
+      }
       if (on) keys.add(key); else keys.delete(key);
       head.setAttribute('aria-expanded',String(on));
       grid.hidden = !on;
+      row.classList.toggle('unfolded',on);
     }
     head.onclick = () => {
       const top = head.getBoundingClientRect().top;
       expand(grid.hidden);
       update();
-      // 다른 세기를 열면 위에 펼쳐 둔 세기의 높이도 바뀔 수 있다.
       const panel = content.closest('#title');
       panel.scrollTop += head.getBoundingClientRect().top - Math.max(76,top);
       if (!grid.hidden && top > innerHeight-175) head.scrollIntoView({block:'start'});
@@ -459,12 +469,28 @@ function showTimeline(content,chronicles,open,state,jumpOptions) {
       update();
       head.scrollIntoView({block:'start'});
     };
-    return {key,label,expand,go,people};
+    return {key,label,expand,go,people,tags};
   });
+  let width;
   function update() {
-    // 접힌 구간끼리, 펼친 구간끼리 같은 100년 길이를 공유한다.
-    sheet.style.gridTemplateRows = rows.map(r=>keys.has(r.key)?'1fr':'auto').join(' ');
     all.textContent = keys.size ? '모두 접기' : '모두 펼치기';
+    width = sheet.clientWidth;
+    if (!width || !keys.size) return;
+    const visible = rows.filter(r=>keys.has(r.key));
+    const sizes = visible.map(r=>r.tags.map(t=>({
+      ...t,w:t.button.offsetWidth,h:t.button.offsetHeight,
+    })));
+    const result = placeSpanNames(sizes,width);
+    sheet.style.setProperty('--span-height',result.height+'px');
+    for (const group of result.groups) {
+      for (const {button,link,center,left,y,begin,end} of group) {
+        const edge = Math.max(begin,Math.min(end,y/result.height*100))*result.height/100;
+        button.style.left = left+'px';
+        button.style.top = y+'px';
+        button.style.setProperty('--pin',(center-left)+'px');
+        Object.assign(link.style,{left:center+'px',top:Math.min(y,edge)+'px',height:Math.abs(edge-y)+'px'});
+      }
+    }
   }
   all.onclick = () => {
     const on = !keys.size;
@@ -473,6 +499,7 @@ function showTimeline(content,chronicles,open,state,jumpOptions) {
   };
   let active = [];
   function highlight(id) {
+    if (id && active[0]?.dataset.person===id) return;
     active.forEach(node=>node.classList.remove('trace'));
     active = id ? [...sheet.querySelectorAll('[data-person="'+id+'"],[data-id="'+id+'"]')] : [];
     active.forEach(node=>node.classList.add('trace'));
@@ -480,12 +507,16 @@ function showTimeline(content,chronicles,open,state,jumpOptions) {
   sheet.addEventListener('focusin',e=>highlight(e.target.dataset.id));
   sheet.addEventListener('focusout',()=>highlight(null));
   sheet.onpointerover = e=>{
-    if (e.pointerType==='mouse') highlight(e.target.closest('[data-id]')?.dataset.id);
+    if (e.pointerType==='mouse' && matchMedia('(any-hover:hover)').matches)
+      highlight(e.target.closest('[data-id]')?.dataset.id ?? document.activeElement?.dataset.id);
   };
   sheet.onpointerleave = ()=>highlight(sheet.contains(document.activeElement) && document.activeElement.dataset.id);
-  update();
   content.replaceChildren(summary,sheet);
+  update();
   jumpOptions(rows.filter(r=>r.people.length));
+  return () => {
+    if (sheet.clientWidth && width!==sheet.clientWidth) update();
+  };
 }
 
 // 세기는 기원전 1년과 서기 1년 사이를 경계로 나눈다. 출생 시점을 한 번만 센다.
@@ -599,14 +630,14 @@ export function showYears(root, chronicles, pick, state, seen) {
     content.replaceChildren(summary,list);
     jumpOptions(targets);
   }
+  let resize;
   function render() {
     panel.querySelector('#title-note').textContent = state.scaled
-      ? '세기를 누르면 그때 살았던 인물이 보여요. 이름 아래 막대는 그 세기에 살았던 기간이에요. 금색 점선은 추정, 청록 점선은 게임상 가정이에요. 사망 연도 미상은 마지막 활동까지만 표시해요.'
+      ? '세기를 펼치면 위에서 아래로 시간이 흘러요. 막대는 생애, 금색 점선은 추정, 청록 점선은 게임상 가정이에요. 사망 연도 미상은 마지막 활동까지만 표시해요.'
       : '태어난 세기를 눌러 인물을 펼쳐 보세요.';
     simple.setAttribute('aria-pressed',String(!state.scaled));
     scaled.setAttribute('aria-pressed',String(state.scaled));
-    if (!state.scaled) return compact();
-    showTimeline(content,chronicles,open,state,jumpOptions);
+    resize = state.scaled ? showTimeline(content,chronicles,open,state,jumpOptions) : compact();
   }
   const birthKey = id => groups.find(g=>g.people.some(p=>p.one.id===id))?.key;
   function showPerson(id) {
@@ -645,6 +676,7 @@ export function showYears(root, chronicles, pick, state, seen) {
   scaled.onclick = () => changeView(true);
   if (seen) showPerson(seen);
   render();
+  return () => resize?.();
 }
 
 // 같은 인물이 여러 세기에 걸쳐 있을 때 선택했던 세기의 이름을 우선한다.
