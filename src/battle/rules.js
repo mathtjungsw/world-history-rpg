@@ -150,6 +150,11 @@ export const SIDES = {
   pandya: { name: '판디야' },
   chera: { name: '케랄라' },
   odra: { name: '오타' },
+  // 테오도리크 편. 고트(goth)와 동로마(byzantium)는 벨리사리우스 편에 있다
+  sarmatia: { name: '사르마티아' },
+  bulgar: { name: '불가르' },
+  gepid: { name: '게피다이' },
+  odoacer: { name: '오도아케르군' },
   byzantium: { name: '동로마' }, // 6세기의 동로마. 옛 로마(rome)와는 차림이 다르다
   sasan: { name: '사산 페르시아' },
   vandal: { name: '반달' },

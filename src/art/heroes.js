@@ -3042,6 +3042,48 @@ function jayavarman(p, team) {
   p.recolor(bronzed);
 }
 
+// ---- 테오도리크: 가지런히 자른 앞머리와 붉은 돌을 단 띠, 콧수염, 어머니가 짠 수놓은 긴 옷과 두 어깨의 독수리 걸쇠, 치켜든 긴 칼, 독수리를 붙인 둥근 방패
+// 앞머리와 콧수염은 세니갈리아에서 나온 금메달의 얼굴에서 떠올렸다. 싸움에 나서며 긴 옷을 걸친 일은 엔노디우스가 적었고, 무늬는 게임용 각색이다.
+const wovenGoth = (x, y) => (Math.abs(((x + 60) % 7) - 3.5) + Math.abs(((y + 60) % 7) - 3.5) < 1.7 ? 1.7 : Math.floor(x + y * 0.3) % 8 === 0 ? -0.9 : 0.1);
+const eagleClasp = (p, x, y, t) => p.paint(curve([[x - 3 * t, y - 3], [x, y - 5], [x + 3 * t, y - 2], [x + 1.6 * t, y + 3], [x, y + 6], [x - 2 * t, y + 2]]), INK.bronze, { tone: 1.3 }).paint(ellipse(x, y, 1.4, 1.6), INK.rome, { tone: 1.1 });
+function theodoricHead(p) {
+  p.paint(curve([[29, 26], [23, 36], [23, 49], [31, 54], [38, 45], [39, 28]]), INK.sand, { tone: 0.2, detail: lockLine });
+  p.paint(ellipse(49, 33, 18, 16.5), INK.pale, { tone: 0.8, contrast: 2.2 });
+  for (const x of [47, 58]) p.dot(INK.black, 0, x, 32, 4, 6).dot(INK.cream, 4, x + 2, 33, 2, 2).line(INK.leather, 0, x - 2, 29, x + 5, 28.2, 2);
+  p.paint(curve([[43, 45], [49, 40.6], [55, 42], [62, 40.4], [69, 44], [63, 45.6], [55, 44.4], [49, 46]]), INK.sand, { tone: 0.2 }).line(INK.rome, 2, 52, 48, 59, 47.6, 1.4);
+  p.paint(curve([[25, 34], [24, 18], [34, 7], [50, 4], [64, 8], [72, 20], [71, 29], [62, 25.6], [50, 24.6], [38, 28], [33, 38]]), INK.sand, { tone: 0.6, detail: (x) => (Math.floor(x * 0.7) % 3 === 0 ? -1.1 : 0.4) });
+  p.paint(limb(26, 20, 2, 71, 17, 2), INK.bronze, { tone: 1.2 }).paint(ellipse(54, 17.6, 4, 4.4), INK.rome, { tone: 1.3 });
+  for (const x of [38, 66]) p.paint(ellipse(x, x < 50 ? 19 : 17.4, 1.8, 2), INK.snow, { tone: 1.2 });
+}
+function theodoricBody(p, team) {
+  p.paint(curve([[33, 46], [63, 46], [68, 58], [70, 79], [27, 79], [29, 58]]), INK.steel, { tone: 0.4, detail: (x, y) => (Math.hypot(((x + (Math.floor(y / 5) % 2) * 3 + 60) % 6) - 3, ((y + 60) % 5) - 1) < 1.9 ? 0.8 : -0.8) });
+  for (const side of [[[33, 46], [45, 47], [43, 62], [39, 80], [24, 80], [27, 58]], [[63, 46], [54, 47], [57, 62], [60, 80], [73, 80], [69, 58]]]) p.paint(curve(side), team, { tone: 0.6, detail: wovenGoth });
+  p.paint(limb(45, 48, 1.7, 39, 79, 1.7), INK.bronze, { tone: 1.2 }).paint(limb(54, 48, 1.7, 60, 79, 1.7), INK.bronze, { tone: 1.2 });
+  p.paint(limb(30, 66, 2.2, 68, 66, 2.2), INK.leather, { tone: 0.5 }).paint(ellipse(50, 66, 3.8, 3.6), INK.bronze, { tone: 1.3 }).paint(ellipse(50, 66, 1.6, 1.6), INK.rome, { tone: 1.2 });
+  eagleClasp(p, 37, 52, 1); eagleClasp(p, 61, 52, -1);
+}
+function theodoric(p, team) {
+  // 말 뒤로 길게 늘어진 수놓은 옷자락
+  p.paint(curve([[37, 34], [24, 34], [10, 42], [0, 56], [6, 57], [3, 68], [17, 66], [31, 61]]), team, { tone: 0, detail: wovenGoth }).line(INK.bronze, 4, 4, 66, 17, 64, 2.4);
+  horse(p, team, INK.snow, { mane: INK.sand, cloth: team });
+  for (const [x, y] of [[62, 64], [67, 59], [71, 53]]) p.paint(ellipse(x, y, 2.6, 2.6), INK.bronze, { tone: 1.3 }).paint(ellipse(x, y, 1.1, 1.1), INK.rome, { tone: 1.2 });
+  p.paint(curve([[73, 25], [82, 27], [89, 40], [85, 42], [76, 33]]), INK.bronze, { tone: 0.8 });
+  p.place(0.78, 3, 0);
+  theodoricBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4.2), team, { tone: 0.8, detail: wovenGoth }).paint(ellipse(51, 68, 5.8, 3.4), INK.leather, { tone: 0.8 });
+  p.place(0.78, 3, 0);
+  theodoricHead(p);
+  p.place();
+  // 치켜든 긴 칼. 손잡이에 붉은 돌을 박았다.
+  p.paint(shape([[71, 34], [76.4, 35], [87, 1], [85.6, -4], [81, 0]], { round: 0.3 }), INK.steel, { tone: 1.3 }).line(INK.steel, 1, 74, 33, 83.6, 1, 1);
+  p.paint(limb(67, 33.6, 1.8, 80, 37.4, 1.8), INK.bronze, { tone: 1.4 }).paint(limb(72, 37, 1.8, 70, 43, 1.8), INK.bronze, { tone: 1 }).paint(ellipse(69, 45, 2.8, 2.6), INK.rome, { tone: 1.3 });
+  p.paint(limb(53, 43, 4.6, 69, 43, 3.8), team, { tone: 0.8, detail: wovenGoth }).paint(ellipse(72, 40.6, 3.6, 3.4), INK.pale, { tone: 0.8 });
+  // 날개를 편 독수리를 붙인 둥근 방패
+  p.paint(ellipse(32, 55, 13.4, 14.2), INK.bronze, { tone: 0.8 }).paint(ellipse(32, 55, 11.4, 12.2), INK.cream, { tone: 0.5 });
+  p.paint(curve([[32, 46], [34.4, 49], [41, 48], [39, 54], [35, 57], [36, 63], [32, 65], [28, 63], [29, 57], [25, 54], [23, 48], [29.6, 49]]), team, { tone: 0.2 }).paint(ellipse(32, 54.6, 2, 2.4), INK.rome, { tone: 1 });
+}
+
 // ---- 라젠드라 1세: 층층이 좁아지는 금관과 검은 콧수염, 붉은 비단, 허리의 물항아리, 이마에 금장식을 한 큰 코끼리, 흰 양산, 던지는 긴 창
 // 코끼리 위에서 몸소 싸운 일은 티루발랑가두 동판에 있다. 관과 옷은 촐라 때의 청동상에서 떠올린 게임용 각색이고, 깃발의 앉은 호랑이는 촐라의 문장이다.
 function rajendraHead(p, team) {
@@ -3956,6 +3998,15 @@ export const HEROES = {
     },
     // 카불의 산기슭에서 헤아린 튤립
     flag: { ink: INK.babur, edge: INK.yellow, mark: ['.#..#..#.', '.##.#.##.', '.#######.', '.#######.', '..#####..', '...###...', '....#....', '#...#...#', '##..#..##', '.##.#.##.', '..#####..'] },
+  },
+  theodoric: {
+    draw: theodoric,
+    bust(p, team) {
+      theodoricBody(p, team);
+      theodoricHead(p);
+    },
+    // 고트 사람이 옷을 여민 독수리 걸쇠
+    flag: { ink: INK.goth, edge: INK.bronze, mark: ['....##...', '....###..', '#...##..#', '##.####.#', '#########', '#########', '.#######.', '..#####..', '...###...', '..#####..', '..#.#.#..'] },
   },
   rajendra: {
     draw: rajendra,

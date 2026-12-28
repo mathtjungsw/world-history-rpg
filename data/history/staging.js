@@ -112,6 +112,7 @@ const staging = {
   tuobatao:{nurseNight:['young','normal'],yunzhong:['young','resolve'],thousandGlyphs:['young','smile'],iceNight:['young','resolve']},
   licunxu:{hundredSong:['young','normal'],orientalCup:['young','normal']},
   rajendra:{namingStar:['young','smile'],youngTusker:['young','normal'],fatherVow:['young','resolve']},
+  theodoric:{hostage:['young','normal'],fourLetters:['young','smile'],homecoming:['young','smile']},
   sinrip:{ep137gw:['adult','resolve'],ep137x0:['adult','resolve'],ep137js:['adult','smile'],ep137x2:['adult','resolve']},
 };
 

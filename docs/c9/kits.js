@@ -190,6 +190,7 @@ shershah s - 2b48b0
 tuobatao p B 5f7f3a
 licunxu p B b8862c
 rajendra p E c8452a
+theodoric s W 3f8fd0
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

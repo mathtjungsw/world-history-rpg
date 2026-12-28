@@ -18,13 +18,14 @@ import { shershahAftermath } from './group-shershah.js';
 import { tuobataoAftermath } from './group-tuobatao.js';
 import { licunxuAftermath } from './group-licunxu.js';
 import { rajendraAftermath } from './group-rajendra.js';
+import { theodoricAftermath } from './group-theodoric.js';
 
 // 본편 열전 ID/전투 단계 ID → 전투 직후의 창작 장면. 화자가 null이면 지문이다.
 export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...seventhAftermath, ...eighthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...seventhAftermath, ...eighthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
@@ -78,4 +79,5 @@ export const afterScenes = {
   'tuobatao/solstice': 'snow', 'tuobatao/tongwan': 'siege', 'tuobatao/lishui': 'river', 'tuobatao/chungu': 'river', 'tuobatao/helong': 'siege', 'tuobatao/fenqu': 'river', 'tuobatao/xuanhu': 'siege', 'tuobatao/huatai': 'night', 'tuobatao/xuyi': 'river',
   'licunxu/sanchui': 'siege', 'licunxu/baixiang': 'river', 'licunxu/weizhou': 'siege', 'licunxu/pingyang': 'night', 'licunxu/youzhou': 'siege', 'licunxu/liyang': 'siege', 'licunxu/yangliu': 'snow', 'licunxu/midriver': 'river', 'licunxu/desheng': 'river', 'licunxu/henan': 'river', 'licunxu/zhenzhou': 'night', 'licunxu/xincheng': 'snow', 'licunxu/wangdu': 'snow', 'licunxu/yangliuDitch': 'river', 'licunxu/xingjiao': 'siege',
   'rajendra/tuluva': 'river', 'rajendra/iditurai': 'river', 'rajendra/kollipakkai': 'siege', 'rajendra/mannai': 'siege', 'rajendra/donur': 'river', 'rajendra/kerala': 'cliff', 'rajendra/odda': 'river',
+  'theodoric/babai': 'river', 'theodoric/singidunum': 'siege', 'theodoric/stobi': 'siege', 'theodoric/ulca': 'river', 'theodoric/isonzo': 'river', 'theodoric/verona': 'river', 'theodoric/adda': 'river', 'theodoric/pineta': 'night',
 };
