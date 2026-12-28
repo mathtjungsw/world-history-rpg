@@ -4,6 +4,20 @@ import { adapted, commentary, fiction, record } from '../stories/lines.js';
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 const accounts = {
+  quangTrung:{
+    ep181x4:['가상 재현','함성이 멎은 뒤',[
+      commentary('베트남사 · 하호이 포위',null,'떠이선군이 함성을 울리며 항복을 권했다. 수비대는 싸우기 전에 무기를 내려놓았다. 꽝쭝은 응옥호이로 가기 전 하루를 기다렸다.',{scene:'night'}),
+      adapted('quangTrungGuard','목이 쉬어 소리가 안 납니다. 이젠 조용히 해도 되겠습니까?'),
+      adapted('quangTrung','물 한 모금 넘기게. 저 안에서 처음으로 대답이 들려왔어.'),
+    ]],
+  },
+  alaung:{
+    ep182x6:['가상 재현','빗장을 남겨 둔 집',[
+      commentary('페이어 『버마사』 17장',null,'알라웅파야가 산을 넘어 마니푸르 중심지에 닿았을 때 왕과 주민들은 이미 피신했다. 일부 수장은 복종했고 왕은 승리를 기념하는 기둥을 세웠다.',{scene:'village'}),
+      adapted('alaungScout','비어 있는 집 안에 깎다 만 빗장이 하나 있습니다.'),
+      adapted('alaung','이걸 마저 다듬을 사람들은 우릴 피해 어느 산에 올라갔을까.'),
+    ]],
+  },
   ghazniM:{
     ep169x5:['가상 재현','열린 문 안에서',[
       commentary('나짐 · 가즈니의 술탄 마흐무드',null,'마투라의 수비대는 싸우지 않고 항복했다. 그러나 성안의 사원은 약탈과 파괴를 피하지 못했다.',{scene:'village'}),

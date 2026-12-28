@@ -32,6 +32,8 @@ function caption({campaign,chapter,sea},group){
   if(campaign==='nzinga')return '활을 든 현지 군사와 총을 쏘는 병사들이 함께 싸웠어요. 동맹이 달라지니 깃발로 어느 편인지 확인하세요.';
   if(campaign==='germanicus')return '창과 방패를 든 군단과 보조군이에요. 게르만 출신 병사도 로마군에서 싸웠어요.';
   if(campaign==='trajan')return '기념기둥에 보이는 군단병과 보조군을 참고해 창과 활을 구별해요. 성벽과 배다리의 위치는 전장에 맞춰 구성했어요.';
+  if(campaign==='quangTrung')return '락검에서는 수로를 따라 함대가 움직이고 응옥호이에서는 방패를 맞붙여 총격에 맞서요. 화포를 실은 전선과 노로 움직이는 작은 배, 조총을 구분했어요.';
+  if(campaign==='alaung')return '무쏘보를 둘러싼 목책과 성문, 강을 끼고 맞선 장총병을 살펴보세요. 여러 부대의 화기는 조총으로 대표했어요.';
   if(campaign==='jalal')return '파르완에서 기병은 말에서 내려 활을 쏘고 북소리에 맞춰 안장에 올랐어요. 이 장면은 전황에서 읽을 수 있어요.';
   if(campaign==='ghazniM')return '가즈니의 기병과 원정지 수비대가 맞섭니다. 성문에서는 기병이 지나갈 두 통로를 살펴보세요.';
   if(campaign==='bajirao')return '바지 라오의 기병은 적의 큰 포를 피해 보급로를 노렸어요. 보팔에서 사용한 화승총과 로켓은 전투 뒤 해설에 나와요.';

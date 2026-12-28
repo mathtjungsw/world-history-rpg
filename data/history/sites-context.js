@@ -10,7 +10,6 @@ const liao = sg(17,'장료전');
 const gao = shi(8,'고조본기');
 const xiang = shi(7,'항우본기');
 const silla = ['한국민족문화대백과사전 · 태종무열왕','https://encykorea.aks.ac.kr/Article/E0059042'];
-const siege = ['멕시코 국립자치대 · 테노치티틀란 함락의 군사적 영향','https://www.noticonquista.unam.mx/amoxtli/2811/2808'];
 
 function event(name,year,date,place,aliases=[]) {
   return (role,source)=>({
@@ -62,10 +61,11 @@ export const contextSites = {
   'luxun/ep116x6':yiling('오군 대도독',lu),
   'gimchunchu/ep115x0':{name:'김춘추의 고구려 교섭',aliases:['고구려 사행'],history:[642,'642년 무렵','고구려','원군을 청한 신라 사신',silla]},
   'gimchunchu/ep115x1':{name:'나당 동맹',aliases:['김춘추의 당나라 교섭'],history:[648,'648년','당나라 장안','당 태종을 만난 신라 사신',silla]},
-  'cortesC5/ep178x5':mexico('에스파냐 원정대 지휘',siege),
-  'cortesC5/ep178x6':mexico('에스파냐 원정대 지휘',siege),
+  'cortesC5/ep178x5':mexico(),
+  'cortesC5/ep178Canal':{...mexico(),aliases:[...mexico().aliases,'운하의 역습','메우지 못한 수로']},
+  'cortesC5/ep178x6':mexico(),
   'cuauhtemoc/ep179x0':mexico(),
-  'cuauhtemoc/ep179x1':mexico(),
+  'cuauhtemoc/ep179x1':{...mexico(),aliases:[...mexico().aliases,'운하의 역습','메우지 못한 수로']},
   'cuauhtemoc/ep179x2':mexico(),
   'cuauhtemoc/ep179x3':mexico()
 };

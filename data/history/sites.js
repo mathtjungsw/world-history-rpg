@@ -8,6 +8,18 @@ import { tuobataoSites } from './group-tuobatao.js';
 import { licunxuSites } from './group-licunxu.js';
 
 // 같은 전투의 이명은 함께 찾되 시기나 국면이 다른 포위는 별개 항목으로 둔다.
+const tenthSites={
+  'cuauhtemoc/ep179Oaxaca':{name:'오아하카 원정',aliases:['오아하카','Oaxaca']},
+  'cuauhtemoc/ep179Owl':{name:'아막삭의 출격',aliases:['아막삭','올빼미','Amáxac','테노치티틀란']},
+  'lautaro/ep180x1':{name:'마리웨뉴 전투',aliases:['마리웨뉴','마리게뉴','Marigüeñu']},
+  'lautaro/ep180Cano':{name:'페테로아의 첫 원정',aliases:['페테로아','카노','Peteroa']},
+  'lautaro/ep180x3':{name:'페테로아의 두 번째 원정',aliases:['페테로아','비야그라','Peteroa']},
+  'lautaro/ep180Again':{name:'페테로아의 재공격',aliases:['페테로아','비야그라','Peteroa']},
+  'quangTrung/ep181x1':{name:'락검과 쏘아이뭇 수전',aliases:['락검','Rạch Gầm','Xoài Mút']},
+  'quangTrung/ep181x5':{name:'응옥호이 전투',aliases:['응옥호이','Ngọc Hồi']},
+  'alaung/ep182x0':{name:'무쏘보 방어',aliases:['무쏘보','쉐보','Shwebo']},
+  'alaung/ep182x8':{name:'아유타야 포위',aliases:['아유타야','Ayutthaya']}
+};
 const eighthSites={
   'jalal/ep168Parvan':{name:'파르완 전투 첫날',aliases:['파르완의 첫날','Parwan','파르반']},
   'jalal/ep168x1':{name:'파르완 전투 둘째 날',aliases:['파르완','Parwan','파르반']},
@@ -26,7 +38,7 @@ const eighthSites={
   'uzunAq/ep172x2':{name:'오틀루크벨리 전투',aliases:['오틀룩벨리의 언덕','오틀룩벨리','Otlukbeli']}
 };
 
-export const sites = { ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites };
+export const sites = { ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites };
 
 // 도입이 해당 임무와 같은 사건 자료를 쓰는 경우에만 위치를 공유한다.
 export function siteFor(book,step) {

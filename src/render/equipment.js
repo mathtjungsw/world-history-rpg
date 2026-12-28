@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  quangTrung:'frontier', alaung:'frontier',
   jalal:'frontier', ghazniM:'frontier', bajirao:'frontier', uzunAq:'frontier',
   hunyadi:'frontier', jebe:'frontier', batu:'frontier', nzinga:'frontier',
   germanicus:'frontier', trajan:'frontier', skanderbeg:'frontier', blackPrince:'frontier', guesclin:'frontier',
@@ -23,6 +24,7 @@ const labels = {
   scout:'도보 정찰병의 짧은 창', spear:'창과 방패', horse:'기마 정찰병의 창', pike:'긴 창',
   mac:'흑요석 날을 끼운 목검', club:'목제 곤봉', mace:'곤봉과 직물 장식', sling:'돌팔매와 투석구',
   canoe:'노로 젓는 카누', brig:'포를 실은 베르간틴', cross:'석궁', sword:'검',
+  warship:'화포를 실은 전선', cutter:'노를 젓는 가벼운 군선',
   cog:'사각 돛을 단 중세 범선',
   bayonet:'총검을 단 장총', musket:'장총', square:'방진을 지키는 총검', guard:'방진의 사격대',
   sabre:'기병도', cuirass:'흉갑과 기병도', lance:'기병창', fieldGun:'야전포', horseGun:'기마포병의 야전포',
@@ -31,7 +33,7 @@ const labels = {
 const effects = {
   scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
   square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', canoe:'arrows', pike:'thrust',
-  cog:'arrows',
+  cog:'arrows', warship:'cannon', cutter:'arrows',
   mace:'ram', club:'ram', sword:'slash', sabre:'slash', cuirass:'slash', bow:'arrows',
 };
 const lineBattles = new Set(['napoleon','wellington','ney']);
@@ -40,7 +42,8 @@ const mounted = new Set(['cavalry','horsearcher']);
 
 function tradition(book,step,unit,own) {
   // 원정대끼리 싸우는 셈포알라와 현지 군대가 있는 전투를 구분한다.
-  if(book==='cortesC5' && !own && step!=='ep178x2')return step==='ep178x0'?'maya':'mexico';
+  if(book==='cortesC5' && !own && step!=='ep178x2')return /^ep178(?:x0|Bank|Gulf|Maize)$/.test(step)?'maya':'mexico';
+  if(book==='cuauhtemoc' && step==='ep179Oaxaca' && !own)return 'mexico';
   if((book==='cuauhtemoc'||book==='lautaro') && !own)return 'expedition';
   if(book==='piye' && !own)return 'nile';
   if(book==='ahmoseI' && step==='ep174x2' && !own)return 'kush';
@@ -53,6 +56,7 @@ function tradition(book,step,unit,own) {
 function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
+    if(book==='quangTrung'||book==='alaung')return type==='kwaeseon'?'cutter':'warship';
     if(book==='blackPrince' && step==='ep161Winchelsea')return 'cog';
     if(group==='mexico')return 'canoe';
     if(group==='expedition')return type==='kwaeseon'?'canoe':'brig';
@@ -76,6 +80,7 @@ function arm(book,step,u,group,own,hero) {
     if(type==='musket' && (group==='regional'||group==='frontier'))return 'musket';
     if(group==='andes')return 'sling';
     if(!own && type==='archer' && (book==='tipu'||(book==='uzunAq' && ['ep172Center','ep172x2'].includes(step))))return 'musket';
+    if(!own && (book==='quangTrung'||book==='alaung'))return 'musket';
     if(!own && portugueseGunners.has(step))return 'musket';
     // 사나다마루의 보루 사격과 사천 수비군의 조총. 초빙한 장수의 무기는 바꾸지 않는다.
     if(type==='archer' && own && !hero && ((book==='sanadaN' && step==='ep151x1') ||
