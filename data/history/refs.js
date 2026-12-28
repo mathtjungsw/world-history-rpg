@@ -1,3 +1,4 @@
+import { seventhReferences } from './group7.js';
 import { ninthReferences } from './group9.js';
 import { sixthReferences } from './group6.js';
 import { fifthReferences } from './group5.js';
@@ -6,7 +7,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -269,26 +270,6 @@ export const references = {
   "sinrip": [
     "한국민족문화대백과사전 · 신립",
     "https://encykorea.aks.ac.kr/Article/E0032901"
-  ],
-  "hunyadi": [
-    "위키백과 · 야노시 후냐디",
-    "https://en.wikipedia.org/wiki/John_Hunyadi"
-  ],
-  "savoyE": [
-    "위키백과 · 외젠 공",
-    "https://en.wikipedia.org/wiki/Prince_Eugene_of_Savoy"
-  ],
-  "ney": [
-    "위키백과 · 미셸 네",
-    "https://en.wikipedia.org/wiki/Michel_Ney"
-  ],
-  "jebe": [
-    "위키백과 · 제베",
-    "https://en.wikipedia.org/wiki/Jebe"
-  ],
-  "batu": [
-    "위키백과 · 바투 칸",
-    "https://en.wikipedia.org/wiki/Batu_Khan"
   ],
   "jalal": [
     "위키백과 · 잘랄 웃딘",

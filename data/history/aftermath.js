@@ -1,3 +1,4 @@
+import { seventhAftermath } from './group7.js';
 import { ninthAftermath } from './group9.js';
 import { sixthAftermath } from './group6.js';
 import { fifthAftermath } from './group5.js';
@@ -18,7 +19,7 @@ export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...seventhAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.

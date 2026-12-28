@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) 총 35편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 다음은 7묶음 163~167편 → 8묶음 168~172편 → 10묶음 178~182편이다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) 총 40편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 다음은 8묶음 168~172편 → 10묶음 178~182편이다.
 
 ## 133~182편
 
@@ -45,11 +45,11 @@
 |6|160|스칸데르베그|31|완료|완료|완료|완료|[사건표](skanderbeg.md) · [적용·검증](history-group6.md)|
 |6|161|흑태자 에드워드|16|완료|완료|완료|완료|[사건표](blackPrince.md) · [적용·검증](history-group6.md)|
 |6|162|베르트랑 뒤 게클랭|30|완료|완료|완료|완료|[사건표](guesclin.md) · [적용·검증](history-group6.md)|
-|7|163|야노시 후냐디|8|대기|대기|대기|대기||
-|7|164|외젠 공|11|대기|대기|대기|대기|[H12 장비](history-h12.md)|
-|7|165|미셸 네|12|대기|대기|대기|대기|[H4 시점 12건](history-h4.md) · [H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 2개](history-h8.md) · [H12 워털루](history-h12-waterloo.md)|
-|7|166|제베|6|대기|대기|대기|대기|[H4 시점 6건](history-h4.md)|
-|7|167|바투 칸|6|대기|대기|대기|대기|[H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md) · [H13 전용 임무](history-h13.md)|
+|7|163|야노시 후냐디|20|완료|완료|완료|완료|[사건표](hunyadi.md) · [적용·검증](history-group7.md)|
+|7|164|외젠 공|32|완료|완료|완료|완료|[사건표](savoyE.md) · [적용·검증](history-group7.md) · [H12 장비](history-h12.md)|
+|7|165|미셸 네|56|완료|완료|완료|완료|[사건표](ney.md) · [적용·검증](history-group7.md) · [H4 시점 12건](history-h4.md) · [H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 2개](history-h8.md) · [H12 워털루](history-h12-waterloo.md)|
+|7|166|제베|18|완료|완료|완료|완료|[사건표](jebe.md) · [적용·검증](history-group7.md) · [H4 시점 6건](history-h4.md)|
+|7|167|바투 칸|12|완료|완료|완료|완료|[사건표](batu.md) · [적용·검증](history-group7.md) · [H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md) · [H13 전용 임무](history-h13.md)|
 |8|168|잘랄 웃딘|8|대기|대기|대기|대기|[H4 시점 8건](history-h4.md)|
 |8|169|가즈니의 마흐무드|7|대기|대기|대기|대기||
 |8|170|바지 라오 1세|6|대기|대기|대기|대기||

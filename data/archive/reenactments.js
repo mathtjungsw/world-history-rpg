@@ -4,6 +4,13 @@ import { adapted, commentary, fiction, record } from '../stories/lines.js';
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 const accounts = {
+  hunyadi: {
+    ep163x0:['가상 재현','주교의 전갈이 끊긴 날',[
+      commentary('루비콘 · 후냐디의 1442년 전역',null,'후냐디가 남쪽 국경을 지키는 동안 주교가 이끌던 군대는 마로스센팀레에서 패했다. 메지드가 약탈한 짐을 이끌고 철문 고개로 돌아가려 했다.',{scene:'frontier'}),
+      adapted('hunyadiScout','지금 출발하면 주교님의 군사들이 있던 곳에는 늦습니다.'),
+      adapted('hunyadi','그러면 메지드가 내일 지나갈 길을 짚어라. 끌려간 사람들을 되찾을 기회가 거기 있다.'),
+    ]],
+  },
   samori: {
     ep175x0:['가상 재현','비산두구에 도착한 보고',[
       commentary('이브 페르송 · 제국으로 가는 길',null,'칸칸 포위에 파견된 사람은 케메브레마다. 사모리는 비산두구에 남아 있었다. 포위에 나선 군대의 소식은 전령을 통해 뒤늦게 도착했다.',{scene:'village'}),

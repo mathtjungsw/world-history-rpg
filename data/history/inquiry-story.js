@@ -1,3 +1,4 @@
+import { seventhStories } from './group7.js';
 import { ninthStories } from './group9.js';
 import { sixthStories } from './group6.js';
 import { fifthStories } from './group5.js';
@@ -12,7 +13,7 @@ import { licunxuStoryInquiry } from './group-licunxu.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
-  ...ninthStories, ...sixthStories, ...fifthStories,
+  ...seventhStories, ...ninthStories, ...sixthStories, ...fifthStories,
   ...fourthStories,
   ...thirdStories,
   ...secondStories,

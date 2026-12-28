@@ -28,7 +28,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('25편 487개 임무에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('25편 552개 임무에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0;
   for(const book of campaigns)for(const {id,battle} of books.get(book).steps){
     if(!battle || book==='peterI' && battle.sea)continue;
@@ -47,7 +47,7 @@ test('25편 487개 임무에서 초기 부대와 합류 후보가 양쪽 모두 
     }
     battles++;
   }
-  assert.equal(battles,487);
+  assert.equal(battles,552);
 });
 
 test('나일강의 전차와 야생 코끼리, 아흐모세 길잡이, 쿠시를 구별한다',()=>{

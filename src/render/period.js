@@ -45,7 +45,13 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     : side==='tang'||kit.chapter==='ep135x0'?'lishimin':side==='wa'?'nobunaga':
       side==='jurchen'||['ep135Liangjing','ep135x4'].includes(kit.chapter)?'aguda':
       kit.chapter==='ep135x1'?'heukchi':book);
-  const key=frontier || (group==='regional' ? ({mamluk:'baibars',maratha:'shivaji',mysore:'tipu'}[side]??'suleiman')
+  // 제베와 바투 편의 적은 공통 진영을 쓰므로 상대 지역에 가까운 복식 표본을 고른다.
+  const opponent=!ally && group==='frontier' && (
+    book==='batu' ? 'richard' :
+    book==='jebe' && /^ep166(?:Wusha|x0|x1|Second)$/.test(kit.chapter) ? 'aguda' :
+    book==='jebe' && /^ep166(?:Winter|x4|x5)$/.test(kit.chapter) ? 'richard' :
+    book==='jebe' && /^ep166(?:Zava|x3|Amol|Maragha|Hamadan|Ardabil|Ganja|Shamakhi)$/.test(kit.chapter) ? 'saladin' : null);
+  const key=opponent || frontier || (group==='regional' ? ({mamluk:'baibars',maratha:'shivaji',mysore:'tipu'}[side]??'suleiman')
     : traditionKey[group]??(ally||kit ? book : book==='ismail' && side==='steppe' ? 'uzunAq' : book==='shershah' && side==='portugal' ? 'cortesC5' : book==='tuobatao' ? ({rouran:'genghis',helian:'genghis',yan:'liuyu',juqu:'liuyu',beifu:'liuyu'}[side]??bySide[side]??book) : book==='licunxu' ? ({houliang:'guoziyi',dayan:'guoziyi',khitan:'xiuge'}[side]??book) : bySide[side]??book));
   const row = lookup.get(key);
   if(!row) return null;

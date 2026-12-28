@@ -1,5 +1,10 @@
 // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
 const staging = {
+  hunyadi:{ep163x0:['adult','normal','frontier'],ep163x5:['adult','resolve','frontier'],ep163x7:['adult','resolve','river'],ep163Wall:['adult','resolve','night'],ep163Bell:['adult','normal','village']},
+  savoyE:{opening:['young','normal','village'],ep164x0:['young','resolve','siege'],ep164Gran:['young','resolve','river'],ep164x2:['adult','resolve','river'],ep164Library:['elder','normal','village']},
+  ney:{opening:['young','normal','village'],ep165x0:['adult','resolve','river'],ep165Berezina:['adult','resolve','river'],ep165x11:['adult','resolve','frontier']},
+  jebe:{ep166Name:['adult','normal','frontier'],ep166x0:['adult','resolve','cliff'],ep166x1:['adult','resolve','night'],ep166Last:['adult','normal','night']},
+  batu:{ep167Council:['adult','normal','river'],ep167x4:['adult','resolve','siege'],ep167Hill:['adult','normal','frontier'],ep167Sarai:['adult','normal','village']},
   piye:{opening:['adult','normal','river'],ep173x1:['adult','resolve','siege'],ep173Oath:['adult','normal','village']},
   ahmoseI:{opening:['young','normal','river'],ep174Mother:['young','normal','village'],ep174Foot:['adult','resolve','river'],
     ep174Four:['adult','normal','river'],ep174x1:['adult','resolve','siege'],ep174x3:['adult','resolve','river']},
