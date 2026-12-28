@@ -1,0 +1,32 @@
+import { eastInquiries } from '../data/history/inquiry-east.js';
+import { hanInquiries } from '../data/history/inquiry-han.js';
+import { koreaInquiries } from '../data/history/inquiry-korea.js';
+import { storyInquiries } from '../data/history/inquiry-story.js';
+import { westInquiries } from '../data/history/inquiry-west.js';
+import { outcomes } from '../data/history/outcomes.js';
+
+export const battleInquiries = { ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries };
+
+// 전투 직전의 연결 대화도 전투와 같은 단계 ID를 사용한다. 전투 뒤 장면임을 따로 확인한다.
+export function inquiryFor(book, step, aftermath = false) {
+  if (!book || !step || book.isFree || step.battle?.training || book.exercises?.some(s => s.id === step.id)) return null;
+  const key = book.id + '/' + step.id;
+  const progress = book.progress;
+  if (progress?.step !== step.id || progress.battle) return null;
+  if (aftermath) {
+    const turns = progress.records?.[step.id]?.turns;
+    if (!step.battle || progress.aftermath !== step.id || !Number.isSafeInteger(turns) || turns < 1 || !outcomes[key]) return null;
+  } else if (step.battle || !step.lines) return null;
+
+  const entry = (aftermath ? battleInquiries : storyInquiries)[key];
+  if (!entry) return null;
+  const [question, first, second, stronger, extra] = entry;
+  const outcome = aftermath ? outcomes[key] : null;
+  const sources = outcome ? [outcome[2]] : [];
+  if (extra && extra[1] !== sources[0]?.[1]) sources.push(extra);
+  return {
+    title: step.battle?.title ?? step.name ?? book.name,
+    question, choices: [first, second], stronger, sources,
+    result: outcome ? outcome.slice(0,2) : null
+  };
+}

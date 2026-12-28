@@ -283,6 +283,58 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 #story-menu { min-width: 64px; }
 #next { min-width: 120px; margin-left: auto; }
 
+/* 역사 탐구는 대사 진행과 분리해 읽고 비교한다. */
+#talk-buttons #inquiry-open:not(.primary) {
+  color:#ffe3a4; background:#403427; border-color:#bd965b; padding-inline:14px; font-weight:700;
+}
+@media(max-width:420px) {
+  #story #talk-buttons:has(#inquiry-open:not([hidden])) { gap:4px; }
+  #story #talk-buttons #inquiry-open:not(.primary) { padding-inline:6px; }
+  #story #talk-buttons #story-menu:not(.primary) { min-width:44px; }
+  #story #talk-buttons:has(#inquiry-open:not([hidden])) #next { min-width:62px; }
+}
+#inquiry {
+  width:min(550px,94vw); max-width:96vw; max-height:min(94dvh,calc(var(--app-height,100dvh) - 16px));
+  text-align:left; padding:0; border:1px solid #d1a15f; border-radius:12px;
+  overflow:hidden; overflow-wrap:anywhere; background:linear-gradient(148deg,#253650,#111a2f 72%);
+}
+#inquiry[open] { display:flex; flex-direction:column; }
+#inquiry-body {
+  padding:20px 18px 12px; overflow:auto; overscroll-behavior:contain; line-height:1.55;
+  scrollbar-width:thin; scrollbar-color:#8091ad transparent;
+}
+#inquiry-topic { color:#f2c682; font-size:.9em; font-weight:700; }
+#inquiry h2 { color:#fff1d5; font-size:1.21em; line-height:1.48; margin:10px 0 18px; text-wrap:pretty; }
+#inquiry form { padding:10px 18px 16px; }
+#inquiry.large { font-size:19px; }
+#inquiry-options { display:grid; gap:9px; }
+#inquiry-options button {
+  display:flex; align-items:center; text-align:left; gap:12px; height:auto; min-height:56px;
+  padding:12px; font-size:1em; color:#eff3ff; line-height:1.48; background:#263a59;
+}
+#inquiry-options span {
+  display:grid; place-items:center; flex:none; width:26px; height:26px; border-radius:50%;
+  color:#d3e0fc; background:#131f36; font:700 15px system-ui;
+}
+#inquiry-options [aria-pressed=true] { border-color:#efbe70; color:#ffe5ae; background:#443627; }
+#inquiry-options [aria-pressed=true] span { background:#f9ce83; color:#24180a; }
+#inquiry-feedback { margin-top:16px; color:#c2cfe5; font-size:.91em; }
+#inquiry-feedback[data-supported] { font-size:1em; color:#ecf2ff; }
+#inquiry-feedback strong { color:#ffcd84; }
+#inquiry-feedback[data-supported=true] strong { color:#90e3c9; }
+#inquiry p { margin:6px 0; }
+#inquiry-feedback small { display:block; color:#c3d4ec; font-size:.9em; }
+#inquiry-evidence { margin-top:14px; border-top:1px solid #435576; color:#dae4f8; font-size:.94em; }
+#inquiry-evidence summary, #inquiry-evidence a {
+  cursor:pointer; min-height:44px; padding:12px 0; color:#ffda97; font-weight:600; text-underline-offset:4px;
+}
+#inquiry-evidence a { display:block; }
+@media(max-height:500px) {
+  #inquiry-body { padding-block:12px 4px; }
+  #inquiry form { padding-block:6px 8px; }
+  #inquiry h2 { margin:5px 0 10px; }
+}
+
 header, footer { padding: 8px 12px; background: #3a1c17; }
 header {
   display: flex;

@@ -1,5 +1,7 @@
 import { journey, timeNotes } from './journey.js';
 import { voiceLabel, voiceNote } from './voice.js';
+import { inquiryFor } from '../inquiry.js';
+import { createInquiry } from './inquiry.js';
 import { eventInfo } from '../history-time.js';
 import { storyStepIndex } from '../interlude.js';
 import { references } from '../../data/history/refs.js';
@@ -22,6 +24,7 @@ const meaning = {
 export function createStoryScreen({ people, elements, onMenu }) {
   const { root, scene, haze, speaker, name, source, line, choices, next, skip, menu } = elements;
   let current = null;
+  const inquiry = createInquiry(root);
   const page = root.querySelector('#story-page');
   const meter = root.querySelector('#story-progress');
   const size = root.querySelector('#text-size');
@@ -141,6 +144,7 @@ export function createStoryScreen({ people, elements, onMenu }) {
     entries.scrollTop = entries.scrollHeight;
   };
   function clearLog() {
+    inquiry.set(null);
     warmArt([]);
     if (log.open) log.close();
     entries.replaceChildren();
@@ -182,6 +186,7 @@ export function createStoryScreen({ people, elements, onMenu }) {
     }
     const person = people[now.by];
     const {book, chapterIndex, at, lines} = current;
+    inquiry.set(!now.choices && (current.aftermath || at === lines.length-1) ? current.inquiry : null);
     ribbon.hidden = !book;
     if (book) {
       const index = storyStepIndex(book.steps, chapterIndex, now);
@@ -306,9 +311,10 @@ export function createStoryScreen({ people, elements, onMenu }) {
       current = null;
       root.hidden = true;
     },
-    play(lines, { book, at: index, overlay = false, chapter = '전투 중 대화' } = {}) {
+    play(lines, { book, at: index, overlay = false, chapter = '전투 중 대화', aftermath = false } = {}) {
       return new Promise((done) => {
-        current = { book, chapterIndex:index, lines: [...lines], at: 0, done, history: [], steps: [] };
+        const topic = overlay ? null : inquiryFor(book, book?.steps[index], aftermath);
+        current = { book, chapterIndex:index, lines: [...lines], at: 0, done, history: [], steps: [], inquiry:topic, aftermath };
         root.querySelector('#chapter').textContent = chapter;
         root.hidden = false;
         root.classList.toggle('overlay', overlay);

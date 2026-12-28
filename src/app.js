@@ -179,7 +179,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     // 여기에서 나갔다면 결과창과 보상을 반복하지 않고 이 장면 처음부터 읽는다.
     if (book.progress.aftermath !== step.id) keep({ aftermath: step.id });
     showScreen('story');
-    await story.play(scene.lines, { book, at, chapter: scene.chapter });
+    await story.play(scene.lines, { book, at, chapter: scene.chapter, aftermath: true });
   }
 
   async function run(resume) {
