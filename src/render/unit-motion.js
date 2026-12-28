@@ -14,7 +14,8 @@ export function motionFrame(unit, view, place, facing) {
     frame.dy=-.1*jump;
     frame.pose='cheer';
   } else if(place.stride!=null && !unit.afloat) {
-    const horse=['cavalry','horsearcher','chariot'].includes(unit.type);
+    const horse=['cavalry','horsearcher','chariot'].includes(unit.type)
+      && !['ahmoseIScout','cuauhtemocScout'].includes(unit.officer);
     frame.pose=Math.floor(place.stride)%2?'right':'left';
     frame.dy=-(horse?.075:.04)*Math.abs(Math.sin(place.stride*Math.PI));
     if(horse) frame.dust=place.stride;

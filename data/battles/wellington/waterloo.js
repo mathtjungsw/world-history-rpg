@@ -1,5 +1,6 @@
 import { hougoumont } from '../napoleon/waterloo.js';
 import { G, H, M, S, X, come, fight, mirror, startle, weaken } from './kit.js';
+import { commentary } from '../../stories/lines.js';
 
 // 1815년 6월. 카트르브라에서 페론까지. 사이본의 『워털루 전역 1815』을 따른다. 우구몽의 맵은 나폴레옹 편의 것을 뒤집어 썼다.
 const ALLIES = { ours: '연합군' };
@@ -85,6 +86,7 @@ export const genappe = fight('소나기 속의 주나프', 'france', `
 // 1815년 6월 18일. 우구몽
 export const hougoumontGate = fight('우구몽의 북문', 'france', mirror(hougoumont), {
   ...ALLIES,
+  names: { infantry: '프랑스 전열보병', musket: '프랑스 경보병', cannon: '프랑스 곡사포대' },
   me: [['macdonell', 5, 5]],
   foe: [['jeromeB', 13, 5, 6, 'hold'], ['foy', 13, 3, 5], ['legros', 9, 1, 5], ['infantry', 9, 5], ['infantry', 10, 6], ['infantry', 9, 9], ['infantry', 11, 5], ['musket', 10, 4], ['musket', 9, 0], ['cannon', 12, 1, 0, 'hold']],
   size: [5, 6], spots: [[6, 4], [6, 5], [6, 3], [6, 7], [6, 6], [5, 4]], choose: 'saltoun byng maitland grahamJ halkettH altenC perponcher humeJ mercerC',
@@ -111,12 +113,13 @@ export const laHaye = fight('라에생트의 마지막 총알', 'france', `
   ff...f....ff`, {
   ...ALLIES,
   me: [['baring', 5, 4]],
+  names: { infantry: '프랑스 전열보병', musket: '프랑스 경보병', cavalry: '흉갑기병' },
   foe: [['ney', 11, 5, 6, 'hold'], ['donzelot', 10, 4, 5], ['infantry', 8, 3], ['infantry', 8, 5], ['infantry', 9, 6], ['infantry', 9, 2], ['musket', 8, 7], ['cavalry', 10, 8], ['cannon', 11, 3, 0, 'hold']],
   size: [4, 5], spots: [[5, 5], [6, 4], [5, 3], [6, 6], [4, 5]], choose: 'graeme ompteda kempt altenC barnard kincaid humeJ halkettC',
   win: { hold: 9 },
   turns: [
-    [1, [], S(null, '한낮, 큰길 옆 농장 라에생트에 독일인 부대 사백 명이 들어 있었다. 헛간 문짝은 전날 밤 불을 피우느라 때어 버리고 없었다.'), G('baring')('문이 없으니 우리가 문이다. 적이 쓰러진 자리가 다음 적의 담이 된다.')],
-    [4, [come('donzelot')], S(null, '바링은 총알을 보내 달라고 세 번이나 사람을 보냈다. 군사는 왔지만 총알은 끝내 오지 않았다. 헛간에 불이 붙자 국솥으로 물을 날라 껐다.')],
+    [1, [], commentary('영국 국립육군박물관 · 라에생트의 수비대', null, '큰길 옆 농장 라에생트에는 영국군 소속인 국왕 독일군단의 소총병 400여 명이 버티고 있었다.'), X('baring', '헛간 문짝을 어젯밤 땔감으로 썼다고? 그럼 우리가 문이다. 총구를 저쪽으로 돌려!')],
+    [4, [come('donzelot')], commentary('워털루 협회 · 라에생트 공방전', null, '베어링은 탄약을 청했지만 지원 병력만 도착했다. 일반 보병의 머스킷 총알은 너무 굵어 수비대의 베이커 소총에는 들어가지 않았다.')],
     [8, [], S(null, '한 사람에 서너 발이 남았을 때 군사들은 말했다. “아무도 떠나지 않습니다. 함께 싸우고 함께 죽겠습니다.” 돌아온 사람은 마흔두 명이었다.')],
   ],
 });
@@ -136,18 +139,19 @@ export const erlonAttack = fight('픽턴의 마지막 외침', 'france', `
   ff....f.....ff`, {
   ...ALLIES,
   me: [['wellington', 1, 5], ['picton', 2, 6], ['uxbridge', 1, 7]],
+  names: { infantry: '프랑스 전열보병', cavalry: '프랑스 창기병', cannon: '프랑스 야포대' },
   foe: [['erlon', 12, 5, 6, 'hold'], ['donzelot', 7, 6, 5], ['marcognet', 8, 7, 5], ['infantry', 6, 5], ['infantry', 6, 6], ['infantry', 6, 7], ['infantry', 8, 3], ['cavalry', 10, 2], ['cannon', 11, 4, 0, 'hold'], ['cannon', 11, 6, 0, 'hold'], ['durutte', 11, 9, 4]],
   size: [8, 9], spots: [[2, 5], [2, 7], [1, 4], [1, 6], [2, 8], [2, 3], [3, 5]], choose: 'ponsonby kempt pack somersetE ewart perponcher barnard kincaid lambertJ mercerC humeJ fitzroy',
   win: 'donzelot marcognet',
   turns: [
-    [1, [], S(null, '오후 한 시 반. 데를롱의 만 육천이 넓은 종대 넷으로 언덕을 올라왔다. 산울타리 뒤에는 픽턴의 사천이 두 줄로 엎드려 있었다.')],
+    [1, [], X(null, '포성이 잠시 잦아들자 연기 사이로 네 줄기의 푸른 군복이 드러났다. 데를롱의 보병 종대가 비탈을 오르고 있었다.'), X('uxbridge', '능선을 넘기 전에는 놈들이 우리 말을 볼 수 없소. 보병이 적의 발을 묶을 때까지 기다립시다.')],
     [3, [weaken(0.86, 'donzelot', 'infantry-1', 'infantry-2')], S('picton', '돌격! 돌격! 만세!'), S(null, '그 외침이 끝나자마자 총알이 픽턴의 오른쪽 관자놀이를 뚫었다. 모자에 구멍을 내고 싸우던 그 사람은 전날의 상처를 아무에게도 말하지 않았었다.')],
     [5, [weaken(0.84, 'marcognet', 'infantry-3'), startle('france')], S(null, '폰손비의 기병이 보병 사이를 지나 덮쳤다. “스코틀랜드여 영원하라!” 고지 사람들이 기병의 등자를 붙잡고 함께 달렸다. 유어트 하사가 45연대의 독수리를 빼앗았다.')],
     [8, [], S(null, '그러나 기병은 멈추지 못하고 적의 대포까지 달려갔다. 지친 말이 진창에 빠졌을 때 창기병이 덮쳤고, 폰손비는 돌아오지 못했다.')],
   ],
 });
 
-// 같은 날. 방진과 큰 기병
+// 같은 날. 보병 방진과 흉갑기병
 export const greatSquares = fight('언덕 위의 방진들', 'france', `
   ff...m....f..f
   f...mm........
@@ -167,8 +171,8 @@ export const greatSquares = fight('언덕 위의 방진들', 'france', `
   size: [7, 8], spots: [[2, 5], [2, 4], [2, 3], [2, 6], [2, 7], [3, 7]], choose: 'halkettC maitland altenC somersetE uxbridge adam barnes rossH humeJ fitzroy grantC colborne',
   win: { hold: 10 },
   turns: [
-    [1, [], S(null, '오후 네 시. 네는 연합군이 물러난다고 여기고 흉갑기병을 언덕으로 몰았다. 뒤이어 근위 기병까지 따라나서 만에 가까운 말이 언덕을 덮었다.'), G('wellington')('포병은 마지막 한 발을 쏘고 방진 안으로 뛰어 들어와라. 기병은 대포를 끌고 가지 못한다.')],
-    [4, [weaken(0.86, 'cavalry-1', 'cavalry-2', 'cavalry-3')], S(null, '물결이 바위를 지나듯 기병이 방진 사이를 흘렀다. 방진은 바둑판처럼 서서 네 쪽으로 불을 뿜었다. 하나도 부서지지 않았다.')],
+    [1, [], commentary('워털루 협회 · 프랑스 기병의 공격', null, '미요의 흉갑기병이 비탈을 오르자 보병들이 네모난 방진을 짰다. 앞줄은 무릎을 꿇고 총검을 밖으로 내밀었다. 뒷줄은 선 채로 총을 겨눴다.'), X('wellington', '포병은 마지막 한 발을 쏘고 방진 안으로 피하라!'), X('mercerC', '잠깐, 우리 뒤의 방진을 봐라. 저 친구들이 우리를 보고 있다. 산탄 장전!')],
+    [4, [weaken(0.86, 'cavalry-1', 'cavalry-2', 'cavalry-3')], commentary('워털루 협회 · 프랑스 기병의 공격', null, '머서의 기마포병대는 대포를 지켰다. 머서는 포병이 달아나는 모습을 보면 뒤에 선 젊은 병사들까지 흔들릴까 걱정했다.')],
     [7, [come('kellermann')], H('wellington', '제군, 참 지독한 매질이다. 누가 더 오래 때리는지 보자.')],
     [10, [], X('wellington', '밤이 오든지, 프로이센군이 오든지 해야 한다.')],
   ],
@@ -190,11 +194,11 @@ export const lastGuard = fight('일어서라, 근위대', 'france', `
   ...ALLIES,
   me: [['wellington', 1, 5], ['maitland', 3, 5], ['colborne', 3, 3]],
   foe: [['napoleon', 13, 6, 7, 'hold'], ['ney', 10, 6, 6], ['friant', 8, 5, 6], ['michel', 8, 6, 6], ['infantry', 7, 4, 1], ['infantry', 7, 6, 1], ['infantry', 9, 3, 1], ['infantry', 9, 7, 1], ['cambronne', 12, 4, 5, 'guard'], ['cannon', 11, 5, 0, 'hold'], ['cavalry', 11, 8]],
-  names: { infantry: '황제 근위대' },
+  names: { infantry: '황제 근위보병' },
   size: [8, 9], spots: [[3, 4], [2, 5], [2, 4], [3, 6], [2, 6], [2, 3]], choose: 'adam halkettC vivian vandeleur hill chasse byng saltoun halkettH humeJ fitzroy kincaid lambertJ',
   win: 'friant michel ney',
   turns: [
-    [1, [], S(null, '저녁 일곱 시 반. 라에생트가 떨어지고 연합군의 가운데가 비어 가는데, 황제가 한 번도 물러난 적 없는 근위대를 내보냈다. 말에서 다섯 번 떨어진 네가 칼을 들고 앞에서 걸었다.')],
+    [1, [], commentary('영국 국립육군박물관 · 워털루 전투', null, '저녁 무렵, 라에생트를 잃은 연합군의 중앙으로 황제 근위대가 다가왔다. 우구몽과 라에생트 사이의 비탈 위에는 영국 근위병과 경보병이 기다리고 있었다.')],
     [4, [weaken(0.84, 'friant', 'michel', 'infantry-1', 'infantry-2')], S('wellington', '일어서라, 근위대! 준비!'), S(null, '땅에서 솟은 듯 네 줄의 붉은 군복이 일어나 쉰 걸음 앞에서 쏘았다. 종대의 머리가 떨렸다.')],
     [6, [weaken(0.86, 'infantry-3', 'infantry-4', 'ney'), startle('france')], S(null, '콜본이 명령을 기다리지 않고 52연대를 돌려세워 둘째 종대의 옆구리를 쳤다.'), G('colborne')('저 종대가 우리 총소리를 듣게 하겠다. 줄을 왼쪽으로 돌려라!')],
     [9, [weaken(0.86, 'cambronne', 'friant', 'michel')], S(null, '“근위대가 물러난다!” 그 외침이 온 줄을 따라 번졌다. 웰링턴이 모자를 높이 들어 흔들자, 하루 종일 맞고만 있던 군대가 언덕을 내려갔다.')],

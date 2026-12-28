@@ -1,5 +1,5 @@
 import {cast} from './cast.js'
-export const weapons={s:'검',p:'장창',b:'활',f:'지휘 부채',g:'총',a:'화포',m:'흑요석 목검',c:'청동 곤봉',h:'극',d:'장병도'}
+export const weapons={s:'검',p:'장창',b:'활',f:'지휘 부채',g:'총',a:'화포',m:'흑요석 목검',c:'청동 곤봉',t:'나무 곤봉',h:'극',d:'장병도'}
 const mounts={r:'갈색 말',w:'회색 말',b:'흑마',e:'코끼리',v:'전차',a:'포차','-':'도보'}
 // Weapon, mount (uppercase = barding), cloak. Game choices only.
 const entries=`
@@ -167,7 +167,7 @@ blackPrince p w 328281
 guesclin s - 826932
 hunyadi p w 523282
 savoyE p w 32823b
-ney p w 823240
+ney s - 203e73
 jebe b r 325882
 batu p w 6f8232
 jalal p w 7d3282
@@ -181,8 +181,8 @@ samori g - 827a32
 menelikII g - 623282
 nzinga s - 32824b
 cortesC5 s - 823432
-cuauhtemoc s - 324782
-lautaro s - 5f8232
+cuauhtemoc m - 324782
+lautaro t - 5f8232
 quangTrung s - 823276
 alaung s - 328276
 `

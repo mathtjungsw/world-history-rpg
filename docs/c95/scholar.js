@@ -7,7 +7,12 @@ export const robes={
  eulji:['#163648','#285977','#55869a','#422437','#cb925a'],
  ganggamchan:['#432646','#724764','#b27581','#222747','#deb775'],
  guanyiwu:['#654133','#a57849','#d6b979','#382526','#e4ce96'],
- abumuslim:['#171a29','#323344','#53556b','#126359','#82c8a9']
+ abumuslim:['#171a29','#323344','#53556b','#126359','#82c8a9'],
+ lijingTang:['#23243a','#364967','#778dae','#231f32','#edc074'],
+ gwonyul:['#482436','#932f31','#d86545','#223039','#f8d891'],
+ gimchunchu:['#492451','#87395e','#d27690','#382049','#ffcc62'],
+ luxun:['#113849','#1b6486','#48adbc','#14305b','#bdeae3'],
+ simayi:['#161529','#343759','#666993','#231d34','#beb7d4']
 }
 export function scholar(h,d,a,i,face,motion){
  const pic=document.createElement('canvas')
@@ -40,8 +45,19 @@ export function scholar(h,d,a,i,face,motion){
  poly(shade,[x+6,y+4],[x+15,y+6],[hx-2,hy-5],[hx,hy+19],[x+14,y+39])
  line(trim,hx-3,hy-4,hx-1,hy+16,3)
  poly(base,[x-14,y+4],[x-5,y-1],[x+8,y],[x+16,y+8],[x+13,y+27],[x-14,y+27])
- line(lit,x-7,y+1,x+9,y+20,6)
- line(belt,x+11,y+4,x-4,y+24,7);line(lit,x+12,y+4,x-2,y+24,3)
+ if(h.id==='lijingTang'||h.id==='gwonyul'){
+  for(const side of [-1,1]){
+   line(belt,x+2,y+10,x+side*10+2,y+4,6)
+   line(trim,x+2,y+9,x+side*10+2,y+3,2)
+  }
+  if(h.id==='gwonyul'){
+   dot(belt,x,y+13,12,9);dot(trim,x+1,y+14,10,7)
+   line(base,x+3,y+19,x+8,y+15,2);line(base,x+6,y+17,x+9,y+19,2)
+  }
+ }else{
+  line(lit,x-7,y+1,x+9,y+20,6)
+  line(belt,x+11,y+4,x-4,y+24,7);line(lit,x+12,y+4,x-2,y+24,3)
+ }
  line(ink,x-16,y+25,x+14,y+24,9);line(belt,x-15,y+25,x+13,y+24,6)
  line(trim,x-15,y+23,x+13,y+22)
  line(belt,x+7,y+25,x+5+sway,hem-10,5)

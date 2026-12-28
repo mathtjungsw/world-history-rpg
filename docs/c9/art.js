@@ -1,4 +1,5 @@
 import {resolve} from './kits.js'
+import {equipment} from '../../src/render/equipment.js'
 import {clothing,foot} from '../../src/render/period.js'
 import {pen,gold,steel,ink,shine} from '../c7/pen.js'
 import {pose} from '../c6/motion.js'
@@ -73,7 +74,7 @@ export function hero(unit,d=2,a=0,i=0,headArtist=null){
  const face=(c,x,y)=>headArtist?headArtist(c,h,x,y,m,a,i):portrait(c,h,x,y,44,true)
  if(h.id==='shaka')return foot(r,clothing(h.id,'zulu',r,true,true),d,a,i,m,face)
  if(['elephant','chariot','cannon'].includes(h.type)){
-  const carriage=h.id==='thutmose'?{...r,hub:'#bd7e3b',standard:h.color}:r
+  const carriage=h.type==='chariot'?{...r,hub:'#bd7e3b',standard:h.color}:r
   return vehicle(carriage,d,a,i,m,(c,x,y)=>{
    const {rim,rod,oval}=pen(c)
    rim(x-10,y-15,20,16,h.color)
@@ -88,18 +89,24 @@ export function hero(unit,d=2,a=0,i=0,headArtist=null){
    if(d===6)c.restore()
   })
  }
- if(['m','c'].includes(h.weapon)||['nelson','wellington','suvorov'].includes(h.id)){
-  const profile={motion:unit.motion,...lookup.get(h.id),shield:h.weapon!=='s',weapon:({m:'mac',c:'mace'})[h.weapon]??'sword',color:h.color,dress:['m','c'].includes(h.weapon)?lookup.get(h.id).dress:'coat'}
+ const kit=equipment(h.id,'',{officer:h.id,type:h.type,side:unit.side},true)
+ if(kit && h.coat<0 && !['wellington','suvorov','ney'].includes(h.id)){
+  const p=clothing(h.id,unit.side,r,true,true,kit)
+  p.cloth=[p.cloth[0],h.color,p.cloth[2]]
+  return foot(r,p,d,a,i,m,face)
+ }
+ if(['nelson','wellington','suvorov','ney'].includes(h.id)){
+  const profile={motion:unit.motion,...lookup.get(h.id),shield:false,weapon:'sword',color:h.color,dress:'coat'}
   return render(profile,d,a,i,face)
  }
  const pic=soldier(r,d,a,i,m,s=>{
   s.helmet=null;s.face=face
   if(h.coat>=0){s.heavy=h.heavy;s.coat=h.coat}
-  s.sword=h.weapon==='s'
+  s.sword=h.weapon==='s' || (kit?.weapon==='sabre')
   const previous=s.behind
   s.behind=(c,x,y,rear)=>{cloak(c,h,x,y,m);previous(c,x,y,rear)}
   if(['d','h'].includes(h.weapon))s.weapon=commandWeapon(h,m)
-  if(['washington','bolivar','gustav','lakshmibai','sundiata'].includes(h.id))
+  if(['washington','bolivar','gustav','lakshmibai','sundiata','frederick','savoyE'].includes(h.id))
    s.body=(c,t,p,x,y)=>uniform(c,t,p,x,y,h.color)
  })
  tint(pic,h.color.slice(1),'8c92a2',h.coat>=0?8+4*h.coat:0)

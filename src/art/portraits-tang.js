@@ -111,7 +111,7 @@ export const TANG = {
   // 검은 얼굴과 빼앗은 창
   yuchijingde: person({ skin: INK.leather, frame: [24, 77, 16], brow: 2.4, open: 5, thick: 5, mouth: 'frown', nose: 12, beard: 7, lip: 3, under: pole, wear: mirror(INK.black, INK.steel), hat: wing(INK.black, INK.rome, INK.steel) }),
   lishiji: person({ frame: [20, 74, 10], brow: 1, open: 3, nose: 13, chin: 9, lip: 5, wear: mirror(INK.iron, INK.bronze), hat: wing(INK.iron, INK.tang) }),
-  lijingTang: person({ frame: [21, 75, 11], brow: 0.8, open: 4, thick: 3, nose: 13, chin: 13, lip: 7, wear: round(INK.qin), hat: iron(INK.steel, INK.cream) }),
+  lijingTang: person({ frame: [21, 75, 11], brow: 0.8, open: 4, thick: 3, nose: 13, chin: 13, lip: 7, wear: round(INK.night), hat: black(), over: scroll }),
   zhaizhangsun: person({ skin: INK.tan, frame: [21, 73, 12], brow: 1.6, open: 4, beard: 0, lip: 3, under: bow, wear: scaled(INK.black), hat: worn('fur') }),
   qiuxinggong: person({ skin: INK.tan, frame: [20, 73, 11], brow: 2.4, open: 3, thick: 3, mouth: 'frown', lip: 4, chin: 3, under: bow, wear: plate(INK.leather), hat: iron(INK.bronze, INK.black) }),
   zhanggongjin: person({ skin: INK.tan, frame: [25, 76, 17], brow: 0.8, open: 4, thick: 4, nose: 11, beard: 2, lip: 1, wear: mirror(INK.iron), hat: black(INK.iron) }),

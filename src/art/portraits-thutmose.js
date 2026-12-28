@@ -155,7 +155,24 @@ const reins = (p) => { whip(p); for (const y of [92, 97]) p.paint(limb(54, y, 1.
 const T = INK.tan;
 const E = (more) => person({ skin: T, ...more, over: more.over ? both(kohl, more.over) : kohl });
 
+// 쿠시 왕의 낮은 모자와 두 코브라. 자세와 배색은 게임용이다.
+const kushCap = (p) => {
+  p.paint(curve([[24,34],[24,18],[34,8],[48,5],[62,8],[72,18],[72,34],[48,30]]), INK.kemet, {tone:0.3,detail:beads});
+  p.paint(limb(24,31,3,72,31,3), INK.bronze, {tone:0.8});
+  for (const x of [43,53]) cobra(p,x,22);
+};
+
 export const THUTMOSE = {
+  piye: E({skin:INK.umber,frame:[22,75,11],open:4,brow:1.5,thick:3,nose:12,under:bow,wear:linen(INK.umber,INK.cream,collar([INK.rome,INK.leaf,INK.kemet])),hat:kushCap}),
+  piyeGuard: E({skin:INK.umber,frame:[23,76,14],open:4,brow:1.8,thick:3,under:hideShield,wear:linen(INK.umber,INK.cream,null),hat:cropped()}),
+  piyeBow: E({skin:INK.umber,frame:[19,73,10],open:5,brow:1.2,nose:13,under:bow,wear:linen(INK.umber,INK.sand,null),hat:wig({long:44,band:INK.rome})}),
+  piyeScout: E({skin:INK.umber,frame:[18,72,10],open:4,brow:0.7,nose:14,wear:linen(INK.umber,INK.cream,null),hat:cropped(),over:earrings(INK.snow)}),
+  piyeAid: E({skin:INK.umber,frame:[21,78,13],open:3,brow:0.3,nose:13,wear:linen(INK.umber,INK.snow,null),hat:cropped(INK.silver),over:wrinkles}),
+  ahmoseI: E({frame:[20,75,10],brow:1.4,open:4,nose:14,under:bow,wear:linen(T),hat:nemes()}),
+  ahmoseIGuard: E({frame:[22,76,13],brow:1.8,open:4,thick:3,under:hideShield,wear:linen(T,INK.sand,null),hat:wig({long:54})}),
+  ahmoseIBow: E({frame:[19,73,9],brow:1.1,open:5,nose:11,under:bow,wear:linen(T,INK.cream,null),hat:cropped()}),
+  ahmoseIScout: E({frame:[20,71,10],brow:1.4,open:5,nose:13,wear:linen(T,INK.snow,null),hat:wig({long:52,band:INK.kemet})}),
+  ahmoseIAid: E({frame:[21,75,12],brow:0.3,open:3,nose:13,wear:linen(T,INK.cream,null),hat:wig({long:65}),over:scroll}),
   // ---- 이집트
   // 데이르 엘바하리 조각상의 부드러운 얼굴과 매부리코. 싸움터의 푸른 관
   ramesses: E({frame:[22,75,12],brow:1.2,open:4,nose:16,thick:3,under:reins,wear:linen(T,INK.cream,collar()),hat:warCrown}),

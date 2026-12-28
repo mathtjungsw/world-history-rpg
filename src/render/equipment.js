@@ -1,0 +1,97 @@
+// 병종·사거리·승급은 전투 규칙이 정한다. 이 표는 외형과 공격 연출, 장비 설명에만 쓴다.
+import { kits } from '../../docs/c9/kits.js';
+
+const campaigns = {
+  thutmose:'nile', ramesses:'nile', ahmoseI:'nile', piye:'kush',
+  itzcoatl:'mexico', cuauhtemoc:'mexico', cortesC5:'expedition',
+  pachacuti:'andes', tupacInca:'andes', lautaro:'mapuche',
+  napoleon:'line', wellington:'line', ney:'line', washington:'line', bolivar:'line',
+  frederick:'line', suvorov:'line', savoyE:'line', peterI:'line', charlesXII:'line',
+  garibaldi:'line', samori:'rifle', menelikII:'rifle', tipu:'mysore',
+};
+const labels = {
+  bronze:'청동 날과 가죽 방패', bow:'활과 화살통', chariot:'두 필이 끄는 전차와 활',
+  scout:'도보 정찰병의 짧은 창', spear:'창과 방패', horse:'기마 정찰병의 창', pike:'긴 창',
+  mac:'흑요석 날을 끼운 목검', club:'목제 곤봉', mace:'곤봉과 직물 장식', sling:'돌팔매와 투석구',
+  canoe:'노로 젓는 카누', brig:'포를 실은 베르간틴', cross:'석궁', sword:'검',
+  bayonet:'총검을 단 장총', musket:'장총', square:'방진을 지키는 총검', guard:'방진의 사격대',
+  sabre:'기병도', cuirass:'흉갑과 기병도', lance:'기병창', fieldGun:'야전포', horseGun:'기마포병의 야전포',
+  healer:'구호용 약낭', strategist:'지휘봉과 문서', wild:'야생 코끼리',
+};
+const effects = {
+  scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
+  square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', canoe:'arrows', pike:'thrust',
+  mace:'ram', club:'ram', sword:'slash', sabre:'slash', cuirass:'slash', bow:'arrows',
+};
+const lineBattles = new Set(['napoleon','wellington','ney']);
+const heavyHorse = new Set(['milhaud','kellermann']);
+const mounted = new Set(['cavalry','horsearcher']);
+
+function tradition(book,step,unit,own) {
+  // 원정대끼리 싸우는 셈포알라와 현지 군대가 있는 전투를 구분한다.
+  if(book==='cortesC5' && !own && step!=='ep178x2')return step==='ep178x0'?'maya':'mexico';
+  if((book==='cuauhtemoc'||book==='lautaro') && !own)return 'expedition';
+  if(book==='piye' && !own)return 'nile';
+  if(book==='ahmoseI' && step==='ep174x2' && !own)return 'kush';
+  if(!own && ['mamluk','maratha','mysore','ottoman','osman'].includes(unit.side))return 'regional';
+  if(book==='tipu' && !own)return 'line';
+  if((book==='samori'||book==='menelikII') && !own && step!=='ep175x0' && step!=='ep176x0')return 'line';
+  return campaigns[book]??null;
+}
+
+function arm(book,step,u,group,own,hero) {
+  const {type,officer,side}=u;
+  if(u.afloat){
+    if(group==='mexico')return 'canoe';
+    if(group==='expedition')return type==='kwaeseon'?'canoe':'brig';
+    return null;
+  }
+  if(side==='herd')return 'wild';
+  if(type==='healer'||type==='strategist'||type==='chariot')return type;
+  if(type==='cannon')return officer==='mercerC'?'horseGun':'fieldGun';
+  if(type==='horsearcher')return 'bow';
+  if(mounted.has(type)){
+    if(group==='nile'||group==='mexico'||group==='andes'||group==='maya')return 'scout';
+    if(group==='line'){
+      if(side==='france' && (heavyHorse.has(officer)||u.corps==='heavy'||
+        (officer==='soldierCavalry' && ['greatSquares','laHaye','quatreBrasEvening'].includes(step))))return 'cuirass';
+      if(['erlonAttack','genappe'].includes(step) && side==='france' && officer==='soldierCavalry')return 'lance';
+      return 'sabre';
+    }
+    return group==='expedition'?'lance':'horse';
+  }
+  if(type==='musket'||type==='archer'){
+    if(type==='musket' && group==='regional')return 'musket';
+    if(group==='andes')return 'sling';
+    if(group==='expedition')return 'cross';
+    if(group==='line' && step==='greatSquares' && side==='britain')return 'guard';
+    return ['line','rifle','mysore'].includes(group)?'musket':'bow';
+  }
+  if(group==='line'){
+    if(hero)return 'sword';
+    if((step==='greatSquares' && side==='britain')||
+        (step==='lahaye' && officer==='soldierInfantry')||
+        (step==='ep165x11' && !own && type==='spear'))return 'square';
+    if(type==='spear' && ['peterI','charlesXII'].includes(book))return 'pike';
+    return 'bayonet';
+  }
+  if(type==='spear')return ['expedition','mapuche','rifle','mysore'].includes(group)?'pike':'spear';
+  if(group==='regional')return 'sword';
+  return {nile:'bronze',kush:'spear',mexico:'mac',maya:'club',andes:'mace',mapuche:'club',
+    expedition:'sword',rifle:'sword',mysore:'sword'}[group];
+}
+
+// 같은 진영 코드도 열전과 전장에 따라 다른 군대일 수 있다. 초빙한 주인공은 고유 차림을 유지한다.
+export function equipment(campaign,step,u,own){
+  const hero=kits.get(u.officer);
+  const book=!u.afloat && hero ? hero.id : campaign;
+  if(!Object.hasOwn(campaigns,book))return null;
+  if(hero && !u.afloat)own=true;
+  const group=tradition(book,step,u,own);
+  if(!group)return null;
+  const weapon=arm(book,step,u,group,own,hero);
+  if(!weapon)return null;
+  const nation=u.officer==='zieten'?'prussia':u.side;
+  const napoleonic=lineBattles.has(book);
+  return {book,group,weapon,nation,napoleonic,label:labels[weapon],effect:effects[weapon]};
+}

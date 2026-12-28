@@ -92,7 +92,6 @@ kenshin wrap moustache black 344b75 tan 흰 두건과 남색 갑옷
 zhangfei helm full black 31384b tan 검은 수염과 먹빛 투구
 pompey band none brown 2a4c82 fair 푸른 망토와 짧은 곱슬머리
 alfred crown short brown 437060 fair 금빛 머리띠와 녹색 겉옷
-lijingTang helm greyjaw grey 334964 tan 철제 투구와 긴 회색 수염
 bruce crown short brown 285689 fair 푸른 전포와 짧은 갈색 수염
 leonidas helm full black 9a3231 tan 청동 투구와 붉은 망토
 tupacInca sun none black a44631 bronze 태양 장식과 붉은 직물
@@ -100,15 +99,11 @@ shingen horn moustache black 962f35 tan 흰 장식털과 붉은 투구
 tecumseh band none black 753289 bronze 붉은 머리띠와 어깨에 두른 천
 kimsimin helm short black 28486e tan 검푸른 군복과 철제 투구
 weiqing helm short black 633647 tan 검붉은 술과 철제 투구
-gwonyul helm greyjaw grey 8a4131 tan 짙은 붉은 갑옷과 희끗한 수염
 alpArslan helm full black 276b73 bronze 원뿔형 투구와 길게 기른 수염
-yoshitsune knot moustache black 324677 tan 검은 상투와 청람색 갑옷
+yoshitsune kabuto moustache black 324677 tan 둥근 앞장식이 달린 남색 투구와 목가리개
 masamuneD horn moustache black 263859 tan 초승달 장식과 남색 갑옷
 themistocles helm full black 276595 tan 청동 투구와 푸른 외투
 ramesses blue none black 205b99 bronze 푸른 왕관과 넓은 금빛 목걸이
-gimchunchu knot moustache black 903961 tan 신라 복식과 지휘관의 장비
-luxun knot none black 235e81 tan 청색 옷깃과 상투
-simayi board point grey 38436e tan 관과 뾰족한 수염
 hamilcar helm moustache black 316655 tan 카르타고 복식과 지휘관의 장비
 spartacus helm moustache black 965337 tan 검투사봉기 복식과 지휘관의 장비
 zhangliao helm moustache black 214672 tan 위 복식과 지휘관의 장비
@@ -147,7 +142,7 @@ shimazu helm greyjaw grey 823251 tan 노장의 흰 수염
 honda horn moustache black 326882 tan 뿔 장식 투구
 moriM helm moustache black 7f8232 tan 군용 투구와 콧수염
 yuanKhan fur full black 6d3282 tan 털모자와 수염
-antonius curl none black 328256 fair 곱슬머리
+antonius curl none black 328256 fair 이마에 드리운 짧은 검은 곱슬머리
 sulla curl none grey 823f32 fair 짧은 잿빛 머리
 germanicus curl none blond 323d82 fair 밝은 곱슬머리
 trajan laurel none grey 548232 fair 월계관
@@ -155,8 +150,8 @@ skanderbeg helm full grey 82326b fair 긴 수염
 blackPrince helm moustache black 328281 tan 군용 투구와 콧수염
 guesclin helm moustache black 826932 tan 군용 투구와 콧수염
 hunyadi helm moustache black 523282 tan 군용 투구와 콧수염
-savoyE curl none grey 32823b fair 말린 옆머리
-ney curl none blond 823240 fair 밝은 곱슬머리
+savoyE curl none grey 32823b fair 어깨에 닿는 회색 고리머리
+ney curl none copper 823240 fair 구릿빛 머리와 길게 내린 구레나룻
 jebe fur short black 325882 tan 기마궁수의 털모자
 batu fur moustache black 6f8232 tan 털모자와 콧수염
 jalal wrap full black 7d3282 tan 두건과 턱수염
@@ -164,15 +159,15 @@ ghazniM wrap full black 328266 bronze 두건과 검은 수염
 bajirao wrap moustache black 824f32 bronze 터번과 콧수염
 tipu wrap moustache black 383282 bronze 터번과 콧수염
 uzunAq wrap full grey 448232 tan 흰색 수염과 두건
-piye blue none black 82325b bronze 푸른 왕관
-ahmoseI blue none black 327282 bronze 금빛 이마 장식
+piye kush none black 335686 deep 둥근 관과 두 마리의 코브라 장식
+ahmoseI nemes none black 255682 bronze 어깨에 드리운 줄무늬 왕의 두건
 samori wrap full grey 827a32 bronze 두건과 흰 수염
 menelikII wrap full black 623282 bronze 왕관형 두건과 검은 수염
 nzinga wrap none black 32824b bronze 여왕의 두건
 cortesC5 helm full black 823432 fair 투구와 수염
-cuauhtemoc knot none black 324782 bronze 검은 머리와 장식
-lautaro knot none black 5f8232 bronze 검은 머리
-quangTrung knot short black 823276 tan 상투와 짧은 수염
+cuauhtemoc diadem none black 158886 bronze 청록색 모자이크 관과 둥근 귀 장식
+lautaro woven none black 94383a bronze 붉은 직물 머리띠와 길게 늘어뜨린 검은 머리
+quangTrung knot short black 823276 tan 자주색 띠로 묶은 상투와 짧은 수염
 alaung wrap moustache black 328276 tan 왕의 두건
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{

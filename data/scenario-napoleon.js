@@ -139,7 +139,7 @@ export const steps = built('west', [
   { id: 'ligny', name: '리니의 불타는 마을', battle: at(ligny, 227, 225.75) },
   { id: 'quatreBras', name: '비 오는 전날 밤', lines: quatreBras },
   { id: 'hougoumont', name: '우구몽 농장', battle: at(hougoumont, 230, 230.5, 'friant kellermann gerard gourgaud cambronne mouton reille larrey erlon') },
-  { id: 'lahaye', name: '라에생트와 큰 기병', battle: at(lahaye, 234, 235.75, 'erlon friant mouton cambronne reille larrey kellermann drouot gourgaud') },
+  { id: 'lahaye', name: '라에생트와 기병 돌격', battle: at(lahaye, 234, 235.75, 'erlon friant mouton cambronne reille larrey kellermann drouot gourgaud') },
   { id: 'plancenoit', name: '플랑스누아의 검은 군복', battle: at(plancenoit, 238, 234.25) },
   { id: 'guard', name: '근위대의 마지막 언덕', battle: at(guard, 240, 237.5, 'drouot reille gourgaud larrey erlon friant kellermann bertrand mouton') },
   { id: 'themistocles', name: '테미스토클레스처럼', lines: themistocles },

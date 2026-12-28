@@ -154,7 +154,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         roster: { ...joined, ...book.progress.roster, ...Object.fromEntries(Object.entries(roster).filter(([id]) => !own[id])) } };
     };
     const backdrop = fields[book.id]?.[step.id];
-    await battle.play({...data, backdrop, campaign:book.id}, {
+    const mission = {...data, backdrop, campaign:book.id, chapter:step.id};
+    await battle.play(mission, {
       saved: book.progress.battle,
       roster: grown,
       onOpen: (state) => {
@@ -163,7 +164,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       },
       choose: (before, currentRoster) => {
         showScreen('muster');
-        return muster.pick(data, currentRoster, book.progress.mine, before, eventInfo(book,step));
+        return muster.pick(mission, currentRoster, book.progress.mine, before, eventInfo(book,step));
       },
       // 이동을 취소할 수 있는 동안에도 수동 칸에는 이 창에서 마지막으로 마친 행동까지만 저장한다.
       onSave: (state) => keep({ battle: structuredClone(state) }),

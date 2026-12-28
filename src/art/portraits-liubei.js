@@ -127,7 +127,7 @@ export const LIUBEI = {
   liyi: person({ skin: INK.tan, frame: [21, 74, 12], brow: 1.6, open: 4, thick: 3, lip: 3, wear: plate(INK.wu), hat: worn('leather') }),
   liue: person({ frame: [22, 73, 13], brow: 1.2, open: 4, thick: 3, mouth: 'frown', lip: 3, wear: plate(INK.iron), hat: iron(INK.bronze, INK.wu) }),
   sunhuan: person({ skin: INK.pale, frame: [19, 72, 9], brow: 1.2, open: 5, thick: 3, mouth: 'smile', nose: 12, lip: 0, under: bow, wear: plate(INK.wu), hat: cap(INK.black, INK.bronze) }),
-  luxun: person({ skin: INK.pale, frame: [18, 73, 8], brow: 1, open: 4, nose: 13, lip: 2, wear: plate(INK.steel), hat: folded(INK.wu), over: fan }),
+  luxun: person({ skin: INK.pale, frame: [18, 73, 8], brow: 1, open: 4, nose: 13, lip: 2, wear: gown(INK.water), hat: folded(INK.wu), over: fan }),
   handang: person({ skin: INK.tan, frame: [21, 75, 12], brow: 1.6, open: 3, thick: 3, beard: 7, lip: 4, hair: INK.silver, under: bow, wear: plate(INK.iron), hat: worn('leather') }),
   xusheng: person({ frame: [22, 75, 13], brow: 1.4, open: 4, thick: 3, mouth: 'frown', beard: 1, lip: 3, wear: plate(INK.bronze), hat: iron(INK.bronze, INK.wu) }),
   dingfeng: person({ skin: INK.tan, frame: [21, 74, 12], brow: 1.8, open: 5, thick: 3, lip: 1, under: pole, wear: plate(INK.leather), hat: worn('band') }),

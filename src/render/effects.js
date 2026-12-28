@@ -41,7 +41,8 @@ const WEAPONS = {
 };
 
 // 그 부대가 공격할 때의 효과. 총검을 단 근대의 보병은 찌르고, 안데스의 궁병은 돌팔매를 던지며, 서하의 포병은 낙타 위 투석기로 돌을 쏜다.
-export function weaponOf(unit) {
+export function weaponOf(unit, equipment) {
+  if (equipment?.effect) return equipment.effect;
   const { type, side, general } = unit;
   if (corpsOf(unit)) return corpsOf(unit).weapon;
   if (type === 'infantry' && !general && MODERN.has(INK[side])) return 'thrust';

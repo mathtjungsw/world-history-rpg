@@ -330,7 +330,7 @@ export const officers = {
     }
   },
     "cortesC5Guard": {
-    "name": "방패대장",
+    "name": "장창대장",
     "type": "spear",
     "troops": 990,
     "attack": 81,
@@ -345,7 +345,7 @@ export const officers = {
     }
   },
   "cortesC5Bow": {
-    "name": "활잡이",
+    "name": "석궁대장",
     "type": "archer",
     "troops": 870,
     "attack": 79,
@@ -492,7 +492,7 @@ export const officers = {
     }
   },
   "menelikIIGuard": {
-    "name": "방패대장",
+    "name": "장창대장",
     "type": "spear",
     "troops": 990,
     "attack": 81,
@@ -507,7 +507,7 @@ export const officers = {
     }
   },
   "menelikIIBow": {
-    "name": "활잡이",
+    "name": "사격대장",
     "type": "archer",
     "troops": 870,
     "attack": 79,
@@ -573,7 +573,7 @@ export const officers = {
     }
   },
   "samoriGuard": {
-    "name": "방패대장",
+    "name": "장창대장",
     "type": "spear",
     "troops": 990,
     "attack": 81,
@@ -588,7 +588,7 @@ export const officers = {
     }
   },
   "samoriBow": {
-    "name": "활잡이",
+    "name": "사격대장",
     "type": "archer",
     "troops": 870,
     "attack": 79,
@@ -880,7 +880,7 @@ export const officers = {
     }
   },
     "tipuGuard": {
-    "name": "방패대장",
+    "name": "장창대장",
     "type": "spear",
     "troops": 990,
     "attack": 81,
@@ -895,7 +895,7 @@ export const officers = {
     }
   },
   "tipuBow": {
-    "name": "활잡이",
+    "name": "사격대장",
     "type": "archer",
     "troops": 870,
     "attack": 79,
@@ -1315,7 +1315,7 @@ export const officers = {
     }
   },
   "neyGuard": {
-    "name": "방패대장",
+    "name": "총검대장",
     "type": "spear",
     "troops": 990,
     "attack": 81,
@@ -1330,7 +1330,7 @@ export const officers = {
     }
   },
   "neyBow": {
-    "name": "활잡이",
+    "name": "총병대장",
     "type": "archer",
     "troops": 870,
     "attack": 79,
@@ -1347,7 +1347,7 @@ export const officers = {
     }
   },
   "neyScout": {
-    "name": "길잡이",
+    "name": "경기병대장",
     "type": "cavalry",
     "troops": 965,
     "attack": 83,
@@ -1396,7 +1396,7 @@ export const officers = {
     }
   },
   "savoyEGuard": {
-    "name": "방패대장",
+    "name": "총검대장",
     "type": "spear",
     "troops": 990,
     "attack": 81,
@@ -1411,7 +1411,7 @@ export const officers = {
     }
   },
   "savoyEBow": {
-    "name": "활잡이",
+    "name": "사격대장",
     "type": "archer",
     "troops": 870,
     "attack": 79,
@@ -4010,7 +4010,7 @@ export const officers = {
     }
   },
   "charlesXIIGuard": {
-    "name": "방패대장",
+    "name": "장창대장",
     "type": "spear",
     "troops": 990,
     "attack": 81,
@@ -4091,7 +4091,7 @@ export const officers = {
     }
   },
   "peterIGuard": {
-    "name": "방패대장",
+    "name": "장창대장",
     "type": "spear",
     "troops": 990,
     "attack": 81,
@@ -4253,7 +4253,7 @@ export const officers = {
     }
   },
   "garibaldiGuard": {
-    "name": "방패대장",
+    "name": "총검대장",
     "type": "spear",
     "troops": 990,
     "attack": 81,

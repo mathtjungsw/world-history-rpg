@@ -5,7 +5,8 @@ import {people} from '../docs/c85/people.js'
 import {kits,resolve,weapons} from '../docs/c9/kits.js'
 import {officers} from '../data/officers.js'
 import {bios} from '../data/bios.js'
-import {PORTRAITS} from '../src/art/portraits.js'
+import {PORTRAITS,drawPortrait} from '../src/art/portraits.js'
+import {INK} from '../src/art/palette.js'
 import {assignment} from '../src/battle/corps.js'
 test('C9 전용 초상화, 소개, 병종과 장비를 본편 장수 ID로 연결',()=>{
  assert.equal(kits.size,people.length)
@@ -39,6 +40,26 @@ test('아메리카 전통 장비와 근대 기병을 구분',()=>{
 test('C9.5 책략가 주인공의 학자복 지정',()=>{
  for(const [id,h] of kits){
   assert.equal(Object.hasOwn(robes,id),h.type==='strategist',id)
-  if(robes[id])assert.equal(robes[id].length,5)
+  if(robes[id]){
+   assert.equal(robes[id].length,5)
+   assert.equal(h.weapon,'f',id)
+   const p=drawPortrait(id,'han')
+   const chest=p.ink.slice(76*p.fine*p.size)
+   assert.ok(!chest.includes(INK.steel)&&!chest.includes(INK.iron),id)
+  }
+ }
+})
+
+test('H12 나일강과 아메리카의 전용 초상화는 주인공과 기본 동료에게 공통 철갑을 입히지 않는다',()=>{
+ const seen=new Set()
+ for(const [hero,color] of [['ahmoseI',INK.kemet],['piye',INK.kemet],['cuauhtemoc',INK.mexica],['lautaro',INK.rome]]){
+  for(const suffix of ['','Guard','Bow','Scout','Aid']){
+   const id=hero+suffix,p=drawPortrait(id,'han')
+   assert.ok(!p.ink.includes(INK.iron)&&!p.ink.includes(INK.steel),id)
+   if(!suffix)assert.ok(p.ink.slice(0,38*p.fine*p.size).includes(color),id)
+   const portrait=Buffer.from(p.toRGBA()).toString('base64')
+   assert.ok(!seen.has(portrait),id)
+   seen.add(portrait)
+  }
  }
 })

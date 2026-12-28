@@ -591,6 +591,7 @@ export const people = {
     ...['xiapiBandit', 'gaotangBandit', 'maqin', 'gaosheng', 'huangyuan'].map((id) => from(id, 'bandit')),
     from('gaoding', 'tribe'),
     // 웰링턴 편
+    from('mercerC', 'britain'),
     ...['wellington', 'sherbrooke', 'baird', 'purneah', 'stevensonJ', 'campbellC', 'maxwellP', 'fane', 'fergusonR', 'hill', 'uxbridge', 'pagetE', 'mooreJ', 'hopeJ', 'napierC', 'beresford', 'cuesta', 'donkin', 'fitzroy', 'fletcherR', 'beckwith', 'craufurd', 'graham', 'brownJ', 'longR', 'cadogan', 'mackinnon', 'pakenham', 'zayas', 'inglis', 'hardinge', 'cole', 'lumley', 'colville', 'picton', 'dickson', 'colborne', 'gurwood', 'kincaid', 'kempt', 'barnard', 'walkerG', 'harrySmith', 'cotton', 'clinton', 'alava', 'lemarchant', 'urban', 'cocks', 'burgoyneJF', 'halkettC', 'oswald', 'altenC', 'mcgrigor', 'grantC', 'robinsonF', 'cameronJ', 'byng', 'freireM', 'cadoux', 'napierW', 'morillo', 'pringleW', 'stopford', 'vivian', 'ponsonbyF', 'grattan', 'humeJ', 'maitland'].map((id) => from(id, 'britain')),
     ...['tipu', 'dhoondiah'].map((id) => from(id, 'mysore')),
     // 리처드 편. 리처드는 살라딘 편에서도 자기 깃발의 붉은색으로 나온다

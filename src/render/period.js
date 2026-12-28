@@ -1,3 +1,5 @@
+import { equipment } from './equipment.js';
+import { canoe } from './lake.js';
 import { lookup } from '../../docs/c85/profiles.js';
 import { pen, ink, wood, gold, shine } from '../../docs/c7/pen.js';
 import { soldier } from '../../docs/c7/soldier.js';
@@ -28,13 +30,30 @@ const tones = {
   egypt:['#74311e','#b86235','#efac66'], south:['#402021','#743826','#bd7248'],
   warm:['#713a27','#c78150','#ffce88'], light:['#944632','#e49c64','#ffdc9d'],
 };
-export function clothing(book,side,r,ally,general){
-  const egypt = ['thutmose','ramesses'].includes(book) && Object.hasOwn(nile,side);
-  const key = ally || egypt ? book : bySide[side] ?? book;
+const coats = {
+  france:['#0e223c','#255092','#759bcd'], britain:['#691926','#bd3834','#f69770'],
+  prussia:['#122236','#243953','#7186a0'], russia:['#102e2b','#23604e','#83ad8b'],
+  redshirts:['#701d2b','#ba3630','#ec7647'],
+};
+const traditionKey = {expedition:'cortesC5',mexico:'itzcoatl',maya:'itzcoatl',andes:'pachacuti',mapuche:'lautaro',kush:'piye'};
+export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.type,side},ally)){
+  const {group,weapon,nation}=kit??{};
+  const egypt=group==='nile'||group==='kush';
+  const key=group==='regional' ? ({mamluk:'baibars',maratha:'shivaji',mysore:'tipu'}[side]??'suleiman')
+    : traditionKey[group]??(ally||kit ? book : bySide[side]??book);
   const row = lookup.get(key);
   if(!row) return null;
-  let [dress,hat] = egypt ? nile[side] : [row.dress,row.hat];
-  const south = key==='shaka', native = ['itzcoatl','pachacuti'].includes(key);
+  let [dress,hat] = egypt ? (nile[side]??['linen','band']) : [row.dress,row.hat];
+  const south = key==='shaka', native = ['mexico','maya','andes','mapuche'].includes(group)||['itzcoatl','pachacuti'].includes(key);
+  if(group==='maya')hat='band';
+  if(group==='regional'){dress='cloth';hat='wrap';}
+  if(group==='line'){
+    dress='coat';
+    if(weapon==='cuirass'){dress='cuirass';hat='dragoon';}
+    else if(kit.napoleonic)hat='shako';
+    else if(['samori','menelikII','garibaldi'].includes(book))hat='cap';
+    else if(book==='tipu')hat='tricorne';
+  }
   if(south) dress='leather';
   if(key==='sundiata')hat='wrap';
   if(key==='nelson')hat='tricorne';
@@ -51,10 +70,12 @@ export function clothing(book,side,r,ally,general){
     if(['cone','visor','crest'].includes(hat))hat='cap';
   }
   const cloth=ally?['#102e54','#23589a','#72bfe7']:['#561922','#a6382c','#ff9663'];
-  const skin=egypt?tones.egypt:south||key==='sundiata'?tones.south:
+  const skin=group==='kush'||group==='rifle'?tones.south:egypt?tones.egypt:south||key==='sundiata'?tones.south:
     ['coat','plate','mail'].includes(dress)?tones.light:tones.warm;
-  const metal=egypt||dress==='bronze'||['baiqi','guanyiwu','pachacuti'].includes(key)?hues.bronze:hues.plate;
-  return {key,side,dress,hat,cloth,skin,metal,body:hues[dress]??cloth,general,egypt,native,south};
+  const metal=egypt||dress==='bronze'||['baiqi','guanyiwu','pachacuti'].includes(key)?hues.bronze:
+    native?['#261b25','#48352c','#a9784b']:hues.plate;
+  const body=group==='line' ? (coats[nation]??cloth) : hues[dress]??cloth;
+  return {key,side,dress,hat,cloth,skin,metal,body,general,egypt,native,south,group,weapon};
 }
 
 function head(c,x,y,p){
@@ -79,6 +100,13 @@ function head(c,x,y,p){
     for(let i=0;i<4;i++)line(m[1],x-14,y-15+i*4,x-7,y-14+i*4,2);
     if(hat==='crest')for(let j=-14;j<=10;j+=2)line('#ae3426',x+j,y-31,x+j-3,y-40+Math.round(j*j/28),3);
     if(hat==='visor')line(m[1],x,y-6,x+13,y-6,8);
+  }else if(hat==='dragoon'){
+    oval(ink,x,y-21,17,13);oval(metal[1],x,y-21,15,11);
+    line(shine,x-6,y-27,x+9,y-23,3);
+    line(ink,x+6,y-20,x+20,y-19,4);
+    for(let j=0;j<4;j++)line(hair,x-13-j,y-31,x-21-j,y+5-j,4);
+    line(gold,x-14,y-32,x+6,y-30,5);
+    line(shine,x-12,y-33,x+3,y-32,2);
   }else if(hat==='wrap'){
     oval(ink,x,y-24,18,12);oval(cloth[1],x,y-24,16,10);
     for(let j=0;j<3;j++)line(shine,x-14,y-26+4*j,x+14,y-32+4*j,2);
@@ -87,9 +115,13 @@ function head(c,x,y,p){
     poly(ink,[x-22,y-20],[x-17,y-30],[x-8,y-25],[x+1,y-36],[x+10,y-25],[x+21,y-29],[x+19,y-19]);
   }else if(hat==='shako'||hat==='cap'){
     const top=y-(hat==='cap'?31:40);
-    poly(cloth[0],[x-14,y-19],[x-15,top],[x+12,top],[x+14,y-19]);
-    line(cloth[2],x-12,top+2,x+10,top+2,2);
-    if(hat==='shako')dot(ink,x+7,y-20,12,4);
+    const shako=hat==='shako';
+    poly(shako?ink:cloth[0],[x-14,y-19],[x-16,top],[x+14,top],[x+14,y-19]);
+    line(shako?'#706774':cloth[2],x-12,top+2,x+10,top+2,2);
+    if(shako){
+      dot(ink,x+7,y-20,14,4);dot(gold,x+3,y-32,6,8);dot(shine,x+4,y-31,2,4);
+      oval('#af3433',x-10,top,4,3);
+    }
   }
   if(hat==='cone'||hat==='visor'||hat==='crest'){
     const tone=p.dress==='scale'?p.body:metal;
@@ -102,7 +134,7 @@ function head(c,x,y,p){
   line(ink,x-16,y-18,x+15,y-18,6);
   line(general?gold:cloth[1],x-15,y-19,x+14,y-19,3);
   dot(trim,x+5,y-21,5,5);
-  if(hat==='feather'||p.south||general){
+  if(hat==='feather'||p.south||(general && p.group!=='line')){
     for(let j=0;j<(hat==='feather'?4:1);j++){
       const u=x-10-j*5;
       line(ink,x-8,y-20,u-6,y-38+j*3,6);
@@ -114,7 +146,7 @@ function head(c,x,y,p){
 function body(c,x,y,p,m,mounted){
   const {rod,line,poly,dot,oval}=pen(c);
   const {cloth,skin,dress,egypt,south}=p;
-  const bare=(egypt && p.side==='kemet')||south;
+  const bare=(egypt && (p.side==='kemet'||p.side==='kush'))||south;
   const light=bare||dress==='linen'||p.native;
   const [shade,base,lit]=bare?skin:p.body;
   const hem=mounted?30:46;
@@ -129,7 +161,11 @@ function body(c,x,y,p,m,mounted){
   poly(base,[x-18,y+5],[x-7,y-2],[x+9,y-2],[x+18,y+4],[x+13,y+28],[x-14,y+28]);
   for(let j=0;j<4;j++)line(shade,x-16+j,y+7,x-13+j,y+26,2);
   line(lit,x+13,y+7,x+10,y+25,2);
-  if(['bronze','mail','scale','quilt','cotton'].includes(dress)){
+  if(dress==='cuirass'){
+    poly('#8794a4',[x-15,y+4],[x+14,y+4],[x+16,y+16],[x+10,y+26],[x-10,y+26],[x-16,y+14]);
+    line('#485167',x-10,y+9,x-7,y+23,6);line('#f3f3da',x+7,y+8,x+12,y+14,4);
+    line('#f4d392',x+1,y+6,x+2,y+23,2);
+  }else if(['bronze','mail','scale','quilt','cotton'].includes(dress)){
     const step=dress==='mail'?4:7;
     for(let v=0;v<4;v++)for(let j=-12;j<11;j+=step){
       const u=x+j+(v%2)*2;
@@ -137,7 +173,7 @@ function body(c,x,y,p,m,mounted){
       dot(lit,u+1,y+5+5*v,step-2,2);
     }
   }else if(dress==='coat'){
-    line(shine,x+13,y+4,x-12,y+24,4);
+    line('#fff5d9',x+13,y+4,x-12,y+24,4);
     for(let j=0;j<4;j++)dot(gold,x+6,y+7+j*5,2,2);
   }else if(bare){
     line(skin[0],x-5,y+18,x+8,y+19,2);
@@ -158,6 +194,7 @@ function body(c,x,y,p,m,mounted){
     line(cloth[0],x+s*14,y+3,x,y+10,6);
     line(cloth[2],x+s*14,y+2,x,y+9,3);
     if(p.general)line(gold,x+s*13,y+7,x,y+14,2);
+    if(dress==='coat')line(shine,x+s*14,y+3,x-s*10,y+23,3);
   }
   if(mounted)oval(ink,x+4,y+33,7,3);
 }
@@ -177,6 +214,18 @@ function shield(c,x,y,p,large){
     line(cloth[1],x-w+2,y+h-6,x+w-2,y+h-6,4);
     for(let j=-1;j<=1;j++)for(let k=-8;k<17;k+=6)dot('#ffe4a2',x+j*(w-2),y+k,2,2);
     dot(ink,x-3,y-h+6,7,4);
+  }else if(p.native){
+    if(p.group==='andes'){
+      poly('#7d462b',[x-w,y-h],[x+w,y-h],[x+w-2,y+h-5],[x,y+h],[x-w+1,y+h-5]);
+      for(let j=-1;j<2;j++)for(let k=-2;k<2;k++)dot((k+j)%2?shine:cloth[1],x+j*8-4,y+k*8,8,8);
+    }else{
+      oval(ink,x,y,19,20);oval(wood,x,y,17,18);oval('#e3af53',x,y,15,16);
+      for(const s of [-1,1]){
+        line(cloth[1],x+s*12,y,x,y-10,4);line(cloth[1],x+s*12,y,x,y+10,4);
+      }
+      oval(ink,x,y,5);oval(cloth[2],x,y,3);
+      if(p.group==='mexico')for(let j=-2;j<=2;j++)line(j%2?cloth[1]:shine,x+j*5,y+17-Math.abs(j)*2,x+j*6,y+27-Math.abs(j)*3,4);
+    }
   }else if(p.south){
     oval(ink,x,y,15,30);oval('#f4deb2',x,y,13,28);
     for(let j=-3;j<=3;j++)line('#603e30',x-9,y+j*5,x+9,y+j*5,3);
@@ -199,14 +248,26 @@ export function foot(r,p,d,a,i,m,portrait){
   if(d===6){c.translate(128,0);c.scale(-1,1);}
   if(a===5)c.globalAlpha=1-i*.11;
   const x=56+(m.lean||0),y=43+(m.bob||0),go=m.reach||0;
-  const {cloth,skin,metal}=p;
+  const {cloth,skin,metal,weapon}=p;
   const arm=(s,u,v)=>{
-    rod(x+s*15,y+8,x+s*21,y+19,10,p.egypt||p.south?skin[1]:cloth[1]);
+    rod(x+s*15,y+8,x+s*21,y+19,10,p.egypt||p.south?skin[1]:p.group==='line'?p.body[1]:cloth[1]);
     rod(x+s*21,y+19,u,v,7,skin[1]);
     oval(ink,u,v,5);oval(skin[1],u,v,4);
   };
   oval('#241c2b55',57,114,35,4);
-  if(r.type==='archer'){
+  if(weapon==='square'||weapon==='guard'){
+    // 보병 방진의 옆줄을 총검과 군모로 나타낸다. 실제 이동을 막는 지형은 아니다.
+    for(let j=0;j<2;j++){
+      const xx=x-27-j*10,yy=y+10+j*10;
+      rod(xx,yy+26,xx+16,yy-14,4);
+      rod(xx+16,yy-14,xx+21,yy-28,2,metal[2]);
+      oval(ink,xx,yy-3,9,9);oval(skin[1],xx+2,yy-3,6,6);
+      dot(ink,xx-9,yy-23,18,17);dot(gold,xx+3,yy-17,3,5);
+      poly(p.body[1],[xx-9,yy+3],[xx+5,yy+3],[xx+11,yy+26],[xx-8,yy+30]);
+      line(shine,xx+5,yy+6,xx-7,yy+20,3);
+    }
+  }
+  if(r.type==='archer' && (!weapon||weapon==='bow')){
     rod(x-15,y+20,x-29,y-17,9,wood);
     for(let j=0;j<3;j++)line(shine,x-30+j*4,y-16,x-35+j*4,y-28,2);
   }
@@ -221,7 +282,39 @@ export function foot(r,p,d,a,i,m,portrait){
   if(r.id==='white')line(shine,x-12,y+6,x+12,y+20,4);
   if(r.id==='samurai')for(const s of [-1,1])line(gold,x+4+s*8,y-25,x+4+s*21,y-38,4);
   const u=x+25+go*6,v=y+21-(m.cheer||0)*17;
-  if(r.type==='archer' && r.id!=='cross'){
+  if(weapon==='sling'){
+    // 한 손에 돌을 쥐고 뒷손으로 끈을 놓는다.
+    const sx=x+18+go*16,sy=y+6-go*7,tx=sx-38+go*67,ty=sy-33+go*30;
+    arm(1,sx,sy);arm(-1,x-21,y+21);
+    for(const n of [-1,1]){
+      line(ink,sx,sy,tx,ty+3*n,4);
+      line('#ffe0a4',sx,sy,tx,ty+3*n,2);
+    }
+    oval(ink,tx,ty,7,5);oval(wood,tx,ty,5,3);
+    if(!m.release)oval('#959aa3',tx,ty-2,4,4);
+    poly('#aa6038',[x-29,y+23],[x-13,y+21],[x-12,y+37],[x-28,y+38]);
+  }else if(['musket','bayonet','guard','square','cross'].includes(weapon)){
+    const cross=weapon==='cross',blade=weapon==='square'||weapon==='bayonet';
+    const end=x+39+go*8,z=v-(cross?9:25)+go*(cross?7:23),sx=x-21+go*6,sy=v+11-go*9;
+    arm(-1,x-7,sy-5);arm(1,x+18,z+7);
+    rod(sx,sy,end,z,7);
+    if(cross){
+      for(const s of [-1,1]){
+        rod(end,z,end-9+3*s,z+18*s,3);
+        line(shine,end-9+3*s,z+18*s,x+6,v+1);
+      }
+      if(!m.release)rod(x+6,v+1,end+5,z-2,2);
+    }else{
+      rod(x+4,sy+(z-sy)*.46-3,end+5,z-5,4,metal[1]);
+      dot(gold,x+4,sy+(z-sy)*.46,5,4);
+      if(blade){
+        rod(end+1,z-2,end+14,z-15+go*12,3,metal[2]);
+        line(shine,end+2,z-3,end+15,z-16+go*12,2);
+      }
+      if(r.id==='guard')dot(gold,x+7,y-37,5,6);
+    }
+    m.origin?.(c,end+5,z-5);
+  }else if(r.type==='archer' && r.id!=='cross'){
     const pull=18*(m.pull||0);
     arm(1,u,v);arm(-1,u-16-pull,v);
     for(const s of [-1,1]){
@@ -252,7 +345,7 @@ export function foot(r,p,d,a,i,m,portrait){
       line('#fff0c3',x-23,y+23,x-14,y+32,5);
     }
   }else{
-    const spear=r.type==='spear'||r.id==='javelin'||p.south;
+    const spear=r.type==='spear'||r.id==='javelin'||p.south||['scout','pike','spear'].includes(weapon);
     const tip=Math.min(119,u+10+19*go-(m.windup||0)*14),top=v-(spear?46:36)+go*32;
     m.origin?.(c,tip,top);
     arm(1,u,v);
@@ -262,10 +355,13 @@ export function foot(r,p,d,a,i,m,portrait){
       if(['phalanx','white','javelin'].includes(r.id))line(r.id==='white'?shine:cloth[1],tip,top+8,tip-16,top+4,4);
     }else if(p.native){
       rod(u,v,tip,top,8);
-      if(p.key==='itzcoatl')for(let j=0;j<5;j++){
+      if(weapon==='mac')for(let j=0;j<5;j++){
         const px=tip+(u-tip)*j/6,py=top+(v-top)*j/6;
         for(const s of [-1,1])dot('#16212b',px+s*6-2,py,5,4);
-      }else oval('#ac6335',tip,top,9);
+      }else if(weapon==='mace'){
+        for(let j=0;j<6;j++)rod(tip,top,tip+10*Math.sin(j*Math.PI/3),top+10*Math.cos(j*Math.PI/3),4,'#bc7536');
+        oval('#fcc460',tip,top,6);
+      }else oval('#884526',tip,top,9);
     }else{
       rod(u,v,tip,top,6,metal[1]);line(metal[2],u,v-4,tip,top,2);
       if(r.type==='mountain')poly(metal[1],[tip-5,top],[tip+9,top-6],[tip+12,top+9],[tip,top+12]);
@@ -273,16 +369,27 @@ export function foot(r,p,d,a,i,m,portrait){
     }
     const sx=x-18+Math.round((m.guardUp||0)*16),sy=y+28-(m.guardUp||0)*12;
     arm(-1,sx,sy);
-    if(p.dress!=='coat'||r.type==='shield')shield(c,sx,sy,p,r.type==='shield'||r.id==='legion');
+    if(!['pike','scout'].includes(weapon)&&(p.dress!=='coat'||r.type==='shield'))shield(c,sx,sy,p,r.type==='shield'||r.id==='legion');
   }
   return canvas;
 }
 
 export function periodFrame(r,p,d,a,i){
-  const mounted=['cavalry','horsearcher'].includes(r.type);
+  const mounted=p.weapon!=='scout' && ['cavalry','horsearcher'].includes(r.type);
   const m=pose(a,i,mounted?1:0);
+  if(p.weapon==='canoe')return canoe(p,d,a,i,m);
+  if(p.weapon==='brig')return vehicle({type:'gunboat',id:'sea-gunboat',afloat:true,standard:p.cloth[1]},d,a,i,m);
+  if(r.type==='cannon'){
+    return vehicle({type:'cannon',id:'cannon',hub:p.cloth[1]},d,a,i,m,(c,x,y)=>{
+      c.save();c.translate(x,y);c.scale(d===6?-.65:.65,.65);
+      body(c,0,-22,p,m,true);head(c,2,-22,p);
+      const {rod,oval}=pen(c);
+      rod(-14,2,-23,-45,3);oval(ink,-23,-45,6);
+      c.restore();
+    });
+  }
   if(r.type==='chariot'||r.type==='elephant'){
-    if(p.side==='herd')return vehicle(r,d,a,i,m,()=>{});
+    if(p.side==='herd')return vehicle({...r,wild:true},d,a,i,m,()=>{});
     return vehicle({...r,standard:p.cloth[1],hub:p.metal[1]},d,a,i,m,(c,x,y)=>{
       c.save();c.translate(x,y);c.scale(d===6?-.55:.55,.55);
       body(c,0,-24,p,m,true);head(c,2,-24,p);
@@ -296,10 +403,32 @@ export function periodFrame(r,p,d,a,i){
     });
   }
   if(mounted)return soldier(r,d,a,i,m,style=>{
-    style.heavy=['heavy','gaema','tiger'].includes(r.id)||p.dress==='plate';
+    style.heavy=p.group!=='line' && (['heavy','gaema','tiger'].includes(r.id)||p.dress==='plate');
+    if(['sabre','cuirass','lance','horse'].includes(p.weapon)){
+      style.weapon=(c,x,y)=>{
+        const {line,rod,oval}=pen(c);
+        const go=m.reach||0;
+        const u=x+23-go*2,v=y+19-go*9-(m.cheer||0)*13;
+        const tip=Math.min(123,u+13+go*25),top=Math.max(5,v-44+go*47);
+        // 총기 시대의 기병은 방패로 가슴과 고삐를 가리지 않는다.
+        rod(x-14,y+6,x-18,y+23,8,p.body[1]);
+        rod(x-18,y+23,x+12,y+29,5,p.body[0]);
+        rod(x+12,y+8,u,v,7,p.body[1]);
+        if(p.weapon==='lance'||p.weapon==='horse'){
+          rod(u-14,v+32,tip,top,3);
+          rod(tip-2,top+7,tip,top,4,p.metal[2]);
+          if(p.weapon==='lance')line('#bc4335',tip-2,top+10,tip-19,top+6,5);
+        }else{
+          rod(u,v,tip,top,4,p.metal[1]);
+          line(shine,u+1,v-3,tip+1,top,2);
+          line(gold,u-6,v-6,u+6,v-3,3);
+        }
+        oval(ink,u,v,5);oval('#edc490',u,v,3);
+      };
+    }
     style.body=(c,t,v,x,y)=>body(c,x,y,p,m,true);
     style.face=(c,x,y)=>head(c,x,y,p);
-    if(!r.branch)style.helmet=null;
+    if(!r.branch||p.group==='line')style.helmet=null;
     style.plume=false;style.lightKit=true;
   });
   return foot(r,p,d,a,i,m);

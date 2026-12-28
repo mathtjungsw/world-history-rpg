@@ -4,6 +4,7 @@ import { advantage } from '../battle/combat.js';
 import { musterOf, recommended } from '../battle/muster.js';
 import { TYPES } from '../battle/rules.js';
 import { createUnit, shipIn } from '../battle/state.js';
+import { equipmentGuide } from './equipment-guide.js';
 import { makeCard } from './officer-card.js';
 
 // 일반 공격의 병과 보정만 비교한다. 같은 병과의 적은 한 번만 표시한다.
@@ -152,6 +153,9 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
       const visitors = new Set(muster.choose.filter(p => p.guest).map(p => p.officer));
       const suggested = new Set(recommended(data, officers));
       const foes = data.units.filter(p => p.side !== own).map(p => createUnit(p, officers, {}, shipIn(data,p)));
+      enemy.parentElement.querySelector('.equipment-guide')?.remove();
+      const guide = equipmentGuide(data,[...fixed,...units.filter(u=>!visitors.has(u.officer))],foes);
+      if (guide) enemy.after(guide);
       const levels = foes.map(u => u.level);
       const counts = new Map();
       for (const foe of foes) {

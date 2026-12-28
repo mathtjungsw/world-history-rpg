@@ -339,7 +339,11 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
   if (key==='crossing') guards.push(['archer',8,4],['cavalry',4,5]);
   if (key==='kalka') guards.push(['spear',8,5]);
   if (key==='convoy') guards.push(['kwaeseon',5,5]);
-  const enemyUnits = foes(foe,level,{frigate:'프리깃',gunboat:'포함',chariot:'전차',cannon:'포병',quinquereme:'오단노선',trireme:'삼단노선',cavalry:'기병',horsearcher:'궁기병',musket:'총병',infantry:'보병',spear:'창병',archer:id==='tupacInca'?'돌팔매병':'궁병',nuseon:'전선',kwaeseon:'쾌선'},guards);
+  // 규칙용 병과는 유지하며 일반 부대의 화면 이름을 실제 장비와 맞춘다.
+  const firearm = ['peterI','charlesXII','garibaldi','savoyE','samori','menelikII','tipu'].includes(id) && foe!=='osman';
+  const crossbow = ['cuauhtemoc','lautaro'].includes(id) || key==='ep178x2';
+  const archerName = id==='tupacInca'?'돌팔매병':firearm?'총병':crossbow?'석궁병':'궁병';
+  const enemyUnits = foes(foe,level,{frigate:'프리깃',gunboat:'포함',chariot:'전차',cannon:'포병',quinquereme:'오단노선',trireme:'삼단노선',cavalry:'기병',horsearcher:'궁기병',musket:'총병',infantry:'보병',spear:firearm&&!['charlesXII','peterI','menelikII','samori'].includes(id)?'총검 보병':'창병',archer:archerName,nuseon:'전선',kwaeseon:'쾌선'},guards);
   const [{id:first},{id:second}] = enemyUnits;
   const goals = {
     pair:[leader+' 및 선봉대 격파',beat(first,second)],

@@ -12,6 +12,11 @@ export const pilots={
  ganggamchan:'자주색 겉옷과 옥 장식 관모',
  guanyiwu:'황토색 겉옷과 높은 갈색 관',
  abumuslim:'검은 겉옷과 청록색 허리띠, 두건',
+ lijingTang:'짙은 남색 겉옷과 뒤로 늘어진 검은 복두',
+ gwonyul:'흉배가 달린 붉은 관복과 양옆으로 뻗은 사모',
+ gimchunchu:'자줏빛 겉옷과 금빛 날개 모양 관 꾸미개',
+ luxun:'청색 겉옷과 뒤로 접은 붉은 두건',
+ simayi:'먹빛 겉옷과 높은 검은 관, 잿빛 턱수염',
  guanyu:'붉은 뺨과 길게 갈라지는 수염, 뒤로 묶은 녹색 두건',
  yisunsin:'붉은 술이 달린 투구와 목가리개, 짧은 수염',
  napoleon:'양끝이 올라간 검은 이각모와 삼색 장식, 짙은 옆머리',
@@ -59,15 +64,16 @@ function profile(c,h,x,y,m,action,i){
  if(action===4&&i>=1&&i<4)line(black,5,-9,10,-8,2)
  else{dot(ink,4,-11,7,4);dot(shine,5,-10,3,2);dot(ink,8,-10,2,3);dot(skin[2],4,-8,2)}
  if(model){details(c,h.id,model,wind);c.restore();return}
- if(g||z||yi||robes[h.id]){
-  const end=g?23:robes[h.id]?13:8
+ if(g||z||yi||(robes[h.id]&&h.id!=='luxun')){
+  const end=g?23:h.id==='gimchunchu'?6:robes[h.id]?13:8
+  const beard=h.id==='gwonyul'?'#a7a2a1':h.id==='simayi'||h.id==='lijingTang'?'#554f5c':black
   if(z){
    poly(black,[3,-2],[11,-1],[9,6],[5+wind,16],[6,7])
    line(glint,7,1,7,7)
   }else{
-  poly(black,[-3,-6],[1,-3],[7,-1],[11,-3],[11,5],[6+wind,end],[4+wind,end-4],[1+wind,end-2],[-1,5])
-  line(hair,1,0,4+wind,end-6,3);line(glint,1,0,2,5)
-  line(hair,8,2,6+wind,end-5,2)
+  poly(beard,[-3,-6],[1,-3],[7,-1],[11,-3],[11,5],[6+wind,end],[4+wind,end-4],[1+wind,end-2],[-1,5])
+  line(beard===black?hair:beard,1,0,4+wind,end-6,3);line(glint,1,0,2,5)
+  line(beard===black?hair:'#d1c7ba',8,2,6+wind,end-5,2)
   }
   line(ink,10,-5,3,-3,2);line(ink,4,-4,0,0,2)
   dot(skin[1],8,-2,3)
@@ -92,6 +98,33 @@ function profile(c,h,x,y,m,action,i){
   for(let j=0;j<3;j++)line('#656073',-13,-17-j*3,11,-14-j*3,2)
   line(ink,-13,-13,12,-16,4);line('#51a398',-13,-14,11,-17,2)
   poly('#313043',[-14,-17],[-10,-14],[-11,4],[-17,6])
+ }else if(h.id==='lijingTang'){
+  poly(black,[-11,-19],[-20,-15],[-24,5+wind],[-19,1+wind],[-15,-11])
+  poly('#29293e',[-14,-15],[-12,-23],[-8,-27],[1,-26],[7,-26],[11,-22],[13,-15])
+  line(glint,-10,-21,-6,-24,3);line(glint,2,-24,7,-23,2)
+  line(black,-13,-15,12,-16,4);line('#838397',-11,-17,10,-18)
+ }else if(h.id==='gwonyul'){
+  oval(ink,-19,-17,11,3);line(glint,-27,-18,-14,-17,2)
+  poly(black,[-14,-14],[-12,-22],[-7,-23],[-6,-30],[3,-31],[7,-29],[9,-22],[13,-20],[13,-14])
+  line(glint,-4,-28,-4,-22,3);line(glint,-10,-20,9,-21,2)
+ }else if(h.id==='gimchunchu'){
+  poly('#87395e',[-13,-15],[-9,-23],[-2,-30],[7,-27],[12,-16])
+  for(const x of [-8,0]){
+   poly(gold,[x+2,-17],[x-10,-23],[x-13,-32],[x-4,-28],[x+3,-23])
+   line(shine,x-10,-29,x,-20,2)
+  }
+  line(ink,-14,-15,12,-16,5);line(gold,-14,-15,12,-16,3)
+  oval('#267369',6,-16,2)
+ }else if(h.id==='luxun'){
+  poly('#822e47',[-12,-19],[-25,-13],[-20,2+wind],[-15,-4+wind],[-15,-12])
+  poly('#ad3946',[-14,-15],[-13,-23],[-7,-28],[6,-27],[12,-22],[13,-15])
+  line('#eb9367',-11,-22,-5,-25,2);line('#582039',-12,-19,12,-16,3)
+  line('#f1a16a',-11,-16,12,-15,2)
+ }else if(h.id==='simayi'){
+  poly(black,[-13,-15],[-11,-29],[-7,-32],[7,-31],[12,-15])
+  for(let j=-7;j<=5;j+=5)line(glint,j,-28,j+1,-18,2)
+  line(ink,-14,-15,12,-16,5);line('#b2b0c4',-14,-15,12,-16,2)
+  line('#82819a',-17,-24,12,-25,2)
  }else if(robes[h.id]){
   const high=h.id==='guanyiwu',wing=h.id==='ganggamchan'
   if(wing)poly(ink,[-11,-17],[-26,-24],[-27,-20],[-11,-14])

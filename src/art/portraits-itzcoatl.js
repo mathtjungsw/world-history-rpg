@@ -175,6 +175,11 @@ const lady = (more) => person({ skin: T, frame: [19, 73, 10], brow: -0.2, open: 
 
 export const ITZCOATL = {
   // 멕시카
+  cuauhtemoc: person({skin:T,frame:[19,73,10],open:5,brow:1.4,nose:13,wear:tilma(Q,W,mosaic),hat:diadem({ink:Q}),over:blade}),
+  cuauhtemocGuard: person({skin:T,frame:[22,74,13],open:3,brow:2,thick:3,wear:cotton(R),hat:cottonHat({inks:[W,Q,W]}),over:buckler(Q)}),
+  cuauhtemocBow: person({skin:T,frame:[20,72,9],open:4,brow:1.3,wear:cotton(Q),hat:knot({band:R,ears:F}),over:bow}),
+  cuauhtemocScout: person({skin:T,frame:[18,73,10],open:5,brow:1.1,wear:tilma(W,Q),hat:knot({inks:[Q,F],band:W})}),
+  cuauhtemocAid: person({skin:T,frame:[21,75,11],open:3,brow:0.5,wear:tilma(Q,W),hat:knot({hair:S,band:Q}),over:basket(greens)}),
   itzcoatl: person({ skin: T, frame: [21, 76, 12], brow: 1.1, open: 4, thick: 3, mouth: 'calm', nose: 14, under: drumBack, wear: feathered(R), hat: both(both(diadem({ inks: [F, F, F, F, F], cap: R }), noseBar()), labret()), over: blade }),
   tlacaelelIz: person({ skin: T, frame: [20, 75, 11], brow: 1.4, open: 4, thick: 3, mouth: 'smile', nose: 14, wear: feathered(D, G), hat: both(eagle({ inks: [Q, F, W, F, Q] }), stripes(R)), over: buckler() }),
   moctezumaIz: person({ skin: T, frame: [20, 74, 11], brow: 0.6, open: 5, thick: 3, mouth: 'calm', nose: 13, wear: both(tilma(Q, R, mosaic), jade()), hat: both(knot({ inks: [F, Y, F], band: R }), labret(Q)), over: bow }),

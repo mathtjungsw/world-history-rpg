@@ -211,13 +211,13 @@ export const book = chronicle({
     "hill",
     "hold",
     "연합군",
-    "이틀 뒤 워털루에서 네 원수는 웰링턴의 군대가 물러난다고 여겼다. 추격하려고 기병을 이끌고 비탈을 오르자 네모나게 늘어선 보병의 총검이 보였다.",
-    "나도 보고 있다. 보병은 대체 어디까지 왔나?",
+    "이틀 뒤 워털루에서 네 원수는 연합군이 물러난다고 여겼다. 흉갑기병이 젖은 비탈을 오르자 능선 너머로 보병 방진이 나타났다. 네모난 대열의 사방에 총검이 돋아 있었다.",
+    "포대까지 갔던 기병이 돌아올 길은 남겨 둬. 우리 보병은 어디까지 왔나?",
     "말머리를 돌려 다시 모여라!",
     [
       [
         "neyBow",
-        "말들이 방진 앞에서 멈춥니다!"
+        "포대를 지키는 총병들이 방진 앞에서 쏩니다. 말들이 멈춰 섰습니다!"
       ]
     ]
   ]
@@ -227,3 +227,18 @@ export const book = chronicle({
   "오늘은 내가 마지막 줄에 서는구나.",
   "뒤를 돌아본 병사가 마침내 빈 길만 보았다."
 ]);
+
+// 고정 병과와 저장된 부대 ID는 유지한다. 워털루의 포대 엄호 총병은 대포를 쏘는 부대가 아니다.
+const waterlooUnits = {
+  'spear-1': '보병 방진', 'spear-2': '보병 방진',
+  'infantry-2': '전열보병', 'archer-1': '포대 엄호 총병',
+};
+for (const { id, battle } of book.steps) {
+  if (!battle) continue;
+  for (const unit of battle.units) {
+    if (unit.side !== battle.sides[1]) continue;
+    if (id === 'ep165x11' && waterlooUnits[unit.id]) unit.name = waterlooUnits[unit.id];
+    else if (unit.officer === 'soldierArcher') unit.name = '총병';
+    else if (unit.officer === 'soldierSpear' && unit.name === '창병') unit.name = '총검 보병';
+  }
+}

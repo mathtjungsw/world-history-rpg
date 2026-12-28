@@ -971,6 +971,18 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
   padding:12px; color:#f2f3f7; text-wrap:wrap; overflow-wrap:anywhere;
 }
 #muster .officer canvas { border-color:#8a795d; }
+.equipment-guide { margin:10px 0; border:1px solid #52647c; background:#172339; border-radius:9px; text-align:left; }
+.equipment-guide summary { cursor:pointer; color:#ffe0a6; font-weight:bold; padding:13px; }
+.equipment-guide p { padding:0 12px; color:#d4e1ef; font-size:14px; line-height:1.55; margin:0 0 12px; }
+.equipment-guide .kit-key { font-size:13px; color:#b1c6e0; padding-top:8px; border-top:1px solid #344763; }
+.equipment-guide h3 { margin:12px 12px 6px; font-size:15px; color:#87dcff; }
+.equipment-guide h3:nth-of-type(2) { color:#ffab96; }
+.equipment-guide > div { display:grid; gap:6px; padding:0 9px 9px; grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr)); }
+.equipment-guide figure { margin:0; border-radius:6px; padding:5px 4px 9px; background:#23344b; text-align:center; font-size:14px; line-height:1.4; overflow-wrap:anywhere; word-break:keep-all; }
+.equipment-guide canvas { display:block; width:min(104px,100%); height:auto; margin:0 auto 6px; image-rendering:pixelated; background:radial-gradient(ellipse at bottom,#798060,#425046 85%); border-radius:5px; }
+.equipment-guide small { display:block; color:#c3d7df; font-size:13px; margin-top:4px; }
+.equipment-guide .kit-type { color:#e5ca98; }
+@media(max-width:560px) { .equipment-guide > div { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 #muster .officer em { position:absolute; top:10px; right:10px; font-size:12px; }
 #muster .officer strong { display:inline-block; max-width:calc(100% - 52px); color:#ffe5ae; }
 #muster .officer small { margin-top:3px; }

@@ -1,7 +1,7 @@
 import {pen,ink,gold,shine} from '../c7/pen.js'
 const hairColors={
  black:['#211b29','#534053'],grey:['#555160','#bcb4ae'],white:['#b9b8bb','#fff7d6'],
- brown:['#623628','#b87744'],blond:['#ab672c','#f7cc66']
+ brown:['#623628','#b87744'],blond:['#ab672c','#f7cc66'],copper:['#803923','#d78244']
 }
 export const complexions={
  fair:['#904334','#d8885e','#ffbc87','#ffe4b5'],tan:['#793738','#bc6940','#ef9752','#ffd39a'],
@@ -46,7 +46,43 @@ export function details(c,id,model,wind){
   line(ink,10,-4,1,-2,4);line(hair,11,-4,tip,-2,2);line(light,9,-5,3,-4)
   if(beard==='moustache')line(hair,0,-3,-3,1,3)
  }
- if(['helm','cheek','tails','veil','wing','horn'].includes(hat)){
+ if(hat==='kabuto'){
+  poly(k,[-13,-18],[-5,-15],[-7,1],[-23,3],[-18,-6])
+  for(let j=0;j<4;j++)line('#d08058',-15-j,-12+j*4,-8,-12+j*4,2)
+  poly(k,[-16,-16],[-12,-24],[-6,-27],[5,-27],[12,-21],[14,-16])
+  line('#798cc5',-13,-20,-6,-25,2);line(ink,-17,-16,17,-16,5)
+  line('#738cc3',-15,-17,15,-17,2)
+  oval(ink,5,-25,8);oval(gold,5,-25,7);oval(k,5,-25,4)
+  line(shine,1,-29,5,-31,2)
+ }else if(hat==='kush'||hat==='nemes'){
+  if(hat==='nemes'){
+   poly(k,[-18,-17],[-17,-27],[-9,-30],[9,-30],[16,-15],[-5,-15],[-9,11],[-18,8],[-17,-4],[-23,-8])
+   for(let j=-26;j<=-18;j+=4)line(gold,-15,j,11,j,2)
+   for(let j=-12;j<=7;j+=4)line(gold,-17,j,-9,j+1,2)
+  }else{
+   oval(ink,0,-20,15,10);oval(k,0,-20,14,9)
+   line('#77a3c4',-10,-24,-4,-27,2)
+   poly(k,[-13,-17],[-19,-11],[-18,1+wind],[-14,-4])
+  }
+  band(-15,gold)
+  for(const u of hat==='kush'?[2,10]:[7]){
+   line(ink,u,-15,u,-23,5);line(gold,u,-15,u,-23,3)
+   oval(ink,u,-23,4,5);oval(gold,u,-23,3,4);oval(red,u,-23,1,2);dot(shine,u-1,-26,2)
+  }
+ }else if(hat==='diadem'||hat==='woven'){
+  const end=hat==='woven'?14:3
+  poly(hair,[-15,end+wind],[-16,-19],[-11,-23],[6,-23],[12,-15],[-7,-14],[-8,end-4+wind])
+  for(const x of [-14,-11])line(light,x,-12,x+1,end-5+wind,2)
+  if(hat==='diadem'){
+   poly(k,[-15,-17],[-8,-20],[0,-22],[6,-32],[11,-22],[15,-19],[14,-15],[-15,-14])
+   for(let x=-12;x<11;x+=5)dot('#58d7c9',x,-18,3,2)
+   line(gold,-14,-14,14,-15,2);jewel(6,-21)
+   oval(ink,-5,-5,5);oval(k,-5,-5,4);oval(gold,-5,-5,2)
+  }else{
+   band(-16,k)
+   for(let x=-12;x<=12;x+=6)line(shine,x,-15,x+2,-18,2)
+  }
+ }else if(['helm','cheek','tails','veil','wing','horn'].includes(hat)){
   const edge=['yuefei','huoqubing','charles5'].includes(id)?silver:gold
   if(hat==='helm'&&!['yangsu','wanggeon','gyeonhwon'].includes(id))plume(id==='huoqubing'?'#3280a1':red)
   if(hat==='cheek'&&id==='hannibal')plume('#882829')
@@ -91,6 +127,10 @@ export function details(c,id,model,wind){
   }else if(hat==='knot'){
    oval(ink,-4,-25,6,7);oval(hair,-4,-25,5,6)
    line(gold,-9,-22,1,-22,2);line(light,-11,-13,-5,-20,2)
+   if(id==='quangTrung'){
+    poly(k,[-9,-22],[-21,-24],[-17,-19+wind],[-8,-19])
+    line(k,-11,-21,1,-21,4);line(shine,-9,-22,0,-22)
+   }
   }else{
    if(hat==='queue'||id==='surena'){
     poly(hair,[-14,-9],[-20,3+wind],[-13,6+wind],[-9,-6]);dot(ink,-17,-5,7,4)
@@ -116,6 +156,18 @@ export function details(c,id,model,wind){
    }
    if(hat==='band'){band(-16,k);jewel(6,-17,id==='surena'?k:red)}
    if(hat==='curl')for(let j=-2;j<=2;j++)oval(hair,3*j,-22,4)
+   if(id==='antonius'){
+    for(let j=0;j<3;j++)line(light,j*4-2,-22,j*4+1,-17,2)
+    line(hair,-10,-12,-7,-5,3)
+   }else if(id==='savoyE'){
+    for(let j=0;j<4;j++){
+     const x=-14-j,y=-12+6*j
+     oval(ink,x,y,6);oval(hair,x,y,5);oval(light,x+1,y,3);oval(hair,x+1,y+1,2)
+    }
+   }else if(id==='ney'){
+    poly(hair,[-9,-14],[0,-16],[1,-9],[-1,-2],[-5,-4],[-5,-10])
+    line(light,-4,-12,-3,-5,2);line(light,2,-23,9,-21,2)
+   }
   }
  }else if(hat==='wrap'||hat==='fur'){
   if(['nurhaci','xiuge'].includes(id))plume(red)

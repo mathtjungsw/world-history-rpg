@@ -114,7 +114,7 @@ export function vehicle(r,d,a,i,m,commander=null){
     }
    }
   }
-  flag(-22,Math.min(59,kind==='tower'?34+tiers*9:43),r.type==='healer'?'#36845b':r.type==='strategist'?blue:red)
+  flag(-22,Math.min(59,kind==='tower'?34+tiers*9:43),r.standard??(r.type==='healer'?'#36845b':r.type==='strategist'?blue:red))
   if(r.type==='nuseon')flag(16,49,gold)
   if(r.type==='healer'||r.type==='strategist'){
    const [u,b]=pt(0,0,33)
@@ -138,15 +138,18 @@ export function vehicle(r,d,a,i,m,commander=null){
      oval('#484557',x+k*17,y,8,14)
      line(shine,x+k*7,y+10,x+k*12+8*s,y+22-go*12,4)
     }
-    rim(x-10,y-17,20,12,id==='tusk'?gold:red);dot(ink,x+6*s,y,4,3)
+    if(!r.wild)rim(x-10,y-17,20,12,id==='tusk'?gold:red);
+    dot(ink,x+6*s,y,4,3)
     line(ink,x,y+5,x+10*s,y+20,10);line(skin,x,y+5,x+10*s,y+20,8)
     line(skin,x+10*s,y+20,x+21*s,y+19-go*20,6)
    }
    if(v<0)head()
    oval(ink,59,75,34,25);oval(skin,59,74,33,24)
-   rim(36,55,42,28,id==='tusk'?red:blue)
-   box(-5,18,14,20,11,id==='tusk'?gold:wood)
-   crew(-4,0,31,red);flag(commander?-26:-19,61,r.standard??(id==='tusk'?gold:blue))
+   if(!r.wild){
+    rim(36,55,42,28,id==='tusk'?red:blue)
+    box(-5,18,14,20,11,id==='tusk'?gold:wood)
+    crew(-4,0,31,red);flag(commander?-26:-19,61,r.standard??(id==='tusk'?gold:blue))
+   }
    if(v>=0)head()
   }else{
    const side=s<0?1:-1

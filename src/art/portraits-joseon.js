@@ -88,13 +88,13 @@ export function monk(p, team) {
 }
 
 export const JOSEON = {
-  gwonyul(p,team) {
-    studded(p,team);
+  gwonyul(p) {
+    court(p,INK.rome);
     head(p,INK.skin,{wide:23,chin:77,jaw:13});
     features(p,INK.skin,{brow:0.9,open:3,thick:3,nose:14});
     goatee(p,INK.silver,14);
     moustache(p,5);
-    joseonHelmet(p,INK.rome,INK.iron);
+    samo(p);
   },
   gwonyulGuard(p,team) {
     studded(p,team);

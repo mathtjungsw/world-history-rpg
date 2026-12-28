@@ -104,12 +104,12 @@ export function promoted(unit,d=2,a=0,i=0){
     }
    }
   }
-  if(kind==='legion'||kind==='woven'){
+  if(kind==='legion'||(kind==='woven' && ['m','t','c'].includes(h.weapon))){
    // Follow the forward displacement of the shield in the guard animation.
    finish=()=>{
-    const roman=kind==='legion',round=h.weapon==='m',guard=m.guardUp||0
-    const u=Math.round(roman?-22.5+13*guard:-22+14*guard)
-    const v=Math.round(roman?27-9*guard:21-10*guard)
+    const roman=kind==='legion',round=h.weapon==='m'||h.weapon==='t',guard=m.guardUp||0
+    const u=Math.round(roman?-22.5+13*guard:-22+16*guard)
+    const v=Math.round(roman?27-9*guard:28-12*guard)
     const edge=roman?trim:elite?'#ffc253':'#6ae6d1'
     if(round){
      for(let j=0;j<24;j++){

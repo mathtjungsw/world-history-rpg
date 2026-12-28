@@ -45,7 +45,7 @@ import { CHANDRAGUPTA } from './portraits-chandragupta.js';
 import { CHARLEMAGNE } from './portraits-charlemagne.js';
 import { ZHUYUANZHANG } from './portraits-zhuyuanzhang.js';
 import { SUNDIATA } from './portraits-sundiata.js';
-import { PACHACUTI } from './portraits-pachacuti.js';
+import { PACHACUTI, bob as looseHair } from './portraits-pachacuti.js';
 import { ITZCOATL } from './portraits-itzcoatl.js';
 import { BAIBARS } from './portraits-baibars.js';
 import { GUSTAV } from './portraits-gustav.js';
@@ -72,7 +72,7 @@ import { KRISHNADEVARAYA } from './portraits-krishnadevaraya.js';
 import { YANGSU } from './portraits-yangsu.js';
 import { GWANGGAETO } from './portraits-gwanggaeto.js';
 import { VERCINGETORIX } from './portraits-vercingetorix.js';
-import { SALADIN } from './portraits-saladin.js';
+import { SALADIN, bow as portraitBow } from './portraits-saladin.js';
 import { WEST } from './portraits-west.js';
 import { flat } from './terrain.js';
 
@@ -844,17 +844,37 @@ for (const [i,[hero,width,jaw,eyes]] of campaignFaces.entries()) {
   }
 }
 
+// 라우타로 편의 직물과 배색은 게임용이다. 멕시카의 관과 귀 장식은 쓰지 않는다.
+for (const [rank,suffix] of ['', 'Guard', 'Bow', 'Scout', 'Aid'].entries()) {
+  const band = [INK.rome,INK.leaf,INK.sand,INK.night,INK.cream][rank];
+  const cloth = [INK.night,INK.adobe,INK.leaf,INK.sand,INK.night][rank];
+  const stitch = (x,y) => Math.floor(x + y * .3) % 5 === 0 ? -1 : 0;
+  ALL['lautaro'+suffix] = campaignPerson({
+    skin:INK.tan,frame:[20+rank%3,72+rank,10+rank%4],open:rank===4?3:5,
+    brow:1.6-rank*.24,thick:rank===1?3:2,nose:11+rank%3,
+    under:rank===2?portraitBow:null,
+    wear(p) {
+      p.paint(curve([[1,104],[8,83],[32,73],[64,73],[88,83],[95,104]]),cloth,{tone:.6,detail:stitch});
+      for (const side of [-1,1]) {
+        p.paint(limb(48+side*22,76,5,48+side*12,101,5),band,{tone:.4,detail:stitch});
+        for (let j=0;j<3;j++) p.line(INK.cream,4,48+side*(22-3*j),80+8*j,48+side*(16-3*j),82+8*j,1.6);
+      }
+    },
+    hat(p) {
+      looseHair(rank===4?INK.silver:INK.hair,78-rank*4)(p);
+      p.paint(limb(23,28,5,73,28,5),band,{tone:.6,detail:stitch});
+      for(let x=27;x<=67;x+=8) p.line(INK.cream,4,x,30,x+4,26,1.8);
+    },
+  });
+}
+
 const laterFaces = [
   ["alaung", 182, false],
   ["quangTrung", 181, false],
-  ["lautaro", 180, false],
-  ["cuauhtemoc", 179, false],
   ["cortesC5", 178, true],
   ["nzinga", 177, false],
   ["menelikII", 176, false],
   ["samori", 175, false],
-  ["ahmoseI", 174, false],
-  ["piye", 173, false],
   ["uzunAq", 172, false],
   ["tipu", 171, true],
   ["bajirao", 170, false],
@@ -907,10 +927,10 @@ for (const [hero,n,existing] of laterFaces) {
       continue;
     }
     const warm=n>=168 && n!==181 && n!==178;
-    const plain=rank===4||[133,175,176,177,179,180].includes(n);
-    const metal=n>=147&&n<=148||n>=156&&n<=159||n===173||n===174?INK.bronze:INK.steel;
+    const plain=rank===4||[133,175,176,177].includes(n);
+    const metal=n>=147&&n<=148||n>=156&&n<=159?INK.bronze:INK.steel;
     ALL[id]=campaignPerson({...face,skin:n>=175&&n<=177?INK.umber:warm?INK.tan:INK.skin,
-      beard:rank||[177,179,180].includes(n)?null:3+n%6,
+      beard:rank||n===177?null:3+n%6,
       hat:n>=168&&n<=172?campaignWrap({cloth:null,gem:INK.bronze}):plain||rank===2?headcloth(null):(p,t)=>warHelmet(p,t,metal),
       wear:plain?robe:(p,t)=>armor(p,t,metal)});
   }

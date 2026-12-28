@@ -21,6 +21,7 @@ import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
 import { trainingOfficers } from '../battle/training.js';
 import { createBattle, getUnit, inBattle, unitAt } from '../battle/state.js';
 import { ZOOM_CLOSE, ZOOM_TURN } from '../render/camera.js';
+import { equipment } from '../render/equipment.js';
 import { EFFECTS, weaponOf } from '../render/effects.js';
 import { environmentOf } from '../render/environment.js';
 import { drawMap } from '../render/map-view.js';
@@ -112,10 +113,13 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   const armyName = (side) => data.sideNames?.[side] ?? `${SIDES[side].name}군`;
   const title = (unit) => `${unit.name} (${armyName(unit.side)} ${classNameOf(unit)})`;
 
+  const gear = unit => equipment(view.campaign,view.chapter,unit,unit.side===state.sides[0]);
   const describe = (unit) => {
     const path = promotion(unit);
+    const kit = gear(unit);
     const notes = [
       `${canLearn(state, unit) ? `${unit.name} (${classNameOf(unit)})` : title(unit)} 레벨 ${unit.level}`,
+      ...(kit ? [kit.label] : []),
       ...(canLearn(state, unit) ? [`경험치 ${unit.exp}/${EXP.level}`] : []),
       `병력 ${unit.troops}/${unit.maxTroops}`,
       ...(path ? [path.detail] : []),
@@ -605,7 +609,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     await lookAt(center, secondary.length ? ZOOM_TURN : ZOOM_CLOSE, [unit, target, ...secondary]);
     if (action.type === 'attack') {
       // 반격할 무기는 맞기 전에 본다.
-      const [weapon, reply] = [weaponOf(unit), weaponOf(target)];
+      const [weapon, reply] = [weaponOf(unit,gear(unit)), weaponOf(target,gear(target))];
       let fight;
       await strike(weapon, unit, target, () => {
         const before = unit.troops;
@@ -800,6 +804,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     state = next;
     view.backdrop=data.backdrop;
     view.campaign=data.campaign ?? data.focus;
+    view.chapter=data.chapter;
     view.environment=environmentOf({...data,rows:state.rows});
     stage.setAmbient(view.unitMotion || (view.weather && !!view.environment));
     tactics.reset(state, data);
