@@ -9,6 +9,8 @@ import { TYPES } from './battle/rules.js';
 import { installMobileBack } from './ui/mobile-back.js';
 import { paintDusk } from './art/dusk.js';
 import { createLibrary, overview } from './ui/library.js';
+import { reviewArchive } from './review.js';
+import { openReview } from './ui/review.js';
 import { createVault, dailyBackup } from './backup.js';
 import { backupMenu } from './ui/backup-menu.js';
 import { fillArt, portraitName } from './art/index.js';
@@ -407,6 +409,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         { label: '게임 방법', run: () => showMenu('게임 방법',
           [
             ['첫 열전 고르기', '열전 선택에서 인물을 고르세요. 짧은 이야기로 시작하려면 계백 편을 추천해요.'],
+            ['지난 장 복습', '열전 상세 화면이나 본편 메뉴에서 지난 장의 대화와 전투 기록을 다시 읽어요. 현재 장을 마치면 목록에 추가돼요. 복습 중에는 진행과 보상이 그대로예요.'],
             ['출전과 턴 진행', '출전할 장수를 골라 부대를 누르고, 이동할 칸과 행동을 선택하세요. 턴 종료를 누르면 적이 움직여요.'],
             ['휴대폰 뒤로가기', '휴대폰 뒤로가기로 열린 창을 닫거나 이전 대사로 돌아가요. 전투 중에는 선택을 취소하고, 첫 화면에서는 게임을 닫지 않아요.'],
             ['배속과 자동 선택', '배속 버튼으로 1·2·4배속을 바꿔요. 수동과 자동 전투 속도는 따로 기억해요. 전황에서 다음 부대 자동 선택을 켤 수 있어요. PC에서는 N으로 다음 부대, V로 배속을 바꿔요.'],
@@ -558,8 +561,21 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     back?.focus({ preventScroll: true });
   }
 
+  function reviewItem(one, progress, slots) {
+    // 저장 칸 사이에서 전적이나 열람 범위를 합치지 않는다. 본편 메뉴는 지금 진행하는 회차만 보여 준다.
+    const sources = [{ label:slots ? '자동 저장' : '현재 진행', saved:progress }, ...(slots ?? [])];
+    const archives = sources.map(({label,saved}) => ({
+      label, chapters:reviewArchive(one,saved)
+    })).filter(a=>a.chapters.length);
+    return archives.length ? [{
+      label:'지난 장 복습',
+      run:() => openReview(one,archives,people)
+    }] : [];
+  }
+
   function showBook(one, back = () => showBooks(one.id)) {
     const saved = latest(one);
+    const slots = SLOTS.map(slot=>({ label:'저장 '+slot, saved:one.save.load(slot) })).filter(item=>item.saved);
     const going = Boolean(stepOf(one, saved));
     const mine = collection.all()[one.id];
     const { status, count, total } = overview(one, saved, mine);
@@ -581,6 +597,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       art: portrait(one),
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: () => begin(one, saved) }] : []),
+        ...reviewItem(one,saved,slots),
         ...(mine && one.free.steps.length ? [{ label: !total ? '가상 전투 골라 하기' : '전투 골라 하기', detail: [!total ? '실제 참전 기록과 구분한 가상 전투입니다.' : one.exercises ? '본편 전투와 별도 재현을 따로 고를 수 있어요.' : '원하는 전투를 다시 하며 내 장수를 키워요.'], primary: !going, run: () => showFree(one) }] : []),
         {
           label: going || mine ? '처음부터' : '시작하기',
@@ -590,7 +607,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
           sure: going ? '하던 진행을 지우고 처음부터' : '',
           run: () => begin(one, { step: one.steps[0].id, battle: null, records: {}, roster: {}, ...(mine && { again: true }) }),
         },
-        { label: '불러오기', disabled: !SLOTS.some((slot) => one.save.load(slot)), run: () => showLoad(one, going, () => menu.dialog.close()) },
+        { label: '불러오기', disabled: !slots.length, run: () => showLoad(one, going, () => menu.dialog.close()) },
         { label: '뒤로', back: true, run: back },
       ],
     });
@@ -689,6 +706,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       : !able ? NO_STORAGE : updater.ready() ? NEW_VERSION : ''].filter(Boolean).join('\n');
     showMenu('메뉴', [book.name + ' 편 · ' + placeOf(book,book.progress), message].filter(Boolean).join('\n'), [
       ...(book.isFree ? [{ label: '전투 목록으로', run: () => { leave(); showFree(one); } }] : [
+        ...reviewItem(one,book.progress),
         { label: '저장하기', disabled: !able, run: showSave },
         { label: '불러오기', disabled: !SLOTS.some((slot) => book.save.load(slot)), run: () => showLoad(book, true, () => openMenu()) },
       ]),
@@ -744,7 +762,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   });
 
   installMobileBack(window, () => {
-    const modal = document.activeElement?.closest('dialog[open]') ??
+    const modal = document.querySelector('#review[open]') ?? document.activeElement?.closest('dialog[open]') ??
       document.querySelector('#confirm-action[open]') ?? document.querySelector('dialog[open]');
     if (modal) {
       // 결과창의 닫기 금지와 하위 메뉴의 뒤로가기를 그대로 따른다.

@@ -128,6 +128,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     expect(page.locator('#line')).to_have_text(first_line)
     expect(dialog).to_have_count(0)
     assert read('caesar')['aftermath']=='pharsalus'
+    review = page.locator('#review')
+    page.locator('#story-menu').click()
+    click('지난 장 복습')
+    expect(review).to_be_visible()
+    expect(review.locator('[data-step="pharsalus"]')).to_have_count(0)
+    review.get_by_text('닫기',exact=True).click()
+    page.locator('#menu').get_by_text('닫기',exact=True).click()
     for w,h in [(320,568),(360,740),(844,390),(1280,800)]:
         resize(w,h)
         assert page.locator('#next').evaluate("""b=>{
@@ -140,6 +147,17 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     expect(inquiry).to_be_hidden()
     assert not after.get('aftermath')
     assert after['step']=='wished' and after['roster']==saved['roster'] and after['records']==saved['records']
+    page.locator('#story-menu').click()
+    click('지난 장 복습')
+    review.locator('[data-step="pharsalus"]').click()
+    expect(review.locator('.review-score')).to_contain_text('3턴')
+    expect(review).to_contain_text('지나친 기록')
+    expect(review).to_contain_text('전투 뒤')
+    expect(review.locator('.review-history')).to_contain_text('역사 속 결과')
+    review.get_by_text('목록',exact=True).click()
+    review.get_by_text('닫기',exact=True).click()
+    page.locator('#menu').get_by_text('닫기',exact=True).click()
+    assert read('caesar')==after
 
     resize(390,844)
     finish(loss)

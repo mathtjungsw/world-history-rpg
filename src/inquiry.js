@@ -18,10 +18,16 @@ export function inquiryFor(book, step, aftermath = false) {
     if (!step.battle || progress.aftermath !== step.id || !Number.isSafeInteger(turns) || turns < 1 || !outcomes[key]) return null;
   } else if (step.battle || !step.lines) return null;
 
-  const entry = (aftermath ? battleInquiries : storyInquiries)[key];
+  return inquiryText(book,step);
+}
+
+// 본편과 복습이 각각 열람 범위를 확인한 뒤 같은 원고를 읽는다.
+export function inquiryText(book,step) {
+  const key = book.id + '/' + step.id;
+  const entry = (step.battle ? battleInquiries : storyInquiries)[key];
   if (!entry) return null;
   const [question, first, second, stronger, extra] = entry;
-  const outcome = aftermath ? outcomes[key] : null;
+  const outcome = step.battle ? outcomes[key] : null;
   const sources = outcome ? [outcome[2]] : [];
   if (extra && extra[1] !== sources[0]?.[1]) sources.push(extra);
   return {
