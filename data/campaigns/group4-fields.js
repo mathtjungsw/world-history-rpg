@@ -46,7 +46,7 @@ const defensive={
     '.........f..','....c....ff.','r...c...f..r','ddrrcrrrrddd']
 };
 
-function rampart(rows,x){
+export function rampart(rows,x){
   const width=rows[0].length;
   return {version:1,
     walls:rows.flatMap((row,y)=>[...row].flatMap((t,i)=>t==='c'?[y*width+i]:[])),

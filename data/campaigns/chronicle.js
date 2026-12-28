@@ -164,7 +164,7 @@ const adjustedBonus = {
 
 function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index) {
   // 중간에 새 임무가 생겨도 기존 편성의 기준 순번은 보존한다. 이전 저장의 첫 출전 명단도 같다.
-  if (/^ep(?:13[45789]|14\d|15[012])x\d+$/.test(key)) index=Number(key.split('x')[1]);
+  if (/^ep(?:13[45789]|14\d|15[0-7])x\d+$/.test(key)) index=Number(key.split('x')[1]);
   if (key==='ep137gw') index=0;
   const jinju = key==='ksJin'||key==='ksLast';
   const rows = ['gyWood','gyFire'].includes(key) ? [
@@ -180,6 +180,11 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='shimazu'?'seki':id==='antonius'?'quinquereme':id==='cuauhtemoc'?'kwaeseon':id==='cortesC5'?'gunboat':id==='haraldIII'?'kwaeseon':id==='peterI'?'gunboat':id==='themistocles'?'trireme':['alfred','yoshitsune'].includes(id)?'kwaeseon':['pyrrhus','pompey'].includes(id)?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
   const laterFoes = {
+    // 기존 전투는 이전 진영을 유지한다. 새 전투에서 확인된 상대만 별도 지정한다.
+    honda:/^ep153(Kami|Nagasawa|Ushikubo|Yoshida|Kake)$/.test(key)?'imagawa':
+      /^ep153(FirstNaga|Koyama|Mochi|Outer|Sortie)$/.test(key)?'takeda':
+      /^ep153(Iwa|Hachi)$/.test(key)?'hojo':'opposition',
+    sulla:/^ep157(Spring|Cirta)$/.test(key)?'numidia':'opposition',
     ansiLord:'tang',daejo:'tang',sinrip:key==='ep137x2'?'wa':'jurchen',gwakjaeu:'wa',giryong:'wa',eungha:'jurchen',
     zhanghe:['ep142Jiangling','ep142Qikou'].includes(key)?'wu':
       /^ep142(x[5-9]|Guangshi|Lucheng)$/.test(key)?'shu':'opposition',dengai:key==='ep144Lejia'?'opposition':'shu',
@@ -196,7 +201,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
   const leader = key==='ep137gw'?'백마 탄 지휘대':titles[key] ?? (sea?'기함':'지휘대');
   const count = ['ksLast','gyFire'].includes(key)?5:key==='abydos'||key==='convoy'?3:4;
   const target = sea?(id==='antonius'?'trireme':id==='cuauhtemoc'?'gunboat':id==='cortesC5'?'kwaeseon':id==='haraldIII'?'kwaeseon':id==='peterI'?'frigate':id==='jeongji'?'kwaeseon':['alfred','yoshitsune'].includes(id)?'kwaeseon':['pyrrhus','pompey'].includes(id)?'quinquereme':'nuseon'):'infantry';
-  const flank = ['frederick','nader'].includes(id)?'cavalry':sea?(id==='peterI'?'gunboat':['pyrrhus','pompey','themistocles'].includes(id)?'trireme':'kwaeseon'):'spear';
+  const flank = sea && id==='antonius' && key!=='ep156x8'?'trireme':['frederick','nader'].includes(id)?'cavalry':sea?(id==='peterI'?'gunboat':['pyrrhus','pompey','themistocles'].includes(id)?'trireme':'kwaeseon'):'spear';
   const bow = ['frederick','nader','tecumseh'].includes(id)?'musket':sea?target:'archer';
   const guards = [[target,9,4,1,key==='kalka'?'advance':'hold',leader],[flank,7,3,0,'advance','선봉대'],[bow,8,6],[flank,5,3],[target,6,5]];
   if (key==='ep137gw') guards[0][0]='cavalry';
@@ -322,6 +327,10 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
   if(key==='ep142x9') guards[1][0]='infantry';
   if(key==='ep152x5') guards.splice(2,1);
   if(key==='ep156x8') guards.splice(2,1);
+  if(/^ep156(Crescent|Camp|Dike|Gallus|Shields|Bitter)$/.test(key)){
+    guards[1][0]='cavalry';
+    guards[3][0]='cavalry';
+  }
   if(key==='ep181x5') guards.push(['archer',10,5]);
   if(key==='ep142x5') guards.splice(2,1);
   if(key==='ep142x9') guards.splice(2,1);
@@ -534,7 +543,7 @@ export function chronicle(info, source, intro, chapters, ending) {
       steps.push({id,name:title,lines:[first,...conversation,say(line)]});
       continue;
     }
-    const tell = id==='gqokli' ? oral : ['ep130x13','frZorn','ep116x8','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep148Fangcheng','ep149Cheonseong','ep149Gibeol','ep151Matsuida','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
+    const tell = id==='gqokli' ? oral : ['ep130x13','frZorn','ep116x8','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep148Fangcheng','ep149Cheonseong','ep149Gibeol','ep151Matsuida','ep153Nagasawa','ep153Yoshida','ep154Saru','ep154Oshiki','ep155x0','ep156x0','ep156Hyria','ep157Cappadocia','ep157Tifata','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
     const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[dialogueLine(exchanges[id])]:[]),...conversation,say(line)]},
       {id,name:title,battle:historicalFormation(info.id,id,field(info,chapter,index++))});

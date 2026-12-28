@@ -4,6 +4,13 @@ import { adapted, commentary, fiction, record } from '../stories/lines.js';
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 const accounts = {
+  honda: {
+    ep153x0:['가상 재현','소년이 고른 짐',[
+      commentary('나고야시 오다카성 터 · 일본 인명사전',null,'이마가와 편의 마쓰다이라 모토야스가 오다 쪽 보루 근처의 오다카성으로 군량을 옮겼다. 다다카쓰도 따라갔다. 태어난 해를 한 살로 세던 당시에는 열세 살, 지금 연도로 계산하면 열두 살이다.',{scene:'village'}),
+      adapted('hondaGuard','자루에서 쌀이 한 톨씩 샌다. 창자루에 감은 천 좀 빌리자꾸나.'),
+      adapted('honda','여기 있습니다. 내일 아침에는 쌀 한 톨이 얼마나 큰지 저도 알 것 같아요.'),
+    ]],
+  },
   limu: {
     ep148x0:['가상 재현','쏘지 않은 화살',[
       commentary('사기 권81 · 이목 대목',null,'흉노가 들어올 때마다 봉화를 살피고 사람들을 안으로 거두었다. 몇 해를 그렇게 싸우지 않고도 잃는 것이 없었다. 흉노도, 변경의 조나라 병사들도 이목을 겁쟁이라 했다.',{scene:'frontier'}),

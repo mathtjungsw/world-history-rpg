@@ -1,3 +1,4 @@
+import { fifthAftermath } from './group5.js';
 import { fourthAftermath } from './group4.js';
 import { thirdAftermath } from './group3.js';
 import { secondAftermath } from './group2.js';
@@ -13,11 +14,15 @@ export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...fifthAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
 export const afterScenes = {
+  'honda/ep153x3':'night','honda/ep153x5':'river','honda/ep153Gifu':'siege',
+  'moriM/ep154x3':'sea','moriM/ep154Shiraga':'siege','yuanKhan/ep155River':'river','yuanKhan/ep155x1':'night',
+  'antonius/ep156Forum':'frontier','antonius/ep156x8':'moonSea','antonius/ep156Last':'night',
+  'sulla/ep157Bovanum':'siege','sulla/ep157x3':'night','sulla/ep157x7':'night',
   'limu/ep148Decoy':'frontier','limu/ep148Fangcheng':'siege','limu/ep148x5':'night',
   'xuerengui/ep149x2':'cliff','xuerengui/ep149Gibeol':'sea','xuerengui/ep149x4':'siege',
   'xuda/ep150x0':'river','xuda/ep150x3':'river','xuda/ep150x4':'siege','xuda/ep150Taiyuan':'night',
