@@ -274,5 +274,9 @@ export const references = {
   "abdrahman": [
     "『아흐바르 마즈무아』 · 라푸엔테 알칸타라 스페인어역",
     "https://archive.org/stream/bub_gb_w9YX-vouHY4C/bub_gb_w9YX-vouHY4C_djvu.txt"
+  ],
+  "suppiluliuma": [
+    "『수필룰리우마의 업적』 · 귀터보크 영역(1956)",
+    "https://archive.org/stream/sim_journal-of-cuneiform-studies_1956_10_2/sim_journal-of-cuneiform-studies_1956_10_2_djvu.txt"
   ]
 };

@@ -19,6 +19,7 @@ import { theodoricStoryInquiry } from './group-theodoric.js';
 import { clovisStoryInquiry } from './group-clovis.js';
 import { yusufStoryInquiry } from './group-yusuf.js';
 import { abdrahmanStoryInquiry } from './group-abdrahman.js';
+import { suppiluliumaStoryInquiry } from './group-suppiluliuma.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
@@ -107,4 +108,5 @@ export const storyInquiries = {
   ...clovisStoryInquiry,
   ...yusufStoryInquiry,
   ...abdrahmanStoryInquiry,
+  ...suppiluliumaStoryInquiry,
 };

@@ -2002,6 +2002,46 @@ function thutmose(p, team) {
   p.recolor(tanned);
 }
 
+// ---- 수필룰리우마 1세: 수염 없는 얼굴과 뒤로 넘긴 긴 머리, 꼭 맞는 푸른 모자와 큰 귀고리, 붉은 긴 옷, 날개 달린 해를 붙인 수레와 끝이 말린 지팡이
+
+function suppiluliumaHead(p) {
+  p.paint(curve([[30, 22], [20, 34], [16, 54], [17, 68], [28, 70], [36, 58], [38, 40], [39, 28]]), INK.hair, { tone: 0.5, detail: (x) => (Math.floor(x) % 4 === 0 ? -0.9 : 0.2) });
+  face(p);
+  p.paint(curve([[26, 30], [27, 15], [38, 6], [55, 5], [66, 13], [69, 26], [53, 24], [39, 27]]), INK.kemet, { tone: 0.6 });
+  p.paint(limb(26, 28, 3, 69, 24, 3), INK.bronze, { tone: 1, detail: (x) => (Math.floor(x) % 5 === 0 ? -1.3 : 0.2) });
+  p.paint(ellipse(35, 45, 4, 4.6), INK.bronze, { tone: 1.3 }).paint(ellipse(35, 45, 1.7, 2.1), INK.hair, { tone: 0 });
+}
+function suppiluliumaBody(p, team) {
+  p.paint(curve([[36, 47], [60, 47], [66, 62], [70, 79], [58, 81], [48, 79], [38, 81], [26, 79], [30, 62]]), INK.snow, { tone: 0.4, detail: (x) => (Math.floor(x) % 6 === 0 ? -1.1 : 0.1) });
+  // 한쪽 어깨로 넘긴 붉은 겉옷과 술
+  p.paint(curve([[32, 48], [44, 46], [58, 60], [70, 74], [69, 80], [54, 76], [40, 80], [26, 78], [29, 62]]), team, { tone: 0.6, detail: (x, y) => (Math.floor(y + x * 0.4) % 7 === 0 ? -1.1 : 0.2) });
+  p.paint(limb(44, 47, 2.2, 70, 75, 2.2), INK.bronze, { tone: 1, detail: (x, y) => (Math.floor(x + y) % 4 === 0 ? -1.4 : 0.2) });
+  p.paint(ellipse(40, 51, 3.8, 3.8), INK.bronze, { tone: 1.3 }).paint(ellipse(40, 51, 1.6, 1.6), INK.rome, { tone: 1 });
+}
+function suppiluliumaBow(p, hold = [82, 51]) {
+  const [x, y] = drawnBow(p, ...hold, -6, { size: 1.05, wood: INK.horse, tips: INK.bronze });
+  p.paint(limb(37, 54, 5.6, x, y + 1, 4.4), INK.snow, { tone: 0 }).paint(ellipse(x, y, 4.2, 4), INK.skin, { tone: 0.5 });
+  arm(p, INK.snow, [62, 53], [hold[0] - 1, hold[1]]);
+  p.paint(limb(70, 52, 4.8, 74, 51.6, 4.6), INK.bronze, { tone: 1 });
+}
+function suppiluliuma(p, team) {
+  chariot(p, team, true, {
+    coat: INK.horse, body: INK.rome, trim: INK.bronze, wear: INK.snow,
+    riders() {
+      // 수레 뒤에 꽂은 끝이 말린 지팡이
+      p.paint(limb(6, 60, 1.5, 4, 12, 1.5), INK.bronze, { tone: 1 }).paint(curve([[2.4, 13], [1.6, 4], [6, -1], [12, 2], [11.4, 8], [7.6, 9], [8.6, 5.4], [7.4, 3], [5, 5], [5.6, 13]]), INK.bronze, { tone: 1.2 });
+      p.place(0.6, -3, 9);
+      suppiluliumaBody(p, team);
+      suppiluliumaHead(p);
+      suppiluliumaBow(p);
+      p.place();
+    },
+  });
+  // 수레 옆의 날개 달린 해
+  for (const side of [-1, 1]) p.paint(curve([[21 + side * 2, 57], [21 + side * 14, 53], [21 + side * 13, 58], [21 + side * 3, 61]]), INK.bronze, { tone: 1, detail: (x) => (Math.floor(x) % 3 === 0 ? -1.3 : 0.3) });
+  p.paint(ellipse(21, 58.4, 3.8, 3.8), INK.bronze, { tone: 1.4 }).paint(ellipse(21, 58.4, 1.8, 1.8), INK.rome, { tone: 1 });
+}
+
 // ---- 아슈르바니팔: 꼭대기가 솟은 높은 왕관, 가슴까지 내려온 곱슬 수염, 장미꽃 무늬의 술 달린 옷, 허리에 꽂은 첨필 두 자루, 해 가리개를 세운 수레
 
 const petals = (x, y) => {
@@ -4093,6 +4133,16 @@ export const HEROES = {
     },
     // 바이욘의 웃는 얼굴
     flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
+  },
+  suppiluliuma: {
+    draw: suppiluliuma,
+    bust(p, team) {
+      suppiluliumaBody(p, team);
+      suppiluliumaHead(p);
+      suppiluliumaBow(p, [80, 50]);
+    },
+    // 날개 달린 해. 히타이트 대왕의 인장에 쓰인 무늬를 단순하게 옮겼다
+    flag: { ink: INK.hatti, edge: INK.bronze, mark: ['.........', '....#....', '...###...', '#..###..#', '#########', '#########', '.#######.', '..#.#.#..', '....#....', '...#.#...', '..#...#..'] },
   },
   ashurbanipal: {
     draw: ashurbanipal,

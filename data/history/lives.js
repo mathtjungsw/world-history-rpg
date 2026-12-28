@@ -20,6 +20,7 @@ import { theodoricLife } from './group-theodoric.js';
 import { clovisLife } from './group-clovis.js';
 import { yusufLife } from './group-yusuf.js';
 import { abdrahmanLife } from './group-abdrahman.js';
+import { suppiluliumaLife } from './group-suppiluliuma.js';
 
 // 영입 후 열람하는 인물별 해설. 본편 세이브나 승리 보고서를 합치지 않는다.
 export const lives = {
@@ -32,6 +33,7 @@ export const lives = {
   clovis:clovisLife,
   yusuf:yusufLife,
   abdrahman:abdrahmanLife,
+  suppiluliuma:suppiluliumaLife,
   ...seventhLives, ...eighthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
   ...fourthLives,
   ...thirdLives,

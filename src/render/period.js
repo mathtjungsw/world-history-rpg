@@ -10,6 +10,7 @@ import { pose } from '../../docs/c6/motion.js';
 const nile = {
   kemet:['linen','wig'], kadesh:['linen','braid'], canaan:['linen','braid'],
   hatti:['bronze','cone'], mitanni:['bronze','cone'], shasu:['cloth','wrap'],
+  kaska:['leather','cap'], hayasa:['cloth','cap'], arzawa:['leather','band'], isuwa:['cloth','wrap'],
 };
 const hues = {
   linen:['#8f7054','#d9c49b','#fff4d5'], bronze:['#794127','#bc7436','#ffd077'],
