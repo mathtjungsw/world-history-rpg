@@ -35,7 +35,7 @@ export const ezanaEvents = {
     fourTowns: [360,late,'두 강이 만나는 곳의 진',king,torok],
     twoSeats: [360,late,'두 강이 만나는 곳',king,budge],
     lastLine: [360,'원정 뒤 · 360년으로 가정','악숨의 샤도',king,budge],
-    afterStone: [361,'뒷날 · 해는 전하지 않음','악숨','돌에 남은 이름',butts],
+    afterStone: [360,'뒷날 · 해는 전하지 않음','악숨','돌에 남은 이름',butts],
   },
 };
 

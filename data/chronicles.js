@@ -1461,7 +1461,7 @@ export const chronicles = [
   },
   {
     id: 'ezana', name: '에자나',
-    years: '330~360년 무렵 활동기', life: [310, 361],
+    years: '330~360년 무렵 활동기', life: [330, 360],
     home: { name: '악숨', lon: 38.72, lat: 14.13 },
     era: '4세기, 악숨 왕국의 에티오피아 고원',
     place: '악숨, 알라하, 케말케 여울, 나일강 가',
