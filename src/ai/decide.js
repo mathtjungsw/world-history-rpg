@@ -1,3 +1,4 @@
+import { includesCell, waypoint } from '../battle/route.js';
 import { autoSkill } from '../battle/signature.js';
 import { autoAvailable } from '../battle/lessons.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
@@ -43,6 +44,7 @@ const isPrecious = (state, unit) => state.lose.some((one) => one.type === 'defea
 
 // 싸움보다 먼저 가야 할 칸. 없으면 빈 배열
 function errandCells(state, unit) {
+  if (state.route?.unit === unit.id) return waypoint(state.route).cells.map(([x,y]) => ({x,y}));
   const rescue = state.pickups.filter((one) => one.by === unit.id && !one.taken);
   if (rescue.length) return rescue.map(({ x, y }) => ({ x, y }));
   // 구한 사람을 태운 부대도 탈출하는 칸으로 달아난다.
@@ -101,6 +103,13 @@ export function decide(state, id, { rash = false } = {}) {
   // guard는 자리를 떠나지 않고 닿는 적만 친다.
   const cells = [...reachable(state, id).values()]
     .filter((cell) => cell.stop && (unit.ai !== 'guard' || (cell.x === home.x && cell.y === home.y)));
+  // 임무를 맡지 않은 아군이 합류·귀환 칸을 전부 점유한 채 대기하지 않게 한다.
+  if (state.route && unit.side === state.sides[0] && unit.id !== state.route.unit) {
+    const goal = waypoint(state.route);
+    if (cells.some(cell => !includesCell(goal,cell))) {
+      for (let i = cells.length-1; i >= 0; i--) if (includesCell(goal,cells[i])) cells.splice(i,1);
+    }
+  }
   const cover = (cell) => terrainAt(state, cell).cover * weight.cover;
 
   const errands = errandCells(state, unit).map((goal) => travelCosts(state, unit, goal, FOE_COST));
@@ -135,7 +144,8 @@ export function decide(state, id, { rash = false } = {}) {
   // 퇴각하면 안 되는 부대는 잃는 것이 더 큰 공격을 하지 않고 자리를 고른다.
   if (best && (!precious || errands.length || unit.ai === 'guard' || best.total > 0)) return { move: best.move, action: best.action };
 
-  const stay = { move: home, action: { type: 'wait' } };
+  // 적이 전멸한 뒤에도 다음 경유지로 바뀐 칸 위에 아군이 서 있으면 비워 준다.
+  const stay = { move: cells.some(c=>c.x===home.x && c.y===home.y) ? home : {x:cells[0].x,y:cells[0].y}, action: { type: 'wait' } };
   const foes = foesOf(state, unit);
   if (unit.ai !== 'advance' || !foes.length) return stay;
 

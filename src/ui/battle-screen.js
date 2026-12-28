@@ -1,3 +1,4 @@
+import { includesCell, routeHint, waypoint } from '../battle/route.js';
 import { closed } from '../battle/siege.js';
 import { createBattleWake } from './battle-wake.js';
 import { previewSkill, SIGNATURE_LEVEL, skillOf, skillTargets, skillNote, warningText } from '../battle/signature.js';
@@ -183,6 +184,14 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     const notes = [`${ground(state, cell)} (${cell.x + 1}, ${cell.y + 1})`];
     const pickup = state.pickups.find((one) => !one.taken && same(one));
     if (pickup) notes.push(data.pickups.find(({ id }) => id === pickup.id).text);
+    if (state.route) {
+      const {stages,index} = state.route;
+      const i = stages.findIndex(s=>includesCell(s,cell));
+      if (i===index) notes.push(routeHint(state.route));
+      else if (i>index) notes.push('다음 목표 · '+stages[i].name+' · 앞선 임무부터 마치세요.');
+      else if (i>=0) notes.push('완료 · '+stages[i].name);
+      return notes.join(' · ');
+    }
     const exit = state.win.find(({ type, cells }) => type === 'reach' && cells.some(([x, y]) => same({ x, y })));
     if (exit) notes.push(`${withSubject(getUnit(state, exit.unit).name)} 이 칸에서 행동을 마치면 탈출`);
     return notes.join(' · ');
@@ -223,7 +232,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       view.selection = look ?? null;
       view.marks = unit && unit.side !== player && unit.ai !== 'guard' && !unit.confused ? moveMarks(unit, 'danger') : [];
       const left = waiting().length;
-      let text = left ? data.goal : '모든 부대가 행동했어요. 턴을 종료하세요.';
+      let text = left ? (routeHint(state.route) || data.goal) : '모든 부대가 행동했어요. 턴을 종료하세요.';
       if (unit) text = describe(unit);
       else if (look) text = describeCell(look);
       const warning = warningText(state);
@@ -239,7 +248,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       view.selection = unit;
       const foes = targetsOf(id, 'attack').map(({ x, y }) => ({ x, y, kind: 'attack' }));
       view.marks = [...(unit.movedFrom ? [] : moveMarks(unit, 'move')), ...foes];
-      const guide = [...(unit.movedFrom ? [] : ['파란 칸: 이동']), ...(foes.length ? ['붉은 적: 공격'] : [])].join(' · ')
+      const atGoal = id===state.route?.unit && includesCell(waypoint(state.route),unit);
+      const guide = atGoal ? routeHint(state.route) :
+        [...(unit.movedFrom ? [] : ['파란 칸: 이동']), ...(foes.length ? ['붉은 적: 공격'] : [])].join(' · ')
         || '메뉴에서 행동을 고르세요.';
       panel.show(`${guide}\n${describe(unit)}`, [
         { label: `다음 부대 (${waiting().length})`, disabled: Boolean(unit.movedFrom) || waiting().length < 2, run: selectNext },
@@ -532,8 +543,14 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   async function playAction(id, action) {
     const showOpenedPassages = watchPassages();
     const found = state.pickups.filter(({ taken }) => !taken);
+    const before = waypoint(state.route);
     await playEffect(id, action);
     await showOpenedPassages();
+    if (before && !state.result && before !== waypoint(state.route)) {
+      const note = before.name+' '+before.action+' 완료';
+      tactics.record(note+' → '+routeHint(state.route));
+      await popup(getUnit(state,id),before.action+' 완료','note');
+    }
     for (const { id: name, x, y, taken } of found) {
       if (!taken) continue;
       const { label, talk } = data.pickups.find((one) => one.id === name);

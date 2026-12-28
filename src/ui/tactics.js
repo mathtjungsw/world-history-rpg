@@ -1,3 +1,4 @@
+import { routeHint } from '../battle/route.js';
 import { siegeText, closed, passageAt } from '../battle/siege.js';
 import { skillOf, skillNote, warningText } from '../battle/signature.js';
 import { countLabel, lessonNote } from '../battle/lessons.js';
@@ -9,7 +10,7 @@ import { unitNote, rangeText } from '../battle/discipline.js';
 import { canLearn } from '../battle/growth.js';
 import { fillArt, portraitName } from '../art/index.js';
 
-const swatches = { '.':'#737947', f:'#315c45', m:'#695a60', r:'#40638a', c:'#b39964', s:'#27537a', w:'#438da4' };
+const swatches = { '.':'#737947', f:'#315c45', m:'#695a60', r:'#40638a', d:'#284d74', b:'#ca9659', B:'#ca9659', n:'#bbab80', N:'#bbab80', c:'#b39964', s:'#27537a', w:'#438da4' };
 
 const PREFS = 'yeoljeon-battle-controls';
 const speeds = [1, 2, 4];
@@ -176,7 +177,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
   function update(nextMode, acting) {
     mode = nextMode;
     const mission = el('.mission');
-    mission.textContent = [mission.dataset.goal, siegeText(state)].filter(Boolean).join('\n');
+    mission.textContent = [routeHint(state.route), mission.dataset.goal, siegeText(state)].filter(Boolean).join('\n');
     risk.disabled = report.disabled = mode === 'busy' || mode === 'over';
     overlay();
     const alive = state.units.filter(inBattle);
@@ -255,6 +256,12 @@ export function createTactics(canvas, stage, view, inspect, save) {
       ctx.fill();
       ctx.strokeStyle = '#141823';ctx.lineWidth = 1.5;ctx.stroke();
     }
+    if (state.route) state.route.stages.forEach(({cells},i)=>{
+      if (i < state.route.index) return;
+      ctx.lineWidth=2;
+      ctx.strokeStyle=i===state.route.index ? '#ffdb66' : '#a3cce4';
+      for (const [x,y] of cells) ctx.strokeRect(x*n+1,y*n+1,n-2,n-2);
+    });
     const k = n/camera.tile;
     const x = Math.max(1,-camera.originX*k), y = Math.max(1,-camera.originY*k);
     ctx.strokeStyle = '#fff4ce';ctx.lineWidth = 2;

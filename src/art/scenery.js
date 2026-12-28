@@ -19,7 +19,7 @@ export function scenery(state,data=state,style=landscape(data)){
     for(const [i,j] of dirs)reserve(x+i,y+j);
   };
   for(const spec of [state,data]){
-    for(const o of [...spec.win??[],...spec.lose??[],...spec.pickups??[]]){
+    for(const o of [...spec.win??[],...spec.lose??[],...spec.pickups??[],...spec.route?.stages??[]]){
       reserve(o.x,o.y);
       for(const [x,y] of o.cells??[])reserve(x,y);
     }

@@ -1,3 +1,4 @@
+import { commitRoute, defendRoute } from './route.js';
 import { updatePassages } from './siege.js';
 import { previewSkill, warnedTarget, warnSkills } from './signature.js';
 import { attackTargets, forecastAttack, forecastTactic, tacticTargets } from './combat.js';
@@ -124,7 +125,10 @@ export function endTurn(state) {
     Object.assign(unit, { confused: false, movedFrom: null, acted: false });
   }
   state.side = state.sides.find((side) => side !== state.side);
-  if (state.side === state.sides[0]) state.turn += 1;
+  if (state.side === state.sides[0]) {
+    state.turn += 1;
+    if (state.route) defendRoute(state.route, getUnit(state, state.route.unit));
+  }
 
   judge(state);
   const healed = [];
@@ -151,6 +155,7 @@ function finish(state, unit) {
   unit.movedFrom = null;
   unit.acted = true;
   if (inBattle(unit)) {
+    commitRoute(state.route, unit);
     for (const one of state.pickups) if (one.by === unit.id && one.x === unit.x && one.y === unit.y) one.taken = true;
   }
   judge(state);
@@ -167,6 +172,7 @@ const CONDITIONS = {
   defeat: (state, { unit }) => !inBattle(getUnit(state, unit)),
   defeatAll: (state, { units }) => units.every((id) => !inBattle(getUnit(state, id))),
   reach: (state, { unit, cells }) => {
+    if (state.route?.unit === unit && state.route.index !== state.route.stages.length) return false;
     const one = getUnit(state, unit);
     return inBattle(one) && one.movedFrom === null && cells.some(([x, y]) => x === one.x && y === one.y);
   },

@@ -217,7 +217,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
           await story.play(bridge.lines, { book, at, chapter: bridge.chapter });
         }
         if (bridge && book.progress.introduced !== step.id) keep({ introduced: step.id });
-        const data = bridge?.battle ?? step.battle;
+        const old = lineupForSave(step.battle, book.progress.battle);
+        const data = old === step.battle ? (bridge?.battle ?? step.battle) : old;
         await fight(step, book.progress.levelPlan === 'original' ? originalLevels(book,data) : data, book.progress.again);
         reviewed = step;
         await playAftermath(step, at);
@@ -260,7 +261,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     book = one.free;
     book.progress = now;
     if (now.step !== step.id) keep({ step: step.id, battle: null, roster: {} });
-    await fight(step, asMine(step.battle, one.id), true);
+    await fight(step, asMine(lineupForSave(step.battle, book.progress.battle), one.id), true);
     keep({ step: 'list', roster: {} });
     showFree(one, step.id);
   }

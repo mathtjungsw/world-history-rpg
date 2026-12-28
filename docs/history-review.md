@@ -47,7 +47,7 @@
 |7|164|외젠 공|11|대기|대기|대기|대기|[H12 장비](history-h12.md)|
 |7|165|미셸 네|12|대기|대기|대기|대기|[H4 시점 12건](history-h4.md) · [H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 2개](history-h8.md) · [H12 워털루](history-h12-waterloo.md)|
 |7|166|제베|6|대기|대기|대기|대기|[H4 시점 6건](history-h4.md)|
-|7|167|바투 칸|6|대기|대기|대기|대기|[H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
+|7|167|바투 칸|6|대기|대기|대기|대기|[H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md) · [H13 전용 임무](history-h13.md)|
 |8|168|잘랄 웃딘|8|대기|대기|대기|대기|[H4 시점 8건](history-h4.md)|
 |8|169|가즈니의 마흐무드|7|대기|대기|대기|대기||
 |8|170|바지 라오 1세|6|대기|대기|대기|대기||
@@ -59,7 +59,7 @@
 |9|176|메넬리크 2세|4|대기|대기|대기|대기|[H12 장비](history-h12.md)|
 |9|177|은징가 여왕|4|대기|대기|대기|대기||
 |10|178|에르난 코르테스|7|대기|대기|대기|대기|[H5 결과 7건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 4줄](history-h7.md) · [H8 탐구 7개](history-h8.md) · [H12 장비](history-h12-america-nile.md)|
-|10|179|쿠아우테목|4|대기|대기|대기|대기|[H4 시점 4건](history-h4.md) · [H5 결과 4건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 4개](history-h8.md) · [H12 장비](history-h12-america-nile.md)|
+|10|179|쿠아우테목|4|대기|대기|대기|대기|[H4 시점 4건](history-h4.md) · [H5 결과 4건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 4개](history-h8.md) · [H12 장비](history-h12-america-nile.md) · [H13 전용 임무](history-h13.md)|
 |10|180|라우타로|5|대기|대기|대기|대기|[H4 시점 5건](history-h4.md) · [H12 장비](history-h12-america-nile.md)|
 |10|181|응우옌후에|6|대기|대기|대기|대기||
 |10|182|알라웅파야|9|대기|대기|대기|대기||
@@ -73,7 +73,7 @@
 |11|117|사마의|9|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-china.md) · [H12 인물](history-h12-portraits.md)|
 |11|118|하밀카르 바르카|9|대기|대기|대기|대기||
 |12|119|스파르타쿠스|8|대기|대기|대기|대기|[H4 시점 8건](history-h4.md)|
-|12|120|장료|11|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-china.md) · [H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 4줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
+|12|120|장료|11|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-china.md) · [H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 4줄](history-h7.md) · [H8 탐구 1개](history-h8.md) · [H13 전용 임무](history-h13.md)|
 |12|121|정지|7|대기|대기|대기|대기||
 |12|122|아크바르|10|대기|대기|대기|대기||
 |12|123|반초|8|대기|대기|대기|대기||
@@ -135,7 +135,7 @@
 |22|77|바실리오스 2세|6|대기|대기|대기|대기||
 |23|78|시바지|6|대기|대기|대기|대기||
 |23|79|정복왕 윌리엄|9|대기|대기|대기|대기||
-|23|80|수부타이|12|대기|대기|대기|대기|[H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
+|23|80|수부타이|12|대기|대기|대기|대기|[H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md) · [H13 전용 임무](history-h13.md)|
 |23|81|장보고|0|대기|대기|대기|대기|[H4 시점 1건](history-h4.md)|
 |23|82|샤카|1|대기|대기|대기|대기||
 

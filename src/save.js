@@ -1,4 +1,4 @@
-import { guestsIn, joinedRoster } from './battle/muster.js';
+import { guestsIn, joinedRoster, lineupForSave } from './battle/muster.js';
 import { createBattle, placeDefenders } from './battle/state.js';
 // 진행 상황 저장. 저장할 수 없는 환경에서도 게임은 계속된다.
 const VERSION = 1;
@@ -64,6 +64,7 @@ export function createSave(storage, key) {
 // 전투 자료나 규칙이 바뀌었으면 예전 전투 상태는 쓰지 않고 처음부터 한다.
 // 먼저 직접 키운 기록을 대조한다. 구버전에서 이미 시작한 전투만 종전 시작값으로 한 번 더 검사한다.
 export function resumeBattle(saved, data, officers, roster, picked) {
+  if (data.priorRoute) data = lineupForSave(data, saved);
   const restore = team => usableBattle(saved, createBattle(data, officers, team, picked));
   return restore(roster) ?? restore(joinedRoster(data, officers, roster, true));
 }
@@ -77,7 +78,16 @@ export function usableBattle(saved, fresh) {
       const oldRows = fresh.rows.map(row => row.replace(/[dbBnN]/g, 'r'));
       if (shape(saved) !== shape({ ...fresh, rows: oldRows })) return null;
     }
+    if (!!saved.route !== !!fresh.route) return null;
     const resumed = { ...fresh, ...saved };
+    if (fresh.route) {
+      const {index,held,holding} = saved.route;
+      if (!Number.isInteger(index) || !fresh.route.stages[index] ||
+          !Number.isInteger(held) || held<0 || held>=Math.max(1,fresh.route.stages[index].hold) ||
+          typeof holding!=='boolean') return null;
+      resumed.route = { ...fresh.route,index,held,holding };
+      resumed.win = fresh.win;
+    }
     // 신규 공성전의 구버전 저장은 현재 전투가 끝날 때까지 원래 지형으로 진행한다.
     if (fresh.siege?.version && !saved.siege) delete resumed.siege;
     return placeDefenders(resumed);

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>전장의 임무가 달라졌어요 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+</style>
+<header><span>세계사 열전　/　H13</span><a href="../../">게임 열기</a></header>
+<h1>같은 전장, 다른 명령</h1>
+<p>주인공의 역할에 맞춰 209개 전투의 목표를 바꿨어요. 출전 전 작전도에서 노란 숫자는 지금 갈 곳, 하늘색 숫자는 그다음에 갈 곳입니다.</p>
+<nav><a href="#rescue">장료의 구출</a><a href="#river">모히의 두 작전</a><a href="#lake">마지막 카누</a></nav>
+<h2>장료 · 포위망 재진입</h2>
+<p>아래에서 전후를 바꿔 보세요. 예전 임무는 오른쪽 끝에 도착하면 끝났어요. 이제 포위된 병사들을 구하고 출발했던 합비 쪽으로 함께 돌아와야 합니다.</p>
+<div class="compare" role="group" aria-label="장료의 전투 전후 비교">
+  <input id="then" type="radio" name="compare"><label for="then">개선 전</label><input id="now" type="radio" name="compare" checked><label for="now">개선 후</label>
+  <figure class="then"><img src="old.png" alt="이전 저장에서 오른쪽 끝 세 칸이 노란색인 지도"><figcaption>이전 저장으로 복원한 전장입니다. 진행 중이던 전투의 승리 조건은 그대로예요.</figcaption></figure>
+  <figure class="now"><img src="first.png" alt="포위망 안의 노란 1번과 왼쪽 성 앞의 파란 2번이 보이는 전장"><figcaption>한 단계에 표시된 여러 칸 중 한 곳에서 행동을 마치면 됩니다.</figcaption></figure>
+</div>
+<h2 id="rescue">병사들을 데리고 돌아오는 길</h2>
+<p><a href="https://zh.wikisource.org/wiki/三國志/卷17">『삼국지』 장료전</a>에는 포위망을 빠져나온 장료가 남은 부하들을 구하러 다시 들어갔다고 전합니다. 지도에서 병사와 길목의 위치는 게임에 맞춰 정했어요.</p>
+<div class="duo">
+  <figure><b>① 구출</b><img loading="lazy" src="rescue-field.png" alt="포위된 병사들의 모습"><figcaption>병사 그림이 있는 칸에서 장료의 행동을 마쳐요.</figcaption></figure>
+  <figure><b>② 귀환</b><img loading="lazy" src="return.png" alt="구출 뒤 합비 쪽 길목이 노란색으로 바뀐 전장"><figcaption>구출을 마치면 왼쪽의 귀환 지점이 노란색으로 바뀌어요.</figcaption></figure>
+</div>
+<h2 id="river">모히 · 다리와 뗏목</h2>
+<p><a href="https://zh.wikisource.org/wiki/元史/卷121">『원사』 수부타이전</a>에서는 다리에서 싸운 바투와 하류에서 뗏목을 준비한 수부타이의 사정이 다르게 그려집니다. 같은 강을 두 사람의 작전도에서 비교해 보세요.</p>
+<div class="duo">
+  <figure><b>바투 칸 · 다리 방어</b><img loading="lazy" src="bridge.png" alt="상류 다리 끝에 표시된 바투의 방어 위치"><figcaption>게임에서는 표시 칸에서 적 차례를 두 번 연속 버팁니다. <a href="hold.png">전투 화면 보기</a></figcaption></figure>
+  <figure><b>수부타이 · 하류 우회</b><img loading="lazy" src="ford.png" alt="하류 나루와 적 배후의 두 목표"><figcaption>하류의 나루를 거친 뒤 적진 뒤편으로 진입합니다.</figcaption></figure>
+</div>
+<h2 id="lake">쿠아우테목 · 마지막 카누</h2>
+<p>카누의 대피를 돕는 장면은 게임에서 각색했어요. 작전에 성공해도 <a href="https://mexicograndezaydiversidad.inah.gob.mx/images/fasciculos/MexicoGrandezaDiversidad_F-07.pdf#page=15">쿠아우테목이 붙잡힌 역사적 결말</a>은 그대로입니다.</p>
+<div class="duo">
+  <figure><b>마지막 카누의 작전도</b><img loading="lazy" src="canoe.png" alt="카누와 합류한 뒤 물목으로 호위하는 임무"></figure>
+  <figure><b>장료의 작전도</b><img loading="lazy" src="rescue.png" alt="장료의 출전 전 구출과 귀환 안내"></figure>
+</div>
+<p>390×844 크기의 Chrome에서 확인한 게임 화면입니다. 작전도의 지형과 배치는 실제 지리를 단순화한 게임 설정입니다.</p>
+<a href="../../">세계사 열전 시작하기</a>
+</html>

@@ -18,6 +18,6 @@ test('알프레드의 두 해전에서 데인 함선 수와 배치가 보존된�
 test('폼페이우스 함대와 겐신·장비·프리드리히의 임무', () => {
   assert.equal(battle('pompey', 'gpKor').ship, 'quinquereme');
   assert.deepEqual(battle('kenshin', 'ukFour').sides, ['uesugi','takeda']);
-  assert.equal(battle('zhangfei', 'zfGu').victory.verb, '돌파');
+  assert.equal(battle('zhangfei', 'zfGu').victory.verb, '지연 성공');
   assert.equal(battle('staufen', 'fbLeg').victory.verb, '지켜 냄');
 });

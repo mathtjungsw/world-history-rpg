@@ -1,0 +1,139 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chronicles } from '../data/chronicles.js';
+import { officers } from '../data/officers.js';
+import { routeLevels } from '../data/campaigns/route-levels.js';
+import { lineupForSave } from '../src/battle/muster.js';
+import { createBattle, canEnter, getUnit } from '../src/battle/state.js';
+import { travelCosts } from '../src/battle/movement.js';
+import { endTurn, moveUnit, undoMove, wait } from '../src/battle/actions.js';
+import { decide } from '../src/ai/decide.js';
+import { resumeBattle } from '../src/save.js';
+
+const battles = new Map(chronicles.slice(72).flatMap(book =>
+  book.steps.filter(s=>s.battle).map(s=>[book.id+'/'+s.id,s.battle])));
+const route = key => createBattle(battles.get(key),officers);
+const save = state => JSON.parse(JSON.stringify(state));
+const command = state => getUnit(state,state.route.unit);
+const round = state => {endTurn(state);endTurn(state);};
+
+test('H13 · 종전 209개 동쪽 목표와 1:1로 대응하고 모든 경유지에 주인공이 직접 닿는다',()=>{
+  const kinds = new Set();
+  let total=0, pairs=0, holds=0;
+  for (const [key,d] of battles) {
+    assert.doesNotMatch(d.goal,/동쪽 끝/,key);
+    if (!d.route) continue;
+    assert.match(d.priorRoute.goal,/동쪽 끝/,key);
+    assert.doesNotMatch(JSON.stringify(d.turns),/동쪽|표식/,key);
+    const state = createBattle(d,officers);
+    let start = [[1,4]];
+    const hero = command(state);
+    assert.equal(hero.id,d.focus,key);
+    for (const stage of d.route.stages) {
+      for (const [x,y] of stage.cells) {
+        assert.ok(canEnter(state,hero,{x,y}),key);
+        const costs = travelCosts(state,hero,{x,y},4);
+        assert.ok(start.every(p=>costs.has(p.join(','))),key);
+        assert.ok(!start.some(p=>p[0]===x && p[1]===y),key);
+      }
+      if (stage.hold) holds++;
+      start=stage.cells;
+    }
+    assert.deepEqual(start,d.win[0].cells);
+    kinds.add(d.route.kind);
+    total++;
+    if (d.route.stages.length===2) pairs++;
+  }
+  assert.deepEqual([total,kinds.size,pairs,holds],[209,13,51,12]);
+});
+
+test('H13 · 장료가 돌아오는 곳에서 출발해도 구출 전 승리할 수 없고 이동 취소로는 구출되지 않는다',()=>{
+  const key='zhangliao/ep120x8';
+  const state=route(key), hero=command(state);
+  wait(state,hero.id);
+  assert.equal(state.result,null);
+  round(state);
+  Object.assign(hero,{x:7,y:4});
+  moveUnit(state,hero.id,8,4);
+  assert.equal(state.route.index,0);
+  assert.equal(undoMove(state,hero.id),true);
+  assert.equal(state.route.index,0);
+  moveUnit(state,hero.id,8,4);
+  wait(state,hero.id);
+  assert.equal(state.route.index,1);
+  const loaded = resumeBattle(save(state),battles.get(key),officers,{});
+  assert.equal(loaded.route.index,1);
+  round(loaded);
+  Object.assign(command(loaded),{x:1,y:4});
+  wait(loaded,hero.id);
+  assert.equal(loaded.result,'win');
+  assert.equal(state.result,null);
+});
+
+test('H13 · 모히의 같은 강, 하류를 거쳐야 하는 수부타이와 다리를 연속 방어하는 바투',()=>{
+  const key='batu/ep167x5', bridge=route(key), flank=route('subutai/mohi');
+  assert.deepEqual(bridge.rows,flank.rows);
+  const take = (s,x,y) => {
+    Object.assign(command(s),{x,y});
+    wait(s,s.route.unit);
+  };
+  take(flank,10,2);
+  assert.equal(flank.route.index,0);
+  round(flank);
+  take(flank,6,6);
+  assert.equal(flank.route.index,1);
+  round(flank);
+  take(flank,10,2);
+  assert.equal(flank.result,'win');
+  take(bridge,6,2);
+  endTurn(bridge);
+  assert.equal(bridge.route.held,0);
+  endTurn(bridge);
+  assert.equal(bridge.route.held,1);
+  const loaded=resumeBattle(save(bridge),battles.get(key),officers,{});
+  take(loaded,5,2);
+  round(loaded);
+  assert.equal(loaded.route.held,0);
+  assert.equal(loaded.result,null);
+  round(bridge);
+  assert.equal(bridge.result,'win');
+});
+
+test('H13 · 카누 합류 전에는 호수 물목이 승리 지점이 아니다. 적이 없으면 자동 전투도 귀환 칸을 비운다',()=>{
+  const state=route('cuauhtemoc/ep179x3');
+  Object.assign(command(state),{x:10,y:3});
+  wait(state,state.route.unit);
+  assert.equal(state.result,null);
+  const rescue=route('zhangliao/ep120x8');
+  rescue.route.index=1;
+  for (const u of rescue.units) if (u.side!==rescue.side) u.troops=0;
+  Object.assign(command(rescue),{x:8,y:4});
+  for (const [i,u] of rescue.units.slice(1,4).entries()) {
+    Object.assign(u,{x:1,y:i+3});
+    const {move}=decide(rescue,u.id,{rash:true});
+    assert.ok(move.x!==1 || move.y<3 || move.y>5);
+  }
+});
+
+test('H13 · 구 지도·적 레벨로 저장한 전투와 새 전투를 각각 원래 내용 그대로 복원한다',()=>{
+  for (const key of Object.keys(routeLevels)) {
+    const data=battles.get(key);
+    assert.deepEqual(data.units.filter(u=>u.side!==data.sides[0]).map(u=>u.level),routeLevels[key],key);
+  }
+  let checked=0;
+  for (const [key,d] of battles) {
+    if (!d.priorRoute) continue;
+    for (const version of [d.priorRoute,d]) {
+      const before = createBattle(version,officers);
+      const saved=save(before);
+      assert.equal(lineupForSave(d,saved)===version,true,key);
+      const loaded=resumeBattle(saved,d,officers,{});
+      assert.ok(loaded,key);
+      assert.deepEqual(loaded.win,before.win,key);
+      assert.deepEqual(loaded.rows,before.rows,key);
+      assert.deepEqual(loaded.start,before.start,key);
+      checked++;
+    }
+  }
+  assert.equal(checked,976);
+});

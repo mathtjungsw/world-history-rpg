@@ -5,6 +5,7 @@ import { musterOf, recommended } from '../battle/muster.js';
 import { TYPES } from '../battle/rules.js';
 import { createUnit, shipIn } from '../battle/state.js';
 import { equipmentGuide } from './equipment-guide.js';
+import { routeGuide } from './route-guide.js';
 import { makeCard } from './officer-card.js';
 
 // 일반 공격의 병과 보정만 비교한다. 같은 병과의 적은 한 번만 표시한다.
@@ -103,6 +104,7 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
       return chip;
     }));
     lineup.hidden = !selected.length;
+    current.route?.draw(count);
     const troops = [...current.fixed,...selected].reduce((sum,u) => sum + u.troops,0);
     const hint = count < muster.min ? `${muster.min - count}명을 더 골라야 해요.`
       : full ? '교체하려면 아래 이름 옆 ×를 누르세요.' : `${muster.max - count}명까지 더 고를 수 있어요.`;
@@ -147,6 +149,9 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
       const history = data.muster.legacy ? '저장 당시의 편성으로 이어갑니다.'
         : data.muster.former ? '당시 참전이 불분명하거나 어려운 자리는 가상 지휘관이 맡아요.' : '';
       rule.textContent = [`${muster.scale} · 장수 ${muster.least}~${muster.most}명`, data.goal, history].filter(Boolean).join('\n');
+      rule.parentElement.querySelector('.route-guide')?.remove();
+      const route = data.route ? routeGuide(data) : null;
+      if (route) rule.after(route.element);
       const build = place => createUnit(place, officers, roster, shipIn(data, place), true);
       const fixed = muster.must.map(build);
       const units = muster.choose.map(build);
@@ -218,7 +223,7 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
       foeNote.hidden = !against.length;
       foeNote.textContent = `내 장수 가운데 이 전투에서 적으로 나와 데려갈 수 없는 장수: ${against.map((id) => officers[id].name).join(', ')}`;
       return new Promise((done) => {
-        current = { data, muster, cards, units, visitors, fixed, picked: new Set(before), done };
+        current = { data, muster, cards, units, visitors, fixed, route, picked: new Set(before), done };
         renderList();
         update();
         heading.closest('section').querySelector('.scroll').scrollTop = 0;

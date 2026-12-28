@@ -31,7 +31,7 @@ test('김춘추와 호동의 이야기 저장 및 아크바르 중간 이야기'
 });
 
 test('폴타바의 두 관점과 관음포·강구트 함정', () => {
-  assert.equal(chapter('charlesXII','ep127x10').battle.victory.verb,'돌파');
+  assert.equal(chapter('charlesXII','ep127x10').battle.victory.verb,'철수 성공');
   assert.equal(chapter('peterI','ep126x9').battle.victory.verb,'지켜 냄');
   assert.equal(chapter('peterI','ep126x11').battle.ship,'gunboat');
   assert.equal(chapter('jeongji','ep121x6').battle.ship,'nuseon');

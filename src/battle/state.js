@@ -111,6 +111,8 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
     turn: 1,
     result: null,
     win: structuredClone(data.win),
+    ...(data.routeLevels && { routeLevels: true }),
+    ...(data.route && { route: { ...structuredClone(data.route), index:0, held:0, holding:false } }),
     lose: structuredClone(data.lose),
     units: [],
     flags: [],

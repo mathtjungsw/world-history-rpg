@@ -3,6 +3,7 @@ import {styles} from '../../docs/c11/cues.js';
 import {fieldFrame} from './field-frame.js';
 import { motionFrame, hoofDust } from './unit-motion.js';
 import {namePlate,drawRange} from './readability.js';
+import { routeIcon } from './route-icon.js';
 import { drawBackdrop } from './backdrop.js';
 import { drawEnvironment } from './environment.js';
 import { fortName } from '../art/fort.js';
@@ -20,6 +21,7 @@ const MARKS = {
   attack: ['rgba(225, 40, 30, 0.45)', 'rgba(255, 190, 180, 1)'],
   skill: ['rgba(88,232,225,.13)', '#a8ffef'],
   secondary: ['rgba(232,145,24,.24)', '#ffce69'],
+  future: ['rgba(107, 188, 255, 0.14)', '#a3cce4'],
   goal: ['rgba(255, 212, 94, 0.3)', 'rgba(255, 226, 122, 1)'],
   help: ['rgba(40, 190, 110, 0.45)', 'rgba(190, 255, 215, 1)'],
 };
@@ -158,7 +160,10 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   for (const flag of battle.flags) drawArt(ctx, flag.art ?? `flag:${flag.side}:${wind}`, px(flag), py(flag), tile);
 
   // 탈출하는 칸은 늘 보인다.
-  const goals = battle.win.flatMap(({ type, cells }) => (type === 'reach' ? cells : [])).map(([x, y]) => ({ x, y, kind: 'goal' }));
+  const route = battle.route;
+  const goals = route ? route.stages.flatMap(({ cells }, index) => index < route.index ? [] :
+    cells.map(([x,y])=>({ x,y,kind:index===route.index ? 'goal' : 'future',number:index+1 })))
+    : battle.win.flatMap(({ type, cells }) => (type === 'reach' ? cells : [])).map(([x, y]) => ({ x, y, kind: 'goal' }));
   for (const one of battle.pickups) if (!one.taken) drawArt(ctx, `person:${one.id}`, px(one), py(one), tile);
 
   drawRange(ctx,camera,view.marks);
@@ -169,6 +174,13 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     ctx.fillStyle = fill;
     ctx.fillRect(px(mark), py(mark), tile, tile);
     outline(ctx, px(mark), py(mark), tile, edge, 64);
+  }
+
+  if (route?.index===0) {
+    for (const goal of goals) if (goal.number===1 &&
+      !battle.units.some(u=>u.troops && u.x===goal.x && u.y===goal.y)) {
+      routeIcon(ctx,route.kind,px(goal),py(goal),tile);
+    }
   }
 
   if (view.selection) {
@@ -302,6 +314,18 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
         outline(ctx,px(hit),py(hit),tile,'#ff5b93',10);
         label(ctx,'!',px(hit)+tile*.8,py(hit)+tile*.4,Math.round(tile*.4),'#ffd454');
       }
+    }
+  }
+  if (route) {
+    // 사거리·이동 표시와 겹쳐도 순서를 알아볼 수 있게 부대 옆에 작게 단다.
+    for (const mark of goals) {
+      const x=px(mark), y=py(mark), size=Math.max(11,Math.round(tile*.32));
+      const color=mark.kind==='goal' ? '#ffdb66' : '#a3cce4';
+      outline(ctx,x,y,tile,color,24);
+      ctx.fillStyle='#192136';
+      const top=y+Math.round(tile*.25);
+      ctx.fillRect(x+1,top,size,size);
+      label(ctx,String(mark.number),x+1+size/2,top+size/2,Math.round(size*.92),color);
     }
   }
   for (const effect of view.effects) {

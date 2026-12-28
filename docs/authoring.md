@@ -21,6 +21,7 @@
 - [H9 지난 장 복습](history-h9.md). 본편 단계 ID를 유지하고 진행 경계와 옛 저장을 확인한다. 대화의 선택별 답변은 열람만 하며, 결말은 앞선 전적만으로 구성한다. 재현 임무와 ID가 같은 일반 이야기도 남긴다. `node --test tests/history-review.test.js tests/review-text.test.js`와 빌드 후 `python tests/history-review-browser.py`로 확인한다.
 - [H10 사건 연표와 지도](history-h10.md). 본편 전투는 제목으로 검색된다. 대중적인 사건명과 다른 제목은 지역별 `data/history/sites-*.js`에 표제와 별칭을 쓰고, 기존 시점 자료를 우선한다. 동일 전역의 전후 임무를 무조건 같은 사건으로 합치지 않는다. 지명이 불분명하면 좌표를 생략한다. `node --test tests/history-events.test.js tests/history-time.test.js tests/library.test.js`와 빌드 후 `python tests/history-events-browser.py`로 검색·복습·잠금을 확인한다.
 - [H12 전장 장비](history-h12.md). 같은 진영 코드도 시기와 전투마다 장비가 다를 수 있다. 양군과 합류 후보, 승선 부대의 무기·복식·공격 연출을 함께 대조한다. 고정 병과와 승급 경로를 유지하고, 실제 장비와 게임 분류의 차이를 명시한다.
+- [H13 지도와 임무](history-h13.md). 전투에서 주인공이 직접 할 일을 먼저 적는다. 출전 안내·턴 대사·실제 통행과 승리 조건·결과 표현을 대조하고 임시 동쪽 끝 목표를 그대로 내보내지 않는다. 경유 순서와 방어 횟수, 옛 저장, 다음 전투까지의 경험치 영향을 확인한다.
 - [H4 시간과 장소](history-h4.md). 새 열전은 사건별로 [사건 표](../data/history/events.js)에 고정 단계 ID와 연도, 화면에 보일 시기, 사건 장소, 당시 역할, 자료명과 링크를 넣는다. 앞이야기와 출전이 같으면 전투 ID 한 곳에 등록한다. 도시와 지역에 임무 제목을 섞지 않는다.
 - 생년 미상은 years에 미상을 유지한다. [기준 나이 목록](../data/history/assumed-ages.js)에 기준 연도, 그때의 나이와 근거를 넣고 모든 본편 전투에 연결한다. 이야기 전용도 적어도 한 장면에 적용한다. 연도조차 불분명한 장면은 사건 표의 연도를 null로 두고 나이 계산용 연도만 별도로 설정한다. ‘게임상 가정’ 문구와 연표 근거를 확인하고 `node --test tests/history-time.test.js`를 실행한다.
 - 생몰년과 불확실한 연대, 활동 지역, 직접 참가·지휘한 사건, 사건 전후 상황과 결말을 조사한다. 자료명·권차·확인 가능한 링크 및 각색 범위를 docs/인물ID.md에 남긴다. 확정하기 어려운 주장은 단정하지 않는다.
@@ -67,7 +68,7 @@ npm run check-build
 node tools/check-books.mjs ieyasu
 node tools/check-books.mjs ieyasu --all-guests --lineups
 node --test tests/registration.test.js tests/album.test.js tests/atlas.test.js tests/interlude.test.js tests/backup.test.js tests/pwa.test.js
-node --test tests/history-gear.test.js tests/h12-waterloo.test.js
+node --test tests/history-gear.test.js tests/h12-waterloo.test.js tests/history-missions.test.js
 node --test tests/c8.test.js tests/c85.test.js tests/c9.test.js tests/c95.test.js tests/c10.test.js tests/c11.test.js tests/portrait14.test.js
 node tools/check-books.mjs
 ~~~
