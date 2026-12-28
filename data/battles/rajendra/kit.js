@@ -22,7 +22,7 @@ export const COAST = 'ramanRJ vandiyaRJ chandranRJ nolambaRJ kodaiRJ velanRJ mar
 export const WEST = 'ramanRJ vandiyaRJ chandranRJ manijaRJ nolambaRJ kodaiRJ velanRJ marudanRJ';
 export const RETURN = 'ramanRJ manijaRJ nolambaRJ kodaiRJ velanRJ marudanRJ kadalanRJ';
 export const SOUTH = 'ramanRJ araiyanRJ arulmoliRJ kodaiRJ velanRJ marudanRJ kadalanRJ';
-export const DOAB = 'araiyanRJ ramanRJ arulmoliRJ nolambaRJ kodaiRJ velanRJ marudanRJ';
+export const DOAB = 'araiyanRJ ramanRJ arulmoliRJ nolambaRJ kodaiRJ velanRJ marudanRJ kadalanRJ';
 export const NORTH = 'ramanRJ arulmoliRJ kodaiRJ velanRJ marudanRJ kadalanRJ';
 
 const NAMES = { kalyani: '서찰루키아', alupa: '툴루바', chera: '케랄라', pandya: '판디야', odra: '오타' };
