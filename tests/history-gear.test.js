@@ -94,6 +94,8 @@ test('워털루의 방진·총병·중기병·포수와 같은 편의 다른 나
 test('초빙한 주인공의 고유 차림을 유지하고 다른 시대의 동명 진영에는 총검을 씌우지 않는다',()=>{
   const u={officer:'cuauhtemoc',side:'france',type:'infantry'};
   assert.equal(equipment('napoleon','guard',u,true).weapon,'mac');
-  assert.equal(equipment('guesclin','', {side:'france',type:'infantry'},true),null);
+  const medieval=equipment('guesclin','ep162x2',{side:'france',type:'infantry'},true);
+  assert.equal(medieval.weapon,'sword');
+  assert.equal(medieval.napoleonic,false);
   assert.equal(equipment('zhugeliang','', {side:'shu',type:'archer'},true),null);
 });

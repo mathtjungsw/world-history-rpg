@@ -1,3 +1,4 @@
+import { sixthGroupField } from './group6-fields.js';
 import { fifthGroupField } from './group5-fields.js';
 import { fourthGroupField } from './group4-fields.js';
 import { thirdGroupField } from './group3-fields.js';
@@ -67,6 +68,7 @@ export function installFieldRevision(book) {
     const key=book.id+'/'+step.id;
     let data=thirdGroupField(key,secondGroupField(key,reviseField(key,step.battle)));
     data=fifthGroupField(key,fourthGroupField(key,data));
+    data=sixthGroupField(key,data);
     const phases=tacticalEvents[key];
     if (phases) {
       const turns=[...data.turns,...phases].sort((a,b)=>a.turn-b.turn);

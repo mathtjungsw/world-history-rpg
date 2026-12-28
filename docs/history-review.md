@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) 총 25편 검토 완료. 다음은 6묶음 158~162편이다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) 총 30편 검토 완료. 다음은 7묶음 163~167편이다.
 
 ## 133~182편
 
@@ -40,11 +40,11 @@
 |5|155|쿠빌라이 칸|8|완료|완료|완료|완료|[사건표](yuanKhan.md) · [적용·검증](history-group5.md)|
 |5|156|안토니우스|34|완료|완료|완료|완료|[사건표](antonius.md) · [적용·검증](history-group5.md) · [H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
 |5|157|술라|35|완료|완료|완료|완료|[사건표](sulla.md) · [적용·검증](history-group5.md)|
-|6|158|게르마니쿠스|6|대기|대기|대기|대기|[H4 시점 6건](history-h4.md)|
-|6|159|트라야누스|6|대기|대기|대기|대기||
-|6|160|스칸데르베그|7|대기|대기|대기|대기||
-|6|161|흑태자 에드워드|7|대기|대기|대기|대기||
-|6|162|베르트랑 뒤 게클랭|8|대기|대기|대기|대기||
+|6|158|게르마니쿠스|12|완료|완료|완료|완료|[사건표](germanicus.md) · [적용·검증](history-group6.md) · [H4 시점 6건](history-h4.md)|
+|6|159|트라야누스|8|완료|완료|완료|완료|[사건표](trajan.md) · [적용·검증](history-group6.md)|
+|6|160|스칸데르베그|31|완료|완료|완료|완료|[사건표](skanderbeg.md) · [적용·검증](history-group6.md)|
+|6|161|흑태자 에드워드|16|완료|완료|완료|완료|[사건표](blackPrince.md) · [적용·검증](history-group6.md)|
+|6|162|베르트랑 뒤 게클랭|30|완료|완료|완료|완료|[사건표](guesclin.md) · [적용·검증](history-group6.md)|
 |7|163|야노시 후냐디|8|대기|대기|대기|대기||
 |7|164|외젠 공|11|대기|대기|대기|대기|[H12 장비](history-h12.md)|
 |7|165|미셸 네|12|대기|대기|대기|대기|[H4 시점 12건](history-h4.md) · [H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 2개](history-h8.md) · [H12 워털루](history-h12-waterloo.md)|

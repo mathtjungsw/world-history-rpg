@@ -81,7 +81,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   const metal=egypt||dress==='bronze'||['baiqi','guanyiwu','pachacuti'].includes(key)?hues.bronze:
     native?['#261b25','#48352c','#a9784b']:hues.plate;
   const body=group==='line' ? (coats[nation]??cloth) : hues[dress]??cloth;
-  return {key,side,dress,hat,cloth,skin,metal,body,general,egypt,native,south,group,weapon};
+  return {key,side,dress,hat,cloth,skin,metal,body,general,egypt,native,south,group,weapon,flagship:kit?.flagship};
 }
 
 function head(c,x,y,p){
@@ -380,10 +380,68 @@ export function foot(r,p,d,a,i,m,portrait){
   return canvas;
 }
 
+// 윈첼시의 외돛배. 높은 선수·선미에 궁수 자리를 두고 포문은 그리지 않는다.
+function cog(r,p,d,a,i,m){
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=128;
+  const c=canvas.getContext('2d'),{line,oval,rod,poly,dot}=pen(c);
+  if(d===6){c.translate(128,0);c.scale(-1,1);}
+  if(a===5)c.globalAlpha=1-i*.12;
+  const [dark,paint,light]=p.cloth, low=r.type==='kwaeseon';
+  const wind=m.wind||0, advance=m.lean||0;
+  c.translate(advance,(m.bob||0)-(m.cheer||0)*3);
+  for(let x=12;x<110;x+=17){
+    const y=102+Math.round(2*Math.sin(x+(a===1?i:0)));
+    oval('#5ab7ca',x,y,12,3);line('#d3f8f5',x-8,y,x+5,y,2);
+  }
+  c.save();
+  if(low)c.translate(0,10);
+  rod(60,78,60,7,4);
+  poly(p.flagship?gold:paint,[58,7],[25+wind,10],[37,14],[26+wind,17],[58,15]);
+  line(p.flagship?shine:light,37,10,56,9,2);
+  line(ink,60,15,14,64,2);line(ink,60,15,113,72,2);
+  rod(29,23,94,20,3);
+  poly('#c09159',[33,25],[91,22],[96+wind,42],[89,69],[57,66],[32,70],[38,46]);
+  poly('#f9e9bd',[33,25],[91,22],[96+wind,42],[89,62],[61,60],[36,64],[38,46]);
+  for(let x=44;x<=84;x+=10){
+    line('#d9bd8c',x,25,x+4+wind,43,2);line('#d9bd8c',x+4+wind,43,x,60,2);
+  }
+  // 돛과 방패의 색은 게임의 양군 식별색이다.
+  poly(paint,[54,32],[76,31],[76,45],[70,54],[66,56],[56,49]);
+  line(light,56,34,74,33,2);
+  if(p.flagship){
+    poly(gold,[57,38],[62,42],[65,36],[68,42],[74,37],[71,47],[60,47]);
+    line(shine,61,44,70,44,2);
+  }else if(p.general){line(shine,65,35,65,49,3);line(shine,59,40,71,40,3);}
+  else line(shine,58,36,72,47,3);
+  c.restore();
+  rod(36,91,18,55,5);rod(94,87,106,61,5);
+  poly('#542725',[7,66],[35,78],[86,78],[118,65],[109,88],[94,101],[32,101],[17,89]);
+  for(let j=0;j<3;j++){
+    const x=11+j*6,y=72+9*j,k=j===0?gold:'#bb7544';
+    line(k,x,y,39,y+9-j*2,3);line(k,39,y+9-j*2,86,y+9-j*2,3);
+    line(k,86,y+9-j*2,115-j*6,y-1,3);
+  }
+  for(const [x,y] of [[8,low?62:55],[91,62]]){
+    oval(ink,x+12,y-4,6,7);oval('#e9b97b',x+13,y-3,4);
+    dot('#8598aa',x+7,y-10,10,5);line('#ebf4f4',x+6,y-6,x+18,y-6,2);
+    poly(dark,[x,y],[x+26,y],[x+24,y+14],[x+3,y+14]);
+    for(let j=0;j<26;j+=10)dot(paint,x+j,y-3,6,12);
+    line(gold,x+1,y+10,x+25,y+10,2);
+  }
+  for(const x of [39,56,73]){
+    poly(paint,[x,76],[x+13,76],[x+12,85],[x+7,91],[x+1,85]);
+    line(light,x+2,78,x+11,78,2);
+    dot(shine,x+5,80,3,5);
+  }
+  return canvas;
+}
+
 export function periodFrame(r,p,d,a,i){
   const mounted=p.weapon!=='scout' && ['cavalry','horsearcher'].includes(r.type);
   const m=pose(a,i,mounted?1:0);
   if(p.weapon==='canoe')return canoe(p,d,a,i,m);
+  if(p.weapon==='cog')return cog(r,p,d,a,i,m);
   if(p.weapon==='brig')return vehicle({type:'gunboat',id:'sea-gunboat',afloat:true,standard:p.cloth[1]},d,a,i,m);
   if(r.type==='cannon'){
     return vehicle({type:'cannon',id:'cannon',hub:p.cloth[1]},d,a,i,m,(c,x,y)=>{

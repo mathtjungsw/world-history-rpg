@@ -4,6 +4,20 @@ import { adapted, commentary, fiction, record } from '../stories/lines.js';
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 const accounts = {
+  germanicus: {
+    ep158x1:['가상 재현','축제 뒤의 마을',[
+      commentary('타키투스 『연대기』 1권 50~51장',null,'잠들거나 술에 취해 있던 이들은 거의 저항하지 못했다. 로마군은 남녀노소를 가리지 않고 죽였고, 탐파나 신전을 비롯한 건물들을 무너뜨렸다.',{scene:'night'}),
+      adapted('germanicusBow','다들 무엇을 되찾으러 나간다고 했는데, 여기 남은 건 부서진 그릇뿐입니다.'),
+      adapted('germanicus','보고서에 마을 이름과 신전 이름을 넣게. 우리가 무엇을 허물었는지 읽을 수 있게.'),
+    ]],
+  },
+  trajan: {
+    ep159x4:['가상 재현','동전 한 닢의 크기',[
+      commentary('카시우스 디오 『로마사』 68권 28장 · 이란 백과사전',null,'로마군은 크테시폰을 차지했다. 왕좌와 왕의 딸이 로마 측 손에 넘어갔다. 로마는 파르티아를 정복했다는 문구를 새긴 동전을 발행했다.',{scene:'siege'}),
+      adapted('trajanAid','동전에 다 들어가겠습니까? 강 이름만 써도 자리가 모자라겠는데요.'),
+      adapted('trajan','아마 강 이름은 하나도 안 들어갈 걸세. 여기까지 온 배가 몇 척인지도.'),
+    ]],
+  },
   honda: {
     ep153x0:['가상 재현','소년이 고른 짐',[
       commentary('나고야시 오다카성 터 · 일본 인명사전',null,'이마가와 편의 마쓰다이라 모토야스가 오다 쪽 보루 근처의 오다카성으로 군량을 옮겼다. 다다카쓰도 따라갔다. 태어난 해를 한 살로 세던 당시에는 열세 살, 지금 연도로 계산하면 열두 살이다.',{scene:'village'}),

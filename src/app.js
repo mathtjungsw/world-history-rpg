@@ -25,7 +25,7 @@ import { createCollection } from './collection.js';
 import { SLOTS, bestRecords, catchUp, createSave, isWon, ownedParty, retrySnapshot } from './save.js';
 import { skipShelf } from './shelf.js';
 import { createBattleScreen } from './ui/battle-screen.js';
-import { regionOf, showRegion, showTimeline, showWorld } from './ui/atlas.js';
+import { regionOf, showRegion, showYears, showWorld } from './ui/atlas.js';
 import { showChoices } from './ui/choices.js';
 import { createMusterScreen } from './ui/muster-screen.js';
 import { openPortraits, FILTERS, findPeople, albumCards, drawWhenSeen, showBiography, showProfile } from './ui/album-screen.js';
@@ -519,6 +519,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     return `도전 목표 ${fights.filter((step) => reached(records[step.id])).length}/${fights.length}`;
   }
 
+  const yearsState = {scaled:false, expanded:new Set()};
   let view = 'list';
   let eventState = {query:'',period:'',mapped:false};
 
@@ -533,13 +534,13 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     showTitle({
       layout: view === 'list' || view === 'events' ? 'library' : 'atlas',
       heading: '열전 선택',
-      note: { map: zoomed ? `${region.name} · 인물의 연고지를 표시해요.` : '인물의 연고지 지도예요. 전장은 사건 연표에서 확인하세요.', years: '금색 실선은 생애, 금색 점선은 추정, 청록 점선은 게임상 가정이에요. 사망 연도 미상은 마지막 활동까지만 표시해요.' }[view],
+      note: { map: zoomed ? `${region.name} · 인물의 연고지를 표시해요.` : '인물의 연고지 지도예요. 전장은 사건 연표에서 확인하세요.' }[view],
       views: [['list', '목록보기'], ['events','사건 연표'], ['map', '지도보기'], ['years', '연대보기']]
         .map(([id, label]) => ({ label, on: view === id, run: pick(id) })),
       atlas: { map: (root) => (zoomed ? showRegion(root, region, chronicles, open) : showWorld(root, chronicles, (one) => {
         showBooks(undefined, one);
         title.atlas.querySelector('button').focus({ preventScroll: true });
-      })), years: (root) => showTimeline(root, chronicles, open) }[view],
+      })), years: (root) => showYears(root, chronicles, open, yearsState, seen) }[view],
       items: [
         zoomed ? { label: '세계지도로', back: true, run: () => {
           showBooks();
@@ -548,18 +549,6 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       ],
     });
     let back;
-    if (view === 'years') {
-      const jump = document.createElement('select');
-      jump.className = 'era-jump';
-      jump.setAttribute('aria-label', '연대 이동');
-      jump.add(new Option('연대 이동', ''));
-      const years = title.atlas.querySelectorAll('.timeline > p > span');
-      for (let i = 0; i < years.length; i++) jump.add(new Option(years[i].textContent, String(i)));
-      jump.onchange = () => {
-        if (jump.value) years[Number(jump.value)].scrollIntoView({ block: 'center' });
-      };
-      if (years.length) title.atlas.prepend(jump);
-    }
     if (view === 'list') {
       const owned = collection.all();
       const rows = books.map(one => overview(one, latest(one), owned[one.id]));
@@ -575,7 +564,11 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       };
       stopEvents = showEvents(library.root,books,eventState,open,archive,people);
     } else if (seen) back = title.atlas.querySelector(`[data-id="${seen}"]`);
-    back?.scrollIntoView({ block: 'center', inline: 'nearest' });
+    if (view === 'years' && back && yearsState.offset != null) {
+      const y = Math.max(65, Math.min(yearsState.offset, innerHeight-back.offsetHeight-6));
+      title.atlas.closest('#title').scrollTop += back.getBoundingClientRect().top - y;
+      delete yearsState.offset;
+    } else back?.scrollIntoView({ block: 'center', inline: 'nearest' });
     back?.focus({ preventScroll: true });
   }
 

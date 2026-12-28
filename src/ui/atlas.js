@@ -391,3 +391,148 @@ export function showTimeline(root, chronicles, pick) {
   }));
   root.replaceChildren(sheet);
 }
+
+// 세기는 기원전 1년과 서기 1년 사이를 경계로 나눈다. 출생 시점을 한 번만 센다.
+export function centuryGroups(chronicles) {
+  const groups = new Map();
+  const byBirth = chronicles.map(one => ({one, time:lifespan(one)}))
+    .sort((a,b) => a.time.start - b.time.start || a.time.end - b.time.end);
+  for (const person of byBirth) {
+    const key = Math.floor(yearIndex(person.time.start) / 100);
+    if (!groups.has(key)) groups.set(key, {
+      key, label:key < 0 ? '기원전 ' + -key + '세기' : (key + 1) + '세기', people:[],
+    });
+    groups.get(key).people.push(person);
+  }
+  return [...groups.values()];
+}
+
+const textNode = (tag, text, className) => {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  if (className) node.className = className;
+  if (tag === 'button') node.type = 'button';
+  return node;
+};
+
+function centuryName({one,time}, pick) {
+  const button = textNode('button', '', 'century-person');
+  button.dataset.id = one.id;
+  button.dataset.time = time.kind;
+  button.append(textNode('strong',one.name), textNode('span',lifeLabel(one)));
+  if (time.kind === 'assumed') {
+    button.append(textNode('small',yearName(yearIndex(time.start))+' 출생 · 게임상 가정'));
+    button.title = assumptionLabel(one);
+  } else if (time.kind === 'estimated') button.append(textNode('small','추정'));
+  button.onclick = () => pick(one);
+  return button;
+}
+
+// 상세 화면에서 돌아와도 열어 둔 여러 세기와 선택한 보기, 인물의 위치를 복구한다.
+export function showYears(root, chronicles, pick, state, seen) {
+  const groups = centuryGroups(chronicles);
+  const panel = root.closest('#title');
+  const tools = textNode('div','','years-tools');
+  const simple = textNode('button','간단히');
+  const scaled = textNode('button','비율대로');
+  const jump = textNode('select','','era-jump');
+  jump.setAttribute('aria-label','연대 이동');
+  tools.append(jump,simple,scaled);
+  const content = textNode('div','','years-body');
+  root.replaceChildren(tools,content);
+
+  function open(one) {
+    const button = content.querySelector('[data-id="'+one.id+'"]');
+    state.selected = one.id;
+    state.offset = button.getBoundingClientRect().top;
+    pick(one);
+  }
+  function jumpOptions(targets) {
+    jump.replaceChildren(new Option('연대 이동',''));
+    for (const {label,key} of targets) jump.add(new Option(label,String(key)));
+    jump.onchange = () => {
+      if (!jump.value) return;
+      targets.find(t=>t.key===Number(jump.value)).go();
+      jump.value = '';
+    };
+  }
+  function compact() {
+    const list = textNode('div','','century-list');
+    const all = textNode('button','','century-all');
+    const summary = textNode('div','','century-summary');
+    summary.append(textNode('span',groups.length+'개 세기 · '+chronicles.length+'명'),all);
+    const most = Math.max(...groups.map(g=>g.people.length));
+    const update = () => { all.textContent = state.expanded.size ? '모두 접기' : '모두 펼치기'; };
+    const targets = groups.map(({key,label,people}) => {
+      const head = textNode('button','','century-head');
+      const meter = textNode('span','','century-meter');
+      meter.style.setProperty('--share',100 * people.length / most + '%');
+      meter.setAttribute('aria-hidden','true');
+      head.append(textNode('strong',label),meter,textNode('span',people.length+'명'));
+      const grid = textNode('div','','century-grid');
+      grid.id = 'century-' + key;
+      head.setAttribute('aria-controls',grid.id);
+      list.append(head,grid);
+      function expand(on) {
+        if (on && !grid.childElementCount) grid.append(...people.map(p=>centuryName(p,open)));
+        if (on) state.expanded.add(key);
+        else state.expanded.delete(key);
+        head.setAttribute('aria-expanded',String(on));
+        grid.hidden = !on;
+        update();
+      }
+      const go = () => {
+        expand(true);
+        head.scrollIntoView({block:'start'});
+      };
+      head.onclick = () => {
+        expand(grid.hidden);
+        if (!grid.hidden && head.getBoundingClientRect().bottom > innerHeight-155)
+          head.scrollIntoView({block:'start'});
+      };
+      expand(state.expanded.has(key));
+      return {key,label,expand,go};
+    });
+    all.onclick = () => {
+      const on = !state.expanded.size;
+      targets.forEach(t=>t.expand(on));
+    };
+    content.replaceChildren(summary,list);
+    jumpOptions(targets);
+  }
+  function render() {
+    panel.querySelector('#title-note').textContent = state.scaled
+      ? '금색 실선은 생애, 금색 점선은 추정, 청록 점선은 게임상 가정이에요. 사망 연도 미상은 마지막 활동까지만 표시해요.'
+      : '태어난 세기를 눌러 인물을 펼쳐 보세요.';
+    simple.setAttribute('aria-pressed',String(!state.scaled));
+    scaled.setAttribute('aria-pressed',String(state.scaled));
+    if (!state.scaled) return compact();
+    showTimeline(content,chronicles,open);
+    const years = content.querySelectorAll('.timeline > p > span');
+    jumpOptions([...years].map((el,key)=>({key,label:el.textContent,go:()=>el.scrollIntoView({block:'center'})})));
+  }
+  function changeView(next) {
+    if (next === state.scaled) return;
+    const top = tools.getBoundingClientRect().bottom;
+    const inView = b => {
+      const box = b.getBoundingClientRect();
+      return box.width && box.top >= top && box.top < innerHeight;
+    };
+    const selected = content.querySelector('[data-id="'+state.selected+'"]');
+    const visible = selected && inView(selected) ? selected : [...content.querySelectorAll('button[data-id]')].find(inView);
+    const firstGroup = !visible && next ? [...content.querySelectorAll('.century-head')].findIndex(inView) : -1;
+    const anchor = visible?.dataset.id ?? groups[firstGroup]?.people[0].one.id;
+    if (anchor && !next) state.expanded.add(groups.find(g=>g.people.some(p=>p.one.id===anchor)).key);
+    state.scaled = next;
+    render();
+    if (anchor) content.querySelector('[data-id="'+anchor+'"]').scrollIntoView({block:'center'});
+    else panel.scrollTop = 0;
+  }
+  simple.onclick = () => changeView(false);
+  scaled.onclick = () => changeView(true);
+  if (seen && !state.scaled) {
+    const group = groups.find(g=>g.people.some(p=>p.one.id===seen));
+    if (group) state.expanded.add(group.key);
+  }
+  render();
+}

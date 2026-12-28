@@ -1,16 +1,7 @@
 // 기원전은 음수, 연대 미상·서로 다른 편년은 null. 원문 비교는 docs/history-h4-world.md에 남긴다.
-const tacitus = (section, path) => ['타키투스 『연대기』 ' + section, 'https://classics.mit.edu/Tacitus/annals.' + path + '.html'];
 const war = (title, slug) => ['History of War · ' + title, 'https://www.historyofwar.org/articles/' + slug + '.html'];
 
 export const worldEvents = {
-  germanicus: {
-    ep158x0: [9, '서기 9년', '달마티아 스플로눔', '로마군 공성 지휘관', ['카시우스 디오 『로마사』 56권 11장', 'https://lexundria.com/dio/56/cy']],
-    ep158x1: [14, '서기 14년', '라인강 동쪽 마르시족 땅', '라인강 군단 사령관', tacitus('1권 49~51장', '1.i')],
-    ep158x2: [15, '서기 15년 봄', '카티족 중심지 마티움', '라인강 군단 사령관', ['타키투스 『연대기』 1권 55~56장', 'https://www.poetryintranslation.com/PITBR/Latin/AnnalsBookI-55to81.php']],
-    ep158x3: [16, '서기 16년', '베저강 양안', '로마 원정군 사령관', tacitus('2권 9~11장', '2.ii')],
-    ep158x4: [16, '서기 16년', '이디스타비소 평원', '로마 원정군 사령관', tacitus('2권 16~18장', '2.ii')],
-    ep158x5: [16, '서기 16년', '앙그리바리족의 경계 방벽', '로마 원정군 사령관', tacitus('2권 19~22장', '2.ii')],
-  },
   ney: {
     ep165x0: [1805, '1805년 10월 14일', '엘힝겐 다뉴브강 다리', '프랑스 제6군단장', war('엘힝겐 전투', 'battles_elchingen')],
     ep165x1: [1806, '1806년 10월 14일', '예나', '프랑스 제6군단장', war('예나 전투', 'battles_jena')],

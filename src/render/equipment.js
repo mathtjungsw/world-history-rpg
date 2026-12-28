@@ -2,6 +2,7 @@
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  germanicus:'frontier', trajan:'frontier', skanderbeg:'frontier', blackPrince:'frontier', guesclin:'frontier',
   honda:'frontier', moriM:'frontier', yuanKhan:'frontier', antonius:'frontier', sulla:'frontier',
   limu:'frontier', xuerengui:'frontier', xuda:'frontier', sanadaN:'frontier', shimazu:'frontier',
   lvmeng:'frontier', dengai:'frontier', xiahouyuan:'frontier', xuhuang:'frontier', wangjian:'frontier',
@@ -19,6 +20,7 @@ const labels = {
   scout:'도보 정찰병의 짧은 창', spear:'창과 방패', horse:'기마 정찰병의 창', pike:'긴 창',
   mac:'흑요석 날을 끼운 목검', club:'목제 곤봉', mace:'곤봉과 직물 장식', sling:'돌팔매와 투석구',
   canoe:'노로 젓는 카누', brig:'포를 실은 베르간틴', cross:'석궁', sword:'검',
+  cog:'사각 돛을 단 중세 범선',
   bayonet:'총검을 단 장총', musket:'장총', square:'방진을 지키는 총검', guard:'방진의 사격대',
   sabre:'기병도', cuirass:'흉갑과 기병도', lance:'기병창', fieldGun:'야전포', horseGun:'기마포병의 야전포',
   healer:'구호용 약낭', strategist:'지휘봉과 문서', wild:'야생 코끼리',
@@ -26,6 +28,7 @@ const labels = {
 const effects = {
   scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
   square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', canoe:'arrows', pike:'thrust',
+  cog:'arrows',
   mace:'ram', club:'ram', sword:'slash', sabre:'slash', cuirass:'slash', bow:'arrows',
 };
 const lineBattles = new Set(['napoleon','wellington','ney']);
@@ -47,6 +50,7 @@ function tradition(book,step,unit,own) {
 function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
+    if(book==='blackPrince' && step==='ep161Winchelsea')return 'cog';
     if(group==='mexico')return 'canoe';
     if(group==='expedition')return type==='kwaeseon'?'canoe':'brig';
     return null;
@@ -106,5 +110,6 @@ export function equipment(campaign,step,u,own){
     group==='frontier' && u.type==='horsearcher' ? '말 위에서 쏘는 활' :
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect:effects[weapon],
+    ...(weapon==='cog' && {flagship:u.officer===book}),
     ...(group==='frontier' && {chapter:step})};
 }
