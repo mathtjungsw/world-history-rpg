@@ -1,6 +1,10 @@
 // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  // 이스마일 1세 편. 첫 장부터 이어서 자동 전투 5~9패를 확인했다.
+  'ismail/mantash':[140], 'ismail/kurFord':[115], 'ismail/jabani':[115], 'ismail/baku':[115], 'ismail/sharur':[140],
+  'ismail/almaQulaq':[140], 'ismail/gulkhandan':[140], 'ismail/firuzkuh':[140], 'ismail/usta':[140], 'ismail/yazd':[175],
+  'ismail/kharput':[175], 'ismail/darband':[155], 'ismail/mervGate':[175], 'ismail/mahmudi':[125], 'ismail/chaldiran':[125],
   // 4단계 세 번째 묶음. 선택 재현을 거치지 않고 시작부터 키운 편성 기준.
   'lvmeng/ep143Shanyue':[85,1],
   'lvmeng/ep143Danyang':[92],

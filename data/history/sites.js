@@ -2,8 +2,9 @@ import { ancientSites } from './sites-ancient.js';
 import { europeSites } from './sites-europe.js';
 import { koreaSites } from './sites-korea.js';
 import { contextSites } from './sites-context.js';
+import { ismailSites } from './group-ismail.js';
 
-export const sites = { ...ancientSites, ...europeSites, ...koreaSites, ...contextSites };
+export const sites = { ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites };
 
 // 도입이 해당 임무와 같은 사건 자료를 쓰는 경우에만 위치를 공유한다.
 export function siteFor(book,step) {

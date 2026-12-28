@@ -623,6 +623,7 @@ const assignments = {
   gustav: ['volley','북방의 포성','포열을 맞춰 발사하라!'],
   bayinnaung: ['rush','왕도의 돌진','선두의 코끼리를 따라 전진하라!'],
   sobieski: ['rush','날개의 돌격','가속을 붙여 적진을 가른다!'],
+  ismail: ['rush','붉은 모자의 돌격','모자만 보고 따라와라!'],
 };
 
 export const extraSkills = Object.fromEntries(Object.entries(assignments).map(([id,[effect,name,line]]) =>

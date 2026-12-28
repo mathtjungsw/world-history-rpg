@@ -169,6 +169,7 @@ cuauhtemoc diadem none black 158886 bronze 청록색 모자이크 관과 둥근 
 lautaro woven none black 94383a bronze 붉은 직물 머리띠와 길게 늘어뜨린 검은 머리
 quangTrung knot short black 823276 tan 자주색 띠로 묶은 상투와 짧은 수염
 alaung wrap moustache black 328276 tan 왕의 두건
+ismail wrap moustache copper 6b3aa8 fair 붉은 막대가 솟은 두건과 붉은 콧수염
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

@@ -1,6 +1,8 @@
 import { thirdStories } from './group3.js';
 import { secondStories } from './group2.js';
 // 일반 이야기의 마지막 대사까지 읽었을 때만 표시한다. 전투 결과를 빌려 쓰지 않는다.
+import { ismailStoryInquiry } from './group-ismail.js';
+
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
   ...thirdStories,
@@ -64,5 +66,6 @@ export const storyInquiries = {
     ['장합이 마초와 싸우는 동안 하후연이 군량을 날랐다.', '장합이 먼저 도착했지만 마초는 맞붙기 전에 물러났다. 구원군의 교전은 별도 재현에서만 체험한다.'],
     ['장합이 앞장서고 하후연이 뒤에서 군량을 맡았다.', '『삼국지』는 선발대와 보급을 나누어 맡은 일을 전한다. 군대를 보낸 사실과 실제로 맞붙었는지는 별개의 문제다.'],
     1, sg('09','하후연전')
-  ]
+  ],
+  ...ismailStoryInquiry,
 };

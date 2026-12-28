@@ -185,6 +185,7 @@ cuauhtemoc m - 324782
 lautaro t - 5f8232
 quangTrung s - 823276
 alaung s - 328276
+ismail b W 6b3aa8
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()
