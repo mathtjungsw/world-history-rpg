@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) 총 30편 검토 완료. 다음은 7묶음 163~167편이다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) 총 35편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 다음은 7묶음 163~167편 → 8묶음 168~172편 → 10묶음 178~182편이다.
 
 ## 133~182편
 
@@ -55,11 +55,11 @@
 |8|170|바지 라오 1세|6|대기|대기|대기|대기||
 |8|171|티푸 술탄|9|대기|대기|대기|대기|[H12 장비](history-h12.md)|
 |8|172|우준 하산|4|대기|대기|대기|대기||
-|9|173|피예|3|대기|대기|대기|대기|[H4 시점 3건](history-h4.md) · [H5 결과 3건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 3줄](history-h7.md) · [H8 탐구 3개](history-h8.md) · [H12 장비](history-h12-america-nile.md)|
-|9|174|아흐모세 1세|4|대기|대기|대기|대기|[H4 시점 4건](history-h4.md) · [H5 결과 4건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 3줄](history-h7.md) · [H8 탐구 4개](history-h8.md) · [H12 장비](history-h12-america-nile.md)|
-|9|175|사모리 투레|4|대기|대기|대기|대기|[H12 장비](history-h12.md)|
-|9|176|메넬리크 2세|4|대기|대기|대기|대기|[H12 장비](history-h12.md)|
-|9|177|은징가 여왕|4|대기|대기|대기|대기||
+|9|173|피예|4|완료|완료|완료|완료|[사건표](piye.md) · [적용·검증](history-group9.md) · [H4 시점 3건](history-h4.md) · [H5 결과 3건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 3줄](history-h7.md) · [H8 탐구 3개](history-h8.md) · [H12 장비](history-h12-america-nile.md)|
+|9|174|아흐모세 1세|6|완료|완료|완료|완료|[사건표](ahmoseI.md) · [적용·검증](history-group9.md) · [H4 시점 4건](history-h4.md) · [H5 결과 4건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 3줄](history-h7.md) · [H8 탐구 4개](history-h8.md) · [H12 장비](history-h12-america-nile.md)|
+|9|175|사모리 투레|24|완료|완료|완료|완료|[사건표](samori.md) · [적용·검증](history-group9.md) · [H12 장비](history-h12.md)|
+|9|176|메넬리크 2세|13|완료|완료|완료|완료|[사건표](menelikII.md) · [적용·검증](history-group9.md) · [H12 장비](history-h12.md)|
+|9|177|은징가 여왕|13|완료|완료|완료|완료|[사건표](nzinga.md) · [적용·검증](history-group9.md)|
 |10|178|에르난 코르테스|7|대기|대기|대기|대기|[H5 결과 7건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 4줄](history-h7.md) · [H8 탐구 7개](history-h8.md) · [H12 장비](history-h12-america-nile.md)|
 |10|179|쿠아우테목|4|대기|대기|대기|대기|[H4 시점 4건](history-h4.md) · [H5 결과 4건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 4개](history-h8.md) · [H12 장비](history-h12-america-nile.md) · [H13 전용 임무](history-h13.md)|
 |10|180|라우타로|5|대기|대기|대기|대기|[H4 시점 5건](history-h4.md) · [H12 장비](history-h12-america-nile.md)|

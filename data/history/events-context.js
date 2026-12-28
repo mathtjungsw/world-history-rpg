@@ -2,8 +2,6 @@
 const phases = (ids,row) => Object.fromEntries(ids.split(' ').map(id => [id,row]));
 const aks = (name,id) => ['한국민족문화대백과사전 · '+name,'https://encykorea.aks.ac.kr/Article/'+id];
 const eulji = aks('을지문덕','E0042969');
-const piye = ['피예 승전비','https://www.attalus.org/egypt/piye.html'];
-const ahmose = ['에바나의 아들 아흐모세의 묘문','https://zenodo.org/records/1550970/files/article.pdf#page=15'];
 const zhuge = ['삼국지 권35 제갈량전','https://zh.wikisource.org/wiki/三國志/卷35'];
 const waterloo = role => [1815,'1815년 6월 18일','워털루 전장',role,
   ['영국 국립육군박물관 · 워털루 전투','https://www.nam.ac.uk/explore/battle-waterloo']];
@@ -24,16 +22,6 @@ export const contextEvents = {
   hodong: {
     ep128x0: [32,'32년 봄 · 설화','옥저','고구려 왕자',aks('호동왕자','E0063722')],
     ...phases('ep128x1 ep128x2',[32,'32년 · 설화','낙랑','고구려 왕자',aks('호동왕자','E0063722')])
-  },
-  piye: {
-    ...phases('ep173x0 ep173x1',[null,'재위 21년 무렵','헤르모폴리스','쿠시의 왕',piye]),
-    ep173x2: [null,'재위 21년 무렵','멤피스','쿠시의 왕',piye]
-  },
-  ahmoseI: {
-    ep174x0: [null,'기원전 16세기','아바리스','이집트 파라오',ahmose],
-    ep174x1: [null,'기원전 16세기','샤루헨','이집트 파라오',ahmose],
-    ep174x2: [null,'기원전 16세기','누비아','이집트 파라오',ahmose],
-    ep174x3: [null,'기원전 16세기','이집트 남부','이집트 파라오',ahmose]
   },
   liubang: { feng: [-209,'기원전 209년 무렵','풍읍','패공',['사기 권8 고조본기','https://zh.wikisource.org/wiki/史記/卷008']] },
   zhugeliang: {

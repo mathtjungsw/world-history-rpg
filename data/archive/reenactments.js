@@ -4,6 +4,13 @@ import { adapted, commentary, fiction, record } from '../stories/lines.js';
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 const accounts = {
+  samori: {
+    ep175x0:['가상 재현','비산두구에 도착한 보고',[
+      commentary('이브 페르송 · 제국으로 가는 길',null,'칸칸 포위에 파견된 사람은 케메브레마다. 사모리는 비산두구에 남아 있었다. 포위에 나선 군대의 소식은 전령을 통해 뒤늦게 도착했다.',{scene:'village'}),
+      adapted('samoriScout','아우님이 전갈을 주신 날과 제가 도착한 날 가운데 어느 쪽을 적을까요?'),
+      adapted('samori','두 날을 다 적어라. 그 사이에 성안에서 무슨 일이 있었는지 아직 모르니까.'),
+    ]],
+  },
   germanicus: {
     ep158x1:['가상 재현','축제 뒤의 마을',[
       commentary('타키투스 『연대기』 1권 50~51장',null,'잠들거나 술에 취해 있던 이들은 거의 저항하지 못했다. 로마군은 남녀노소를 가리지 않고 죽였고, 탐파나 신전을 비롯한 건물들을 무너뜨렸다.',{scene:'night'}),

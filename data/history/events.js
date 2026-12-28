@@ -1,3 +1,4 @@
+import { ninthEvents } from './group9.js';
 import { sixthEvents } from './group6.js';
 import { fifthEvents } from './group5.js';
 import { fourthEvents } from './group4.js';
@@ -17,7 +18,7 @@ import { shershahEvents } from './group-shershah.js';
 import { sites } from './sites.js';
 
 export const historyEvents = {
-  ...sixthEvents, ...fifthEvents,
+  ...ninthEvents, ...sixthEvents, ...fifthEvents,
   ...fourthEvents,
   ...secondEvents,
   ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,

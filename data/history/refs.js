@@ -1,3 +1,4 @@
+import { ninthReferences } from './group9.js';
 import { sixthReferences } from './group6.js';
 import { fifthReferences } from './group5.js';
 import { fourthReferences } from './group4.js';
@@ -5,7 +6,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...sixthReferences, ...fifthReferences,
+  ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -308,26 +309,6 @@ export const references = {
   "uzunAq": [
     "위키백과 · 우준 하산",
     "https://en.wikipedia.org/wiki/Uzun_Hasan"
-  ],
-  "piye": [
-    "위키백과 · 피예",
-    "https://en.wikipedia.org/wiki/Piye"
-  ],
-  "ahmoseI": [
-    "위키백과 · 아흐모세 1세",
-    "https://en.wikipedia.org/wiki/Ahmose_I"
-  ],
-  "samori": [
-    "위키백과 · 사모리 투레",
-    "https://en.wikipedia.org/wiki/Samori_Ture"
-  ],
-  "menelikII": [
-    "위키백과 · 메넬리크 2세",
-    "https://en.wikipedia.org/wiki/Menelik_II"
-  ],
-  "nzinga": [
-    "위키백과 · 은징가 여왕",
-    "https://en.wikipedia.org/wiki/Nzinga_of_Ndongo_and_Matamba"
   ],
   "cortesC5": [
     "위키백과 · 에르난 코르테스",

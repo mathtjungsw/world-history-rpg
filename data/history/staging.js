@@ -1,5 +1,13 @@
 // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
 const staging = {
+  piye:{opening:['adult','normal','river'],ep173x1:['adult','resolve','siege'],ep173Oath:['adult','normal','village']},
+  ahmoseI:{opening:['young','normal','river'],ep174Mother:['young','normal','village'],ep174Foot:['adult','resolve','river'],
+    ep174Four:['adult','normal','river'],ep174x1:['adult','resolve','siege'],ep174x3:['adult','resolve','river']},
+  samori:{ep175Worokoro:['adult','resolve','siege'],ep175Sikasso:['adult','resolve','siege'],ep175x3:['elder','normal','frontier']},
+  menelikII:{ep176Efrata:['young','resolve'],ep176Qedida:['adult','resolve','night'],ep176Haro:['adult','resolve','night'],
+    ep176Camp:['adult','resolve','night'],ep176x1:['adult','normal','frontier'],ep176x3:['adult','resolve','cliff']},
+  nzinga:{ep177Quina:['adult','resolve','cliff'],ep177x3:['elder','resolve','frontier'],ep177Massangano:['elder','normal','river'],
+    ep177Ambaca:['elder','resolve','siege'],ep177Muxima:['elder','resolve','siege']},
   germanicus:{opening:['adult','normal','frontier'],ep158Mazaei:['young','resolve'],ep158x0:['young','resolve','siege'],
     ep158Mutiny:['adult','normal','night'],ep158Graves:['adult','normal','frontier'],ep158Storm:['adult','normal','sea'],ep158Crown:['adult','normal','village']},
   trajan:{opening:['adult','normal','river'],ep159x0:['adult','resolve'],ep159Heights:['adult','resolve','siege'],
