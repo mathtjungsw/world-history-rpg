@@ -118,6 +118,7 @@ const staging = {
   abdrahman:{uncleMark:['young','normal']},
   suppiluliuma:{ashCity:['young','normal'],nailClay:['young','resolve'],twoTablets:['elder','normal']},
   samudragupta:{courtDay:['young','normal'],vinaString:['young','smile'],stoneWords:['elder','normal'],lastNote:['elder','smile']},
+  ezana:{emptyStool:['young','normal'],breadCount:['young','smile'],lastLine:['adult','resolve']},
   sinrip:{ep137gw:['adult','resolve'],ep137x0:['adult','resolve'],ep137js:['adult','smile'],ep137x2:['adult','resolve']},
 };
 

@@ -51,6 +51,7 @@ export const sources={
  "islam": "https://www.metmuseum.org/essays/islamic-arms-and-armor",
  "india": "https://www.columbia.edu/cu/lweb/digital/collections/cul/texts/ldpd_5949061_000/ldpd_5949061_000.pdf#page=65",
  "india2": "https://www.metmuseum.org/art/collection/search/35633?img=9",
+ "aksum": "https://archive.org/details/unesco_general_history_africa_ii",
  "mal2": "https://professorrenato.com/wp-content/uploads/2025/10/General-History-of-Africa-IV-UNESCO.pdf#page=188",
  "khmer": "https://www.aefek.fr/wa_files/Marchal_Arch%20Guide%20to%20Angkor.pdf#page=118",
  "viet": "https://haiphong.nssc.gov.vn/chien-thang-bach-dang-nam-1288/",
