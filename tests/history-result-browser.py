@@ -1,4 +1,4 @@
-"""격리된 Chrome에서 실제 전투의 마지막 행동, 결과창, 이어하기와 재시도를 점검한다."""
+"""격리된 Chrome에서 전투, 결과창과 전투 뒤 장면의 두 가지 이어하기, 재시도를 점검한다."""
 import json
 import subprocess
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -102,9 +102,30 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     for w,h in [(320,568),(844,390),(1280,800)]:
         page.set_viewport_size(dict(width=w,height=h))
         fits()
+    chapter = page.locator('#chapter')
     again.click()
-    page.locator('#story:visible').wait_for()
+    expect(chapter).to_have_text('전투 뒤 · 파르살루스 전투')
+    expect(page.locator('#source')).to_have_text('각색')
+    first_line = page.locator('#line').inner_text()
+    page.locator('#next').click()
+    expect(page.locator('#speaker-name')).to_have_text('카이사르')
+    expect(page.locator('#line')).to_contain_text('편지')
+    page.reload()
+    click('이어서 하기')
+    expect(chapter).to_have_text('전투 뒤 · 파르살루스 전투')
+    expect(page.locator('#line')).to_have_text(first_line)
+    expect(dialog).to_have_count(0)
+    assert read('caesar')['aftermath']=='pharsalus'
+    for w,h in [(320,568),(360,740),(844,390),(1280,800)]:
+        page.set_viewport_size(dict(width=w,height=h))
+        assert page.locator('#next').evaluate("""b=>{
+          let r=b.getBoundingClientRect();
+          return r.bottom<=innerHeight+1 && r.right<=innerWidth+1 && document.documentElement.scrollWidth<=innerWidth;
+        }""")
+    page.locator('#skip').click()
+    expect(chapter).not_to_contain_text('전투 뒤')
     after = read('caesar')
+    assert not after.get('aftermath')
     assert after['step']=='wished' and after['roster']==saved['roster'] and after['records']==saved['records']
 
     page.set_viewport_size(dict(width=390,height=844))
@@ -120,10 +141,28 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     expect(history).to_contain_text('적벽에서 패했다')
     expect(again).to_have_text('계속하기')
     again.click()
-    page.locator('#story:visible').wait_for()
+    expect(chapter).to_have_text('전투 뒤 · 적벽의 불길')
+    expect(page.locator('#source')).to_have_text('각색')
+    page.locator('#next').click()
+    expect(page.locator('#speaker-name')).to_have_text('조조')
+    page.locator('#next').click()
+    expect(chapter).not_to_contain_text('전투 뒤')
     assert read('caocao')['step']=='huarong'
     expect(page.locator('#source')).not_to_contain_text('지난 전투')
+
+    # 마지막 카누를 마친 자리에서 복원한다. 다음 장의 시간이나 역할을 앞당기지 않는다.
+    load(dict(hero='cuauhtemoc', step='ep179x3', aftermath='ep179x3', battle=None,
+              records={'ep179x3':dict(turns=3,bonus=[])}, roster={}, version=1, savedAt=saved['savedAt']))
+    expect(chapter).to_have_text('전투 뒤 · 마지막 카누')
+    expect(page.locator('#life-map')).to_contain_text('1521년 8월 13일')
+    expect(page.locator('#life-map')).to_contain_text('텍스코코호')
+    expect(page.locator('#source')).to_have_text('각색')
+    page.locator('#skip').click()
+    expect(chapter).not_to_contain_text('전투 뒤')
+    assert read('cuauhtemoc')['step']=='farewell'
+    page.locator('#next').click()
+    expect(page.locator('#speaker')).not_to_be_visible()
     assert not errors, errors
     browser.close()
     server.shutdown()
-    print('파르살루스 3턴 승리와 결과 복원, 패배와 재도전, 적벽 탈출과 다음 장 통과')
+    print('파르살루스 3턴 승리, 결과·전투 뒤 복원, 건너뛰기, 패배와 재도전, 적벽 탈출과 다음 장 통과')

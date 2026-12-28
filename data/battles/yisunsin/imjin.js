@@ -36,7 +36,7 @@ export const happo = {
   lose: fall('yisunsin'),
   bonus: within(7),
   turns: [
-    { turn: 1, talk: [report(null, '같은 날 오후 네 시 무렵, 물을 긷고 나무를 하며 밤을 지낼 채비를 하는데 큰 왜선 다섯 척이 멀지 않은 바다를 지나간다는 급한 소식이 왔다. 뒤쫓으니 적은 합포에 배를 버리고 뭍으로 올랐다.'), adapted('eoyeongdam', '노 젓는 군사들이 지쳤습니다. 해가 지기 전에 끝내시지요.')] },
+    { turn: 1, talk: [report(null, '같은 날 오후 네 시 무렵, 물을 긷고 나무를 하며 밤을 지낼 채비를 하는데 큰 왜선 다섯 척이 멀지 않은 바다를 지나간다는 급한 소식이 왔다. 뒤쫓으니 적은 합포에 배를 버리고 뭍으로 올랐다.'), adapted('eoyeongdam', '노 젓는 군사들이 지쳤습니다. 어두워지면 저들이 몰래 돌아와 배를 띄울 텐데요.'), adapted('yisunsin', '뭍까지 쫓을 것 없다. 해가 남았을 때 저 배부터 깨뜨리자.')] },
     { turn: 4, effects: [weaken(0.85, 'atake-1', 'atake-2', 'atake-3')], talk: [report(null, '장수들이 힘을 모아 활을 쏘고 배를 들이받았다. 큰 배에 불이 옮겨붙었다.')] },
   ],
   focus: 'yisunsin',
@@ -72,7 +72,7 @@ export const jeokjinpo = {
   lose: fall('yisunsin'),
   bonus: alive('joseon'),
   turns: [
-    { turn: 1, talk: [report(null, '8일 이른 아침, 진해 땅 고리량에 왜선이 머문다는 말을 듣고 곧 배를 띄웠다. 고성 땅 적진포에 크고 작은 왜선 열세 척이 바다 어귀에 늘어서 있었다.'), report(null, '적은 포구의 집들을 불태운 뒤였다. 우리 군사를 보고 겁을 먹어 산으로 올라갔다.')] },
+    { turn: 1, talk: [report(null, '8일 이른 아침, 진해 땅 고리량에 왜선이 머문다는 말을 듣고 곧 배를 띄웠다. 고성 땅 적진포에 크고 작은 왜선 열세 척이 바다 어귀에 늘어서 있었다.'), report(null, '적은 포구의 집들을 불태운 뒤였다. 우리 군사를 보고 겁을 먹어 산으로 올라갔다.'), adapted('jeongun', '산길에 피란 가는 백성도 섞여 있습니다. 활은 거두고 포를 낮춰 뱃전을 겨누라!')] },
     { turn: 4, effects: [come('seki-3'), weaken(0.88, 'atake-1', 'atake-2', 'atake-3', 'atake-4')], talk: [report(null, '산에서 이신동이라는 백성이 아이를 업고 울며 내려왔다. 어제 온 적이 빼앗은 재물과 소를 배에 싣고, 밤새 술을 마시며 피리를 불었다고 했다.'), adapted('jeongun', '그 피리 소리, 오늘로 그치게 해 주마!')] },
   ],
   focus: 'yisunsin',

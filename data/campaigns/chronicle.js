@@ -515,6 +515,8 @@ export function chronicle(info, source, intro, chapters, ending) {
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[adapted(...exchanges[id])]:[]),...conversation,say(line)]},
       {id,name:title,battle:historicalFormation(info.id,id,field(info,chapter,index++))});
   }
-  steps.push({id:'farewell',name:ending[0],lines:[adapted(null,ending[3] || ending[0],{scene:'night'}),say(ending[2]),explain(titleOfSource,null,ending[1])]});
+  // 결말의 둘째 줄은 기본적으로 주인공 대사다. 사후 장면 등은 [화자 ID 또는 null, 본문]으로 지정한다.
+  const closing = Array.isArray(ending[2]) ? adapted(...ending[2]) : say(ending[2]);
+  steps.push({id:'farewell',name:ending[0],lines:[adapted(null,ending[3] || ending[0],{scene:'night'}),closing,explain(titleOfSource,null,ending[1])]});
   return {...info,steps};
 }

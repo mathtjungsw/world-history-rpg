@@ -34,7 +34,7 @@ export const dang = {
   bonus: within(7),
   turns: [
     { turn: 1, talk: [
-      record(null, '유방은 소현 서쪽에서 진나라 별장 사마 이와 싸웠으나 이기지 못했다. 군사를 거두어 유현에 모은 뒤 탕현으로 나아갔다.'),
+      record(null, '진나라 장수 사마 이가 탕현까지 밀고 올라왔다. 소현 서쪽에서 패한 유방은 흩어진 군사를 유현에 모아 다시 탕현으로 나아갔다.'),
       guideBy('fankuai')('형님, 저번 싸움의 빚을 갚을 때요. 성문 앞의 적부터 하나씩 쓰러뜨리고 들어갑시다!'),
     ] },
     { turn: 3, effects: [come('archer-1', 'simayiQin')], talk: [record(null, '유방은 사흘 만에 탕현을 빼앗고, 그곳의 군사 5, 6천 명을 얻었다.'), adapted('simayiQin', '성 하나를 두고 이리 끈질기게 구는가. 나가서 쫓아 버려라!')] },
@@ -108,7 +108,7 @@ export const puyang = {
   bonus: alive('han'),
   turns: [
     { turn: 1, talk: [
-      record(null, '항량이 동아에서 진군을 깨뜨리고 쫓아갔다. 유방과 항우는 따로 성양을 친 뒤 복양 동쪽에서 다시 진군과 맞섰다.'),
+      record(null, '풍읍을 다시 친 유방은 항량의 군대에 합류했다. 항량이 동아에서 진군을 꺾고 추격하는 사이, 유방과 항우는 별동대를 이끌고 성양을 거쳐 복양 동쪽으로 나아갔다.'),
       guideBy('caocan')('저쪽 물가에 선 장수가 장한입니다. 물 위에서는 갑옷이 무거워지니, 건너오는 적을 뭍에서 맞으십시오.'),
     ] },
     { turn: 3, effects: [come('zhanghan', 'cavalry-2', 'archer-1')], talk: [adapted('zhanghan', '초나라 놈들이 여기까지 왔느냐. 복양으로 물러나기 전에 한번 눌러 주마.')] },
@@ -147,7 +147,7 @@ export const changyi = {
   bonus: alive('han'),
   turns: [
     { turn: 1, talk: [
-      record(null, '유방은 서쪽으로 가다 창읍에서 팽월을 만나 함께 진군을 쳤다. 싸움은 이롭지 않았고, 창읍은 끝내 떨어지지 않았다.'),
+      record(null, '창읍 공격에 나선 유방은 팽월과 힘을 합쳤다. 처음 싸움이 불리해지자 군사를 모아 다시 성을 쳤다.'),
       guideBy('pengyue')('성이 단단합니다. 패공께서는 서쪽으로 갈 길이 머니 여기서 군사를 잃지 마십시오. 길을 막은 두 부대만 치우면 됩니다.'),
     ] },
     { turn: 3, talk: [recordOf('위표팽월열전', null, '유방이 떠난 뒤 팽월은 무리를 이끌고 거야의 늪에 머물며, 흩어진 위나라 군사를 거두었다.'), adapted('pengyue', '저는 거야의 늪에 남겠습니다. 언젠가 다시 만납시다!')] },

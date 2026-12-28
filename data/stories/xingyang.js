@@ -20,6 +20,7 @@ export const xingyangAfter = [
   record('항우본기', 'xiangyu', '한왕은 어디 있는가?', { scene: 'siege' }),
   record('항우본기', 'jixin', '한왕은 이미 나가셨소.'),
   record('항우본기', null, '항우는 기신을 불태워 죽였다. 유방은 성고로 달아났다가, 군사를 모아 다시 초나라와 맞섰다.'),
+  adapted('liubang', '이번엔 조구가 성고를 지키고 있군. 저자가 강을 건너 이쪽으로 오게 할 수 없겠소?'),
 ];
 
 export const guangwu = [

@@ -1,6 +1,7 @@
 import { fields } from './render/fields.js';
 import { interlude, needsInterlude } from './interlude.js';
 import { victoryHistory } from './history-outcome.js';
+import { afterBattle } from './aftermath.js';
 import { openResult, showResultContent } from './ui/result.js';
 import { corps } from './battle/corps.js';
 import { stages, groups, trainingBattle } from './battle/training.js';
@@ -108,7 +109,11 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
 
   const portrait = ({ id, side }) => portraitName({ officer: id, side });
   const stepOf = ({ steps }, saved) => steps.find(({ id }) => id === saved?.step);
-  const placeOf = (one, saved) => `${stepOf(one, saved)?.name ?? (saved.step === 'end' ? '열전 완료' : '처음')}${saved.battle ? ` ${saved.battle.turn}턴` : ''}`;
+  const placeOf = (one, saved) => {
+    const name = stepOf(one, saved)?.name ?? (saved.step === 'end' ? '열전 완료' : '처음');
+    if (saved.battle) return name + ' ' + saved.battle.turn + '턴';
+    return saved.aftermath && saved.aftermath === saved.step ? name + ' · 전투 뒤' : name;
+  };
   // 저장을 연다. 따로 모아 둔 차례에서 멈춘 저장이면 다음 차례로 옮긴다.
   const read = (one, slot) => skipShelf(one.save.load(slot), one);
   const latest = (one) => catchUp(read(one) ?? one.progress, one.steps);
@@ -168,6 +173,15 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     });
   }
 
+  async function playAftermath(step, at) {
+    const scene = afterBattle(book, step, book.progress.records?.[step.id]);
+    if (!scene) return;
+    // 여기에서 나갔다면 결과창과 보상을 반복하지 않고 이 장면 처음부터 읽는다.
+    if (book.progress.aftermath !== step.id) keep({ aftermath: step.id });
+    showScreen('story');
+    await story.play(scene.lines, { book, at, chapter: scene.chapter });
+  }
+
   async function run(resume) {
     if (resume) await fight(resume, resume.battle, book.progress.again);
     const { steps } = book;
@@ -178,17 +192,18 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     if (saved?.id === book.progress.step && !book.progress.battle && isWon(book.progress,saved)) {
       const report = book.progress.records[saved.id];
       const history = victoryHistory(book,saved,report);
-      if (history) {
+      if (history && book.progress.aftermath !== saved.id) {
         const result = elements.battle.result;
         showResultContent(result,saved.battle,{won:true,report,history});
         await new Promise(resolve => openResult(result,resolve));
-        reviewed = saved;
       }
+      if (history) reviewed = saved;
+      await playAftermath(saved, at);
     }
     for (; at < steps.length; at += 1) {
       const step = steps[at];
       if (isWon(book.progress, step)) continue;
-      keep(book.progress.step === step.id ? {} : { step: step.id, battle: null, introduced: null });
+      keep(book.progress.step === step.id ? {} : { step: step.id, battle: null, introduced: null, aftermath: null });
       const { records } = book.progress;
       if (step.battle) {
         // 방금 결과창에서 제공한 기록은 다음 전투의 첫 대사로 반복하지 않는다.
@@ -201,6 +216,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         const data = bridge?.battle ?? step.battle;
         await fight(step, book.progress.levelPlan === 'original' ? originalLevels(book,data) : data, book.progress.again);
         reviewed = step;
+        await playAftermath(step, at);
       } else {
         showScreen('story');
         album.hear(book, [step]);
@@ -208,7 +224,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         await story.play(typeof lines === 'function' ? lines(records, summary(book, records)) : lines, { book, at, chapter: step.name || book.name + ' 편' });
       }
     }
-    keep({ step: 'end' });
+    keep({ step: 'end', aftermath: null });
     collection.add(book.id);
     remember(book, book.progress.records);
     showBook(book);

@@ -134,6 +134,8 @@ export const laffrey = [
   }),
   lock('napoleon', '독수리는 뾰족탑에서 뾰족탑으로 날아 노트르담의 탑에 이를 것이다.'),
   adapted('ney', '쇠창살 우리에 넣어 오겠다고 왕에게 큰소리쳤는데… 막상 보니 못 하겠습니다.'),
+  adapted(null, '그해 6월, 다시 황제가 된 나폴레옹은 북쪽으로 진군했다. 웰링턴과 블뤼허의 군대가 합치면 프랑스군보다 많았다.'),
+  adapted('napoleon', '네 원수가 카트르브라에서 웰링턴을 붙들어 주면, 나는 리니에서 블뤼허 한 사람만 상대하면 된다.'),
 ];
 
 export const quatreBras = [
@@ -142,9 +144,10 @@ export const quatreBras = [
   adapted('soult', '그루시를 다시 부르십시오. 저는 에스파냐에서 저 영국 보병과 싸워 보았습니다. 저들은 물러나지 않습니다.', {
     choices: [
       { text: '“자네는 웰링턴에게 졌으니 그가 대단해 보이겠지.”', reply: [adapted('soult', '…폐하의 생각이 옳기를 바랍니다.')] },
-      { text: '“땅이 마르기를 기다리자.”', reply: [adapted('drouot', '대포가 진흙에 빠집니다. 한낮까지만 기다려 주십시오. …이 말을 평생 뉘우치게 될 줄은 몰랐습니다.')] },
+      { text: '“땅이 마르기를 기다리자.”', reply: [adapted('drouot', '포차 바퀴가 진흙에 빠집니다. 한낮까지만 기다려 주십시오.')] },
     ],
   }),
+  adapted('napoleon', '저 숲 너머 우구몽을 건드려 보자. 웰링턴이 저쪽으로 병사를 빼면 가운데가 엷어질 테지.'),
 ];
 
 export const themistocles = [

@@ -2,7 +2,7 @@ import { leads, reflections } from '../data/interludes.js';
 
 const adapted = (text, by = null) => ({ text, by, from: ['각색'] });
 
-function backdrop(battle, text, id) {
+export function backdrop(battle, text, id) {
   if (battle.sea) return 'sea';
   if (battle.theme === 'snow' || /눈길|눈보라|눈밭/.test(text)) return 'snow';
   if (battle.theme === 'night' || /한밤|밤이|어둠|밤의/.test(text)) return 'night';

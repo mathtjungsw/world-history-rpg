@@ -5,6 +5,7 @@ import { record } from '../lines.js';
 export const guanyuTaken = [
   record('삼국지 관우전', null, '유비가 원소에게 간 사이, 하비에 홀로 남은 관우는 조조에게 사로잡혔다. 조조는 그를 편장군으로 삼고 매우 두텁게 대했다.', { scene: 'autumnRoad' }),
   record('삼국지 관우전', null, '백마에서 관우는 만 군사 가운데로 말을 달려 원소의 장수 안량을 베었다. 유비는 그때 건너편 원소의 진영에 있었다.'),
+  record('삼국지 무제기', null, '이번에는 원소가 문추와 유비를 내보냈다. 백마에서 물러나는 조조의 군사를 기병으로 뒤쫓을 차례였다.'),
 ];
 
 export const fanchengNews = [

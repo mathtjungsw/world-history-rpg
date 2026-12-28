@@ -2,9 +2,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { chronicles } from '../data/chronicles.js';
+import { chronicle } from '../data/campaigns/chronicle.js';
 import { references } from '../data/history/refs.js';
 
 const lines = id => chronicles.find(b => b.id === id).steps.flatMap(s => Array.isArray(s.lines) ? s.lines : []);
+
+test('사후 장면은 지문 또는 다른 화자로 읽고 기존 결말의 주인공 대사는 유지한다', () => {
+  const book = chronicles.find(b => b.id === 'sinrip');
+  const farewell = book.steps.find(s => s.id === 'farewell');
+  assert.ok(farewell.lines.every(line => !line.by));
+  const opening = ['제목','배경','대답','질문','하나','답','둘','답'];
+  for (const [by, voice] of [[null,[null,'지문']],['sinripGuard',['sinripGuard','조연']],['sinrip','주인공']]) {
+    const ending = ['끝','마지막 기록',voice,'장면'];
+    const line = chronicle(book,'자료',opening,[],ending).steps.at(-1).lines[1];
+    assert.equal(line.by,by);
+    assert.equal(line.text,Array.isArray(voice) ? voice[1] : voice);
+    assert.deepEqual(line.from,['각색']);
+  }
+});
 
 test('자료명에 전설이 있는 학술서, 설화, 문헌 해설, 이설을 따로 구분한다', () => {
   const basil = lines('basilII').filter(l => l.from[1]?.includes('학살자 전설'));

@@ -59,6 +59,7 @@ export const danghangAfter = [
   report(null, '적선을 모두 불태우고도 일부러 한 척은 남겨 두었다. 뭍에 오른 적이 돌아갈 길이 없으면 산에 숨은 백성을 해칠까 염려했기 때문이다.', { scene: 'turtleShip' }),
   report(null, '이튿날 새벽, 방답첨사 이순신(통제사와 이름이 같은 다른 사람)이 어귀에서 기다리다가, 그 배를 타고 나오는 왜장과 백여 명을 잡았다. 왜장은 스물네댓 살쯤 되었고, 화살 열 대를 맞고서야 물에 떨어졌다.', { scene: 'joseonSea' }),
   report(null, '비가 오고 구름이 끼어 바닷길을 알아볼 수 없었다. 하루를 쉬고, 6월 7일 다시 돛을 올렸다.'),
+  adapted('yimonggu', '맞바람에 돛이 자꾸 이쪽으로 부풉니다. 부산 쪽으로 빠지는 배가 있으면 우리가 노로 따라붙어야겠습니다.'),
 ];
 
 export const narrowSea = [
@@ -109,6 +110,8 @@ export const rightArm = [
   life('yisunsin', '임금께서 멀리 의주에 계시니, 만약 적이 더 쳐들어가면 바다를 건너셔야 할지도 모르오. 그때는 배로 모시고 싸워 나라를 되찾아야 하오.'),
   adapted('songhuirip', '정 만호가 있었다면 그 배도 자기가 맨 앞에 서겠다고 했을 겁니다.'),
   adapted('yisunsin', '……그랬을 것이다.'),
+  adapted(null, '이듬해 초, 이순신은 웅포 안쪽으로 길게 파고든 물길을 짚었다. 좌우로는 산이 바짝 붙어 있었다.', { scene: 'joseonSea' }),
+  adapted('yisunsin', '정 만호라면 벌써 앞장서서 들어갔겠지. 저 두 산에서 함께 쏘아 대면 어찌 빠져나오겠느냐?'),
 ];
 
 export const moonlit = [
@@ -118,6 +121,8 @@ export const moonlit = [
   life(null, '백성을 모아 밭을 갈고 고기를 잡고, 소금을 굽고 그릇을 만들었다. 몇 달 만에 곡식이 산처럼 쌓였다. 구리와 쇠를 모아 대포도 새로 부었다.', { scene: 'joseonPort' }),
   life(null, '돌림병이 크게 번져 군사와 백성이 잇달아 죽었다. 이순신도 앓았지만 하루도 눕지 않았다. 쉬라고 권하면 이렇게 답했다.', { scene: 'joseonHall' }),
   life('yisunsin', '적과 마주한 장수가 죽지 않은 다음에야 누울 수 없다.'),
+  adapted(null, '이듬해 봄, 당항포 쪽에서 적선이 보인다는 소식이 왔다. 어영담이 등잔 가까이로 지도를 당겼다.'),
+  adapted('eoyeongdam', '큰 배들이 저 바깥 물길을 막아 주시면 제가 가벼운 배로 포구 안을 살펴보겠습니다.'),
 ];
 
 export const letter = [
