@@ -10,7 +10,7 @@ import { pose } from '../../docs/c6/motion.js';
 const nile = {
   kemet:['linen','wig'], kadesh:['linen','braid'], canaan:['linen','braid'],
   hatti:['bronze','cone'], mitanni:['bronze','cone'], shasu:['cloth','wrap'],
-  kaska:['leather','cap'], hayasa:['cloth','cap'], arzawa:['leather','band'], isuwa:['cloth','wrap'],
+  kaska:['leather','wrap'], hayasa:['quilt','cone'], arzawa:['leather','feather'], isuwa:['cloth','wrap'],
 };
 const hues = {
   linen:['#8f7054','#d9c49b','#fff4d5'], bronze:['#794127','#bc7436','#ffd077'],
@@ -101,7 +101,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     if(['cone','visor','crest'].includes(hat))hat='cap';
   }
   const cloth=ally?['#102e54','#23589a','#72bfe7']:['#561922','#a6382c','#ff9663'];
-  const skin=group==='kush'||group==='rifle'?tones.south:egypt?tones.egypt:south||key==='sundiata'||(key==='nzinga' && weapon!=='musket')?tones.south:
+  const skin=key==='suppiluliuma'?tones.warm:group==='kush'||group==='rifle'?tones.south:egypt?tones.egypt:south||key==='sundiata'||(key==='nzinga' && weapon!=='musket')?tones.south:
     ['coat','plate','mail'].includes(dress)?tones.light:tones.warm;
   const metal=egypt||dress==='bronze'||['baiqi','guanyiwu','pachacuti'].includes(key)?hues.bronze:
     native?['#261b25','#48352c','#a9784b']:hues.plate;
