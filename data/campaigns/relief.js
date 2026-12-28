@@ -20,10 +20,10 @@ const positions = [
     ['궁수 별장','gimgwi',except('ep131x10 ep131x11 ep131x12 ep131x13 ep131x14 ep131x15')],
   ]],
   ['zhangliao','장료','wei',[
-    ['선봉대장','yuejin',except('ep120x7 ep120x8 ep120x9 ep120x10')],
-    ['궁수 대장','lidian',except('ep120x10')],
-    ['전위대장','xuhuang',except('ep120x10')],
-    ['호위대장','caoren',except('ep120x10')],
+    ['선봉대장','yuejin',except('ep120x7 ep120x8 ep120x9 ep120x10 ep120Pei ep120YeFirst ep120Coast ep120Cong ep120Jiangxia ep120Supply ep120Ruxu')],
+    ['궁수 대장','lidian',except('ep120x10 ep120Pei ep120YeFirst ep120Nanpi ep120Coast ep120Cong ep120Jiangxia ep120Supply ep120Ruxu')],
+    ['전위대장','xuhuang',except('ep120x10 ep120Pei ep120YeFirst ep120Ye ep120Coast ep120Cong ep120Jiangxia ep120Supply ep120Hefei ep120Ruxu')],
+    ['호위대장','caoren',except('ep120x10 ep120Pei ep120YeFirst ep120Ye ep120Nanpi ep120Coast ep120Cong ep120Jiangxia ep120Supply ep120Hefei ep120Ruxu')],
   ]],
   ['gimchunchu','김춘추','silla',[
     ['기마 궁수장','beopmin',only('ep115Irye')],

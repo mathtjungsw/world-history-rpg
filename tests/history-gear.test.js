@@ -12,7 +12,7 @@ import { artFor } from '../docs/c7/registry.js';
 import { kits } from '../docs/c9/kits.js';
 
 const books=new Map(chronicles.map(b=>[b.id,b]));
-const campaigns='napoleon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar'.split(' ');
+const campaigns='napoleon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao'.split(' ');
 function lineup(book,chapter){
   const d=books.get(book).steps.find(s=>s.id===chapter).battle;
   return [...d.units,...(musterOf(d,officers)?.choose??[])].map(p=>{
@@ -28,7 +28,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('35편 816개 임무에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('40편 890개 임무에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0;
   for(const book of campaigns)for(const {id,battle} of books.get(book).steps){
     if(!battle || book==='peterI' && battle.sea)continue;
@@ -47,7 +47,30 @@ test('35편 816개 임무에서 초기 부대와 합류 후보가 양쪽 모두 
     }
     battles++;
   }
-  assert.equal(battles,816);
+  assert.equal(battles,890);
+});
+
+test('로마군과 장료의 상대, 왜구, 치토르 사수, 선선의 쇠뇌와 서역 복식을 구분한다',()=>{
+  function enemy(book,chapter){
+    const {unit,kit}=lineup(book,chapter).find(item=>!item.own);
+    return clothing(book,unit.side,artFor(unit),false,unit.general,kit);
+  }
+  assert.equal(enemy('spartacus','ep119x1').key,'scipio');
+  assert.equal(enemy('zhangliao','ep120Pei').key,'liubei');
+  assert.equal(enemy('zhangliao','ep120x0').key,'lvbu');
+  assert.equal(enemy('zhangliao','ep120x7').key,'sunce');
+  assert.equal(enemy('jeongji','ep121x0').key,'yoshitsune');
+  for(const step of ['ep121Jinpo','ep121Gunsan','ep121x6']){
+    assert.equal(find('jeongji',step,'jeongji').weapon,'warship');
+    assert.equal(find('jeongji',step,'soldierKwaeseon').weapon,'cutter');
+  }
+  assert.equal(enemy('akbar','ep122x1').key,'shershah');
+  assert.equal(enemy('akbar','ep122Thanesar').dress,'cloth');
+  assert.equal(find('akbar','ep122x4','soldierArcher').weapon,'musket');
+  assert.equal(find('akbar','ep122x4','akbarBow').weapon,'bow');
+  assert.equal(find('banchao','ep123x1','banchaoBow').weapon,'cross');
+  assert.equal(find('banchao','ep123x1','soldierArcher').weapon,'bow');
+  assert.equal(enemy('banchao','ep123x1').dress,'cloth');
 });
 
 test('나일강의 전차와 야생 코끼리, 아흐모세 길잡이, 쿠시를 구별한다',()=>{

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>관음포에 부는 바람 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　119~123편</span><a href="../../">게임 열기</a></header>
+<h1>관음포에 부는 바람</h1>
+<p>정지가 이끈 배들은 어디에서 넓은 바다로 나갈까요? 아래 두 버튼을 번갈아 눌러 해안선과 배가 지날 자리를 살펴보세요.</p>
+<div class="compare" role="group" aria-label="관음포 전장 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 전장</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 전장</label>
+<figure class="then"><img src="beforeField.png" alt="남북에 육지가 있는 이전 관음포 전장"></figure>
+<figure class="now"><img src="jeongjiField.png" alt="북쪽 곶과 남쪽 작은 섬 사이에서 전진하는 고려의 전함"></figure>
+</div>
+<p>사진은 휴대폰 크기에서 촬영한 게임 화면이에요. 지형과 부대는 전투를 위해 재구성했어요.</p>
+<h2>정지 · 관음포의 함대</h2>
+<p>전체 지도에서 하늘색 동그라미가 아군이에요. 노란 테두리를 두른 적 기함과 선봉대를 찾아보세요.</p>
+<div class="duo">
+<figure><b>이전 전체 지도</b><img loading="lazy" src="beforeMap.png" alt="이전 전체 지도 게임 화면"></figure>
+<figure><b>새 전체 지도</b><img loading="lazy" src="jeongjiMap.png" alt="새 전체 지도 게임 화면"></figure>
+</div>
+<h2>정지 · 버텨 낸 날과 이긴 날</h2>
+<p>순천과 조양에서 아군을 지키는 임무에 성공하면 역사에는 어떻게 남을까요? 지난 장 복습에서 내 전투와 역사 속 결과를 함께 볼 수 있어요. 관음포에서는 비가 그칠 때를 기다려 보세요.</p>
+<div class="duo">
+<figure><b>순천과 조양의 기록</b><img loading="lazy" src="jeongjiReview.png" alt="순천과 조양의 기록 게임 화면"></figure>
+<figure><b>돛을 채운 바람</b><img loading="lazy" src="jeongjiTurn.png" alt="돛을 채운 바람 게임 화면"></figure>
+</div>
+<h2>정지 · 말의 주인을 찾아서</h2>
+<p>광주와 동복을 지나간 왜구를 어디까지 쫓아갔을까요? 구판의 광주 방어전은 가상 재현에서 이어갈 수 있어요.</p>
+<div class="duo">
+<figure><b>이름 셋과 절 하나</b><img loading="lazy" src="afterGwangju.png" alt="이름 셋과 절 하나 게임 화면"></figure>
+<figure><b>광주와 옥과의 관계</b><img loading="lazy" src="ep121x3Question.png" alt="광주와 옥과의 관계 게임 화면"></figure>
+</div>
+<h2>스파르타쿠스 · 절벽 위의 한 사람</h2>
+<p>길을 지킨 로마군은 적이 벼랑 아래로 내려올 줄 몰랐어요. 검투사들이 포도 덩굴을 엮은 뒤에도 한 사람이 위에 남았던 까닭을 살펴보세요.</p>
+<div class="duo">
+<figure><b>베수비오의 덩굴</b><img loading="lazy" src="spartacusField.png" alt="베수비오의 덩굴 게임 화면"></figure>
+<figure><b>절벽 위에서 건넨 무기</b><img loading="lazy" src="spartacusTurn.png" alt="절벽 위에서 건넨 무기 게임 화면"></figure>
+</div>
+<h2>장료 · 합비의 새벽</h2>
+<p>밤중에 사람을 모은 장료가 성문을 나서요. 오군이 전열을 갖추기 전, 두 길 가운데 어느 쪽에서 먼저 적진으로 들어갈까요?</p>
+<div class="duo">
+<figure><b>성문에서 바라본 오군</b><img loading="lazy" src="zhangliaoField.png" alt="성문에서 바라본 오군 게임 화면"></figure>
+<figure><b>팔백 명이 달려든 순간</b><img loading="lazy" src="zhangliaoTurn.png" alt="팔백 명이 달려든 순간 게임 화면"></figure>
+</div>
+<h2>아크바르 · 치토르의 성벽</h2>
+<p>성벽에서 첫 폭발이 일어나자 양쪽 군사들이 그 자리로 달려들었어요. 두 번째 폭발은 누구를 덮쳤을까요?</p>
+<div class="duo">
+<figure><b>무너진 두 자리</b><img loading="lazy" src="akbarField.png" alt="무너진 두 자리 게임 화면"></figure>
+<figure><b>뒤늦은 두 번째 폭발</b><img loading="lazy" src="akbarTurn.png" alt="뒤늦은 두 번째 폭발 게임 화면"></figure>
+</div>
+<h2>반초 · 선선의 밤</h2>
+<p>불길 너머에서 울린 북소리가 사절의 숙소를 흔듭니다. 실제로 북을 친 사람들과 문 옆에 숨어 있던 사람들은 어떤 일을 맡았을까요?</p>
+<div class="duo">
+<figure><b>숙소 앞에 놓인 길</b><img loading="lazy" src="banchaoField.png" alt="숙소 앞에 놓인 길 게임 화면"></figure>
+<figure><b>불빛 뒤의 북소리</b><img loading="lazy" src="banchaoTurn.png" alt="불빛 뒤의 북소리 게임 화면"></figure>
+</div>
+<nav><a href="../../">게임으로 가기</a><a href="../ui-group11/">효정의 불길 비교</a><a href="../ui-bars/">연대보기 전후 비교</a></nav>
+</html>

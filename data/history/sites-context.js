@@ -5,7 +5,6 @@ const emperor = sg(1,'무제기');
 const liu = sg(32,'선주전');
 const guan = sg(36,'관장마황조전');
 const yu = sg(54,'주유전');
-const liao = sg(17,'장료전');
 const gao = shi(8,'고조본기');
 const xiang = shi(7,'항우본기');
 const silla = ['한국민족문화대백과사전 · 태종무열왕','https://encykorea.aks.ac.kr/Article/E0059042'];
@@ -33,7 +32,7 @@ export const contextSites = {
   'hanxin/thirtyMyriad':gaixia('한군의 정면을 지휘한 제왕',gao),
   'caocao/baima':baima('백마 구원군 지휘',emperor),
   'guanyu/baimaYan':baima('조조군 선봉',guan),
-  'zhangliao/ep120x0':baima('조조군 선봉',emperor),
+  'zhangliao/ep120x0':baima(),
   'xuhuang/ep146x2':baima(),
   'caocao/guanduSiege':guandu('원소와 대치한 지휘관',emperor),
   'caocao/wuchao':{...guandu('오소 기습 지휘',emperor),aliases:['관도 전투','오소 전투']},
@@ -49,9 +48,11 @@ export const contextSites = {
   'zhouyu/chibi':chibi('손권군 지휘관',yu),
   'lvmeng/ep143x1':chibi(),
   'zhugeliang/redCliffWind':chibi(),
-  'zhangliao/ep120x7':hefei('합비 수비군 지휘관',liao),
-  'zhangliao/ep120x8':hefei('합비 수비군 지휘관',liao),
-  'zhangliao/ep120x9':hefei('합비 수비군 지휘관',liao),
+  // 합비를 한 검색 항목으로 묶되 출격·재진입·수성·추격의 시점과 역할은 각각 열전 자료를 따른다.
+  'zhangliao/ep120x7':hefei(),
+  'zhangliao/ep120x8':hefei(),
+  'zhangliao/ep120Hefei':hefei(),
+  'zhangliao/ep120x9':hefei(),
   'lvmeng/ep143x7':hefei(),
   'liubei/xiaoting':yiling('촉한 황제',liu),
   'liubei/maanshan':yiling('촉한 황제',liu),
