@@ -192,6 +192,7 @@ import { steps as clovisSteps } from './scenario-clovis.js';
 import { steps as yusufSteps } from './scenario-yusuf.js';
 import { steps as abdrahmanSteps } from './scenario-abdrahman.js';
 import { steps as suppiluliumaSteps } from './scenario-suppiluliuma.js';
+import { steps as samudraguptaSteps } from './scenario-samudragupta.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1444,6 +1445,18 @@ export const chronicles = [
     note: '재가 된 수도에서 왕자가 점토에 손톱을 눌러 맹세한다. 그가 몸소 나선 싸움만 전투로 담고, 아들과 장수를 보낸 싸움은 이야기로 넣었다. 아들이 엮은 『업적』의 깨진 토판과 미탄니 조약을 따랐으며, 해를 적은 기록이 없어 연도는 가정이다. 글자가 깨진 자리는 깨졌다고 밝혔다. 서기 아르마지티와 ‘늙은 여인’ 하파, 마부 쿠르샤는 게임을 위해 지었다.',
     saveKey: 'yeoljeon-suppiluliuma',
     steps: suppiluliumaSteps,
+  },
+  {
+    id: 'samudragupta', name: '사무드라굽타',
+    years: '?~375년 무렵', life: [313, 375],
+    home: { name: '파탈리푸트라', lon: 85.14, lat: 25.61 },
+    era: '4세기, 굽타 왕조의 인도',
+    place: '파탈리푸트라, 코살라, 마헨드라산, 벵기, 칸치, 마투라',
+    about: '비나를 타는 왕. 인도 남쪽 끝을 향해 먼 길을 떠나다.',
+    side: 'gupta',
+    note: '아버지가 여러 왕자 가운데 한 사람을 끌어안고 나라를 맡긴다. 신하 하리셰나가 돌기둥에 새긴 글을 뼈대로 삼아, 이름이 나오고 땅을 짐작할 수 있는 왕들과의 싸움만 전투로 담았다. 글에는 해와 싸움의 경과가 없어 연도와 순서는 가정이고, 땅의 자리에 의견이 갈리면 전투 안에서 밝혔다. 밧줄을 맡은 비라카와 활잡이 단야 같은 몇 사람은 게임을 위해 지었다.',
+    saveKey: 'yeoljeon-samudragupta',
+    steps: samudraguptaSteps,
   },
 ];
 

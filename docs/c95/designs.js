@@ -179,6 +179,7 @@ clovis band moustache brown c23a5c fair 어깨 아래로 기른 긴 갈색 머�
 yusuf veil none black 2f4a78 bronze 눈만 남기고 얼굴을 가린 검푸른 천, 흰 양털 옷, 하마 가죽 북과 긴 창
 abdrahman wrap moustache brown e8e2cc tan 흰 터번 아래로 내려온 두 갈래 머리와 말아 올린 콧수염, 활과 터번을 맨 창
 suppiluliuma band none black 31627c bronze 꼭 맞는 푸른 모자와 큰 귀고리, 수염 없는 얼굴과 뒤로 넘긴 긴 머리, 날개 달린 해를 붙인 전차
+samudragupta crown moustache black 2c5cb4 deep 구슬 줄을 두른 꼭 맞는 모자와 가는 콧수염, 바다빛 긴 웃옷, 등에 멘 비나
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

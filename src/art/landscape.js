@@ -31,7 +31,7 @@ function regionOf({region,title,build,sides}) {
       || (side==='britain' && build==='islam')) return 'india';
   if(['쿤두즈차, 일곱 부대','사르이풀, 돌아오는 기병','후반, 첫 들판 싸움','쿨이말리크의 벌판'].includes(title)) return 'steppe';
   if(['khmer','daiviet','taungoo'].includes(side) || build==='khmer') return 'tropical';
-  if(['maurya','jhansi','vijaya','chola'].includes(side)||build==='indic') return 'india';
+  if(['maurya','jhansi','vijaya','chola','gupta'].includes(side)||build==='indic') return 'india';
   if(['islam','levant','ashur'].includes(build)||['ayyubid','bahri','abbasid','sasan','parthia','ashur','kemet'].includes(side)) return 'arid';
   if(build==='yurt'||(!build && ['mongol','khitan','tangut'].includes(side))) return 'steppe';
   if(build==='classic') return 'mediterranean';
