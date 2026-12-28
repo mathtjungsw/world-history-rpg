@@ -845,3 +845,6 @@ export const BELISARIUS = {
     return p;
   },
 };
+
+// 같은 시대를 그리는 테오도리크 편(scenes-theodoric.js)에서도 쓰는 사람과 건물
+export { board, capital, church, dromon, emperor, eternal, farmer, gothic, helm, landWalls, light, loaf, palace, reeds, scroll, soil, soldier };

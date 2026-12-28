@@ -616,6 +616,7 @@ export const fieldSettings = {
   'tuobatao/fenqu':[140], 'tuobatao/xuanhu':[115], 'tuobatao/huatai':[108], 'tuobatao/xuyi':[155],
   'licunxu/sanchui':[140], 'licunxu/baixiang':[115], 'licunxu/weizhou':[115], 'licunxu/pingyang':[140], 'licunxu/youzhou':[140], 'licunxu/weixian':[140], 'licunxu/qingping':[100], 'licunxu/yuancheng':[100], 'licunxu/liyang':[108], 'licunxu/yangliu':[80], 'licunxu/midriver':[125], 'licunxu/dikeRing':[80], 'licunxu/huliu':[108], 'licunxu/desheng':[115], 'licunxu/panzhang':[155], 'licunxu/henan':[108], 'licunxu/qicheng':[90], 'licunxu/zhenzhou':[100], 'licunxu/xincheng':[70], 'licunxu/wangdu':[108], 'licunxu/yangliuDitch':[140], 'licunxu/zhongdu':[100], 'licunxu/xingjiao':[115],
   'rajendra/tuluva':[115], 'rajendra/iditurai':[115], 'rajendra/vanavasi':[115], 'rajendra/kollipakkai':[140], 'rajendra/mannai':[115], 'rajendra/donur':[140], 'rajendra/pandya':[115], 'rajendra/kerala':[100], 'rajendra/kandalur':[115], 'rajendra/musangi':[115], 'rajendra/odda':[108],
+  'theodoric/babai':[80], 'theodoric/singidunum':[90], 'theodoric/stobi':[100], 'theodoric/bulgar':[108], 'theodoric/ulca':[100], 'theodoric/isonzo':[115], 'theodoric/verona':[100], 'theodoric/adda':[70], 'theodoric/pineta':[90],
   // 4단계 네 번째 묶음. 별도 재현 없이 본편 순서로 연속 육성.
   'limu/ep148Decoy':[108],
   'limu/ep148x1':[116],

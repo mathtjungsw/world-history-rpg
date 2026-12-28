@@ -187,6 +187,7 @@ import { steps as shershahSteps } from './scenario-shershah.js';
 import { steps as tuobataoSteps } from './scenario-tuobatao.js';
 import { steps as licunxuSteps } from './scenario-licunxu.js';
 import { steps as rajendraSteps } from './scenario-rajendra.js';
+import { steps as theodoricSteps } from './scenario-theodoric.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1379,6 +1380,18 @@ export const chronicles = [
     note: '왕세자가 데칸의 성들을 하나씩 넘고, 왕이 되어 산맥과 큰 강을 건너는 이야기. 왕이 몸소 이끌었다고 볼 근거가 있는 싸움만 전투로 담고, 장군들이 맡은 갠지스와 바다 원정은 이야기로 넣었다. 왕의 비문과 티루발랑가두 동판을 뼈대로 삼고, 맞은편 서찰루키아와 스리랑카의 기록도 함께 실었다. 태어난 해는 전하지 않는다. 비문 새기는 마루단을 비롯한 네 사람은 게임을 위해 지었다.',
     saveKey: 'yeoljeon-rajendra',
     steps: rajendraSteps,
+  },
+  {
+    id: 'theodoric', name: '테오도리크',
+    years: '454?~526년', life: [454, 526],
+    home: { name: '라벤나', lon: 12.2, lat: 44.42, region: 'mediterranean' },
+    era: '5~6세기, 서로마가 무너진 뒤의 동고트',
+    place: '도나우강, 마케도니아, 베로나, 라벤나',
+    about: '볼모로 자라 떠도는 겨레를 이끌고 이탈리아에 나라를 세운 동고트의 왕.',
+    side: 'goth',
+    note: '여덟 살에 황제의 도시로 볼모로 간 소년이 떠도는 겨레의 왕이 되어 살 곳을 찾아 나선다. 몸소 이끌었다고 볼 근거가 있는 싸움만 전투로 담고, 싸우지 않고 열린 도시와 장군들이 맡은 원정은 이야기로 넣었다. 고트 쪽의 요르다네스와 왕을 칭찬한 엔노디우스, 뒤에 그를 나무란 발레시우스 무명씨, 동로마의 말쿠스를 나란히 실었다. 글을 읽어 주는 레온티아를 비롯한 네 사람은 게임을 위해 지었다.',
+    saveKey: 'yeoljeon-theodoric',
+    steps: theodoricSteps,
   },
 ];
 

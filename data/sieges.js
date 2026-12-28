@@ -243,4 +243,9 @@ export const sieges = {
   'rajendra/mannai': {"version":1,"walls":[16,17,18,19,20,21,22,23,24,25,30,39,44,53,58,67,72,73,74,75,78,79,80,81],"passages":[{"name":"만나이의 요새 문","cells":[[6,5]],"guard":"spear-1"},{"name":"만나이의 요새 옆문","cells":[[7,5]],"guard":"spear-2"}]},
   'rajendra/pandya': {"version":1,"walls":[18,19,20,31,33],"passages":[{"name":"열려 있는 산성 문","cells":[[6,2]]}]},
   'rajendra/kandalur': {"version":1,"walls":[46,47,48,49,50,60,64,74,78,88,89,91,92],"passages":[{"name":"살라이의 앞문","cells":[[6,6]],"guard":"spear-1"}]},
+  'theodoric/babai': {"version":1,"walls":[17,21,43,47],"passages":[{"name":"수레로 두른 진의 왼쪽 입구","cells":[[5,1]]},{"name":"수레로 두른 진의 가운데 입구","cells":[[6,1]]},{"name":"수레로 두른 진의 오른쪽 입구","cells":[[7,1]]}]},
+  'theodoric/singidunum': {"version":1,"walls":[14,15,16,17,18,19,20,21,22,27,35,40,48,53,61,66,74,79,80,81,82,83,85,86,87],"passages":[{"name":"싱기두눔의 문","cells":[[6,6]],"guard":"gateTH"}]},
+  'theodoric/stobi': {"version":1,"walls":[28,29,30,31,32,33,34,41,47,54,60,67,73,80,81,82,84,85,86],"passages":[{"name":"스토비의 문","cells":[[5,6]],"guard":"centurionTH"}]},
+  'theodoric/isonzo': {"version":1,"walls":[28,29,30,31,32,33,34,35,36,41,49,54,62,67,68,69,73,74,75],"passages":[{"name":"강가 진의 왼쪽 입구","cells":[[5,5]]},{"name":"강가 진의 가운데 입구","cells":[[6,5]]},{"name":"강가 진의 오른쪽 입구","cells":[[7,5]]}]},
+  'theodoric/pineta': {"version":1,"walls":[80,81,82,83,85,86,87,88,93,101,106,114,119,127,132,133,134,135,137,138,139,140],"passages":[{"name":"소나무 숲 참호의 앞문","cells":[[6,6]]},{"name":"소나무 숲 참호의 뒷문","cells":[[6,10]]}]},
 };

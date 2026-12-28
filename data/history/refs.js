@@ -277,5 +277,9 @@ export const references = {
   "rajendra": [
     "닐라칸타 사스트리 『촐라 왕조사』(1955)",
     "https://archive.org/stream/acc.-no.-16079-the-colas-1955/Acc.No.16079-THE%20COLAS-1955_djvu.txt"
+  ],
+  "theodoric": [
+    "토머스 호지킨 『고트족의 테오도리크』(1891)",
+    "https://www.gutenberg.org/ebooks/20063"
   ]
 };
