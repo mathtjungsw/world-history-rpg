@@ -20,13 +20,14 @@ import { licunxuAftermath } from './group-licunxu.js';
 import { rajendraAftermath } from './group-rajendra.js';
 import { theodoricAftermath } from './group-theodoric.js';
 import { clovisAftermath } from './group-clovis.js';
+import { yusufAftermath } from './group-yusuf.js';
 
 // 본편 열전 ID/전투 단계 ID → 전투 직후의 창작 장면. 화자가 null이면 지문이다.
 export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...seventhAftermath, ...eighthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...seventhAftermath, ...eighthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
@@ -82,4 +83,5 @@ export const afterScenes = {
   'rajendra/tuluva': 'river', 'rajendra/iditurai': 'river', 'rajendra/kollipakkai': 'siege', 'rajendra/mannai': 'siege', 'rajendra/donur': 'river', 'rajendra/kerala': 'cliff', 'rajendra/odda': 'river',
   'theodoric/babai': 'river', 'theodoric/singidunum': 'siege', 'theodoric/stobi': 'siege', 'theodoric/ulca': 'river', 'theodoric/isonzo': 'river', 'theodoric/verona': 'river', 'theodoric/adda': 'river', 'theodoric/pineta': 'night',
   'clovis/verdun': 'siege', 'clovis/thuringia': 'river', 'clovis/dijon': 'river', 'clovis/angouleme': 'siege', 'clovis/cambrai': 'village',
+  'yusuf/sus': 'desert', 'yusuf/madyuna': 'desert', 'yusuf/sefrou': 'river', 'yusuf/fez': 'siege', 'yusuf/fazaz': 'cliff', 'yusuf/merasen': 'cliff', 'yusuf/ghomara': 'cliff', 'yusuf/fez2': 'siege', 'yusuf/wattat': 'river', 'yusuf/demna': 'siege', 'yusuf/ghiyata': 'cliff', 'yusuf/nakur': 'sea', 'yusuf/tlemcen': 'siege', 'yusuf/zallaqa': 'river', 'yusuf/aledo': 'siege', 'yusuf/toledo': 'siege',
 };

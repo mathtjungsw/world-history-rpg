@@ -189,6 +189,7 @@ import { steps as licunxuSteps } from './scenario-licunxu.js';
 import { steps as rajendraSteps } from './scenario-rajendra.js';
 import { steps as theodoricSteps } from './scenario-theodoric.js';
 import { steps as clovisSteps } from './scenario-clovis.js';
+import { steps as yusufSteps } from './scenario-yusuf.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1405,6 +1406,18 @@ export const chronicles = [
     note: '쪼갠 금화를 맞추고 돌아온 왕의 아들이 열다섯에 왕이 되어, 갈라진 갈리아를 차례로 모은다. 그가 몸소 군대를 이끌었다고 적은 싸움만 전투로 담고, 싸운 기록이 없는 도시들은 이야기로 넣었다. 투르의 그레고리우스가 쓴 『프랑크사』를 따르되, 노래로 전하던 이야기와 뒷날의 풀이를 구분했다. 항아리 조각을 줍는 알다를 비롯한 다섯 사람은 게임을 위해 지었다.',
     saveKey: 'yeoljeon-clovis',
     steps: clovisSteps,
+  },
+  {
+    id: 'yusuf', name: '유수프 이븐 타슈핀', short: '유수프',
+    years: '1009?~1106년', life: [1009, 1106],
+    home: { name: '마라케시', lon: -7.98, lat: 31.63 },
+    era: '11세기, 사하라와 마그레브, 갈라진 안달루스',
+    place: '타루단트, 페스, 틀렘센, 바다호스, 톨레도',
+    about: '사하라에서 나와 마라케시를 세우고 바다를 건넌 무라비트 왕조의 아미르.',
+    side: 'murabit',
+    note: '얼굴을 가린 사막 사람이 사촌에게 땅을 넘겨받아 흙을 이겨 도시를 짓고, 바다 건너의 부름을 받는다. 그가 몸소 군대를 이끌었다고 적은 싸움만 전투로 담고, 장군을 보낸 싸움은 이야기로 넣었다. 『루드 알키르타스』와 이븐 할둔을 견주어 따랐고, 이름이 전하지 않는 적장은 지었다. 나무 그릇과 통역 하룬을 비롯한 다섯 사람은 게임을 위해 지었다.',
+    saveKey: 'yeoljeon-yusuf',
+    steps: yusufSteps,
   },
 ];
 

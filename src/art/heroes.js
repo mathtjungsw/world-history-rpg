@@ -3127,6 +3127,47 @@ function clovis(p, team) {
   p.paint(ellipse(32, 56, 13, 13.8), INK.iron, { tone: 0.6 }).paint(ellipse(32, 56, 11, 11.8), INK.cream, { tone: 0.5, detail: (x, y) => (Math.floor(Math.atan2(y - 56, x - 32) * 2.55 + 20) % 2 ? -2.2 : 0.2) }).paint(ellipse(32, 56, 4, 4.2), INK.steel, { tone: 1.2 });
 }
 
+// ---- 유수프 이븐 타슈핀: 눈만 남기고 얼굴을 가린 검푸른 천, 소박한 흰 양털 옷, 희끗한 암말, 안장에 매단 하마 가죽 북, 긴 창과 큰 가죽 방패
+// 갈색 살갗과 이어진 눈썹, 평생 양털 옷만 입은 일, 군대에 북을 들인 일은 『루드 알키르타스』에, 잘라카에서 암말을 탄 일도 같은 책에 나온다. 천과 옷의 빛깔은 게임용 각색이다.
+const woundLine = (x, y) => (Math.floor(y + x * 0.35 + 60) % 6 === 0 ? -1.3 : 0.2);
+function yusufHead(p, team) {
+  p.paint(curve([[33, 20], [18, 24], [6, 36], [-1, 52], [8, 50], [17, 42], [25, 47], [35, 34]]), team, { tone: 0.2, detail: woundLine });
+  p.paint(ellipse(49, 33, 18, 16.5), INK.umber, { tone: 0.9, contrast: 2.2 });
+  for (const x of [47, 58]) p.dot(INK.black, 0, x, 32, 4, 6).dot(INK.cream, 4, x + 2, 33, 2, 2);
+  p.line(INK.black, 0, 44, 28, 64, 27.4, 1.8);
+  p.paint(curve([[30, 40], [42, 43.4], [55, 42], [70, 39], [71, 50], [63, 58], [50, 62], [36, 56], [29, 47]]), team, { tone: 0.5, detail: woundLine });
+  p.paint(curve([[31, 48], [48, 50], [69, 43], [68, 50], [50, 56], [36, 54]]), team, { tone: 1, edge: false });
+  p.paint(curve([[25, 27], [21, 15], [31, 3], [50, -1], [68, 3], [77, 15], [74, 24], [57, 21], [40, 26]]), team, { tone: 0.7, detail: woundLine });
+  p.paint(curve([[25, 24], [40, 11], [61, 4], [73, 11], [58, 18], [42, 25], [31, 29]]), team, { tone: 1.2, edge: false, detail: woundLine });
+}
+function yusufBody(p, team) {
+  p.paint(curve([[33, 47], [63, 47], [69, 60], [71, 80], [26, 80], [28, 60]]), INK.cream, { tone: 0.6, detail: (x) => (Math.floor(x) % 9 === 0 ? -1.1 : 0.2) });
+  p.paint(curve([[33, 47], [42, 47], [37, 64], [32, 80], [24, 80], [27, 60]]), INK.snow, { tone: 0.9 }).paint(curve([[63, 47], [55, 47], [59, 64], [64, 80], [73, 80], [69, 60]]), INK.snow, { tone: 0.6 });
+  p.line(INK.leather, 0, 40, 50, 48, 62, 1.4).line(INK.leather, 0, 57, 50, 49, 62, 1.4).paint(shape([[44, 60], [53, 60], [53, 68], [44, 68]], { round: 0.1 }), INK.leather, { tone: 0.9 });
+  p.paint(limb(31, 72, 2.4, 67, 72, 2.4), team, { tone: 0.7 });
+}
+function yusufDrum(p, x, y, s = 1) {
+  p.paint(ellipse(x, y + 3 * s, 11 * s, 9.6 * s), INK.leather, { tone: 0.5 }).paint(ellipse(x, y - 1.6 * s, 10.6 * s, 6.4 * s), INK.sand, { tone: 1 }).paint(ellipse(x, y - 1.8 * s, 7.6 * s, 4.2 * s), INK.cream, { tone: 0.9 });
+  for (let k = 0; k < 4; k += 1) p.line(INK.cream, 4, x + (-7.5 + k * 5) * s, y + 4 * s, x + (-5.5 + k * 3.8) * s, y + 11 * s, 1.2 * s);
+}
+function yusuf(p, team) {
+  p.paint(curve([[38, 36], [24, 38], [9, 48], [0, 63], [8, 63], [7, 72], [20, 69], [33, 62]]), INK.snow, { tone: 0.3, detail: (x, y) => (Math.floor(x * 0.6 + y + 60) % 8 === 0 ? -1.1 : 0.2) });
+  horse(p, team, INK.silver, { mane: INK.iron, cloth: team });
+  p.place(0.78, 3, 0);
+  yusufBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4.2), INK.cream, { tone: 0.7 }).paint(ellipse(51, 68, 5.8, 3.4), INK.leather, { tone: 0.8 });
+  p.place(0.78, 3, 0);
+  yusufHead(p, team);
+  p.place();
+  yusufDrum(p, 18, 64, 0.92);
+  // 앞으로 겨눈 긴 창
+  p.paint(limb(62, 56, 1.8, 92, 4, 1.6), INK.leather, { tone: 0.9 }).paint(shape([[96, -7], [97, 5], [92, 9], [89, 3]], { round: 0.5 }), INK.steel, { tone: 1.1 });
+  p.paint(limb(53, 43, 4.6, 68, 44, 3.8), INK.snow, { tone: 0.8 }).paint(ellipse(71, 42, 3.6, 3.4), INK.umber, { tone: 0.8 });
+  // 흰 가죽으로 만든 큰 방패
+  p.paint(ellipse(36, 54, 10.6, 14), INK.leather, { tone: 0.4 }).paint(ellipse(36, 54, 9, 12.4), INK.snow, { tone: 0.8 }).paint(limb(36, 44, 1.3, 36, 64, 1.3), INK.leather, { tone: 0.8 }).paint(ellipse(36, 54, 3, 3.6), team, { tone: 0.9 });
+}
+
 // ---- 라젠드라 1세: 층층이 좁아지는 금관과 검은 콧수염, 붉은 비단, 허리의 물항아리, 이마에 금장식을 한 큰 코끼리, 흰 양산, 던지는 긴 창
 // 코끼리 위에서 몸소 싸운 일은 티루발랑가두 동판에 있다. 관과 옷은 촐라 때의 청동상에서 떠올린 게임용 각색이고, 깃발의 앉은 호랑이는 촐라의 문장이다.
 function rajendraHead(p, team) {
@@ -4059,6 +4100,15 @@ export const HEROES = {
     },
     // 투르네의 무덤에서 나온 금벌
     flag: { ink: INK.merovi, edge: INK.bronze, mark: ['..#...#..', '...#.#...', '...###...', '...###...', '.#.###.#.', '#########', '####.####', '###.#.###', '##.###.##', '...###...', '....#....'] },
+  },
+  yusuf: {
+    draw: yusuf,
+    bust(p, team) {
+      yusufBody(p, team);
+      yusufHead(p, team);
+    },
+    // 군대에 들인 하마 가죽 북과 엇갈린 북채
+    flag: { ink: INK.murabit, edge: INK.snow, mark: ['#.......#', '.#.....#.', '..#...#..', '...#.#...', '.#######.', '#########', '#.#.#.#.#', '#########', '.#######.', '..#####..', '...###...'] },
   },
   rajendra: {
     draw: rajendra,

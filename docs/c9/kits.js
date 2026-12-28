@@ -192,6 +192,7 @@ licunxu p B b8862c
 rajendra p E c8452a
 theodoric s W 3f8fd0
 clovis s B c23a5c
+yusuf p w 2f4a78
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

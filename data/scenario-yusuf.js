@@ -1,0 +1,52 @@
+import { at } from './battles/army.js';
+import { cloudHill, emptySeat, firstDrum, fourSpears, halfArmy, lastChamberlain, mudHands, oneWall, safirRiver, teacherGrave, thousandCamels, twoBakers, vanguard, woodBowl } from './stories/yusuf/atlas.js';
+import { calmSea, camelHerder, emptyTents, farTitle, goldPlates, horseInSea, nightRider, riverFire, sonsTurn, spinningGirls, threeOffers, turnedBowl, whiteNights } from './stories/yusuf/strait.js';
+import { fazaz, fez, fez2, ghomara, madyuna, merasen, sefrou, sus } from './battles/yusuf/atlas.js';
+import { aledo, demna, ghiyata, nakur, tlemcen, toledo, wattat, zallaqa } from './battles/yusuf/strait.js';
+
+// 유수프 이븐 타슈핀 편의 순서. 그가 몸소 군대를 이끌었다고 적은 싸움만 전투로 담고, 장군을 보낸 탕헤르·세우타·세비야·콘수에그라와 싸우지 않고 들어갔다는 그라나다는 이야기로 적는다(docs/yusuf.md).
+export const steps = [
+  { id: 'woodBowl', name: '나무 그릇', lines: woodBowl },
+  { id: 'vanguard', name: '먼저 맞는 자리', lines: vanguard },
+  { id: 'sus', name: '붉은 흙벽 타루단트', battle: at(sus, 1, 4) },
+  { id: 'teacherGrave', name: '낮은 벽', lines: teacherGrave },
+  { id: 'halfArmy', name: '군대의 절반', lines: halfArmy },
+  { id: 'fourSpears', name: '오천씩 넷', lines: fourSpears },
+  { id: 'mudHands', name: '진흙 묻은 손', lines: mudHands },
+  { id: 'firstDrum', name: '배가 먼저 떨리는 북', lines: firstDrum },
+  { id: 'madyuna', name: '메디우나로 가는 길', battle: at(madyuna, 2, 3) },
+  { id: 'sefrou', name: '세프루의 물길', battle: at(sefrou, 3, 7) },
+  { id: 'fez', name: '벽이 둘인 도시', battle: at(fez, 4, 11) },
+  { id: 'twoBakers', name: '강 양쪽의 빵집', lines: twoBakers },
+  { id: 'fazaz', name: '파자즈의 바위 성', battle: at(fazaz, 5, 12) },
+  { id: 'safirRiver', name: '깊은 여울', lines: safirRiver },
+  { id: 'merasen', name: '메라센의 산골', battle: at(merasen, 6, 13) },
+  { id: 'cloudHill', name: '마실 수 없는 우물', lines: cloudHill },
+  { id: 'ghomara', name: '구름에 덮인 구마라', battle: at(ghomara, 7, 18) },
+  { id: 'fez2', name: '다시 페스 앞에서', battle: at(fez2, 8, 17) },
+  { id: 'oneWall', name: '허문 벽', lines: oneWall },
+  { id: 'wattat', name: '물루야강 위의 우타트', battle: at(wattat, 9, 17) },
+  { id: 'thousandCamels', name: '말에서 내리지 않은 인사', lines: thousandCamels },
+  { id: 'demna', name: '탕헤르 언저리의 뎀나', battle: at(demna, 10, 18) },
+  { id: 'ghiyata', name: '기야타의 고갯길', battle: at(ghiyata, 11, 18) },
+  { id: 'emptySeat', name: '비워 둔 자리', lines: emptySeat },
+  { id: 'lastChamberlain', name: '북소리를 들은 노인', lines: lastChamberlain },
+  { id: 'nakur', name: '리프의 바닷가 나쿠르', battle: at(nakur, 12, 20) },
+  { id: 'tlemcen', name: '올리브 숲의 틀렘센', battle: at(tlemcen, 13, 21) },
+  { id: 'horseInSea', name: '짠물을 마시는 말', lines: horseInSea },
+  { id: 'camelHerder', name: '돼지치기와 낙타 몰이꾼', lines: camelHerder },
+  { id: 'calmSea', name: '잦아든 바람', lines: calmSea },
+  { id: 'threeOffers', name: '편지 뒤의 한 줄', lines: threeOffers },
+  { id: 'zallaqa', name: '잘라카의 금요일', battle: at(zallaqa, 14, 23) },
+  { id: 'nightRider', name: '가린 얼굴', lines: nightRider },
+  { id: 'whiteNights', name: '검은 낮과 흰 밤', lines: whiteNights },
+  { id: 'aledo', name: '알레도의 넉 달', battle: at(aledo, 15, 26) },
+  { id: 'emptyTents', name: '비어 있는 천막', lines: emptyTents },
+  { id: 'toledo', name: '타호강이 감싼 톨레도', battle: at(toledo, 16, 32) },
+  { id: 'goldPlates', name: '금잔과 나무 그릇', lines: goldPlates },
+  { id: 'riverFire', name: '강에 뜬 불', lines: riverFire },
+  { id: 'spinningGirls', name: '실 잣는 딸들', lines: spinningGirls },
+  { id: 'farTitle', name: '한 글자', lines: farTitle },
+  { id: 'sonsTurn', name: '물소리', lines: sonsTurn },
+  { id: 'turnedBowl', name: '엎어 놓은 그릇', lines: turnedBowl },
+];
