@@ -1447,7 +1447,7 @@ export const chronicles = [
     steps: suppiluliumaSteps,
   },
   {
-    id: 'samudragupta', name: '사무드라굽타', short: '사무드라굽타',
+    id: 'samudragupta', name: '사무드라굽타',
     years: '?~375년 무렵', life: [313, 375],
     home: { name: '파탈리푸트라', lon: 85.14, lat: 25.61 },
     era: '4세기, 굽타 왕조의 인도',

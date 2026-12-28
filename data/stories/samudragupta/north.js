@@ -141,6 +141,7 @@ export const stoneWords = [
       { text: '“도장 하나만 한 크기로.”', reply: [X('harishenaSG', '…알겠습니다. 다 같은 크기로 새기겠습니다. 전하 이름도요.')] },
     ],
   }),
+  X(null, '바드라카가 정을 들었다. 해가 지기 전에 첫 이름의 첫 획이 돌에 파였다.'),
 ];
 
 export const lastNote = [
