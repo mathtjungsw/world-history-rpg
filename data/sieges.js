@@ -203,4 +203,11 @@ export const sieges = {
   'gustav/oland': {"version":1,"walls":[18,19,20,21,22,31,35,43,44,48,49,57,61,70,71,74],"passages":[{"name":"남쪽 성문","cells":[[7,5],[8,5]],"guard":"spear-1"}]},
   // 바인나웅 · 치앙마이의 붉은 벽
   'bayinnaung/chiangmai': {"version":1,"walls":[3,4,5,6,7,8,9,10,17,24,31,38,45,52,59,63,64,65],"passages":[{"name":"남쪽 성문","cells":[[5,4],[4,4],[6,4]],"guard":"spear-1"}]},
+  // 이스마일 1세 · 굴과 성문으로 연 여섯 성
+  'ismail/baku': {"version":1,"walls":[17,18,19,20,21,30,34,47,60,69,70,72,73],"passages":[{"name":"남쪽 성문","cells":[[6,5]],"guard":"spear-1"},{"name":"무너진 망루","cells":[[4,4],[4,3]],"turn":4,"breach":true}]},
+  'ismail/gulkhandan': {"version":1,"walls":[29,30,31,32,33,34,35,68,69,70,72,73,74],"passages":[{"name":"남쪽 성문","cells":[[6,5]],"guard":"spear-1"},{"name":"굴로 무너뜨린 서쪽 벽","cells":[[3,4],[3,3]],"turn":5,"breach":true},{"name":"굴로 무너뜨린 동쪽 벽","cells":[[9,4],[9,3]],"turn":5,"breach":true}]},
+  'ismail/firuzkuh': {"version":1,"walls":[15,16,17,18,19,20,21,22,23,28,36,41,49,54,56,57,59,60,62],"passages":[{"name":"남쪽 성문","cells":[[6,4]],"guard":"spear-1"},{"name":"내려앉은 성가퀴","cells":[[3,4],[9,4]],"turn":5,"breach":true}]},
+  'ismail/yazd': {"version":1,"walls":[1,2,3,4,5,6,7,8,9,10,11,14,18,20,24,27,31,33,37,40,50,53,55,56,60,61,63,66,76,79,80,81,82,86,87,88,89],"passages":[{"name":"남쪽 성문","cells":[[6,6],[5,6],[7,6]],"guard":"spear-1"}]},
+  'ismail/kharput': {"version":1,"walls":[4,5,6,7,8,17,21,30,34,56,57,59,60],"passages":[{"name":"남쪽 성문","cells":[[6,4]],"guard":"spear-1"},{"name":"빈 성문 길","cells":[[4,3],[8,3]],"turn":6,"breach":true}]},
+  'ismail/darband': {"version":1,"walls":[3,4,5,6,7,8,9,10,16,23,29,36,42,49,55,58,60,61,62],"passages":[{"name":"남쪽 성문","cells":[[7,4]],"guard":"spear-1"},{"name":"불에 내려앉은 망루","cells":[[5,4],[4,4]],"turn":6,"breach":true}]},
 };

@@ -439,5 +439,9 @@ export const references = {
   "alaung": [
     "위키백과 · 알라웅파야",
     "https://en.wikipedia.org/wiki/Alaungpaya"
+  ],
+  "ismail": [
+    "튀르키예 종교재단 이슬람백과 · 샤 이스마일",
+    "https://islamansiklopedisi.org.tr/sah-ismail"
   ]
 };

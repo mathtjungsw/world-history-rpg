@@ -68,6 +68,7 @@ jayavarman|크메르|spear|linen|band|9b481e|khmer|유형|바욘 부조의 창�
 tranhungdao quangTrung leloi|대월 · 떠이선|boat|cloth|cap|923936|viet|추정|바익당강 수전의 배를 골랐다. 선형과 노의 수는 소형 목선으로 단순화했다.
 naresuan|아유타야|match|cloth|band|b89232|sea2|추정|왕의 전투 코끼리와 화기를 쓰는 병사들을 구분했다. 복색은 각색이다.
 alaung bayinnaung|따웅우 · 꼰바웅|match|cloth|band|9a4528|sea2|추정|동남아시아 화기 자료를 참고한 총병이다. 정확한 총기 구조와 군복은 미확인이다.
+ismail|사파비|bow|mail|wrap|5e2c94|islam|추정|붉은 막대에 천을 감은 두건과 활을 든 기병을 참고했다. 두건의 모양은 뒤 시대 그림을 따랐고 부대마다의 색은 각색이다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')
  return {ids:ids.split(' '),name,weapon,dress,hat,color:'#'+color,refs:refs.split(' '),confidence,note}

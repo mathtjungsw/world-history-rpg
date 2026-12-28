@@ -1006,6 +1006,43 @@ function babur(p, team) {
   p.place();
 }
 
+// ---- 이스마일 1세: 두건 위로 높이 솟은 붉은 막대, 붉은 콧수염, 쇠그물 위의 거울 갑옷, 왼손에 쥔 활, 안장에 매단 황금 사과
+
+function ismailMoustache(p) {
+  p.paint(limb(51, 41, 1.8, 42, 45, 1.2), INK.ginger, { tone: 0.6 }).paint(limb(57, 41, 1.8, 66, 43, 1.2), INK.ginger, { tone: 0.8 });
+}
+function ismailHead(p) {
+  p.paint(curve([[31, 28], [29, 38], [32, 46], [39, 45], [41, 32]]), INK.ginger, { tone: 0.2 });
+  face(p);
+  ismailMoustache(p);
+  // 열두 주름을 잡은 붉은 막대
+  p.paint(shape([[41, 10], [43, -21], [53, -21], [56, 9]], { round: 0.3 }), INK.rome, { tone: 0.8, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.2 : 0.3) }).paint(ellipse(48, -21, 5, 2), INK.rome, { tone: 1.4 });
+  p.paint(curve([[60, 14], [60, 2], [65, -8], [74, -14], [84, -12], [76, -6], [71, 2], [67, 13]]), INK.snow, { tone: 0.9, detail: plumeLine });
+  p.paint(curve([[24, 29], [21, 18], [28, 8], [44, 4], [61, 6], [72, 14], [74, 25], [60, 24], [44, 27]]), INK.snow, { tone: 0.6, detail: (x, y) => { const t = y * 1.1 + Math.abs(x - 50) * 0.42; return ((t % 5.4) + 5.4) % 5.4 < 1.1 ? -1.5 : 0.2; } });
+  p.paint(limb(27, 23, 1.7, 62, 9, 1.7), INK.rome, { tone: 0.8 });
+  p.paint(ellipse(63, 16, 4.2, 4.8), INK.bronze, { tone: 1.1 }).paint(ellipse(63, 16, 2.3, 2.9), INK.water, { tone: 1.3 });
+}
+function ismailBody(p, team) {
+  p.paint(curve([[32, 64], [64, 64], [71, 79], [48, 81], [25, 79]]), team, { tone: 0.3, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.1) }).paint(limb(26, 79, 1.8, 70, 79, 1.8), INK.bronze, { tone: 0.8 });
+  p.paint(curve([[33, 47], [63, 47], [67, 58], [64, 70], [32, 70], [29, 58]]), INK.steel, { tone: 0.1, detail: (x, y) => ((Math.floor(x) + Math.floor(y / 2) * 2) % 4 === 0 ? -1.2 : 0.3) });
+  p.paint(ellipse(50, 58, 9.4, 9), INK.steel, { tone: 1, detail: (x, y) => (Math.abs(Math.hypot(x - 50, y - 58) - 6.4) < 0.8 ? -1.4 : 0.3) }).paint(ellipse(50, 58, 2.8, 2.8), INK.bronze, { tone: 1.3 });
+  p.paint(limb(31, 68, 2.8, 65, 68, 2.8), INK.rome, { tone: 0.5, detail: (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.2) }).paint(curve([[34, 68], [40, 68], [40, 79], [35, 80]]), INK.rome, { tone: 0.3 });
+}
+function ismailHero(p, team) {
+  horse(p, team, INK.cream, { mane: INK.silver, cloth: INK.rome });
+  p.paint(limb(20, 58, 0.9, 19, 66, 0.9), INK.leather, { tone: 0.6 }).paint(ellipse(19, 70, 4.2, 4), INK.bronze, { tone: 1.5 }).paint(limb(19, 66, 0.8, 21, 63.6, 0.8), INK.leaf, { tone: 0.8 });
+  p.place(0.76, 4, 4);
+  ismailBody(p, team);
+  p.place();
+  p.paint(limb(43, 55, 5, 50, 65, 4), INK.cream, { tone: 0.4 }).paint(limb(50, 64, 3.8, 51, 70, 3.6), INK.yellow, { tone: 0.6 }).paint(ellipse(54, 72, 5.4, 3), INK.yellow, { tone: 0.7 });
+  p.place(0.66, 9, 11);
+  ismailHead(p);
+  p.place();
+  const [x, y] = drawnBow(p, 81, 32, -12, { wood: INK.leather, tips: INK.bronze });
+  p.paint(limb(36, 44, 4.6, x, y, 3.8), team, { tone: 0.2 }).paint(ellipse(x, y, 3.4, 3.2), INK.pale, { tone: 0.4 });
+  p.paint(limb(53, 44, 4.4, 76, 34, 3.6), team, { tone: 0.6 }).paint(limb(68, 37.4, 3.8, 73, 35.2, 3.7), INK.steel, { tone: 0.9 }).paint(ellipse(80, 33, 3.4, 3.3), INK.pale, { tone: 0.5 });
+}
+
 // ---- 잔 다르크: 투구를 쓰지 않은 짧은 검은 머리, 흰 갑옷과 금빛 겉옷, 백합을 뿌린 흰 깃발, 검은 말
 
 function lily(p, x, y, size = 1) {
@@ -3758,6 +3795,15 @@ export const HEROES = {
     },
     // 카불의 산기슭에서 헤아린 튤립
     flag: { ink: INK.babur, edge: INK.yellow, mark: ['.#..#..#.', '.##.#.##.', '.#######.', '.#######.', '..#####..', '...###...', '....#....', '#...#...#', '##..#..##', '.##.#.##.', '..#####..'] },
+  },
+  ismail: {
+    draw: ismailHero,
+    bust(p, team) {
+      ismailBody(p, team);
+      ismailHead(p);
+    },
+    // 두건 위로 솟은 붉은 막대
+    flag: { ink: INK.safavid, edge: INK.rome, mark: ['....###....', '....#.#....', '....#.#....', '....#.#....', '....#.#....', '..#######..', '.#...#...#.', '#..#...#..#', '###########', '#...###...#', '.#########.'] },
   },
   hashiba: {
     draw: hideyoshi,

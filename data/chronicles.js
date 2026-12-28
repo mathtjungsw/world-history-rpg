@@ -182,6 +182,7 @@ import { steps as baibarsSteps } from './scenario-baibars.js';
 import { steps as gustavSteps } from './scenario-gustav.js';
 import { steps as sobieskiSteps } from './scenario-sobieski.js';
 import { steps as bayinnaungSteps } from './scenario-bayinnaung.js';
+import { steps as ismailSteps } from './scenario-ismail.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1315,6 +1316,18 @@ export const chronicles = [
   lautaro,
   quangTrung,
   alaung,
+  {
+    id: 'ismail', name: '이스마일 1세', short: '이스마일',
+    years: '1487~1524년', life: [1487, 1524],
+    home: { name: '아르다빌', lon: 48.29, lat: 38.25, region: 'levant' },
+    era: '16세기 초, 갈라진 이란이 붉은 모자 아래 하나가 되던 때',
+    place: '카스피해의 숲과 시르반, 하마단과 메르브, 찰디란의 들판',
+    about: '일곱 살에 형의 붉은 모자를 물려받고 열네 살에 왕이 된 사파비의 첫 왕.',
+    side: 'safavid',
+    note: '숨어 지내던 아이가 말을 탄 채 겨울 강으로 들어가 왕이 되고, 한 번도 지지 않다가 사슬에 묶인 대포 앞에 서는 이야기. 이스마일이 몸소 싸우거나 현장에서 이끈 싸움만 전투로 담았다. 하산 룸루의 『아흐산 앗타와리흐』 영역본을 뼈대로 삼고, 페르시아를 여행한 상인들의 글과 『타리히 라시디』로 견주었다.',
+    saveKey: 'yeoljeon-ismail',
+    steps: ismailSteps,
+  },
 ];
 
 import { installFieldRevision } from './campaigns/field-revision.js';

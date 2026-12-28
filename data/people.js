@@ -920,6 +920,12 @@ export const people = {
     ...['minbinBN', 'arakanBN', 'captainBN'].map((id) => from(id, 'arakan')),
     ...['mekutiBN', 'lannaBN'].map((id) => from(id, 'lanna')),
     ...['setthaBN', 'lagunBN', 'lawaBN'].map((id) => from(id, 'lanxang')),
+    // 이스마일 1세 편
+    ...['ismail', 'husaynLalaIS', 'abdalIS', 'khadimIS', 'bayramIS', 'qarachaIS', 'muhammadUIS', 'iliasIS', 'abdiIS', 'piriIS', 'saruAliIS', 'mansurIS', 'mahmudQIS', 'najmGoldIS', 'amirBegIS', 'divIS', 'chayanIS', 'zaynalIS', 'badinjanIS', 'talishIS', 'najmSaniIS', 'nurAliIS', 'durmishIS', 'khalilIS', 'mantashaIS', 'khizrIS', 'aliAfsharIS', 'hunterIS', 'healerIS', 'scribeIS', 'minerIS'].map((id) => from(id, 'safavid')),
+    ...['deputyIS', 'shakiIS', 'farrukhIS', 'bakuIS', 'gulLordIS', 'aliKiyaIS', 'muradJahanIS', 'satilmishIS', 'karraIS', 'yarAhmadIS', 'muhammadDarIS'].map((id) => from(id, 'iran')),
+    ...['alwandIS', 'qarchaghayIS', 'muradIS', 'islamishIS', 'aliTurkmanIS', 'beqarIS'].map((id) => from(id, 'steppe')),
+    ...['janWafaIS', 'qambarUIS'].map((id) => from(id, 'uzbek')),
+    ...['selimIS', 'malkocIS', 'mahalIS'].map((id) => from(id, 'osman')),
   ]),
   xiaohe: { name: '소하', side: 'han' },
   jixin: { name: '기신', side: 'han' },
@@ -1942,4 +1948,12 @@ export const people = {
   naresuanBN: { name: '어린 나레수안', side: 'ayutthaya' },
   merchantBN: { name: '베네치아 상인', side: 'taungoo' },
   lacquerBN: { name: '칠기 장인', side: 'lanna' },
+  // 이스마일 1세 편의 이야기
+  sultanAliIS: { name: '형 술탄 알리', side: 'safavid' },
+  abaIS: { name: '아바', side: 'safavid' },
+  auntIS: { name: '고모 샤 파샤', side: 'safavid' },
+  baraniIS: { name: '후사인 바라니', side: 'steppe' },
+  envoyIS: { name: '사절 캄바르', side: 'safavid' },
+  merchantIS: { name: '카이세리의 상인', side: 'osman' },
+  tahmaspIS: { name: '어린 타흐마스프', side: 'safavid' },
 };

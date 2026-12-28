@@ -61,7 +61,7 @@ const deli = (feather = INK.leather) => (p) => {
   p.paint(curve([[70, 24], [82, 34], [84, 60], [76, 64], [72, 44]]), INK.sand, { tone: -0.1, detail: spots });
 };
 // 키질바시의 두건. 가운데로 붉은 막대가 높이 솟는다.
-const baton = ({ cloth = INK.snow, gem = null } = {}) => (p) => {
+export const baton = ({ cloth = INK.snow, gem = null } = {}) => (p) => {
   p.paint(shape([[42.6, 20], [44.4, 1], [51.6, 1], [53.4, 20]], { round: 0.4 }), INK.rome, { tone: 0.8, detail: (x) => (Math.floor(x) % 3 === 0 ? -0.9 : 0.2) });
   p.paint(curve([[20, 38], [15, 28], [23, 18], [38, 13], [58, 13], [73, 18], [81, 28], [76, 38], [62, 32], [48, 31], [34, 32]]), cloth, { tone: 0.5, detail: folds });
   p.paint(curve([[21, 35], [38, 22], [62, 15], [73, 20], [56, 25], [38, 33], [28, 37]]), cloth, { tone: 1, edge: false, detail: folds });
