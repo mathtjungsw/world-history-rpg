@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>한눈에 보는 18세기의 18명 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　연대보기</span><a href="../../">게임 열기</a></header>
+<h1>한눈에 보는 18세기의 18명</h1>
+<p>‘비율대로’에서 세기를 펼쳐 보세요. 생애 막대가 화면 양쪽까지 펼쳐지고 그 위에 이름과 생몰년이 나와요. 시간은 위에서 아래로 흐르고, 가로줄 사이는 10년이에요.</p>
+<div class="compare" role="group" aria-label="18세기 화면 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 화면</label><input id="now" type="radio" name="compare" checked><label for="now">새 화면</label>
+<figure class="then"><img src="../ui-centuries/18.png" alt="생애선이 왼쪽에 모여 있고 오른쪽에 두 줄로 이름 카드가 배열된 이전 화면"></figure>
+<figure class="now"><img src="18.png" alt="18세기 연대보기에서 표트르 대제부터 샤카까지 생애 막대 위에 이름을 놓은 새 화면"></figure>
+</div>
+<h2>표트르 대제의 막대를 따라가 보세요</h2>
+<p>1672년에 태어나 1725년까지 살았어요. 17세기 이름에는 ↓, 18세기에는 ↑가 붙어요. 두 세기를 펼치고 인물 소개를 봤다가 돌아오면 같은 인물의 막대가 함께 빛나요.</p>
+<figure class="compare"><img src="back.png" loading="lazy" alt="17세기와 18세기의 같은 가로 위치에 강조된 표트르 대제의 두 막대"></figure>
+<h2>인물이 많을 때와 적을 때</h2>
+<p>이름이 몰리면 서로 엇갈리게 놓고, 막대에서 떨어진 이름은 가는 점선으로 이었어요. 금색 점선 막대는 추정, 청록색 점선 막대는 게임에서 가정한 구간이에요.</p>
+<div class="duo">
+<figure><b>16세기에 걸친 33명 중 일부</b><img src="16.png" loading="lazy" alt="16세기 생애 막대 위에 긴 이름이 겹치지 않게 엇갈려 놓인 모습"></figure>
+<figure><b>기원전 16세기의 아흐모세 1세</b><img src="ahmose.png" loading="lazy" alt="청록색 막대와 게임상 가정 표시가 있는 아흐모세 1세"></figure>
+</div>
+<p>게임의 ‘열전 선택’에서 ‘연대보기’를 열고 ‘연대 이동’으로 원하는 세기를 고르세요. 이미 펼친 세기는 그대로 남아요.</p>
+<nav><a href="../../">게임으로 가기</a><a href="../ui-centuries/">이전 연대보기 비교</a></nav>
+</html>

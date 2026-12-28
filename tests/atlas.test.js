@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { laneCenters, placeSpanNames } from '../src/ui/span-layout.js';
 import { chronicles } from '../data/chronicles.js';
 import { lifespan, yearIndex } from '../src/history-time.js';
 import { COLS, REGIONS } from '../data/regions.js';
@@ -182,4 +183,35 @@ test('비율대로 · 기원전에서 서기로 넘어갈 때와 세기 첫해�
     ['기원전 1세기',[['a',99,100]]],['1세기',[['a',0,1],['b',99,100]]],['2세기',[['b',0,1]]],
   ]);
   assert.deepEqual(spanCenturies([]),[]);
+});
+
+test('생애 막대는 화면 전체에 중앙부터 고르게 펼쳐진다', () => {
+  assert.deepEqual(laneCenters(0), []);
+  for (const n of [1,2,5,21,43]) {
+    const lanes = laneCenters(n);
+    assert.ok(Math.abs(lanes[0]-.5) <= .5/n + 1e-9);
+    assert.deepEqual([...lanes].sort((a,b)=>a-b), Array.from({length:n},(_,i)=>(i+.5)/n));
+  }
+});
+
+test('생애 막대 위에 놓는 이름은 짧은 생애와 긴 이름이 몰려도 서로 가리지 않는다', () => {
+  const centers = laneCenters(21);
+  const items = centers.map((x,i)=>({
+    id:i,x,begin:i%2?99:0,end:i%2?100:1,w:i%3?92:158,h:i%3?44:58,
+  }));
+  const edge = {id:'경계',x:centers[0],begin:0,end:1,w:108,h:44};
+  for (const width of [272,344,938]) {
+    const {height,groups} = placeSpanNames([items,[edge],[]],width);
+    assert.deepEqual(groups.map(g=>g.length),[21,1,0]);
+    assert.equal(groups[1][0].center,groups[0].find(t=>t.id===0).center);
+    for (const group of groups) {
+      for (const [i,a] of group.entries()) {
+        assert.ok(a.left>=0 && a.left+a.w<=width);
+        assert.ok(a.left<=a.center && a.center<=a.left+a.w);
+        assert.ok(a.y-a.h/2>=height/100 && a.y+a.h/2<=height*0.99);
+        for (const b of group.slice(i+1))
+          assert.ok(Math.abs(a.y-b.y)>=(a.h+b.h)/2 || a.left+a.w<=b.left || b.left+b.w<=a.left);
+      }
+    }
+  }
 });

@@ -73,6 +73,7 @@ export const moneyRoom = [
       { text: '돈 창고의 열쇠를 다시 그의 앞에 놓는다', reply: [X('chengyeLX', '이 열쇠는 무겁습니다. 가벼워지면 그때가 걱정이지요.')] },
     ],
   }),
+  T(null, '장승업은 끝내 술을 받지 않았다. 얼마 뒤 왕이 높은 벼슬을 내렸으나 그것도 사양하고 죽을 때까지 당나라의 관직 이름만 썼다.'),
 ];
 
 export const heldReins = [

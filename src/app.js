@@ -321,8 +321,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     title.heading.parentElement.classList.toggle('broad', broad || Boolean(atlas));
     title.atlas.hidden = !atlas;
     title.atlas.replaceChildren();
-    redrawAtlas = null;
-    atlas?.(title.atlas);
+    redrawAtlas = atlas?.(title.atlas);
     if (atlas && title.atlas.querySelector('.world')) {
       let width = title.atlas.clientWidth, height = innerHeight;
       redrawAtlas = () => {
