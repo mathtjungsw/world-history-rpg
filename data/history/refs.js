@@ -278,5 +278,9 @@ export const references = {
   "suppiluliuma": [
     "『수필룰리우마의 업적』 · 귀터보크 영역(1956)",
     "https://archive.org/stream/sim_journal-of-cuneiform-studies_1956_10_2/sim_journal-of-cuneiform-studies_1956_10_2_djvu.txt"
+  ],
+  "samudragupta": [
+    "알라하바드 기둥 글 · 플리트 영역 『굽타 비문집』(1888)",
+    "https://archive.org/stream/in.ernet.dli.2015.180677/2015.180677.Corpus-Inscriptionum-Indicarum--Vol-3_djvu.txt"
   ]
 };

@@ -3,11 +3,12 @@ import { curve, ellipse, limb, shape } from './pixels.js';
 import { arm, cape, drawnBow, face, legs, scales } from './unit-parts.js';
 import { KARNATA } from './units-krishnadevaraya.js';
 import { TAMILAKAM } from './units-rajendra.js';
+import { GUPTA } from './units-samudragupta.js';
 import { chariot as car } from './units-nile.js';
 
 // 찬드라굽타 편의 군사들. 네아르코스와 메가스테네스가 적은 사람 키만 한 활과 좁고 긴 쇠가죽 방패, 폭 넓은 두 손 칼을 따랐다.
 // 터번의 매듭과 귀걸이, 넓은 목걸이는 마우리아와 숭가 때의 돌사람을 참고했고 진영의 구별은 게임용 각색이다.
-export const INDIC = new Set([INK.maurya, INK.nanda, INK.vijaya, INK.ummattur, INK.gajapati, ...TAMILAKAM.map(([ink]) => ink)]);
+export const INDIC = new Set([INK.maurya, INK.nanda, INK.vijaya, INK.ummattur, INK.gajapati, ...TAMILAKAM.map(([ink]) => ink), ...GUPTA.map(([ink]) => ink)]);
 
 const wound = (x, y) => (Math.floor(y + x * 0.45 + 40) % 6 < 1.4 ? -1.4 : 0.3);
 const pleat = (x) => (Math.floor(x) % 5 === 0 ? -1.1 : 0.2);
@@ -39,7 +40,7 @@ function fan(p, team, general) {
   }
   ring(p, INK.cream);
 }
-const HATS = new Map([[INK.maurya, knot], [INK.nanda, fan], ...KARNATA, ...TAMILAKAM]);
+const HATS = new Map([[INK.maurya, knot], [INK.nanda, fan], ...KARNATA, ...TAMILAKAM, ...GUPTA]);
 export const indicHat = (p, team, general) => HATS.get(team)(p, team, general);
 
 // 허리에 두른 흰 천과 어깨에 걸친 띠. 장수는 누빈 갑옷에 넓은 금목걸이를 건다.

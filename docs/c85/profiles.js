@@ -78,6 +78,7 @@ clovis|프랑크 메로빙거|spear|cloth|cone|c23a5c|frank|추정|투르네의 
 yusuf|무라비트|spear|cloth|wrap|2f4a78|islam|추정|남자들이 얼굴을 천으로 가리고 살았다는 옛 책의 말을 따랐다. 가죽 방패와 긴 창은 뒷날의 사막 사람 장비까지 참고한 추정이고, 색은 게임용 각색이다.
 abdrahman|안달루스 우마이야|spear|cloth|wrap|7a8a4a|abbas islam|추정|무사라에서 터번을 창에 매어 깃발로 삼았다는 옛 책의 말을 따랐다. 병사의 옷과 방패는 같은 때 이슬람 군대의 자료를 섞은 추정이고, 색은 게임용 각색이다.
 suppiluliuma|히타이트 신왕국|bow|bronze|cone|a03a21|egypt|추정|하투사 ‘왕의 문’ 돋을새김의 투구와 짧은 옷을 참고한 추정이다. 전차에 탄 활잡이를 기준으로 했고, 카스카와 하야사, 아르자와의 차림은 그림 자료가 적어 게임용 각색이다.
+samudragupta|굽타|bow|linen|wrap|264ea6|india|추정|금화에 새긴 왕의 활과 꼭 맞는 모자, 긴 웃옷을 참고한 추정이다. 군사의 옷을 자세히 전하는 자료는 적어 감은 천과 긴 활을 기준으로 했다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')
  return {ids:ids.split(' '),name,weapon,dress,hat,color:'#'+color,refs:refs.split(' '),confidence,note}

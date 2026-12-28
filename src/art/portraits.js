@@ -61,6 +61,7 @@ import { CLOVIS } from './portraits-clovis.js';
 import { YUSUF } from './portraits-yusuf.js';
 import { ABDRAHMAN } from './portraits-abdrahman.js';
 import { SUPPILULIUMA } from './portraits-suppiluliuma.js';
+import { SAMUDRAGUPTA } from './portraits-samudragupta.js';
 import { CHARLES5 } from './portraits-charles5.js';
 import { ASHURBANIPAL } from './portraits-ashurbanipal.js';
 import { JAYAVARMAN } from './portraits-jayavarman.js';
@@ -573,7 +574,7 @@ const DRAW = {
   },
 };
 
-const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR, ...SULEIMAN, ...BELISARIUS, ...TIMUR, ...TRANHUNGDAO, ...BABUR, ...HIDEYOSHI, ...NELSON, ...THUTMOSE, ...LAKSHMIBAI, ...GUANYIWU, ...CYRUS, ...CHANDRAGUPTA, ...CHARLEMAGNE, ...ZHUYUANZHANG, ...SUNDIATA, ...PACHACUTI, ...ASHURBANIPAL, ...JAYAVARMAN, ...SHAPUR, ...YUEFEI, ...SUVOROV, ...BAIQI, ...NURHACI, ...HUOQUBING, ...QIJIGUANG, ...LIUYU, ...GUOZIYI, ...LIYUANHAO, ...AGUDA, ...YANGSU, ...XIUGE, ...SURENA, ...ABUMUSLIM, ...KRISHNADEVARAYA, ...ITZCOATL, ...CHARLES5, ...BAIBARS, ...GUSTAV, ...SOBIESKI, ...BAYINNAUNG, ...ISMAIL, ...SHERSHAH, ...TUOBATAO, ...LICUNXU, ...RAJENDRA, ...THEODORIC, ...CLOVIS, ...YUSUF, ...ABDRAHMAN, ...SUPPILULIUMA };
+const ALL = { ...DRAW, ...CHUHAN, ...WEST, ...ROME, ...JOSEON, ...MONGOL, ...ALEXANDER, ...CAESAR, ...GORYEO, ...CAOCAO, ...NAPOLEON, ...TANG, ...SALADIN, ...JEANNE, ...WANGGEON, ...NOBUNAGA, ...WASHINGTON, ...LIUBEI, ...WELLINGTON, ...RICHARD, ...SCIPIO, ...GYEONHWON, ...VERCINGETORIX, ...GUANYU, ...ZHUGELIANG, ...HANXIN, ...GWANGGAETO, ...GIMYUSIN, ...GYEBAEK, ...EULJI, ...GANGGAMCHAN, ...BOLIVAR, ...SULEIMAN, ...BELISARIUS, ...TIMUR, ...TRANHUNGDAO, ...BABUR, ...HIDEYOSHI, ...NELSON, ...THUTMOSE, ...LAKSHMIBAI, ...GUANYIWU, ...CYRUS, ...CHANDRAGUPTA, ...CHARLEMAGNE, ...ZHUYUANZHANG, ...SUNDIATA, ...PACHACUTI, ...ASHURBANIPAL, ...JAYAVARMAN, ...SHAPUR, ...YUEFEI, ...SUVOROV, ...BAIQI, ...NURHACI, ...HUOQUBING, ...QIJIGUANG, ...LIUYU, ...GUOZIYI, ...LIYUANHAO, ...AGUDA, ...YANGSU, ...XIUGE, ...SURENA, ...ABUMUSLIM, ...KRISHNADEVARAYA, ...ITZCOATL, ...CHARLES5, ...BAIBARS, ...GUSTAV, ...SOBIESKI, ...BAYINNAUNG, ...ISMAIL, ...SHERSHAH, ...TUOBATAO, ...LICUNXU, ...RAJENDRA, ...THEODORIC, ...CLOVIS, ...YUSUF, ...ABDRAHMAN, ...SUPPILULIUMA, ...SAMUDRAGUPTA };
 
 import { person as campaignPerson } from './portraits-goryeo.js';
 import { pagri as campaignWrap } from './portraits-timur.js';

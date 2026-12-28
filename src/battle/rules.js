@@ -192,6 +192,15 @@ export const SIDES = {
   canaan: { name: '가나안' }, // 전투마다 sideNames에 도시의 이름을 적는다
   hatti: { name: '히타이트' },
   mitanni: { name: '미탄니' },
+  // 사무드라굽타 편
+  gupta: { name: '굽타' },
+  naga: { name: '나가' },
+  kosala: { name: '코살라' },
+  atavi: { name: '숲 나라' },
+  kalinga: { name: '바닷가 나라' },
+  vengi: { name: '벵기' },
+  pallava: { name: '팔라바' },
+  pushkara: { name: '푸슈카라나' },
   // 수필룰리우마 1세 편
   kaska: { name: '카스카' },
   hayasa: { name: '하야사' },

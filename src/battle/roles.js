@@ -632,6 +632,7 @@ const assignments = {
   yusuf: ['snare','사막의 북소리','북을 쳐라. 저들의 발이 먼저 듣게.'],
   abdrahman: ['pincer','쿠라이시의 매','날개가 둘이면 양쪽에서 덮칠 수 있네.'],
   suppiluliuma: ['volley','폭풍의 전차','바퀴 자국을 나란히! 같은 곳을 쏴라!'],
+  samudragupta: ['volley','비나의 활줄','한 음도 어긋나지 말게. 다 같이, 놓게!'],
   ismail: ['rush','붉은 모자의 돌격','모자만 보고 따라와라!'],
 };
 

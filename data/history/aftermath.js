@@ -23,13 +23,14 @@ import { clovisAftermath } from './group-clovis.js';
 import { yusufAftermath } from './group-yusuf.js';
 import { abdrahmanAftermath } from './group-abdrahman.js';
 import { suppiluliumaAftermath } from './group-suppiluliuma.js';
+import { samudraguptaAftermath } from './group-samudragupta.js';
 
 // 본편 열전 ID/전투 단계 ID → 전투 직후의 창작 장면. 화자가 null이면 지문이다.
 export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...seventhAftermath, ...eighthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...seventhAftermath, ...eighthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
@@ -88,4 +89,5 @@ export const afterScenes = {
   'yusuf/sus': 'desert', 'yusuf/madyuna': 'desert', 'yusuf/sefrou': 'river', 'yusuf/fez': 'siege', 'yusuf/fazaz': 'cliff', 'yusuf/merasen': 'cliff', 'yusuf/ghomara': 'cliff', 'yusuf/fez2': 'siege', 'yusuf/wattat': 'river', 'yusuf/demna': 'siege', 'yusuf/ghiyata': 'cliff', 'yusuf/nakur': 'sea', 'yusuf/tlemcen': 'siege', 'yusuf/zallaqa': 'river', 'yusuf/aledo': 'siege', 'yusuf/toledo': 'siege',
   'abdrahman/musara': 'river', 'abdrahman/toledo': 'siege', 'abdrahman/toledo2': 'siege', 'abdrahman/carmona': 'siege', 'abdrahman/raqwaq': 'siege', 'abdrahman/bembezar': 'river', 'abdrahman/zaragoza': 'siege', 'abdrahman/pyrenees': 'cliff', 'abdrahman/zaragoza2': 'siege', 'abdrahman/cazlona': 'river',
   'suppiluliuma/samuha': 'frontier', 'suppiluliuma/trap': 'frontier', 'suppiluliuma/kummaha': 'cliff', 'suppiluliuma/twelve': 'frontier', 'suppiluliuma/tuwanuwa': 'cliff', 'suppiluliuma/tiwatassa': 'cliff', 'suppiluliuma/isuwa': 'river', 'suppiluliuma/suta': 'siege', 'suppiluliuma/arahti': 'frontier', 'suppiluliuma/kadesh': 'river', 'suppiluliuma/abina': 'frontier', 'suppiluliuma/almina': 'night', 'suppiluliuma/carchemish': 'siege', 'suppiluliuma/sapidduwa': 'cliff',
+  'samudragupta/ahichhatra': 'siege', 'samudragupta/kosala': 'siege', 'samudragupta/mahakantara': 'frontier', 'samudragupta/kaurala': 'river', 'samudragupta/kottura': 'cliff', 'samudragupta/eranda': 'frontier', 'samudragupta/devarashtra': 'siege', 'samudragupta/pishtapura': 'siege', 'samudragupta/avamukta': 'river', 'samudragupta/vengi': 'siege', 'samudragupta/palakka': 'frontier', 'samudragupta/kanchi': 'river', 'samudragupta/kusthala': 'frontier', 'samudragupta/matila': 'frontier', 'samudragupta/mathura': 'siege', 'samudragupta/susunia': 'cliff', 'samudragupta/atavika': 'frontier',
 };

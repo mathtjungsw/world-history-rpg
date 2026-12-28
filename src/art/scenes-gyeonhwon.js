@@ -11,7 +11,7 @@ import { flat } from './terrain.js';
 // 견훤 편의 배경. 가은의 숲과 무진주, 완산의 궁궐은 모두 게임용 각색이다.
 
 // 옆으로 누운 호랑이. (x, y)는 배 아래 가운데다.
-function tiger(p, x, y, size) {
+export function tiger(p, x, y, size) {
   const stripes = (px) => (Math.floor((px - x) / size + 60) % 7 < 2 ? -3 : 0.3);
   p.paint(limb(x - 22 * size, y - 6 * size, 2.2 * size, x - 34 * size, y - 16 * size, 1.8 * size), INK.dawn, { tone: 0.2, detail: (px, py) => (Math.floor(py) % 4 < 1 ? -3 : 0) });
   p.paint(ellipse(x - 2 * size, y - 9 * size, 23 * size, 10 * size), INK.dawn, { tone: 0.3, detail: stripes });

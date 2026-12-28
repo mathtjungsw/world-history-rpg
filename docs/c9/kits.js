@@ -195,6 +195,7 @@ clovis s B c23a5c
 yusuf p w 2f4a78
 abdrahman b w e8e2cc
 suppiluliuma b v a03a21
+samudragupta b - 264ea6
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

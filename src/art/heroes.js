@@ -2002,6 +2002,46 @@ function thutmose(p, team) {
   p.recolor(tanned);
 }
 
+// ---- 사무드라굽타: 구슬 줄을 두른 꼭 맞는 모자, 바다빛 긴 웃옷과 바지, 등에 멘 활처럼 굽은 비나, 큰 활, 뒤에 세운 가루다 깃대
+// 모자와 웃옷, 활, 새가 앉은 깃대와 비나는 모두 그의 금화에 나온다. 색과 자세한 무늬는 게임용 각색이다.
+function samudraguptaHead(p, team) {
+  p.paint(curve([[29, 25], [22, 36], [21, 53], [31, 58], [39, 47], [39, 28]]), INK.hair, { tone: 0.4, detail: lockLine });
+  face(p);
+  p.paint(curve([[47, 41], [55, 38.6], [62, 40], [67, 42.6], [60, 42.6], [55, 41.6], [50, 44]]), INK.hair, { tone: 0.4, edge: false });
+  p.paint(curve([[25, 30], [24, 15], [35, 4], [49, 0], [63, 4], [71, 15], [71, 27], [53, 23], [38, 27]]), team, { tone: 0.8, detail: (x) => (Math.floor(x) % 8 === 0 ? -1 : 0.2) });
+  p.paint(limb(50, 1, 2, 52, 22, 2), INK.bronze, { tone: 1.1 }).paint(limb(25, 28, 2.8, 71, 25, 2.8), INK.bronze, { tone: 0.9 });
+  for (let k = 0; k < 8; k += 1) p.paint(ellipse(28 + k * 5.8, 27.4 - k * 0.3, 2.1, 2.1), INK.snow, { tone: 1.3 });
+  p.paint(shape([[50, -11], [57, 0], [59, 9], [51, 15], [43, 9], [44, 0]], { round: 0.5 }), INK.bronze, { tone: 1.2 }).paint(ellipse(51, 4, 2.8, 3.8), INK.rome, { tone: 1.2 });
+  p.paint(ellipse(34, 45, 3.8, 4.8), INK.bronze, { tone: 1.3 }).paint(ellipse(34, 45, 1.6, 2.2), INK.snow, { tone: 1 });
+}
+function samudraguptaBody(p, team) {
+  p.paint(curve([[35, 47], [61, 47], [66, 60], [71, 80], [58, 77], [48, 81], [38, 77], [25, 80], [30, 60]]), team, { tone: 0.6, detail: (x, y) => (Math.floor(x) % 9 === 0 ? -1 : Math.floor(x + y) % 11 === 0 ? 0.9 : 0.1) });
+  p.paint(limb(48, 48, 1.8, 48, 79, 1.8), INK.bronze, { tone: 1 }).paint(limb(31, 66, 2.8, 66, 66, 2.8), INK.bronze, { tone: 1, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.2 : 0.3) }).paint(ellipse(48, 66, 3.6, 3.4), INK.rome, { tone: 1 });
+  p.paint(limb(27, 79, 1.7, 69, 79, 1.7), INK.bronze, { tone: 0.8 });
+  for (let k = -4; k <= 4; k += 1) p.paint(ellipse(48 + k * 3, 53 - k * k * 0.4, 2, 2.1), INK.snow, { tone: 1.3 });
+}
+// 활처럼 굽은 옛 비나를 등에 비스듬히 멘다
+function backVina(p) {
+  p.paint(curve([[14, 72], [10, 62], [15, 54], [26, 54], [34, 62], [32, 72], [23, 76]]), INK.leather, { tone: 0.9 }).paint(ellipse(22, 64, 7.4, 6.6), INK.cream, { tone: 0.7, edge: false });
+  p.paint(curve([[12, 62], [4, 48], [3, 32], [9, 19], [15, 14], [18, 18], [12, 24], [8, 34], [10, 48], [18, 60]]), INK.leather, { tone: 1.1 }).paint(ellipse(16, 15, 3, 2.8), INK.bronze, { tone: 1.3 });
+  for (const [x, y, ex] of [[14, 20, 25], [11, 26, 23], [9, 33, 21], [9, 41, 19]]) p.line(INK.snow, 4, x, y, ex, 63, 1);
+}
+function samudragupta(p, team) {
+  p.place(0.86, 7, 13);
+  // 새가 앉은 깃대
+  p.paint(limb(27, 80, 1.6, 24, 0, 1.5), INK.bronze, { tone: 0.8 }).paint(ellipse(24, -5, 4.2, 5), INK.bronze, { tone: 1.2 });
+  for (const side of [-1, 1]) p.paint(curve([[24 + side * 2, -4], [24 + side * 10, -11], [24 + side * 14, -4], [24 + side * 9, 1], [24 + side * 3, 1]]), INK.bronze, { tone: 1, detail: (x) => (Math.floor(x) % 3 === 0 ? -1.3 : 0.3) });
+  backVina(p);
+  legs(p, team);
+  samudraguptaBody(p, team);
+  samudraguptaHead(p, team);
+  const [x, y] = drawnBow(p, 82, 53, -6, { size: 1.18, wood: INK.leather, tips: INK.bronze });
+  p.paint(limb(37, 54, 5.6, x, y + 1, 4.4), team, { tone: 0.2 }).paint(ellipse(x, y, 4.2, 4), INK.tan, { tone: 0.5 });
+  arm(p, team, [62, 53], [81, 53]);
+  p.paint(limb(71, 52.6, 4.8, 75, 52.4, 4.6), INK.bronze, { tone: 1.1 });
+  p.place();
+}
+
 // ---- 수필룰리우마 1세: 수염 없는 얼굴과 뒤로 넘긴 긴 머리, 꼭 맞는 푸른 모자와 큰 귀고리, 붉은 긴 옷, 날개 달린 해를 붙인 수레와 끝이 말린 지팡이
 
 function suppiluliumaHead(p) {
@@ -4133,6 +4173,18 @@ export const HEROES = {
     },
     // 바이욘의 웃는 얼굴
     flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
+  },
+  samudragupta: {
+    draw: samudragupta,
+    bust(p, team) {
+      samudraguptaBody(p, team);
+      samudraguptaHead(p, team);
+      const [x, y] = drawnBow(p, 80, 52, -6, { size: 1.05, wood: INK.leather, tips: INK.bronze });
+      p.paint(limb(37, 54, 5.6, x, y + 1, 4.4), team, { tone: 0.2 }).paint(ellipse(x, y, 4.2, 4), INK.tan, { tone: 0.5 });
+      arm(p, team, [62, 53], [79, 52]);
+    },
+    // 날개를 편 가루다. 기둥 글에 왕의 도장 무늬로 나온다
+    flag: { ink: INK.gupta, edge: INK.bronze, mark: ['....#....', '...###...', '...##.#..', '#...#...#', '##.###.##', '#########', '.#######.', '...###...', '...#.#...', '..##.##..', '.#..#..#.'] },
   },
   suppiluliuma: {
     draw: suppiluliuma,
