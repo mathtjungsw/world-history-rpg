@@ -30,7 +30,11 @@ test('115~182편 각 장의 추가 대화와 133편 이후의 도입 선택', ()
       if (!step.lines) continue;
       assert.ok(step.lines.length >= 3, step.id);
       assert.equal(step.lines.at(-1).by, book.id);
-      assert.ok(step.lines.slice(1).every(l => l.from[0] === '각색'), step.id);
+      // 도입에서 사료와 해설을 나란히 읽을 수 있다. 대화가 시작되면 모두 각색이다.
+      const start = step.lines.findIndex(l => l.from[0] === '각색');
+      assert.ok(start >= 1 && start <= step.lines.length - 2, step.id);
+      assert.ok(step.lines.slice(0,start).every(l => !l.by && l.from[1] && ['기록','이설','해설','전승'].includes(l.from[0])), step.id);
+      assert.ok(step.lines.slice(start).every(l => l.from[0] === '각색'), step.id);
       if (index >= 18) assert.ok(step.lines.some(l => l.by && l.by !== book.id), step.id);
     }
     if (index < 18) continue;

@@ -11,7 +11,12 @@ const ansi = aks('안시성전투','E0034848');
 const sin = aks('신립','E0032901');
 const hwangsan = aks('황산벌전투','E0065183');
 
+import { heukOutcomes } from './group1-heuk.js';
+import { daejoOutcomes } from './group1-daejo.js';
+import { sinOutcomes } from './group1-sin.js';
+
 export const koreaOutcomes = {
+  ...heukOutcomes, ...daejoOutcomes, ...sinOutcomes,
   'yisunsin/geonwon': [
     '건원보를 지키던 이순신은 여진의 우두머리 울지내를 사로잡았다.',
     '한 무리의 지휘자를 잡은 뒤에도 두만강 일대에서는 충돌이 이어졌다.',
@@ -108,6 +113,10 @@ export const koreaOutcomes = {
   'ansiLord/ep134x0': [
     '안시성 수비군은 당군이 돌을 쏘아 허문 성벽을 그때마다 재빨리 고쳐 쌓았다.',
     '번번이 공격이 막힌 당군은 성벽보다 높은 흙산을 성 동남쪽에 쌓기 시작했다.',ansi],
+  'ansiLord/ep134night': [
+    '당군은 야습에 대비하고 있었다. 줄을 타고 내려간 고구려군 수백 명 가운데 수십 명이 숨지고 나머지는 성으로 물러났다.',
+    '성 밖으로 나가 포위를 흔들려던 시도는 막혔다. 성 안에서는 당군이 쌓아 올리는 토산을 지켜봐야 했다.',
+    ['삼국사기 · 보장왕 4년','https://contents.history.go.kr/front/hm/view.do?levelId=hm_014_0020']],
   'ansiLord/ep134x1': [
     '당군이 두 달 동안 쌓은 흙산이 무너지면서 안시성 성벽 한쪽도 함께 허물어졌다.',
     '고구려군은 그 틈으로 뛰쳐나가 오히려 당군이 쌓은 언덕을 차지했다.',ansi],
@@ -120,7 +129,7 @@ export const koreaOutcomes = {
     '훈융진을 지켜 낸 조선군은 물러가는 여진군을 뒤쫓았다.',sin],
   'sinrip/ep137x1': [
     '신립은 두만강을 건너 여진군의 근거지까지 추격했고 이후에도 육진을 지키는 데 공을 세웠다.',
-    '북방에서 잇따라 승전보가 올라오자 조정은 이듬해 신립을 함경도북병사로 임명했다.',sin],
+    '훈융진에서 추격이 끝난 뒤에도 경원 일대의 싸움은 계속됐다. 북병사 이제신은 여러 고을의 병력을 모았다.',['선조실록 · 두만강 추격과 소집','https://sillok.history.go.kr/id/kna_11602013_002']],
   'sinrip/ep137x2': [
     '충주 탄금대에서 조선군은 포위돼 크게 패했고 신립은 김여물과 함께 강에 몸을 던졌다.',
     '충주를 지키던 군대가 무너졌다는 소식이 조정에 닿자 선조는 도성을 떠나 피란길에 올랐다.',aks('탄금대전투','E0058773')],

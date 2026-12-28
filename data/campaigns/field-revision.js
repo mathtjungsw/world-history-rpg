@@ -1,3 +1,4 @@
+import { frontierField } from './korea-frontiers.js';
 import { officers } from '../officers.js';
 import { siegeRevision } from './h14-siege.js';
 import { fieldSettings } from './field-settings.js';
@@ -52,7 +53,7 @@ function reviseField(key,data) {
         return p.officer==='marbot' ? { ...p,ai:'hold',x:9 } : p;
       }) };
     default:
-      return siegeRevision(key,data);
+      return frontierField(key,siegeRevision(key,data));
   }
 }
 

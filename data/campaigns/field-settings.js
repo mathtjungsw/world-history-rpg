@@ -1,6 +1,11 @@
-// 1~72편 본편에서 기존 수치와 달라진 적군만 기록한다.
+// 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  // 4단계 첫 묶음. 추가 임무를 포함해 열전 시작부터 연속 측정했다.
+  'ansiLord/ep134x0':[108], 'ansiLord/ep134night':[182,2], 'ansiLord/ep134x1':[116], 'ansiLord/ep134x2':[116],
+  'heukchi/ep135x0':[108], 'heukchi/ep135Qinghai':[79], 'heukchi/ep135Liangjing':[115,1], 'heukchi/ep135x4':[135],
+  'sinrip/ep137gw':[125], 'sinrip/ep137x0':[125], 'sinrip/ep137x1':[108], 'sinrip/ep137sam':[116],
+  'sinrip/ep137js':[108], 'sinrip/ep137x2':[160],
   'liubang/feng': [112],
   'liubang/dang': [138],
   'liubang/feng-again': [112],

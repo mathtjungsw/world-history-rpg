@@ -241,24 +241,24 @@ export const references = {
     "https://en.wikipedia.org/wiki/Jiang_Wei"
   ],
   "kimjong": [
-    "위키백과 · 김종서",
-    "https://en.wikipedia.org/wiki/Kim_Jong-seo_(general)"
+    "우리역사넷 · 김종서",
+    "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_30&levelId=kc_n302800"
   ],
   "ansiLord": [
-    "위키백과 · 양만춘",
-    "https://en.wikipedia.org/wiki/Yang_Manchun"
+    "한국민족문화대백과사전 · 양만춘",
+    "https://encykorea.aks.ac.kr/Article/E0035506"
   ],
   "heukchi": [
-    "위키백과 · 흑치상지",
-    "https://en.wikipedia.org/wiki/Heukchi_Sangji"
+    "국사편찬위원회 · 흑치상지 묘지명 해제",
+    "https://db.history.go.kr/ancient/level.do?levelId=gskh_002_0030_0090_0010"
   ],
   "daejo": [
-    "위키백과 · 대조영",
-    "https://en.wikipedia.org/wiki/Dae_Jo-yeong"
+    "한국민족문화대백과사전 · 발해",
+    "https://encykorea.aks.ac.kr/Article/E0021626"
   ],
   "sinrip": [
-    "위키백과 · 신립",
-    "https://en.wikipedia.org/wiki/Sin_Rip"
+    "한국민족문화대백과사전 · 신립",
+    "https://encykorea.aks.ac.kr/Article/E0032901"
   ],
   "gwakjaeu": [
     "위키백과 · 곽재우",

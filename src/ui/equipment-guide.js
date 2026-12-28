@@ -22,6 +22,11 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group){
+  if(campaign==='ansiLord')return '고구려 수비군과 당의 공격대를 구분했어요. 돌을 날리는 포거와 충차는 성벽을 둘러싼 대사로 설명해요.';
+  if(campaign==='heukchi')return chapter==='ep135x0'?'백제 부흥군이 목책을 세워 당군을 막아요.':chapter==='ep135x1'?'이번에는 당의 무기와 군량을 받은 흑치상지가 옛 근거지를 공격해요.':'흑치상지가 당군을 지휘하는 시기예요. 병사의 옷과 무기는 전투 시점에 맞춰 그렸어요.';
+  if(campaign==='daejo')return '나라를 세우기 전이에요. 고구려 유민과 말갈 병력이 함께 이해고의 추격군을 막아요.';
+  if(campaign==='sinrip')return chapter==='ep137x2'?'북방과 달리 일본군 조총병이 등장해요. 사거리와 뒤쪽 강 사이에서 기병이 움직일 길을 살펴보세요.':'함경도 국경의 기병과 활을 살펴보세요. 적은 이 전투에서 맞선 여진 병력만 가리켜요.';
+  if(campaign==='kimjong')return '이 장수의 출전은 가상 전투예요. 실제 전투에 참전한 기록으로 보지 마세요.';
   if(sea)return campaign==='itzcoatl'?'호수에서는 노를 저어 움직이는 낮은 카누를 사용했어요.':'호수의 좁은 물길을 오가는 카누와 포를 실은 에스파냐의 베르간틴을 비교해 보세요.';
   if(chapter==='ep178x2')return '셈포알라에서 코르테스와 맞선 나르바에스도 에스파냐 지휘관이었어요. 양쪽 모두 원정대 장비를 사용해요.';
   if(chapter==='niy')return '니이의 기록에는 코끼리 사냥이 등장해요. 이곳의 야생 코끼리에는 병사나 전투용 덮개가 없어요.';

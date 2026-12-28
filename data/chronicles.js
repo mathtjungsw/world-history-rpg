@@ -1321,11 +1321,13 @@ import { installFieldRevision } from './campaigns/field-revision.js';
 import { installRoutes } from './campaigns/routes.js';
 import { riverRows } from '../src/battle/rivers.js';
 import { separateReenactments } from './archive/reenactments.js';
+import { stageLines } from './history/staging.js';
 import { attachHistory } from './history/events.js';
 import { applyCampaignLevels } from './campaigns/levels-after-reenactments.js';
 
 for (const book of chronicles) {
   for (const [i,step] of (book.steps ?? []).entries()) {
+    stageLines(book.id,step.id,step.lines);
     const siege = sieges[book.id + '/' + step.id];
     if (step.battle && !siege && !step.battle.siege) {
       const rows = riverRows(step.battle, book.id + '/' + step.id);

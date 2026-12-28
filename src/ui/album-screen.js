@@ -5,6 +5,7 @@ import { assignment } from '../battle/corps.js';
 import { unitNote, rangeText } from '../battle/discipline.js';
 import { lessonNote } from '../battle/lessons.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
+import { lifeRecord } from './life-record.js';
 import { experienceMeter } from './officer-card.js';
 import { fillArt, portraitName } from '../art/index.js';
 import { EXP } from '../battle/growth.js';
@@ -211,6 +212,18 @@ export function showProfile({ dialog, art, name, marks, facts }, one, officers, 
   }));
   dialog.querySelector('.xp-meter')?.remove();
   if (one.owned) marks.after(experienceMeter(unitOf(one, officers, owned)));
+  const record=lifeRecord(one.book,one.owned && one.book?.id===one.id && owned[one.id]);
+  if(record) {
+    const term=document.createElement('dt'), value=document.createElement('dd');
+    term.textContent=record.label;
+    const open=document.createElement('button');
+    open.type='button';
+    open.textContent=record.detail[0];
+    open.className='life-open';
+    open.onclick=record.run;
+    value.append(open);
+    facts.prepend(term,value);
+  }
   if (!dialog.open) dialog.showModal();
   facts.parentElement.scrollTop = 0;
 }

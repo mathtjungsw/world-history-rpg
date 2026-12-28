@@ -2,6 +2,7 @@
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  kimjong:'frontier', ansiLord:'frontier', heukchi:'frontier', daejo:'frontier', sinrip:'frontier',
   thutmose:'nile', ramesses:'nile', ahmoseI:'nile', piye:'kush',
   itzcoatl:'mexico', cuauhtemoc:'mexico', cortesC5:'expedition',
   pachacuti:'andes', tupacInca:'andes', lautaro:'mapuche',
@@ -61,7 +62,7 @@ function arm(book,step,u,group,own,hero) {
     return group==='expedition'?'lance':'horse';
   }
   if(type==='musket'||type==='archer'){
-    if(type==='musket' && group==='regional')return 'musket';
+    if(type==='musket' && (group==='regional'||group==='frontier'))return 'musket';
     if(group==='andes')return 'sling';
     if(group==='expedition')return 'cross';
     if(group==='line' && step==='greatSquares' && side==='britain')return 'guard';
@@ -76,7 +77,7 @@ function arm(book,step,u,group,own,hero) {
     return 'bayonet';
   }
   if(type==='spear')return ['expedition','mapuche','rifle','mysore'].includes(group)?'pike':'spear';
-  if(group==='regional')return 'sword';
+  if(group==='regional'||group==='frontier')return 'sword';
   return {nile:'bronze',kush:'spear',mexico:'mac',maya:'club',andes:'mace',mapuche:'club',
     expedition:'sword',rifle:'sword',mysore:'sword'}[group];
 }
@@ -93,5 +94,7 @@ export function equipment(campaign,step,u,own){
   if(!weapon)return null;
   const nation=u.officer==='zieten'?'prussia':u.side;
   const napoleonic=lineBattles.has(book);
-  return {book,group,weapon,nation,napoleonic,label:labels[weapon],effect:effects[weapon]};
+  const label=group==='frontier' && weapon==='musket' ? '화승식 조총' : labels[weapon];
+  return {book,group,weapon,nation,napoleonic,label,effect:effects[weapon],
+    ...(group==='frontier' && {chapter:step})};
 }

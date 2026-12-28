@@ -149,9 +149,10 @@ export function createStoryScreen({ people, elements, onMenu }) {
     if (log.open) log.close();
     entries.replaceChildren();
   }
-  const portraitOf = ({by,text,expression}) => {
-    const mood=expression ? ":adult:"+expression : /[!！]$/.test((text??'').trim())?':adult:resolve':'';
-    return portraitName({officer:by,side:people[by].side})+mood;
+  const portraitOf = ({by,text,expression,portraitAge}) => {
+    const mood=expression || (/[!！]$/.test((text??'').trim())?'resolve':'normal');
+    const suffix=portraitAge || mood!=='normal' ? ':'+(portraitAge||'adult')+':'+mood : '';
+    return portraitName({officer:by,side:people[by].side})+suffix;
   };
 
   // 다음 줄에서 바뀌는 배경과 초상화를 읽는 동안 미리 그려 둔다.

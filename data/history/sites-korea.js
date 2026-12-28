@@ -98,7 +98,7 @@ export const koreaSites = {
     ...hwangsan,
     history:[660,'660년 음력 7월 9일','황산벌','신라군 지휘',aks('황산벌전투','E0065183')]
   },
-  'ansiLord/ep134x0':ansi,
+  'ansiLord/ep134x0':ansi, 'ansiLord/ep134night':ansi,
   'ansiLord/ep134x1':ansi,
   'ansiLord/ep134x2':ansi,
   'lishimin/ansiNight':tang,

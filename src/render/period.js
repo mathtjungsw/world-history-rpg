@@ -39,8 +39,14 @@ const traditionKey = {expedition:'cortesC5',mexico:'itzcoatl',maya:'itzcoatl',an
 export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.type,side},ally)){
   const {group,weapon,nation}=kit??{};
   const egypt=group==='nile'||group==='kush';
-  const key=group==='regional' ? ({mamluk:'baibars',maratha:'shivaji',mysore:'tipu'}[side]??'suleiman')
-    : traditionKey[group]??(ally||kit ? book : bySide[side]??book);
+  // 고정 소유 코드와 별개로 흑치상지의 지휘 대상은 시대에 따라 달라진다.
+  const frontier=group==='frontier' && (ally
+    ? book==='heukchi' && !['ep135x0','ep135x1'].includes(kit.chapter) ? 'lishimin' : book
+    : side==='tang'||kit.chapter==='ep135x0'?'lishimin':side==='wa'?'nobunaga':
+      side==='jurchen'||['ep135Liangjing','ep135x4'].includes(kit.chapter)?'aguda':
+      kit.chapter==='ep135x1'?'heukchi':book);
+  const key=frontier || (group==='regional' ? ({mamluk:'baibars',maratha:'shivaji',mysore:'tipu'}[side]??'suleiman')
+    : traditionKey[group]??(ally||kit ? book : bySide[side]??book));
   const row = lookup.get(key);
   if(!row) return null;
   let [dress,hat] = egypt ? (nile[side]??['linen','band']) : [row.dress,row.hat];

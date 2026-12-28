@@ -20,10 +20,10 @@ function button(label, run, cls) {
   return b;
 }
 
-function face(id,side) {
+function face(id,side,age,expression) {
   const canvas = node('canvas','review-face');
   canvas.setAttribute('aria-hidden','true');
-  canvas.dataset.art = portraitName({ officer:id, side });
+  canvas.dataset.art = portraitName({ officer:id, side }) + (age || expression ? ':'+(age||'adult')+':'+(expression||'normal') : '');
   return canvas;
 }
 
@@ -41,11 +41,11 @@ function reference([name,url]) {
   return link;
 }
 
-function passage({by,from,text,voice,choices},people) {
+function passage({by,from,text,voice,choices,portraitAge,expression},people) {
   const article = node('article','review-passage');
   const person = people[by];
   const head = node('div','review-speaker');
-  if (person) head.append(face(by,person.side),node('b','',person.name));
+  if (person) head.append(face(by,person.side,portraitAge,expression),node('b','',person.name));
   if (from?.length) {
     const origin = node('span','review-origin',from.filter(Boolean).join(' · '));
     origin.dataset.kind = from[0];

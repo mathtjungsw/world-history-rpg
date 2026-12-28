@@ -1,4 +1,5 @@
 import { aftermath, afterScenes } from '../data/history/aftermath.js';
+import { stageLines } from '../data/history/staging.js';
 import { adapted } from '../data/stories/lines.js';
 import { backdrop } from './interlude.js';
 
@@ -12,5 +13,6 @@ export function afterBattle(book, step, report) {
   const lines = beats.map(([by, text, voice]) => adapted(by, text, voice && { voice }));
   const { battle, id } = step;
   lines[0].scene = afterScenes[key] ?? backdrop(battle, battle.title + ' ' + lines[0].text, id);
+  stageLines(book.id,id,lines);
   return { chapter: '전투 뒤 · ' + battle.title, lines };
 }

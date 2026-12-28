@@ -8,7 +8,12 @@ const course = ['광양시 · 광양현감 어영담','https://gwangyang.go.kr/k
 const dispatch = ['한국사료총서 · 1594년 당항포 출동 보고','https://db.history.go.kr/diachronic/level.do?levelId=sa_0410r_0010_0020'];
 
 // 다음 본문이 싸움의 마지막 순간으로 돌아갈 때는 그 장면의 문턱에서 멈춘다.
+import { heukAftermath } from './group1-heuk.js';
+import { daejoAftermath } from './group1-daejo.js';
+import { sinAftermath } from './group1-sin.js';
+
 export const koreaAftermath = {
+  ...heukAftermath, ...daejoAftermath, ...sinAftermath,
   'yisunsin/geonwon': [
     [null, '울지내를 묶고 돌아오자 군관이 벼루에 언 물을 입김으로 녹였다.'],
     ['yisunsin', '내 이름은 맨 끝에 쓰게. 눈밭에 엎드려 기다린 군사들부터 적고.'],
@@ -153,6 +158,11 @@ export const koreaAftermath = {
     [null, '목책에 기대 앉은 병사가 한 뼘씩 손을 올려 가며 성 밖의 흙더미를 재고 있었다.'],
     ['ansiLord', '어제는 흙 지고 오는 놈들 허리까지 보였지? 오늘은 발까지 다 보이네. 저쪽도 우리 발밑이 보이겠군.',
       ['현장', '안시성 수비군의 성주', '당군이 성벽을 허물 때마다 고구려군이 다시 쌓았다. 당시 성주의 이름은 기본 사료에 남지 않았고 양만춘은 후대에 전해진 이름이다.', ansi]],
+  ],
+  'ansiLord/ep134night': [
+    [null,'손바닥에 피가 밴 병사가 밧줄 끝에 손을 감았다. 아까부터 줄은 가볍기만 했다.'],
+    ['ansiLordGuard','성주님, 저 아래로 한 번만 더 이름을 불러 보겠습니다.'],
+    ['ansiLord','자네 목이 다 쉬었잖나. 이름을 말해 다오. 이번엔 내가 부를 테니.'],
   ],
   'ansiLord/ep134x1': [
     [null, '토산에 오른 병사가 기를 휘두르다 주춤했다. “성주님, 성 안 우물까지 훤히 보입니다.”'],

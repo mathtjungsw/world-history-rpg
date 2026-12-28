@@ -10,6 +10,7 @@ import { installMobileBack } from './ui/mobile-back.js';
 import { paintDusk } from './art/dusk.js';
 import { createLibrary, overview } from './ui/library.js';
 import { reviewArchive } from './review.js';
+import { lifeRecord } from './ui/life-record.js';
 import { openReview } from './ui/review.js';
 import { showEvents } from './ui/event-browser.js';
 import { createVault, dailyBackup } from './backup.js';
@@ -614,6 +615,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       art: portrait(one),
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: () => begin(one, saved) }] : []),
+        ...[lifeRecord(one,mine)].filter(Boolean),
         ...reviewItem(one,saved,slots),
         ...(mine && one.free.steps.length ? [{ label: !total ? '가상 전투 골라 하기' : '전투 골라 하기', detail: [!total ? '실제 참전 기록과 구분한 가상 전투입니다.' : one.exercises ? '본편 전투와 별도 재현을 따로 고를 수 있어요.' : '원하는 전투를 다시 하며 내 장수를 키워요.'], primary: !going, run: () => showFree(one) }] : []),
         {

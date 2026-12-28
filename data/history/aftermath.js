@@ -12,6 +12,10 @@ export const aftermath = {
 export const afterScenes = {
   'yisunsin/myeongnyang': 'strait', 'yisunsin/noryang': 'moonSea',
   'yungwan/ykWinter': 'snow', 'yungwan/ykGate': 'siege',
+  'ansiLord/ep134night':'night', 'heukchi/ep135x0':'siege', 'heukchi/ep135x1':'siege',
+  'heukchi/ep135x2':'night', 'heukchi/ep135x3':'night', 'heukchi/ep135Liangjing':'night',
+  'daejo/ep136x0':'cliff', 'daejo/ep136x1':'cliff',
+  'sinrip/ep137gw':'snow', 'sinrip/ep137x0':'snow', 'sinrip/ep137x1':'river', 'sinrip/ep137x2':'river',
   'ansiLord/ep134x0': 'siege', 'ansiLord/ep134x1': 'siege', 'ansiLord/ep134x2': 'siege',
   'caocao/baima': 'siege', 'caocao/chibi': 'fireSea', 'zhouyu/chibi': 'fireSea',
   'lvmeng/ep143x1': 'fireSea', 'liubei/redCliff': 'fireSea',

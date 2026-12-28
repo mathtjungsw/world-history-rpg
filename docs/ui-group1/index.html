@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>다섯 인물의 생애와 전투 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　133~137편</span><a href="../../">게임 열기</a></header>
+<h1>한 사람의 삶을 끝까지 읽고 나면</h1>
+<p>다섯 편을 다듬고 전투 여섯 개를 더했어요. 완독한 인물의 열전이나 장수 도감에서 <b>완독 해설</b>을 열어 보세요.</p>
+<nav><a href="#kim">김종서</a><a href="#ansi">양만춘</a><a href="#two">흑치상지와 대조영</a><a href="#sin">신립</a></nav>
+<h2 id="kim">김종서가 두 번째 역사책을 제안한 이유</h2>
+<p>강원도의 밭에서 시작한 이야기가 한성의 책상까지 이어져요. 두 화면을 번갈아 보세요. 완독 해설에는 생애 후반의 일도 나와요.</p>
+<div class="compare" role="group" aria-label="김종서의 장면과 완독 해설">
+<input id="then" type="radio" name="compare" checked><label for="then">이야기 속 한 장면</label><input id="now" type="radio" name="compare"><label for="now">완독 뒤 생애 연표</label>
+<figure class="then"><img src="history.png" alt="1451년 김종서가 고려의 관리와 홍수 기록을 찾는 각색 장면"></figure>
+<figure class="now"><img src="kimjong0.png" alt="강원도 피해 조사에서 계유정난까지 김종서의 생애 연표"></figure>
+</div>
+<h2 id="ansi">성벽 아래의 밧줄</h2>
+<p>야습을 나간 수비군이 당군의 공격을 받았어요. 안시성주는 성 안에서 퇴로를 지킵니다. 실제 전투 결과는 임무가 끝나면 확인할 수 있어요.</p>
+<div class="duo">
+<figure><b>야습대가 돌아올 통로 두 곳</b><img loading="lazy" src="ropes.png" alt="성벽 사이에 두 길이 열린 안시성의 전체 지도"></figure>
+<figure><b>야습을 내다본 단서</b><img loading="lazy" src="night.png" alt="성 안의 짐승 울음과 야습 준비에 대한 탐구"></figure>
+</div>
+<h2 id="two">성 밖에서 다시 만난 사람들</h2>
+<p>흑치상지가 한때 지키던 임존성을 공격했을 때 그 안에는 누가 있었을까요? 인물 관계에서 사건과 연결된 장면의 제목을 찾을 수 있어요.</p>
+<article><figure><img loading="lazy" src="heukchi1.png" alt="사타상여와 지수신, 이경현, 흑치준과 흑치상지의 관계"></figure></article>
+<h2>대조영과 함께 영주를 떠난 사람들</h2>
+<p>두 당서는 처음에 무리를 이끈 사람을 다르게 설명해요. 가로 화면에서는 아래로 스크롤해 더 읽을 수 있어요.</p>
+<figure class="wide"><img loading="lazy" src="daejo1.png" alt="가로 화면에서 걸걸중상과 대조영의 관계를 읽는 모습"></figure>
+<h2 id="sin">신립의 마지막 전장을 돌아보다</h2>
+<p>탄금대에서 마주할 상대의 장비를 확인하고, 전투 뒤에는 사료와 다른 해석을 함께 읽어 보세요.</p>
+<div class="duo">
+<figure><b>출전 전 일본군의 조총</b><img loading="lazy" src="kit.png" alt="총병의 조총과 일본군 보병의 복식"></figure>
+<figure><b>탄금대의 지형과 전술</b><img loading="lazy" src="sinrip2.png" alt="선조수정실록과 신립의 전장 선택에 관한 해석"></figure>
+</div>
+<p>독립된 Chrome 시험 저장에서 촬영했어요. 지형·배치와 명령은 게임을 위한 각색입니다.</p>
+<nav><a href="../../">게임 시작하기</a><a href="../ui-h14/">전장 지도 사용법</a></nav>
+</html>
