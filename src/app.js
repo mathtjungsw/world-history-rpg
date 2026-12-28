@@ -25,7 +25,7 @@ import { createCollection } from './collection.js';
 import { SLOTS, bestRecords, catchUp, createSave, isWon, ownedParty, retrySnapshot } from './save.js';
 import { skipShelf } from './shelf.js';
 import { createBattleScreen } from './ui/battle-screen.js';
-import { regionOf, showRegion, showYears, showWorld } from './ui/atlas.js';
+import { regionOf, showRegion, showYears, showWorld, yearButton } from './ui/atlas.js';
 import { showChoices } from './ui/choices.js';
 import { createMusterScreen } from './ui/muster-screen.js';
 import { openPortraits, FILTERS, findPeople, albumCards, drawWhenSeen, showBiography, showProfile } from './ui/album-screen.js';
@@ -519,7 +519,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     return `도전 목표 ${fights.filter((step) => reached(records[step.id])).length}/${fights.length}`;
   }
 
-  const yearsState = {scaled:false, expanded:new Set()};
+  const yearsState = {scaled:true, spans:new Set(), expanded:new Set()};
   let view = 'list';
   let eventState = {query:'',period:'',mapped:false};
 
@@ -563,9 +563,10 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         return cache.get(one.id);
       };
       stopEvents = showEvents(library.root,books,eventState,open,archive,people);
-    } else if (seen) back = title.atlas.querySelector(`[data-id="${seen}"]`);
+    } else if (seen && view==='years') back = yearButton(title.atlas,seen,yearsState);
+    else if (seen) back = title.atlas.querySelector(`[data-id="${seen}"]`);
     if (view === 'years' && back && yearsState.offset != null) {
-      const y = Math.max(65, Math.min(yearsState.offset, innerHeight-back.offsetHeight-6));
+      const y = Math.max(71, Math.min(yearsState.offset, innerHeight-back.offsetHeight-6));
       title.atlas.closest('#title').scrollTop += back.getBoundingClientRect().top - y;
       delete yearsState.offset;
     } else back?.scrollIntoView({ block: 'center', inline: 'nearest' });

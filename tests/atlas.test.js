@@ -4,7 +4,7 @@ import { chronicles } from '../data/chronicles.js';
 import { lifespan, yearIndex } from '../src/history-time.js';
 import { COLS, REGIONS } from '../data/regions.js';
 import { LAND, WORLD } from '../data/world.js';
-import { areaAt, centuryGroups, layoutRegion, layoutTimeline, layoutWorld, regionOf } from '../src/ui/atlas.js';
+import { areaAt, centuryGroups, spanCenturies, layoutRegion, layoutTimeline, layoutWorld, regionOf } from '../src/ui/atlas.js';
 
 const apart = (a, b) => a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y;
 const isLand = (lon, lat) => {
@@ -148,4 +148,38 @@ test('세기 경계에서 0년 없이 100년과 101년, 기원전 연도도 구�
   assert.deepEqual(centuryGroups(rows).map(g=>[g.label,g.people.map(p=>p.time.start)]),[
     ['기원전 2세기',[-101]],['기원전 1세기',[-100,-1]],['1세기',[1,100]],['2세기',[101]],
   ]);
+});
+
+test('비율대로 · 걸친 세기마다 한 번씩 같은 생애선에 있고 출생 요약과 구별된다',()=>{
+  const rows=spanCenturies(chronicles);
+  assert.equal(rows.at(-1).key-rows[0].key+1,rows.length);
+  for (const one of chronicles) {
+    const time=lifespan(one);
+    const parts=rows.flatMap(row=>row.people.filter(p=>p.one===one).map(p=>({...p,key:row.key})));
+    const start=yearIndex(time.start),end=yearIndex(time.end);
+    assert.equal(parts.length,Math.floor(end/100)-Math.floor(start/100)+1,one.name);
+    assert.equal(new Set(parts.map(p=>p.key)).size,parts.length,one.name);
+    assert.equal(new Set(parts.map(p=>p.lane)).size,1,one.name);
+    assert.equal(parts[0].key*100+parts[0].begin,start,one.name);
+    assert.equal(parts.at(-1).key*100+parts.at(-1).end,end+1,one.name);
+    assert.equal(parts.reduce((n,p)=>n+p.end-p.begin,0),end-start+1,one.name);
+  }
+  assert.deepEqual(rows.filter(row=>row.people.some(p=>p.one.id==='peterI')).map(r=>r.key),[16,17]);
+  for(const {people} of rows) {
+    const ends=new Map();
+    for(const {lane,begin,end} of people) {
+      assert.ok(begin>=0 && end<=100 && begin<end);
+      assert.ok((ends.get(lane)??0)<=begin);
+      ends.set(lane,end);
+    }
+  }
+});
+
+test('비율대로 · 기원전에서 서기로 넘어갈 때와 세기 첫해에 끝나는 생애도 빠지지 않는다',()=>{
+  const rows=spanCenturies([{id:'a',name:'갑',life:[-1,1],years:'기원전 1~서기 1년'},
+    {id:'b',name:'을',life:[100,101],years:'100~101년'}]);
+  assert.deepEqual(rows.map(r=>[r.label,r.people.map(p=>[p.one.id,p.begin,p.end])]),[
+    ['기원전 1세기',[['a',99,100]]],['1세기',[['a',0,1],['b',99,100]]],['2세기',[['b',0,1]]],
+  ]);
+  assert.deepEqual(spanCenturies([]),[]);
 });

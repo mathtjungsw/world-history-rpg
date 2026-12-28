@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>두 세기에 걸친 인물 찾기 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　연대보기</span><a href="../../">게임 열기</a></header>
+<h1>표트르 대제는 어느 세기 사람일까?</h1>
+<p>1672년에 태어나 1725년까지 살았어요. 이제 ‘비율대로’에서 17세기와 18세기를 함께 펼치면 같은 인물이 두 세기에 모두 나타나요.</p>
+<div class="compare" role="group" aria-label="연대보기의 비율대로 모드 전후">
+<input id="then" type="radio" name="compare"><label for="then">이전</label><input id="now" type="radio" name="compare" checked><label for="now">두 세기 펼치기</label>
+<figure class="then"><img src="../ui-group6/scaled.png" alt="이전 연대보기에서 세로로 늘어선 이름들"></figure>
+<figure class="now"><img src="back.png" alt="17세기에서 18세기로 이어지는 표트르 대제의 이름과 생애선을 함께 강조한 화면"></figure>
+</div>
+<h2>세기를 접어도 생애선은 이어져요</h2>
+<p>왼쪽 세로선은 생애를 따라 이어져요. 각 이름 아래 가로 막대는 그 세기 안에서 살았던 기간을 나타내요. 한 사람이 두 세기에 걸치면 양쪽에 한 번씩 포함돼요.</p>
+<div class="duo">
+<figure><b>세기별 인원만 보기</b><img src="overview.png" loading="lazy" alt="비율대로의 처음 화면. 접힌 세기별 인원수와 왼쪽의 생애선"></figure>
+<figure><b>18세기에 살았던 18명</b><img src="18.png" loading="lazy" alt="18세기 초에 걸친 인물들과 이 세기 출생자들이 함께 나온 모습"></figure>
+</div>
+<h2>아흐모세 1세의 생년은 미상이에요</h2>
+<p>기원전 16세기를 누르면 아흐모세 1세가 보여요. 청록 점선은 나이 계산을 위해 게임에서 가정한 구간이에요.</p>
+<figure class="compare"><img src="ahmose.png" loading="lazy" alt="아흐모세 1세의 기원전 16세기 생애선과 게임상 가정 표시"></figure>
+<p>한 사람을 한 번씩만 보고 싶을 때는 ‘간단히’로 바꾸세요. 생애가 시작된 세기로 묶어서 볼 수 있어요.</p>
+<nav><a href="../../">게임으로 가기</a><a href="../ui-group9/">아흐모세 1세 전장 비교</a></nav>
+</html>
