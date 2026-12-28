@@ -32,6 +32,9 @@ function caption({campaign,chapter,sea},group){
   if(campaign==='nzinga')return '활을 든 현지 군사와 총을 쏘는 병사들이 함께 싸웠어요. 동맹이 달라지니 깃발로 어느 편인지 확인하세요.';
   if(campaign==='germanicus')return '창과 방패를 든 군단과 보조군이에요. 게르만 출신 병사도 로마군에서 싸웠어요.';
   if(campaign==='trajan')return '기념기둥에 보이는 군단병과 보조군을 참고해 창과 활을 구별해요. 성벽과 배다리의 위치는 전장에 맞춰 구성했어요.';
+  if(campaign==='hunyadi')return '후냐디의 기병과 성을 지킨 보병이 함께 나와요. 오스만군의 포격은 베오그라드의 밤 전황에서 확인할 수 있어요.';
+  if(campaign==='jebe')return '제베의 기마 궁수는 말 위에서 활을 쏴요. 말머리를 돌릴 때 거리가 어떻게 바뀌는지 살펴보세요.';
+  if(campaign==='batu')return '바투의 원정군은 말을 타고 활을 쏘는 병사만으로 싸우지 않았어요. 키이우에서 성벽을 친 공성기의 역할도 살펴보세요.';
   if(campaign==='skanderbeg')return '갑옷과 창을 갖춘 기병과 보병이에요. 전장마다 달라지는 상대는 깃발과 진영 이름으로 확인하세요.';
   if(campaign==='blackPrince')return chapter==='ep161Winchelsea'?'윈첼시에서 배를 맞대고 싸운 중세 선단이에요.':'활을 든 궁수들과 무장한 기사들이에요. 말에서 내려 싸운 기사도 병종 표시는 유지해요.';
   if(campaign==='guesclin')return '기병도 때로는 말에서 내려 전열을 지켰어요. 화면의 말과 창은 전투에서 쓰는 병종을 알려 줘요.';

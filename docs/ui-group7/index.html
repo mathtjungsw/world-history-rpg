@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>키이우의 성벽과 다섯 사람의 전장 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　163~167편</span><a href="../../">게임 열기</a></header>
+<h1>키이우의 성벽은 어디서 무너졌을까?</h1>
+<p>바투 칸 편의 같은 전장 두 장을 번갈아 보세요. 이제 성벽이 길을 막고, 공격할 수 있는 틈은 두 군데예요. 연대기에 나오는 성벽의 파괴를 전술로 옮긴 지도예요. 통로의 수와 위치는 게임을 위해 정했어요.</p>
+<div class="compare" role="group" aria-label="키이우 전체 지도 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 지도</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 지도</label>
+<figure class="then"><img src="beforeMap.png" alt="숲과 산이 있던 구판 키이우 지도"></figure>
+<figure class="now"><img src="batuMap.png" alt="성벽에 통로 두 곳을 둔 키이우 지도"></figure>
+</div>
+<h2>바투 칸　·　수레 소리로 가득 찬 도시</h2>
+<p>1240년 키이우 밖에서 공성기가 벽을 두드려요. 방어선이 무너지고도 싸움이 이어진 까닭은 전투 뒤 이야기와 탐구에서 읽을 수 있어요.</p>
+<div class="duo">
+<figure><b>성 앞에 선 원정군</b><img loading="lazy" src="batuField.png" alt="성 앞에 선 원정군 게임 화면"></figure>
+<figure><b>랴드스키 문 앞의 둘째 턴</b><img loading="lazy" src="batuTurn.png" alt="랴드스키 문 앞의 둘째 턴 게임 화면"></figure>
+</div>
+<h2>야노시 후냐디　·　종이 먼저 울렸다</h2>
+<p>베오그라드에서 승리했다는 소식이 퍼지기 전에도 종을 치라는 명령이 있었어요. 먼저 종소리를 들은 사람들과 뒤늦게 소식을 들은 사람들은 같은 뜻으로 받아들였을까요?</p>
+<div class="duo">
+<figure><b>교황의 편지와 성의 수비대</b><img loading="lazy" src="history.png" alt="교황의 편지와 성의 수비대 게임 화면"></figure>
+<figure><b>종의 의미를 묻는 역사 탐구</b><img loading="lazy" src="question.png" alt="종의 의미를 묻는 역사 탐구 게임 화면"></figure>
+</div>
+<h2>후냐디의 자리를 찾아서</h2>
+<p>마로스센팀레에서 싸운 사람은 누구였을까요? 다른 곳에 있던 후냐디가 패전 소식을 듣는 장면과, 그가 직접 지휘한 베오그라드의 반격을 비교해 보세요.</p>
+<div class="duo">
+<figure><b>전령이 전한 패전</b><img loading="lazy" src="hunyadiStory.png" alt="전령이 전한 패전 게임 화면"></figure>
+<figure><b>베오그라드의 밤</b><img loading="lazy" src="hunyadiTurn.png" alt="베오그라드의 밤 게임 화면"></figure>
+</div>
+<h2>외젠 공　·　안개 속의 구원병</h2>
+<p>빈의 구원과 부다의 두 차례 포위 사이에서 젊은 외젠이 맡은 일을 따라가요. 에스테르곰에서 흐트러진 좌익이 다시 모이려면 어느 쪽의 도움이 필요했을까요?</p>
+<div class="duo">
+<figure><b>에스테르곰의 강과 통로</b><img loading="lazy" src="savoyEField.png" alt="에스테르곰의 강과 통로 게임 화면"></figure>
+<figure><b>안개가 걷히기 전</b><img loading="lazy" src="savoyETurn.png" alt="안개가 걷히기 전 게임 화면"></figure>
+</div>
+<h2>미셸 네　·　다리의 어느 쪽인가</h2>
+<p>원정이 시작될 때 먼저 달렸던 기병이 이제 뒤에 남은 사람들을 기다려요. 베레지나강을 건넌 사람들과 아직 건너야 할 사람들 사이에서 네의 역할이 달라져요.</p>
+<div class="duo">
+<figure><b>서쪽에서 이어받은 지휘권</b><img loading="lazy" src="neyTurn.png" alt="서쪽에서 이어받은 지휘권 게임 화면"></figure>
+<figure><b>강을 건넌 뒤의 임무</b><img loading="lazy" src="neyAfter.png" alt="강을 건넌 뒤의 임무 게임 화면"></figure>
+</div>
+<h2>제베　·　등을 보인 기병</h2>
+<p>거용관과 동경에서 제베는 두 번 모두 말머리를 돌렸어요. 한 번은 적을 끌어내고, 한 번은 적이 더는 쫓아오지 않을 때까지 멀어졌어요.</p>
+<div class="duo">
+<figure><b>추격대가 비운 관문</b><img loading="lazy" src="jebeTurn.png" alt="추격대가 비운 관문 게임 화면"></figure>
+<figure><b>거짓 후퇴가 바꾼 조건</b><img loading="lazy" src="jebeAfter.png" alt="거짓 후퇴가 바꾼 조건 게임 화면"></figure>
+</div>
+<nav><a href="../../">게임으로 가기</a><a href="../ui-bars/">연대보기 전후 비교</a><a href="../ui-group9/">앞서 진행한 아프리카 다섯 편</a></nav>
+</html>

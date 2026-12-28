@@ -1,3 +1,4 @@
+import { seventhOutcomes } from './group7.js';
 import { ninthOutcomes } from './group9.js';
 import { sixthOutcomes } from './group6.js';
 import { fifthOutcomes } from './group5.js';
@@ -18,5 +19,5 @@ export const outcomes = {
   ...fourthOutcomes,
   ...thirdOutcomes,
   ...secondOutcomes,
-  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes
+  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...seventhOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes
 };
