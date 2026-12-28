@@ -1,3 +1,4 @@
+import { tenthStories } from './group10.js';
 import { eighthStories } from './group8.js';
 import { seventhStories } from './group7.js';
 import { ninthStories } from './group9.js';
@@ -15,7 +16,7 @@ import { rajendraStoryInquiry } from './group-rajendra.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
-  ...seventhStories, ...eighthStories, ...ninthStories, ...sixthStories, ...fifthStories,
+  ...seventhStories, ...eighthStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
   ...fourthStories,
   ...thirdStories,
   ...secondStories,

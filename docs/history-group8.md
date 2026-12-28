@@ -2,7 +2,7 @@
 
 [휴대폰 전후 비교 14장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group8/) · [전체 검수표](history-review.md) · [앞서 마친 7묶음](history-group7.md)
 
-아흐모세 1세가 속한 [9묶음](history-group9.md)을 먼저 마쳤다. 이번 다섯 편까지 45편을 검토했다. 다음은 **10묶음 178~182편**이다.
+아흐모세 1세가 속한 [9묶음](history-group9.md)을 먼저 마쳤다. 이번 다섯 편까지 45편을 검토했다. 이어서 [10묶음 178~182편](history-group10.md)을 마쳤다.
 
 | 편 | 인물과 사건별 근거 | 본편 임무 전 → 후 | 이야기 | 역사 탐구 |
 |---|---|---:|---:|---:|

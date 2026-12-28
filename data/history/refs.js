@@ -1,3 +1,4 @@
+import { tenthReferences } from './group10.js';
 import { eighthReferences } from './group8.js';
 import { seventhReferences } from './group7.js';
 import { ninthReferences } from './group9.js';
@@ -8,7 +9,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -271,26 +272,6 @@ export const references = {
   "sinrip": [
     "한국민족문화대백과사전 · 신립",
     "https://encykorea.aks.ac.kr/Article/E0032901"
-  ],
-  "cortesC5": [
-    "위키백과 · 에르난 코르테스",
-    "https://en.wikipedia.org/wiki/Hernán_Cortés"
-  ],
-  "cuauhtemoc": [
-    "위키백과 · 쿠아우테목",
-    "https://en.wikipedia.org/wiki/Cuauhtémoc"
-  ],
-  "lautaro": [
-    "위키백과 · 라우타로",
-    "https://en.wikipedia.org/wiki/Lautaro"
-  ],
-  "quangTrung": [
-    "위키백과 · 응우옌후에",
-    "https://en.wikipedia.org/wiki/Quang_Trung"
-  ],
-  "alaung": [
-    "위키백과 · 알라웅파야",
-    "https://en.wikipedia.org/wiki/Alaungpaya"
   ],
   "ismail": [
     "튀르키예 종교재단 이슬람백과 · 샤 이스마일",

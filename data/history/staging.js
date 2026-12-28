@@ -1,5 +1,10 @@
 // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
 const staging = {
+  cortesC5:{ep178Bank:['adult','resolve','river'],ep178Cholula:['adult','normal','village'],ep178x5:['adult','resolve','river'],ep178Gulf:['adult','normal','night']},
+  cuauhtemoc:{ep179Oaxaca:['young','resolve','cliff'],ep179Council:['young','normal','night'],ep179x1:['adult','resolve','river'],ep179x3:['adult','normal','river'],ep179Captive:['adult','normal','night']},
+  lautaro:{ep180Return:['young','normal','village'],ep180x1:['young','resolve','cliff'],ep180x3:['young','resolve','river'],ep180x4:['young','resolve','night']},
+  quangTrung:{ep181x0:['young','resolve','cliff'],ep181x1:['adult','resolve','river'],ep181Wedding:['adult','normal','village'],ep181x5:['adult','resolve','siege']},
+  alaung:{ep182Summons:['adult','normal','village'],ep182x0:['adult','resolve','siege'],ep182Gold:['adult','normal','night'],ep182x8:['adult','normal','river']},
   jalal:{ep168Irghiz:['young','resolve','river'],ep168x1:['adult','resolve','cliff'],ep168Bank:['adult','normal','river'],ep168Record:['adult','normal','night']},
   ghazniM:{ep169Lamghan:['young','resolve','cliff'],ep169x0:['adult','resolve','frontier'],ep169Lohkot:['adult','resolve','snow'],ep169Ray:['elder','normal','village']},
   bajirao:{opening:['young','normal','village'],ep170Balapur:['young','resolve','frontier'],ep170x0:['adult','resolve','river'],ep170x4:['adult','resolve','river']},

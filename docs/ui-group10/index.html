@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>한 수로, 두 지휘관 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　178~182편</span><a href="../../">게임 열기</a></header>
+<h1>한 수로, 두 지휘관</h1>
+<p>쿠아우테목 편의 ‘운하의 역습’이에요. 아래 두 버튼을 번갈아 누르면 물길의 폭과 두 건널목이 어떻게 바뀌었는지 볼 수 있어요.</p>
+<div class="compare" role="group" aria-label="운하의 역습 전체 지도 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 지도</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 지도</label>
+<figure class="then"><img src="beforeMap.png" alt="중앙의 물길이 여러 곳에서 끊긴 이전 지도"></figure>
+<figure class="now"><img src="cuauhtemocMap.png" alt="수로의 두 다리와 선봉대가 보이는 새 지도"></figure>
+</div>
+<p>코르테스 편의 ‘메우지 못한 수로’에서는 같은 지형이 좌우로 뒤집혀요. 물에 빠진 병사들이 돌아올 때까지 버텨 보세요. 두 다리와 부대 배치는 게임을 위해 각색했어요.</p>
+<h2>쿠아우테목 · 운하의 역습</h2>
+<p>적이 넘은 물길을 다시 살펴보세요. 두 다리 가운데 어느 쪽으로 돌면 적의 지휘대에 더 빨리 닿을까요?</p>
+<div class="duo">
+<figure><b>수비군이 보는 두 다리</b><img loading="lazy" src="cuauhtemocField.png" alt="수비군이 보는 두 다리 게임 화면"></figure>
+<figure><b>공격군의 퇴로를 묻는 역사 탐구</b><img loading="lazy" src="cuauhtemocAfter.png" alt="공격군의 퇴로를 묻는 역사 탐구 게임 화면"></figure>
+</div>
+<h2>에르난 코르테스 · 호수의 봉쇄</h2>
+<p>수로에서 역습을 받기 전, 코르테스가 호수에 범선을 띄운 장면이에요. 둘째 턴에는 바람이 불면서 카누를 따라잡을 기회가 생겨요.</p>
+<div class="duo">
+<figure><b>범선과 카누가 만난 호수</b><img loading="lazy" src="cortesC5Field.png" alt="범선과 카누가 만난 호수 게임 화면"></figure>
+<figure><b>바람이 불었을 때의 전술 효과</b><img loading="lazy" src="cortesC5Turn.png" alt="바람이 불었을 때의 전술 효과 게임 화면"></figure>
+</div>
+<h2>라우타로 · 마리웨뉴</h2>
+<p>비야그라의 부대가 고갯길을 지나 벌판으로 올라와요. 전투를 마치면 그날 어느 쪽에 누가 서 있었는지 살펴볼 수 있어요.</p>
+<div class="duo">
+<figure><b>좁은 길 끝에서 맞선 두 부대</b><img loading="lazy" src="lautaroField.png" alt="좁은 길 끝에서 맞선 두 부대 게임 화면"></figure>
+<figure><b>비야그라와 함께 싸운 사람들</b><img loading="lazy" src="lautaroAfter.png" alt="비야그라와 함께 싸운 사람들 게임 화면"></figure>
+</div>
+<h2>응우옌후에 · 응옥호이</h2>
+<p>수비대가 무기를 내려놓은 하호이의 이야기를 지나 응옥호이로 가요. 방패를 맞붙인 전사들이 청군의 진지 앞에 섰어요.</p>
+<div class="duo">
+<figure><b>두 곳으로 난 통로</b><img loading="lazy" src="quangTrungMap.png" alt="두 곳으로 난 통로 게임 화면"></figure>
+<figure><b>짚을 덧댄 방패</b><img loading="lazy" src="quangTrungTurn.png" alt="짚을 덧댄 방패 게임 화면"></figure>
+</div>
+<h2>알라웅파야 · 무쏘보</h2>
+<p>고향을 지키는 촌장의 군대에서 시작해요. 목책이 길을 막고, 두 문 사이로 아군을 오가게 할 수 있어요.</p>
+<div class="duo">
+<figure><b>마을과 목책</b><img loading="lazy" src="alaungField.png" alt="마을과 목책 게임 화면"></figure>
+<figure><b>적 선봉대를 늦추는 한 차례</b><img loading="lazy" src="alaungTurn.png" alt="적 선봉대를 늦추는 한 차례 게임 화면"></figure>
+</div>
+<h2>다 읽은 뒤 · 장수 도감</h2>
+<p>장수 도감에서 영입한 인물을 누르고 완독 해설을 열어 보세요. 인물 관계에서 장면을 다시 읽거나 평가와 근거에서 자료를 찾아볼 수 있어요.</p>
+<div class="duo">
+<figure><b>다시 만나는 사람들</b><img loading="lazy" src="cuauhtemoc1.png" alt="다시 만나는 사람들 게임 화면"></figure>
+<figure><b>탕롱을 세 번 찾은 까닭</b><img loading="lazy" src="quangTrung2.png" alt="탕롱을 세 번 찾은 까닭 게임 화면"></figure>
+</div>
+<nav><a href="../../">게임으로 가기</a><a href="../ui-group8/">잘랄 웃딘부터 우준 하산까지</a><a href="../ui-bars/">연대보기 전후 비교</a></nav>
+</html>
