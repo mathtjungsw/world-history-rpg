@@ -1,5 +1,9 @@
 // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
 const staging = {
+  gimchunchu:{ep115x0:['adult','normal','night'],ep115Rabbit:['adult','normal','night'],ep115Ships:['elder','resolve','river'],ep115Irye:['elder','resolve','siege'],ep115Wang:['elder','resolve','river']},
+  luxun:{ep116Letter:['adult','normal','night'],ep116Probe:['adult','resolve','cliff'],ep116x5:['adult','resolve','night'],ep116x8:['adult','normal','river'],ep116Court:['elder','normal','night']},
+  simayi:{ep117Yangping:['adult','resolve','cliff'],ep117Arrow:['adult','normal','night'],ep117x7:['elder','resolve','siege'],ep117Gate:['elder','resolve','river']},
+  hamilcar:{ep118x0:['young','resolve','cliff'],ep118Peace:['adult','normal','night'],ep118x2:['adult','resolve','river'],ep118Oath:['adult','normal','village']},
   cortesC5:{ep178Bank:['adult','resolve','river'],ep178Cholula:['adult','normal','village'],ep178x5:['adult','resolve','river'],ep178Gulf:['adult','normal','night']},
   cuauhtemoc:{ep179Oaxaca:['young','resolve','cliff'],ep179Council:['young','normal','night'],ep179x1:['adult','resolve','river'],ep179x3:['adult','normal','river'],ep179Captive:['adult','normal','night']},
   lautaro:{ep180Return:['young','normal','village'],ep180x1:['young','resolve','cliff'],ep180x3:['young','resolve','river'],ep180x4:['young','resolve','night']},

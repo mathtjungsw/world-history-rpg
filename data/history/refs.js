@@ -1,3 +1,4 @@
+import { eleventhReferences } from './group11.js';
 import { tenthReferences } from './group10.js';
 import { eighthReferences } from './group8.js';
 import { seventhReferences } from './group7.js';
@@ -9,7 +10,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -180,22 +181,6 @@ export const references = {
   "ramesses": [
     "위키백과 · 람세스 2세",
     "https://en.wikipedia.org/wiki/Ramesses_II"
-  ],
-  "gimchunchu": [
-    "한국사데이터베이스 · 삼국사기",
-    "https://db.history.go.kr/ancient/level.do?levelId=sg_047r_0070_0030"
-  ],
-  "luxun": [
-    "위키백과 · 육손",
-    "https://en.wikipedia.org/wiki/Lu_Xun_(Eastern_Wu)"
-  ],
-  "simayi": [
-    "위키백과 · 사마의",
-    "https://en.wikipedia.org/wiki/Sima_Yi"
-  ],
-  "hamilcar": [
-    "위키백과 · 하밀카르 바르카",
-    "https://en.wikipedia.org/wiki/Hamilcar_Barca"
   ],
   "spartacus": [
     "위키백과 · 스파르타쿠스",

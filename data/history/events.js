@@ -1,3 +1,4 @@
+import { eleventhEvents } from './group11.js';
 import { tenthEvents } from './group10.js';
 import { eighthEvents } from './group8.js';
 import { seventhEvents } from './group7.js';
@@ -27,7 +28,7 @@ export const historyEvents = {
   ...fourthEvents,
   ...secondEvents,
   ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,
-  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...seventhEvents, ...eighthEvents, ...tenthEvents
+  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...seventhEvents, ...eighthEvents, ...eleventhEvents, ...tenthEvents
 };
 
 // 사건 검색에서 보완한 시점도 이야기·출전·복습에 같은 자료로 표시한다.

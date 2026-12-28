@@ -8,6 +8,18 @@ import { tuobataoSites } from './group-tuobatao.js';
 import { licunxuSites } from './group-licunxu.js';
 
 // 같은 전투의 이명은 함께 찾되 시기나 국면이 다른 포위는 별개 항목으로 둔다.
+const eleventhSites={
+  'gimchunchu/ep115Irye':{name:'이례성 공격',aliases:['이례성','백제 부흥 운동']},
+  'gimchunchu/ep115South':{name:'사비 남령 전투',aliases:['사비 남쪽 고개','백제 부흥 운동']},
+  'gimchunchu/ep115Wang':{name:'왕흥사잠성 공격',aliases:['계탄','왕흥사잠성','백제 부흥 운동']},
+  'luxun/ep116x7':{name:'석정 전투',aliases:['석정','조휴','石亭']},
+  'luxun/ep116Jiashi':{name:'협석 추격',aliases:['협석','석정 전투','夾石']},
+  'simayi/ep117Qikou':{name:'기구 추격',aliases:['기구','장합']},
+  'simayi/ep117x4':{name:'노성 전투',aliases:['노성','상규','제갈량의 북벌']},
+  'simayi/ep117x7':{name:'양평성 포위',aliases:['양평','공손연','요동 원정']},
+  'hamilcar/ep118x2':{name:'바그라다스강 전투',aliases:['바그라다스','메제르다','Bagradas']},
+  'hamilcar/ep118x6':{name:'렙티스 파르바 전투',aliases:['렙티스','Leptis Parva','용병 전쟁']}
+};
 const tenthSites={
   'cuauhtemoc/ep179Oaxaca':{name:'오아하카 원정',aliases:['오아하카','Oaxaca']},
   'cuauhtemoc/ep179Owl':{name:'아막삭의 출격',aliases:['아막삭','올빼미','Amáxac','테노치티틀란']},
@@ -38,7 +50,7 @@ const eighthSites={
   'uzunAq/ep172x2':{name:'오틀루크벨리 전투',aliases:['오틀룩벨리의 언덕','오틀룩벨리','Otlukbeli']}
 };
 
-export const sites = { ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites };
+export const sites = { ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites };
 
 // 도입이 해당 임무와 같은 사건 자료를 쓰는 경우에만 위치를 공유한다.
 export function siteFor(book,step) {

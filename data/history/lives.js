@@ -1,3 +1,4 @@
+import { eleventhLives } from './group11.js';
 import { tenthLives } from './group10.js';
 import { eighthLives } from './group8.js';
 import { seventhLives } from './group7.js';
@@ -20,7 +21,7 @@ export const lives = {
   shershah:shershahLife,
   tuobatao:tuobataoLife,
   licunxu:licunxuLife,
-  ...seventhLives, ...eighthLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
+  ...seventhLives, ...eighthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
   ...fourthLives,
   ...thirdLives,
   ...secondLives,

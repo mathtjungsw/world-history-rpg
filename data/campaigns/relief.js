@@ -3,8 +3,8 @@
 const only = keys => ({ only: keys.split(' ') });
 const except = keys => ({ except: keys.split(' ') });
 const afterGaegyeong = except('ep131x9 ep131x10 ep131x11 ep131x12 ep131x13 ep131x14 ep131x15');
-const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5');
-const yiling = only('ep116x4 ep116x5 ep116x6');
+const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep117Yangping ep117Ruxu ep117Qikou ep117Mian ep117Shoushan ep117Liang');
+const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
   ['jiangwei','강유','shu',[
@@ -25,16 +25,23 @@ const positions = [
     ['전위대장','xuhuang',except('ep120x10')],
     ['호위대장','caoren',except('ep120x10')],
   ]],
+  ['gimchunchu','김춘추','silla',[
+    ['기마 궁수장','beopmin',only('ep115Irye')],
+    ['기병 대장','gimyusin',except('ep115Irye ep115South ep115Wang')],
+    ['궁수 대장','cheonjon',except('ep115Irye ep115South ep115Wang')],
+    ['창병 대장','heumsun',except('ep115Irye ep115South ep115Wang')],
+  ]],
   ['simayi','사마의','wei',[
-    ['기병 교위','zhanghe',except('ep117x5 ep117x6 ep117x7 ep117x8')],
+    ['기병 교위','zhanghe',except('ep117x5 ep117x6 ep117x7 ep117x8 ep117Yangping ep117Ruxu ep117Mian ep117Shoushan ep117Liang')],
+    ['보병 교위','feiyao',except('ep117Yangping ep117Ruxu ep117Qikou ep117Mian ep117Shoushan ep117Liang')],
     ['호위 기장','simashi',beforeJingchu],
     ['정찰 기장','simazhao',beforeJingchu],
   ]],
   ['luxun','육손','wu',[
     ['기마 궁수장','handang',yiling],
     ['호위대장','xusheng',yiling],
-    ['선봉대장','panzhang',only('ep116x4 ep116x5 ep116x6 ep116x7')],
-    ['정찰 기장','zhuran',only('ep116x4 ep116x5 ep116x6 ep116x7 ep116x8')],
+    ['선봉대장','panzhang',only('ep116x4 ep116Probe ep116x5 ep116x6 ep116x7')],
+    ['정찰 기장','zhuran',only('ep116x4 ep116Probe ep116x5 ep116x6 ep116x7 ep116x8')],
   ]],
   ['zhaoyun','조운','shu',[
     ['전위대장','liubei',except('zyWest zyJi')],

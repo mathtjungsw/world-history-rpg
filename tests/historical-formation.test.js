@@ -13,7 +13,7 @@ import { catchUp, isWon, resumeBattle } from '../src/save.js';
 import { appearances, listAlbum } from '../src/album.js';
 
 const one = id => chronicles.find(b => b.id === id);
-const fight = (id,key) => one(id).steps.find(s => s.id === key).battle;
+const fight = (id,key) => [...one(id).steps,...(one(id).exercises??[])].find(s => s.id === key && s.battle).battle;
 const choices = (id,key) => fight(id,key).muster.choose.map(p => p.officer);
 const fixed = chronicles.flatMap(b => b.steps.filter(s => s.battle?.muster?.former || s.battle?.formerUnits));
 

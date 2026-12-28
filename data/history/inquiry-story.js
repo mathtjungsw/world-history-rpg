@@ -1,3 +1,4 @@
+import { eleventhStories } from './group11.js';
 import { tenthStories } from './group10.js';
 import { eighthStories } from './group8.js';
 import { seventhStories } from './group7.js';
@@ -15,7 +16,7 @@ import { licunxuStoryInquiry } from './group-licunxu.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
-  ...seventhStories, ...eighthStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
+  ...seventhStories, ...eighthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
   ...fourthStories,
   ...thirdStories,
   ...secondStories,
@@ -31,6 +32,18 @@ export const storyInquiries = {
     '『고려사』를 올린 뒤 『고려사절요』를 더 편찬한 이유는?',
     ['같은 시기에 있었던 여러 일을 해마다 이어서 읽기 위해서다.', '인물과 제도 등에 따라 나눈 기전체와 연도순으로 사건을 이어 간 편년체는 같은 시대를 다르게 보여 준다.'],
     ['고려 말의 역사를 전부 지우기 위해서다.', '편찬 방식에 관한 건의가 남아 있다. 고려 말의 일을 지우려 했다고 볼 근거는 없다.'],0,['한국민족문화대백과사전 · 김종서','https://encykorea.aks.ac.kr/Article/E0010494']],
+  'luxun/ep116x3': [
+    '의도에 들어간 육손이 금·은·동으로 만든 관인을 청한 까닭은?',
+    ['공을 세운 자기 부하에게 전리품을 나눠 주려 했다.', '금과 은이라는 재료만 보면 포상처럼 보인다. 하지만 육손전은 관인을 받을 사람을 새로 귀순한 이들이라고 명시한다.'],
+    ['새로 귀순한 이들에게 맡길 지위를 인정해 주려 했다.', '여러 성의 관리와 지역 우두머리가 항복한 뒤 육손이 청한 것은 관직을 나타내는 도장이었다. 점령 뒤 현지 사람들을 통해 다스릴 준비로 읽을 수 있다.'],
+    1,sg(58,'육손전')
+  ],
+  'luxun/ep116x8': [
+    '양양 앞에서 전령을 잃고 물까지 줄었는데 왜 육손은 성 쪽으로 나아갔을까?',
+    ['위군의 눈을 성벽으로 돌려 배를 뺄 틈을 벌려고 했다.', '성으로 급히 돌아간 위군이 오군의 속셈을 알아차리기 전에 제갈근이 배를 정돈할 수 있었다.'],
+    ['육지로 성을 점령해 줄어든 물길을 대신 쓰려고 했다.', '육손은 성을 향해 갔다가 배로 돌아왔다. 위군은 대오를 갖춘 오군을 덮칠 기회를 잡지 못했다.'],
+    0,sg(58,'육손전')
+  ],
   'gimchunchu/ep115x0': [
     '고구려에 붙잡힌 김춘추에게 김유신의 목소리가 들리는 까닭은?',
     ['김유신도 평양에 함께 갇혀 있었다.', '두 사람이 한 자리에서 말을 주고받은 듯 들리지만 이 장면은 회상이다. 김유신은 신라에서 움직였다.'],
