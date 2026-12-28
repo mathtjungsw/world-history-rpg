@@ -175,6 +175,7 @@ tuobatao fur short black 5f7f3a tan 털테를 두른 바람막이 모자와 한�
 licunxu helm short black b8862c bronze 새 깃을 세운 검은 투구와 어깨에 건 갈대 다발, 귀에 익은 노래를 적은 붉은 띠
 rajendra tower moustache black c8452a deep 호랑이를 새긴 층층의 금관과 붉은 비단, 허리에 찬 작은 물항아리
 theodoric band moustache blond 3f8fd0 fair 가지런한 금빛 앞머리와 붉은 돌을 단 띠, 어머니가 짠 수놓은 긴 옷과 독수리 걸쇠
+clovis band moustache brown c23a5c fair 어깨 아래로 기른 긴 갈색 머리와 금관, 금벌을 단 붉은 겉옷, 던지는 도끼
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

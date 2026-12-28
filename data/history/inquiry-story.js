@@ -16,6 +16,7 @@ import { tuobataoStoryInquiry } from './group-tuobatao.js';
 import { licunxuStoryInquiry } from './group-licunxu.js';
 import { rajendraStoryInquiry } from './group-rajendra.js';
 import { theodoricStoryInquiry } from './group-theodoric.js';
+import { clovisStoryInquiry } from './group-clovis.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
@@ -101,4 +102,5 @@ export const storyInquiries = {
   ...licunxuStoryInquiry,
   ...rajendraStoryInquiry,
   ...theodoricStoryInquiry,
+  ...clovisStoryInquiry,
 };
