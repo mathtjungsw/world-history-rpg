@@ -1,3 +1,4 @@
+import { tryDetour } from '../battle/progress.js';
 import { includesCell, waypoint } from '../battle/route.js';
 import { autoSkill } from '../battle/signature.js';
 import { autoAvailable } from '../battle/lessons.js';
@@ -100,6 +101,13 @@ export function decide(state, id, { rash = false } = {}) {
   const special = autoSkill(state,unit);
   if (special) return { move:{x:unit.x,y:unit.y}, action:{type:'tactic',name:'signature',target:special.id} };
   const home = { x: unit.x, y: unit.y };
+  // 회복하는 수비대를 제자리에서 끝없이 쏘는 경우, 실제 격파 목표 쪽으로 접근한다.
+  const detour = tryDetour(state) && unit.ai==='advance';
+  const blocked = new Set();
+  if (detour) for (const foe of foesOf(state,unit)) {
+    const heal = Math.round(terrainAt(state,foe).heal*foe.maxTroops);
+    if (heal && foe.troops===foe.maxTroops && forecastAttack(state,id,foe.id).damage<=heal) blocked.add(foe.id);
+  }
   // guard는 자리를 떠나지 않고 닿는 적만 친다.
   const cells = [...reachable(state, id).values()]
     .filter((cell) => cell.stop && (unit.ai !== 'guard' || (cell.x === home.x && cell.y === home.y)));
@@ -134,6 +142,7 @@ export function decide(state, id, { rash = false } = {}) {
         continue;
       }
       for (const { action, score } of optionsHere(state, id, weight)) {
+        if (action.type==='attack' && blocked.has(action.target)) continue;
         const total = score + cover(cell) - cell.cost - danger;
         if (!best || total > best.total) best = { total, move: { x: cell.x, y: cell.y }, action };
       }
@@ -146,7 +155,10 @@ export function decide(state, id, { rash = false } = {}) {
 
   // 적이 전멸한 뒤에도 다음 경유지로 바뀐 칸 위에 아군이 서 있으면 비워 준다.
   const stay = { move: cells.some(c=>c.x===home.x && c.y===home.y) ? home : {x:cells[0].x,y:cells[0].y}, action: { type: 'wait' } };
-  const foes = foesOf(state, unit);
+  let foes = foesOf(state, unit);
+  if (detour && blocked.size && foes.some(foe=>!blocked.has(foe.id))) {
+    foes=foes.filter(foe=>!blocked.has(foe.id));
+  }
   if (unit.ai !== 'advance' || !foes.length) return stay;
 
   // 칠 상대가 없으면 가장 빨리 닿는 적에게 다가간다.

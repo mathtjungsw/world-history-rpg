@@ -152,16 +152,16 @@
 |25|7|카이사르|42|대기|대기|대기|대기|[H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
 |25|8|이성계|35|대기|대기|대기|대기||
 |25|9|조조|54|대기|대기|대기|대기|[H5 결과 8건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 9줄](history-h7.md) · [H8 탐구 8개](history-h8.md)|
-|26|10|나폴레옹|90|대기|대기|대기|대기|[H4 시점 4건](history-h4.md) · [H5 결과 5건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 5줄](history-h7.md) · [H8 탐구 5개](history-h8.md) · [H12 워털루](history-h12-waterloo.md)|
-|26|11|이세민|41|대기|대기|대기|대기||
-|26|12|살라딘|52|대기|대기|대기|대기||
+|26|10|나폴레옹|90|대기|대기|대기|대기|[H4 시점 4건](history-h4.md) · [H5 결과 5건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 5줄](history-h7.md) · [H8 탐구 5개](history-h8.md) · [H12 워털루](history-h12-waterloo.md) · [H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
+|26|11|이세민|41|대기|대기|대기|대기|[H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
+|26|12|살라딘|52|대기|대기|대기|대기|[H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
 |26|13|잔 다르크|24|대기|대기|대기|대기||
 |26|14|왕건|26|대기|대기|대기|대기||
 |27|15|오다 노부나가|38|대기|대기|대기|대기||
 |27|16|조지 워싱턴|20|대기|대기|대기|대기|[H12 장비](history-h12.md)|
 |27|17|유비|43|대기|대기|대기|대기|[H5 결과 10건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 7줄](history-h7.md) · [H8 탐구 10개](history-h8.md)|
-|27|18|웰링턴|87|대기|대기|대기|대기|[H4 시점 5건](history-h4.md) · [H5 결과 8건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 4줄](history-h7.md) · [H8 탐구 8개](history-h8.md) · [H12 워털루](history-h12-waterloo.md)|
-|27|19|리처드|90|대기|대기|대기|대기||
+|27|18|웰링턴|87|대기|대기|대기|대기|[H4 시점 5건](history-h4.md) · [H5 결과 8건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 4줄](history-h7.md) · [H8 탐구 8개](history-h8.md) · [H12 워털루](history-h12-waterloo.md) · [H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
+|27|19|리처드|90|대기|대기|대기|대기|[H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
 |28|20|스키피오|33|대기|대기|대기|대기|[H5 결과 5건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 5줄](history-h7.md) · [H8 탐구 5개](history-h8.md)|
 |28|21|견훤|43|대기|대기|대기|대기||
 |28|22|베르킨게토릭스|18|대기|대기|대기|대기||
@@ -193,7 +193,7 @@
 |33|48|아슈르바니팔|16|대기|대기|대기|대기||
 |34|49|자야바르만 7세|7|대기|대기|대기|대기||
 |34|50|샤푸르 1세|17|대기|대기|대기|대기||
-|34|51|악비|38|대기|대기|대기|대기||
+|34|51|악비|38|대기|대기|대기|대기|[H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
 |34|52|수보로프|37|대기|대기|대기|대기|[H12 장비](history-h12.md)|
 |35|53|백기|31|대기|대기|대기|대기|[H4 시점 31건](history-h4.md)|
 |35|54|누르하치|39|대기|대기|대기|대기||

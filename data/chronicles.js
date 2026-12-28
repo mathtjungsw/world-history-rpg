@@ -1317,6 +1317,7 @@ export const chronicles = [
   alaung,
 ];
 
+import { installFieldRevision } from './campaigns/field-revision.js';
 import { installRoutes } from './campaigns/routes.js';
 import { riverRows } from '../src/battle/rivers.js';
 import { separateReenactments } from './archive/reenactments.js';
@@ -1336,5 +1337,8 @@ for (const book of chronicles) {
   separateReenactments(book);
   applyCampaignLevels(book);
   attachHistory(book);
-  if (book.steps) installRoutes(book);
+  if (book.steps) {
+    installRoutes(book);
+    installFieldRevision(book);
+  }
 }

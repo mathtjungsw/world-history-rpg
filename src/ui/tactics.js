@@ -1,5 +1,7 @@
+import { phaseReport } from './phase-report.js';
 import { routeHint } from '../battle/route.js';
-import { siegeText, closed, passageAt } from '../battle/siege.js';
+import { focusMapCell, fullMap, mapCell, paintRadar } from './field-map.js';
+import { siegeText } from '../battle/siege.js';
 import { skillOf, skillNote, warningText } from '../battle/signature.js';
 import { countLabel, lessonNote } from '../battle/lessons.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
@@ -9,8 +11,6 @@ import { inBattle, unitAt } from '../battle/state.js';
 import { unitNote, rangeText } from '../battle/discipline.js';
 import { canLearn } from '../battle/growth.js';
 import { fillArt, portraitName } from '../art/index.js';
-
-const swatches = { '.':'#737947', f:'#315c45', m:'#695a60', r:'#40638a', d:'#284d74', b:'#ca9659', B:'#ca9659', n:'#bbab80', N:'#bbab80', c:'#b39964', s:'#27537a', w:'#438da4' };
 
 const PREFS = 'yeoljeon-battle-controls';
 const speeds = [1, 2, 4];
@@ -30,7 +30,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
   const field = canvas.closest('#battle');
   const tools = document.createElement('div');
   tools.id = 'tactics';
-  tools.innerHTML = '<span id="counts"></span><button id="names" aria-pressed="true">이름</button><button id="danger" aria-pressed="false">적 사거리</button><button id="report">전황</button><button id="pace" aria-keyshortcuts="V">1배속</button>';
+  tools.innerHTML = '<button id="overview" aria-label="전체 지도" aria-haspopup="dialog">지도</button><span id="counts"></span><button id="names" aria-pressed="true">이름</button><button id="danger" aria-pressed="false">적 사거리</button><button id="report">전황</button><button id="pace" aria-keyshortcuts="V">1배속</button>';
   const dock = document.createElement('aside');
   dock.id = 'intel';
   const dialog = document.createElement('dialog');
@@ -41,6 +41,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
   sheet.className = 'field-sheet';
   sheet.innerHTML = `
     <h2>전투 목표</h2><p class="mission"></p>
+    <section class="phase-report" hidden></section>
     <h2>전투 설정</h2><div class="field-options">
     <label class="advance motion-toggle"><input type="checkbox"> 부대 움직임</label>
     <label class="advance weather-toggle"><input type="checkbox"> 전장 환경 효과</label>
@@ -56,7 +57,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
     </div>
     <h2>전장 지도</h2>
     <canvas class="radar" aria-label="전체 지도 · 누른 위치로 이동"></canvas>
-    <p class="key">● 아군　<span>◆ 적군</span>　□ 화면 범위</p>
+    <p class="key">● 아군　<span>◆ 적군</span>　┄ 현재 화면</p>
     <p class="legend">붉은 빗금은 현재 배치에서 적의 이동 후 일반 공격 범위예요. 책략과 턴 이벤트는 제외해요.</p>
     <h2>부대 현황</h2><div class="ranks"></div>
     <h2>최근 교전</h2><ol></ol>`;
@@ -65,7 +66,10 @@ export function createTactics(canvas, stage, view, inspect, save) {
   const el = s => sheet.querySelector(s);
   const radar = el('.radar');
   const ctx = radar.getContext('2d');
-  const [names, risk, report, speed] = tools.querySelectorAll('button');
+  const [overview, names, risk, report, speed] = tools.querySelectorAll('button');
+  const counts=tools.querySelector('#counts');
+  const map=fullMap(field,stage,view);
+  overview.onclick=()=>map.open(state,lead,el('.mission').dataset.goal);
   let saved;
   try { saved = JSON.parse(localStorage.getItem(PREFS)); } catch { /* 저장 차단 시 기본값 */ }
   const prefs = battleControls(saved);
@@ -122,7 +126,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
   syncSpeed(false);
   const wide = matchMedia('(min-width: 1000px) and (min-height: 560px)');
   let state, player, mode, lead, lastPortrait;
-  risk.disabled = report.disabled = true;
+  overview.disabled = risk.disabled = report.disabled = true;
   let danger = false;
   view.names = true;
   function overlay() {
@@ -154,8 +158,12 @@ export function createTactics(canvas, stage, view, inspect, save) {
     dialog.scrollTop = 0;
     stage.redraw();
   };
+  let briefing;
   function reset(next, data) {
+    briefing=data;
+    delete el('.phase-report').dataset.phase;
     close();
+    map.close();
     state = next;
     player = data.sides[0];
     lead = data.focus;
@@ -177,8 +185,9 @@ export function createTactics(canvas, stage, view, inspect, save) {
   function update(nextMode, acting) {
     mode = nextMode;
     const mission = el('.mission');
+    phaseReport(el('.phase-report'),state,briefing);
     mission.textContent = [routeHint(state.route), mission.dataset.goal, siegeText(state)].filter(Boolean).join('\n');
-    risk.disabled = report.disabled = mode === 'busy' || mode === 'over';
+    overview.disabled = risk.disabled = report.disabled = mode === 'busy' || mode === 'over';
     overlay();
     const alive = state.units.filter(inBattle);
     const friendly = alive.filter(u => u.side === player);
@@ -189,8 +198,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
     skillAuto.checked = !!state.autoSkill;
     skillAuto.disabled = mode!=='idle';
     el('.skill-warning').textContent = warningText(state);
-    const counts = '아군 ' + friendly.length + '  ·  적 ' + (alive.length - friendly.length);
-    tools.firstChild.textContent = counts;
+    counts.textContent = '아군 ' + friendly.length + '  ·  적 ' + (alive.length - friendly.length);
     const selected = view.selection && unitAt(state, view.selection.x, view.selection.y);
     const u = selected || acting || friendly.find(u => u.id === lead) || friendly[0] || alive[0];
     el('.unit-card').hidden = !u;
@@ -200,7 +208,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
         fillArt(el('.unit-card canvas'), art, 64);
         lastPortrait = art;
       }
-      el('strong').textContent = u.name;
+      el('.unit-card strong').textContent = u.name;
       el('.unit-card p').textContent = (u.side === player ? '아군' : '적군') + ' · ' + classNameOf(u) + ' Lv.' + u.level;
       el('.vitals').textContent = '병력 ' + u.troops + ' / ' + u.maxTroops;
       const path = promotion(u);
@@ -230,42 +238,14 @@ export function createTactics(canvas, stage, view, inspect, save) {
   }
   radar.onclick = e => {
     if (mode === 'busy' || mode === 'over') return;
-    const box = radar.getBoundingClientRect();
-    const x = Math.floor((e.clientX - box.left) / box.width * state.rows[0].length);
-    const y = Math.floor((e.clientY - box.top) / box.height * state.rows.length);
+    const cell = mapCell(radar,state,e);
+    if (!cell) return;
     close();
-    stage.focus({ x, y });
+    focusMapCell(stage,cell);
   };
   function paint(camera) {
     if (!state || (!wide.matches && !dialog.open)) return;
-    const n = 12;
-    state.rows.forEach((row,y) => {
-      for (let x=0;x<row.length;x++) {
-        const p = state.siege && passageAt(state,{x,y});
-        ctx.fillStyle = p ? (closed(state,p) ? '#ffbe58' : '#7cffe6') : swatches[row[x]] ?? '#444';
-        ctx.fillRect(x*n,y*n,n,n);
-      }
-    });
-    for (const u of state.units.filter(inBattle)) {
-      const point = view.places.get(u.id) ?? u;
-      const x = point.x*n+6, y = point.y*n+6;
-      ctx.beginPath();
-      if (u.side === player) ctx.arc(x,y,5,0,Math.PI*2);
-      else { ctx.moveTo(x,y-6);ctx.lineTo(x+6,y);ctx.lineTo(x,y+6);ctx.lineTo(x-6,y);ctx.closePath(); }
-      ctx.fillStyle = u.side === player ? '#68e5ff' : '#ff745c';
-      ctx.fill();
-      ctx.strokeStyle = '#141823';ctx.lineWidth = 1.5;ctx.stroke();
-    }
-    if (state.route) state.route.stages.forEach(({cells},i)=>{
-      if (i < state.route.index) return;
-      ctx.lineWidth=2;
-      ctx.strokeStyle=i===state.route.index ? '#ffdb66' : '#a3cce4';
-      for (const [x,y] of cells) ctx.strokeRect(x*n+1,y*n+1,n-2,n-2);
-    });
-    const k = n/camera.tile;
-    const x = Math.max(1,-camera.originX*k), y = Math.max(1,-camera.originY*k);
-    ctx.strokeStyle = '#fff4ce';ctx.lineWidth = 2;
-    ctx.strokeRect(x,y,Math.min(radar.width-1,(camera.viewW-camera.originX)*k)-x,Math.min(radar.height-1,(camera.viewH-camera.originY)*k)-y);
+    paintRadar(ctx,state,view,camera,lead,12);
   }
   return { reset, record, update, paint, syncSpeed,
     pace: () => 1 / prefs[channel], advance: () => prefs.advance, cycle: () => speed.click() };

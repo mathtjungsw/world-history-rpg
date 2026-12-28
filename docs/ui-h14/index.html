@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>성문 너머까지 한눈에 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　H14</span><a href="../../">게임 열기</a></header>
+<h1>성문 너머까지 한눈에</h1>
+<p>아군 차례에 <b>지도</b>를 누르면 성벽과 열린 통로, 적의 위치와 퇴로까지 한 화면에 보여요. 지도에서 원하는 칸을 누르면 그 자리로 시점만 이동합니다.</p>
+<nav><a href="#plan">통로와 목표</a><a href="#change">전황 변화</a><a href="#tactics">전술과 근거</a></nav>
+<h2>알렉산드리아의 성벽</h2>
+<p>폭 320픽셀에서 같은 전장을 비교해 보세요. 왼쪽의 아군과 오른쪽 성 안의 목표를 함께 볼 수 있어요.</p>
+<div class="compare" role="group" aria-label="같은 전장 두 가지 보기">
+  <input id="then" type="radio" name="compare"><label for="then">기본 화면 최소 축소</label><input id="now" type="radio" name="compare" checked><label for="now">새 전체 지도</label>
+  <figure class="then"><img src="small.png" alt="축소한 기본 화면에서 성의 오른쪽 끝이 화면 밖으로 나간 모습"></figure>
+  <figure class="now"><img src="fit.png" alt="알렉산드리아의 성과 적장, 두 통로와 모든 아군이 보이는 전체 지도"></figure>
+</div>
+<figure class="wide"><img loading="lazy" src="wide.png" alt="가로 844픽셀 화면에서는 지도와 설명을 나란히 표시"><figcaption>가로로 돌리면 지도 옆에 목표와 바로가기 버튼이 나타납니다.</figcaption></figure>
+<h2 id="plan">통로와 목표를 찾는 법</h2>
+<div class="duo">
+  <figure><b>바다호스 · 세 돌파구</b><img loading="lazy" src="breach.png" alt="바다호스의 세 돌파구"><figcaption>민트색 통로는 열려 있어요. 부대가 지키고 있다면 먼저 길을 비워야 합니다.</figcaption></figure>
+  <figure><b>합비 · 포위망 재진입</b><img loading="lazy" src="return.png" alt="장료의 구출 지점과 귀환로"><figcaption>노란 테두리는 지금 갈 곳, 하늘색은 병사를 구한 뒤 돌아갈 지점입니다.</figcaption></figure>
+</div>
+<h2 id="change">아르수프의 후위</h2>
+<p>리처드 편에서는 2턴에 후위가 화살 공격을 받아요. 전투 중 대화를 읽고 <b>전황</b>을 열면 역사 해설과 게임에서 적용한 규칙, 출처를 다시 확인할 수 있어요.</p>
+<div class="duo">
+  <figure><b>전투 중 해설</b><img loading="lazy" src="story.png" alt="아르수프에서 후위가 걸음을 멈춰 싸운 장면"></figure>
+  <figure><b>게임 속 효과</b><img loading="lazy" src="arrow.png" alt="가르니에 부대의 손실과 출처를 보여 주는 전황"></figure>
+</div>
+<h2 id="tactics">상황이 바뀌면 명령도 달라져요</h2>
+<div class="duo">
+  <figure><b>워털루 · 능선의 근위대</b><img loading="lazy" src="guard.png" alt="나폴레옹 편에서 4턴에 전진하는 영국 근위대"><figcaption>2턴에 자리를 지키던 근위대가 4턴에 앞으로 나옵니다.</figcaption></figure>
+  <figure><b>양양 · 두 공격 방향</b><img loading="lazy" src="flank.png" alt="악비가 기병과 보병을 다르게 운용한 이유와 게임 규칙"><figcaption>강과 들판에 세운 깃발을 보고 공격 방향을 가늠해 보세요.</figcaption></figure>
+</div>
+<p>격리된 Chrome의 시험 저장으로 촬영한 화면입니다. 전장 배치와 턴 수, 피해율은 게임에서 정한 값입니다.</p>
+<nav><a href="../../">게임 시작하기</a><a href="../ui-h13/">H13 작전도 보기</a></nav>
+</html>

@@ -96,6 +96,10 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
   };
 }
 
+// 단독 저장 대조에서도 H14 이전의 배치와 병력으로 확인한다. 새 저장에 옛 전투를 넣지 않는다.
+const earlierFields = new WeakMap();
+export const priorBattle = state => earlierFields.get(state)?.();
+
 // 전투 자료와 장수 자료로 새 전투를 만든다.
 // 병력은 항상 최대로 시작하므로 지난 전투에서 퇴각한 장수도 복귀한다.
 // roster: 지난 전투까지 키운 장수 { 장수: { level, exp } }
@@ -111,6 +115,7 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
     turn: 1,
     result: null,
     win: structuredClone(data.win),
+    ...(data.fieldVersion && { fieldVersion:data.fieldVersion }),
     ...(data.routeLevels && { routeLevels: true }),
     ...(data.route && { route: { ...structuredClone(data.route), index:0, held:0, holding:false } }),
     lose: structuredClone(data.lose),
@@ -147,6 +152,7 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
   warnSkills(state);
   state.start = state.units.map(({ id, type, level, maxTroops }) => ({ id, type, level, maxTroops }));
   if (data.muster?.former || data.formerUnits) state.formationVersion = 1;
+  if (data.priorField) earlierFields.set(state,()=>createBattle(data.priorField,officers,roster,picked));
   for (const { by } of state.pickups) getUnit(state, by);
   return state;
 }

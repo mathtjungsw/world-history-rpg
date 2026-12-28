@@ -41,6 +41,12 @@ const EFFECTS = {
 export function startEvents(state, data) {
   if (state.siege) updatePassages(state,true);
   const event = data.turns?.find(({ turn }) => turn === state.turn) ?? null;
+  if (event?.source && event.title) {
+    if (state.phase?.turn===state.turn) return null;
+    const targets = new Set(event.effects.flatMap(e=>e.units ?? (e.unit ? [e.unit] : [])));
+    const active=state.units.filter(u=>targets.has(u.id) && inBattle(u));
+    state.phase={ turn:state.turn, active:active.map(u=>u.id), total:targets.size };
+  }
   for (const effect of event?.effects ?? []) EFFECTS[effect.type](state, effect);
   return event;
 }

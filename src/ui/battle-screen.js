@@ -1,4 +1,6 @@
 import { includesCell, routeHint, waypoint } from '../battle/route.js';
+import { stalled } from '../battle/progress.js';
+import { phaseOf, phaseDetail } from './phase-report.js';
 import { closed } from '../battle/siege.js';
 import { createBattleWake } from './battle-wake.js';
 import { previewSkill, SIGNATURE_LEVEL, skillOf, skillTargets, skillNote, warningText } from '../battle/signature.js';
@@ -235,6 +237,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       let text = left ? (routeHint(state.route) || data.goal) : '모든 부대가 행동했어요. 턴을 종료하세요.';
       if (unit) text = describe(unit);
       else if (look) text = describeCell(look);
+      const phase=phaseOf(state,data);
+      if (!unit && !look && phase?.turn===state.turn) text=phase.title+' · 전황에서 효과 확인\n'+text;
+      if (!unit && !look && stalled(state)) text='같은 공방이 반복됩니다. 지도로 다른 길을 찾아 직접 지휘해 보세요.\n'+text;
       const warning = warningText(state);
       if (warning) text = warning + '\n' + text;
       panel.show(text, [
@@ -700,7 +705,14 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     const event = startEvents(state, data);
     await showOpenedPassages();
     stage.redraw();
-    await tell(event?.talk);
+    if (event?.source && event.title) {
+      tactics.record(event.title+' · '+phaseDetail(state,event));
+      banner.textContent = event.title;
+      banner.hidden=false;
+      await pause(1150);
+      banner.hidden=true;
+      await tell([...event.talk,{by:null,text:phaseDetail(state,event),from:['안내','게임 속 효과']}]);
+    } else await tell(event?.talk);
   }
 
   // 정해 준 대로 움직인다. 전투가 끝났으면 true
@@ -750,6 +762,10 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     healed = endTurn(state);
     if (await finishIfOver()) return;
     await openTurn(healed);
+    if (auto && stalled(state)) {
+      auto=false;
+      tactics.record('자동 전투 일시 정지 · 같은 공방이 반복돼 직접 지휘로 돌아왔어요.');
+    }
     if (auto) playAuto();
     else setMode({ name: 'idle' });
   }

@@ -1,3 +1,4 @@
+import { passageAt, closed } from './siege.js';
 import { movement } from './discipline.js';
 import { canEnter, distance, getUnit, inBattle, terrainAt, unitAt } from './state.js';
 
@@ -22,6 +23,9 @@ export function reachable(state, id) {
   const unit = getUnit(state, id);
   const limit = movement(unit);
   const cells = new Map([[key(unit.x, unit.y), { x: unit.x, y: unit.y, cost: 0, from: null, stop: true }]]);
+  // 시나리오에서 개방 전 성문을 지키는 부대는 문이 열릴 때까지 문 위에서만 싸운다.
+  const passage=state.siege && passageAt(state,unit);
+  if (passage?.turn && closed(state,passage)) return cells;
   const open = [cells.get(key(unit.x, unit.y))];
 
   while (open.length) {

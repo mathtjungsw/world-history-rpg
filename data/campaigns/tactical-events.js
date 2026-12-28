@@ -1,0 +1,87 @@
+// 전투 추가나 승패 변경 없이 기존 턴 사이에 끼워 넣는 전술 사건이다.
+// 자료가 전하는 장면과 게임에서 정한 규칙·대사를 분리한다. 화면의 from에는 짧은 서명만 넣는다.
+const arsuf = ['노게이트, 사자심왕 리처드 185~187쪽',
+  'https://www.gutenberg.org/cache/epub/71283/pg71283-images.html'];
+const hulao = ['자치통감 권189 당기',
+  'https://zh.wikisource.org/wiki/資治通鑑/卷189'];
+const xiangyang = ['송사 권365 악비전',
+  'https://zh.wikisource.org/wiki/宋史/卷365'];
+const guards = ['워털루 협회 · 황제 근위대의 공격',
+  'https://www.waterlooassociation.org.uk/2018/05/31/attack-of-the-imperial-guard/'];
+const ridge = ['영국 국립육군박물관 · 워털루 전투',
+  'https://www.nam.ac.uk/explore/battle-waterloo'];
+
+const line = (by,text) => ({ by,text,from:['각색'] });
+const reading = (kind,source,text) => ({ by:null,text,from:[kind,source[0]] });
+
+export const tacticalEvents = {
+  'saladin/arsuf': [{
+    turn:2, title:'나팔을 기다리는 기사들', source:arsuf,
+    detail:'양쪽에서 출발한 십자군 기사 두 부대는 이번 차례에 제자리에서만 공격해요. 다음 돌격에 대비해 퇴로를 남겨 두세요.',
+    // 원래 3턴 명령이 이 두 부대의 전진을 재개한다.
+    effects:[{ type:'order',units:['cavalry-1','cavalry-2'],ai:'guard' }],
+    talk:[
+      reading('해설',arsuf,'살라딘은 행군 대열의 뒤를 노렸다. 구호기사단이 돌격을 청했으나 리처드는 전군이 함께 나설 때를 기다렸다.'),
+      line('saladin','저 기사의 말은 앞발을 구르는데 고삐를 쥔 손은 움직이지 않는군. 저들이 기다리는 소리가 있다.'),
+    ],
+  }],
+  'richard/arsufPatience': [{
+    turn:2, title:'등 뒤로 쏟아지는 화살', source:arsuf,
+    detail:'전장에 남은 가르니에 부대는 최대 병력의 10%만큼 피해를 받아요. 이 피해로 퇴각하지는 않아요. 후위를 지켜 주세요.',
+    effects:[{ type:'hurt',unit:'garnierN',rate:0.1 }],
+    talk:[
+      reading('해설',arsuf,'후위의 궁수와 쇠뇌병들은 행렬을 따라가다 돌아서서 활을 쏘고, 때로는 적을 마주 본 채 뒷걸음으로 나아갔다.'),
+      line('richard','선두는 벌써 천막을 치는데 저 뒤에선 아직 한 걸음마다 돌아서야 하는군. 앞줄부터 걸음을 늦춰라.'),
+    ],
+  }],
+  'lishimin/hulao': [{
+    turn:2, title:'사수 건너의 전초전', source:hulao,
+    detail:'먼저 나선 하나라 기병 두 부대가 이번 차례를 쉬어요. 다리로 달려들기 전에 뒤쪽의 적 창병을 살피세요.',
+    effects:[{ type:'confuse',units:['cavalry-1','cavalry-2'] }],
+    talk:[
+      reading('기록',hulao,'두건덕이 기병 삼백을 보내 사수를 건너자 이세민은 왕군곽에게 긴 창을 든 병사 이백을 맡겼다. 양쪽은 진퇴를 거듭하다 승부 없이 물러났다.'),
+      line('lishimin','저쪽에서 물러난 말이 몇 필인지 세지 마라. 뒤에 늘어선 병사들이 얼마나 더 서 있을지 보아라.'),
+    ],
+  }],
+  'yuefei/xiangyangRiver': [{
+    turn:2, title:'강가에는 창, 들판에는 말', source:xiangyang,
+    detail:'들판의 적 보병 두 부대가 이번 차례를 쉬어요. 위쪽 깃발은 강변, 아래쪽 깃발은 들판의 공격 방향을 나타내요.',
+    effects:[
+      { type:'confuse',units:['infantry-1','infantry-2'] },
+      { type:'flags',side:'yuejia',cells:[[7,2],[7,7]] },
+    ],
+    talk:[
+      reading('해설',xiangyang,'강가에서는 앞말이 멈추면 뒷말이 비켜 갈 자리가 좁았다. 반대로 들판의 보병에게는 적 기병을 가로막아 줄 강이 없었다.'),
+      line('yuefei','우고, 들판이 저토록 넓은데 어찌 적의 창끝으로 가겠는가. 말머리를 돌려 옆을 쳐라!'),
+    ],
+  }],
+  'napoleon/guard': [{
+    turn:2, title:'보이지 않는 붉은 전열', source:guards,
+    detail:'메이틀랜드와 영국 근위 보병 두 부대는 3턴까지 제자리에서만 공격해요. 사거리를 확인하고 접근하세요.',
+    effects:[{ type:'order',units:['maitland','infantry-1','infantry-2'],ai:'guard' }],
+    talk:[
+      reading('해설',guards,'메이틀랜드는 포탄을 피하려고 영국 근위병들을 엎드리게 했다. 비탈 아래에서는 능선에 얼마나 많은 병사가 있는지 가늠하기 어려웠다.'),
+      line('napoleon','망원경을 이리 주게. 포연이 걷혔는데도 저 언덕이 비어 보이는군.'),
+    ],
+  },{
+    turn:4, title:'능선에서 일어선 근위대', source:guards,
+    detail:'메이틀랜드와 영국 근위 보병 두 부대가 전진해요. 먼저 오른 아군의 옆을 받쳐 주세요.',
+    effects:[{ type:'order',units:['maitland','infantry-1','infantry-2'],ai:'advance' }],
+    talk:[
+      reading('해설',guards,'프랑스 황제 근위대가 능선에 이르자 영국 근위병들이 몸을 일으켰다. 가까운 거리에서 총성이 터졌다.'),
+      line('napoleon','선두가 멎었다. 뒤따르는 대열을 그대로 밀어 넣으면 한 덩어리가 된다. 옆을 보라고 전하라!'),
+    ],
+  }],
+  'wellington/lastGuard': [{
+    turn:2, title:'능선 뒤에 남겨 둔 병력', source:ridge,
+    detail:'프랑스 포대는 현재 위치에서만 사격해요. 깃발이 선 능선에서 적 사거리를 살피고 보병을 기다리세요.',
+    effects:[
+      { type:'order',units:['cannon-1'],ai:'guard' },
+      { type:'flags',side:'britain',cells:[[4,3],[4,7]] },
+    ],
+    talk:[
+      reading('해설',ridge,'웰링턴은 병력 대부분을 능선 뒤에 배치했다. 프랑스 포병은 그 너머의 병사들을 보기도, 포탄을 맞히기도 어려웠다.'),
+      line('wellington','포탄이 고개를 넘어가는 소리와 군화가 언덕을 오르는 소리를 구별하게. 우리가 기다릴 건 두 번째 소리야.'),
+    ],
+  }],
+};

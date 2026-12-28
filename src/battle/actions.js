@@ -1,3 +1,4 @@
+import { noteProgress } from './progress.js';
 import { commitRoute, defendRoute } from './route.js';
 import { updatePassages } from './siege.js';
 import { previewSkill, warnedTarget, warnSkills } from './signature.js';
@@ -146,7 +147,10 @@ export function endTurn(state) {
       healed.push({ id: unit.id, amount });
     }
   }
-  if (state.side===state.sides[0]) warnSkills(state);
+  if (state.side===state.sides[0]) {
+    warnSkills(state);
+    noteProgress(state);
+  }
   return healed;
 }
 

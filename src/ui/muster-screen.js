@@ -169,6 +169,7 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
         counts.set(label,(counts.get(label) ?? 0)+1);
       }
       enemy.textContent = '적 ' + foes.length + '부대 · 레벨 ' + Math.min(...levels) + '~' + Math.max(...levels)
+        + (data.fieldVersion ? ' · 병력 ' + foes.reduce((sum,u)=>sum+u.troops,0).toLocaleString('ko-KR') : '')
         + '\n' + [...counts].map(([name,n]) => n > 1 ? name + ' ×' + n : name).join(', ');
       function cardFor(unit, required) {
         const card = makeCard('div', unit, required ? '필수' : '');
