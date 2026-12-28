@@ -45,8 +45,15 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     : side==='tang'||kit.chapter==='ep135x0'?'lishimin':side==='wa'?'nobunaga':
       side==='jurchen'||['ep135Liangjing','ep135x4'].includes(kit.chapter)?'aguda':
       kit.chapter==='ep135x1'?'heukchi':book);
-  // 제베와 바투 편의 적은 공통 진영을 쓰므로 상대 지역에 가까운 복식 표본을 고른다.
+  // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='jalal' ? (/^ep168(?:Irghiz|Nisa|x[0125]|Parvan|Center|Amid)$/.test(kit.chapter)?'genghis':
+      /^ep168(?:Punjab|Balala|Pasrur|Multan|Uch)$/.test(kit.chapter)?'krishnadevaraya':
+      /^ep168(?:x[34]|Pambak|Hunt|First|Ani|Lori|Bolnisi)$/.test(kit.chapter)?'richard':'saladin') :
+    book==='ghazniM' ? (/^ep169(?:Herat|Nishapur|Tus|x0|Merv|Ispahbud|Taq|Uq|Balkh|Ghur|GhurPlain|GhurWest|Qusdar|Khwarazm)$/.test(kit.chapter)?'saladin':'krishnadevaraya') :
+    book==='bajirao' ? 'shivaji' :
+    book==='uzunAq' ? (/^ep172(?:Tiflis|Samtskhe|x3)$/.test(kit.chapter)?'richard':
+      /^ep172(?:Center|x2)$/.test(kit.chapter)?'suleiman':'saladin') :
     book==='batu' ? 'richard' :
     book==='jebe' && /^ep166(?:Wusha|x0|x1|Second)$/.test(kit.chapter) ? 'aguda' :
     book==='jebe' && /^ep166(?:Winter|x4|x5)$/.test(kit.chapter) ? 'richard' :

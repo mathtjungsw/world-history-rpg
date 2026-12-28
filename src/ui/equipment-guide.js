@@ -32,6 +32,10 @@ function caption({campaign,chapter,sea},group){
   if(campaign==='nzinga')return '활을 든 현지 군사와 총을 쏘는 병사들이 함께 싸웠어요. 동맹이 달라지니 깃발로 어느 편인지 확인하세요.';
   if(campaign==='germanicus')return '창과 방패를 든 군단과 보조군이에요. 게르만 출신 병사도 로마군에서 싸웠어요.';
   if(campaign==='trajan')return '기념기둥에 보이는 군단병과 보조군을 참고해 창과 활을 구별해요. 성벽과 배다리의 위치는 전장에 맞춰 구성했어요.';
+  if(campaign==='jalal')return '파르완에서 기병은 말에서 내려 활을 쏘고 북소리에 맞춰 안장에 올랐어요. 이 장면은 전황에서 읽을 수 있어요.';
+  if(campaign==='ghazniM')return '가즈니의 기병과 원정지 수비대가 맞섭니다. 성문에서는 기병이 지나갈 두 통로를 살펴보세요.';
+  if(campaign==='bajirao')return '바지 라오의 기병은 적의 큰 포를 피해 보급로를 노렸어요. 보팔에서 사용한 화승총과 로켓은 전투 뒤 해설에 나와요.';
+  if(campaign==='uzunAq')return '백양의 기병과 오스만의 화기를 살펴보세요. 오틀루크벨리에서 총병은 기존 원거리 부대의 규칙을 써요.';
   if(campaign==='hunyadi')return '후냐디의 기병과 성을 지킨 보병이 함께 나와요. 오스만군의 포격은 베오그라드의 밤 전황에서 확인할 수 있어요.';
   if(campaign==='jebe')return '제베의 기마 궁수는 말 위에서 활을 쏴요. 말머리를 돌릴 때 거리가 어떻게 바뀌는지 살펴보세요.';
   if(campaign==='batu')return '바투의 원정군은 말을 타고 활을 쏘는 병사만으로 싸우지 않았어요. 키이우에서 성벽을 친 공성기의 역할도 살펴보세요.';

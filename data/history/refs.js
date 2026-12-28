@@ -1,3 +1,4 @@
+import { eighthReferences } from './group8.js';
 import { seventhReferences } from './group7.js';
 import { ninthReferences } from './group9.js';
 import { sixthReferences } from './group6.js';
@@ -7,7 +8,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -270,26 +271,6 @@ export const references = {
   "sinrip": [
     "한국민족문화대백과사전 · 신립",
     "https://encykorea.aks.ac.kr/Article/E0032901"
-  ],
-  "jalal": [
-    "위키백과 · 잘랄 웃딘",
-    "https://en.wikipedia.org/wiki/Jalal_al-Din_Mangburni"
-  ],
-  "ghazniM": [
-    "위키백과 · 가즈니의 마흐무드",
-    "https://en.wikipedia.org/wiki/Mahmud_of_Ghazni"
-  ],
-  "bajirao": [
-    "위키백과 · 바지 라오 1세",
-    "https://en.wikipedia.org/wiki/Baji_Rao_I"
-  ],
-  "tipu": [
-    "위키백과 · 티푸 술탄",
-    "https://en.wikipedia.org/wiki/Tipu_Sultan"
-  ],
-  "uzunAq": [
-    "위키백과 · 우준 하산",
-    "https://en.wikipedia.org/wiki/Uzun_Hasan"
   ],
   "cortesC5": [
     "위키백과 · 에르난 코르테스",

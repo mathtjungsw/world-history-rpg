@@ -1,5 +1,10 @@
 // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
 const staging = {
+  jalal:{ep168Irghiz:['young','resolve','river'],ep168x1:['adult','resolve','cliff'],ep168Bank:['adult','normal','river'],ep168Record:['adult','normal','night']},
+  ghazniM:{ep169Lamghan:['young','resolve','cliff'],ep169x0:['adult','resolve','frontier'],ep169Lohkot:['adult','resolve','snow'],ep169Ray:['elder','normal','village']},
+  bajirao:{opening:['young','normal','village'],ep170Balapur:['young','resolve','frontier'],ep170x0:['adult','resolve','river'],ep170x4:['adult','resolve','river']},
+  tipu:{ep171Tiru:['young','resolve','frontier'],ep171x0:['adult','resolve','frontier'],ep171x2:['adult','resolve','siege'],ep171x6:['adult','resolve','night']},
+  uzunAq:{opening:['young','normal','frontier'],ep172Siran:['young','resolve','cliff'],ep172Brother:['adult','normal','siege'],ep172x0:['adult','resolve','frontier'],ep172x2:['adult','resolve','cliff']},
   hunyadi:{ep163x0:['adult','normal','frontier'],ep163x5:['adult','resolve','frontier'],ep163x7:['adult','resolve','river'],ep163Wall:['adult','resolve','night'],ep163Bell:['adult','normal','village']},
   savoyE:{opening:['young','normal','village'],ep164x0:['young','resolve','siege'],ep164Gran:['young','resolve','river'],ep164x2:['adult','resolve','river'],ep164Library:['elder','normal','village']},
   ney:{opening:['young','normal','village'],ep165x0:['adult','resolve','river'],ep165Berezina:['adult','resolve','river'],ep165x11:['adult','resolve','frontier']},
