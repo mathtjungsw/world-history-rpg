@@ -155,6 +155,13 @@ export const SIDES = {
   bulgar: { name: '불가르' },
   gepid: { name: '게피다이' },
   odoacer: { name: '오도아케르군' },
+  // 클로비스 1세 편. 서고트는 고트(goth)를 쓴다
+  merovi: { name: '프랑크' },
+  syagrius: { name: '시아그리우스군' },
+  thoring: { name: '튀링겐' },
+  alaman: { name: '알라만' },
+  burgund: { name: '부르군트' },
+  salian: { name: '캉브레' },
   byzantium: { name: '동로마' }, // 6세기의 동로마. 옛 로마(rome)와는 차림이 다르다
   sasan: { name: '사산 페르시아' },
   vandal: { name: '반달' },

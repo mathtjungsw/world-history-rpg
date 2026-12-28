@@ -74,6 +74,7 @@ tuobatao|북위|rider|scale|cone|5f7f3a|china2 mong|추정|바람막이 모자�
 licunxu|후당|rider|scale|cone|b8862c|china2 liao|추정|오대의 무덤과 불교 그림에 남은 무사의 비늘 갑옷을 떠올렸다. 사타 기병의 자세한 차림은 전하지 않아 당과 요의 자료 사이에서 추정했다.
 rajendra|촐라|spear|cloth|wrap|c8452a|india2|추정|탄자부르와 강가이콘다촐라푸람 사원의 조각에서 허리에 두른 천과 창, 둥근 방패를 떠올렸다. 자세한 군복은 전하지 않는다.
 theodoric|동고트|spear|mail|cone|3f8fd0|frank|추정|5세기 말의 네 조각 투구와 독수리 걸쇠, 세니갈리아 금메달의 옷차림에서 떠올렸다. 이웃 게르만 사람들의 창과 방패를 참고했다.
+clovis|프랑크 메로빙거|spear|cloth|cone|c23a5c|frank|추정|투르네의 킬데리크 무덤에서 나온 칼과 도끼, 금벌에서 떠올렸다. 프랑크 전사의 던지는 도끼와 둥근 방패를 참고했고, 갑옷을 입은 사람은 드물었다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')
  return {ids:ids.split(' '),name,weapon,dress,hat,color:'#'+color,refs:refs.split(' '),confidence,note}

@@ -113,6 +113,7 @@ const staging = {
   licunxu:{hundredSong:['young','normal'],orientalCup:['young','normal']},
   rajendra:{namingStar:['young','smile'],youngTusker:['young','normal'],fatherVow:['young','resolve']},
   theodoric:{hostage:['young','normal'],fourLetters:['young','smile'],homecoming:['young','smile']},
+  clovis:{halfCoin:['young','smile'],goldenBees:['young','resolve'],bishopLetter:['young','normal']},
   sinrip:{ep137gw:['adult','resolve'],ep137x0:['adult','resolve'],ep137js:['adult','smile'],ep137x2:['adult','resolve']},
 };
 

@@ -3084,6 +3084,49 @@ function theodoric(p, team) {
   p.paint(curve([[32, 46], [34.4, 49], [41, 48], [39, 54], [35, 57], [36, 63], [32, 65], [28, 63], [29, 57], [25, 54], [23, 48], [29.6, 49]]), team, { tone: 0.2 }).paint(ellipse(32, 54.6, 2, 2.4), INK.rome, { tone: 1 });
 }
 
+// ---- 클로비스 1세: 어깨 아래로 날리는 긴 머리와 금관, 금벌을 단 붉은 겉옷, 치켜든 던지는 도끼, 검은 말
+// 긴 머리는 왕가의 표시였고, 금벌과 도끼는 아버지 킬데리크의 무덤에서 나왔다. 옷과 말의 꾸밈은 게임용 각색이다.
+function goldBee(p, x, y, s = 1) {
+  for (const d of [-1, 1]) p.paint(ellipse(x + d * 1.7 * s, y + 1.2 * s, 1.5 * s, 2.4 * s, d * -24), INK.bronze, { tone: 0.8 });
+  p.paint(ellipse(x, y + 0.6 * s, 1.1 * s, 3 * s), INK.bronze, { tone: 1.5 });
+}
+function clovisHead(p) {
+  p.paint(curve([[30, 22], [19, 34], [12, 52], [13, 70], [23, 74], [32, 64], [38, 48], [40, 26]]), INK.leather, { tone: 0.4, detail: lockLine });
+  p.paint(ellipse(49, 33, 18, 16.5), INK.pale, { tone: 0.8, contrast: 2.2 });
+  for (const x of [47, 58]) p.dot(INK.black, 0, x, 32, 4, 6).dot(INK.cream, 4, x + 2, 33, 2, 2).line(INK.leather, 0, x - 3, 28.4, x + 5, 28, 2.4);
+  p.paint(curve([[42, 45], [48, 41], [55, 42.4], [62, 41], [70, 45], [68, 49], [62, 45.4], [55, 44.8], [48, 45.8], [44, 49]]), INK.leather, { tone: 0.4 }).line(INK.rome, 2, 52, 48.4, 59, 48, 1.4);
+  p.paint(curve([[25, 36], [24, 18], [34, 7], [50, 4], [64, 8], [73, 20], [73, 34], [66, 25], [54, 18], [42, 23], [35, 34], [30, 42]]), INK.leather, { tone: 0.7, detail: lockLine });
+  p.paint(curve([[66, 24], [73, 28], [76, 44], [74, 58], [69, 56], [70, 42]]), INK.leather, { tone: 0.5, detail: lockLine });
+  p.paint(shape([[25, 22], [24, 9], [32, 14], [38, 4], [48, 11], [58, 3], [64, 12], [72, 7], [72, 20], [48, 16]], { round: 0.1 }), INK.bronze, { tone: 1.1 });
+  for (const [x, y] of [[36, 15], [53, 12.6], [66, 15]]) p.paint(ellipse(x, y, 2.2, 2.4), INK.rome, { tone: 1.2 });
+}
+function clovisBody(p, team) {
+  p.paint(curve([[33, 46], [63, 46], [68, 58], [70, 79], [27, 79], [29, 58]]), INK.steel, { tone: 0.2, detail: (x, y) => ((Math.floor(x) + Math.floor(y)) % 3 === 0 ? -1 : 0.4) });
+  for (const side of [[[33, 46], [45, 47], [42, 62], [37, 80], [22, 80], [26, 58]], [[63, 46], [54, 47], [58, 62], [62, 80], [75, 80], [70, 58]]]) p.paint(curve(side), team, { tone: 0.6 });
+  p.paint(limb(45, 48, 1.7, 38, 79, 1.7), INK.bronze, { tone: 1.2 }).paint(limb(54, 48, 1.7, 61, 79, 1.7), INK.bronze, { tone: 1.2 });
+  for (const [x, y] of [[33, 54], [30, 66], [65, 54], [68, 67]]) goldBee(p, x, y, 1.2);
+  p.paint(limb(37, 66, 2.2, 61, 66, 2.2), INK.leather, { tone: 0.6 }).paint(ellipse(50, 66, 4, 3.4), INK.bronze, { tone: 1.4 });
+}
+function clovis(p, team) {
+  p.paint(curve([[37, 34], [24, 33], [10, 40], [-1, 54], [5, 57], [2, 68], [16, 67], [31, 61]]), team, { tone: 0 }).line(INK.bronze, 4, 3, 66, 16, 65, 2.2);
+  for (const [x, y] of [[26, 42], [14, 48], [21, 56], [9, 60]]) goldBee(p, x, y, 1.1);
+  horse(p, team, INK.black, { mane: INK.iron, cloth: team });
+  for (const [x, y] of [[62, 64], [67, 59], [71, 53]]) goldBee(p, x, y, 0.9);
+  p.place(0.78, 3, 0);
+  clovisBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4.2), team, { tone: 0.8 }).paint(ellipse(51, 68, 5.8, 3.4), INK.leather, { tone: 0.8 });
+  p.place(0.78, 3, 0);
+  clovisHead(p);
+  p.place();
+  // 날 끝이 위로 들린 도끼를 던지려고 치켜들었다
+  p.paint(limb(70, 45, 1.9, 82, 9, 1.7), INK.leather, { tone: 0.9 });
+  p.paint(curve([[77, 5], [84, 5], [91, -4], [96, 3], [96, 16], [91, 22], [88, 14], [79, 13]]), INK.steel, { tone: 1.1 }).line(INK.steel, 4, 94, 0, 94.6, 18, 1.4);
+  p.paint(limb(53, 43, 4.6, 69, 41, 3.8), team, { tone: 0.8 }).paint(ellipse(72.4, 38.6, 3.6, 3.4), INK.pale, { tone: 0.8 });
+  // 한가운데 쇠를 박은 둥근 방패
+  p.paint(ellipse(32, 56, 13, 13.8), INK.iron, { tone: 0.6 }).paint(ellipse(32, 56, 11, 11.8), INK.cream, { tone: 0.5, detail: (x, y) => (Math.floor(Math.atan2(y - 56, x - 32) * 2.55 + 20) % 2 ? -2.2 : 0.2) }).paint(ellipse(32, 56, 4, 4.2), INK.steel, { tone: 1.2 });
+}
+
 // ---- 라젠드라 1세: 층층이 좁아지는 금관과 검은 콧수염, 붉은 비단, 허리의 물항아리, 이마에 금장식을 한 큰 코끼리, 흰 양산, 던지는 긴 창
 // 코끼리 위에서 몸소 싸운 일은 티루발랑가두 동판에 있다. 관과 옷은 촐라 때의 청동상에서 떠올린 게임용 각색이고, 깃발의 앉은 호랑이는 촐라의 문장이다.
 function rajendraHead(p, team) {
@@ -4007,6 +4050,15 @@ export const HEROES = {
     },
     // 고트 사람이 옷을 여민 독수리 걸쇠
     flag: { ink: INK.goth, edge: INK.bronze, mark: ['....##...', '....###..', '#...##..#', '##.####.#', '#########', '#########', '.#######.', '..#####..', '...###...', '..#####..', '..#.#.#..'] },
+  },
+  clovis: {
+    draw: clovis,
+    bust(p, team) {
+      clovisBody(p, team);
+      clovisHead(p);
+    },
+    // 투르네의 무덤에서 나온 금벌
+    flag: { ink: INK.merovi, edge: INK.bronze, mark: ['..#...#..', '...#.#...', '...###...', '...###...', '.#.###.#.', '#########', '####.####', '###.#.###', '##.###.##', '...###...', '....#....'] },
   },
   rajendra: {
     draw: rajendra,

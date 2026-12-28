@@ -188,6 +188,7 @@ import { steps as tuobataoSteps } from './scenario-tuobatao.js';
 import { steps as licunxuSteps } from './scenario-licunxu.js';
 import { steps as rajendraSteps } from './scenario-rajendra.js';
 import { steps as theodoricSteps } from './scenario-theodoric.js';
+import { steps as clovisSteps } from './scenario-clovis.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1392,6 +1393,18 @@ export const chronicles = [
     note: '여덟 살에 황제의 도시로 볼모로 간 소년이 떠도는 겨레의 왕이 되어 살 곳을 찾아 나선다. 몸소 이끌었다고 볼 근거가 있는 싸움만 전투로 담고, 싸우지 않고 열린 도시와 장군들이 맡은 원정은 이야기로 넣었다. 고트 쪽의 요르다네스와 왕을 칭찬한 엔노디우스, 뒤에 그를 나무란 발레시우스 무명씨, 동로마의 말쿠스를 나란히 실었다. 글을 읽어 주는 레온티아를 비롯한 네 사람은 게임을 위해 지었다.',
     saveKey: 'yeoljeon-theodoric',
     steps: theodoricSteps,
+  },
+  {
+    id: 'clovis', name: '클로비스 1세',
+    years: '466?~511년', life: [466, 511],
+    home: { name: '투르네', lon: 3.39, lat: 50.61 },
+    era: '5~6세기, 서로마가 무너진 뒤의 갈리아',
+    place: '수아송, 베르됭, 디종, 부예, 캉브레',
+    about: '열다섯에 작은 땅의 왕이 되어 갈리아를 하나로 모은 프랑크 메로빙거 왕조의 왕.',
+    side: 'merovi',
+    note: '쪼갠 금화를 맞추고 돌아온 왕의 아들이 열다섯에 왕이 되어, 갈라진 갈리아를 차례로 모은다. 그가 몸소 군대를 이끌었다고 적은 싸움만 전투로 담고, 싸운 기록이 없는 도시들은 이야기로 넣었다. 투르의 그레고리우스가 쓴 『프랑크사』를 따르되, 노래로 전하던 이야기와 뒷날의 풀이를 구분했다. 항아리 조각을 줍는 알다를 비롯한 다섯 사람은 게임을 위해 지었다.',
+    saveKey: 'yeoljeon-clovis',
+    steps: clovisSteps,
   },
 ];
 

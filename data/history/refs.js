@@ -262,5 +262,9 @@ export const references = {
   "theodoric": [
     "토머스 호지킨 『고트족의 테오도리크』(1891)",
     "https://www.gutenberg.org/ebooks/20063"
+  ],
+  "clovis": [
+    "투르의 그레고리우스 『프랑크사』 · 어니스트 브레하우트 영역",
+    "https://www.gutenberg.org/ebooks/74955"
   ]
 };
