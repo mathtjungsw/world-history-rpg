@@ -68,6 +68,8 @@ export const INK = {
   rouran: ramp('0a2a36 124a5e 1c6e88 3498b4 7ac4d8 cceef6'),
   helian: ramp('3a0c1e 641630 942246 c03e64 e08aa2 f8d2dc'),
   juqu: ramp('3a2406 643f0c 966214 c48a2c e4ba6e f8e8c0'),
+  hedong: ramp('2c1e06 5a3d0a 8f6612 c2942a e6c468 f9ecc2'),
+  houliang: ramp('0c2230 16405a 226488 3c8cb6 80bcdc cfe8f6'),
   babur: ramp('05281a 0b4a30 14744c 22a26c 60cc98 b4efd2'),
   uzbek: ramp('14123c 262266 423a98 6456ca 9488e6 d0caf8'),
   rajput: ramp('38040e 6c0a20 a21436 cf2a50 ee6c86 fbbcc8'),

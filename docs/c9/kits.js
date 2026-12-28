@@ -188,6 +188,7 @@ alaung s - 328276
 ismail b W 6b3aa8
 shershah s - 2b48b0
 tuobatao p B 5f7f3a
+licunxu p B b8862c
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

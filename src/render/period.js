@@ -52,7 +52,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='jebe' && /^ep166(?:Winter|x4|x5)$/.test(kit.chapter) ? 'richard' :
     book==='jebe' && /^ep166(?:Zava|x3|Amol|Maragha|Hamadan|Ardabil|Ganja|Shamakhi)$/.test(kit.chapter) ? 'saladin' : null);
   const key=opponent || frontier || (group==='regional' ? ({mamluk:'baibars',maratha:'shivaji',mysore:'tipu'}[side]??'suleiman')
-    : traditionKey[group]??(ally||kit ? book : book==='ismail' && side==='steppe' ? 'uzunAq' : book==='shershah' && side==='portugal' ? 'cortesC5' : book==='tuobatao' ? ({rouran:'genghis',helian:'genghis',yan:'liuyu',juqu:'liuyu',beifu:'liuyu'}[side]??bySide[side]??book) : bySide[side]??book));
+    : traditionKey[group]??(ally||kit ? book : book==='ismail' && side==='steppe' ? 'uzunAq' : book==='shershah' && side==='portugal' ? 'cortesC5' : book==='tuobatao' ? ({rouran:'genghis',helian:'genghis',yan:'liuyu',juqu:'liuyu',beifu:'liuyu'}[side]??bySide[side]??book) : book==='licunxu' ? ({houliang:'guoziyi',dayan:'guoziyi',khitan:'xiuge'}[side]??book) : bySide[side]??book));
   const row = lookup.get(key);
   if(!row) return null;
   let [dress,hat] = egypt ? (nile[side]??['linen','band']) : [row.dress,row.hat];

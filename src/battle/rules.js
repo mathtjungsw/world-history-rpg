@@ -140,6 +140,9 @@ export const SIDES = {
   rouran: { name: '유연' },
   helian: { name: '하나라' }, // 혁련발발이 세운 흉노의 나라
   juqu: { name: '북량' },
+  // 이존욱 편. 유수광과 진주, 926년의 반란군은 연나라(dayan), 거란은 khitan의 차림을 그대로 쓴다
+  hedong: { name: '진나라' }, // 진양의 사타 군대. 923년부터 후당
+  houliang: { name: '양나라' }, // 주온이 세운 후량
   byzantium: { name: '동로마' }, // 6세기의 동로마. 옛 로마(rome)와는 차림이 다르다
   sasan: { name: '사산 페르시아' },
   vandal: { name: '반달' },

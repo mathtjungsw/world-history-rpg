@@ -3150,6 +3150,48 @@ function shershah(p, team) {
   p.recolor(tanned);
 }
 
+// ---- 이존욱: 흰 깃을 세운 검은 투구, 등에 진 갈대 한 짐, 노랫말을 적은 붉은 띠, 검은 갑옷과 금빛 겉옷, 검은 말
+// 917년 양류에서 손수 갈대를 져다 해자를 메운 일은 『구오대사』 장종기에 있다. 옷과 말의 빛깔은 게임용 각색이다.
+
+const reedStalk = (x, y) => (Math.floor(x * 1.1 + y * 0.2) % 3 === 0 ? -1.2 : 0.3);
+function licunxuHead(p) {
+  face(p);
+  p.line(INK.hair, -1, 45, 29, 52, 29, 3).line(INK.hair, -1, 57, 29, 64, 29, 3);
+  p.paint(limb(50, 43, 1.4, 44, 45, 0.9), INK.hair, { tone: 0.6 }).paint(limb(57, 43, 1.4, 63, 45, 0.9), INK.hair, { tone: 0.6 }).paint(curve([[51, 49], [58, 49], [55, 56]]), INK.hair, { tone: 0.6 });
+  p.recolor(tanned);
+  p.paint(curve([[30, 24], [21, 33], [18, 48], [26, 55], [37, 49], [37, 36], [41, 26]]), INK.black, { tone: 0.7, detail: scales });
+  p.paint(curve([[45, 4], [38, -10], [24, -20], [12, -20], [20, -10], [32, 0], [40, 10]]), INK.snow, { tone: 1, detail: plumeLine }).line(INK.bronze, 2, 42, 4, 19, -17, 1.4);
+  p.paint(curve([[26, 28], [27, 13], [37, 4], [49, 1], [61, 5], [69, 16], [70, 26], [48, 22]]), INK.black, { tone: 1.3, detail: (x) => (Math.floor(x) % 9 === 0 ? -1.3 : 0.2) });
+  p.paint(limb(26, 27, 2.8, 70, 24, 2.8), INK.bronze, { tone: 1.2 }).paint(ellipse(58, 12, 4.6, 5.4), INK.bronze, { tone: 1.4 }).paint(ellipse(58, 12, 2, 2.6), INK.rome, { tone: 1.3 });
+}
+function licunxuBody(p, team) {
+  p.paint(curve([[33, 63], [63, 63], [70, 80], [48, 83], [26, 80]]), team, { tone: 0.5, detail: plumeLine }).paint(limb(27, 79, 2, 69, 79, 2), INK.bronze, { tone: 0.9 });
+  p.paint(curve([[35, 47], [61, 47], [67, 58], [65, 71], [31, 71], [30, 57]]), INK.black, { tone: 1.1, detail: scales });
+  p.paint(ellipse(41, 56, 5.4, 5), INK.bronze, { tone: 1.2 }).paint(ellipse(56, 56, 5.4, 5), INK.bronze, { tone: 1.2 });
+  p.paint(curve([[56, 45], [64, 46], [38, 72], [29, 71]]), INK.rome, { tone: 0.9 }); for (let k = 0; k < 4; k += 1) p.line(INK.yellow, 2, 56 - k * 6.4, 50 + k * 5.4, 52 - k * 6.4, 53 + k * 5.4, 1);
+  p.paint(limb(32, 69, 2.6, 64, 69, 2.6), INK.leather, { tone: 0.8 }).paint(ellipse(48, 69, 3.8, 3.2), INK.bronze, { tone: 1.3 });
+}
+// 등에 진 갈대 다발
+function reedLoad(p) {
+  p.paint(curve([[12, 64], [6, 40], [0, 20], [6, 12], [14, 10], [22, 14], [30, 38], [34, 60], [24, 68]]), INK.bamboo, { tone: 0.8, detail: reedStalk });
+  for (const [x, y] of [[1, 12], [6, 5], [12, 2], [18, 6], [23, 11]]) p.paint(ellipse(x, y + 4, 2.4, 6), INK.sand, { tone: 1.1, detail: plumeLine });
+  for (const y of [32, 52]) p.paint(limb(5 + (y - 32) * 0.26, y + 2, 2, 28 + (y - 32) * 0.26, y - 3, 2), INK.leather, { tone: 0.9 });
+}
+function licunxu(p, team) {
+  horse(p, team, INK.black, { mane: INK.hair, cloth: team });
+  reedLoad(p);
+  p.place(0.76, 4, 1);
+  licunxuBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), team, { tone: 0.8 }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.leather, { tone: 0.9 }).paint(ellipse(52, 68, 5.6, 3.2), INK.leather, { tone: 0.9 });
+  p.place(0.76, 4, 3);
+  licunxuHead(p);
+  p.place();
+  // 앞으로 겨눈 창
+  p.paint(limb(44, 57, 1.8, 84, 42, 1.8), INK.leather, { tone: 1.1 }).paint(shape([[82, 39], [96, 36], [86, 45]], { round: 0.4 }), INK.steel, { tone: 1.4 }).paint(curve([[80, 43], [76, 49], [80, 57], [84, 49]]), INK.rome, { tone: 0.8, detail: plumeLine });
+  p.paint(limb(38, 45, 4.6, 48, 53, 4), INK.black, { tone: 1.2, detail: scales }).paint(limb(48, 53, 3.8, 57, 52, 3.4), team, { tone: 0.8 }).paint(ellipse(60, 52, 4, 3.8), INK.tan, { tone: 0.8 });
+}
+
 // ---- 탁발도: 어깨까지 드리운 풀빛 바람막이 모자와 털테, 털 두른 목, 붕대를 감은 손, 겨드랑이에 낀 긴 창, 흰 발의 검은 말
 // 화살을 맞고 손을 다치고도 다시 말에 오른 이야기는 『위서』 세조기 427년에 있다. 옷과 말의 빛깔은 게임용 각색이다.
 
@@ -3874,6 +3916,15 @@ export const HEROES = {
     },
     // 카불의 산기슭에서 헤아린 튤립
     flag: { ink: INK.babur, edge: INK.yellow, mark: ['.#..#..#.', '.##.#.##.', '.#######.', '.#######.', '..#####..', '...###...', '....#....', '#...#...#', '##..#..##', '.##.#.##.', '..#####..'] },
+  },
+  licunxu: {
+    draw: licunxu,
+    bust(p, team) {
+      licunxuBody(p, team);
+      licunxuHead(p);
+    },
+    // 노래의 마디를 세는 박판
+    flag: { ink: INK.hedong, edge: INK.rome, mark: ['..#####..', '#.#.#.#.#', '#.#.#.#.#', '#########', '#.#.#.#.#', '#.#.#.#.#', '#.#.#.#.#', '.#.#.#.#.', '.#.#.#.#.', '.#.#.#.#.', '..#####..'] },
   },
   tuobatao: {
     draw: tuobatao,

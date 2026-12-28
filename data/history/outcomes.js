@@ -13,11 +13,12 @@ import { worldOutcomes } from './outcomes-world.js';
 import { ismailOutcomes } from './group-ismail.js';
 import { shershahOutcomes } from './group-shershah.js';
 import { tuobataoOutcomes } from './group-tuobatao.js';
+import { licunxuOutcomes } from './group-licunxu.js';
 
 // 본편 열전 ID/전투 단계 ID → [해당 국면의 실제 결과, 영향, [자료명, URL]]
 export const outcomes = {
   ...fourthOutcomes,
   ...thirdOutcomes,
   ...secondOutcomes,
-  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...seventhOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes
+  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...licunxuOutcomes, ...seventhOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes
 };

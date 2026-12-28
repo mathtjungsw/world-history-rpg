@@ -73,6 +73,7 @@ import bayinnaung from './bios/bayinnaung.js';
 import ismail from './bios/ismail.js';
 import shershah from './bios/shershah.js';
 import tuobatao from './bios/tuobatao.js';
+import licunxu from './bios/licunxu.js';
 import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
@@ -532,4 +533,4 @@ export const bios = {
   "shakaGuard": "샤카 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",
   "shakaBow": "샤카 휘하의 활잡이. 멀리서 동료를 엄호하는 가상의 지휘관이다.",
   "shakaScout": "샤카 휘하의 길잡이. 앞길을 살피고 빈틈을 파고드는 가상의 지휘관이다.",
-  "shakaAid": "샤카 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.", ...liubang, ...xiangyu, ...hannibal, ...yisunsin, ...genghis, ...alexander, ...caesar, ...yiseonggye, ...caocao, ...napoleon, ...lishimin, ...saladin, ...jeanne, ...wanggeon, ...nobunaga, ...washington, ...liubei, ...wellington, ...richard, ...scipio, ...gyeonhwon, ...vercingetorix, ...guanyu, ...zhugeliang, ...hanxin, ...gwanggaeto, ...gimyusin, ...gyebaek, ...eulji, ...ganggamchan, ...bolivar, ...suleiman, ...belisarius, ...timur, ...tranhungdao, ...babur, ...hideyoshi, ...nelson, ...thutmose, ...lakshmibai, ...guanyiwu, ...cyrus, ...chandragupta, ...charlemagne, ...zhuyuanzhang, ...sundiata, ...pachacuti, ...ashurbanipal, ...jayavarman, ...shapur, ...yuefei, ...suvorov, ...baiqi, ...nurhaci, ...huoqubing, ...qijiguang, ...liuyu, ...guoziyi, ...liyuanhao, ...aguda, ...yangsu, ...xiuge, ...surena, ...abumuslim, ...krishnadevaraya, ...itzcoatl, ...charles5, ...baibars, ...gustav, ...sobieski, ...bayinnaung, ...ismail, ...shershah, ...tuobatao };
+  "shakaAid": "샤카 휘하의 치료관. 부상병을 돌보는 가상의 지휘관이다.", ...liubang, ...xiangyu, ...hannibal, ...yisunsin, ...genghis, ...alexander, ...caesar, ...yiseonggye, ...caocao, ...napoleon, ...lishimin, ...saladin, ...jeanne, ...wanggeon, ...nobunaga, ...washington, ...liubei, ...wellington, ...richard, ...scipio, ...gyeonhwon, ...vercingetorix, ...guanyu, ...zhugeliang, ...hanxin, ...gwanggaeto, ...gimyusin, ...gyebaek, ...eulji, ...ganggamchan, ...bolivar, ...suleiman, ...belisarius, ...timur, ...tranhungdao, ...babur, ...hideyoshi, ...nelson, ...thutmose, ...lakshmibai, ...guanyiwu, ...cyrus, ...chandragupta, ...charlemagne, ...zhuyuanzhang, ...sundiata, ...pachacuti, ...ashurbanipal, ...jayavarman, ...shapur, ...yuefei, ...suvorov, ...baiqi, ...nurhaci, ...huoqubing, ...qijiguang, ...liuyu, ...guoziyi, ...liyuanhao, ...aguda, ...yangsu, ...xiuge, ...surena, ...abumuslim, ...krishnadevaraya, ...itzcoatl, ...charles5, ...baibars, ...gustav, ...sobieski, ...bayinnaung, ...ismail, ...shershah, ...tuobatao, ...licunxu };
