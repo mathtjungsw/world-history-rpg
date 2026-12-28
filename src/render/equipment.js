@@ -1,7 +1,9 @@
 // 병종·사거리·승급은 전투 규칙이 정한다. 이 표는 외형과 공격 연출, 장비 설명에만 쓴다.
+import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-armies.js';
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  nzinga:'frontier',
   germanicus:'frontier', trajan:'frontier', skanderbeg:'frontier', blackPrince:'frontier', guesclin:'frontier',
   honda:'frontier', moriM:'frontier', yuanKhan:'frontier', antonius:'frontier', sulla:'frontier',
   limu:'frontier', xuerengui:'frontier', xuda:'frontier', sanadaN:'frontier', shimazu:'frontier',
@@ -43,7 +45,7 @@ function tradition(book,step,unit,own) {
   if(book==='ahmoseI' && step==='ep174x2' && !own)return 'kush';
   if(!own && ['mamluk','maratha','mysore','ottoman','osman'].includes(unit.side))return 'regional';
   if(book==='tipu' && !own)return 'line';
-  if((book==='samori'||book==='menelikII') && !own && step!=='ep175x0' && step!=='ep176x0')return 'line';
+  if(!own && foreignColumns.has(step))return 'line';
   return campaigns[book]??null;
 }
 
@@ -72,6 +74,7 @@ function arm(book,step,u,group,own,hero) {
   if(type==='musket'||type==='archer'){
     if(type==='musket' && (group==='regional'||group==='frontier'))return 'musket';
     if(group==='andes')return 'sling';
+    if(!own && portugueseGunners.has(step))return 'musket';
     // 사나다마루의 보루 사격과 사천 수비군의 조총. 초빙한 장수의 무기는 바꾸지 않는다.
     if(type==='archer' && own && !hero && ((book==='sanadaN' && step==='ep151x1') ||
         (book==='shimazu' && step==='ep152x3') || (book==='honda' && step==='ep153x4')))return 'musket';

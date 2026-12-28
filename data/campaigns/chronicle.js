@@ -1,6 +1,7 @@
 import { at, own, foes, pick, beat, fall, within, alive, weaken } from '../battles/army.js';
 import { adapted, commentary, disputed, oral, record, note } from '../stories/lines.js';
 import { jianglingRear } from '../battles/liubei/jing.js';
+import { portugueseGunners } from './group9-armies.js';
 import { historicalFormation } from './relief.js';
 
 // 추천 편성으로 처음부터 이어서 진행할 때의 적 레벨 가산값. 아군 성장에는 적용하지 않는다.
@@ -164,7 +165,7 @@ const adjustedBonus = {
 
 function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index) {
   // 중간에 새 임무가 생겨도 기존 편성의 기준 순번은 보존한다. 이전 저장의 첫 출전 명단도 같다.
-  if (/^ep(?:13[45789]|1[45]\d|16[0-2])x\d+$/.test(key)) index=Number(key.split('x')[1]);
+  if (/^ep(?:13[45789]|1[45]\d|16[0-2]|17[3-7])x\d+$/.test(key)) index=Number(key.split('x')[1]);
   if (key==='ep137gw') index=0;
   const jinju = key==='ksJin'||key==='ksLast';
   const rows = ['gyWood','gyFire'].includes(key) ? [
@@ -364,7 +365,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
   // 규칙용 병과는 유지하며 일반 부대의 화면 이름을 실제 장비와 맞춘다.
   const firearm = ['peterI','charlesXII','garibaldi','savoyE','samori','menelikII','tipu'].includes(id) && foe!=='osman';
   const crossbow = ['cuauhtemoc','lautaro'].includes(id) || key==='ep178x2';
-  const archerName = id==='tupacInca'?'돌팔매병':firearm?'총병':crossbow?'석궁병':'궁병';
+  const archerName = id==='tupacInca'?'돌팔매병':portugueseGunners.has(key)?'조총병':firearm?'총병':crossbow?'석궁병':'궁병';
   const enemyUnits = foes(foe,level,{frigate:'프리깃',gunboat:'포함',chariot:'전차',cannon:'포병',quinquereme:'오단노선',trireme:'삼단노선',cavalry:'기병',horsearcher:'궁기병',musket:'총병',infantry:'보병',spear:firearm&&!['charlesXII','peterI','menelikII','samori'].includes(id)?'총검 보병':'창병',archer:archerName,nuseon:'전선',kwaeseon:'쾌선'},guards);
   const [{id:first},{id:second}] = enemyUnits;
   const goals = {
@@ -543,7 +544,7 @@ export function chronicle(info, source, intro, chapters, ending) {
       steps.push({id,name:title,lines:[first,...conversation,say(line)]});
       continue;
     }
-    const tell = id==='gqokli' ? oral : ['ep130x13','frZorn','ep116x8','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep148Fangcheng','ep149Cheonseong','ep149Gibeol','ep151Matsuida','ep153Nagasawa','ep153Yoshida','ep154Saru','ep154Oshiki','ep155x0','ep156x0','ep156Hyria','ep157Cappadocia','ep157Tifata','ep159x1','ep159Horse','ep159Wood','ep159x2','ep159x3','ep160x0','ep160x1','ep160Otonete','ep162x0','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
+    const tell = id==='gqokli' ? oral : ['ep130x13','frZorn','ep116x8','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep148Fangcheng','ep149Cheonseong','ep149Gibeol','ep151Matsuida','ep153Nagasawa','ep153Yoshida','ep154Saru','ep154Oshiki','ep155x0','ep156x0','ep156Hyria','ep157Cappadocia','ep157Tifata','ep159x1','ep159Horse','ep159Wood','ep159x2','ep159x3','ep160x0','ep160x1','ep160Otonete','ep162x0','ep174x3','ep175Sobidu','ep175x1','ep175Dwe','ep176Gosa','ep176Dodota','ep176Haro','ep176Camp','ep176Rescue','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
     const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[dialogueLine(exchanges[id])]:[]),...conversation,say(line)]},
       {id,name:title,battle:historicalFormation(info.id,id,field(info,chapter,index++))});

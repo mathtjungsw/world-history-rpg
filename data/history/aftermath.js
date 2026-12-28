@@ -1,3 +1,4 @@
+import { ninthAftermath } from './group9.js';
 import { sixthAftermath } from './group6.js';
 import { fifthAftermath } from './group5.js';
 import { fourthAftermath } from './group4.js';
@@ -16,7 +17,7 @@ export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
@@ -52,6 +53,10 @@ export const afterScenes = {
   'caocao/baima': 'siege', 'caocao/chibi': 'fireSea', 'zhouyu/chibi': 'fireSea',
   'lvmeng/ep143x1': 'fireSea', 'liubei/redCliff': 'fireSea',
   'scipio/cannaeRiver': 'river', 'subutai/mohi': 'river', 'batu/ep167x5': 'river',
+  'piye/ep173Harbour':'river','piye/ep173x1':'siege','ahmoseI/ep174x1':'siege','ahmoseI/ep174Foot':'river',
+  'samori/ep175Worokoro':'siege','samori/ep175Sikasso':'siege','menelikII/ep176x1':'frontier',
+  'menelikII/ep176Qedida':'night','menelikII/ep176Haro':'night','menelikII/ep176Camp':'night',
+  'nzinga/ep177Quina':'cliff','nzinga/ep177Kindonga':'river','nzinga/ep177Muxima':'siege',
   'piye/ep173x0': 'river', 'piye/ep173x2': 'river',
   'ahmoseI/ep174x0': 'river', 'ahmoseI/ep174x2': 'river', 'ahmoseI/ep174x3': 'river',
   'cuauhtemoc/ep179x0': 'river', 'cuauhtemoc/ep179x1': 'river', 'cuauhtemoc/ep179x3': 'river',

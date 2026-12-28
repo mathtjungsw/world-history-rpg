@@ -1,6 +1,6 @@
 # 세계사 열전
 
-[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [연대보기와 158~162편 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group6/) · [게르마니쿠스부터 뒤 게클랭까지](docs/history-group6.md) · [153~157편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group5/) · [혼다부터 술라까지](docs/history-group5.md) · [148~152편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group4/) · [이목부터 시마즈 요시히로까지](docs/history-group4.md) · [143~147편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group3/) · [여몽부터 왕전까지](docs/history-group3.md) · [138~142편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group2/) · [곽재우부터 장합까지](docs/history-group2.md) · [133~137편 휴대폰 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group1/) · [여섯 임무와 완독 해설](docs/history-group1.md)
+[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [아흐모세 1세 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group9/) · [피예부터 은징가 여왕까지](docs/history-group9.md) · [연대보기와 158~162편 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group6/) · [게르마니쿠스부터 뒤 게클랭까지](docs/history-group6.md) · [153~157편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group5/) · [혼다부터 술라까지](docs/history-group5.md) · [148~152편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group4/) · [이목부터 시마즈 요시히로까지](docs/history-group4.md) · [143~147편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group3/) · [여몽부터 왕전까지](docs/history-group3.md) · [138~142편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group2/) · [곽재우부터 장합까지](docs/history-group2.md) · [133~137편 휴대폰 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group1/) · [여섯 임무와 완독 해설](docs/history-group1.md)
 
 [휴대폰용 H14 전체 지도 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-h14/) · [전술 사건과 난이도 안내](docs/history-h14.md)
 
@@ -153,11 +153,11 @@
 | 170 | [바지 라오 1세](docs/bajirao.md) | 6 | 팔케드 → 자이트푸르 → 다보이 → 델리 → 보팔 → 나시르 장과의 싸움 |
 | 171 | [티푸 술탄](docs/tipu.md) | 9 | 폴릴루르 → 콜레룬 → 망갈루루 → 베드누르 → 트라방코르 → 사티아망갈람 → 수도의 첫 포위 → 말라벨리 → 세링가파탐 |
 | 172 | [우준 하산](docs/uzunAq.md) | 4 | 자한 샤의 진영 → 카라바흐 → 오틀루크벨리 → 조지아 원정 |
-| 173 | [피예](docs/piye.md) | 3 | 헤르모폴리스 → 성벽의 공성대 → 멤피스 |
-| 174 | [아흐모세 1세](docs/ahmoseI.md) | 4 | 아바리스 → 샤루헨 → 누비아 → 아타의 반란 |
-| 175 | [사모리 투레](docs/samori.md) | 4 | 칸칸 → 케니에라 → 비산두구 → 동부로의 철수 |
-| 176 | [메넬리크 2세](docs/menelikII.md) | 4 | 첼렌코 → 메켈레 → 아두와의 새벽 → 아두와의 예비대 |
-| 177 | [은징가 여왕](docs/nzinga.md) | 4 | 콴자강의 섬 → 마탐바 → 카방가 → 카방가의 패전 |
+| 173 | [피예](docs/piye.md) | 4 | 헤르모폴리스 → 성벽의 공성대 → 멤피스의 밧줄 → 멤피스 |
+| 174 | [아흐모세 1세](docs/ahmoseI.md) | 6 | 전차 곁의 발자국 → 아바리스 → 샤루헨 → 누비아 → 아타의 반란 → 테티안의 사람들 |
+| 175 | [사모리 투레](docs/samori.md) | 24 | 디알라의 나무 울타리 → 뇨소모리두구의 포위망 → 소비두 동굴의 새벽 → 냘라에 닿은 구원병 → 바낭케로 가는 상단 → 나레나 아래의 여울 → 키녠코의 밤북 → 테레의 대장간 → 워로코로의 새벽 → 세레마나의 갈림길 → 케니에라 포위 → 케니에라 → 마낭코로의 야습 → 그방쿤도의 좁은 능선 → 부레 금 산지의 추격 → 시카소 밖의 빈 자루 → 사마무룰라의 사절 → 시기리의 주둔지들 → 비산두구 → 숨베 물가의 덤불 → 디아망코의 긴 밤 → 동부로의 철수 → 누무다가의 성벽 → 드웨의 빈 야영지 |
+| 176 | [메넬리크 2세](docs/menelikII.md) | 13 | 고향을 가로막은 총 → 케디다의 밤 → 한 계곡의 두 왕 → 고사가 지킨 길목 → 왕의 북을 두고 → 다시 어두워진 들판 → 두 야영지의 불 → 돌아오지 않는 신호 → 첼렌코 → 토나의 땅 → 메켈레 → 아두와의 새벽 → 아두와의 예비대 |
+| 177 | [은징가 여왕](docs/nzinga.md) | 13 | 강 건너에 묶인 배 → 콴자강의 섬 → 사절이 도착한 날 → 사람을 세는 단위 → 벼랑 끝의 덩굴 → 마탐바 → 앙골레메 아케타의 전투 → 카방가의 패전 → 쿠음비에서 맞춘 보폭 → 일람바의 행군로 → 마상가누로 좁혀 든 길 → 오래된 요새 암바카 → 무시마 앞의 대포 세 문 |
 | 178 | [에르난 코르테스](docs/cortesC5.md) | 7 | 센틀라 → 틀락스칼라 → 셈포알라 → 슬픔의 밤 → 오툼바 → 호수의 봉쇄 → 테노치티틀란 |
 | 179 | [쿠아우테목](docs/cuauhtemoc.md) | 4 | 둑길의 방어 → 운하의 역습 → 틀라텔롤코 → 마지막 카누 |
 | 180 | [라우타로](docs/lautaro.md) | 5 | 투카펠 → 마리웨뉴 → 콘셉시온 → 페테로아 → 마타키토 |

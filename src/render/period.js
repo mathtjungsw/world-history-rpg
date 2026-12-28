@@ -76,7 +76,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     if(['cone','visor','crest'].includes(hat))hat='cap';
   }
   const cloth=ally?['#102e54','#23589a','#72bfe7']:['#561922','#a6382c','#ff9663'];
-  const skin=group==='kush'||group==='rifle'?tones.south:egypt?tones.egypt:south||key==='sundiata'?tones.south:
+  const skin=group==='kush'||group==='rifle'?tones.south:egypt?tones.egypt:south||key==='sundiata'||(key==='nzinga' && weapon!=='musket')?tones.south:
     ['coat','plate','mail'].includes(dress)?tones.light:tones.warm;
   const metal=egypt||dress==='bronze'||['baiqi','guanyiwu','pachacuti'].includes(key)?hues.bronze:
     native?['#261b25','#48352c','#a9784b']:hues.plate;

@@ -56,6 +56,8 @@ export const assumedEventYears = {
   limu: { ep148x0: -255, ep148Return: -253, ep148Decoy: -250, ep148x1: -250,
     ep148Donghu: -250, ep148x2: -244, ep148Fangcheng: -244 },
   jalal: { ep168x5: 1228 },
-  piye: { ep173x0: -725, ep173x1: -725, ep173x2: -725 },
-  ahmoseI: { ep174x0: -1535, ep174x1: -1532, ep174x2: -1531, ep174x3: -1530 }
+  piye: { ep173Opet: -725, ep173x0: -725, ep173x1: -725, ep173Queen: -725,
+    ep173Harbour: -725, ep173x2: -725, ep173Oath: -725 },
+  ahmoseI: { ep174Mother: -1540, ep174Foot: -1535, ep174x0: -1535, ep174Four: -1535,
+    ep174x1: -1532, ep174x2: -1531, ep174x3: -1530, ep174Tetian: -1529 }
 };

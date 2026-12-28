@@ -1,7 +1,5 @@
 // 두 시점의 같은 전투도 주인공이 겪은 결과와 당시 자료의 범위를 따로 적는다.
 const mohi = ['원사 권121 수부타이전','https://zh.wikisource.org/wiki/元史/卷121'];
-const stele = ['피예 승전비','https://www.attalus.org/egypt/piye.html'];
-const tomb = ['알렉산드리아 도서관 · 에바나의 아들 아흐모세 묘문','https://inscriptionslibrary.bibalex.org/presentation/monument.aspx?ins_id=13&lang=en&mon_id=2987'];
 const unam = (name,path) => ['멕시코 국립자치대 · '+name,'https://www.noticonquista.unam.mx/'+path];
 const siege = unam('틀라텔롤코 함락','amoxtli/2751/2750');
 const sea = ['멕시코 국립인류학역사연구소 · 호수의 포위전','https://www.inah.gob.mx/boletines/libro-reconstruye-el-asedio-naval-a-tenochtitlan-y-la-desaparecida-cultura-lacustre-del-centro-de-mexico'];
@@ -16,34 +14,6 @@ export const worldOutcomes = {
   'batu/ep167x5': [
     '바투는 다리를 놓고 싸우다 휘하 장수와 병사들을 잃었지만 몽골군은 강을 건너 헝가리군을 물리쳤다.',
     '『원사』는 바투가 뒤늦게야 하류에서 도하한 수부타이의 공을 인정했다고 전한다.',mohi
-  ],
-  'piye/ep173x0': [
-    '피예의 승전비에 따르면 먼저 보낸 군대가 강과 둑을 장악했지만 적장은 헤르모폴리스 안으로 들어갔다.',
-    '피예는 직접 성 남서쪽에 진을 치고 포위망을 좁혔다.',stele
-  ],
-  'piye/ep173x1': [
-    '쿠시군이 성벽 앞에 흙을 쌓아 올리고 높은 곳에서 공격하자 성 안에서 사절이 나왔다.',
-    '승전비에는 헤르모폴리스의 왕이 피예 앞에 나아가 금은과 보석을 바쳤다고 적혀 있다.',stele
-  ],
-  'piye/ep173x2': [
-    '피예의 군대가 항구에 매인 배들을 거두고 강 쪽에서 멤피스로 들어갔다.',
-    '승전비는 함락 소식을 들은 인근 성들이 잇달아 문을 열었다고 전한다.',stele
-  ],
-  'ahmoseI/ep174x0': [
-    '이집트군은 물길에서도 싸운 끝에 힉소스의 거점 아바리스를 점령했다.',
-    '참전한 수군 장교는 묘문에 자신이 왕에게서 포로를 노예로 받은 일까지 남겼다.',tomb
-  ],
-  'ahmoseI/ep174x1': [
-    '참전 장교의 묘문에 따르면 이집트군은 샤루헨을 삼 년 동안 포위한 끝에 함락했다.',
-    '파라오는 이후 군대의 방향을 남쪽으로 돌렸다.',tomb
-  ],
-  'ahmoseI/ep174x2': [
-    '파라오와 같은 이름을 가진 장교 아흐모세는 나일강을 거슬러 올라가 누비아군과 싸운 일을 기록했다.',
-    '왕은 포로들을 데리고 돌아왔고 장교는 전공을 인정받아 금을 받았다.',tomb
-  ],
-  'ahmoseI/ep174x3': [
-    '파라오의 군대는 물가에서 아타를 생포했다.',
-    '전투에 참가한 아흐모세의 묘문에는 그가 아타의 배에서 병사 둘을 사로잡고 고향 땅을 상으로 받았다고 적혀 있다.',tomb
   ],
   'cortesC5/ep178x0': [
     '코르테스의 원정대는 센틀라에서 마야군을 물리쳤다.',
