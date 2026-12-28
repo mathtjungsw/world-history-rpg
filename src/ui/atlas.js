@@ -360,36 +360,132 @@ function arrangeTimeline(chronicles, scale) {
   return { names, years, height: Math.max(years.at(-1).y, names.at(-1).y + LABEL, ...names.map(n=>n.top+n.life)) };
 }
 
-export function showTimeline(root, chronicles, pick) {
-  const { names, years, height } = layoutTimeline(chronicles);
-  const sheet = document.createElement('div');
-  sheet.className = 'timeline';
-  sheet.style.height = `${height + 12}px`;
-  const leads = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  leads.append(...names.map(({ lane, top, x, y }) => {
-    const lead = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-    lead.setAttribute('points', [[lane + BAR, top + 1], [x - LEAD + 2, top + 1], [x, y + LABEL / 2]].map(([a, b]) => `${AXIS + a},${b}`).join(' '));
-    return lead;
+const centuryLabel = key => key < 0 ? '기원전 ' + -key + '세기' : (key + 1) + '세기';
+
+// 같은 세로줄을 전체 생애에 한 번 배정한다. 100년 경계에서만 잘라 놓아야
+// 한 세기를 접어도 다음 세기의 선이 좌우로 이동하지 않는다.
+export function spanCenturies(chronicles) {
+  if (!chronicles.length) return [];
+  const {names,years} = layoutTimeline(chronicles,1);
+  const start = years[0].year / 100;
+  const last = Math.max(...names.map(p => Math.floor(yearIndex(p.time.end)/100)));
+  const groups = Array.from({length:last-start+1},(_,i)=>({
+    key:start+i,label:centuryLabel(start+i),people:[],
   }));
-  sheet.append(...years.map(({ year, y }) => {
-    const line = document.createElement('p');
-    const text = document.createElement('span');
-    text.textContent = yearName(year);
-    line.style.top = `${y}px`;
-    line.append(text);
-    return line;
-  }), leads, ...names.flatMap(({ one, time, x, y, w, h, lane, top, life }) => {
-    const bar = document.createElement('i');
-    bar.className = time.kind;
-    bar.setAttribute('aria-hidden','true');
-    Object.assign(bar.style, { width: `${BAR}px`, left: `${AXIS + lane}px`, top: `${top}px`, height: `${life}px` });
-    const button = makeName(one, { x: AXIS + x, y, w, h }, pick);
-    button.dataset.time = time.kind;
-    button.title = [one.name,lifeLabel(one),assumptionLabel(one)].filter(Boolean).join(' · ');
-    button.setAttribute('aria-label',button.title);
-    return [bar,button];
-  }));
-  root.replaceChildren(sheet);
+  for (const {one,time,lane} of names) {
+    const firstYear = yearIndex(time.start), lastYear = yearIndex(time.end);
+    const from = Math.floor(firstYear / 100), to = Math.floor(lastYear / 100);
+    for (let key=from; key<=to; key++) {
+      const begin = Math.max(0,firstYear-key*100);
+      const end = Math.min(100,lastYear+1-key*100);
+      groups[key-start].people.push({one,time,lane:lane/LANE,begin,end,from,to});
+    }
+  }
+  return groups;
+}
+
+function spanName(person,pick) {
+  const {one,time,from,to,begin,end} = person;
+  const button = textNode('button','','span-person');
+  button.dataset.id = one.id;
+  button.dataset.time = time.kind;
+  const dates = time.kind==='assumed' ? yearName(yearIndex(time.start))+' 출생으로 가정' : one.years;
+  button.title = [one.name,lifeLabel(one),assumptionLabel(one)].filter(Boolean).join(' · ');
+  button.append(textNode('strong',one.name),textNode('span',dates));
+  if (from !== to) button.append(textNode('small',centuryLabel(from)+' → '+centuryLabel(to)));
+  if (time.kind==='assumed') button.append(textNode('small',lifeLabel(one)+' · 게임상 가정'));
+  else if (time.kind==='estimated') button.append(textNode('small','추정'));
+  const track = textNode('span','','span-track');
+  track.setAttribute('aria-hidden','true');
+  const mark = textNode('i','',time.kind);
+  mark.style.left = begin+'%';
+  mark.style.width = (end-begin)+'%';
+  track.append(mark);
+  button.append(track);
+  button.onclick = () => pick(one,button);
+  return button;
+}
+
+function showTimeline(content,chronicles,open,state,jumpOptions) {
+  const groups = spanCenturies(chronicles);
+  const sheet = textNode('div','','timeline');
+  const summary = textNode('div','','century-summary');
+  const all = textNode('button','','century-all');
+  const keys = state.spans;
+  const lanes = Math.max(1,...groups.flatMap(g=>g.people.map(p=>p.lane+1)));
+  sheet.style.setProperty('--lanes',lanes);
+  summary.append(textNode('span','두 세기에 살면 양쪽에 표시'),all);
+  const rows = groups.map(({key,label,people}) => {
+    const row = textNode('section','','span-century');
+    row.dataset.century = key;
+    const axis = textNode('div','','span-lanes');
+    axis.setAttribute('aria-hidden','true');
+    for (const {one,time,lane,begin,end} of people) {
+      const line = textNode('i','',time.kind);
+      line.dataset.person = one.id;
+      Object.assign(line.style,{left:(100*lane/lanes)+'%',top:begin+'%',height:(end-begin)+'%'});
+      axis.append(line);
+    }
+    const head = textNode('button','','span-head');
+    const years = yearName(key*100).replace('년','')+'~'+yearName(key*100+99).replace('기원전 ','');
+    const title = textNode('strong',label);
+    title.append(textNode('small',years));
+    head.append(title,textNode('span',people.length+'명'));
+    const grid = textNode('div','','span-grid');
+    grid.id = 'span-' + key;
+    head.setAttribute('aria-controls',grid.id);
+    head.disabled = !people.length;
+    row.append(axis,head,grid);
+    sheet.append(row);
+    function expand(on) {
+      on = on && !!people.length;
+      if (on && !grid.childElementCount) grid.append(...people.map(p=>spanName(p,open)));
+      if (on) keys.add(key); else keys.delete(key);
+      head.setAttribute('aria-expanded',String(on));
+      grid.hidden = !on;
+    }
+    head.onclick = () => {
+      const top = head.getBoundingClientRect().top;
+      expand(grid.hidden);
+      update();
+      // 다른 세기를 열면 위에 펼쳐 둔 세기의 높이도 바뀔 수 있다.
+      const panel = content.closest('#title');
+      panel.scrollTop += head.getBoundingClientRect().top - Math.max(76,top);
+      if (!grid.hidden && top > innerHeight-175) head.scrollIntoView({block:'start'});
+    };
+    expand(keys.has(key));
+    const go = () => {
+      expand(true);
+      update();
+      head.scrollIntoView({block:'start'});
+    };
+    return {key,label,expand,go,people};
+  });
+  function update() {
+    // 접힌 구간끼리, 펼친 구간끼리 같은 100년 길이를 공유한다.
+    sheet.style.gridTemplateRows = rows.map(r=>keys.has(r.key)?'1fr':'auto').join(' ');
+    all.textContent = keys.size ? '모두 접기' : '모두 펼치기';
+  }
+  all.onclick = () => {
+    const on = !keys.size;
+    rows.forEach(r=>r.expand(on));
+    update();
+  };
+  let active = [];
+  function highlight(id) {
+    active.forEach(node=>node.classList.remove('trace'));
+    active = id ? [...sheet.querySelectorAll('[data-person="'+id+'"],[data-id="'+id+'"]')] : [];
+    active.forEach(node=>node.classList.add('trace'));
+  }
+  sheet.addEventListener('focusin',e=>highlight(e.target.dataset.id));
+  sheet.addEventListener('focusout',()=>highlight(null));
+  sheet.onpointerover = e=>{
+    if (e.pointerType==='mouse') highlight(e.target.closest('[data-id]')?.dataset.id);
+  };
+  sheet.onpointerleave = ()=>highlight(sheet.contains(document.activeElement) && document.activeElement.dataset.id);
+  update();
+  content.replaceChildren(summary,sheet);
+  jumpOptions(rows.filter(r=>r.people.length));
 }
 
 // 세기는 기원전 1년과 서기 1년 사이를 경계로 나눈다. 출생 시점을 한 번만 센다.
@@ -400,7 +496,7 @@ export function centuryGroups(chronicles) {
   for (const person of byBirth) {
     const key = Math.floor(yearIndex(person.time.start) / 100);
     if (!groups.has(key)) groups.set(key, {
-      key, label:key < 0 ? '기원전 ' + -key + '세기' : (key + 1) + '세기', people:[],
+      key, label:centuryLabel(key), people:[],
     });
     groups.get(key).people.push(person);
   }
@@ -437,12 +533,14 @@ export function showYears(root, chronicles, pick, state, seen) {
   const scaled = textNode('button','비율대로');
   const jump = textNode('select','','era-jump');
   jump.setAttribute('aria-label','연대 이동');
-  tools.append(jump,simple,scaled);
+  tools.append(jump,scaled,simple);
   const content = textNode('div','','years-body');
   root.replaceChildren(tools,content);
 
-  function open(one) {
-    const button = content.querySelector('[data-id="'+one.id+'"]');
+  function open(one,button) {
+    button ??= content.querySelector('[data-id="'+one.id+'"]');
+    if (state.scaled) state.century = Number(button.closest('[data-century]').dataset.century);
+    else if (state.selected!==one.id) delete state.century;
     state.selected = one.id;
     state.offset = button.getBoundingClientRect().top;
     pick(one);
@@ -465,6 +563,7 @@ export function showYears(root, chronicles, pick, state, seen) {
     const update = () => { all.textContent = state.expanded.size ? '모두 접기' : '모두 펼치기'; };
     const targets = groups.map(({key,label,people}) => {
       const head = textNode('button','','century-head');
+      head.dataset.century = key;
       const meter = textNode('span','','century-meter');
       meter.style.setProperty('--share',100 * people.length / most + '%');
       meter.setAttribute('aria-hidden','true');
@@ -502,14 +601,21 @@ export function showYears(root, chronicles, pick, state, seen) {
   }
   function render() {
     panel.querySelector('#title-note').textContent = state.scaled
-      ? '금색 실선은 생애, 금색 점선은 추정, 청록 점선은 게임상 가정이에요. 사망 연도 미상은 마지막 활동까지만 표시해요.'
+      ? '세기를 누르면 그때 살았던 인물이 보여요. 이름 아래 막대는 그 세기에 살았던 기간이에요. 금색 점선은 추정, 청록 점선은 게임상 가정이에요. 사망 연도 미상은 마지막 활동까지만 표시해요.'
       : '태어난 세기를 눌러 인물을 펼쳐 보세요.';
     simple.setAttribute('aria-pressed',String(!state.scaled));
     scaled.setAttribute('aria-pressed',String(state.scaled));
     if (!state.scaled) return compact();
-    showTimeline(content,chronicles,open);
-    const years = content.querySelectorAll('.timeline > p > span');
-    jumpOptions([...years].map((el,key)=>({key,label:el.textContent,go:()=>el.scrollIntoView({block:'center'})})));
+    showTimeline(content,chronicles,open,state,jumpOptions);
+  }
+  const birthKey = id => groups.find(g=>g.people.some(p=>p.one.id===id))?.key;
+  function showPerson(id) {
+    const birth = birthKey(id);
+    if (birth==null) return;
+    if (!state.scaled) return state.expanded.add(birth);
+    const previous = state.selected===id ? state.century : undefined;
+    state.century = previous ?? birth;
+    state.spans.add(state.century);
   }
   function changeView(next) {
     if (next === state.scaled) return;
@@ -518,21 +624,34 @@ export function showYears(root, chronicles, pick, state, seen) {
       const box = b.getBoundingClientRect();
       return box.width && box.top >= top && box.top < innerHeight;
     };
-    const selected = content.querySelector('[data-id="'+state.selected+'"]');
+    const selected = yearButton(content,state.selected,state);
     const visible = selected && inView(selected) ? selected : [...content.querySelectorAll('button[data-id]')].find(inView);
-    const firstGroup = !visible && next ? [...content.querySelectorAll('.century-head')].findIndex(inView) : -1;
-    const anchor = visible?.dataset.id ?? groups[firstGroup]?.people[0].one.id;
-    if (anchor && !next) state.expanded.add(groups.find(g=>g.people.some(p=>p.one.id===anchor)).key);
+    const section = [...content.querySelectorAll('.span-head,.century-head')].find(inView);
+    const key = section?.closest('[data-century]')?.dataset.century;
+    const anchor = visible?.dataset.id;
+    if (visible && state.scaled) {
+      state.selected = anchor;
+      state.century = Number(visible.closest('[data-century]').dataset.century);
+    }
     state.scaled = next;
+    if (anchor) showPerson(anchor);
     render();
-    if (anchor) content.querySelector('[data-id="'+anchor+'"]').scrollIntoView({block:'center'});
+    const target = anchor ? yearButton(content,anchor,state) :
+      key!=null && content.querySelector('.span-century[data-century="'+key+'"] .span-head,.century-head[data-century="'+key+'"]');
+    if (target) target.scrollIntoView({block:anchor?'center':'start'});
     else panel.scrollTop = 0;
   }
   simple.onclick = () => changeView(false);
   scaled.onclick = () => changeView(true);
-  if (seen && !state.scaled) {
-    const group = groups.find(g=>g.people.some(p=>p.one.id===seen));
-    if (group) state.expanded.add(group.key);
-  }
+  if (seen) showPerson(seen);
   render();
+}
+
+// 같은 인물이 여러 세기에 걸쳐 있을 때 선택했던 세기의 이름을 우선한다.
+export function yearButton(root,id,state) {
+  if (!id) return null;
+  const name = '[data-id="'+CSS.escape(id)+'"]';
+  const section = state.scaled && state.century!=null
+    ? root.querySelector('[data-century="'+state.century+'"]') : null;
+  return section?.querySelector(name) ?? root.querySelector(name);
 }

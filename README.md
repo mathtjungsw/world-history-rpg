@@ -1,6 +1,6 @@
 # 세계사 열전
 
-[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [아흐모세 1세 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group9/) · [피예부터 은징가 여왕까지](docs/history-group9.md) · [연대보기와 158~162편 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group6/) · [게르마니쿠스부터 뒤 게클랭까지](docs/history-group6.md) · [153~157편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group5/) · [혼다부터 술라까지](docs/history-group5.md) · [148~152편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group4/) · [이목부터 시마즈 요시히로까지](docs/history-group4.md) · [143~147편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group3/) · [여몽부터 왕전까지](docs/history-group3.md) · [138~142편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group2/) · [곽재우부터 장합까지](docs/history-group2.md) · [133~137편 휴대폰 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group1/) · [여섯 임무와 완독 해설](docs/history-group1.md)
+[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [두 세기에 걸친 인물 보기](https://mathtjungsw.github.io/world-history-rpg/docs/ui-centuries/) · [아흐모세 1세 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group9/) · [피예부터 은징가 여왕까지](docs/history-group9.md) · [연대보기와 158~162편 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group6/) · [게르마니쿠스부터 뒤 게클랭까지](docs/history-group6.md) · [153~157편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group5/) · [혼다부터 술라까지](docs/history-group5.md) · [148~152편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group4/) · [이목부터 시마즈 요시히로까지](docs/history-group4.md) · [143~147편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group3/) · [여몽부터 왕전까지](docs/history-group3.md) · [138~142편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group2/) · [곽재우부터 장합까지](docs/history-group2.md) · [133~137편 휴대폰 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group1/) · [여섯 임무와 완독 해설](docs/history-group1.md)
 
 [휴대폰용 H14 전체 지도 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-h14/) · [전술 사건과 난이도 안내](docs/history-h14.md)
 
@@ -324,7 +324,9 @@
 - 장수는 공격, 책략, 반격으로 경험치를 얻고 300이 되면 레벨이 오른다. 레벨이 낮은 적에게서는 적게 얻는다. 전투에 져도 얻은 경험치는 남으니, 이기지 못하면 힘을 길러 다시 싸운다.
 - 병과는 보병, 창병, 기병, 궁병, 궁기병, 총병, 포병, 책략가, 치료사, 코끼리, 전차다. 보병은 기병에게, 기병은 궁병에게, 궁병은 보병에게 강하다. 책략가와 치료사는 상성이 없고 책략이 한 칸 더 멀리 닿는다. 궁기병은 말을 달리며 두 칸 떨어진 적까지 쏜다. 보병에게 강하고 기병에게 약하며 산에 들어가지 못한다. 코끼리는 병력이 많고 기병에게 강하지만 궁병에게 약하며, 산과 강에 들어가지 못한다. 창병은 보병과 기병에게 강하지만 느리고, 궁병과 궁기병, 코끼리에게 약하다. 총병은 두 칸, 포병은 세 칸 떨어진 적까지 쏜다. 총병은 보병과 창병, 궁병, 코끼리에게, 포병은 거기에 총병까지 강하지만, 둘 다 기병에게 약하다. 포병은 느리고 산과 강에 들어가지 못한다.
 - 바다에서는 모두 배를 탄다. 판옥선은 두 칸 떨어진 적도 대포로 치고, 거북선은 바로 옆에서 싸운다. 거북선은 세키부네에, 세키부네는 판옥선에, 판옥선은 아타케부네에 강하다. 지중해에서는 빠른 삼단노선이 오단노선에 강하고, 오단노선은 투석기로 두 칸 떨어진 배까지 친다. 거센 물살 위에서는 느려지고 더 크게 다친다.
-- 열전을 고를 때 위쪽 버튼으로 목록보기, 사건 연표, 지도보기, 연대보기를 바꾼다. 지도에서는 지역을 누르면 지도가 커지고 인물 이름이 나온다. 이름을 누르면 자세한 내용이 나온다. 연대보기의 ‘간단히’에서 세기를 누르면 이름과 생몰년을 펼치거나 접는다. 여러 세기를 함께 볼 수 있고 연대 이동으로 원하는 세기를 바로 펼친다. 생년을 모를 때는 게임상 가정을 표시한다. ‘비율대로’에서 금색 실선은 생애, 금색 점선은 추정이 포함된 생애, 청록 점선은 게임상 가정한 구간이다. 사망 연도 미상은 마지막 활동까지만 표시한다.
+- 열전을 고를 때 위쪽 버튼으로 목록보기, 사건 연표, 지도보기, 연대보기를 바꾼다. 지도에서는 지역을 누르면 지도가 커지고 인물 이름이 나온다. 이름을 누르면 자세한 내용이 나온다.
+- 연대보기는 ‘비율대로’에서 시작한다. 접으면 왼쪽 생애선과 세기별 인원만 남는다. 세기를 하나 이상 누르면 그 시기에 살았던 사람의 이름과 생몰년, 해당 세기에 살았던 기간이 나온다. 표트르 대제처럼 두 세기에 걸쳐 살았으면 양쪽에 각각 한 번 센다. ‘간단히’는 태어난 세기에 한 번만 센다.
+- 같은 세기의 길이는 펼친 구간끼리, 접은 구간끼리 각각 같다. 금색 실선은 생애, 금색 점선은 추정이 포함된 생애, 청록 점선은 게임상 가정이다. 사망 연도 미상은 마지막 활동까지만 표시한다. 인물 소개에서 돌아오면 선택했던 세기의 이름으로 복귀한다.
 - 열전 소개에서 생년 미상인 주인공의 기준 나이를 볼 수 있다. 사건 자료가 연결된 장면과 출전 명단은 당시 나이·역할·시기·장소를 보여 준다. ‘지도 · 연표’에서 가정 이유와 자료를 확인한다. [H4 적용 범위와 계산 방법](docs/history-h4.md)
 - 열전을 끝까지 보면 그 열전의 주인공을 레벨 1로 얻는다. 얻은 장수는 다른 열전의 전투에 선택 장수로 데려가거나, 끝낸 열전의 전투를 골라 다시 하며 키울 수 있다.
 - 처음 화면의 ‘장수 도감’에 내 장수와 만나 본 장수가 모인다. 내 장수는 색이 있고, 우리 편으로 싸워 봤거나 적으로 만난 장수, 이야기에서 만난 사람은 회색으로 나오며 어떻게 만났는지 적혀 있다. 누르면 어떤 인물인지 짧은 소개와 능력치, 병과, 싸운 전투, 남긴 말이 나온다.
@@ -339,7 +341,7 @@
 - 첫 화면에서 최근 진행을 이어 하거나 초상화를 눌러 인물 소개를 연다. 최근 인물과 즐겨찾기를 먼저 표시하고 남은 칸은 추천 인물로 채운다.
 - 목록에서 이름·지역·시대 설명을 검색하고 지역, 출생 연도 구간, 상태를 조합해 좁힐 수 있다. 추가순, 이름순, 시대순, 전투가 짧은 순과 긴 순으로 정렬한다. 시대순과 시대 필터는 출생 연도(추정치 포함)를 따르며 출생 미상은 게임에서 정한 나이를 기준으로 삼는다.
 - 별표를 누른 인물은 상태 필터의 즐겨찾기에서 다시 찾는다. 별표는 해당 브라우저의 설정으로 저장하며 진행 백업 파일에는 포함하지 않는다.
-- 진행 막대는 현재 이야기에서 이긴 전투 수를 나타낸다. 진행 중인 재도전은 완료 이력과 별도로 표시한다. 연대보기에서 연도를 선택하면 해당 구간으로 이동한다.
+- 진행 막대는 현재 이야기에서 이긴 전투 수를 나타낸다. 진행 중인 재도전은 완료 이력과 별도로 표시한다. 연대보기에서 연대 이동으로 세기를 선택하면 해당 구간을 펼치고 이동한다.
 
 - 장수 도감에서 이름·열전·병과로 검색하고 열전순과 이름순으로 정렬한다. 장수 분류에는 레벨 높은 순도 있다. 등록 인물 수와 주인공 영입 진행률은 별개다. 미영입에서 주인공을 누르면 열전 소개로 이동한다. 내 장수 상세 화면에서는 다음 레벨까지 남은 경험치를 확인한다.
 
