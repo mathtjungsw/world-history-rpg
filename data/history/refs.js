@@ -341,5 +341,9 @@ export const references = {
   "tuobatao": [
     "위수 『위서』 세조기",
     "https://zh.wikisource.org/wiki/魏書/卷4上"
+  ],
+  "licunxu": [
+    "설거정 『구오대사』 장종기",
+    "https://zh.wikisource.org/wiki/舊五代史/卷27"
   ]
 };

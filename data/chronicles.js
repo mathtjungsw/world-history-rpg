@@ -185,6 +185,7 @@ import { steps as bayinnaungSteps } from './scenario-bayinnaung.js';
 import { steps as ismailSteps } from './scenario-ismail.js';
 import { steps as shershahSteps } from './scenario-shershah.js';
 import { steps as tuobataoSteps } from './scenario-tuobatao.js';
+import { steps as licunxuSteps } from './scenario-licunxu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1353,6 +1354,18 @@ export const chronicles = [
     note: '말머리에 에워싸인 소년 황제가 새 글자 천 자를 만들고도 ‘그친다’는 글자 하나는 비워 두는 이야기. 태무제가 몸소 싸우거나 현장에서 이끈 싸움만 전투로 담았다. 『위서』를 뼈대로 삼고 남쪽의 『송서』와 『자치통감』으로 견주었다. 싸움과 명령에 휩쓸려 죽은 사람들의 기록도 빼지 않았다. 유연을 뒤쫓은 443년의 결과처럼 『위서』 안에서도 엇갈리는 일은 이설로 두었다. 글자책을 든 하로를 비롯한 다섯 사람은 게임을 위해 지었다.',
     saveKey: 'yeoljeon-tuobatao',
     steps: tuobataoSteps,
+  },
+  {
+    id: 'licunxu', name: '이존욱',
+    years: '885~926년', life: [885, 926],
+    home: { name: '진양', lon: 112.5, lat: 37.75, region: 'china' },
+    era: '당나라가 무너진 뒤의 오대, 10세기 초',
+    place: '진양과 노주, 하북의 유주와 진주, 황하의 나루들',
+    about: '노래를 지으며 황하 가에서 열다섯 해를 싸워 후당을 세운 장종.',
+    side: 'hedong',
+    note: '다섯 살 아이가 술자리에서 「백년가」를 듣고, 스무 해 뒤 같은 언덕으로 돌아오는 이야기. 장종이 몸소 싸우거나 현장에서 이끈 싸움만 전투로 담았다. 『구오대사』 장종기를 뼈대로 삼고 『자치통감』과 『신오대사』로 견주었다. 화살 세 대의 유언은 전해지는 이야기로 따로 표시했다. 둑이 터져 물에 잠긴 마을과 굶주린 군사들의 기록도 빼지 않았다. 박판 치는 아록을 비롯한 다섯 사람은 게임을 위해 지었다.',
+    saveKey: 'yeoljeon-licunxu',
+    steps: licunxuSteps,
   },
 ];
 

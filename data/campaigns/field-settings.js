@@ -252,6 +252,7 @@ export const fieldSettings = {
   'tuobatao/yunzhong':[108], 'tuobatao/solstice':[140], 'tuobatao/tongwan':[108], 'tuobatao/lishui':[115], 'tuobatao/chungu':[108],
   'tuobatao/helong':[115], 'tuobatao/hugu':[115], 'tuobatao/bailong':[90], 'tuobatao/guzang':[108], 'tuobatao/egen':[80],
   'tuobatao/fenqu':[140], 'tuobatao/xuanhu':[115], 'tuobatao/huatai':[108], 'tuobatao/xuyi':[155],
+  'licunxu/sanchui':[140], 'licunxu/baixiang':[115], 'licunxu/weizhou':[115], 'licunxu/pingyang':[140], 'licunxu/youzhou':[140], 'licunxu/weixian':[140], 'licunxu/qingping':[100], 'licunxu/yuancheng':[100], 'licunxu/liyang':[108], 'licunxu/yangliu':[80], 'licunxu/midriver':[125], 'licunxu/dikeRing':[80], 'licunxu/huliu':[108], 'licunxu/desheng':[115], 'licunxu/panzhang':[155], 'licunxu/henan':[108], 'licunxu/qicheng':[90], 'licunxu/zhenzhou':[100], 'licunxu/xincheng':[70], 'licunxu/wangdu':[108], 'licunxu/yangliuDitch':[140], 'licunxu/zhongdu':[100], 'licunxu/xingjiao':[115],
   // 4단계 네 번째 묶음. 별도 재현 없이 본편 순서로 연속 육성.
   'limu/ep148Decoy':[108],
   'limu/ep148x1':[116],
