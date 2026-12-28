@@ -2,6 +2,7 @@
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  gwakjaeu:'frontier', giryong:'frontier', eungha:'frontier', sunjian:'frontier', zhanghe:'frontier',
   kimjong:'frontier', ansiLord:'frontier', heukchi:'frontier', daejo:'frontier', sinrip:'frontier',
   thutmose:'nile', ramesses:'nile', ahmoseI:'nile', piye:'kush',
   itzcoatl:'mexico', cuauhtemoc:'mexico', cortesC5:'expedition',
@@ -94,7 +95,9 @@ export function equipment(campaign,step,u,own){
   if(!weapon)return null;
   const nation=u.officer==='zieten'?'prussia':u.side;
   const napoleonic=lineBattles.has(book);
-  const label=group==='frontier' && weapon==='musket' ? '화승식 조총' : labels[weapon];
+  const label=group==='frontier' && weapon==='musket' ? '화승식 조총' :
+    group==='frontier' && u.type==='horsearcher' ? '말 위에서 쏘는 활' :
+    group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect:effects[weapon],
     ...(group==='frontier' && {chapter:step})};
 }

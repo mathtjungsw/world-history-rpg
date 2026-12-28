@@ -102,7 +102,11 @@ test('H14 · 구버전과 새 편성의 맵·적 전력·명단을 각각 복구
     const old=createBattle(d.priorField,officers);
     const fresh=createBattle(d,officers);
     const allies=s=>s.start.filter(u=>getUnit(s,u.id).side===s.sides[0]);
-    assert.deepEqual(allies(old),allies(fresh),key);
+    // 기강은 의병이 타는 배만 누선에서 쾌선으로 바뀌었다. 명단·병력·레벨을 그대로 검증한다.
+    if(key==='gwakjaeu/ep138x0') {
+      assert.ok(allies(old).every(u=>u.type==='nuseon'));
+      assert.deepEqual(allies(old).map(u=>({...u,type:'kwaeseon'})),allies(fresh),key);
+    } else assert.deepEqual(allies(old),allies(fresh),key);
     assert.deepEqual(old.win,fresh.win,key);
     assert.deepEqual(old.lose,fresh.lose,key);
     for(const initial of [old,fresh]){

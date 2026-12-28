@@ -1,5 +1,7 @@
+import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  ...secondReferences,
   "gangisik": [
     "한국민족문화대백과사전 · 강이식",
     "https://encykorea.aks.ac.kr/Article/E0001350"
@@ -259,26 +261,6 @@ export const references = {
   "sinrip": [
     "한국민족문화대백과사전 · 신립",
     "https://encykorea.aks.ac.kr/Article/E0032901"
-  ],
-  "gwakjaeu": [
-    "위키백과 · 곽재우",
-    "https://en.wikipedia.org/wiki/Gwak_Jae-u"
-  ],
-  "giryong": [
-    "위키백과 · 정기룡",
-    "https://en.wikipedia.org/wiki/Jeong_Gi-ryong"
-  ],
-  "eungha": [
-    "한국민족문화대백과사전 · 김응하",
-    "https://encykorea.aks.ac.kr/Article/E0010157"
-  ],
-  "sunjian": [
-    "위키백과 · 손견",
-    "https://en.wikipedia.org/wiki/Sun_Jian"
-  ],
-  "zhanghe": [
-    "위키백과 · 장합",
-    "https://en.wikipedia.org/wiki/Zhang_He"
   ],
   "lvmeng": [
     "위키백과 · 여몽",

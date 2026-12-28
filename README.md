@@ -1,6 +1,6 @@
 # 세계사 열전
 
-[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [133~137편 휴대폰 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group1/) · [여섯 임무와 완독 해설](docs/history-group1.md)
+[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [138~142편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group2/) · [곽재우부터 장합까지](docs/history-group2.md) · [133~137편 휴대폰 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group1/) · [여섯 임무와 완독 해설](docs/history-group1.md)
 
 [휴대폰용 H14 전체 지도 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-h14/) · [전술 사건과 난이도 안내](docs/history-h14.md)
 
@@ -163,6 +163,7 @@
 | 180 | [라우타로](docs/lautaro.md) | 5 | 투카펠 → 마리웨뉴 → 콘셉시온 → 페테로아 → 마타키토 |
 | 181 | [응우옌후에](docs/quangTrung.md) | 6 | 푸옌 → 락검과 쏘아이뭇 → 푸쑤언 → 탕롱으로 → 하호이 → 응옥호이 |
 | 182 | [알라웅파야](docs/alaung.md) | 9 | 무쏘보 → 아바 → 프롬 → 다곤 → 시리암 → 페구 → 마니푸르 → 테나세림 → 아유타야 |
+| 183 | [이스마일 1세](docs/ismail.md) | 15 | 만타시의 요새 → 쿠라강 → 자바니 → 바쿠 → 샤루르 → 하마단 → 굴이한단 → 피루즈쿠 → 우스타 → 야즈드 → 하르푸트 → 데르벤트 → 메르브 성문 → 마흐무디 → 찰디란 |
 
 ## 제72편 도쿠가와 이에야스
 

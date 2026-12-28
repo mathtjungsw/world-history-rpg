@@ -1016,7 +1016,7 @@ function ismailHead(p) {
   face(p);
   ismailMoustache(p);
   // 열두 주름을 잡은 붉은 막대
-  p.paint(shape([[41, 10], [43, -21], [53, -21], [56, 9]], { round: 0.3 }), INK.rome, { tone: 0.8, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.2 : 0.3) }).paint(ellipse(48, -21, 5, 2), INK.rome, { tone: 1.4 });
+  p.paint(shape([[41, 10], [43, -13], [53, -13], [56, 9]], { round: 0.3 }), INK.rome, { tone: 0.8, detail: (x) => (Math.floor(x) % 4 === 0 ? -1.2 : 0.3) }).paint(ellipse(48, -13, 5, 2), INK.rome, { tone: 1.4 });
   p.paint(curve([[60, 14], [60, 2], [65, -8], [74, -14], [84, -12], [76, -6], [71, 2], [67, 13]]), INK.snow, { tone: 0.9, detail: plumeLine });
   p.paint(curve([[24, 29], [21, 18], [28, 8], [44, 4], [61, 6], [72, 14], [74, 25], [60, 24], [44, 27]]), INK.snow, { tone: 0.6, detail: (x, y) => { const t = y * 1.1 + Math.abs(x - 50) * 0.42; return ((t % 5.4) + 5.4) % 5.4 < 1.1 ? -1.5 : 0.2; } });
   p.paint(limb(27, 23, 1.7, 62, 9, 1.7), INK.rome, { tone: 0.8 });
@@ -1041,6 +1041,10 @@ function ismailHero(p, team) {
   const [x, y] = drawnBow(p, 81, 32, -12, { wood: INK.leather, tips: INK.bronze });
   p.paint(limb(36, 44, 4.6, x, y, 3.8), team, { tone: 0.2 }).paint(ellipse(x, y, 3.4, 3.2), INK.pale, { tone: 0.4 });
   p.paint(limb(53, 44, 4.4, 76, 34, 3.6), team, { tone: 0.6 }).paint(limb(68, 37.4, 3.8, 73, 35.2, 3.7), INK.steel, { tone: 0.9 }).paint(ellipse(80, 33, 3.4, 3.3), INK.pale, { tone: 0.5 });
+  // 팔 앞으로 나온 콧수염
+  p.place(0.66, 9, 11);
+  ismailMoustache(p);
+  p.place();
 }
 
 // ---- 잔 다르크: 투구를 쓰지 않은 짧은 검은 머리, 흰 갑옷과 금빛 겉옷, 백합을 뿌린 흰 깃발, 검은 말

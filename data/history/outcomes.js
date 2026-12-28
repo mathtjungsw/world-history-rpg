@@ -1,3 +1,4 @@
+import { secondOutcomes } from './group2.js';
 import { koreaOutcomes } from './outcomes-korea.js';
 import { eastOutcomes } from './outcomes-east.js';
 import { westOutcomes } from './outcomes-west.js';
@@ -7,5 +8,6 @@ import { ismailOutcomes } from './group-ismail.js';
 
 // 본편 열전 ID/전투 단계 ID → [해당 국면의 실제 결과, 영향, [자료명, URL]]
 export const outcomes = {
+  ...secondOutcomes,
   ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes
 };

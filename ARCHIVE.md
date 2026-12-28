@@ -13,6 +13,10 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계에서 보존한 화왕산성
+
+[곽재우](docs/gwakjaeu.md)의 화왕산성 `ep138x2`는 본편에서 수비와 일본군의 통과를 읽는다. 공격을 가정했던 성벽 공방은 같은 저장 번호를 쓰는 가상 재현으로 보존한다. 구판에서 진행하던 공방을 이어서 마칠 수 있다.
+
 ## 이에야스 편에서 다시 쓴 지도
 
 마루네(marune)는 공격 측으로 전환했다. 미카타가하라(mikata)는 적의 위치와 하마마쓰 귀환 지점을, 다카텐진(takatenjin)은 산성 지도를 가져왔다. 원본은 그대로 두고 data/battles/ieyasu.js에서 진영과 편성, 성문, 대화를 별도로 구성한다.

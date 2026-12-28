@@ -19,7 +19,7 @@ export const SHIRVAN = 'muhammadUIS healerIS bayramIS abdiIS abdalIS hunterIS sc
 export const HAMADAN = 'mansurIS healerIS muhammadUIS abdalIS bayramIS scribeIS abdiIS saruAliIS husaynLalaIS hunterIS khadimIS';
 export const FORTS = 'abdiIS healerIS bayramIS minerIS husaynLalaIS najmGoldIS mahmudQIS hunterIS scribeIS';
 export const WEST = 'amirBegIS healerIS husaynLalaIS abdalIS bayramIS najmGoldIS minerIS hunterIS scribeIS';
-export const NORTH = 'bayramIS healerIS mansurIS husaynLalaIS minerIS hunterIS scribeIS';
+export const NORTH = 'bayramIS healerIS mansurIS husaynLalaIS minerIS hunterIS scribeIS abdalIS';
 export const MERV = 'chayanIS healerIS zaynalIS badinjanIS talishIS najmSaniIS bayramIS husaynLalaIS abdalIS hunterIS scribeIS';
 export const LAST = 'nurAliIS healerIS mantashaIS durmishIS chayanIS khadimIS khalilIS scribeIS hunterIS';
 

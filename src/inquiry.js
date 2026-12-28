@@ -1,3 +1,4 @@
+import { secondInquiries } from '../data/history/group2.js';
 import { eastInquiries } from '../data/history/inquiry-east.js';
 import { hanInquiries } from '../data/history/inquiry-han.js';
 import { koreaInquiries } from '../data/history/inquiry-korea.js';
@@ -6,11 +7,12 @@ import { westInquiries } from '../data/history/inquiry-west.js';
 import { ismailInquiry } from '../data/history/group-ismail.js';
 import { outcomes } from '../data/history/outcomes.js';
 
-export const battleInquiries = { ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry };
+export const battleInquiries = {
+  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry };
 
 // 전투 직전의 연결 대화도 전투와 같은 단계 ID를 사용한다. 전투 뒤 장면임을 따로 확인한다.
 export function inquiryFor(book, step, aftermath = false) {
-  if (!book || !step || book.isFree || step.battle?.training || book.exercises?.some(s => s.id === step.id)) return null;
+  if (!book || !step || book.isFree || step.battle?.training || (step.battle && book.exercises?.some(s => s.id === step.id))) return null;
   const key = book.id + '/' + step.id;
   const progress = book.progress;
   if (progress?.step !== step.id || progress.battle) return null;

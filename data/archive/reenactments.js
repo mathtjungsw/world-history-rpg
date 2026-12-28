@@ -4,6 +4,13 @@ import { adapted, commentary, fiction, record } from '../stories/lines.js';
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 const accounts = {
+  gwakjaeu: {
+    ep138x2: ['가상 재현', '성 아래를 지나간 군대', [
+      commentary('화왕산성의 방어', null, '일본군은 화왕산성을 공격하지 않고 지나갔다. 수비가 튼튼해서 피했는지, 갈 길이 달라 지나쳤는지는 해석이 갈린다.', { scene:'siege' }),
+      adapted('gwakjaeuGuard', '아버지가 저더러 화살을 한 발도 안 쏘고 무슨 공을 세웠느냐십니다.'),
+      adapted('gwakjaeu', '두 분이 같은 밥상에 앉아 그 얘길 하실 수 있게 됐으니 됐네.'),
+    ]],
+  },
   zhugeliang: {
     bowangFire: ['소설 재현', '박망의 불, 두 가지 이야기', [
       record('삼국지 권32 선주전', null, '제갈량이 유비를 만나기 전, 박망에서 유비는 진영에 불을 지르고 물러났다. 뒤쫓아 온 하후돈과 우금을 기다린 것은 유비가 숨겨 둔 복병이었다.', { scene: 'thatchedHut' }),
