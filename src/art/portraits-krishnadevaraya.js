@@ -149,3 +149,4 @@ export const KRISHNADEVARAYA = {
   luisVj: luso({ skin: F, frame: [20, 76, 10], brow: -1, open: 4, thick: 2, nose: 14, beard: null, lip: null, hair: I, wear: habit(H), hat: shaved(I, F), over: cross0 }),
   masonVj: luso({ skin: K, frame: [24, 75, 16], brow: -0.4, open: 5, thick: 4, mouth: 'frown', beard: 8, hair: I, wear: linen(D), hat: both(bowls(I), flatcap(L, D)), over: trowel }),
 };
+export { anklet, brocade, garland, goldBag, herb, kullayi, letterVj, linstock, naama, padded, roundShield, sledge, waterskin };

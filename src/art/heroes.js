@@ -3042,6 +3042,46 @@ function jayavarman(p, team) {
   p.recolor(bronzed);
 }
 
+// ---- 라젠드라 1세: 층층이 좁아지는 금관과 검은 콧수염, 붉은 비단, 허리의 물항아리, 이마에 금장식을 한 큰 코끼리, 흰 양산, 던지는 긴 창
+// 코끼리 위에서 몸소 싸운 일은 티루발랑가두 동판에 있다. 관과 옷은 촐라 때의 청동상에서 떠올린 게임용 각색이고, 깃발의 앉은 호랑이는 촐라의 문장이다.
+function rajendraHead(p, team) {
+  p.paint(curve([[29, 26], [22, 36], [22, 52], [32, 57], [39, 46], [38, 28]]), INK.hair, { tone: 0.4, detail: lockLine });
+  p.paint(ellipse(49, 33, 18, 16.5), INK.skin, { tone: 0.8, contrast: 2.2 });
+  for (const x of [47, 58]) p.dot(INK.black, 0, x, 32, 4, 6).dot(INK.cream, 4, x + 2, 33, 2, 2).line(INK.black, 1, x - 3, 28.6, x + 5, 27.4, 2.2);
+  p.paint(curve([[42, 42], [49, 39.4], [55, 41], [62, 39.4], [70, 40], [73, 35], [71, 43], [63, 45], [55, 43.6], [48, 45], [41, 45.4], [37, 40]]), INK.hair, { tone: 0.4 }).line(INK.rome, 2, 52, 47.6, 59, 47.2, 1.4);
+  for (const y of [21, 23.4]) p.line(INK.snow, 4, 50, y + 3, 59, y + 2.6, 1);
+  p.paint(curve([[26, 27], [27, 16], [48, 11], [69, 15], [70, 25], [48, 22]]), INK.bronze, { tone: 0.9, detail: (x) => (Math.floor(x) % 5 === 0 ? -1.2 : 0.3) });
+  for (const [y, w] of [[10, 17], [4, 12.8], [-1, 8.6]]) p.paint(ellipse(48, y, w, 5.2), INK.bronze, { tone: 0.8 + (10 - y) * 0.03, detail: (x) => (Math.floor(x * 1.2) % 6 === 0 ? -1.3 : 0.3) }).paint(ellipse(48 + w * 0.3, y + 1, 1.8, 2), team, { tone: 0.8 });
+  p.paint(ellipse(48, -6, 2.8, 3.4), INK.bronze, { tone: 1.4 }).paint(ellipse(56, 18, 4, 4.6), team, { tone: 1.2 }).paint(ellipse(33, 46, 3.8, 4.8), INK.bronze, { tone: 1.2 }).paint(ellipse(33, 46, 1.4, 2), team, { tone: 0.6 });
+}
+function rajendraBody(p, team) {
+  p.paint(curve([[33, 46], [63, 46], [69, 58], [68, 78], [58, 81], [48, 78], [38, 81], [27, 78], [28, 58]]), INK.skin, { tone: 0.3 });
+  p.paint(curve([[30, 64], [66, 64], [70, 79], [58, 82], [48, 79], [38, 82], [25, 79]]), team, { tone: 0.5, detail: (x) => (Math.floor(x) % 7 === 0 ? -1.1 : 0.2) });
+  p.paint(limb(36, 48, 4, 64, 66, 4), team, { tone: 0.8, detail: (x, y) => (Math.floor(x + y) % 6 === 0 ? 1.3 : 0) }).paint(limb(29, 66, 3, 67, 66, 3), INK.bronze, { tone: 1.1 });
+  for (let r = 0; r < 2; r += 1) for (let k = -4; k <= 4; k += 1) p.paint(ellipse(49 + k * 3.1, 54 + r * 5 - k * k * 0.42, 2, 2.2), r ? INK.water : INK.bronze, { tone: 1.3 });
+  p.paint(ellipse(63, 71, 5, 5.4), INK.bronze, { tone: 0.8 }).paint(limb(61, 65, 2, 65, 65, 2), INK.bronze, { tone: 1.3 });
+}
+function rajendra(p, team) {
+  p.paint(limb(15, 36, 1.4, 15, 6, 1.3), INK.bronze, { tone: 0.8 }).paint(curve([[1, 13], [4, 6], [10, 2], [20, 2], [26, 6], [29, 13], [15, 10]]), INK.snow, { tone: 0.8, detail: (x, y) => (Math.floor(Math.atan2(y - 22, x - 15) * 7) % 2 ? -1 : 0.3) }).paint(ellipse(15, 1.6, 1.8, 2), INK.bronze, { tone: 1.3 });
+  tusker(p, team, {
+    crown: true, trunk: 'up', cloth: team,
+    riders() {
+      p.place(0.56, 8, 6);
+      rajendraBody(p, team);
+      rajendraHead(p, team);
+      p.place();
+    },
+  });
+  // 등 가마에 새긴 앉은 호랑이
+  p.paint(ellipse(33, 52, 8, 7.4), INK.bronze, { tone: 1.1 }).paint(curve([[28, 56], [29, 50], [33, 47], [38, 49], [38, 56]]), INK.chola, { tone: 0.4 }).dot(INK.bronze, 4, 34, 50, 2, 1);
+  // 두 엄니에 끼운 금테
+  p.paint(limb(86, 58, 2.6, 88, 60, 2.6), INK.bronze, { tone: 1.4 });
+  p.paint(limb(36, 42, 1.4, 90, 9, 1.2), INK.bamboo, { tone: 0.8 }).paint(shape([[97, 5], [91, 13], [86, 13], [88, 7]], { round: 0.6 }), INK.steel, { tone: 0.9 });
+  arm(p.place(0.56, 8, 6), INK.skin, [62, 53], [82, 43]);
+  p.place();
+  p.recolor(bronzed);
+}
+
 // ---- 바인나웅: 금빛 머리 장식을 한 싸움 코끼리와 목에 앉은 몰이꾼, 공작 깃을 꽂은 뾰족한 투구, 네 손가락의 반지, 겹겹의 흰 양산, 치켜든 휜 칼
 // 반지 네 개와 코끼리 결투는 하비가 옮긴 연대기에, 흰 양산은 버마 임금의 물건으로 널리 전한다. 생김새는 게임용 각색이다.
 function peacockPlumes(p) {
@@ -3916,6 +3956,18 @@ export const HEROES = {
     },
     // 카불의 산기슭에서 헤아린 튤립
     flag: { ink: INK.babur, edge: INK.yellow, mark: ['.#..#..#.', '.##.#.##.', '.#######.', '.#######.', '..#####..', '...###...', '....#....', '#...#...#', '##..#..##', '.##.#.##.', '..#####..'] },
+  },
+  rajendra: {
+    draw: rajendra,
+    bust(p, team) {
+      rajendraBody(p, team);
+      rajendraHead(p, team);
+      p.paint(limb(70, 80, 1.8, 90, 16, 1.6), INK.bamboo, { tone: 0.8 }).paint(shape([[93, 5], [94, 16], [89, 19], [87, 14]], { round: 0.6 }), INK.steel, { tone: 0.9 });
+      arm(p, INK.skin, [62, 53], [78, 54]);
+      p.recolor(bronzed);
+    },
+    // 앉은 호랑이
+    flag: { ink: INK.chola, edge: INK.bronze, mark: ['.##......', '#####....', '.####...#', '#####...#', '..####..#', '..#####.#', '..######.', '..######.', '..##.###.', '..##.###.', '.###.####'] },
   },
   licunxu: {
     draw: licunxu,

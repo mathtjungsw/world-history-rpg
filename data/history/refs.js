@@ -273,5 +273,9 @@ export const references = {
   "licunxu": [
     "설거정 『구오대사』 장종기",
     "https://zh.wikisource.org/wiki/舊五代史/卷27"
+  ],
+  "rajendra": [
+    "닐라칸타 사스트리 『촐라 왕조사』(1955)",
+    "https://archive.org/stream/acc.-no.-16079-the-colas-1955/Acc.No.16079-THE%20COLAS-1955_djvu.txt"
   ]
 };
