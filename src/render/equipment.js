@@ -2,6 +2,7 @@
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  limu:'frontier', xuerengui:'frontier', xuda:'frontier', sanadaN:'frontier', shimazu:'frontier',
   lvmeng:'frontier', dengai:'frontier', xiahouyuan:'frontier', xuhuang:'frontier', wangjian:'frontier',
   gwakjaeu:'frontier', giryong:'frontier', eungha:'frontier', sunjian:'frontier', zhanghe:'frontier',
   kimjong:'frontier', ansiLord:'frontier', heukchi:'frontier', daejo:'frontier', sinrip:'frontier',
@@ -66,6 +67,9 @@ function arm(book,step,u,group,own,hero) {
   if(type==='musket'||type==='archer'){
     if(type==='musket' && (group==='regional'||group==='frontier'))return 'musket';
     if(group==='andes')return 'sling';
+    // 사나다마루의 보루 사격과 사천 수비군의 조총. 초빙한 장수의 무기는 바꾸지 않는다.
+    if(type==='archer' && own && !hero && ((book==='sanadaN' && step==='ep151x1') ||
+        (book==='shimazu' && step==='ep152x3')))return 'musket';
     if(type==='archer' && own && book==='lvmeng' && step==='ep143Ruxu')return 'cross';
     if(group==='expedition')return 'cross';
     if(group==='line' && step==='greatSquares' && side==='britain')return 'guard';

@@ -54,7 +54,7 @@ export const shershahEvents = {
     sevenMonths: [1545,'1544년 11월~1545년 5월','분델칸드의 칼린자르','흙산을 쌓게 한 '+shah,abbas],
     kalinjar: [1545,'1545년 5월 22일','칼린자르 성','흙산에서 활을 쏜 '+shah,abbas],
     afternoonPrayer: [1545,'1545년 5월 22일','칼린자르의 천막','크게 다친 '+shah,abbas],
-    roadsideBread: [1550,'1545년 이후 · 장면의 날짜는 각색','사사람의 호수와 큰길','셰르 샤가 떠난 뒤',qanungo],
+    roadsideBread: [null,'1545년 이후 · 장면의 날짜는 각색','사사람의 호수와 큰길','셰르 샤가 떠난 뒤',qanungo],
   }
 };
 

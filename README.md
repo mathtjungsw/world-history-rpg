@@ -1,6 +1,6 @@
 # 세계사 열전
 
-[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [143~147편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group3/) · [여몽부터 왕전까지](docs/history-group3.md) · [138~142편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group2/) · [곽재우부터 장합까지](docs/history-group2.md) · [133~137편 휴대폰 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group1/) · [여섯 임무와 완독 해설](docs/history-group1.md)
+[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [148~152편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group4/) · [이목부터 시마즈 요시히로까지](docs/history-group4.md) · [143~147편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group3/) · [여몽부터 왕전까지](docs/history-group3.md) · [138~142편 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group2/) · [곽재우부터 장합까지](docs/history-group2.md) · [133~137편 휴대폰 화면](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group1/) · [여섯 임무와 완독 해설](docs/history-group1.md)
 
 [휴대폰용 H14 전체 지도 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-h14/) · [전술 사건과 난이도 안내](docs/history-h14.md)
 
@@ -128,11 +128,11 @@
 | 145 | [하후연](docs/xiahouyuan.md) | 9 | 동해 → 창희의 재봉기 → 제남과 낙안 → 동관 → 기산 → 장리 → 흥국 → 양평관 → 정군산 |
 | 146 | [서황](docs/xuhuang.md) | 10 | 하동 → 하비 → 백마 → 연진 → 고시 → 강릉 → 포판진 → 마명각 → 번성 → 양양 |
 | 147 | [왕전](docs/wangjian.md) | 7 | 알여 → 업의 주변 → 정형 → 한단 → 역수 → 초의 국경 → 기남 |
-| 148 | [이목](docs/limu.md) | 6 | 안문 → 북방의 포위 → 연나라 원정 → 비하 → 번오 → 한단의 방패 |
-| 149 | [설인귀](docs/xuerengui.md) | 8 | 주필산 → 귀단수 → 천산 → 금산 → 부여성 → 평양 → 대비천 → 운주 |
-| 150 | [서달](docs/xuda.md) | 10 | 채석 → 집경 → 진강 → 파양호 → 평강 → 산동 → 낙양 → 대도 → 정서 → 영북 |
-| 151 | [사나다 노부시게](docs/sanadaN.md) | 4 | 우에다 → 사나다마루 → 도묘지 → 덴노지 |
-| 152 | [시마즈 요시히로](docs/shimazu.md) | 6 | 기자키바루 → 미미가와 → 네지로자카 → 사천 → 노량 → 세키가하라 |
+| 148 | [이목](docs/limu.md) | 8 | 들판을 비우지 않은 날 → 북방의 포위 → 장부 끝의 세 이름 → 연나라 원정 · 무수 → 두 번째 성, 방성 → 비하 → 번오 → 한단의 방패 |
+| 149 | [설인귀](docs/xuerengui.md) | 18 | 유군앙을 에워싼 창 → 주필산의 흰옷 → 적봉진에 남은 두 보고 → 온사문이 기다린 횡산 → 석성의 이름 없는 궁수 → 흑산의 거란군 → 천산의 세 발 → 사막 너머의 발자국 → 신성의 한밤 → 금산 골짜기의 흰 소매 → 남소에서 창암까지 → 부여성의 작은 깃발 → 평양에 닿은 길 → 하구로 먼저 간 군대 → 대비천의 빈 수레 → 천성 앞의 뱃길 → 기벌포의 두 번째 북소리 → 운주에서 벗은 투구 |
+| 150 | [서달](docs/xuda.md) | 44 | 저주로 가는 물길 → 화주의 여러 깃발 → 채석 → 떠내려가는 배 → 태평 밖의 협공 → 율양과 율수 → 집경 → 진강 → 용담의 뱃길 → 상주에 남긴 두 복병 → 영국의 성 아래 → 다시 온 의흥 → 밤중의 부산채 → 청산의 산등성이 → 구화산 아래 → 비 내리는 용만 → 자호에 닿은 불 → 강주에서 서쪽으로 → 남창이 보낸 두 번째 소식 → 안풍의 구원군 → 여주의 빈 솥 → 파양호 → 돌아온 여주 → 보경으로 가는 길 → 회동의 태주 → 의흥이 다급하다 → 고우의 긴 겨울 → 마라항의 뱃머리 → 다시 열린 안풍의 길 → 서주로 달려온 원군 → 호주에서 갈라진 세 길 → 조림에 나타난 장사성 → 승산의 두 보루 → 평강 → 산동 → 익도로 향한 본대 → 낙양 → 하서무의 두 길 → 곧장 태원으로 → 두 번 연 경양의 문 → 정서 → 잔도 끝의 흥원 → 영북 → 답랄해에서 부른 이름 |
+| 151 | [사나다 노부시게](docs/sanadaN.md) | 6 | 고개 너머 마쓰이다 → 우에다 → 사나다마루 → 도묘지 → 덴노지 → 병풍 오른쪽의 기마 무사 |
+| 152 | [시마즈 요시히로](docs/shimazu.md) | 26 | 이와쓰루기의 비탈 → 히라야마성 아래의 강 → 마쓰자카의 봄 → 같은 성의 가을 → 가모성 북쪽의 구원군 → 요코가와의 갈라진 집안 → 고바야시의 미완성 성벽 → 마고시성으로 오는 길 → 하즈키의 여울 → 기자키바루 → 다카하루로 모인 형제들 → 미미가와 → 사시키의 물가 → 미나마타성의 밤 → 구마노쇼로 가는 길 → 가타시다로 번진 불길 → 오카성의 빈 초소 → 네지로자카 → 금화의 겨울 → 두 번째 포위 → 칠천량의 뭍 → 남원성의 네 문 → 사천 선진리성 → 노량의 밤바다 → 후시미의 성문 → 세키가하라 |
 | 153 | [혼다 다다카쓰](docs/honda.md) | 7 | 오다카 → 아네가와 → 히토코토자카 → 미카타가하라 → 나가시노 → 고마키 → 세키가하라 |
 | 154 | [모리 모토나리](docs/moriM.md) | 6 | 아리타 → 요시다고리야마 → 갓산토다 → 이쓰쿠시마 → 방장 → 다시 갓산토다 |
 | 155 | [쿠빌라이 칸](docs/yuanKhan.md) | 4 | 대리 원정 → 악주 → 제위 전쟁 → 나얀의 반란 |

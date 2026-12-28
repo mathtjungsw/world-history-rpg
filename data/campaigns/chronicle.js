@@ -164,7 +164,7 @@ const adjustedBonus = {
 
 function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index) {
   // 중간에 새 임무가 생겨도 기존 편성의 기준 순번은 보존한다. 이전 저장의 첫 출전 명단도 같다.
-  if (/^ep(?:13[45789]|14[0-7])x\d+$/.test(key)) index=Number(key.split('x')[1]);
+  if (/^ep(?:13[45789]|14\d|15[012])x\d+$/.test(key)) index=Number(key.split('x')[1]);
   if (key==='ep137gw') index=0;
   const jinju = key==='ksJin'||key==='ksLast';
   const rows = ['gyWood','gyFire'].includes(key) ? [
@@ -185,7 +185,10 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
       /^ep142(x[5-9]|Guangshi|Lucheng)$/.test(key)?'shu':'opposition',dengai:key==='ep144Lejia'?'opposition':'shu',
     lvmeng:['ep143x1','ep143x2','ep143x3','ep143x4','ep143Xieqi','ep143Ruxu'].includes(key)?'wei':'opposition',
     xuhuang:key==='ep146Xiangyang'?'wu':['ep146Yangping','ep146Shangyong','ep146Hanjin','ep146Xuzhou'].includes(key)?'shu':'opposition',
-    limu:index>=3?'qin':'opposition',sanadaN:'tokugawa',
+    limu:/^ep148x[345]$/.test(key)?'qin':'opposition',sanadaN:key==='ep151Matsuida'?'hojo':'tokugawa',
+    xuerengui:['ep149Cheonseong','ep149Gibeol'].includes(key)?'silla':
+      /^ep149(Rescue|Chifeng|Hengshan|Shicheng|Xincheng|Three)$/.test(key)?'goguryeo':'opposition',
+    shimazu:['ep152Jinju','ep152Geumhwa','ep152Geoje','ep152Namwon'].includes(key)?'joseon':'opposition',
     skanderbeg:'osman',hunyadi:'osman',jalal:'mongol',tipu:'england',cuauhtemoc:'kaiser',lautaro:'kaiser',
   };
   const foe = laterFoes[id]??(id==='haraldIII'&&enemy.includes('잉글랜드')?'england':id==='khalid'?(enemy.includes('동로마')?'byzantium':enemy.includes('사산')?'sasan':'opposition'):id==='peterI'?(enemy.includes('오스만')?'osman':'vasa'):id==='charlesXII'&&enemy.includes('러시아')?'russia':id==='leloi'?'daming':id==='jiangwei'?'wei':id==='choiyeong'&&enemy.includes('왜구')?'wa':id==='jeongji'?'wa':id==='spartacus'?'rome':id==='hamilcar'&&index<2?'rome':id==='zhangliao'&&index>=7?'wu':id==='luxun'&&index>=3?(index<7?'shu':'wei'):id==='simayi'?(index===0||index===8?'wu':index>=3&&index<=5?'shu':'opposition'):id==='ramesses'?(key==='rrSher'?'opposition':key==='rrJer'?'canaan':'hatti'):id==='themistocles'?(key==='tmAnd'?'opposition':'persia'):['dmShiro','dmMatsu'].includes(key)?'uesugi':['dmDom','dmTen'].includes(key)?'toyotomi':id==='yoshitsune'?(['myUji','myHome'].includes(key)?'wa':'heike'):id==='gwonyul'?'wa':id==='weiqing'?'hunnu':id==='kimsimin'?(key==='ksNorth'?'jurchen':'wa'):id==='tecumseh'?'continental':['tsOne','tsTwo','tsThree','tsFour'].includes(key)?'uesugi':key==='tsSur'?'imagawa':['tsHoj','tsOdaw','tsMi'].includes(key)?'hojo':['tsMika','tsNoda'].includes(key)?'tokugawa':id==='tupacInca'?(key==='tyCol'?'colla':'sinchi'):id==='leonidas'?'persia':id==='bruce'?(enemy.includes('잉글랜드')||enemy.includes('펨브로크')||key==='rbCar'||key==='rbBy'?'england':'opposition'):key==='ljWang'?'zheng':['ljGu','ljDing','ljYin'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition');
@@ -531,7 +534,7 @@ export function chronicle(info, source, intro, chapters, ending) {
       steps.push({id,name:title,lines:[first,...conversation,say(line)]});
       continue;
     }
-    const tell = id==='gqokli' ? oral : ['ep130x13','frZorn','ep116x8','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
+    const tell = id==='gqokli' ? oral : ['ep130x13','frZorn','ep116x8','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep148Fangcheng','ep149Cheonseong','ep149Gibeol','ep151Matsuida','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
     const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[dialogueLine(exchanges[id])]:[]),...conversation,say(line)]},
       {id,name:title,battle:historicalFormation(info.id,id,field(info,chapter,index++))});

@@ -1,3 +1,4 @@
+import { fourthInquiries } from '../data/history/group4.js';
 import { thirdInquiries } from '../data/history/group3.js';
 import { secondInquiries } from '../data/history/group2.js';
 import { eastInquiries } from '../data/history/inquiry-east.js';
@@ -10,6 +11,7 @@ import { shershahInquiry } from '../data/history/group-shershah.js';
 import { outcomes } from '../data/history/outcomes.js';
 
 export const battleInquiries = {
+  ...fourthInquiries,
   ...thirdInquiries,
   ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry };
 

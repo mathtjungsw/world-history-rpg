@@ -53,7 +53,8 @@ export const assumedEventYears = {
   xuhuang: { ep146x0: 195, ep146Juan: 197, ep146Pingyuan: 205, ep146Jing: 208, ep146Hanjin: 208,
     ep146x5: 209, ep146Daling: 211, ep146Shun: 216, ep146Chen: 217, ep146Xiangyang: 221 },
   wangjian: { ep147x6: -224 },
-  limu: { ep148x0: -255, ep148x1: -250, ep148x2: -244 },
+  limu: { ep148x0: -255, ep148Return: -253, ep148Decoy: -250, ep148x1: -250,
+    ep148Donghu: -250, ep148x2: -244, ep148Fangcheng: -244 },
   jalal: { ep168x5: 1228 },
   piye: { ep173x0: -725, ep173x1: -725, ep173x2: -725 },
   ahmoseI: { ep174x0: -1535, ep174x1: -1532, ep174x2: -1531, ep174x3: -1530 }

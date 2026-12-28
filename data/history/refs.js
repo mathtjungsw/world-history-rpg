@@ -1,7 +1,9 @@
+import { fourthReferences } from './group4.js';
 import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
   "gangisik": [
@@ -263,26 +265,6 @@ export const references = {
   "sinrip": [
     "한국민족문화대백과사전 · 신립",
     "https://encykorea.aks.ac.kr/Article/E0032901"
-  ],
-  "limu": [
-    "위키백과 · 이목",
-    "https://en.wikipedia.org/wiki/Li_Mu"
-  ],
-  "xuerengui": [
-    "위키백과 · 설인귀",
-    "https://en.wikipedia.org/wiki/Xue_Rengui"
-  ],
-  "xuda": [
-    "위키백과 · 서달",
-    "https://en.wikipedia.org/wiki/Xu_Da"
-  ],
-  "sanadaN": [
-    "위키백과 · 사나다 노부시게",
-    "https://en.wikipedia.org/wiki/Sanada_Yukimura"
-  ],
-  "shimazu": [
-    "위키백과 · 시마즈 요시히로",
-    "https://en.wikipedia.org/wiki/Shimazu_Yoshihiro"
   ],
   "honda": [
     "위키백과 · 혼다 다다카쓰",

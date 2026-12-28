@@ -1330,8 +1330,8 @@ export const chronicles = [
     steps: ismailSteps,
   },
   {
-    id: 'shershah', name: '셰르 샤', short: '셰르 샤',
-    years: '1486년 무렵~1545년', life: [1486, 1545],
+    id: 'shershah', name: '셰르 샤',
+    years: '1486?~1545년', life: [1486, 1545],
     home: { name: '사사람', lon: 84.03, lat: 24.95, region: 'india' },
     era: '16세기 전반, 무굴 황제가 떠나고 큰길에 숙소가 서던 때',
     place: '비하르의 숲과 갠지스강, 소금산맥과 마르와르의 모래땅, 칼린자르의 바위산',
