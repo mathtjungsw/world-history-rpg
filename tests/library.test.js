@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { matches, overview } from '../src/ui/library.js';
+import { lifespan } from '../src/history-time.js';
 import { chronicles } from '../data/chronicles.js';
 
 const rows = chronicles.map(b => overview(b));
@@ -20,7 +21,9 @@ test('전투 수와 연대 정렬은 원본 순서와 연대를 보존한다', (
   assert.equal(short[0].total, Math.min(...rows.map(r => r.total)));
   assert.equal(find({ order: '긴 순' })[0].total, short.at(-1).total);
   const before = find({ age: '-1', order: '시대순' });
-  assert.ok(before.length && before.every(r => r.one.life[0] < 0 && r.one.life[0] >= -500));
+  const years = before.map(r=>lifespan(r.one).start);
+  assert.ok(years.length && years.every(year => year < 0 && year >= -500));
+  assert.deepEqual(years,[...years].sort((a,b)=>a-b));
   assert.equal(rows[0], start);
   assert.equal(find({ state: '미시작' }).length, rows.length);
 });

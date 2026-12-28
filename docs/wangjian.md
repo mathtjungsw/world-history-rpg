@@ -1,4 +1,4 @@
-# 왕전 · 기원전 236~220년 활동기
+# 왕전 · 기원전 236~222년 활동기
 
 [왕전 생애와 전쟁 기록](https://en.wikipedia.org/wiki/Wang_Jian_(Qin))
 

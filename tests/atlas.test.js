@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { chronicles } from '../data/chronicles.js';
+import { lifespan, yearIndex } from '../src/history-time.js';
 import { COLS, REGIONS } from '../data/regions.js';
 import { LAND, WORLD } from '../data/world.js';
 import { areaAt, layoutRegion, layoutTimeline, layoutWorld, regionOf } from '../src/ui/atlas.js';
@@ -100,15 +101,15 @@ test('이름표: 짧은 이름은 원래 이름에 들어 있는 말이다', () 
   for (const { name, short } of chronicles) if (short) assert.ok(name.includes(short) && short.length < name.length, name);
 });
 
-test('연대보기: 어느 세기든 길이가 같고, 막대는 산 동안 그대로 놓인다', () => {
+test('연대보기: 어느 세기든 길이가 같고, 막대는 생애 또는 표시한 가정 구간에 맞는다', () => {
   const { names, years, height } = layoutTimeline(chronicles);
   const steps = years.slice(1).map(({ year, y }, i) => [year - years[i].year, y - years[i].y]);
   assert.ok(steps.every(([span, tall]) => span === 100 && tall === steps[0][1]));
   const long = steps[0][1] / 100;
   assert.equal(names.length, chronicles.length);
   for (const { one, top, life } of names) {
-    assert.ok(Math.abs(top - (one.life[0] - years[0].year) * long) <= 1, `${one.name}: 태어난 해`);
-    assert.ok(Math.abs(life - (one.life[1] - one.life[0]) * long) <= 1, `${one.name}: 산 동안`);
+    assert.ok(Math.abs(top - (yearIndex(lifespan(one).start) - years[0].year) * long) <= 1, `${one.name}: 태어난 해`);
+    assert.ok(Math.abs(life - (yearIndex(lifespan(one).end) - yearIndex(lifespan(one).start)) * long) <= 1, `${one.name}: 산 동안`);
     assert.ok(top + life <= height);
   }
 });
@@ -117,7 +118,7 @@ test('연대보기: 막대도 이름도 서로 겹치지 않고, 이름은 태�
   const { names, height } = layoutTimeline(chronicles);
   names.forEach((name, i) => {
     assert.ok(i === 0 || names[i - 1].y + names[i - 1].h < name.y, `${name.one.name}: 이름`);
-    assert.ok(i === 0 || names[i - 1].one.life[0] <= name.one.life[0]);
+    assert.ok(i === 0 || names[i - 1].time.start <= name.time.start);
     for (const other of names.slice(i + 1)) {
       if (other.lane === name.lane) assert.ok(name.top + name.life < other.top, `${name.one.name}, ${other.one.name}: 막대`);
     }

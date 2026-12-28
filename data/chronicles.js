@@ -1319,6 +1319,7 @@ export const chronicles = [
 
 import { riverRows } from '../src/battle/rivers.js';
 import { separateReenactments } from './archive/reenactments.js';
+import { attachHistory } from './history/events.js';
 import { applyCampaignLevels } from './campaigns/levels-after-reenactments.js';
 
 for (const book of chronicles) {
@@ -1333,4 +1334,5 @@ for (const book of chronicles) {
   // 기존 전장의 강과 성문을 적용한 뒤 분리해야 진행 중인 전투도 같은 지도에서 이어진다.
   separateReenactments(book);
   applyCampaignLevels(book);
+  attachHistory(book);
 }

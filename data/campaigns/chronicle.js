@@ -510,7 +510,7 @@ export function chronicle(info, source, intro, chapters, ending) {
       steps.push({id,name:title,lines:[first,...conversation,say(line)]});
       continue;
     }
-    const tell = id==='gqokli' ? oral : ['ep130x13','frZorn','ep116x8','ep132x4','ep117x4'].includes(id) ? disputed : explain;
+    const tell = id==='gqokli' ? oral : ['ep130x13','frZorn','ep116x8','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
     const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[adapted(...exchanges[id])]:[]),...conversation,say(line)]},
       {id,name:title,battle:historicalFormation(info.id,id,field(info,chapter,index++))});

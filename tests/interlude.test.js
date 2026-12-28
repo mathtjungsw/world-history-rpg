@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { chronicles } from '../data/chronicles.js';
 import { people } from '../data/people.js';
 import { leads, reflections } from '../data/interludes.js';
-import { interlude, needsInterlude } from '../src/interlude.js';
+import { interlude, needsInterlude, storyStepIndex } from '../src/interlude.js';
+import { eventInfo } from '../src/history-time.js';
+import { milestones } from '../src/ui/journey.js';
 import { drawScene } from '../src/art/scenes.js';
 
 test('연속 전투는 출전 전 배경을 제공하고 첫 턴의 대사·안내·효과를 유실하거나 중복하지 않는다', () => {
@@ -55,4 +57,28 @@ test('빠른 승리로 놓친 이전 기록만 회상하고 이미 열린 기록
   assert.deepEqual(read(2).map(l=>l.text),['지난 이야기','다음 이야기']);
   assert.deepEqual(read(2)[0].from,['기록','지난 전투','출처']);
   assert.deepEqual(read(3).map(l=>l.text),['다음 이야기']);
+});
+
+test('합포의 놓친 기록을 볼 때만 날짜·자료와 연표가 합포로 돌아간다', () => {
+  const book = chronicles.find(one => one.id === 'yisunsin');
+  const at = book.steps.findIndex(step => step.id === 'jeokjinpo');
+  const previous = book.steps[at-1];
+  const step = book.steps[at];
+  const { lines } = interlude(book.id, previous, step, {happo:{turns:3}});
+  assert.equal(lines[0].recapOf, 'happo');
+  const view = line => {
+    const index = storyStepIndex(book.steps, at, line);
+    const event = eventInfo(book, book.steps[index]);
+    return [event.date, event.source[1], milestones(book,index)[0]];
+  };
+  const recap = view(lines[0]);
+  assert.equal(recap[0], '1592년 음력 5월 7일');
+  assert.equal(recap[1], previous.history[4][1]);
+  assert.match(recap[2], /합포 해전/);
+  const next = view(lines[1]);
+  assert.equal(next[0], '1592년 음력 5월 8일');
+  assert.equal(next[1], step.history[4][1]);
+  assert.match(next[2], /적진포 해전/);
+  assert.deepEqual(view(lines[0]), recap);
+  assert.equal(storyStepIndex(book.steps, at, {recapOf:'okpo'}), at);
 });

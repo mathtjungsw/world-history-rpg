@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chronicles } from '../data/chronicles.js';
+import { eventInfo, lifespan, noBirth } from '../src/history-time.js';
 import { officers } from '../data/officers.js';
 import { people } from '../data/people.js';
 import { bios } from '../data/bios.js';
@@ -87,6 +88,13 @@ for(const book of books) {
     assert.ok(officers[id] && people[id] && bios[id] && signatures[id] && portraits.has(id) && heroes.includes(id),'주인공 등록 확인');
     assert.ok(book.home?.name && Number.isFinite(book.home.lat) && Number.isFinite(book.home.lon) && regionOf(book) && book.era && book.years && book.place && book.life?.length===2 && book.life.every(Number.isFinite),'지도·시대 누락');
     unique([...steps,...shelf,{id:'end'}].map(s=>s.id));
+    if (noBirth(book)) {
+      const time = lifespan(book);
+      assert.ok(time.kind==='assumed' && time.reason && time.age>0,'출생 미상 인물의 게임상 가정 나이·이유 누락');
+      assert.ok(steps.some(step=>step.history),'기준 시점이 있는 장면 누락');
+      for (const step of steps.filter(s=>s.battle || s.history))
+        assert.ok(eventInfo(book,step)?.age.includes('게임상 가정'),'당시 나이와 가정 표시 누락 '+step.id);
+    }
     unique(exercises.map(s=>s.id));
     for (const s of exercises) assert.ok(s.battle && steps.some(t => t.id===s.id && !t.battle),'별도 재현과 본편 이야기 '+s.id);
     for(const s of shelf) assert.ok(steps.some(t=>t.id===s.next),'보관된 차례의 다음 ID '+s.id);

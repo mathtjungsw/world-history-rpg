@@ -13,6 +13,11 @@ function backdrop(battle, text, id) {
 
 export const needsInterlude = (progress, step) => !progress.battle && progress.introduced !== step.id;
 
+// 진행 중인 전투는 그대로 두고 회상 한 줄에서만 이전 전투의 연표와 자료를 연다.
+export function storyStepIndex(steps, index, line) {
+  return line.recapOf && steps[index - 1]?.id === line.recapOf ? index - 1 : index;
+}
+
 // 열전 경로에서만 첫 대화를 출전 앞으로 옮긴다. 원본과 전투 골라 하기는 그대로 둔다.
 export function interlude(book, previous, step, records = {}) {
   if (!previous?.battle || !step.battle) return null;
@@ -40,6 +45,7 @@ export function interlude(book, previous, step, records = {}) {
       .flatMap(event => event.talk ?? []).findLast(l => !l.by && l.from?.[0] === '기록');
     if (missed && !lines.some(l => l.text === missed.text)) {
       lines.unshift({
+        recapOf: previous.id,
         text: missed.text, from: ['기록', '지난 전투', ...missed.from.slice(1)],
         scene: backdrop(previous.battle,previous.battle.title + missed.text,previous.id),
       });

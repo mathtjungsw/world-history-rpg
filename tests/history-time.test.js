@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { chronicles } from '../data/chronicles.js';
+import { historyEvents } from '../data/history/events.js';
+import { assumedAges, assumedEventYears } from '../data/history/assumed-ages.js';
+import { ageAt, assumptionLabel, eventInfo, lifeLabel, lifespan, noBirth, yearIndex } from '../src/history-time.js';
+import { milestones } from '../src/ui/journey.js';
+
+const book = id => chronicles.find(b => b.id === id);
+const moment = (id,key) => eventInfo(book(id),book(id).steps.find(s => s.id === key));
+
+test('출생 미상인 인물만 기준 나이와 근거를 가지며 연대 계산은 기록을 덮어쓰지 않는다', () => {
+  assert.deepEqual(chronicles.filter(noBirth).map(b=>b.id).sort(),Object.keys(assumedAges).sort());
+  for (const b of chronicles) {
+    const t = lifespan(b);
+    assert.ok(t.start && t.end && t.start < t.end,b.id);
+    if (!noBirth(b)) {
+      assert.equal(assumptionLabel(b),'');
+      assert.equal(t.start,b.life[0]);
+      continue;
+    }
+    assert.ok(t.reason && t.age > 0 && t.age < 90,b.id);
+    assert.match(lifeLabel(b),/미상/);
+    assert.equal(ageAt(b,t.anchor),t.age+'세 (게임상 가정)');
+    assert.match(assumptionLabel(b),/게임상 가정/);
+    assert.equal(ageAt(b,t.end+1),'');
+    assert.equal(ageAt(b,t.start-1),'');
+    assert.ok(b.steps.some(step=>step.history),b.id);
+    for (const step of b.steps.filter(s=>s.battle || s.history))
+      assert.match(eventInfo(b,step)?.age || '',/^\d+세 \(게임상 가정\)$/,b.id+'/'+step.id);
+  }
+  assert.equal(book('yungwan').years,'?~1111년');
+  assert.equal(lifespan(book('yungwan')).start,1049);
+  assert.equal(lifespan(book('ansiLord')).end,645);
+  assert.ok(lifespan(book('wangjian')).open);
+  assert.match(lifeLabel(book('wangjian')),/생몰 미상.*활동기/);
+});
+
+test('전투와 앞이야기가 기준을 공유하며 회차에 따라 나이가 변한다', () => {
+  assert.deepEqual(moment('yungwan','ykRetreatStory'),moment('yungwan','ykRetreat'));
+  assert.equal(moment('yungwan','ykRetreat').age,'55세 (게임상 가정)');
+  assert.equal(moment('yungwan','ykWinter').age,'58세 (게임상 가정)');
+  assert.notEqual(moment('yungwan','ykRetreat').role,moment('yungwan','ykWinter').role);
+  assert.equal(moment('wangjian','ep147x0').age,'45세 (게임상 가정)');
+  assert.equal(moment('wangjian','ep147x5').age,'57세 (게임상 가정)');
+  assert.equal(moment('daejo','ep136x0').age,'40세 (게임상 가정)');
+  assert.match(moment('daejo','ep136x0').date,/이설/);
+  assert.equal(moment('daejo','ep136x0').assumedYear,698);
+  assert.equal(moment('sunjian','ep141x8').age,'');
+  assert.equal(moment('yungwan','opening'),null);
+  const rows = milestones(book('yungwan'),1).join(' ');
+  assert.match(rows,/1104년/);
+  assert.doesNotMatch(rows,/1107년/);
+});
+
+test('기원전·서기 사이에는 0년이 없고 생년 추정과 사망 연도 추정을 구분한다', () => {
+  assert.equal(yearIndex(1)-yearIndex(-1),1);
+  assert.equal(moment('germanicus','ep158x0').age,'23세');
+  assert.equal(moment('yisunsin','myeongnyang').age,'52세');
+  assert.match(moment('liubang','feng').age,/추정/);
+  assert.equal(ageAt({years:'100~140년 무렵',life:[100,140]},130),'30세');
+  assert.equal(ageAt({years:'?~140년',life:[100,140]},130),'');
+  for (const invalid of [null,0,undefined,NaN]) assert.equal(ageAt(book('yungwan'),invalid),'');
+});
+
+test('사건 자료는 실제 단계에만 붙고 출처·연도와 가정용 연도를 분리한다', () => {
+  for (const [id,rows] of Object.entries(historyEvents)) {
+    const b = book(id);
+    assert.ok(b,id);
+    let last = -Infinity;
+    for (const step of b.steps.filter(s=>s.history)) {
+      const year = step.history[0] ?? eventInfo(b,step).assumedYear;
+      if (!year) continue;
+      assert.ok(year >= last,id+'/'+step.id+' 연대 역전');
+      last = year;
+    }
+    for (const [key,data] of Object.entries(rows)) {
+      const step = b.steps.find(s=>s.id===key);
+      const label = id+'/'+key;
+      assert.equal(step?.history,data,label);
+      const [year,date,place,role,[name,url]] = data;
+      assert.ok(date && place && role && name,label);
+      assert.equal(new URL(url).protocol,'https:',label);
+      if (year !== null) {
+        assert.ok(Number.isInteger(year) && year !== 0 && ageAt(b,year),label);
+        assert.equal(assumedEventYears[id]?.[key],undefined,label);
+      }
+      const intro = b.steps.find(s=>s.id===key+'Story');
+      if (intro) assert.equal(intro.history,data,label);
+      assert.equal(step.battle?.history,undefined,label);
+    }
+  }
+  for (const [id,settings] of Object.entries(assumedEventYears)) {
+    assert.ok(noBirth(book(id)));
+    for (const [key,year] of Object.entries(settings)) {
+      assert.equal(historyEvents[id][key][0],null);
+      assert.ok(ageAt(book(id),year));
+    }
+  }
+});

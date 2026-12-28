@@ -126,10 +126,23 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
 
   return {
     // 고른 장수를 돌려준다. before: 처음부터 골라 둘 장수, owned: 내 장수
-    pick(data, roster, owned, before = []) {
+    pick(data, roster, owned, before = [], event = null) {
       const muster = musterOf(data, officers);
       const own = data.sides[0];
       heading.textContent = data.title;
+      if (event) {
+        const when = document.createElement('small');
+        when.className = 'muster-when';
+        when.textContent = event.where + '\n' + event.who;
+        const source = document.createElement('a');
+        source.href = event.source[1];
+        source.target = '_blank';
+        source.rel = 'noopener noreferrer';
+        source.textContent = '시기·장소 자료 ↗';
+        source.setAttribute('aria-label',source.textContent+' '+event.source[0]+' (새 창)');
+        when.append(' ',source);
+        heading.append(when);
+      }
       const history = data.muster.legacy ? '저장 당시의 편성으로 이어갑니다.'
         : data.muster.former ? '당시 참전이 불분명하거나 어려운 자리는 가상 지휘관이 맡아요.' : '';
       rule.textContent = [`${muster.scale} · 장수 ${muster.least}~${muster.most}명`, data.goal, history].filter(Boolean).join('\n');

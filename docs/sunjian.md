@@ -1,4 +1,6 @@
-# 손견 · 155~191년
+# 손견 · 155년 무렵~191년설
+
+[생몰년 이설과 사건별 자료](history-h4-china.md)
 
 [손견 생애와 전쟁 기록](https://en.wikipedia.org/wiki/Sun_Jian)
 

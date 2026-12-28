@@ -1,4 +1,6 @@
-import { journey } from './journey.js';
+import { journey, timeNotes } from './journey.js';
+import { eventInfo } from '../history-time.js';
+import { storyStepIndex } from '../interlude.js';
 import { references } from '../../data/history/refs.js';
 import { fillArt, portraitName, screenPixels, warmArt } from '../art/index.js';
 
@@ -39,8 +41,9 @@ export function createStoryScreen({ people, elements, onMenu }) {
       origin.textContent = sourceNames.join(' · ');
       entries.append(origin);
     }
+    if (book) entries.append(...timeNotes(book,current.index));
     const reading = references[book?.id];
-    if (reading) {
+    if (reading && reading[1] !== current.moment?.source[1]) {
       const more = document.createElement('article');
       const label = document.createElement('strong');
       label.textContent = book.name + ' 편 입문 자료';
@@ -154,17 +157,29 @@ export function createStoryScreen({ people, elements, onMenu }) {
       scene.animate([{opacity:.45},{opacity:1}], {duration:320, easing:'ease-out'});
     }
     const person = people[now.by];
-    const {book, index, at, lines} = current;
+    const {book, chapterIndex, at, lines} = current;
     ribbon.hidden = !book;
     if (book) {
+      const index = storyStepIndex(book.steps, chapterIndex, now);
+      current.index = index;
+      current.moment = eventInfo(book, book.steps[index]);
       const end = index === book.steps.length-1 && at === lines.length-1;
       const debut = person && !lines.slice(0,at).some(item => item.by === now.by);
-      const id = now.focus || (now.farewell || end ? book.id : person ? now.by : book.id);
+      const id = current.moment ? book.id : now.focus || (now.farewell || end ? book.id : person ? now.by : book.id);
       seal.hidden = !people[id];
       if (!seal.hidden) fillArt(seal, portraitOf({...now, by:id}), 64);
       const event = now.event || (now.farewell ? '추모 · '+book.name : end ? book.name+'전 · 끝' :
         debut ? '등장 · '+person.name : book.name+'전 · '+(index+1)+'장');
-      caption.textContent = event+'\n'+book.era;
+      const moment = current.moment;
+      if (moment) {
+        caption.textContent = moment.where+'\n'+book.name+' · '+moment.role;
+        if (moment.age) {
+          const age = document.createElement('em');
+          age.textContent = moment.age;
+          caption.append(' · ',age);
+        }
+      } else caption.textContent = event+'\n'+book.era;
+      ribbon.classList.toggle('dated',Boolean(moment));
       root.classList.toggle('farewell', Boolean(now.farewell || end));
       if (!reduce.matches && (debut || now.event || now.farewell || end || !at))
         ribbon.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:300});
@@ -264,7 +279,7 @@ export function createStoryScreen({ people, elements, onMenu }) {
     },
     play(lines, { book, at: index, overlay = false, chapter = '전투 중 대화' } = {}) {
       return new Promise((done) => {
-        current = { book, index, lines: [...lines], at: 0, done, history: [], steps: [] };
+        current = { book, chapterIndex:index, lines: [...lines], at: 0, done, history: [], steps: [] };
         root.querySelector('#chapter').textContent = chapter;
         root.hidden = false;
         root.classList.toggle('overlay', overlay);

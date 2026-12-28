@@ -1,6 +1,7 @@
 import { drawWhenSeen } from './album-screen.js';
 import { regionOf } from './atlas.js';
 import { portraitName } from '../art/index.js';
+import { lifespan, lifeLabel } from '../history-time.js';
 
 const node = (tag, cls, text = '') => {
   const el = document.createElement(tag);
@@ -29,12 +30,12 @@ export function matches(rows, filters, stars) {
   const { query, area, age, state, order } = filters;
   const found = rows.filter(({ one, status, region }) => {
     if (area && area !== region) return false;
-    if (age && Math.floor(one.life[0] / 500) !== Number(age)) return false;
+    if (age && Math.floor(lifespan(one).start / 500) !== Number(age)) return false;
     if (state === '즐겨찾기' ? !stars.has(one.id) : state && state !== status) return false;
     return normalize([one.name, one.place, one.era, region].join(' ')).includes(normalize(query));
   });
   if (order === '이름순') found.sort((a,b) => a.one.name.localeCompare(b.one.name,'ko'));
-  if (order === '시대순') found.sort((a,b) => a.one.life[0] - b.one.life[0]);
+  if (order === '시대순') found.sort((a,b) => lifespan(a.one).start - lifespan(b.one).start);
   if (order === '짧은 순') found.sort((a,b) => a.total - b.total);
   if (order === '긴 순') found.sort((a,b) => b.total - a.total);
   return found;
@@ -100,7 +101,7 @@ export function createLibrary(raw, title) {
     }
     const options = values => values.map(v => [v,v]);
     select('area','전체 지역',options([...new Set(rows.map(r => r.region))].sort((a,b) => a.localeCompare(b,'ko'))));
-    const ages = [...new Set(rows.map(r => Math.floor(r.one.life[0]/500)))].sort((a,b) => a-b);
+    const ages = [...new Set(rows.map(r => Math.floor(lifespan(r.one).start/500)))].sort((a,b) => a-b);
     select('age','전체 시대',ages.map(n => [n,n < 0 ? '기원전 ' + (-500*n) + '~' + (-500*n-499) + '년' : (n*500 || 1) + '~' + (n*500+499) + '년']));
     select('state','전체 상태',options(['진행 중','미시작','완료','즐겨찾기']));
     select('order','추가순',options(['이름순','시대순','짧은 순','긴 순']));
@@ -126,7 +127,7 @@ export function createLibrary(raw, title) {
       stop();
       const found = matches(rows,filters,stars);
       amount.textContent = found.length + ' / ' + rows.length + '편';
-      message.textContent = filters.age ? '출생 연도 기준' : '';
+      message.textContent = filters.age || filters.order === '시대순' ? '출생 연도 기준 · 생년 미상은 게임상 가정' : '';
       grid.replaceChildren();
       if (!found.length) grid.append(node('p','no-hits','조건에 맞는 열전이 없어요. 검색어나 필터를 바꿔 보세요.'));
       for (const { one, count, total, status } of found) {
@@ -135,7 +136,7 @@ export function createLibrary(raw, title) {
         button.dataset.id = one.id;
         button.onclick = () => open(one);
         const name = node('span','identity');
-        name.append(node('strong','',one.name), node('span','',one.era), node('small','',one.years));
+        name.append(node('strong','',one.name), node('span','',one.era), node('small','',lifeLabel(one)));
         const details = node('span','book-meter');
         const meter = node('progress','');
         meter.hidden = !total;

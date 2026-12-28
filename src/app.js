@@ -12,6 +12,7 @@ import { fillArt, portraitName } from './art/index.js';
 import { describeReport } from './battle/events.js';
 import { asMine, joinedRoster, lineupForSave, withGuests } from './battle/muster.js';
 import { campaignProgress, originalLevels } from '../data/campaigns/levels-after-reenactments.js';
+import { lifeLabel, assumptionLabel, eventInfo } from './history-time.js';
 import { appearances, createAlbum, listAlbum, listTold, tales } from './album.js';
 import { createCollection } from './collection.js';
 import { SLOTS, bestRecords, catchUp, createSave, isWon, ownedParty, retrySnapshot } from './save.js';
@@ -152,7 +153,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       },
       choose: (before, currentRoster) => {
         showScreen('muster');
-        return muster.pick(data, currentRoster, book.progress.mine, before);
+        return muster.pick(data, currentRoster, book.progress.mine, before, eventInfo(book,step));
       },
       // 이동을 취소할 수 있는 동안에도 수동 칸에는 이 창에서 마지막으로 마친 행동까지만 저장한다.
       onSave: (state) => keep({ battle: structuredClone(state) }),
@@ -487,7 +488,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     showTitle({
       layout: view === 'list' ? 'library' : 'atlas',
       heading: '열전 선택',
-      note: { map: zoomed ? `${region.name} · 이름을 누르면 자세히 나와요.` : '지역을 누르면 지도가 커져요.', years: '이름을 누르면 자세히 볼 수 있어요. 노란 줄의 길이가 산 햇수예요.' }[view],
+      note: { map: zoomed ? `${region.name} · 이름을 누르면 자세히 나와요.` : '지역을 누르면 지도가 커져요.', years: '금색 실선은 생애, 금색 점선은 추정, 청록 점선은 게임상 가정이에요. 사망 연도 미상은 마지막 활동까지만 표시해요.' }[view],
       views: [['list', '목록보기'], ['map', '지도보기'], ['years', '연대보기']]
         .map(([id, label]) => ({ label, on: view === id, run: pick(id) })),
       atlas: { map: (root) => (zoomed ? showRegion(root, region, chronicles, open) : showWorld(root, chronicles, (one) => {
@@ -529,7 +530,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     const mine = collection.all()[one.id];
     const { status, count, total } = overview(one, saved, mine);
     bookInfo.innerHTML = '<span></span><div class="book-meter"><b></b><span></span><progress aria-label="전투 진행률"></progress></div>';
-    bookInfo.firstChild.textContent = [one.years, one.era, one.place].filter(Boolean).join(' · ');
+    bookInfo.firstChild.textContent = [lifeLabel(one), assumptionLabel(one), [one.era,one.place].filter(Boolean).join(' · ')].filter(Boolean).join('\n');
     const meter = bookInfo.querySelector('progress');
     meter.hidden = !total;
     meter.max = total || 1;

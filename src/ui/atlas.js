@@ -1,5 +1,6 @@
 import { COLS, REGIONS } from '../../data/regions.js';
 import { LAND, WORLD } from '../../data/world.js';
+import { lifespan, lifeLabel, assumptionLabel, yearIndex } from '../history-time.js';
 
 // 열전을 세계지도와 연대표 위에서 고르게 한다. 세계지도에는 지역만 놓고, 지역을 누르면 확대한 지도에 인물 이름이 나온다.
 
@@ -307,16 +308,15 @@ export function showRegion(root, region, chronicles, pick) {
   });
 }
 
-const yearName = (year) => (year < 0 ? `기원전 ${-year}년` : `${year || 1}년`);
+const yearName = (index) => (index < 0 ? `기원전 ${-index}년` : `${index + 1}년`);
 
 const AXIS = 78;
-const BAR = 2; // 산 동안을 나타내는 막대의 너비
+const BAR = 2; // 생애 또는 가정에 따른 구간의 너비
 const LANE = BAR + 1; // 막대와 막대 사이
 const APART = LABEL + 3; // 이름과 이름 사이
 const LEAD = 18; // 막대와 이름을 잇는 선이 지나갈 자리
 
-// 태어난 해 순서로 위에서 아래로 놓는다. 어느 세기든 길이가 같고, 막대는 산 동안 그대로다.
-// 이름은 한 줄로 세우고, 겹치면 서로 조금씩 밀어서 저마다 태어난 해에 되도록 가깝게 둔다.
+// 연도당 같은 간격으로 배치한다. 출생 미상은 게임에서 가정한 시점을 기준으로 따로 표시한다.
 export function layoutTimeline(chronicles, scale) {
   if (scale != null) return arrangeTimeline(chronicles, scale);
   // 인물이 몰린 시대도 이름표가 출생 위치에서 멀어지지 않도록 모든 세기를 같은 비율로 늘린다.
@@ -329,17 +329,18 @@ export function layoutTimeline(chronicles, scale) {
 }
 
 function arrangeTimeline(chronicles, scale) {
-  const start = Math.floor(Math.min(...chronicles.map(({ life }) => life[0])) / 100) * 100;
-  const end = Math.ceil(Math.max(...chronicles.map(({ life }) => life[1])) / 100) * 100;
-  const place = (year) => Math.round((year - start) * scale);
+  const spans = chronicles.map(one => ({one, time:lifespan(one)}));
+  const start = Math.floor(Math.min(...spans.map(({time}) => yearIndex(time.start))) / 100) * 100;
+  const end = Math.ceil(Math.max(...spans.map(({time}) => yearIndex(time.end))) / 100) * 100;
+  const place = (index) => Math.round((index - start) * scale);
   const lanes = []; // 줄마다 마지막 막대가 끝나는 곳
-  const names = [...chronicles].sort((a, b) => a.life[0] - b.life[0] || a.life[1] - b.life[1]).map((one) => {
-    const top = place(one.life[0]);
-    const life = Math.max(BAR, place(one.life[1]) - top);
+  const names = spans.sort((a,b) => a.time.start-b.time.start || a.time.end-b.time.end).map(({one,time}) => {
+    const top = place(yearIndex(time.start));
+    const life = Math.max(BAR, place(yearIndex(time.end)) - top);
     const free = lanes.findIndex((bottom) => bottom + BAR <= top);
     const lane = free < 0 ? lanes.length : free;
     lanes[lane] = top + life;
-    return { one, top, life, lane: lane * LANE, w: labelWidth(labelOf(one)), h: LABEL };
+    return { one, time, top, life, lane: lane * LANE, w: labelWidth(labelOf(one)), h: LABEL };
   });
   // 붙어 있는 이름끼리 한 무리로 묶고, 무리마다 바라는 자리의 가운데에 놓는다.
   const groups = [];
@@ -356,7 +357,7 @@ function arrangeTimeline(chronicles, scale) {
     for (let i = from; i < from + count; i += 1) Object.assign(names[i], { x, y: Math.round(Math.max(0, sum / count) + i * APART) });
   }
   const years = Array.from({ length: (end - start) / 100 + 1 }, (_, i) => ({ year: start + i * 100, y: place(start + i * 100) }));
-  return { names, years, height: Math.max(years.at(-1).y, names.at(-1).y + LABEL) };
+  return { names, years, height: Math.max(years.at(-1).y, names.at(-1).y + LABEL, ...names.map(n=>n.top+n.life)) };
 }
 
 export function showTimeline(root, chronicles, pick) {
@@ -377,10 +378,16 @@ export function showTimeline(root, chronicles, pick) {
     line.style.top = `${y}px`;
     line.append(text);
     return line;
-  }), leads, ...names.flatMap(({ one, x, y, w, h, lane, top, life }) => {
+  }), leads, ...names.flatMap(({ one, time, x, y, w, h, lane, top, life }) => {
     const bar = document.createElement('i');
+    bar.className = time.kind;
+    bar.setAttribute('aria-hidden','true');
     Object.assign(bar.style, { width: `${BAR}px`, left: `${AXIS + lane}px`, top: `${top}px`, height: `${life}px` });
-    return [bar, makeName(one, { x: AXIS + x, y, w, h }, pick)];
+    const button = makeName(one, { x: AXIS + x, y, w, h }, pick);
+    button.dataset.time = time.kind;
+    button.title = [one.name,lifeLabel(one),assumptionLabel(one)].filter(Boolean).join(' · ');
+    button.setAttribute('aria-label',button.title);
+    return [bar,button];
   }));
   root.replaceChildren(sheet);
 }

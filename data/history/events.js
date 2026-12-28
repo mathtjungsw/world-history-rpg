@@ -1,0 +1,26 @@
+import { koreaEvents } from './events-korea.js';
+import { yiEvents } from './events-yi.js';
+import { chinaEvents } from './events-china.js';
+import { hanEvents } from './events-han.js';
+import { worldEvents } from './events-world.js';
+import { frontierEvents } from './events-frontiers.js';
+import { qinEvents } from './events-qin.js';
+import { romeEvents } from './events-rome.js';
+import { liaoEvents } from './events-liao.js';
+import { contextEvents } from './events-context.js';
+
+export const historyEvents = {
+  ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,
+  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents
+};
+
+// [연도 또는 null, 표시할 시기, 사건 장소, 당시 역할, [자료 이름, URL]]
+// 이전 임무의 시점을 복사하지 않는다. 같은 임무의 도입 장면과 출전만 한 기록을 공유한다.
+export function attachHistory(book) {
+  const rows = historyEvents[book.id];
+  if (!rows) return;
+  for (const step of book.steps) {
+    const id = Object.hasOwn(rows,step.id) ? step.id : step.id.replace(/Story$/, '');
+    if (Object.hasOwn(rows,id)) step.history = rows[id];
+  }
+}
