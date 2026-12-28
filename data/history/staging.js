@@ -116,6 +116,7 @@ const staging = {
   clovis:{halfCoin:['young','smile'],goldenBees:['young','resolve'],bishopLetter:['young','normal']},
   yusuf:{woodBowl:['young','normal']},
   abdrahman:{uncleMark:['young','normal']},
+  suppiluliuma:{ashCity:['young','normal'],nailClay:['young','resolve'],twoTablets:['elder','normal']},
   sinrip:{ep137gw:['adult','resolve'],ep137x0:['adult','resolve'],ep137js:['adult','smile'],ep137x2:['adult','resolve']},
 };
 

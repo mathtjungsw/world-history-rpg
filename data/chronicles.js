@@ -191,6 +191,7 @@ import { steps as theodoricSteps } from './scenario-theodoric.js';
 import { steps as clovisSteps } from './scenario-clovis.js';
 import { steps as yusufSteps } from './scenario-yusuf.js';
 import { steps as abdrahmanSteps } from './scenario-abdrahman.js';
+import { steps as suppiluliumaSteps } from './scenario-suppiluliuma.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1431,6 +1432,18 @@ export const chronicles = [
     note: '유프라테스강을 헤엄쳐 건넌 왕자가 다섯 해를 떠돌다 낯선 땅에 닿는다. 그가 몸소 군대를 이끈 싸움만 전투로 담고, 장군을 보낸 싸움과 적이 달아난 원정은 이야기로 넣었다. 『아흐바르 마즈무아』를 따르고 마카리와 도지로 견주었으며, 책마다 해가 달라 ‘무렵’이라고 적었다. 검은 천과 노새지기 와디, 매잡이 유누스, 의원 루브나는 게임을 위해 지었다.',
     saveKey: 'yeoljeon-abdrahman',
     steps: abdrahmanSteps,
+  },
+  {
+    id: 'suppiluliuma', name: '수필룰리우마 1세', short: '수필룰리우마',
+    years: '?~기원전 1322년 무렵', life: [-1377, -1322],
+    home: { name: '하투사', lon: 34.62, lat: 40.02, region: 'levant' },
+    era: '기원전 14세기, 히타이트',
+    place: '하투사, 사무하, 투와누와, 유프라테스강, 카데시, 카르케미시',
+    about: '불탄 수도에서 자라 히타이트를 이집트와 겨루는 나라로 키운 대왕.',
+    side: 'hatti',
+    note: '재가 된 수도에서 왕자가 점토에 손톱을 눌러 맹세한다. 그가 몸소 나선 싸움만 전투로 담고, 아들과 장수를 보낸 싸움은 이야기로 넣었다. 아들이 엮은 『업적』의 깨진 토판과 미탄니 조약을 따랐으며, 해를 적은 기록이 없어 연도는 가정이다. 글자가 깨진 자리는 깨졌다고 밝혔다. 서기 아르마지티와 ‘늙은 여인’ 하파, 마부 쿠르샤는 게임을 위해 지었다.',
+    saveKey: 'yeoljeon-suppiluliuma',
+    steps: suppiluliumaSteps,
   },
 ];
 

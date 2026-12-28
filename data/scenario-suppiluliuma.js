@@ -1,0 +1,52 @@
+import { at } from './battles/army.js';
+import { ashCity, brokenNail, coldCamp, cowCount, longLetter, lostChariot, nailClay, nineTribes, oathDay, sameThing, sisterRoad, whoGoes } from './stories/suppiluliuma/anatolia.js';
+import { badNews, captives, dryWell, haniAngry, kutmarKey, lastNail, oneYear, princeRope, qatnaHouse, sickWall, sixHundred, sonName, takuwaDoor, threeChariots, twoTablets, upperStep, widowLetter } from './stories/suppiluliuma/syria.js';
+import { kummaha, samuha, tiwatassa, trap, tuwanuwa, twelve } from './battles/suppiluliuma/anatolia.js';
+import { abina, almina, arahti, carchemish, isuwa, kadesh, sapidduwa, suta } from './battles/suppiluliuma/syria.js';
+
+// 수필룰리우마 1세 편의 순서. 왕자나 왕으로서 몸소 나간 싸움만 전투로 담고, 아들과 장수를 보낸 싸움과 적이 무기를 내려놓은 일은 이야기로 적는다(docs/suppiluliuma.md).
+export const steps = [
+  { id: 'ashCity', name: '재가 된 도시', lines: ashCity },
+  { id: 'nailClay', name: '손톱자국', lines: nailClay },
+  { id: 'samuha', name: '찾던 적이 아니다', battle: at(samuha, 1, 1) },
+  { id: 'cowCount', name: '소가 가는 길', lines: cowCount },
+  { id: 'trap', name: '소 치는 사람들', battle: at(trap, 2, 4) },
+  { id: 'nineTribes', name: '내려놓은 무기', lines: nineTribes },
+  { id: 'kummaha', name: '쿰마하 아래', battle: at(kummaha, 3, 6) },
+  { id: 'whoGoes', name: '누가 가겠느냐', lines: whoGoes },
+  { id: 'twelve', name: '제가 가겠습니다', battle: at(twelve, 4, 8) },
+  { id: 'coldCamp', name: '티완자나의 밤', lines: coldCamp },
+  { id: 'tuwanuwa', name: '혼자 달린 전차', battle: at(tuwanuwa, 5, 10) },
+  { id: 'oathDay', name: '두 번째 손톱', lines: oathDay },
+  { id: 'brokenNail', name: '돌려놓은 토판', lines: brokenNail },
+  { id: 'longLetter', name: '와서 싸우자', lines: longLetter },
+  { id: 'tiwatassa', name: '나오지 않는 사람', battle: at(tiwatassa, 6, 12) },
+  { id: 'sisterRoad', name: '네 번째 줄', lines: sisterRoad },
+  { id: 'lostChariot', name: '삐걱거리는 바퀴', lines: lostChariot },
+  { id: 'sameThing', name: '나도 하겠소', lines: sameThing },
+  { id: 'isuwa', name: '강을 건넌 사람들', battle: at(isuwa, 7, 14) },
+  { id: 'kutmarKey', name: '뚫린 지붕', lines: kutmarKey },
+  { id: 'suta', name: '슈타의 문', battle: at(suta, 8, 15) },
+  { id: 'dryWell', name: '마른 두레박', lines: dryWell },
+  { id: 'takuwaDoor', name: '빵을 들고 온 형', lines: takuwaDoor },
+  { id: 'arahti', name: '한 번 붙어 보자', battle: at(arahti, 9, 16) },
+  { id: 'qatnaHouse', name: '긴 짐수레', lines: qatnaHouse },
+  { id: 'kadesh', name: '칠 생각이 없던 도시', battle: at(kadesh, 10, 17) },
+  { id: 'princeRope', name: '긴 밧줄', lines: princeRope },
+  { id: 'abina', name: '이름 넷이 나온 들판', battle: at(abina, 11, 18) },
+  { id: 'oneYear', name: '열석 달', lines: oneYear },
+  { id: 'sickWall', name: '허리까지 온 벽', lines: sickWall },
+  { id: 'almina', name: '나뉘어 온 밤', battle: at(almina, 12, 20) },
+  { id: 'sixHundred', name: '육백 명', lines: sixHundred },
+  { id: 'widowLetter', name: '두렵습니다', lines: widowLetter },
+  { id: 'carchemish', name: '여드레째 아침', battle: at(carchemish, 13, 22) },
+  { id: 'upperStep', name: '위쪽 성과 아래 도시', lines: upperStep },
+  { id: 'haniAngry', name: '왜 속인다고 하십니까', lines: haniAngry },
+  { id: 'sonName', name: '작은 초승달', lines: sonName },
+  { id: 'badNews', name: '뭉개진 자국', lines: badNews },
+  { id: 'sapidduwa', name: '글이 끊긴 곳', battle: at(sapidduwa, 14, 24) },
+  { id: 'threeChariots', name: '전차 세 대', lines: threeChariots },
+  { id: 'captives', name: '열린 문', lines: captives },
+  { id: 'twoTablets', name: '맨 안쪽 선반', lines: twoTablets },
+  { id: 'lastNail', name: '둥지로 가는 새', lines: lastNail },
+];

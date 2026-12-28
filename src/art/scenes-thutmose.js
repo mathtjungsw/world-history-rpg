@@ -154,7 +154,7 @@ function soldier(p, x, y, size, { back = false, shield = true, ...more } = {}) {
 }
 const squad = (p, xs, y, size, more) => xs.forEach((x, i) => soldier(p, x, y + (i % 2) * size * 1.6, size, more));
 // 두 마리 말이 끄는 전차. 오른쪽으로 간다. riders(at)는 탄 사람을 그린다
-function chariot(p, x, y, size, { coat = INK.horse, body = INK.bronze, trim = INK.kemet, run = true, plume = INK.kemet, riders = null } = {}) {
+export function chariot(p, x, y, size, { coat = INK.horse, body = INK.bronze, trim = INK.kemet, run = true, plume = INK.kemet, riders = null } = {}) {
   const at = lift(x, y, size);
   for (const [dx, dy, tone] of [[13, -1.6, -0.6], [11, 0, 0.2]]) {
     horseBody(p, ...at(dx, dy), size, coat, { run, tone, saddle: tone > 0 ? trim : null }); horseHead(p, ...at(dx, dy), size, coat, { tone });

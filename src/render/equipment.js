@@ -14,7 +14,7 @@ const campaigns = {
   lvmeng:'frontier', dengai:'frontier', xiahouyuan:'frontier', xuhuang:'frontier', wangjian:'frontier',
   gwakjaeu:'frontier', giryong:'frontier', eungha:'frontier', sunjian:'frontier', zhanghe:'frontier',
   kimjong:'frontier', ansiLord:'frontier', heukchi:'frontier', daejo:'frontier', sinrip:'frontier',
-  thutmose:'nile', ramesses:'nile', ahmoseI:'nile', piye:'kush',
+  thutmose:'nile', ramesses:'nile', ahmoseI:'nile', suppiluliuma:'nile', piye:'kush',
   itzcoatl:'mexico', cuauhtemoc:'mexico', cortesC5:'expedition',
   pachacuti:'andes', tupacInca:'andes', lautaro:'mapuche',
   napoleon:'line', wellington:'line', ney:'line', washington:'line', bolivar:'line',

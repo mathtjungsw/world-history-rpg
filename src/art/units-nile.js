@@ -1,10 +1,11 @@
 import { INK } from './palette.js';
 import { curve, ellipse, limb, shape } from './pixels.js';
+import { ANATOLIA } from './units-suppiluliuma.js';
 import { arm, drawnBow, face, horse, legs, scales } from './unit-parts.js';
 
 // 기원전 15세기 이집트와 서아시아의 부대. 신전의 돋을새김과 무덤 벽화를 따르고, 자세한 차림은 게임용 각색이다.
 // 이집트 군사는 짧은 가발과 흰 아마 치마, 위가 둥근 쇠가죽 방패를 갖추고, 미탄니 군사는 청동 비늘 투구를 쓴다.
-export const NILE = new Set([INK.kemet, INK.kadesh, INK.canaan, INK.mitanni, INK.shasu]);
+export const NILE = new Set([INK.kemet, INK.kadesh, INK.canaan, INK.mitanni, INK.shasu, ...ANATOLIA.map(([ink]) => ink)]);
 
 const plume = (x, y) => (Math.floor(x * 0.8 + y) % 5 === 0 ? -1 : 0.3);
 const curls = (x, y) => (Math.floor(y) % 4 === 0 ? -1.1 : Math.floor(x + (Math.floor(y / 4) % 2) * 2) % 4 === 0 ? -0.7 : 0.3);
@@ -48,7 +49,7 @@ const HEADS = {
     p.paint(curve([[43, 45], [54, 47], [65, 42], [64, 52], [56, 60], [47, 54]]), INK.hair, { tone: 0.4, detail: straw });
   },
 };
-const STYLE = new Map([[INK.kemet, HEADS.kemet], [INK.kadesh, HEADS.levant], [INK.canaan, HEADS.levant], [INK.mitanni, HEADS.mitanni], [INK.shasu, HEADS.shasu]]);
+const STYLE = new Map([[INK.kemet, HEADS.kemet], [INK.kadesh, HEADS.levant], [INK.canaan, HEADS.levant], [INK.mitanni, HEADS.mitanni], [INK.shasu, HEADS.shasu], ...ANATOLIA]);
 export const crown = (p, team, general) => STYLE.get(team)(p, team, general);
 
 // 흰 아마 치마와 가슴의 띠. 장수는 청동 비늘을 단 갑옷을 입는다.

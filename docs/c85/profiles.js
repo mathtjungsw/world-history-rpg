@@ -77,6 +77,7 @@ theodoric|동고트|spear|mail|cone|3f8fd0|frank|추정|5세기 말의 네 조�
 clovis|프랑크 메로빙거|spear|cloth|cone|c23a5c|frank|추정|투르네의 킬데리크 무덤에서 나온 칼과 도끼, 금벌에서 떠올렸다. 프랑크 전사의 던지는 도끼와 둥근 방패를 참고했고, 갑옷을 입은 사람은 드물었다.
 yusuf|무라비트|spear|cloth|wrap|2f4a78|islam|추정|남자들이 얼굴을 천으로 가리고 살았다는 옛 책의 말을 따랐다. 가죽 방패와 긴 창은 뒷날의 사막 사람 장비까지 참고한 추정이고, 색은 게임용 각색이다.
 abdrahman|안달루스 우마이야|spear|cloth|wrap|7a8a4a|abbas islam|추정|무사라에서 터번을 창에 매어 깃발로 삼았다는 옛 책의 말을 따랐다. 병사의 옷과 방패는 같은 때 이슬람 군대의 자료를 섞은 추정이고, 색은 게임용 각색이다.
+suppiluliuma|히타이트 신왕국|bow|bronze|cone|a03a21|egypt|추정|하투사 ‘왕의 문’ 돋을새김의 투구와 짧은 옷을 참고한 추정이다. 전차에 탄 활잡이를 기준으로 했고, 카스카와 하야사, 아르자와의 차림은 그림 자료가 적어 게임용 각색이다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')
  return {ids:ids.split(' '),name,weapon,dress,hat,color:'#'+color,refs:refs.split(' '),confidence,note}

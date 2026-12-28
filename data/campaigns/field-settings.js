@@ -686,6 +686,7 @@ export const fieldSettings = {
   'clovis/soissons':[80], 'clovis/verdun':[115], 'clovis/thuringia':[108], 'clovis/alamanni':[80], 'clovis/dijon':[108], 'clovis/vouille':[90], 'clovis/angouleme':[108], 'clovis/cambrai':[80],
   'yusuf/sus':[90], 'yusuf/madyuna':[108], 'yusuf/sefrou':[108], 'yusuf/fez':[108], 'yusuf/fazaz':[90], 'yusuf/merasen':[125], 'yusuf/ghomara':[108], 'yusuf/fez2':[80], 'yusuf/wattat':[125], 'yusuf/demna':[108], 'yusuf/ghiyata':[115], 'yusuf/nakur':[115], 'yusuf/tlemcen':[108], 'yusuf/zallaqa':[100], 'yusuf/aledo':[108], 'yusuf/toledo':[115],
   'abdrahman/musara':[90], 'abdrahman/toledo':[108], 'abdrahman/toledo2':[108], 'abdrahman/carmona':[108], 'abdrahman/raqwaq':[100], 'abdrahman/bembezar':[108], 'abdrahman/zaragoza':[108], 'abdrahman/pyrenees':[108], 'abdrahman/zaragoza2':[108], 'abdrahman/cazlona':[70],
+  'suppiluliuma/samuha':[108,1], 'suppiluliuma/trap':[115], 'suppiluliuma/kummaha':[115], 'suppiluliuma/twelve':[115,2], 'suppiluliuma/tuwanuwa':[115,2], 'suppiluliuma/tiwatassa':[115], 'suppiluliuma/isuwa':[140], 'suppiluliuma/suta':[125,1], 'suppiluliuma/arahti':[108,1], 'suppiluliuma/kadesh':[120,2], 'suppiluliuma/abina':[108,1], 'suppiluliuma/almina':[100,1], 'suppiluliuma/carchemish':[115,4], 'suppiluliuma/sapidduwa':[115],
   // 4단계 네 번째 묶음. 별도 재현 없이 본편 순서로 연속 육성.
   'limu/ep148Decoy':[108],
   'limu/ep148x1':[116],
