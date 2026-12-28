@@ -1,5 +1,7 @@
 import { fields } from './render/fields.js';
 import { interlude, needsInterlude } from './interlude.js';
+import { victoryHistory } from './history-outcome.js';
+import { openResult, showResultContent } from './ui/result.js';
 import { corps } from './battle/corps.js';
 import { stages, groups, trainingBattle } from './battle/training.js';
 import { TYPES } from './battle/rules.js';
@@ -161,6 +163,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       onWin: ({ roster, ...report }) => {
         const won = book.isFree ? bestRecords(records, { [step.id]: report }) : { ...records, [step.id]: report };
         keep({ ...learn(roster), records: won, ...(book.isFree && { step: 'list', roster: {} }) });
+        return victoryHistory(book,step,report);
       },
     });
   }
@@ -169,13 +172,27 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     if (resume) await fight(resume, resume.battle, book.progress.again);
     const { steps } = book;
     let at = Math.max(0, steps.findIndex(({ id }) => id === book.progress.step));
+    let reviewed;
+    // 결과창에서 닫았다가 이어 하면 승리 기록으로 읽기만 한다. 전투와 성장은 재실행하지 않는다.
+    const saved = steps[at];
+    if (saved?.id === book.progress.step && !book.progress.battle && isWon(book.progress,saved)) {
+      const report = book.progress.records[saved.id];
+      const history = victoryHistory(book,saved,report);
+      if (history) {
+        const result = elements.battle.result;
+        showResultContent(result,saved.battle,{won:true,report,history});
+        await new Promise(resolve => openResult(result,resolve));
+        reviewed = saved;
+      }
+    }
     for (; at < steps.length; at += 1) {
       const step = steps[at];
       if (isWon(book.progress, step)) continue;
       keep(book.progress.step === step.id ? {} : { step: step.id, battle: null, introduced: null });
       const { records } = book.progress;
       if (step.battle) {
-        const bridge = interlude(book.id, steps[at - 1], step, records);
+        // 방금 결과창에서 제공한 기록은 다음 전투의 첫 대사로 반복하지 않는다.
+        const bridge = interlude(book.id, steps[at - 1], step, reviewed === steps[at - 1] ? {} : records);
         if (bridge && needsInterlude(book.progress, step)) {
           showScreen('story');
           await story.play(bridge.lines, { book, at, chapter: bridge.chapter });
@@ -183,6 +200,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         if (bridge && book.progress.introduced !== step.id) keep({ introduced: step.id });
         const data = bridge?.battle ?? step.battle;
         await fight(step, book.progress.levelPlan === 'original' ? originalLevels(book,data) : data, book.progress.again);
+        reviewed = step;
       } else {
         showScreen('story');
         album.hear(book, [step]);

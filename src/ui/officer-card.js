@@ -58,8 +58,7 @@ export function experienceMeter(unit) {
   return meter;
 }
 
-export function showGrowth(dialog, rows) {
-  dialog.querySelector('.growth-list')?.remove();
+export function showGrowth(body, rows) {
   if (!rows.length) return;
   const list = document.createElement('section');
   list.className = 'growth-list';
@@ -114,6 +113,5 @@ export function showGrowth(dialog, rows) {
     }
     list.append(item);
   }
-  dialog.querySelector('#again').before(list);
-  list.scrollTop = 0;
+  body.append(list);
 }

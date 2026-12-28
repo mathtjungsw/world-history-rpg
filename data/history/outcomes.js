@@ -1,0 +1,10 @@
+import { koreaOutcomes } from './outcomes-korea.js';
+import { eastOutcomes } from './outcomes-east.js';
+import { westOutcomes } from './outcomes-west.js';
+import { hanOutcomes } from './outcomes-han.js';
+import { worldOutcomes } from './outcomes-world.js';
+
+// 본편 열전 ID/전투 단계 ID → [해당 국면의 실제 결과, 영향, [자료명, URL]]
+export const outcomes = {
+  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes
+};

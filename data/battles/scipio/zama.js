@@ -94,7 +94,7 @@ export const cillaHill = fight('물이 있는 언덕', 'carthage', `
   size: [5, 7], spots: [[1, 4], [1, 7], [2, 5], [2, 6], [0, 5]], choose: 'masinissa catoQ baebius thermusQ digitius trebellius archagathos dacamas octaviusG',
   win: 'hanno', bonus: 10,
   turns: [
-    [1, [], A(null, '킬라라는 마을 옆에 진을 치기 좋은 언덕이 있었다. 한니발이 먼저 군사를 보내 차지하려 했으나, 스키피오가 앞질렀다.'),
+    [1, [], A(null, '킬라라는 마을 옆에 진을 치기 좋은 언덕이 있었다. 한니발은 그 자리를 먼저 차지하려고 군사를 앞서 보냈다.'),
       G('scipio')('아프리카의 싸움은 물의 싸움이다. 저 언덕을 가진 쪽이 내일 아침 물을 마신다.')],
     [4, [come('infantry-1', 'infantry-2', 'archer-1', 'spear-1')]],
     [6, [], A(null, '한니발의 군대는 물 없는 들판 한가운데에 남아 밤새 모래를 파며 우물을 찾았다. 겨우 흙탕물을 조금 얻었고, 먹지도 자지도 못했다.')],

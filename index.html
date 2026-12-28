@@ -103,8 +103,10 @@
   <form method="dialog"><button class="primary">닫기</button></form>
 </dialog>
 <dialog id="result" aria-labelledby="result-title">
-  <h2 id="result-title"></h2>
-  <p id="result-text"></p>
+  <h2 id="result-title" tabindex="-1" autofocus></h2>
+  <div id="result-body" tabindex="0" aria-label="전투 결과와 장수 성장">
+    <p id="result-text"></p>
+  </div>
   <button id="again" type="button" class="primary"></button>
 </dialog>
 <dialog id="profile" aria-labelledby="profile-name">
@@ -123,7 +125,7 @@
 </dialog>
 <noscript>이 게임을 하려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
 <script type="module">
-const file = './game.js?v=1264f3817675';
+const file = './game.js?v=b25daf3282c8';
 const note = document.getElementById('title-note');
 const choices = document.getElementById('title-choices');
 function failed(message, error) {

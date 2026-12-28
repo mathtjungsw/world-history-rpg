@@ -77,7 +77,7 @@ export const gyeonnaeryang = {
   lose: fall('yisunsin'),
   bonus: alive('joseon'),
   turns: [
-    { turn: 1, talk: [report(null, '6월 23일 밤, 웅포의 적선이 셀 수 없이 거제로 옮겨 왔다. 우리 수군은 한산도와 견내량을 굳게 지켰다. 적은 감히 배로 덤비지 못하고 뭍길로 견내량 물가까지 와서 진을 치고 위세를 보였다.'), guideBy('yieokgi')('뭍에 있는 적은 우리 배에 오르지 못하지만 조총은 닿습니다. 대포로 먼저 잠재우시지요.')] },
+    { turn: 1, talk: [report(null, '6월 23일 밤, 웅포의 적선이 셀 수 없이 거제로 옮겨 왔다. 우리 수군은 한산도와 견내량에 진을 쳤다. 적은 뭍길로 견내량 물가까지 와서 진을 치고 위세를 보였다.'), guideBy('yieokgi')('뭍에 있는 적은 우리 배에 오르지 못하지만 조총은 닿습니다. 대포로 먼저 잠재우시지요.')] },
     { turn: 3, effects: [weaken(0.85, 'archer-1', 'archer-2', 'archer-3', 'infantry-1', 'infantry-2'), come('waCaptain')], talk: [report(null, '배들이 그 앞으로 바싹 다가가 비처럼 화살을 쏘고 우박처럼 포를 쏘았다. 적은 흩어져 달아났다.')] },
   ],
   focus: 'yisunsin',

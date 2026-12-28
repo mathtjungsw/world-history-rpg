@@ -793,7 +793,19 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
 #result[open] { display:flex; flex-direction:column; }
 #result > * { flex:none; }
 #result #result-text { font-size:15px; margin:6px 0 12px; }
-#result .growth-list { flex:auto; min-height:min(125px,35dvh); overflow:auto; text-align:left; margin-bottom:12px; }
+#result #result-body { flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; margin-bottom:12px; }
+#result .growth-list { text-align:left; }
+#result .result-history { margin-bottom:14px; padding:12px 14px; color:#f0efe7; text-align:left; line-height:1.6;
+  font-size:15px; background:linear-gradient(115deg,#12353b,#122339); border:1px solid #447475; border-radius:6px; word-break:keep-all; overflow-wrap:anywhere; }
+.result-history h3 { font:700 18px Batang,serif; color:#abe7d9; }
+.result-history p { margin:6px 0 0; }
+.result-history a { display:inline-block; color:#ffda97; font-size:14px; padding:9px 0; text-underline-offset:4px; }
+.result-history details:not(:first-child) { border-top:1px solid #467174; margin-top:2px; }
+.result-history summary { cursor:pointer; color:#b4efdf; padding:10px 0; font-weight:700; }
+.result-history article { border-left:2px solid #6bb4ad; padding-left:10px; margin:4px 0 12px; }
+.result-history article:last-child { margin-bottom:2px; }
+.result-history strong { color:#ffdb99; font-size:14px; }
+#result #result-text::first-line { font-weight:700; }
 .growth-list h3 { font-size:14px; padding-bottom:8px; color:#d9c8a6; }
 .growth-list article {
   display:grid; grid-template-columns:48px minmax(0,1fr) auto; gap:4px 10px;
@@ -1151,6 +1163,12 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
 #result #result-text{background:var(--paper);color:#382416;border-radius:3px;padding:9px;line-height:1.4}
 #result .growth-list article{background:var(--steel);border-color:#72624d}
 #result .growth-list .promoted{background:linear-gradient(110deg,#664329,#37251e);border-color:#ffcf78}
+@media(max-height:480px) {
+  #result { padding:8px 12px; }
+  #result #result-title { font-size:22px; margin:3px auto; }
+  #result #result-body { margin-bottom:6px; }
+  #result #result-text { margin:2px 0 6px; padding:6px; }
+}
 
 /* 해도와 금빛 나침반 */
 #title[data-layout=home]{background:#091b26}

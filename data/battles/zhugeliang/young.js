@@ -117,7 +117,7 @@ export const upriver = fight('강을 거슬러 오르다', 'warlord', `
   size: [5, 6], spots: [[1, 4], [2, 4], [2, 5], [2, 6], [1, 6]], choose: 'zhangfei zhaoyun liufeng chendao jianyong mizhu yiji',
   win: 'badongCaptain', bonus: 9,
   turns: [
-    [1, [], L(null, '유비가 가맹에서 돌아서 유장을 치자, 제갈량은 장비, 조운 들과 무리를 이끌고 강을 거슬러 올라가 여러 군현을 나누어 평정했다.')],
+    [1, [], L(null, '유비가 가맹에서 돌아서 유장을 치자, 제갈량은 장비와 조운을 이끌고 강을 거슬러 올라갔다. 길목마다 유장의 군현이 버티고 있었다.')],
     [3, [], X('zhugeliang', '마을의 곡식에는 손대지 마시오. 오늘 우리를 막은 사람이 내일은 우리 이웃이오.')],
     [6, [weaken(0.9, 'badongCaptain')], X('badongCaptain', '앞에서도 뒤에서도 배가 올라온다. 어느 쪽을 막으란 말이냐!')],
   ],

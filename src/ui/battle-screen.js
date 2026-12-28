@@ -4,7 +4,7 @@ import { previewSkill, SIGNATURE_LEVEL, skillOf, skillTargets, skillNote, warnin
 import { unitNote, directOrders, fieldName, FIELD_LEVEL, rangeText } from '../battle/discipline.js';
 import { countLabel, learned, reward } from '../battle/lessons.js';
 import { advances, classNameOf, promotion } from '../battle/promotion.js';
-import { showGrowth } from './officer-card.js';
+import { openResult, showResultContent } from './result.js';
 import { createTactics } from './tactics.js';
 import { ground } from '../battle/overview.js';
 import { musterOf, pickedIn } from '../battle/muster.js';
@@ -14,7 +14,7 @@ import { prepareArt, fillArt, portraitName } from '../art/index.js';
 import { approaches } from '../battle/approach.js';
 import { attack, canAct, endTurn, faceTarget, pathFacing, moveUnit, undoMove, useTactic, wait } from '../battle/actions.js';
 import { forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.js';
-import { checkBonus, outcomeOf, startEvents, victoryOf } from '../battle/events.js';
+import { checkBonus, startEvents } from '../battle/events.js';
 import { canLearn, EXP, expFor, gapBonus, growthReport, rosterOf } from '../battle/growth.js';
 import { reachable } from '../battle/movement.js';
 import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
@@ -295,7 +295,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       view.marks = [];
       panel.show(text, auto ? [{ label: '자동 전투 멈추기', run: stopAuto }] : [], unit);
     },
-    over: () => panel.show(state.result === 'win' ? victoryOf(data).title : '패배', []),
+    over: () => panel.show(state.result === 'win' ? '목표 달성' : '패배', []),
   };
 
   function setMode(next) {
@@ -751,41 +751,29 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         view.victory=null;
         stage.redraw();
       }
-      result.dialog.showModal();
+      openResult(result, advanceResult);
     }
     auto = false;
     setMode({ name: 'over' });
     const won = state.result === 'win';
     sound.play(won ? 'win' : 'lose');
-    result.dialog.dataset.outcome=won?'victory':'defeat';
-    result.dialog.dataset.battle=data.title;
-    result.title.textContent = won ? victoryOf(data).title : '패배';
     if (data.training) {
-      result.title.textContent = won ? '훈련 성공' : '훈련 실패';
-      result.text.textContent = trainingReport() + '\n' + data.goal;
-      result.again.textContent = '훈련장으로';
-      showGrowth(result.dialog, []);
+      showResultContent(result,data,{won, training:trainingReport() + '\n' + data.goal});
       await showResult();
-      result.dialog.scrollTop = 0;
       return true;
     }
-    const bonus = checkBonus(state, data);
     const gains = growthReport(state, roster);
+    let report, history;
     if (won) {
-      onWin({ turns: state.turn, bonus, roster: rosterOf(state) });
+      report = {turns:state.turn, bonus:checkBonus(state,data)};
+      history = onWin({ ...report, roster: rosterOf(state) });
     } else {
       // 져도 이 전투에서 얻은 경험치는 남는다.
       roster = { ...roster, ...rosterOf(state) };
       onLose(rosterOf(state));
     }
-    result.text.textContent = [
-      ...(won ? [`${outcomeOf(data, state.turn)}했어요.`, ...bonus.map(({ text, done }) => `도전 ‘${text}’ ${done ? '달성' : '실패'}`)]
-        : ['전투를 처음부터 다시 시작해요. 이 전투에서 얻은 경험치는 그대로 남아요.']),
-    ].join('\n');
-    result.again.textContent = won ? '계속하기' : '다시 하기';
-    showGrowth(result.dialog, gains);
+    showResultContent(result,data,{won, report, history, gains});
     await showResult();
-    result.dialog.scrollTop = 0;
     return true;
   }
 
@@ -873,8 +861,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     event.preventDefault();
   });
   result.dialog.addEventListener('cancel', (event) => event.preventDefault());
-  result.again.addEventListener('click', () => {
-    result.dialog.close();
+  function advanceResult() {
     if (!data.training && state.result === 'lose') {
       muster();
       return;
@@ -883,7 +870,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     const done = finish;
     finish = null;
     done(data.training ? (state.result === 'win' ? '성공 · ' : '실패 · ') + trainingReport() : undefined);
-  });
+  }
 
   // 승리하면 결과를 먼저 저장한 뒤 계속하기를 기다린다. 지면 이길 때까지 다시 한다.
   // choose(전에 고른 장수, 최신 성장 기록)는 출전 장수를 고르게 하고, onOpen(전투 상태)은 전투 화면을 연다.

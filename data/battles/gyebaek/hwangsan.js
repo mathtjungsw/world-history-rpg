@@ -118,7 +118,7 @@ export const twoYouths = fight('홀로 달려온 두 젊은이', `
   size: [4, 6], spots: [[4, 4], [4, 6], [3, 4], [3, 6], [3, 5]], choose: 'sangyeong chungsang dochim jisusin heukchi boksin heungsu',
   win: 'bangul gwanchang', bonus: 9,
   turns: [
-    [1, [], LIVES('bangul', '예.'), LIVES(null, '반굴은 곧 적진으로 들어가 힘껏 싸우다 죽었다.'), X('gyebaek', '이번에는 군사가 아니라 아이들을 보냈다. 유신이 노리는 것은 땅이 아니다.')],
+    [1, [], LIVES('bangul', '예.'), LIVES(null, '반굴은 아버지의 명을 받고 곧장 백제군의 진영으로 뛰어들었다.'), X('gyebaek', '이번에는 군사가 아니라 아이들을 보냈다. 유신이 노리는 것은 땅이 아니다.')],
     [2, [], LIVES(null, '관창은 말에 올라 창을 비껴들고 적진으로 곧장 달려들었다.')],
     [4, [come('spear-1', 'spear-2', 'infantry-1')], X('gwanchang', '장수를 베지 못하면 깃발이라도 뽑아 가겠다!')],
   ],

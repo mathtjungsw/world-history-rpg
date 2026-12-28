@@ -53,7 +53,7 @@ export function start() {
         canvas: $('map'), command: $('command'), portrait: $('portrait'), info: $('info'), actions: $('actions'),
         heading: $('heading'), turnLabel: $('turn'), zoomLabel: $('zoom-level'), zoomIn: $('zoom-in'), zoomOut: $('zoom-out'),
         autoZoom: $('auto-zoom'), soundButton: $('sound'), menu: $('battle-menu'), banner: $('banner'),
-        result: { dialog: $('result'), title: $('result-title'), text: $('result-text'), again: $('again') },
+        result: { dialog: $('result'), title: $('result-title'), body: $('result-body'), text: $('result-text'), again: $('again') },
       },
     },
   });
