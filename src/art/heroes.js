@@ -3168,6 +3168,47 @@ function yusuf(p, team) {
   p.paint(ellipse(36, 54, 10.6, 14), INK.leather, { tone: 0.4 }).paint(ellipse(36, 54, 9, 12.4), INK.snow, { tone: 0.8 }).paint(limb(36, 44, 1.3, 36, 64, 1.3), INK.leather, { tone: 0.8 }).paint(ellipse(36, 54, 3, 3.6), team, { tone: 0.9 });
 }
 
+// ---- 압드 알라흐만 1세: 흰 터번 아래 두 갈래 머리, 흰옷, 늙어서 하얗게 된 노새, 활, 터번을 맨 창
+// 두 갈래 머리와 노새, 활, 창에 맨 터번은 『아흐바르 마즈무아』에, 흰옷은 마카리에 나온다. 터번 깃발의 빛깔과 안쪽의 바랜 천은 게임용 각색이다.
+const dakhilWrap = (x, y) => (Math.floor(y + x * 0.4 + 60) % 6 === 0 ? -1.2 : 0.2);
+function abdrahmanHead(p, team) {
+  p.paint(curve([[33, 18], [22, 22], [13, 34], [9, 50], [17, 48], [24, 38], [35, 32]]), INK.snow, { tone: 0.2, detail: dakhilWrap });
+  p.paint(ellipse(49, 33, 18, 16.5), INK.skin, { tone: 0.8, contrast: 2.2 });
+  for (const x of [46, 58]) p.dot(INK.black, 0, x, 31, 4, 6).dot(INK.cream, 4, x + 2, 32, 2, 2);
+  p.line(INK.leather, 0, 43, 27.6, 50, 27, 1.8).line(INK.leather, 0, 57, 27, 63, 27.4, 1.8);
+  // 뾰족한 수염과 끝이 올라간 콧수염
+  p.paint(curve([[33, 38], [41, 44], [54, 43], [66, 38], [66, 46], [59, 53], [52, 58], [43, 53], [34, 47]]), INK.leather, { tone: 0.5, detail: lockLine });
+  p.paint(curve([[53, 39.6], [45, 39.6], [38, 42.4], [35, 39.4], [37, 45], [45, 44], [53, 42.6], [60, 44], [68, 44], [69, 38.4], [66, 41.4], [60, 39.6]]), INK.leather, { tone: 1.1 });
+  p.paint(curve([[25, 27], [21, 14], [32, 2], [50, -2], [68, 2], [77, 14], [74, 24], [57, 21], [40, 26]]), INK.snow, { tone: 0.8, detail: dakhilWrap });
+  p.paint(curve([[25, 24], [40, 10], [61, 3], [73, 10], [58, 17], [42, 24], [31, 28]]), INK.snow, { tone: 1.2, edge: false, detail: dakhilWrap }).paint(ellipse(50, -2.6, 6, 3.4), team, { tone: 0.8 });
+  // 관자놀이로 내려온 두 갈래 머리
+  for (const [x, t] of [[30, 1], [69, 0.4]]) p.paint(curve([[x - 3, 25], [x + 3, 24], [x + 3.4, 36], [x + 1.4, 47], [x - 1.4, 50], [x - 3, 40]]), INK.leather, { tone: t, detail: lockLine });
+}
+function abdrahmanBody(p, team) {
+  p.paint(curve([[33, 47], [63, 47], [69, 60], [71, 80], [26, 80], [28, 60]]), INK.snow, { tone: 0.7, detail: (x) => (Math.floor(x) % 9 === 0 ? -1.1 : 0.2) });
+  p.paint(curve([[40, 47], [56, 47], [50, 62], [47, 62]]), INK.leaf, { tone: 0.5 }).paint(limb(39, 47, 1.6, 47, 63, 1.6), INK.bronze, { tone: 1 }).paint(limb(57, 47, 1.6, 50, 63, 1.6), INK.bronze, { tone: 0.8 });
+  p.paint(limb(30, 71, 2.8, 68, 71, 2.8), team, { tone: 0.9 }).paint(ellipse(49, 71, 3.6, 3.6), INK.bronze, { tone: 1.1 });
+}
+function abdrahman(p, team) {
+  p.paint(curve([[38, 38], [24, 41], [10, 51], [2, 64], [10, 64], [9, 72], [21, 69], [33, 62]]), INK.leaf, { tone: 0.1, detail: (x, y) => (Math.floor(x * 0.6 + y + 60) % 8 === 0 ? -1.1 : 0.2) });
+  // 등 뒤로 세운 창과 거기 맨 터번
+  p.paint(limb(18, 70, 1.7, 9, 8, 1.6), INK.leather, { tone: 0.8 }).paint(shape([[8, -4], [12, 4], [9, 10], [5, 4]], { round: 0.5 }), INK.steel, { tone: 1 });
+  p.paint(curve([[9, 22], [2, 26], [-3, 38], [-1, 52], [5, 44], [12, 36]]), INK.leaf, { tone: 0.3, detail: dakhilWrap }).paint(curve([[11, 32], [15, 34], [17, 44], [12, 42]]), INK.cream, { tone: 0.9 }).paint(curve([[4, 18], [8, 13], [15, 14], [19, 22], [17, 32], [7, 33], [3, 26]]), INK.leaf, { tone: 0.9, detail: dakhilWrap });
+  horse(p, team, INK.silver, { mane: INK.snow, cloth: INK.rome });
+  // 노새의 긴 귀
+  for (const [x, t] of [[84, 0.3], [89, 0.9]]) p.paint(curve([[x - 2.6, 42], [x - 4, 31], [x, 21], [x + 3.6, 31], [x + 2.4, 42]]), INK.silver, { tone: t }).paint(limb(x, 38, 1.1, x, 29, 0.7), INK.dawn, { tone: 0.2, edge: false });
+  p.place(0.78, 3, 0);
+  abdrahmanBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4.2), INK.snow, { tone: 0.8 }).paint(ellipse(51, 68, 5.8, 3.4), INK.leather, { tone: 0.8 });
+  p.place(0.78, 3, 0);
+  abdrahmanHead(p, team);
+  p.place();
+  // 앞으로 든 활
+  p.paint(curve([[68, 14], [77, 22], [80, 38], [77, 54], [68, 62], [74, 51], [76, 38], [74, 25]]), INK.leather, { tone: 1 }).line(INK.cream, 4, 68.6, 15, 68.6, 61, 1);
+  p.paint(limb(53, 43, 4.6, 71, 40, 3.8), INK.snow, { tone: 0.9 }).paint(ellipse(75, 39, 3.8, 3.6), INK.skin, { tone: 0.8 });
+}
+
 // ---- 라젠드라 1세: 층층이 좁아지는 금관과 검은 콧수염, 붉은 비단, 허리의 물항아리, 이마에 금장식을 한 큰 코끼리, 흰 양산, 던지는 긴 창
 // 코끼리 위에서 몸소 싸운 일은 티루발랑가두 동판에 있다. 관과 옷은 촐라 때의 청동상에서 떠올린 게임용 각색이고, 깃발의 앉은 호랑이는 촐라의 문장이다.
 function rajendraHead(p, team) {
@@ -4109,6 +4150,15 @@ export const HEROES = {
     },
     // 군대에 들인 하마 가죽 북과 엇갈린 북채
     flag: { ink: INK.murabit, edge: INK.snow, mark: ['#.......#', '.#.....#.', '..#...#..', '...#.#...', '.#######.', '#########', '#.#.#.#.#', '#########', '.#######.', '..#####..', '...###...'] },
+  },
+  abdrahman: {
+    draw: abdrahman,
+    bust(p, team) {
+      abdrahmanBody(p, team);
+      abdrahmanHead(p, team);
+    },
+    // 창에 맨 터번. 전하는 문장이 없어 깃발의 매듭을 본떴다
+    flag: { ink: INK.umayyad, edge: INK.leaf, mark: ['....#....', '...###...', '....#....', '..#####..', '.#######.', '.##...##.', '.#######.', '..#####.#', '....#..##', '....#..#.', '....#....'] },
   },
   rajendra: {
     draw: rajendra,

@@ -685,6 +685,7 @@ export const fieldSettings = {
   'theodoric/babai':[80], 'theodoric/singidunum':[90], 'theodoric/stobi':[100], 'theodoric/bulgar':[108], 'theodoric/ulca':[100], 'theodoric/isonzo':[115], 'theodoric/verona':[100], 'theodoric/adda':[70], 'theodoric/pineta':[90],
   'clovis/soissons':[80], 'clovis/verdun':[115], 'clovis/thuringia':[108], 'clovis/alamanni':[80], 'clovis/dijon':[108], 'clovis/vouille':[90], 'clovis/angouleme':[108], 'clovis/cambrai':[80],
   'yusuf/sus':[90], 'yusuf/madyuna':[108], 'yusuf/sefrou':[108], 'yusuf/fez':[108], 'yusuf/fazaz':[90], 'yusuf/merasen':[125], 'yusuf/ghomara':[108], 'yusuf/fez2':[80], 'yusuf/wattat':[125], 'yusuf/demna':[108], 'yusuf/ghiyata':[115], 'yusuf/nakur':[115], 'yusuf/tlemcen':[108], 'yusuf/zallaqa':[100], 'yusuf/aledo':[108], 'yusuf/toledo':[115],
+  'abdrahman/musara':[90], 'abdrahman/toledo':[108], 'abdrahman/toledo2':[108], 'abdrahman/carmona':[108], 'abdrahman/raqwaq':[100], 'abdrahman/bembezar':[108], 'abdrahman/zaragoza':[108], 'abdrahman/pyrenees':[108], 'abdrahman/zaragoza2':[108], 'abdrahman/cazlona':[70],
   // 4단계 네 번째 묶음. 별도 재현 없이 본편 순서로 연속 육성.
   'limu/ep148Decoy':[108],
   'limu/ep148x1':[116],

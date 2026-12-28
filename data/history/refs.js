@@ -270,5 +270,9 @@ export const references = {
   "yusuf": [
     "이븐 아비 자르 『루드 알키르타스』 · 보미에 프랑스어역",
     "https://archive.org/stream/roudhelkartashis00ibnauoft/roudhelkartashis00ibnauoft_djvu.txt"
+  ],
+  "abdrahman": [
+    "『아흐바르 마즈무아』 · 라푸엔테 알칸타라 스페인어역",
+    "https://archive.org/stream/bub_gb_w9YX-vouHY4C/bub_gb_w9YX-vouHY4C_djvu.txt"
   ]
 };
