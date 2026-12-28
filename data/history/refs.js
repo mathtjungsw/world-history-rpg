@@ -375,5 +375,9 @@ export const references = {
   "shershah": [
     "카눈고 『셰르 샤』 (1921년)",
     "https://archive.org/details/in.ernet.dli.2015.52228"
+  ],
+  "tuobatao": [
+    "위수 『위서』 세조기",
+    "https://zh.wikisource.org/wiki/魏書/卷4上"
   ]
 };

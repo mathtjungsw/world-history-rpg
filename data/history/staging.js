@@ -57,6 +57,7 @@ const staging = {
   daejo:{ep136x0:['adult','resolve'],ep136x1:['adult','resolve'],farewell:['adult','smile']},
   ismail:{lahijanBread:['young','normal'],bearArrow:['young','resolve'],envoyQambar:['young','resolve']},
   shershah:{farSeat:['young','normal'],milletFist:['young','resolve']},
+  tuobatao:{nurseNight:['young','normal'],yunzhong:['young','resolve'],thousandGlyphs:['young','smile'],iceNight:['young','resolve']},
   sinrip:{ep137gw:['adult','resolve'],ep137x0:['adult','resolve'],ep137js:['adult','smile'],ep137x2:['adult','resolve']},
 };
 

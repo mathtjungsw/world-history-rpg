@@ -70,6 +70,7 @@ naresuan|아유타야|match|cloth|band|b89232|sea2|추정|왕의 전투 코끼�
 alaung bayinnaung|따웅우 · 꼰바웅|match|cloth|band|9a4528|sea2|추정|동남아시아 화기 자료를 참고한 총병이다. 정확한 총기 구조와 군복은 미확인이다.
 ismail|사파비|bow|mail|wrap|5e2c94|islam|추정|붉은 막대에 천을 감은 두건과 활을 든 기병을 참고했다. 두건의 모양은 뒤 시대 그림을 따랐고 부대마다의 색은 각색이다.
 shershah|수르|sword|mail|wrap|2b48b0|islam india2|추정|끝을 늘어뜨린 터번과 쇠그물 갑옷을 갖춘 북인도 병사를 참고했다. 셰르 샤 때의 그림이 적어 뒤 시대 자료를 함께 보았고 쪽빛은 각색이다.
+tuobatao|북위|rider|scale|cone|5f7f3a|china2 mong|추정|바람막이 모자와 말 탄 무사를 새긴 북조의 흙인형을 떠올렸다. 무덤의 인형은 의장대일 수 있어 실제 전투복과 다를 수 있다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')
  return {ids:ids.split(' '),name,weapon,dress,hat,color:'#'+color,refs:refs.split(' '),confidence,note}

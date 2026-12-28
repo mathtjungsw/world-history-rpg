@@ -9,12 +9,13 @@ import { storyInquiries } from '../data/history/inquiry-story.js';
 import { westInquiries } from '../data/history/inquiry-west.js';
 import { ismailInquiry } from '../data/history/group-ismail.js';
 import { shershahInquiry } from '../data/history/group-shershah.js';
+import { tuobataoInquiry } from '../data/history/group-tuobatao.js';
 import { outcomes } from '../data/history/outcomes.js';
 
 export const battleInquiries = {
   ...fourthInquiries,
   ...thirdInquiries,
-  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...fifthInquiries };
+  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...fifthInquiries };
 
 // 전투 직전의 연결 대화도 전투와 같은 단계 ID를 사용한다. 전투 뒤 장면임을 따로 확인한다.
 export function inquiryFor(book, step, aftermath = false) {

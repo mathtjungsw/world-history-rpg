@@ -624,6 +624,7 @@ const assignments = {
   bayinnaung: ['rush','왕도의 돌진','선두의 코끼리를 따라 전진하라!'],
   sobieski: ['rush','날개의 돌격','가속을 붙여 적진을 가른다!'],
   shershah: ['snare','흙벽 가두기','삽을 내려라, 여기서 막는다!'],
+  tuobatao: ['rush','다시 오른 안장','떨어졌으면 다시 탄다. 앞으로!'],
   ismail: ['rush','붉은 모자의 돌격','모자만 보고 따라와라!'],
 };
 

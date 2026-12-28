@@ -4618,5 +4618,26 @@ export const skills={
     null
    ]
   ]
+ },
+ "tuobatao": {
+  "effect": "rush",
+  "name": "다시 오른 안장",
+  "line": "떨어졌으면 다시 탄다. 앞으로!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    1195
+   ],
+   [
+    1,
+    0,
+    597
+   ]
+  ]
  }
 }

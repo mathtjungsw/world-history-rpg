@@ -217,4 +217,13 @@ export const sieges = {
   'shershah/jaunpur': {"version":1,"walls":[3,4,5,6,7,8,9,16,22,27,28,29,35,36,37,40,50,53,63,66,67,69,70,72,73,75,76],"passages":[{"name":"남쪽 성문","cells":[[6,5]],"guard":"spear-1"},{"name":"사다리를 건 남쪽 벽","cells":[[3,5],[9,5]],"turn":7,"breach":true}]},
   'shershah/raisin': {"version":1,"walls":[2,3,4,5,6,7,8,9,10,15,23,27,37,40,50,53,63,66,67,69,70,72,73,75,76],"passages":[{"name":"남쪽 성문","cells":[[6,5]],"guard":"spear-1"},{"name":"놋쇠 박격포가 뚫은 벽","cells":[[3,5],[9,5]],"turn":6,"breach":true}]},
   'shershah/kalinjar': {"version":1,"walls":[2,3,4,5,6,7,8,9,10,14,24,27,37,40,50,53,54,56,57,59,60,62,63],"passages":[{"name":"남쪽 성문","cells":[[6,4]],"guard":"spear-1"},{"name":"흙산에서 허문 성가퀴","cells":[[3,4],[9,4]],"turn":7,"breach":true}]},
+  'tuobatao/solstice': {"version":1,"walls":[0,1,2,3,4,5,6,7,8,9,10,11,13,24,26,37,39,50,52,53,54,55,56,57,59,60,61,62,63],"passages":[{"name":"불탈 서궁의 문","cells":[[6,4]],"guard":"spear-1"}]},
+  'tuobatao/tongwan': {"version":1,"walls":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,27,28,29,30,31,32,33,36,37,38,39,40,41],"passages":[{"name":"열려 있는 남쪽 성문","cells":[[6,2],[7,2]]}]},
+  'tuobatao/helong': {"version":1,"walls":[1,2,3,4,5,6,7,8,9,10,11,12,15,26,29,40,43,54,57,58,59,60,61,62,64,65,66,67,68,98,99,100,103,104,105,106,109,110,111],"passages":[{"name":"화룡성 남문","cells":[[7,4]],"guard":"spear-1"}]},
+  'tuobatao/hugu': {"version":1,"walls":[3,4,5,6,7,8,9,15,23,27,37,40,50,53,54,55,57,58,59,60,62,63],"passages":[{"name":"산채의 동쪽 문","cells":[[9,4]],"guard":"spear-1"},{"name":"무너진 서쪽 목책","cells":[[4,4]],"turn":5,"breach":true}]},
+  'tuobatao/guzang': {"version":1,"walls":[1,2,3,4,5,6,7,8,9,10,11,14,24,27,37,40,50,53,54,55,57,59,60,61,62,63],"passages":[{"name":"고장성 남문","cells":[[6,4]],"guard":"spear-1"},{"name":"조카가 넘어온 서쪽 벽","cells":[[4,4]],"turn":6,"breach":true}]},
+  'tuobatao/fenqu': {"version":1,"walls":[66,67,68,69,70,72,73,75,76,79,89,92,102,105,115,118,119,120,121,122,123,124,125,126,127,128],"passages":[{"name":"진영의 북쪽 문","cells":[[6,5]],"guard":"spear-1"},{"name":"밀려 무너진 울타리","cells":[[9,5]],"turn":6,"breach":true}]},
+  'tuobatao/xuanhu': {"version":1,"walls":[14,15,16,17,18,19,20,21,22,23,24,27,37,40,50,53,55,56,57,59,60,61,63,66,76,79,80,81,83,85,86,87,88,89],"passages":[{"name":"현호성 남문","cells":[[6,6]],"guard":"spear-1"},{"name":"충차가 뚫은 벽","cells":[[4,6]],"turn":6,"breach":true}]},
+  'tuobatao/huatai': {"version":1,"walls":[1,2,3,4,5,6,7,8,9,10,14,23,27,28,29,30,32,33,34,35,36],"passages":[{"name":"성안에서 연 남문","cells":[[5,2]],"turn":4,"breach":true}]},
+  'tuobatao/xuyi': {"version":1,"walls":[40,41,42,43,44,45,53,58,66,71,79,84,92,93,95,96,97],"passages":[{"name":"우이성 남문","cells":[[3,7]],"guard":"spear-1"}]},
 };
