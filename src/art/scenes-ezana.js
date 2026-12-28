@@ -132,8 +132,8 @@ export const EZANA = {
   },
   // 초승달 금화와 십자 금화
   ezCoin() {
-    const p = hall(); p.paint(flat(0, 0, 96, 62), L, { tone: -0.5, detail: (x, y) => 0.8 - Math.hypot(x - 48, y - 30) / 32 }); bigCoin(p, 28, 29, 21, 'moon'); bigCoin(p, 70, 29, 21, 'cross'); table(p, 48, 94, 60, 12); for (const [x, y] of [[32, 80], [37, 82], [42, 80], [55, 81], [60, 80]]) p.paint(ellipse(x, y, 2, 1.2), G, { tone: 1.4 });
-    mason(p, 18, 98, 1.7, { look: 0.8, right: [7, -13], left: [5, -10] }); king(p, 80, 98, 1.75, { look: -0.8, left: [-6, -13], right: [3, -10] }); return p;
+    const p = hall(); p.paint(flat(0, 0, 96, 62), L, { tone: -0.5, detail: (x, y) => 0.8 - Math.hypot(x - 48, y - 44) / 34 }); bigCoin(p, 30, 44, 17, 'moon'); bigCoin(p, 66, 44, 17, 'cross'); table(p, 48, 94, 60, 12); for (const [x, y] of [[32, 80], [37, 82], [42, 80], [55, 81], [60, 80]]) p.paint(ellipse(x, y, 2, 1.2), G, { tone: 1.4 });
+    mason(p, 12, 98, 1.6, { look: 0.8, right: [7, -13], left: [5, -10] }); king(p, 85, 98, 1.6, { look: -0.8, left: [-6, -13], right: [3, -10] }); return p;
   },
   // 황제의 편지를 읽는 자리
   ezLetter() {
