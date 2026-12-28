@@ -1,5 +1,17 @@
 // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
 const staging = {
+  lvmeng:{opening:['young','normal','river'],ep143Shanyue:['young','resolve'],ep143Cloth:['young','smile','village'],
+    ep143Danyang:['young','resolve'],ep143Study:['adult','smile'],ep143Ruxu:['adult','resolve','river'],
+    ep143x8:['adult','resolve','night'],ep143Reed:['adult','normal','river']},
+  dengai:{opening:['adult','normal','village'],ep144x1:['adult','resolve','river'],ep144Lejia:['adult','resolve','night'],
+    ep144x2:['adult','resolve','night'],ep144x4:['adult','normal','river'],ep144x7:['elder','resolve','cliff'],
+    ep144x8:['elder','resolve'],ep144Chengdu:['elder','normal','siege']},
+  xiahouyuan:{opening:['adult','normal'],ep145Guandu:['adult','resolve'],ep145x4:['adult','normal','cliff'],
+    ep145x5:['adult','resolve'],ep145Fuhan:['adult','resolve','siege'],ep145x8:['elder','resolve','cliff']},
+  xuhuang:{opening:['young','normal'],ep146x0:['young','resolve','river'],ep146x6:['adult','resolve','river'],
+    ep146x8:['elder','resolve','siege'],ep146x9:['elder','normal','river']},
+  wangjian:{opening:['adult','normal'],ep147x0:['adult','resolve'],ep147Ji:['adult','resolve','siege'],
+    ep147Recall:['elder','normal','village'],ep147x5:['elder','smile'],ep147x6:['elder','resolve'],ep147Chu:['elder','resolve']},
   gwakjaeu:{opening:['adult','normal','village'],ep138x0:['adult','resolve','river'],ep138x1:['adult','resolve','river'],
     ep138Changnyeong:['adult','smile'],ep138Jangmun:['adult','resolve','sea'],ep138x2:['adult','normal','siege'],farewell:['elder','smile','river']},
   giryong:{opening:['adult','normal'],ep139x1:['adult','resolve'],ep139Yonghwa:['adult','normal','cliff'],

@@ -1341,6 +1341,8 @@ for (const book of chronicles) {
   attachHistory(book);
   if (book.steps) {
     installRoutes(book);
+    // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
+    if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
     installFieldRevision(book);
   }
 }

@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md)과 [2묶음](history-group2.md) 총 10편 검토 완료. 다음은 3묶음 143~147편이다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) 총 15편 검토 완료. 다음은 4묶음 148~152편이다.
 
 ## 133~182편
 
@@ -25,11 +25,11 @@
 |2|140|김응하|2|완료|완료|완료|완료|[사건표](eungha.md) · [적용·검증](history-group2.md) · [H4 시점 2건](history-h4.md)|
 |2|141|손견|15|완료|완료|완료|완료|[사건표](sunjian.md) · [적용·검증](history-group2.md) · [H4 시점 9건](history-h4.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
 |2|142|장합|24|완료|완료|완료|완료|[사건표](zhanghe.md) · [적용·검증](history-group2.md) · [H4 시점 10건](history-h4.md) · [H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 2개](history-h8.md)|
-|3|143|여몽|9|대기|대기|대기|대기|[H4 시점 9건](history-h4.md) · [H5 결과 3건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 3개](history-h8.md)|
-|3|144|등애|9|대기|대기|대기|대기|[H4 시점 9건](history-h4.md)|
-|3|145|하후연|9|대기|대기|대기|대기|[H4 시점 9건](history-h4.md) · [H7 관계 3줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
-|3|146|서황|10|대기|대기|대기|대기|[H4 시점 10건](history-h4.md) · [H5 결과 4건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 4개](history-h8.md)|
-|3|147|왕전|7|대기|대기|대기|대기|[H4 시점 7건](history-h4.md)|
+|3|143|여몽|12|완료|완료|완료|완료|[사건표](lvmeng.md) · [적용·검증](history-group3.md) · [H4 시점 9건](history-h4.md) · [H5 결과 3건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 3개](history-h8.md)|
+|3|144|등애|8|완료|완료|완료|완료|[사건표](dengai.md) · [적용·검증](history-group3.md) · [H4 시점 9건](history-h4.md)|
+|3|145|하후연|19|완료|완료|완료|완료|[사건표](xiahouyuan.md) · [적용·검증](history-group3.md) · [H4 시점 9건](history-h4.md) · [H7 관계 3줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
+|3|146|서황|29|완료|완료|완료|완료|[사건표](xuhuang.md) · [적용·검증](history-group3.md) · [H4 시점 10건](history-h4.md) · [H5 결과 4건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 4개](history-h8.md)|
+|3|147|왕전|9|완료|완료|완료|완료|[사건표](wangjian.md) · [적용·검증](history-group3.md) · [H4 시점 7건](history-h4.md)|
 |4|148|이목|6|대기|대기|대기|대기|[H4 시점 6건](history-h4.md) · [H12 인물](history-h12-portraits.md)|
 |4|149|설인귀|8|대기|대기|대기|대기||
 |4|150|서달|10|대기|대기|대기|대기||
