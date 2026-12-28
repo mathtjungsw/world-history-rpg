@@ -1,3 +1,4 @@
+import { secondEvents } from './group2.js';
 import { koreaEvents } from './events-korea.js';
 import { yiEvents } from './events-yi.js';
 import { chinaEvents } from './events-china.js';
@@ -11,6 +12,7 @@ import { contextEvents } from './events-context.js';
 import { sites } from './sites.js';
 
 export const historyEvents = {
+  ...secondEvents,
   ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,
   ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents
 };

@@ -1,6 +1,8 @@
+import { secondStories } from './group2.js';
 // 일반 이야기의 마지막 대사까지 읽었을 때만 표시한다. 전투 결과를 빌려 쓰지 않는다.
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
+  ...secondStories,
   'kimjong/ep133x1': [
     '육진 개척에서 새 고을의 숫자만으로는 읽기 어려운 변화는?',
     ['새 고을에 살게 된 사람과 그 땅을 떠난 사람의 사정이다.', '조선은 남쪽 주민을 이주시켰다. 압력을 느낀 여진 집단 중에는 서쪽으로 옮겨 간 이들도 있었다. 사발은 이 두 움직임을 떠올리도록 지어낸 물건이다.'],

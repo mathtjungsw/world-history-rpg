@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음 5편](history-group1.md) 검토 완료. 다음은 2묶음 138~142편이다.
+[1묶음](history-group1.md)과 [2묶음](history-group2.md) 총 10편 검토 완료. 다음은 3묶음 143~147편이다.
 
 ## 133~182편
 
@@ -20,11 +20,11 @@
 |1|135|흑치상지|7|완료|완료|완료|완료|[사건표](heukchi.md) · [적용·검증](history-group1.md) · [H4 시점 5건](history-h4.md)|
 |1|136|대조영|2|완료|완료|완료|완료|[사건표](daejo.md) · [적용·검증](history-group1.md) · [H4 시점 2건](history-h4.md)|
 |1|137|신립|6|완료|완료|완료|완료|[사건표](sinrip.md) · [적용·검증](history-group1.md) · [H4 시점 3건](history-h4.md) · [H5 결과 3건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 3개](history-h8.md)|
-|2|138|곽재우|3|대기|대기|대기|대기|[H4 시점 3건](history-h4.md)|
-|2|139|정기룡|5|대기|대기|대기|대기|[H4 시점 5건](history-h4.md)|
-|2|140|김응하|2|대기|대기|대기|대기|[H4 시점 2건](history-h4.md)|
-|2|141|손견|9|대기|대기|대기|대기|[H4 시점 9건](history-h4.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
-|2|142|장합|10|대기|대기|대기|대기|[H4 시점 10건](history-h4.md) · [H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 2개](history-h8.md)|
+|2|138|곽재우|6|완료|완료|완료|완료|[사건표](gwakjaeu.md) · [적용·검증](history-group2.md) · [H4 시점 3건](history-h4.md)|
+|2|139|정기룡|12|완료|완료|완료|완료|[사건표](giryong.md) · [적용·검증](history-group2.md) · [H4 시점 5건](history-h4.md)|
+|2|140|김응하|2|완료|완료|완료|완료|[사건표](eungha.md) · [적용·검증](history-group2.md) · [H4 시점 2건](history-h4.md)|
+|2|141|손견|15|완료|완료|완료|완료|[사건표](sunjian.md) · [적용·검증](history-group2.md) · [H4 시점 9건](history-h4.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
+|2|142|장합|24|완료|완료|완료|완료|[사건표](zhanghe.md) · [적용·검증](history-group2.md) · [H4 시점 10건](history-h4.md) · [H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 2개](history-h8.md)|
 |3|143|여몽|9|대기|대기|대기|대기|[H4 시점 9건](history-h4.md) · [H5 결과 3건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 3개](history-h8.md)|
 |3|144|등애|9|대기|대기|대기|대기|[H4 시점 9건](history-h4.md)|
 |3|145|하후연|9|대기|대기|대기|대기|[H4 시점 9건](history-h4.md) · [H7 관계 3줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|

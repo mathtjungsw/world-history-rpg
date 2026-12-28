@@ -117,7 +117,9 @@ test('H13 · 카누 합류 전에는 호수 물목이 승리 지점이 아니다
 
 test('H13 · 구 지도·적 레벨로 저장한 전투와 새 전투를 각각 원래 내용 그대로 복원한다',()=>{
   for (const key of Object.keys(routeLevels)) {
-    const data=battles.get(key);
+    const current=battles.get(key);
+    // 전장 개정이 겹친 경우 H13 시점의 레벨은 바로 전 편성에 남아 있다.
+    const data=current.priorField??current;
     assert.deepEqual(data.units.filter(u=>u.side!==data.sides[0]).map(u=>u.level),routeLevels[key],key);
   }
   let checked=0;

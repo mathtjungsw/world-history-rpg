@@ -1,8 +1,10 @@
+import { secondLives } from './group2.js';
 import { references } from './refs.js';
 import { sinSources } from './group1-sin.js';
 
 // 영입 후 열람하는 인물별 해설. 본편 세이브나 승리 보고서를 합치지 않는다.
 export const lives = {
+  ...secondLives,
   kimjong:{
     title:'두만강에 고을을 세우고 고려의 역사를 쓰다',
     ties:[['세종','국경을 맡기되 성급한 출병에는 제동을 걸었다.','ep133order'],

@@ -1,3 +1,4 @@
+import { secondGroupField } from './group2-fields.js';
 import { frontierField } from './korea-frontiers.js';
 import { officers } from '../officers.js';
 import { siegeRevision } from './h14-siege.js';
@@ -61,7 +62,7 @@ export function installFieldRevision(book) {
   for (const [i,step] of book.steps.entries()) {
     if (!step.battle) continue;
     const key=book.id+'/'+step.id;
-    let data=reviseField(key,step.battle);
+    let data=secondGroupField(key,reviseField(key,step.battle));
     const phases=tacticalEvents[key];
     if (phases) {
       const turns=[...data.turns,...phases].sort((a,b)=>a.turn-b.turn);
@@ -72,6 +73,7 @@ export function installFieldRevision(book) {
     if (data===step.battle) continue;
     const battle={...data,fieldVersion:1};
     Object.defineProperty(battle,'priorField',{value:step.battle});
+    if (step.battle.priorRoute) Object.defineProperty(battle,'priorRoute',{value:step.battle.priorRoute});
     book.steps[i]={...step,battle};
   }
 }

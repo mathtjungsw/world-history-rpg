@@ -22,6 +22,11 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group){
+  if(campaign==='gwakjaeu')return chapter==='ep138x2'?'일본군이 성을 공격하는 상황을 가정한 재현이에요.':'나루와 고을에서 만나는 일본군의 조총과 활은 사거리와 공격 방식이 달라요.';
+  if(campaign==='giryong')return '아군 기병의 이동 거리와 일본군 조총병의 사거리를 함께 살펴보세요. 뒤를 맡아 줄 아군과의 간격도 중요해요.';
+  if(campaign==='eungha')return '후금의 기마대를 기병과 궁기병으로 나눴어요. 말 위에서 활을 쏘는 부대는 멀리서도 좌영을 공격할 수 있어요.';
+  if(campaign==='sunjian')return chapter==='ep141x0'?'열일곱 살 손견의 단독 추격을 여러 부대가 움직이는 임무로 각색했어요.':'후한 말의 여러 군대가 비슷한 무기를 들어요. 깃발과 이름으로 아군을 확인하세요.';
+  if(campaign==='zhanghe')return chapter==='ep142x5'?'장로군과 맞선 산길이에요. 기록에서 장합이 이끈 선발대는 보병 오천 명이었어요.':'장합은 보병과 기병을 두루 지휘했어요. 전장마다 바뀌는 상대와 지형을 보고 출전할 부대를 골라 보세요.';
   if(campaign==='ansiLord')return '고구려 수비군과 당의 공격대를 구분했어요. 돌을 날리는 포거와 충차는 성벽을 둘러싼 대사로 설명해요.';
   if(campaign==='heukchi')return chapter==='ep135x0'?'백제 부흥군이 목책을 세워 당군을 막아요.':chapter==='ep135x1'?'이번에는 당의 무기와 군량을 받은 흑치상지가 옛 근거지를 공격해요.':'흑치상지가 당군을 지휘하는 시기예요. 병사의 옷과 무기는 전투 시점에 맞춰 그렸어요.';
   if(campaign==='daejo')return '나라를 세우기 전이에요. 고구려 유민과 말갈 병력이 함께 이해고의 추격군을 막아요.';
