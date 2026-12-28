@@ -152,7 +152,10 @@ export const quatreBras = [
 
 export const themistocles = [
   lock(null, '워털루에서 돌아온 지 나흘 만에 다시 왕관을 내놓았다. 로슈포르 바다는 영국 군함이 막고 있었다. 그는 영국 섭정 왕자에게 편지를 썼다.', { scene: 'bellerophon' }),
-  lock('napoleon', '테미스토클레스처럼, 나는 영국 국민의 난롯가에 앉으러 왔습니다. 가장 강하고 가장 한결같고 가장 너그러운 나의 적에게 보호를 청합니다.'),
+  lock('napoleon', '테미스토클레스처럼, 나는 영국 국민의 난롯가에 앉으러 왔습니다. 가장 강하고 가장 한결같고 가장 너그러운 나의 적에게 보호를 청합니다.', {
+    voice: ['편지', '영국 섭정 왕자에게', '왕위에서 물러난 나폴레옹은 오랫동안 싸워 온 영국에 보호를 청했다. 1815년 7월 13일 비서가 쓰고 나폴레옹이 서명한 편지가 남아 있다.',
+      ['영국 왕실 컬렉션 · 나폴레옹의 편지', 'https://www.rct.uk/collection/452438-d/letter-of-surrender-from-napoleon-to-the-prince-regent-13-july-1815']],
+  }),
   adapted('gourgaud', '제가 편지를 가지고 먼저 가겠습니다.', {
     choices: [
       { text: '군함의 대포를 살펴본다', reply: [adapted('lascases', '이런 때에도 대포부터 보시는군요.')] },

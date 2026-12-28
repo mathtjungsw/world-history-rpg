@@ -1,4 +1,5 @@
 import { journey, timeNotes } from './journey.js';
+import { voiceLabel, voiceNote } from './voice.js';
 import { eventInfo } from '../history-time.js';
 import { storyStepIndex } from '../interlude.js';
 import { references } from '../../data/history/refs.js';
@@ -27,6 +28,20 @@ export function createStoryScreen({ people, elements, onMenu }) {
   const log = document.getElementById('story-log');
   const entries = log.querySelector('#log-lines');
   const heading = log.querySelector('#log-heading');
+  const voice = document.createElement('button');
+  voice.type = 'button';
+  voice.id = 'voice';
+  voice.setAttribute('aria-haspopup','dialog');
+  source.after(voice);
+  voice.onclick = event => {
+    event.stopPropagation();
+    const now = current?.lines[current.at];
+    if (!now?.voice) return;
+    heading.textContent = [people[now.by]?.name,now.voice[0]].filter(Boolean).join(' · ');
+    entries.replaceChildren(voiceNote(now.voice,now.from[0]));
+    log.showModal();
+    entries.scrollTop = 0;
+  };
   source.onclick = event => {
     event.stopPropagation();
     if (!current) return;
@@ -41,9 +56,11 @@ export function createStoryScreen({ people, elements, onMenu }) {
       origin.textContent = sourceNames.join(' · ');
       entries.append(origin);
     }
+    const note = lines[at].voice;
+    if (note) entries.append(voiceNote(note,kind));
     if (book) entries.append(...timeNotes(book,current.index));
     const reading = references[book?.id];
-    if (reading && reading[1] !== current.moment?.source[1]) {
+    if (reading && reading[1] !== current.moment?.source[1] && reading[1] !== note?.[3][1]) {
       const more = document.createElement('article');
       const label = document.createElement('strong');
       label.textContent = book.name + ' 편 입문 자료';
@@ -104,13 +121,20 @@ export function createStoryScreen({ people, elements, onMenu }) {
   root.querySelector('#read-log').onclick = event => {
     event.stopPropagation();
     heading.textContent = '대화록';
-    entries.replaceChildren(...current.history.map(({who, origin, text}) => {
+    entries.replaceChildren(...current.history.map(({who, origin, text, context, kind}) => {
       const item = document.createElement('article');
       const heading = document.createElement('strong');
       heading.textContent = [who, origin].filter(Boolean).join(' · ');
       const body = document.createElement('p');
       body.textContent = text;
       item.append(heading, body);
+      if (context) {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = voiceLabel(context);
+        details.append(summary,voiceNote(context,kind));
+        item.append(details);
+      }
       return item;
     }));
     log.showModal();
@@ -169,6 +193,7 @@ export function createStoryScreen({ people, elements, onMenu }) {
       seal.hidden = !people[id];
       if (!seal.hidden) fillArt(seal, portraitOf({...now, by:id}), 64);
       const event = now.event || (now.farewell ? '추모 · '+book.name : end ? book.name+'전 · 끝' :
+        now.voice && person ? person.name+' · '+now.voice[0] :
         debut ? '등장 · '+person.name : book.name+'전 · '+(index+1)+'장');
       const moment = current.moment;
       if (moment) {
@@ -195,11 +220,15 @@ export function createStoryScreen({ people, elements, onMenu }) {
     }
     source.textContent = now.from ? now.from.filter(Boolean).join(' · ') : '';
     source.dataset.kind = now.from?.[0] ?? '';
+    voice.hidden = !now.voice;
+    voice.textContent = now.voice ? voiceLabel(now.voice) : '';
+    voice.dataset.mode = now.voice?.[0] ?? '';
+    root.classList.toggle('memory', now.voice?.[0] === '회상');
     line.textContent = now.text;
     meter.max = current.lines.length;
     meter.value = current.at+1;
     root.querySelector('#position').textContent = meter.value + ' / ' + meter.max;
-    current.history.push({who:person?.name, origin:source.textContent, text:now.text});
+    current.history.push({who:person?.name, origin:source.textContent, text:now.text, context:now.voice, kind:now.from?.[0]});
     page.scrollTop = 0;
     choices.replaceChildren(...(now.choices ?? []).map(({ text, reply }) => {
       const button = document.createElement('button');

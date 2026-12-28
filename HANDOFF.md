@@ -1,5 +1,13 @@
 # 세계사 열전 인수인계
 
+## 5단계 역사 리마스터 · 2단계 H7 실존 인물과 개성
+
+- [범위와 화면·근거](docs/history-h7.md). 42편 143줄(각색 127, 기록 16)을 표시했다. 전투 뒤 97개 임무 98줄과 본문 39개 장면 45줄이다. [한국](docs/history-h7-korea.md), [삼국 시대](docs/history-h7-east.md), [서양사와 세계사](docs/history-h7-west.md) 검토 기록을 참고한다. [편별 검수표](docs/history-review.md)에 해당 줄 수를 남겼고 전체 편별 검수 상태는 유지했다.
+- `src/ui/voice.js`, `src/ui/story-screen.js`, `style.css`에서 관계 설명과 자료 링크, 대화록, 회상 초상화를 처리한다. `data/history/aftermath-*.js`와 `voice-sources-east.js`, `data/campaigns/chronicle.js`, `data/scenario-*.js`, `data/stories/`에 원고를 보완했다. 기존 대사의 자료 구분과 선택지, 단계 ID와 저장 규칙은 유지했다. 인물의 회상을 전투 편성에 반영하지 않는다.
+- 빌드 `7a4c88a7ff85` 일치. 182편, 이야기 3,440개, 본편 2,813전, 별도 재현 11전, 초빙 표본 2,824건 연결 오류 0. 이전 버전과 단계 ID와 대사를 제외한 본편 전투 데이터를 비교했다. 관련 테스트 378건 통과. 본편 전수 플레이와 기존 초상화 테스트 문제는 이번 범위 밖이다.
+- Chrome 격리 저장에서 `tests/history-voice-browser.py`로 5종 표시와 화면 폭 320·360·390·844·1280px, 큰 글씨, 뒤로 가기, 재개, 근거·대화록, 다음 단계 이동을 확인했다. `tests/history-result-browser.py`의 화면 회전 직후 이전 높이를 읽던 검사를 바로잡고 재실행했다. 결과 복원·패배·재시도 및 `tests/history-save-browser.py`의 재현·도감·두 창 충돌 검사도 통과했다. 실제 휴대폰 기기는 별도다.
+- 다음은 [H8 탐구 선택](docs/history-remaster.md)이다. 사료에 기대어 설명을 고르고 역사 진행으로 돌아가게 한다. 대화록은 현재 장면의 열람 범위다. 읽은 장면을 모아 다시 보는 H9는 별도다.
+
 ## 5단계 역사 리마스터 · 2단계 H6 전후 시나리오
 
 - [적용 범위와 작성법](docs/history-h6.md). H5의 34편 160개 본편 임무에 366줄의 전투 뒤 각색을 썼다. 안시성 서장과 출전 전 이야기·연속전 도입·첫 대사 등 87곳을 보완했다. [한국](docs/history-h6-korea.md), [삼국 시대](docs/history-h6-east.md), [서양사·세계사](docs/history-h6-west.md) 검토 기록과 [편별 현황](docs/history-review.md)을 갱신했다. 10편은 전 임무에 적용했다. 전체 편별 검수는 4단계에서 이어간다.

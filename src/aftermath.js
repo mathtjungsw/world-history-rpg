@@ -9,7 +9,7 @@ export function afterBattle(book, step, report) {
   const key = book.id + '/' + step.id;
   const beats = aftermath[key];
   if (!beats) return null;
-  const lines = beats.map(([by, text]) => adapted(by, text));
+  const lines = beats.map(([by, text, voice]) => adapted(by, text, voice && { voice }));
   const { battle, id } = step;
   lines[0].scene = afterScenes[key] ?? backdrop(battle, battle.title + ' ' + lines[0].text, id);
   return { chapter: '전투 뒤 · ' + battle.title, lines };

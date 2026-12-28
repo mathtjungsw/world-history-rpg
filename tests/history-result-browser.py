@@ -66,6 +66,12 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     again = page.locator('#again')
     history = page.locator('#result .result-history')
 
+    def resize(w, h):
+        page.set_viewport_size(dict(width=w,height=h))
+        # 화면을 돌린 직후에는 resize가 아직 도착하지 않아 이전 세로 높이가 남을 수 있다.
+        page.wait_for_function("""h=>document.documentElement.style.getPropertyValue('--app-height')===h+'px'""",
+                               arg=h, timeout=2500)
+
     def fits():
         assert dialog.evaluate("""d=>{
           let b=d.querySelector('#result-body'),a=d.querySelector('#again').getBoundingClientRect();
@@ -100,7 +106,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     expect(history.locator('article')).to_have_count(2)
     expect(dialog.locator('.growth-list')).to_have_count(0)
     for w,h in [(320,568),(844,390),(1280,800)]:
-        page.set_viewport_size(dict(width=w,height=h))
+        resize(w,h)
         fits()
     chapter = page.locator('#chapter')
     again.click()
@@ -117,7 +123,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     expect(dialog).to_have_count(0)
     assert read('caesar')['aftermath']=='pharsalus'
     for w,h in [(320,568),(360,740),(844,390),(1280,800)]:
-        page.set_viewport_size(dict(width=w,height=h))
+        resize(w,h)
         assert page.locator('#next').evaluate("""b=>{
           let r=b.getBoundingClientRect();
           return r.bottom<=innerHeight+1 && r.right<=innerWidth+1 && document.documentElement.scrollWidth<=innerWidth;
@@ -128,7 +134,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     assert not after.get('aftermath')
     assert after['step']=='wished' and after['roster']==saved['roster'] and after['records']==saved['records']
 
-    page.set_viewport_size(dict(width=390,height=844))
+    resize(390,844)
     finish(loss)
     expect(history).to_have_count(0)
     expect(again).to_have_text('다시 하기')

@@ -181,7 +181,10 @@ export const river = [
 
 export const veni = [
   plut(null, '나흘 만에 적을 만나 네 시간 만에 끝난 전쟁이었다고 전한다. 카이사르는 로마의 벗에게 세 낱말로 소식을 알렸다.', { scene: 'mountainPass' }),
-  plut('caesar', '왔노라, 보았노라, 이겼노라.'),
+  plut('caesar', '왔노라, 보았노라, 이겼노라.', {
+    voice: ['편지', '로마의 벗 아만티우스에게', '플루타르코스는 카이사르가 젤라 전투를 얼마나 빨리 끝냈는지 알리려고 로마에 있는 벗에게 세 낱말만 적어 보냈다고 전한다.',
+      ['플루타르코스 『카이사르전』 50장', 'https://lexundria.com/plut_caes/50/prr']],
+  }),
   suet('caesar', '폼페이우스는 운이 좋았군. 이렇게 약한 적과 싸워 그토록 큰 이름을 얻었으니.'),
   adapted('calvinus', '저는 저 사람에게 졌는데요…….', {
     choices: [

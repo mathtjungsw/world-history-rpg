@@ -7,6 +7,7 @@ const SIL = R('삼국사기 신라본기');
 const LIVES = R('삼국사기 열전');
 const TALE = (by, text, more) => oral('부여와 논산의 전설', by, text, more);
 const X = adapted;
+const hwangsan = ['삼국사기 신라본기 · 태종무열왕 7년 7월 9일','https://db.history.go.kr/id/sg_005r_0040_0290'];
 const ask = (text, ...choices) => X(null, text, { choices: choices.map(([words, ...reply]) => ({ text: words, reply })) });
 
 export const tigerChild = [
@@ -102,10 +103,14 @@ export const nightCount = [
 
 export const fathersAndSons = [
   SIL(null, '네 번 싸워 이롭지 못하자 신라 군사들은 힘이 다했다. 장군 흠순이 아들 반굴을 불렀다.', { scene: 'fathersAndSons' }),
-  SIL('heumsun', '신하에게는 충성만 한 것이 없고, 자식에게는 효도만 한 것이 없다. 위태로움을 보고 목숨을 바치면 둘 다 온전하다.'),
+  SIL('heumsun', '신하에게는 충성만 한 것이 없고, 자식에게는 효도만 한 것이 없다. 위태로움을 보고 목숨을 바치면 둘 다 온전하다.', {
+    voice: ['현장', '흠순과 아들 반굴', '신라 장군 흠순이 자신의 아들 반굴에게 충성과 효도를 함께 말한다. 기록에 따라 흠순을 흠춘이라고도 쓴다.', hwangsan],
+  }),
   SIL('bangul', '삼가 분부를 듣겠습니다.'),
   SIL(null, '좌장군 품일도 아들 관창을 불러 말 앞에 세우고 여러 장수에게 가리켜 보였다.'),
-  SIL('pumil', '내 아이는 이제 열여섯이나 뜻과 기개가 자못 용감하다. 오늘 싸움에서 온 군사의 본보기가 될 수 있겠느냐?'),
+  SIL('pumil', '내 아이는 이제 열여섯이나 뜻과 기개가 자못 용감하다. 오늘 싸움에서 온 군사의 본보기가 될 것이다.', {
+    voice: ['현장', '품일과 아들 관창', '흠순이 반굴에게 직접 말한 것과 달리 좌장군 품일은 아들 관창을 앞에 세워 다른 장수들에게 소개했다.', hwangsan],
+  }),
   SIL('gwanchang', '예!'),
   X('gyebaek', '큰 북은 잠잠한데 말발굽 소리가 난다. 저 앞에 혼자 달려오는 저자는 누구냐?'),
 ];
@@ -123,7 +128,9 @@ export const helmetOff = [
 export const horseReturns = [
   LIVES('gwanchang', '아까 적진에 들어가 장수를 베지도 깃발을 뽑지도 못한 것이 깊이 한스럽습니다. 다시 들어가면 반드시 이룰 것입니다.', { scene: 'wellOfGwanchang' }),
   LIVES(null, '손으로 우물물을 움켜 마시고 다시 적진으로 달려들어 힘껏 싸웠다. 계백은 그를 사로잡아 목을 베고 말안장에 매달아 보냈다.'),
-  X('gyebaek', '돌려보내지 않으면 저 군사는 일어난다. 돌려보내도 일어난다. 그러면 아비에게 보내 주어라.'),
+  X('gyebaek', '처음 돌려보냈을 때는 저 아이의 아비가 말고삐를 붙잡아 줄 줄 알았네.', {
+    voice: ['독백', '관창을 두 번 마주한 계백', '『삼국사기』는 처음 붙잡은 관창을 살려 보낸 일과 두 번째의 다른 결말을 전한다. 계백이 품일을 떠올리는 속마음은 창작이다.', hwangsan],
+  }),
   LIVES('pumil', '내 아이의 얼굴이 살아 있는 것 같구나. 나랏일에 죽을 수 있었으니 뉘우칠 것이 없다.'),
   X('chungsang', '북소리가 납니다. 이번에는 세 길이 아닙니다. 온 들판입니다.'),
 ];

@@ -394,7 +394,8 @@ const exchanges = {
   wqHe:['sujian','성을 쌓으려면 사람들이 오래 머물 물길부터 살펴야겠습니다.'],
   wqYou:['gongsunhe','말을 갈아타지 않고 왔습니다. 안장을 푸는 소리도 날까 두려워 그대로 기다렸습니다.'],
   wqNight:[null,'포로가 북서쪽을 가리켰다. 선우가 노새 여섯 마리가 끄는 수레를 타고 떠났다고 했다.'],
-  ksSa:['gwakjaeu','의령에서 온 우리 군사가 샛길을 맡겠소. 붉은 옷이 보이거든 우리 편인 줄 아시오.'],
+  ksSa:['gwakjaeu','의령에서 온 우리 군사가 샛길을 맡겠소. 붉은 옷이 보이거든 우리 편인 줄 아시오.',
+    ['현장','의병장 곽재우와 김시민','진주판관 김시민은 사천에 집결하던 일본군을 맞아 곤양군수 이광악과 의병장 이달·곽재우 등과 힘을 합쳤다.', ['한국민족문화대백과사전 · 김시민','https://encykorea.aks.ac.kr/Article/E0009658']]],
   ksJin:['kimsiminBow','성첩마다 화살을 나눴습니다. 새로 오신 분들은 빈 화살통을 걷어 주고 계십니다.'],
   ksLast:[null,'한 바퀴를 다 돌아온 목사가 방금 떠났던 자리에서 여전히 같은 얼굴을 보았다.'],
   tcBrown:['tecumsehScout','수레에서 축이 삐걱대는 소리가 먼저 들립니다. 저 길을 택한 것이 맞습니다.'],
@@ -426,7 +427,8 @@ const exchanges = {
   gpDyr:[null,'포위군 진영을 빠져나온 두 사람이 해안의 미완성 방벽을 모래 위에 그렸다.'],
   gpPha:['scipioMetellus','우리 기병 뒤로 보병이 보입니다. 저 병력은 처음부터 저곳에 있었습니까?'],
   zfFall:[null,'성 밖에서 발굽 소리가 났다. 여포의 이름을 처음 외친 쪽은 성안의 병사였다.'],
-  zfBridge:['liubei','뒤에 더 남길 병력이 없네. 말 스무 필로 얼마나 버틸 수 있겠나?'],
+  zfBridge:['liubei','익덕, 내 자네에게 스무 기밖에 못 주네. 뒤를 맡아 주게.',
+    ['현장','퇴로를 맡긴 유비','익덕은 장비의 자다. 장판에서 조조군의 추격을 받은 유비는 장비에게 기병 스무 명을 맡겨 뒤를 막게 했다.', ['삼국지 · 장비전','https://zh.wikisource.org/wiki/三國志/卷36']]],
   zfYan:[null,'성벽 위의 병사가 외쳤다. 우리 태수께서는 명을 받으실 분이 이미 계시오!'],
   zfQu:[null,'정찰병이 흙바닥에 작은 돌을 줄지어 놓았다. 산길 모퉁이를 짚은 손가락 하나가 앞뒤를 갈랐다.'],
   ukFour:['kenshinScout','강 저편 부대가 돌아오고 있습니다. 본진에 닿아도 퇴로가 끊기면 끝입니다.'],
@@ -463,22 +465,26 @@ const exchanges = {
   vlNight:['vladIIIScout','횃불이 옮겨 갔습니다. 저 천막도 비어 있습니다!'],
   vlLast:['vladIIIGuard','숲으로 들어간 병사들이 길을 잃었습니다. 조금만 더 깃발을 세워 두십시오.'],
   zyTian:['liubei','우리 말들이 달리는 동안 보병은 저 언덕 하나 넘기도 벅차네. 자네가 그 간격을 메워 주게.'],
-  zyWest:['zhangfei','자네 몫의 배를 따로 묶어 두었네. 강주에서 갈라지면 성도에서 다시 만나세.'],
+  zyWest:['zhangfei','자룡, 배를 따로 묶어 뒀네. 강주에서 갈라지면 누가 성도에 먼저 닿나 내기나 할까?',
+    ['현장','물길을 나눠 맡은 동료','조운과 장비는 제갈량을 따라 강을 거슬러 올랐다. 강주에 이르러 조운이 별도로 강양 쪽으로 나아갔다.', ['삼국지 · 조운전','https://zh.wikisource.org/wiki/三國志/卷36']]],
   zyJi:[null,'군량을 실은 수레가 하나씩 고개를 넘었다. 한참을 기다려도 마지막 수레에서는 바퀴 소리가 나지 않았다.'],
   lbYan:['chenglian','장군의 말이 워낙 빨라 발굽 소리를 놓치면 흙먼지를 따라가야 합니다.'],
   lbAmbush:['chengong','길가에 버린 곡식이 너무 많습니다. 조조가 그토록 넉넉할 리 없어요.'],
   lbZang:['gaoshun','장군께서 직접 나서셨다가 빈손으로 돌아오시면 세상이 어떻게 보겠습니까.'],
-  lbFinal:['chengong','바깥에 진을 치십시오. 성은 제가 지키겠습니다. 그래야 안팎에서 서로 도울 수 있습니다.'],
+  lbFinal:['chengong','성문 열쇠를 제게 주십시오. 장군이 밖에서 적을 끌어내시면, 제가 안에서 나가 그 뒤를 치겠습니다.',
+    ['현장','여포에게 계책을 낸 진궁','『위씨춘추』는 진궁이 여포에게 성 안팎으로 나뉘어 서로 돕자고 권했다고 전한다. 성 밖에 따로 진을 치자는 계책과 여포의 출격은 구별해야 한다.', ['삼국지 · 여포전 주 위씨춘추','https://zh.wikisource.org/wiki/三國志/卷07']]],
   nrSarai:['naresuanScout','앞서 달린 코끼리들이 먼지에 가려졌습니다! 양산 아래로 모일까요?'],
   nrPegu:['naresuanGuard','북쪽에도 횃불입니다. 저들이 길을 닫으면 우린 성과 구원군 사이에 갇힙니다.'],
   ykPath:['yungwanScout','원수님! 숲 너머에서 우리 말을 들었습니다. 척준경이 이쪽으로 오고 있습니다!'],
   ykGate:['yungwanGuard','남쪽에 군사가 끝없이 모입니다. 말을 달려 나가자는 병사도 있습니다.'],
-  crossing:['sunce','네 집에서 처음 지도를 펼치던 날이 생각나나? 잔으로 눌러 둔 자리가 바로 이 나루였지.'],
+  crossing:['sunce','공근, 자네는 늘 이런 식이야. 묵을 방 한 칸이 필요하면 집을 내주더니, 이번엔 배를 몇 척이나 끌고 왔나?',
+    ['현장','손책과 주유의 오랜 우정','동갑인 두 사람은 젊을 적부터 가깝게 지냈다. 주유는 손책의 가족에게 집을 내주었고, 손책의 편지를 받자 병사를 이끌고 합류했다.', ['삼국지 · 주유전','https://zh.wikisource.org/wiki/三國志/卷54']]],
   chibi:['huanggai','조조에게 항복을 청하는 글을 보냈소. 불붙인 배를 몰고 가는 일도 내가 맡겠소.'],
   jiangling:['ganning','이릉에서 날 구하러 왔던 사람이오. 오늘은 내가 그대 앞에 서겠소.'],
   sasu:['yeonScout','강굽이에 배들이 붙었습니다. 물가에서 짐을 지고 오르는 병사들과 본진 사이가 벌어졌습니다!'],
   bari:['guiscardGuard','바다로 눈을 돌릴 때마다 수평선에서 돛이 하나씩 더 솟습니다.'],
-  niuzhu:['zhouyu','자네 아버지 때부터 군량 장부를 쓰던 이가 왔네. 빈 장부를 건네기가 부끄럽더군.'],
+  niuzhu:['zhouyu','백부, 우리 둘이야 쌀독 바닥을 같이 긁어도 좋네만, 저 배에 탄 사람들 몫은 어쩔 텐가?',
+    ['현장','손책을 돕는 벗 주유','백부는 손책의 자다. 주유는 손책의 집안과 가진 것을 나누었고, 강을 건널 때 병력과 배, 군량을 보탰다. 우저에서의 문답은 각색이다.', ['삼국지 · 주유전과 주 강표전','https://zh.wikisource.org/wiki/三國志/卷54']]],
   trajan:['basilIIScout','마차가 바위 틈에 끼었습니다. 뒤에서는 벌써 화살이 날아옵니다!'],
   panhala:['shivajiGuard','저희가 뒤를 맡겠습니다. 성에 닿거든 포성으로 알려 주십시오.'],
   hastings:['williamIGuard','공작님! 뒤쪽에서 벌써 바닷가로 말을 돌립니다. 공작님이 쓰러졌답니다!'],
@@ -487,7 +493,8 @@ const exchanges = {
   gqokli:['shakaScout','물이 거의 떨어졌습니다. 아래로 내려가는 발자국이 자꾸 늘어납니다.'],
 };
 // 각 장은 ID, 제목, 지형, 임무, 상대, 사료 요약, 주인공의 답, 전장 지시, 답에 앞선 대화 순서다.
-// 대화는 [화자 ID 또는 null, 본문] 배열이다. 기존 장면 ID와 전투 순서는 유지한다.
+// 대화는 [화자 ID 또는 null, 본문, 선택 사항인 발화 맥락] 배열이다.
+const dialogueLine = ([speaker, words, voice]) => adapted(speaker, words, voice && { voice });
 export function chronicle(info, source, intro, chapters, ending) {
   const say = text=>adapted(info.id,text);
   // 자료명 대신 붙였던 인물별 종합 요약은 해설로 내보낸다. 개별 장면의 전승·이설이 우선이다.
@@ -502,7 +509,7 @@ export function chronicle(info, source, intro, chapters, ending) {
   let index = 0;
   for (const chapter of chapters){
     const [id,title,map,,,summary,line,,dialogue=[]] = chapter;
-    const conversation = dialogue.map(([speaker,words])=>adapted(speaker,words));
+    const conversation = dialogue.map(dialogueLine);
     if(map==='story'){
       const first = info.id === 'hodong'
         ? oral('삼국사기 고구려본기 · 호동 설화',null,summary,{scene:'river'})
@@ -512,11 +519,11 @@ export function chronicle(info, source, intro, chapters, ending) {
     }
     const tell = id==='gqokli' ? oral : ['ep130x13','frZorn','ep116x8','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
     const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
-    steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[adapted(...exchanges[id])]:[]),...conversation,say(line)]},
+    steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[dialogueLine(exchanges[id])]:[]),...conversation,say(line)]},
       {id,name:title,battle:historicalFormation(info.id,id,field(info,chapter,index++))});
   }
   // 결말의 둘째 줄은 기본적으로 주인공 대사다. 사후 장면 등은 [화자 ID 또는 null, 본문]으로 지정한다.
-  const closing = Array.isArray(ending[2]) ? adapted(...ending[2]) : say(ending[2]);
+  const closing = Array.isArray(ending[2]) ? dialogueLine(ending[2]) : say(ending[2]);
   steps.push({id:'farewell',name:ending[0],lines:[adapted(null,ending[3] || ending[0],{scene:'night'}),closing,explain(titleOfSource,null,ending[1])]});
   return {...info,steps};
 }

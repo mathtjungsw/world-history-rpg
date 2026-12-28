@@ -259,6 +259,22 @@ body:not([data-screen="title"]) #title, body:not([data-screen="battle"]) #battle
 #source[data-kind="해설"] { color:#9adee6; }
 #source[data-kind="전승"] { color:#e3bdfa; }
 #source[data-kind="이설"] { color:#ffc595; }
+#voice {
+  min-height:34px; max-width:100%; height:auto; padding:5px 9px;
+  color:#a0e5df; background:#102932; border:1px solid #4c878d;
+  border-radius:5px; font-size:14px; line-height:1.4; text-align:left;
+  overflow-wrap:anywhere; white-space:normal;
+}
+#voice::after { content:'  ›'; }
+#voice[data-mode="회상"] { color:#e3d8ff; background:#292441; border-color:#a292d5; }
+#voice[data-mode="편지"],#voice[data-mode="전언"] { color:#c0dcff; background:#152947; border-color:#799bc1; }
+#voice:is(:hover,:focus-visible) { border-color:currentColor; }
+#story.memory #speaker { border-color:#c9baf8; filter:saturate(.65); }
+#log-lines .voice-note { border-top:0; padding:4px 0; }
+#log-lines .voice-note strong { color:#a0e5df; font-size:17px; }
+#log-lines .voice-tip { margin-top:10px; color:#bdcbe2; font-size:14px; }
+#log-lines details summary { cursor:pointer; padding:9px 0; color:#a0e5df; font-size:15px; }
+#story-log.large .voice-note p { font-size:20px; }
 #log-lines .source-link { color:#ffda97; display:inline-block; padding:12px 0; text-underline-offset:4px; }
 #line { white-space: pre-line; grid-column: 2; font-size: 17px; line-height: 1.6; }
 #choices { grid-column: 1 / 3; display: grid; gap: 8px; }
