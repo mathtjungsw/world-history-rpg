@@ -26,7 +26,7 @@ export const sivasTowers = fight('시바스, 불타는 버팀목', 'osman', `
   ],
 });
 
-// 1400년 11월 11일. 알레포
+// 1400년 10월 말. 알레포
 export const aleppoField = fight('알레포, 성 밖으로 나온 군대', 'ayyubid', `
   ..f.......cccc
   .........cc..c
@@ -44,7 +44,7 @@ export const aleppoField = fight('알레포, 성 밖으로 나온 군대', 'ayyu
   size: [7, 9], spots: [[2, 4], [2, 3], [2, 5], [3, 4], [3, 3], [3, 5], [4, 6]], choose: 'shahrukhT miranshahT husaynG nuruddinT shahMalikT jahanshahB allahdadT rustamT barakaS sulaymanShahT fazlullahT karaOsman tollun',
   win: 'timurtashA sudunD', bonus: 14,
   turns: [
-    [1, [], Y(null, '1400년 11월. 티무르는 하루에 반 시간 길만 나아가며 날마다 도랑을 팠다. 겁을 먹은 줄 안 시리아 군대는 성벽을 두고 들판으로 나왔다.'), G('abuBakrT')('할아버지가 기다리던 일입니다! 저는 왼쪽 날개를 무너뜨리겠습니다. 가운데에는 인도에서 데려온 코끼리가 있습니다.')],
+    [1, [], Y(null, '1400년 가을. 티무르는 짧은 거리만 나아가며 날마다 도랑을 팠다. 겁을 먹은 줄 안 시리아 군대는 성벽을 두고 들판으로 나왔다.'), G('abuBakrT')('할아버지가 기다리던 일입니다! 저는 왼쪽 날개를 무너뜨리겠습니다. 가운데에는 인도에서 데려온 코끼리가 있습니다.')],
     [3, [come('cavalry-3', 'infantry-1', 'infantry-2')], Y(null, '코끼리가 사람을 코로 감아 던지고 발로 밟았다. 탑 위에서는 불을 뿌렸다.')],
     [6, [weaken(0.86, 'sudunD', 'timurtashA'), startle('ayyubid')], Y(null, '달아난 군사들이 성문에 한꺼번에 몰려 해자가 사람과 말로 메워졌다. 그 위로 길이 났다.')],
     [9, [weaken(0.86, 'timurtashA', 'sudunD')], X('sudunD', '성문을 닫고 지키자고 한 사람들의 말을 들었어야 했다…')],
@@ -119,8 +119,8 @@ export const ankaraField = fight('앙카라, 목마른 군대', 'osman', `
   size: [7, 9], spots: [[2, 4], [2, 3], [2, 5], [3, 3], [3, 5], [1, 3], [1, 5]], choose: 'abuBakrT husaynG shahrukhT miranshahT nuruddinT karaOsman shahMalikT jahanshahB sulaymanShahT allahdadT rustamT barakaS fazlullahT tollun',
   win: 'stefanL suleymanCh', bonus: 14,
   turns: [
-    [1, [], Y(null, '1402년 7월. 티무르는 바예지트가 기다리는 길을 피해 앙카라를 먼저 에워쌌다. 급히 돌아온 오스만군 앞의 하나뿐인 샘은 이미 못 쓰게 되어 있었다.'), G('muhammadSultanT')('저들은 목이 마르고 지쳤습니다. 왼쪽 날개가 너무 앞서 나가면 제가 용사들을 데리고 메우겠습니다.')],
-    [3, [startle('osman'), weaken(0.82, 'horsearcher-1', 'horsearcher-2')], A(null, '타타르 사람들이 오스만 군대를 떠나 티무르에게 넘어갔다. 미리 맺어 둔 약속이었다. 그들은 온 군대의 셋 가운데 하나였다.')],
+    [1, [], Y(null, '1402년 7월. 티무르는 바예지트가 기다리는 길을 피해 앙카라를 먼저 에워쌌다. 급히 돌아온 오스만군 앞의 물을 구할 곳은 마땅치 않았다.'), G('muhammadSultanT')('저들은 목이 마르고 지쳤습니다. 왼쪽 날개가 너무 앞서 나가면 제가 용사들을 데리고 메우겠습니다.')],
+    [3, [startle('osman'), weaken(0.82, 'horsearcher-1', 'horsearcher-2')], A(null, '타타르 사람들이 오스만 군대를 떠나 티무르에게 넘어갔다. 티무르 쪽에서 미리 연락해 두었던 이들이었다.')],
     [6, [come('mehmedCh', 'cavalry-3')], S(null, '두 번 맞붙었으나 어느 쪽도 이기지 못했다. 한낮이 지나 티무르가 길들인 코끼리 서른두 마리를 내보냈다.')],
     [9, [weaken(0.86, 'suleymanCh', 'stefanL')], A(null, '큰아들 술레이만은 아버지를 두고 남은 군대를 데리고 떠났다. 스테판의 갑옷 기병은 끝까지 줄을 지켰다.')],
   ],

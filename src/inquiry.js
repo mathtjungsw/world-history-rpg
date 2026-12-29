@@ -1,3 +1,4 @@
+import { thirtyFirstInquiries } from '../data/history/group31.js';
 import { thirtiethInquiries } from '../data/history/group30.js';
 import { twentyNinthInquiries } from '../data/history/group29.js';
 import { twentyEighthInquiries } from '../data/history/group28.js';
@@ -70,7 +71,7 @@ export const battleInquiries = {
   ...twentyFifthInquiries,
   ...twentySixthInquiries,
   ...twentyEighthInquiries,
-  ...twentyNinthInquiries,...thirtiethInquiries,
+  ...twentyNinthInquiries,...thirtiethInquiries,...thirtyFirstInquiries,
   ...twentySeventhInquiries,
 };
 

@@ -203,8 +203,6 @@ export const leads = {
   "thutmose/tunip": "튜니프에서 왕이 눈여겨본 것은 성벽 너머에 쌓인 양식이었다.",
   "thutmose/wallOfKadesh": "카데시를 향해 나아갈 군사들이 왕 앞에 모였다.",
   "tranhungdao/baiTan": "강가에 배 한 척이 남아 있었다. 옛끼에우는 아직 기다리는 사람이 있었다.",
-  "tranhungdao/phuSon": "푸선의 산채까지 전쟁이 번졌다.",
-  "tranhungdao/phucBinh": "반끼엡의 숲에선 몇 걸음만 떨어져도 사람의 모습이 나뭇잎에 가려졌다.",
   "vercingetorix/roadToAlesia": "베르킨게토릭스는 흩어진 말들 사이로 본대를 빼낼 길을 찾았다.",
   "vercingetorix/tenthLegion": "언덕 아래로 물러가는 로마군을 보자 갈리아군의 발걸음이 빨라졌다.",
   "wanggeon/geunpum": "운주의 먼지가 가라앉기도 전에 왕건의 시선은 근품성으로 향했다.",

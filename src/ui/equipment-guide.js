@@ -22,6 +22,31 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group,weapons){
+  if(campaign==='timur'){
+    if(chapter==='delhiElephants')return '델리군은 코끼리를 앞세웠어요. 말에 올라 활을 쏘는 티무르군과 견주어 각 부대가 어디까지 다가갈 수 있는지 살펴보세요.';
+    if(weapons.has('stone'))return '성벽 위에서 돌을 던지는 수비병이 있어요. 게임에서는 멀리 던지는 공격에 궁병의 사거리를 적용했어요.';
+    return '초원의 기마 궁수와 창을 든 기병이 함께 싸워요. 가벼운 차림과 사슬 갑옷은 두 병사의 역할을 구별할 수 있게 그렸어요.';
+  }
+  // 베트남 국립역사박물관 https://baotanglichsu.vn/en/Articles/1005/28187/bach-dang-wooden-stakes.html
+  if(campaign==='tranhungdao'){
+    if(chapter==='bachDang')return '바익당강에서는 썰물에 드러나는 말뚝이 원나라 함대의 퇴로를 막았어요. 큰 군선과 빠른 배는 크기와 갑판의 높이로 나눠 그렸어요.';
+    if(sea)return '강을 오가는 큰 군선과 빠른 배가 활로 맞서요. 갑판과 돛의 모양은 배의 역할을 보여 주기 위한 상상도예요.';
+    return '다이비엣의 강가와 길목에서 활과 쇠뇌가 쓰였어요. 말 위에서 쏘는 궁수와 땅에서 시위를 거는 병사를 구별해 보세요.';
+  }
+  // 『바부르 회고록』 https://www.gutenberg.org/cache/epub/44608/pg44608-images.html
+  if(campaign==='babur'){
+    if(chapter==='panipat')return '바부르는 수레를 서로 연결해 총포병이 몸을 가리게 했어요. 앞에서 버티는 포수와 옆으로 돌아가는 궁기병이 한 군대로 싸웠어요.';
+    return weapons.has('fieldGun')?'성벽과 진지를 향해 포를 쏘는 포수가 있어요. 게임에서는 함께 다루는 무거운 포를 한 부대로 표시해요.':'바부르의 기병 가운데는 말 위에서 활을 쏘는 병사도 있었어요. 궁기병과 창을 든 기병은 공격 거리가 달라요.';
+  }
+  // 메트로폴리탄 미술관 https://resources.metmuseum.org/resources/metpublications/pdf/Art_of_the_Samurai_Japanese_Arms_and_Armor_1156_1868.pdf#page=37
+  if(campaign==='hashiba')return weapons.has('musket')
+    ? '철포는 불이 붙은 심지로 화약에 불을 댔어요. 총을 다시 채우는 동안 창을 든 병사들이 어떻게 길을 지킬 수 있을까요?'
+    : '투구와 갑옷을 갖춘 장수 곁에 챙 넓은 삿갓 모양 투구를 쓴 병사들이 있어요. 갑옷의 색은 피아를 알아보기 쉽게 정했어요.';
+  if(campaign==='nelson'){
+    if(chapter==='trafalgar')return '금빛 깃발로 표시한 빅토리호는 함포를 세 층에 나눠 실은 넬슨의 기함이에요. 지휘와 구호는 배 안에서 맡은 일을 별도 배로 그렸어요.';
+    if(weapons.has('gunboat'))return '포를 실은 작은 배예요. 얕은 물에서도 움직일 수 있는 보트와 여러 층에 포문이 있는 전열함을 비교해 보세요.';
+    return sea?'두꺼운 선체의 전열함과 더 가벼운 프리깃함을 구별해 보세요. 함상 지휘와 구호는 역할이 잘 보이도록 따로 그렸어요.':'육지와 갑판에서 쓰는 장총은 화승식 철포보다 뒤에 나온 무기예요. 장교의 푸른 옷은 당시 영국 해군 제복을 참고했어요.';
+  }
   if(campaign==='eulji')return chapter==='salsu'
     ? '수나라 군대가 강을 다 건너기 전이었어요. 물가에 남은 보병의 활과 말을 타고 따라붙는 고구려군의 창을 비교해 보세요.'
     : '고구려와 수나라 양쪽에 창과 활을 든 병사가 있어요. 수나라 보행 궁수의 가벼운 차림은 게임에서 역할을 드러내려고 정했어요.';

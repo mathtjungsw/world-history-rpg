@@ -741,9 +741,9 @@ export const chronicles = [
     home: { name: '오사카', lon: 135.53, lat: 34.69 },
     era: '16세기 말, 일본 전국 시대의 끝',
     place: '나가하마, 야마자키, 시즈가타케, 오사카, 오다와라',
-    about: '바늘 장수에서 일본을 통일하고, 조선을 침략해 임진왜란을 일으킨 권력자.',
+    about: '오다 가문의 장수로 출발해 일본을 통일하고 조선 침략을 명한 인물.',
     side: 'toyotomi',
-    note: '품에 짚신을 녹이던 심부름꾼이 노부나가의 장수가 되고, 야마자키와 시즈가타케를 지나 오다와라에서 일본을 하나로 만든다. 몸소 싸우거나 지휘한 일본 안의 싸움만 담았다. 직접 나가지 않은 임진왜란은 침략을 명한 날부터 끝을 보지 못하고 죽는 날까지를 짧은 이야기로 전한다',
+    note: '바늘을 팔고 품에 짚신을 녹였다고 전해지는 젊은이가 노부나가의 장수가 되고, 야마자키와 시즈가타케를 지나 오다와라에서 일본을 하나로 만든다. 몸소 싸우거나 지휘한 일본 안의 싸움만 담았다. 직접 나가지 않은 임진왜란은 침략을 명한 날부터 끝을 보지 못하고 죽는 날까지를 짧은 이야기로 전한다',
     saveKey: 'yeoljeon-hideyoshi',
     steps: hideyoshiSteps,
   },
@@ -756,7 +756,7 @@ export const chronicles = [
     home: { name: '버넘소프', lon: 0.76, lat: 52.94 },
     era: '18세기 말~19세기 초, 프랑스 혁명과 나폴레옹의 전쟁',
     place: '카리브해, 지중해, 나일강 어귀, 코펜하겐, 트라팔가르',
-    about: '눈과 팔을 잃으면서도 앞장서, 트라팔가르에서 이기고 숨진 영국의 제독.',
+    about: '오른팔을 잃고도 함대를 이끌어 트라팔가르에서 승리한 영국 제독.',
     side: 'britain',
     note: '냇가에 태연히 앉아 있던 목사의 아들이 열두 살에 바다로 나가 함장이 된다. 바다에서는 전열함과 프리깃, 노 젓는 보트를 갈아타고, 뭍과 맞붙은 갑판에서는 칼을 들고 싸운다. 테네리페와 불로뉴의 패배, 나폴리에서 남긴 얼룩까지 함께 전하고, 몸소 싸우거나 지휘한 싸움만 담았다',
     saveKey: 'yeoljeon-nelson',
@@ -1701,8 +1701,8 @@ for (const book of chronicles) {
     installRoutes(book);
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
-    // 25~30·32묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    // 25~32묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

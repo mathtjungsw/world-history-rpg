@@ -69,7 +69,7 @@ export const hanguValley = fight('항구 골짜기의 외딴 언덕', 'tribe', `
   size: [6, 7], spots: [[2, 4], [3, 4], [2, 5], [3, 5], [1, 5], [4, 6]], choose: 'dostB babaSherzad ahmadYusufB qasimQ jahangirB baqiC gulnarB atakaB shirimT tingriB sayyidQasimB',
   win: 'hanguM', bonus: 12,
   turns: [
-    [1, [], B(null, '1505년 겨울, 인도 쪽으로 간 첫 원정이었다. 항구로 가는 골짜기에 들어서자 양쪽 비탈에서 함성이 일었다. 길잡이가 오른쪽의 외딴 언덕을 가리켰다.'), G('nasirB')('저 언덕으로 내려오면 산과 이어진 목은 하나뿐입니다. 목을 끊고 둘러싸면 도망칠 곳이 없습니다.')],
+    [1, [], B(null, '1505년 초, 인도 쪽으로 간 첫 원정이었다. 항구로 가는 골짜기에 들어서자 양쪽 비탈에서 함성이 일었다. 길잡이가 오른쪽의 외딴 언덕을 가리켰다.'), G('nasirB')('저 언덕으로 내려오면 산과 이어진 목은 하나뿐입니다. 목을 끊고 둘러싸면 도망칠 곳이 없습니다.')],
     [3, [come('spear-1', 'spear-2')], B(null, '산사람들은 정말로 언덕으로 내려왔다. 한 무리는 목을 막고 다른 무리는 비탈로 올랐다.')],
     [5, [weaken(0.86, 'hanguM'), startle('tribe')], B(null, '막을 힘이 없어진 이들이 풀을 입에 물고 나왔다. ‘나는 당신의 소입니다’라는 뜻이었다.')],
     [8, [], B(null, '그래도 산 채로 데려온 사람들의 목을 치게 했다. 다음 머문 곳에 머리로 탑을 쌓았다.')],
@@ -113,7 +113,7 @@ export const hazaraHill = fight('하자라의 겨울 골짜기', 'tribe', `
   m....f...mm...
   mm...........m
   mmmmm.....mmmm`, {
-  theme: 'snow', name: '투르크만 하자라', names: { infantry: '하자라 전사', archer: '하자라 활잡이', cavalry: '하자라 기병' },
+  theme: 'snow', name: '귀환로의 하자라', names: { infantry: '하자라 전사', archer: '하자라 활잡이', cavalry: '하자라 기병' },
   me: [['babur', 1, 4], ['qasimQ', 2, 5]],
   foe: [['hazaraC', 11, 4, 6, 'guard'], ['archer', 7, 3, 0, 'guard'], ['archer', 7, 6, 0, 'guard'], ['archer', 8, 4, 0, 'guard'], ['infantry', 7, 4], ['infantry', 7, 5], ['infantry', 10, 3], ['infantry', 10, 6], ['cavalry', 10, 5], ['spear', 9, 4]],
   size: [5, 7], spots: [[2, 4], [3, 4], [3, 5], [1, 5], [2, 3], [2, 6]], choose: 'tingriB dostB babaSherzad ahmadYusufB nasirB gulnarB atakaB nizamK khwajaKalanB shirimT',
@@ -193,7 +193,7 @@ export const fiveDuels = fight('다섯 번의 겨루기', 'timur', `
   size: [5, 7], spots: [[2, 4], [2, 5], [2, 3], [2, 6], [1, 4], [1, 3]], choose: 'dostB babaSherzad khwajaKalanB tingriB sayyidQasimB shirimT gulnarB atakaB ahmadYusufB qasimQ',
   win: 'abdurrazzaqM', bonus: 13,
   turns: [
-    [1, [], N(null, '1508년. 몽골 병사 이삼천이 돌아서 사촌 압두라자크를 왕으로 세웠다. 바부르의 책은 이 싸움의 첫머리에서 끊긴다. 뒷사람들의 책은 오백 명이 삼천 명을 꺾었다고 전한다.'), G('nizamK')('군사로는 하나에 여섯입니다. 전하, 용사끼리 겨루자고 외치는 저 다섯부터 꺾으신다면 나머지는 싸울 마음을 잃습니다.')],
+    [1, [], N(null, '1508년. 몽골 병사 이삼천이 돌아서 사촌 압두라자크를 왕으로 세웠다. 바부르의 책은 이 싸움의 첫머리에서 끊긴다. 뒤의 기록에서는 그에게 남은 쪽을 오백 명으로 헤아렸다.'), G('nizamK')('군사로는 하나에 여섯입니다. 전하, 저들이 받드는 압두라자크의 진영까지 길을 내야 합니다.')],
     [3, [weaken(0.86, 'aliShabkur')], N(null, '알리 샵쿠르, 알리 시스타니, 나자르 우즈베크, 야쿱 테즈장, 우즈베크 바하두르. 바부르는 다섯을 차례로 말에서 떨어뜨렸다고 한다.')],
     [5, [weaken(0.86, 'nazarU', 'yaqubTJ')], X('babur', '다음은 누구냐! 나와서 이름을 말하라. 옛 부하라면 이름은 내가 먼저 부르겠다.')],
     [7, [startle('timur'), weaken(0.86, 'abdurrazzaqM')], N(null, '용사들이 쓰러지자 반란군은 흩어졌다. 붙잡힌 압두라자크는 이때는 용서받았다.')],
@@ -217,7 +217,7 @@ export const stoneBridge = fight('돌다리와 산골짜기', 'uzbek', `
   size: [6, 8], spots: [[2, 5], [3, 4], [1, 4], [1, 5], [2, 3], [2, 6], [3, 3]], choose: 'qasimQ dostB nizamK khwajaKalanB tingriB babaSherzad ahmadYusufB shirimT gulnarB atakaB sayyidQasimB',
   win: 'hamzaS mahdiS', bonus: 14,
   turns: [
-    [1, [], H(null, '1511년. 바부르와 우즈베크의 술탄들이 돌다리를 사이에 두고 한 달을 마주 보았다. 어느 아침 우즈베크가 다리 아래에서 물을 헤엄쳐 건넜다. 바부르는 산골짜기의 좋은 자리로 물러났다.'), G('khanMirzaB')('형님께 활을 겨눈 적이 있는 제가 오늘은 이 비탈을 맡겠습니다. 골짜기 어귀는 좁습니다. 올라오는 대로 하나씩 맞으십시오.')],
+    [1, [], H(null, '1511년. 바부르와 우즈베크의 술탄들이 돌다리를 사이에 두고 한 달을 마주 보았다. 어느 아침 우즈베크가 다리 아래에서 물을 헤엄쳐 건넜다. 바부르는 산골짜기의 좋은 자리로 물러났다.'), G('khanMirzaB')('한때 형님께 맞섰던 제가 오늘은 이 비탈을 맡겠습니다. 골짜기 어귀는 좁습니다. 올라오는 대로 하나씩 맞으십시오.')],
     [3, [come('cavalry-1', 'cavalry-2')], H(null, '나는 열두 살이었다. 처음으로 싸움을 보았고, 상대는 내 집안의 남자를 모두 죽인 사람들이었다.')],
     [6, [come('cavalry-3', 'cavalry-4'), weaken(0.88, 'hamzaS')], H(null, '해가 기울 무렵 적의 한쪽이 물러나자 온 군대가 무너졌다. 밤새 철문 고개까지 뒤쫓았다.')],
     [9, [startle('uzbek'), weaken(0.84, 'mahdiS')], H(null, '함자와 마흐디 술탄이 끌려왔다. 바부르는 저들이 내 집안의 칸들에게 한 그대로 하게 했다.')],

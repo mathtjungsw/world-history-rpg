@@ -83,9 +83,9 @@ test('사건 자료는 실제 단계에만 붙고 출처·연도와 가정용 �
       assert.equal(new URL(url).protocol,'https:',label);
       if (year !== null) {
         assert.ok(Number.isInteger(year) && year !== 0,label);
-        const commemorations={'ganggamchan/windNotWater':1046,'bolivar/homeAgain':1842};
+        const commemorations={'ganggamchan/windNotWater':1046,'bolivar/homeAgain':1842,'nelson/homeward':1806};
         if(Object.hasOwn(commemorations,label)){
-          // 강민첨의 공신각 기록과 볼리바르 유해의 귀향에는 사건 연도만 남긴다.
+          // 공신각 기록, 유해의 귀향, 넬슨의 장례에는 사건 연도만 남긴다.
           assert.equal(year,commemorations[label]);
           assert.ok(step.lines && !step.battle && year>b.life[1],label);
           assert.equal(ageAt(b,year),'',label);

@@ -13,6 +13,17 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계 34~38편에서 보존한 15전
+
+[분리 내역](docs/history-group31.md) · 본편의 해당 장면은 이야기로 읽는다. 진행하던 전투 저장은 그대로 이어갈 수 있고, 완독하면 전투 목록에서 옛 전장을 다시 선택할 수 있다.
+
+|열전|보존한 전투 ID|근거|
+|---|---|---|
+|[티무르](docs/timur.md)|thunderHill|앙카라의 결말과 술탄을 뒤쫓는 독립 교전의 구분|
+|[쩐흥다오](docs/tranhungdao.md)|dongBan · namSach · maoLa · phuSon · trucDong · noiBangReturn · nuNhi|부하가 이끈 교전, 퇴각과 산채 공격, 흥도왕의 위치가 분명하지 않은 육로와 물길|
+|[바부르](docs/babur.md)|hupianPass · kabulGate · hisarStreets|정찰대의 접전, 협상 뒤 항복한 카불, 공격 없이 끝난 히사르 방어|
+|[도요토미 히데요시](docs/hideyoshi.md)|sunomata · backPath · ryusenji · yamanaka|축성과 침투 전승, 본대의 도착 시점, 별동대와 선봉의 활동|
+
 ## 4단계 29~33편에서 보존한 7전
 
 [분리 내역](docs/history-group30.md) · 기존 ID로 본편의 이야기를 읽을 수 있다. 완독 후 옛 전장을 재현하거나 진행 중이던 저장을 이어갈 수 있다.

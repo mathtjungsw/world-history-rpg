@@ -66,6 +66,10 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='timur' ? ({steppe:'genghis',jochi:'genghis',india:'babur',hospital:'richard'}[side]??'timur') :
+    book==='tranhungdao' ? 'genghis' :
+    book==='babur' ? ({uzbek:'genghis',steppe:'genghis',timur:'timur',rajput:'akbar'}[side]??'babur') :
+    book==='hashiba' ? ({takeda:'shingen',oda:'nobunaga'}[side]??'hashiba') :
     book==='eulji' ? 'lishimin' :
     book==='ganggamchan' ? 'xiuge' :
     book==='suleiman' ? (side==='safavid'?'ismail':'charles5') :
@@ -159,6 +163,21 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(!row) return null;
   let [dress,hat] = egypt ? (nile[side]??['linen','band']) : [row.dress,row.hat];
   // 반초의 서역 상대는 후대 몽골 장비를 쓰지 않고 천옷과 모자로 단순화한다.
+  // 출토 복식의 복제보다 병종의 구별을 우선한다. https://www.metmuseum.org/essays/islamic-arms-and-armor
+  if(book==='timur'||book==='babur'){
+    if(r.type==='cavalry'){dress='mail';hat='cone';}
+    if(r.type==='horsearcher' && !general){dress='leather';hat='cap';}
+    if(['musket','cannon'].includes(r.type)){dress='cloth';hat='wrap';}
+    if(weapon==='stone'){dress='cloth';hat='band';}
+  }
+  if(book==='tranhungdao'){
+    if(!ally && r.type==='horsearcher'){dress='scale';hat='cone';}
+    if(weapon==='cross'){dress='quilt';hat='cap';}
+  }
+  if(book==='hashiba'){
+    dress='scale';
+    hat=general||r.type==='cavalry'?'cone':'brim';
+  }
   // 30묶음. 수나라와 동로마 변경의 복식은 C8.5의 가까운 시대·지역 표본을 쓴다.
   if(book==='eulji' && !ally && r.type==='archer'){dress='quilt';hat='cap';}
   if(book==='ganggamchan'){
@@ -214,7 +233,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   }
   if(south) dress='leather';
   if(key==='sundiata' && book!=='askia' && !foe)hat='wrap';
-  if(key==='nelson')hat='tricorne';
+  if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu'||key==='baiqi')dress='bronze';
   if(key==='alexander' && side==='tribe'){dress='cloth';hat='cap';}
@@ -232,7 +251,8 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     ['coat','plate','mail'].includes(dress)||(foe && ['henriIV','charlesbold','svyatoslav','kaloyan'].includes(key))?tones.light:tones.warm;
   const metal=egypt||dress==='bronze'||['baiqi','guanyiwu','pachacuti'].includes(key)?hues.bronze:
     native?['#261b25','#48352c','#a9784b']:hues.plate;
-  const body=group==='line' ? (coats[nation]??cloth) : hues[dress]??cloth;
+  // 넬슨 제독의 푸른 군복을 장교 표본으로 삼는다. https://www.rmg.co.uk/collections/objects/rmgc-object-71237
+  const body=key==='nelson' && ally && general ? ['#101e35','#1c3859','#5a83a5'] : group==='line' ? (coats[nation]??cloth) : hues[dress]??cloth;
   return {key,side,dress,hat,cloth,skin,metal,body,general,egypt,native,south,group,weapon,flagship:kit?.flagship};
 }
 
@@ -648,6 +668,9 @@ export function periodFrame(r,p,d,a,i){
   const m=pose(a,i,mounted?1:0);
   if(p.weapon==='rocket')return vehicle(r,d,a,i,m);
   // 원래 선체의 갑판·노·덮개와 지원선 표시를 그대로 쓴다.
+  if(r.afloat && p.key==='nelson' && ['commandShip','aidShip'].includes(p.weapon)){
+    return vehicle({type:'frigate',id:'sea-frigate',afloat:true,standard:p.weapon==='aidShip'?'#36845b':gold},d,a,i,m);
+  }
   if(r.afloat && ['panok','turtle','atake','seki','commandShip','aidShip','quinquereme'].includes(p.weapon)){
     return vehicle({...r,standard:p.cloth[1],sailBand:p.cloth[1]},d,a,i,m);
   }
@@ -664,9 +687,9 @@ export function periodFrame(r,p,d,a,i){
     const type=p.weapon==='warship'?'nuseon':'kwaeseon';
     return vehicle({type,id:'sea-'+type,afloat:true,standard:p.cloth[1]},d,a,i,m);
   }
-  if(p.weapon==='gunboat'||p.weapon==='frigate'){
+  if(p.weapon==='gunboat'||p.weapon==='frigate'||p.weapon==='liner'){
     const type=p.weapon;
-    return vehicle({type,id:'sea-'+type,afloat:true,standard:p.cloth[1]},d,a,i,m);
+    return vehicle({type,id:'sea-'+type,afloat:true,standard:p.flagship?gold:p.cloth[1]},d,a,i,m);
   }
   if(p.weapon==='brig')return vehicle({type:'gunboat',id:'sea-gunboat',afloat:true,standard:p.cloth[1]},d,a,i,m);
   if(r.type==='cannon'){

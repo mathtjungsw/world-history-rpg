@@ -45,7 +45,7 @@ export const qamarAmbush = fight('이백 명만 남은 날', 'steppe', `
   size: [6, 7], spots: [[5, 4], [6, 5], [4, 4], [5, 6], [4, 6]], choose: 'umarShaykhT aqtimurB tollun khitayB shaykhAliB sayfuddinT sarayMulk mubashirB',
   win: 'qamarAD', bonus: 12,
   turns: [
-    [1, [], Y(null, '1376년 무렵. 달아나는 적을 쫓으라고 군사를 다 보내고, 티무르 곁에는 이백 명만 남았다. 그때 카마르 앗딘이 사천 명을 데리고 숨어 있던 곳에서 나왔다.'), G('barakaS')('흩어지면 끝입니다. 말머리를 한곳으로 모으고 우두머리만 보고 나아가십시오.')],
+    [1, [], Y(null, '1376년 무렵. 달아나는 적을 쫓으라고 군사를 다 보내고, 티무르 곁에는 이백 명만 남았다. 그때 카마르 앗딘이 사천 명을 데리고 숨어 있던 곳에서 나왔다.'), G('timur')('흩어지면 끝이다. 말머리를 한곳으로 모아 카마르 앗딘을 노려라.')],
     [3, [come('horsearcher-2', 'horsearcher-3')], Y('timur', '승리는 하늘이 주는 것이지 사람 수가 주는 것이 아니다. 마음을 굳게 먹지 않으면 우리는 끝이다.')],
     [5, [weaken(0.86, 'qamarAD'), startle('steppe')], Y(null, '티무르가 창을 겨누고 스스로 뛰어들었다. 칼과 몽둥이로 길을 내자 이백 명이 사천 명을 밀어냈다.')],
     [8, [weaken(0.86, 'qamarAD')], X('qamarAD', '저 절름발이는 어디서든 살아 나오는구나!')],

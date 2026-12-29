@@ -14,7 +14,8 @@ import { kits } from '../docs/c9/kits.js';
 const books=new Map(chronicles.map(b=>[b.id,b]));
 const group28=['scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang'];
 const group30=['eulji','ganggamchan','bolivar','suleiman','belisarius'];
-const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30);
+const group31=['timur','tranhungdao','babur','hashiba','nelson'];
+const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30,group31);
 const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
 function lineup(book,chapter){
   const entry=books.get(book);
@@ -32,7 +33,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('93편 본편 2322개 임무와 28~30묶음 재현 81개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('98편 본편 2491개 임무와 28~31묶음 재현 96개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0,replays=0;
   for(const book of campaigns)for(const step of [...books.get(book).steps,...(recent.includes(book)?books.get(book).exercises??[]:[])]){
     const {id,battle}=step;
@@ -52,8 +53,27 @@ test('93편 본편 2322개 임무와 28~30묶음 재현 81개에서 초기 부�
     }
     if(books.get(book).exercises?.includes(step))replays++;else battles++;
   }
-  assert.equal(battles,2322);
-  assert.equal(replays,81);
+  assert.equal(battles,2491);
+  assert.equal(replays,96);
+});
+
+test('티무르의 투석과 석궁, 바익당 군선, 파니파트 야전포, 일본 철포와 영국 전열함을 구별한다',()=>{
+  assert.equal(find('timur','whiteCastle','soldierArcher').weapon,'stone');
+  assert.equal(find('timur','smyrnaCastle','soldierArcher').weapon,'cross');
+  assert.equal(find('timur','delhiElephants','malluK').weapon,'elephant');
+  assert.equal(find('tranhungdao','khaLy','soldierArcher').weapon,'cross');
+  assert.equal(find('tranhungdao','bachDang','tranhungdao').weapon,'towerShip');
+  assert.equal(find('tranhungdao','bachDang','soldierKwaeseon').weapon,'cutter');
+  assert.equal(find('babur','panipat','aliquliU').weapon,'fieldGun');
+  assert.equal(find('babur','panipat','babur').weapon,'bow');
+  assert.equal(find('babur','asfara','soldierArcher').weapon,'cross');
+  assert.equal(find('hashiba','mitsukuriTorch','soldierSpear').weapon,'pike');
+  assert.equal(find('hashiba','hySaika','soldierMusket').label,'화승식 철포');
+  assert.equal(find('nelson','cadizBoats','nelson').weapon,'gunboat');
+  assert.equal(find('nelson','trafalgar','nelson').flagship,true);
+  assert.equal(find('nelson','trafalgar','collingwoodC').weapon,'liner');
+  assert.equal(find('nelson','trafalgar','blackwoodH').weapon,'frigate');
+  assert.equal(find('nelson','trafalgar','beattyW').weapon,'aidShip');
 });
 
 test('수나라 궁병·거란 궁기병과 야네로, 오스만 포위군, 동로마의 상대를 구분한다',()=>{

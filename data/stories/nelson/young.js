@@ -15,6 +15,7 @@ export const noFear = [
       { text: '“저 냇물을 건너고 싶었어요.”', reply: [X('grandmaN', '언젠가 더 큰 물을 건너게 될 게다.')] },
     ],
   }),
+  X(null, '집으로 가는 길에는 아이가 앞장섰다. 냇가에서 두려움을 찾아 헤맨 것은 어른들이었다.'),
 ];
 
 export const snowRoad = [
@@ -39,6 +40,7 @@ export const twelveBoard = [
       { text: '돛대 꼭대기를 올려다본다', reply: [X(null, '아득히 높았다. 뒷날 그는 겁먹은 소년 수병이 있으면 함께 돛대를 오르며 “저 위에서 만나자”고 말하곤 했다.')] },
     ],
   }),
+  X(null, '집에서 외삼촌이라 부르던 사람이 여기서는 함장이었다. 하지만 아이가 처음 갑판에 올랐을 때 함장은 자리에 없었다.'),
 ];
 
 export const iceBear = [

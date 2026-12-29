@@ -8,6 +8,28 @@ const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
+  ['timur','티무르','timur',[
+    ['천막 수비장','sarayMulk',standIn],['후방 호위장','aljaiT',standIn],['야전 의원','fazlullahT',standIn],
+    ['군기 담당관','barakaS',only('kunduzcha')],['전위 지휘관','pirMuhammadJ',except('gangesDay')],['강변 지휘관','sulaymanShahT',except('gangesDay')],
+  ]],
+  ['tranhungdao','쩐흥다오','daiviet',[
+    ['구호 담당관','thienthanh',standIn],['전령관','thikien',standIn],['포구 지휘관','khanhduT',standIn],
+    ['산악 정찰장','hatatnang',standIn],['작전 서기','hansieuT',standIn],
+  ]],
+  ['babur','바부르','babur',[
+    ['행군 참모','aisanD',standIn],['기병 장교','waisL',except('marghinan')],['별동대장','ibrahimSaru',except('marghinan')],
+    ['예비대장','qasimQ',except('marghinan')],['호위대장','nasirB',except('aishHill hanguValley')],
+  ]],
+  ['hashiba','도요토미 히데요시','oda',[
+    ['보급 담당관','sugiharaI',except('mitsukuriTorch hyShiga')],
+    ['후위 무장','shibata',except('hyKaga hyTennoji')],['연락 무장','maeda',except('hyKaga hyTennoji')],
+    ['가신단 부장','asanoN',except('mitsukuriTorch hyShiga')],
+  ]],
+  ['nelson','허레이쇼 넬슨','britain',[
+    ['함대 군의관','jeffersonM',only('bastia calvi nileVan orientFire')],
+    ['호위함장','troubridgeT',except('nileVan')],
+    ['함대 연락관','hintonM',only('turksIsland melpomene caIra nlHyeres alassio nlFinale siegeTrain')],
+  ]],
   ['eulji','을지문덕','goguryeo',[
     ['평양 지원대장','geonmu',standIn],
     ['군량 담당관','imunjin',standIn],['산성 수비장','gojeongui',standIn],['선봉장','eulmil',standIn],
