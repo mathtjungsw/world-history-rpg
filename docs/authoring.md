@@ -90,6 +90,12 @@ node --input-type=module -e "import {books,campaign} from './tools/simulate.mjs'
 npm test
 ~~~
 
+- 오래 걸리는 검사는 무작위 표본(몬테카를로)으로 줄였다(2026-12-29 사용자 결정). `tests/sampling.js`가 돌릴 때마다 다른 표본을 뽑는다. 새로 만들거나 고친 열전은 `CHECK_BOOKS=열전ID`로 표본 없이 모두 검사하고, 실패하면 화면에 나온 `CHECK_SEED` 값으로 그대로 되풀이한다. 전투 규칙이나 편성 코드를 바꿨을 때는 `CHECK_ALL=1`로 모두 돌린다.
+
+~~~sh
+CHECK_BOOKS=ieyasu node --test tests/scenario.test.js tests/atlas.test.js tests/art.test.js
+~~~
+
 - npm start로 앱을 열어 목록·검색·지도·연대, 도입, 대화 뒤로가기·건너뛰기, 출전·목표·저장·복원·패배 재도전, 마지막 이야기·도감 영입·다른 편 출전을 확인한다. 휴대폰 세로·가로와 PC에서 긴 이름과 버튼을 확인한다. 테스트는 격리한 브라우저 저장 공간에서 한다.
 - game.js는 직접 편집하지 않는다. 모듈은 import를 통해 묶인다. 별도 정적 파일만 오프라인 캐시 필요 여부를 검토한다. 생성한 game.js, index.html, sw.js와 관련 변경만 함께 올린다.
 - HANDOFF.md 상단에 새 인물, 근거 문서, 전투·이야기 수, 보관 전투 재사용, 저장 영향, 검증 결과와 미확인 범위를 적는다. 최신 main과 비교하고 담당 파일만 커밋·푸시한다. 브랜치와 커밋 또는 PR을 전달하고 병합과 공개 배포 여부를 나누어 보고한다.

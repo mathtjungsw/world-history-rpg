@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { everyStep } from '../src/shelf.js';
+import { about, all, sample, whole } from './sampling.js';
 import { sampleBattle } from '../data/battles/sample.js';
 import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
@@ -27,9 +29,28 @@ test('색 묶음은 모두 외곽선과 5단 명암으로 이루어진다', () =
   }
 });
 
-test('모든 병과와 진영의 유닛을 그리고, 병력 막대 자리는 비워 둔다', () => {
+// 새로 만드는 열전(CHECK_BOOKS)에 나오는 진영별 병과와 장수
+const drawnIn = new Map();
+const casts = new Set();
+for (const book of chronicles) {
+  if (all || !whole(book.id)) continue;
+  for (const { battle } of everyStep(book)) {
+    for (const { officer, side } of [...(battle?.units ?? []), ...(battle?.muster?.choose ?? []).map(({ officer }) => ({ officer, side: battle.sides[0] }))]) {
+      casts.add(officer);
+      if (!officers[officer]) continue;
+      if (!drawnIn.has(side)) drawnIn.set(side, new Set());
+      drawnIn.get(side).add(officers[officer].type);
+    }
+  }
+}
+
+test('모든 병과와 진영의 유닛을 그리고, 병력 막대 자리는 비워 둔다', (t) => {
+  t.diagnostic(about);
+  const types = Object.keys(TYPES);
   for (const side of Object.keys(SIDES)) {
-    for (const type of Object.keys(TYPES)) {
+    // 진영마다 무작위로 뽑는다. 새로 만드는 열전에 나오는 진영과 병과는 모두 본다.
+    const needed = [...(drawnIn.get(side) ?? [])];
+    for (const type of new Set([...needed, ...sample(types, 6)])) {
       for (const general of [false, true]) {
         const art = drawUnit(side, type, general).toRGBA();
         const name = `${side} ${type} ${general}`;
@@ -68,11 +89,14 @@ test('열전의 주인공은 병과가 같은 다른 장수와 다른 모습이�
   }
 });
 
-test('모든 장수에게 초상화가 있고 서로 다르다', () => {
+test('모든 장수에게 초상화가 있고 서로 다르다', (t) => {
+  t.diagnostic(about);
   assert.deepEqual(Object.keys(officers).filter((id) => !PORTRAITS.includes(id)), []);
-  const arts = PORTRAITS.map((id) => drawPortrait(id, 'han').toRGBA());
+  // 있는지는 모두 보고, 그림은 새로 만드는 열전의 장수 모두와 무작위로 뽑은 1,500명을 견준다.
+  const ids = [...new Set([...PORTRAITS.filter((id) => casts.has(id)), ...sample(PORTRAITS, 1500)])];
+  const arts = ids.map((id) => drawPortrait(id, 'han').toRGBA());
   arts.forEach((art) => assert.equal(filled(art), SIZE * SIZE));
-  assert.equal(new Set(arts.map((art) => Buffer.from(art).toString('base64'))).size, PORTRAITS.length);
+  assert.equal(new Set(arts.map((art) => Buffer.from(art).toString('base64'))).size, ids.length);
 });
 
 test('임시 맵의 모든 지형을 빈틈없이 그린다', () => {
@@ -215,8 +239,10 @@ test('같은 이름은 언제나 같은 그림이다', () => {
   }
 });
 
-test('이야기 배경은 화면을 빈틈없이 채우고 깃발은 배경이 비어 있다', () => {
-  for (const name of SCENES) assert.equal(filled(drawScene(name).toRGBA()), SIZE * SIZE, name);
+test('이야기 배경은 화면을 빈틈없이 채우고 깃발은 배경이 비어 있다', (t) => {
+  t.diagnostic(about);
+  // 가장 최근에 넣은 40장은 늘 보고, 나머지는 무작위로 뽑는다.
+  for (const name of new Set([...SCENES.slice(-40), ...sample(SCENES, 600)])) assert.equal(filled(drawScene(name).toRGBA()), SIZE * SIZE, name);
   const flag = filled(drawFlag('han').toRGBA());
   assert.ok(flag > 500 && flag < SIZE * SIZE / 2);
   for (const person of ['children', 'oxen']) {
@@ -225,11 +251,12 @@ test('이야기 배경은 화면을 빈틈없이 채우고 깃발은 배경이 �
   }
 });
 
-test('이야기 배경은 4배로 그려도 빈틈이 없다', () => {
-  for (let i = 0; i < SCENES.length; i += 12) {
-    const art = finely(4, () => drawScene(SCENES[i])).toRGBA();
-    assert.equal(art.length, (SIZE * 4) ** 2 * 4, SCENES[i]);
-    assert.equal(filled(art), (SIZE * 4) ** 2, SCENES[i]);
+test('이야기 배경은 4배로 그려도 빈틈이 없다', (t) => {
+  t.diagnostic(about);
+  for (const name of sample(SCENES, 60)) {
+    const art = finely(4, () => drawScene(name)).toRGBA();
+    assert.equal(art.length, (SIZE * 4) ** 2 * 4, name);
+    assert.equal(filled(art), (SIZE * 4) ** 2, name);
   }
 });
 

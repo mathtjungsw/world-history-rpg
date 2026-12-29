@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { about as sampled, sample, whole } from './sampling.js';
 import { laneCenters, placeSpanNames } from '../src/ui/span-layout.js';
 import { chronicles } from '../data/chronicles.js';
 import { lifespan, yearIndex } from '../src/history-time.js';
@@ -84,9 +85,13 @@ test('지도보기: 세계지도의 지역 이름이 서로 겹치거나 칠한 
   assert.equal(areaAt(areas, size.w / 2, size.h - 2), -1, '먼바다는 아무 곳도 아니다');
 });
 
-test('지도보기: 확대한 지도에서 이름이 서로 겹치거나 점을 가리지 않고 모두 보인다', () => {
+test('지도보기: 확대한 지도에서 이름이 서로 겹치거나 점을 가리지 않고 모두 보인다', (t) => {
+  t.diagnostic(sampled);
+  const widths = Array.from({ length: 26 }, (_, i) => 260 + i * 12);
   for (const region of REGIONS) {
-    for (let width = 260; width <= 560; width += 12) {
+    // 새로 만드는 열전이 있는 지역은 모든 너비를 보고, 다른 지역은 가장 좁은 화면과 무작위로 뽑은 너비를 본다.
+    const every = chronicles.some((one) => whole(one.id) && regionOf(one) === region);
+    for (const width of every ? widths : [widths[0], ...sample(widths.slice(1), 3)]) {
       const { people, boxes, pins, size } = layoutRegion(region, chronicles, width);
       boxes.forEach((box, i) => {
         const about = `${people[i].name} ${width}`;

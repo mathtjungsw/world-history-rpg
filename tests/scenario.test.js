@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { sampleBattle } from '../data/battles/sample.js';
+import { about, sample, whole } from './sampling.js';
 import { baideng } from '../data/battles/baideng.js';
 import { xingyang } from '../data/battles/xingyang.js';
 import { yaoguan } from '../data/battles/yaoguan.js';
@@ -141,21 +142,36 @@ test('출전 장수: 주인공은 늘 필수이고, 범위 안에서 고를 여�
   for (const [scale, most] of sizes) for (const [other, more] of sizes) if (scale < other) assert.ok(most < more);
 });
 
-test('출전 장수: 어떤 구성으로도 시작할 수 있다', () => {
+// 구성이 수십만 가지라 전투마다 무작위로 뽑는다. 고를 수 있는 장수마다 한 번은 나가고, 인원수마다 한 번은 뽑힌다.
+const lineups = (book, names, min, max) => {
+  const counts = Array.from({ length: max - min + 1 }, (_, i) => min + i);
+  if (whole(book.id)) return counts.flatMap((count) => choices(names, count));
+  const picks = counts.map((count) => sample(names, count));
+  const seen = new Set(picks.flat());
+  for (const name of names) {
+    if (seen.has(name)) continue;
+    const rest = new Set(sample(names.filter((one) => one !== name), max - 1));
+    picks.push(names.filter((one) => one === name || rest.has(one)));
+    for (const one of picks.at(-1)) seen.add(one);
+  }
+  return picks;
+};
+
+test('출전 장수: 어떤 구성으로도 시작할 수 있다', (t) => {
+  t.diagnostic(about);
   for (const book of books) {
     for (const data of battlesOf(book)) {
       const { must, choose, min, max } = musterOf(data, officers);
       const names = choose.map(({ officer }) => officer);
-      for (let count = min; count <= max; count += 1) {
-        for (const picked of choices(names, count)) {
-          const state = createBattle(data, officers, {}, picked);
-          const own = state.units.filter(({ side, general }) => side === data.sides[0] && general);
-          // 구성이 수만 가지라 글자로 바꾸어 견준다.
-          assert.equal(own.map(({ id }) => id).sort().join(), [...must.map(({ officer }) => officer), ...picked].sort().join());
-          assert.equal(pickedIn(data, officers, state).join(), picked.join());
-          // 누른 순서가 달라도 같은 전투다.
-          assert.equal(JSON.stringify(createBattle(data, officers, {}, [...picked].reverse())), JSON.stringify(state));
-        }
+      for (const picked of lineups(book, names, min, max)) {
+        const where = `${book.id} ${data.title}: ${picked} (${about})`;
+        const state = createBattle(data, officers, {}, picked);
+        const own = state.units.filter(({ side, general }) => side === data.sides[0] && general);
+        // 구성이 많아 글자로 바꾸어 견준다.
+        assert.equal(own.map(({ id }) => id).sort().join(), [...must.map(({ officer }) => officer), ...picked].sort().join(), where);
+        assert.equal(pickedIn(data, officers, state).join(), picked.join(), where);
+        // 누른 순서가 달라도 같은 전투다.
+        assert.ok(JSON.stringify(createBattle(data, officers, {}, [...picked].reverse())) === JSON.stringify(state), where);
       }
     }
   }
@@ -466,19 +482,22 @@ test('자마: 셋째 턴에 적의 기병이 돌아온다', () => {
   assert.equal(getUnit(waitUntil(zama, 3), 'masinissa').ai, 'advance');
 });
 
-test('내 장수: 모든 열전의 모든 전투에 키운 레벨 그대로 데려갈 수 있고, 그 전투의 적은 데려갈 수 없다', () => {
+test('내 장수: 모든 열전의 모든 전투에 키운 레벨 그대로 데려갈 수 있고, 그 전투의 적은 데려갈 수 없다', (t) => {
+  t.diagnostic(about);
   // 주인공이 많아졌을 때도 되도록 이름 있는 장수를 모두 가진 것으로 해 본다.
   const everyone = Object.keys(officers).filter((id) => !officers[id].soldier && officers[id].growth);
   const owned = Object.fromEntries(everyone.map((id) => [id, { level: 900, exp: 30 }]));
-  for (const data of battles) {
+  // 데려갈 수 있는 장수의 목록은 표본으로 고른 전투마다 모두 견주고, 실제로 내보내는 묶음은 무작위로 셋씩 뽑는다.
+  for (const { book, data } of books.flatMap((book) => sample(battlesOf(book), whole(book.id) ? Infinity : 2).map((data) => ({ book, data })))) {
     const joined = withGuests(data, officers, owned);
     const { choose, min } = musterOf(joined, officers);
     const guests = choose.filter(({ guest }) => guest).map(({ officer }) => officer);
     assert.ok(guests.length >= min, data.title);
     const foes = data.units.filter(({ side }) => side !== data.sides[0]).map(({ officer }) => officer);
     assert.ok(guests.every((id) => !foes.includes(id)), data.title);
-    // 모든 장수가 한 번씩 나가게 min명씩 묶어서 데려간다. 마지막 묶음이 모자라면 앞에서 채운다.
-    for (let at = 0; at < guests.length; at += min) {
+    // 모두 볼 때는 모든 장수가 한 번씩 나가게 min명씩 묶는다. 마지막 묶음이 모자라면 앞에서 채운다.
+    const starts = Array.from({ length: Math.ceil(guests.length / min) }, (_, i) => i * min);
+    for (const at of whole(book.id) ? starts : sample(starts, 3)) {
       const group = guests.slice(at, at + min);
       const picked = [...group, ...guests.slice(0, min - group.length)];
       const state = createBattle(joined, officers, owned, picked);
