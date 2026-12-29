@@ -15,6 +15,7 @@ import { suppiluliumaSites } from './group-suppiluliuma.js';
 import { samudraguptaSites } from './group-samudragupta.js';
 import { ezanaSites } from './group-ezana.js';
 import { henriIVSites } from './group-henriIV.js';
+import { seleukosSites } from './group-seleukos.js';
 
 // 같은 전투의 이명은 함께 찾되 시기나 국면이 다른 포위는 별개 항목으로 둔다.
 const twelfthSites={
@@ -101,7 +102,7 @@ const eighthSites={
   'uzunAq/ep172x2':{name:'오틀루크벨리 전투',aliases:['오틀룩벨리의 언덕','오틀룩벨리','Otlukbeli']}
 };
 
-export const sites = { ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites };
+export const sites = { ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites };
 
 // 도입이 해당 임무와 같은 사건 자료를 쓰는 경우에만 위치를 공유한다.
 export function siteFor(book,step) {

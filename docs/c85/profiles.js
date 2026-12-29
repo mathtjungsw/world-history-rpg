@@ -81,6 +81,7 @@ suppiluliuma|히타이트 신왕국|bow|bronze|cone|a03a21|egypt|추정|하투�
 samudragupta|굽타|bow|linen|wrap|264ea6|india|추정|금화에 새긴 왕의 활과 꼭 맞는 모자, 긴 웃옷을 참고한 추정이다. 군사의 옷을 자세히 전하는 자료는 적어 감은 천과 긴 활을 기준으로 했다.
 ezana|악숨|spear|cloth|wrap|1c6e54|aksum|추정|금화에 새긴 왕의 머릿수건과 창을 참고한 추정이다. 군사의 옷을 자세히 전하는 자료는 적어 흰 무명옷과 가죽 방패, 긴 창을 기준으로 했다.
 henriIV|근세 유럽 보병|gun|coat|brim|a8323a|musk|추정|챙모자를 쓴 총병이다. 17세기 영국 자료를 참고한 공통 표현으로, 16세기 프랑스 군대의 옷과 총에는 차이가 있다. 하얀 어깨띠와 깃은 전기에 나오는 이브리의 모습을 따랐다.
+seleukos|셀레우코스 왕조|spear|bronze|crest|187286|greek|추정|그리스계 창과 둥근 방패를 든 보병이다. 마케도니아 장창 대형의 길이를 재현한 모습은 아니다. 하늘빛은 게임에서 고른 진영 색이다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')
  return {ids:ids.split(' '),name,weapon,dress,hat,color:'#'+color,refs:refs.split(' '),confidence,note}

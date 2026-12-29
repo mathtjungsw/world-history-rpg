@@ -24,6 +24,7 @@ import { suppiluliumaLife } from './group-suppiluliuma.js';
 import { samudraguptaLife } from './group-samudragupta.js';
 import { ezanaLife } from './group-ezana.js';
 import { henriIVLife } from './group-henriIV.js';
+import { seleukosLife } from './group-seleukos.js';
 
 // 영입 후 열람하는 인물별 해설. 본편 세이브나 승리 보고서를 합치지 않는다.
 export const lives = {
@@ -40,6 +41,7 @@ export const lives = {
   samudragupta:samudraguptaLife,
   ezana:ezanaLife,
   henriIV:henriIVLife,
+  seleukos:seleukosLife,
   ...seventhLives, ...eighthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
   ...fourthLives,
   ...thirdLives,

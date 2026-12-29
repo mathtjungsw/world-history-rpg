@@ -120,6 +120,7 @@ const staging = {
   samudragupta:{courtDay:['young','normal'],vinaString:['young','smile'],stoneWords:['elder','normal'],lastNote:['elder','smile']},
   ezana:{emptyStool:['young','normal'],breadCount:['young','smile'],lastLine:['adult','resolve']},
   henriIV:{potBoy:['young','smile'],arnay:['young','resolve'],wedding:['young','normal'],august:['young','resolve'],hunt:['young','resolve'],eauze:['young','resolve'],marmande:['young','normal'],kitchen:['young','smile'],cahors:['young','resolve'],charbonnieres:['elder','resolve'],henPot:['elder','smile'],lastCoach:['elder','normal']},
+  seleukos:{ring:['young','smile'],bull:['young','resolve'],hydaspes:['young','resolve'],fifty:['adult','resolve'],reunion:['adult','smile'],ipsos:['adult','resolve'],shieldBearer:['elder','resolve'],fires:['elder','normal'],park:['elder','normal'],refugees:['elder','smile'],koroupedion:['elder','resolve'],altar:['elder','smile']},
   sinrip:{ep137gw:['adult','resolve'],ep137x0:['adult','resolve'],ep137js:['adult','smile'],ep137x2:['adult','resolve']},
 };
 

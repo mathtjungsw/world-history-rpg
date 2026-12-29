@@ -1,0 +1,62 @@
+import { at } from './battles/army.js';
+import { bull, diadem, fifty, governor, guest, ledger, nile, ring, sails, stones, temple, wedding } from './stories/seleukos/youth.js';
+import { anchorStone, cityHour, clay, elephants, emptyCity, karrhai, reunion, tentBack, toast, winterTents } from './stories/seleukos/return.js';
+import { altar, dog, fires, letter, park, pulse, refugees, rhosos, thorax } from './stories/seleukos/king.js';
+import { dyke, erythrai, hydaspes, kition, kyreneia, lemnos, susa } from './battles/seleukos/youth.js';
+import { babylon, baktria, dawn, gaza, indus, media, reeds } from './battles/seleukos/return.js';
+import { ipsos, kilikia, koroupedion, kyrrhestike, sardeis, shieldBearer } from './battles/seleukos/king.js';
+
+// 셀레우코스 1세 편의 순서. 셀레우코스가 직접 싸우거나 현장에서 지휘한 싸움만 전투로 담는다. 이름만 전하거나 참전이 확인되지 않은 싸움은 docs/seleukos.md에 적었다.
+export const steps = [
+  { id: 'ring', name: '닻이 새겨진 반지', lines: ring },
+  { id: 'bull', name: '달아난 황소', lines: bull },
+  { id: 'hydaspes', name: '히다스페스강', battle: at(hydaspes, 1, 1) },
+  { id: 'wedding', name: '여든 쌍의 의자', lines: wedding },
+  { id: 'diadem', name: '갈대에 걸린 끈', lines: diadem },
+  { id: 'temple', name: '신전의 하룻밤', lines: temple },
+  { id: 'nile', name: '흙빛 강물', lines: nile },
+  { id: 'stones', name: '돌이 날아오는 다리', lines: stones },
+  { id: 'governor', name: '오리와 대추야자', lines: governor },
+  { id: 'dyke', name: '터뜨린 물길', battle: at(dyke, 3, 4) },
+  { id: 'susa', name: '금 포도나무', battle: at(susa, 5, 6) },
+  { id: 'ledger', name: '장부를 내놓으시오', lines: ledger },
+  { id: 'fifty', name: '쉰 명과 조리사', lines: fifty },
+  { id: 'guest', name: '무화과 한 접시', lines: guest },
+  { id: 'sails', name: '백 척의 산책', lines: sails },
+  { id: 'erythrai', name: '에리트라이의 하루', battle: at(erythrai, 7, 8) },
+  { id: 'kyreneia', name: '산을 등진 도시', battle: at(kyreneia, 9, 10) },
+  { id: 'kition', name: '오 푼 더', battle: at(kition, 10, 12) },
+  { id: 'lemnos', name: '포도밭의 주인', battle: at(lemnos, 12, 13) },
+  { id: 'gaza', name: '쇠말뚝', battle: at(gaza, 14, 15) },
+  { id: 'tentBack', name: '돌려준 베개', lines: tentBack },
+  { id: 'anchorStone', name: '걸려 넘어진 돌', lines: anchorStone },
+  { id: 'karrhai', name: '콩을 못 기르는 농부', lines: karrhai },
+  { id: 'babylon', name: '친구들이 갇힌 성채', battle: at(babylon, 16, 18) },
+  { id: 'reunion', name: '오리 서른한 마리', lines: reunion },
+  { id: 'reeds', name: '갈대밭의 밤', battle: at(reeds, 18, 20) },
+  { id: 'media', name: '메디아의 고개', battle: at(media, 20, 22) },
+  { id: 'emptyCity', name: '빈 도시의 고양이', lines: emptyCity },
+  { id: 'clay', name: '보리 값을 적는 사람', lines: clay },
+  { id: 'dawn', name: '갑옷을 입고 잔 밤', battle: at(dawn, 23, 24) },
+  { id: 'baktria', name: '멜론의 땅', battle: at(baktria, 25, 27) },
+  { id: 'cityHour', name: '틀린 시각', lines: cityHour },
+  { id: 'indus', name: '인더스강 너머', battle: at(indus, 27, 29) },
+  { id: 'elephants', name: '코끼리 오백 마리', lines: elephants },
+  { id: 'toast', name: '코끼리 대장을 위하여', lines: toast },
+  { id: 'winterTents', name: '김을 뿜는 언덕', lines: winterTents },
+  { id: 'ipsos', name: '입소스', battle: at(ipsos, 30, 31) },
+  { id: 'thorax', name: '곁에 남은 한 사람', lines: thorax },
+  { id: 'rhosos', name: '두 왕의 소풍', lines: rhosos },
+  { id: 'pulse', name: '왕자의 맥박', lines: pulse },
+  { id: 'shieldBearer', name: '너무 큰 방패잡이', battle: at(shieldBearer, 32, 34) },
+  { id: 'letter', name: '타르소스에서 온 편지', lines: letter },
+  { id: 'kilikia', name: '낫 달린 전차', battle: at(kilikia, 34, 36) },
+  { id: 'kyrrhestike', name: '투구를 벗은 아침', battle: at(kyrrhestike, 36, 37) },
+  { id: 'fires', name: '고개의 모닥불', lines: fires },
+  { id: 'park', name: '봄이 되면', lines: park },
+  { id: 'refugees', name: '갈 곳 없는 사람들', lines: refugees },
+  { id: 'sardeis', name: '백 탈란트', battle: at(sardeis, 38, 40) },
+  { id: 'koroupedion', name: '마지막 두 사람', battle: at(koroupedion, 40, 42) },
+  { id: 'dog', name: '주인을 지킨 개', lines: dog },
+  { id: 'altar', name: '아르고스라는 제단', lines: altar },
+];

@@ -271,7 +271,6 @@ export const ALEXANDER = {
   philippos: make({ body: 'plain', hair: INK.iron, whisker: 'full', long: 4, face: { wide: 19, jaw: 9 }, look: { brow: -0.6, open: 4, thick: 2, mouth: 'smile' }, behind: ['herbs'] }),
   leonnatos: make({ body: 'bronze', style: 'long', hair: INK.sand, look: { brow: 2, open: 5, mouth: 'shout' }, hat: 'gold', extra: ['scar'] }),
   lysimachos: make({ body: 'hides', style: 'curls', skin: INK.tan, face: { wide: 22, jaw: 14 }, look: { brow: 2.6, thick: 4, mouth: 'frown' }, extra: ['scar'] }),
-  seleukos: make({ body: 'scale', hair: INK.leather, face: { wide: 23, chin: 75, jaw: 16 }, look: { brow: 1, thick: 4, open: 4 }, hat: 'crested', metal: INK.bronze }),
   peukestas: make({ body: 'persian', hair: INK.ginger, style: 'curls', look: { brow: 1, open: 5, mouth: 'calm' }, extra: ['shield'] }),
   erigyios: make({ body: 'steel', style: 'long', hair: INK.silver, whisker: 'full', long: 1, look: { brow: 1.6, open: 3, thick: 4, mouth: 'smile' }, extra: ['wrinkles'], behind: ['spear'] }),
   // 오른쪽 눈을 잃은 왕

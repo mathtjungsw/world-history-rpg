@@ -2001,6 +2001,40 @@ function thutmose(p, team) {
   });
   p.recolor(tanned);
 }
+// ---- 셀레우코스 1세: 황소 뿔을 단 청동 투구와 수염 없는 넓은 턱, 남보다 큰 몸, 하늘빛 망토, 닻을 새긴 큰 둥근 방패, 안으로 휜 칼
+// 황소 뿔은 조각상에 뿔을 달았다는 아피아노스의 글과 그가 찍은 돈을, 닻은 집안의 표시를 따랐다. 갑옷과 색은 게임용 각색이다.
+const hornLine = (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.3);
+function seleukosHead(p, team) {
+  p.paint(curve([[33, 16], [21, 15], [11, 5], [11, -7], [16, -2], [22, 5], [35, 7]]), INK.cream, { tone: 0.9, detail: hornLine }).paint(curve([[64, 13], [76, 11], [85, 0], [84, -11], [79, -6], [74, 1], [62, 4]]), INK.cream, { tone: 0.7, detail: hornLine });
+  p.paint(curve([[31, 22], [50, 16], [68, 22], [68, 40], [66, 49], [59, 54], [45, 54], [35, 49], [32, 40]]), INK.skin, { tone: 0.8, contrast: 2.4 });
+  for (const x of [47, 59]) p.dot(INK.hair, -1, x - 1, 32, 6, 8).dot(INK.cream, 4, x, 33, 4, 6).dot(INK.leather, 1, x + 1, 33, 3, 5).dot(INK.hair, -1, x + 2, 35, 1, 2).line(INK.leather, 1, x - 1, 29.4, x + 5, 29, 2);
+  p.paint(limb(56.6, 35, 1.6, 57.8, 41, 2), INK.skin, { tone: 1.3 }).line(INK.skin, 0, 51, 47, 59, 46.4, 1.4);
+  p.paint(curve([[29, 30], [28, 17], [38, 5], [54, 3], [66, 11], [70, 25], [48, 22]]), INK.bronze, { tone: 0.8, detail: (x, y) => ((x + y * 0.5) % 11 < 2 ? -0.9 : 0.2) }).paint(curve([[29, 26], [37, 25], [40, 38], [37, 49], [30, 42]]), INK.bronze, { tone: 0.3 });
+  p.paint(limb(29, 26, 2.6, 70, 23, 2.6), team, { tone: 1 }).paint(ellipse(53, 13, 4, 4), INK.bronze, { tone: 1.5 });
+}
+function seleukosBody(p, team) {
+  p.paint(curve([[31, 48], [17, 60], [9, 82], [23, 85], [34, 66]]), team, { tone: 0.5, detail: (x) => (Math.floor(x) % 6 === 0 ? -0.9 : 0.2) });
+  p.paint(curve([[32, 47], [65, 47], [70, 58], [68, 68], [50, 70], [30, 68], [28, 58]]), INK.cream, { tone: 0.6 });
+  for (let r = 0; r < 3; r += 1) p.paint(limb(31, 55 + r * 5, 2.4, 67, 55 + r * 5, 2.4), INK.bronze, { tone: 0.9 - r * 0.15, detail: (x) => (Math.floor(x + r * 2) % 5 === 0 ? -1.2 : 0.3) });
+  for (let k = 0; k < 7; k += 1) p.paint(limb(32 + k * 5.7, 69, 2.4, 31 + k * 6, 75, 2.2), k % 2 ? team : INK.cream, { tone: 0.6 });
+  p.paint(curve([[31, 50], [38, 44], [50, 47], [62, 44], [69, 50], [60, 56], [50, 52], [40, 56]]), team, { tone: 0.8 }).paint(ellipse(62, 50, 3.2, 3.2), INK.bronze, { tone: 1.4 });
+}
+const seleukosAnchor = (p, x, y, s) => {
+  p.paint(limb(x, y - 8 * s, 1.3 * s, x, y + 8 * s, 1.3 * s), INK.cream, { tone: 1.4 }).paint(limb(x - 5 * s, y - 4.6 * s, 1.1 * s, x + 5 * s, y - 4.6 * s, 1.1 * s), INK.cream, { tone: 1.2 }).paint(ellipse(x, y - 9.6 * s, 2.2 * s, 2.2 * s), INK.cream, { tone: 1.4 });
+  p.paint(curve([[x - 7.6 * s, y + 1.6 * s], [x - 5 * s, y + 8 * s], [x, y + 11 * s], [x + 5 * s, y + 8 * s], [x + 7.6 * s, y + 1.6 * s], [x + 4 * s, y + 5.4 * s], [x, y + 7 * s], [x - 4 * s, y + 5.4 * s]]), INK.cream, { tone: 1.2 });
+};
+const seleukosShield = (p, team, x, y, s) => { p.paint(ellipse(x, y, 17 * s, 18 * s), INK.bronze, { tone: 0.7 }).paint(ellipse(x, y, 13.6 * s, 14.6 * s), team, { tone: 0.4 }); seleukosAnchor(p, x, y - 0.6, 0.98 * s); };
+// 안으로 휜 칼(코피스)
+const seleukosBlade = (p) => p.paint(curve([[77, 50], [77, 41], [80, 29], [86, 19], [89, 7], [94, 16], [93, 27], [88, 38], [83, 51]]), INK.steel, { tone: 1.3 }).paint(limb(74, 50, 1.8, 86, 52, 1.8), INK.bronze, { tone: 1.2 });
+function seleukos(p, team) {
+  legs(p, team);
+  seleukosBody(p, team);
+  seleukosHead(p, team);
+  seleukosBlade(p);
+  arm(p, team, [64, 55], [79, 55]);
+  seleukosShield(p, team, 26, 64, 1);
+}
+
 
 // ---- 앙리 4세: 투구 뒤로 크게 넘친 흰 깃, 일찍 센 뾰족한 수염과 치켜든 콧수염, 닳은 갈색 벨벳 윗옷 위의 가슴 갑옷, 흰 띠와 붉은 망토, 기병의 칼, 이마에 흰 깃을 단 밤색 말
 // 투구와 말 머리의 흰 깃은 베어드의 책을, 갑옷에 닳은 갈색 윗옷과 붉은 망토는 윌러트의 책을 따랐다. 말의 털빛과 자세한 생김새는 게임용 각색이다.
@@ -4248,6 +4282,16 @@ export const HEROES = {
     },
     // 바이욘의 웃는 얼굴
     flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
+  },
+  seleukos: {
+    draw: seleukos,
+    bust(p, team) {
+      seleukosBody(p, team);
+      seleukosHead(p, team);
+      seleukosBlade(p);
+    },
+    // 셀레우코스 집안의 표시인 닻
+    flag: { ink: INK.seleucid, edge: INK.bronze, mark: ['....#....', '...#.#...', '....#....', '..#####..', '....#....', '....#....', '#...#...#', '##..#..##', '.##.#.##.', '..#####..', '....#....'] },
   },
   henriIV: {
     draw: henriIV,
