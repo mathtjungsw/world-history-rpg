@@ -18,7 +18,8 @@
 
 ## 역사·시나리오 리마스터 H1~H20 · 실행 중
 
-- **4단계 개별 리마스터 32묶음 완료**. [39~43편](docs/history-group32.md) 본편 53전과 별도 재현 11전, 일반 이야기 136장·역사 탐구 189개. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group32/). 다음은 원래 순서인 19묶음 101~104편 이정·로버트 1세·레오니다스 1세·투팍 잉카 유팡키다. 31묶음 이후에는 32묶음을 건너뛴다.
+- **4단계 개별 리마스터 19묶음 완료**. [101~104편](docs/history-group19.md) 본편 41전에서 84전으로 확장, 일반 이야기 37장과 전후 이야기·역사 탐구 121개. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group19/). 다음은 20묶음 105~109편 다케다 신겐·테쿰세·김시민·위청·권율이다. 31묶음 이후에는 32묶음을 건너뛴다.
+- **4단계 개별 리마스터 32묶음 완료**. [39~43편](docs/history-group32.md) 본편 53전과 별도 재현 11전, 일반 이야기 136장·역사 탐구 189개. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group32/). [19묶음](docs/history-group19.md)으로 복귀했다.
 - **4단계 개별 리마스터 18묶음 완료**. [96~100편](docs/history-group18.md) 본편 69전 → 130전, 이야기 183장, 역사 탐구 173개. [휴대폰 전후 비교 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group18/). [32묶음 검수](docs/history-group32.md)로 이어진다.
 - **4단계 개별 리마스터 17묶음 완료**. [92~95편](docs/history-group17.md) 본편 60전 → 124전, 이야기 172장, 역사 탐구 164개. 비트코프의 언덕으로 온 지원군과 자마 공성 이틀을 구분해 다뤘다. [휴대폰 전후 비교 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group17/). [18묶음 기록](docs/history-group18.md)으로 이어진다.
 - **4단계 개별 리마스터 16묶음 완료**. [87~91편](docs/history-group16.md) 본편 53전 → 83전, 이야기 136장, 역사 탐구 126개. 한수에서 장저를 구한 뒤 진영을 지키며, 트르고비슈테 야습은 서로 다른 두 군주 편에서 플레이한다. [휴대폰 비교 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group16/). [17묶음 92~95편 기록](docs/history-group17.md)으로 이어진다.

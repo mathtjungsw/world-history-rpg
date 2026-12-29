@@ -1,3 +1,4 @@
+import { nineteenthReferences } from './group19.js';
 import { group32References } from './group32.js';
 import { eighteenthReferences } from './group18.js';
 import { seventeenthReferences } from './group17.js';
@@ -18,7 +19,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...group32References, ...eighteenthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...group32References, ...nineteenthReferences, ...eighteenthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -61,22 +62,6 @@ export const references = {
   "shaka": [
     "케임브리지 아프리카사 샤카와 줄루",
     "https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344"
-  ],
-  "lijingTang": [
-    "구당서 권67 열전17 이정전",
-    "https://zh.wikisource.org/wiki/舊唐書/卷67"
-  ],
-  "bruce": [
-    "위키백과 · 로버트 1세",
-    "https://en.wikipedia.org/wiki/Robert_the_Bruce"
-  ],
-  "leonidas": [
-    "헤로도토스 역사 7권 201~228절",
-    "https://www.livius.org/sources/content/herodotus/herodotus-on-thermopylae"
-  ],
-  "tupacInca": [
-    "사르미엔토 잉카사 44~50장",
-    "https://www.gutenberg.org/cache/epub/20218/pg20218.html"
   ],
   "shingen": [
     "위키백과 · 다케다 신겐",

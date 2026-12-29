@@ -69,7 +69,7 @@ const positions = [
     ['보병 교위','zhanggongjin',only('ljDing ljYin')],
     ['기마 궁수장','lishimin',only('ljWang')],
     ['기병 교위','yuchijingde',only('ljWang')],
-    ['선봉대장','lishiji',only('ljDang ljGu ljYin')],
+    ['선봉대장','lishiji',only('ljDang ljGu ljScout ljYin')],
   ]],
   ['pompey','폼페이우스','pompey',[
     ['선임 백인대장','ahenobarbus',greece],

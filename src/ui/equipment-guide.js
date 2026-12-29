@@ -22,6 +22,9 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group){
+  if(campaign==='leonidas')return '스파르타군의 창과 방패, 페르시아군의 활을 표현했어요. 마지막 근접전에서는 창이 부러져 칼을 뽑는 이야기가 나와요.';
+  if(campaign==='bruce')return '기병과 긴 창을 든 보병이 맞서요. 라우던힐에서는 도랑과 늪 사이로 좁아진 길을 살펴보세요.';
+  if(campaign==='lijingTang')return sea?'누선과 쾌선은 장강 수군의 큰 배와 작은 배를 구분한 게임 속 분류예요.':'당의 보병과 궁병, 초원에서 말을 탄 궁수를 구분했어요.';
   if(campaign==='staufen')return '황제의 기병과 창병, 도시의 방어 병력이 맞서요. 원정지에 따라 상대편의 차림이 달라져요.';
   if(campaign==='kenshin')return '센고쿠 시대의 갑옷과 창, 활을 그렸어요. 깃발과 투구로 소속을 살펴보세요.';
   if(campaign==='zhangfei')return '후한 말의 보병과 기병을 그렸어요. 탕거에서는 사격 부대를 쇠뇌로 표현했어요.';

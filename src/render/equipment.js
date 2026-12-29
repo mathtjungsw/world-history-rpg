@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  lijingTang:'frontier', bruce:'frontier', leonidas:'frontier',
   staufen:'frontier', kenshin:'frontier', zhangfei:'frontier', pompey:'frontier', alfred:'frontier',
   nader:'frontier', edwardI:'frontier', zizka:'frontier', marius:'frontier',
   zhaoyun:'frontier', vladIII:'frontier', pyrrhus:'frontier', mehmedII:'frontier',
@@ -67,7 +68,7 @@ function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
     if(book==='edwardI')return 'cog';
-    if(['haraldIII','alfred','pompey'].includes(book))return 'cutter';
+    if(['haraldIII','alfred','pompey','lijingTang'].includes(book))return 'cutter';
     if(book==='naresuan'||book==='pyrrhus'||book==='mehmedII')return type==='kwaeseon'?'cutter':'warship';
     if(book==='peterI'||book==='garibaldi')return type==='frigate'?'frigate':'gunboat';
     if(book==='quangTrung'||book==='alaung'||book==='jeongji')return type==='kwaeseon'?'cutter':'warship';
@@ -117,6 +118,7 @@ function arm(book,step,u,group,own,hero) {
     if(type==='spear' && ['peterI','charlesXII'].includes(book))return 'pike';
     return 'bayonet';
   }
+  if(book==='leonidas' && own && (type==='infantry'||type==='spear'))return step==='leLast'?'sword':'spear';
   if(type==='spear')return ['expedition','mapuche','rifle','mysore'].includes(group)?'pike':'spear';
   if(group==='regional'||group==='frontier')return 'sword';
   return {nile:'bronze',kush:'spear',mexico:'mac',maya:'club',andes:'mace',mapuche:'club',
@@ -127,7 +129,8 @@ function arm(book,step,u,group,own,hero) {
 export function equipment(campaign,step,u,own){
   const hero=kits.get(u.officer);
   // 조운 편의 고정 동료는 아직 개별 장비표가 없어도 같은 시대의 장비를 쓴다.
-  const companion=campaign==='zhangfei' && own && ['liubei','zhaoyun','guanyu','zhugeliang'].includes(u.officer) ||
+  const companion=campaign==='lijingTang' && own && u.officer==='lishimin' ||
+    campaign==='zhangfei' && own && ['liubei','zhaoyun','guanyu','zhugeliang'].includes(u.officer) ||
     campaign==='zhaoyun' && own && ['liubei','zhangfei','zhugeliang','huangzhong'].includes(u.officer);
   const book=!u.afloat && hero && !companion ? hero.id : campaign;
   if(!Object.hasOwn(campaigns,book))return null;

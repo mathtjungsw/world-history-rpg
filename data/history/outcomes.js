@@ -1,3 +1,4 @@
+import { nineteenthOutcomes } from './group19.js';
 import { group32Outcomes } from './group32.js';
 import { murongkeOutcomes } from './group-murongke.js';
 import { eighteenthOutcomes } from './group18.js';
@@ -44,5 +45,5 @@ export const outcomes = {
   ...fourthOutcomes,
   ...thirdOutcomes,
   ...secondOutcomes,
-  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...licunxuOutcomes, ...rajendraOutcomes, ...theodoricOutcomes, ...clovisOutcomes, ...yusufOutcomes, ...abdrahmanOutcomes, ...suppiluliumaOutcomes, ...samudraguptaOutcomes, ...ezanaOutcomes, ...henriIVOutcomes, ...seleukosOutcomes, ...kulteginOutcomes, ...trinringOutcomes, ...seventhOutcomes, ...eighthOutcomes, ...murongkeOutcomes, ...group32Outcomes, ...eighteenthOutcomes, ...seventeenthOutcomes, ...sixteenthOutcomes, ...fifteenthOutcomes, ...fourteenthOutcomes, ...thirteenthOutcomes, ...twelfthOutcomes, ...eleventhOutcomes, ...tenthOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes
+  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...licunxuOutcomes, ...rajendraOutcomes, ...theodoricOutcomes, ...clovisOutcomes, ...yusufOutcomes, ...abdrahmanOutcomes, ...suppiluliumaOutcomes, ...samudraguptaOutcomes, ...ezanaOutcomes, ...henriIVOutcomes, ...seleukosOutcomes, ...kulteginOutcomes, ...trinringOutcomes, ...seventhOutcomes, ...eighthOutcomes, ...murongkeOutcomes, ...group32Outcomes, ...nineteenthOutcomes, ...eighteenthOutcomes, ...seventeenthOutcomes, ...sixteenthOutcomes, ...fifteenthOutcomes, ...fourteenthOutcomes, ...thirteenthOutcomes, ...twelfthOutcomes, ...eleventhOutcomes, ...tenthOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes
 };

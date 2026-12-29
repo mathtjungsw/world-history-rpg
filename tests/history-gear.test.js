@@ -12,7 +12,7 @@ import { artFor } from '../docs/c7/registry.js';
 import { kits } from '../docs/c9/kits.js';
 
 const books=new Map(chronicles.map(b=>[b.id,b]));
-const campaigns='napoleon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred'.split(' ');
+const campaigns='napoleon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas'.split(' ');
 function lineup(book,chapter){
   const entry=books.get(book);
   const d=[...entry.steps,...(entry.exercises??[])].find(s=>s.id===chapter&&s.battle).battle;
@@ -29,7 +29,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('61편 본편 1453개 임무에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('64편 본편 1527개 임무에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0;
   for(const book of campaigns)for(const {id,battle} of books.get(book).steps){
     if(!battle)continue;
@@ -48,7 +48,18 @@ test('61편 본편 1453개 임무에서 초기 부대와 합류 후보가 양쪽
     }
     battles++;
   }
-  assert.equal(battles,1453);
+  assert.equal(battles,1527);
+});
+
+test('청강 수군과 당의 기마 궁수, 테르모필레 마지막 근접전과 안데스 투석구',()=>{
+  assert.equal(find('lijingTang','ljWang','lishimin').weapon,'bow');
+  for(const {kit} of lineup('lijingTang','ljQing')){
+    assert.equal(kit.weapon,'cutter');
+    assert.equal(kit.effect,'arrows');
+  }
+  assert.equal(find('leonidas','leImmortals','leonidas').weapon,'spear');
+  assert.equal(find('leonidas','leLast','leonidas').weapon,'sword');
+  assert.equal(find('tupacInca','tyReserve','archer-1').weapon,'sling');
 });
 
 test('로마군과 장료의 상대, 왜구, 치토르 사수, 선선의 쇠뇌와 서역 복식을 구분한다',()=>{

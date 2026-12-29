@@ -48,6 +48,9 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='leonidas' ? (side==='persia'?'cyrus':'leonidas') :
+    book==='bruce' ? (side==='england'?'edwardI':'bruce') :
+    book==='lijingTang' ? (side==='turk'?'kultegin':'lijingTang') :
     book==='staufen' ? (/^fb(?:Dor|Dam|Road|Ico)$/.test(kit.chapter)?'saladin':'staufen') :
     book==='kenshin' ? (side==='takeda'?'shingen':side==='oda'?'nobunaga':'kenshin') :
     book==='zhangfei' ? (side==='wei'?'zhanghe':side==='lu'?'lvbu':'liubei') :

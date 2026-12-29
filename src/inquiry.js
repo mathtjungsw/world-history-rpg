@@ -1,3 +1,4 @@
+import { nineteenthInquiries } from '../data/history/group19.js';
 import { group32Inquiries } from '../data/history/group32.js';
 import { murongkeInquiry } from '../data/history/group-murongke.js';
 import { eighteenthInquiries } from '../data/history/group18.js';
@@ -43,7 +44,7 @@ import { outcomes } from '../data/history/outcomes.js';
 export const battleInquiries = {
   ...fourthInquiries,
   ...thirdInquiries,
-  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...rajendraInquiry, ...theodoricInquiry, ...clovisInquiry, ...yusufInquiry, ...abdrahmanInquiry, ...suppiluliumaInquiry, ...samudraguptaInquiry, ...ezanaInquiry, ...henriIVInquiry, ...seleukosInquiry, ...kulteginInquiry, ...trinringInquiry, ...seventhInquiries, ...eighthInquiries, ...murongkeInquiry, ...group32Inquiries, ...eighteenthInquiries, ...seventeenthInquiries, ...sixteenthInquiries, ...fifteenthInquiries, ...fourteenthInquiries, ...thirteenthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries };
+  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...rajendraInquiry, ...theodoricInquiry, ...clovisInquiry, ...yusufInquiry, ...abdrahmanInquiry, ...suppiluliumaInquiry, ...samudraguptaInquiry, ...ezanaInquiry, ...henriIVInquiry, ...seleukosInquiry, ...kulteginInquiry, ...trinringInquiry, ...seventhInquiries, ...eighthInquiries, ...murongkeInquiry, ...group32Inquiries, ...nineteenthInquiries, ...eighteenthInquiries, ...seventeenthInquiries, ...sixteenthInquiries, ...fifteenthInquiries, ...fourteenthInquiries, ...thirteenthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries };
 
 // 전투 직전의 연결 대화도 전투와 같은 단계 ID를 사용한다. 전투 뒤 장면임을 따로 확인한다.
 export function inquiryFor(book, step, aftermath = false) {
@@ -64,10 +65,10 @@ export function inquiryText(book,step) {
   const key = book.id + '/' + step.id;
   const entry = (step.battle ? battleInquiries : storyInquiries)[key];
   if (!entry) return null;
-  const [question, first, second, stronger, extra] = entry;
+  const [question, first, second, stronger, ...extras] = entry;
   const outcome = step.battle ? outcomes[key] : null;
   const sources = outcome ? [outcome[2]] : [];
-  if (extra && extra[1] !== sources[0]?.[1]) sources.push(extra);
+  for (const extra of extras) if (extra && !sources.some(source=>source[1]===extra[1])) sources.push(extra);
   return {
     title: step.battle?.title ?? step.name ?? book.name,
     question, choices: [first, second], stronger, sources,
