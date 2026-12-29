@@ -206,6 +206,7 @@ import { steps as charlesboldSteps } from './scenario-charlesbold.js';
 import { steps as jagielloSteps } from './scenario-jagiello.js';
 import { steps as askiaSteps } from './scenario-askia.js';
 import { steps as jaumeSteps } from './scenario-jaume.js';
+import { steps as davitSteps } from './scenario-davit.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1626,6 +1627,18 @@ export const chronicles = [
     note: '하루 치 빵도 없던 성에서 자란 왕이 자기 이야기를 스스로 말했다. 왕이 현장에 있었다고 그 책에 적힌 싸움만 전투로 담고, 말로 연 성과 싸움 없이 끝난 밤은 이야기로 넣었다. 이긴 왕의 말이므로 자랑과 변명도 함께 읽고, 집을 떠나야 했던 사람들의 일도 감추지 않았다. 평생 곁에 있는 짐꾼 마테우는 지은 인물이다.',
     saveKey: 'yeoljeon-jaume',
     steps: jaumeSteps,
+  },
+  {
+    id: 'davit', name: '다비트 4세', short: '다비트',
+    years: '1073년 무렵~1125년', life: [1073, 1125],
+    home: { name: '쿠타이시', lon: 42.70, lat: 42.27, region: 'levant' },
+    era: '11~12세기, 카프카스의 조지아 왕국',
+    place: '카르틀리, 카헤티, 트빌리시, 시르반, 바시아니',
+    about: '낙타에 책을 싣고 다니며 읽은 싸움터의 왕.',
+    side: 'georgia',
+    note: '작은 산 하나를 넘기 어렵던 나라를 열여섯에 물려받은 왕의 이야기다. 곁에서 본 이가 쓴 전기에 왕이 직접 나섰다고 적힌 싸움만 전투로 담았다. 왕을 몹시 칭찬하는 책이라, 책이 말하지 않은 죽음과 약속은 아르메니아와 아랍의 기록에서 찾아 함께 적었다. 책을 나르는 마카는 지은 인물이다.',
+    saveKey: 'yeoljeon-davit',
+    steps: davitSteps,
   },
 ];
 

@@ -306,6 +306,13 @@ export const INK = {
   borgu: ramp('08240a 144c18 268030 4cae54 94d498 d8f2da'), // 보르구
   hausa: ramp('262004 4e440a 847414 b8a430 dccc74 f6efc4'), // 카트시나
   kebbi: ramp('12121c 2a2a3c 48485e 747490 a8a8c0 dedeea'), // 칸타
+  kakheti: ramp('14220c 2c4818 4c7a2a 74a848 aed28a e4f2d2'), // 다비트 4세 편. 카헤티의 포도밭
+  turkmen: ramp('2a1c10 543a20 866036 b48c58 dcc098 f6eadc'), // 천막에 사는 투르크 무리
+  ganja: ramp('0a2630 164c5c 28788e 4ca4ba 98d0de dcf2f6'), // 간자
+  tiflis: ramp('201632 402c62 664a94 9074bc c4b0de eee6f8'), // 트빌리시
+  shirvan: ramp('30240a 624c14 967824 c4a444 e6d090 faf2d6'), // 시르반
+  darband: ramp('16202a 2e4050 4c667a 7490a4 aac0ce e2ecf2'), // 데르벤트
+  ilghazi: ramp('0c2214 1a462a 2e7446 509e6a 98cca8 def2e4'), // 일가지의 연합군
   aragon: ramp('33200a 6a4610 a8781c d8a834 f0d078 fcf0c8'), // 하이메 1세 편. 노랑과 붉은 줄의 아라곤
   ricos: ramp('2a0a12 561626 8a2a44 b84c68 e096a8 f8dce2'), // 등을 돌린 귀족들
   urgell: ramp('10201c 22443a 3c705e 62a088 a2ccb8 dff0e6'), // 우르헬

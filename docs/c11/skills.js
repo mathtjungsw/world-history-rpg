@@ -5175,5 +5175,26 @@ export const skills={
     null
    ]
   ]
+ },
+ "davit": {
+  "effect": "rush",
+  "name": "읽다 만 책",
+  "line": "이 대목만 읽고… 아니, 지금 간다!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    1184
+   ],
+   [
+    1,
+    0,
+    592
+   ]
+  ]
  }
 }
