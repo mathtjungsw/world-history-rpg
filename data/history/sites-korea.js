@@ -47,7 +47,7 @@ export const koreaSites = {
   },
   'yisunsin/angolpo':{name:'안골포 해전',aliases:['임진왜란']},
   'yisunsin/jangnimpo':{name:'장림포 해전',aliases:['임진왜란']},
-  'yisunsin/dadaepo':{name:'다대포 해전',aliases:['절영도','임진왜란']},
+  'yisunsin/dadaepo':{name:'다대포 해전',aliases:['임진왜란']},
   'yisunsin/busanpo':{name:'부산포 해전',aliases:['부산포 대첩','부산 대첩','임진왜란']},
   'yisunsin/ungpo':{name:'웅포 해전',aliases:['임진왜란']},
   'yisunsin/gyeonnaeryang':{name:'견내량 방어전',aliases:['임진왜란']},

@@ -30,9 +30,10 @@ test('보고서가 없는 전투만 빼고 지난 이야기와 다른 정상 전
     const records = won('dang');
     if (turns !== undefined) records.feng = {turns,bonus:[]};
     const list = reviewArchive(liubang,{step:'feng-again',records});
-    assert.deepEqual(ids(list),['youth','uprising','feng-after','dang']);
-    assert.deepEqual(list.map(ch=>ch.index),[0,1,3,4]);
-    assert.deepEqual(list.at(-1).report,records.dang);
+    const expected=['youth','uprising','feng-after','lbXueStory','lbFirstStory','lbMeet','lbXiaoStory','dang','lbXiaStory','lbSecondStory'];
+    assert.deepEqual(ids(list),expected);
+    assert.deepEqual(list.map(ch=>ch.index),expected.map(id=>liubang.steps.findIndex(s=>s.id===id)));
+    assert.deepEqual(list.find(ch=>ch.id==='dang').report,records.dang);
   }
 });
 

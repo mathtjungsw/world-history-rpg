@@ -1,4 +1,4 @@
-import { adapted, record } from '../lines.js';
+import { adapted, commentary, record } from '../lines.js';
 
 const life = (by, text, more) => record('이충무공전서 행록', by, text, more);
 const report = (by, text, more) => record('이순신 장계', by, text, more);
@@ -82,6 +82,7 @@ export const narrowSea = [
 export const smallHarbor = [
   report(null, '적선 일흔세 척 가운데 달아난 것은 열네 척뿐이었다. 배를 버리고 한산도로 올라간 적 사백여 명은 조롱 속의 새와 같았다.', { scene: 'fireSea' }),
   record('선묘중흥지', null, '이 싸움을 한산대첩이라고 부른다. 그 뒤로 왜군은 두려워하여 다시는 서쪽 바다를 엿보지 못했다.'),
+  commentary('한산도대첩과 명량해전', null, '서쪽 바다를 지켰다는 이 평가는 당시 한산도 승리의 무게를 전한다. 정유재란 때에는 일본 수군이 다시 서쪽으로 진출했다.'),
   report(null, '이튿날, 안골포에 왜선 마흔여 척이 머물러 있다는 소식이 왔다. 날이 저물고 맞바람이 크게 불어 하룻밤을 기다렸다.', { scene: 'joseonSea' }),
   report('yisunsin', '이 수사는 포구 밖 가덕도 쪽에 진을 치고 기다리시오. 우리가 싸움을 시작하거든 숨길 배만 남겨 두고 달려와 주시오.'),
   life(null, '적은 배를 쇠로 싸고 젖은 솜으로 덮은 채 죽기로 싸울 태세였다.', { scene: 'joseonPort' }),
@@ -102,6 +103,7 @@ export const root = [
       { text: '섬 뒤에서 잠깐 바람을 피한다', reply: [adapted('eoyeongdam', '가까운 섬 그늘을 압니다. 바람이 잦아드는 대로 곧 떠나지요.')] },
     ],
   }),
+  adapted(null, '정운의 배에서 깃발을 높이 들었다. 뒤따르는 배들도 하나씩 대답한다.'),
 ];
 
 export const rightArm = [
@@ -148,5 +150,7 @@ export const letter = [
 export const jealousy = [
   record('난중일기', null, '10월 6일. 선봉을 장문포로 보냈더니 적이 글을 써서 땅에 꽂아 놓았다. “일본은 명나라와 화친을 의논하고 있으니 서로 싸울 수 없다”는 것이었다.', { scene: 'joseonSea' }),
   life(null, '자기보다 늦게 벼슬길에 오른 이순신의 명령을 받게 된 원균은 이를 부끄럽게 여겼다. 그는 사람을 만날 때마다 이순신을 원망했다. 이순신은 그의 잘잘못을 입에 올리지 않았다.'),
-  adapted('wongyun', '함께 싸운 사람은 나인데, 공은 모두 저 사람 차지로군.'),
+  adapted('wongyun', '함께 싸운 사람은 나인데, 공은 모두 저 사람 차지로군.', {
+    voice: ['독백', '경상우수사 원균', '이순신의 조카 이분이 쓴 행록을 토대로 원균의 마음을 상상했다. 원균이 직접 남긴 말로 볼 수는 없다.', ['한국민족문화대백과사전 · 이순신', 'https://encykorea.aks.ac.kr/Article/E0044900']],
+  }),
 ];

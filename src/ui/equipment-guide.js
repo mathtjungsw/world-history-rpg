@@ -21,7 +21,27 @@ const notes = {
   mysore:'티푸 술탄의 군대는 전통 무기와 화기를 함께 사용했어요. 근접 부대와 사격 부대의 장비를 비교해 보세요.',
 };
 
-function caption({campaign,chapter,sea},group){
+function caption({campaign,chapter,sea},group,weapons){
+  if(campaign==='liubang')return chapter==='baideng'
+    ?'백등산에서는 묵돌의 기병이 유방을 에워싸요. 산등성이를 따라 기병이 들어올 길을 살펴보세요.'
+    :weapons.has('cross')?'쇠뇌는 당긴 시위를 걸어 두었다가 방아쇠를 당겨 쏴요. 활과 쇠뇌는 둘 다 궁병의 사거리로 싸워요.'
+    :'유방의 검과 기병의 창을 비교해 보세요. 비슷한 무기를 든 부대는 깃발과 진영 이름으로 구별할 수 있어요.';
+  if(campaign==='xiangyu')return chapter==='guangwu'
+    ?'말 위에서 활을 쏜 누번과 초군이 숨긴 쇠뇌를 구분했어요. 유방이 쇠뇌에 맞은 이야기는 전투 뒤에 이어져요.'
+    :'항우의 극에는 긴 자루 끝에 옆으로 뻗은 날이 있어요. 말을 탄 다른 기병의 곧은 창과 비교해 보세요.';
+  if(campaign==='hannibal'){
+    if(sea)return '뱃머리의 충각과 노를 살펴보세요. 게임에서 삼단노선은 가까이 붙어 들이받고 오단노선은 멀리서 돌을 던져요.';
+    if(weapons.has('elephant'))return '한니발의 군대에는 기병과 전투 코끼리가 함께 등장해요. 등 위에 기수가 탄 코끼리와 말의 움직임을 비교해 보세요.';
+    if(weapons.has('javelin'))return '던지기 좋게 짧은 창을 여러 자루 갖춘 병사예요. 게임에서는 궁병과 같은 거리에서 공격해요.';
+    if(weapons.has('stone'))return '높은 곳에서 돌을 던지거나 굴리는 모습을 궁병의 원거리 공격으로 표현했어요.';
+    return '출신이 다른 병사들이 한니발과 함께 싸웠어요. 말 위에서 쓰는 창과 보병의 검, 방패를 살펴보세요.';
+  }
+  if(campaign==='yisunsin'){
+    if(!sea)return '이순신이 북쪽 국경에서 여진군과 싸우던 시기예요. 말을 탄 적이 어디까지 다가올지, 아군의 활이 어디까지 닿을지 살펴보세요.';
+    if(weapons.has('musket'))return '뭍에 있는 일본군 조총병도 물가의 배를 노릴 수 있어요. 게임에서는 궁병의 사거리를 써요.';
+    if(weapons.has('turtle'))return '판옥선과 거북선은 둘 다 화포를 쏴요. 게임에서 판옥선은 두 칸, 거북선은 한 칸까지 공격할 수 있어요.';
+    return '판옥선의 높은 갑판과 일본군 배들의 높이를 비교해 보세요. 세키부네는 아타케부네보다 한 턴에 한 칸 더 움직여요.';
+  }
   if(campaign==='alpArslan')return '셀주크의 기마 궁수와 동로마 쪽 병사들의 투구와 복식을 구별했어요.';
   if(campaign==='shivaji')return '기병과 화승총을 든 보병이 함께 싸워요. 푸네에서는 담 사이로 들어가 경비대를 노리세요.';
   if(campaign==='williamI')return '노르만 기병은 창을 들고 달려요. 헤이스팅스에서는 언덕을 내려온 적과 군기를 구별하세요.';
@@ -156,7 +176,7 @@ export function equipmentGuide(data,friends,foes){
   tag(guide,'summary',sides[1].length?'양군의 전장 장비 살펴보기':'아군의 전장 장비 살펴보기');
   guide.ontoggle=()=>{
     if(!guide.open||guide.children.length>1)return;
-    const text=caption(data,sides[0][0].kit.group);
+    const text=caption(data,sides[0][0].kit.group,new Set(sides.flat().map(({kit})=>kit.weapon)));
     if(text)tag(guide,'p',text);
     tag(guide,'p','장비와 복식은 기록을 바탕으로 각색했어요. 병종은 이동·사거리·상성에 쓰는 게임 분류예요.').className='kit-key';
     for(const [index,items] of sides.entries()){

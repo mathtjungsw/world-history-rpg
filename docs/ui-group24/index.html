@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>절이도에 남은 여덟 척 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+
+  section{scroll-margin-top:14px;margin:34px auto}
+  section h2{border-top:1px solid #3a485d;padding-top:24px}
+  .compare{margin:12px auto 24px}
+  .compare figcaption{text-align:center}
+  nav a:focus-visible,nav a:hover{border-color:#ffdd95}
+  nav a{padding:11px 14px}
+  .duo img{width:100%;height:auto}
+</style>
+<header><span>세계사 열전　/　1~4편</span><a href="../../">게임 열기</a></header>
+<h1>절이도에 남은 여덟 척</h1>
+<p>이순신이 직접 싸웠을까요, 송여종에게 매복을 맡겼을까요? 두 화면을 번갈아 보세요.</p>
+<div class="compare" role="group" aria-label="절이도 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 · 전투</label><input id="now" type="radio" name="compare" checked><label for="now">현재 · 파견 이야기</label>
+<figure class="then"><img width="390" height="844" src="previous.png" alt="이전 절이도 전장에 함께 출전한 이순신과 송여종"><figcaption>이전에는 이순신과 송여종을 함께 지휘했어요.</figcaption></figure>
+<figure class="now"><img width="390" height="844" src="jeorido.png" alt="이순신이 송여종에게 매복을 맡기는 절이도 도입"><figcaption>본편은 송여종에게 맡기는 이야기를 따라가요. 예전 전투도 따로 재현할 수 있어요.</figcaption></figure>
+</div>
+<nav aria-label="장면으로 이동"><a href="#dispatch">절이도 기록</a><a href="#liubang">유방</a><a href="#xiangyu">항우</a><a href="#hannibal">한니발</a><a href="#yisunsin">이순신</a><a href="#reading">다시 읽기</a></nav>
+<section id="dispatch"><h2>하나의 해전, 두 날짜</h2>
+<p>7월 19일과 24일이라는 두 날짜가 남았어요. 탐구 창에서 두 견해의 근거를 확인할 수 있어요. 이전 전투를 저장했다면 그 턴에서 계속할지, 본편으로 이동할지 고를 수 있어요.</p>
+<div class="duo">
+<figure><b>저장해 둔 전투와 본편 사이의 선택</b><img loading="lazy" width="390" height="844" src="resume.png" alt="저장해 둔 전투와 본편 사이의 선택"></figure>
+<figure><b>절이도 해전을 다룬 두 연구</b><img loading="lazy" width="390" height="844" src="jeoridoSources.png" alt="절이도 해전을 다룬 두 연구"></figure>
+</div></section>
+<section id="liubang"><h2>팽성에서 흩어진 가족</h2>
+<p>초군의 추격을 피해 서쪽으로 빠져나가야 해요. 물가에서 기병이 잠시 멈춘 사이, 하후영의 수레를 어디로 보내시겠어요?</p>
+<div class="duo">
+<figure><b>수수 근처에 몰린 한군</b><img loading="lazy" width="390" height="844" src="liubangField.png" alt="수수 근처에 몰린 한군"></figure>
+<figure><b>추격대가 한 차례 멈춘 이유</b><img loading="lazy" width="390" height="844" src="liubangTurn.png" alt="추격대가 한 차례 멈춘 이유"></figure>
+</div></section>
+<section id="xiangyu"><h2>거록의 군량 수레</h2>
+<p>성을 포위한 왕리의 군대는 장한이 보낸 식량을 기다려요. 항우가 보급로를 압박하면 길을 지키는 쪽에 빈틈이 생겨요.</p>
+<div class="duo">
+<figure><b>거록을 포위한 진군</b><img loading="lazy" width="390" height="844" src="xiangyuField.png" alt="거록을 포위한 진군"></figure>
+<figure><b>보급로를 지키는 기병의 동요</b><img loading="lazy" width="390" height="844" src="xiangyuTurn.png" alt="보급로를 지키는 기병의 동요"></figure>
+</div></section>
+<section id="boat"><h2>오강에 기다리는 배 한 척</h2>
+<p>항우에게 정장이 건넌편으로 가자고 권했어요. 항우는 왜 두고 온 강동의 젊은이들을 떠올렸을까요?</p>
+<div class="duo">
+<figure><b>항우가 오강에서 떠올린 사람들</b><img loading="lazy" width="390" height="844" src="wujiang.png" alt="항우가 오강에서 떠올린 사람들"></figure>
+<figure><b>강동을 떠나던 날과 돌아갈 날</b><img loading="lazy" width="390" height="844" src="wujiangQuestion.png" alt="강동을 떠나던 날과 돌아갈 날"></figure>
+</div></section>
+<section id="hannibal"><h2>카푸아의 투창 기병</h2>
+<p>기병들이 창을 던지고 흩어지면 로마 보병의 대열이 흔들려요. 전황에서 공격력과 방어력이 얼마나 달라졌는지 확인할 수 있어요.</p>
+<div class="duo">
+<figure><b>카푸아 앞에 선 양쪽 군대</b><img loading="lazy" width="390" height="844" src="hannibalField.png" alt="카푸아 앞에 선 양쪽 군대"></figure>
+<figure><b>투창으로 흔들린 보병의 대열</b><img loading="lazy" width="390" height="844" src="hannibalTurn.png" alt="투창으로 흔들린 보병의 대열"></figure>
+</div></section>
+<section id="toga"><h2>옷자락에 담은 평화와 전쟁</h2>
+<p>로마 사절이 토가 자락을 펼쳤다는 이야기는 유명해요. 사군툼이 함락되기 전의 갈등까지 함께 살펴보세요.</p>
+<div class="duo">
+<figure><b>사절이 펼친 옷자락</b><img loading="lazy" width="390" height="844" src="saguntum-after.png" alt="사절이 펼친 옷자락"></figure>
+<figure><b>전쟁을 부른 일을 기록에서 찾기</b><img loading="lazy" width="390" height="844" src="saguntum-afterQuestion.png" alt="전쟁을 부른 일을 기록에서 찾기"></figure>
+</div></section>
+<section id="yisunsin"><h2>명량에서 안위를 부르다</h2>
+<p>먼저 나간 대장선과 안위의 배 사이로 왜선이 다가와요. 두 번째 턴에 움직이기 시작한 배를 전황에서 짚어 보세요.</p>
+<div class="duo">
+<figure><b>울돌목에 먼저 나선 대장선</b><img loading="lazy" width="390" height="844" src="yisunsinField.png" alt="울돌목에 먼저 나선 대장선"></figure>
+<figure><b>안위를 부른 목소리와 왜선의 움직임</b><img loading="lazy" width="390" height="844" src="yisunsinTurn.png" alt="안위를 부른 목소리와 왜선의 움직임"></figure>
+</div></section>
+<section id="reading"><h2>전투를 마치고 다시 읽기</h2>
+<p>명량 뒤에 조선 수군이 얻은 시간은 어떤 의미였을까요? 지난 장 복습에서 전투의 결과를, 완독 해설에서 인물의 삶을 돌아볼 수 있어요.</p>
+<div class="duo">
+<figure><b>명량 대첩의 결과와 영향</b><img loading="lazy" width="390" height="844" src="yisunsinReview.png" alt="명량 대첩의 결과와 영향"></figure>
+<figure><b>유방의 삶을 해석하는 여러 기록</b><img loading="lazy" width="390" height="844" src="liubang2.png" alt="유방의 삶을 해석하는 여러 기록"></figure>
+</div></section>
+
+<p>Chrome에서 휴대폰 크기인 390×844로 촬영한 18장이에요. 전투와 복습에는 검사용 저장을 썼어요. 대사와 전투 효과에는 게임을 위한 각색이 포함돼요.</p>
+<nav aria-label="더 보기"><a href="../../">게임 열기</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/history-group24.md">기록과 출처</a><a href="../ui-group23/">앞선 다섯 편</a></nav>
+</html>
