@@ -271,6 +271,12 @@ export const INK = {
   yuwen: ramp('2a1032 4e2058 78387e a25ca6 cc92cc f0d2ee'),
   ranwei: ramp('34080e 64121c 941e2c bf3c48 df7c80 f8c8c6'),
   duankan: ramp('06281e 0d4a38 186e54 2f9476 6cc0a4 c0ead8'),
+  // 야기에우워 편. 폴란드와 리투아니아의 붉은 깃발 빛, 비타우타스의 숲빛, 독일 기사단의 바랜 흰빛, 오폴레의 푸른빛, 시비드리기에우워의 호박 빛
+  jagiellon: ramp('30060c 6a0e1c a8182e d84258 f090a0 fcdade'),
+  trakai: ramp('04200e 0c4a26 187842 3aa468 86cca4 cceeda'),
+  ordensland: ramp('201e1a 464238 76705f a69e8a cfc8b6 f4f0e4'),
+  opole: ramp('061c40 0e3e80 1c66be 4a94e0 94c2f2 d6e8fc'),
+  volhyn: ramp('301604 683408 a85c10 d88a28 f0b86c fae4c0'),
   // 용담공 샤를 편. 부르고뉴 궁정 옷의 검정에 가까운 보랏빛, 헨트의 흰 두건 빛, 루이 11세의 푸른빛, 리에주의 구리 빛, 네이메헌의 강물 빛, 라인강 도시와 황제군의 누런빛, 로렌의 장밋빛, 스위스의 붉은빛
   toison: ramp('1a0c34 361a62 563094 8052c0 b090de e2d6f6'),
   ghent: ramp('2c2a24 58544a 8a8472 b6ae98 dad4c2 f6f3e8'),

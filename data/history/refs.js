@@ -138,5 +138,13 @@ export const references = {
     "https://archive.org/details/memoirsphilipde01scobgoog",
     "커크 『용담공 샤를사』 3권",
     "https://archive.org/details/historyofcharles03kirkuoft"
+  ],
+  "jagiello": [
+    "드우고시 『폴란드사』 — 1711년 라이프치히 판",
+    "https://archive.org/details/ioannisdlugossiseulonginicanoniciqu",
+    "1410년 분쟁의 연대기 — 첼리호프스키 편",
+    "https://archive.org/details/cronicaconflictu00celi",
+    "프로하스카 『브와디스와프 야기에우워 왕』 1권",
+    "https://archive.org/details/prochaska-jagiello-t.-1-1908"
   ]
 };
