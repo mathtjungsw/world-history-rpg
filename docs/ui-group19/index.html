@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>청강에서 흩어진 배들 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　101~104편</span><a href="../../">게임 열기</a></header>
+<h1>청강에서 흩어진 배들</h1>
+<p>강을 따라 적선이 밀려와요. 이정은 남쪽 기슭에서 무엇을 기다렸을까요? 아래 두 버튼으로 물길과 배의 모습을 비교해 보세요.</p>
+<div class="compare" role="group" aria-label="청강 수전 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 전장</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 전장</label>
+<figure class="then"><img src="beforeField.png" alt="이전 청강 전장의 수군"></figure>
+<figure class="now"><img src="lijingTangField.png" alt="장강 남안에 대기하는 이정의 수군과 새로 그린 물길"></figure>
+</div>
+<nav aria-label="장면으로 이동"><a href="#lijingTang">이정</a><a href="#bruce">로버트 1세</a><a href="#leonidas">레오니다스</a><a href="#tupacInca">투팍 잉카 유팡키</a></nav>
+<section id="lijingTang"><h2>이정이 내다본 반격의 순간</h2>
+<p>청강의 반격을 놓고 기록은 서로 다른 순서를 전해요. 전황과 지난 장 복습에서 두 설명을 견주어 보세요.</p>
+<div class="duo">
+<figure><b>전리품을 실은 배들</b><img loading="lazy" width="390" height="844" src="lijingTangTurn.png" alt="전리품을 실은 배들"></figure>
+<figure><b>전투를 기억하는 두 기록</b><img loading="lazy" width="390" height="844" src="lijingTangReview.png" alt="전투를 기억하는 두 기록"></figure>
+</div></section>
+<section id="book"><h2>강릉의 재산 목록</h2>
+<p>성을 넘겨받은 당군 안에서 끝까지 맞선 사람들의 재산을 나눠 가지자는 말이 나왔어요. 이정은 왜 반대했을까요?</p>
+<div class="duo">
+<figure><b>재산을 적는 칸</b><img loading="lazy" width="390" height="844" src="afterBook.png" alt="재산을 적는 칸"></figure>
+<figure><b>항복한 도시에서</b><img loading="lazy" width="390" height="844" src="ljBookQuestion.png" alt="항복한 도시에서"></figure>
+</div></section>
+<section id="bruce"><h2>로버트 1세가 고른 좁은 길</h2>
+<p>두 늪 사이에서 말이 달릴 만한 곳은 어디일까요? 전장을 가로지르던 물길을 고쳐 양쪽 습지와 그 사이의 길을 그렸어요.</p>
+<div class="duo">
+<figure><b>이전 라우던힐</b><img loading="lazy" width="390" height="844" src="beforeLou.png" alt="이전 라우던힐"></figure>
+<figure><b>도랑과 늪 사이</b><img loading="lazy" width="390" height="844" src="bruceField.png" alt="도랑과 늪 사이"></figure>
+</div></section>
+<section id="ditch"><h2>도랑 앞의 기병</h2>
+<p>메스번에서 기습을 당한 로버트가 같은 적을 다시 만났어요. 이번에는 적이 다가올 길부터 골랐어요.</p>
+<div class="duo">
+<figure><b>기병이 몰리는 길</b><img loading="lazy" width="390" height="844" src="bruceTurn.png" alt="기병이 몰리는 길"></figure>
+<figure><b>늪 사이에 도랑을 판 이유</b><img loading="lazy" width="390" height="844" src="bruceAfter.png" alt="늪 사이에 도랑을 판 이유"></figure>
+</div></section>
+<section id="leonidas"><h2>등을 보인 스파르타군</h2>
+<p>테르모필레 첫날, 히다르네스의 부대가 좁은 해안길로 들어와요. 방패를 든 병사들이 갑자기 등을 보인 이유를 찾아보세요.</p>
+<div class="duo">
+<figure><b>산과 바다 사이</b><img loading="lazy" width="390" height="844" src="leonidasField.png" alt="산과 바다 사이"></figure>
+<figure><b>추격을 유도한 뒤의 반격</b><img loading="lazy" width="390" height="844" src="leonidasTurn.png" alt="추격을 유도한 뒤의 반격"></figure>
+</div></section>
+<section id="shade"><h2>누가 그늘 이야기를 했을까?</h2>
+<p>똑같은 농담을 두고 헤로도토스와 플루타르코스가 서로 다른 이름을 적었어요. 두 기록을 직접 열어 볼 수 있어요.</p>
+<div class="duo">
+<figure><b>그늘에서 싸울 사람</b><img loading="lazy" width="390" height="844" src="afterShade.png" alt="그늘에서 싸울 사람"></figure>
+<figure><b>두 자료를 함께 읽기</b><img loading="lazy" width="390" height="844" src="leShadeSources.png" alt="두 자료를 함께 읽기"></figure>
+</div></section>
+<section id="tupacInca"><h2>투팍이 가마에서 내린 순간</h2>
+<p>투미팜파에서 왕자를 지켜보던 예비대는 대체 무엇을 기다리고 있었을까요?</p>
+<div class="duo">
+<figure><b>투미팜파의 전열</b><img loading="lazy" width="390" height="844" src="tupacIncaField.png" alt="투미팜파의 전열"></figure>
+<figure><b>멀리서도 보일 신호</b><img loading="lazy" width="390" height="844" src="tupacIncaTurn.png" alt="멀리서도 보일 신호"></figure>
+</div></section>
+<section id="carrier"><h2>누가 병력을 셌을까?</h2>
+<p>왕자가 가마에서 내린 이야기와 예비대의 숫자는 얼마나 믿을 수 있을까요? 역사 탐구에서 두 가지 해석을 읽어 보세요.</p>
+<div class="duo">
+<figure><b>출전할 사람들</b><img loading="lazy" width="390" height="844" src="tupacIncaMuster.png" alt="출전할 사람들"></figure>
+<figure><b>싸움을 전한 기록</b><img loading="lazy" width="390" height="844" src="tupacIncaAfter.png" alt="싸움을 전한 기록"></figure>
+</div></section>
+
+<p>휴대폰 크기로 실행한 Chrome 화면 18장이에요. 복습과 전투는 검사용 저장을 사용했어요. 대화와 전투 효과에는 게임을 위한 각색이 포함돼요.</p>
+<nav aria-label="더 보기"><a href="../../">게임 열기</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/history-group19.md">기록과 출처</a><a href="../ui-group32/">앞선 다섯 편</a></nav>
+</html>

@@ -154,7 +154,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
 
     try:
         # 구판 청강과 라우던힐 전투를 원래 전장 그대로 이어 간다.
-        base=os.environ.get('CHECK_BASE_COMMIT','2f9cc3a675618873d4c974ab9f603ca16353e5cd')
+        base=os.environ.get('CHECK_BASE_COMMIT','0f4090a128a10f9d470ae56d84397a69a6b06e9f')
         if base and not version:
             def asset(name):
                 return subprocess.check_output(['git','show',base+':'+name])
@@ -356,6 +356,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
             capture(hero+'After')
             page.locator('#inquiry-evidence summary').click()
             expect(page.locator('#inquiry-evidence p')).to_have_count(2)
+            if hero=='lijingTang':
+                links=page.locator('#inquiry-evidence a')
+                expect(links).to_have_count(2)
+                expect(links.first).to_contain_text('구당서')
+                expect(links.last).to_contain_text('자치통감')
             assert page.locator('#inquiry-evidence a').first.get_attribute('href').startswith('https://')
         assert not errors,errors
         print('PASS 101-104',version or 'local',flush=True)

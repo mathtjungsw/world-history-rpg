@@ -2000,7 +2000,38 @@ function thutmose(p, team) {
     },
   });
   p.recolor(tanned);
-}// ---- 모용각: 흰 털을 댄 검은 투구, 관자놀이 옆으로 삐져나온 금잎 하나, 금잎 빛 겉옷과 검은 비늘 갑옷, 목과 가슴에 쇠사슬을 두른 붉은 말, 낮게 든 창
+}// ---- 고르의 무함마드: 뾰족한 투구에 두른 석류빛 천, 금빛 옷깃의 석류빛 겉옷, 팔에 감은 흰 천(타라인의 상처), 안장에 매단 석류 하나, 흰 말, 앞으로 겨눈 창
+// 붉은 깃발과 창은 『나시르 연대기』를 따랐다. 석류와 옷의 모양은 게임용 각색이다.
+const ghWrap = (x, y) => (Math.floor(y * 0.9 + x * 0.35) % 5 === 0 ? -1.3 : 0.3);
+const ghRings = (x, y) => ((Math.floor(x) + Math.floor(y / 2) * 2) % 4 === 0 ? -1 : 0.3);
+function ghoridHead(p, team) {
+  p.paint(curve([[30, 24], [21, 32], [17, 48], [26, 53], [37, 49], [38, 34], [41, 27]]), INK.steel, { tone: 0.3, detail: ghRings });
+  face(p);
+  p.paint(limb(44, 30, 1.7, 53, 30.4, 1.6), INK.hair, { tone: 0.3 }).paint(limb(58, 30.4, 1.6, 66, 29.4, 1.7), INK.hair, { tone: 0.3 }).paint(curve([[40, 41], [46, 47], [53, 45], [62, 45], [67, 41], [64, 54], [56, 60], [46, 56]]), INK.hair, { tone: 0.4 });
+  p.paint(curve([[32, 21], [37, 9], [45, 2], [50, -5], [55, 3], [63, 10], [66, 21], [49, 17]]), INK.steel, { tone: 1, detail: (x) => (Math.floor(x) % 8 === 0 ? -1.2 : 0.2) }).paint(ellipse(50, -4, 2.2, 3), INK.bronze, { tone: 1.2 });
+  p.paint(curve([[22, 32], [22, 20], [34, 13], [58, 11], [72, 16], [76, 28], [49, 26]]), team, { tone: 1.1, detail: ghWrap }).paint(ellipse(60, 18, 4.2, 4.6), INK.yellow, { tone: 1.2 }).paint(ellipse(60, 18, 2, 2.4), INK.rome, { tone: 1.2 });
+}
+function ghoridBody(p, team) {
+  p.paint(curve([[33, 61], [63, 61], [71, 80], [48, 84], [26, 80]]), team, { tone: 0.7 }).paint(limb(27, 79, 2, 70, 79, 2), INK.bronze, { tone: 1 });
+  p.paint(curve([[34, 47], [62, 47], [67, 58], [65, 71], [31, 71], [30, 57]]), team, { tone: 1, detail: (x, y) => (Math.floor(x) % 6 === 0 && Math.floor(y) % 6 === 0 ? 2 : 0) });
+  p.paint(curve([[38, 46], [48, 54], [59, 46], [62, 49], [48, 60], [35, 49]]), INK.bronze, { tone: 1.1 }).paint(limb(48, 58, 1.4, 48, 80, 1.4), INK.bronze, { tone: 1 }).paint(limb(31, 68, 2.6, 65, 68, 2.6), INK.leather, { tone: 0.8 }).paint(ellipse(48, 68, 4, 3.4), INK.bronze, { tone: 1.4 });
+}
+const ghoridSpear = (p) => p.paint(limb(22, 72, 1.7, 88, 34, 1.5), INK.leather, { tone: 0.9 }).paint(shape([[98, 28], [89, 39], [84, 31]], { round: 0.2 }), INK.steel, { tone: 1.6 }).paint(curve([[82, 39], [76, 35], [66, 42], [60, 52], [69, 50], [79, 45]]), INK.ghorid, { tone: 1.3 });
+function ghorid(p, team) {
+  horse(p, team, INK.snow, { mane: INK.silver, cloth: team, socks: INK.silver });
+  p.paint(ellipse(34, 73, 5, 5), INK.ghorid, { tone: 1.6 }).paint(shape([[32, 69], [30, 65], [34, 67], [37, 65], [36, 69]], { round: 0.1 }), INK.ghorid, { tone: 0.4 }).paint(ellipse(35, 74, 2.2, 2.6), INK.cream, { tone: 1 });
+  p.place(0.76, 4, 1);
+  ghoridBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), team, { tone: 0.6 }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.leather, { tone: 0.7 }).paint(ellipse(52, 68, 5.6, 3.2), INK.leather, { tone: 0.9 });
+  p.place(0.74, 5, 5);
+  ghoridHead(p, team);
+  p.place();
+  ghoridSpear(p);
+  p.paint(limb(49, 43, 4.8, 57, 50, 4), team, { tone: 1.1 }).paint(limb(51, 45, 4.9, 53, 47, 4.8), INK.snow, { tone: 1 }).paint(limb(57, 50, 3.6, 61, 50, 3.2), INK.steel, { tone: 1, detail: ghRings }).paint(ellipse(63, 49, 3.5, 3.3), INK.skin, { tone: 0.7 });
+}
+
+// ---- 모용각: 흰 털을 댄 검은 투구, 관자놀이 옆으로 삐져나온 금잎 하나, 금잎 빛 겉옷과 검은 비늘 갑옷, 목과 가슴에 쇠사슬을 두른 붉은 말, 낮게 든 창
 // 쇠사슬로 말을 이은 방진은 염대의 기록을, 금잎은 모용이라는 이름의 전승을 따랐다. 색과 옷의 자세한 모양은 게임용 각색이다.
 const mkFur = (x, y) => (Math.floor(x * 0.9 + y * 0.6) % 3 === 0 ? -1 : 0.4);
 const mkChain = (p, dots) => { for (const [i, [x, y]] of dots.entries()) p.paint(ellipse(x, y, i % 2 ? 2.2 : 3.3, i % 2 ? 3 : 2.4), INK.steel, { tone: i % 2 ? 0.6 : 1.4 }).paint(ellipse(x, y, i % 2 ? 0.7 : 1.5, 0.9), INK.black, { tone: 0.4 }); };
@@ -4387,6 +4418,16 @@ export const HEROES = {
     },
     // 바이욘의 웃는 얼굴
     flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
+  },
+  ghorid: {
+    draw: ghorid,
+    bust(p, team) {
+      ghoridSpear(p);
+      ghoridBody(p, team);
+      ghoridHead(p, team);
+    },
+    // 갈라져 알이 보이는 석류. 형제가 나눠 먹던 과일로 지은 표시다
+    flag: { ink: INK.ghorid, edge: INK.bronze, mark: ['#..#..#..', '##.#.##..', '.#####...', '..###....', '.#######.', '###...###', '##.#.#.##', '##..#..##', '##.#.#.##', '.##...##.', '..#####..'] },
   },
   murongke: {
     draw: murongke,

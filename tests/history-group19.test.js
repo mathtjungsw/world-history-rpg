@@ -324,7 +324,13 @@ test('사건 검색에서 지명과 별칭으로 전장을 찾는다',()=>{
 });
 
 test('테르모필레의 사흘과 그늘 농담의 두 출처, 안데스 원정의 기록 범위를 구분한다',()=>{
-  const [,,king,inca]=books;
+  const [tang,,king,inca]=books;
+  const qing=tang.steps.find(s=>s.id==='ljQing');
+  const progress={step:qing.id,aftermath:qing.id,records:{ljQing:report()}};
+  const evidence=inquiryFor({...tang,progress},qing,true).sources;
+  assert.equal(evidence.length,2);
+  assert.match(evidence[0][0],/구당서/);
+  assert.match(evidence[1][0],/자치통감/);
   assert.deepEqual(fights(king).map(s=>s.id),['leGate','leImmortals','leChange','leWide','leLast']);
   const shade=king.steps.find(s=>s.id==='leShade');
   const comparison=inquiryFor({...king,progress:{step:shade.id,records:{}}},shade);

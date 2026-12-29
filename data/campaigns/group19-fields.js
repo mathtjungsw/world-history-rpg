@@ -3,7 +3,7 @@ import { rampart } from './group4-fields.js';
 // 기록에 나온 전황을 2턴에 재구성한다. 혼란의 지속 시간과 약화량은 게임 설정이다.
 const moments={
   ljQing:['청강에 흩어진 전리품',['구당서 권67 · 이정전','https://zh.wikisource.org/wiki/舊唐書/卷67'],
-    '『구당서』에 따르면 문사홍의 군대는 이효공을 물리치고 약탈한 물건을 배에 가득 실었다. 이정은 남쪽 기슭에서 그들이 흩어진 틈을 노렸다.',
+    '『구당서』에 따르면 문사홍의 군대는 이효공을 물리친 뒤 약탈에 나섰다. 병사마다 노획물을 무겁게 짊어졌다. 이정은 남쪽 기슭에서 그들이 흩어진 틈을 노렸다.',
     '적 누선 지휘대와 쾌선 선봉대의 공격력과 방어력이 20% 줄어요.',
     {type:'weaken',units:['nuseon-1','kwaeseon-1'],rate:.8}],
   rbLou:['두 늪 사이 마른 길',['스코틀랜드 역사환경청 · 라우던힐','https://portal.historicenvironment.scot/apex/f?p=1505%3A300%3A%3A%3A%3A%3AVIEWTYPE%2CVIEWREF%3Adesignation%2CBTL36'],
