@@ -104,7 +104,7 @@ export const priorBattle = state => earlierFields.get(state)?.();
 // 병력은 항상 최대로 시작하므로 지난 전투에서 퇴각한 장수도 복귀한다.
 // roster: 지난 전투까지 키운 장수 { 장수: { level, exp } }
 // picked: 고른 장수. 주지 않으면 추천하는 장수가 나간다.
-export function createBattle(data, officers, roster = {}, picked = recommended(data, officers)) {
+export function createBattle(data, officers, roster = {}, picked) {
   const state = {
     ...(data.training && { autoCorps: true }),
     rows: [...data.rows],
@@ -129,7 +129,9 @@ export function createBattle(data, officers, roster = {}, picked = recommended(d
   }
   if (state.rows.some((row) => row.length !== state.rows[0].length)) throw new Error('맵의 줄 길이가 다르다');
 
-  for (const place of deploy(data, officers, picked)) {
+  // 직접 고른 장수만 구판 복원에 넘긴다. 기본 추천은 각 판의 후보에서 뽑는다.
+  const selected = picked === undefined ? recommended(data, officers) : picked;
+  for (const place of deploy(data, officers, selected)) {
     const unit = createUnit(place, officers, place.side === data.sides[0] ? roster : {}, shipIn(data, place), place.side === data.sides[0]);
     if (!TYPES[unit.type]) throw new Error(`${unit.id}: 없는 병과`);
     if (!state.sides.includes(unit.side)) throw new Error(`${unit.id}: 없는 진영`);

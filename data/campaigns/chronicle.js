@@ -166,6 +166,11 @@ const adjustedBonus = {
 
 // 구판의 편성 및 레벨 기준을 지킨다.
 const originalSlots={
+  shingen:['tsSu','tsAn','tsNag','tsUchi','tsOda','tsShi','tsUe','tsSalt','tsFuka','tsTo','tsKat','tsOne','tsTwo','tsThree','tsFour','tsMin','tsSur','tsHoj','tsOdaw','tsMi','tsMika','tsNoda'],
+  tecumseh:['tcBuc','tcRec','tcMau','tcFall','tcBrown','tcMag','tcDet','tcMei','tcThames'],
+  kimsimin:['ksNorth','ksSa','ksTen','ksGeo','ksHae','ksJin','ksLast'],
+  weiqing:['wqLong','wqYan','wqHe','wqYou','wqFirst','wqAgain','wqRing','wqNight'],
+  gwonyul:['gyYong','gyIchi','gyDok','gyTrail','gyWood','gyFire','gyUl'],
   lijingTang:['ljWang','ljJin','ljKui','ljAmb','ljQing','ljJiang','ljDang','ljGu','ljDing','ljYin','ljWest'],
   bruce:['rbMet','rbDal','rbTur','rbTro','rbLou','rbInv','rbElg','rbBal','rbUry','rbAber','rbBrand','rbDun','rbPer','rbBan','rbDay','rbCar','rbBy'],
   leonidas:['leGate','leChange','leLast'],
@@ -197,8 +202,8 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
   const slot=originalSlots[id]?.indexOf(key);
   if(slot>=0)index=slot;
   if (key==='ep137gw') index=0;
-  const jinju = key==='ksJin'||key==='ksLast';
-  const rows = ['gyWood','gyFire'].includes(key) ? [
+  const jinju = ['ksJin','ksShield','ksNight','ksTower','ksLast'].includes(key);
+  const rows = ['gyWood','gyHigh','gyInner','gyFire','gyAsh','gyStones'].includes(key) ? [
     'mmmmm...mm..','..mm.....f..','...mf.......','...f........','............',
     '...f........','...mf.......','..mmm.......','dddddddddddd',
   ] : jinju ? [
@@ -255,7 +260,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
       /^ep171(?:Bel|Chit|Coorg|Adoni|Crang|Arc)$/.test(key)?'opposition':'england',
     cuauhtemoc:'kaiser',lautaro:'kaiser',
   };
-  const foe = laterFoes[id]??(id==='haraldIII'&&enemy.includes('잉글랜드')?'england':id==='khalid'?(enemy.includes('동로마')?'byzantium':enemy.includes('사산')?'sasan':'opposition'):id==='peterI'?(enemy.includes('오스만')?'osman':'vasa'):id==='charlesXII'&&enemy.includes('러시아')?'russia':id==='jiangwei'?'wei':id==='choiyeong'&&enemy.includes('왜구')?'wa':id==='jeongji'?'wa':id==='spartacus'?'rome':id==='ramesses'?(key==='rrSher'?'opposition':key==='rrJer'?'canaan':'hatti'):id==='themistocles'?(key==='tmAnd'?'opposition':'persia'):['dmShiro','dmMatsu'].includes(key)?'uesugi':['dmDom','dmTen'].includes(key)?'toyotomi':id==='yoshitsune'?(['myUji','myHome'].includes(key)?'wa':'heike'):id==='gwonyul'?'wa':id==='weiqing'?'hunnu':id==='kimsimin'?(key==='ksNorth'?'jurchen':'wa'):id==='tecumseh'?'continental':['tsOne','tsTwo','tsThree','tsFour'].includes(key)?'uesugi':key==='tsSur'?'imagawa':['tsHoj','tsOdaw','tsMi'].includes(key)?'hojo':['tsMika','tsNoda'].includes(key)?'tokugawa':id==='tupacInca'?(['tyCol','tyCoa'].includes(key)?'colla':'sinchi'):id==='leonidas'?'persia':id==='bruce'?(enemy.includes('잉글랜드')||enemy.includes('펨브로크')||key==='rbCar'||key==='rbBy'?'england':'opposition'):key==='ljWang'?'zheng':['ljGu','ljDing','ljYin','ljXia','ljScout'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition');
+  const foe = laterFoes[id]??(id==='haraldIII'&&enemy.includes('잉글랜드')?'england':id==='khalid'?(enemy.includes('동로마')?'byzantium':enemy.includes('사산')?'sasan':'opposition'):id==='peterI'?(enemy.includes('오스만')?'osman':'vasa'):id==='charlesXII'&&enemy.includes('러시아')?'russia':id==='jiangwei'?'wei':id==='choiyeong'&&enemy.includes('왜구')?'wa':id==='jeongji'?'wa':id==='spartacus'?'rome':id==='ramesses'?(key==='rrSher'?'opposition':key==='rrJer'?'canaan':'hatti'):id==='themistocles'?(key==='tmAnd'?'opposition':'persia'):['dmShiro','dmMatsu'].includes(key)?'uesugi':['dmDom','dmTen'].includes(key)?'toyotomi':id==='yoshitsune'?(['myUji','myHome'].includes(key)?'wa':'heike'):id==='gwonyul'?'wa':id==='weiqing'?'hunnu':id==='kimsimin'?(key==='ksNorth'?'jurchen':'wa'):id==='tecumseh'?'continental':['tsOne','tsTwo','tsThree','tsFour','tsTurn','tsIiya'].includes(key)?'uesugi':['tsSur','tsHana','tsToku'].includes(key)?'imagawa':['tsHoj','tsOdaw','tsMi','tsSatta','tsHachi','tsKam','tsFukaza'].includes(key)?'hojo':['tsMika','tsNoda','tsFuta'].includes(key)?'tokugawa':id==='tupacInca'?(['tyCol','tyCoa'].includes(key)?'colla':'sinchi'):id==='leonidas'?'persia':id==='bruce'?(enemy.includes('잉글랜드')||enemy.includes('펨브로크')||key==='rbCar'||key==='rbBy'?'england':'opposition'):key==='ljWang'?'zheng':['ljGu','ljDing','ljYin','ljXia','ljScout'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition');
   const level = index*2+2;
   const leader = key==='ep137gw'?'백마 탄 지휘대':titles[key] ?? (sea?'기함':'지휘대');
   const count = ['ksLast','gyFire'].includes(key)?5:key==='abydos'||key==='convoy'?3:4;
@@ -286,7 +291,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
   if(['rbTur','rbBal','rbUry','rbAber'].includes(key)) guards.pop();
   if(key==='rbUry') guards.splice(2,1);
   if(key==='leLast') guards.push(['archer',10,5]);
-  if(id==='shingen' && index>=15) guards[2][0]='musket';
+  if(id==='shingen' && (slot>=0 ? index>=15 : ['tsIiya','tsSatta','tsOmi','tsHachi','tsKam','tsHana','tsToku','tsFukaza','tsFuta'].includes(key))) guards[2][0]='musket';
   if(['tsOne','tsTwo','tsFour','tsMin','tsNoda'].includes(key)) guards.push(['archer',5,5]);
   if(key==='tsHoj') guards.push(['spear',4,5]);
   if(id==='tecumseh') {
@@ -474,7 +479,7 @@ const exchanges = {
   aaBar:[null,'접견을 청하는 말이 전해졌다. 장막 안에 남은 이들이 술탄의 자리를 마련했다.'],
   gyYong:['gwonyulGuard','명부는 젖었지만 광주에서 따라온 얼굴은 기억합니다. 지나가는 이들을 불러 세우겠습니다.'],
   gyTrail:['gwonyulScout','나무 울타리가 타고 있습니다. 돌아갈 때 쓰려던 솥까지 버리고 떠났습니다.'],
-  gyFire:[null,'비탈 아래에서 화살 묶음이 올라왔다. 사람들은 서로의 얼굴을 확인할 겨를도 없이 다음 사람에게 건넸다.'],
+  gyFire:[null,'물동이가 손에서 손으로 건너왔다. 불씨를 쫓던 병사가 빈 동이를 반대편으로 넘겼다.'],
   wqLong:[null,'출발할 때 네 곳에서 피어오른 먼지 가운데 이제는 한 줄기만 보였다.'],
   wqHe:['sujian','성을 쌓으려면 사람들이 오래 머물 물길부터 살펴야겠습니다.'],
   wqYou:['gongsunhe','말을 갈아타지 않고 왔습니다. 안장을 푸는 소리도 날까 두려워 그대로 기다렸습니다.'],
@@ -483,7 +488,7 @@ const exchanges = {
     ['현장','의병장 곽재우와 김시민','진주판관 김시민은 사천에 집결하던 일본군을 맞아 곤양군수 이광악과 의병장 이달·곽재우 등과 힘을 합쳤다.', ['한국민족문화대백과사전 · 김시민','https://encykorea.aks.ac.kr/Article/E0009658']]],
   ksJin:['kimsiminBow','성첩마다 화살을 나눴습니다. 새로 오신 분들은 빈 화살통을 걷어 주고 계십니다.'],
   ksLast:[null,'한 바퀴를 다 돌아온 목사가 방금 떠났던 자리에서 여전히 같은 얼굴을 보았다.'],
-  tcBrown:['tecumsehScout','수레에서 축이 삐걱대는 소리가 먼저 들립니다. 저 길을 택한 것이 맞습니다.'],
+  tcBrown:['tecumsehScout','먼저 오는 건 수레 소리가 아닙니다. 장화를 신은 사람들입니다.'],
   tcThames:['tecumsehGuard','늪 건너로 가는 무리가 아직 보입니다. 마지막 사람이 사라질 때까지 여기 남겠습니다.'],
   tsUe:[null,'전령 하나가 두 사람의 이름을 불렀다. 대답 대신 빈 말 두 필이 진영으로 돌아왔다.'],
   tsTo:['baba','성문 쪽에서 추격대가 나왔습니다. 뒤에서 물러나는 자들이 먼저 길을 쓰게 하십시오.'],
@@ -599,19 +604,21 @@ export function chronicle(info, source, intro, chapters, ending) {
       const first = ['ep127Gate','ep129Bird','ep129Gold','ep129Cargo','ep129Portage'].includes(id)
         ? oral(titleOfSource,null,summary,{scene:'night'}) : /^ep128(?:x[012]|Promise)$/.test(id)
         ? oral('삼국사기 고구려본기 · 호동 설화',null,summary,{scene:'river'})
-        : (['leShade','leGo','ljOrder','ljDeath','rbWash','rbFire','tySea','tySouth','tyHeir','zfKnot','zfBoat','afBread','ukDuel','ukSalt','gpMut','fbKnee','jzPortrait','jzWitness','jzStones','nsSon','eiKnife','gmTrophy','gmMarsh','mmBosnia','vlCount','nrKhraeng','nrPrachin','nrDuel','lbGuests','lbWife','ep128Other','ep129Serk','ep129Palace','ep129Farms','ep129Scar',
+        : (['tcWabash','tcHouse','tcSash','ksExam','ksDoor','ksRoll','gyReport','gyCloth','tsDuel','tsSaltGift','tsWill','leShade','leGo','ljOrder','ljDeath','rbWash','rbFire','tySea','tySouth','tyHeir','zfKnot','zfBoat','afBread','ukDuel','ukSalt','gpMut','fbKnee','jzPortrait','jzWitness','jzStones','nsSon','eiKnife','gmTrophy','gmMarsh','mmBosnia','vlCount','nrKhraeng','nrPrachin','nrDuel','lbGuests','lbWife','ep128Other','ep129Serk','ep129Palace','ep129Farms','ep129Scar',
           'ep130Badr','ep130Desert','ep130Malik','ep130Order','ep130Recall','ep132Home','ep132Ambition',
           'ep125Robe','ep125Pretender','ep126Leave','ep126Legend','ep126Son','ep115Wa','ep119Pyre','ep119Turn','ep121East','ep123Captive','ep163Guns','ep166Last','ep167Ice','ep171Lines','ep178Cholula','ep178Acalan','ep179Paddle','ep180Fate'].includes(id)?disputed:explain)(titleOfSource,null,summary,{scene:'river'});
       steps.push({id,name:title,lines:[first,...conversation,say(line)]});
       continue;
     }
-    const tell = id==='gqokli' ? oral : ['ljQing','ljWater','ljGu','ljDing','rbTro','rbElg','rbUry','rbGlou','rbBrand','rbDun','tyChi','tyXau','tyPuna','zfCamp','zfFall','zfQu','afMer','afChip','afLea','afSeven','afRoch','ukFour','ukTed','ukHit','ukToy','gpLyc','gpMem','gpAes','gpClu','gpKor','gpCal','fbCastle','fbAdr','fbCar','fbAlex','jzNek','jzRab','jzKut','jzHor','jzPri','nsZohab','nsAndalal','eiEvesham','eiGurdon','eiGalilee','gmVer','gmCapitol','gmTol','vlFagaras','vlLast','pyAsc','pyLastStand','pyArg','frReich','lbYan','lbYang','nrKhang','nrClimb','nrSarai','nrSittaung','nrLongvek','nrThaKhoi',
+    const tell = id==='gqokli' ? oral : ['tcMad','tcCane','tcCreek','tcBuc','tcMau','tcDet','ksGeo','ksLast','wqLong','gyHigh','gyInner','gyAsh','gyStones','tsFour','tsTurn','ljQing','ljWater','ljGu','ljDing','rbTro','rbElg','rbUry','rbGlou','rbBrand','rbDun','tyChi','tyXau','tyPuna','zfCamp','zfFall','zfQu','afMer','afChip','afLea','afSeven','afRoch','ukFour','ukTed','ukHit','ukToy','gpLyc','gpMem','gpAes','gpClu','gpKor','gpCal','fbCastle','fbAdr','fbCar','fbAlex','jzNek','jzRab','jzKut','jzHor','jzPri','nsZohab','nsAndalal','eiEvesham','eiGurdon','eiGalilee','gmVer','gmCapitol','gmTol','vlFagaras','vlLast','pyAsc','pyLastStand','pyArg','frReich','lbYan','lbYang','nrKhang','nrClimb','nrSarai','nrSittaung','nrLongvek','nrThaKhoi',
       'ep129Rus','ep129Pirates','ep129x3','ep129Kalf',
       'ep130x7','ep130x9','ep130x11','ep130x12','ep130x13','ep130Anbar','ep130Bosra','ep130Fihl','ep130Homs','ep130Zafar','ep130Madhar','ep130Zand','ep130Sandauda','ep130Qinnasrin',
       'ep132x4','ep132x8','ep124Boyada','ep126Helsinki','ep125Nga','ep125Do','ep125Da','ep119Pincer','ep119Picenum','ep119Coast','ep119x6','ep120Ruxu','ep123x5','ep115South','ep116x8','ep117x3','ep117Mian','ep118Italium','ep118x8','ep130x13','frZorn','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep148Fangcheng','ep149Cheonseong','ep149Gibeol','ep151Matsuida','ep153Nagasawa','ep153Yoshida','ep154Saru','ep154Oshiki','ep155x0','ep156x0','ep156Hyria','ep157Cappadocia','ep157Tifata','ep159x1','ep159Horse','ep159Wood','ep159x2','ep159x3','ep160x0','ep160x1','ep160Otonete','ep162x0','ep163x0','ep163x1','ep163x2','ep163Wallachia','ep163Vidin','ep166Second','ep166Kipchak','ep167Moscow','ep167x2','ep167Halych','ep168Irghiz','ep168Punjab','ep168Uch','ep168Daquq','ep168x5','ep168Lori','ep168Bolnisi','ep170x5','ep172x3','ep178Chila','ep178Xochi','ep178Bridges','ep182x8','ep174x3','ep175Sobidu','ep175x1','ep175Dwe','ep176Gosa','ep176Dodota','ep176Haro','ep176Camp','ep176Rescue','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
-    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['nsHerNight','gmDusk','vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
+    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['nsHerNight','gmDusk','vlNight','mmNight','gpLyc','ljKui','tcCane','tcCreek','tcWatch','ksNight','wqYou','wqNight'].includes(id)?'night':scenes[map]});
+    // 위청의 구판 저장은 실제 출전 장수를 유지하도록 전장 개정 단계에서 직책을 적용한다.
+    const battle=field(info,chapter,index++);
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[dialogueLine(exchanges[id])]:[]),...conversation,say(line)]},
-      {id,name:title,battle:historicalFormation(info.id,id,field(info,chapter,index++))});
+      {id,name:title,battle:info.id==='weiqing'?battle:historicalFormation(info.id,id,battle)});
   }
   // 결말의 둘째 줄은 기본적으로 주인공 대사다. 사후 장면 등은 [화자 ID 또는 null, 본문]으로 지정한다.
   const closing = Array.isArray(ending[2]) ? dialogueLine(ending[2]) : say(ending[2]);

@@ -48,7 +48,7 @@ export const assumedEventYears = {
   baiqi: qinYears,
   zhaoyun: { zyTian: 192 },
   zhangfei: { zfQu: 215 },
-  weiqing: { wqLong: -129 },
+  weiqing: { wqPrison: -139, wqLong: -129, wqFour: -129, wqGuest: -119 },
   daejo: { ep136x0: 698, ep136x1: 698 },
   zhanghe: { ep142x0: 195, ep142Yongnu: 206, ep142Donglai: 208, ep142Wudu: 213, ep142x6: 215,
     ep142Guangshi: 218, ep142Lushui: 221, ep142Jiangling: 223, ep142Qikou: 227 },

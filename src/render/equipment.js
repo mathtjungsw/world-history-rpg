@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  shingen:'frontier', tecumseh:'frontier', kimsimin:'frontier', weiqing:'frontier', gwonyul:'frontier',
   lijingTang:'frontier', bruce:'frontier', leonidas:'frontier',
   staufen:'frontier', kenshin:'frontier', zhangfei:'frontier', pompey:'frontier', alfred:'frontier',
   nader:'frontier', edwardI:'frontier', zizka:'frontier', marius:'frontier',
@@ -95,6 +96,7 @@ function arm(book,step,u,group,own,hero) {
   if(type==='musket'||type==='archer'){
     if(type==='musket' && (group==='regional'||group==='frontier'))return 'musket';
     if(group==='andes')return 'sling';
+    if(book==='weiqing' && own && type==='archer' && !hero)return 'cross';
     if(!own && type==='archer' && (book==='tipu'||(book==='uzunAq' && ['ep172Center','ep172x2'].includes(step))))return 'musket';
     if(!own && (book==='quangTrung'||book==='alaung'))return 'musket';
     if(!own && portugueseGunners.has(step))return 'musket';
@@ -141,7 +143,8 @@ export function equipment(campaign,step,u,own){
   if(!weapon)return null;
   const nation=u.officer==='zieten'?'prussia':u.side;
   const napoleonic=lineBattles.has(book);
-  const label=group==='frontier' && weapon==='musket' ? '화승식 조총' :
+  const label=book==='tecumseh' && weapon==='musket' ? '장총' :
+    group==='frontier' && weapon==='musket' ? '화승식 조총' :
     group==='frontier' && u.type==='horsearcher' ? '말 위에서 쏘는 활' :
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect:effects[weapon],

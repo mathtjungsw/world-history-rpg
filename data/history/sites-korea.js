@@ -12,19 +12,15 @@ const noryang = {
 };
 const jinju = {
   name:'제1차 진주성 전투', aliases:['진주 대첩','진주성 대첩','진주 전투','임진왜란'],
-  loc:{lat:35.1880365,lon:128.0744779,label:'진주성 일대',source:encyves('진주전투')},
-  history:[1592,'1592년 음력 10월','진주성','진주목사',aks('진주전투','E0054918')]
+  loc:{lat:35.1880365,lon:128.0744779,label:'진주성 일대',source:encyves('진주전투')}
 };
 const haengju = {
   name:'행주 대첩', aliases:['행주산성 전투','행주 전투','임진왜란'],
-  loc:{lat:37.600083,lon:126.824786,label:'고양 행주산성 일대',source:encyves('행주산성')},
-  history:[1593,'1593년 음력 2월 12일','행주산성','전라도관찰사',aks('행주대첩','E0062859')]
+  loc:{lat:37.600083,lon:126.824786,label:'고양 행주산성 일대',source:encyves('행주산성')}
 };
 const doksan = {
   name:'독산성 전투', aliases:['독성산성 전투','임진왜란'],
-  loc:{lat:37.18237,lon:127.02061,label:'오산 독산성 일대',source:['Mapcarta · 독산성 (OpenStreetMap)','https://mapcarta.com/N8558568138']},
-  history:[null,'1592년 음력 12월 북상 이후','수원 독성산성 일대','전라도관찰사',
-    ['국사편찬위원회 우리역사넷 · 권율','https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_n301100']]
+  loc:{lat:37.18237,lon:127.02061,label:'오산 독산성 일대',source:['Mapcarta · 독산성 (OpenStreetMap)','https://mapcarta.com/N8558568138']}
 };
 const hwangsan = {name:'황산벌 전투',aliases:['황산벌 싸움','황산 전투']};
 const ansi = {name:'안시성 전투',aliases:['안시성 공방전','안시성 포위전','고구려 당 전쟁']};
@@ -79,11 +75,19 @@ export const koreaSites = {
     history:[1598,'1598년 음력 10월','사천 선진리성','일본군 수비 지휘',aks('사천 선진리성','E0026014')]
   },
   'kimsimin/ksJin':jinju,
+  'kimsimin/ksShield':jinju,
+  'kimsimin/ksNight':jinju,
+  'kimsimin/ksTower':jinju,
   'kimsimin/ksLast':jinju,
   'gwonyul/gyDok':doksan,
+  'gwonyul/gySortie':doksan,
   'gwonyul/gyTrail':doksan,
   'gwonyul/gyWood':haengju,
+  'gwonyul/gyHigh':haengju,
+  'gwonyul/gyInner':haengju,
   'gwonyul/gyFire':haengju,
+  'gwonyul/gyAsh':haengju,
+  'gwonyul/gyStones':haengju,
   'sinrip/ep137x2':{
     name:'탄금대 전투',aliases:['충주 전투','충주 탄금대 전투','임진왜란'],
     loc:{lat:36.988586,lon:127.897982,label:'충주 탄금대 일대',source:heritage('사세충렬문')}
