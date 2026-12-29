@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkGuests, guestSeed } from '../tools/check-guests.mjs';
 import { test } from 'node:test';
 import { sampleBattle } from '../data/battles/sample.js';
 import { baideng } from '../data/battles/baideng.js';
@@ -32,7 +33,7 @@ import { decide, nextToAct } from '../src/ai/decide.js';
 import { attack, canAct, endTurn, moveUnit, useTactic, wait } from '../src/battle/actions.js';
 import { checkBonus, describeReport, startEvents } from '../src/battle/events.js';
 import { createBattle, getUnit } from '../src/battle/state.js';
-import { asMine, guestsIn, musterOf, pickedIn, recommended, withGuests } from '../src/battle/muster.js';
+import { asMine, musterOf, pickedIn, recommended, withGuests } from '../src/battle/muster.js';
 import { createCollection } from '../src/collection.js';
 import { PORTRAITS } from '../src/art/portraits.js';
 import { SCENES } from '../src/art/scenes.js';
@@ -466,44 +467,18 @@ test('자마: 셋째 턴에 적의 기병이 돌아온다', () => {
   assert.equal(getUnit(waitUntil(zama, 3), 'masinissa').ai, 'advance');
 });
 
-test('내 장수: 모든 열전의 모든 전투에 키운 레벨 그대로 데려갈 수 있고, 그 전투의 적은 데려갈 수 없다', () => {
-  // 주인공이 많아졌을 때도 되도록 이름 있는 장수를 모두 가진 것으로 해 본다.
-  const everyone = Object.keys(officers).filter((id) => !officers[id].soldier && officers[id].growth);
-  const owned = Object.fromEntries(everyone.map((id) => [id, { level: 900, exp: 30 }]));
-  for (const data of battles) {
-    const joined = withGuests(data, officers, owned);
-    const { choose, min } = musterOf(joined, officers);
-    const guests = choose.filter(({ guest }) => guest).map(({ officer }) => officer);
-    assert.ok(guests.length >= min, data.title);
-    const foes = data.units.filter(({ side }) => side !== data.sides[0]).map(({ officer }) => officer);
-    assert.ok(guests.every((id) => !foes.includes(id)), data.title);
-    // 모든 장수가 한 번씩 나가게 min명씩 묶어서 데려간다. 마지막 묶음이 모자라면 앞에서 채운다.
-    for (let at = 0; at < guests.length; at += min) {
-      const group = guests.slice(at, at + min);
-      const picked = [...group, ...guests.slice(0, min - group.length)];
-      const state = createBattle(joined, officers, owned, picked);
-      for (const id of picked) assert.ok(getUnit(state, id).level === 900 && getUnit(state, id).exp === 30, `${data.title} ${id}`);
-      assert.equal(pickedIn(joined, officers, state).sort().join(), [...picked].sort().join());
+test('내 장수: 초빙 후보 전수와 몬테카를로 표본의 레벨·경험치·저장 복원', t => {
+  const owned = Object.fromEntries(books.map(({ id }) => [id, { level: 1, exp: 0 }]));
+  let sorties = 0;
+  for (const book of books) {
+    for (const {id,battle:data} of [...everyStep(book),...(book.exercises ?? [])]) {
+      if (!data) continue;
+      const extended = withGuests(data,officers,owned);
+      sorties += checkGuests({key:book.id+'/'+id,data,extended,officers,owned});
     }
-    assert.deepEqual(recommended(joined, officers), recommended(data, officers), '추천은 그 열전의 장수로 한다');
   }
   assert.equal(withGuests(sampleBattle, officers, owned), sampleBattle);
-});
-
-test('내 장수: 얻은 장수는 레벨 1부터 싸우고, 전투의 하한 레벨로 올려 주지 않는다', () => {
-  const owned = Object.fromEntries(books.map(({ id }) => [id, { level: 1, exp: 0 }]));
-  for (const data of battles) {
-    const joined = withGuests(data, officers, owned);
-    const guests = Object.keys(guestsIn(joined, owned));
-    const { max } = musterOf(joined, officers);
-    if (!guests.length || !max) continue;
-    const rest = recommended(data, officers).slice(0, max - 1);
-    const state = createBattle(joined, officers, owned, [guests[0], ...rest]);
-    assert.equal(getUnit(state, guests[0]).level, 1, `${data.title} ${guests[0]}`);
-    // 그 열전의 장수는 내 장수의 레벨을 따르지 않는다.
-    const native = [...data.units, ...data.muster.choose].map(({ officer }) => officer);
-    assert.ok(guests.every((id) => !native.includes(id)), data.title);
-  }
+  t.diagnostic('GUEST_SEED='+guestSeed+' 초빙 표본 '+sorties+'건');
 });
 
 test('전투 골라 하기: 주인공은 키운 레벨로, 다른 장수는 그 전투의 레벨로 싸운다', () => {

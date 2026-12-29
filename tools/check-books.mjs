@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkGuests, guestSeed, sampleSize } from './check-guests.mjs';
 import { chronicles } from '../data/chronicles.js';
 import { eventInfo, lifespan, noBirth } from '../src/history-time.js';
 import { officers } from '../data/officers.js';
@@ -120,24 +121,7 @@ for(const book of books) {
     const extended=withGuests(data,officers,owned);
     const fresh=createBattle(extended,officers,roster,picked);
     assert.ok(usableBattle(JSON.parse(JSON.stringify(state)),fresh),'추천 편성 저장 복원');
-    const guests=(extended.muster?.choose??[]).filter(o=>o.guest).map(o=>o.officer);
-    const native=new Set([...data.units,...(data.muster?.choose??[])].map(o=>o.officer));
-    const expected=Object.keys(owned).filter(key=>!native.has(key));
-    if(data.muster) assert.deepEqual(guests,expected,'기본 장수와 영입 후보 구분');
-    const width=picked.length;
-    for(let i=0;width && i<guests.length;i+=width) {
-      const batch=guests.slice(i,i+(allGuests?width:1));
-      const team=[...batch,...picked.slice(batch.length)];
-      const levels=Object.fromEntries(batch.map(key=>[key,{level:23,exp:17}]));
-      const mixed=createBattle(extended,officers,{...roster,...levels},team);
-      assert.deepEqual(pickedIn(extended,officers,mixed).sort(),team.sort(),'영입 장수 편성 복원');
-      for(const key of batch) {
-        const unit=mixed.units.find(u=>u.officer===key);
-        assert.ok(unit?.side===data.sides[0] && unit.level===23 && unit.exp===17,'영입 성장 '+key);
-        guestSorties++;
-      }
-      if(!allGuests) break;
-    }
+    guestSorties+=checkGuests({key:id+'/'+step.id,data,extended,officers,owned,roster,all:allGuests});
     const fixed=new Set(data.units.map(u=>u.id??u.officer));
     const ids=new Set([...fixed,...(data.muster?.choose??[]).map(u=>u.officer)]);
     if(data.muster) unique(data.muster.choose.map(o=>o.officer));
@@ -160,5 +144,5 @@ for(const book of books) {
     checkBonus(state,data);
   });
 }
-console.log({books:books.length,stories,fights,replays,events,lines,guestSorties,formations,errors:errors.length});
+console.log({books:books.length,stories,fights,replays,events,lines,guestSeed,guestLimit:allGuests?'all':sampleSize,guestSorties,formations,errors:errors.length});
 if(errors.length){console.error(errors.join('\n'));process.exitCode=1;}
