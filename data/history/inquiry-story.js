@@ -1,3 +1,4 @@
+import { group32Stories } from './group32.js';
 import { murongkeStoryInquiry } from './group-murongke.js';
 import { eighteenthStories } from './group18.js';
 import { seventeenthStories } from './group17.js';
@@ -37,7 +38,7 @@ import { ghoridStoryInquiry } from './group-ghorid.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
-  ...seventhStories, ...eighthStories, ...eighteenthStories, ...seventeenthStories, ...sixteenthStories, ...fifteenthStories, ...fourteenthStories, ...thirteenthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
+  ...seventhStories, ...eighthStories, ...group32Stories, ...eighteenthStories, ...seventeenthStories, ...sixteenthStories, ...fifteenthStories, ...fourteenthStories, ...thirteenthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
   ...fourthStories,
   ...thirdStories,
   ...secondStories,

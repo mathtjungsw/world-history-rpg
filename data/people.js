@@ -1449,7 +1449,7 @@ export const people = {
   langJohn: { name: '변호사 존 랭', side: 'raj' },
   skeneA: { name: '스킨 대위', side: 'raj' },
   erskineW: { name: '어스킨 판무관', side: 'raj' },
-  martinT: { name: '살아남은 마틴', side: 'raj' },
+  martinT: { name: '마틴', side: 'raj' },
   sadashivRao: { name: '사다시브 라오', side: 'orchha' },
   kashinathH: { name: '카시나트 하리', side: 'jhansi' },
   gangadharBhaiya: { name: '강가다르 바이야', side: 'jhansi' },

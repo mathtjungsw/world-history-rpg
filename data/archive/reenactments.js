@@ -3,7 +3,9 @@ import { adapted, commentary, disputed, fiction, record } from '../stories/lines
 // 본편에서는 주인공이 했던 일을 읽고, 기존 전투는 같은 ID의 별도 재현으로 보존한다.
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
+import { group32Archives } from '../history/group32.js';
 const accounts = {
+  ...group32Archives,
   lvbu:{
     lbHao:['가상 재현','하내 말씨였다',[
       commentary('삼국지 권7 여포전 주석 · 영웅기',null,'여포는 아내와 함께 담을 뚫고 빠져나와 고순의 군영으로 달려갔다. 고순이 반란을 일으킨 자를 가려낼 실마리가 있느냐고 물었다.',{scene:'night'}),

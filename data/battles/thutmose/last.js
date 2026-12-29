@@ -29,7 +29,7 @@ export const nuges = fight('다시 찾은 누게스', 'canaan', `
 });
 
 // 39년, 열네 번째 원정의 길목. 사막의 유목민
-export const negeb = fight('네게브의 샤수', 'shasu', `
+export const negeb = fight('사막길의 샤수', 'shasu', `
   mm....m....mmm
   m......f....mm
   ..f..........m
@@ -47,7 +47,7 @@ export const negeb = fight('네게브의 샤수', 'shasu', `
   turns: [
     [1, [], A(null, '재위 39년. 왕은 레테누로 가는 길에 먼저 샤수의 무리를 쳤다. 국경의 북동쪽을 자주 넘보던 사막의 유목민이다.'), G('amenemheb')('저들은 성이 없습니다. 바위 뒤에서 쏘고 달아납니다. 길잡이부터 잡아야 우두머리의 자리가 드러납니다.')],
     [3, [come('infantry-2', 'infantry-3')], X('shasuScout', '물이 어디 있는지 아는 것은 우리뿐이다. 더 따라오면 목이 마를 텐데.')],
-    [6, [weaken(0.86, 'shasuChief', 'spear-1', 'spear-2')], M('amenemheb', '네게브의 땅에서 아시아인 셋을 산 채로 붙잡아 왔습니다.')],
+    [6, [weaken(0.86, 'shasuChief', 'spear-1', 'spear-2')], X('amenemheb', '네게브에서 사람 셋을 붙잡던 날도 저런 먼지가 일었습니다. 바람을 등지고 돌겠습니다.')],
     [9, [startle('shasu')], X('shasuChief', '사막은 비석을 기억하지 않는다. 우리는 봄에 다시 올 것이다.')],
   ],
 });
@@ -122,8 +122,8 @@ export const mareOfKadesh = fight('암말 한 마리', 'kadesh', `
   size: [6, 8], spots: [[1, 4], [2, 5], [1, 6], [2, 7], [1, 7], [2, 4], [3, 5]], choose: 'pekhsukher nehiK thutyG yamunedjeh minmoseB sennefer intefH nebamunD amenmoseC dediM',
   win: 'kadeshKing', bonus: 13,
   turns: [
-    [1, [], M(null, '카데시의 왕이 암말 한 마리를 군대 앞에 풀어놓았다. 이집트 전차의 수말들이 고삐를 물고 날뛰기 시작했다.'), G('amenemheb')('말들이 저것을 따라가면 줄이 끊깁니다. 제가 내려서 뒤쫓겠습니다. 자리를 지켜 주십시오!')],
-    [3, [come('spear-2', 'chariot-3', 'infantry-2')], M('amenemheb', '나는 칼을 들고 전차에서 뛰어내려 발로 뒤쫓았습니다. 그 배를 가르고, 꼬리를 잘라 왕 앞에 놓았습니다.'), X('thutmose', '스무 해 싸움에 별것을 다 받는구나. 잘했다. 줄을 바로 세워라!')],
+    [1, [], M(null, '카데시의 군주가 암말을 한 마리 풀었다. 그 말이 군대 사이로 뛰어들었다.'), G('amenemheb')('말들이 저것을 따라가면 줄이 끊깁니다. 제가 내려서 뒤쫓겠습니다. 자리를 지켜 주십시오!')],
+    [3, [come('spear-2', 'chariot-3', 'infantry-2')], M('amenemheb', '나는 칼을 들고 달려가 암말을 쓰러뜨리고, 잘라 낸 꼬리를 왕 앞에 놓았습니다.'), X('thutmose', '스무 해 싸움에 별것을 다 받는구나. 잘했다. 줄을 바로 세워라!')],
     [6, [weaken(0.86, 'naharinChief', 'chariot-1', 'chariot-2')], X('kadeshKing', '메기도에서 여기까지 스무 해다. 너도 나도 많이 늙었구나.')],
     [9, [startle('kadesh'), weaken(0.84, 'kadeshKing')], H(null, '꾀가 어그러지자 카데시의 군사는 성벽 안으로 물러났다. 포위의 줄이 천천히 조여들었다.')],
   ],
@@ -151,6 +151,6 @@ export const wallOfKadesh = fight('카데시가 새로 쌓은 벽', 'kadesh', `
     [1, [], M(null, '왕은 군대의 모든 용감한 자를 뽑아, 카데시가 새로 쌓은 벽을 처음으로 뚫게 하였다.'), G('amenemheb')('제가 맨 앞에 서겠습니다. 문을 연 다음에 들어오십시오. 이 벽 뒤에 스무 해가 있습니다.')],
     [4, [come('infantry-2', 'spear-1')], X('kadeshGate', '막아라! 이 문이 열리면 북쪽 땅에 남는 문이 없다!')],
     [7, [weaken(0.86, 'kadeshGate', 'naharinChief')], M('amenemheb', '벽을 뚫은 것은 나였습니다. 모든 용감한 자 가운데 첫 번째였고, 나보다 앞선 사람은 없었습니다.')],
-    [10, [startle('kadesh'), weaken(0.82, 'kadeshKing')], A(null, '카데시 안에는 나하린에서 온 원군과 그 말들이 있었다. 그들도 모두 붙잡혔다.')],
+    [10, [startle('kadesh'), weaken(0.82, 'kadeshKing')], A(null, '카데시 땅에서 잡은 포로 중에는 나하린에서 온 원군도 있었다.')],
   ],
 });

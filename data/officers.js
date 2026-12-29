@@ -10198,7 +10198,7 @@ export const officers = {
   herenkeruChief: { name: '헤렌케루의 우두머리', type: 'archer', troops: 910, attack: 88, defense: 77, intellect: 68, tactics: {}, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
   tunipGarrison: { name: '튜니프 수비대장', type: 'infantry', troops: 1110, attack: 89, defense: 87, intellect: 64, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   portChief: { name: '바닷가 도시의 우두머리', type: 'archer', troops: 900, attack: 86, defense: 78, intellect: 70, tactics: {}, growth: { troops: 45, attack: 3, defense: 2, intellect: 1 } },
-  arvadKing: { name: '아르바드의 왕', type: 'spear', troops: 1080, attack: 87, defense: 87, intellect: 74, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
+  arvadKing: { name: '아르다타의 왕', type: 'spear', troops: 1080, attack: 87, defense: 87, intellect: 74, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
   simyraChief: { name: '시미라의 우두머리', type: 'infantry', troops: 1090, attack: 87, defense: 86, intellect: 70, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   ullazaChief: { name: '울라자의 우두머리', type: 'infantry', troops: 1080, attack: 86, defense: 85, intellect: 62, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   tunipPrince: { name: '튜니프의 왕자', type: 'chariot', troops: 940, attack: 90, defense: 77, intellect: 78, tactics: { confuse: 1 }, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },

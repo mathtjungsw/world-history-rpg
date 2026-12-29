@@ -33,7 +33,8 @@ export function musterOf(data, officers) {
 
 // 옛 기본 후보가 새 버전에서는 초빙 대상일 수 있다. 초빙 명단을 붙이기 전에 원래 후보와 적 레벨을 복원한다.
 export function lineupForSave(data, saved) {
-  if (data.priorField && saved?.start && !saved.fieldVersion) data = data.priorField;
+  // 첫 개편 이전, 첫 개편, 재조정 뒤의 시작 병력을 각각 구분한다.
+  while (data.priorField && saved?.start && (saved.fieldVersion ?? 0) < data.fieldVersion) data = data.priorField;
   // H13 전에 시작한 전투는 도중에 지도·임무·출전 조건이 바뀌지 않는다.
   if (data.priorRoute && saved?.start && !saved.route && !saved.routeLevels) data = data.priorRoute;
   if (!Array.isArray(saved?.start) || saved.formationVersion || !(data.muster?.former || data.formerUnits)) return data;

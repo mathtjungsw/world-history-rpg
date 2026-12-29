@@ -21,7 +21,7 @@ export const aruna = fight('아루나의 좁은 길', 'kadesh', `
   turns: [
     [1, [], A(null, '이집트군의 뒤쪽은 아직 아루나에 있고, 앞쪽은 골짜기로 나왔다. 왕은 군사들의 맨 앞에서 걸으며 한 걸음 한 걸음 길을 보였다.'), G('tjaneni')('길이 좁아 앞뒤로 늘어섰습니다. 전차는 숲과 바위에 들어가지 못하니, 가운데 트인 길로 모시겠습니다.')],
     [3, [come('spear-1', 'archer-1')], X('arunaG', '정말로 이 길로 왔단 말인가? 큰길 둘을 두고, 여기로?')],
-    [5, [weaken(0.88, 'arunaG', 'spear-1', 'spear-2')], A(null, '적은 남쪽 큰길과 북쪽 큰길을 지키느라, 가운데 산길에는 얼마 남기지 않았다.')],
+    [5, [weaken(0.88, 'arunaG', 'spear-1', 'spear-2')], X('arunaG', '큰길에 보낸 자들을 불러라! 왕의 전차가 이 길로 빠져나가기 전에!')],
     [7, [startle('kadesh')], A(null, '장수들이 왕에게 청했다. “우리 주인께서는 부디 이번만은 저희 말을 들으시어, 뒤따르는 군사를 기다려 주소서.” 왕은 골짜기 어귀에 앉아 마지막 사람이 나올 때까지 기다렸다.')],
   ],
 });
@@ -45,6 +45,7 @@ export const megiddoField = fight('메기도, 호박금 전차', 'kadesh', `
   win: 'kadeshKing megiddoKing', bonus: 13,
   turns: [
     [1, [], A(null, '왕은 호박금 전차에 올라 빛나는 무기를 갖추었다. 군사의 남쪽 날개는 키나 시내 남쪽 언덕에, 북쪽 날개는 메기도 북서쪽에 섰고, 왕은 그 한가운데에 있었다.'), G('thutyG')('금은으로 꾸민 전차가 셀 수 없이 많습니다. 하지만 저들은 우두머리만 삼백이 넘는 군대입니다. 한곳이 무너지면 모두 흩어질 것입니다.')],
+    [2, [weaken(0.90, 'chariot-1', 'chariot-2')], X('thutmose', '양쪽 날개에 깃발을 보여라. 내 전차가 가운데서 움직이면 함께 꺾어 적 전차의 옆을 치도록!')],
     [3, [come('spear-1', 'chariot-3')], X('kadeshKing', '여인의 그늘에 스무 해를 숨어 있던 자가 아니냐. 오늘 다시 그늘로 돌려보내 주마.')],
     [6, [startle('kadesh'), weaken(0.86, 'megiddoKing', 'taanachKing')], A(null, '왕이 앞장서서 힘차게 밀고 들어가는 것을 보자, 적은 두려움에 얼굴을 돌리고 메기도로 달아났다.')],
     [9, [weaken(0.84, 'kadeshKing')], A(null, '그들은 말과 금은 전차를 버렸다. 성문은 이미 닫혀 있어, 성 안의 사람들이 옷을 내려 끌어올렸다.')],
@@ -97,9 +98,9 @@ export const threeCities = fight('레바논 기슭의 세 도시', 'canaan', `
   size: [5, 7], spots: [[1, 5], [2, 6], [3, 6], [2, 5], [1, 7], [0, 6]], choose: 'pekhsukher nehiK thutyG yamunedjeh dediM montuiywy tjaneni sennefer nebamunD',
   win: 'yenoamChief nugesChief herenkeruChief',
   turns: [
-    [1, [], A(null, '왕은 내친걸음에 북쪽으로 나아갔다. 예노암과 누게스, 헤렌케루. 카데시 왕의 것이던 세 도시가 레바논 남쪽 기슭에 있었다.'), G('amenmoseC')('세 성이 서로 떨어져 있습니다. 가까운 예노암부터 하나씩 치시지요. 한꺼번에 달려들면 우리가 에워싸입니다.')],
+    [1, [], A(null, '메기도 뒤에 적힌 물목에 세 도시 이름이 보인다. 예노암, 누게스, 헤렌케루다.'), G('amenmoseC')('세 성이 서로 떨어져 있습니다. 가까운 예노암부터 하나씩 치시지요. 한꺼번에 달려들면 우리가 에워싸입니다.')],
     [4, [come('chariot-1', 'spear-2')], X('herenkeruChief', '카데시의 왕께서 곧 오신다! 그때까지만 버텨라!')],
-    [8, [weaken(0.86, 'herenkeruChief', 'nugesChief')], A(null, '카데시 왕은 이미 북쪽으로 멀리 달아난 뒤였다. 아무도 오지 않았다.')],
-    [11, [startle('canaan'), weaken(0.84, 'herenkeruChief')], H(null, '왕은 이곳에 요새를 짓고 “야만인의 땅을 묶는 투트모세”라 불렀다. 카데시가 두 산줄기 사이로 내려오는 길을 막은 것이다.')],
+    [8, [weaken(0.86, 'herenkeruChief', 'nugesChief')], X('amenmoseC', '먼지가 일지 않습니다. 저들이 기다리는 전차는 아직 멀었습니다.')],
+    [11, [startle('canaan'), weaken(0.84, 'herenkeruChief')], X('thutmose', '북쪽 길을 열고 남쪽으로 전령을 보내거라. 신전에 약속한 밭이 얼마나 되는지 재야겠다.')],
   ],
 });

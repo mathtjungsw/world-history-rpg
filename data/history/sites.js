@@ -22,6 +22,19 @@ import { trinringSites } from './group-trinring.js';
 import { ghoridSites } from './group-ghorid.js';
 
 // 같은 전투의 이명은 함께 찾되 시기나 국면이 다른 포위는 별개 항목으로 둔다.
+const group32Sites={
+  'thutmose/megiddoField':{name:'메기도의 새벽',aliases:['메기도 전투','메깃도','투트모세 3세','두트모세 3세','전차']},
+  'thutmose/aruna':{name:'마지막 말이 나올 때까지',aliases:['아루나의 좁은 길','메기도 진군']},
+  'thutmose/niy':{name:'두 바위 사이의 사냥',aliases:['니이의 코끼리','아메넴하브']},
+  'thutmose/arvad':{name:'아르다타의 과수원',aliases:['아르바드','아르다타']},
+  'lakshmibai/streetByStreet':{name:'집에서 집으로',aliases:['잔시 공방전','잔시의 라니']},
+  'guanyiwu/juRoad':{name:'거나라에서 오는 길',aliases:['관포지교','포숙아','공자 소백','띠고리']},
+  'guanyiwu/xingStandoff':{name:'진을 거두라는 명령',aliases:['소릉의 맹약','형 땅에 멈춘 군대']},
+  'cyrus/pteriaDusk':{name:'프테리아의 해 질 녘',aliases:['크로이소스','리디아']},
+  'cyrus/riverBed':{name:'성으로 들어간 두 갈래 길',aliases:['바빌론 입성','우그바루','강바닥으로 난 길']},
+  'chandragupta/guardedRear':{name:'등 뒤에 남겨 둔 군대',aliases:['마가다','난다 정복','차나키야']},
+  'chandragupta/twoKings':{name:'두 왕의 벌판',aliases:['셀레우코스','마우리아']},
+};
 const eighteenthSites={
   'staufen/fbLeg':{name:'레냐노의 사라진 깃발',aliases:['레냐노 전투','롬바르디아 동맹','군기 수레']},
   'kenshin/ukFour':{name:'하치만바라의 아침',aliases:['제4차 가와나카지마 전투','하치만바라','다케다 신겐']},
@@ -796,7 +809,7 @@ const eighthSites={
   'uzunAq/ep172x2':{name:'오틀루크벨리 전투',aliases:['오틀룩벨리의 언덕','오틀룩벨리','Otlukbeli']}
 };
 
-export const sites = { ...murongkeSites, ...ghoridSites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
+export const sites = { ...murongkeSites, ...ghoridSites, ...group32Sites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
 
 // 도입이 해당 임무와 같은 사건 자료를 쓰는 경우에만 위치를 공유한다.
 export function siteFor(book,step) {

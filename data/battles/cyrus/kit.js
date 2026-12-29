@@ -1,5 +1,5 @@
 import { officers } from '../../officers.js';
-import { fiction } from '../../stories/lines.js';
+import { disputed, fiction } from '../../stories/lines.js';
 import { alive, beat, come, fall, foes, own, pick, startle, weaken, within } from '../army.js';
 import { adapted, guideBy, record } from '../lines.js';
 
@@ -9,10 +9,10 @@ export { come, startle, weaken };
 // 대사의 출처. 뜻을 줄여 옮겼다. 크테시아스의 책은 사라져 뒷사람의 요약으로 전하고, 『키루스의 교육』은 크세노폰이 역사에 지어낸 이야기를 섞어 쓴 책이라 소설로 적는다.
 const book = (name) => (by, text) => record(name, by, text);
 export const H = book('헤로도토스 역사');
-export const C = book('크테시아스 페르시아 역사');
-export const N = book('다마스쿠스의 니콜라오스');
+export const C = (by, text) => disputed('크테시아스 페르시아 역사', by, text);
+export const N = (by, text) => disputed('다마스쿠스의 니콜라오스 단편 66', by, text);
 export const B = book('나보니도스 연대기');
-export const P = book('폴리아이노스 전략');
+export const P = (by, text) => disputed('플루타르코스 여성의 덕행 5', by, text);
 export const E = (by, text) => fiction('키루스의 교육', by, text);
 export const X = adapted;
 export const G = guideBy('cyrus');
@@ -30,7 +30,7 @@ function listed(ids) {
 // side: 적. me: [장수, x, y]의 목록이고 첫째는 키루스다.
 // win: 물리칠 적장의 목록, { hold: 턴 }
 // bonus: 턴 수를 적으면 그 안에 승리, 없으면 장수 전원 생존. turns: [턴, 효과 목록, ...대사]
-export function fight(title, side, map, { me, foe, size, spots, choose, win, bonus, turns, names, ...more }) {
+export function fight(title, side, map, { me, foe, size, spots, choose, win, bonus, turns, names, moments = {}, ...more }) {
   const lead = 'cyrus';
   const mine = 'persia';
   const targets = typeof win === 'string' ? win.split(' ') : null;
@@ -45,7 +45,7 @@ export function fight(title, side, map, { me, foe, size, spots, choose, win, bon
     win: targets ? beat(...targets) : [{ type: 'after', turn: win.hold }, { type: 'rout', side }],
     lose: fall(lead),
     bonus: bonus ? within(bonus) : alive(mine),
-    turns: turns.map(([turn, effects, ...talk]) => ({ turn, ...(effects.length && { effects }), ...(talk.length && { talk }) })),
+    turns: turns.map(([turn, effects, ...talk]) => ({ turn, ...moments[turn], ...(effects.length && { effects }), ...(talk.length && { talk }) })),
     focus: lead,
     ...more,
   };

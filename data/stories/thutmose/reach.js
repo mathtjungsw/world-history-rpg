@@ -1,17 +1,18 @@
-import { adapted, record } from '../lines.js';
+import { events } from '../../history/group32-thutmose.js';
+import { adapted, commentary, fiction, record } from '../lines.js';
 
 // 재위 24년부터 35년 무렵까지. 메기도 다음의 원정과 유프라테스강.
 const from = (name) => (by, text, more) => record(name, by, text, more);
 const A = from('투트모세 3세 연대기');
 const M = from('아메넴하브의 전기');
 const B = from('게벨 바르칼 비');
-const H = from('브레스티드, 이집트의 역사');
+const H = (by, text, more) => commentary('브레스티드, 이집트의 역사', by, text, more);
 const X = adapted;
-const T = from('오늘의 연구');
+const T = (by, text, more) => commentary('사건과 사료 해설', by, text, more);
 
 export const blueStone = [
-  A(null, '재위 24년. 왕은 두 번째 원정에서 싸우지 않고 레테누의 땅을 돌았다. 우두머리들이 길가에 나와 선물을 바쳤다.', { scene: 'lapisGift' }),
-  A('assurE', '아시리아의 왕께서 보내신 것입니다. 진짜 청금석 큰 덩이 하나, 작은 것 둘, 그리고 바빌론의 청금석입니다.'),
+  A(null, '재위 24년, 레테누에서 온 물품과 함께 아수르가 보낸 푸른 돌이 장부에 올랐다. 이 해의 교전 기록은 남아 있지 않다.', { scene: 'lapisGift' }),
+  X('assurE', '아시리아의 왕께서 보내신 것입니다. 진짜 청금석 큰 덩이 하나, 작은 것 둘, 그리고 바빌론의 청금석입니다.'),
   X('thutmose', '아시리아는 어디쯤인가?'),
   X('assurE', '나하린의 강을 건너, 그다음 강까지 가셔야 합니다. 저희 왕께서는 미탄니의 왕을 좋아하지 않으십니다.', {
     choices: [
@@ -23,7 +24,7 @@ export const blueStone = [
 ];
 
 export const stoneGarden = [
-  A(null, '재위 25년, 세 번째 원정. 왕은 싸움 대신 풀과 나무를 거두었다. 레테누에서 본 모든 식물과 새를 카르나크의 작은 방 벽에 새기게 했다.', { scene: 'stoneGarden' }),
+  record('카르나크의 동식물 부조', null, '재위 25년. 왕이 레테누에서 가져왔다는 식물과 새들의 모습이 카르나크의 한 방에 새겨졌다.', { scene: 'stoneGarden' }),
   X('puyemreA', '이 꽃은 잎이 몇 장이었습니까? 서기는 일곱이라 하고, 정원사는 여섯이라 합니다.'),
   X('thutmose', '일곱이다. 내가 세었다.', {
     choices: [
@@ -31,7 +32,7 @@ export const stoneGarden = [
       { text: '“뿔 넷 달린 송아지도 보았다. 새겨라.”', reply: [X('puyemreA', '사람들이 믿지 않을 텐데요. …보신 대로 하겠습니다.')] },
     ],
   }),
-  A('thutmose', '태양신이 나를 사랑하는 것처럼 맹세한다. 이것은 모두 참이다. 여기에 지어낸 것은 없다.'),
+  record('카르나크의 동식물 부조', 'thutmose', '태양신이 나를 사랑하는 것처럼 맹세한다. 이것은 모두 참이다. 여기에 지어낸 것은 없다.'),
   T(null, '이 방은 지금도 “식물원”이라 불린다. 어떤 것은 무슨 식물인지 알아볼 수 있고, 어떤 것은 아직도 알 수 없다.'),
 ];
 
@@ -57,7 +58,7 @@ export const drunkArmy = [
       { text: '포도주를 한 모금 마셔 본다', reply: [X('thutmose', '…이래서 못 오는 것이로군. 배에 실어라. 테베에도 가져가자.')] },
     ],
   }),
-  H(null, '왕의 연대기에 군대가 취했다는 말까지 적은 것은 드문 일이다. 기록한 서기가 정직했거나, 그도 취해 있었을 것이다.'),
+  H(null, '연대기는 이 날을 이집트의 축제에 비겼다. 그렇게 많은 포도주를 빚고 과일을 기른 이들의 이야기는 싣지 않았다.'),
   X(null, '성 밖에서는 과수원을 잃은 사람들이 그루터기를 바라보고 있었다. 나무가 다시 열매를 맺기까지는 여러 해가 걸린다.'),
 ];
 
@@ -79,15 +80,16 @@ export const hostageSchool = [
   X('hostageBoy', '선생님, 우리 집 말로 쓰면 안 돼요? 이 새 그림은 다리가 너무 많아요.'),
   X('tunipPrince', '나는 울라자에서 잡혀 왔다. 배우지 않겠다. 글자를 배우면 이집트 사람이 되는 것이다.'),
   X('thutmose', '배우지 않으면 내가 너희 아버지에게 무엇이라 써 보내는지 모를 텐데.', {
+    voice: ['현장', '고향의 후계자를 맡은 왕', '현지 지도자의 자녀를 데려온 제도에서 아이와 왕의 대화를 상상했다.', events.hostageSchool[4]],
     choices: [
       { text: '“집에 편지를 쓰게 해 주마.”', reply: [X('hostageBoy', '정말요? 그럼 새부터 다시 그릴게요. 아버지는 제가 울지 않는다고 하면 좋아하실 거예요.')] },
       { text: '“활쏘기도 가르쳐 주어라.”', reply: [X('tunipPrince', '…적에게 활을 가르치는 왕이라니. 이상한 사람이군요.')] },
     ],
   }),
-  H(null, '좋은 뜻만은 아니었다. 그들은 볼모였다. 그러나 여러 세대 뒤에도 시리아의 어떤 왕은 “할아버지를 멘케페르레께서 세워 주셨다”고 편지에 적었다.'),
+  H(null, '아버지를 이을 아이가 이집트에 머무는 동안 고향의 지배자는 그 아이의 앞날까지 걸고 왕과 협상해야 했다.'),
 ];
 
-const J = from('해리스 파피루스의 요파 이야기');
+const J = (by, text, more) => fiction('해리스 500 파피루스의 요파 이야기', by, text, more);
 export const joppaBaskets = [
   J(null, '이백 년쯤 뒤의 파피루스가 전하는 옛이야기다. 바닷가의 요파가 왕에게 등을 돌리자, 장군 제후티가 혼자 우두머리를 만나러 갔다.', { scene: 'joppaBaskets' }),
   J('thutyG', '내 아내와 아이들까지 데리고 그대에게 가겠소. 왕의 지팡이도 보여 드리리다.'),
@@ -98,7 +100,7 @@ export const joppaBaskets = [
       { text: '“다음에는 그런 이야기를 지어내지 마라.”', reply: [X('thutyG', '제가 지어낸 것이 아니라 뒷사람이 지어낼 것입니다.')] },
     ],
   }),
-  T(null, '이야기는 꾸민 것이지만 제후티는 정말 있던 장군이다. 왕이 그에게 내린 금 접시가 파리에 남아 있다. 트로이의 목마나 도적의 항아리 이야기보다 훨씬 오래되었다.'),
+  T(null, '제후티라는 이름은 왕에게 받은 금 접시에도 남아 있다. 그 이름을 담은 그릇과 수백 개의 바구니가 등장하는 설화는 서로 다른 증거다.'),
 ];
 
 export const boatsOnCarts = [
@@ -126,7 +128,7 @@ export const twoStones = [
 ];
 
 export const potterKing = [
-  H(null, '원정이 없는 겨울이면 왕은 테베의 작업장에 나타났다. 가끔 쉬는 시간에 손수 그릇의 모양을 그려 장인에게 건넸다.', { scene: 'vaseDesign' }),
+  X(null, '어느 겨울, 테베의 공방. 왕이 그릇 모양을 그려 장인에게 건넸다.', { scene: 'vaseDesign' }),
   X('menkheperreS', '이 그릇은… 폐하께서 직접 그리셨습니까? 손잡이가 염소 머리입니다.'),
   X('thutmose', '카르케미시에서 달아나던 것이 꼭 산염소 떼 같더군. 잊기 전에 그려 두었다.', {
     choices: [
@@ -134,11 +136,11 @@ export const potterKing = [
       { text: '“솔직히 말해 보아라. 어떤가?”', reply: [X('menkheperreS', '염소가… 조금 웃고 있습니다. 저는 마음에 듭니다.')] },
     ],
   }),
-  H(null, '멘케페르레세네브는 이 그릇들이 “왕이 몸소 생각해 낸 모양”이라고 적어 두었다. 카르나크의 벽에는 금 그릇의 그림이 줄지어 새겨졌다.'),
+  H(null, '카르나크의 봉헌문에는 왕이 직접 구상했다는 그릇들이 나온다. 염소가 웃는 손잡이와 공방의 대화는 상상한 것이다.'),
 ];
 
 export const vizierChair = [
-  H(null, '왕이 자리를 비운 여름마다 나라를 돌본 것은 재상이었다. 새 재상 레크미레가 자리에 오르던 날, 왕이 그에게 말했다.', { scene: 'vizierHall' }),
+  H(null, '북방으로 떠난 왕을 대신해 재상이 나라의 여러 일을 맡았다. 새 재상 레크미레가 자리에 오르던 날, 왕이 그에게 말했다.', { scene: 'vizierHall' }),
   record('레크미레 무덤의 재상 임명문', 'thutmose', '재상의 자리를 보라. 그것은 달지 않다. 쓰다. 아는 사람을 모르는 사람처럼, 가까운 사람을 먼 사람처럼 대하라.'),
   X('farmerT', '세금 걷는 사람이 소 한 마리를 더 끌고 갔습니다. 전쟁에 쓴다고 했습니다. 저는 전쟁이 어디 있는지도 모릅니다.'),
   X('rekhmireV', '장부에는 한 마리라고 적혀 있군. 두 마리를 끌고 갔는데.', {

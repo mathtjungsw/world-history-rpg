@@ -305,6 +305,43 @@ export const THUTMOSE = {
     return p;
   },
   // 키나 시내의 밤. 성벽 위의 불과 파수꾼
+  // 골짜기를 다 나오지 못한 후위와 앞에서 멈춰 선 전차. 연대기의 행군을 재구성했다.
+  arunaPass() {
+    const p = clear();
+    p.paint(ellipse(57, 15, 7, 7), INK.cream, { tone: 1.5, edge: false });
+    ridge(p, INK.far, 35, 11, 8, 0.8);
+    ridge(p, INK.leaf, 43, 11, 2, 0.4);
+    earth(p, 43, INK.sand, 0.6);
+    const rock = (points, shade, seed) => p.paint(shape(points, { round: 0.35 }), INK.adobe, {
+      tone: shade, edge: false, detail: (x,y) => (cloud(x + y * 0.34, y * 0.65, 3, seed) - 0.5) * 1.5
+    });
+    const brush = (x, y, n) => {
+      for (let i=0; i<7; i++) {
+        p.paint(ellipse(x+n*(i-3)*0.52, y-n*(i%3), n, n*0.86), INK.leaf,
+          {tone: i%3-1.3, edge: false, detail: (a,b) => (noise(a,b,17)-0.5)*1.4});
+      }
+    };
+    rock([[0,1],[18,7],[22,18],[30,17],[37,29],[49,36],[50,44],[28,49],[13,61],[0,62]], -0.9, 1);
+    rock([[0,3],[15,8],[19,24],[27,18],[32,31],[39,34],[25,39],[13,54],[0,50]], 0.7, 2);
+    rock([[7,7],[18,16],[15,34],[9,38],[7,53],[0,54],[0,9]], -0.5, 7);
+    rock([[96,4],[80,12],[76,21],[66,24],[61,36],[54,39],[54,46],[72,55],[86,65],[96,65]], -1, 3);
+    rock([[96,4],[80,12],[82,28],[70,36],[76,42],[83,39],[91,57],[96,57]], 0.6, 4);
+    rock([[77,21],[66,25],[63,34],[69,32]], 1.2, 9);
+    for(const pos of [[7,6,3],[23,19,2],[35,32,1.6],[8,54,3],[24,49,1.7],[39,46,1],[67,25,1.4],[83,14,2.5],[75,47,2],[88,59,4]]) brush(...pos);
+    p.paint(shape([[51,43],[54,43],[39,55],[49,65],[96,78],[96,96],[50,96],[19,71],[26,53]]),INK.cream,
+      {tone:0.15,edge:false,detail:(x,y)=>(cloud(x,y*1.8,5,3)-0.5)*1.4});
+    for(const [x,y,k] of [[52,45,.19],[49,46,.22],[46,48,.25],[42,50,.29],[37,53,.33],[32,56,.38],[29,60,.46],[33,65,.54],[40,69,.63]]) {
+      p.paint(ellipse(x-2*k,y,7*k,k),INK.leather,{edge:false,tone:0.4});
+      soldier(p,x,y,k);
+    }
+    p.paint(ellipse(52,91,34,2.6),INK.leather,{edge:false,tone:-0.3});
+    chariot(p,49,91,1.24,{run:false,coat:INK.snow,riders:at=>{
+      king(p,...at(-9.4,-6),1.1,{look:-0.8,gold:true,left:[-8,-12],right:[6,-14]});
+    }});
+    soldier(p,16,90,1.15,{look:0.8});
+    brush(0,94,6); brush(12,97,3); brush(95,95,5);
+    return p;
+  },
   qinaCamp() {
     const p = starry(); ridge(p, INK.night, 40, 8, 3, 0.8); wall(p, 34, 12, INK.leather, { towers: [40, 56, 72], from: 32, to: 82, tone: -0.6 }); for (const x of [36, 44, 52, 60, 68, 78]) p.paint(ellipse(x, 30, 0.9, 1.5), INK.dawn, { tone: 2.6, edge: false });
     earth(p, 46, INK.grass, -1.4); p.paint(curve([[0, 62], [34, 58], [60, 64], [96, 58], [96, 64], [60, 70], [30, 64], [0, 68]]), INK.kemet, { tone: 0, detail: (x, y) => (Math.floor(y + Math.sin(x * 0.4)) % 3 === 0 ? 1 : 0) });

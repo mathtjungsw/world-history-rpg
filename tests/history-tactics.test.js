@@ -12,7 +12,8 @@ import { resumeBattle, usableBattle } from '../src/save.js';
 import { noteProgress, stalled, tryDetour } from '../src/battle/progress.js';
 import { decide } from '../src/ai/decide.js';
 
-const fields=new Map(chronicles.flatMap(b=>b.steps.filter(s=>s.battle).map(s=>[b.id+'/'+s.id,s.battle])));
+// 본편에서 별도 재현으로 분리된 전장에도 구판 저장이 남아 있다.
+const fields=new Map(chronicles.flatMap(b=>[...b.steps,...(b.exercises??[])].filter(s=>s.battle).map(s=>[b.id+'/'+s.id,s.battle])));
 const create=key=>createBattle(fields.get(key),officers);
 const saved=s=>JSON.parse(JSON.stringify(s));
 const event=(s,key,n)=>{s.turn=n;return startEvents(s,fields.get(key));};

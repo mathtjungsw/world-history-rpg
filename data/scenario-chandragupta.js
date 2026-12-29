@@ -5,8 +5,8 @@ import { indusFord, lastSatrap, twoKings } from './battles/chandragupta/west.js'
 import { antsRice, autumnMoon, changingRooms, drawnDrop, fallingGate, fiveHundredElephants, friendForFriend, grandsonStone, lakeSudarshana, oneCart, poisonMaiden, sealRing, twelveYears, unseenGuests, weaverFire, whiteHill, woodenCity } from './stories/chandragupta/king.js';
 import { almsHall, boyAndKing, boyCourt, buriedCoins, cattlePen, forestElephant, hotPorridge, lionTongue, lotusPond, moonCup, mountainPact, waxLion } from './stories/chandragupta/rise.js';
 
-// 찬드라굽타 편의 순서. 찬드라굽타가 직접 이끈 싸움만 전투로 만들었다.
-// 말라야케투의 군대가 싸움 없이 무너진 일과 자세한 기록이 없는 남쪽 정복은 이야기로 넘어간다.
+// 기존 순서와 ID를 유지한다. lastSatrap·indusFord는 공성 처리 뒤 본편 이야기와 별도 재현으로 나뉜다.
+// 난다 전쟁의 전승별 차이와 셀레우코스 원정의 각색 범위는 docs/chandragupta.md에 정리했다.
 export const steps = [
   { id: 'moonCup', name: '달을 마신 어머니', lines: moonCup },
   { id: 'cattlePen', name: '소 우리 앞의 항아리', lines: cattlePen },

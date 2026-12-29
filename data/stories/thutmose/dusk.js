@@ -1,14 +1,15 @@
-import { adapted, record } from '../lines.js';
+import { events } from '../../history/group32-thutmose.js';
+import { adapted, commentary, record } from '../lines.js';
 
 // 재위 42년 뒤. 마지막 열두 해와 그 뒤의 이야기.
 const from = (name) => (by, text, more) => record(name, by, text, more);
 const M = from('아메넴하브의 전기');
-const H = from('브레스티드, 이집트의 역사');
+const H = (by, text, more) => commentary('브레스티드, 이집트의 역사', by, text, more);
 const X = adapted;
-const T = from('오늘의 연구');
+const T = (by, text, more) => commentary('사건과 사료 해설', by, text, more);
 
 export const lastTent = [
-  H(null, '카데시가 두 번째로 무너졌다. 스무 해 동안 열일곱 번. 왕이 살아 있는 동안 북쪽 땅은 다시 일어서지 않았다.', { scene: 'lastTent' }),
+  T(null, '연대기에 남은 것은 카데시 땅의 성읍들을 점령한 일이다. 본성의 최후는 불분명하다. 만약 메기도의 두 맞수가 다시 만났다면 무슨 말을 했을까?', { scene: 'lastTent' }),
   X('kadeshKing', '메기도에서 성벽을 오르던 밤, 나는 젊었소. 당신도 그랬지. 옷자락이 찢어질까 봐 숨도 못 쉬었소.'),
   X('thutmose', '그날 군사들이 전리품만 줍지 않았어도 우리는 스무 해 전에 이 이야기를 했을 것이다.', {
     choices: [
@@ -16,11 +17,11 @@ export const lastTent = [
       { text: '말없이 의자를 내어 준다', reply: [X(null, '두 늙은이는 한동안 강물 소리를 들었다. 장막 밖에서 서기가 붓을 들고 기다렸다.')] },
     ],
   }),
-  H(null, '카데시의 왕이 어떻게 되었는지, 그의 이름이 무엇이었는지 연대기는 적지 않았다. 이 만남은 게임용 각색이다.'),
+  T(null, '메기도와 마지막 원정 사이에는 스무 해 가까운 간격이 있다. 두 차례의 카데시 군주를 한 사람으로 그린 만남은 각색이다.'),
 ];
 
 export const scratchedName = [
-  T(null, '재위 42년 무렵부터 이집트의 신전에서 끌질 소리가 났다. 하트셰프수트의 이름과 모습이 벽에서 깎여 나갔다. 그가 숨진 지 스무 해가 지난 뒤였다.', { scene: 'chiseledWall' }),
+  T(null, '단독 통치 후반, 신전 벽에서 하트셰프수트의 이름과 모습이 깎여 나갔다. 그가 숨지고 여러 해가 흐른 뒤였다.', { scene: 'chiseledWall' }),
   X('puyemreA', '돌바늘은 어떻게 할까요? 무너뜨리면 지붕까지 상합니다.'),
   X('thutmose', '벽을 둘러 가려라. 꼭대기만 남기고.', {
     choices: [
@@ -28,7 +29,7 @@ export const scratchedName = [
       { text: '“왕의 줄에 여왕은 없어야 한다.”', reply: [X('puyemreA', '돌은 지워도 자국이 남습니다. 뒷사람은 자국을 읽을 것입니다.')] },
     ],
   }),
-  T(null, '미움 때문이었다고 오래 믿어 왔지만, 스무 해나 지난 일이라 아들에게 왕위를 넘기려는 뜻이었다고 보는 학자도 많다. 어느 쪽이든 그의 손으로 한 일이다.'),
+  T(null, '왕실의 계승 순서를 다시 보이려 했을까, 개인적인 감정도 있었을까. 돌의 상처로 그 동기까지 읽을 수는 없다.'),
   H(null, '가려 둔 벽 덕분에 돌바늘은 상하지 않았다. 벽이 무너진 뒤, 하트셰프수트의 글은 거의 새것처럼 드러났다.'),
 ];
 
@@ -39,17 +40,18 @@ export const fiftyYears = [
   X('thutmose', '어부들이 치우는 물길에 내 이름을 붙였으니, 그들이 나를 욕하는 날도 있겠구나.', {
     choices: [
       { text: '“어부들에게 세금을 덜어 주어라.”', reply: [X('nehiK', '그러면 욕은 반으로 줄 것입니다.')] },
-      { text: '배에서 내려 돌 하나를 옮겨 본다', reply: [X(null, '왕은 일흔을 바라보았다. 돌은 꿈쩍하지 않았고, 어부들은 못 본 척해 주었다.')] },
+      { text: '배에서 내려 돌 하나를 옮겨 본다', reply: [X(null, '왕이 두 팔을 걷어붙였다. 돌은 꿈쩍하지 않았고, 어부들은 못 본 척해 주었다.')] },
     ],
   }),
   H(null, '강 남쪽으로는 네 번째 여울 가까이까지 그의 땅이 되었다. 그곳의 금과 사람이 어떤 값을 치렀는지는 벽에 적히지 않았다.'),
 ];
 
 export const princeBow = [
-  H(null, '왕은 아들 아멘호테프를 곁에 앉혀 함께 다스리게 했다. 소년은 활과 말을 누구보다 좋아했다.', { scene: 'princeBow' }),
+  T(null, '왕의 아들 아멘호테프는 활쏘기와 말 다루기를 자랑했다. 부자가 잠시 함께 통치했는지를 놓고는 견해가 갈린다.', { scene: 'princeBow' }),
   X('amenhotepB', '아버지, 구리 과녁을 꿰뚫었습니다! 손바닥 두께인데도요!'),
   X('thutmose', '잘했다. 이제 붓을 가져와 몇 번 만에 맞혔는지 적어라.'),
   X('amenhotepB', '…열네 번째였습니다.', {
+    voice: ['현장', '왕위를 이을 아들', '구리 과녁을 쏜 일은 왕의 기념문에 나온다. 실패한 횟수를 묻는 대화는 각색이다.', events.princeBow[4]],
     choices: [
       { text: '“그대로 적어라. 열네 번이라고.”', reply: [X('amenhotepB', '벽에는 한 번이라고 새기면 안 됩니까?')] },
       { text: '“나는 카데시를 스무 해 만에 맞혔다.”', reply: [X('amenhotepB', '그럼 저는 빠른 편이군요.')] },
@@ -72,8 +74,8 @@ export const joinedTheSun = [
 ];
 
 export const needlesAbroad = [
-  H(null, '그가 신전 앞에 세운 돌바늘들은 뒷날 세상으로 흩어졌다. 하나는 이스탄불에, 하나는 로마에, 둘은 런던과 뉴욕에 서 있다.', { scene: 'obeliskAbroad' }),
-  H(null, '이집트에는 하나도 남지 않은 셈이다. 바다를 건너 멀리 가고 싶어 하던 왕답다고 할 수도 있다.'),
+  T(null, '투트모세 3세의 이름을 새긴 돌바늘은 뒷날 여러 곳으로 옮겨졌다. 지금은 이스탄불과 로마, 런던과 뉴욕에서도 볼 수 있다.', { scene: 'obeliskAbroad' }),
+  T(null, '뉴욕의 돌에는 람세스 2세의 글도 보인다. 헬리오폴리스에서 알렉산드리아를 거쳐 대서양까지 건너온 돌이다.'),
   X('thutmoseBoy', '글은 천 년 뒤의 사람도 맞힌다고 했지요. 삼천사백 년이면 꽤 멀리 쏜 건가요?'),
   X('senenmutA', '아주 멀리 쏘셨습니다. 다만 새들이 자꾸 그 위에 앉는군요.'),
   T(null, '그의 연대기는 이긴 쪽이 자기 신전에 새긴 글이다. 이름이 지워진 여왕, 이름이 적히지 않은 카데시의 왕, 숫자로만 남은 노예들이 그 벽의 빈칸에 있다.'),

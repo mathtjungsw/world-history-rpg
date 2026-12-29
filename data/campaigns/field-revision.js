@@ -18,6 +18,7 @@ import { secondGroupField } from './group2-fields.js';
 import { frontierField } from './korea-frontiers.js';
 import { officers } from '../officers.js';
 import { siegeRevision } from './h14-siege.js';
+import { group32Field } from './group32-fields.js';
 import { fieldSettings } from './field-settings.js';
 import { fieldStrength } from './field-strength.js';
 import { tacticalEvents } from './tactical-events.js';
@@ -98,10 +99,14 @@ export function installFieldRevision(book) {
       data={...data,turns};
     }
     if (fieldSettings[key]) data=fieldStrength(data,officers,fieldSettings[key]);
-    if (data===step.battle) continue;
+    if (data===step.battle) {
+      const updated=group32Field(key,data,officers);
+      if(updated!==data) book.steps[i]={...step,battle:updated};
+      continue;
+    }
     const battle={...data,fieldVersion:1};
     Object.defineProperty(battle,'priorField',{value:step.battle});
     if (step.battle.priorRoute) Object.defineProperty(battle,'priorRoute',{value:step.battle.priorRoute});
-    book.steps[i]={...step,battle};
+    book.steps[i]={...step,battle:group32Field(key,battle,officers)};
   }
 }
