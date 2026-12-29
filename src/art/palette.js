@@ -194,6 +194,10 @@ export const INK = {
   ferdinand: ramp('1c1608 3a2e12 6a5420 a08234 d0b460 f2e4b0'),
   liga: ramp('1c1032 34205a 523488 7656b4 a890dc e2d8f6'),
   tercio: ramp('2e1206 5c260e 94461c c87034 eaa66c fae0c4'),
+  // 앙리 4세 편. 흰 띠의 앙리군, 풀빛 가톨릭 동맹, 붉은 자줏빛 사보이
+  navarre: ramp('2c241c 5e5040 94846c c8b896 e8dcc0 fdf6e4'),
+  ligue: ramp('06200e 0e4220 1c6c34 3a9854 84c892 d6f0da'),
+  savoia: ramp('2a0a18 5a142e 922444 c64a6c e6929e fbdcdc'),
   // 바이바르스 편. 술탄의 노란 깃발, 푸른빛 도는 풀색 카이로, 남빛 일 칸국, 크림빛 성전기사, 검붉은 구호기사, 잿빛 튜턴 기사, 포도주빛 안티오키아, 붉은 흙빛 킬리키아
   bahri: ramp('3a2400 704800 ac7606 e0a81a f4cc5a fcecb0'),
   cairo: ramp('04261c 0a4a34 12764f 28a474 70cfa4 c8f0dc'),

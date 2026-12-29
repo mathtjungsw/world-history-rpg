@@ -181,6 +181,7 @@ abdrahman wrap moustache brown e8e2cc tan 흰 터번 아래로 내려온 두 갈
 suppiluliuma band none black 31627c bronze 꼭 맞는 푸른 모자와 큰 귀고리, 수염 없는 얼굴과 뒤로 넘긴 긴 머리, 날개 달린 해를 붙인 전차
 samudragupta crown moustache black 2c5cb4 deep 구슬 줄을 두른 꼭 맞는 모자와 가는 콧수염, 바다빛 긴 웃옷, 등에 멘 비나
 ezana wrap short black 1c6e54 dark 뒤로 묶은 흰 머릿수건과 금띠의 원반, 술 달린 초록 옷, 등 뒤의 밀 이삭 두 줄기와 긴 창
+henriIV helm full grey a8323a fair 투구 뒤로 길게 휘날리는 하얀 깃과 일찍 센 수염, 하얀 어깨띠
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

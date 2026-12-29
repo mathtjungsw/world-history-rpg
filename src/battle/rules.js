@@ -301,6 +301,10 @@ export const SIDES = {
   ferdinand: { name: '황제군' }, // 페르디난트 2세의 군대
   liga: { name: '가톨릭 동맹' },
   tercio: { name: '에스파냐' },
+  // 앙리 4세 편. 1570~1600년. 왕의 군대(lily)는 카를 5세 편, 에스파냐(tercio)는 구스타브 아돌프 편의 진영을 함께 쓴다
+  navarre: { name: '나바라' },
+  ligue: { name: '가톨릭 동맹' }, // 독일의 가톨릭 동맹(liga)과는 다른 프랑스의 동맹이다
+  savoia: { name: '사보이' },
   // 바이바르스 편. 1250~1277년. 나폴레옹 편의 맘루크(mamluk)보다 오백 년 앞선 사람들이다
   bahri: { name: '바흐리' },
   cairo: { name: '카이로' },
