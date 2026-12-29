@@ -640,6 +640,7 @@ const assignments = {
   trinring: ['pincer','어깨를 붙인 야크','어깨를 붙여라. 바람이 먼저 지친다.'],
   murongke: ['snare','쇠사슬 방진','비키지 마. 묶인 채로 버티자.'],
   ghorid: ['volley','네 갈래의 활','부딪치지 마. 돌면서 쏴!'],
+  sonniali: ['rush','달리의 창','“달리!” 하고 대답했으면, 이제 달려라!'],
   ismail: ['rush','붉은 모자의 돌격','모자만 보고 따라와라!'],
 };
 

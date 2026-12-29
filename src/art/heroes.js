@@ -2000,7 +2000,44 @@ function thutmose(p, team) {
     },
   });
   p.recolor(tanned);
-}// ---- 고르의 무함마드: 뾰족한 투구에 두른 석류빛 천, 금빛 옷깃의 석류빛 겉옷, 팔에 감은 흰 천(타라인의 상처), 안장에 매단 석류 하나, 흰 말, 앞으로 겨눈 창
+}// ---- 손니 알리: 물빛 천과 금 고리를 얹은 흰 터번, 가죽 부적 두 줄, 물빛 겉옷, 안장 뒤에 매단 금 그은 바가지, 검은 말, 높이 든 긴 창
+// 솜을 누빈 말 옷은 순디아타 편과 같은 땅의 차림을 이어 썼다. 바가지와 옷의 모양은 게임용 각색이다.
+const snWrap = (x, y) => (Math.floor(y * 0.9 + x * 0.4 + 60) % 6 === 0 ? -1.3 : 0.3);
+function sonnialiHead(p, team) {
+  p.paint(curve([[28, 24], [18, 34], [12, 52], [20, 58], [31, 50], [38, 32]]), INK.snow, { tone: 0.2, detail: snWrap });
+  face(p);
+  p.paint(curve([[36, 42], [44, 48], [53, 45.6], [62, 45.6], [68, 41], [65, 55], [56, 61], [44, 56]]), INK.hair, { tone: 0.4 });
+  p.paint(curve([[24, 31], [19, 17], [30, 3], [52, -2], [70, 5], [77, 19], [73, 29], [52, 25], [38, 30]]), INK.snow, { tone: 0.8, detail: snWrap });
+  p.paint(curve([[22, 18], [38, 5], [58, 3], [74, 14], [74, 21], [58, 12], [40, 14], [24, 25]]), team, { tone: 1, detail: snWrap });
+  p.paint(ellipse(58, 15, 5.6, 5.6), INK.bronze, { tone: 1.3 }).paint(ellipse(58, 15, 3, 3), INK.leather, { tone: 0.6 }).paint(ellipse(58, 15, 1.4, 1.4), INK.yellow, { tone: 1.4 });
+}
+function sonnialiBody(p, team) {
+  p.paint(curve([[34, 47], [62, 47], [68, 60], [71, 80], [48, 84], [25, 80], [29, 60]]), team, { tone: 0.6, detail: (x, y) => (y > 70 ? mudcloth(x, y) : Math.floor(x) % 7 === 0 ? -1 : 0.2) });
+  p.paint(curve([[41, 47], [48, 60], [56, 47], [60, 49], [50, 67], [47, 67], [37, 49]]), INK.snow, { tone: 0.9 }).paint(limb(31, 67, 2.8, 66, 67, 2.8), INK.leather, { tone: 0.8 });
+  for (const [x, y] of [[37, 56], [42, 62], [55, 62], [60, 56]]) p.paint(shape([[x - 2.8, y - 2.6], [x + 2.8, y - 2.6], [x + 2.8, y + 3], [x - 2.8, y + 3]], { round: 0.2 }), INK.leather, { tone: 1.3 });
+}
+const sonnialiGourd = (p, x, y) => {
+  p.paint(ellipse(x, y, 9, 8.4), INK.ginger, { tone: 0.8 }).paint(ellipse(x, y - 6.4, 7, 2.4), INK.horse, { tone: 0.2 });
+  for (let k = 0; k < 4; k += 1) p.line(INK.cream, 4, x - 3, y + k * 2.2 - 1.6, x + 3, y + k * 2.2 - (k === 3 ? 3 : 1.6), 0.8);
+};
+const sonnialiSpear = (p) => p.paint(limb(26, 80, 1.8, 83, 18, 1.6), INK.bamboo, { tone: 0.7 }).paint(shape([[94, 4], [90, 18], [81, 23], [79, 13]], { round: 0.6 }), INK.steel, { tone: 1.2 }).paint(limb(75, 26, 2.6, 80, 20.6, 2.6), INK.snow, { tone: 1 });
+function sonniali(p, team) {
+  quilted(p, team, INK.black);
+  p.paint(limb(32, 46, 1, 20, 56, 1), INK.leather, { tone: 0.8 });
+  sonnialiGourd(p, 19, 62);
+  p.place(0.76, 4, 1);
+  sonnialiBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), INK.cream, { tone: 0.2 }).paint(ellipse(51, 68, 5.6, 3.4), INK.leather, { tone: 0.6 });
+  p.place(0.74, 5, 3);
+  sonnialiHead(p, team);
+  p.place();
+  sonnialiSpear(p);
+  p.paint(limb(48, 43, 4.8, 54, 45, 4.2), team, { tone: 1 }).paint(ellipse(55.6, 41, 3.8, 3.6), INK.skin, { tone: 0.6 });
+  p.recolor(deep);
+}
+
+// ---- 고르의 무함마드: 뾰족한 투구에 두른 석류빛 천, 금빛 옷깃의 석류빛 겉옷, 팔에 감은 흰 천(타라인의 상처), 안장에 매단 석류 하나, 흰 말, 앞으로 겨눈 창
 // 붉은 깃발과 창은 『나시르 연대기』를 따랐다. 석류와 옷의 모양은 게임용 각색이다.
 const ghWrap = (x, y) => (Math.floor(y * 0.9 + x * 0.35) % 5 === 0 ? -1.3 : 0.3);
 const ghRings = (x, y) => ((Math.floor(x) + Math.floor(y / 2) * 2) % 4 === 0 ? -1 : 0.3);
@@ -4418,6 +4455,17 @@ export const HEROES = {
     },
     // 바이욘의 웃는 얼굴
     flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
+  },
+  sonniali: {
+    draw: sonniali,
+    bust(p, team) {
+      sonnialiSpear(p);
+      sonnialiBody(p, team);
+      sonnialiHead(p, team);
+      p.recolor(deep);
+    },
+    // 물금을 그은 바가지와 물결. 마지막 금은 비뚤다. 강물의 높이를 재던 물건으로 지은 표시다
+    flag: { ink: INK.songhai, edge: INK.snow, mark: ['###########', '#.........#', '#.#####...#', '#....#####.', '.#.#####.#.', '.#.......#.', '..#######..', '...........', '.##...##...', '#..#.#..#.#', '....#....#.'] },
   },
   ghorid: {
     draw: ghorid,

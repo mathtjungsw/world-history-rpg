@@ -399,6 +399,12 @@ export const SIDES = {
   weiguo: { name: '위' },
   zhaoguo: { name: '조' },
   poland: { name: '폴란드' }, // 바르 연맹과 1794년의 봉기군. 전투마다 sideNames에 이름을 적는다
+  songhai: { name: '송가이' },
+  mossi: { name: '모시' },
+  dogon: { name: '툰디' },
+  jenne: { name: '젠네' },
+  tuareg: { name: '투아레그' },
+  fula: { name: '풀라니' },
 };
 
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.

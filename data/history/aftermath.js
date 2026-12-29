@@ -38,13 +38,14 @@ import { seleukosAftermath } from './group-seleukos.js';
 import { kulteginAftermath } from './group-kultegin.js';
 import { trinringAftermath } from './group-trinring.js';
 import { ghoridAftermath } from './group-ghorid.js';
+import { sonnialiAftermath } from './group-sonniali.js';
 
 // 본편 열전 ID/전투 단계 ID → 전투 직후의 창작 장면. 화자가 null이면 지문이다.
 export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...murongkeAftermath, ...ghoridAftermath, ...group32Aftermath, ...eighteenthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...murongkeAftermath, ...ghoridAftermath, ...sonnialiAftermath, ...group32Aftermath, ...eighteenthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
@@ -111,4 +112,5 @@ export const afterScenes = {
   'trinring/wuhai': 'frontier', 'trinring/dafei': 'frontier', 'trinring/qinghai': 'river', 'trinring/songzhou': 'cliff', 'trinring/yanqi': 'siege', 'trinring/yinshi': 'river', 'trinring/lintao': 'siege', 'trinring/suluohan': 'cliff', 'trinring/tsongkha': 'river',
   'murongke/jicheng': 'siege', 'murongke/sanzang': 'frontier', 'murongke/biebu': 'frontier', 'murongke/pingguo': 'river', 'murongke/yuwen': 'frontier', 'murongke/nansu': 'siege', 'murongke/buyeo': 'frontier', 'murongke/ji': 'siege', 'murongke/zhongshan': 'siege', 'murongke/liantai': 'frontier', 'murongke/hutuo': 'river', 'murongke/wuji': 'frontier', 'murongke/lukou': 'siege', 'murongke/zishui': 'river', 'murongke/guanggu': 'siege', 'murongke/wuyang': 'river', 'murongke/yewang': 'siege', 'murongke/jinyong': 'siege',
   'ghorid/raghzar': 'frontier', 'ghorid/ghazna': 'siege', 'ghorid/gardez': 'siege', 'ghorid/multan': 'siege', 'ghorid/uch': 'siege', 'ghorid/sankuran': 'frontier', 'ghorid/kayadara': 'cliff', 'ghorid/peshawar': 'siege', 'ghorid/lahore': 'river', 'ghorid/debal': 'siege', 'ghorid/ravi': 'frontier', 'ghorid/khusrau': 'siege', 'ghorid/rudbar': 'river', 'ghorid/tabarhinda': 'siege', 'ghorid/tarain': 'frontier', 'ghorid/tarainAgain': 'river', 'ghorid/chandwar': 'river', 'ghorid/thangir': 'siege', 'ghorid/shadyakh': 'siege', 'ghorid/quhistan': 'siege', 'ghorid/karasu': 'river', 'ghorid/hazarasp': 'river', 'ghorid/andkhud': 'siege', 'ghorid/jhelum': 'river', 'ghorid/jud': 'siege',
+  'sonniali/kobi': 'frontier', 'sonniali/bisma': 'cliff', 'sonniali/dagha': 'frontier', 'sonniali/tondi': 'cliff', 'sonniali/azawad': 'frontier', 'sonniali/barkana': 'siege', 'sonniali/chiti': 'frontier', 'sonniali/kona': 'river', 'sonniali/suriya': 'frontier', 'sonniali/jenne': 'siege', 'sonniali/mali': 'frontier', 'sonniali/fulani': 'frontier', 'sonniali/bara': 'river', 'sonniali/djondjo': 'siege', 'sonniali/kunta': 'frontier', 'sonniali/du': 'cliff', 'sonniali/silla': 'river', 'sonniali/djiniki': 'frontier', 'sonniali/dom': 'cliff', 'sonniali/gurma': 'frontier', 'sonniali/lastGurma': 'river',
 };
