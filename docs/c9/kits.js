@@ -213,6 +213,7 @@ davit s w 9c1c48
 alooma s b a03c1e
 kaloyan s r 8e2238
 afonso s W 2450a0
+ranjit s w d8921c
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

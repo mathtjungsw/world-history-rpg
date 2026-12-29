@@ -210,6 +210,7 @@ import { steps as davitSteps } from './scenario-davit.js';
 import { steps as aloomaSteps } from './scenario-alooma.js';
 import { steps as kaloyanSteps } from './scenario-kaloyan.js';
 import { steps as afonsoSteps } from './scenario-afonso.js';
+import { steps as ranjitSteps } from './scenario-ranjit.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1678,6 +1679,18 @@ export const chronicles = [
     note: '백작의 아들로 태어나 레온의 한 귀퉁이를 왕국으로 만든 이야기다. 그가 그 자리에 있었다고 적힌 싸움 열여섯 번만 전투로 담았다. 왕의 나라에서 쓴 글과 함께 싸운 잉글랜드 사람의 편지, 상대편의 기록을 견주었고, 후대의 기적 이야기는 전승이라고 밝혔다. 성안 사람들이 겪은 일도 감추지 않았다.',
     saveKey: 'yeoljeon-afonso',
     steps: afonsoSteps,
+  },
+  {
+    id: 'ranjit', name: '란지트 싱', short: '란지트',
+    years: '1780~1839년', life: [1780, 1839],
+    home: { name: '구지란왈라', lon: 74.19, lat: 32.16, region: 'india' },
+    era: '18세기 말~19세기, 펀자브의 시크 왕국',
+    place: '베아스강에서 물탄 사막과 노우셰라의 언덕까지',
+    about: '글을 모르는 외눈의 소년이 다섯 강의 땅을 한 나라로 묶다.',
+    side: 'khalsa',
+    note: '여러 무리로 나뉜 펀자브를 한 나라로 묶은 왕의 이야기다. 그가 직접 싸우거나 현장에서 지휘했다고 적힌 싸움 스무 번만 전투로 담았다. 국경에 있던 영국 관리들의 보고와 왕을 만난 사람들의 글, 라호르에 살던 인도 학자의 역사를 견주었다. 어긴 약속과 약탈당한 도시의 일도 감추지 않았다.',
+    saveKey: 'yeoljeon-ranjit',
+    steps: ranjitSteps,
   },
 ];
 

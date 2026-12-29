@@ -315,6 +315,12 @@ export const INK = {
   ilghazi: ramp('0c2214 1a462a 2e7446 509e6a 98cca8 def2e4'), // 일가지의 연합군
   asenid: ramp('2a0a12 561424 8e2238 bc4860 dc9098 f6dadc'), // 칼로얀 편. 아센 왕조의 포도줏빛
   latinos: ramp('0c2634 184a62 2c7698 549ec0 98cade daeff8'), // 라틴 제국의 물빛
+  khalsa: ramp('3a1c04 7a3e08 d8921c ecb048 f8d890 fdf4dc'), // 란지트 싱 편. 손도장의 사프란빛
+  misl: ramp('0c1c3c 1c3868 3660a0 6c94cc b0c8ec ecf2fc'), // 다른 시크 우두머리들의 푸른빛
+  nawab: ramp('08280e 14501e 287c34 58a860 a4d4a4 e6f6e4'), // 나와브들의 초록
+  pahari: ramp('241a10 48341e 745836 a08458 d0bc94 f4ecdc'), // 산기슭의 흙빛
+  gorkha: ramp('0a2420 184640 2c6e64 5c9c90 a4ccc4 e4f4f0'), // 구르카의 짙은 솔빛
+  barakzai: ramp('2a0c24 541a48 843070 b464a0 dca8cc f8e6f2'), // 바라크자이의 자줏빛
   borgonha: ramp('0a1636 142c66 2450a0 4a80cc 96bae8 e4f0fc'), // 아폰수 1세 편. 뒷날 전해진 방패의 푸른빛
   leones: ramp('2c0a20 5a1640 8c2c64 b85c90 dca4c4 f8e4ee'), // 레온과 갈리시아의 자줏빛
   gharb: ramp('08262a 124a50 20747a 4aa2a4 96ccca dceeec'), // 안달루스 서쪽의 청록
