@@ -9,7 +9,6 @@ const cannae = westOutcomes['hannibal/cannae'][2];
 const sicily = ['리비우스 『로마사』 29권 24장', 'https://classicsincontext.org/read/livy-29/'];
 const livy30 = ['리비우스 『로마사』 30권 19장', 'https://classicsincontext.org/read/livy-30/'];
 const zama = westOutcomes['scipio/zama'][2];
-const metellus = westOutcomes['marius/gmZam'][2];
 const waterloo = westOutcomes['napoleon/ligny'][2];
 const crossroad = westOutcomes['wellington/quatreBrasDay'][2];
 const gate = ['영국 국립육군박물관 · 우구몽 방어전', 'https://collection.nam.ac.uk/detail.php?acc=1975-05-7-1'];
@@ -69,12 +68,6 @@ export const westAftermath = {
     ['mago', '형님, 가운데 줄은 제가 볼 테니 앞을 보십시오.',
       ['회상', '동생 마고를 떠올린 한니발', '마고는 아프리카로 돌아오던 배에서 부상으로 숨졌다. 이 말은 형제가 함께 싸우던 시절을 떠올리며 지어낸 대사다.', livy30]],
     [null, '말발굽이 돌을 차는 소리가 났다. 한니발이 벌린 손을 오므려 고삐를 움켜쥐었다.']
-  ],
-  // 유구르타 전쟁의 자마
-  'marius/gmZam': [
-    [null, '부러진 천막 말뚝을 들고 온 병사가 성벽에 걸었던 사다리를 가리켰다.'],
-    ['marius', '메텔루스 장군이 진영을 맡기셨다. 그래, 잘라 쓰게. 오늘 밤엔 바람도 못 들게 하자고.',
-      ['현장', '메텔루스의 부하 마리우스', '유구르타가 진영을 덮치자 메텔루스는 동맹군 보병을 이끌고 급히 돌아가 달라고 마리우스에게 청했다.', metellus]]
   ],
 
   // 리니, 카트르브라와 주나프

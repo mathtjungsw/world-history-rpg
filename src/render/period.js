@@ -48,6 +48,10 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='nader' ? (side==='babur'?'akbar':'nader') :
+    book==='edwardI' ? (side==='bahri'?'baibars':/^ei(?:Berwick|Edinburgh|Falkirk|Caer|Bothwell|Brechin|Stirling)$/.test(kit.chapter)?'bruce':'edwardI') :
+    book==='zizka' ? (side==='hungary'?'hunyadi':'zizka') :
+    book==='marius' ? (side==='numidia'?'hannibal':/^gm(?:Num|Rhone|Aqu|Aix|Ver)$/.test(kit.chapter)?'vercingetorix':'marius') :
     book==='zhaoyun' ? (side==='wei'?'zhangliao':'lvbu') :
     book==='vladIII' ? (side==='osman'?'mehmedII':'vladIII') :
     book==='pyrrhus' ? (side==='rome'?'scipio':side==='carthage'?'hannibal':'alexander') :
@@ -86,6 +90,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(!row) return null;
   let [dress,hat] = egypt ? (nile[side]??['linen','band']) : [row.dress,row.hat];
   // 반초의 서역 상대는 후대 몽골 장비를 쓰지 않고 천옷과 모자로 단순화한다.
+  if(!ally && book==='marius' && side==='numidia'){dress='cloth';hat='cap';}
   if(!ally && book==='banchao'){dress='cloth';hat='cap';}
   if(!ally && book==='akbar' && kit?.chapter==='ep122Thanesar')dress='cloth';
   const south = key==='shaka', native = ['mexico','maya','andes','mapuche'].includes(group)||['itzcoatl','pachacuti'].includes(key);

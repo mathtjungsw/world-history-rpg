@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  nader:'frontier', edwardI:'frontier', zizka:'frontier', marius:'frontier',
   zhaoyun:'frontier', vladIII:'frontier', pyrrhus:'frontier', mehmedII:'frontier',
   yungwan:'frontier', naresuan:'frontier', lvbu:'frontier',
   haraldIII:'frontier', khalid:'frontier', choiyeong:'frontier', jiangwei:'frontier',
@@ -64,6 +65,7 @@ function tradition(book,step,unit,own) {
 function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
+    if(book==='edwardI')return 'cog';
     if(book==='haraldIII')return 'cutter';
     if(book==='naresuan'||book==='pyrrhus'||book==='mehmedII')return type==='kwaeseon'?'cutter':'warship';
     if(book==='peterI'||book==='garibaldi')return type==='frigate'?'frigate':'gunboat';
@@ -74,7 +76,7 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
-  if((book==='naresuan'||book==='pyrrhus') && type==='elephant')return 'elephant';
+  if(['naresuan','pyrrhus','nader'].includes(book) && type==='elephant')return 'elephant';
   if(type==='healer'||type==='strategist'||type==='chariot')return type;
   if(type==='cannon')return officer==='mercerC'?'horseGun':'fieldGun';
   if(type==='horsearcher')return 'bow';
@@ -97,6 +99,7 @@ function arm(book,step,u,group,own,hero) {
     // 사나다마루의 보루 사격과 사천 수비군의 조총. 초빙한 장수의 무기는 바꾸지 않는다.
     if(type==='archer' && own && !hero && ((book==='sanadaN' && step==='ep151x1') ||
         (book==='shimazu' && step==='ep152x3') || (book==='honda' && step==='ep153x4')))return 'musket';
+    if(type==='archer' && own && book==='zizka' && !hero)return 'cross';
     if(type==='archer' && own && book==='lvmeng' && step==='ep143Ruxu')return 'cross';
     if(type==='archer' && own && !hero && book==='banchao' && step==='ep123x1')return 'cross';
     if(type==='archer' && !own && book==='akbar' && ['ep122Mine','ep122x4'].includes(step))return 'musket';
