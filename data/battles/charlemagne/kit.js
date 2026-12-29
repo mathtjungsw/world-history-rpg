@@ -1,5 +1,5 @@
 import { officers } from '../../officers.js';
-import { fiction } from '../../stories/lines.js';
+import { fiction, oral } from '../../stories/lines.js';
 import { alive, beat, come, fall, foes, own, pick, startle, weaken, within } from '../army.js';
 import { adapted, guideBy, record } from '../lines.js';
 
@@ -11,7 +11,7 @@ export { come, startle, weaken };
 const book = (name) => (by, text) => record(name, by, text);
 export const K = book('왕국 연대기');
 export const E = book('아인하르트');
-export const N = book('생갈의 수도사');
+export const N = (by, text) => oral('생갈의 수도사', by, text);
 export const R = (by, text) => fiction('롤랑의 노래', by, text);
 export const X = adapted;
 export const G = guideBy('charlemagne');

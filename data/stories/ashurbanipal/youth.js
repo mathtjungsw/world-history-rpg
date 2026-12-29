@@ -17,7 +17,7 @@ export const tabletOpening = [
       { text: '“적힌 말은 다 참말인가요?”', reply: [X('tabletKeeper', '왕이 시켜 쓴 글이다. 이긴 일은 크게, 진 일은 작게 적혀 있지. 가려서 읽으렴.')] },
     ],
   }),
-  X('tabletKeeper', '학자들은 왕이 “내가 나아갔다”고 쓴 싸움터에 대부분 장군을 보냈다고 본다. 오늘은 왕이 적은 대로 따라가되, 그 말을 잊지 말거라.'),
+  X('tabletKeeper', '왕이 “내가 나아갔다”고 새겼구나. 이상하지? 다른 판에서는 그날 장군에게서 온 편지를 기다렸을 수도 있단다. 두 판을 나란히 놓아 보자.'),
   X('tabletKeeper', '자, 첫 판이다. 글을 배우던 왕자 이야기부터.'),
 ];
 
@@ -32,6 +32,7 @@ export const scribePrince = [
       { text: '활터로 나간다', reply: [X('balasiA', '첨필은 허리에 꽂고 가십시오. 활을 쏘다가도 떠오르는 말이 있을 겁니다.')] },
     ],
   }),
+  X(null, '왕자는 활을 잡기 전, 쐐기를 하나 더 찍어 방금 배운 낱말을 완성했다.'),
 ];
 
 export const twoThrones = [
@@ -53,6 +54,7 @@ export const wifeHomework = [
       { text: '누이의 글씨를 흉내 낸다', reply: [X('libbaliSharrat', '똑같아요! 화가 난 쐐기까지 똑같네요.')] },
     ],
   }),
+  X(null, '두 사람이 만든 쐐기 옆에 한 자리가 비었다. 왕녀에게 보낼 답장에는 누가 먼저 이름을 남길까?'),
 ];
 
 export const grandmotherOath = [
@@ -82,6 +84,7 @@ export const lionWine = [
       { text: '“무서웠다고는 적지 마라.”', reply: [X('nabuSharUsur', '……손이 떨리는 것은 활줄 탓이라고 적겠습니다.')] },
     ],
   }),
+  X(null, '빈 술잔을 든 손이 잠깐 떨렸다. 그것을 새기라는 말은 없었다.'),
 ];
 
 export const seizedLetters = [

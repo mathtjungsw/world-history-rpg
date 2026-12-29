@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) · [25묶음](history-group25.md) · [26묶음](history-group26.md) · [27묶음](history-group27.md) · [28묶음](history-group28.md) · [29묶음](history-group29.md) · [30묶음](history-group30.md) 총 148편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~30묶음을 마쳤다. 다음은 31묶음 34~38편 티무르·쩐흥다오·바부르·도요토미 히데요시·허레이쇼 넬슨이다. 31묶음 이후에는 32묶음을 건너뛴다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) · [25묶음](history-group25.md) · [26묶음](history-group26.md) · [27묶음](history-group27.md) · [28묶음](history-group28.md) · [29묶음](history-group29.md) · [30묶음](history-group30.md) · [31묶음](history-group31.md) · [33묶음](history-group33.md) · [34묶음](history-group34.md) · [35묶음](history-group35.md) 총 167편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~31묶음과 33~35묶음을 마쳤다. 다음은 36묶음 58~62편 곽자의·이원호·완안아골타·양소·야율휴가다.
 
 ## 133~182편
 
@@ -213,30 +213,30 @@
 |30|31|시몬 볼리바르|39|완료|완료|완료|완료|[사건표](bolivar.md) · [적용·검증](history-group30.md) · [H12 장비](history-h12.md)|
 |30|32|술레이만|24|완료|완료|완료|완료|[사건표](suleiman.md) · [적용·검증](history-group30.md)|
 |30|33|벨리사리우스|32|완료|완료|완료|완료|[사건표](belisarius.md) · [적용·검증](history-group30.md)|
-|31|34|티무르|29|대기|대기|대기|대기||
-|31|35|쩐흥다오|19|대기|대기|대기|대기||
-|31|36|바부르|30|대기|대기|대기|대기||
-|31|37|도요토미 히데요시|27|대기|대기|대기|대기||
-|31|38|허레이쇼 넬슨|22|대기|대기|대기|대기||
+|31|34|티무르|41|완료|완료|완료|완료|[사건표](timur.md) · [적용·검증](history-group31.md)|
+|31|35|쩐흥다오|14|완료|완료|완료|완료|[사건표](tranhungdao.md) · [적용·검증](history-group31.md)|
+|31|36|바부르|44|완료|완료|완료|완료|[사건표](babur.md) · [적용·검증](history-group31.md)|
+|31|37|도요토미 히데요시|43|완료|완료|완료|완료|[사건표](hideyoshi.md) · [적용·검증](history-group31.md)|
+|31|38|허레이쇼 넬슨|27|완료|완료|완료|완료|[사건표](nelson.md) · [적용·검증](history-group31.md)|
 |32|39|투트모세 3세|22|완료|완료|완료|완료|[사건표](thutmose.md) · [적용·검증](history-group32.md) · [H12 장비](history-h12-america-nile.md)|
 |32|40|락슈미바이|10|완료|완료|완료|완료|[사건표](lakshmibai.md) · [적용·검증](history-group32.md)|
 |32|41|관중|5|완료|완료|완료|완료|[사건표](guanyiwu.md) · [적용·검증](history-group32.md)|
 |32|42|키루스 2세|9|완료|완료|완료|완료|[사건표](cyrus.md) · [적용·검증](history-group32.md)|
 |32|43|찬드라굽타|7|완료|완료|완료|완료|[사건표](chandragupta.md) · [적용·검증](history-group32.md)|
-|33|44|카롤루스 대제|15|대기|대기|대기|대기||
-|33|45|주원장|21|대기|대기|대기|대기||
-|33|46|순디아타 케이타|10|대기|대기|대기|대기||
-|33|47|파차쿠티|16|대기|대기|대기|대기|[H12 장비](history-h12-america-nile.md)|
-|33|48|아슈르바니팔|16|대기|대기|대기|대기||
-|34|49|자야바르만 7세|7|대기|대기|대기|대기||
-|34|50|샤푸르 1세|17|대기|대기|대기|대기||
-|34|51|악비|38|대기|대기|대기|대기|[H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
-|34|52|수보로프|37|대기|대기|대기|대기|[H12 장비](history-h12.md)|
-|35|53|백기|31|대기|대기|대기|대기|[H4 시점 31건](history-h4.md)|
-|35|54|누르하치|39|대기|대기|대기|대기||
-|35|55|곽거병|19|대기|대기|대기|대기||
-|35|56|척계광|34|대기|대기|대기|대기||
-|35|57|유유|31|대기|대기|대기|대기||
+|33|44|카롤루스 대제|13|완료|완료|완료|완료|[사건표](charlemagne.md) · [적용·검증](history-group33.md)|
+|33|45|주원장|30|완료|완료|완료|완료|[사건표](zhuyuanzhang.md) · [적용·검증](history-group33.md)|
+|33|46|순디아타 케이타|3|완료|완료|완료|완료|[사건표](sundiata.md) · [적용·검증](history-group33.md)|
+|33|47|파차쿠티|19|완료|완료|완료|완료|[사건표](pachacuti.md) · [적용·검증](history-group33.md) · [H12 장비](history-h12-america-nile.md)|
+|33|48|아슈르바니팔|2|완료|완료|완료|완료|[사건표](ashurbanipal.md) · [적용·검증](history-group33.md)|
+|34|49|자야바르만 7세|2|완료|완료|완료|완료|[사건표](jayavarman.md) · [적용·검증](history-group34.md)|
+|34|50|샤푸르 1세|14|완료|완료|완료|완료|[사건표](shapur.md) · [적용·검증](history-group34.md)|
+|34|51|악비|57|완료|완료|완료|완료|[사건표](yuefei.md) · [적용·검증](history-group34.md) · [H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
+|34|52|수보로프|53|완료|완료|완료|완료|[사건표](suvorov.md) · [적용·검증](history-group34.md) · [H12 장비](history-h12.md)|
+|35|53|백기|33|완료|완료|완료|완료|[사건표](baiqi.md) · [적용·검증](history-group35.md) · [H4 시점 31건](history-h4.md)|
+|35|54|누르하치|49|완료|완료|완료|완료|[사건표](nurhaci.md) · [적용·검증](history-group35.md)|
+|35|55|곽거병|18|완료|완료|완료|완료|[사건표](huoqubing.md) · [적용·검증](history-group35.md)|
+|35|56|척계광|49|완료|완료|완료|완료|[사건표](qijiguang.md) · [적용·검증](history-group35.md)|
+|35|57|유유|35|완료|완료|완료|완료|[사건표](liuyu.md) · [적용·검증](history-group35.md)|
 |36|58|곽자의|26|대기|대기|대기|대기||
 |36|59|이원호|32|대기|대기|대기|대기||
 |36|60|완안아골타|20|대기|대기|대기|대기||

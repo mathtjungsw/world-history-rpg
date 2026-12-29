@@ -18,7 +18,11 @@
 
 ## 역사·시나리오 리마스터 H1~H20 · 실행 중
 
-- **4단계 개별 리마스터 30묶음 완료**. [29~33편](docs/history-group30.md)에 40개 임무를 더하고 7전을 완독 후 재현으로 보존했다. 본편 110전·이야기 188장·탐구 258개. [휴대폰 비교 24장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group30/). 다음은 31묶음 34~38편 티무르·쩐흥다오·바부르·도요토미 히데요시·허레이쇼 넬슨이다. 31묶음 이후에는 32묶음을 건너뛴다.
+- **4단계 개별 리마스터 35묶음 완료**. [53~57편](docs/history-group35.md)에 임무 44개를 더하고 14전을 완독 뒤 재현으로 옮겼다. 본편 184전·이야기 193장·역사 탐구 333개. [휴대폰 비교 30장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group35/). 다음은 36묶음 58~62편 곽자의·이원호·완안아골타·양소·야율휴가다.
+- **4단계 개별 리마스터 34묶음 완료**. [49~52편](docs/history-group34.md)에 임무 39개를 더하고 12전을 완독 후 재현으로 옮겼다. 본편 126전·이야기 164장·역사 탐구 249개. [휴대폰 비교 24장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group34/). [35묶음](docs/history-group35.md)으로 이어진다.
+- **4단계 개별 리마스터 33묶음 완료**. [44~48편](docs/history-group33.md)에 임무 17개를 더하고 28전을 완독 후 재현으로 보존했다. 본편 67전·이야기 210장·역사 탐구 260개. [휴대폰 비교 24장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group33/). [34묶음](docs/history-group34.md)으로 이어진다.
+- **4단계 개별 리마스터 31묶음 완료**. [34~38편](docs/history-group31.md)에 임무 57개를 더하고 15전을 완독 후 재현으로 보존했다. 본편 169전·이야기 234장·역사 탐구 346개. [휴대폰 비교 24장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group31/). 32묶음은 먼저 마쳤다. [33묶음](docs/history-group33.md)으로 이어진다.
+- **4단계 개별 리마스터 30묶음 완료**. [29~33편](docs/history-group30.md)에 40개 임무를 더하고 7전을 완독 후 재현으로 보존했다. 본편 110전·이야기 188장·탐구 258개. [휴대폰 비교 24장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group30/). [31묶음](docs/history-group31.md)으로 이어진다.
 - **4단계 개별 리마스터 29묶음 완료**. [25~28편](docs/history-group29.md)에 21개 임무를 더하고 8전을 완독 후 재현으로 보존했다. 본편 64전·이야기 130장·탐구 173개. [휴대폰 비교 20장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group29/). [30묶음](docs/history-group30.md)으로 이어진다.
 - **4단계 개별 리마스터 28묶음 완료**. [20~24편](docs/history-group28.md)에 현장 지휘와 참전 기록을 대조해 임무 31개를 더했다. 소설과 파견, 비전투 장면 60건은 본편 이야기와 완독 뒤 재현으로 옮겼다. 본편 115전, 이야기 257장, 탐구 341개. [휴대폰 비교 화면 20장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group28/). [29묶음](docs/history-group29.md)으로 이어진다.
 - **4단계 개별 리마스터 27묶음 완료**. [15~19편](docs/history-group27.md)에 현장 참여와 지휘 범위를 확인한 임무 53개를 더했다. 파견·항복 등 42건은 본편에서 읽고 완독 뒤 옛 전장을 재현할 수 있다. 본편 289전, 이야기 320장, 탐구 546개. [휴대폰 비교 화면 20장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group27/). [28묶음](docs/history-group28.md)으로 이어진다.

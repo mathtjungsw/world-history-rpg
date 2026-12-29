@@ -1,3 +1,4 @@
+import { addSorties } from './campaigns/group31-hideyoshi.js';
 import { at } from './battles/army.js';
 import { enmyoji, kameyama, kitanosho, shizugatake, yamazaki, yanagase } from './battles/hideyoshi/heir.js';
 import { backPath, hiraiyama, kanmuriyama, mitsukuriTorch, sunomata, takamatsuDam } from './battles/hideyoshi/climb.js';
@@ -20,7 +21,7 @@ export const steps = [
   { id: 'sunomata', name: '스노마타의 하룻밤 성', battle: at(sunomata, 1, 0.75) },
   { id: 'backPath', name: '이나바산의 뒷길', battle: at(backPath, 2, 6) },
   { id: 'gourdBanner', name: '표주박 하나', lines: gourdBanner },
-  { id: 'mitsukuriTorch', name: '미쓰쿠리에 켠 오백 횃불', battle: at(mitsukuriTorch, 6, 7.25) },
+  { id: 'mitsukuriTorch', name: '미쓰쿠리산의 야간 공격', battle: at(mitsukuriTorch, 6, 7.25) },
   { id: 'azaka', name: '아자카의 성벽', battle: at(azaka, 8, 8.5, 'murai sassa otaG inaba niwa sakumaN shibata ikeda hachiya') },
   { id: 'kanegasaki', name: '가네가사키에 남은 사람', battle: at(kanegasaki, 10, 10.5, 'akechi ikeda murai niwa maeda hanbei takigawa sassa otaG') },
   { id: 'minoura', name: '미노우라로 달린 백 기', battle: at(minoura, 12, 11.75) },
@@ -37,7 +38,7 @@ export const steps = [
   { id: 'tottoriHunger', name: '돗토리의 굶주림', lines: tottoriHunger },
   { id: 'kanmuriyama', name: '간무리야마의 작은 성', battle: at(kanmuriyama, 31, 33.5) },
   { id: 'lakeOnMarsh', name: '늪을 호수로', lines: lakeOnMarsh },
-  { id: 'takamatsuDam', name: '다카마쓰, 둑 위의 여드레', battle: at(takamatsuDam, 34, 34, 'hidenaga sengokuH ukitaH maenoN sugiharaI kiyomasaK fukushimaM horioY asanoN') },
+  { id: 'takamatsuDam', name: '다카마쓰의 포위선', battle: at(takamatsuDam, 34, 34, 'hidenaga sengokuH ukitaH maenoN sugiharaI kiyomasaK fukushimaM horioY asanoN') },
   { id: 'strayLetter', name: '길 잃은 밀사', lines: strayLetter },
   { id: 'boatDance', name: '배 위의 춤', lines: boatDance },
   { id: 'greatReturn', name: '비바람을 뚫고 이백 리', lines: greatReturn },
@@ -57,8 +58,8 @@ export const steps = [
   { id: 'lostNephew', name: '조카에게 쓴 편지', lines: lostNephew },
   { id: 'sengokubori', name: '센고쿠보리의 불꽃', battle: at(sengokubori, 56, 59, 'hori nakamuraK takayama hachiya otaniY ishidaM tadaoki gamo hidenaga sengokuH fukushimaM kiyomasaK') },
   { id: 'negoroNight', name: '네고로의 붉은 하늘', lines: negoroNight },
-  { id: 'otaCastle', name: '오타 성, 기노강의 매복', battle: at(otaCastle, 59, 59.25, 'hidenaga hachisuka maenoN fukushimaM gamo otaniY konishi ukitaH kiyomasaK tadaoki nakamuraK ishidaM') },
-  { id: 'kanpakuDay', name: '관백이 된 바늘 장수', lines: kanpakuDay },
+  { id: 'otaCastle', name: '오타 성, 강을 건넌 뒤', battle: at(otaCastle, 59, 59.25, 'hidenaga hachisuka maenoN fukushimaM gamo otaniY konishi ukitaH kiyomasaK tadaoki nakamuraK ishidaM') },
+  { id: 'kanpakuDay', name: '관백이 된 히데요시', lines: kanpakuDay },
   { id: 'motherHostage', name: '누이와 어머니를 보내다', lines: motherHostage },
   { id: 'ganjaku', name: '간자쿠 성의 하루', battle: at(ganjaku, 61, 63.75, 'tadaoki ukitaH kobayakawaT otaniY ishidaM kanbei maedaT hidetsuguT fukushimaM kurodaN') },
   { id: 'taiheiji', name: '다이헤이지의 검은 옷', lines: taiheiji },
@@ -66,10 +67,11 @@ export const steps = [
   { id: 'nailsOfSwords', name: '칼로 만든 못', lines: nailsOfSwords },
   { id: 'yamanaka', name: '하코네의 문, 야마나카 성', battle: at(yamanaka, 63, 61) },
   { id: 'overnightCastle', name: '하룻밤에 나타난 흰 성', lines: overnightCastle },
-  { id: 'odawara', name: '오다와라를 에워싼 이십만', battle: at(odawara, 65, 64.25, 'iiN ukitaH hidetsuguT kobayakawaT ikedaT ishidaM otaniY kuki gamo ieyasu tadaoki') },
+  { id: 'odawara', name: '오다와라를 둘러싼 군대', battle: at(odawara, 65, 64.25, 'iiN ukitaH hidetsuguT kobayakawaT ikedaT ishidaM otaniY kuki gamo ieyasu tadaoki') },
   { id: 'openedGate', name: '열린 문', lines: openedGate },
   { id: 'emptyTeaRoom', name: '빈 찻방', lines: emptyTeaRoom },
   { id: 'orderAcrossSea', name: '바다를 건너라는 명령', lines: orderAcrossSea },
   { id: 'sixYears', name: '여섯 해의 불길', lines: sixYears },
   { id: 'lastDew', name: '꿈속의 또 꿈', lines: lastDew },
 ];
+addSorties(steps);

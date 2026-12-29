@@ -1,3 +1,4 @@
+import { advance, prepareLiu } from './campaigns/group35-liuyu.js';
 import { at } from './battles/army.js';
 import { behindScreen, bornAtJingkou, debtRepaid, gamblingPost, huanxuanEnd, laozhiSurrenders, noFortune, plunderRoad, seventeenHundred, snakeMedicine, tigerStep } from './stories/liuyu/rise.js';
 import { behindCurtain, burntOwnLaw, notInTheGrass, pointToSky, seaRoute, sealedLetter, threeThousand, threeYearsLater, voiceBelowWall, windStops } from './stories/liuyu/north.js';
@@ -17,9 +18,15 @@ export const steps = [
   { id: 'shanyinRoad', name: '산음을 되찾다', battle: at(shanyinRoad, 4, 3.25) },
   { id: 'plunderRoad', name: '물 한 바가지', lines: plunderRoad },
   { id: 'gouzhang', name: '작은 성 구장', battle: at(gouzhang, 5, 4.25) },
+  ...advance('lyGouzhangSpring','봄에 돌아온 배','lyPlunder',
+    '지난해 협구까지 물러났던 손은이 봄이 되자 다시 몇 차례 구장을 공격했다. 유유는 같은 성을 또 지켰다.',
+    '이 빠진 성가퀴에 짚이 한 줌씩 꽂혀 있었다. 겨우내 병사들이 수리할 곳을 표시해 둔 것이었다.','저 짚단이 보이는 곳마다 활 잘 쏘는 이부터 세워라.','공격을 이끄는 대장을 찾아 성문 너머로 밀어내라.'),
   { id: 'yuyaoReeds', name: '여요의 갈대밭', battle: at(yuyaoReeds, 6, 4.5) },
   { id: 'haiyanSortie', name: '갑옷을 벗은 결사대', battle: at(haiyanSortie, 7, 7) },
   { id: 'emptyWall', name: '병든 이 몇 사람', battle: at(emptyWall, 9, 9) },
+  ...advance('lyFlags','풀밭의 북소리','lyBoat',
+    '해염을 떠나 호독으로 향하는 손은을 유유가 뒤쫓았다. 해염 현령의 아들 포사지는 오 땅 병사 천 명을 이끌고 앞에 서겠다고 했다.',
+    '풀밭에서 북을 받아 든 군사가 양옆을 둘러보았다. 깃발을 든 동료 하나가 돌아보며 고개를 끄덕였다.','포사지를 말릴 수가 없구나. 우리 쪽에서 사방을 채워 주자.','선봉이 맞붙을 때 일제히 북을 쳐라. 적 선봉과 지휘대를 함께 흔든다.'),
   { id: 'deadMensClothes', name: '죽은 이의 옷', battle: at(deadMensClothes, 14, 20) },
   { id: 'louxianArrow', name: '누현의 화살', battle: at(louxianArrow, 14, 14.5) },
   { id: 'garlicHill', name: '산산의 벼랑', battle: at(garlicHill, 16, 15) },
@@ -27,6 +34,12 @@ export const steps = [
   { id: 'huduReturn', name: '다시 호독으로', battle: at(huduReturn, 20, 24) },
   { id: 'haiyanLast', name: '해염 앞바다', battle: at(haiyanLast, 23, 25.25) },
   { id: 'laozhiSurrenders', name: '세 번째 항복', lines: laozhiSurrenders },
+  ...advance('lyDongyang','노순의 두 얼굴','lyLaozhi',
+    '손은이 죽자 그의 매부 노순이 뒤를 이었다. 환현은 노순에게 영가태수 벼슬을 주었다가 그가 동양으로 들어오자 유유에게 공격을 명했다.',
+    '나루를 지키던 군사가 관청에서 내려온 문서 두 장을 맞대 보았다. 양쪽에 같은 이름이 있었다.','지난번에는 저 사람을 태수로 모시라더니 오늘은 쫓아내라 하는군.','선봉을 헤치고 노순의 깃발을 꺾어라.'),
+  ...advance('lyShibu','석보고의 스무 날','lyPlunder',
+    '우구진은 그해 유유를 따라 임해로 출정해 석보고에서 노순과 스무 날 넘게 대치했다. 동양과의 정확한 선후는 전하지 않는다.',
+    '돌에 금을 긋던 군사가 어느 날부터는 점을 찍었다. 금을 더 그을 자리가 없었다.','먼저 지치는 쪽에서 자기 자리를 버릴 테지. 잠 잘 사람부터 골라 두게.','두 길에 파수를 세워라. 교대할 때까지 네 턴을 버틴다.'),
   { id: 'dongyangHills', name: '동양의 서도복', battle: at(dongyangHills, 26, 25.75) },
   { id: 'yongjiaRiver', name: '영가의 강가', battle: at(yongjiaRiver, 27, 29) },
   { id: 'jinanSea', name: '진안의 먼바다', battle: at(jinanSea, 29, 31.5) },
@@ -37,6 +50,9 @@ export const steps = [
   { id: 'seventeenHundred', name: '천칠백 명', lines: seventeenHundred },
   { id: 'jiangcheng', name: '강승의 오보지', battle: at(jiangcheng, 42, 42.5) },
   { id: 'luoluoBridge', name: '나락교의 큰 나무', battle: at(luoluoBridge, 43, 44.25) },
+  ...advance('lyAmbush','산기슭의 수백 명','lyOath',
+    '환겸과 변범지가 수도 앞에 진을 쳤다. 유유는 산 아래에 군사가 숨었으리라 짐작하고 곁에 있던 유종을 불렀다.',
+    '대오에서 고향 사투리가 들렸다. 경구를 떠날 때 유종 아래에 한데 모아 둔 병사들이었다.','내 눈에는 저 길이 너무 얌전해 보이네. 자네 사람들과 조금만 들어가 보게.','산기슭에 숨은 부대의 우두머리를 쳐서 진격할 길을 열어라.'),
   { id: 'fuzhouFire', name: '복주산의 동북풍', battle: at(fuzhouFire, 44, 44.5) },
   { id: 'huanxuanEnd', name: '달아나며 쓴 일기', lines: huanxuanEnd },
   { id: 'debtRepaid', name: '갚은 빚', lines: debtRepaid },
@@ -47,6 +63,9 @@ export const steps = [
   { id: 'guangguOuter', name: '광고의 큰 성', battle: at(guangguOuter, 52, 50) },
   { id: 'threeYearsLater', name: '삼 년 뒤에 가겠다', lines: threeYearsLater },
   { id: 'voiceBelowWall', name: '성 아래의 목소리', lines: voiceBelowWall },
+  ...advance('lyWulong','오룡구를 막다','lyTower',
+    '새해 들어 남연군이 땅굴로 나와 포위군을 쳤다가 밀려났다. 현문은 예전 공성 때처럼 오룡구를 막으라고 유유에게 권했다.',
+    '성 아래 흙더미에는 발자국이 어지러웠다. 그 바로 옆에 흙을 다져 놓은 오래된 흔적이 있었다.','저 밑에 옛사람들이 쌓은 자리가 남아 있다지. 거기서부터 다시 막는다.','수로를 막을 동안 포위선을 지켜라. 네 턴 뒤에 교대한다.'),
   { id: 'guangguFall', name: '가면 망하는 날', battle: at(guangguFall, 53, 51.5) },
   { id: 'threeThousand', name: '삼천 명', lines: threeThousand },
   { id: 'windStops', name: '바람이 그치다', lines: windStops },
@@ -72,3 +91,4 @@ export const steps = [
   { id: 'amberPillow', name: '호박 베개', lines: amberPillow },
   { id: 'kudzuLantern', name: '칡 등롱', lines: kudzuLantern },
 ];
+prepareLiu(steps);

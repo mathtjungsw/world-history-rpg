@@ -24,7 +24,7 @@ export const barbalissos = fight('바르발리소스의 육만 명', 'rome', `
     [1, [], K(null, '황제는 다시 거짓말을 하고 아르메니아에 잘못을 저질렀다. 우리는 로마 사람의 땅을 치러 갔다.'), G('저들은 강을 등지고 서 있다. 물러설 곳이 없는 군대는 무섭지만, 한 번 밀리면 끝까지 밀린다. 가운데를 눌러라.')],
     [3, [come('cavalry-1', 'cavalry-2')], X('hormizdArdashir', '아버지, 왼쪽은 제가 맡겠습니다. 아르메니아에서 온 말들이 싸우고 싶어 안달입니다.')],
     [6, [], X('syriaLegate', '독수리 깃발을 강가에 세워라. 깃발이 선 곳에서 한 걸음도 물러서지 마라!')],
-    [8, [startle('rome'), weaken(0.84, 'syriaLegate', 'eagleBearer')], K(null, '우리는 바르발리소스에서 로마의 군사 육만 명을 쳐서 없앴다.')],
+    [8, [startle('rome'), weaken(0.84, 'syriaLegate', 'eagleBearer')], X(null, '부대의 대열 끝이 강둑에 닿았다. 깃발을 받치는 병사가 손을 바꿔 쥐었다.')],
   ],
 });
 
@@ -48,7 +48,7 @@ export const antiochStreets = fight('안티오크의 큰길', 'rome', `
     [1, [], A(null, '깊은 고요 속에서 배우와 그 아내가 극장에서 흉내 놀이를 보이고 있었고, 사람들은 넋을 잃고 바라보았다.'), G('산 위로 돌아온 길이라 저들은 아직 우리를 모른다. 문이 닫히기 전에 큰길을 차지해라.')],
     [3, [come('infantry-1', 'cavalry-1')], X('theatreWatch', '극장 쪽이 왜 저리 시끄러운가? …산 위를 봐라! 페르시아 군사다!')],
     [6, [], X('antiochGuard', '시민들을 강 쪽 문으로 내보내라. 우리는 여기서 시간을 번다!')],
-    [8, [startle('rome'), weaken(0.85, 'antiochGuard')], A(null, '도시는 불타고, 평화로운 때처럼 흩어져 거닐던 많은 사람이 죽었다.')],
+    [8, [startle('rome'), weaken(0.85, 'antiochGuard')], X(null, '극장을 빠져나가는 사람들과 달려오는 병사들이 뒤엉켰다.')],
   ],
 });
 
@@ -72,7 +72,7 @@ export const emesaSlingers = fight('에메사의 사제', 'palmyra', `
   size: [6, 8], spots: [[2, 4], [3, 5], [2, 3], [3, 3], [2, 6], [3, 6], [1, 4]], choose: 'perozAspbed papakHazaruft elephantMaster andiganNarseh karenPeroz kartir courtPhysician hormizdScribe vahunam bahramGilan',
   win: { hold: 8 },
   turns: [
-    [1, [], N(null, '에메사의 사제 삼프시게라무스가 시골 사람들과 투석꾼을 이끌고 페르시아 왕을 맞으러 나왔다.'), G('전리품을 실은 수레가 뒤에 길게 늘어섰다. 저들을 쫓지 말고, 수레가 빠져나갈 때까지만 막아라.')],
+    [1, [], X(null, '에메사에 이른 사산군 앞에 사제와 투석꾼이 나섰다. 말랄라스의 서술을 바탕으로 꾸민 장면이다.'), G('전리품을 실은 수레가 뒤에 길게 늘어섰다. 저들을 쫓지 말고, 수레가 빠져나갈 때까지만 막아라.')],
     [3, [come('horsearcher-1', 'infantry-3')], X('sampsigeramus', '왕이여, 이 도시의 신은 검은 돌이오. 돌은 겁을 모르고, 우리도 그렇소.')],
     [6, [weaken(0.9, 'sampsigeramus', 'emesaSlinger')], X('emesaSlinger', '투구를 보지 말고 말의 이마를 봐라. 돌 하나에 하나씩이다!')],
   ],

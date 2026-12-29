@@ -21,9 +21,9 @@ export const euphratesFord = fight('유프라테스의 나루', 'palmyra', `
   size: [7, 8], spots: [[7, 4], [8, 5], [8, 3], [9, 4], [8, 6], [9, 5], [7, 5]], choose: 'hormizdArdashir surenSasan papakHazaruft elephantMaster karenPeroz andiganNarseh kartir courtPhysician hormizdScribe vahunam hamazasp ardashirAdiabene',
   win: 'odaenathus',
   turns: [
-    [1, [], N(null, '오다이나투스는 시리아의 군사와 시골 사람들을 모아, 돌아가는 페르시아군을 유프라테스 가에서 덮쳤다.'), G('내가 강에 던져 버린 선물의 주인이 왔구나. 나루를 막아라. 저들은 강 한가운데에서 가장 약하다.')],
+    [1, [], X(null, '강 한가운데서 짐수레가 길을 막았다. 강 건너 모래 위로 기병이 그림자를 드리웠다.'), G('내가 강에 던져 버린 선물의 주인이 왔구나. 나루를 막아라. 저들은 강 한가운데에서 가장 약하다.')],
     [3, [come('horsearcher-1', 'horsearcher-2')], X('odaenathus', '왕이여, 그때 던지신 낙타 짐은 물이 잘 간직하고 있습니다. 오늘은 값을 받으러 왔소.')],
-    [7, [startle('palmyra'), weaken(0.85, 'odaenathus')], X(null, '해가 기울 무렵 낙타들이 모래 쪽으로 물러났다. 그러나 강가에는 잃어버린 수레가 길게 남았다.')],
+    [7, [startle('palmyra'), weaken(0.85, 'odaenathus')], X(null, '해가 기울 무렵 강가에 뒤집힌 수레가 길게 늘어섰다.')],
   ],
 });
 

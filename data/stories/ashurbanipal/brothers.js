@@ -1,4 +1,4 @@
-import { adapted, oral, record } from '../lines.js';
+import { adapted, oral, record, disputed } from '../lines.js';
 
 // 엘람에 보낸 곡식에서 불타는 바빌론까지
 const A = (by, text, more) => record('라삼 원통', by, text, more);
@@ -7,7 +7,8 @@ const R = (by, text, more) => record('돋을새김의 글', by, text, more);
 const X = adapted;
 
 export const grainElam = [
-  B(null, '엘람에 비가 내리지 않아 흉년이 들었다. 왕은 엘람 왕 우르타쿠에게 곡식을 보내 백성을 살렸다.', { scene: 'asGrain' }),
+  X('tabletKeeper', '이번엔 테베 소식보다 먼저 온 판을 꺼내 보자. 이 줄의 엘람 왕은 조금 전까지 아시리아의 이웃이었단다.', { scene: 'asGrain' }),
+  B(null, '엘람에 비가 내리지 않아 흉년이 들었다. 왕은 엘람 왕 우르타쿠에게 곡식을 보내 백성을 살렸다고 적었다.'),
   B(null, '굶주림을 피해 아시리아로 넘어온 엘람 사람들도 비가 다시 올 때까지 먹이고, 모두 고향으로 돌려보냈다.'),
   B('ashurbanipal', '나는 그 엘람 사람이 쳐들어올 줄은 생각하지 못했다. 그를 적으로 여기지도 않았다.'),
   X('uradNanaya', '곡식 자루를 받던 아이가 제 이름을 물었습니다. 이웃 나라에도 제 이름을 아는 사람이 하나 생겼지요.'),
@@ -26,6 +27,7 @@ export const sixtyExiles = [
       { text: '“왕자들은 쓸모가 있지.”', reply: [X('ummanigash', '……예. 저희도 쓸모가 무엇인지는 압니다.')] },
     ],
   }),
+  X(null, '궁전 안에 머무는 엘람 사람이 다시 둘 늘었다. 이번에는 왕자들을 돌려받으러 온 사람들이었다.'),
 ];
 
 export const arbelaPrayer = [
@@ -39,7 +41,7 @@ export const arbelaPrayer = [
       { text: '“여신의 말씀을 따르겠다.”', reply: [X('arbelaSeer', '그럼 싸움터의 왕은 이야기 속에서 걸어가겠군요.')] },
     ],
   }),
-  X('tabletKeeper', '이 꿈은 왕이 싸움터에 가지 않았다는 실마리로 꼽힌단다. 이어지는 싸움은 왕의 글대로, 왕이 이끈 것으로 꾸몄다.'),
+  X('tabletKeeper', '왕이 적은 글과 여신이 남으라 한 도시를 기억하렴. 이제 울라이강에서 누가 싸웠는지 읽어 볼까?'),
 ];
 
 export const gardenPine = [
@@ -72,6 +74,7 @@ export const closedGates = [
       { text: '아무 말도 쓰지 못한다', reply: [X('ninevehScribe', '빈 점토판은 그냥 말리겠습니다. 이런 판이 벌써 여럿입니다.')] },
     ],
   }),
+  X(null, '한때 형제의 이름을 나란히 적었던 서기가 빈 판을 물에 담갔다.'),
 ];
 
 export const sisterRoad = [
@@ -97,6 +100,8 @@ export const beardSweep = [
   X('tammaritu', '그 말은…… 이 수염으로 다 쓸어 내겠습니다.'),
   A('ashurbanipal', '나는 마음이 넓고 원한을 품지 않으며 잘못을 용서하는 사람이다.'),
   X('ninevehScribe', '(어린 서기에게 작게) 방금 말씀은 큰 글자로 적어라.'),
+  X('tabletKeeper', '바빌론에서라면 같은 글자를 얼마나 크게 적었을까. 포위된 도시의 빵이 날마다 작아지고 있었단다.'),
+  disputed('쿠르트와 리베라니의 견해',null,'아슈르바니팔이 직접 갔을 가능성을 두고 의견이 갈린다. 다음 전투는 왕도 포위 현장에 있었다는 해석으로 진행한다.'),
 ];
 
 export const brotherFire = [
@@ -110,6 +115,7 @@ export const brotherFire = [
       { text: '먼저 자리를 뜬다', reply: [X('nabuSharUsur', '돌에는 끝까지 보셨다고 새기게 하겠습니다.')] },
     ],
   }),
+  X(null, '그날 저녁 니네베에 온 물건의 목록에는 형의 옷이 있었다. 입을 사람의 이름은 없었다.'),
 ];
 
 export const quietStreets = [

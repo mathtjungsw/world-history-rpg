@@ -34,6 +34,7 @@ const tones = {
 const coats = {
   france:['#0e223c','#255092','#759bcd'], britain:['#691926','#bd3834','#f69770'],
   prussia:['#122236','#243953','#7186a0'], russia:['#102e2b','#23604e','#83ad8b'],
+  austrianAlly:['#6b675c','#dcd6ba','#fff9e8'],
   redshirts:['#701d2b','#ba3630','#ec7647'],
 };
 // 장비표가 없는 열전의 상대 복식. 진영 | 표본 | 옷 | 쓰개. 자료가 적은 군대가 많아 아군과 겉모습을 나누는 추정이다.
@@ -67,6 +68,16 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='nurhaci' ? ({mongol:'genghis',daming:'qijiguang',jurchen:weapon==='musket'?'qijiguang':'nurhaci'}[side]??'nurhaci') :
+    book==='huoqubing' ? (side==='hunnu'?'weiqing':'huoqubing') :
+    book==='qijiguang' ? (side==='mongol'?'genghis':'qijiguang') :
+    book==='liuyu' ? ({tuoba:'tuobatao',yan:'murongke'}[side]??'liuyu') :
+    book==='shapur' ? (side==='rome'?'trajan':'shapur') :
+    book==='yuefei' ? (side==='jin'?'aguda':'yuefei') :
+    book==='timur' ? ({steppe:'genghis',jochi:'genghis',india:'babur',hospital:'richard'}[side]??'timur') :
+    book==='tranhungdao' ? 'genghis' :
+    book==='babur' ? ({uzbek:'genghis',steppe:'genghis',timur:'timur',rajput:'akbar'}[side]??'babur') :
+    book==='hashiba' ? ({takeda:'shingen',oda:'nobunaga'}[side]??'hashiba') :
     book==='eulji' ? 'lishimin' :
     book==='ganggamchan' ? 'xiuge' :
     book==='suleiman' ? (side==='safavid'?'ismail':'charles5') :
@@ -159,7 +170,64 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   const row = lookup.get(key);
   if(!row) return null;
   let [dress,hat] = egypt ? (nile[side]??['linen','band']) : [row.dress,row.hat];
+  // 바이욘 부조의 머리 모양·배와 코끼리. 진영마다 다르게 단순화한 표식이다.
+  // https://etheses.whiterose.ac.uk/id/eprint/8907/2/Wolfarth_Faces%20of%20Cambodia_%202014_Redacted.pdf#page=74
+  if(book==='jayavarman'){
+    dress=r.type==='elephant' && general && !ally?'scale':'cloth';
+    hat=ally?'band':'lotus';
+  }
+  // 샤푸르 1세 카메오의 비늘형 갑주. 궁기병과 투석병은 가볍게 입힌다.
+  // https://www.iranicaonline.org/articles/armor/
+  if(book==='shapur'){
+    const heavy=r.type==='cavalry'||r.type==='spear';
+    dress=heavy?(side==='rome'||side==='parthia'?'mail':'scale'):'cloth';
+    hat=heavy?(side==='rome'?'crest':'cone'):(ally?'cap':'band');
+    if(side==='hatra'||side==='palmyra')hat=heavy?'wrap':'band';
+    if(side==='saka'||side==='media'){hat='cap';dress='leather';}
+    if(kit?.chapter==='emesaSlingers' && !ally){dress='cloth';hat='wrap';}
+  }
+  if(book==='yuefei'){
+    const heavy=['cavalry','spear','infantry'].includes(r.type);
+    dress=heavy?'scale':r.type==='archer'?'quilt':'cloth';
+    hat=heavy?'cone':'cap';
+    if(!ally && (side==='bandit'||side==='dongting')){hat='band';dress='cloth';}
+    if(side==='jin' && r.type==='horsearcher'){hat='cap';dress='leather';}
+    if(side==='daqi' && !general){hat='brim';dress='quilt';}
+  }
+  // 군역 규정에 등장하는 창·방패와 일부의 사슬 갑옷. 일괄 지급으로 보지 않는다.
+  // https://deremilitari.org/2014/02/carolingian-arms-and-armor-in-the-ninth-century/
+  if(book==='charlemagne'){
+    if(r.type==='horsearcher'){dress='leather';hat='cap';}
+    else if(r.type==='cavalry'||general && r.type==='infantry'){dress='mail';hat='cone';}
+    else {dress='cloth';hat=ally && r.type==='spear'?'cone':'cap';}
+    if(!ally && ['saxon','wilzi'].includes(side) && !general){dress='cloth';hat='band';}
+    if(!ally && side==='avar'){dress=r.type==='cavalry'?'scale':'leather';hat='cap';}
+  }
+  if(book==='zhuyuanzhang'){
+    if(!ally && side==='yuan'){hat='cone';dress=r.type==='horsearcher'?'leather':'scale';}
+    else if(r.type==='archer'||r.afloat){dress='quilt';hat='band';}
+    else if(!general && r.type==='infantry'){dress='quilt';hat='brim';}
+  }
+  if(book==='pachacuti' && !general){
+    if(weapon==='sling')dress='cloth';
+    if(!ally && ['colla','soras'].includes(side))hat='cap';
+  }
   // 반초의 서역 상대는 후대 몽골 장비를 쓰지 않고 천옷과 모자로 단순화한다.
+  // 출토 복식의 복제보다 병종의 구별을 우선한다. https://www.metmuseum.org/essays/islamic-arms-and-armor
+  if(book==='timur'||book==='babur'){
+    if(r.type==='cavalry'){dress='mail';hat='cone';}
+    if(r.type==='horsearcher' && !general){dress='leather';hat='cap';}
+    if(['musket','cannon'].includes(r.type)){dress='cloth';hat='wrap';}
+    if(weapon==='stone'){dress='cloth';hat='band';}
+  }
+  if(book==='tranhungdao'){
+    if(!ally && r.type==='horsearcher'){dress='scale';hat='cone';}
+    if(weapon==='cross'){dress='quilt';hat='cap';}
+  }
+  if(book==='hashiba'){
+    dress='scale';
+    hat=general||r.type==='cavalry'?'cone':'brim';
+  }
   // 30묶음. 수나라와 동로마 변경의 복식은 C8.5의 가까운 시대·지역 표본을 쓴다.
   if(book==='eulji' && !ally && r.type==='archer'){dress='quilt';hat='cap';}
   if(book==='ganggamchan'){
@@ -215,25 +283,90 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   }
   if(south) dress='leather';
   if(key==='sundiata' && book!=='askia' && !foe)hat='wrap';
-  if(key==='nelson')hat='tricorne';
+  if(book==='sundiata'){
+    dress=r.type==='cavalry'?'quilt':'cloth';
+    hat=ally?(general?'wrap':'band'):side==='sosso'?'cap':'band';
+    if(!ally && side==='kita')dress='leather';
+  }
+  // 18세기 군복색은 표본이다. 포병·연대별 차이를 전부 재현하지 않는다.
+  // https://museum-mb.si/wp-content/uploads/2022/09/MuseoEurope_2018_vse-3.pdf#page=9
+  if(book==='suvorov' && group==='line'){
+    hat=weapon==='scythe'||side==='poland'||side==='france'&&!general?'cap':'tricorne';
+    if(weapon==='scythe')dress='cloth';
+  }
+  if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
-  if(key==='guanyiwu'||key==='baiqi')dress='bronze';
+  if(key==='guanyiwu')dress='bronze';
+  // 진시황릉 병마용의 작은 갑편을 참고했다. 백기 이후의 표본으로 전국 칠국의 재질·색까지 추정하지 않는다.
+  // https://www.metmuseum.org/perspectives/terracotta-warriors-age-of-empires
+  if(book==='baiqi'){
+    const light=r.type==='archer'||r.type==='horsearcher';
+    dress=light?'cloth':'scale';
+    hat=ally?'cap':'band';
+    if(side==='hanguo'){dress=light?'cloth':'leather';hat='cap';}
+    if(side==='weiguo'){dress=light?'quilt':'scale';hat='band';}
+    if(side==='chuguo'){dress=light?'cloth':'leather';hat='band';}
+    if(side==='zhaoguo'){dress=light?'leather':'scale';hat=light?'cap':'cone';}
+  }
+  // 만주실록 권2의 철갑·솜갑옷과 권6의 총포. 예허에 파견된 명 사수는 여진 쪽에서 싸운다.
+  // https://zh.wikisource.org/wiki/清實錄/滿洲實錄/卷二
+  if(book==='nurhaci'){
+    const gun=weapon==='musket'||weapon==='fieldGun';
+    const heavy=r.type==='cavalry'||r.type==='spear';
+    dress=heavy?'scale':'quilt';hat=heavy?'cone':'cap';
+    if(side==='jurchen'){dress=heavy?'quilt':'leather';hat=heavy?'cap':'band';}
+    if(side==='daming'||gun){dress=gun?'cloth':'scale';hat=gun?'cap':'cone';}
+    if(side==='mongol'){dress='leather';hat='cap';}
+  }
+  // 흉노 열전의 마상 궁술과 한의 기병을 구분한다. 색과 쓰개는 게임에서 알아보는 표식이다.
+  // https://zh.wikisource.org/wiki/史記/卷110
+  if(book==='huoqubing'){
+    dress=ally?(r.type==='archer'?'cloth':'scale'):'leather';
+    hat=ally?(r.type==='cavalry'?'cone':'cap'):(r.type==='horsearcher'?'cap':'band');
+  }
+  // 왜구는 단일한 군복을 가정하지 않는다. 명의 장창수와 낭선수를 무기와 차림으로도 구분했다.
+  if(book==='qijiguang'){
+    dress=['spear','infantry','cavalry'].includes(r.type)?'scale':'cloth';hat=dress==='scale'?'cone':'cap';
+    if(weapon==='langxian'){dress='quilt';hat='cap';}
+    if(side==='wokou'){dress=['spear','infantry'].includes(r.type)?'leather':'cloth';hat='band';}
+    if(side==='haidao'){dress='cloth';hat='wrap';}
+    if(side==='mongol'){dress='leather';hat='cap';}
+  }
+  // 송서 무제기 상. 해염에서는 결사대가 갑옷을 벗고 짧은 병기를 들었다.
+  // https://zh.wikisource.org/wiki/宋書/卷1
+  if(book==='liuyu'){
+    const light=r.type==='archer'||r.type==='horsearcher';
+    dress=light?'cloth':'scale';hat=light?'cap':'cone';
+    if(ally && kit?.chapter==='haiyanSortie' && r.type==='infantry'){dress='cloth';hat='band';}
+    if(side==='wudou'){dress='cloth';hat='wrap';}
+    if(side==='huanchu'){dress=light?'cloth':'leather';hat='cap';}
+    if(side==='tuoba'||side==='yan'){dress=light?'leather':'scale';hat=light?'cap':'cone';}
+  }
   if(key==='alexander' && side==='tribe'){dress='cloth';hat='cap';}
   if(key==='ashurbanipal' && !ally){dress='linen';hat='band';}
   if(r.id==='janissary')hat='wrap';
   if(r.id==='samurai')hat='cone';
   if(key==='ashurbanipal' && r.type==='archer')dress='cloth';
+  // 아시리아 궁전 부조의 궁수와 비늘형 갑옷을 단순화했다. 엘람·바빌론까지 같은 군복으로 칠하지 않는다.
+  // https://www.eltereader.hu/media/2014/02/Assyrian_Army_I_1.pdf#page=103
+  if(book==='ashurbanipal' && !ally){
+    if(side==='babylon'){dress=r.type==='chariot'?'scale':'cloth';hat='cap';}
+    if(side==='elam'){dress='linen';hat=r.type==='archer'?'band':'cap';}
+    if(side==='mannai'){dress='leather';hat='cone';}
+    if(side==='arab'){dress='cloth';hat='wrap';}
+  }
   const support = ['healer','strategist'].includes(r.type);
   if(support && !egypt && !native && !south) {
     dress='cloth';
     if(['cone','visor','crest'].includes(hat))hat='cap';
   }
   const cloth=ally?['#102e54','#23589a','#72bfe7']:['#561922','#a6382c','#ff9663'];
-  const skin=key==='suppiluliuma'?tones.warm:group==='kush'||group==='rifle'?tones.south:egypt?tones.egypt:south||key==='sundiata'||key==='askia'||key==='alooma'||key==='sonniali'||key==='ezana'||(key==='nzinga' && weapon!=='musket')?tones.south:
+  const skin=key==='suppiluliuma'?tones.warm:group==='kush'||group==='rifle'||book==='ashurbanipal' && side==='kush'?tones.south:egypt?tones.egypt:south||key==='sundiata'||key==='askia'||key==='alooma'||key==='sonniali'||key==='ezana'||(key==='nzinga' && weapon!=='musket')?tones.south:
     ['coat','plate','mail'].includes(dress)||(foe && ['henriIV','charlesbold','svyatoslav','kaloyan'].includes(key))?tones.light:tones.warm;
   const metal=egypt||dress==='bronze'||['baiqi','guanyiwu','pachacuti'].includes(key)?hues.bronze:
     native?['#261b25','#48352c','#a9784b']:hues.plate;
-  const body=group==='line' ? (coats[nation]??cloth) : hues[dress]??cloth;
+  // 넬슨 제독의 푸른 군복을 장교 표본으로 삼는다. https://www.rmg.co.uk/collections/objects/rmgc-object-71237
+  const body=key==='nelson' && ally && general ? ['#101e35','#1c3859','#5a83a5'] : group==='line' ? (coats[nation]??cloth) : hues[dress]??cloth;
   return {key,side,dress,hat,cloth,skin,metal,body,general,egypt,native,south,group,weapon,flagship:kit?.flagship};
 }
 
@@ -266,6 +399,14 @@ function head(c,x,y,p){
     for(let j=0;j<4;j++)line(hair,x-13-j,y-31,x-21-j,y+5-j,4);
     line(gold,x-14,y-32,x+6,y-30,5);
     line(shine,x-12,y-33,x+3,y-32,2);
+  }else if(hat==='lotus'){
+    // 참파 전사의 꽃잎처럼 겹치는 쓰개를 도트로 줄였다.
+    poly(ink,[x-17,y-17],[x-14,y-30],[x,y-40],[x+14,y-30],[x+17,y-17]);
+    for(const offset of [-9,9,0]){
+      const u=x+offset,top=y-(offset?30:38);
+      poly(offset?cloth[1]:cloth[0],[u-7,y-19],[u,top],[u+7,y-19]);
+      line(trim,u-5,y-20,u,top+2,2);
+    }
   }else if(hat==='wrap'){
     oval(ink,x,y-24,18,12);oval(cloth[1],x,y-24,16,10);
     for(let j=0;j<3;j++)line(shine,x-14,y-26+4*j,x+14,y-32+4*j,2);
@@ -293,7 +434,7 @@ function head(c,x,y,p){
   line(ink,x-16,y-18,x+15,y-18,6);
   line(general?gold:cloth[1],x-15,y-19,x+14,y-19,3);
   dot(trim,x+5,y-21,5,5);
-  if(hat==='feather'||p.south||(general && p.group!=='line')){
+  if(hat==='feather'||p.south||(general && p.group!=='line' && p.key!=='jayavarman')){
     for(let j=0;j<(hat==='feather'?4:1);j++){
       const u=x-10-j*5;
       line(ink,x-8,y-20,u-6,y-38+j*3,6);
@@ -453,6 +594,15 @@ export function foot(r,p,d,a,i,m,portrait){
     }else if(!m.release){
       oval(ink,sx,sy-6,8,7);oval('#93989f',sx,sy-7,6,5);dot(shine,sx-3,sy-11,4,3);
     }
+  }else if(weapon==='scythe'){
+    // 농기구의 날을 자루와 나란히 고쳐 세웠다. https://wystawa.bronibarwa.org.pl/en/podpisy/showcase-24/
+    const tx=x+13+go*32,ty=y-14+go*24,bx=x-14,by=y+43;
+    rod(bx,by,tx,ty,4);
+    const ex=tx+9+go*5,ey=ty-17+go*12;
+    poly(ink,[tx-4,ty+2],[tx-2,ty-12+go*5],[ex,ey],[tx+4,ty+3]);
+    line(metal[2],tx+2,ty,ex-1,ey+2,3);
+    arm(-1,bx+(tx-bx)*.27,by+(ty-by)*.27);
+    arm(1,bx+(tx-bx)*.70,by+(ty-by)*.70);
   }else if(weapon==='sling'){
     // 한 손에 돌을 쥐고 뒷손으로 끈을 놓는다.
     const sx=x+18+go*16,sy=y+6-go*7,tx=sx-38+go*67,ty=sy-33+go*30;
@@ -522,6 +672,20 @@ export function foot(r,p,d,a,i,m,portrait){
     arm(1,u,v);
     if(spear){
       rod(u-9,v+29,tip,top,3);
+      if(weapon==='langxian'){
+        // 기효신서 권6의 죽지와 끝날. 찌르는 자세에 맞춰 가지도 자루와 함께 기울인다.
+        const dx=tip-u,dy=top-v,len=Math.hypot(dx,dy)||1;
+        line('#89954b',u,v,tip,top,3);
+        for(let n=0;n<4;n++){
+          const k=.23+n*.14,px=u+k*dx,py=v+k*dy;
+          const span=13-n*2;
+          for(const sign of [-1,1]){
+            const tx=px+(9*dx-sign*span*dy)/len,ty=py+(9*dy+sign*span*dx)/len;
+            rod(px,py,tx,ty,2,'#a8a35c');
+            line('#eee0a1',tx-1,ty+1,tx+1,ty-1,2);
+          }
+        }
+      }
       poly(p.native?'#4a3531':metal[1],[tip-6,top+6],[tip+3,top-9],[tip+5,top+6]);
       if(['phalanx','white','javelin'].includes(r.id))line(r.id==='white'?shine:cloth[1],tip,top+8,tip-16,top+4,4);
     }else if(p.native){
@@ -540,7 +704,7 @@ export function foot(r,p,d,a,i,m,portrait){
     }
     const sx=x-18+Math.round((m.guardUp||0)*16),sy=y+28-(m.guardUp||0)*12;
     arm(-1,sx,sy);
-    if(!['pike','scout'].includes(weapon)&&(p.dress!=='coat'||r.type==='shield'))shield(c,sx,sy,p,r.type==='shield'||r.id==='legion');
+    if(!['pike','langxian','scout'].includes(weapon)&&(p.dress!=='coat'||r.type==='shield'))shield(c,sx,sy,p,r.type==='shield'||r.id==='legion');
   }
   return canvas;
 }
@@ -644,11 +808,62 @@ function raft(p,d,a,i,m){
   return canvas;
 }
 
+// 갈대밭의 사냥 재현. 움직임 규칙을 빌린 기병·보병에게 사람과 말의 그림을 씌우지 않는다.
+function reedLion(p,d,a,i){
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=128;
+  const c=canvas.getContext('2d'),{line,oval,dot,poly}=pen(c);
+  if(d===6){c.translate(128,0);c.scale(-1,1);}
+  const stride=a===1?Math.sin(i*Math.PI/4):0;
+  const reach=a===2?[0,0,-2,2,9,8,4,1][i]:0;
+  const y=75+Math.round(a===5?i*3:a===4?4-i*.5:Math.cos(i*Math.PI/4)*2-reach*.6);
+  const fur='#d98e39', shade='#935122', light='#f9c465', pale='#ffdda3';
+  const mane=p.weapon==='lion', dark=p.general?'#271c26':'#582f20';
+  if(a===5)c.globalAlpha=1-i*.115;
+  oval('#231c2377',62,109,42,5);
+  c.translate(reach,0);
+  const tail=47+Math.round(Math.sin(i*Math.PI/4)*4);
+  for(const [col,w] of [[ink,5],[shade,3]]){
+    line(col,33,y,16,y-4,w);line(col,16,y-4,11,tail,w);line(col,11,tail,18,tail-4,w);
+  }
+  oval(dark,20,tail-4,5,4);
+  function leg(x,sign,front,near){
+    const dx=Math.round(stride*sign*10)+(front?reach:0),h=105-Math.abs(dx);
+    const mid=x+(front?-5:7)+Math.round(dx/2);
+    for(const [col,w] of [[ink,10],[near?fur:shade,7]]){
+      line(col,x,y,mid,y+13,w);line(col,mid,y+13,x+dx,h,w-1);
+      line(col,x+dx,h,x+dx+6,h,w);
+    }
+  }
+  leg(43,-1,false,false);leg(69,1,true,false);
+  oval(ink,54,y,33,15);oval(fur,54,y-1,32,13);oval(light,53,y-9,25,4);
+  oval(pale,52,y+9,20,4);
+  leg(33,1,false,true);leg(78,-1,true,true);
+  oval(fur,35,y,11,12);oval(light,34,y-6,7,5);
+  const h=y-16;
+  if(mane){
+    oval(ink,82,h+6,22,25);oval(dark,82,h+5,21,23);
+    for(let x=65;x<85;x+=6)line('#84421e',x,h+2,x-2,h+13,3);
+  }
+  oval(ink,91,h,16,14);oval(fur,91,h,15,13);
+  oval(ink,82,h-11,6,6);oval(shade,82,h-11,4,4);
+  oval(light,96,h-6,8,4);
+  oval(ink,102,h+7,10,7);oval(pale,102,h+7,9,6);
+  poly(ink,[104,h+2],[112,h+2],[108,h+7]);dot(ink,96,h-3,4,4);dot(shine,97,h-3);
+  line(ink,108,h+7,99,h+8,2);
+  if(reach>2)poly(shine,[104,h+8],[108,h+8],[106,h+14]);
+  return canvas;
+}
+
 export function periodFrame(r,p,d,a,i){
+  if(p.weapon==='lion'||p.weapon==='lioness')return reedLion(p,d,a,i);
   const mounted=p.weapon!=='scout' && ['cavalry','horsearcher'].includes(r.type);
   const m=pose(a,i,mounted?1:0);
   if(p.weapon==='rocket')return vehicle(r,d,a,i,m);
   // 원래 선체의 갑판·노·덮개와 지원선 표시를 그대로 쓴다.
+  if(r.afloat && p.key==='nelson' && ['commandShip','aidShip'].includes(p.weapon)){
+    return vehicle({type:'frigate',id:'sea-frigate',afloat:true,standard:p.weapon==='aidShip'?'#36845b':gold},d,a,i,m);
+  }
   if(r.afloat && ['panok','turtle','atake','seki','commandShip','aidShip','quinquereme'].includes(p.weapon)){
     return vehicle({...r,standard:p.cloth[1],sailBand:p.cloth[1]},d,a,i,m);
   }
@@ -665,9 +880,9 @@ export function periodFrame(r,p,d,a,i){
     const type=p.weapon==='warship'?'nuseon':'kwaeseon';
     return vehicle({type,id:'sea-'+type,afloat:true,standard:p.cloth[1]},d,a,i,m);
   }
-  if(p.weapon==='gunboat'||p.weapon==='frigate'){
+  if(p.weapon==='gunboat'||p.weapon==='frigate'||p.weapon==='liner'){
     const type=p.weapon;
-    return vehicle({type,id:'sea-'+type,afloat:true,standard:p.cloth[1]},d,a,i,m);
+    return vehicle({type,id:'sea-'+type,afloat:true,standard:p.flagship?gold:p.cloth[1]},d,a,i,m);
   }
   if(p.weapon==='brig')return vehicle({type:'gunboat',id:'sea-gunboat',afloat:true,standard:p.cloth[1]},d,a,i,m);
   if(r.type==='cannon'){

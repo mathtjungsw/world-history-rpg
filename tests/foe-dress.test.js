@@ -28,3 +28,44 @@ test('아홉 편과 하이메 1세 편, 다비트 4세 편의 모든 전투에�
     assert.equal(new Set(looks.values()).size, looks.size, id + ': 적 진영끼리도 구별한다');
   }
 });
+
+test('35묶음은 혼성군과 성 밖 결사대, 같은 상대 코드의 시대 차이를 그린다',()=>{
+  function look(book,side,type,own,step='',officer){
+    const kit=equipment(book,step,{side,type,officer},own);
+    return clothing(book,side,{type,id:type},own,false,kit);
+  }
+  assert.equal(look('baiqi','qinguo','infantry',true).dress,'scale');
+  assert.equal(look('baiqi','weiguo','spear',false).hat,'band');
+  assert.equal(look('baiqi','chuguo','spear',false).dress,'leather');
+  assert.equal(look('nurhaci','jurchen','archer',false).key,'nurhaci');
+  assert.equal(look('nurhaci','jurchen','musket',false,'yeheEast').key,'qijiguang');
+  assert.equal(look('nurhaci','manju','archer',true).dress,'quilt');
+  assert.equal(look('huoqubing','hunnu','horsearcher',false).dress,'leather');
+  assert.equal(look('huoqubing','han','cavalry',true).dress,'scale');
+  assert.equal(look('qijiguang','wokou','spear',false).hat,'band');
+  assert.equal(look('qijiguang','haidao','spear',false).hat,'wrap');
+  assert.equal(look('qijiguang','mongol','horsearcher',false).key,'genghis');
+  assert.equal(look('liuyu','beifu','infantry',true,'haiyanSortie').dress,'cloth');
+  assert.equal(look('liuyu','beifu','infantry',true,'cliffScout').dress,'scale');
+  assert.equal(look('liuyu','tuoba','cavalry',false).key,'tuobatao');
+  assert.equal(look('liuyu','yan','cavalry',false).key,'murongke');
+});
+
+test('34묶음은 같은 병종도 시대와 진영을 구분하고 연합군의 군복색도 나눈다',()=>{
+  function look(book,side,type,own,officer){
+    const kit=equipment(book,'',{side,type,officer},own);
+    return clothing(book,side,{type,id:type},own,false,kit);
+  }
+  assert.equal(look('jayavarman','cham','spear',false).hat,'lotus');
+  assert.equal(look('jayavarman','khmer','spear',true).hat,'band');
+  assert.equal(look('shapur','sasan','cavalry',true).dress,'scale');
+  assert.equal(look('shapur','parthia','cavalry',false).dress,'mail');
+  assert.equal(look('shapur','rome','spear',false).key,'trajan');
+  assert.equal(look('yuefei','jin','horsearcher',false).key,'aguda');
+  assert.equal(look('yuefei','yuejia','archer',true).dress,'quilt');
+  assert.equal(look('yuefei','bandit','infantry',false).dress,'cloth');
+  const russian=look('suvorov','catherine','infantry',true,'suvorov');
+  const ally=look('suvorov','catherine','infantry',true,'coburg');
+  assert.notDeepEqual(russian.body,ally.body);
+  assert.equal(look('suvorov','ottoman','cavalry',false).hat,'wrap');
+});

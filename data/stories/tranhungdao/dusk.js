@@ -1,10 +1,10 @@
-import { adapted as X, record } from '../lines.js';
+import { adapted as X, record, oral } from '../lines.js';
 
 const R = (book) => (by, text, more) => record(book, by, text, more);
 const D = R('대월사기전서');
 const W = R('원사');
 const K = R('흠정월사통감강목');
-const T = R('전하는 이야기');
+const T = (by,text,more) => oral('전하는 이야기',by,text,more);
 const ask = (text, ...choices) => X(null, text, { choices: choices.map(([words, ...reply]) => ({ text: words, reply })) });
 
 // 되받아친 여름부터 반끼엡의 정원까지 (1285~1300년)
@@ -57,6 +57,7 @@ export const tideTable = [
   D(null, '흥도왕은 강바닥에 말뚝을 박고 그 위에 풀을 덮어 두었다.'),
   X('yetkieu', '물속에 들어가 말뚝을 세는 일은 제가 했습니다. 하나, 둘, 셋… 삼백까지 세다가 물고기가 지나가서 처음부터 다시 셌습니다.'),
   ask('할머니에게 무엇으로 보답할까?', ['강가의 땅을 드린다', X('lanRung', '할머니는 땅은 도망가지 않으니 좋다고 하셨어요. 물은 하루에 한 번씩 도망가잖아요.')], ['싸움이 끝나면 찾아오겠다고 약속한다', X('lanRung', '정말로 오셨어요. 할머니는 못 알아보셨지만요. “물 드시려고?” 하셨답니다.')]),
+  X('lanRung', '나는 노에 금을 그어 두었다. 내일 이 금이 수면 위로 나오는 순간, 어느 쪽으로 배를 돌려야 할지 알고 있었다.'),
 ];
 
 export const redWater = [

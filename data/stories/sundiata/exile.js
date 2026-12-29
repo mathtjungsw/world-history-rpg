@@ -139,6 +139,7 @@ export const memaKing = [
       { text: '“너도 같이 가자.”', reply: [X('kolonkan', '그 말을 기다렸어요! 벌써 짐을 싸 두었거든요.')] },
     ],
   }),
+  X(null, '콜론칸이 물주머니의 매듭을 단단히 조였다. 오라버니가 나갈 문 앞에는 벌써 신 두 켤레가 놓여 있었다.'),
 ];
 
 export const viceroy = [
@@ -187,6 +188,7 @@ export const marketGreens = [
       { text: '밖으로 나가 밤하늘을 본다', reply: [X('mandingBory', '형, 울어도 돼. 여기에는 우리뿐이야.')] },
     ],
   }),
+  X(null, '소골론은 눈을 감고 있었다. 머리맡에는 저녁에 콜론칸이 씻어 놓은 고향 잎사귀 냄새가 남았다.'),
 ];
 
 export const potsherds = [

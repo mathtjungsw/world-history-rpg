@@ -16,6 +16,7 @@ export const ringCake = [
       { text: '“먼저 군사들에게 걸어 주시오.”', reply: [X('armySurgeon', '벌써 다들 목걸이를 했습니다. 의오 사람들은 두 개씩 걸었고요.')] },
     ],
   }),
+  X(null, '떡은 목에서 달랑거리다 한 모퉁이씩 사라졌다. 바닷물이 빠지고 있는 갯벌에 닿자 끈만 남았다.'),
 ];
 
 export const tideWaiting = [
@@ -51,6 +52,7 @@ export const xinghuaDawn = [
       { text: '대답하지 못한다.', reply: [X('xinghuaElder', '알겠소. 말하지 않아도 알겠소. 고향이 있는 군사들인데.')] },
     ],
   }),
+  X(null, '노인은 장군이 대답하는 동안에도 손에서 소의 고삐를 풀었다 감았다 했다. 떠나는 군대가 보이지 않을 때까지였다.'),
 ];
 
 export const pingyuanToast = [
@@ -76,6 +78,7 @@ export const heavenlyTroops = [
       { text: '“그 노인은 살아 있소?”', reply: [X('wangdaokun', '…살아 있습니다. 평해 쪽 산에 숨어 장군의 깃발을 찾고 있답니다.')] },
     ],
   }),
+  X(null, '흥화에서 빠져나온 이가 가져온 옷자락에는 두 글자 가운데 하늘 천 자의 가로획만 남아 있었다.'),
 ];
 
 export const threeGenerals = [
@@ -88,6 +91,7 @@ export const threeGenerals = [
       { text: '“은은 죽은 사람의 집에 먼저 주십시오.”', reply: [X('tanlun', '그리 적겠소. 그 말을 들으면 군사들이 은보다 더 세게 싸우겠구려.')] },
     ],
   }),
+  X('qijiguang', '어둠 속에서는 깃발이 안 보입니다. 좌우에서 오는 사람끼리 알아들을 군호를 여기서 맞춰 두시지요.'),
 ];
 
 export const nightChairs = [
@@ -99,6 +103,7 @@ export const nightChairs = [
       { text: '“붓과 종이를 더 가져오게 하겠소.”', reply: [X('xinghuaWoman', '고맙습니다. 셋째 줄에 있는 분은 어머니가 살아 계시답니다. 그분부터 보내 주세요.')] },
     ],
   }),
+  X(null, '가마꾼이 한참을 기다린 뒤에야 종이 한 장이 문틈으로 나왔다. 태워 갈 사람과 맞으러 올 사람의 이름이 한 줄에 적혀 있었다.'),
 ];
 
 export const powderRope = [
@@ -111,6 +116,7 @@ export const powderRope = [
       { text: '“스무 날만 버텨 주시오.”', reply: [X('chendayou', '스무 날. 내 집 대문을 뜯어 땔감으로 쓰면 스무 날은 됩니다.')] },
     ],
   }),
+  X(null, '성 밖 석마에 작은 불빛이 하나씩 켜졌다. 성에 남은 군사들이 그제야 밧줄을 잡은 손을 바꾸었다.'),
 ];
 
 export const poisonSugar = [
@@ -122,6 +128,7 @@ export const poisonSugar = [
       { text: '“…살릴 수 있는 사람이 있소?”', reply: [X('armySurgeon', '녹두를 끓이고 있습니다. 몇은 살 겁니다. 몇은요.')] },
     ],
   }),
+  X(null, '장계를 받아 적던 서리는 누가 그 설탕을 먹었는지 물었다. 돌아온 사람도 길에서 만난 이들의 이름까진 알지 못했다.'),
 ];
 
 export const beheadedSon = [
@@ -145,4 +152,5 @@ export const dragonTiger = [
       { text: '“언젠가 북쪽에서 함께 싸웁시다.”', reply: [X('yudayou', '내 평생 소원이 수레를 끌고 북쪽 들판에 서 보는 걸세. 자네가 먼저 가서 자리를 봐 두게.')] },
     ],
   }),
+  X('qijiguang', '장군의 배가 길을 막아 주었기에 제가 뭍에서 달릴 수 있었습니다. 돌아가면 그 얘기부터 올리겠습니다.'),
 ];

@@ -73,6 +73,7 @@ export const nelsonTouch = [
       { text: '“그대들을 믿으니 걱정하지 않소.”', reply: [X('blackwoodH', '우리를 “형제들의 무리”라 부르신다지요. 그 말이면 됩니다.')] },
     ],
   }),
+  X(null, '함장들이 떠난 뒤 해도에 두 줄만 남았다. 연기로 서로의 깃발을 볼 수 없을 때도 그 줄을 기억해야 했다.'),
 ];
 
 export const lastMorning = [

@@ -5,6 +5,7 @@ import { qinYears } from './events-qin.js';
 // [기준 연도, 그해의 게임상 나이, 설정 이유]. 연대와 직무를 참고한 창작이다.
 // 생년으로 확정하거나 사료로 인용하지 않는다. 나이가 알려진 인물은 등록하지 않는다.
 export const assumedAges = {
+  shapur: [224, 18, '호르미즈다간에서 아버지와 함께 기마전에 나선 부조와 전승을 따라 무기를 다룰 청년으로 잡았어요.'],
   gyebaek: [660, 45, '황산벌에서 결사대를 지휘하는 백제의 고위 장수로 잡았어요.'],
   eulji: [612, 50, '수나라 진영에서 교섭하고 퇴각전을 지휘하는 노련한 장수로 잡았어요.'],
   baiqi: [-294, 32, '신성을 칠 때 이미 군대를 이끌었고 이후에도 수십 년간 출전해요.'],
@@ -43,6 +44,8 @@ export const assumedAges = {
 // 사건의 절대 연도가 불명확한 경우에만, 나이 계산에 사용할 연도를 따로 정한다.
 // 사료에 표시하는 연도는 그대로 둔다. 같은 사건을 다른 열전에서 다뤄도 한 해를 쓴다.
 export const assumedEventYears = {
+  shapur: { fireTower:260, hiddenSon:214, gilanMountains:240, khwarazmPlain:240, camelsRiver:260,
+    caesarsDam:267, bishapurFloor:267, severedHand:267, cliffKing:267 },
   // 돌굴 전승은 열두 살로 가정한다. 후일담은 마지막으로 확인된 출전 해를 돌아본다.
   eulji: {stoneCave:574,blankPage:612,bonesReturned:612,laterReaders:612},
   gyebaek: { tigerChild: 625 }, // 설화 속 어린이를 열 살로 둔 게임 설정이다.
@@ -50,7 +53,9 @@ export const assumedEventYears = {
   yeon: { ygHeirs: 665 },
   ...romeYears,
   xiuge: liaoYears,
-  baiqi: qinYears,
+  baiqi: { ...qinYears, meiVillage:-313, emptyVillage:-292, bqLin:-286, bqLishi:-286, bqQi:-286,
+    willowArcher:-286, wuanTitle:-278, bqJin:-273, huangxieLetter:-273, unblinkingEyes:-262,
+    sudaiWords:-259, threeRefusals:-258 },
   zhaoyun: { zyTian: 192 },
   zhangfei: { zfQu: 215 },
   weiqing: { wqPrison: -139, wqLong: -129, wqFour: -129, wqGuest: -119 },

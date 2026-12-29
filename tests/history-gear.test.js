@@ -14,8 +14,12 @@ import { kits } from '../docs/c9/kits.js';
 const books=new Map(chronicles.map(b=>[b.id,b]));
 const group28=['scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang'];
 const group30=['eulji','ganggamchan','bolivar','suleiman','belisarius'];
-const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30);
-const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
+const group31=['timur','tranhungdao','babur','hashiba','nelson'];
+const group33=['charlemagne','zhuyuanzhang','sundiata','pachacuti','ashurbanipal'];
+const group34=['jayavarman','shapur','yuefei','suvorov'];
+const group35=['baiqi','nurhaci','huoqubing','qijiguang','liuyu'];
+const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30,group31,group33,group34,group35);
+const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington thutmose itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
 function lineup(book,chapter){
   const entry=books.get(book);
   const d=[...entry.steps,...(entry.exercises??[])].find(s=>s.id===chapter&&s.battle).battle;
@@ -32,7 +36,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('93편 본편 2322개 임무와 28~30묶음 재현 81개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('110편 본편 2815개 임무와 28~31·33~35묶음 재현 150개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0,replays=0;
   for(const book of campaigns)for(const step of [...books.get(book).steps,...(recent.includes(book)?books.get(book).exercises??[]:[])]){
     const {id,battle}=step;
@@ -52,8 +56,78 @@ test('93편 본편 2322개 임무와 28~30묶음 재현 81개에서 초기 부�
     }
     if(books.get(book).exercises?.includes(step))replays++;else battles++;
   }
-  assert.equal(battles,2322);
-  assert.equal(replays,81);
+  assert.equal(new Set(campaigns).size,110);
+  assert.equal(battles,2815);
+  assert.equal(replays,150);
+});
+
+test('35묶음은 장비에 따라 활·쇠뇌·화승총과 장창·낭선을 구별하고 강에서는 군선을 쓴다',()=>{
+  assert.equal(find('baiqi','xinchengGate','qinCrossbowman').weapon,'cross');
+  assert.equal(find('baiqi','xinchengGate','archer-1').weapon,'bow');
+  assert.equal(find('baiqi','xinchengGate','chariot-1').weapon,'chariot');
+  assert.equal(find('nurhaci','turun','nurhaci').weapon,'bow');
+  assert.equal(find('nurhaci','yeheEast','mashinan').effect,'shot');
+  assert.equal(find('nurhaci','ningyuan','cannon-1').label,'영원성의 서양 대포');
+  assert.equal(find('huoqubing','dingxiang','liju').weapon,'cross');
+  assert.equal(find('huoqubing','dingxiang','liguang').weapon,'bow');
+  assert.equal(find('huoqubing','dingxiang','dingxiangKing').label,'흉노 기병의 활');
+  assert.equal(find('qijiguang','oneLane','wuweizhong').weapon,'langxian');
+  assert.equal(find('qijiguang','flowerStreet','qijiguangRelief_wuweizhong').effect,'thrust');
+  assert.equal(find('qijiguang','qiRock','qijiguangRelief_yudayou').weapon,'pike');
+  assert.equal(find('qijiguang','cenHarbor','musket-1').effect,'shot');
+  assert.equal(find('liuyu','yuzhouIsle','liuyu').weapon,'towerShip');
+  assert.equal(find('liuyu','yuzhouIsle','kwaeseon-1').weapon,'cutter');
+  assert.equal(find('liuyu','crescentMoon','zhuchaoshi').weapon,'cross');
+  assert.equal(find('liuyu','crescentMoon','hufan').weapon,'bow');
+});
+
+test('34묶음의 크메르 군선, 사산의 기창과 투석구, 악가군의 쇠뇌, 수보로프 편의 낫과 총검을 구별한다',()=>{
+  assert.equal(find('jayavarman','tonleSap','jayavarman').weapon,'cutter');
+  assert.equal(find('jayavarman','jayashri','jayavarman').weapon,'elephant');
+  assert.equal(find('shapur','hormozdgan','shapur').label,'사산 기병의 긴 창');
+  assert.equal(find('shapur','emesaSlingers','emesaSlinger').effect,'stones');
+  assert.equal(find('shapur','valerianField','moorLancer').weapon,'javelin');
+  assert.equal(find('shapur','valerianField','archer-1').weapon,'sling');
+  assert.equal(find('yuefei','shengmiFord','yuefeiRelief_fuxuan').weapon,'cross');
+  assert.equal(find('yuefei','lakeNight','yuefei').weapon,'towerShip');
+  assert.equal(find('yuefei','lakeNight','kwaeseon-1').weapon,'cutter');
+  assert.equal(find('suvorov','svKunersdorf','soldierInfantry').weapon,'bayonet');
+  assert.equal(find('suvorov','putnaRiver','coburg').nation,'austrianAlly');
+  assert.equal(find('suvorov','putnaRiver','suvorov').nation,'russia');
+  assert.equal(find('suvorov','krupczyceMarsh','spear-1').weapon,'scythe');
+  assert.equal(find('suvorov','krupczyceMarsh','cavalry-1').weapon,'lance');
+});
+
+test('33묶음의 아바르 궁기병과 프랑크 기병, 수레와 군선, 만데 활과 안데스 투석구, 아시리아 전차와 사자를 구분한다',()=>{
+  assert.equal(find('charlemagne','avarWall','soldierHorsearcher').weapon,'bow');
+  assert.equal(find('charlemagne','eresburg','charlemagne').weapon,'horse');
+  assert.match(find('zhuyuanzhang','meihuamen','soldierChariot').label,/수레/);
+  assert.equal(find('zhuyuanzhang','kanglang','zhuyuanzhang').weapon,'towerShip');
+  assert.equal(find('zhuyuanzhang','kanglang','soldierKwaeseon').weapon,'cutter');
+  assert.equal(find('sundiata','kirinaArrow','sundiata').label,'발톱 화살 · 전승');
+  assert.equal(find('pachacuti','paSocma','soldierArcher').effect,'stones');
+  assert.equal(find('ashurbanipal','babylonGate','ashurbanipal').weapon,'chariot');
+  assert.equal(find('ashurbanipal','reedLions','blackMane').weapon,'lion');
+  assert.equal(find('ashurbanipal','reedLions','soldierInfantry').weapon,'lioness');
+});
+
+test('티무르의 투석과 석궁, 바익당 군선, 파니파트 야전포, 일본 철포와 영국 전열함을 구별한다',()=>{
+  assert.equal(find('timur','whiteCastle','soldierArcher').weapon,'stone');
+  assert.equal(find('timur','smyrnaCastle','soldierArcher').weapon,'cross');
+  assert.equal(find('timur','delhiElephants','malluK').weapon,'elephant');
+  assert.equal(find('tranhungdao','khaLy','soldierArcher').weapon,'cross');
+  assert.equal(find('tranhungdao','bachDang','tranhungdao').weapon,'towerShip');
+  assert.equal(find('tranhungdao','bachDang','soldierKwaeseon').weapon,'cutter');
+  assert.equal(find('babur','panipat','aliquliU').weapon,'fieldGun');
+  assert.equal(find('babur','panipat','babur').weapon,'bow');
+  assert.equal(find('babur','asfara','soldierArcher').weapon,'cross');
+  assert.equal(find('hashiba','mitsukuriTorch','soldierSpear').weapon,'pike');
+  assert.equal(find('hashiba','hySaika','soldierMusket').label,'화승식 철포');
+  assert.equal(find('nelson','cadizBoats','nelson').weapon,'gunboat');
+  assert.equal(find('nelson','trafalgar','nelson').flagship,true);
+  assert.equal(find('nelson','trafalgar','collingwoodC').weapon,'liner');
+  assert.equal(find('nelson','trafalgar','blackwoodH').weapon,'frigate');
+  assert.equal(find('nelson','trafalgar','beattyW').weapon,'aidShip');
 });
 
 test('수나라 궁병·거란 궁기병과 야네로, 오스만 포위군, 동로마의 상대를 구분한다',()=>{

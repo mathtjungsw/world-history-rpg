@@ -1,3 +1,4 @@
+import { firstPosts, dongPost, dobiPost, yehePost, sunjaPost, fanPosts, fengjiPost, eastPost, prepareManju } from './campaigns/group35-nurhaci.js';
 import { at } from './battles/army.js';
 import { borrowedArms, eiduVow, fiveArrows, fiveKings, ginsengMarket, gureFire, nightDog, nikanEnd, thirteenArmors, twoArchers } from './stories/nurhaci/young.js';
 import { boiledGinseng, cuyenEnd, eightBanners, lettersMade, mercy, monggoIllness, pipaFeast, sevenGrievances, snoring, surgaciEnd } from './stories/nurhaci/king.js';
@@ -8,7 +9,7 @@ import { fiyafun, fushun, jaisaiField, kaiyuan, qinghe, sarhu, shanggiyan, tieli
 import { kalka, liaoyangField, liaoyangWall, ningyuan, pingyang, shenyang, whitePikes, xiping, zheCamp } from './battles/nurhaci/liao.js';
 
 // 누르하치 편의 순서. 『태조무황제실록』의 차례를 따르고 『청사고』와 『명사』로 보탰다. 누르하치가 싸우거나 이끌었다고 적힌 싸움만 전투로 담는다.
-// 아들과 장수만 나간 싸움(페이요성과 오갈암, 아부다리, 의주, 각화도)과 조선 군사의 항복은 이야기나 대사로 전한다.
+// 낭누크를 겨냥한 선봉전(kalka)은 저장 복원과 재현에 남기고, 본편은 뒤따라온 본대에서 받는 보고로 바꾼다.
 export const steps = [
   { id: 'ginsengMarket', name: '푸순의 인삼 장수', lines: ginsengMarket },
   { id: 'eiduVow', name: '하찮게 마칠 수 없다', lines: eiduVow },
@@ -25,9 +26,11 @@ export const steps = [
   { id: 'twoArchers', name: '나를 쏜 두 사람', lines: twoArchers },
   { id: 'tairan', name: '여윈 말들을 먼저 보내고', battle: at(tairan, 19, 18.5) },
   { id: 'hunheFour', name: '네 사람과 팔백 명', battle: at(hunheFour, 20, 21.5) },
+  ...firstPosts,
   { id: 'olhon', name: '푸른 솜갑옷을 쫓아', battle: at(olhon, 21, 25.25) },
   { id: 'nikanEnd', name: '사다리 없는 누대', lines: nikanEnd },
   { id: 'jecen', name: '아르타이의 산성', battle: at(jecen, 24, 23.5) },
+  ...dongPost,
   { id: 'fiveArrows', name: '버들에 박힌 다섯 화살', lines: fiveArrows },
   { id: 'wanggiya', name: '별이 떨어진 밤', battle: at(wanggiya, 25, 26.25) },
   { id: 'joogiyaAgain', name: '갑옷 없이 달려가다', battle: at(joogiyaAgain, 26, 28) },
@@ -37,20 +40,24 @@ export const steps = [
   { id: 'gureHill', name: '구러산', battle: at(gureHill, 28, 25.75) },
   { id: 'gureChase', name: '밧줄을 맨 밤길', battle: at(gureChase, 29, 28.25) },
   { id: 'mercy', name: '살려 준 사람', lines: mercy },
+  ...dobiPost,
   { id: 'pipaFeast', name: '비파를 타는 임금', lines: pipaFeast },
   { id: 'lettersMade', name: '글자를 만들다', lines: lettersMade },
   { id: 'hada', name: '하다의 성', battle: at(hada, 30, 33.75) },
   { id: 'monggoIllness', name: '어머니를 보고 싶다', lines: monggoIllness },
+  ...yehePost,
   { id: 'boiledGinseng', name: '삶은 인삼', lines: boiledGinseng },
   { id: 'hoifa', name: '세 겹의 성', battle: at(hoifa, 32, 38.5) },
   { id: 'surgaciEnd', name: '매여 살지 않겠다', lines: surgaciEnd },
   { id: 'ulaRiver', name: '큰 나무를 베는 법', battle: at(ulaRiver, 36, 39) },
+  ...sunjaPost,
   { id: 'ulaField', name: '눈보라 같은 화살', battle: at(ulaField, 37, 35.5) },
   { id: 'cuyenEnd', name: '맏아들', lines: cuyenEnd },
   { id: 'eightBanners', name: '여덟 깃발', lines: eightBanners },
   { id: 'sevenGrievances', name: '일곱 가지 원한', lines: sevenGrievances },
   { id: 'fushun', name: '비 갠 밤의 푸순', battle: at(fushun, 39, 41) },
   { id: 'zhangCamp', name: '바람이 돌아서다', battle: at(zhangCamp, 40, 38.5) },
+  ...fanPosts,
   { id: 'qinghe', name: '청하성', battle: at(qinghe, 41, 43.25) },
   { id: 'fourRoads', name: '네 길로 오는 군대', lines: fourRoads },
   { id: 'sarhu', name: '사르후산', battle: at(sarhu, 42, 43.5) },
@@ -63,11 +70,13 @@ export const steps = [
   { id: 'jaisaiField', name: '곡식밭의 만 명', battle: at(jaisaiField, 50, 45) },
   { id: 'yeheEast', name: '예허의 동쪽 성', battle: at(yeheEast, 50, 52.5) },
   { id: 'yeheTower', name: '예허의 노래', lines: yeheTower },
+  ...fengjiPost,
   { id: 'wallBuilders', name: '소를 내놓아라', lines: wallBuilders },
   { id: 'shenyang', name: '함정과 말뚝의 선양', battle: at(shenyang, 52, 50.5) },
   { id: 'whitePikes', name: '흰 창대의 군사', battle: at(whitePikes, 54, 57.25) },
   { id: 'zheCamp', name: '화약이 떨어질 때까지', battle: at(zheCamp, 57, 57) },
   { id: 'liaoyangField', name: '랴오양성 밖의 다섯 총병', battle: at(liaoyangField, 59, 58.5) },
+  ...eastPost,
   { id: 'liaoyangWall', name: '수문을 막고 다리를 빼앗다', battle: at(liaoyangWall, 61, 62.75) },
   { id: 'zhangquanChoice', name: '장전의 거절', lines: zhangquanChoice },
   { id: 'liaodongPeople', name: '머리를 깎은 사람들', lines: liaodongPeople },
@@ -79,3 +88,5 @@ export const steps = [
   { id: 'kalka', name: '시라무렌으로 가는 길', battle: at(kalka, 66, 62.75) },
   { id: 'lastBoat', name: '타이쯔허의 배', lines: lastBoat },
 ];
+
+prepareManju(steps);

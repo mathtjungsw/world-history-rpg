@@ -1,3 +1,5 @@
+import { adapted as say } from './stories/lines.js';
+import { langGiang, newOars } from './battles/tranhungdao/retreat.js';
 import { at } from './battles/army.js';
 import { baiTan, baiThan, dongBan, khaLy, luuThon, noiBang, tamTri, vanKiep } from './battles/tranhungdao/first.js';
 import { namSach, nhiNgan, phucBinh } from './battles/tranhungdao/second.js';
@@ -23,8 +25,20 @@ export const steps = [
   { id: 'noiBang', name: '노이방 관문, 여섯 갈래', battle: at(noiBang, 3, 4.5, 'nghienT luonguat dialo datuong yetkieu thikien phamngulao thienthanh lanRung') },
   { id: 'baiTan', name: '옛끼에우의 배', battle: at(baiTan, 5, 6.75) },
   { id: 'riceBall', name: '배 꼬리의 시', lines: riceBall },
+  { id: 'langGiangStory', name:'노 하나의 무게', lines:[
+    say(null,'나루에 배를 댈 때마다 뒤쪽 사람들이 한꺼번에 손을 들었다. 손바닥을 보이면 빈손이라는 뜻이었다.',{scene:'riceBall'}),
+    say('tranhungdao','배를 잃었느냐고 묻지 마라. 물길을 기억하는 사람부터 찾으렴.'),
+    say(null,'자뜨엉은 줄을 다시 세웠다. 이번에는 노를 잡아 본 사람들이 앞으로 나왔다.'),
+  ] },
+  { id: 'langGiang', name:'랑장, 뒤로 오는 사람들', battle:at(langGiang,6,7) },
   { id: 'luuThon', name: '예윤이 쓰러진 마을', battle: at(luuThon, 7, 7.75) },
   { id: 'vanKiep', name: '반끼엡, 날개를 편 배', battle: at(vanKiep, 8, 10.25, 'yetkieu tangT hienT datuong thikien thienthanh phamngulao dialo lanRung') },
+  { id: 'newOarsStory', name:'강 건너 톱질 소리', lines:[
+    say(null,'앞서 싸운 배를 수선하는 동안 강 건너에서도 톱질 소리가 들렸다. 이쪽이 쉴 때도 저쪽 소리는 끊어지지 않았다.',{scene:'riverWoman'}),
+    say('tranhungdao','깨진 배에서 못을 뽑아 오게. 저 강을 건너가면 또 우리에게 돌아올 못이야.'),
+    say(null,'옛끼에우가 작은 바구니를 가져왔다. 그 안에서 구부러진 못들이 달그락거렸다.'),
+  ] },
+  { id: 'newOars', name:'반끼엡, 마르지 않은 널빤지', battle:at(newOars,9,10) },
   { id: 'satThat', name: '팔에 새긴 글자', lines: satThat },
   { id: 'baiThan', name: '빈탄, 임금의 배', battle: at(baiThan, 10, 7.75, 'nghienT khoaiN phamngulao datuong thikien thienthanh yetkieu tangT hienT dialo lanRung') },
   { id: 'cutMyHead', name: '먼저 제 머리를', lines: cutMyHead },

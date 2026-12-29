@@ -20,7 +20,7 @@ export const eresburg = fight('에레스부르크', 'saxon', `
   size: [4, 6], spots: [[2, 3], [2, 5], [1, 3], [3, 4], [1, 5], [2, 4]], choose: 'roland bernard isembard fulrad eggihard anselm kingHunter theodericK',
   win: 'eresKeeper',
   turns: [
-    [1, [], K(null, '왕은 보름스에서 회의를 연 뒤 작센으로 들어가 에레스부르크 요새를 빼앗았다.'), X('eresKeeper', '언덕 위에 통나무 벽을 둘렀다. 겨울까지 밖에서 떨고 있어라!'), G('올라가는 길은 서쪽 하나다. 문 앞을 활로 비운 뒤 언덕으로 올라가라.')],
+    [1, [], K(null, '왕은 보름스에서 회의를 연 뒤 처음으로 작센에 들어갔다.'), X('eresKeeper', '언덕 위에 통나무 벽을 둘렀다. 겨울까지 밖에서 떨고 있어라!'), G('올라가는 길은 서쪽 하나다. 문 앞을 활로 비운 뒤 언덕으로 올라가라.')],
     [3, [come('infantry-2')], X('saxonPriest', '기둥이 우리를 지켜본다. 물러서면 하늘이 무너진다!')],
     [6, [weaken(0.9, 'eresKeeper', 'spear-1')], E(null, '두 나라의 경계는 거의 어디나 들판이라, 양쪽에서 죽이고 빼앗고 불 지르는 일이 끊이지 않았다.')],
   ],
@@ -45,9 +45,9 @@ export const sigiburg = fight('지기부르크의 벽', 'saxon', `
   size: [5, 7], spots: [[2, 3], [2, 5], [1, 3], [3, 4], [1, 5], [3, 6]], choose: 'roland isembard fulrad wallClimber theodericK geilo kingHunter anselm martinDeacon audulf eggihard bernard',
   win: 'sigiKeeper', bonus: 12,
   turns: [
-    [1, [], K(null, '왕은 작센 사람들이 그리스도교를 받아들이거나 모두 없어질 때까지 싸움을 멈추지 않겠다고 마음먹었다.'), X('sigiKeeper', '그 말을 들었다. 그러니 우리도 멈출 까닭이 없다!'), G('왕의 말이 무섭다고 싸움이 쉬워지지는 않는다. 앞마당의 족장부터 물리치고 성벽에 붙어라.')],
+    [1, [], K(null, '왕은 작센 사람들이 그리스도교를 받아들이거나 모두 없어질 때까지 싸움을 멈추지 않겠다고 마음먹었다.'), X('sigiKeeper', '그 말을 들었다. 그러니 우리도 멈출 까닭이 없다!'), G('바깥의 족장과 문을 지키는 병사를 갈라놓아라. 우리가 노리는 것은 성 안의 수비장이다.')],
     [3, [come('westChief', 'infantry-1')], N(null, '이름을 밝히지 않은 병사 둘이 돌격대를 모아, 아주 튼튼한 요새의 벽을 용감하게 무너뜨렸다고 한다.')],
-    [7, [weaken(0.88, 'sigiKeeper', 'spear-1', 'spear-2')], K(null, '왕은 작센의 수비대가 있던 지기부르크를 첫 공격에 빼앗고, 무너진 에레스부르크를 다시 세웠다.')],
+    [7, [weaken(0.88, 'sigiKeeper', 'spear-1', 'spear-2')], X('charlemagne', '에레스부르크는 벌써 한 번 빼앗겼다. 저 벽에 누가 남아 지킬 것인지도 생각해 두어라.')],
   ],
 });
 
@@ -67,9 +67,9 @@ export const weserCrossing = fight('베저강을 건너', 'saxon', `
   size: [5, 7], spots: [[2, 3], [2, 5], [1, 3], [3, 5], [1, 5], [2, 2]], choose: 'roland isembard geilo fulrad wallClimber theodericK kingHunter anselm martinDeacon audulf eggihard adalgisK',
   win: 'hessi',
   turns: [
-    [1, [], K(null, '브루니스베르크라는 곳에서 많은 작센 사람이 강을 건너지 못하게 막아섰다. 헛일이었다.'), X('hessi', '강은 우리 편이다. 물속에서는 갑옷이 무거울수록 빨리 가라앉는다!'), G('물에 서 있으면 약해진다. 활로 강가를 비우고 한꺼번에 건너라.')],
+    [1, [], K(null, '브루니스베르크라는 곳에서 작센군이 프랑크군의 도하를 막으려 했다.'), X('hessi', '강은 우리 편이다. 물속에서는 갑옷이 무거울수록 빨리 가라앉는다!'), G('물에 서 있으면 약해진다. 활로 강가를 비우고 한꺼번에 건너라.')],
     [3, [come('cavalry-1', 'infantry-1')], X('charlemagne', '물이 허리까지 온다. 창을 머리 위로 들어라!')],
-    [6, [come('westChief')], K(null, '첫 싸움에서 그들은 달아났고, 많은 사람이 죽었다.')],
+    [6, [come('westChief')], X('charlemagne', '강 양쪽을 서로 볼 수 있어야 한다. 물가를 등지면 뒤가 보이지 않는다!')],
     [9, [weaken(0.88, 'hessi', 'spear-1')], X('hessi', '…싸우는 법은 우리가 알고, 이기는 법은 저자가 아는 모양이다.')],
   ],
 });
@@ -91,10 +91,10 @@ export const lidbachRescue = fight('뤼베케로 달려가다', 'saxon', `
   size: [6, 7], spots: [[9, 3], [9, 5], [8, 4], [9, 6], [10, 6], [10, 3]], choose: 'roland isembard fulrad wallClimber theodericK kingHunter anselm martinDeacon audulf eggihard adalgisK bernard',
   win: 'brunoA', bonus: 14,
   turns: [
-    [1, [], K(null, '왕은 소식을 듣자마자 있는 힘껏 달려갔다. 물러나는 작센 군대를 따라잡아 많은 사람을 베었다.'), X('brunoA', '빠르기도 하구나. 동쪽 끝에 있다고 들었는데!'), G('숲이 많아 말이 느리다. 달려드는 기병부터 막고, 브루노가 숲으로 숨기 전에 따라잡아라.')],
-    [3, [come('cavalry-1', 'cavalry-2')], X('geilo', '진영에 남은 사람들이 아직 싸우고 있습니다! 나팔을 불어 우리가 왔다고 알리겠습니다!')],
+    [1, [], K(null, '진영의 군대가 기습을 막아 냈다. 왕은 보고를 받자마자 달려가 물러나는 작센군을 쫓았다.'), X('brunoA', '빠르기도 하구나. 동쪽 끝에 있다고 들었는데!'), G('숲이 많아 말이 느리다. 달려드는 기병부터 막고, 브루노가 숲으로 숨기 전에 따라잡아라.')],
+    [3, [come('cavalry-1', 'cavalry-2')], X('geilo', '진영에 남은 사람들이 버텨 주었습니다. 이제 우리 차례라고 나팔을 불겠습니다!')],
     [6, [come('spear-1', 'archer-1')], X('charlemagne', '낮잠을 잔 것은 저들이지만, 망보는 법을 가르치지 않은 것은 나다.')],
-    [9, [weaken(0.88, 'brunoA', 'westChief')], K(null, '왕은 베스트팔렌 사람들에게서도 인질을 받고 돌아가 겨울을 났다.')],
+    [9, [weaken(0.88, 'brunoA', 'westChief')], X('geilo', '후미가 숲에 가려집니다. 맨 앞에서 쓰러진 나무에 표식을 해 두겠습니다.')],
   ],
 });
 
@@ -115,9 +115,9 @@ export const bocholt = fight('보홀트의 진지', 'saxon', `
   size: [5, 7], spots: [[2, 3], [2, 5], [1, 3], [3, 4], [1, 5], [3, 6]], choose: 'geroldB isembard fulrad wallClimber hessi theodericK geilo kingHunter martinDeacon adalgisK audulf bernard',
   win: 'westChief',
   turns: [
-    [1, [], K(null, '작센 사람들은 헛된 희망을 품고 보홀트라는 곳에서 막으려 했다.'), X('westChief', '비두킨트가 돌아올 때까지 이 흙벽만 지키면 된다!'), G('흙벽 뒤의 적은 단단하다. 밖에 나온 브루노를 먼저 끌어내라.')],
+    [1, [], K(null, '프랑크군이 라인강을 건너자 작센 사람들은 보홀트에서 길을 막으려 했다.'), X('westChief', '비두킨트가 돌아올 때까지 이 흙벽만 지키면 된다!'), G('흙벽 뒤의 적은 단단하다. 밖에 나온 브루노를 먼저 끌어내라.')],
     [3, [come('brunoA', 'infantry-2')], X('charlemagne', '비두킨트. 그 이름이 어디서나 들리는구나.')],
-    [6, [startle('saxon')], K(null, '그들은 밀려나 진지를 버리고 달아났다. 베스트팔렌으로 가는 길이 열렸다.')],
+    [6, [startle('saxon')], X('charlemagne', '저 벽에 가까이 서면 시야가 좁아진다. 숲으로 난 길도 잘 살펴라.')],
     [9, [weaken(0.88, 'westChief', 'spear-1')], X('westChief', '벽을 버려라! 숲으로 들어가면 다시 싸울 수 있다!')],
   ],
 });
@@ -142,7 +142,7 @@ export const detmold = fight('데트몰트의 들판', 'saxon', `
     [1, [], K(null, '봄이 웃기 시작하자마자 왕은 작센으로 갔다. 데트몰트에서 그들이 싸울 채비를 한다는 말을 듣고 몹시 빠르게 덮쳤다.'), X('widukind', '페르덴에서 사천오백 명을 베었다지. 오늘 여기 있는 것은 그 형제들과 아들들이다.'), G('적은 숲도 벽도 없이 들판에 섰다. 양쪽 끝을 단단히 하고 가운데를 활로 비워라.')],
     [3, [come('cavalry-1', 'cavalry-2')], X('charlemagne', '…알고 있다.')],
     [6, [come('abbio', 'infantry-1', 'infantry-2')], E(null, '이 전쟁에서 왕이 들판에서 적과 맞선 것은 두 번뿐이었다. 두 번 모두 같은 달에, 며칠 사이를 두고 일어났다.')],
-    [9, [weaken(0.88, 'widukind', 'spear-1', 'spear-2')], K(null, '그 많던 사람 가운데 빠져나간 사람은 아주 적었다고 한다.')],
+    [9, [weaken(0.88, 'widukind', 'spear-1', 'spear-2')], X('charlemagne', '흩어지지 마라! 돌아온 수레에 부상자를 먼저 태워라.')],
   ],
 });
 
@@ -165,7 +165,7 @@ export const haseRiver = fight('하제강의 두 번째 싸움', 'saxon', `
   turns: [
     [1, [], K(null, '파더보른에서 뒤따라오는 군대를 기다리던 왕은, 작센 사람들이 하제강 가에 다시 모였다는 말을 들었다. 곧바로 달려갔다.'), X('widukind', '한 번 더다. 한 번만 더 이기면 저들도 강 너머로 돌아간다!'), G('강 가운데의 여울목이 길이다. 아비오를 먼저 끌어내면 비두킨트가 혼자 남는다.')],
     [3, [come('cavalry-1', 'infantry-1', 'infantry-2')], X('abbio', '어제 온 군대와 오늘 온 군대를 합쳤다고? 며칠을 못 기다리는 왕이로군!')],
-    [6, [come('brunoA', 'spear-1')], E(null, '이 두 싸움에서 크게 꺾인 뒤로, 그들은 다시는 왕에게 들판에서 싸움을 걸지 못했다.')],
+    [6, [come('brunoA', 'spear-1')], X('charlemagne', '지난번에 저들을 보았을 때만 해도 이 강까지 올 줄은 몰랐다.')],
     [9, [weaken(0.86, 'widukind', 'abbio')], X('widukind', '아비오, 강을 건너라. 엘베강 너머에 아직 우리 불이 켜져 있다.')],
   ],
 });

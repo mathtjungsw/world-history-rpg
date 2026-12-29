@@ -8,6 +8,104 @@ const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
+  ['baiqi','백기','qinguo',[
+    ['관중 부장','renbi',standIn],['객장','simacuo',only('yuanAgain')],['정찰 장교','weiSili',standIn],
+    ['전차 지휘관','mengwu',standIn],['서부 장교','zhangtang',standIn],['촉군 길잡이','zhangruo',standIn],
+    ['위 전선 부장','huyangQin',except('twoTowns')],['함곡관 교위','mengao',standIn],
+    ['전군 지휘관','wangheQin',except('xingWall taihangRoad yewangSurrender')],['선발대장','wanglingQin',standIn],['북로 장교','simageng',standIn]
+  ]],
+  ['nurhaci','누르하치','manju',[
+    ['군중 서기','gongzhenglu',standIn],['산길 의원','ginsengHealer',standIn],['장계 서기','erdeni',standIn],
+    ['문서 담당관','fanwencheng',standIn],['화포 부장','liyongfang',standIn],['몽골 기병장','unege',standIn],
+    ['근위 기병장','yotoM',standIn],['선봉 장교','cuyen',only('hoifa')]
+  ]],
+  ['huoqubing','곽거병','han',[
+    ['행군 참모','zhangqian',standIn],
+    ['돌격 기수','mengyi',standIn],['호위 교위','gaobushi',only('qilianSlope ludePlain')],
+    ['선봉 교위','puduo',only('qilianSlope ludePlain')],['궁기병장','xuziwei',only('zhangquCatch bijuqiFight hqLeft drumAndFlag gongluRiver leftWiseKing')],
+    ['선발 장교','zhaoponu',except('hqRanks eightHundred hunyeCamp')]
+  ]],
+  ['qijiguang','척계광','daming',[
+    ['연해 부장','yudayou',only('qiLongshan qiJinyun qiYanmen cenHarbor oneMonth pinghaiVan pinghaiNest qiMeiling wupingHall')],['수비 교위','lutang',only('qiRock')],
+    ['공방 감독','wuchengqi',standIn],['행군 참모','tanlun',only('qiYanmen geBay pinghaiVan pinghaiNest stoneHorse eightTowers threeNests')],
+    ['우초 부장','chendacheng',only('flowerStreet gualingRiver longSand')],['선봉 대장','dingbangyan',only('flowerStreet gualingRiver pineBranch oneLane baishuiyang longSand')],
+    ['산길 초관','hushouren',only('horseNose fishBridge eightTowers')],['돌격 부장','zhangyuanxun',only('caipiRidge')],['정찰 장교','lounan',only('wisteriaPass longSand')],
+    ['중군 장교','chenhao',only('flowerStreet pinghaiVan pinghaiNest threeNests wangcangPing')],['선발대장','zhaodahe',only('pineBranch oneLane baishuiyang longSand')],
+    ['병비관','tangyaochen',only('pineBranch oneLane baishuiyang')],['호위 부장','wuweizhong',only('oneLane')],['전위 교위','wangrulong',only('horseNose eightTowers threeNests wangcangPing')],
+    ['좌군 장교','zhujiulong',only('pinghaiVan pinghaiNest eightTowers')],['중군 부장','dingmao',only('pinghaiVan pinghaiNest eightTowers')],['좌초 지휘관','liuxian',only('pinghaiVan pinghaiNest')],
+    ['감군','wangdaokun',only('horseNose stoneHorse eightTowers threeNests wangcangPing caipiRidge')],['추격대장','lichaoM',only('threeNests qiFuning yongningChase')],
+    ['우군 부장','gengzongyuan',only('wangcangPing')],['대오 장교','jinke',standIn],['수군 장교','fuyingjia',standIn],['변장','shichen',standIn],['기병 장교','luoduan',standIn],['장성 수비장','qijimei',standIn]
+  ]],
+  ['liuyu','유유','beifu',[
+    ['경구 기병장','liujingxuan',except('lyShibu lyDongyang dongyangHills yongjiaRiver jinanSea')],
+    ['동정 장교','wangzhene',except('linquWagons linquCity')]
+  ]],
+  ['jayavarman','자야바르만 7세','khmer',[
+    ['선봉대장','srindra',standIn],['왕실 기병장','princeIn',standIn],['의관','jayakirti',standIn],
+    ['호위대장','nripasimha',standIn],['참모','jayamangala',standIn],['행군 장교','indraLavo',standIn],
+  ]],
+  ['shapur','샤푸르 1세','sasan',[
+    ['왕실 전령','hormizdScribe',standIn],['야영지 관리관','kartir',standIn],['고원 기병장','hamazasp',standIn],
+    ['서부 부장','hormizdArdashir',only('barbalissos')],['고원 수비대장','bahramGilan',standIn],['북부 장교','ardashirAdiabene',standIn],
+    ['근위대 부장','papakHazaruft',except('hormozdgan hatraWalls')],['국경 장교','karenPeroz',only('hormozdgan hatraWalls nisibisWall shHarran')],
+    ['기병 장교','surenSasan',only('hormozdgan hatraWalls nisibisWall shHarran')],
+  ]],
+  ['yuefei','악비','yuejia',[
+    ['향병대장','tanghuai',standIn],['기록관','sunge',standIn],['보병 교위','jiqian',standIn],
+    ['행군 참모','yaozheng',standIn],['전위대장','fuxuan',standIn],['후위대장','lishanYue',standIn],
+    ['전초 장교','dongxian',standIn],['기병 부장','huqing',standIn],['군량 담당관','liruoxu',standIn],['막료','yupeng',standIn],
+    ['선봉 기장','xuqing',standIn],['정찰대장','fuqing',standIn],['전령','yueheng',only('qingheSupply')],
+    ['중군 부장','wanggui',only('houzhaoWounds xiangyangRiver dengchengHammer')],['우군 부장','zhangxian',only('beizangPass pengtouRidge dengchengHammer')],
+    ['좌군 부장','niugao',only('xiangyangRiver luzhouBanner wheelShips')],['수비 교위','wangwanYue',only('xinyeBait yfXinye dengchengHammer')],
+    ['돌격대장','yueyun',only('dengchengHammer yanchengHorses')],['기병 선봉','yangzaixing',only('yanchengHorses')],
+    ['호위 교위','wanggang',only('yellowDust')],['보병 부장','huojian',only('yellowDust')],['수군 교위','yangqin',only('lakeNight')],
+  ]],
+  ['suvorov','수보로프','catherine',[
+    ['기병대장','tekely',only('svMarsh')],['경기병장','medem',only('svMarsh')],['정찰 장교','durovCossack',only('landsbergGate')],
+    ['행군 부장','kastelli',only('orzechowoFire')],['좌익 장교','shepelev',only('lanckoronaRidge')],['우익 장교','kiselevS',only('stolowiczeLamp stolowiczeDawn krakowPetard')],
+    ['전열 대장','ribock',only('turtukaiNight turtukaiAgain')],['보병 소령','maurinov',only('turtukaiNight turtukaiAgain')],
+    ['척탄병장','motchebelov',only('turtukaiNight turtukaiAgain hirsovaTrap')],['척후 장교','rosenHussar',only('hirsovaTrap')],
+    ['요새 대장','reck',only('kinburnTrenches kinburnDusk')],['전위 장교','novikov',only('kinburnTrenches kinburnDusk')],
+    ['기병 부장','karaczay',only('tirguCukuli svBogza rymnikForest')],['보병 대장','fersen',only('pragaLines')],['야전 장교','potemkinP',only('pragaLines')],
+    ['공병 참모','chasteler',only('addaBridge tidoneMarch trebbiaSecond trebbiaStone')],['부관','fuchsE',standIn],['군의관','beloposki',standIn],
+  ]],
+  ['charlemagne','카롤루스 대제','karling',[
+    ['보급관','fulrad',standIn],['길잡이','martinDeacon',standIn],['기병대장','bernard',only('paviaSiege')],
+  ]],
+  ['zhuyuanzhang','주원장','ming',[
+    ['군량 담당관','mashi',standIn],['화주 부장','dengyu',except('hezhou')],
+  ]],
+  ['sundiata','순디아타','mali',[
+    ['만딩 호위장','kolonkan',standIn],['연합군 전령','nanaTriban',standIn],
+  ]],
+  ['pachacuti','파차쿠티','inca',[
+    ['산길 부장','lloqueYupanqui',except('sorasField vilcasRock')],['고개 수비장','tupacUasco',except('vilcasRock')],
+  ]],
+  ['ashurbanipal','아슈르바니팔','ashur',[
+    ['야전 서기관','balasiA',standIn],['왕실 연락관','adadShum',standIn],['전장 의원','uradNanaya',standIn],
+  ]],
+  ['timur','티무르','timur',[
+    ['천막 수비장','sarayMulk',standIn],['후방 호위장','aljaiT',standIn],['야전 의원','fazlullahT',standIn],
+    ['군기 담당관','barakaS',only('kunduzcha')],['전위 지휘관','pirMuhammadJ',except('gangesDay')],['강변 지휘관','sulaymanShahT',except('gangesDay')],
+  ]],
+  ['tranhungdao','쩐흥다오','daiviet',[
+    ['구호 담당관','thienthanh',standIn],['전령관','thikien',standIn],['포구 지휘관','khanhduT',standIn],
+    ['산악 정찰장','hatatnang',standIn],['작전 서기','hansieuT',standIn],
+  ]],
+  ['babur','바부르','babur',[
+    ['행군 참모','aisanD',standIn],['기병 장교','waisL',except('marghinan')],['별동대장','ibrahimSaru',except('marghinan')],
+    ['예비대장','qasimQ',except('marghinan')],['호위대장','nasirB',except('aishHill hanguValley')],
+  ]],
+  ['hashiba','도요토미 히데요시','oda',[
+    ['보급 담당관','sugiharaI',except('mitsukuriTorch hyShiga')],
+    ['후위 무장','shibata',except('hyKaga hyTennoji')],['연락 무장','maeda',except('hyKaga hyTennoji')],
+    ['가신단 부장','asanoN',except('mitsukuriTorch hyShiga')],
+  ]],
+  ['nelson','허레이쇼 넬슨','britain',[
+    ['함대 군의관','jeffersonM',only('bastia calvi nileVan orientFire')],
+    ['호위함장','troubridgeT',except('nileVan')],
+    ['함대 연락관','hintonM',only('turksIsland melpomene caIra nlHyeres alassio nlFinale siegeTrain')],
+  ]],
   ['eulji','을지문덕','goguryeo',[
     ['평양 지원대장','geonmu',standIn],
     ['군량 담당관','imunjin',standIn],['산성 수비장','gojeongui',standIn],['선봉장','eulmil',standIn],

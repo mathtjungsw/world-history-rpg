@@ -42,7 +42,12 @@ test('분리 당시 본편의 적 레벨은 뒤에 재현으로 옮겨도 복원
 test('시기별 편성표의 실제 전투 ID, 병과와 인물 자료가 모두 연결된다', () => {
   assert.equal(new Set(relief.map(r => r.id)).size, relief.length);
   for (const r of relief) {
-    for (const key of r.only ?? r.except) assert.ok(choices(r.book,key).includes(r.model) === Boolean(r.only), key);
+    for (const key of r.only ?? r.except) {
+      const d=fight(r.book,key);
+      const deployed=d.units.filter(u=>u.side===d.sides[0]).concat(d.muster.choose);
+      // 쿤두즈차의 바라카처럼 고정 부대가 되는 전투도 허용 목록에 들어간다.
+      assert.equal(deployed.some(u=>u.officer===r.model),Boolean(r.only),r.book+'/'+key+' '+r.model);
+    }
     const found=one(r.book).steps.some(({battle})=>{
       if(!battle)return false;
       if(battle.muster?.choose.some(p=>p.officer===r.id))return true;

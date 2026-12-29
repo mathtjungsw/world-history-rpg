@@ -22,6 +22,88 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group,weapons){
+  if(campaign==='baiqi'){
+    return '진군의 쇠뇌와 겹쳐 맨 갑옷 조각은 백기보다 뒤에 만들어진 진시황릉 병마용을 참고했어요. 활을 든 다른 나라 궁병과 쇠뇌병은 게임에서 같은 궁병 규칙을 써요.';
+  }
+  if(campaign==='nurhaci'){
+    if(chapter==='ningyuan')return '원숭환이 지킨 영원성에서는 성 위에서 서양 대포를 쐈어요. 화포와 화승총을 든 병사의 무기를 따로 살펴보세요.';
+    if(chapter==='yeheEast')return '예허를 지키는 쪽에 명에서 보낸 사수가 있어요. 같은 편에 서 있는 여진 궁수와 화승총을 든 사수의 무기를 비교해 보세요.';
+    return '훈허를 건넌 군대에는 솜을 넣은 갑옷과 철갑이 함께 등장해요. 만주실록에 나오는 두 차림을 서로 다른 병종에 나누어 그렸어요.';
+  }
+  if(campaign==='huoqubing'){
+    if(weapons.has('cross'))return '이광은 활의 명수였고 이저는 쇠뇌 부대를 이끌었어요. 두 부대는 같은 궁병 규칙을 써요. 흉노의 궁기병은 말 위에서 활을 쏩니다.';
+    return '흉노의 궁기병은 달리는 말 위에서 활을 쏘는 솜씨로 이름났어요. 한군과 흉노군의 쓰개와 갑옷 색은 구별하기 쉽게 그린 거예요.';
+  }
+  if(campaign==='qijiguang'){
+    if(weapons.has('langxian'))return '낭선은 가지를 남긴 대나무 끝에 날을 단 무기예요. 적을 가로막는 낭선과 틈으로 찌르는 장창을 나눠 그렸어요. 둘 다 창병 규칙을 써요.';
+    return '척계광은 방패, 장창, 조총처럼 쓰임이 다른 무기를 다루는 법을 기록했어요. 같은 편이라도 부대가 맡은 일에 따라 무기가 달라요.';
+  }
+  if(campaign==='liuyu'){
+    if(sea||weapons.has('towerShip'))return '높은 갑판을 갖춘 군선과 노를 젓는 작은 배를 구분했어요. 유유가 물길에서 싸우던 시기의 군선에는 후대의 화포가 없어요.';
+    if(chapter==='haiyanSortie')return '해염에서는 결사대가 갑옷을 벗고 짧은 무기를 들고 달려 나왔다고 해요. 이 대목에서 아군 보병의 옷차림을 가볍게 그렸어요.';
+    if(chapter==='crescentMoon')return '주초석이 큰 쇠뇌를 날라 와 반달 모양으로 세운 수레를 지켰어요. 큰 쇠뇌의 사격과 말을 타고 달려온 북위 궁기병의 활을 비교해 보세요.';
+    return '손은군과 북부군은 옷과 쓰개로, 북방의 기병은 말 위에서 다루는 활과 창으로 구분해 보세요. 복색과 쓰개의 세부는 각색했어요.';
+  }
+  if(campaign==='jayavarman'){
+    if(weapons.has('cutter'))return '바이욘 부조에서처럼 노를 나란히 저어 움직이는 긴 배예요. 배의 모양과 쓰개만으로 전투의 장소나 연도를 확정하기는 어려워요.';
+    return '바이욘 부조에서 코끼리 등에 탄 전사와 양군의 다른 머리 모양을 찾아볼 수 있어요. 여기서는 참파군의 쓰개를 겹친 꽃잎 모양으로 그렸어요.';
+  }
+  if(campaign==='shapur'){
+    if(weapons.has('sling'))return '게임의 궁병 가운데 돌을 끈에 담아 날리는 투석병이 있어요. 말 위에서 짧은 창을 던지는 병사도 궁기병 규칙을 따라요.';
+    return '사산의 무거운 기병은 긴 창과 비늘처럼 겹친 갑옷으로 그렸어요. 가볍게 입고 활을 쏘는 기병과 비교해 보세요.';
+  }
+  if(campaign==='yuefei'){
+    if(weapons.has('towerShip'))return '동정호의 큰 전선과 작은 배를 구별했어요. 갑판 위 병사의 활과 육지 보행 사수의 쇠뇌를 비교해 보세요.';
+    return '송군은 창과 방패를 든 보병 뒤에서 활과 쇠뇌를 함께 쓰기도 했어요. 여기서는 보행 사수에게 쇠뇌를, 궁기병에게 활을 주었어요.';
+  }
+  // https://suvorovmuseum.ru/en/экспозиция
+  if(campaign==='suvorov'){
+    if(weapons.has('scythe'))return '폴란드 낫병은 긴 자루에 낫날을 곧게 세워 싸웠어요. 창병과 같은 규칙을 쓰지만 총검을 든 보병과 무기가 달라요.';
+    return '총검으로 돌격하는 보병과 장총으로 사격하는 부대를 구별했어요. 러시아군의 짙은 녹색과 오스트리아 지휘관의 밝은 군복은 진영을 알아보기 위한 표본이에요.';
+  }
+  if(campaign==='charlemagne'){
+    if(weapons.has('bow') && chapter==='avarWall')return '아바르군의 말 위에서 쏘는 활을 살펴보세요. 보병이 쓰는 활과 모양이 비슷해도 이동 범위는 병종에 따라 달라요.';
+    return '프랑크군의 창과 방패, 활을 살펴보세요. 사슬 갑옷을 갖춘 기병과 가볍게 입은 보병의 차이를 강조했어요.';
+  }
+  // 파양호 수전 배의 높이와 기동성 https://www.cambridge.org/core/books/abs/making-of-the-modern-chinese-navy/battle-of-lake-poyang-1363/D867DB972D2B8C9E3F4DA2E24F8EB9CA
+  if(campaign==='zhuyuanzhang'){
+    if(sea)return '누선은 갑판이 높고 쾌선은 노를 저어 빠르게 움직입니다. 아래 그림은 같은 역할의 배를 한 가지 모양으로 묶었어요.';
+    if(weapons.has('chariot'))return '매화문의 원군이 끌고 온 수레 부대예요. 전차 병종과 그림을 빌렸어요. 말의 수와 수레 구조는 상상해서 그렸습니다.';
+    return '원나라 말기 여러 군대가 맞섰어요. 겹친 갑옷 조각과 누빈 옷, 기병과 궁수의 쓰개로 역할을 나눠 그렸어요.';
+  }
+  if(campaign==='sundiata')return chapter==='kirinaArrow'
+    ? '수탉의 며느리발톱을 단 화살은 서사시 속 이야기예요. 순디아타의 활은 평소와 같은 사거리와 공격 규칙을 써요.'
+    : '말을 타고 활을 쓰는 장수와 창을 든 기병을 구분해 보세요. 옷차림과 머리쓰개는 만데 지역의 전승을 바탕으로 상상했어요.';
+  if(campaign==='pachacuti' && chapter==='uscovilcaStatue')return '돌을 끈으로 돌려 던지는 투석구와 근접전의 곤봉을 구분해 보세요. 찬카가 메고 온 상에 관한 이야기는 사르미엔토의 기록을 따랐어요.';
+  if(campaign==='ashurbanipal'){
+    if(weapons.has('lion'))return '왕실 사냥을 재현한 장면이에요. 사자의 움직임에는 기병과 보병 규칙을 빌렸어요.';
+    return '신아시리아 궁전 부조의 전차와 활, 작은 조각을 겹친 갑옷을 참고했어요. 그림 속 말의 수와 승무원 수는 전투 칸에 맞춰 줄였어요.';
+  }
+  if(campaign==='timur'){
+    if(chapter==='delhiElephants')return '델리군은 코끼리를 앞세웠어요. 말에 올라 활을 쏘는 티무르군과 견주어 각 부대가 어디까지 다가갈 수 있는지 살펴보세요.';
+    if(weapons.has('stone'))return '성벽 위에서 돌을 던지는 수비병이 있어요. 게임에서는 멀리 던지는 공격에 궁병의 사거리를 적용했어요.';
+    return '초원의 기마 궁수와 창을 든 기병이 함께 싸워요. 가벼운 차림과 사슬 갑옷은 두 병사의 역할을 구별할 수 있게 그렸어요.';
+  }
+  // 베트남 국립역사박물관 https://baotanglichsu.vn/en/Articles/1005/28187/bach-dang-wooden-stakes.html
+  if(campaign==='tranhungdao'){
+    if(chapter==='bachDang')return '바익당강에서는 썰물에 드러나는 말뚝이 원나라 함대의 퇴로를 막았어요. 큰 군선과 빠른 배는 크기와 갑판의 높이로 나눠 그렸어요.';
+    if(sea)return '강을 오가는 큰 군선과 빠른 배가 활로 맞서요. 갑판과 돛의 모양은 배의 역할을 보여 주기 위한 상상도예요.';
+    return '다이비엣의 강가와 길목에서 활과 쇠뇌가 쓰였어요. 말 위에서 쏘는 궁수와 땅에서 시위를 거는 병사를 구별해 보세요.';
+  }
+  // 『바부르 회고록』 https://www.gutenberg.org/cache/epub/44608/pg44608-images.html
+  if(campaign==='babur'){
+    if(chapter==='panipat')return '바부르는 수레를 서로 연결해 총포병이 몸을 가리게 했어요. 앞에서 버티는 포수와 옆으로 돌아가는 궁기병이 한 군대로 싸웠어요.';
+    return weapons.has('fieldGun')?'성벽과 진지를 향해 포를 쏘는 포수가 있어요. 게임에서는 함께 다루는 무거운 포를 한 부대로 표시해요.':'바부르의 기병 가운데는 말 위에서 활을 쏘는 병사도 있었어요. 궁기병과 창을 든 기병은 공격 거리가 달라요.';
+  }
+  // 메트로폴리탄 미술관 https://resources.metmuseum.org/resources/metpublications/pdf/Art_of_the_Samurai_Japanese_Arms_and_Armor_1156_1868.pdf#page=37
+  if(campaign==='hashiba')return weapons.has('musket')
+    ? '철포는 불이 붙은 심지로 화약에 불을 댔어요. 총을 다시 채우는 동안 창을 든 병사들이 어떻게 길을 지킬 수 있을까요?'
+    : '투구와 갑옷을 갖춘 장수 곁에 챙 넓은 삿갓 모양 투구를 쓴 병사들이 있어요. 갑옷의 색은 피아를 알아보기 쉽게 정했어요.';
+  if(campaign==='nelson'){
+    if(chapter==='trafalgar')return '금빛 깃발로 표시한 빅토리호는 함포를 세 층에 나눠 실은 넬슨의 기함이에요. 지휘와 구호는 배 안에서 맡은 일을 별도 배로 그렸어요.';
+    if(weapons.has('gunboat'))return '포를 실은 작은 배예요. 얕은 물에서도 움직일 수 있는 보트와 여러 층에 포문이 있는 전열함을 비교해 보세요.';
+    return sea?'두꺼운 선체의 전열함과 더 가벼운 프리깃함을 구별해 보세요. 함상 지휘와 구호는 역할이 잘 보이도록 따로 그렸어요.':'육지와 갑판에서 쓰는 장총은 화승식 철포보다 뒤에 나온 무기예요. 장교의 푸른 옷은 당시 영국 해군 제복을 참고했어요.';
+  }
   if(campaign==='eulji')return chapter==='salsu'
     ? '수나라 군대가 강을 다 건너기 전이었어요. 물가에 남은 보병의 활과 말을 타고 따라붙는 고구려군의 창을 비교해 보세요.'
     : '고구려와 수나라 양쪽에 창과 활을 든 병사가 있어요. 수나라 보행 궁수의 가벼운 차림은 게임에서 역할을 드러내려고 정했어요.';

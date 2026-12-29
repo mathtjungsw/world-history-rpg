@@ -1,3 +1,5 @@
+import { mission, prepareMissions } from './campaigns/group24-missions.js';
+import { adapted as say, commentary } from './stories/lines.js';
 import { at } from './battles/army.js';
 import { diaghanNight, kitaMountain } from './battles/sundiata/empire.js';
 import { kirinaArrow, kirinaMorning, koulikoro, sossoCity } from './battles/sundiata/kirina.js';
@@ -5,7 +7,7 @@ import { kankigne, memaHills, negueboria, tabonValley } from './battles/sundiata
 import { baobabLeaf, buffaloDo, burnedNiani, crawlingBoy, ghanaCourt, griotOpening, huntersShells, ironBar, marketGreens, memaKing, nineWitches, potsherds, secretRoom, stolenGriot, viceroy, woriGame } from './stories/sundiata/exile.js';
 import { blackCave, bouncedSpear, cockSpur, emptySosso, fakoliComes, griotClosing, horseSkins, jinnPool, kurukanFuga, nianiReturn, sankaraniRiver, sibiMuster, tabonFriend } from './stories/sundiata/king.js';
 
-// 순디아타 케이타 편의 순서. 순디아타가 직접 싸우거나 이끈 싸움만 전투로 만들었다.
+// 순디아타 케이타 편의 순서. 키리나 전투의 두 국면과 쿰비 살레 원정. 전승만 남은 전장은 재현으로 분리한다.
 // 파콜리와 티라마칸이 따로 이끈 싸움은 이야기로 넘어간다.
 export const steps = [
   { id: 'griotOpening', name: '그리오의 첫마디', lines: griotOpening },
@@ -45,6 +47,14 @@ export const steps = [
   { id: 'horseSkins', name: '신발이나 지어라', lines: horseSkins },
   { id: 'kurukanFuga', name: '열두 자루의 창', lines: kurukanFuga },
   { id: 'nianiReturn', name: '돌아온 니아니', lines: nianiReturn },
+  ...mission('sdKumbi','옛 가나로 가는 길','kirinaMorning','fort','single','옛 가나의 수비군','길목 수비장',[
+    commentary('OpenStax 세계사 15.2 · 말리의 확장',null,'1240년 무렵. 말리의 군대가 옛 가나의 중심지 쿰비 살레로 향한다. 옛 노래에서는 피난 온 소골론의 가족을 가나의 왕이 맞아 주었다.',{scene:'sdGhana'}),
+    say('mandingBory','형님, 그때 우리가 들어간 문은 어디였습니까? 어머니가 앉아 쉬시던 자리가 보이지 않습니다.'),
+    say('sundiata','말 머리를 돌려라. 짐을 지고 나오는 사람들이 다 나간 뒤에 들어간다.'),
+    commentary('옛 가나와 말리',null,'피난길의 환대는 전승이다. 옛 가나 땅에 말리의 힘이 미친 과정을 두고는 견해가 갈린다. 수비진과 성문은 각색했다.')
+  ],'성문이 둘이다. 사람이 몰리는 길을 비워 두고 수비장이 지키는 길목을 뚫자.'),
   { id: 'sankaraniRiver', name: '상카라니강', lines: sankaraniRiver },
   { id: 'griotClosing', name: '다시 시작하는 노래', lines: griotClosing },
 ];
+
+prepareMissions(steps,()=>({name:'순디아타',tiles:[[4,2],[5,5],[6,6]],omit:['wagadouRider','tiramakan']}));

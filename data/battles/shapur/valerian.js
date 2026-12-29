@@ -3,7 +3,7 @@ import { G, K, N, X, Z, come, fight, startle, weaken } from './kit.js';
 // 로마와의 세 번째 전쟁(260년)과 그 뒤. 비문은 황제를 사로잡은 일로 끝나고, 돌아오는 길의 패배는 로마와 비잔티움의 기록에만 나온다.
 
 // 비문은 카르하이와 에데사를 “에워싸고 있을 때” 황제가 왔다고 적는다.
-export const edessaSiege = fight('카르하이와 에데사', 'rome', `
+export const edessaSiege = fight('에데사 성문 앞', 'rome', `
   mm.....ccccmm
   m......c..ccm
   .......c....c
@@ -45,7 +45,7 @@ export const valerianField = fight('칠만 명과 황제', 'rome', `
     [1, [], K(null, '발레리아누스 황제가 게르마니아와 판노니아, 시리아와 유대, 마우레타니아까지 온 로마에서 모은 칠만 명을 이끌고 우리에게 왔다.'), G('저들 사이에 병이 돈다고 한다. 서두르지 않아도 된다. 들판을 넓게 쓰고, 황제의 깃발에서 눈을 떼지 마라.')],
     [3, [come('horsearcher-1')], X('moorLancer', '저 무거운 말 옆구리를 찔러라. 우리 말에는 고삐도 없다!')],
     [5, [], X('valerianEmperor', '수케시아누스, 병든 자가 싸울 수 있는 자보다 많구나. 그래도 줄을 세워라.')],
-    [8, [startle('rome'), weaken(0.84, 'valerianEmperor', 'successianus')], K(null, '카르하이와 에데사 너머에서 큰 싸움이 벌어졌고, 우리는 발레리아누스 황제를 우리 손으로 사로잡았다.')],
+    [8, [startle('rome'), weaken(0.84, 'valerianEmperor', 'successianus')], X(null, '황제가 있는 곳으로 돌아가라는 나팔이 울렸다. 시선을 돌린 순간 대열에 틈이 벌어졌다.')],
   ],
 });
 

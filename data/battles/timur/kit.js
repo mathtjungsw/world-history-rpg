@@ -7,7 +7,7 @@ export { come, startle, weaken };
 
 // 야즈디는 티무르의 손자를 섬긴 역사가라 티무르를 높였고, 이븐 아랍샤는 어릴 때 다마스쿠스에서 끌려간 사람이라 그를 미워했다.
 // 두 사람의 말이 자주 다르므로 대사마다 누구의 책인지 적는다.
-const book = (name) => (by, text) => record(name, by, text);
+const book = (name) => (by, text) => by ? adapted(by,text) : record(name, null, text);
 export const Y = book('야즈디, 승리의 책');
 export const A = book('이븐 아랍샤, 티무르전');
 export const S = book('실트베르거, 속박과 여행');
