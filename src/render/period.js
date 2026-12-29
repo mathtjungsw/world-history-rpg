@@ -36,6 +36,18 @@ const coats = {
   prussia:['#122236','#243953','#7186a0'], russia:['#102e2b','#23604e','#83ad8b'],
   redshirts:['#701d2b','#ba3630','#ec7647'],
 };
+// 장비표가 없는 열전의 상대 복식. 진영 | 표본 | 옷 | 쓰개. 자료가 적은 군대가 많아 아군과 겉모습을 나누는 추정이다.
+const foeDress = {
+  rajendra:{kalyani:['rajendra','quilt','cap'],pandya:['rajendra','linen','band'],chera:['rajendra','linen','cap'],odra:['rajendra','cotton','band'],alupa:['rajendra','leather','band']},
+  clovis:{syagrius:['belisarius','scale','cone'],goth:['theodoric','mail','cone'],burgund:['clovis','leather','cone'],thoring:['clovis','quilt','cap'],alaman:['clovis','leather','band'],salian:['clovis','cloth','band']},
+  samudragupta:{naga:['samudragupta','linen','band'],kosala:['samudragupta','cotton','cap'],atavi:['samudragupta','leather','feather'],kalinga:['samudragupta','quilt','band'],vengi:['samudragupta','cloth','band'],pallava:['samudragupta','cloth','cap'],pushkara:['samudragupta','quilt','cap']},
+  ezana:{agwezat:['ezana','leather','band'],sarane:['ezana','cloth','band'],noba:['ezana','leather','cap'],kush:['ezana','linen','band']},
+  henriIV:{lily:['henriIV','quilt','cap'],ligue:['henriIV','leather','cone'],tercio:['charles5','plate','cone'],savoia:['henriIV','plate','cap']},
+  shershah:{tribe:['shershah','leather','band'],india:['shershah','cotton','band'],rajput:['shershah','scale','cone'],babur:['akbar','mail','cone']},
+  sonniali:{mossi:['sundiata','cloth','cap'],hillfolk:['sundiata','cloth','band'],diaghan:['sundiata','quilt','cap'],dogon:['sundiata','leather','band'],tuareg:['yusuf','linen','wrap'],jenne:['sonniali','linen','cap'],mali:['sundiata','quilt','band'],fula:['askia','cloth','brim'],kita:['sonniali','cotton','cap']},
+  svyatoslav:{khazar:['kultegin','scale','cap'],alania:['kultegin','leather','cap'],vyatich:['svyatoslav','cloth','band'],preslav:['svyatoslav','leather','cone'],pecheneg:['kultegin','cloth','cap'],romaioi:['basilII','scale','cone']},
+  charlesbold:{ghent:['charlesbold','quilt','brim'],louisxi:['guesclin','plate','visor'],liege:['charlesbold','cloth','cap'],gelre:['charlesbold','mail','brim'],rheinland:['charlesbold','mail','cone'],lorraine:['charlesbold','leather','cone'],swiss:['charlesbold','quilt','cap']},
+};
 const traditionKey = {expedition:'cortesC5',mexico:'itzcoatl',maya:'itzcoatl',andes:'pachacuti',mapuche:'lautaro',kush:'piye'};
 export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.type,side},ally)){
   const {group,weapon,nation}=kit??{};
@@ -109,7 +121,8 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='jebe' && /^ep166(?:Wusha|x0|x1|Second)$/.test(kit.chapter) ? 'aguda' :
     book==='jebe' && /^ep166(?:Winter|x4|x5)$/.test(kit.chapter) ? 'richard' :
     book==='jebe' && /^ep166(?:Zava|x3|Amol|Maragha|Hamadan|Ardabil|Ganja|Shamakhi)$/.test(kit.chapter) ? 'saladin' : null);
-  const key=opponent || frontier || (group==='regional' ? ({mamluk:'baibars',maratha:'shivaji',mysore:'tipu'}[side]??'suleiman')
+  const foe=!ally && !kit && foeDress[book]?.[side];
+  const key=foe?.[0] || opponent || frontier || (group==='regional' ? ({mamluk:'baibars',maratha:'shivaji',mysore:'tipu'}[side]??'suleiman')
     : traditionKey[group]??(ally||kit ? book : book==='ismail' && side==='steppe' ? 'uzunAq' : book==='shershah' && side==='portugal' ? 'cortesC5' : book==='tuobatao' ? ({rouran:'genghis',helian:'genghis',yan:'liuyu',juqu:'liuyu',beifu:'liuyu'}[side]??bySide[side]??book) : book==='licunxu' ? ({houliang:'guoziyi',dayan:'guoziyi',khitan:'xiuge'}[side]??book) : bySide[side]??book));
   const row = lookup.get(key);
   if(!row) return null;
@@ -124,6 +137,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   // 같은 진영 코드를 쓰는 연군·한왕 신의 군대·진희군과 백등산의 흉노를 구분한다.
   if(!ally && book==='liubang' && kit?.chapter==='baideng'){dress='cloth';hat='cap';}
   if(!ally && book==='akbar' && kit?.chapter==='ep122Thanesar')dress='cloth';
+  if(foe)[,dress,hat]=foe;
   const south = key==='shaka', native = ['mexico','maya','andes','mapuche'].includes(group)||['itzcoatl','pachacuti'].includes(key);
   if(group==='maya')hat='band';
   if(group==='regional'){dress='cloth';hat='wrap';}
@@ -135,7 +149,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     else if(book==='tipu')hat='tricorne';
   }
   if(south) dress='leather';
-  if(key==='sundiata' && book!=='askia')hat='wrap';
+  if(key==='sundiata' && book!=='askia' && !foe)hat='wrap';
   if(key==='nelson')hat='tricorne';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu'||key==='baiqi')dress='bronze';
@@ -150,8 +164,8 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     if(['cone','visor','crest'].includes(hat))hat='cap';
   }
   const cloth=ally?['#102e54','#23589a','#72bfe7']:['#561922','#a6382c','#ff9663'];
-  const skin=key==='suppiluliuma'?tones.warm:group==='kush'||group==='rifle'?tones.south:egypt?tones.egypt:south||key==='sundiata'||key==='askia'||key==='ezana'||(key==='nzinga' && weapon!=='musket')?tones.south:
-    ['coat','plate','mail'].includes(dress)?tones.light:tones.warm;
+  const skin=key==='suppiluliuma'?tones.warm:group==='kush'||group==='rifle'?tones.south:egypt?tones.egypt:south||key==='sundiata'||key==='askia'||key==='sonniali'||key==='ezana'||(key==='nzinga' && weapon!=='musket')?tones.south:
+    ['coat','plate','mail'].includes(dress)||(foe && ['henriIV','charlesbold','svyatoslav'].includes(key))?tones.light:tones.warm;
   const metal=egypt||dress==='bronze'||['baiqi','guanyiwu','pachacuti'].includes(key)?hues.bronze:
     native?['#261b25','#48352c','#a9784b']:hues.plate;
   const body=group==='line' ? (coats[nation]??cloth) : hues[dress]??cloth;
