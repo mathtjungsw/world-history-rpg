@@ -49,8 +49,8 @@ export const steps = [
   { id: 'banryeong', name: '반령에 버려진 갑옷', battle: at(banryeong, 11, 7.75) },
   { id: 'angryLetter', name: '살아 돌아간 수천 명', lines: angryLetter },
   { id: 'goldFlowers', name: '금꽃 여덟 가지', lines: goldFlowers },
-  { id: 'umbrellaWall', name: '일산으로 그린 성', lines: umbrellaWall },
   { id: 'smallPagoda', name: '작은 탑', lines: smallPagoda },
+  { id: 'umbrellaWall', name: '일산으로 그린 성', lines: umbrellaWall },
   { id: 'starReturns', name: '문곡성', lines: starReturns },
   { id: 'windNotWater', name: '물이 아니라 바람', lines: windNotWater },
 ];

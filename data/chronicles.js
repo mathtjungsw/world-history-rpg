@@ -625,9 +625,9 @@ export const chronicles = [
     home: { name: '평양', lon: 125.7, lat: 39.0 },
     era: '고구려, 삼국 시대',
     place: '평양, 압록수, 살수',
-    about: '일곱 번 지는 척 물러나 수나라의 삼십만 대군을 살수에서 무너뜨린 고구려의 대신.',
+    about: '수나라 별동대를 깊이 끌어들여 살수에서 후군을 공격한 고구려의 장수.',
     side: 'goguryeo',
-    note: '적진에 거짓 항복하러 걸어 들어갔다가 돌아보지 않고 강을 건넌 사람. 하루에 일곱 번 지고, 목책을 태우고, 스무 글자의 시를 보낸 뒤 살수에서 돌아선다. 책략가가 주인공인 짧은 열전이다',
+    note: '항복하러 들어간 적진에서 본 것은 굶주린 얼굴이었다. 일곱 번 물러나는 동안 들것에 누운 병사가 손가락을 하나씩 편다. 이기고 있는 쪽은 누구일까?',
     saveKey: 'yeoljeon-eulji',
     steps: euljiSteps,
   },
@@ -639,9 +639,9 @@ export const chronicles = [
     home: { name: '금주(서울 낙성대)', lon: 126.96, lat: 37.47 },
     era: '고려',
     place: '개경, 흥화진, 귀주',
-    about: '일흔한 살에 상원수가 되어 귀주에서 거란의 십만 대군을 이긴 고려의 문신.',
+    about: '상원수로 출전해 귀주에서 거란의 십만 대군을 이긴 고려의 문신.',
     side: 'goryeo',
-    note: '해진 옷을 입은 작은 몸집의 선비. 모두 항복을 말할 때 홀로 고개를 저었고, 여덟 해 뒤 쇠가죽으로 내를 막고 귀주의 비바람 속에 섰다. 책략가가 주인공인 짧은 열전이다',
+    note: '피난을 청한 신하에게 여덟 해 뒤 임금이 시를 써 보냈다. 흥화진에서 묶은 밧줄과 귀주에서 기다린 말발굽 소리, 그리고 성 밖까지 임금이 마중 나온 날의 이야기.',
     saveKey: 'yeoljeon-ganggamchan',
     steps: ganggamchanSteps,
   },
@@ -654,9 +654,9 @@ export const chronicles = [
     home: { name: '카라카스', lon: -66.91, lat: 10.5 },
     era: '남아메리카 독립 전쟁',
     place: '베네수엘라, 콜롬비아, 에콰도르, 페루',
-    about: '안데스를 넘어 여섯 나라가 될 땅을 에스파냐에서 해방한 남아메리카의 독립 영웅.',
+    about: '안데스를 넘어 보야카에서 이기고 콜롬비아 공화국을 세운 남아메리카의 독립운동가.',
     side: 'colombia',
-    note: '카라카스의 부잣집 고아가 세 번 나라를 잃고 세 번 돌아온다. 물에 잠긴 초원과 얼어붙은 고개를 지나 보야카와 카라보보, 총소리 한 번 나지 않은 후닌까지, 몸소 지휘한 싸움만 담았다',
+    note: '발렌시아의 골목부터 후닌 고원까지, 싸우고 물러나며 여러 땅의 독립군을 잇는다. 아이티에서 약속한 자유와 앙고스투라에서 말한 권력의 한계는 끝까지 지켜졌을까?',
     saveKey: 'yeoljeon-bolivar',
     steps: bolivarSteps,
   },
@@ -670,7 +670,7 @@ export const chronicles = [
     place: '이스탄불, 로도스, 헝가리, 빈, 바그다드',
     about: '마흔여섯 해 동안 열세 번 원정을 떠나 세 대륙을 다스린 오스만의 술탄.',
     side: 'osman',
-    note: '스물여섯에 자리에 오른 술탄이 베오그라드와 로도스, 모하치와 빈, 눈 덮인 산길을 지나 바그다드까지 간다. 벗과 아들을 잃고, 일흔이 넘어 가마를 타고 떠난 시게트바르의 둑길까지, 몸소 나간 원정의 싸움만 담았다',
+    note: '젊은 술탄이 베오그라드와 로도스를 거쳐 빈에 닿는다. 참호는 비에 잠기고, 어느새 장부에는 젊은 날 곁을 지키던 이들의 이름이 하나씩 사라진다.',
     saveKey: 'yeoljeon-suleiman',
     steps: suleimanSteps,
   },
@@ -684,7 +684,7 @@ export const chronicles = [
     place: '다라, 카르타고, 나폴리, 로마, 라벤나',
     about: '적은 군대로 아프리카와 이탈리아를 되찾은 동로마의 명장.',
     side: 'byzantium',
-    note: '막 수염이 난 호위병이 다라에서 페르시아를 꺾고, 카르타고와 로마를 되찾는다. 왕관을 권하는 손을 물리치고도 의심받다가, 머리가 희어진 뒤 삼백 명과 수도를 지킨 켓토스까지, 몸소 싸우거나 지휘한 싸움만 담았다',
+    note: '다라의 참호에서 카르타고까지, 로마의 성 밖에서 켓토스의 들판까지. 적에게는 말의 생김새만으로도 알려진 지휘관을 황제는 어디까지 믿었을까?',
     saveKey: 'yeoljeon-belisarius',
     steps: belisariusSteps,
   },
@@ -1688,8 +1688,8 @@ for (const book of chronicles) {
     installRoutes(book);
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
-    // 25~29·32묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    // 25~30·32묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

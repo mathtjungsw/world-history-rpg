@@ -1,5 +1,6 @@
 // 시기와 전선에 따른 기본 후보. 전투 순번 대신 저장 ID를 써서 새 장을 끼워도 경계가 이동하지 않는다.
 // 근거와 판단을 유보한 전역은 docs/history-h3-china.md, docs/history-h3-command.md 참조.
+const standIn = { only: [] };
 const only = keys => ({ only: keys.split(' ') });
 const except = keys => ({ except: keys.split(' ') });
 const afterGaegyeong = except('ep131Field ep131East ep131Haeju ep131Haepung ep131Gates ep131x9 ep131x10 ep131x11 ep131x12 ep131x13 ep131x14 ep131x15');
@@ -7,6 +8,20 @@ const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
+  ['eulji','을지문덕','goguryeo',[
+    ['평양 지원대장','geonmu',standIn],
+    ['군량 담당관','imunjin',standIn],['산성 수비장','gojeongui',standIn],['선봉장','eulmil',standIn],
+    ['기병 대장','gangisik',standIn],['호위 장수','goseung',standIn],['후위 대장','yeontaejo',standIn],
+  ]],
+  ['ganggamchan','강감찬','goryeo',[
+    ['기병 별장','jichaemun',standIn],['호위 낭장','hongyeop',standIn],['별동대장','jowon',standIn],
+    ['전령 장교','gimjonghyeon',except('heunghwa yeonwi')],
+  ]],
+  ['suleiman','술레이만','osman',[
+    ['궁정 근위장','kasimP',except('mohacsCharge mohacsKing')],
+    ['전위 지휘관','ayasP',except('lowerTown greatTower')],
+    ['기병 지휘관','baliBey',except('koszeg')],['지방군 지휘관','behramP',except('koszeg')],
+  ]],
   ['gimyusin','김유신','silla',[
     ['군량 담당관','gimchunchu',except('okmun akseong jinrye')],
     ['기마 선봉장','gwanchang',except('hwangsan')],

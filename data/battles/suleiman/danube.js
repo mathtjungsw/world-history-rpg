@@ -42,7 +42,7 @@ export const greatTower = fight('성채의 큰 탑', 'hungary', `
   size: [5, 6], spots: [[3, 5], [3, 4], [2, 4], [3, 7]], choose: 'ilyasY ayasP baliAga hamonM mustafaC ahmedH kasimP',
   win: 'moreM olahB', bonus: 12,
   turns: [
-    [1, [], M(null, '성채는 날마다 포격을 받으면서도 스무 날을 버텼다. 땅굴을 파는 이들이 가장 큰 탑 아래로 들어갔다.'), G('piriM')('성벽 칸에 선 군사는 덜 다치고 차례마다 조금씩 회복합니다. 먼저 벽 밑의 총병부터 떼어 내십시오.')],
+    [1, [], M(null, '성채는 날마다 포격을 받으면서도 스무 날을 버텼다. 땅굴을 파는 이들이 가장 큰 탑 아래로 들어갔다.'), G('piriM')('벽을 넘으려 하지 마십시오. 먼저 통로를 막은 총병을 떼어 내고 성채를 지키는 두 장수를 물리쳐야 합니다.')],
     [4, [weaken(0.88, 'moreM', 'olahB', 'musket-1', 'musket-2'), startle('hungary')], M(null, '지뢰가 터지고 큰 탑이 무너졌다.')],
     [7, [come('infantry-1', 'infantry-2', 'infantry-3')], X('moreM', '원군은 오지 않는다. 부다의 왕은 편지에 답도 하지 않아.')],
     [9, [weaken(0.88, 'moreM', 'olahB')], C(null, '수비군 안의 세르비아 사람들이 헝가리 사람들과 다투었고, 마침내 문을 열라고 다그쳤다. 8월 말, 베오그라드가 넘어갔다.')],
@@ -73,8 +73,8 @@ export const englishBastion = fight('로도스, 잉글랜드 보루', 'hospital'
   ],
 });
 
-// 9월 24일 총공격. 예니체리 대장이 에스파냐 보루에 깃발을 꽂는다.
-export const flagOnWall = fight('9월 24일, 벽 위의 깃발', 'hospital', `
+// 9월 하순 총공격. 예니체리 대장이 에스파냐 보루에 깃발을 꽂는다.
+export const flagOnWall = fight('9월 하순, 벽 위의 깃발', 'hospital', `
   .f....ccc...ss
   .....cc.c....s
   ..f..c.......s
@@ -90,7 +90,7 @@ export const flagOnWall = fight('9월 24일, 벽 위의 깃발', 'hospital', `
   size: [7, 8], spots: [[3, 3], [3, 5], [2, 3], [2, 5], [4, 2], [4, 6]], choose: 'ilyasY ayasP sinanM hamonM piriM ahmedH mustafaC kurtogluM kasimP',
   win: { reach: [[10, 3], [10, 4], [10, 5]], to: '에스파냐 보루의 꼭대기' }, bonus: 14,
   turns: [
-    [1, [], M(null, '9월 24일 새벽, 잉글랜드와 에스파냐, 프로방스, 이탈리아 보루가 한꺼번에 공격을 받았다. 술탄은 높이 세운 단에서 싸움을 지켜보았다.'), G('baliAga')('파디샤께서 보루의 꼭대기에 닿으시면 이 전투는 끝납니다. 길은 저희 예니체리가 열겠습니다.')],
+    [1, [], M(null, '9월 하순 새벽, 잉글랜드와 에스파냐, 프로방스, 이탈리아 보루가 한꺼번에 공격을 받았다. 술탄은 높이 세운 단에서 싸움을 지켜보았다.'), G('baliAga')('술탄의 부대를 표시한 곳까지 움직여 돌격대의 진출을 보여 주십시오. 저희 예니체리가 길을 열겠습니다.')],
     [4, [come('infantry-1', 'infantry-2')], M(null, '예니체리 대장이 에스파냐 보루에 올라 깃발을 꽂았다. 다른 벽을 도우러 간 기사들이 돌아오기 전까지, 깃발은 거기서 펄럭였다.')],
     [7, [come('lisleAdam', 'spear-1', 'spear-2')], X('lisleAdam', '저 깃발을 끌어내려라! 해가 지기 전에 우리 십자가를 다시 세운다.')],
     [10, [weaken(0.86, 'spanishKnight', 'lisleAdam')], M(null, '여섯 시간 뒤 물러나라는 신호가 올랐다. 오스만군이 잃은 사람은 수천 명이었다. 술탄은 크게 노하여 장수들을 벌했다가 곧 거두었다.')],
@@ -114,7 +114,7 @@ export const lastBastion = fight('겨울비 속의 에스파냐 보루', 'hospit
   size: [7, 8], spots: [[2, 3], [2, 5], [3, 3], [3, 5], [1, 6]], choose: 'ilyasY baliAga sinanM hamonM piriM kurtogluM kasimP',
   win: 'lisleAdam spanishKnight', bonus: 14,
   turns: [
-    [1, [], M(null, '가을 내내 비가 참호를 채웠다. 열두 월 열여덟째 날, 흰 깃발의 짧은 휴전이 깨진 뒤 다시 돌격이 시작되었다.'), G('ahmedH')('안쪽에 새로 쌓은 벽이 있습니다. 바깥의 기사대장부터 꺾고 들어가야 합니다.')],
+    [1, [], M(null, '가을 내내 비가 참호를 채웠다. 12월 18일, 흰 깃발의 짧은 휴전이 깨진 뒤 다시 돌격이 시작되었다.'), G('ahmedH')('안쪽에 새로 쌓은 벽이 있습니다. 바깥의 기사대장부터 꺾고 들어가야 합니다.')],
     [4, [come('infantry-1', 'infantry-2', 'spear-1', 'spear-2')], X('spanishKnight', '화약이 떨어졌으면 돌을 던져라. 돌이 떨어지면 칼이 있다.')],
     [7, [startle('hospital')], M(null, '돌격대가 에스파냐 보루를 빼앗고 도시 안으로 백 걸음 넘게 들어왔다. 도시 사람들이 단장에게 항복하자고 빌었다.')],
     [10, [weaken(0.85, 'lisleAdam', 'spanishKnight')], M(null, '술레이만은 떠나려는 사람은 열이틀 안에 재물과 무기를 가지고 배에 오르고, 남는 사람은 다섯 해 동안 세금을 내지 않는다고 약속했다.')],

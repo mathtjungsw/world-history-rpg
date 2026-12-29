@@ -1,3 +1,4 @@
+import { thirtiethEvents } from './group30.js';
 import { twentyNinthEvents } from './group29.js';
 import { twentyEighthEvents } from './group28.js';
 import { twentySeventhEvents } from './group27.js';
@@ -2672,7 +2673,7 @@ const eighthSites={
 export const sites = { ...murongkeSites, ...ghoridSites, ...sonnialiSites, ...svyatoslavSites, ...charlesboldSites, ...jagielloSites, ...askiaSites, ...jaumeSites, ...davitSites, ...aloomaSites, ...group32Sites, ...twentySixthSites, ...twentyFifthSites, ...twentyFourthSites, ...twentyThirdSites, ...twentySecondSites, ...twentyFirstSites, ...twentiethSites, ...nineteenthSites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
 
 // 시점 자료의 사건명과 옛 검색어를 함께 살린다. 역사 퀴즈의 답과 결말은 검색어에 넣지 않는다.
-for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents})){
+for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents})){
   for(const [step,history] of Object.entries(entries)){
     const key=book+'/'+step, prior=sites[key];
     if(!prior)sites[key]={name:history[2],aliases:[]};

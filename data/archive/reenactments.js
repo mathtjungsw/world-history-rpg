@@ -1,3 +1,7 @@
+import { dispatched as eulji30 } from '../history/group30-eulji.js';
+import { dispatched as ganggamchan30 } from '../history/group30-ganggamchan.js';
+import { dispatched as suleiman30 } from '../history/group30-suleiman.js';
+import { dispatched as belisarius30 } from '../history/group30-belisarius.js';
 import { dispatched as hanxin29 } from '../history/group29-hanxin.js';
 import { dispatched as gwanggaeto29 } from '../history/group29-gwanggaeto.js';
 import { dispatched as scipio28 } from '../history/group28-scipio.js';
@@ -28,6 +32,7 @@ const replays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,['
 const booksOfFiction = new Set(['daxingBlade','warmWine','hulaoGate','chezhouGate','snowWangzhong','yanjinBlade','donglingPass','luoyangArrow','templeAmbush','stationFire','yellowFerry','threeDrums','huarongBlade','changshaGate','threeRebels','firstCatch','lushuiNight','wineCamp','cartPit','earthBags','flyingKnives','beastKing','rattanArmor','jiangweiTrap','ironCarts','eightGates','stormValley']);
 const novelReplays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,[booksOfFiction.has(id)?'소설 재현':'가상 재현',s.name,s.lines]]));
 const accounts = {
+  eulji:replays(eulji30), ganggamchan:replays(ganggamchan30), suleiman:replays(suleiman30), belisarius:replays(belisarius30),
   hanxin:replays(hanxin29), gwanggaeto:replays(gwanggaeto29),
   scipio:replays(scipio28), gyeonhwon:replays(gyeonhwon28), vercingetorix:replays(vercingetorix28), guanyu:novelReplays(guanyu28),
   nobunaga:replays(nobunaga27), washington:replays(washington27), liubei:replays(liubei27), wellington:replays(wellington27), richard:replays(richard27),

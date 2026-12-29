@@ -65,6 +65,10 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='eulji' ? 'lishimin' :
+    book==='ganggamchan' ? 'xiuge' :
+    book==='suleiman' ? (side==='safavid'?'ismail':'charles5') :
+    book==='belisarius' ? ({sasan:'shapur',vandal:'theodoric',goth:'theodoric',steppe:'kultegin'}[side]??'belisarius') :
     book==='hanxin' ? (side==='chu'?'xiangyu':'liubang') :
     book==='gyebaek' ? 'gimyusin' :
     book==='gimyusin' ? ({baekje:'gyebaek',goguryeo:'gwanggaeto'}[side]??'gimyusin') :
@@ -154,6 +158,29 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(!row) return null;
   let [dress,hat] = egypt ? (nile[side]??['linen','band']) : [row.dress,row.hat];
   // 반초의 서역 상대는 후대 몽골 장비를 쓰지 않고 천옷과 모자로 단순화한다.
+  // 30묶음. 수나라와 동로마 변경의 복식은 C8.5의 가까운 시대·지역 표본을 쓴다.
+  if(book==='eulji' && !ally && r.type==='archer'){dress='quilt';hat='cap';}
+  if(book==='ganggamchan'){
+    if(ally && ['cavalry','horsearcher'].includes(r.type)){dress='scale';hat='cone';}
+    if(!ally && r.type==='horsearcher')hat='cap';
+  }
+  if(book==='suleiman'){
+    // 사슬 갑옷, 금속 보강과 서유럽 판금의 구별 https://www.metmuseum.org/essays/islamic-arms-and-armor
+    if(ally && ['musket','cannon'].includes(r.type)){dress='cloth';hat='cap';}
+    if(!ally && ['hospital','hungary','habsburg'].includes(side)){
+      const armored=side==='hospital' && general && r.type==='infantry' ||
+        side==='hungary' && r.type==='cavalry' && ['mohacsCharge','mohacsKing'].includes(kit?.chapter);
+      if(armored){dress='plate';hat='visor';}
+      else if(r.type==='spear'){dress='plate';hat='brim';}
+      else {dress='cloth';hat='brim';}
+    }
+  }
+  if(book==='belisarius' && !ally){
+    if(side==='vandal' && weapon==='javelin'){dress='cloth';hat='band';}
+    if(side==='sasan' && r.type==='cavalry'){dress='scale';hat='cone';}
+    if(side==='steppe'){dress='leather';hat='cap';}
+    if(kit?.chapter==='nikaGate' && (weapon==='stone'||(!general && r.type==='infantry'))){dress='cloth';hat='band';}
+  }
   if(!ally && ((book==='alexander' && side==='steppe') ||
     (book==='caocao' && (side==='wuhuan'||(kit?.chapter==='neihuang' && r.type==='horsearcher'))))){dress='cloth';hat='cap';}
   if(!ally && (((book==='caocao'||book==='liubei'||book==='guanyu') && side==='yellow')||(book==='yiseonggye' && side==='redturban'))){dress='cloth';hat='band';}
@@ -179,6 +206,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(group==='line'){
     dress='coat';
     if(weapon==='cuirass'){dress='cuirass';hat='dragoon';}
+    else if(book==='bolivar' && weapon==='lance')hat='brim';
     else if(kit.napoleonic)hat='shako';
     else if(['samori','menelikII','garibaldi'].includes(book))hat='cap';
     else if(book==='tipu')hat='tricorne';

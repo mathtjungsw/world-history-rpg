@@ -19,7 +19,7 @@ export const gameza = fight('가메사의 다리', `
   size: [6, 7], spots: [[2, 4], [2, 5], [2, 6], [3, 4], [3, 6]], choose: 'anzoategui cordova palacios soublette lara paris briceno rondon',
   win: 'barreiro', bonus: 13,
   turns: [
-    [1, [], P(null, '1819년 7월 11일. 산을 내려온 지 닷새. 말은 한 필도 살아남지 못했고 총은 녹슬어 있었다. 그런데도 볼리바르는 가메사의 다리를 치게 했다.'), G('santander')('바레이로의 지원군이 오기 전에 치셔야 합니다. 다리 위의 두 칸이 물을 건너는 지름길입니다.')],
+    [1, [], P(null, '1819년 7월 11일. 산을 내려온 지 닷새. 길에서 말을 많이 잃었고 총은 녹슬어 있었다. 그런데도 볼리바르는 가메사의 다리를 치게 했다.'), G('santander')('바레이로의 지원군이 오기 전에 치셔야 합니다. 다리 위의 두 칸이 물을 건너는 지름길입니다.')],
     [5, [come('infantry-2', 'infantry-3', 'cavalry-1')], X('barreiro', '저 누더기들이 피스바를 넘어왔다고? 그 길은 염소도 가지 않는다!')],
     [8, [weaken(0.86, 'barreiro'), startle('spain')], P(null, '다리는 빼앗았으나 바레이로는 더 높은 토파가로 물러났다. 산탄데르가 가볍게 다쳤다. 볼리바르는 이곳을 두고 옆으로 돌기로 했다.')],
   ],

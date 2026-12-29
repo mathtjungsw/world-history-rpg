@@ -1,3 +1,4 @@
+import { middle } from './battles/eulji/feints.js';
 import { at } from './battles/army.js';
 import { burningCamp, firstRetreat, nightChase, salsu, seventhLoss, squareMarch, yaluBoat } from './battles/eulji/salsu.js';
 import {
@@ -37,10 +38,11 @@ export const steps = [
   { id: 'generalsQuarrel', name: '두 장수의 말다툼', lines: generalsQuarrel },
   { id: 'firstRetreat', name: '첫 번째로 지는 싸움', battle: at(firstRetreat, 4, 5.75, 'goseung imunjin gojeongui eulmil gangisik') },
   { id: 'hungryFaces', name: '이기고도 굶는 얼굴', lines: hungryFaces },
-  { id: 'burningCamp', name: '스스로 태운 목책', battle: at(burningCamp, 5, 4.25) },
+  ...middle,
   { id: 'seventhLoss', name: '일곱 번째로 지는 싸움', battle: at(seventhLoss, 7, 6.75, 'goseung yeontaejo gangisik gojeongui eulmil imunjin') },
   { id: 'emptyTemple', name: '평양의 빈 절', lines: emptyTemple },
   { id: 'fourLines', name: '스무 글자', lines: fourLines },
+  { id: 'burningCamp', name: '스스로 태운 목책', battle: at(burningCamp, 5, 4.25) },
   { id: 'secondSurrender', name: '두 번째 거짓 항복', lines: secondSurrender },
   { id: 'squareMarch', name: '네모난 진의 네 모서리', battle: at(squareMarch, 8, 6.25) },
   { id: 'sevenMonks', name: '강을 건넌 일곱 스님', lines: sevenMonks },

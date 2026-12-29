@@ -1,9 +1,10 @@
+import { record, oral } from '../../stories/lines.js';
 import { G, P, X, come, fight, startle, weaken } from './kit.js';
 
 // 1812년 12월부터 1814년 6월까지. 막달레나강에서 카라카스까지 올라갔다가 다시 밀려난 싸움.
 
 // 막달레나강을 거슬러 오르다 치리과나의 부대를 깨뜨린다.
-export const chiriguana = fight('막달레나강의 이백 명', `
+export const chiriguana = fight('사파토사 늪의 추격', `
   ff..rr....ff
   f...rrr....f
   ....rrr..f..
@@ -19,7 +20,7 @@ export const chiriguana = fight('막달레나강의 이백 명', `
   size: [4, 5], spots: [[3, 5], [3, 6], [2, 4]], choose: 'palacios briceno montillaM carabano',
   win: 'magdalenaCaptain', bonus: 9,
   turns: [
-    [1, [startle('spain')], P(null, '1812년 12월. 바랑카를 지키고만 있으라는 명령을 받은 볼리바르가 이백 명을 이끌고 강을 거슬러 올랐다. 갑작스러운 공격에 테네리페의 수비대가 요새를 버리고 물러났다.'), G('ribas')('놀란 적은 한 차례 움직이지 못하네. 부대를 누르고 갈 칸이나 붉게 보이는 적을 누르게.')],
+    [1, [startle('spain')], record('콜롬비아 공화국은행 · 독립 전쟁과 막달레나강',null,'1813년 1월 1일. 볼리바르의 군대가 엘방코에서 물러난 왕당파를 따라잡았다. 치리과나로 가려던 병력은 사파토사 늪을 끼고 돌아가던 중이었다.'), G('ribas')('놀란 적은 한 차례 움직이지 못하네. 부대를 누르고 갈 칸이나 붉게 보이는 적을 누르게.')],
     [3, [come('infantry-1', 'infantry-2', 'infantry-3')], X('magdalenaCaptain', '저 셔츠 바람의 무리가 군대라고? 강으로 도로 밀어 넣어라!')],
     [6, [weaken(0.9, 'magdalenaCaptain')], X('bolivar', '배와 총을 태우지 마라. 다음 마을까지 저것을 타고 간다.')],
   ],
@@ -88,7 +89,7 @@ export const barbula = fight('바르불라 언덕의 깃발', `
   size: [6, 7], spots: [[2, 4], [2, 6], [3, 4], [3, 6], [2, 5]], choose: 'urdaneta elhuyar palacios briceno ricaurte ribas villapol',
   win: 'monteverde', bonus: 11,
   turns: [
-    [1, [], P(null, '1813년 9월 30일. 몬테베르데의 오백 명이 바르불라 언덕 위에 외따로 나와 있었다. 볼리바르는 함정인 줄 알고 이틀을 살핀 뒤에야 히라르도트, 우르다네타, 델루야르에게 세 갈래로 오르게 했다.'), X('girardot', '제가 가운데로 오르겠습니다. 깃발은 제가 들지요.')],
+    [1, [], record('베네수엘라 역사사전 · 바르불라 전투',null,'1813년 9월 30일. 몬테베르데 휘하 보바디야의 부대가 바르불라 언덕에 버티고 있었다. 적을 평지로 꾀어내려던 볼리바르는 세 부대를 올려보내기로 했다.'), X('girardot', '제가 가운데로 오르겠습니다. 깃발은 제가 들지요.')],
     [4, [startle('spain')], P(null, '왕당파는 한 차례 총을 쏘고는 달아나기 시작했다.')],
     [7, [weaken(0.88, 'monteverde')], X('bolivar', '언덕 꼭대기에 우리 깃발이 섰다. 그런데… 깃발을 든 사람이 보이지 않는다.')],
   ],
@@ -111,9 +112,9 @@ export const vigirima = fight('비히리마 고지의 학생들', `
   size: [6, 7], spots: [[2, 4], [2, 5], [2, 6], [3, 5], [3, 6]], choose: 'elhuyar palacios briceno villapol ricaurte urdaneta montillaM',
   win: 'salomon', bonus: 12,
   turns: [
-    [1, [], P(null, '1813년 11월 23일. 살로몬이 천 명을 이끌고 비히리마 고지에 올랐다. 그 앞을 막은 리바스의 오백 명은 거의 다 카라카스의 학생이었다. 네 시간 총을 쏘아도 적은 내려오지 않았다.'), G('ribas')('이 아이들은 지난주까지 라틴어를 외웠네. 앞에는 우리가 서세.')],
-    [4, [startle('spain')], P(null, '25일, 볼리바르가 방법을 바꾸었다. 가운데를 치는 척하는 사이에 두 부대가 양쪽 언덕을 빼앗았다.')],
-    [8, [weaken(0.86, 'salomon', 'infantry-1', 'infantry-2')], P(null, '양쪽 어깨를 잃은 살로몬은 어둠을 타고 푸에르토카베요로 물러났다.')],
+    [1, [], record('베네수엘라 역사사전 · 비히리마 전투',null,'1813년 11월 23일 저녁. 볼리바르가 증원군을 이끌고 비히리마에 닿았다. 리바스의 보병과 기병, 학생 부대가 살로몬의 왕당파를 막고 있었다.'), G('ribas')('이 아이들은 지난주까지 라틴어를 외웠네. 앞에는 우리가 서세.')],
+    [4, [startle('spain')], record('베네수엘라 역사사전 · 비히리마 전투',null,'25일, 리바스가 최종 공격을 지휘했다. 그가 중앙에서 전진하는 동안 두 부대가 양쪽 고지로 올라갔다.')],
+    [8, [weaken(0.86, 'salomon', 'infantry-1', 'infantry-2')], P(null, '양쪽 고지를 잃은 살로몬은 어둠을 타고 푸에르토카베요로 물러났다.')],
   ],
 });
 
@@ -182,7 +183,7 @@ export const ingenio = fight('화약고의 리카우르테', `
   turns: [
     [1, [], P(null, '1814년 3월 25일. 보베스가 온 줄을 두드리는 사이, 따로 뽑은 부대가 소리 없이 산을 돌았다. 다친 사람들이 누운 집과 화약고가 그 앞에 있었다. 지키는 사람은 보고타의 젊은 장교 리카우르테였다.')],
     [3, [come('infantry-1', 'infantry-2', 'infantry-3')], X('ricaurte', '다친 사람을 모두 옮겨라. 너희도 내려가라. 이 집에는 나 하나면 된다.')],
-    [7, [{ type: 'hurt', unit: 'infantry-1', rate: 0.6 }, { type: 'hurt', unit: 'infantry-2', rate: 0.6 }, { type: 'hurt', unit: 'infantry-3', rate: 0.6 }, startle('spain'), weaken(0.85, 'boves')], P(null, '적이 함성을 지르며 집 안으로 밀려들 때 무서운 소리가 골짜기를 흔들었다. 리카우르테가 화약에 불을 놓은 것이다. 집과 그와 몰려든 부대가 함께 사라졌고, 보베스는 언덕으로 돌아섰다.')],
+    [7, [{ type: 'hurt', unit: 'infantry-1', rate: 0.6 }, { type: 'hurt', unit: 'infantry-2', rate: 0.6 }, { type: 'hurt', unit: 'infantry-3', rate: 0.6 }, startle('spain'), weaken(0.85, 'boves')], oral('산마테오의 리카우르테 전승',null,'적이 집 안으로 밀려들 때 굉음이 골짜기를 흔들었다. 널리 알려진 이야기에서는 리카우르테가 화약에 직접 불을 붙였다고 전한다. 그의 마지막 순간은 다르게 전해지기도 한다.')],
   ],
 });
 

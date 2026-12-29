@@ -2,8 +2,8 @@ import { G, M, X, come, fight, startle, weaken } from './kit.js';
 
 // 1566년 8월. 일흔을 넘긴 술탄의 마지막 원정, 시게트바르
 
-// 옛 도시와 새 도시를 차례로 빼앗는다.
-export const twoTowns = fight('시게트바르의 두 도시', 'hungary', `
+// 옛 도시를 공략한 뒤 새 도시 쪽으로 전진한다.
+export const twoTowns = fight('시게트바르의 새 도시', 'hungary', `
   .f..rrrrrr..rr
   ...rr.cc.r.rrr
   ..rr..cc..r.rr
@@ -20,7 +20,7 @@ export const twoTowns = fight('시게트바르의 두 도시', 'hungary', `
   size: [7, 8], spots: [[1, 4], [1, 5], [2, 5], [0, 5], [3, 3], [3, 6]], choose: 'ilyasY portukA semsiA zalM feridunB kaysuniB orhanT',
   win: 'patacicP alapicG', bonus: 13,
   turns: [
-    [1, [], M(null, '1566년 8월 5일. 술레이만이 늪 너머의 언덕에 모습을 보이자 성에서 큰 대포 한 발이 울렸다. 즈리니 미클로시의 인사였다.'), G('sokolluM')('성으로 가는 길은 옛 도시와 새 도시를 지나야만 합니다. 여름이 가물어 늪이 얕은 것이 다행입니다.')],
+    [1, [], M(null, '옛 도시를 지나 새 도시가 보였다. 물길로 갈라진 구역마다 즈리니의 수비대가 길목을 막았다.'), G('sokolluM')('두 길로 나눠 수비대장 둘을 물리치십시오. 저들을 지나면 성채를 마주하게 됩니다.')],
     [4, [come('infantry-1', 'infantry-2', 'cavalry-1', 'cavalry-2')], X('patacicP', '백작께서 우리와 함께 맹세하셨다. 한 사람도 이 도시를 두고 달아나지 않는다!')],
     [7, [startle('hungary')], M(null, '두 주일의 싸움 끝에 8월 19일까지 옛 도시와 새 도시가 모두 넘어갔다. 살아남은 사람들은 물로 둘러싸인 성으로 들어갔다.')],
     [10, [weaken(0.84, 'patacicP', 'alapicG')], X('alapicG', '다리를 끊어라! 뒤에 남은 사람은… 하느님께 맡긴다.')],
@@ -48,6 +48,6 @@ export const causeway = fight('늪을 건너는 둑길', 'hungary', `
     [1, [], M(null, '8월 29일. 베오그라드와 모하치와 부다에서 이긴 날이었다. 술레이만은 이날이라면 반드시 이긴다고 믿었다. 늪 위에 흙과 나무로 둑길이 놓였다.'), G('sokolluM')('파디샤, 가마에서 내리지 마십시오… 아닙니다. 저희가 길을 열겠습니다. 성 안마당까지입니다.')],
     [4, [come('spear-1', 'spear-2', 'infantry-1', 'infantry-2')], X('zrinyi', '술탄께서 몸소 오셨다니 영광이오. 문은 열어 드릴 수 없으니 벽을 보고 가시오.')],
     [8, [startle('hungary'), come('alapicG', 'infantry-3')], X('ilyasY', '열여덟 살에 베오그라드의 벽을 올랐는데, 예순셋에 또 벽이군. 파디샤도 나도 늙을 줄을 몰라.')],
-    [11, [weaken(0.84, 'zrinyi', 'juranicL', 'alapicG')], M(null, '돌격은 끝내 되밀렸다. 이레 뒤 큰 보루 밑의 지뢰가 터지고 바람이 불길을 성안으로 몰았지만, 그 불을 술레이만이 보았는지는 알 수 없다.')],
+    [11, [weaken(0.84, 'zrinyi', 'juranicL', 'alapicG')], M(null, '돌격은 끝내 되밀렸다. 다음 공격을 준비하는 동안 술탄은 언덕 위의 막사에서 소식을 기다렸다.')],
   ],
 });
