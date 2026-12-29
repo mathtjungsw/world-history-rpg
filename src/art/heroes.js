@@ -2000,7 +2000,46 @@ function thutmose(p, team) {
     },
   });
   p.recolor(tanned);
-}// ---- 스뱌토슬라프: 민머리에 늘어뜨린 머리 한 가닥, 긴 콧수염, 진주와 붉은 돌의 금귀고리, 깨끗한 흰 옷, 등에 멘 안장, 두 갈래 표식을 그린 붉은 방패, 높이 든 칼
+}
+// ---- 용담공 샤를: 금빛 사자를 얹은 뒤가 긴 투구와 턱 아래의 끈, 투구 밖으로 나온 검은 머리, 검은 겉옷과 붉은 빗금 십자, 황금 양털 목걸이, 검은 말, 접은 종이를 끼운 허리띠와 높이 든 칼
+// 투구의 사자와 검은 말, 황금 양털 목걸이, 빗금 십자는 그 무렵의 글과 그림을 따랐다. 허리띠의 종이와 옷의 색은 게임용 각색이다.
+const cbLine = (x) => (Math.floor(x) % 9 === 0 ? -1 : 0.2);
+const cbMane = (x, y) => (Math.floor(x + y) % 4 === 0 ? -1 : 0.4);
+function charlesboldHead(p) {
+  p.paint(curve([[30, 22], [18, 32], [2, 46], [18, 47], [33, 40], [42, 28]]), INK.steel, { tone: 0.1 });
+  face(p);
+  p.paint(curve([[31, 24], [28, 36], [30, 46], [38, 45], [40, 31]]), INK.hair, { tone: 0.5, detail: cbLine });
+  p.paint(limb(35, 30, 1.5, 42, 48, 1.5), INK.leather, { tone: 1 }).paint(limb(42, 48, 1.5, 56, 48.6, 1.5), INK.leather, { tone: 0.8 });
+  p.paint(curve([[26, 29], [27, 17], [37, 9], [54, 8], [67, 16], [71, 26], [50, 24]]), INK.steel, { tone: 0.8, detail: cbLine }).paint(limb(27, 25.4, 2.2, 71, 23.4, 2.2), INK.yellow, { tone: 1.1 });
+  // 금빛 사자
+  p.paint(limb(36, 5, 1.6, 28, -1, 1.4), INK.yellow, { tone: 0.9 }).paint(ellipse(27, -3, 3, 2.8), INK.yellow, { tone: 0.5 });
+  p.paint(limb(38, 4, 2, 37, 11, 2), INK.yellow, { tone: 0.5 }).paint(limb(52, 4, 2, 53, 10, 2), INK.yellow, { tone: 0.6 }).paint(ellipse(45, 3.6, 10, 4.6), INK.yellow, { tone: 0.8 });
+  p.paint(ellipse(57, 0.6, 8, 7.6), INK.yellow, { tone: 0, detail: cbMane }).paint(ellipse(59.6, 1.2, 5, 4.8), INK.yellow, { tone: 1.4 }).paint(ellipse(61, 0, 1.2, 1.3), INK.black, { tone: 0 }).paint(ellipse(63, 3.4, 2.6, 2), INK.cream, { tone: 1.2 }).paint(ellipse(65, 2.4, 1, 0.9), INK.leather, { tone: 0 });
+}
+function charlesboldBody(p, team) {
+  p.paint(curve([[34, 47], [62, 47], [68, 58], [72, 80], [48, 84], [24, 80], [28, 58]]), INK.black, { tone: 0.6, detail: cbLine });
+  p.paint(limb(33, 51, 3, 63, 68, 3), INK.rome, { tone: 0.9 }).paint(limb(63, 51, 3, 33, 68, 3), INK.rome, { tone: 0.7 });
+  for (const [x, y] of [[35, 49], [38, 53], [43, 56], [48, 57.4], [53, 56], [58, 53], [61, 49]]) p.paint(ellipse(x, y, 2.4, 2), INK.yellow, { tone: 1.3 });
+  p.paint(ellipse(48, 62.6, 3.6, 2.8), INK.yellow, { tone: 1.4 }).paint(limb(29, 70, 2.4, 68, 70, 2.4), team, { tone: 1.1 }).paint(limb(26, 79.6, 1.6, 71, 79.6, 1.6), INK.yellow, { tone: 0.8 });
+}
+const charlesboldNote = (p) => p.paint(shape([[52, 62], [64, 60], [66, 72], [54, 74]], { round: 0.05 }), INK.cream, { tone: 1.2 }).line(INK.cream, -1, 59, 61.6, 60, 73, 0.8).line(INK.cream, -1, 53, 68, 65, 66, 0.8);
+const charlesboldSword = (p, [x, y], [tx, ty]) => p.paint(limb(x, y, 2.6, tx, ty, 1.5), INK.steel, { tone: 1.3 }).paint(limb(x - 4.6, y - 3.6, 1.8, x + 5, y + 2.2, 1.8), INK.yellow, { tone: 1.2 });
+function charlesbold(p, team) {
+  horse(p, team, INK.black, { mane: INK.hair, cloth: team });
+  for (let i = 0; i < 6; i += 1) p.paint(limb(29 + i * 4.8, 69, 1.1, 28.6 + i * 4.8, 74, 1.1), INK.yellow, { tone: 1.1 });
+  p.place(0.76, 4, 1);
+  charlesboldBody(p, team);
+  charlesboldNote(p);
+  p.place();
+  p.paint(limb(43, 54, 4.8, 48, 62, 4), INK.steel, { tone: 0.3 }).paint(limb(48, 61, 4, 49, 67, 3.4), INK.steel, { tone: 0.7 }).paint(ellipse(51, 69, 5, 2.8), INK.steel, { tone: 0.2 });
+  p.place(0.74, 5, 6);
+  charlesboldHead(p);
+  p.place();
+  charlesboldSword(p, [68, 38], [90, 7]);
+  p.paint(ellipse(50, 42, 5.4, 4.6), INK.steel, { tone: 1 }).paint(limb(52, 43, 4.4, 63, 41, 3.6), INK.steel, { tone: 0.8 }).paint(ellipse(66.6, 39, 3.4, 3.4), INK.iron, { tone: 0.8 });
+}
+
+// ---- 스뱌토슬라프: 민머리에 늘어뜨린 머리 한 가닥, 긴 콧수염, 진주와 붉은 돌의 금귀고리, 깨끗한 흰 옷, 등에 멘 안장, 두 갈래 표식을 그린 붉은 방패, 높이 든 칼
 // 생김새와 흰 옷은 레온 디아코노스의 글을 따랐다. 방패와 옷깃의 색, 등에 멘 안장은 게임용 각색이다.
 const svLock = (x, y) => (Math.floor(x * 0.6 - y * 0.8 + 90) % 4 === 0 ? -1.1 : 0.3);
 function svyatoslavHead(p) {
@@ -4490,6 +4529,18 @@ export const HEROES = {
     },
     // 바이욘의 웃는 얼굴
     flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
+  },
+  charlesbold: {
+    draw: charlesbold,
+    bust(p, team) {
+      charlesboldBody(p, team);
+      charlesboldNote(p);
+      charlesboldHead(p);
+      charlesboldSword(p, [74, 56], [90, 8]);
+      arm(p, INK.steel, [62, 54], [74, 60]);
+    },
+    // 검은 바탕의 빗금 십자와 네 귀퉁이의 불꽃. 부르고뉴의 표시다
+    flag: { ink: INK.black, edge: INK.yellow, mark: ['##.......##', '###..#..###', '.###...###.', '..###.###..', '...#####...', '.#..###..#.', '...#####...', '..###.###..', '.###...###.', '###..#..###', '##.......##'] },
   },
   svyatoslav: {
     draw: svyatoslav,

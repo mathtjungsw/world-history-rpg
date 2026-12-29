@@ -40,6 +40,7 @@ import { trinringStoryInquiry } from './group-trinring.js';
 import { ghoridStoryInquiry } from './group-ghorid.js';
 import { sonnialiStoryInquiry } from './group-sonniali.js';
 import { svyatoslavStoryInquiry } from './group-svyatoslav.js';
+import { charlesboldStoryInquiry } from './group-charlesbold.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
@@ -139,4 +140,5 @@ export const storyInquiries = {
   ...ghoridStoryInquiry,
   ...sonnialiStoryInquiry,
   ...svyatoslavStoryInquiry,
+  ...charlesboldStoryInquiry,
 };
