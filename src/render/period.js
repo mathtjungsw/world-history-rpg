@@ -61,6 +61,12 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='genghis' ? (side==='khwarezm'?'saladin':side==='jin'?
+      (/^gm(?:Lijili|First|Prince|Return|Flood|Black|Ling)$|^keyimen$|^alashai$|^lingzhou$/.test(kit.chapter)?'liyuanhao':'aguda'):'genghis') :
+    book==='alexander' ? ({persia:'cyrus',carthage:'hannibal',india:'chandragupta'}[side]??'alexander') :
+    book==='caesar' ? ({greek:'alexander',tribe:'vercingetorix',gaul:'vercingetorix',egypt:'seleukos',persia:'seleukos'}[side]??'caesar') :
+    book==='yiseonggye' ? ({waegu:'yoshitsune',yuan:'genghis',jurchen:'aguda',redturban:'xuda'}[side]??'choiyeong') :
+    book==='caocao' ? ({wu:'zhouyu',shu:'liubei',lu:'lvbu'}[side]??'caocao') :
     book==='liubang'||book==='xiangyu' ? ({qin:'wangjian',han:'liubang',chu:'xiangyu'}[side]??book) :
     book==='hannibal' ? (side==='rome'?'scipio':side==='tribe'?'vercingetorix':book) :
     book==='yeon' ? (side==='silla'?'gimyusin':'lishimin') :
@@ -129,6 +135,9 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(!row) return null;
   let [dress,hat] = egypt ? (nile[side]??['linen','band']) : [row.dress,row.hat];
   // 반초의 서역 상대는 후대 몽골 장비를 쓰지 않고 천옷과 모자로 단순화한다.
+  if(!ally && ((book==='alexander' && side==='steppe') ||
+    (book==='caocao' && (side==='wuhuan'||(kit?.chapter==='neihuang' && r.type==='horsearcher'))))){dress='cloth';hat='cap';}
+  if(!ally && ((book==='caocao' && side==='yellow')||(book==='yiseonggye' && side==='redturban'))){dress='cloth';hat='band';}
   if(!ally && book==='marius' && side==='numidia'){dress='cloth';hat='cap';}
   if(!ally && (book==='banchao'||book==='weiqing')){dress='cloth';hat='cap';}
   if(!ally && book==='jagiello' && side==='trakai')hat='cap';

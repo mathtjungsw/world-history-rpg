@@ -36,7 +36,7 @@ export const contextSites = {
   'xuhuang/ep146x2':baima(),
   'caocao/guanduSiege':guandu('원소와 대치한 지휘관',emperor),
   'caocao/wuchao':{...guandu('오소 기습 지휘',emperor),aliases:['관도 전투','오소 전투']},
-  'caocao/yuanCamp':guandu('조조군 지휘',emperor),
+  'caocao/yuanCamp':guandu('오소에서 돌아오는 조조',emperor),
   'zhanghe/ep142x1':guandu(),
   'caocao/changban':changban('유비를 쫓은 기병대 지휘',liu),
   'liubei/adou':changban('남쪽으로 이동한 유비군 지휘',liu),

@@ -22,6 +22,21 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group,weapons){
+  if(campaign==='genghis')return weapons.has('elephant')
+    ?'호라즘 쪽에는 코끼리도 등장해요. 등 위의 기수와 몽골의 기마 궁수가 어떻게 다른지 살펴보세요.'
+    :'말을 탄 부대도 활을 쏘는 궁기병과 창을 들고 다가가는 기병으로 나뉘어요. 달아나는 적을 쫓기 전에 사거리를 비교해 보세요.';
+  if(campaign==='alexander'||campaign==='caesar'){
+    if(sea)return '노를 젓는 배의 뱃머리를 살펴보세요. 게임에서 삼단노선은 충각으로 들이받고 오단노선은 갑판에서 돌을 날려요.';
+    if(weapons.has('elephant'))return '코끼리는 등을 타고 지휘하는 기수와 한 부대예요. 기병과 나란히 놓고 어느 길로 접근할 수 있는지 살펴보세요.';
+    if(weapons.has('sling'))return '돌을 가죽이나 천에 싣고 끈을 휘둘러 멀리 날려요. 투석병이 쓰는 이 도구를 투석구라고 해요.';
+    if(campaign==='alexander')return '마케도니아의 긴 창은 사리사라고 불렀어요. 빽빽하게 선 보병들이 여러 줄로 내미는 장창을 화면에 맞게 짧게 그렸어요.';
+    return weapons.has('javelin')?'갈리아와 로마의 전장에는 가벼운 창을 던지는 병사들도 있었어요. 게임에서는 궁병의 사거리로 투창을 던져요.'
+      :'군단병의 검과 방패를 살펴보세요. 로마의 내전에서는 양쪽에 비슷한 장비를 갖춘 병사들이 있어요.';
+  }
+  if(campaign==='yiseonggye')return '이성계는 말을 탄 채 활을 쏴요. 고려 보병의 활과 비교해 보면 같은 활을 써도 한 턴에 움직일 수 있는 거리가 달라요.';
+  if(campaign==='caocao')return weapons.has('cross')
+    ?'쇠뇌는 당긴 시위를 걸어 두었다가 방아쇠를 당겨 쏴요. 게임에서는 활과 쇠뇌를 모두 궁병의 무기로 다뤄요.'
+    :'조조의 기병은 말 위에서 창을 내밀어요. 대열 뒤에 숨은 궁수도 기병을 노릴 수 있으니 사거리를 확인하세요.';
   if(campaign==='liubang')return chapter==='baideng'
     ?'백등산에서는 묵돌의 기병이 유방을 에워싸요. 산등성이를 따라 기병이 들어올 길을 살펴보세요.'
     :weapons.has('cross')?'쇠뇌는 당긴 시위를 걸어 두었다가 방아쇠를 당겨 쏴요. 활과 쇠뇌는 둘 다 궁병의 사거리로 싸워요.'

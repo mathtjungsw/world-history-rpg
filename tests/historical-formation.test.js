@@ -23,7 +23,12 @@ test('별도 재현 뒤 난이도는 본편의 적에게만 적용하며 아군�
       const d = fight(book,key);
       const ally = u => u.side === d.sides[0];
       assert.deepEqual(d.units.filter(ally),d.formerUnits.filter(ally));
-      assert.deepEqual(d.units.filter(u => !ally(u)).map(u => u.level),levels);
+      // 재현 분리 당시의 난이도는 이후 전장 보정 전의 배치에 남는다. 현재판도 아군 합류 레벨은 같다.
+      const separated = d.priorField ?? d;
+      assert.deepEqual(separated.units.filter(ally),d.formerUnits.filter(ally));
+      assert.deepEqual(separated.units.filter(u => !ally(u)).map(u => u.level),levels);
+      assert.equal(d.units.filter(u => !ally(u)).length,levels.length);
+      assert.ok(d.units.filter(u => !ally(u)).every(u => Number.isInteger(u.level) && u.level > 0));
       assert.ok(levels.every(v => Number.isInteger(v) && v > 0));
     }
     for (const {battle} of one(book).exercises) assert.ok(!battle.formerUnits);

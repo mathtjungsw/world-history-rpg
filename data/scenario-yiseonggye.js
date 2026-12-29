@@ -4,9 +4,9 @@ import { charyu, daldan, deoksan, hamgwan, hamheung, nightRaid, ridge } from './
 import { cheolgwan, dalcheon, gongju, hamju, urasan, yadun, yoseong, yoseongField } from './battles/yiseonggye/north.js';
 import { ajibaldoFight, cliff, haeju, haepung, hurdle, hwangsan, jeongsan, jirisan, summit } from './battles/yiseonggye/wa.js';
 import { amnok, dongmun, dongnogang, gaegyeong, ssangseong } from './battles/yiseonggye/youth.js';
-import { cousins, crows, drum, flight, kneeling, latrine, log, mirrors, naked, polo, purple, rest, victors, wife } from './stories/yiseonggye/north.js';
-import { clean, corpses, island, millet, mourning, namwon, noodles, pinecones, reasons, slow, tears } from './stories/yiseonggye/south.js';
-import { bridge, crown, fallen, farewell, fields, grapes, palace, throat } from './stories/yiseonggye/throne.js';
+import { watch, river, cousins, crows, drum, flight, kneeling, latrine, log, mirrors, naked, polo, purple, rest, victors, wife } from './stories/yiseonggye/north.js';
+import { houses, clean, corpses, island, millet, mourning, namwon, noodles, pinecones, reasons, slow, tears } from './stories/yiseonggye/south.js';
+import { father, bridge, crown, fallen, farewell, fields, grapes, palace, throat } from './stories/yiseonggye/throne.js';
 
 // 이성계 편의 순서. id는 저장에 쓰므로 바꾸지 않는다.
 export const steps = [
@@ -31,7 +31,7 @@ export const steps = [
   { id: 'hamheung', name: '함흥 들판 대전', battle: at(hamheung, 24, 21.5, 'yiwongye yidalchung jeonghwi yiparasil hwanghuiseok yijiran joinbyeok') },
   { id: 'drum', name: '북 하나와 말 한 필', lines: drum },
   { id: 'dalcheon', name: '달천 전투', battle: at(dalcheon, 26, 22.25, 'choiyeong yiwongye joinbyeok yidalchung hwanghuiseok yiparasil') },
-  { id: 'cousins', name: '여진의 외사촌', lines: cousins },
+  { id: 'cousins', name: '여진에서 자란 고종사촌', lines: cousins },
   { id: 'cheolgwan', name: '화주 탈환전', battle: at(cheolgwan, 27, 26, 'hanbangsin jeongmongju joinbyeok yiparasil hwanghuiseok gimgwi yiwongye') },
   { id: 'hamju', name: '함주 탈환전', battle: at(hamju, 29, 27.5) },
   { id: 'gongju', name: '공주의 조무', battle: at(gongju, 31, 26.5) },
@@ -43,7 +43,9 @@ export const steps = [
   { id: 'yoseong', name: '요성 공성전', battle: at(yoseong, 36, 39.5) },
   { id: 'latrine', name: '뒷간과 마구간', lines: latrine },
   { id: 'mirrors', name: '은거울 열 개', lines: mirrors },
+  { id: 'ysWatch', name: '화령의 파수', lines: watch },
   { id: 'log', name: '쓰러진 나무를 넘어서', lines: log },
+  { id: 'ysRiver', name: '두 강의 불빛', lines: river },
   { id: 'jirisan', name: '지리산 전투', battle: at(jirisan, 40, 41.75) },
   { id: 'cliff', name: '지리산 절벽', battle: at(cliff, 43, 45.75) },
   { id: 'noodles', name: '국수와 노루 고기', lines: noodles },
@@ -59,6 +61,7 @@ export const steps = [
   { id: 'tears', name: '천수사 앞의 눈물', lines: tears },
   { id: 'mourning', name: '벗어 둔 상복', lines: mourning },
   { id: 'gilju', name: '길주의 호발도', battle: at(gilju, 61, 59.25, 'cheomyeong joyeonggyu sinjo hanbok yiwongyeong hwanghuiseok yihwa') },
+  { id: 'ysHouses', name: '세 집이 지는 짐', lines: houses },
   { id: 'millet', name: '비둘기와 조밥', lines: millet },
   { id: 'pinecones', name: '솔방울 일곱 개', lines: pinecones },
   { id: 'togdong', name: '토아동의 소라 소리', battle: at(togdong, 63, 61, 'joyeonggyu anjonggeom cheomyeong yihwa sinjo hanbok goyeo hwanghuiseok simdeokbu') },
@@ -72,6 +75,7 @@ export const steps = [
   { id: 'hwawon', name: '화원의 최영', battle: at(hwawon, 68, 69.5, 'jominsu joyeonggyu yihwa simdeokbu nameun sinjo goyeo yijiran baegeukryeom ryumansu') },
   { id: 'farewell', name: '잘 가십시오', lines: farewell },
   { id: 'fields', name: '밭을 나누다', lines: fields },
+  { id: 'ysLetter', name: '아버지와 처음 간 길', lines: father },
   { id: 'fallen', name: '해주의 낙마', lines: fallen },
   { id: 'bridge', name: '정몽주', lines: bridge },
   { id: 'crown', name: '수창궁의 기둥 안쪽', lines: crown },

@@ -1,3 +1,5 @@
+import { adapted, record } from './stories/lines.js';
+import { mission, prepareMissions } from './campaigns/group25-missions.js';
 import { at, built } from './battles/army.js';
 import { brundisium, dyrrhachium, dyrrhachiumHill, gomphi, ilerda, pharsalus, sicoris } from './battles/caesar/civil.js';
 import { lusitania, mytilene, pirates } from './battles/caesar/early.js';
@@ -6,9 +8,9 @@ import { aduatuci, arar, axona, bibracte, sabis, vosges } from './battles/caesar
 import { ategua, munda, ruspina, soricaria, thapsus, uzitta } from './battles/caesar/last.js';
 import { britannia, chariots, mosa, relief, stronghold, tamesis, veneti } from './battles/caesar/ocean.js';
 import { alesia, alesiaNight, avaricum, bellovaci, gergovia, noviodunum, uxellodunum, vingeanne } from './battles/caesar/revolt.js';
-import { aquitania, ashes, avaricumEve, beard, bridge, census, divico, dumnorix, hands, helvetii, honour, island, lastDay, lastTribes, letter, lines, lutetia, nervii, paint, procillus, rivals, spring, surrender, thanksgiving, tide, uprising, vesontio } from './stories/caesar/gaul.js';
+import { allies, aquitania, ashes, avaricumEve, beard, bridge, census, divico, dumnorix, hands, helvetii, honour, island, lastDay, lastTribes, letter, lines, lutetia, nervii, paint, procillus, rivals, spring, surrender, thanksgiving, tide, uprising, vesontio } from './stories/caesar/gaul.js';
 import { boat, brothers, calendar, carpet, cato, clemency, cloak, diadem, elephants, eve, flood, forLife, ides, night, omens, pelusium, quirites, river, roots, rubicon, seaweed, sons, star, treasury, triumph, veni, walls, wells, will, wished } from './stories/caesar/power.js';
-import { cross, pontifex, ransom, statue, sulla, three, village } from './stories/caesar/youth.js';
+import { returnRome, cross, pontifex, ransom, statue, sulla, three, village } from './stories/caesar/youth.js';
 
 // 카이사르 편의 순서. id는 저장에 쓰므로 바꾸지 않는다.
 export const steps = built('classic', [
@@ -17,34 +19,91 @@ export const steps = built('classic', [
   { id: 'ransom', name: '오십 탈란톤', lines: ransom },
   { id: 'pirates', name: '해적 소탕전', battle: at(pirates, 3, 4.5) },
   { id: 'cross', name: '지킨 약속', lines: cross },
+  ...mission('cjAsia','로도스 건너편의 부대','mytilene','plain','strike','폰토스군','왕의 지방관 휘하 부대',[
+    record('수에토니우스 『율리우스』 4장',null,'웅변을 배우러 찾아간 로도스 너머에서 미트리다테스의 군사가 움직였다. 로마와 동맹한 도시들이 흔들리자 카이사르는 직접 아시아로 건너가 보조군을 모았다.',{scene:'romanCamp'}),
+    adapted('oppius','선생님께서 내일 자네 연설을 들으려고 기다리실 텐데?'),
+    adapted('caesar','그분은 내일도 계시겠지. 바다 건너 벗들이 내일도 우리 편일지는 오늘 달렸네.'),
+  ],'왕의 지방관이 거느리는 부대를 물리쳐라.'),
+  { id: 'cjRostra', name: '광장에 세운 두 사람', lines: returnRome },
   { id: 'statue', name: '알렉산드로스의 상 앞에서', lines: statue },
   { id: 'pontifex', name: '제사장이거나 쫓겨난 사람이거나', lines: pontifex },
   { id: 'village', name: '알프스의 작은 마을', lines: village },
   { id: 'lusitania', name: '루시타니아 원정', battle: at(lusitania, 6, 6.25) },
+  ...mission('cjHerd','두리우스의 가축 떼','lusitania','plain','strike','두리우스 연안군','고지의 전사대',[
+    record('디오 『로마사』 37권 52절',null,'에르미니우스산을 떠나라는 카이사르의 요구는 주민들의 저항을 불렀다. 이웃 사람들이 식구와 재산을 두리우스강 너머로 옮겼다. 이번에는 그 남자들이 가축 떼 뒤에 진을 쳤다.',{scene:'romanCamp'}),
+    adapted('balbus','저 소를 잡으면 한동안 먹을 걱정은 없겠습니다. 그런데 목동들이 모두 창을 들고 있습니다.'),
+    adapted('caesar','소를 쫓다가는 군단이 제 발로 흩어지겠군. 뿔 뒤에서 번뜩이는 것을 보게.'),
+  ],'대열을 유지하며 앞을 막는 전사대를 쳐라.'),
+  ...mission('cjCoast','산길을 바꾸다','lusitania','gorge','strike','에르미니우스산 전사들','매복을 준비한 부대',[
+    record('디오 『로마사』 37권 53절',null,'카이사르가 돌아갈 길목에서 에르미니우스산 주민들이 매복을 준비한다는 소식이 왔다. 다른 길로 빠져나간 그가 뒤에 다시 이들을 향해 군사를 돌렸다.',{scene:'mountainPass'}),
+    adapted('balbus','마땅히 우리가 밟았어야 할 길입니다. 그때 그대로 왔더라면 저 바위 밑에 있었겠군요.'),
+    adapted('caesar','돌아보니 길이 잘 보이는군. 산을 내려설 때는 자네도 꼭 뒤를 보게.'),
+  ],'산길을 막는 부대를 쳐라.'),
   { id: 'three', name: '세 사람의 약속', lines: three },
   { id: 'helvetii', name: '불태운 마을', lines: helvetii },
+  ...mission('cjRhone','레만호 아래의 밤','arar','river','hold','헬베티족','뗏목을 탄 선봉',[
+    record('『갈리아 전기』 1권 8장',null,'통과를 거부당한 헬베티족이 배를 잇고 뗏목을 만들었다. 걸어서 건널 수 있는 얕은 곳도 찾았다. 어두워질수록 강둑에서 들리는 소리가 많아졌다.',{scene:'greatRiver'}),
+    adapted('labienus','강변의 불을 끌까요? 저쪽에서도 우리가 어디 있는지 다 보입니다.'),
+    adapted('caesar','불빛만 보게 하지. 보초는 어둠 속에서 강물 소리를 듣고 있어야 하네.'),
+  ],'강 건너에서 오는 공격을 네 턴 버텨라.'),
+  { id: 'cjAllies', name: '벗이라고 부른 사람들', lines: allies },
   { id: 'arar', name: '아라르강 전투', battle: at(arar, 8, 9) },
   { id: 'divico', name: '늙은 디비코', lines: divico },
   { id: 'bibracte', name: '비브락테 전투', battle: at(bibracte, 11, 11) },
   { id: 'census', name: '그리스 글자의 명부', lines: census },
   { id: 'vesontio', name: '10군단만 데리고', lines: vesontio },
+  ...mission('cjMinor','작은 진영의 저녁','vosges','plain','hold','아리오비스투스군','진영 습격대',[
+    record('『갈리아 전기』 1권 49~50장',null,'군량을 받을 길을 적이 막았다. 카이사르는 적진 너머에 작은 진영을 하나 더 세웠다. 결전을 피하던 아리오비스투스가 오후 늦게 그쪽으로 군사를 보냈다.',{scene:'romanCamp'}),
+    adapted('crassusYoung','본대 쪽은 조용합니다. 저 언덕을 넘으면 작은 진영이 가려집니다.'),
+    adapted('caesar','한 줄로 선 군대도 끝과 끝에서 다른 날을 겪는군. 해가 질 때까지 버틸 준비를 하게.'),
+  ],'작은 진영의 방어선을 네 턴 지켜라.'),
   { id: 'vosges', name: '보주 전투', battle: at(vosges, 13, 13.5) },
   { id: 'procillus', name: '세 번의 제비', lines: procillus },
   { id: 'axona', name: '악소나강 전투', battle: at(axona, 15, 15.75) },
+  ...mission('cjSuessiones','수에시오네스의 노비오두눔','axona','fort','hold','수에시오네스','성벽 수비대',[
+    record('『갈리아 전기』 2권 12장',null,'벨가이 연합군이 흩어진 뒤 로마군은 수에시오네스의 성 노비오두눔으로 급히 나아갔다. 성 위에 보이는 사람은 얼마 되지 않았다. 그 사이를 깊은 도랑이 가로막고 있었다.',{scene:'siegeWorks'}),
+    adapted('sabinus','문 앞에 선 사람은 몇 안 되는데, 사다리를 눕혀야 건널 도랑입니다.'),
+    adapted('caesar','도랑을 보고 짐작할 수 있었겠군. 성을 내준 것처럼 보여도 급히 뛰어들지 말게.'),
+  ],'첫 공격이 막혔다. 공성대를 보호하며 네 턴 버텨라.'),
   { id: 'nervii', name: '상인을 들이지 않는 사람들', lines: nervii },
   { id: 'sabis', name: '사비스강 전투', battle: at(sabis, 16, 17.75) },
   { id: 'honour', name: '빌린 방패', lines: honour },
   { id: 'aduatuci', name: '아두아투키 공성전', battle: at(aduatuci, 19, 18) },
   { id: 'thanksgiving', name: '보름의 감사제', lines: thanksgiving },
+  ...mission('cjCape','밀물이 삼킨 길','aduatuci','fort','strike','베네티족','곶의 수비대',[
+    record('『갈리아 전기』 3권 12장',null,'베네티의 여러 성은 바다로 뻗은 곶에 서 있었다. 밀물에는 길이 사라졌고 썰물에는 배가 땅에 얹혔다. 카이사르의 군대는 흙을 쌓아 성벽에 닿을 길을 만들었다.',{scene:'siegeWorks'}),
+    adapted('mamurra','어제 발을 디딘 자리에 배가 들어옵니다. 오늘은 흙을 얼마나 더 부어야 합니까?'),
+    adapted('caesar','우리 둑이 성에 닿는 때와 저들의 배가 닿는 때, 어느 쪽이 먼저인지 보세.'),
+  ],'흙길을 막는 곶의 수비대를 돌파하라.'),
   { id: 'veneti', name: '모르비앙 해전', battle: at(veneti, 20, 18) },
   { id: 'aquitania', name: '젊은 크라수스', lines: aquitania },
+  ...mission('cjMorini','숲 안으로 사라진 군대','mosa','grove','hold','모리니와 메나피','숲의 전위',[
+    record('『갈리아 전기』 3권 28~29장',null,'그해 여름 끝 무렵, 모리니와 메나피는 사람과 재산을 숲과 늪 안으로 옮겼다. 로마군이 진영을 짓느라 삽을 든 사이 숲 가장자리에서 함성이 터졌다.',{scene:'druidWood'}),
+    adapted('volusenus','삽을 버리고 창을 잡은 녀석들이 나무 사이로 벌써 저만큼 갔습니다.'),
+    adapted('caesar','바깥에서는 우리가 많아도 나무 한 그루 뒤는 알 수 없어. 거기서 멈추게 해.'),
+  ],'숲길의 기습을 네 턴 견디며 부대를 수습하라.'),
   { id: 'mosa', name: '모사강 진영 습격', battle: at(mosa, 21, 19.5) },
   { id: 'bridge', name: '열흘 만의 다리', lines: bridge },
   { id: 'island', name: '세상 끝의 섬', lines: island },
   { id: 'britannia', name: '브리타니아 상륙전', battle: at(britannia, 23, 25) },
   { id: 'tide', name: '보름달 밀물', lines: tide },
   { id: 'chariots', name: '밀밭의 전차', battle: at(chariots, 26, 26.75, 'volusenus antistius commius decimus') },
+  ...mission('cjShore','바닷가 진영 앞의 결전','chariots','plain','strike','브리타니아 연합군','해변 공격대',[
+    record('『갈리아 전기』 4권 34~35장',null,'폭풍으로 며칠을 꼼짝 못 했다. 그동안 섬의 전사들이 소식을 돌려 병력을 불렸다. 이번엔 로마군이 머무는 바닷가 진영으로 그들이 먼저 다가왔다.',{scene:'romanCamp'}),
+    adapted('commius','말은 서른 필쯤입니다. 전차를 끝까지 따라붙을 수는 없습니다.'),
+    adapted('caesar','지금 군사들은 바다를 등지고 있네. 쫓아갈 걱정은 저 앞줄을 밀어낸 뒤에 하세.'),
+  ],'진영을 공격하는 적의 선두 부대를 꺾어라.'),
   { id: 'dumnorix', name: '자유로운 사람', lines: dumnorix },
+  ...mission('cjWood','잘라 눕힌 나무들','tamesis','grove','strike','브리타니아 전사들','숲 보루 수비대',[
+    record('『갈리아 전기』 5권 9장',null,'두 번째로 섬에 내린 로마군은 밤새 걸어 강에 닿았다. 강변에서 물러난 기병과 전차가 숲으로 들어갔다. 안쪽에는 베어 눕힌 나무로 출입구를 막은 보루가 있었다.',{scene:'druidWood'}),
+    adapted('trebonius','바퀴 자국이 저기서 끊겼습니다. 나무를 베어 길을 만든 줄 알았는데 막아 두었습니다.'),
+    adapted('caesar','저들이 문을 닫을 동안 우린 방패로 지붕을 만들세. 삽을 든 이들을 덮어 주게.'),
+  ],'숲속 보루의 수비대를 제압하라.'),
+  ...mission('cjLaberius','두 대대 사이의 전차','tamesis','plain','hold','카시벨라우누스군','전차 선봉',[
+    record('『갈리아 전기』 5권 11·15장',null,'폭풍으로 다친 함선을 해변으로 끌어올린 뒤 카이사르는 내륙으로 돌아왔다. 로마군이 진영을 다지는 사이, 숲에서 나온 전사들이 초병들을 덮쳤다.',{scene:'romanCamp'}),
+    adapted('trebonius','선두 대대를 둘 보냈습니다. 수레바퀴가 서로 다른 쪽을 향합니다. 어느 깃발을 따르게 할까요?'),
+    adapted('caesar','둘이 사이를 비우면 전차가 거길 지나갈 걸세. 떼어 놓고 보지 말게.'),
+  ],'구원 대열을 유지하며 네 턴 버텨라.'),
   { id: 'tamesis', name: '타메시스강 도하', battle: at(tamesis, 29, 27.5) },
   { id: 'paint', name: '푸른 물감', lines: paint },
   { id: 'stronghold', name: '카시벨라우누스의 요새', battle: at(stronghold, 30, 31) },
@@ -53,14 +112,34 @@ export const steps = built('classic', [
   { id: 'relief', name: '키케로 진영 구원전', battle: at(relief, 32, 32.5) },
   { id: 'beard', name: '자르지 않은 수염', lines: beard },
   { id: 'uprising', name: '여섯 자의 눈', lines: uprising },
+  ...mission('cjCenabum','케나붐의 한밤중','noviodunum','fort','strike','카르누테스','다리 쪽 성문 수비대',[
+    record('『갈리아 전기』 7권 11장',null,'벨라우노두눔의 항복 절차를 트레보니우스에게 맡긴 카이사르가 케나붐에 도착했다. 해가 져 공격은 다음 날로 미뤘다. 성에서 리게르강 건너로 가는 다리에서 소리가 났다.',{scene:'siegeWorks'}),
+    adapted('basilus','다리 위에 수레가 엉켜 있습니다. 저들이 모두 군사일까요?'),
+    adapted('caesar','어두워서 구분할 수 없네. 우리 창끝이 누구를 향하는지 잊지 말게.'),
+  ],'강으로 가는 쪽 성문을 지키는 수비대를 무너뜨려라.'),
   { id: 'noviodunum', name: '노비오두눔 전투', battle: at(noviodunum, 34, 36) },
   { id: 'avaricum-eve', name: '남겨 둔 성', lines: avaricumEve },
   { id: 'avaricum', name: '아바리쿰 공성전', battle: at(avaricum, 37, 36.5) },
   { id: 'ashes', name: '지고도 커진 이름', lines: ashes },
+  ...mission('cjLower','게르고비아 아래 작은 진영','gergovia','gorge','strike','아르베르니군','가파른 언덕의 수비대',[
+    record('『갈리아 전기』 7권 36장',null,'성 아래에도 바위투성이 언덕이 솟아 있었다. 마실 물과 가축 먹이가 기다리는 길이었다. 카이사르는 성에서 원군이 내려오기 전 이 언덕을 노렸다.',{scene:'mountainPass'}),
+    adapted('sextius','저 깜깜한 데로 막사를 옮기시렵니까? 두 군단만 올라가면 길이 끊길 텐데요.'),
+    adapted('caesar','끊어지면 잇지. 돌아올 때 땅부터 살펴 두게. 도랑을 두 줄로 팔 걸세.'),
+  ],'언덕의 수비대를 몰아내고 작은 진영의 자리를 얻어라.'),
   { id: 'gergovia', name: '게르고비아 전투', battle: at(gergovia, 39, 39.75, 'fabiusGaius antistius caninius antonius mamurra hirtius trebonius') },
   { id: 'lutetia', name: '신전에 걸린 칼', lines: lutetia },
   { id: 'vingeanne', name: '게르만 기병', battle: at(vingeanne, 41, 37.5) },
+  ...mission('cjInner','알레시아 성문 앞의 말들','vingeanne','plain','strike','베르킨게토릭스군','갈리아 기병대',[
+    record('『갈리아 전기』 7권 69~71장',null,'알레시아의 둘레에 로마군이 말뚝을 박기 시작했다. 포위망이 닫히기 전, 언덕 사이로 열린 들판에서 양쪽 기병이 맞붙었다. 성으로 돌아가는 길은 몇 군데 되지 않았다.',{scene:'romanCamp'}),
+    adapted('antonius','우리 기병이 밀리기 시작했습니다. 보병도 들판으로 보낼까요?'),
+    adapted('caesar','군단은 진영 앞에 세우게. 뒤에서 방패가 지켜보면 달아날 방향부터 찾지는 않겠지.'),
+  ],'지원 기병과 함께 평원의 적 기병대를 밀어내라.'),
   { id: 'lines', name: '두 겹의 벽', lines },
+  ...mission('cjOuter','바깥 성벽 너머의 원군','alesia-night','plain','pair','갈리아 구원군','구원군 기병대',[
+    record('『갈리아 전기』 7권 79~80장',null,'구원군의 기병이 평원을 메웠다. 기병 대열 속에는 궁수와 경무장병도 섞여 있었다. 성안의 사람들이 높은 곳에서 이쪽을 내려다봤다.',{scene:'romanCamp'}),
+    adapted('antonius','양쪽 벽에 병사들을 세우니 기병들만 아래 남았습니다. 모두가 저들을 봅니다.'),
+    adapted('caesar','여기서도 저기서도 보이겠지. 저녁에 돌아오는 사람은 승패를 입으로 말할 필요도 없겠군.'),
+  ],'기병대와 그 앞의 지원 부대를 함께 격파하라.'),
   { id: 'alesia-night', name: '알레시아의 밤', battle: at(alesiaNight, 42, 40.5) },
   { id: 'last-day', name: '붉은 망토', lines: lastDay },
   { id: 'alesia', name: '알레시아 전투', battle: at(alesia, 44, 39.25, 'antonius basilus fabiusGaius decimus caninius hirtius antistius trebonius') },
@@ -71,6 +150,11 @@ export const steps = built('classic', [
   { id: 'uxellodunum', name: '욱셀로두눔 공성전', battle: at(uxellodunum, 48, 50.25) },
   { id: 'hands', name: '조용해진 갈리아', lines: hands },
   { id: 'rubicon', name: '주사위', lines: rubicon },
+  ...mission('cjCorfinium','코르피니움의 다리','brundisium','river','strike','도미티우스군','다리 철거대',[
+    record('『내전기』 1권 16장',null,'루비콘강을 지나 피케눔을 내려온 군대가 코르피니움 가까이 다다랐다. 도시에서 도미티우스가 다섯 대대를 내보냈다. 앞줄의 보병이 다리에서 나무가 부서지는 소리를 들었다.',{scene:'greatRiver'}),
+    adapted('antonius','저쪽에서도 우리와 똑같은 욕을 합니다. 이 강 건너편이 로마가 맞긴 하군요.'),
+    adapted('caesar','다리가 끊어지기 전에 가세. 욕은 나중에 실컷 들어 주지.'),
+  ],'다리를 허무는 부대를 밀어내라.'),
   { id: 'clemency', name: '돌려보낸 짐', lines: clemency },
   { id: 'brundisium', name: '브룬디시움 항구', battle: at(brundisium, 50, 51.5) },
   { id: 'treasury', name: '장군 없는 군대', lines: treasury },
@@ -91,7 +175,17 @@ export const steps = built('classic', [
   { id: 'carpet', name: '말하는 자루', lines: carpet },
   { id: 'alexandria', name: '알렉산드리아 시가전', battle: at(alexandria, 75, 78.75) },
   { id: 'wells', name: '짜진 우물', lines: wells },
+  ...mission('cjCherson','케르소네소스의 수송선','eunostos','bay','strike','알렉산드리아 함대','추격 함대',[
+    record('『알렉산드리아 전쟁기』 9~11장',null,'제37군단을 태운 배들이 바람에 밀려 항구로 못 들어왔다. 직접 마중 나간 카이사르가 케르소네소스에 물을 길으러 내보낸 뱃사람 몇 명을 적 기병에게 잃었다. 곧 적선이 나타났다.',{scene:'oceanFleet'}),
+    adapted('euphranor','항구의 보병을 다 두고 나오셨습니다. 노를 젓던 이들이 싸움까지 해야 합니다.'),
+    adapted('caesar','이 배들이 못 들어가면 항구를 지키는 이들에게도 다음이 없네.'),
+  ],'수송선 가까이 들어오는 추격 함대를 물리쳐라.'),
   { id: 'eunostos', name: '에우노스토스 해전', battle: at(eunostos, 77, 77.75) },
+  ...mission('cjIsland','파로스의 모래톱','heptastadion','fort','strike','파로스 수비군','바닷가 건물의 수비대',[
+    record('『알렉산드리아 전쟁기』 17~19장',null,'항만의 우위를 굳히려면 파로스섬이 필요했다. 섬을 향한 작은 배들이 해안에서 떨어진 곳에 멈췄다. 낮은 물 위로 모래가 드러났다.',{scene:'siegeWorks'}),
+    adapted('carfulenus','갑옷을 입은 채로 저 아래 내려서라 하면 누가 먼저 발을 떼겠습니까?'),
+    adapted('caesar','물깊이를 본 사람이 앞장서게. 뒤따라오는 이에게도 그 발이 보여야 하네.'),
+  ],'해안에서 버티는 수비대를 제압하라.'),
   { id: 'heptastadion', name: '파로스섬 둑길 전투', battle: at(heptastadion, 80, 80.75) },
   { id: 'cloak', name: '왕의 눈물', lines: cloak },
   { id: 'nile', name: '나일강 전투', battle: at(nile, 82, 80.75, 'carfulenus antipatrosIdumaea neroTiberius antistius apollodorus scaeva rufio') },
@@ -99,23 +193,54 @@ export const steps = built('classic', [
   { id: 'zela', name: '젤라 전투', battle: at(zela, 85, 83.75) },
   { id: 'veni', name: '세 낱말', lines: veni },
   { id: 'quirites', name: '시민 여러분', lines: quirites },
+  ...mission('cjHadrum','하드루메툼에서 물러나는 길','ruspina','plain','hold','하드루메툼 수비군','성에서 나온 추격대',[
+    record('『아프리카 전쟁기』 3~6장',null,'아프리카에 건너온 카이사르는 군대가 다 모이기 전에 하드루메툼에서 물러나기로 했다. 그가 막 떠난 빈 진영으로 성의 수비대가 쏟아져 나왔다. 유바가 보낸 기병도 마침 그 자리에 도착했다.',{scene:'romanCamp'}),
+    adapted('plancus','돈을 받으러 왔던 말들이라네요. 우리가 오는 날에 맞춰 기다린 줄 알았습니다.'),
+    adapted('caesar','뜻밖에 만나기는 서로 마찬가지야. 앞에 알리게. 뒤에 처진 사람이 있으면 다 함께 멈추라고.'),
+  ],'후위를 지키며 적의 추격을 네 턴 견뎌라.'),
   { id: 'ruspina', name: '루스피나 전투', battle: at(ruspina, 85, 80.75) },
   { id: 'seaweed', name: '바닷말', lines: seaweed },
   { id: 'uzitta', name: '우지타 전투', battle: at(uzitta, 86, 90.75) },
+  ...mission('cjZeta','제타에서 돌아오는 짐수레','uzitta','gorge','hold','스키피오군','라비에누스의 기병',[
+    record('『아프리카 전쟁기』 68~70장',null,'곡식이 있다는 제타에 이른 카이사르는 적의 본대가 움직이자 진영으로 돌아섰다. 피할 수 없는 스키피오의 진영 곁길에서 라비에누스와 아프라니우스가 병력을 드러냈다.',{scene:'mountainPass'}),
+    adapted('sallustius','껍질 남은 보리까지 가져왔는데 수레를 버리란 말씀이십니까?'),
+    adapted('caesar','다른 것을 버려서라도 수레는 끌고 가세. 저들은 내일 우리 말이 먹을 것까지 노리고 있네.'),
+  ],'후미의 군량 수레를 지키며 네 턴 버텨라.'),
+  ...mission('cjTegea','테게아의 넓어지는 날개','uzitta','plain','pair','스키피오군','파키데이우스의 기병',[
+    record('『아프리카 전쟁기』 78장',null,'스키피오가 언덕 아래에 선 채로 날이 저물어 갔다. 카이사르가 기병과 경무장병을 테게아 쪽으로 보냈다. 파키데이우스의 말들이 날개를 펴듯 넓게 달려 나왔다.',{scene:'romanCamp'}),
+    adapted('sallustius','창끝만 봐서는 몇이나 나오는지 모르겠습니다. 저쪽 끝은 벌써 우리 옆에 있습니다.'),
+    adapted('caesar','말발굽이 빠르기로는 돌팔매까지 피하긴 어렵겠지. 보병의 자리가 거기네.'),
+  ],'기병과 선봉 부대를 함께 물리쳐라.'),
   { id: 'elephants', name: '코끼리 길들이기', lines: elephants },
   { id: 'thapsus', name: '탑수스 전투', battle: at(thapsus, 90, 90.5) },
   { id: 'cato', name: '아까운 죽음', lines: cato },
   { id: 'triumph', name: '네 번의 개선식', lines: triumph },
   { id: 'calendar', name: '열다섯 달의 한 해', lines: calendar },
   { id: 'sons', name: '폼페이우스의 아들들', lines: sons },
+  ...mission('cjBaetis','코르두바 앞의 좁은 다리','ategua','river','hold','그나이우스 폼페이우스군','다리의 전위',[
+    record('『에스파냐 전쟁기』 5장',null,'물이 깊은 바에티스강에 돌을 채운 광주리를 가라앉히고 들보를 놓았다. 코르두바에서 군량을 받아 가는 길목이었다. 양군은 다리를 먼저 차지하려고 날마다 충돌했다.',{scene:'greatRiver'}),
+    adapted('maximus','두 사람이 비껴서기도 어려운데 도망치다 서로 등을 떠미는 모양입니다.'),
+    adapted('caesar','다리 앞에 줄을 하나 더 세우게. 뒤에서 밀면 맨 앞부터 강으로 떨어질 걸세.'),
+  ],'강가의 대열을 네 턴 지켜라.'),
   { id: 'ategua', name: '아테구아 공성전', battle: at(ategua, 93, 89.5) },
   { id: 'walls', name: '갈라선 형제들', lines: walls },
   { id: 'soricaria', name: '소리카리아 전투', battle: at(soricaria, 94, 93, 'antistius caninius maximus bogud') },
   { id: 'munda', name: '문다 전투', battle: at(munda, 96, 93.25) },
   { id: 'for-life', name: '살려고 싸운 날', lines: forLife },
-  { id: 'diadem', name: '세 번 밀어낸 띠', lines: diadem },
+  ...mission('cjCorduba','성 안에서 갈라진 코르두바','ategua','fort','strike','폼페이우스파','탑을 점거한 제13군단',[
+    record('『에스파냐 전쟁기』 33~34장',null,'문다에서 살아남은 이들이 코르두바로 흘러들었다. 카이사르가 성밖에 진을 치자 안에서부터 싸움이 났다. 제13군단이 탑을 차지했다. 한편에서는 로마군을 불러들였다.',{scene:'siegeWorks'}),
+    adapted('maximus','문을 열어 준다는 쪽도 토가를 입고 성벽을 지키겠다는 쪽도 라틴말을 씁니다.'),
+    adapted('caesar','며칠 전 들판에서 들은 목소리일지 모르네. 지금 저기 갇힌 사람들도 로마 시민이야.'),
+  ],'탑을 점거한 군단을 물리쳐라.'),
+  ...mission('cjHispalis','히스팔리스의 불붙은 배','ategua','river','hold','루시타니아군','야간 돌격대',[
+    record('『에스파냐 전쟁기』 35~36장',null,'히스팔리스가 항복을 청했다. 카이사르가 성밖에 진을 친 사이, 성안의 폼페이우스파가 밤에 루시타니아 병사들을 들였다. 무리하게 몰아붙이면 도시가 불탈 수 있었다.',{scene:'greatRiver'}),
+    adapted('maximus','빠져나갈 틈을 남겨 두면 성을 살릴 수 있을까 했는데 강 쪽이 붉습니다.'),
+    adapted('caesar','배에서 밧줄을 풀게. 불타는 배가 강물을 따라가면 그 밑에도 집들이 있어.'),
+  ],'강변을 지키며 야간 돌격을 네 턴 버텨라.'),
+  { id: 'diadem', name: '두 번 물리친 띠', lines: diadem },
   { id: 'omens', name: '이두스 전날', lines: omens },
   { id: 'ides', name: '3월의 이두스', lines: ides },
   { id: 'will', name: '유언장', lines: will },
   { id: 'star', name: '꼬리 달린 별', lines: star },
 ]);
+prepareMissions(steps);

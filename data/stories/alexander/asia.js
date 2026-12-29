@@ -15,6 +15,7 @@ export const bronze = [
       { text: '쓰러진 이들의 이름을 적게 한다', reply: [adapted('eumenes', '스물다섯 사람 모두, 고향과 부모의 이름까지 적었습니다.')] },
     ],
   }),
+  adapted(null, '천막 밖에서 누군가 전사자의 이름을 다시 읽기 시작했다. 이번에는 고향 이름도 하나씩 덧붙였다.'),
 ];
 
 export const eagle = [
@@ -112,6 +113,7 @@ export const wall = [
       { text: '살아서 만나자고 한다', reply: [adapted('admetos', '헤라클레스께 한 잔 올릴 때 저도 끼워 주십시오.')] },
     ],
   }),
+  adapted(null, '아드메토스가 배에서 다리 끝까지 몇 걸음인지 발로 재어 보았다.'),
 ];
 
 export const parmenionsAnswer = [
@@ -136,6 +138,7 @@ export const oracle = [
       { text: '아무에게도 말하지 않는다', reply: [adapted('hephaistion', '말하지 않아도 돼. 네가 웃고 있으니까.')] },
     ],
   }),
+  adapted(null, '일행이 다시 모였을 때에도 사제와 왕이 주고받은 말을 똑같이 전하는 사람은 없었다.'),
 ];
 
 export const notSteal = [

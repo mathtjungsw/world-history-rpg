@@ -27,6 +27,7 @@ export const blackRobes = [
       { text: '아무도 들이지 말라고 한다', reply: [adapted('kleitos', '두어라. 오늘은 나도 할 말이 없다.')] },
     ],
   }),
+  adapted(null, '새벽에 명령을 받으러 온 장교들은 전과 달리 막사 앞에서 말을 멈추고 서로 눈치만 살폈다.'),
 ];
 
 export const oxus = [
@@ -36,7 +37,7 @@ export const oxus = [
   arrian('alexander', '그대의 왕이고 벗이며 은인이었던 다리우스를, 왜 묶어 끌고 다니다가 죽였는가?'),
   arrian('bessos', '저 혼자 한 일이 아닙니다. 곁에 있던 이들이 함께 정했습니다. 폐하께 용서받고 싶어서였습니다.'),
   arrian(null, '왕은 그 잘못을 낱낱이 외치게 하고 벌을 주어, 뒤에 죽게 했다. 그러나 싸움은 끝나지 않았다. 소그디아의 일곱 성이 들고일어나 마케도니아 수비대를 죽였다.', { scene: 'desertMarch' }),
-  arrian(null, '왕은 이틀 동안 다섯 성을 빼앗았다. 가장 큰 성은 옛날 키로스 대왕이 세웠다는 키로폴리스였다.'),
+  arrian(null, '봉기한 성들 가운데 가장 큰 곳은 옛날 키로스 대왕이 세웠다는 키로폴리스였다.'),
 ];
 
 export const farthest = [
@@ -61,6 +62,7 @@ export const spear = [
       { text: '클레이토스의 이름을 부른다', reply: [adapted('hephaistion', '대답은 없을 거야. 그래도 일어나야 해. 모두 밖에서 기다려.')] },
     ],
   }),
+  adapted(null, '아무도 그 술자리의 빈 자리에 앉으려 하지 않았다.'),
 ];
 
 export const wings = [
@@ -133,6 +135,7 @@ export const likeAKing = [
       { text: '고삐를 함께 묻는다', reply: [adapted('alexander', '아버지가 맞았어. 마케도니아는 우리에게 좁았지.')] },
     ],
   }),
+  arrian(null, '뒤이어 글라우사이 사람들은 싸우지 않고 항복했다. 알렉산드로스는 그들의 땅도 포로스에게 맡겼다.'),
 ];
 
 export const hyphasis = [
@@ -142,7 +145,7 @@ export const hyphasis = [
   arrian('koinos', '함께 떠난 이들 가운데 얼마나 남았는지 보십시오. 모두 부모와 아내와 아이와 고향 땅을 그리워합니다. 폐하, 일이 잘될 때 멈출 줄 아는 것이 무엇보다 아름답습니다.'),
   arrian(null, '왕은 화가 나 사흘 동안 막사에 틀어박혔다. 병사들은 괴로워하면서도 마음을 바꾸지 않았다. 강을 건너려 지낸 제사의 징조도 좋지 않았다.'),
   arrian(null, '왕이 돌아가겠다고 알리자, 사람들은 소리치며 울었다. 막사로 달려와, 오직 우리에게만 져 주셨다며 왕을 축복했다. 왕은 탑만 한 제단 열두 개를 세우게 했다.'),
-  arrian(null, '강을 따라 바다로 내려가는 길에, 말로이라는 사나운 부족이 막고 있었다. 왕은 물 없는 땅을 하룻밤에 건너 그들을 덮쳤다.', { scene: 'monsoonRiver' }),
+  arrian(null, '강을 따라 바다로 내려가는 길에 말로이인들이 군사를 모은다는 소식이 전해졌다.', { scene: 'monsoonRiver' }),
 ];
 
 export const boat = [

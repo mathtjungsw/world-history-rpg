@@ -32,10 +32,10 @@ const details={
 const starts=[[1,4],[2,4],[1,3],[1,5],[2,3],[2,5],[1,2],[1,6]];
 const leaders={liubang:'유방',xiangyu:'항우',hannibal:'한니발',yisunsin:'이순신'};
 
-function prepareField(id,title,{map,task,enemy,leader,order},template) {
+function prepareField(id,title,{map,task,enemy,leader,order},template,variant={}) {
   const {focus,sides:[side,foe],muster}=template;
   const rows=[...ground[map]],sea=['sea','bay','strait'].includes(map);
-  for(const [x,y] of details[id]??[]){
+  for(const [x,y] of variant.tiles??details[id]??[]){
     const tile=rows[y][x];
     if(sea && tile==='s' || !sea && ['.','f'].includes(tile))
       rows[y]=rows[y].slice(0,x)+(sea?'.':tile==='f'?'.':'f')+rows[y].slice(x+1);
@@ -65,13 +65,16 @@ function prepareField(id,title,{map,task,enemy,leader,order},template) {
   const max=Math.min(muster.size[1],allies.length+choose.length-1);
   const army={level:muster.level,size:[Math.min(muster.size[0],max-1),max],choose,
     spots:starts.slice(allies.length,max)};
-  const guards=foes(foe,Math.max(2,2*muster.level),names,positions.slice(0,Math.min(max+1,9)));
+  const line=positions.slice(0,Math.min(max+1,9));
+  variant.deploy?.(line,names,rows);
+  const guards=foes(foe,Math.max(2,2*muster.level),names,line);
+  const commander=variant.name??leaders[focus];
   const objective=hold?'4턴 버티거나 적 전멸':leader+(pair?' 및 '+front:'')+' 격파';
   const bonus=hold?alive(side):within(8);
   return {
-    title,rows,focus,sides:[side,foe],sideNames:{[side]:template.sideNames?.[side]??leaders[focus]+'군',[foe]:enemy},
-    ...(map==='fort' && {siege:rampart(rows,8)}),...(sea && {sea:true}),...(template.build && {build:template.build}),
-    goal:'목표: '+objective+' · '+leaders[focus]+' 퇴각 시 패배 · 도전: '+bonus[0].text,
+    title,rows,focus,sides:[side,foe],sideNames:{[side]:template.sideNames?.[side]??commander+'군',[foe]:enemy},
+    ...(map==='fort' && {siege:rampart(rows,8)}),...(sea && {sea:true,...(template.ship && {ship:template.ship})}),...(template.build && {build:template.build}),
+    goal:'목표: '+objective+' · '+commander+' 퇴각 시 패배 · 도전: '+bonus[0].text,
     units:[...allies,...guards],muster:army,bonus,
     win:hold?[{type:'after',turn:4},{type:'rout',side:foe}]:beat(...guards.slice(0,pair?2:1).map(u=>u.id)),
     lose:fall(focus),
@@ -79,12 +82,12 @@ function prepareField(id,title,{map,task,enemy,leader,order},template) {
   };
 }
 
-export function prepareMissions(steps) {
+export function prepareMissions(steps,planFor) {
   const templates=new Map(steps.filter(s=>s.battle).map(s=>[s.id,s.battle]));
   for(const [i,{id,name,plan}] of steps.entries()){
     if(!plan)continue;
     const base=templates.get(plan.model);
     if(!base)throw Error('출전 명단 없음 '+id+' / '+plan.model);
-    steps[i]={id,name,battle:prepareField(id,name,plan,base)};
+    steps[i]={id,name,battle:prepareField(id,name,plan,base,planFor?.(id,plan,base))};
   }
 }

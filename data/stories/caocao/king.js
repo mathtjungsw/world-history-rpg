@@ -40,8 +40,7 @@ export const shortSong = [
     ],
   }),
   fiction('삼국지연의 제48회', null, '연의에서는 술에 취한 조조가 창으로 유복을 찔러 죽이고, 이튿날 크게 뉘우친다. 삼국지에 따르면 유복은 이해에 죽은 훌륭한 고을 관리였고, 이런 죽음은 나오지 않는다.'),
-  adapted(null, '적벽의 강 위로 소문이 번졌다. 손권을 섬기던 황개가 조조에게 항복하러 온다는 것이었다.'),
-  adapted('caocao', '배를 몇 척이나 이끌고 온다더냐? 저쪽에서 뱃머리를 돌리거든 곧장 알려라.'),
+  adapted(null, '밤이 새자 시를 받아 적던 서리가 젖은 죽간을 걷었다. 강기슭에서는 병든 사람들을 옮길 빈 배를 찾고 있었다.'),
 ];
 
 export const fengxiao = [
@@ -99,7 +98,7 @@ export const emptyBox = [
       { text: '아무 말도 하지 않는다', reply: [adapted('xunyou', '공께서는 그날 밤 불을 끄지 않으셨습니다.')] },
     ],
   }),
-  wuji(null, '213년 5월, 천자가 조조를 위공으로 삼았다. 이듬해 순유도 군중에서 죽었다. 조조는 그의 이야기를 할 때마다 눈물을 흘렸다.', { scene: 'hanCourt' }),
+  adapted(null, '조조는 글을 쓰다 붓을 내려놓았다. 한때는 문서를 마치는 대로 순욱을 불러 먼저 읽게 했다.'),
 ];
 
 export const zhongmou = [
@@ -116,6 +115,8 @@ export const zhongmou = [
   }),
   record('삼국지 주 오력', 'caocao', '손권은 나를 속이지 않는구나.'),
   record('삼국지 주 오력', null, '조조는 군대를 거두어 돌아갔다.'),
+  wuji(null, '213년 5월, 천자가 조조를 위공으로 삼았다.', { scene: 'hanCourt' }),
+  record('삼국지 순유전', null, '이듬해 손권을 치러 가는 길에 순유도 군중에서 죽었다. 조조는 그의 이야기를 할 때마다 눈물을 흘렸다.'),
 ];
 
 export const enough = [

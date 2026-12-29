@@ -71,7 +71,7 @@ export const maocheng = {
   bonus: within(9),
   turns: [
     { turn: 1, talk: [wuji(null, '204년, 조조가 업을 에워쌌다. 무안의 우두머리 윤해가 모성에 머물며 상당에서 오는 양식 길을 이었다. 4월, 조홍에게 업을 맡기고 몸소 윤해를 쳤다.')] },
-    { turn: 6, effects: [come('yinkai', 'spear-1', 'spear-2')], talk: [wuji(null, '윤해를 깨뜨리고 돌아오는 길에 한단도 쳐서 빼앗았다.')] },
+    { turn: 6, effects: [come('yinkai', 'spear-1', 'spear-2')], talk: [wuji(null, '윤해의 뒤에는 원상의 장수 저곡이 한단을 지키고 있었다.')] },
   ],
   focus: 'caocao',
 };

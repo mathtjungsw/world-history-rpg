@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>야둔촌에서 내려놓은 무기 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+
+  section{scroll-margin-top:14px;margin:34px auto}
+  section h2{border-top:1px solid #3a485d;padding-top:24px}
+  .compare{margin:12px auto 24px}
+  .compare figcaption{text-align:center}
+  nav a:focus-visible,nav a:hover{border-color:#ffdd95}
+  nav a{padding:11px 14px}
+  .duo img{width:100%;height:auto}
+</style>
+<header><span>세계사 열전　/　5~9편</span><a href="../../">게임 열기</a></header>
+<h1>야둔촌에서 내려놓은 무기</h1>
+<p>먼저 싸움을 건 이원경이 이성계 앞에서 무릎을 꿇었어요. 두 사람이 그사이 활을 쏘았는지는 기록만으로 알기 어려워요.</p>
+<div class="compare" role="group" aria-label="야둔촌 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 · 전투</label><input id="now" type="radio" name="compare" checked><label for="now">현재 · 귀순 이야기</label>
+<figure class="then"><img width="390" height="844" src="previous.png" alt="예전에 전투로 다룬 이성계의 야둔촌 진입"><figcaption>이전에는 야둔촌에서 이원경을 상대로 싸웠어요.</figcaption></figure>
+<figure class="now"><img width="390" height="844" src="yadun.png" alt="무기를 버린 이원경과 삼백여 호의 귀순을 전하는 장면"><figcaption>이제는 삼백여 호가 함께 귀순하는 이야기로 이어져요. 예전 전투는 가상 재현에서 만날 수 있어요.</figcaption></figure>
+</div>
+<nav aria-label="장면으로 이동"><a href="#dispatch">야둔촌 기록</a><a href="#genghis">칭기즈 칸</a><a href="#alexander">알렉산드로스</a><a href="#caesar">카이사르</a><a href="#yiseonggye">이성계</a><a href="#caocao">조조</a><a href="#reading">다시 읽기</a></nav>
+<section id="dispatch"><h2>도전에서 귀순까지</h2>
+<p>저장해 둔 전투가 있다면 그 턴부터 이어서 싸울지, 본편 이야기로 돌아갈지 고를 수 있어요. 역사 탐구에서 두 기록을 읽어 보세요.</p>
+<div class="duo">
+<figure><b>저장해 둔 야둔촌 전투를 여는 두 방법</b><img loading="lazy" width="390" height="844" src="resume.png" alt="저장해 둔 야둔촌 전투를 여는 두 방법"></figure>
+<figure><b>『고려사』와 『태조실록』의 기록</b><img loading="lazy" width="390" height="844" src="yadunSources.png" alt="『고려사』와 『태조실록』의 기록"></figure>
+</div></section>
+<section id="genghis"><h2>고개에 생긴 틈</h2>
+<p>목화리가 결사대를 이끌고 금군의 대열로 뛰어들었어요. 상대 창병이 잠시 멈춘 틈에 어느 길로 기병을 보내시겠어요?</p>
+<div class="duo">
+<figure><b>칭기즈 칸이 내려다본 야호령</b><img loading="lazy" width="390" height="844" src="genghisField.png" alt="칭기즈 칸이 내려다본 야호령"></figure>
+<figure><b>목화리의 돌격에 멈춰 선 창병</b><img loading="lazy" width="390" height="844" src="genghisTurn.png" alt="목화리의 돌격에 멈춰 선 창병"></figure>
+</div></section>
+<section id="alexander"><h2>강 건너에 모인 기병</h2>
+<p>페르시아군이 알렉산드로스를 알아보았어요. 강을 건너기 시작하면 맞은편에서 기병 두 부대가 다가와요.</p>
+<div class="duo">
+<figure><b>그라니코스 강을 사이에 둔 두 군대</b><img loading="lazy" width="390" height="844" src="alexanderField.png" alt="그라니코스 강을 사이에 둔 두 군대"></figure>
+<figure><b>강둑을 따라 전진하는 기병</b><img loading="lazy" width="390" height="844" src="alexanderTurn.png" alt="강둑을 따라 전진하는 기병"></figure>
+</div></section>
+<section id="caesar"><h2>성 안과 성 밖</h2>
+<p>알레시아를 에워싼 로마군 뒤로 구원군이 나타났어요. 카이사르가 기병을 보루 너머로 보내자 뒤를 위협받은 창병의 힘이 약해져요.</p>
+<div class="duo">
+<figure><b>로마군이 포위한 알레시아</b><img loading="lazy" width="390" height="844" src="caesarField.png" alt="로마군이 포위한 알레시아"></figure>
+<figure><b>보루 밖으로 돌아 나간 기병</b><img loading="lazy" width="390" height="844" src="caesarTurn.png" alt="보루 밖으로 돌아 나간 기병"></figure>
+</div></section>
+<section id="coast"><h2>육지에서 본 해전</h2>
+<p>베네티의 함대가 돛을 올려요. 해안에 서 있던 카이사르를 대신해 로마 함대를 지휘한 사람은 누구였을까요?</p>
+<div class="duo">
+<figure><b>카이사르가 지켜본 바다</b><img loading="lazy" width="390" height="844" src="veneti.png" alt="카이사르가 지켜본 바다"></figure>
+<figure><b>함대 지휘와 육지의 역할</b><img loading="lazy" width="390" height="844" src="venetiQuestion.png" alt="함대 지휘와 육지의 역할"></figure>
+</div></section>
+<section id="yiseonggye"><h2>비탈에 떨어진 말</h2>
+<p>올려다보며 싸우다 이성계가 탄 말이 쓰러져요. 말을 갈아타는 동안 옆을 지켜 줄 동료를 남겨 두세요.</p>
+<div class="duo">
+<figure><b>황산의 비탈을 오르는 고려군</b><img loading="lazy" width="390" height="844" src="yiseonggyeField.png" alt="황산의 비탈을 오르는 고려군"></figure>
+<figure><b>이성계가 위험에 빠진 순간</b><img loading="lazy" width="390" height="844" src="yiseonggyeTurn.png" alt="이성계가 위험에 빠진 순간"></figure>
+</div></section>
+<section id="caocao"><h2>어둠 속 원소의 깃발</h2>
+<p>원소군의 깃발을 앞세워 길을 통과했다는 이야기가 전해져요. 오소의 경계병이 멈칫하는 동안 군량을 지키는 부대에 다가가세요.</p>
+<div class="duo">
+<figure><b>오소를 노리는 조조의 군대</b><img loading="lazy" width="390" height="844" src="caocaoField.png" alt="오소를 노리는 조조의 군대"></figure>
+<figure><b>길목을 지키던 병사의 동요</b><img loading="lazy" width="390" height="844" src="caocaoTurn.png" alt="길목을 지키던 병사의 동요"></figure>
+</div></section>
+<section id="camp"><h2>오소의 불길이 오르는 동안</h2>
+<p>원소는 조조가 자리를 비운 사이 관도의 본영으로 군대를 보냈어요. 오소로 나간 조조가 돌아올 때까지 누가 진영을 지켰을까요?</p>
+<div class="duo">
+<figure><b>본영에서 군사들을 다독이는 조홍</b><img loading="lazy" width="390" height="844" src="yuanCamp.png" alt="본영에서 군사들을 다독이는 조홍"></figure>
+<figure><b>관도에서 조조와 조홍이 맡은 일</b><img loading="lazy" width="390" height="844" src="yuanCampQuestion.png" alt="관도에서 조조와 조홍이 맡은 일"></figure>
+</div></section>
+<section id="reading"><h2>다시 읽는 기록</h2>
+<p>지난 장 복습에서는 한 전투의 결과와 뒤에 미친 영향을 되짚어 볼 수 있어요. 열전을 마치면 도감에서 그 사람의 생애와 평가를 읽을 수 있어요.</p>
+<div class="duo">
+<figure><b>황산에서 이두란이 등을 지킨 순간</b><img loading="lazy" width="390" height="844" src="yiseonggyeReview.png" alt="황산에서 이두란이 등을 지킨 순간"></figure>
+<figure><b>칭기즈 칸의 삶을 평가하는 근거</b><img loading="lazy" width="390" height="844" src="genghis2.png" alt="칭기즈 칸의 삶을 평가하는 근거"></figure>
+</div></section>
+
+<p>Chrome에서 휴대폰 크기인 390×844로 촬영한 20장이에요. 전투와 복습에는 검사용 저장을 썼어요. 대사와 전투 효과에는 게임을 위한 각색이 포함돼요.</p>
+<nav aria-label="더 보기"><a href="../../">게임 열기</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/history-group25.md">기록과 출처</a><a href="../ui-group24/">앞선 네 편</a></nav>
+</html>

@@ -31,7 +31,7 @@ export function musterOf(data, officers) {
   return data.muster ? { ...sizeOf(data, officers), choose: data.muster.choose.map(chosenAs(data)) } : null;
 }
 
-// 옛 기본 후보가 새 버전에서는 초빙 대상일 수 있다. 초빙 명단을 붙이기 전에 원래 후보와 적 레벨을 복원한다.
+// 옛 기본 후보가 새 버전에서는 초빙 대상일 수 있다. 초빙 명단을 붙이기 전에 원래 후보와 적 레벨·병력을 함께 복원한다.
 export function lineupForSave(data, saved) {
   // 첫 개편 이전, 첫 개편, 재조정 뒤의 시작 병력을 각각 구분한다.
   while (data.priorField && saved?.start && (saved.fieldVersion ?? 0) < data.fieldVersion) data = data.priorField;
@@ -41,7 +41,7 @@ export function lineupForSave(data, saved) {
   const { formerUnits, ...rest } = data;
   const { former, ...muster } = data.muster;
   const units = formerUnits ? data.units.map((u,i) =>
-    u.side === data.sides[0] ? u : { ...u, level: formerUnits[i].level }) : data.units;
+    u.side === data.sides[0] ? u : { ...u, level: formerUnits[i].level, troops: formerUnits[i].troops }) : data.units;
   return { ...rest, units, muster: { ...muster, choose: former ?? muster.choose, legacy: true } };
 }
 
