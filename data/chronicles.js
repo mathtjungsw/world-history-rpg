@@ -915,9 +915,9 @@ export const chronicles = [
     home: { name: '앙코르', lon: 103.86, lat: 13.44 },
     era: '12~13세기, 크메르 제국',
     place: '앙코르와 톤레사프 호수, 참파의 비자야',
-    about: '빼앗긴 앙코르를 되찾고 바이욘을 세운 왕.',
+    about: '참파군에 맞서 싸우고 바이욘을 세운 크메르의 왕.',
     side: 'khmer',
-    note: '참파에 불탄 앙코르를 쉰 살이 넘어 되찾은 임금의 이야기. 전하는 싸움이 적어 전투 일곱 번의 짧은 열전이다. 비문은 여러 번 싸웠다고만 적고 자세한 모습은 바이욘의 돋을새김에 남아 있어, 싸움의 차례와 배치에는 각색이 많다. 병원과 쉬는 집을 지은 일과 함께, 참파를 짓밟고 수많은 사람을 절에 매어 둔 일도 담았다.',
+    note: '물고기 하나가 새겨진 노를 빌려 물길로 나선다. 왕비의 시와 사원의 비문은 전쟁을 어떻게 기억했을까? 톤레사프와 자야슈리는 해석이 갈리는 항전을 물과 땅에서 각각 그린 두 임무다. 순서와 별개 전투 여부는 알려지지 않았다.',
     saveKey: 'yeoljeon-jayavarman',
     steps: jayavarmanSteps,
   },
@@ -925,14 +925,14 @@ export const chronicles = [
     id: 'shapur',
     name: '샤푸르 1세',
     short: '샤푸르',
-    years: '215?~270년 무렵',
-    life: [215, 270],
+    years: '?~270년 무렵',
+    life: [206, 270],
     home: { name: '크테시폰', lon: 44.58, lat: 33.09 },
     era: '3세기, 페르시아 사산 왕조',
     place: '크테시폰과 하트라, 안티오크, 에데사',
     about: '로마 황제를 사로잡고 그 이야기를 돌에 새긴 왕 중의 왕.',
     side: 'sasan',
-    note: '아버지와 함께 파르티아를 무너뜨린 왕자가 로마와 세 번 크게 싸우는 이야기. 전투 열일곱 번은 샤푸르가 스스로 새긴 비문의 전쟁과, 비문이 적지 않은 패배까지 담았다. 비문과 로마 쪽 기록이 서로 다르게 말하는 곳은 두 쪽을 다 보여 준다. 하트라의 공주와 숨긴 아들은 뒷날의 옛이야기이고, 두라의 싸움은 발굴로만 알려져 있어 왕이 직접 왔는지 알 수 없다.',
+    note: '아버지와 나란히 말을 달리던 왕자가 로마 황제를 사로잡는다. 왕이 세 언어로 새긴 글에 포로로 끌려간 장인들의 이야기는 얼마나 남았을까? 사산 왕조의 비문과 로마 쪽 기록을 함께 읽는다.',
     saveKey: 'yeoljeon-shapur',
     steps: shapurSteps,
   },
@@ -946,7 +946,7 @@ export const chronicles = [
     place: '중국 개봉, 건강, 양양, 언성',
     about: '금나라에 맞서 싸운 송나라의 장군. 이기고도 불려 돌아와 억울하게 죽었다.',
     side: 'yuejia',
-    note: '가난한 농사꾼의 아들이 이름 없는 군관으로 시작해 악가군을 이끌고 북쪽으로 가는 이야기. 전투 서른여덟 번은 악비가 직접 싸우거나 그 자리에서 지휘한 싸움이다. 정사인 『송사』와 손자가 쓴 전기를 따랐는데, 손자의 글에는 자랑이 섞였을 수 있다. 주선진의 싸움은 송나라 쪽 기록에만 있어 의심하는 학자가 많고, 어머니가 등에 글자를 새겼다는 이야기는 뒷날의 소설에서 나왔다.',
+    note: '황허를 건너던 젊은 병사에서 악가군을 이끄는 장수가 되기까지. 악비의 장계와 손자가 남긴 기록을 따라 언성의 긴 오후와 돌아오라는 명령 사이를 걷는다. 주선진에 어디까지 다가갔는지는 학자들의 견해가 갈린다.',
     saveKey: 'yeoljeon-yuefei',
     steps: yuefeiSteps,
   },
@@ -960,7 +960,7 @@ export const chronicles = [
     place: '폴란드, 흑해, 이탈리아, 알프스',
     about: '병사와 같은 죽을 먹고 새벽 수탉처럼 울던 괴짜 원수. 알프스를 넘었다.',
     side: 'catherine',
-    note: '몸 약한 책벌레가 병사로 시작해 대원수가 되기까지. 전투 서른일곱 번은 수보로프가 직접 싸우거나 그 자리에서 지휘한 싸움이다. 블리스와 스폴딩의 전기, 부관이던 앤팅의 책을 따랐는데 앤팅의 글에는 자랑이 섞였을 수 있다. 이즈마일과 프라가에서는 많은 주민이 죽었고, 쿠반에서는 노가이 사람들이 죽었다. 그 일도 숨기지 않고 담았다.',
+    note: '프로이센의 포연 속에서 보급을 맡은 장교가 이탈리아와 알프스의 군대를 이끈다. 승전보에 다 담지 못한 프라가의 민간인과 눈 덮인 고개의 병사들 이야기도 따라간다.',
     saveKey: 'yeoljeon-suvorov',
     steps: suvorovSteps,
   },
@@ -1701,8 +1701,8 @@ for (const book of chronicles) {
     installRoutes(book);
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
-    // 25~33묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    // 25~34묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

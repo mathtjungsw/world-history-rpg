@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
   charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
   eulji:'frontier', ganggamchan:'frontier', suleiman:'frontier', belisarius:'frontier',
@@ -42,6 +43,7 @@ const campaigns = {
   garibaldi:'line', samori:'rifle', menelikII:'rifle', tipu:'mysore',
 };
 const labels = {
+  scythe:'긴 자루에 날을 세운 전투용 낫',
   lion:'수사자', lioness:'암사자',
   bronze:'청동 날과 가죽 방패', bow:'활과 화살통', chariot:'두 필이 끄는 전차와 활',
   scout:'도보 정찰병의 짧은 창', spear:'창과 방패', horse:'기마 정찰병의 창', pike:'긴 창',
@@ -59,7 +61,7 @@ const labels = {
   healer:'구호용 약낭', strategist:'지휘봉과 문서', wild:'야생 코끼리', elephant:'전투 코끼리와 기수',
 };
 const effects = {
-  lion:'ram',lioness:'slash',
+  scythe:'slash', lion:'ram',lioness:'slash',
   elephant:'ram', scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
   square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', raft:'arrows', canoe:'arrows', pike:'thrust',
   trireme:'ram', galley:'arrows', towerShip:'arrows',
@@ -68,6 +70,7 @@ const effects = {
   liner:'cannon', gunboat:'shot', frigate:'cannon', cog:'arrows', warship:'cannon', cutter:'arrows',
   mace:'ram', club:'ram', sword:'slash', sabre:'slash', cuirass:'slash', bow:'arrows',
 };
+const austrianAllies = new Set(['coburg','karaczay','chasteler','liechtenstein','kray','melas','weyrother']);
 const lineBattles = new Set(['napoleon','wellington','ney']);
 const heavyHorse = new Set(['milhaud','kellermann']);
 const mounted = new Set(['cavalry','horsearcher']);
@@ -93,7 +96,7 @@ function arm(book,step,u,group,own,hero) {
     // 한수 범람 때 방덕은 작은 배를 탔다. 적의 선박 분류와 능력치는 저장 그대로 유지한다.
     // 『삼국지』 권18 방덕전 https://zh.wikisource.org/wiki/三國志/卷18
     if(book==='guanyu' && step==='sevenArmies' && !own)return officer==='pangde'?'cutter':'raft';
-    if(['nobunaga','liubei','richard','gyeonhwon','guanyu','zhugeliang','gwanggaeto','gimyusin','tranhungdao','zhuyuanzhang'].includes(book)){
+    if(['nobunaga','liubei','richard','gyeonhwon','guanyu','zhugeliang','gwanggaeto','gimyusin','tranhungdao','zhuyuanzhang','jayavarman','yuefei'].includes(book)){
       if(type==='strategist')return 'commandShip';
       if(type==='healer')return 'aidShip';
       if(book==='nobunaga')return type==='atake'?'atake':'seki';
@@ -121,8 +124,19 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
+  if(book==='suvorov'){
+    if(type==='spear' && /낫병/.test(u.name))return 'scythe';
+    if(type==='cavalry' && /창기병/.test(u.name))return 'lance';
+  }
+  if(book==='shapur'){
+    if(type==='archer' && /투석/.test(u.name))return 'sling';
+    if(type==='horsearcher' && (officer==='moorLancer'||/창기병/.test(u.name)))return 'javelin';
+  }
+  // 송군의 보행 사수에 쇠뇌를 배정하고 말 위의 활은 유지한다. 개별 장수의 실물 장비는 아니다.
+  // https://depts.washington.edu/chinaciv/tg/tmiltech.pdf#page=15
+  if(book==='yuefei' && type==='archer' && own)return 'cross';
   if(book==='ashurbanipal' && side==='lion')return officer==='blackMane'||type==='cavalry'?'lion':'lioness';
-  if(['naresuan','pyrrhus','nader','hannibal','alexander','genghis','caesar','scipio','zhugeliang','timur','babur','tranhungdao'].includes(book) && type==='elephant')return 'elephant';
+  if(['naresuan','pyrrhus','nader','hannibal','alexander','genghis','caesar','scipio','zhugeliang','timur','babur','tranhungdao','jayavarman','shapur'].includes(book) && type==='elephant')return 'elephant';
   if(type==='healer'||type==='strategist'||type==='chariot')return type;
   if(type==='cannon')return officer==='mercerC'?'horseGun':'fieldGun';
   if(type==='archer' && ['timur','babur','tranhungdao'].includes(book)){
@@ -241,11 +255,22 @@ export function equipment(campaign,step,u,own){
   if(!group)return null;
   const weapon=arm(book,step,u,group,own,hero);
   if(!weapon)return null;
-  const nation=u.officer==='zieten'?'prussia':u.side;
+  // 수보로프 편의 같은 아군 코드에 러시아와 오스트리아 지휘관이 함께 들어간다.
+  const nation=book==='suvorov' && own ? (austrianAllies.has(u.officer)?'austrianAlly':'russia') :
+    u.officer==='zieten'?'prussia':u.side;
   const napoleonic=lineBattles.has(book);
   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
   const label=victory?'기함 빅토리호 · 전열함':
+    book==='jayavarman' && weapon==='cutter' ? '노를 나란히 젓는 긴 군선' :
+    book==='jayavarman' && weapon==='elephant' ? '코끼리와 등 위의 전사' :
+    book==='shapur' && own && weapon==='horse' ? '사산 기병의 긴 창' :
+    book==='shapur' && weapon==='javelin' ? '마우레타니아 기병의 투창' :
+    book==='shapur' && weapon==='sling' ? (step==='emesaSlingers'?'에메사의 투석구':'로도스의 투석구') :
+    book==='yuefei' && weapon==='cross' ? '송군 보행 사수의 쇠뇌' :
+    book==='yuefei' && weapon==='towerShip' ? '높은 갑판의 전선' :
+    book==='yuefei' && weapon==='bow' && u.type==='horsearcher' ? '궁기병의 활' :
+    book==='suvorov' && weapon==='sword' ? '지휘관의 검' :
     book==='zhuyuanzhang' && weapon==='chariot' ? '매화문의 수레 부대' :
     book==='zhuyuanzhang' && weapon==='towerShip' ? '높은 갑판을 둔 전선' :
     book==='zhuyuanzhang' && weapon==='cutter' ? '노를 젓는 쾌선' :

@@ -13,6 +13,16 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계 49~52편에서 보존한 12전
+
+[분리 내역](docs/history-group34.md) · 본편의 같은 ID에서는 관련 기록과 대화를 읽고, 완독 뒤 재현에서 옛 전장을 고를 수 있다. 구판에서 싸우고 있던 중이면 그대로 이어갈 수 있다.
+
+|열전|보존한 전투 ID|근거|
+|---|---|---|
+|[자야바르만 7세](docs/jayavarman.md)|chekKatang · thirtyMen · forestAmbush · brokenBorder · vijayaGate|산성에서 돌아온 왕자와 말리앙·비자야에 파견된 지휘관을 구분했다. 부조만으로 숲속 매복을 주인공의 전투로 특정하기 어렵다.|
+|[샤푸르 1세](docs/shapur.md)|gilanMountains · khwarazmPlain · duraMines · caesareaGate · ciliciaShore · ctesiphonWalls|왕가의 통치권, 파견군의 공성 흔적과 적의 진격을 왕의 현장 지휘와 구분했다.|
+|[악비](docs/yuefei.md)|zhuxianTown|오백 기가 주선진까지 진격했다는 서술의 신빙성과 실제 지휘에 이견이 있다.|
+
 ## 4단계 44~48편에서 보존한 28전
 
 [분리 내역](docs/history-group33.md) · 본편에서는 같은 ID로 관련된 사정을 읽는다. 옛 저장으로 시작한 전투는 그 상태로 이어진다. 완독한 뒤 전투 목록에서 옛 전장을 선택할 수 있다.

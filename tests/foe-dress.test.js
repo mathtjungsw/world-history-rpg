@@ -28,3 +28,22 @@ test('아홉 편과 하이메 1세 편, 다비트 4세 편의 모든 전투에�
     assert.equal(new Set(looks.values()).size, looks.size, id + ': 적 진영끼리도 구별한다');
   }
 });
+
+test('34묶음은 같은 병종도 시대와 진영을 구분하고 연합군의 군복색도 나눈다',()=>{
+  function look(book,side,type,own,officer){
+    const kit=equipment(book,'',{side,type,officer},own);
+    return clothing(book,side,{type,id:type},own,false,kit);
+  }
+  assert.equal(look('jayavarman','cham','spear',false).hat,'lotus');
+  assert.equal(look('jayavarman','khmer','spear',true).hat,'band');
+  assert.equal(look('shapur','sasan','cavalry',true).dress,'scale');
+  assert.equal(look('shapur','parthia','cavalry',false).dress,'mail');
+  assert.equal(look('shapur','rome','spear',false).key,'trajan');
+  assert.equal(look('yuefei','jin','horsearcher',false).key,'aguda');
+  assert.equal(look('yuefei','yuejia','archer',true).dress,'quilt');
+  assert.equal(look('yuefei','bandit','infantry',false).dress,'cloth');
+  const russian=look('suvorov','catherine','infantry',true,'suvorov');
+  const ally=look('suvorov','catherine','infantry',true,'coburg');
+  assert.notDeepEqual(russian.body,ally.body);
+  assert.equal(look('suvorov','ottoman','cavalry',false).hat,'wrap');
+});

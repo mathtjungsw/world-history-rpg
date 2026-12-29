@@ -18,7 +18,8 @@
 
 ## 역사·시나리오 리마스터 H1~H20 · 실행 중
 
-- **4단계 개별 리마스터 33묶음 완료**. [44~48편](docs/history-group33.md)에 임무 17개를 더하고 28전을 완독 후 재현으로 보존했다. 본편 67전·이야기 210장·역사 탐구 260개. [휴대폰 비교 24장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group33/). 다음은 34묶음 49~52편 자야바르만 7세·샤푸르 1세·악비·수보로프다.
+- **4단계 개별 리마스터 34묶음 완료**. [49~52편](docs/history-group34.md)에 임무 39개를 더하고 12전을 완독 후 재현으로 옮겼다. 본편 126전·이야기 164장·역사 탐구 249개. [휴대폰 비교 24장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group34/). 다음은 35묶음 53~57편 백기·누르하치·곽거병·척계광·유유다.
+- **4단계 개별 리마스터 33묶음 완료**. [44~48편](docs/history-group33.md)에 임무 17개를 더하고 28전을 완독 후 재현으로 보존했다. 본편 67전·이야기 210장·역사 탐구 260개. [휴대폰 비교 24장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group33/). [34묶음](docs/history-group34.md)으로 이어진다.
 - **4단계 개별 리마스터 31묶음 완료**. [34~38편](docs/history-group31.md)에 임무 57개를 더하고 15전을 완독 후 재현으로 보존했다. 본편 169전·이야기 234장·역사 탐구 346개. [휴대폰 비교 24장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group31/). 32묶음은 먼저 마쳤다. [33묶음](docs/history-group33.md)으로 이어진다.
 - **4단계 개별 리마스터 30묶음 완료**. [29~33편](docs/history-group30.md)에 40개 임무를 더하고 7전을 완독 후 재현으로 보존했다. 본편 110전·이야기 188장·탐구 258개. [휴대폰 비교 24장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group30/). [31묶음](docs/history-group31.md)으로 이어진다.
 - **4단계 개별 리마스터 29묶음 완료**. [25~28편](docs/history-group29.md)에 21개 임무를 더하고 8전을 완독 후 재현으로 보존했다. 본편 64전·이야기 130장·탐구 173개. [휴대폰 비교 20장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group29/). [30묶음](docs/history-group30.md)으로 이어진다.

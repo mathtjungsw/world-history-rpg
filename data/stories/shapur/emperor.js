@@ -4,7 +4,6 @@ import { adapted, oral, record } from '../lines.js';
 const K = (by, text, more) => record('샤푸르의 비문', by, text, more);
 const Z = (by, text, more) => record('조시모스', by, text, more);
 const N = (by, text, more) => record('로마와 비잔티움의 기록', by, text, more);
-const T = (by, text, more) => record('타바리의 역사', by, text, more);
 const L = (by, text, more) => oral('타바리가 전하는 이야기', by, text, more);
 const X = adapted;
 
@@ -39,7 +38,8 @@ export const macrianusReply = [
 
 export const riderThrough = [
   N(null, '데모스테네스를 산 채로 잡으라는 명령이 내려졌다. 그는 말에 올라 칼을 빼 들고, 적들 한가운데를 뚫고 달아났다.', { scene: 'ssDemosthenes' }),
-  X('papakHazaruft', '놓쳤습니다. 여러 사람이 한꺼번에 막았는데도 그대로 지나갔습니다.'),
+  X(null,'다음은 카이사레아에서 왕에게 올라간 보고를 상상한 장면이다.'),
+  X('papakHazaruft', '놓쳤답니다. 여러 사람이 한꺼번에 막았는데도 그대로 지나갔습니다.'),
   X('shapur', '잘되었다. 저런 사람이 하나쯤은 살아서 이야기를 해야지.', {
     choices: [
       { text: '“이 도시는 어떻게 되었는가?”', reply: [X('papakHazaruft', '골짜기가 사람으로 메워졌습니다. 짐승 떼가 그 위를 건너갔습니다. …왕이시여, 이제 돌아갈 때입니다.')] },
@@ -53,9 +53,10 @@ export const emptyTents = [
   N(null, '발리스타는 왕의 후궁들과 재물을 배에 싣고 떠났다. 샤푸르는 서둘러 길을 돌렸다.', { scene: 'ssShore' }),
   X('khoranzem', '왕이시여, 저는 여기 있습니다. 그러나 천막 넷이 비었습니다. 그 이름을 하나씩 불러 드릴까요?'),
   X('shapur', '불러라. 서른여섯 도시의 이름을 적게 했으니, 네 사람의 이름도 들어야 한다.'),
-  N(null, '에데사 앞을 지날 때, 왕은 성안의 로마 군사에게 시리아의 돈을 모두 주고 지나가게 해 달라고 했다.', { scene: 'ssEdessaToll' }),
+  N(null, '에데사를 지나려고 사산군이 돈을 주었다는 이야기도 있다.', { scene: 'ssEdessaToll' }),
   N('shapur', '잔치를 고향에서 하고 싶을 뿐이다. 겁이 나서 주는 것이 아니다.'),
-  N(null, '유프라테스를 건넌 군사들은 서로 껴안으며 살아 돌아온 것을 기뻐했다고 한다.'),
+  X(null, '강 쪽에서 숨을 헐떡이며 사람이 달려왔다. 오다이나투스의 기병이 유프라테스 가에서 뒤를 끊으려 했다.'),
+  X('shapur','행렬 맨 뒤로 나를 데려다주게. 선물을 들고 왔을 때 무슨 말을 했는지 아직 외우고 있는 자가 있을 테니.'),
 ];
 
 export const letterDried = [
@@ -71,7 +72,7 @@ export const letterDried = [
 ];
 
 export const caesarsDam = [
-  T(null, '샤푸르는 발레리아누스를 데려와 슈슈타르에 둑을 쌓게 했다. 로마 사람들이 와서 일했다. 너비가 천 자였다.', { scene: 'ssDam' }),
+  L(null, '샤푸르가 발레리아누스를 데려와 슈슈타르에 둑을 쌓게 했다는 이야기가 전해진다.', { scene: 'ssDam' }),
   X('romanBuilder', '강바닥에 돌을 깔고, 쇠 꺾쇠로 이어라! 라인강에서 하던 대로만 하면 된다.'),
   X('romanBuilder', '왕이여, 저희 다리는 백 년은 갑니다. 저희가 돌아가고 난 뒤에도요.', {
     choices: [
@@ -119,6 +120,7 @@ export const cliffKing = [
 export const lastName = [
   K(null, '누구든 우리 뒤에 오는 사람은, 이 이름과 용기와 다스림이 우리의 것이었음을 알라.', { scene: 'ssTower' }),
   K(null, '그리고 이름들이 이어졌다. 왕자와 왕비, 천부장과 기병대장, 비서장, 감옥지기, 잔치에 사람을 부르던 지아크까지.'),
+  X('rockCarver','여기가 제가 청했던 빈자리입니다. 늘 왕의 뒤에 서 계시던 저분께 드리겠습니다.'),
   X('dinnerCaller', '제 이름도 있습니까? 저는 밥때를 알린 것밖에 없는데요.'),
   X('hormizdScribe', '있고말고. 왕께서는 이기실 때나 지실 때나 자네 목소리를 들으셨네.'),
   X(null, '270년에서 272년 사이의 어느 봄, 샤푸르는 비샤푸르에서 눈을 감았다고 한다. 뒤는 호르미즈드가 이었다.', { scene: 'ssFire' }),

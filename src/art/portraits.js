@@ -962,13 +962,42 @@ for (const [hero,n,existing] of laterFaces) {
       wear:plain?robe:(p,t)=>armor(p,t,metal)});
   }
 }
-for (const [i,{id,side,name}] of relief.entries()) {
-  const scholar = name.endsWith('참모');
+import { close as cropHair, sash as khmerSash, jacket as khmerJacket, topknot as khmerKnot } from './portraits-jayavarman.js';
+import { both, kulah, lamellae, spangen } from './portraits-belisarius.js';
+
+// 33묶음까지의 얼굴 번호는 유지한다. 앞에 새 열전을 넣어도 다른 편의 장수가 바뀌지 않게 편별로 센다.
+const originalFaces={
+  charlemagne:0, zhuyuanzhang:3, sundiata:5, pachacuti:7, ashurbanipal:9, timur:12, tranhungdao:18,
+  babur:23, hashiba:28, nelson:32, eulji:35, ganggamchan:42, suleiman:46, gimyusin:50, gyebaek:54,
+  jiangwei:55, choiyeong:59, zhangliao:63, gimchunchu:67, simayi:71, luxun:75, zhaoyun:79,
+  zhangfei:83, lvbu:87, weiqing:90, shingen:94, lijingTang:97, pompey:101,
+};
+const nextFace=new Map();
+for (const {id,book,side,name} of relief) {
+  const i=nextFace.get(book)??originalFaces[book]??0;
+  nextFace.set(book,i+1);
+  const face={frame:[18+i%5,72+i%4,10+i%6],open:3+i%3,brow:.35+(i%9)*.1,nose:10+i%5};
+  const scholar = name.endsWith('참모') || id==='ashurbanipalRelief_adadShum';
   const metal = side === 'pompey' ? INK.bronze : INK.steel;
-  ALL[id] = campaignPerson({frame:[18+i%5,72+i%4,10+i%6],open:3+i%3,brow:.35+(i%9)*.1,
-    nose:10+i%5,skin:INK.skin,beard:i%2?null:4+i%5,
-    hat:scholar?headcloth(null):(p,t)=>warHelmet(p,t,metal),
-    wear:scholar?robe:(p,t)=>armor(p,t,metal)});
+  if(book==='jayavarman'){
+    ALL[id]=campaignPerson({...face,skin:INK.tan,wear:khmerJacket(INK.khmer),
+      hat:i%2?khmerKnot():both(cropHair(),khmerSash(INK.khmer))});
+  }else if(book==='shapur'){
+    ALL[id]=campaignPerson({...face,skin:INK.tan,beard:3+i%6,wear:lamellae(metal,INK.sasan),
+      hat:i%2?spangen({metal,band:INK.sasan}):kulah({cloth:INK.sasan})});
+  }else if(book==='suvorov'){
+    ALL[id]=uniformPortrait({...face,skin:INK.pale,hair:i%2?'hazel':'hair',thick:2+i%3,
+      whisker:i%3?'w':undefined,hat:name==='군의관'?'bare:short':'tricorn:lace',wear:'coat:catherine:rome'});
+  }else if(book==='yuefei'){
+    const civil=scholar||/기록관|담당관|막료/.test(name);
+    ALL[id]=campaignPerson({...face,lip:1+i%5,beard:i%2?null:3+i%6,
+      hat:civil?headcloth(INK.yuejia):(p)=>warHelmet(p,INK.yuejia,INK.iron),
+      wear:civil?robe:(p)=>armor(p,INK.yuejia,INK.iron)});
+  }else{
+    ALL[id]=campaignPerson({...face,beard:i%2?null:4+i%5,
+      hat:scholar?headcloth(null):(p,t)=>warHelmet(p,t,metal),
+      wear:scholar?robe:(p,t)=>armor(p,t,metal)});
+  }
 }
 export const PORTRAITS = Object.keys(ALL);
 

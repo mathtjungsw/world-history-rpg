@@ -22,6 +22,23 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group,weapons){
+  if(campaign==='jayavarman'){
+    if(weapons.has('cutter'))return '바이욘 부조에서처럼 노를 나란히 저어 움직이는 긴 배예요. 배의 모양과 쓰개만으로 전투의 장소나 연도를 확정하기는 어려워요.';
+    return '바이욘 부조에서 코끼리 등에 탄 전사와 양군의 다른 머리 모양을 찾아볼 수 있어요. 여기서는 참파군의 쓰개를 겹친 꽃잎 모양으로 그렸어요.';
+  }
+  if(campaign==='shapur'){
+    if(weapons.has('sling'))return '게임의 궁병 가운데 돌을 끈에 담아 날리는 투석병이 있어요. 말 위에서 짧은 창을 던지는 병사도 궁기병 규칙을 따라요.';
+    return '사산의 무거운 기병은 긴 창과 비늘처럼 겹친 갑옷으로 그렸어요. 가볍게 입고 활을 쏘는 기병과 비교해 보세요.';
+  }
+  if(campaign==='yuefei'){
+    if(weapons.has('towerShip'))return '동정호의 큰 전선과 작은 배를 구별했어요. 갑판 위 병사의 활과 육지 보행 사수의 쇠뇌를 비교해 보세요.';
+    return '송군은 창과 방패를 든 보병 뒤에서 활과 쇠뇌를 함께 쓰기도 했어요. 여기서는 보행 사수에게 쇠뇌를, 궁기병에게 활을 주었어요.';
+  }
+  // https://suvorovmuseum.ru/en/экспозиция
+  if(campaign==='suvorov'){
+    if(weapons.has('scythe'))return '폴란드 낫병은 긴 자루에 낫날을 곧게 세워 싸웠어요. 창병과 같은 규칙을 쓰지만 총검을 든 보병과 무기가 달라요.';
+    return '총검으로 돌격하는 보병과 장총으로 사격하는 부대를 구별했어요. 러시아군의 짙은 녹색과 오스트리아 지휘관의 밝은 군복은 진영을 알아보기 위한 표본이에요.';
+  }
   if(campaign==='charlemagne'){
     if(weapons.has('bow') && chapter==='avarWall')return '아바르군의 말 위에서 쏘는 활을 살펴보세요. 보병이 쓰는 활과 모양이 비슷해도 이동 범위는 병종에 따라 달라요.';
     return '프랑크군의 창과 방패, 활을 살펴보세요. 사슬 갑옷을 갖춘 기병과 가볍게 입은 보병의 차이를 강조했어요.';

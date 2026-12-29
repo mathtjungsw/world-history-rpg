@@ -16,8 +16,9 @@ const group28=['scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang'];
 const group30=['eulji','ganggamchan','bolivar','suleiman','belisarius'];
 const group31=['timur','tranhungdao','babur','hashiba','nelson'];
 const group33=['charlemagne','zhuyuanzhang','sundiata','pachacuti','ashurbanipal'];
-const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30,group31,group33);
-const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington thutmose suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
+const group34=['jayavarman','shapur','yuefei','suvorov'];
+const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30,group31,group33,group34);
+const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington thutmose itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
 function lineup(book,chapter){
   const entry=books.get(book);
   const d=[...entry.steps,...(entry.exercises??[])].find(s=>s.id===chapter&&s.battle).battle;
@@ -34,7 +35,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('102편 본편 2542개 임무와 28~31·33묶음 재현 124개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('105편 본편 2631개 임무와 28~31·33~34묶음 재현 136개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0,replays=0;
   for(const book of campaigns)for(const step of [...books.get(book).steps,...(recent.includes(book)?books.get(book).exercises??[]:[])]){
     const {id,battle}=step;
@@ -54,9 +55,26 @@ test('102편 본편 2542개 임무와 28~31·33묶음 재현 124개에서 초기
     }
     if(books.get(book).exercises?.includes(step))replays++;else battles++;
   }
-  assert.equal(new Set(campaigns).size,102);
-  assert.equal(battles,2542);
-  assert.equal(replays,124);
+  assert.equal(new Set(campaigns).size,105);
+  assert.equal(battles,2631);
+  assert.equal(replays,136);
+});
+
+test('34묶음의 크메르 군선, 사산의 기창과 투석구, 악가군의 쇠뇌, 수보로프 편의 낫과 총검을 구별한다',()=>{
+  assert.equal(find('jayavarman','tonleSap','jayavarman').weapon,'cutter');
+  assert.equal(find('jayavarman','jayashri','jayavarman').weapon,'elephant');
+  assert.equal(find('shapur','hormozdgan','shapur').label,'사산 기병의 긴 창');
+  assert.equal(find('shapur','emesaSlingers','emesaSlinger').effect,'stones');
+  assert.equal(find('shapur','valerianField','moorLancer').weapon,'javelin');
+  assert.equal(find('shapur','valerianField','archer-1').weapon,'sling');
+  assert.equal(find('yuefei','shengmiFord','yuefeiRelief_fuxuan').weapon,'cross');
+  assert.equal(find('yuefei','lakeNight','yuefei').weapon,'towerShip');
+  assert.equal(find('yuefei','lakeNight','kwaeseon-1').weapon,'cutter');
+  assert.equal(find('suvorov','svKunersdorf','soldierInfantry').weapon,'bayonet');
+  assert.equal(find('suvorov','putnaRiver','coburg').nation,'austrianAlly');
+  assert.equal(find('suvorov','putnaRiver','suvorov').nation,'russia');
+  assert.equal(find('suvorov','krupczyceMarsh','spear-1').weapon,'scythe');
+  assert.equal(find('suvorov','krupczyceMarsh','cavalry-1').weapon,'lance');
 });
 
 test('33묶음의 아바르 궁기병과 프랑크 기병, 수레와 군선, 만데 활과 안데스 투석구, 아시리아 전차와 사자를 구분한다',()=>{

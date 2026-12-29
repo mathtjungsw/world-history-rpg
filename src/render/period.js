@@ -34,6 +34,7 @@ const tones = {
 const coats = {
   france:['#0e223c','#255092','#759bcd'], britain:['#691926','#bd3834','#f69770'],
   prussia:['#122236','#243953','#7186a0'], russia:['#102e2b','#23604e','#83ad8b'],
+  austrianAlly:['#6b675c','#dcd6ba','#fff9e8'],
   redshirts:['#701d2b','#ba3630','#ec7647'],
 };
 // 장비표가 없는 열전의 상대 복식. 진영 | 표본 | 옷 | 쓰개. 자료가 적은 군대가 많아 아군과 겉모습을 나누는 추정이다.
@@ -66,6 +67,8 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='shapur' ? (side==='rome'?'trajan':'shapur') :
+    book==='yuefei' ? (side==='jin'?'aguda':'yuefei') :
     book==='timur' ? ({steppe:'genghis',jochi:'genghis',india:'babur',hospital:'richard'}[side]??'timur') :
     book==='tranhungdao' ? 'genghis' :
     book==='babur' ? ({uzbek:'genghis',steppe:'genghis',timur:'timur',rajput:'akbar'}[side]??'babur') :
@@ -162,6 +165,30 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   const row = lookup.get(key);
   if(!row) return null;
   let [dress,hat] = egypt ? (nile[side]??['linen','band']) : [row.dress,row.hat];
+  // 바이욘 부조의 머리 모양·배와 코끼리. 진영마다 다르게 단순화한 표식이다.
+  // https://etheses.whiterose.ac.uk/id/eprint/8907/2/Wolfarth_Faces%20of%20Cambodia_%202014_Redacted.pdf#page=74
+  if(book==='jayavarman'){
+    dress=r.type==='elephant' && general && !ally?'scale':'cloth';
+    hat=ally?'band':'lotus';
+  }
+  // 샤푸르 1세 카메오의 비늘형 갑주. 궁기병과 투석병은 가볍게 입힌다.
+  // https://www.iranicaonline.org/articles/armor/
+  if(book==='shapur'){
+    const heavy=r.type==='cavalry'||r.type==='spear';
+    dress=heavy?(side==='rome'||side==='parthia'?'mail':'scale'):'cloth';
+    hat=heavy?(side==='rome'?'crest':'cone'):(ally?'cap':'band');
+    if(side==='hatra'||side==='palmyra')hat=heavy?'wrap':'band';
+    if(side==='saka'||side==='media'){hat='cap';dress='leather';}
+    if(kit?.chapter==='emesaSlingers' && !ally){dress='cloth';hat='wrap';}
+  }
+  if(book==='yuefei'){
+    const heavy=['cavalry','spear','infantry'].includes(r.type);
+    dress=heavy?'scale':r.type==='archer'?'quilt':'cloth';
+    hat=heavy?'cone':'cap';
+    if(!ally && (side==='bandit'||side==='dongting')){hat='band';dress='cloth';}
+    if(side==='jin' && r.type==='horsearcher'){hat='cap';dress='leather';}
+    if(side==='daqi' && !general){hat='brim';dress='quilt';}
+  }
   // 군역 규정에 등장하는 창·방패와 일부의 사슬 갑옷. 일괄 지급으로 보지 않는다.
   // https://deremilitari.org/2014/02/carolingian-arms-and-armor-in-the-ninth-century/
   if(book==='charlemagne'){
@@ -256,6 +283,12 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     hat=ally?(general?'wrap':'band'):side==='sosso'?'cap':'band';
     if(!ally && side==='kita')dress='leather';
   }
+  // 18세기 군복색은 표본이다. 포병·연대별 차이를 전부 재현하지 않는다.
+  // https://museum-mb.si/wp-content/uploads/2022/09/MuseoEurope_2018_vse-3.pdf#page=9
+  if(book==='suvorov' && group==='line'){
+    hat=weapon==='scythe'||side==='poland'||side==='france'&&!general?'cap':'tricorne';
+    if(weapon==='scythe')dress='cloth';
+  }
   if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu'||key==='baiqi')dress='bronze';
@@ -316,6 +349,14 @@ function head(c,x,y,p){
     for(let j=0;j<4;j++)line(hair,x-13-j,y-31,x-21-j,y+5-j,4);
     line(gold,x-14,y-32,x+6,y-30,5);
     line(shine,x-12,y-33,x+3,y-32,2);
+  }else if(hat==='lotus'){
+    // 참파 전사의 꽃잎처럼 겹치는 쓰개를 도트로 줄였다.
+    poly(ink,[x-17,y-17],[x-14,y-30],[x,y-40],[x+14,y-30],[x+17,y-17]);
+    for(const offset of [-9,9,0]){
+      const u=x+offset,top=y-(offset?30:38);
+      poly(offset?cloth[1]:cloth[0],[u-7,y-19],[u,top],[u+7,y-19]);
+      line(trim,u-5,y-20,u,top+2,2);
+    }
   }else if(hat==='wrap'){
     oval(ink,x,y-24,18,12);oval(cloth[1],x,y-24,16,10);
     for(let j=0;j<3;j++)line(shine,x-14,y-26+4*j,x+14,y-32+4*j,2);
@@ -343,7 +384,7 @@ function head(c,x,y,p){
   line(ink,x-16,y-18,x+15,y-18,6);
   line(general?gold:cloth[1],x-15,y-19,x+14,y-19,3);
   dot(trim,x+5,y-21,5,5);
-  if(hat==='feather'||p.south||(general && p.group!=='line')){
+  if(hat==='feather'||p.south||(general && p.group!=='line' && p.key!=='jayavarman')){
     for(let j=0;j<(hat==='feather'?4:1);j++){
       const u=x-10-j*5;
       line(ink,x-8,y-20,u-6,y-38+j*3,6);
@@ -503,6 +544,15 @@ export function foot(r,p,d,a,i,m,portrait){
     }else if(!m.release){
       oval(ink,sx,sy-6,8,7);oval('#93989f',sx,sy-7,6,5);dot(shine,sx-3,sy-11,4,3);
     }
+  }else if(weapon==='scythe'){
+    // 농기구의 날을 자루와 나란히 고쳐 세웠다. https://wystawa.bronibarwa.org.pl/en/podpisy/showcase-24/
+    const tx=x+13+go*32,ty=y-14+go*24,bx=x-14,by=y+43;
+    rod(bx,by,tx,ty,4);
+    const ex=tx+9+go*5,ey=ty-17+go*12;
+    poly(ink,[tx-4,ty+2],[tx-2,ty-12+go*5],[ex,ey],[tx+4,ty+3]);
+    line(metal[2],tx+2,ty,ex-1,ey+2,3);
+    arm(-1,bx+(tx-bx)*.27,by+(ty-by)*.27);
+    arm(1,bx+(tx-bx)*.70,by+(ty-by)*.70);
   }else if(weapon==='sling'){
     // 한 손에 돌을 쥐고 뒷손으로 끈을 놓는다.
     const sx=x+18+go*16,sy=y+6-go*7,tx=sx-38+go*67,ty=sy-33+go*30;

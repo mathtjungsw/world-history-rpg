@@ -137,7 +137,7 @@ export const taihangSpear = fight('태항산의 흑풍대왕', 'jin', `
   win: 'blackWind',
   turns: [
     [1, [], H(null, '식량이 떨어진 지 여러 날, 타던 말을 잡아 군사를 먹였다. 그러고도 더 북쪽으로 가서 싸웠다.'), G('산길이 좁다. 많은 쪽이 오히려 갑갑할 것이다. 바위 사이로 하나씩 끌어내자.')],
-    [4, [come('cavalry-1', 'cavalry-2'), weaken(0.86, 'tuobaYewu')], S(null, '태항산에서 싸워 금의 장수 탁발야오를 사로잡았다.')],
+    [4, [come('cavalry-1', 'cavalry-2'), weaken(0.86, 'tuobaYewu')], S(null, '며칠 전 태항산에서 악비가 사로잡은 금장은 탁발야오였다. 이번에는 흑풍대왕이 앞을 막았다.')],
     [7, [startle('jin'), weaken(0.86, 'blackWind')], S(null, '악비가 홀로 말을 타고 한 길 여덟 자의 쇠창을 쥐고 나가 흑풍대왕을 찔러 죽이자, 적이 무너져 달아났다.')],
   ],
 });

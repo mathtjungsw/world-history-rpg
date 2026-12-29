@@ -5,11 +5,13 @@ import { relief } from './relief.js';
 function formation(book,step,original){
   const ids=new Map(relief.filter(r=>r.book===book && (r.only ? !r.only.includes(step):r.except.includes(step))).map(r=>[r.model,r.id]));
   if(!ids.size)return original;
+  // 투항 전 적으로 등장하는 장수는 대역으로 교체하면 사건 대상과 대사까지 끊어진다.
+  for(const u of original.units)if(u.side!==original.sides[0])ids.delete(u.officer);
   const replace=u=>ids.has(u.officer)?{...u,officer:ids.get(u.officer)}:u;
   const speaker=line=>ids.has(line.by)?{...line,by:ids.get(line.by)}:line;
   return {...original,units:original.units.map(replace),
     muster:{...original.muster,choose:original.muster.choose.map(replace)},
-    turns:original.turns.map(t=>t.talk?{...t,talk:t.talk.map(speaker)}:t)};
+    turns:original.turns.map(t=>t.talk?.some(line=>ids.has(line.by))?{...t,talk:t.talk.map(speaker)}:t)};
 }
 
 export function reviseFormation(key,previous,officers,settings,moments){

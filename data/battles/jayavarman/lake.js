@@ -1,6 +1,6 @@
-import { G, P, Q, R, X, come, fight, sail, startle, weaken } from './kit.js';
+import { G, P, R, X, come, fight, sail, startle, weaken } from './kit.js';
 
-// 1177년부터 1181년까지, 참파에 빼앗긴 나라를 되찾는 싸움. 비문은 여러 번 싸웠다고만 적는다.
+// 즉위 전 항전의 두 해석. 날짜와 선후는 미상이며 숲속의 매복은 완독 후 가상 재현이다.
 // 숲의 싸움과 호수의 싸움은 바이욘과 반테아이 츠마르의 돋을새김에서, 자야슈리의 싸움은 프레아 칸 비문에서 떠올렸다.
 
 // 바이욘 바깥 회랑에는 우거진 나무 사이로 두 나라 군사가 맞붙는 장면이 길게 새겨져 있다.
@@ -68,8 +68,8 @@ export const jayashri = fight('자야슈리의 싸움터', 'cham', `
   size: [6, 8], spots: [[2, 5], [1, 4], [1, 6], [2, 6], [3, 5], [3, 4], [1, 3]], choose: 'nripasimha princeIn jayakirti tangCaptain indraLavo jayamangala boatMaster',
   win: 'jayaIndra',
   turns: [
-    [1, [], P(null, '참파의 자야 인드라바르만은 힘을 믿고 캄부자로 쳐들어왔다.'), G('왕궁 북쪽 벌판이다. 다리목이 셋뿐이니 한 곳으로 몰리지 마라. 저 코끼리가 나오면 활잡이가 맡아라.')],
+    [1, [], P(null, '피메아나카스 비문은 참파의 자야 인드라바르만을 캄부자로 쳐들어온 왕으로 그린다.'), G('왕궁 북쪽 벌판이다. 다리목이 셋뿐이니 한 곳으로 몰리지 마라. 저 코끼리가 나오면 활잡이가 맡아라.')],
     [3, [come('elephant-1', 'horsearcher-1')], X('jayaIndra', '네 나라에는 왕이 없다. 네가 무엇이기에 내 앞을 막느냐?'), X('jayavarman', '왕이 될 사람이 아니라, 이 땅에 남은 사람이다.')],
-    [7, [startle('cham'), weaken(0.84, 'jayaIndra', 'tavalVira')], Q(null, '임금은 큰 승리를 거둔 그 싸움터에 도시를 세우고 ‘자야슈리’라고 불렀다.')],
+    [7, [startle('cham'), weaken(0.84, 'jayaIndra', 'tavalVira')], X('jayavarman', '다리 너머에 등불이 켜졌다. 어둠이 오기 전에 흩어진 사람들을 불러 모아라!')],
   ],
 });

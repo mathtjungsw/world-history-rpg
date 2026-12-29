@@ -29,6 +29,7 @@ export const yixingShrine = [
       { text: '“차라리 그 향값으로 쌀을 사십시오.”', reply: [X('yixingElder', '쌀도 샀습니다. 군사들 먹일 것까지요. 뒤뜰에 쌓아 두었습니다.')] },
     ],
   }),
+  X(null, '그림 아래 공양간에는 밥주걱이 쉴 새 없이 움직였다. 강을 건너온 사람들은 향보다 그 냄새를 먼저 맡았다.'),
 ];
 
 export const motherFound = [
@@ -37,7 +38,7 @@ export const motherFound = [
   X('yuefan', '형님, 군의 자리도 뺏으실 겁니까? 약 달이는 일이라면 저도 할 줄 압니다.'),
   X('yueMother', '대장이라면서 약사발이나 들고 다니면, 군사들이 웃지 않니?', {
     choices: [
-      { text: '“웃으라고 하지요.”', reply: [X('yueMother', '항아리 속에서도 내 옷깃을 안 놓더니, 서른이 되어도 똑같구나.')] },
+      { text: '“웃으라고 하지요.”', reply: [X('yueMother', '항아리 속에서도 내 옷깃을 안 놓더니, 이렇게 커서도 똑같구나.')] },
       { text: '“뜨거우니 천천히 드십시오.”', reply: [X('yueMother', '…쓰다. 그래도 북쪽에서 혼자 마시던 물보다는 달구나.')] },
     ],
   }),
@@ -79,6 +80,7 @@ export const yueArmyComes = [
       { text: '“이름값을 하려면 더 엄해야겠군.”', reply: [X('zhangxian', '삼베 한 가닥만 가져가도 목을 베시면서, 더 엄하면 어쩌시려고요.')] },
     ],
   }),
+  X(null, '첩자 하나가 잡혀 왔다. 악비가 군량 담당자를 불렀다. 다른 자리도 많은데 꼭 그 첩자 앞에서 장부를 펼치라는 것이었다.'),
 ];
 
 export const brotherSlayer = [
@@ -119,6 +121,7 @@ export const loyalBanner = [
       { text: '“하북에서 술을 마시는 날입니다.”', reply: [X('gaozong', '하하, 그럼 짐도 그날까지 좋은 술을 아껴 두지.')] },
     ],
   }),
+  X(null, '군영에 돌아와 깃발을 가로로 눕히자 병사 여럿이 양 끝을 붙들었다. 황제가 한 손으로 쓴 네 글자가 이렇게 컸다.'),
 ];
 
 export const calmLake = [
@@ -133,6 +136,7 @@ export const calmLake = [
       { text: '그림을 접어 소매에 넣는다.', reply: [X('zhangjunMinister', '…좋소. 그 그림, 여드레 뒤에 다시 보여 주시오.')] },
     ],
   }),
+  X(null, '작은 그림을 다시 편 악비는 수심을 적어 둘 자리에 사람 이름을 적었다. 황좌, 그리고 그가 데려올 수 있다는 양흠.'),
 ];
 
 export const eightDays = [

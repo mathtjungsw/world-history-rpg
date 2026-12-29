@@ -1,0 +1,176 @@
+import { reviseFormation } from './revise-formation.js';
+
+// 추천 편성, 초빙 없음, 패배 경험치 누적 조건으로 조정한 고정값이다.
+const settings={
+  'jayavarman/tonleSap':[92],
+  'jayavarman/jayashri':[92],
+  'shapur/hormozdgan':[100],
+  'shapur/hatraWalls':[100],
+  'shapur/nisibisWall':[84],
+  'shapur/shHarran':[154],
+  'shapur/resainaRetreat':[127],
+  'shapur/misicheField':[133],
+  'shapur/barbalissos':[127],
+  'shapur/antiochStreets':[100],
+  'shapur/emesaSlingers':[90,3],
+  'shapur/shNisibis':[80,3],
+  'shapur/shCarrhae':[147],
+  'shapur/edessaSiege':[176,18],
+  'shapur/valerianField':[138,18],
+  'shapur/euphratesFord':[207],
+  'yuefei/taojunAmbush':[100],
+  'yuefei/yfLigu':[154],
+  'yuefei/frozenHua':[113],
+  'yuefei/yfKaide':[140],
+  'yuefei/caozhouCharge':[120],
+  'yuefei/xinxiangBanner':[113],
+  'yuefei/yfWang':[147],
+  'yuefei/houzhaoWounds':[101,3],
+  'yuefei/yfTuoba':[167],
+  'yuefei/taihangSpear':[111,3],
+  'yuefei/yfZuo':[127],
+  'yuefei/yfBlack':[202],
+  'yuefei/yfBridge':[194],
+  'yuefei/sishuiArrow':[195],
+  'yuefei/zhuluTorches':[173,3],
+  'yuefei/nanxunGate':[205],
+  'yuefei/yfEast':[181],
+  'yuefei/qingheSupply':[144,3],
+  'yuefei/tieluStep':[176,3],
+  'yuefei/yfPan':[127],
+  'yuefei/yfChanglu':[174],
+  'yuefei/majiaFerry':[213,7],
+  'yuefei/yfZhong':[154],
+  'yuefei/yfGuangde':[120],
+  'yuefei/guangdeSix':[183,18],
+  'yuefei/yfChangzhou':[147],
+  'yuefei/yfZhenjiang':[170],
+  'yuefei/qingshuiPavilion':[189,18],
+  'yuefei/niutouNight':[213,12],
+  'yuefei/jiankangReturn':[144,20],
+  'yuefei/yfJingan':[155,3],
+  'yuefei/qifangArrow':[187,7],
+  'yuefei/chengzhouThree':[166,19],
+  'yuefei/yfBeitan':[127],
+  'yuefei/yfChaixu':[133],
+  'yuefei/nanbaRearguard':[198,7],
+  'yuefei/shengmiFord':[213,18],
+  'yuefei/yunzhouBanner':[198,18],
+  'yuefei/zhujiaNight':[181,26],
+  'yuefei/louziField':[213,7],
+  'yuefei/taipingDawn':[206,18],
+  'yuefei/yfHe':[113],
+  'yuefei/beizangPass':[198,33],
+  'yuefei/yfBeizang':[127],
+  'yuefei/pengtouRidge':[203,12],
+  'yuefei/yuduRider':[166,31],
+  'yuefei/gushiCliff':[192,28],
+  'yuefei/yingzhouWall':[176,25],
+  'yuefei/xiangyangRiver':[154],
+  'yuefei/xinyeBait':[180,20],
+  'yuefei/yfXinye':[100],
+  'yuefei/dengchengHammer':[203,12],
+  'yuefei/luzhouBanner':[177,38],
+  'yuefei/lakeNight':[198,36],
+  'yuefei/wheelShips':[144,39],
+  'yuefei/yanchengHorses':[203,7],
+  'yuefei/yellowDust':[138,7],
+  'suvorov/svKunersdorf':[187,3],
+  'suvorov/svBerlin':[206,3],
+  'suvorov/svReich':[206,3],
+  'suvorov/svLiegnitz':[187,7],
+  'suvorov/svHill':[206,7],
+  'suvorov/svRedoubt':[203,7],
+  'suvorov/landsbergGate':[202],
+  'suvorov/svFriedberg':[166,12],
+  'suvorov/svMarsh':[198,12],
+  'suvorov/svRear':[166,18],
+  'suvorov/svArens':[181,18],
+  'suvorov/gollnowDoor':[166,12],
+  'suvorov/svNeugarten':[198,26],
+  'suvorov/svIce':[187,30],
+  'suvorov/orzechowoFire':[166,18],
+  'suvorov/klimontowSquares':[198,12],
+  'suvorov/svLanck':[166,12],
+  'suvorov/svRachow':[166,12],
+  'suvorov/svTyniec':[187,12],
+  'suvorov/lanckoronaRidge':[176,18],
+  'suvorov/zamoscGate':[213,12],
+  'suvorov/stolowiczeLamp':[166,12],
+  'suvorov/stolowiczeDawn':[165,12],
+  'suvorov/krakowPetard':[202,7],
+  'suvorov/oltenitaDawn':[205],
+  'suvorov/turtukaiNight':[202],
+  'suvorov/turtukaiAgain':[188,3],
+  'suvorov/hirsovaTrap':[202],
+  'suvorov/kozludzhiWood':[163],
+  'suvorov/kozludzhiRain':[155,3],
+  'suvorov/kinburnTrenches':[195],
+  'suvorov/kinburnDusk':[154],
+  'suvorov/ochakovSortie':[154],
+  'suvorov/putnaRiver':[154],
+  'suvorov/focsaniAbbey':[127],
+  'suvorov/tirguCukuli':[120],
+  'suvorov/svBogza':[127],
+  'suvorov/rymnikForest':[192,23],
+  'suvorov/izmailWall':[187,3],
+  'suvorov/izmailStreets':[198,12],
+  'suvorov/kobrynDawn':[187,18],
+  'suvorov/krupczyceMarsh':[206,7],
+  'suvorov/brestFords':[208,3],
+  'suvorov/kobylkaWood':[206,7],
+  'suvorov/pragaLines':[195],
+  'suvorov/addaBridge':[127],
+  'suvorov/tidoneMarch':[150],
+  'suvorov/trebbiaSecond':[167],
+  'suvorov/trebbiaStone':[154],
+  'suvorov/sanGiorgioChase':[136],
+  'suvorov/noviHeights':[154],
+  'suvorov/gotthardPass':[134],
+  'suvorov/devilsBridge':[181],
+};
+
+const moments={
+  'jayavarman/tonleSap':{
+    title:'회랑에 새긴 노잡이',source:['비커리 · 바이욘의 수상전과 해석','https://cdn.angkordatabase.asia/libs/docs/Michael-Vickery_UDAYA07.pdf#page=15'],
+    text:'바이욘에는 노잡이들이 양옆으로 바싹 붙어 앉은 긴 배가 보인다. 서로의 노가 엉킬 만큼 배가 맞붙으면 어느 쪽이 먼저 뱃머리를 돌릴 수 있었을까?',
+    detail:'노가 얽힌 참파 쾌선 두 척이 한 차례 움직이지 못해요.',
+    effect:{type:'confuse',units:['kwaeseon-3','kwaeseon-4']}
+  },
+  'shapur/hormozdgan':{
+    title:'말 위의 부자',source:['이란 백과사전 · 호르미즈다간','https://www.iranicaonline.org/articles/hormozdgan/'],
+    text:'피루자바드의 부조에는 아르다시르와 아들 샤푸르가 나란히 말을 타고 적에게 달려드는 모습이 새겨져 있다.',
+    detail:'돌격을 받은 적 궁기병 두 부대의 공격력과 방어력이 10% 낮아져요.',
+    effect:{type:'weaken',units:['horsearcher-1','horsearcher-2'],rate:0.9}
+  },
+  'yuefei/yanchengHorses':{
+    title:'해가 기울 때',source:['『금타수편』 권16 · 언성현의 승전 보고','https://zh.wikisource.org/wiki/金佗稡編_(四庫全書本)/卷16'],
+    text:'언성 북쪽에 갑옷을 입은 기병이 나타났다는 보고가 왔다. 악비는 오후에 나간 배외군과 유혁군이 날이 어두워질 때까지 싸웠다고 적었다.',
+    detail:'오랜 싸움에 지친 용호대왕과 개천대왕의 공격력과 방어력이 10% 낮아져요.',
+    effect:{type:'weaken',units:['longhuKing','gaitianKing'],rate:0.9}
+  },
+  'suvorov/svReich':{
+    title:'건초 더미 너머의 불길',source:['페트루솁스키 『수보로프』 1권 28~29쪽','https://djvu.online/file/FiB0uOwi1S8FZ'],
+    text:'수보로프가 쏜 포에 건초 창고가 불타고 프로이센군의 탄약 상자가 잇달아 터졌다고 전한다. 전기 작가도 한 사람의 전언에 의존한 대목이라고 밝혔다.',
+    detail:'불길에 흩어진 적 총병 두 부대의 공격력과 방어력이 10% 낮아져요.',
+    effect:{type:'weaken',units:['musket-1','musket-2'],rate:0.9}
+  }
+};
+
+const books=new Set(["jayavarman","shapur","yuefei","suvorov"]);
+const archives=new Set(["jayavarman/chekKatang","jayavarman/thirtyMen","jayavarman/forestAmbush","jayavarman/brokenBorder","jayavarman/vijayaGate","shapur/gilanMountains","shapur/khwarazmPlain","shapur/duraMines","shapur/caesareaGate","shapur/ciliciaShore","shapur/ctesiphonWalls","yuefei/zhuxianTown"]);
+
+export function group34Field(key,previous,officers){
+  if(!books.has(key.split('/')[0])||archives.has(key))return previous;
+  const field=reviseFormation(key,previous,officers,settings,moments);
+  // 『송사』 365·368권. 구판의 약화 대상 ID는 유지하고, 같은 편의 한순부와 이미 잡힌 탁발야오는 적 명단에서 뺀다.
+  const substitute={
+    'yuefei/beizangPass':['hanshunfu','조성군 부장'],
+    'yuefei/taihangSpear':['tuobaYewu','금군 전초대장']
+  }[key];
+  if(substitute){
+    const [id,name]=substitute;
+    field.units=field.units.map(u=>u.officer===id?{...u,name}:u);
+  }
+  return field;
+}

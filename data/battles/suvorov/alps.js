@@ -98,7 +98,7 @@ export const trebbiaStone = fight('움직이지 않는 돌', 'france', `
   ],
 });
 
-// 6월 21일. 산조르조의 뒤쫓기
+// 6월 20일. 산조르조의 뒤쫓기
 export const sanGiorgioChase = fight('산조르조의 뒤쫓기', 'france', `
   ff.....f....rr
   f...........rr
