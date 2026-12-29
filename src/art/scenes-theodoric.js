@@ -57,7 +57,7 @@ const wagon = (p, x, y, s, cloth = C, tone = 0.3) => {
 };
 const train = (p, list, cloth = [C, D, E]) => list.forEach(([x, y, s], i) => { ox(p, x + 25 * s, y, s * 0.8, i % 2 ? L : W); wagon(p, x, y, s, cloth[i % 3], i % 2 ? 0 : 0.3); });
 // 통나무로 지은 고트 사람의 집 안
-function lodge({ night = false } = {}) {
+export function lodge({ night = false } = {}) {
   const p = new Pixels();
   p.paint(FULL, L, { tone: night ? -1 : -0.3, detail: (x, y) => (Math.floor(y) % 8 === 0 ? -0.9 : Math.floor(y / 8) % 2 ? 0.2 : 0) + 0.7 - Math.hypot(x - 30, y - 44) / 60 });
   for (const x of [6, 90]) p.paint(flat(x - 3, 0, 6, 62), L, { tone: night ? -0.6 : 0.4, detail: (u) => (Math.floor(u) % 3 === 0 ? -0.6 : 0.2) });
@@ -65,7 +65,7 @@ function lodge({ night = false } = {}) {
   soil(p, 60, L, night ? -0.9 : -0.2);
   return p;
 }
-const hearth = (p, x, y, s) => { stones(p, x, y, 7 * s, 4 * s, 3); flame(p, x, y - 2 * s, 0.9 * s); };
+export const hearth = (p, x, y, s) => { stones(p, x, y, 7 * s, 4 * s, 3); flame(p, x, y - 2 * s, 0.9 * s); };
 // 붉은 벽돌이나 돌로 쌓은 성벽
 const brick = (p, y, h, { tone = 0, gate = null, ink = Q, open = false } = {}) => {
   p.paint(flat(0, y - h, SIZE, h), ink, { tone, detail: (x, v) => (Math.floor(v) % 4 === 0 || Math.floor(x + (Math.floor(v / 4) % 2) * 4) % 9 === 0 ? -0.5 : 0.1) });

@@ -400,6 +400,13 @@ export const SIDES = {
   zhaoguo: { name: '조' },
   poland: { name: '폴란드' }, // 바르 연맹과 1794년의 봉기군. 전투마다 sideNames에 이름을 적는다
   songhai: { name: '송가이' },
+  rusi: { name: '루시' }, // 10세기의 키이우 루시. 나폴레옹 때의 러시아(russia)와는 차림이 다르다
+  khazar: { name: '하자르' },
+  alania: { name: '야시' }, // 전투마다 sideNames에 야시와 카소그를 나누어 적는다
+  vyatich: { name: '뱌티치' },
+  preslav: { name: '불가리아' },
+  pecheneg: { name: '페체네그' },
+  romaioi: { name: '동로마' }, // 10세기의 동로마. 6세기의 동로마(byzantium)와는 차림이 다르다
   mossi: { name: '모시' },
   dogon: { name: '툰디' },
   jenne: { name: '젠네' },
