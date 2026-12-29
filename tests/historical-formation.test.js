@@ -17,21 +17,25 @@ const fight = (id,key) => [...one(id).steps,...(one(id).exercises??[])].find(s =
 const choices = (id,key) => fight(id,key).muster.choose.map(p => p.officer);
 const fixed = chronicles.flatMap(b => b.steps.filter(s => s.battle?.muster?.former || s.battle?.formerUnits));
 
-test('별도 재현 뒤 난이도는 본편의 적에게만 적용하며 아군의 합류 레벨을 바꾸지 않는다', () => {
+test('분리 당시 본편의 적 레벨은 뒤에 재현으로 옮겨도 복원되며 아군의 합류 레벨은 그대로다', () => {
   for (const [book, table] of Object.entries(campaignLevels)) {
     for (const [key,levels] of Object.entries(table)) {
       const d = fight(book,key);
       const ally = u => u.side === d.sides[0];
       assert.deepEqual(d.units.filter(ally),d.formerUnits.filter(ally));
       // 재현 분리 당시의 난이도는 이후 전장 보정 전의 배치에 남는다. 현재판도 아군 합류 레벨은 같다.
-      const separated = d.priorField ?? d;
+      let separated = d;
+      while (separated.priorField) separated = separated.priorField;
       assert.deepEqual(separated.units.filter(ally),d.formerUnits.filter(ally));
       assert.deepEqual(separated.units.filter(u => !ally(u)).map(u => u.level),levels);
       assert.equal(d.units.filter(u => !ally(u)).length,levels.length);
       assert.ok(d.units.filter(u => !ally(u)).every(u => Number.isInteger(u.level) && u.level > 0));
       assert.ok(levels.every(v => Number.isInteger(v) && v > 0));
     }
-    for (const {battle} of one(book).exercises) assert.ok(!battle.formerUnits);
+    for (const {id,battle} of one(book).exercises) {
+      if (Object.hasOwn(table,id)) assert.deepEqual(originalLevels(one(book),battle).units,battle.formerUnits);
+      else assert.ok(!battle.formerUnits);
+    }
   }
 });
 
@@ -118,8 +122,9 @@ test('새 초빙 명단은 옛 기본 장수의 성장이나 가상 장수와 �
   assert.equal(listAlbum(met,{},places)[0].seen[0].step,'zyJi');
 });
 
-test('분리한 8개 재현은 본편에서 읽고, 기존 승리 기록과 완료 저장은 그대로 유지한다', () => {
-  for (const [id,keys] of [['zhugeliang',['bowangFire','xinyeFire','strawBoats','redCliffWind','linglingLure','jinyanLure']],['genghis',['hulaan','otrar']]]) {
+test('분리한 24개 재현은 본편에서 읽고, 기존 승리 기록과 완료 저장은 그대로 유지한다', () => {
+  for (const [id,keys] of [['zhugeliang',['bowangFire','xinyeFire','strawBoats','redCliffWind','linglingLure','jinyanLure',
+    'chengduGate','threeRebels','firstCatch','lushuiNight','wineCamp','cartPit','earthBags','flyingKnives','beastKing','rattanArmor','jiangweiTrap','ironCarts','xixianRoad','jianweiGuard','eightGates','stormValley']],['genghis',['hulaan','otrar']]]) {
     const book = one(id);
     assert.deepEqual(book.exercises.map(s => s.id),keys);
     const records = Object.fromEntries(book.steps.filter(s => s.battle).map(s => [s.id,{}]));

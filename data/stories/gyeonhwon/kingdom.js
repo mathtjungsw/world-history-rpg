@@ -21,7 +21,7 @@ export const congratulation = [
 export const fathersGate = [
   reign(null, '918년 가을. 상주의 우두머리 아자개가 사신을 보내 고려로 돌아서겠다고 했다. 왕건은 예를 갖추어 맞이하게 하고, 여러 신하에게 맞이하는 의식까지 익히게 했다.', { scene: 'fatherField' }),
   adapted(null, '견훤이 태어난 고을에서 장군 노릇을 하던 아버지다. 『고려사』에 나오는 아자개가 그 아버지라고 흔히 보지만, 왜 아들이 아니라 왕건에게 갔는지는 어느 책도 적지 않았다.'),
-  adapted('neungae', '아버지가…… 송악으로 가셨답니다.', {
+  adapted('neungae', '아버지가…… 고려로 가시겠답니다.', {
     choices: [
       { text: '“이유를 물어보았느냐?”', reply: [adapted('neungae', '“밭 가는 사람은 이웃을 보고 산다”고만 하셨답니다.')] },
       { text: '말없이 북쪽을 본다', reply: [adapted('neungae', '……형님, 우리도 그 집에서 나온 지 서른 해가 넘었소.')] },
@@ -44,7 +44,7 @@ export const peacockFan = [
 ];
 
 export const horseSent = [
-  reign(null, '924년 8월. 조물성을 치고 돌아온 다음 달, 견훤이 사신을 보내 절영도에서 난 푸른 말 한 필을 왕건에게 주었다.', { scene: 'giftHorse' }),
+  reign(null, '924년 8월. 아들들이 조물군을 치고 돌아온 다음 달, 견훤이 사신을 보내 절영도에서 난 푸른 말 한 필을 왕건에게 주었다.', { scene: 'giftHorse' }),
   adapted('minhap', '아깝지 않으십니까? 저 말은 그림자도 못 따라온다고 해서 절영이라 부릅니다.', {
     choices: [
       { text: '“아까운 것이라야 선물이다.”', reply: [adapted('minhap', '아드님들이 지고 온 싸움값이 말 한 필이군요.')] },
@@ -103,7 +103,7 @@ export const whyEast = [
 
 export const poseokDay = [
   samguk(null, '927년 11월. 견훤이 갑자기 서라벌에 들어갔다. 그때 왕은 왕비와 궁녀, 친척들과 포석정에서 술자리를 벌이고 있었다. 적이 온 것을 보고 어쩔 줄을 몰랐다.', { scene: 'poseokGarden' }),
-  samguk(null, '견훤은 군사를 풀어 크게 약탈하게 했다. 왕을 붙잡아 와 스스로 목숨을 끊게 했고, 왕궁에 들어앉아 왕비와 궁녀들에게 옮겨 적기 어려운 짓을 저질렀다. 귀한 이와 천한 이가 엎드려 살려 달라 빌었으나 벗어나지 못했다.'),
+  samguk(null, '견훤은 군사를 풀어 크게 약탈하게 했다. 왕을 붙잡아 와 스스로 목숨을 끊게 했고, 왕궁에 들어앉아 왕비에게 성폭력을 저질렀고 부하들이 궁중 여인들을 해치는 것도 내버려 두었다. 귀한 이와 천한 이가 엎드려 살려 달라 빌었으나 벗어나지 못했다.'),
   adapted('hungyeom', '폐하, 의자왕의 분을 씻는다고 하셨습니다. 이것이…… 그것입니까?', {
     choices: [
       { text: '대답하지 않는다', reply: [adapted('hungyeom', '…….')] },
@@ -111,7 +111,7 @@ export const poseokDay = [
     ],
   }),
   samguk(null, '왕의 친척 동생 김부를 임금으로 세웠다. 그런 뒤 왕의 아우 효렴과 재상 영경을 사로잡고, 나라의 보물과 무기, 솜씨 좋은 장인들을 데리고 돌아갔다.'),
-  adapted(null, '이날의 일은 변명할 수 없는 잘못으로 남았다. 신라 사람들의 마음은 다시는 백제로 돌아오지 않았다.'),
+  adapted(null, '왕이 바뀌었다는 소리가 성안에 퍼졌다. 길에서 흩어진 식구를 찾는 이들은 정작 누가 어디로 끌려갔는지 들을 길이 없었다.'),
 ];
 
 export const lionSeat = [
@@ -157,6 +157,7 @@ export const kingsLetter = [
       { text: '“이만하면 됐다.”', reply: [adapted('jonghun', '예. 읽는 사람이 이를 갈 만큼은 됐습니다.')] },
     ],
   }),
+  adapted(null, '봉한 편지 속에는 이긴 장수의 자랑과 이제 싸움을 멈추자는 권고가 한데 들어 있었다.'),
 ];
 
 export const kingsAnswer = [

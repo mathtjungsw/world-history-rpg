@@ -1,3 +1,5 @@
+import { mission, prepareMissions } from './campaigns/group28-missions.js';
+import { adapted } from './stories/lines.js';
 import { at, built } from './battles/army.js';
 import { agathoclesTower, backToBack, fairCape, greatPlains, hasdrubalCamp, locha, locriHannibal, salaeca, syphaxCamp, transportWall, uticaTower } from './battles/scipio/africa.js';
 import { baeculaRidge, baeculaTop, baetisChase, castulo, cattleBait, ilipa, ilipaAmbush, iliturgiStorm, narrowVale, novaCitadel, novaGate, novaLagoon, sigaHarbor } from './battles/scipio/spain.js';
@@ -60,22 +62,52 @@ export const steps = built('classic', [
   { id: 'locha', name: '로카의 멈추지 않은 사다리', battle: at(locha, 30, 29.5, 'catoQ baebius digitius archagathos laelius masinissa thermusQ sergiusM matienus') },
   { id: 'agathoclesTower', name: '아가토클레스의 탑', battle: at(agathoclesTower, 32, 34.75, 'scipio catoQ baebius trebellius archagathos masinissa digitius dacamas philus') },
   { id: 'salaeca', name: '도시에서 여름을 나는 기병', battle: at(salaeca, 34, 32.5, 'laelius catoQ baebius digitius philus thermusQ trebellius archagathos dacamas') },
+  ...mission('scSalaecaRoad','살라이카 너머의 일주일','salaeca','grove','beat','카르타고군','언덕 주둔대',[
+    adapted(null,'살라이카에서 돌아온 말의 등에 곡식 자루가 얹혔다. 안장이 비는 대로 정찰대가 다시 올라탔다.',{scene:'lilybaeum'}),
+    adapted('laelius','저 언덕 뒤에 마을이 또 있다고 합니다. 성벽 꼭대기까지 사람을 올려 두었습니다.'),
+    adapted('scipio','우리가 지나는 길도 저들이 보고 있겠군. 돌아갈 길에 표식을 남기게.'),
+  ],'주둔대를 밀어내고 해안으로 돌아갈 길을 확보합시다.'),
   { id: 'backToBack', name: '등을 맞댄 두 줄', battle: at(backToBack, 36, 36) },
   { id: 'uticaTower', name: '배 두 척에 세운 탑', battle: at(uticaTower, 39, 40, 'laelius catoQ thermusQ digitius archagathos masinissa baebius trebellius') },
   { id: 'centurionServants', name: '물통을 든 백인대장', lines: centurionServants },
   { id: 'syphaxCamp', name: '갈대 막사의 불', battle: at(syphaxCamp, 41, 41, 'thermusQ trebellius archagathos dacamas catoQ baebius digitius sergiusM') },
   { id: 'hasdrubalCamp', name: '두 번째 불', battle: at(hasdrubalCamp, 41, 44) },
+  ...mission('scUticaAgain','다시 다가온 공성기','hasdrubalCamp','fort','beat','카르타고군','우티카 성문대',[
+    adapted(null,'불길이 사라진 쪽을 지켜보던 우티카의 파수꾼이 고개를 돌렸다. 바퀴가 삐걱대는 소리가 다시 성문 아래에서 났다.',{scene:'servantSpies'}),
+    adapted('laelius','지난번에 깨뜨린 기계를 성 안에서도 기억할 겁니다.'),
+    adapted('scipio','어디를 노리는지 보게. 사다리를 나르는 사람들부터 가려 주게.'),
+  ],'성문 앞에서 수비대를 밀어내시오.'),
+  ...mission('scPlainHorse','대평원의 사흘','greatPlains','plain','hold','카르타고군','정찰 기병',[
+    adapted(null,'대평원에 양쪽 군영이 섰다. 멀리까지 탁 트인 들판에서 기병들이 서로의 거리를 쟀다.',{scene:'twoTents'}),
+    adapted('masinissa','우리가 물러나면 꼭 같은 거리만큼 따라붙습니다.'),
+    adapted('scipio','그럼 조금씩 다르게 물러나 봅시다. 어느 쪽에서 먼저 빈틈이 생기나 보지요.'),
+  ],'전초 기병을 견제하며 본대가 자리를 잡을 때까지 버티시오.'),
   { id: 'greatPlains', name: '대평원의 켈티베리아 사람들', battle: at(greatPlains, 45, 40, 'catoQ thermusQ digitius archagathos baebius trebellius dacamas sergiusM matienus') },
+  ...mission('scTunisRoad','튀네스로 가는 성들','greatPlains','fort','pair','카르타고군','도로 경비대',[
+    adapted(null,'시팍스를 쫓는 말발굽 소리가 멀어졌다. 스키피오는 남은 병사들과 카르타고가 바라보이는 튀네스 쪽으로 고개를 돌렸다.',{scene:'twoTents'}),
+    adapted('thermusQ','먼저 문을 열겠다는 곳도 있습니다. 하지만 이쪽은 화살로 답을 보내왔습니다.'),
+    adapted('scipio','서로 다른 성에서 온 답을 한데 모아 두지 마시오. 누구와 싸우는지 알아야 하오.'),
+  ],'튀네스 길목을 막은 수비군을 돌파하시오.'),
   { id: 'transportWall', name: '짐배로 쌓은 바다의 벽', battle: at(transportWall, 46, 41, 'digitius catoQ archagathos trebellius baebius thermusQ') },
   { id: 'kingFalls', name: '말에서 떨어진 왕', lines: kingFalls },
   { id: 'goldenCup', name: '키르타의 저녁', lines: goldenCup },
   { id: 'hannibalRecalled', name: '이탈리아를 떠나는 한니발', lines: hannibalRecalled },
+  ...mission('scTruceBreach','휴전이 깨진 뒤의 성문','zama','fort','beat','카르타고군','성벽 경비대',[
+    adapted(null,'바람을 만난 수송선이 적의 해안으로 떠밀려 갔다. 화물을 돌려달라는 사절마저 위험을 겪자 휴전이 끝났다.',{scene:'twoTents'}),
+    adapted('laelius','얼마 전까지만 해도 길에서 만나 소식을 묻던 사람들입니다.'),
+    adapted('scipio','저 사람들에겐 우리가 먼저 창을 거두었다가 다시 들었지. 이 일을 어떻게 기록해야 할까.'),
+  ],'성문을 막은 경비대를 격파하시오.'),
   { id: 'zamaScouts', name: '자마로 가는 길의 기병', battle: at(zamaScouts, 47, 44.25, 'baebius catoQ trebellius philus dacamas scipio thermusQ archagathos') },
   { id: 'threeSpies', name: '첩자 셋의 구경', lines: threeSpies },
   { id: 'twoGenerals', name: '마주 선 두 장군', lines: twoGenerals },
   { id: 'cillaHill', name: '물이 있는 언덕', battle: at(cillaHill, 47, 47.25, 'catoQ thermusQ archagathos dacamas octaviusG masinissa baebius digitius trebellius') },
   { id: 'zama', name: '자마, 두 장군의 들판', battle: at(zama, 49, 51, 'dacamas thermusQ catoQ archagathos matienus baebius digitius trebellius octaviusG sergiusM') },
   { id: 'zamaVeterans', name: '자마, 돌아온 기병', battle: at(zamaVeterans, 53, 55.5, 'dacamas baebius thermusQ catoQ archagathos matienus laelius masinissa digitius sergiusM') },
+  ...mission('scZamaCamp','자마의 마지막 진지','zamaVeterans','grove','beat','카르타고군','영채 수비대',[
+    adapted(null,'해가 기울며 진영을 에워싼 도랑이 길게 그늘졌다. 한니발의 군사들이 빠져나간 문으로 흩어진 병사들이 모여들었다.',{scene:'zamaDay'}),
+    adapted('laelius','기병의 말들이 지쳤습니다. 어디까지 뒤를 쫓을까요?'),
+    adapted('scipio','뒤쫓는 일은 거기까지네. 영채에서 우리 사람들을 다시 세어 보세.'),
+  ],'영채 입구를 확보해 흩어진 대열을 다시 모으시오.'),
   { id: 'verminaDay', name: '축제 첫날의 기병', battle: at(verminaDay, 54, 52.5, 'scipio dacamas digitius catoQ archagathos masinissa baebius trebellius') },
   { id: 'burningFleet', name: '불타는 오백 척', lines: burningFleet },
   { id: 'africanus', name: '아프리카누스', lines: africanus },
@@ -88,3 +120,4 @@ export const steps = built('classic', [
   { id: 'tornBooks', name: '찢어진 책', lines: tornBooks },
   { id: 'liternum', name: '리테르눔의 바다', lines: liternum },
 ]);
+prepareMissions(steps);

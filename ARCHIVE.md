@@ -13,6 +13,16 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계 20~24편에서 보존한 60전
+
+- [스키피오](docs/scipio.md) `rhoneScouts`, `trebiaRear`, `sigaHarbor`, `castulo`, `agathoclesTower`, `syphaxCamp`, `zamaScouts`, `cillaHill`, `verminaDay`. 앞서간 정찰대, 다른 지휘관이 맡은 전투, 같은 사건일 수 있는 포로 이야기를 구분했다.
+- [견훤](docs/gyeonhwon.md) `beachWatch`, `pirateIsle`, `southeastTowns`, `jinrye`, `ungjinMarch`, `gangjuRaid`, `gojagun`, `jeosuPass`, `nextDaySunju`, `geumsanEscape`, `seaToNorth`, `acrossTheRiver`, `tanryeong`. 해안 경비, 휘하 장수들의 원정, 금산사 탈출과 귀순, 일리천에서 아들들이 물러난 뒤를 읽는다.
+- [베르킨게토릭스](docs/vercingetorix.md) `cavalryAhead`, `eightHundred`, `whiteHill`, `fabiusCamp`, `lastDay`. 본대보다 먼저 도착한 기병과 성 밖 북쪽 우회군, 피란민을 맞은 과정을 구분했다.
+- [관우](docs/guanyu.md) `daxingBlade`, `warmWine`, `hulaoGate`, `beihaiSiege`, `chezhouGate`, `snowWangzhong`, `yanjinBlade`, `donglingPass`, `luoyangArrow`, `templeAmbush`, `stationFire`, `yellowFerry`, `threeDrums`, `hanjinShips`, `huarongBlade`, `changshaGate`, `guanyuShallows`. 화웅·문추와의 대결, 다섯 관문, 화용도를 소설과 대조한다. 한진에서 배를 타고 만난 일과 서황을 상대로 싸운 일을 가른다.
+- [제갈량](docs/zhugeliang.md) `chengduGate`, `threeRebels`, `firstCatch`, `lushuiNight`, `wineCamp`, `cartPit`, `earthBags`, `flyingKnives`, `beastKing`, `rattanArmor`, `jiangweiTrap`, `ironCarts`, `xixianRoad`, `jianweiGuard`, `eightGates`, `stormValley`. 기존 재현 6건에 더해 남정의 세부 전법과 철수레·팔진·상방곡, 성도·건위·서현의 비전투 국면 등을 구분했다.
+
+본편에는 같은 ID의 이야기와 탐구를 둔다. 종전 전투 저장과 기록을 유지하며 완독 뒤 [소설·가상 재현](docs/history-group28.md)에서 다시 지휘할 수 있다. 제갈량의 기존 6전을 합쳐 다섯 편의 재현은 66전이다.
+
 ## 4단계 15~19편에서 보존한 42전
 
 - [오다 노부나가](docs/nobunaga.md) `shoryuji`, `kanegasaki`, `hachiso`, `kasugai`, `otaguchi`, `odani`, `fuchu`. 가네가사키에서 본대를 물린 일과 후위에 남은 장수들의 전공을 나눈다.

@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
   lishimin:'frontier', saladin:'frontier', jeanne:'frontier', wanggeon:'frontier',
   genghis:'frontier', alexander:'frontier', caesar:'frontier', yiseonggye:'frontier', caocao:'frontier',
@@ -40,7 +41,7 @@ const labels = {
   bronze:'청동 날과 가죽 방패', bow:'활과 화살통', chariot:'두 필이 끄는 전차와 활',
   scout:'도보 정찰병의 짧은 창', spear:'창과 방패', horse:'기마 정찰병의 창', pike:'긴 창',
   mac:'흑요석 날을 끼운 목검', club:'목제 곤봉', mace:'곤봉과 직물 장식', sling:'돌팔매와 투석구',
-  canoe:'노로 젓는 카누', brig:'포를 실은 베르간틴', cross:'석궁', sword:'검',
+  raft:'급히 엮은 뗏목', canoe:'노로 젓는 카누', brig:'포를 실은 베르간틴', cross:'석궁', sword:'검',
   trireme:'충각을 단 삼단노선', galley:'활을 쏘는 군선', towerShip:'높은 갑판에서 활을 쏘는 누선',
   quinquereme:'투석기를 실은 오단노선', javelin:'던지는 짧은 창', stone:'던지거나 굴리는 돌',
   panok:'화포를 실은 판옥선', turtle:'덮개와 용머리가 있는 거북선', seki:'세키부네', atake:'높은 누각의 아타케부네',
@@ -54,7 +55,7 @@ const labels = {
 };
 const effects = {
   elephant:'ram', scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
-  square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', canoe:'arrows', pike:'thrust',
+  square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', raft:'arrows', canoe:'arrows', pike:'thrust',
   trireme:'ram', galley:'arrows', towerShip:'arrows',
   quinquereme:'boulder', javelin:'arrows', stone:'stones', panok:'cannon', turtle:'cannon',
   seki:'slash', atake:'shot', commandShip:'gust', aidShip:'ram', rocket:'volley',
@@ -82,14 +83,17 @@ function tradition(book,step,unit,own) {
 function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
-    if(['nobunaga','liubei','richard'].includes(book)){
+    // 한수 범람 때 방덕은 작은 배를 탔다. 적의 선박 분류와 능력치는 저장 그대로 유지한다.
+    // 『삼국지』 권18 방덕전 https://zh.wikisource.org/wiki/三國志/卷18
+    if(book==='guanyu' && step==='sevenArmies' && !own)return officer==='pangde'?'cutter':'raft';
+    if(['nobunaga','liubei','richard','gyeonhwon','guanyu','zhugeliang'].includes(book)){
       if(type==='strategist')return 'commandShip';
       if(type==='healer')return 'aidShip';
       if(book==='nobunaga')return type==='atake'?'atake':'seki';
-      if(book==='liubei')return type==='nuseon'?'towerShip':'cutter';
+      if(book!=='richard')return type==='nuseon'?'towerShip':'cutter';
       return own?'galley':'cog';
     }
-    if(['hannibal','yisunsin','alexander','caesar'].includes(book)){
+    if(['hannibal','yisunsin','alexander','caesar','scipio'].includes(book)){
       if(type==='strategist')return 'commandShip';
       if(type==='healer')return 'aidShip';
       return ['trireme','quinquereme','panok','turtle','seki','atake'].includes(type)?type:null;
@@ -110,9 +114,10 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
-  if(['naresuan','pyrrhus','nader','hannibal','alexander','genghis','caesar'].includes(book) && type==='elephant')return 'elephant';
+  if(['naresuan','pyrrhus','nader','hannibal','alexander','genghis','caesar','scipio','zhugeliang'].includes(book) && type==='elephant')return 'elephant';
   if(type==='healer'||type==='strategist'||type==='chariot')return type;
   if(type==='cannon')return officer==='mercerC'?'horseGun':'fieldGun';
+  if(book==='scipio' && type==='horsearcher' && (/투창/.test(u.name)||officer==='dacamas'))return 'javelin';
   if(type==='horsearcher')return 'bow';
   if(mounted.has(type)){
     if(group==='nile'||group==='mexico'||group==='andes'||group==='maya')return 'scout';
@@ -129,12 +134,14 @@ function arm(book,step,u,group,own,hero) {
       if(u.corps==='rocket')return 'rocket';
       if(!own && side==='wa')return 'musket';
     }
-    if(book==='alexander'||book==='caesar'){
+    if(['alexander','caesar','scipio','vercingetorix'].includes(book)){
       if(u.corps==='javelin'||/투창/.test(u.name))return 'javelin';
       if(!own && /투석병|돌팔매/.test(u.name))return 'sling';
     }
     if(book==='richard' && (/쇠뇌|석궁/.test(u.name)||['basileP','cadoc'].includes(officer)))return 'cross';
     if(book==='liubei' && u.corps==='cross')return 'cross';
+    if(['zhugeliang','guanyu','vercingetorix'].includes(book) &&
+      (u.corps==='cross'||/쇠뇌|석궁|각노/.test(u.name)))return 'cross';
     if(book==='jeanne' && !hero && /쇠뇌|석궁/.test(u.name))return 'cross';
     if(book==='caocao' && !own && (u.corps==='cross'||(!hero && ['ye','hanshui'].includes(step))))return 'cross';
     if(book==='hannibal' && !own){
@@ -210,14 +217,20 @@ export function equipment(campaign,step,u,own){
   const nation=u.officer==='zieten'?'prussia':u.side;
   const napoleonic=lineBattles.has(book);
   const label=book==='xiangyu' && u.officer==='xiangyu' && weapon==='horse' ? '항우의 극' :
+    book==='scipio' && u.type==='horsearcher' && weapon==='javelin' ? '말 위에서 던지는 투창' :
+    book==='scipio' && weapon==='sling' ? '발레아레스 투석구' :
+    (book==='vercingetorix'||book==='scipio') && u.side==='rome' && weapon==='sword' ? '군단병의 검과 방패' :
+    book==='guanyu' && u.officer==='guanyu' && weapon==='horse' ? '관우의 장병도' :
+    book==='guanyu' && step==='sevenArmies' && weapon==='cutter' ? '방덕의 작은 배' :
+    book==='guanyu' && step==='sevenArmies' && weapon==='towerShip' ? '한수를 건너는 큰 배' :
+    book==='zhugeliang' && u.officer==='zhugeliang' && weapon==='strategist' ? '지휘 부채' :
+    book==='zhugeliang' && weapon==='cross' && /각노/.test(u.name) ? '각노 · 쇠뇌' :
     book==='richard' && weapon==='cog' ? '아크레로 가는 수송선' :
     book==='richard' && weapon==='galley' ? '노를 젓는 갤리선' :
     book==='nobunaga' && weapon==='musket' ? '화승식 철포' :
-    book==='liubei' && weapon==='cutter' ? '쾌선' :
-    book==='liubei' && weapon==='towerShip' ? '누선' :
+    ['liubei','wanggeon','gyeonhwon','guanyu','zhugeliang'].includes(book) && weapon==='cutter' ? '쾌선' :
+    ['liubei','wanggeon','gyeonhwon','guanyu','zhugeliang'].includes(book) && weapon==='towerShip' ? '누선' :
     book==='jeanne' && !own && u.side==='england' && weapon==='bow' ? '잉글랜드 장궁' :
-    book==='wanggeon' && weapon==='cutter' ? '쾌선' :
-    book==='wanggeon' && weapon==='towerShip' ? '누선' :
     book==='alexander' && weapon==='pike' ? '마케도니아의 장창' :
     book==='caesar' && u.corps==='legion' ? '군단병의 검과 방패' :
     book==='tecumseh' && weapon==='musket' ? '장총' :
@@ -225,7 +238,8 @@ export function equipment(campaign,step,u,own){
     group==='frontier' && u.type==='horsearcher' ? '말 위에서 쏘는 활' :
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   // 호표기 돌격과 랑가로스의 투창은 전용 병종이 정한 효과를 살린다.
-  const effect=(book==='caocao'||book==='liubei') && u.corps==='tiger' ? 'rush' :
+  const effect=(book==='caocao'||book==='liubei'||book==='guanyu') && u.corps==='tiger' ? 'rush' :
+    book==='guanyu' && u.officer==='guanyu' && weapon==='horse' ? 'slash' :
     book==='alexander' && u.corps==='javelin' ? 'thrust' : effects[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect,
     ...(weapon==='cog' && {flagship:book==='richard'?u.officer==='bigShipEmir':u.officer===book}),

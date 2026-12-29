@@ -1,3 +1,8 @@
+import { dispatched as scipio28 } from '../history/group28-scipio.js';
+import { dispatched as gyeonhwon28 } from '../history/group28-gyeonhwon.js';
+import { dispatched as vercingetorix28 } from '../history/group28-vercingetorix.js';
+import { dispatched as guanyu28 } from '../history/group28-guanyu.js';
+import { dispatched as zhugeliang28 } from '../history/group28-zhugeliang.js';
 import { dispatched } from '../history/group24-yisunsin.js';
 import { adapted, commentary, disputed, fiction, record } from '../stories/lines.js';
 
@@ -18,7 +23,10 @@ import { dispatched as liubei27 } from '../history/group27-liubei.js';
 import { dispatched as wellington27 } from '../history/group27-wellington.js';
 import { dispatched as richard27 } from '../history/group27-richard.js';
 const replays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,['가상 재현',s.name,s.lines]]));
+const booksOfFiction = new Set(['daxingBlade','warmWine','hulaoGate','chezhouGate','snowWangzhong','yanjinBlade','donglingPass','luoyangArrow','templeAmbush','stationFire','yellowFerry','threeDrums','huarongBlade','changshaGate','threeRebels','firstCatch','lushuiNight','wineCamp','cartPit','earthBags','flyingKnives','beastKing','rattanArmor','jiangweiTrap','ironCarts','eightGates','stormValley']);
+const novelReplays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,[booksOfFiction.has(id)?'소설 재현':'가상 재현',s.name,s.lines]]));
 const accounts = {
+  scipio:replays(scipio28), gyeonhwon:replays(gyeonhwon28), vercingetorix:replays(vercingetorix28), guanyu:novelReplays(guanyu28),
   nobunaga:replays(nobunaga27), washington:replays(washington27), liubei:replays(liubei27), wellington:replays(wellington27), richard:replays(richard27),
   lishimin:replays(lishimin26), saladin:replays(saladin26), jeanne:replays(jeanne26), wanggeon:replays(wanggeon26),
   caesar:replays(caesar25),yiseonggye:replays(yi25),caocao:replays(cao25),
@@ -229,6 +237,7 @@ const accounts = {
     ]],
   },
   zhugeliang: {
+    ...novelReplays(zhugeliang28),
     bowangFire: ['소설 재현', '박망의 불, 두 가지 이야기', [
       record('삼국지 권32 선주전', null, '제갈량이 유비를 만나기 전, 박망에서 유비는 진영에 불을 지르고 물러났다. 뒤쫓아 온 하후돈과 우금을 기다린 것은 유비가 숨겨 둔 복병이었다.', { scene: 'thatchedHut' }),
       novel(39, '소설은 이 싸움을 제갈량이 산을 내려온 뒤로 옮겼다. 관우와 장비에게 처음으로 군령을 내리는 젊은 군사가 그 불의 주인공이 된다.'),

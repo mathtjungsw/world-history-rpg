@@ -61,6 +61,7 @@ export const secondWatch = [
       { text: '“여기서 기다리는 것도 내 일이야.”', reply: [adapted('lucterius', '그럼 문을 잠그지 말게. 우리가 들어가야 하니까.')] },
     ],
   }),
+  adapted(null, '발굽 소리가 멀어지고 성 안은 조용해졌다. 이제부터는 말이 떠난 쪽으로 눈을 돌리는 사람이 점점 많아질 터였다.'),
 ];
 
 export const thirtyDays = [
@@ -75,6 +76,7 @@ export const thirtyDays = [
       { text: '대답하지 못한다', reply: [adapted('mandubianChief', '저도 할 말이 없습니다. 문을 닫은 것은 우리 모두니까요.')] },
     ],
   }),
+  adapted(null, '돌아온 그릇을 포개던 병사가 빈자리를 세어 보았다. 어제까지 곁에 있던 이의 얼굴이 하나씩 떠올랐다.'),
 ];
 
 export const reliefHill = [
@@ -86,6 +88,7 @@ export const reliefHill = [
       { text: '“도랑부터 메워라. 만나러 가야지.”', reply: [adapted('gaulArcher', '예! 나뭇단은 다 묶어 두었습니다!')] },
     ],
   }),
+  adapted(null, '누군가가 맞은편 언덕을 손으로 가리켰다. 오래 비어 있던 능선이 사람들로 까맣게 덮여 있었다.'),
 ];
 
 export const northCamp = [
@@ -98,6 +101,7 @@ export const northCamp = [
       { text: '“무섭습니까?”', reply: [adapted('critognatus', '이 나이에? ……조금.')] },
     ],
   }),
+  adapted(null, '산 너머로 들어간 부대는 더 보이지 않았다. 성에서 내려다보면 그저 빈 들이었다.'),
 ];
 
 export const offerMe = [
@@ -111,6 +115,7 @@ export const offerMe = [
       { text: '“너는 살아서 네 입으로 말하고 다녀라.”', reply: [adapted('avaricumSurvivor', '……예. 왕의 이름도 함께 말하고 다니겠습니다.')] },
     ],
   }),
+  adapted(null, '회의를 마친 이들은 성벽을 내려갔다. 무기를 쥔 사람보다 그 무기를 받을 사람들의 수가 적었다.'),
 ];
 
 export const seatedCaesar = [
@@ -124,6 +129,7 @@ export const seatedCaesar = [
       { text: '아무 말도 하지 않는다', reply: [adapted('caesar', '그렇군. 데려가라.')] },
     ],
   }),
+  adapted(null, '그날을 훗날 기록한 사람들이 남긴 말은 서로 달랐다. 그가 다시 갈리아로 돌아오지 못했다는 사실은 같았다.'),
 ];
 
 export const sixYears = [

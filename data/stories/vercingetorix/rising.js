@@ -75,6 +75,7 @@ export const calledTraitor = [
       { text: '“오늘은 그 말이 필요했습니다.”', reply: [adapted('critognatus', '조심하게. 필요한 거짓말은 자꾸 필요해진다네.')] },
     ],
   }),
+  adapted(null, '회의가 끝나자 흩어졌던 사람들은 다시 성 쪽을 바라보았다. 그 사이에도 로마군의 둑은 어제보다 길어져 있었다.'),
 ];
 
 export const avaricumNight = [

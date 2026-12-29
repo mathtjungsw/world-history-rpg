@@ -12,7 +12,8 @@ import { artFor } from '../docs/c7/registry.js';
 import { kits } from '../docs/c9/kits.js';
 
 const books=new Map(chronicles.map(b=>[b.id,b]));
-const campaigns='nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' ');
+const group28=['scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang'];
+const campaigns=group28.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
 function lineup(book,chapter){
   const entry=books.get(book);
   const d=[...entry.steps,...(entry.exercises??[])].find(s=>s.id===chapter&&s.battle).battle;
@@ -29,9 +30,10 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('80편 본편 2054개 임무에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
-  let battles=0;
-  for(const book of campaigns)for(const {id,battle} of books.get(book).steps){
+test('85편 본편 2169개 임무와 28묶음 재현 66개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+  let battles=0,replays=0;
+  for(const book of campaigns)for(const step of [...books.get(book).steps,...(group28.includes(book)?books.get(book).exercises:[])]){
+    const {id,battle}=step;
     if(!battle)continue;
     const all=lineup(book,id);
     assert.equal(new Set(all.map(o=>o.own)).size,2);
@@ -46,9 +48,10 @@ test('80편 본편 2054개 임무에서 초기 부대와 합류 후보가 양쪽
       assert.deepEqual(promotion(u),rank,key);
       assert.deepEqual(u,unit,key);
     }
-    battles++;
+    if(books.get(book).exercises?.includes(step))replays++;else battles++;
   }
-  assert.equal(battles,2054);
+  assert.equal(battles,2169);
+  assert.equal(replays,66);
 });
 
 test('청강 수군과 당의 기마 궁수, 테르모필레 마지막 근접전과 안데스 투석구',()=>{
@@ -166,5 +169,41 @@ test('초빙한 주인공의 고유 차림을 유지하고 다른 시대의 동�
   const medieval=equipment('guesclin','ep162x2',{side:'france',type:'infantry'},true);
   assert.equal(medieval.weapon,'sword');
   assert.equal(medieval.napoleonic,false);
-  assert.equal(equipment('zhugeliang','', {side:'shu',type:'archer'},true),null);
+  assert.equal(equipment('unregistered','', {side:'shu',type:'archer'},true),null);
+});
+
+test('28묶음은 육상과 선상의 장비, 수해와 소설 재현의 장비를 구분한다',()=>{
+  for(const [book,id,officer,weapon,effect] of [
+    ['scipio','zama','elephant-1','elephant','ram'],
+    ['scipio','ticinusSon','horsearcher-1','javelin','arrows'],
+    ['scipio','baeculaRidge','archer-1','sling','stones'],
+    ['scipio','transportWall','scipio','quinquereme','boulder'],
+    ['gyeonhwon','ghMokpo','gyeonhwon','towerShip','arrows'],
+    ['gyeonhwon','ghMokpo','kwaeseon-1','cutter','arrows'],
+    ['vercingetorix','gergoviaWall','archer-1','javelin','arrows'],
+    ['vercingetorix','fabiusCamp','archer-1','cross','arrows'],
+    ['guanyu','sevenArmies','guanyu','towerShip','arrows'],
+    ['guanyu','sevenArmies','pangde','cutter','arrows'],
+    ['guanyu','sevenArmies','kwaeseon-1','raft','arrows'],
+    ['guanyu','hanjinShips','caochun','horse','rush'],
+    ['guanyu','baimaYan','guanyu','horse','slash'],
+    ['zhugeliang','luchengHills','archer-1','cross','arrows'],
+    ['zhugeliang','strawBoats','zhugeliang','commandShip','gust'],
+  ]){
+    const kit=find(book,id,officer);
+    assert.deepEqual([kit.weapon,kit.effect],[weapon,effect],[book,id,officer].join('/'));
+  }
+  assert.equal(find('guanyu','baimaYan','guanyu').label,'관우의 장병도');
+  assert.equal(find('zhugeliang','luchengHills','zhugeliang').label,'지휘 부채');
+});
+
+test('28묶음은 지휘하는 군대에 맞는 옷을 입고 책사는 천옷을 입는다',()=>{
+  function profile(book,id,officer){
+    const {unit,kit,own}=lineup(book,id).find(({unit:u})=>u.officer===officer||u.id===officer);
+    return clothing(book,unit.side,artFor(unit),own,unit.general,kit);
+  }
+  assert.equal(profile('gyeonhwon','sonsCamp','gyeonhwon').key,'wanggeon');
+  assert.equal(profile('guanyu','baimaYan','guanyu').key,'caocao');
+  assert.equal(profile('zhugeliang','upriver','zhugeliang').dress,'cloth');
+  assert.equal(profile('vercingetorix','gergoviaWall','archer-1').key,'caesar');
 });

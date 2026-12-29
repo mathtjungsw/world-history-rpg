@@ -56,12 +56,18 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   const egypt=group==='nile'||group==='kush';
   // 고정 소유 코드와 별개로 흑치상지의 지휘 대상은 시대에 따라 달라진다.
   const frontier=group==='frontier' && (ally
-    ? book==='heukchi' && !['ep135x0','ep135x1'].includes(kit.chapter) ? 'lishimin' : book
+    ? book==='gyeonhwon' && side==='goryeo' ? 'wanggeon' :
+      book==='guanyu' && ['gyBaimaRide','baimaYan','yanjinBlade'].includes(kit.chapter) ? 'caocao' :
+      book==='heukchi' && !['ep135x0','ep135x1'].includes(kit.chapter) ? 'lishimin' : book
     : side==='tang'||kit.chapter==='ep135x0'?'lishimin':side==='wa'?'nobunaga':
       side==='jurchen'||['ep135Liangjing','ep135x4'].includes(kit.chapter)?'aguda':
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='scipio' ? (side==='tribe'?'vercingetorix':'hannibal') :
+    book==='gyeonhwon' ? ({goryeo:'wanggeon',silla:'gimyusin'}[side]??'gyeonhwon') :
+    book==='vercingetorix' ? (side==='rome'?'caesar':'vercingetorix') :
+    book==='guanyu'||book==='zhugeliang' ? ({wei:'caocao',lu:'lvbu',dong:'lvbu',wu:'zhouyu'}[side]??'liubei') :
     book==='richard' ? (side==='ayyubid'?'saladin':side==='cyprus'?'basilII':'richard') :
     book==='nobunaga' ? (side==='takeda'?'shingen':'nobunaga') :
     book==='liubei' ? ({wei:'caocao',lu:'lvbu',wu:'zhouyu'}[side]??'liubei') :
@@ -145,8 +151,14 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   // 반초의 서역 상대는 후대 몽골 장비를 쓰지 않고 천옷과 모자로 단순화한다.
   if(!ally && ((book==='alexander' && side==='steppe') ||
     (book==='caocao' && (side==='wuhuan'||(kit?.chapter==='neihuang' && r.type==='horsearcher'))))){dress='cloth';hat='cap';}
-  if(!ally && (((book==='caocao'||book==='liubei') && side==='yellow')||(book==='yiseonggye' && side==='redturban'))){dress='cloth';hat='band';}
-  if(!ally && book==='marius' && side==='numidia'){dress='cloth';hat='cap';}
+  if(!ally && (((book==='caocao'||book==='liubei'||book==='guanyu') && side==='yellow')||(book==='yiseonggye' && side==='redturban'))){dress='cloth';hat='band';}
+  if(!ally && (book==='marius'||book==='scipio') && side==='numidia'){dress='cloth';hat='cap';}
+  if(book==='scipio' && (r.type==='horsearcher'||weapon==='sling')){dress='cloth';hat='band';}
+  if(book==='zhugeliang' && !ally && side==='nanzhong'){
+    // 소설 재현의 등갑병은 일반 남중 군사와 구별한다.
+    dress=kit?.chapter==='rattanArmor'?'quilt':'cloth';hat='band';
+  }
+  if(book==='gyeonhwon' && !ally && (side==='bandit'||side==='warlord')){dress='cloth';hat='band';}
   if(!ally && (book==='banchao'||book==='weiqing')){dress='cloth';hat='cap';}
   if(!ally && book==='jagiello' && side==='trakai')hat='cap';
   if(!ally && book==='jagiello' && side==='volhyn')dress='scale';
@@ -555,6 +567,48 @@ function cog(r,p,d,a,i,m){
   return canvas;
 }
 
+// 물에 잠긴 병사의 위치를 게임에서 뗏목으로 표시한다. 쾌선의 사거리와 이동은 유지한다.
+function raft(p,d,a,i,m){
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=128;
+  const c=canvas.getContext('2d'),{line,oval,rod,poly,dot}=pen(c);
+  if(d===6){c.translate(128,0);c.scale(-1,1);}
+  if(a===5)c.globalAlpha=1-i*.115;
+  const step=a===1?Math.round(3*Math.sin(i*Math.PI/4)):0;
+  c.translate(m.lean||0,step+(m.bob||0));
+  for(let x=14;x<=106;x+=16){
+    const y=101+Math.round(3*Math.sin(x+step));
+    oval('#59a2bd',x,y,11,3);line('#d5f6e7',x-7,y,x+3,y,2);
+  }
+  for(let n=0;n<5;n++){
+    const y=75+n*7,x=29-n*3;
+    rod(x,y,x+77,y-6,9,n%2?'#a46938':'#774431');
+    line('#e9b672',x,y-2,x+77,y-8,2);
+    oval(ink,x,y,5,5);oval('#db9653',x,y,4,3);dot(wood,x-2,y-1,3,2);
+  }
+  for(const x of [32,83]){
+    rod(x+13,70,x,103,5,wood);
+    for(let n=0;n<5;n++)line('#edd083',x+10-n*3,72+n*7,x+15-n*3,74+n*7,2);
+  }
+  for(const [x,y] of [[41,72],[69,83]]){
+    const [dark,base,light]=p.cloth;
+    poly(ink,[x-12,y-23],[x+9,y-22],[x+14,y],[x-12,y+3]);
+    poly(base,[x-10,y-21],[x+8,y-20],[x+10,y-2],[x-10,y]);
+    line(light,x-8,y-19,x+7,y-9,3);line(dark,x-10,y-5,x+10,y-6,4);
+    oval(ink,x,y-29,10,10);oval(p.skin[1],x+1,y-28,8,7);dot(ink,x+4,y-30,2,3);
+    oval('#3d3d51',x,y-35,11,7);line('#9c9bae',x-6,y-39,x+4,y-38,2);
+    line(light,x-10,y-33,x+11,y-34,2);
+  }
+  rod(42+step,63,19+step,105,4,wood);
+  const x=92+(m.reach||0)*6,y=65;
+  rod(78,66,x,y,6,p.cloth[1]);oval(p.skin[1],x,y,4);
+  for(const h of [-1,1]){
+    rod(x,y,x-6,y+h*18,3);line(shine,x-6,y+h*18,x-19,y,2);
+  }
+  if(!m.release)rod(x-18,y,x+14,y,2);
+  return canvas;
+}
+
 export function periodFrame(r,p,d,a,i){
   const mounted=p.weapon!=='scout' && ['cavalry','horsearcher'].includes(r.type);
   const m=pose(a,i,mounted?1:0);
@@ -563,6 +617,7 @@ export function periodFrame(r,p,d,a,i){
   if(r.afloat && ['panok','turtle','atake','seki','commandShip','aidShip','quinquereme'].includes(p.weapon)){
     return vehicle({...r,standard:p.cloth[1],sailBand:p.cloth[1]},d,a,i,m);
   }
+  if(p.weapon==='raft')return raft(p,d,a,i,m);
   if(p.weapon==='canoe')return canoe(p,d,a,i,m);
   if(p.weapon==='cog')return cog(r,p,d,a,i,m);
   if(p.weapon==='towerShip'){
@@ -605,6 +660,21 @@ export function periodFrame(r,p,d,a,i){
   }
   if(mounted)return soldier(r,d,a,i,m,style=>{
     style.heavy=p.group!=='line' && (['heavy','gaema','tiger'].includes(r.id)||p.dress==='plate');
+    if(p.weapon==='javelin'){
+      style.weapon=(c,x,y)=>{
+        const {rod,poly,oval,line}=pen(c);
+        const u=x+17+(m.reach||0)*19-(m.windup||0)*17,v=y+2-(m.windup||0)*10;
+        rod(x-12,y+10,x-9,y+22,8,p.body[1]);
+        rod(x-9,y+22,x+12,y+26,5,p.skin[1]);
+        rod(x+9,y+9,u,v,7,p.body[1]);
+        if(!m.release){
+          rod(u-29,v+9,u+22,v-6,3);
+          poly(p.metal[1],[u+18,v-9],[u+29,v-8],[u+20,v-3]);
+          line(shine,u+19,v-8,u+26,v-8,2);
+        }
+        oval(ink,u,v,5);oval(p.skin[1],u,v,4);
+      };
+    }
     if(['sabre','cuirass','lance','horse'].includes(p.weapon)){
       style.weapon=(c,x,y)=>{
         const {line,rod,oval}=pen(c);

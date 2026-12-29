@@ -1,3 +1,5 @@
+import { mission, prepareMissions } from './campaigns/group28-missions.js';
+import { adapted } from './stories/lines.js';
 import { at } from './battles/army.js';
 import { geochang, jomul925, lastPass, oddTrick, ungjinMarch } from './battles/gyeonhwon/kingdom.js';
 import { acrossTheRiver, beforeCamp, geumsanEscape, seaToNorth, sonsCamp, tanryeong } from './battles/gyeonhwon/late.js';
@@ -30,10 +32,25 @@ export const steps = [
   { id: 'sahwajinRetreat', name: '사화진에서 돌아가는 길', battle: at(sahwajinRetreat, 13, 16.5) },
   { id: 'ilseon', name: '일선군', battle: at(ilseon, 15, 15.25) },
   { id: 'tenForts', name: '강가의 열 성', battle: at(tenForts, 17, 20.5) },
-  { id: 'geumseongSiege', name: '금성의 열흘', battle: at(geumseongSiege, 21, 19.25, 'neungae yonggae jihwon bogae hungyeom gimchong sangdal choipil jonghun sogae') },
+  ...mission('ghMokpo','목포에 가로놓은 배','burningSea','strait','hold','궁예의 수군','선단 지휘선',[
+    adapted(null,'뱃전을 맞댄 배들 사이로 강물이 빠르게 흘렀다. 건너편 배에서 손짓으로 노 젓는 박자를 맞췄다.',{scene:'mokpoStream'}),
+    adapted('neungae','틈을 좁히면 적이 못 지나갑니다. 그런데 물살까지는 막을 수 없습니다.'),
+    adapted('gyeonhwon','노를 저을 틈부터 남겨라. 배를 묶어 세운들 누가 물을 붙들겠느냐.'),
+  ],'목포 물길을 지키며 적의 선봉을 버텨 내라.'),
   { id: 'burningSea', name: '덕진포, 불타는 바다', battle: at(burningSea, 23, 21, 'hungyeom choigyeon jihwon jonghun gimchong bogae sogae sangdal choipil') },
   { id: 'smallBoat', name: '작은 배 한 척', lines: smallBoat },
+  { id: 'geumseongSiege', name: '금성의 열흘', battle: at(geumseongSiege, 21, 19.25, 'neungae yonggae jihwon bogae hungyeom gimchong sangdal choipil jonghun sogae') },
+  ...mission('ghNajuRear','나주 성밖의 물러날 길','geumseongSiege','river','hold','궁예의 구원군','강변 선봉',[
+    adapted(null,'성 안을 보고 늘어섰던 병사들이 하나씩 뒤를 돌아보았다. 강가에서 들리는 북소리가 가까워졌다.',{scene:'burnedShore'}),
+    adapted('neungae','건너편에서 온 군사들이 길을 끊으려 합니다.'),
+    adapted('gyeonhwon','저 성에선 우리가 도망치는 꼴이 다 보이겠지. 그래도 맨 뒤 사람까지 이 길로 나간다.'),
+  ],'퇴로를 확보하도록 강가에서 적을 저지하라.'),
   { id: 'daeya916', name: '두 번째 대야성', battle: at(daeya916, 24, 23.75, 'neungae yonggae choipil jonghun hungyeom gimchong sangdal jihwon bogae sogae') },
+  ...mission('ghGusa','구사의 첫 공방','daeya916','fort','beat','신라군','구사 수비대',[
+    adapted(null,'대야성에서 돌아서는 길에 구사로 향하는 군사들이 줄을 바꾸었다. 앞서 걸어간 짚신 자국 위로 비가 내렸다.',{scene:'borderRoad'}),
+    adapted('hungyeom','병사들이 길을 잘못 들었느냐고 묻습니다. 돌아가는 길은 반대라고요.'),
+    adapted('gyeonhwon','돌아서서 제일 뒤의 병사에게도 목적지를 말해 주게. 우리는 구사로 간다.'),
+  ],'성벽 앞 수비대의 저항을 꺾어라.'),
   { id: 'congratulation', name: '천 리를 간 축하', lines: congratulation },
   { id: 'fathersGate', name: '북쪽으로 간 아버지', lines: fathersGate },
   { id: 'peacockFan', name: '부채와 화살', lines: peacockFan },
@@ -41,7 +58,17 @@ export const steps = [
   { id: 'gusa', name: '구사의 산성', battle: at(gusa, 27, 24.5, 'hungyeom choipil jonghun yeonggyu sangdal singeom yanggeom chuheojo gimhwon gwanheun gongjik') },
   { id: 'jinrye', name: '진례성 앞에서', battle: at(jinrye, 28, 27, 'hungyeom singeom choipil jonghun yanggeom chuheojo gimhwon gwanheun yeonggyu gongjik') },
   { id: 'horseSent', name: '절영도의 푸른 말', lines: horseSent },
+  ...mission('ghBak','박수경과의 첫 대치','oddTrick','grove','hold','고려군','박수경의 선봉',[
+    adapted(null,'고려 쪽 진영에서 말들이 나무 사이로 움직였다. 나무에 가렸던 그림자가 한꺼번에 길을 덮었다.',{scene:'borderRoad'}),
+    adapted('choipil','숲 너머에 또 있는지 알 길이 없사옵니다.'),
+    adapted('gyeonhwon','우리가 얼마나 되는지도 저쪽에선 모르겠군. 저들이 발을 뺄 때까지 깃발을 세워라.'),
+  ],'숲 앞의 대열을 지키고 기습을 경계하라.'),
   { id: 'oddTrick', name: '박수경의 기이한 꾀', battle: at(oddTrick, 30, 29.75, 'hungyeom yanggeom gimhwon gwanheun singeom choipil jonghun chuheojo yeonggyu gongjik') },
+  ...mission('ghJomul','조물군에 닿은 기병','jomul925','plain','pair','고려군','고려 중군',[
+    adapted(null,'말들이 물을 먹는 동안 언덕 위에서 적의 깃발을 세었다. 고려군이 여러 갈래로 벌어져 나왔다.',{scene:'borderRoad'}),
+    adapted('singeom','뒤의 군사들까지 기다리면 저쪽도 모두 모일 겁니다.'),
+    adapted('gyeonhwon','지금 건너온 말들로 먼저 저 대열을 갈라야겠다. 뒤의 사람들은 우리가 지나간 길로 오라 해라.'),
+  ],'선봉과 중군을 갈라 놓고 격파하라.'),
   { id: 'jomul925', name: '조물성, 두 임금이 맞서다', battle: at(jomul925, 31, 27, 'hungyeom choipil jonghun chuheojo gimhwon singeom yanggeom gwanheun yeonggyu gongjik') },
   { id: 'hostages', name: '두 볼모', lines: hostages },
   { id: 'geochang', name: '겨울의 거창', battle: at(geochang, 32, 30, 'sangdal hungyeom choipil jonghun singeom yanggeom chuheojo gimhwon yeonggyu gongjik') },
@@ -54,6 +81,11 @@ export const steps = [
   { id: 'goulbu', name: '서라벌의 문턱, 고울부', battle: at(goulbu, 38, 37.75, 'hungyeom choipil jonghun gongjik singeom yanggeom gimhwon gwanheun yeonggyu geumgang') },
   { id: 'poseokDay', name: '포석정의 그날', lines: poseokDay },
   { id: 'lionSeat', name: '보살의 자리 밑 아이', lines: lionSeat },
+  ...mission('ghGongsan','동수 길목의 기병','gongsanNet','gorge','hold','고려군','고려 선발대',[
+    adapted(null,'경주에서 돌아오던 군대 앞에 말발굽 자국이 어지러웠다. 산등성이 너머에서 한 번씩 창끝이 번득였다.',{scene:'dongsuDusk'}),
+    adapted('sangdal','앞길을 막으러 온 기병입니다. 이 좁은 곳에서 한꺼번에 방향을 바꿀 수 없습니다.'),
+    adapted('gyeonhwon','뒤에 알리게. 먼저 온 우리가 길목을 붙들고 있을 테니 산 아래로 돌아가라고.'),
+  ],'동수의 길목을 내주지 말고 본대를 기다려라.'),
   { id: 'gongsanNet', name: '공산의 그물', battle: at(gongsanNet, 40, 40.25) },
   { id: 'mirisa', name: '미리사 앞의 김락', battle: at(mirisa, 42, 41.25, 'sangdal hungyeom jonghun geumgang singeom yanggeom choipil gwanheun yeonggyu gongjik') },
   { id: 'dongsuDusk', name: '동수의 저녁', lines: dongsuDusk },
@@ -93,3 +125,4 @@ export const steps = [
   { id: 'yellowTemple', name: '황산의 절', lines: yellowTemple },
   { id: 'twoVerdicts', name: '두 가지 붓', lines: twoVerdicts },
 ];
+prepareMissions(steps);

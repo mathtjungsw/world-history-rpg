@@ -541,7 +541,7 @@ export const chronicles = [
     place: '탁군, 하비, 백마, 다섯 관문, 형주, 번성, 맥성',
     about: '조조의 후대를 뿌리치고 옛 주인에게 돌아간, 의리로 이름난 유비의 맹장.',
     side: 'shu',
-    note: '고향을 떠난 사람이 유비를 만나 술이 식기 전에 돌아오고, 만 군사 속에서 안량을 베고, 다섯 관문을 지나 형제에게 돌아가는 이야기. 번성을 물에 잠기게 한 뒤 맥성에 이르기까지, 『삼국지』의 관우와 『삼국지연의』의 관우를 갈라서 보여 준다. 유비 편의 싸움 열한 개를 관우의 자리에서 다시 만난다',
+    note: '포위하던 하비를 지키게 된 관우가 백마에서 공을 세우고 유비에게 돌아간다. 한수의 큰물과 맥성의 마지막 길까지 따라가며, 술잔과 다섯 관문은 소설과 비교해 읽고 완독 뒤 재현할 수 있다.',
     saveKey: 'yeoljeon-guanyu',
     steps: guanyuSteps,
   },
@@ -1664,13 +1664,15 @@ for (const book of chronicles) {
   // 기존 전장의 강과 성문을 적용한 뒤 분리해야 진행 중인 전투도 같은 지도에서 이어진다.
   separateReenactments(book);
   applyCampaignLevels(book);
+  // 과거에 제갈량 본편으로 저장한 전장은 분리 후에도 당시 병력과 개정 전 병력을 함께 유지한다.
+  if (book.id==='zhugeliang' && book.exercises?.length) applyCampaignLevels({...book,steps:book.exercises});
   attachHistory(book);
   if (book.steps) {
     installRoutes(book);
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
-    // 25~27·32묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    // 25~28·32묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }
