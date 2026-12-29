@@ -46,6 +46,7 @@ const foeDress = {
   shershah:{tribe:['shershah','leather','band'],india:['shershah','cotton','band'],rajput:['shershah','scale','cone'],babur:['akbar','mail','cone']},
   sonniali:{mossi:['sundiata','cloth','cap'],hillfolk:['sundiata','cloth','band'],diaghan:['sundiata','quilt','cap'],dogon:['sundiata','leather','band'],tuareg:['yusuf','linen','wrap'],jenne:['sonniali','linen','cap'],mali:['sundiata','quilt','band'],fula:['askia','cloth','brim'],kita:['sonniali','cotton','cap']},
   svyatoslav:{khazar:['kultegin','scale','cap'],alania:['kultegin','leather','cap'],vyatich:['svyatoslav','cloth','band'],preslav:['svyatoslav','leather','cone'],pecheneg:['kultegin','cloth','cap'],romaioi:['basilII','scale','cone']},
+  jaume:{ricos:['jaume','mail','brim'],urgell:['jaume','quilt','cone'],empuries:['jaume','leather','cone'],mayurqa:['abdrahman','cloth','wrap'],balansiya:['abdrahman','quilt','wrap'],xateba:['abdrahman','linen','cap'],azraq:['yusuf','leather','wrap'],mursiya:['abdrahman','scale','wrap']},
   charlesbold:{ghent:['charlesbold','quilt','brim'],louisxi:['guesclin','plate','visor'],liege:['charlesbold','cloth','cap'],gelre:['charlesbold','mail','brim'],rheinland:['charlesbold','mail','cone'],lorraine:['charlesbold','leather','cone'],swiss:['charlesbold','quilt','cap']},
 };
 const traditionKey = {expedition:'cortesC5',mexico:'itzcoatl',maya:'itzcoatl',andes:'pachacuti',mapuche:'lautaro',kush:'piye'};
@@ -121,7 +122,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='jebe' && /^ep166(?:Wusha|x0|x1|Second)$/.test(kit.chapter) ? 'aguda' :
     book==='jebe' && /^ep166(?:Winter|x4|x5)$/.test(kit.chapter) ? 'richard' :
     book==='jebe' && /^ep166(?:Zava|x3|Amol|Maragha|Hamadan|Ardabil|Ganja|Shamakhi)$/.test(kit.chapter) ? 'saladin' : null);
-  const foe=!ally && !kit && foeDress[book]?.[side];
+  const foe=!ally && (!kit || group==='frontier') && foeDress[book]?.[side];
   const key=foe?.[0] || opponent || frontier || (group==='regional' ? ({mamluk:'baibars',maratha:'shivaji',mysore:'tipu'}[side]??'suleiman')
     : traditionKey[group]??(ally||kit ? book : book==='ismail' && side==='steppe' ? 'uzunAq' : book==='shershah' && side==='portugal' ? 'cortesC5' : book==='tuobatao' ? ({rouran:'genghis',helian:'genghis',yan:'liuyu',juqu:'liuyu',beifu:'liuyu'}[side]??bySide[side]??book) : book==='licunxu' ? ({houliang:'guoziyi',dayan:'guoziyi',khitan:'xiuge'}[side]??book) : bySide[side]??book));
   const row = lookup.get(key);
