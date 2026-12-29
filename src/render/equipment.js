@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
   eulji:'frontier', ganggamchan:'frontier', suleiman:'frontier', belisarius:'frontier',
   hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
@@ -41,6 +42,7 @@ const campaigns = {
   garibaldi:'line', samori:'rifle', menelikII:'rifle', tipu:'mysore',
 };
 const labels = {
+  lion:'수사자', lioness:'암사자',
   bronze:'청동 날과 가죽 방패', bow:'활과 화살통', chariot:'두 필이 끄는 전차와 활',
   scout:'도보 정찰병의 짧은 창', spear:'창과 방패', horse:'기마 정찰병의 창', pike:'긴 창',
   mac:'흑요석 날을 끼운 목검', club:'목제 곤봉', mace:'곤봉과 직물 장식', sling:'돌팔매와 투석구',
@@ -57,6 +59,7 @@ const labels = {
   healer:'구호용 약낭', strategist:'지휘봉과 문서', wild:'야생 코끼리', elephant:'전투 코끼리와 기수',
 };
 const effects = {
+  lion:'ram',lioness:'slash',
   elephant:'ram', scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
   square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', raft:'arrows', canoe:'arrows', pike:'thrust',
   trireme:'ram', galley:'arrows', towerShip:'arrows',
@@ -90,7 +93,7 @@ function arm(book,step,u,group,own,hero) {
     // 한수 범람 때 방덕은 작은 배를 탔다. 적의 선박 분류와 능력치는 저장 그대로 유지한다.
     // 『삼국지』 권18 방덕전 https://zh.wikisource.org/wiki/三國志/卷18
     if(book==='guanyu' && step==='sevenArmies' && !own)return officer==='pangde'?'cutter':'raft';
-    if(['nobunaga','liubei','richard','gyeonhwon','guanyu','zhugeliang','gwanggaeto','gimyusin','tranhungdao'].includes(book)){
+    if(['nobunaga','liubei','richard','gyeonhwon','guanyu','zhugeliang','gwanggaeto','gimyusin','tranhungdao','zhuyuanzhang'].includes(book)){
       if(type==='strategist')return 'commandShip';
       if(type==='healer')return 'aidShip';
       if(book==='nobunaga')return type==='atake'?'atake':'seki';
@@ -118,6 +121,7 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
+  if(book==='ashurbanipal' && side==='lion')return officer==='blackMane'||type==='cavalry'?'lion':'lioness';
   if(['naresuan','pyrrhus','nader','hannibal','alexander','genghis','caesar','scipio','zhugeliang','timur','babur','tranhungdao'].includes(book) && type==='elephant')return 'elephant';
   if(type==='healer'||type==='strategist'||type==='chariot')return type;
   if(type==='cannon')return officer==='mercerC'?'horseGun':'fieldGun';
@@ -215,7 +219,8 @@ function arm(book,step,u,group,own,hero) {
 export function equipment(campaign,step,u,own){
   const hero=kits.get(u.officer);
   // 고정 동료와 상대 장수는 아직 개별 장비표가 없어도 같은 시대의 장비를 쓴다.
-  const companion=campaign==='hashiba' && u.officer==='ieyasu' ||
+  const companion=campaign==='zhuyuanzhang' && own && u.officer==='xuda' ||
+    campaign==='hashiba' && u.officer==='ieyasu' ||
     campaign==='eulji' && own && u.officer==='gangisik' ||
     campaign==='nobunaga' && own && ['hashiba','ieyasu'].includes(u.officer) ||
     campaign==='liubei' && own && ['guanyu','zhugeliang'].includes(u.officer) ||
@@ -241,6 +246,13 @@ export function equipment(campaign,step,u,own){
   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
   const label=victory?'기함 빅토리호 · 전열함':
+    book==='zhuyuanzhang' && weapon==='chariot' ? '매화문의 수레 부대' :
+    book==='zhuyuanzhang' && weapon==='towerShip' ? '높은 갑판을 둔 전선' :
+    book==='zhuyuanzhang' && weapon==='cutter' ? '노를 젓는 쾌선' :
+    book==='ashurbanipal' && weapon==='chariot' ? '말이 끄는 전차와 활' :
+    book==='ashurbanipal' && weapon==='strategist' ? '지휘봉과 점토판' :
+    book==='sundiata' && u.officer==='sundiata' && step==='kirinaArrow' && weapon==='bow' ? '발톱 화살 · 전승' :
+    book==='pachacuti' && weapon==='strategist' ? '지휘봉과 키푸' :
     book==='nelson' && weapon==='gunboat' ? '무장 보트' :
     book==='nelson' && weapon==='musket' ? '장총' :
     book==='nelson' && weapon==='aidShip' ? '함상 구호' :

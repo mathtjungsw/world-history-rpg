@@ -1,3 +1,4 @@
+import { thirtyThirdOutcomes } from './group33.js';
 import { thirtyFirstOutcomes } from './group31.js';
 import { thirtiethOutcomes } from './group30.js';
 import { twentyNinthOutcomes } from './group29.js';
@@ -72,6 +73,6 @@ export const outcomes = {
   ...twentyFifthOutcomes,
   ...twentySixthOutcomes,
   ...twentyEighthOutcomes,
-  ...twentyNinthOutcomes,...thirtiethOutcomes,...thirtyFirstOutcomes,
+  ...twentyNinthOutcomes,...thirtiethOutcomes,...thirtyFirstOutcomes,...thirtyThirdOutcomes,
   ...twentySeventhOutcomes,
 };

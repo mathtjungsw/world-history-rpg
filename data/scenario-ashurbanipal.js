@@ -6,8 +6,8 @@ import { izirtuWalls, karbanitiField, nightCamp, reedLions, thebesRoad, tyreEart
 import { babylonGate, shapiBel, tilTuba, undashiRevenge, urtakuSwarm } from './battles/ashurbanipal/elam.js';
 import { bitImbi, hukkurinaPeak, ididaTorrent, kurasitiWells, susaLast } from './battles/ashurbanipal/last.js';
 
-// 아슈르바니팔 편의 순서. 연대기가 왕이 이끌었다고 적은 싸움과 사자 사냥만 전투로 만들었다.
-// 실제로는 장군이 이끈 싸움이 많았을 것이라는 점은 첫 이야기와 아르벨라의 기도에서 밝힌다.
+// 바빌론·수사에서는 직접 관여설과 궁정 지시설을 함께 소개한다.
+// 사냥과 파견 전장은 재현으로 보존하기 위해 원래 전장 ID와 편성을 둔다.
 export const steps = [
   { id: 'tabletOpening', name: '점토판의 첫 줄', lines: tabletOpening },
   { id: 'scribePrince', name: '글 읽는 왕자', lines: scribePrince },

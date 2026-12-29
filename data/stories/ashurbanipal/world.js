@@ -64,6 +64,7 @@ export const yokedKings = [
       { text: '“조용하구나.”', reply: [X('nabuSharUsur', '예. 너무 조용합니다.')] },
     ],
   }),
+  X(null, '수레가 멎자 바퀴 자국만 돌 사이에 길게 남았다.'),
 ];
 
 export const worldLibrary = [
@@ -77,6 +78,7 @@ export const worldLibrary = [
       { text: '말없이 다음 판을 집는다', reply: [X('nabuAhheEriba', '여섯 번째 판은 깨져 있습니다. 이 줄에는 ‘새로 깨짐’이라고 적어 두었습니다.')] },
     ],
   }),
+  X(null, '한 서기가 깨진 데를 비워 두었다. 모르는 글자를 제 손으로 채워 넣지 않는 것도 그가 배운 기술이었다.'),
 ];
 
 export const stoneLioness = [
@@ -94,7 +96,7 @@ export const nightLament = [
   D('ashurbanipal', '신이여, 신을 두려워하지 않는 자에게나 이런 벌을 주소서. 언제까지 저를 이렇게 대하시렵니까? 당신의 빛을 보게 하소서.'),
   X('libbaliSharrat', '밤마다 형님 이름을 부르셨습니다.'),
   X('ashurbanipal', '……연대기에는 적지 마라.'),
-  record('니푸르의 문서', null, '아슈르바니팔의 이름으로 날짜를 적은 마지막 문서는 기원전 631년의 것이다. 왕이 언제 어떻게 세상을 떠났는지는 아무 데도 적혀 있지 않다.'),
+  record('니푸르의 문서', null, '기원전 631년에도 아슈르바니팔의 이름으로 날짜를 적은 문서가 남았다. 왕이 세상을 떠난 정확한 날은 알기 어렵다.'),
 ];
 
 export const tabletClosing = [

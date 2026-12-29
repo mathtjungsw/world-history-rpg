@@ -1,3 +1,6 @@
+import { dispatched as charlemagne33 } from '../history/group33-charlemagne.js';
+import { dispatched as sundiata33 } from '../history/group33-sundiata.js';
+import { dispatched as ashurbanipal33 } from '../history/group33-ashurbanipal.js';
 import { dispatched as timur31 } from '../history/group31-timur.js';
 import { dispatched as tranhungdao31 } from '../history/group31-tranhungdao.js';
 import { dispatched as babur31 } from '../history/group31-babur.js';
@@ -33,9 +36,10 @@ import { dispatched as liubei27 } from '../history/group27-liubei.js';
 import { dispatched as wellington27 } from '../history/group27-wellington.js';
 import { dispatched as richard27 } from '../history/group27-richard.js';
 const replays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,['가상 재현',s.name,s.lines]]));
-const booksOfFiction = new Set(['daxingBlade','warmWine','hulaoGate','chezhouGate','snowWangzhong','yanjinBlade','donglingPass','luoyangArrow','templeAmbush','stationFire','yellowFerry','threeDrums','huarongBlade','changshaGate','threeRebels','firstCatch','lushuiNight','wineCamp','cartPit','earthBags','flyingKnives','beastKing','rattanArmor','jiangweiTrap','ironCarts','eightGates','stormValley']);
+const booksOfFiction = new Set(['twoEmperors','daxingBlade','warmWine','hulaoGate','chezhouGate','snowWangzhong','yanjinBlade','donglingPass','luoyangArrow','templeAmbush','stationFire','yellowFerry','threeDrums','huarongBlade','changshaGate','threeRebels','firstCatch','lushuiNight','wineCamp','cartPit','earthBags','flyingKnives','beastKing','rattanArmor','jiangweiTrap','ironCarts','eightGates','stormValley']);
 const novelReplays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,[booksOfFiction.has(id)?'소설 재현':'가상 재현',s.name,s.lines]]));
 const accounts = {
+  charlemagne:novelReplays(charlemagne33), sundiata:replays(sundiata33), ashurbanipal:replays(ashurbanipal33),
   timur:replays(timur31), tranhungdao:replays(tranhungdao31), babur:replays(babur31), hashiba:replays(hashiba31),
   eulji:replays(eulji30), ganggamchan:replays(ganggamchan30), suleiman:replays(suleiman30), belisarius:replays(belisarius30),
   hanxin:replays(hanxin29), gwanggaeto:replays(gwanggaeto29),

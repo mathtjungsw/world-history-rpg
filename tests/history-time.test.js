@@ -71,6 +71,15 @@ test('사건 자료는 실제 단계에만 붙고 출처·연도와 가정용 �
     for (const step of b.steps.filter(s=>s.history)) {
       const year = step.history[0] ?? eventInfo(b,step).assumedYear;
       if (!year) continue;
+      // 기존 장 순서를 유지하며 테베 원정 뒤 엘람 전선으로 시점을 돌리는 명시적 회상이다.
+      if (id==='ashurbanipal' && step.id==='urtakuSwarm') {
+        assert.equal(last,-663);
+        assert.equal(year,-664);
+        assert.match(step.history[1],/^회상 · 기원전 664년/);
+        assert.ok(step.lines && !step.battle);
+        assert.equal(eventInfo(b,step).age,'약 21세 (추정)');
+        continue;
+      }
       assert.ok(year >= last,id+'/'+step.id+' 연대 역전');
       last = year;
     }
@@ -83,9 +92,9 @@ test('사건 자료는 실제 단계에만 붙고 출처·연도와 가정용 �
       assert.equal(new URL(url).protocol,'https:',label);
       if (year !== null) {
         assert.ok(Number.isInteger(year) && year !== 0,label);
-        const commemorations={'ganggamchan/windNotWater':1046,'bolivar/homeAgain':1842,'nelson/homeward':1806};
+        const commemorations={'ganggamchan/windNotWater':1046,'bolivar/homeAgain':1842,'nelson/homeward':1806,'charlemagne/threeKingdoms':843,'ashurbanipal/tabletClosing':-612};
         if(Object.hasOwn(commemorations,label)){
-          // 공신각 기록, 유해의 귀향, 넬슨의 장례에는 사건 연도만 남긴다.
+          // 사후 장례와 기념, 베르됭 조약, 니네베 함락에는 사건 연도만 남긴다.
           assert.equal(year,commemorations[label]);
           assert.ok(step.lines && !step.battle && year>b.life[1],label);
           assert.equal(ageAt(b,year),'',label);

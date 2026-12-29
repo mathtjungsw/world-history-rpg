@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) · [25묶음](history-group25.md) · [26묶음](history-group26.md) · [27묶음](history-group27.md) · [28묶음](history-group28.md) · [29묶음](history-group29.md) · [30묶음](history-group30.md) · [31묶음](history-group31.md) 총 153편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~31묶음을 마쳤다. 다음은 33묶음 44~48편 카롤루스 대제·주원장·순디아타 케이타·파차쿠티·아슈르바니팔이다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) · [25묶음](history-group25.md) · [26묶음](history-group26.md) · [27묶음](history-group27.md) · [28묶음](history-group28.md) · [29묶음](history-group29.md) · [30묶음](history-group30.md) · [31묶음](history-group31.md) · [33묶음](history-group33.md) 총 158편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~31묶음과 33묶음을 마쳤다. 다음은 34묶음 49~52편 자야바르만 7세·샤푸르 1세·악비·수보로프다.
 
 ## 133~182편
 
@@ -222,11 +222,11 @@
 |32|41|관중|5|완료|완료|완료|완료|[사건표](guanyiwu.md) · [적용·검증](history-group32.md)|
 |32|42|키루스 2세|9|완료|완료|완료|완료|[사건표](cyrus.md) · [적용·검증](history-group32.md)|
 |32|43|찬드라굽타|7|완료|완료|완료|완료|[사건표](chandragupta.md) · [적용·검증](history-group32.md)|
-|33|44|카롤루스 대제|15|대기|대기|대기|대기||
-|33|45|주원장|21|대기|대기|대기|대기||
-|33|46|순디아타 케이타|10|대기|대기|대기|대기||
-|33|47|파차쿠티|16|대기|대기|대기|대기|[H12 장비](history-h12-america-nile.md)|
-|33|48|아슈르바니팔|16|대기|대기|대기|대기||
+|33|44|카롤루스 대제|13|완료|완료|완료|완료|[사건표](charlemagne.md) · [적용·검증](history-group33.md)|
+|33|45|주원장|30|완료|완료|완료|완료|[사건표](zhuyuanzhang.md) · [적용·검증](history-group33.md)|
+|33|46|순디아타 케이타|3|완료|완료|완료|완료|[사건표](sundiata.md) · [적용·검증](history-group33.md)|
+|33|47|파차쿠티|19|완료|완료|완료|완료|[사건표](pachacuti.md) · [적용·검증](history-group33.md) · [H12 장비](history-h12-america-nile.md)|
+|33|48|아슈르바니팔|2|완료|완료|완료|완료|[사건표](ashurbanipal.md) · [적용·검증](history-group33.md)|
 |34|49|자야바르만 7세|7|대기|대기|대기|대기||
 |34|50|샤푸르 1세|17|대기|대기|대기|대기||
 |34|51|악비|38|대기|대기|대기|대기|[H14 전술](history-h14-events.md) · [모의전](history-h14.md)|

@@ -8,6 +8,21 @@ const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
+  ['charlemagne','카롤루스 대제','karling',[
+    ['보급관','fulrad',standIn],['길잡이','martinDeacon',standIn],['기병대장','bernard',only('paviaSiege')],
+  ]],
+  ['zhuyuanzhang','주원장','ming',[
+    ['군량 담당관','mashi',standIn],['화주 부장','dengyu',except('hezhou')],
+  ]],
+  ['sundiata','순디아타','mali',[
+    ['만딩 호위장','kolonkan',standIn],['연합군 전령','nanaTriban',standIn],
+  ]],
+  ['pachacuti','파차쿠티','inca',[
+    ['산길 부장','lloqueYupanqui',except('sorasField vilcasRock')],['고개 수비장','tupacUasco',except('vilcasRock')],
+  ]],
+  ['ashurbanipal','아슈르바니팔','ashur',[
+    ['야전 서기관','balasiA',standIn],['왕실 연락관','adadShum',standIn],['전장 의원','uradNanaya',standIn],
+  ]],
   ['timur','티무르','timur',[
     ['천막 수비장','sarayMulk',standIn],['후방 호위장','aljaiT',standIn],['야전 의원','fazlullahT',standIn],
     ['군기 담당관','barakaS',only('kunduzcha')],['전위 지휘관','pirMuhammadJ',except('gangesDay')],['강변 지휘관','sulaymanShahT',except('gangesDay')],

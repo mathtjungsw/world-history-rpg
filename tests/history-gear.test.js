@@ -15,8 +15,9 @@ const books=new Map(chronicles.map(b=>[b.id,b]));
 const group28=['scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang'];
 const group30=['eulji','ganggamchan','bolivar','suleiman','belisarius'];
 const group31=['timur','tranhungdao','babur','hashiba','nelson'];
-const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30,group31);
-const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
+const group33=['charlemagne','zhuyuanzhang','sundiata','pachacuti','ashurbanipal'];
+const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30,group31,group33);
+const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington thutmose suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
 function lineup(book,chapter){
   const entry=books.get(book);
   const d=[...entry.steps,...(entry.exercises??[])].find(s=>s.id===chapter&&s.battle).battle;
@@ -33,7 +34,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('98편 본편 2491개 임무와 28~31묶음 재현 96개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('102편 본편 2542개 임무와 28~31·33묶음 재현 124개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0,replays=0;
   for(const book of campaigns)for(const step of [...books.get(book).steps,...(recent.includes(book)?books.get(book).exercises??[]:[])]){
     const {id,battle}=step;
@@ -53,8 +54,22 @@ test('98편 본편 2491개 임무와 28~31묶음 재현 96개에서 초기 부�
     }
     if(books.get(book).exercises?.includes(step))replays++;else battles++;
   }
-  assert.equal(battles,2491);
-  assert.equal(replays,96);
+  assert.equal(new Set(campaigns).size,102);
+  assert.equal(battles,2542);
+  assert.equal(replays,124);
+});
+
+test('33묶음의 아바르 궁기병과 프랑크 기병, 수레와 군선, 만데 활과 안데스 투석구, 아시리아 전차와 사자를 구분한다',()=>{
+  assert.equal(find('charlemagne','avarWall','soldierHorsearcher').weapon,'bow');
+  assert.equal(find('charlemagne','eresburg','charlemagne').weapon,'horse');
+  assert.match(find('zhuyuanzhang','meihuamen','soldierChariot').label,/수레/);
+  assert.equal(find('zhuyuanzhang','kanglang','zhuyuanzhang').weapon,'towerShip');
+  assert.equal(find('zhuyuanzhang','kanglang','soldierKwaeseon').weapon,'cutter');
+  assert.equal(find('sundiata','kirinaArrow','sundiata').label,'발톱 화살 · 전승');
+  assert.equal(find('pachacuti','paSocma','soldierArcher').effect,'stones');
+  assert.equal(find('ashurbanipal','babylonGate','ashurbanipal').weapon,'chariot');
+  assert.equal(find('ashurbanipal','reedLions','blackMane').weapon,'lion');
+  assert.equal(find('ashurbanipal','reedLions','soldierInfantry').weapon,'lioness');
 });
 
 test('티무르의 투석과 석궁, 바익당 군선, 파니파트 야전포, 일본 철포와 영국 전열함을 구별한다',()=>{

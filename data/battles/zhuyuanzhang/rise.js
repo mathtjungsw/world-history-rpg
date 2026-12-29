@@ -112,7 +112,7 @@ export const chuAmbush = fight('시냇가의 매복', 'yuan', `
   size: [5, 7], spots: [[3, 9], [2, 2], [2, 8], [4, 2], [4, 8]], choose: 'xuda huayun tanghe zhaodesheng mashi lishanchang feiju fengguoyong fengsheng',
   win: 'tuotuoVan', bonus: 10,
   turns: [
-    [1, [], T('경재성')(null, '원의 군대가 뒤쫓아 오자 태조는 시냇가에 군사를 숨기고 경재성에게 적을 끌어들이게 했다. 크게 이겼다.'), G('gengzaicheng')('제가 미끼입니다. 적이 시내를 건너오면 숲 양쪽에서 덮치십시오.')],
+    [1, [], T('경재성')(null, '원의 군대가 뒤쫓아 오자 태조는 시냇가에 군사를 숨기고 경재성에게 적을 끌어들이게 했다.'), G('gengzaicheng')('제가 미끼입니다. 적이 시내를 건너오면 숲 양쪽에서 덮치십시오.')],
     [3, [startle('yuan')], X('zhuyuanzhang', '지금이다. 북을 쳐라!')],
     [6, [come('infantry-1', 'infantry-2'), weaken(0.88, 'tuotuoVan')], X('tuotuoVan', '숲이 모두 붉다. 저 수건이 몇이냐?')],
   ],
@@ -158,7 +158,7 @@ export const yuxikou = sail('비가 터 준 물길', 'yuan', `
   size: [5, 7], spots: [[2, 5], [2, 3], [1, 4], [2, 6], [3, 6]], choose: 'liaoyongan liaoyongzhong zhangdesheng changyuchun xuda lishanchang mashi tanghe',
   win: 'manzihaiya', bonus: 11,
   turns: [
-    [1, [], M('zhuyuanzhang', '하늘이 나를 돕는구나!'), M(null, '갑자기 큰비가 내렸다. 물이 불어난 틈에 작은 물길로 배를 몰고 나와 욕계구에서 만자해아를 크게 깨뜨렸다.'), G('yutonghai')('저쪽 누선은 덩치가 커서 돌지를 못합니다. 빠른 배로 옆구리에 붙으십시오.')],
+    [1, [], M('zhuyuanzhang', '하늘이 나를 돕는구나!'), M(null, '갑자기 큰비가 내렸다. 물이 불어난 틈에 작은 물길로 배를 몰고 나와 욕계구의 만자해아를 공격했다.'), G('yutonghai')('저쪽 누선은 덩치가 커서 돌지를 못합니다. 빠른 배로 옆구리에 붙으십시오.')],
     [4, [come('nuseon-5', 'kwaeseon-3')], T('요영안')(null, '원의 군대는 누선을 몰아 나아가고 물러나기가 어려웠다. 요영안의 무리는 배를 나는 듯이 부렸다.')],
     [6, [weaken(0.86, 'manzihaiya')], X('manzihaiya', '저 물길은 말라 있었다. 어디로 나온 것이냐!')],
   ],

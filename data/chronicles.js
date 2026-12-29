@@ -846,7 +846,7 @@ export const chronicles = [
     place: '아헨과 작센, 파비아와 로마, 엘베강과 다뉴브강',
     about: '서유럽을 하나로 묶고 로마 황제의 관을 쓴 프랑크의 왕.',
     side: 'karling',
-    note: '서른세 해의 작센 전쟁을 줄기로 이탈리아, 엘베강, 다뉴브강까지 나아간다. 전투 열다섯 번은 카롤루스가 직접 이끈 싸움이고, 그 가운데 발리강과의 싸움은 『롤랑의 노래』에 나오는 소설이다. 페르덴에서 저지른 학살도 숨기지 않고 이야기에 담았다.',
+    note: '작센의 강가와 이탈리아의 성, 피레네 너머에서 왕이 내린 결정을 따라간다. 후위대가 무너진 뒤 왕은 무엇을 할 수 있었을까? 연대기와 『롤랑의 노래』가 전한 서로 다른 결말을 읽는다.',
     saveKey: 'yeoljeon-charlemagne',
     steps: charlemagneSteps,
   },
@@ -860,7 +860,7 @@ export const chronicles = [
     place: '호주와 저주, 장강과 응천, 파양호',
     about: '떠돌이 중에서 황제가 되어 명을 세운 홍무제.',
     side: 'ming',
-    note: '가뭄에 식구를 잃은 열일곱 살에서 시작해, 호주의 작은 부대로 장강을 건너고 파양호에서 천하의 향방을 정한다. 전투 스물한 번은 주원장이 직접 싸우거나 지휘한 싸움이다. 황제가 된 뒤 공신과 수많은 사람을 죽인 일도 숨기지 않고 이야기에 담았다.',
+    note: '기근에 식구를 잃은 소년이 호주에서 병사들을 모아 장강을 건너고 파양호에서 천하의 향방을 정한다. 마씨의 군량과 동료들의 선택, 황제가 된 뒤 그 동료들을 죽인 일까지 따라간다.',
     saveKey: 'yeoljeon-zhuyuanzhang',
     steps: zhuyuanzhangSteps,
   },
@@ -875,7 +875,7 @@ export const chronicles = [
     place: '니아니와 메마, 키리나와 소소',
     about: '걷지 못하던 아이가 일어나 세운 나라, 말리의 사자 왕.',
     side: 'mali',
-    note: '쫓겨난 왕자가 군대를 얻어 돌아와 소소의 왕 수마오로를 꺾는다. 전투 열 번은 순디아타가 직접 이끈 싸움이다. 글로 남은 기록은 아주 짧고, 이야기는 거의 모두 그리오라 불리는 이야기꾼이 노래로 전한 것이라 ‘전승’으로 표시했다.',
+    note: '메마의 장터에 바오바브 잎 한 줌이 도착한다. 고향을 떠난 왕자를 다시 불러들인 사람들은 누구였을까? 키리나의 두 국면과 옛 가나로 가는 길을 따라가며 그리오의 전승과 말리의 역사를 구별해 읽는다.',
     saveKey: 'yeoljeon-sundiata',
     steps: sundiataSteps,
   },
@@ -889,7 +889,7 @@ export const chronicles = [
     place: '쿠스코와 유카이 골짜기, 빌카스, 티티카카호',
     about: '버려진 도시를 지켜 내고 잉카 제국을 일으킨 왕.',
     side: 'inca',
-    note: '모두가 달아난 쿠스코에 남은 셋째 왕자가 찬카를 물리치고, 산맥의 작은 고을을 제국으로 키운다. 전투 열여섯 번은 파차쿠티가 직접 싸우거나 이끈 싸움이다. 잉카는 글자가 없어, 에스파냐 사람들이 듣고 적은 책 세 권을 따랐다. 쿠요와 아야비리에서 저지른 학살도 숨기지 않고 이야기에 담았다.',
+    note: '아버지가 떠난 쿠스코에서 왕자는 누구와 함께 버텼을까? 찬카와의 전쟁에서 산 너머 원정까지, 안데스 사람들의 기억을 받아 적은 서로 다른 기록을 비교한다. 정복당한 마을의 목소리에도 귀를 기울인다.',
     saveKey: 'yeoljeon-pachacuti',
     steps: pachacutiSteps,
   },
@@ -903,7 +903,7 @@ export const chronicles = [
     place: '니네베와 테베, 바빌론, 수사, 아라비아 사막',
     about: '사자를 사냥하고 세상의 글을 모은 아시리아의 왕.',
     side: 'ashur',
-    note: '글을 읽는 왕자가 가장 큰 제국의 왕이 된다. 전투 열여섯 번은 왕의 연대기가 왕이 이끌었다고 적은 싸움과 사자 사냥이다. 그러나 학자들은 왕이 대부분의 싸움터에 직접 가지 않았다고 보며, 이야기에서도 그 점을 밝힌다. 형과의 전쟁, 수사의 파괴, 잔인한 형벌도 숨기지 않고 담았다.',
+    note: '왕이 “내가 싸웠다”고 새긴 점토판 옆에 장군들의 소식을 놓아 보자. 두 전장은 바빌론과 수사에 왕이 나갔을 가능성을 인정한 해석을 따랐다. 궁정에서 지시했다는 견해도 있다. 다른 원정과 사냥은 이야기와 완독 뒤 재현에서 볼 수 있다.',
     saveKey: 'yeoljeon-ashurbanipal',
     steps: ashurbanipalSteps,
   },
@@ -1701,8 +1701,8 @@ for (const book of chronicles) {
     installRoutes(book);
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
-    // 25~32묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    // 25~33묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

@@ -22,6 +22,24 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group,weapons){
+  if(campaign==='charlemagne'){
+    if(weapons.has('bow') && chapter==='avarWall')return '아바르군의 말 위에서 쏘는 활을 살펴보세요. 보병이 쓰는 활과 모양이 비슷해도 이동 범위는 병종에 따라 달라요.';
+    return '프랑크군의 창과 방패, 활을 살펴보세요. 사슬 갑옷을 갖춘 기병과 가볍게 입은 보병의 차이를 강조했어요.';
+  }
+  // 파양호 수전 배의 높이와 기동성 https://www.cambridge.org/core/books/abs/making-of-the-modern-chinese-navy/battle-of-lake-poyang-1363/D867DB972D2B8C9E3F4DA2E24F8EB9CA
+  if(campaign==='zhuyuanzhang'){
+    if(sea)return '누선은 갑판이 높고 쾌선은 노를 저어 빠르게 움직입니다. 아래 그림은 같은 역할의 배를 한 가지 모양으로 묶었어요.';
+    if(weapons.has('chariot'))return '매화문의 원군이 끌고 온 수레 부대예요. 전차 병종과 그림을 빌렸어요. 말의 수와 수레 구조는 상상해서 그렸습니다.';
+    return '원나라 말기 여러 군대가 맞섰어요. 겹친 갑옷 조각과 누빈 옷, 기병과 궁수의 쓰개로 역할을 나눠 그렸어요.';
+  }
+  if(campaign==='sundiata')return chapter==='kirinaArrow'
+    ? '수탉의 며느리발톱을 단 화살은 서사시 속 이야기예요. 순디아타의 활은 평소와 같은 사거리와 공격 규칙을 써요.'
+    : '말을 타고 활을 쓰는 장수와 창을 든 기병을 구분해 보세요. 옷차림과 머리쓰개는 만데 지역의 전승을 바탕으로 상상했어요.';
+  if(campaign==='pachacuti' && chapter==='uscovilcaStatue')return '돌을 끈으로 돌려 던지는 투석구와 근접전의 곤봉을 구분해 보세요. 찬카가 메고 온 상에 관한 이야기는 사르미엔토의 기록을 따랐어요.';
+  if(campaign==='ashurbanipal'){
+    if(weapons.has('lion'))return '왕실 사냥을 재현한 장면이에요. 사자의 움직임에는 기병과 보병 규칙을 빌렸어요.';
+    return '신아시리아 궁전 부조의 전차와 활, 작은 조각을 겹친 갑옷을 참고했어요. 그림 속 말의 수와 승무원 수는 전투 칸에 맞춰 줄였어요.';
+  }
   if(campaign==='timur'){
     if(chapter==='delhiElephants')return '델리군은 코끼리를 앞세웠어요. 말에 올라 활을 쏘는 티무르군과 견주어 각 부대가 어디까지 다가갈 수 있는지 살펴보세요.';
     if(weapons.has('stone'))return '성벽 위에서 돌을 던지는 수비병이 있어요. 게임에서는 멀리 던지는 공격에 궁병의 사거리를 적용했어요.';

@@ -13,6 +13,16 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계 44~48편에서 보존한 28전
+
+[분리 내역](docs/history-group33.md) · 본편에서는 같은 ID로 관련된 사정을 읽는다. 옛 저장으로 시작한 전투는 그 상태로 이어진다. 완독한 뒤 전투 목록에서 옛 전장을 선택할 수 있다.
+
+|열전|보존한 전투 ID|근거|
+|---|---|---|
+|[카롤루스 대제](docs/charlemagne.md)|hunaldChase · alpineWall · twoEmperors · elbeBridges · avarWall · hadeln|후날트 인도, 산길 우회, 강을 건너기 전의 다리, 방어선 포기와 동원 등을 별도 교전과 구분했다. twoEmperors는 『롤랑의 노래』 소설 재현이다.|
+|[순디아타 케이타](docs/sundiata.md)|memaHills · tabonValley · negueboria · kankigne · koulikoro · sossoCity · diaghanNight · kitaMountain|피난·귀환·키리나 뒤의 전승에서 별개의 전투와 구체적인 참전 상황을 확인하기 어려운 곳이다.|
+|[아슈르바니팔](docs/ashurbanipal.md)|reedLions · karbanitiField · thebesRoad · tyreEarthwork · nightCamp · izirtuWalls · urtakuSwarm · tilTuba · shapiBel · undashiRevenge · bitImbi · ididaTorrent · kurasitiWells · hukkurinaPeak|왕의 사냥과 군대가 출동한 원정을 구별한다. 비문의 일인칭만으로 현장 지휘를 확정하지 않는다.|
+
 ## 4단계 34~38편에서 보존한 15전
 
 [분리 내역](docs/history-group31.md) · 본편의 해당 장면은 이야기로 읽는다. 진행하던 전투 저장은 그대로 이어갈 수 있고, 완독하면 전투 목록에서 옛 전장을 다시 선택할 수 있다.

@@ -21,7 +21,7 @@ export const huanancancha = fight('아야마르카의 왕', 'sinchi', `
   turns: [
     [1, [], S(null, '아야마르카의 우두머리 토카이 카팍은 잘살고 콧대가 높아 쿠스코에 오지 않았다. 파차쿠티는 위쪽 쿠스코와 아래쪽 쿠스코, 두 무리로 군대를 짰다.'), G('두 무리가 서로 지지 않으려고 다툴 것이다. 그 마음을 이용하자. 양쪽에서 함께 마을로 들어간다.')],
     [3, [come('infantry-3', 'infantry-4')], X('tocayCapac', '이 땅에 카팍이 하나뿐이라고? 우리 집안은 너희 할아버지 때부터 카팍이었다!')],
-    [7, [startle('sinchi'), weaken(0.86, 'tocayCapac')], S(null, '완안칸차의 싸움이 끝났다. 토카이 카팍은 사로잡혀 쿠스코로 끌려갔고, 죽을 때까지 풀려나지 못했다.')],
+    [7, [startle('sinchi'), weaken(0.86, 'tocayCapac')], S(null, '위아래 두 무리의 진군에 아야마르카가 맞섰다.')],
   ],
 });
 
@@ -42,7 +42,7 @@ export const ollantayTampu = fight('탐푸의 두 신치', 'sinchi', `
   size: [7, 8], spots: [[2, 4], [1, 3], [1, 5], [2, 5], [3, 4], [2, 6], [1, 2]], choose: 'apuMayta vicaquirau mamacuna chananCuricoca mamaAnahuarqui chimaChaui paucarViracocha urcoHuaranca micoymana',
   win: 'paucarAncho tocoriTupac',
   turns: [
-    [1, [], S(null, '쿠스코에서 여섯 레과 떨어진 탐푸에는 파우카르 안초와 토코리 투팍이라는 두 우두머리가 있었다. 둘 다 쿠스코에 고개를 숙이지 않았다.'), G('바위 위에서 돌이 쏟아진다. 문 앞에 뭉쳐 서지 마라. 먼저 문을 지키는 창병을 걷어 내고 차례로 올라가자.')],
+    [1, [], S(null, '쿠스코에서 여섯 레과 떨어진 탐푸에는 파우카르 안초와 토코리 투팍이라는 두 우두머리가 있었다. 둘 다 쿠스코에 고개를 숙이지 않았다.'), G('바위 위에서 돌이 쏟아진다. 비탈에 뭉쳐 서지 마라. 먼저 길을 지키는 창병을 걷어 내고 차례로 올라가자.')],
     [4, [come('infantry-3')], X('tocoriTupac', '저 아래 개미 떼를 봐라. 돌은 얼마든지 있다!')],
     [6, [weaken(0.87, 'tocoriTupac')], S(null, '형 로카가 크게 다쳤다. 그래도 군대는 물러서지 않았다.')],
     [9, [startle('sinchi'), weaken(0.87, 'paucarAncho')], X(null, '해 질 무렵 맨 위의 담이 뚫렸다. 파차쿠티는 절벽 위의 도시를 오래 둘러보았다.')],
@@ -68,9 +68,9 @@ export const huataTowns = fight('와타의 세 신치', 'sinchi', `
   size: [6, 7], spots: [[2, 5], [1, 4], [1, 6], [2, 4], [2, 6], [3, 5]], choose: 'apuMayta vicaquirau mamacuna incaRocca chananCuricoca mamaAnahuarqui urcoHuaranca chimaChaui paucarViracocha micoymana',
   win: 'illacumpi paucarTupac pumaLloqui',
   turns: [
-    [1, [], S('illacumpi', '우리도 너희만큼 훌륭하고 자유로운 사람이다. 바라는 것이 있으면 창으로 가져가 보아라.'), G('세 우두머리가 세 곳에 나뉘어 있다. 하나씩 치자. 가까운 마을부터 조용히 끝내고 다음으로 간다.')],
+    [1, [], S('illacumpi', '우리도 너희만큼 훌륭하고 자유로운 사람이다. 바라는 것이 있으면 창으로 가져가 보아라.'), G('세 우두머리가 흩어져 있다. 하나씩 치자. 가까운 마을부터 조용히 끝내고 다음으로 간다.')],
     [4, [come('paucarTupac', 'pumaLloqui')], X('illacumpi', '북을 울려라! 쿠그마와 와타가 함께 내려간다!')],
-    [8, [startle('sinchi'), weaken(0.86, 'illacumpi', 'paucarTupac', 'pumaLloqui')], S(null, '세 우두머리가 모두 졌다. 불길이 마을을 삼켰다. 받아 적은 사람은 “아주 잔인했다”고 썼다.')],
+    [8, [startle('sinchi'), weaken(0.86, 'illacumpi', 'paucarTupac', 'pumaLloqui')], X(null, '고을에서 연기가 솟자 세 우두머리가 일제히 고개를 돌렸다.')],
   ],
 });
 
@@ -93,7 +93,7 @@ export const huancaraTown = fight('완카라의 대답', 'sinchi', `
   turns: [
     [1, [], S('ascasCahuana', '우리는 섬기러 갈 사람들이 아니다. 여기는 우리가 태어난 땅이다. 찾아오는 자가 있으면 스스로 지키겠다.'), G('양옆이 산이라 길이 하나뿐이다. 앞줄이 지치면 바로 바꾸어 서라. 서두르지 않아도 된다.')],
     [3, [come('infantry-1', 'infantry-2')], X('urcuCuna', '산이 우리 편이다. 옆구리를 쳐라!')],
-    [7, [weaken(0.86, 'ascasCahuana', 'urcuCuna')], S(null, '두 우두머리가 쓰러졌다. 남은 사람들은 포로가 되어 쿠스코로 걸어갔다.')],
+    [7, [weaken(0.86, 'ascasCahuana', 'urcuCuna')], X(null, '고을을 잇는 좁은 길에 달아나는 이들과 달려오는 이들이 뒤엉켰다.')],
   ],
 });
 
@@ -115,7 +115,7 @@ export const sorasField = fight('소라스의 들', 'soras', `
   turns: [
     [1, [], S(null, '소라스 사람들이 나와서 물었다. “왜 우리 땅에 왔소? 돌아가시오. 아니면 힘으로 내쫓겠소.”'), X('tupacUasco', '우리 찬카가 잉카의 옆에서 싸울 날이 올 줄은 몰랐소. 왼쪽은 내게 맡기시오.')],
     [3, [come('infantry-1', 'infantry-2')], C(null, '거센 싸움이었다. 양쪽 모두 많은 사람이 쓰러졌다고 기억하는 이들은 말한다.')],
-    [7, [weaken(0.86, 'huacralla', 'chalcoPusaycu')], C(null, '진 사람들은 울면서 집으로 달려가 짐을 꾸렸다. 그러고는 식구들을 데리고 빌카스강 가의 큰 바위로 올라갔다.')],
+    [7, [weaken(0.86, 'huacralla', 'chalcoPusaycu')], X(null, '소라스의 두 지휘자가 집으로 돌아가는 길을 비우라고 소리쳤다.')],
   ],
 });
 
@@ -161,7 +161,7 @@ export const acosSling = fight('아코스의 돌팔매', 'sinchi', `
     [1, [], S(null, '아코스의 두 우두머리 오카시케와 우투 와시는 잉카의 요구를 단호하게 물리쳤다. 이제까지 만난 상대 가운데 가장 끈질겼다.'), G('아코스의 돌은 빗나가는 법이 없다고 한다. 활보다 무서운 돌이다. 숲을 끼고 다가가라.')],
     [4, [come('archer-1', 'archer-2')], S(null, '날아온 돌이 파차쿠티의 머리를 맞혔다. 피가 흘렀지만 그는 돌아가지 않았다.')],
     [6, [come('utuHuasi', 'spear-1')], X('utuHuasi', '잉카가 맞았다! 봐라, 태양의 아들도 피를 흘린다!')],
-    [9, [startle('sinchi'), weaken(0.85, 'ocacique', 'utuHuasi')], S(null, '오랜 싸움 끝에 아코스가 무너졌다. 살아남은 사람들은 먼 우아망가 땅으로 옮겨졌다. 그곳은 지금도 아코스라고 불린다.')],
+    [9, [startle('sinchi'), weaken(0.85, 'ocacique', 'utuHuasi')], X(null, '돌무더기 곁에서 빈손으로 돌아온 아이가 젖은 팔매끈을 내려놓았다.')],
   ],
 });
 
@@ -184,9 +184,9 @@ export const condesuyoGorge = fight('콘데수요의 협곡', 'sinchi', `
   size: [7, 8], spots: [[2, 5], [2, 4], [2, 6], [1, 4], [1, 6], [3, 5], [3, 4]], choose: 'vicaquirau apuMayta incaRocca mamaAnahuarqui capacYupanqui tupacUasco lloqueYupanqui ancoAyllo chananCuricoca villacUma chimaChaui mamacuna paucarViracocha',
   win: 'chumpiChief yanahuaraChief', bonus: 13,
   turns: [
-    [1, [], C(null, '파차쿠티는 다시 군대를 모아 콘데수요로 갔다. 야나와라와 춤비빌카스 사람들이 거세게 맞섰다.'), G('건널목은 두 곳뿐이다. 한쪽에서 시끄럽게 싸우는 동안 다른 쪽으로 건너자.')],
+    [1, [], C(null, '파차쿠티는 다시 군대를 모아 콘데수요로 갔다. 야나와라와 춤비빌카스 사람들이 거세게 맞섰다.'), G('물길이 끊기는 가운데가 넓다. 위아래로 갈라져서 돌팔매를 피하자.')],
     [4, [come('yanahuaraChief', 'spear-1')], X('yanahuaraChief', '다리를 끊었더니 물을 건너오는구나. 물속에서 맞아라!')],
-    [7, [weaken(0.86, 'chumpiChief', 'yanahuaraChief')], C(null, '많은 것을 잃은 뒤에야 그들은 파차쿠티를 임금으로 받아들였다. 그는 고을마다 다스리는 이를 두고, 아무도 해치지 말라고 했다.')],
+    [7, [weaken(0.86, 'chumpiChief', 'yanahuaraChief')], X(null, '돌이 날아오는 간격이 길어졌다. 바위 뒤로 창을 짚은 병사들이 보였다.')],
   ],
 });
 
@@ -233,6 +233,6 @@ export const lampaPlain = fight('람파의 들', 'colla', `
     [1, [], S(null, '한쪽은 목숨과 자유를 위해, 다른 쪽은 명예를 위해 싸웠다. 코야 사람들은 다시 사로잡히느니 싸우다 죽겠다고 했다.'), X('amaruTupac', '아버지, 저 사람들의 눈을 보십시오. 이번에는 겁을 주는 것만으로 끝나지 않겠습니다.')],
     [3, [come('infantry-1', 'infantry-2')], X('collaPrince', '우리 아버지의 머리가 어느 집에 놓여 있는지 다들 알 것이다! 다시는 저 돌을 나르지 않겠다!')],
     [6, [come('archer-3', 'infantry-3')], S(null, '왕의 두 아들이 그날 손수 큰일을 해냈다. 쿠스코의 군대는 수가 더 많고 줄이 흐트러지지 않았다.')],
-    [9, [weaken(0.84, 'collaPrince', 'collaYounger')], S(null, '코야의 군대가 무너졌다. 이긴 군대는 람파라는 곳에서 다친 사람을 돌보고 숨을 골랐다.')],
+    [9, [weaken(0.84, 'collaPrince', 'collaYounger')], X(null, '들판 저 너머로 람파를 향해 들것을 옮기는 모습이 보였다.')],
   ],
 });

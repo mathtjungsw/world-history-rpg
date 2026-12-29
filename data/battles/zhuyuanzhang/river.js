@@ -40,7 +40,7 @@ export const taiping = fight('태평성의 앞과 뒤', 'yuan', `
   size: [6, 8], spots: [[3, 3], [3, 5], [4, 5], [7, 9], [3, 6], [3, 2]], choose: 'xuda tanghe changyuchun huayun mashi lishanchang zhaodesheng taoan fengguoyong yutonghai',
   win: 'chenyexian', bonus: 9,
   turns: [
-    [1, [], M(null, '이때 태평의 사방이 모두 원의 군대였다. 진야선의 수군과 강무재가 수만으로 성을 쳤다.'), M(null, '태조는 서달과 등유, 탕화를 보내 맞서게 하고, 다른 장수를 몰래 그 뒤로 돌렸다.'), G('dengyu')('저는 뒤로 돌아왔습니다. 앞뒤에서 진야선 한 사람만 노립시다.')],
+    [1, [], M(null, '이때 태평의 사방이 모두 원의 군대였다. 진야선과 수군을 거느린 강무재가 수만으로 성을 쳤다.'), M(null, '태조는 서달과 등유, 탕화를 보내 맞서게 하고, 다른 장수를 몰래 그 뒤로 돌렸다.'), G('dengyu')('제가 앞에서 붙들 테니 뒤로 돌아간 병사가 보이면 진야선을 노리십시오.')],
     [3, [startle('yuan')], X('chenyexian', '뒤에서 북소리가 난다. 누가 뒤를 비워 두었느냐!')],
     [6, [come('kangmaocai', 'archer-1', 'infantry-3'), weaken(0.88, 'chenyexian')], M(null, '앞뒤에서 쳐서 진야선을 사로잡고 그 무리의 항복을 받았다.')],
   ],
@@ -110,7 +110,7 @@ export const jiqing = fight('장산 아래 집경', 'yuan', `
   size: [7, 8], spots: [[2, 4], [2, 5], [3, 4], [3, 6], [3, 3], [1, 5], [4, 5]], choose: 'fengguoyong changyuchun xuda taoan zhaodesheng lishanchang tanghe dengyu huayun gengzaicheng yutonghai liaoyongan',
   win: 'fushou', bonus: 11,
   turns: [
-    [1, [], M(null, '장산에서 원의 군대를 다시 깨뜨렸다. 어사대부 복수가 힘껏 싸웠다.'), T('풍승')(null, '전에 풍국용이 말했다. “금릉은 용이 서리고 범이 웅크린 제왕의 도읍입니다. 먼저 빼앗아 뿌리로 삼으십시오.”'), G('zhuyuanzhang')('성문 앞에 멈추면 위에서 화살이 쏟아진다. 문이 열린 두 줄로 한꺼번에 밀어라.')],
+    [1, [], M(null, '장산에서 원의 군대와 다시 마주쳤다. 어사대부 복수가 힘껏 싸웠다.'), T('풍승')(null, '전에 풍국용이 말했다. “금릉은 용이 서리고 범이 웅크린 제왕의 도읍입니다. 먼저 빼앗아 뿌리로 삼으십시오.”'), G('zhuyuanzhang')('성문 앞에 멈추면 위에서 화살이 쏟아진다. 문이 열린 두 줄로 한꺼번에 밀어라.')],
     [4, [come('spear-3')], X('fushou', '나는 이 나라의 대신이다. 성이 남으면 살고, 성이 깨지면 함께 죽는다.')],
     [7, [weaken(0.88, 'fushou')], M(null, '복수는 싸우다 죽었다. 태조는 그 충성을 기려 예를 갖추어 장사 지냈다.')],
   ],
