@@ -2000,7 +2000,39 @@ function thutmose(p, team) {
     },
   });
   p.recolor(tanned);
+}// ---- 퀼 테긴: 흰 새를 세운 금관, 등 뒤로 날리는 여러 갈래 땋은 머리, 푸른 깃을 젖힌 겉옷과 쇠비늘 갑옷, 앞으로 겨눈 창, 흰 말
+// 새를 새긴 관은 비석 터에서 나온 돌머리를, 흰 말과 창은 비문의 싸움 이야기를 따랐다. 색과 옷의 자세한 모양은 게임용 각색이다.
+const kulBraid = (x, y) => (Math.floor(x * 0.7 + y * 0.7) % 4 < 2 ? -1 : 0.4);
+function kulteginHead(p, team) {
+  for (const [y, v, t] of [[34, 38, 0.2], [30, 28, 0.5], [38, 49, 0.1]]) p.paint(limb(36, y, 3.4, 20, (y + v) / 2 + 2, 3), INK.hair, { tone: t, detail: kulBraid }).paint(limb(20, (y + v) / 2 + 2, 3, 6, v, 2.2), INK.hair, { tone: t, detail: kulBraid }).paint(ellipse(5, v, 2.4, 2.4), INK.bronze, { tone: 1.3 });
+  face(p);
+  p.paint(limb(44, 29.6, 1.8, 53, 30.6, 1.6), INK.hair, { tone: 0.3 }).paint(limb(58, 30.6, 1.6, 66, 28.4, 1.8), INK.hair, { tone: 0.3 }).line(INK.skin, 0, 51, 46, 60, 45, 1.3);
+  p.paint(curve([[29, 27], [28, 13], [34, 5], [40, 11], [46, 1], [53, 8], [60, 1], [65, 11], [70, 6], [71, 24], [48, 20]]), INK.bronze, { tone: 0.8, detail: (x, y) => (Math.floor(x + y * 0.7) % 8 === 0 ? -1.1 : 0.2) }).paint(limb(29, 26, 2.6, 71, 23, 2.6), team, { tone: 1.1 });
+  // 날개를 편 새
+  p.paint(curve([[54, 20], [46, 12], [36, 10], [30, 14], [40, 18], [47, 23], [54, 25], [61, 22], [67, 15], [71, 10], [64, 8], [59, 11]]), INK.snow, { tone: 0.9, detail: (x, y) => (Math.floor(x * 0.7 + y) % 4 === 0 ? -1 : 0.3) }).paint(ellipse(55, 9, 4.4, 5), INK.snow, { tone: 1.3 }).paint(shape([[57, 9], [64, 11], [57, 13]], { round: 0.1 }), INK.bronze, { tone: 1.4 }).dot(INK.black, 0, 56, 7, 2, 2);
 }
+function kulteginBody(p, team) {
+  p.paint(curve([[34, 62], [62, 62], [70, 80], [48, 83], [27, 80]]), team, { tone: 0.4 }).paint(limb(28, 79, 2, 69, 79, 2), INK.bronze, { tone: 1 });
+  p.paint(curve([[35, 47], [61, 47], [67, 58], [65, 71], [31, 71], [30, 57]]), INK.steel, { tone: 0.9, detail: scales });
+  for (const [a, b, c, t] of [[33, 40, 31, 0.9], [64, 58, 67, 0.5]]) p.paint(curve([[a, 46], [b, 48], [b - 1, 70], [c, 72], [c - 1, 56]]), team, { tone: t });
+  p.paint(shape([[38, 45], [47, 55], [40, 60], [33, 50]], { round: 0.2 }), INK.cream, { tone: 0.8 }).paint(shape([[59, 45], [50, 55], [58, 60], [64, 50]], { round: 0.2 }), INK.cream, { tone: 0.4 }).paint(limb(32, 68, 2.6, 64, 68, 2.6), INK.leather, { tone: 0.8 }).paint(ellipse(48, 68, 4, 3.4), INK.bronze, { tone: 1.4 });
+}
+const kulteginSpear = (p) => p.paint(limb(40, 66, 1.7, 90, 27, 1.5), INK.leather, { tone: 0.9 }).paint(curve([[82, 33], [76, 30], [74, 37], [68, 39], [76, 42], [83, 38]]), INK.rome, { tone: 0.9 }).paint(shape([[99, 20], [92, 32], [86, 25]], { round: 0.2 }), INK.steel, { tone: 1.5 });
+function kultegin(p, team) {
+  horse(p, team, INK.snow, { mane: INK.silver, cloth: team, socks: INK.silver });
+  for (const [x, y] of [[62, 66], [67, 61], [71, 55]]) p.paint(ellipse(x, y, 2.4, 2.6), INK.bronze, { tone: 1.2 });
+  p.place(0.76, 4, 1);
+  kulteginBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), team, { tone: 0.6 }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.leather, { tone: 0.7 }).paint(ellipse(52, 68, 5.6, 3.2), INK.leather, { tone: 0.9 });
+  p.place(0.74, 5, 5);
+  kulteginHead(p, team);
+  p.place();
+  kulteginSpear(p);
+  p.paint(limb(51, 43, 4.8, 59, 50, 4), team, { tone: 1 }).paint(limb(59, 50, 3.6, 66, 46, 3.2), INK.steel, { tone: 0.8, detail: scales }).paint(ellipse(67, 45, 3.5, 3.3), INK.skin, { tone: 0.7 });
+}
+
+
 // ---- 셀레우코스 1세: 황소 뿔을 단 청동 투구와 수염 없는 넓은 턱, 남보다 큰 몸, 하늘빛 망토, 닻을 새긴 큰 둥근 방패, 안으로 휜 칼
 // 황소 뿔은 조각상에 뿔을 달았다는 아피아노스의 글과 그가 찍은 돈을, 닻은 집안의 표시를 따랐다. 갑옷과 색은 게임용 각색이다.
 const hornLine = (x) => (Math.floor(x) % 4 === 0 ? -1 : 0.3);
@@ -4282,6 +4314,16 @@ export const HEROES = {
     },
     // 바이욘의 웃는 얼굴
     flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
+  },
+  kultegin: {
+    draw: kultegin,
+    bust(p, team) {
+      kulteginSpear(p);
+      kulteginBody(p, team);
+      kulteginHead(p, team);
+    },
+    // 퀼 테긴의 비석에 새긴 산양 표시. 카간 집안의 무늬다
+    flag: { ink: INK.turk, edge: INK.bronze, mark: ['...####..', '..#....#.', '.#...###.', '.#..##.##', '....##...', '#.#####..', '.######..', '.######..', '.#...##..', '.#....#..', '.#....#..'] },
   },
   seleukos: {
     draw: seleukos,

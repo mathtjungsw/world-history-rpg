@@ -359,6 +359,12 @@ export const SIDES = {
   // 곽자의 편. 755~767년. 당나라는 이세민 편의 tang을 그대로 쓴다
   dayan: { name: '연나라' }, // 안녹산과 안경서, 사사명의 군대
   huihe: { name: '회흘' },
+  // 퀼 테긴 편. 701~716년. 돌궐은 이세민 편의 turk를, 당나라는 tang을 그대로 쓴다. 바이르쿠와 이즈길은 oguz로, 코슈는 turgesh로 묶었다
+  kyrgyz: { name: '키르기스' },
+  turgesh: { name: '튀르기시' },
+  karluk: { name: '카를룩' },
+  oguz: { name: '오구즈' },
+  azfolk: { name: '아즈' },
   tubo: { name: '토번' },
   // 유유 편. 5세기 초 동진의 북부군과 그 적들. 남연의 선비는 후연(yan)의 차림을 그대로 쓴다
   beifu: { name: '북부군' },

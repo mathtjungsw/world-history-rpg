@@ -196,6 +196,7 @@ import { steps as samudraguptaSteps } from './scenario-samudragupta.js';
 import { steps as ezanaSteps } from './scenario-ezana.js';
 import { steps as henriIVSteps } from './scenario-henriIV.js';
 import { steps as seleukosSteps } from './scenario-seleukos.js';
+import { steps as kulteginSteps } from './scenario-kultegin.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1496,6 +1497,18 @@ export const chronicles = [
     note: '알렉산드로스를 따라 인도까지 간 덩치 큰 방패병이, 왕이 죽은 뒤의 세상에서 제자리를 찾아간다. 셀레우코스가 직접 싸우거나 현장에서 지휘한 싸움을 히다스페스강부터 골라 담았다. 이기지 못한 싸움도 그대로 두었다. 아리아노스와 디오도로스, 플루타르코스, 아피아노스, 폴리아이노스와 베번의 책을 바탕으로 했고, 한 줄만 전하는 싸움과 해가 불확실한 싸움은 제작 자료에 밝혔다.',
     saveKey: 'yeoljeon-seleukos',
     steps: seleukosSteps,
+  },
+  {
+    id: 'kultegin', name: '퀼 테긴',
+    years: '685?~731년', life: [685, 731],
+    home: { name: '오르콘 비석 터', lon: 102.84, lat: 47.56 },
+    era: '7~8세기, 돌궐 제2제국',
+    place: '몽골 초원과 알타이, 시르다리야',
+    about: '빌린 말로 싸우던 왕자, 말들의 이름을 돌에 남기다.',
+    side: 'turk',
+    note: '형이 세운 돌비석에는 동생이 탄 말들의 이름과 털빛이 싸움마다 적혀 있다. 퀼 테긴이 직접 돌격했다고 새겨진 싸움만 열여섯 살의 첫 돌격부터 순서대로 담았다. 오르콘강의 돌궐 비문과 『신당서』를 바탕으로 했고, 돌이 깨져 알 수 없는 곳과 해를 어림한 싸움은 제작 자료에 밝혔다.',
+    saveKey: 'yeoljeon-kultegin',
+    steps: kulteginSteps,
   },
 ];
 

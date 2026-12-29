@@ -53,6 +53,7 @@ export const sources={
  "india2": "https://www.metmuseum.org/art/collection/search/35633?img=9",
  "aksum": "https://archive.org/details/unesco_general_history_africa_ii",
  "mal2": "https://professorrenato.com/wp-content/uploads/2025/10/General-History-of-Africa-IV-UNESCO.pdf#page=188",
+ "orkhon": "https://archive.org/details/orkhoninscriptions",
  "khmer": "https://www.aefek.fr/wa_files/Marchal_Arch%20Guide%20to%20Angkor.pdf#page=118",
  "viet": "https://haiphong.nssc.gov.vn/chien-thang-bach-dang-nam-1288/",
  "sea2": "https://uodiyala.edu.iq/uploads/PDF%20ELIBRARY%20UODIYALA/EL45/Cambridge%20History%20of%20Southeast%20Asia%201.%20To%201800.pdf#page=397"

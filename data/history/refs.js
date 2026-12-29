@@ -279,5 +279,9 @@ export const references = {
   "seleukos": [
     "베번 『셀레우코스 왕가』 1권(1902)",
     "https://archive.org/details/houseofseleucus01bevauoft"
+  ],
+  "kultegin": [
+    "로스 『오르콘 비문』(1930)",
+    "https://archive.org/details/orkhoninscriptions"
   ]
 };
