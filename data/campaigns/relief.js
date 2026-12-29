@@ -2,7 +2,7 @@
 // 근거와 판단을 유보한 전역은 docs/history-h3-china.md, docs/history-h3-command.md 참조.
 const only = keys => ({ only: keys.split(' ') });
 const except = keys => ({ except: keys.split(' ') });
-const afterGaegyeong = except('ep131x9 ep131x10 ep131x11 ep131x12 ep131x13 ep131x14 ep131x15');
+const afterGaegyeong = except('ep131Field ep131East ep131Haeju ep131Haepung ep131Gates ep131x9 ep131x10 ep131x11 ep131x12 ep131x13 ep131x14 ep131x15');
 const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep117Yangping ep117Ruxu ep117Qikou ep117Mian ep117Shoushan ep117Liang');
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
@@ -10,14 +10,14 @@ const positions = [
   ['jiangwei','강유','shu',[
     ['전위대장','zhangyiBoqi',only('ep132x6')],
     ['관문 수비장','wangping',only('ep132x0 ep132x1')],
-    ['후위대장','liaohua',except('ep132x12 ep132x13')],
-    ['창병 교위','zhangyiBogong',except('ep132x12 ep132x13')],
+    ['후위대장','liaohua',except('ep132x12 ep132x13 ep132Chengdu')],
+    ['창병 교위','zhangyiBogong',except('ep132x12 ep132x13 ep132Chengdu')],
   ]],
   ['choiyeong','최영','goryeo',[
     ['기병 별장','anu',afterGaegyeong],
     ['군사 참모','gimdeukbae',afterGaegyeong],
     ['호위 별장','yibangsil',afterGaegyeong],
-    ['궁수 별장','gimgwi',except('ep131x10 ep131x11 ep131x12 ep131x13 ep131x14 ep131x15')],
+    ['궁수 별장','gimgwi',except('ep131Field ep131East ep131Haeju ep131Haepung ep131Gates ep131x10 ep131x11 ep131x12 ep131x13 ep131x14 ep131x15')],
   ]],
   ['zhangliao','장료','wei',[
     ['선봉대장','yuejin',except('ep120x7 ep120x8 ep120x9 ep120x10 ep120Pei ep120YeFirst ep120Coast ep120Cong ep120Jiangxia ep120Supply ep120Ruxu')],

@@ -26,7 +26,7 @@ test('자료명에 전설이 있는 학술서, 설화, 문헌 해설, 이설을 
   assert.ok(basil.length && basil.every(l => l.from[0] === '기록'));
   assert.equal(lines('eulji')[0].from[0], '전승');
   assert.equal(lines('eulji').find(l => l.text.startsWith('둑을 터뜨려')).from[0], '해설');
-  assert.equal(lines('hodong').filter(l => l.from[0] === '전승').length, 3);
+  assert.equal(lines('hodong').filter(l => l.from[0] === '전승').length, 4);
   assert.equal(lines('frederick').find(l => l.text.includes('승패에 대한 평가')).from[0], '이설');
   assert.equal(lines('khalid').find(l => l.text.includes('전승이 엇갈린다')).from[0], '이설');
 });

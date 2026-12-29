@@ -24,7 +24,11 @@ test('김춘추와 호동의 이야기 저장 및 아크바르 중간 이야기'
     if(b.id==='gimchunchu'){
       assert.deepEqual(b.steps.filter(s=>s.battle).map(s=>s.id),['ep115Irye','ep115South','ep115Wang']);
       for(const id of ['opening','ep115x0','ep115x1','ep115x2','farewell'])assert.ok(chapter(b.id,id).lines);
-    }else assert.equal(b.steps.length,5);
+    }else {
+      assert.equal(b.steps.length,9);
+      for(const id of ['opening','ep128x0','ep128x1','ep128x2','farewell'])assert.ok(chapter('hodong',id).lines);
+      assert.ok(b.steps.every(step=>!step.battle));
+    }
     for (const s of b.steps.filter(s=>s.lines)) {
       assert.ok(s.lines && !s.battle);
       assert.equal(catchUp({step:s.id,roster:{},records:{},battle:null},b.steps).step,s.id);

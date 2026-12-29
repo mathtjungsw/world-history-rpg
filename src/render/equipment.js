@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  haraldIII:'frontier', khalid:'frontier', choiyeong:'frontier', jiangwei:'frontier',
   leloi:'frontier',
   spartacus:'frontier', zhangliao:'frontier', jeongji:'frontier', akbar:'frontier', banchao:'frontier',
   gimchunchu:'frontier', luxun:'frontier', simayi:'frontier', hamilcar:'frontier',
@@ -60,6 +61,7 @@ function tradition(book,step,unit,own) {
 function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
+    if(book==='haraldIII')return 'cutter';
     if(book==='peterI'||book==='garibaldi')return type==='frigate'?'frigate':'gunboat';
     if(book==='quangTrung'||book==='alaung'||book==='jeongji')return type==='kwaeseon'?'cutter':'warship';
     if(book==='blackPrince' && step==='ep161Winchelsea')return 'cog';

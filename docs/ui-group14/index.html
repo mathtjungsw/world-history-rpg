@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>홍산의 외길 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　128~132편</span><a href="../../">게임 열기</a></header>
+<h1>홍산의 외길</h1>
+<p>고려군이 들어갈 수 있는 길은 어디일까요? 전후 화면을 번갈아 보며 산자락과 숲이 만나는 곳을 살펴보세요.</p>
+<div class="compare" role="group" aria-label="최영의 홍산 전투 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 전장</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 전장</label>
+<figure class="then"><img src="beforeField.png" alt="넓은 평지에 적군이 보이는 옛 홍산 전장"></figure>
+<figure class="now"><img src="choiyeongField.png" alt="산 사이 외길을 지나 숲속 궁병을 상대하는 홍산 전장"></figure>
+</div>
+<nav aria-label="장면으로 이동"><a href="#hong">홍산과 강화</a><a href="#ho">호동</a><a href="#harald">하랄 3세</a><a href="#khalid">할리드</a><a href="#jiang">강유</a></nav>
+<section id="hong"><h2>산이 세 면을 둘러싼 자리</h2>
+<p>위아래의 삼각형이 산지예요. 산이 좁혀 오는 곳을 지나면 숲에 숨어 있던 사수를 만나게 돼요.</p>
+<div class="duo">
+<figure><b>이전 홍산 지도</b><img loading="lazy" width="390" height="844" src="beforeMap.png" alt="이전 홍산 지도"></figure>
+<figure><b>바뀐 홍산 지도</b><img loading="lazy" width="390" height="844" src="choiyeongMap.png" alt="바뀐 홍산 지도"></figure>
+</div></section>
+<section id="choi"><h2>화살을 맞은 최영은 어디를 봤을까?</h2>
+<p>홍산에서 화살을 맞은 일은 둘째 턴에 펼쳐져요. 다음 해 강화 방면에서는 다른 장수가 바다를 건넜어요.</p>
+<div class="duo">
+<figure><b>홍산에서 일어난 일과 게임 효과</b><img loading="lazy" width="390" height="844" src="choiyeongTurn.png" alt="홍산에서 일어난 일과 게임 효과"></figure>
+<figure><b>강화에 간 장수는 누구였을까?</b><img loading="lazy" width="390" height="844" src="ep131x13Question.png" alt="강화에 간 장수는 누구였을까?"></figure>
+</div></section>
+<section id="ganghwa"><h2>강화에서 건너편 승천부로</h2>
+<p>최영이 남아 지킨 곳에서 강화의 상황을 들어요. 예전에 하던 강화 전투는 완독 후 가상 재현에서 다시 할 수 있어요.</p>
+<div class="duo">
+<figure><b>이전 본편의 강화 전투</b><img loading="lazy" width="390" height="844" src="beforeGanghwa.png" alt="이전 본편의 강화 전투"></figure>
+<figure><b>승천부에서 전해 들은 소식</b><img loading="lazy" width="390" height="844" src="afterGanghwa.png" alt="승천부에서 전해 들은 소식"></figure>
+</div></section>
+<section id="ho"><h2>혼인을 먼저 청한 사람</h2>
+<p>『삼국사기』의 같은 기사에 혼인이 성사된 과정이 두 가지로 전해져요. 호동이 전갈을 보낸 이야기와 무엇이 달라지는지 비교해 보세요.</p>
+<div class="duo">
+<figure><b>왕이 먼저 혼인을 청했다는 설</b><img loading="lazy" width="390" height="844" src="afterHodong.png" alt="왕이 먼저 혼인을 청했다는 설"></figure>
+<figure><b>두 전승을 나란히 읽는 역사 탐구</b><img loading="lazy" width="390" height="844" src="ep128OtherQuestion.png" alt="두 전승을 나란히 읽는 역사 탐구"></figure>
+</div></section>
+<section id="harald"><h2>풀퍼드에서 올라간 깃발</h2>
+<p>잉글랜드 북부에서 강과 습지 사이에 선 하랄. 후대 사가에 전하는 반격을 둘째 턴에 만날 수 있어요.</p>
+<div class="duo">
+<figure><b>하랄의 풀퍼드 전투</b><img loading="lazy" width="390" height="844" src="haraldIIIField.png" alt="하랄의 풀퍼드 전투"></figure>
+<figure><b>왕의 깃발이 오르다</b><img loading="lazy" width="390" height="844" src="haraldIIITurn.png" alt="왕의 깃발이 오르다"></figure>
+</div></section>
+<section id="khalid"><h2>궁수가 떠난 언덕</h2>
+<p>우후드에서 할리드는 메카의 기병장이었어요. 궁수들이 언덕을 비운 순간을 기다렸다가 뒤를 노려 보세요.</p>
+<div class="duo">
+<figure><b>할리드의 우후드 전투</b><img loading="lazy" width="390" height="844" src="khalidField.png" alt="할리드의 우후드 전투"></figure>
+<figure><b>빈 언덕을 돌아서</b><img loading="lazy" width="390" height="844" src="khalidTurn.png" alt="빈 언덕을 돌아서"></figure>
+</div></section>
+<section id="jiang"><h2>종회에게 남은 군량</h2>
+<p>검각의 좁은 길에서 종회의 선봉을 막아 보세요. 강유가 길목을 지키는 동안 다른 길을 택한 등애는 어디까지 갔을까요?</p>
+<div class="duo">
+<figure><b>강유의 검각 방어</b><img loading="lazy" width="390" height="844" src="jiangweiField.png" alt="강유의 검각 방어"></figure>
+<figure><b>길어지는 보급로</b><img loading="lazy" width="390" height="844" src="jiangweiTurn.png" alt="길어지는 보급로"></figure>
+</div></section>
+<section id="review"><h2>승리한 뒤에 남는 질문</h2>
+<p>검각을 막아도 성도에서 날아온 명령은 바뀌지 않아요. 지난 장 복습에서는 작전 성과와 역사 속 결과를 따로 읽고, 완독 해설에서는 인물의 관계를 다시 살펴볼 수 있어요.</p>
+<div class="duo">
+<figure><b>강유의 작전 기록과 촉의 항복</b><img loading="lazy" width="390" height="844" src="jiangweiReview.png" alt="강유의 작전 기록과 촉의 항복"></figure>
+<figure><b>호동 곁의 인물과 관련 장면</b><img loading="lazy" width="390" height="844" src="hodong1.png" alt="호동 곁의 인물과 관련 장면"></figure>
+</div></section>
+
+<p>휴대폰 크기로 실행한 Chrome 화면 18장이에요. 복습과 전투는 검사용 저장을 사용했어요. 전투 중 수치와 대화에는 게임을 위한 각색이 포함돼요.</p>
+<nav aria-label="더 보기"><a href="../../">게임 열기</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/history-group14.md">기록과 출처</a><a href="../ui-group13/">앞선 네 편</a></nav>
+</html>

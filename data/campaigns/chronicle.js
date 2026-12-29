@@ -165,7 +165,7 @@ const adjustedBonus = {
 
 function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index) {
   // 중간에 새 임무가 생겨도 기존 편성의 기준 순번은 보존한다. 이전 저장의 첫 출전 명단도 같다.
-  if (/^ep(?:11[6-9]|12[0-7]|13[45789]|1[45]\d|16\d|17\d|18[0-2])x\d+$/.test(key)) index=Number(key.split('x')[1]);
+  if (/^ep(?:11[6-9]|12[0-9]|13[0-245789]|1[45]\d|16\d|17\d|18[0-2])x\d+$/.test(key)) index=Number(key.split('x')[1]);
   // 아크바르의 x2는 처음부터 전투가 없는 이야기였다.
   if (id==='akbar' && /^ep122x\d+$/.test(key) && index>2) index--;
   if (key==='ep137gw') index=0;
@@ -185,6 +185,8 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='shimazu'?'seki':id==='antonius'?'quinquereme':id==='cuauhtemoc'?'kwaeseon':id==='cortesC5'?'gunboat':id==='haraldIII'?'kwaeseon':['peterI','garibaldi'].includes(id)?'gunboat':id==='themistocles'?'trireme':['alfred','yoshitsune'].includes(id)?'kwaeseon':['pyrrhus','pompey'].includes(id)?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
   const laterFoes = {
+    ...(id==='haraldIII' && /^ep129(Zealand|Funen|Jutland|Kalf|Lim)$/.test(key) && {haraldIII:'danes'}),
+    ...(key==='ep132Ping' && {jiangwei:'opposition'}),
     leloi:key==='ep125Lao'?'lanxang':['ep125Thach','ep125Da'].includes(key)?'opposition':'daming',
     ...(key==='ep126Utemish' && {peterI:'opposition'}),
     zhangliao:key==='ep120Pei'?'shu':/^ep120(?:x(?:7|8|9|10)|Hefei|Ruxu)$/.test(key)?'wu':'opposition',
@@ -552,13 +554,18 @@ export function chronicle(info, source, intro, chapters, ending) {
     const [id,title,map,,,summary,line,,dialogue=[]] = chapter;
     const conversation = dialogue.map(dialogueLine);
     if(map==='story'){
-      const first = id === 'ep127Gate' ? oral(titleOfSource,null,summary,{scene:'night'}) : info.id === 'hodong'
+      const first = ['ep127Gate','ep129Bird','ep129Gold','ep129Cargo','ep129Portage'].includes(id)
+        ? oral(titleOfSource,null,summary,{scene:'night'}) : /^ep128(?:x[012]|Promise)$/.test(id)
         ? oral('삼국사기 고구려본기 · 호동 설화',null,summary,{scene:'river'})
-        : (['ep125Robe','ep125Pretender','ep126Leave','ep126Legend','ep126Son','ep115Wa','ep119Pyre','ep119Turn','ep121East','ep123Captive','ep163Guns','ep166Last','ep167Ice','ep171Lines','ep178Cholula','ep178Acalan','ep179Paddle','ep180Fate'].includes(id)?disputed:explain)(titleOfSource,null,summary,{scene:'river'});
+        : (['ep128Other','ep129Serk','ep129Palace','ep129Farms','ep129Scar',
+          'ep130Badr','ep130Desert','ep130Malik','ep130Order','ep130Recall','ep132Home','ep132Ambition',
+          'ep125Robe','ep125Pretender','ep126Leave','ep126Legend','ep126Son','ep115Wa','ep119Pyre','ep119Turn','ep121East','ep123Captive','ep163Guns','ep166Last','ep167Ice','ep171Lines','ep178Cholula','ep178Acalan','ep179Paddle','ep180Fate'].includes(id)?disputed:explain)(titleOfSource,null,summary,{scene:'river'});
       steps.push({id,name:title,lines:[first,...conversation,say(line)]});
       continue;
     }
-    const tell = id==='gqokli' ? oral : ['ep124Boyada','ep126Helsinki','ep125Nga','ep125Do','ep125Da','ep119Pincer','ep119Picenum','ep119Coast','ep119x6','ep120Ruxu','ep123x5','ep115South','ep116x8','ep117x3','ep117Mian','ep118Italium','ep118x8','ep130x13','frZorn','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep148Fangcheng','ep149Cheonseong','ep149Gibeol','ep151Matsuida','ep153Nagasawa','ep153Yoshida','ep154Saru','ep154Oshiki','ep155x0','ep156x0','ep156Hyria','ep157Cappadocia','ep157Tifata','ep159x1','ep159Horse','ep159Wood','ep159x2','ep159x3','ep160x0','ep160x1','ep160Otonete','ep162x0','ep163x0','ep163x1','ep163x2','ep163Wallachia','ep163Vidin','ep166Second','ep166Kipchak','ep167Moscow','ep167x2','ep167Halych','ep168Irghiz','ep168Punjab','ep168Uch','ep168Daquq','ep168x5','ep168Lori','ep168Bolnisi','ep170x5','ep172x3','ep178Chila','ep178Xochi','ep178Bridges','ep182x8','ep174x3','ep175Sobidu','ep175x1','ep175Dwe','ep176Gosa','ep176Dodota','ep176Haro','ep176Camp','ep176Rescue','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
+    const tell = id==='gqokli' ? oral : ['ep129Rus','ep129Pirates','ep129x3','ep129Kalf',
+      'ep130x7','ep130x9','ep130x11','ep130x12','ep130x13','ep130Anbar','ep130Bosra','ep130Fihl','ep130Homs','ep130Zafar','ep130Madhar','ep130Zand','ep130Sandauda','ep130Qinnasrin',
+      'ep132x4','ep132x8','ep124Boyada','ep126Helsinki','ep125Nga','ep125Do','ep125Da','ep119Pincer','ep119Picenum','ep119Coast','ep119x6','ep120Ruxu','ep123x5','ep115South','ep116x8','ep117x3','ep117Mian','ep118Italium','ep118x8','ep130x13','frZorn','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep148Fangcheng','ep149Cheonseong','ep149Gibeol','ep151Matsuida','ep153Nagasawa','ep153Yoshida','ep154Saru','ep154Oshiki','ep155x0','ep156x0','ep156Hyria','ep157Cappadocia','ep157Tifata','ep159x1','ep159Horse','ep159Wood','ep159x2','ep159x3','ep160x0','ep160x1','ep160Otonete','ep162x0','ep163x0','ep163x1','ep163x2','ep163Wallachia','ep163Vidin','ep166Second','ep166Kipchak','ep167Moscow','ep167x2','ep167Halych','ep168Irghiz','ep168Punjab','ep168Uch','ep168Daquq','ep168x5','ep168Lori','ep168Bolnisi','ep170x5','ep172x3','ep178Chila','ep178Xochi','ep178Bridges','ep182x8','ep174x3','ep175Sobidu','ep175x1','ep175Dwe','ep176Gosa','ep176Dodota','ep176Haro','ep176Camp','ep176Rescue','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
     const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[dialogueLine(exchanges[id])]:[]),...conversation,say(line)]},
       {id,name:title,battle:historicalFormation(info.id,id,field(info,chapter,index++))});

@@ -1,3 +1,4 @@
+import { fourteenthReferences } from './group14.js';
 import { thirteenthReferences } from './group13.js';
 import { twelfthReferences } from './group12.js';
 import { eleventhReferences } from './group11.js';
@@ -12,7 +13,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -183,26 +184,6 @@ export const references = {
   "ramesses": [
     "위키백과 · 람세스 2세",
     "https://en.wikipedia.org/wiki/Ramesses_II"
-  ],
-  "hodong": [
-    "한국민족문화대백과사전 · 호동왕자",
-    "https://encykorea.aks.ac.kr/Article/E0063722"
-  ],
-  "haraldIII": [
-    "위키백과 · 하랄 3세",
-    "https://en.wikipedia.org/wiki/Harald_Hardrada"
-  ],
-  "khalid": [
-    "위키백과 · 할리드 이븐 알왈리드",
-    "https://en.wikipedia.org/wiki/Khalid_ibn_al-Walid"
-  ],
-  "choiyeong": [
-    "한국민족문화대백과사전 · 최영",
-    "https://encykorea.aks.ac.kr/Article/E0057469"
-  ],
-  "jiangwei": [
-    "위키백과 · 강유",
-    "https://en.wikipedia.org/wiki/Jiang_Wei"
   ],
   "kimjong": [
     "우리역사넷 · 김종서",
