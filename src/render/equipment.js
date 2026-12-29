@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  zhouyu:'frontier', yeon:'frontier', guiscard:'frontier', sunce:'frontier', basilII:'frontier',
   alpArslan:'frontier', yoshitsune:'frontier', masamuneD:'frontier', themistocles:'frontier',
   shingen:'frontier', tecumseh:'frontier', kimsimin:'frontier', weiqing:'frontier', gwonyul:'frontier',
   lijingTang:'frontier', bruce:'frontier', leonidas:'frontier',
@@ -35,7 +36,7 @@ const labels = {
   scout:'도보 정찰병의 짧은 창', spear:'창과 방패', horse:'기마 정찰병의 창', pike:'긴 창',
   mac:'흑요석 날을 끼운 목검', club:'목제 곤봉', mace:'곤봉과 직물 장식', sling:'돌팔매와 투석구',
   canoe:'노로 젓는 카누', brig:'포를 실은 베르간틴', cross:'석궁', sword:'검',
-  trireme:'충각을 단 삼단노선', galley:'활을 쏘는 노선',
+  trireme:'충각을 단 삼단노선', galley:'활을 쏘는 군선', towerShip:'높은 갑판에서 활을 쏘는 누선',
   warship:'화포를 실은 전선', cutter:'노를 젓는 가벼운 군선',
   cog:'사각 돛을 단 중세 범선',
   gunboat:'포를 실은 작은 군선', frigate:'돛과 함포를 갖춘 군함',
@@ -46,7 +47,7 @@ const labels = {
 const effects = {
   elephant:'ram', scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
   square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', canoe:'arrows', pike:'thrust',
-  trireme:'ram', galley:'arrows',
+  trireme:'ram', galley:'arrows', towerShip:'arrows',
   gunboat:'shot', frigate:'cannon', cog:'arrows', warship:'cannon', cutter:'arrows',
   mace:'ram', club:'ram', sword:'slash', sabre:'slash', cuirass:'slash', bow:'arrows',
 };
@@ -72,6 +73,8 @@ function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
     if(book==='themistocles')return type==='nuseon'?'galley':'trireme';
+    if(['zhouyu','sunce'].includes(book))return type==='nuseon'?'towerShip':'cutter';
+    if(book==='guiscard')return type==='kwaeseon'?'cutter':'galley';
     if(book==='yoshitsune')return 'cutter';
     if(book==='edwardI')return 'cog';
     if(['haraldIII','alfred','pompey','lijingTang'].includes(book))return 'cutter';

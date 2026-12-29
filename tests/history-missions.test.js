@@ -44,7 +44,7 @@ test('H13 · 조운과 프리드리히의 새 목표 3개를 포함한 모든 �
     total++;
     if (d.route.stages.length===2) pairs++;
   }
-  assert.deepEqual([total,kinds.size,pairs,holds],[231,13,52,12]);
+  assert.deepEqual([total,kinds.size,pairs,holds],[242,13,53,12]);
 });
 
 test('H13 · 장료가 돌아오는 곳에서 출발해도 구출 전 승리할 수 없고 이동 취소로는 구출되지 않는다',()=>{
@@ -137,5 +137,5 @@ test('H13 · 구 지도·적 레벨로 저장한 전투와 새 전투를 각각 
       checked++;
     }
   }
-  assert.equal(checked,1020);
+  assert.equal(checked,1042);
 });

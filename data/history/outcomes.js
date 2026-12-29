@@ -1,3 +1,4 @@
+import { twentySecondOutcomes } from './group22.js';
 import { twentyFirstOutcomes } from './group21.js';
 import { twentiethOutcomes } from './group20.js';
 import { nineteenthOutcomes } from './group19.js';
@@ -51,5 +52,5 @@ export const outcomes = {
   ...fourthOutcomes,
   ...thirdOutcomes,
   ...secondOutcomes,
-  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...licunxuOutcomes, ...rajendraOutcomes, ...theodoricOutcomes, ...clovisOutcomes, ...yusufOutcomes, ...abdrahmanOutcomes, ...suppiluliumaOutcomes, ...samudraguptaOutcomes, ...ezanaOutcomes, ...henriIVOutcomes, ...seleukosOutcomes, ...kulteginOutcomes, ...trinringOutcomes, ...seventhOutcomes, ...eighthOutcomes, ...murongkeOutcomes, ...ghoridOutcomes, ...sonnialiOutcomes, ...svyatoslavOutcomes, ...charlesboldOutcomes, ...group32Outcomes, ...twentyFirstOutcomes, ...twentiethOutcomes, ...nineteenthOutcomes, ...eighteenthOutcomes, ...seventeenthOutcomes, ...sixteenthOutcomes, ...fifteenthOutcomes, ...fourteenthOutcomes, ...thirteenthOutcomes, ...twelfthOutcomes, ...eleventhOutcomes, ...tenthOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes
+  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...licunxuOutcomes, ...rajendraOutcomes, ...theodoricOutcomes, ...clovisOutcomes, ...yusufOutcomes, ...abdrahmanOutcomes, ...suppiluliumaOutcomes, ...samudraguptaOutcomes, ...ezanaOutcomes, ...henriIVOutcomes, ...seleukosOutcomes, ...kulteginOutcomes, ...trinringOutcomes, ...seventhOutcomes, ...eighthOutcomes, ...murongkeOutcomes, ...ghoridOutcomes, ...sonnialiOutcomes, ...svyatoslavOutcomes, ...charlesboldOutcomes, ...group32Outcomes, ...twentySecondOutcomes, ...twentyFirstOutcomes, ...twentiethOutcomes, ...nineteenthOutcomes, ...eighteenthOutcomes, ...seventeenthOutcomes, ...sixteenthOutcomes, ...fifteenthOutcomes, ...fourteenthOutcomes, ...thirteenthOutcomes, ...twelfthOutcomes, ...eleventhOutcomes, ...tenthOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes
 };

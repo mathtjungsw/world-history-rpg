@@ -1,13 +1,20 @@
-# 바실리오스 2세 · 958~1025년
+# 77편 · 바실리오스 2세와 성문을 지킨 사람들
 
-[스티븐슨 불가리아인 학살자 전설](https://smerdaleos.wordpress.com/wp-content/uploads/2013/12/paul-stephenson-the-legend-of-basil-the-bulgar-slayer.pdf#page=42) · 포로 처벌의 수효는 확정하지 않는다.
+[장면과 대화](../data/scenario-basilII.js) · [사건별 시점과 탐구](../data/history/group22-basilII.js)
 
-세르디카의 마지막 공성기 → 트라야누스 관문의 퇴로 → 아비도스의 반란군 → 다뉴브의 긴 여덟 달 → 바르다르의 여울 → 클레이디온의 목책
+호위병의 손을 잡고 산을 빠져나온 황제가 서른 해 뒤엔 자기 군기를 높이 들고 고립된 부대에 달려간다. 성문을 연 지휘관은 관직을 받기도 했지만 그 성에 살던 이들은 강제로 옮겨지기도 했다. 두 번 황제를 물리친 크라크라가 마지막에는 스스로 문을 연 까닭을 따라간다.
 
-기록은 요약했다. 독백과 선택지, 지형, 호위 장수 네 명, 국지 목표와 황제의방진 기술은 게임용 창작이다. 복식은 문명별 대표 장비를 활용한 도안이다.
+기존 6개 임무의 ID·지형·목표와 저장키를 유지하고 지휘 국면 23개를 더했다. 전투 29개와 각각의 배경, 독립 이야기 7장, 도입과 결말, 탐구 36개다. 한 전투의 여러 국면과 여러 소규모 공성을 묶은 장이 모두 들어 있다.
 
-## 참전 근거와 선별
+## 황제가 실제로 지휘한 곳
 
-[순서표](../data/scenario-basilII.js) · [바실리오스 2세 전기](https://www.worldhistory.org/Basil_II/) · [비딘과 스코페 연구](https://doiserbia.nb.rs/img/doi/0584-9888/2023/0584-98882302843K.pdf#page=18)
+- **963~989년**　어린 공동 황제로 남아 있던 시기, 976년의 권력 이양과 985년 대신 축출을 나눈다. [세계사 백과 · 바실리오스 2세](https://www.worldhistory.org/Basil_II/)와 [프셀로스 『연대기』 1권 1~17절 및 역주](https://sourcebooks.fordham.edu/basis/psellus-chrono01.asp)를 참조했다. [이벨린 이바노프 · 불가리아군의 전술](https://czasopisma.uni.lodz.pl/sceranea/article/download/5541/5222/15925#page=4)과 [크르스마노비치 · 불가리아의 요새와 전쟁, 세르디카 일대](https://doiserbia.nb.rs/img/doi/0584-9888/2023/0584-98882302843K.pdf#page=21)에 따라 세르디카의 포위 실패와 트라야누스 관문의 매복을 구분한다. 모레이아 공격은 황제가 그 성 앞에 있었는지 분명하지 않아 뺐다. 루스의 원병과 안나의 혼인을 별도로 다루고, 크리소폴리스 기습과 아비도스의 대치를 나눴다. [베를린 과학원의 인물 사전 주 15](https://telota.bbaw.de/pmbz/scripts/browse.xql?target=PMBZ22937)는 기습을 989년 초에 둔다. 프셀로스가 함께 전하는 포카스의 사인 중 독살설을 사실로 단정하지 않는다.
+- **995~999년 무렵**　[『동로마 제국』 · 시리아 원정](https://cristoraul.org/ENGLISH/readinghall/THIRDMILLENNIUMLIBRARY/BOOKS/THE-EASTERN-ROMAN-EMPIRE.pdf#page=98)과 [동로마 황제의 이동과 통치 · 시리아 원정](https://ora.ox.ac.uk/objects/uuid%3A1bf32b5c-bf36-490f-ac6f-c58ec0f0db8d/files/s4j03d080x#page=12)을 대조했다. 알레포에서는 적이 물러나므로 구원 자체를 대화로 다룬다. 995년과 999년 트리폴리 공략은 둘 다 실패했다. 성 밖에서 버티기와 해안 철수로 구분한다. 999년 무렵 스킬리체스가 적은 트리아디차 일대의 여러 요새 공격은 한 임무로 합쳤다. 같은 해 동방 출정과의 선후는 구성상 배치했다.
+- **1000~1004년 무렵**　[크르스마노비치 · 불가리아의 요새와 전쟁, 세르비아](https://doiserbia.nb.rs/img/doi/0584-9888/2023/0584-98882302843K.pdf#page=15)와 [크르스마노비치 · 불가리아의 요새와 전쟁, 테살리아와 마추키온](https://doiserbia.nb.rs/img/doi/0584-9888/2023/0584-98882302843K.pdf#page=20), [크르스마노비치 · 불가리아의 요새와 전쟁, 보데나와 모글레나](https://doiserbia.nb.rs/img/doi/0584-9888/2023/0584-98882302843K.pdf#page=13)을 따른다. 베리아의 항복은 교섭, 세르비아는 첫 포위와 니콜라오스의 복귀 뒤 황제의 구원으로 구분한다. 여기서 세르비아는 오늘날 그리스 북부에 있는 요새다. 테살리아의 여러 성은 한 임무로 묶었다. [스티븐슨 · 비딘 원정](https://smerdaleos.wordpress.com/wp-content/uploads/2013/12/paul-stephenson-the-legend-of-basil-the-bulgar-slayer.pdf#page=40)과 [크르스마노비치 · 불가리아의 요새와 전쟁, 비딘과 스코페](https://doiserbia.nb.rs/img/doi/0584-9888/2023/0584-98882302843K.pdf#page=18)을 함께 읽고 비딘과 스코페의 시점에는 이견을 표시했다. [크르스마노비치 · 불가리아의 요새와 전쟁, 페르니크](https://doiserbia.nb.rs/img/doi/0584-9888/2023/0584-98882302843K.pdf#page=22)에서 크라크라가 두 번 버틴 일과 1018년 가족을 통한 교섭을 확인할 수 있다.
+- **1014년**　[스티븐슨이 옮긴 스킬리체스의 클레이디온 기사](https://smerdaleos.wordpress.com/wp-content/uploads/2013/12/paul-stephenson-the-legend-of-basil-the-bulgar-slayer.pdf#page=22)에 따라 처음 막힌 정면 공격과 우회군 도착에 맞춘 협공을 나눴다. 산을 넘은 지휘관은 크시피아스다. [스티븐슨 · 포로 처벌 전승](https://smerdaleos.wordpress.com/wp-content/uploads/2013/12/paul-stephenson-the-legend-of-basil-the-bulgar-slayer.pdf#page=25)을 따라 피해 규모와 사무일의 사망 원인을 확정하지 않는다. 포로 처벌은 독립 이야기에서만 다룬다. 마추키온 점령과 스트루미차 앞 본대의 대기는 [스티븐슨 · 스트루미차와 모글레나](https://smerdaleos.wordpress.com/wp-content/uploads/2013/12/paul-stephenson-the-legend-of-basil-the-bulgar-slayer.pdf#page=45)을 따른다. 보타네이아테스 별동대의 매복 피해와 세르기오스가 이끈 멜니크 협상은 황제의 전투로 만들지 않았다.
+- **1015~1018년**　보데나 재포위와 모글레나의 성벽 굴착, [라도미르 살해를 둘러싼 두클랴 연대기와 스킬리체스의 차이](https://smerdaleos.wordpress.com/wp-content/uploads/2013/12/paul-stephenson-the-legend-of-basil-the-bulgar-slayer.pdf#page=46)를 다뤘다. [스티븐슨 · 오흐리드 점령](https://smerdaleos.wordpress.com/wp-content/uploads/2013/12/paul-stephenson-the-legend-of-basil-the-bulgar-slayer.pdf#page=48)과 [크르스마노비치 · 불가리아의 요새와 전쟁, 오흐리드](https://doiserbia.nb.rs/img/doi/0584-9888/2023/0584-98882302843K.pdf#page=6)을 대조해 왕궁 약탈과 성채 확보를 구분했다. 이듬해 페르니크 재포위에 이어 [크르스마노비치 · 불가리아의 요새와 전쟁, 롱고스와 카스토리아](https://doiserbia.nb.rs/img/doi/0584-9888/2023/0584-98882302843K.pdf#page=16), [크르스마노비치 · 불가리아의 요새와 전쟁, 보소그라드와 세티나](https://doiserbia.nb.rs/img/doi/0584-9888/2023/0584-98882302843K.pdf#page=17)을 참고했다. 세티나를 차지한 뒤의 [디오게네스 구원](https://byzantium.gr/battle.php?byzbat=c11_02f)은 별도 국면이다. 이반 블라디슬라프가 디라키온에서 전사한 일은 전황으로만 전달한다.
+- **1021~1025년**　[조지아의 군사와 동로마 전쟁](https://www.academia.edu/45023199/The_Art_of_War_in_Georgia_in_the_Eleventh_Century_and_the_War_with_Byzantium) 및 [T. 그린우드 · 동로마와 아르메니아](https://research-repository.st-andrews.ac.uk/bitstream/handle/10023/1032/CambridgeHistoryByzantineEmpireArmenianNeighboursGreenwood.pdf%3Bsequence%3D3#page=28)에서 조지아의 기오르기 1세와 맞선 두 차례 원정을 확인했다. [타오의 영유권과 아니의 유언장에 관한 사료 검토](https://pure.royalholloway.ac.uk/ws/portalfiles/portal/37171687/ThesisSubmissionBromige.pdf#page=154)를 참고했다. 아르메니아의 도시 아니는 유언장이 전달된 순간에 제국에 편입된 것으로 그리지 않았다. 시칠리아 원정도 준비 중 황제가 죽었으므로 싸움으로 만들지 않았다.
 
-‌986년 세르디카 공성 실패와 귀로의 매복은 장소와 작전이 다르다. 989년 아비도스, 11세기 초 비딘 포위와 바르다르 도하, 1014년 클레이디온 정면 지휘를 반영했다. 비딘·스코페의 연대에는 이설이 있다. 알레포 구원은 적이 물러나 별도 결전을 만들지 않았다.
+## 각색 범위
+
+호위병과 맞잡은 손, 빵을 나눈 병사, 접힌 지도와 봉인된 문서의 재등장, 전령과 주민의 말, 선택지와 독백은 창작이다. 격자 지형과 병력, 호위 장수 네 명, 황제의방진 기술, 동쪽 끝 이동과 지휘대 격파 등은 게임 규칙이다. 실제로는 포위를 풀거나 패한 곳에서 국지 목표를 완수해도 그 성이 함락되지는 않는다.

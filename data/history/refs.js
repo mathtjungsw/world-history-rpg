@@ -1,3 +1,4 @@
+import { twentySecondReferences } from './group22.js';
 import { twentyFirstReferences } from './group21.js';
 import { twentiethReferences } from './group20.js';
 import { nineteenthReferences } from './group19.js';
@@ -21,30 +22,10 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...group32References, ...twentyFirstReferences, ...twentiethReferences, ...nineteenthReferences, ...eighteenthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...group32References, ...twentySecondReferences, ...twentyFirstReferences, ...twentiethReferences, ...nineteenthReferences, ...eighteenthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
-  "zhouyu": [
-    "삼국지 권54 주유전",
-    "https://zh.wikisource.org/wiki/三國志/卷54"
-  ],
-  "yeon": [
-    "한국민족문화대백과사전 사수전투",
-    "https://encykorea.aks.ac.kr/Article/E0079561"
-  ],
-  "guiscard": [
-    "풀리아의 윌리엄 기스카르 행적기",
-    "https://ahc.leeds.ac.uk/download/downloads/id/965/the-deeds-of-robert-guiscard-by-william-of-apulia.pdf#page=43"
-  ],
-  "sunce": [
-    "삼국지 권46 손책전",
-    "https://zh.wikisource.org/zh-hant/%E4%B8%89%E5%9C%8B%E5%BF%97/%E5%8D%B746"
-  ],
-  "basilII": [
-    "스티븐슨 불가리아인 학살자 전설",
-    "https://smerdaleos.wordpress.com/wp-content/uploads/2013/12/paul-stephenson-the-legend-of-basil-the-bulgar-slayer.pdf#page=42"
-  ],
   "shivaji": [
     "마라타 스와라지의 창건자 시바지",
     "https://library.bjp.org/jspui/bitstream/123456789/827/1/Shivaji%20the%20founder%20of%20Maratha%20Swaraj%20-%20History.pdf#page=196"
