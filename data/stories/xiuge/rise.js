@@ -22,7 +22,7 @@ export const ministerBowl = [
 ];
 
 export const cupOfWine = [
-  K(null, '967년 정월, 소간과 야율현적이 오고를 토벌하고 돌아왔다. 목종이 손을 잡고 술잔을 내렸다.', { scene: 'xgCup' }),
+  K(null, '967년 정월, 소알(蕭斡)과 야율현적이 오고를 토벌하고 돌아왔다. 목종이 손을 잡고 술잔을 내렸다.', { scene: 'xgCup' }),
   K(null, '공이 없는 야리사와 초사, 하리 세 사람에게는 묽은 술을 내려 부끄럽게 했다.'),
   X('liaoMuzong', '너는 처음 보는 얼굴이로구나. 진한 술을 줄까, 묽은 술을 줄까?', {
     choices: [
@@ -95,7 +95,7 @@ export const donkeyCart = [
 ];
 
 export const falseSurrender = [
-  S(null, '만성에서 이튿날 다시 싸우려 하는데 송나라 사람이 항복하겠다고 청했다. 한광사가 믿었다.', { scene: 'xgFalse' }),
+  S(null, '만성의 이튿날. 다시 싸우려 하는데 송나라 사람이 항복하겠다고 청했다. 한광사가 믿었다.', { scene: 'xgFalse' }),
   S('xiuge', '저 무리는 가지런하고 날카롭습니다. 결코 굽힐 리가 없습니다. 우리를 꾀는 것입니다. 군사를 엄하게 하고 기다려야 합니다.'),
   X('hankuangsi', '자네는 싸움만 해서 사람 말을 못 믿는군. 저 사신의 눈물을 보게. 저게 거짓이겠나?', {
     choices: [
@@ -104,6 +104,7 @@ export const falseSurrender = [
     ],
   }),
   S(null, '한광사는 듣지 않았다. 휴가는 군사를 이끌고 높은 곳에 올라 바라보았다.'),
+  X(null, '왜 이틀째에 항복을 청해 왔을까. 시간을 하루 전으로 돌려 보자.'),
 ];
 
 export const fiveCrimes = [

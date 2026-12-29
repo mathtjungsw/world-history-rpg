@@ -29,6 +29,23 @@ test('아홉 편과 하이메 1세 편, 다비트 4세 편의 모든 전투에�
   }
 });
 
+test('36묶음의 혼성 포위군, 거란과 서하 중기병, 남방 봉기군과 돌궐군을 구별한다',()=>{
+  function look(book,side,type,own,officer){
+    const kit=equipment(book,'',{side,type,officer},own);
+    return clothing(book,side,{type,id:type},own,false,kit);
+  }
+  assert.equal(look('guoziyi','huihe','horsearcher',false,'yaogeluo').hat,'cap');
+  assert.equal(look('guoziyi','huihe','cavalry',false,'mazhongying').hat,'wrap');
+  assert.equal(look('liyuanhao','tangut','cavalry',true).dress,'scale');
+  assert.equal(look('liyuanhao','tangut','cannon',true,'poxiGunner').hat,'wrap');
+  assert.equal(look('aguda','jurchen','spear',false).hat,'band');
+  assert.equal(look('aguda','khitan','cavalry',false).key,'xiuge');
+  assert.equal(look('yangsu','jiangnan','infantry',false).dress,'cloth');
+  assert.equal(look('yangsu','turk','horsearcher',false).dress,'leather');
+  assert.equal(look('xiuge','khitan','horsearcher',true).dress,'scale');
+  assert.equal(look('xiuge','dasong','archer',false,'soldierArcher').dress,'quilt');
+});
+
 test('35묶음은 혼성군과 성 밖 결사대, 같은 상대 코드의 시대 차이를 그린다',()=>{
   function look(book,side,type,own,step='',officer){
     const kit=equipment(book,step,{side,type,officer},own);

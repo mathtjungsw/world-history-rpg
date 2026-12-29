@@ -18,6 +18,7 @@ export const palaceBones = [
       { text: '“기한이 봄이다. 일하라.”', reply: [X('palaceMason', '예. 봄까지입니다. 장이는 봄이 필요 없게 되었습니다만.')] },
     ],
   }),
+  X(null, '돌을 나르던 사람이 작은 돌 하나를 남겼다. 밤이 되자 그 위에 손가락으로 이름을 썼다.'),
 ];
 
 export const fengsSeat = [
@@ -35,7 +36,7 @@ export const fengsSeat = [
 ];
 
 export const deerHorns = [
-  S(null, '599년, 달두가한이 변방을 넘었다. 전에는 장수마다 오랑캐 기병이 달려드는 것을 걱정하여 수레와 보병과 기병을 섞고 녹각을 늘어놓아 네모난 진을 치고 기병은 안에 두었다.', { scene: 'ysHorns' }),
+  T(null, '599년, 달두가한이 변방을 넘었다. 전에는 장수마다 오랑캐 기병이 달려드는 것을 걱정하여 수레와 보병과 기병을 섞고 녹각을 늘어놓아 네모난 진을 치고 기병은 안에 두었다.', { scene: 'ysHorns' }),
   S('yangsu', '이것은 스스로를 굳게 지키는 길이지 이기는 길이 아니다.'),
   X('zhouluohou', '녹각을 모두 버리라고요? 군사들은 저 나무 울타리를 어머니처럼 여깁니다.', {
     choices: [
@@ -43,6 +44,7 @@ export const deerHorns = [
       { text: '“저쪽이 기뻐할 것이다. 기뻐하게 하라.”', reply: [X('zhouluohou', '기뻐서 달려오면 줄이 흐트러지겠군요. …아, 그것을 기다리시는 겁니까.')] },
     ],
   }),
+  X(null, '기병이 돌아서던 자리에 부러진 녹각 하나가 남았다. 주라후가 말을 끌고 그 너머로 나섰다.'),
 ];
 
 export const dicePlay = [
@@ -56,6 +58,7 @@ export const dicePlay = [
       { text: '“옳은 일이냐?”', reply: [X('yangyue', '이기는 일입니다. 형님은 한 번도 그 두 가지를 바꾸어 물으신 적이 없습니다. 오늘은 왜 물으십니까?')] },
     ],
   }),
+  X(null, '판 위에 남은 돈이 자루로 옮겨졌다. 우문술은 빈손으로 돌아가면서도 웃었다.'),
 ];
 
 export const lateAtEastPalace = [
@@ -81,6 +84,7 @@ export const twoFalls = [
       { text: '대답하지 않는다.', reply: [X('maitiezhang', '예. 물러가겠습니다. 저도 도둑질을 해 봐서 압니다. 훔친 것은 밤에 무겁지요.')] },
     ],
   }),
+  X(null, '대나무 통에 적힌 장수의 이름을 손끝으로 더듬었다. 다시는 답장을 받아 볼 수 없었다.'),
 ];
 
 export const gravesAndDolls = [
@@ -93,6 +97,7 @@ export const gravesAndDolls = [
       { text: '“쫓아와서 붙잡혔네.”', reply: [X('niuhong', '붙잡힌 사람은 달아나려고 하네. 자네는… 붙잡은 손을 잡고 있네.')] },
     ],
   }),
+  X(null, '우홍이 오래된 종이를 접었다. 벗의 젊은 글씨가 접힌 자리에서 끊어졌다.'),
 ];
 
 export const woodenBench = [
@@ -107,6 +112,7 @@ export const woodenBench = [
       { text: '“쉬는 법을 모르오.”', reply: [X('liangpi', '그러니 큰일이오. 쉬는 법을 모르는 사람은 멈추는 법도 모르오.')] },
     ],
   }),
+  X(null, '남대에 남은 서리가 비어 있는 자리를 닦았다. 주인이 바뀌어도 평상은 같은 자리에 있었다.'),
 ];
 
 export const teacherOfFen = [
@@ -120,6 +126,7 @@ export const teacherOfFen = [
       { text: '“죽 한 그릇 얻어먹고 가겠소.”', reply: [X('wangtongSui', '하하, 좋습니다. 묽습니다. 공의 댁 솥에서는 못 드실 맛일 겁니다.')] },
     ],
   }),
+  X(null, '문 밖에서 아이들이 책을 읽기 시작했다. 왕통은 손님을 배웅하고 그 소리를 따라 들어갔다.'),
 ];
 
 export const seatOfLiJing = [
@@ -147,6 +154,7 @@ export const wrongLetter = [
       { text: '아무 말 없이 촛불을 끈다.', reply: [X('yangyue', '어두우니 오히려 잘 보이는군요. 우리가 어디까지 왔는지.')] },
     ],
   }),
+  X(null, '양약이 떠나자 문을 지키던 병사들이 교대했다. 조서를 받을 이에게는 아직 아무 소식이 없었다.'),
 ];
 
 export const jadeUnicorn = [
@@ -160,6 +168,7 @@ export const jadeUnicorn = [
       { text: '“아침이면 알게 된다.”', reply: [X('puzhouMerchant', '아침에 알게 되는 일은 대개 나쁜 일이던데요. …배는 드리겠습니다. 대신 제 이름은 모르는 것으로 해 주십시오.')] },
     ],
   }),
+  X(null, '뱃사람들이 실어 놓은 짐을 내리고 마른 풀을 깔았다. 판자가 우는 소리가 차츰 잦아들었다.'),
 ];
 
 export const threeHundredStay = [
@@ -183,18 +192,20 @@ export const rainAtHaoze = [
       { text: '군사들에게 활줄을 품에 넣게 한다.', reply: [X('maitiezhang', '벌써 넣었습니다. 다들 배가 차갑다고 야단입니다. 저쪽은 활줄도 마음도 다 젖었을 겁니다.')] },
     ],
   }),
+  X(null, '빗속으로 군기가 돌아섰다. 물이 불어난 수레 자국이 청원으로 이어졌다.'),
 ];
 
 export const thanksLetter = [
   S(null, '황제가 아우 약을 보내 손수 쓴 글로 위로했다. “세찬 바람에 굳센 풀을 알고, 어지러운 세상에 참된 신하가 있다 하더니, 공이 그러하다.”', { scene: 'ysThanks' }),
   S('yangsu', '고을의 벼슬도 힘쓰기를 꺼릴 만하지 않았고, 재상의 영화는 넘겨다본 적이 없습니다. 하찮은 몸을 백 번 부수어도 갚을 길이 없습니다.'),
   T(null, '왕규는 돌궐로 달아나다 산속에서 길이 끊기자 아들에게 말하고 스스로 목숨을 끊었다. “내 꾀가 양소보다 못하지 않았다. 말이 쓰이지 않아 여기에 이르렀을 뿐이다.”'),
-  X('yangxuangan', '아버지, 저 많은 사람은 어디로 갑니까? 한왕의 백성이라는 까닭으로 이십만 집이 짐을 쌉니다.', {
+  X('yangxuangan', '아버지, 저 많은 사람은 어디로 갑니까? 한왕 아래에 살았다는 까닭으로 저렇게 짐을 싸야 합니까?', {
     choices: [
       { text: '“보아 두어라. 진 쪽은 저렇게 된다.”', reply: [X('yangxuangan', '…보았습니다. 잊지 않겠습니다. 이기지 못할 일은 시작하지 말라는 말씀이지요?')] },
       { text: '“네가 재상이 되면 다르게 해라.”', reply: [X('yangxuangan', '제가요? 사람들은 어릴 때 저를 둔하다고 했습니다. 아버지만 아니라고 하셨지요. 기억하겠습니다.')] },
     ],
   }),
+  X(null, '현감이 장막을 걷었다. 황제의 편지를 받으러 온 이들 너머로 다른 고장으로 가는 수레들이 보였다.'),
 ];
 
 export const oxHornBook = [
@@ -235,6 +246,7 @@ export const noMedicine = [
       { text: '“삼백 명이 요즘 자주 보인다.”', reply: [X('yangyue', '…곽산 어귀의 삼백 명 말씀입니까. 문을 닫겠습니다. 바람이 찹니다.')] },
     ],
   }),
+  X(null, '식은 약 위에 얇은 막이 앉았다. 양약은 빈손으로 의원에게 돌아갔다.'),
 ];
 
 export const treeAtHuayin = [
@@ -247,4 +259,5 @@ export const treeAtHuayin = [
       { text: '궁궐 밑에 묻힌 사람들을 떠올린다.', reply: [X('gravekeeper', '그분들 무덤은 없습니다. 그래서 저는 술을 따를 때 두 잔을 따릅니다. 한 잔은 여기, 한 잔은 그쪽을 보고요.')] },
     ],
   }),
+  X(null, '나뭇잎 사이로 해가 들었다. 비석이 있던 자리를 지나 늙은 무덤지기의 신발 두 짝 위에 고루 내려앉았다.'),
 ];

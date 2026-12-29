@@ -46,7 +46,7 @@ export const cliffLeap = fight('아버지께는 비밀로', 'jurchen', `
   ],
 });
 
-// 1093년 무렵, 직옥개수의 늪. 형의 군대와 함께 마산을 뒤쫓았다.
+// 1092년, 직옥개수의 늪. 형의 군대와 함께 마산을 뒤쫓았다.
 export const reedMarsh = fight('갈대밭의 마산', 'jurchen', `
   ..f.....rrrr
   .......rrrff

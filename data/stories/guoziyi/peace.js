@@ -20,6 +20,7 @@ export const usedTooLate = [
       { text: '“종묘의 지붕부터 고치셔야 합니다.”', reply: [X('daizong', '하하. 두 달 만에 만나 첫말이 지붕이라니. 역시 그대요.')] },
     ],
   }),
+  X(null, '황제가 돌아오는 길에 길가의 사람들이 하나씩 문을 열었다.'),
 ];
 
 export const motherBlade = [
@@ -49,6 +50,7 @@ export const qianlingDawn = [
       { text: '“저 속에 낯익은 얼굴이 있던가?”', reply: [X('hunzhen', '제게 말 타는 법을 가르친 이가 있었습니다. 저를 보고 고개를 돌리더군요. …안 싸워서 다행입니다.')] },
     ],
   }),
+  X(null, '동이 트자 저쪽 빈터에는 한때 같은 진영에서 쓰던 모양의 말뚝들만 남았다.'),
 ];
 
 export const headOnShoulders = [
@@ -114,6 +116,7 @@ export const deafFather = [
       { text: '“던진 신발은 찾았느냐?”', reply: [X('shengping', '한 짝은 연못에 있습니다. 곽애가 건지러 들어갔다 와서 감기에 걸렸습니다.')] },
     ],
   }),
+  X(null, '공주 부부가 떠나고 대문이 닫히자 안에서 웃음소리가 들렸다.'),
 ];
 
 export const brokenTomb = [
@@ -144,6 +147,7 @@ export const openGates = [
       { text: '“미안하다고 떡을 보냅시다.”', reply: [X('wangfuren', '벌써 보냈어요. 한 상자를 더 달라고 답장이 왔습니다.')] },
     ],
   }),
+  X(null, '해가 진 뒤에도 대문에는 빗장이 걸리지 않았다. 마당을 쓸던 하인이 빗자루만 제자리에 걸었다.'),
 ];
 
 export const zhangtanCase = [
@@ -162,7 +166,7 @@ export const zhangtanCase = [
 ];
 
 export const blueFace = [
-  T(null, '780년에 왕위를 이은 덕종은 곽자의를 ‘상보’로 높이고 모든 군사의 일에서 물러나게 했다. 곽자의는 손님을 만날 때도 곁의 여인들을 물리지 않았다. 그런데 노기가 병문안을 오자 모두 내보내고 홀로 맞았다.', { scene: 'gzBlue' }),
+  T(null, '779년에 즉위한 덕종은 곽자의를 ‘상보’로 높이고 모든 군사의 일에서 물러나게 했다. 곽자의는 손님을 만날 때도 곁의 여인들을 물리지 않았다. 그런데 노기가 병문안을 오자 모두 내보내고 홀로 맞았다.', { scene: 'gzBlue' }),
   X('luqi', '상보께서 편찮으시다기에 왔습니다. …방이 조용하군요. 늘 북적인다고 들었는데.'),
   X('guoziyi', '늙은이가 시끄러운 것이 싫어졌소. 와 주어 고맙소, 노 공.', {
     choices: [

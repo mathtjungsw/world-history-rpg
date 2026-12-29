@@ -20,6 +20,7 @@ export const middaySun = [
       { text: '“이름 하나가 그리 무겁소?”', reply: [X('pangjiSong', '무겁소. 그 이름 하나 때문에 지난 네 해 동안 몇 사람이 못 돌아왔는지 세어 보시오.')] },
     ],
   }),
+  X(null, '문서의 빈칸에 신하 신 자를 넣으면 줄이 꼭 맞는다. 사자가 그 줄을 비운 채 봉한다.'),
 ];
 
 export const treasuredSword = [
@@ -34,6 +35,7 @@ export const treasuredSword = [
     ],
   }),
   H(null, '공이 큰 형제가 죄도 없이 죽었다. 이 뒤로 임금과 신하가 서로 의심하여 군대를 제대로 이루지 못했다.'),
+  X(null, '군막 바깥에 맡겨 둔 두 자루의 칼집을 찾아가는 이가 없었다.'),
 ];
 
 export const angryNorth = [
@@ -46,6 +48,7 @@ export const angryNorth = [
       { text: '“답을 듣는 데 십만이나 필요하오?”', reply: [X('xiaodilie', '신부를 맞는 데 수만을 데려가신 분께서 하실 말씀은 아닌 듯합니다.')] },
     ],
   }),
+  X(null, '뒤쪽 수레에서 한 아이가 물었다. 우리 양 떼도 이제 다른 나라 양이냐고.'),
 ];
 
 export const cupAtHequ = [
@@ -58,6 +61,7 @@ export const cupAtHequ = [
       { text: '“공주의 일은 참으로 미안하오.”', reply: [X('liaoxingzong', '…그 말을 여섯 해 전에 들었어야 했소. 술이 쓰구려.')] },
     ],
   }),
+  X(null, '말을 먹이는 병사가 빈 자루를 들고 줄을 선다. 사신을 기다리는 동안 줄이 두 배로 늘었다.'),
 ];
 
 export const returnedSoninlaw = [
@@ -70,6 +74,7 @@ export const returnedSoninlaw = [
     ],
   }),
   S(null, '이겨 놓고도 이원호는 먼저 화의를 청했다. 두 큰 나라가 함께 덤비지 않게 하려는 것이었다.'),
+  X(null, '국경 한쪽에서 포승이 풀리자 건너편에서 억류됐던 사신이 돌아오기 시작했다.'),
 ];
 
 export const lordOfXia = [
@@ -82,6 +87,7 @@ export const lordOfXia = [
       { text: '“아직 끝나지 않았다.”', reply: [X('zhangyuanXia', '폐하는 그러시겠지요. 저는 끝났습니다. 고향의 살구가 필 때군요. 여기는 모래뿐입니다.')] },
     ],
   }),
+  X(null, '도장에 새긴 글자를 읽던 관리가 장터로 보낼 공문부터 따로 놓았다. 장사꾼들이 가장 오래 기다린 종이였다.'),
 ];
 
 export const liangchaRiver = [
@@ -94,6 +100,7 @@ export const liangchaRiver = [
       { text: '“강처럼 둘로 갈라지지 않기를.”', reply: [X('mozangshi', '이 아이의 이름을 지으실 때 그 생각은 안 하셨지요. 늘 나중에 생각하십니다.')] },
     ],
   }),
+  X(null, '아기를 보러 온 손님의 신발과 나랏일로 온 손님의 신발이 같은 문턱에 놓였다.'),
 ];
 
 export const takenBride = [
@@ -106,6 +113,7 @@ export const takenBride = [
     ],
   }),
   X('moyishi', '…아무도 제게는 묻지 않으셨습니다.'),
+  X(null, '두 집을 오갈 혼례 수레가 궁문 앞에 섰다. 수레에 탄 이에게 어느 쪽으로 갈지 묻는 사람이 없었다.'),
 ];
 
 export const palaceUnderHelan = [
@@ -118,6 +126,7 @@ export const palaceUnderHelan = [
     ],
   }),
   X('mozangepang', '태자께서 요즘 잠을 못 주무신다 합니다. 제가 잘 달래고 있습니다. 염려 마시고 한 잔 더 드십시오.'),
+  X(null, '다음 잔을 따르는 사이 시종이 태자의 방문을 알리려다 돌아섰다.'),
 ];
 
 export const fullMoonNight = [
@@ -130,12 +139,14 @@ export const fullMoonNight = [
     ],
   }),
   H(null, '영령가는 이원호의 코를 베고 달아났다. 이튿날 이원호가 상처로 죽으니 마흔여섯이었다. 영령가는 몰장와방의 집으로 숨었으나, 몰장와방은 그를 붙잡아 어머니 야리씨와 함께 죽였다.'),
+  X(null, '닫힌 문밖의 군사들이 다음 명을 기다렸다. 문 안에서 들린 소리는 어린아이의 울음뿐이었다.'),
 ];
 
 export const tailingMounds = [
-  S(null, '시호는 무열황제, 묘호는 경종이다. 능은 태릉이라 했다. 첫돌을 갓 지난 양조가 뒤를 이었다.', { scene: 'lhTailing' }),
+  S(null, '시호는 무열황제, 묘호는 경종이다. 능은 태릉이라 했다. 어린 양조가 뒤를 이었다.', { scene: 'lhTailing' }),
   H(null, '왕칭은 말했다. “온 천하의 힘으로 한 지방을 눌렀으나 조금도 꺾지 못했다. 그러나 화가 집 안에서 일어났으니, 그가 임금을 배반할 수 있었듯 그 아들도 아버지를 죽일 수 있었다.”'),
   X(null, '이원호가 세운 나라는 1227년 칭기즈 칸의 군대에 무너질 때까지 백구십 해를 이어졌다. 하란산 기슭에는 지금도 흙으로 쌓은 큰 무덤들이 벌집처럼 서 있다.'),
   X('yelirenrong', '획이 많다고 다들 투덜댔지만, 돌에 새긴 것은 아직 남았습니다. 보십시오, ‘대하’라고 쓰여 있지요. 그 옆의 작은 글자는 어느 아이가 쓴 ‘양’입니다.'),
   X('liyuanhao', '선왕께서 크게 잘못하셨다고 했지. …내 아들도 같은 말을 하겠구나.'),
+  X(null, '흙더미에 바람이 분다. 시장에서 그려 갔다는 한 장의 얼굴은 사라지고, 사람들이 서로 읽어 주던 글자가 남았다.'),
 ];

@@ -19,6 +19,7 @@ export const leaningShoulders = [
       { text: '“자네 어깨가 떨리는 거야.”', reply: [X('digunai', '하하, 그런가요? 누구 어깨인지 모르게 되었으니, 이제 한 몸으로 가시지요.')] },
     ],
   }),
+  X(null, '두 사람이 몸을 일으켰다. 옷깃 한쪽에 나란히 주름이 남았다.'),
 ];
 
 export const eightHundred = [
@@ -34,6 +35,7 @@ export const eightHundred = [
       { text: '“우리 군사는 하품하지 않느냐?”', reply: [X('hushabu', '합니다. 하지만 서서 합니다.')] },
     ],
   }),
+  X(null, '소집을 알리는 말들이 출발했다. 저녁이 되어도 돌아오지 않는 길이 여럿이었다.'),
 ];
 
 export const auntsCup = [
@@ -46,6 +48,7 @@ export const auntsCup = [
       { text: '“삼촌의 나무 조각을 가져가겠습니다.”', reply: [X('xuanjing', '여기 있다. 이것이 은, 이것이 말, 이것이… 사람이었다. 다 헤아려 받아 오너라.')] },
     ],
   }),
+  X(null, '숙모는 잔을 엎어 놓았다. 군사들이 돌아오면 다시 꺼낼 잔이었다.'),
 ];
 
 export const staffOath = [
@@ -86,6 +89,7 @@ export const threeTaps = [
       { text: '“방울을 가져와라. 모두 듣게 해라.”', reply: [X('wanyanShaman', '예. 삼천칠백 명이 신의 꿈을 함께 꾸게 하지요. 싸움에는 그쪽이 낫습니다.')] },
     ],
   }),
+  X(null, '잠들었던 병사들이 눈을 뜨고 옆 사람을 깨웠다. 머리맡에 둔 장화를 신을 틈밖에 없었다.'),
 ];
 
 export const goldNeverRusts = [
@@ -101,6 +105,7 @@ export const goldNeverRusts = [
       { text: '“밭에 두면 녹슬 틈이 없다.”', reply: [X('wuqimai', '하하, 그럼 봄에 저부터 갈겠습니다. 황제의 아우가 간 밭이 삐뚤다고 흉보기 없기입니다.')] },
     ],
   }),
+  X(null, '먼저 무릎을 꿇었던 이들이 몸을 일으켰다. 막사 밖에서는 새 나라 이름을 처음 듣는 병사들이 그 소리를 따라 해 보았다.'),
 ];
 
 export const willowShooting = [
@@ -112,6 +117,7 @@ export const willowShooting = [
       { text: '“떨어뜨려도 다시 심으면 자란다.”', reply: [X('willowChild', '진짜요? 버들은 끊어서 꽂아도 살아요? …그럼 제가 떨어뜨린 거 다 심을래요. 내년엔 숲이 되겠다!')] },
     ],
   }),
+  X(null, '화살이 꽂힌 버들가지를 따라가 보니 잘려 나간 자리마다 물기가 맺혀 있었다.'),
 ];
 
 export const whiteHorseFord = [
@@ -129,7 +135,7 @@ export const whiteHorseFord = [
 
 export const cutFace = [
   L(null, '황룡부가 떨어졌다는 말에 천조제가 몸소 나섰다. “여진이 잘못을 저지르니 대군이 쓸어 없애리라.”는 조서가 내렸다. 앞뒤로 늘어선 군대가 백 리에 이어졌다고 한다.', { scene: 'agCutFace' }),
-  L(null, '아골타가 무리를 모아 칼로 얼굴을 긋고 하늘을 우러러 통곡했다.'),
+  record('이십이사찰기 권27에서 인용한 기록', null, '아골타가 무리를 모아 얼굴을 긋고 하늘을 우러러 통곡했다.'),
   L('aguda', '처음에 너희와 군사를 일으킨 것은 거란의 모짊이 괴로워 스스로 나라를 세우려 함이었다. 이제 저 임금이 몸소 치러 오니 어찌하겠느냐? 사람마다 죽기로 싸우지 않으면 당할 수 없다. 차라리 나의 집안을 죽이고 너희가 나가 항복하여, 화를 복으로 바꾸어라.'),
   L(null, '모두가 말했다. “일이 이미 여기까지 왔습니다. 오직 명을 따르겠습니다.”'),
   X('menggua', '얼굴에서 피가 납니다. 닦으십시오. 저희더러 항복하라고요? 항복하는 법을 아무도 안 배웠는데 누구한테 배웁니까?', {

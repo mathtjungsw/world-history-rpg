@@ -19,6 +19,7 @@ export const fathersKnee = [
       { text: '말없이 상처를 싸맨다.', reply: [X('helibo', '손이 야무지다. 활을 쥐는 손이구나. 세게 묶어라. 내일도 싸워야 한다.')] },
     ],
   }),
+  X(null, '구름을 가리키던 손이 내려왔다. 아이가 아버지의 검지 하나를 두 손으로 붙들었다.'),
 ];
 
 export const threeCrows = [
@@ -45,6 +46,7 @@ export const mayNight = [
       { text: '“하루 늦었으면 평생 셌을 겁니다.”', reply: [X('yingge', '…그래. 우리 집안은 늘 말을 타고 와서 아버지를 보낸다. 네 아이들은 걸어서 오게 하자.')] },
     ],
   }),
+  X(null, '말 한 필이 밤길을 달렸다. 바닥에 길게 드리운 그림자가 보름에 가까워진 달빛을 따라갔다.'),
 ];
 
 export const stolenKettle = [
@@ -60,6 +62,7 @@ export const stolenKettle = [
       { text: '솥을 두드려 보고 웃는다.', reply: [X('kettleMan', '금 간 데 없습니다. 저희 성벽보다 튼튼합디다.')] },
     ],
   }),
+  X(null, '그날 밤 군사들이 밥을 끓이자 마을 사람들 코끝에도 익은 곡식 냄새가 닿았다.'),
 ];
 
 export const diceBoard = [
@@ -88,6 +91,7 @@ export const borrowedArmor = [
       { text: '“우리 갑옷 천 벌을 다 해지게 한 뒤에 생각하겠습니다.”', reply: [X('yingge', '천 벌이라. 네 할아버지 때는 갑옷 한 벌을 형제가 돌려 입었다. …오래 살고 볼 일이다.')] },
     ],
   }),
+  X(null, '수레가 돌아서자 빌려 오지 않은 갑옷들이 덜컹거리며 멀어졌다.'),
 ];
 
 export const threeYears = [
@@ -114,6 +118,7 @@ export const falconRoad = [
       { text: '“스물셋째 해는 없을 것이다.”', reply: [X('falconer', '……. 바람 소리가 커서 잘 못 들었습니다. 다시 말씀하지 마십시오. 저는 들었습니다.')] },
     ],
   }),
+  X(null, '매 한 마리가 날아가는 동안 그 밑으로는 짐을 멘 사람들이 줄지어 걸어갔다.'),
 ];
 
 export const headFishFeast = [
@@ -153,4 +158,5 @@ export const wolfDream = [
       { text: '“네 아버지의 말이다.”', reply: [X('zongxiong', '예. 그래서 제가 제일 분합니다. 그런 제가 말리는 겁니다.')] },
     ],
   }),
+  X(null, '빈자리에 앉은 아골타는 활을 손 닿는 곳으로 당겨 놓았다.'),
 ];

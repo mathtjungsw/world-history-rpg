@@ -43,6 +43,7 @@ export const richesChase = [
       { text: '“반은 진심일세.”', reply: [X('niuhong', '나머지 반이 자네를 재상으로 만들 걸세. 그리고 나머지 반이 자네를 괴롭힐 걸세.')] },
     ],
   }),
+  X(null, '우홍은 벗의 대답을 여백에 조그맣게 받아 적고 책을 덮었다.'),
 ];
 
 export const bambooWhip = [
@@ -54,10 +55,11 @@ export const bambooWhip = [
       { text: '“등을 펴고 자게 해 주마. 진양의 성벽 위에서.”', reply: [X('fatherVeteran', '진양이요? 하하, 거기까지 가면 저는 서서 자도 좋습니다.')] },
     ],
   }),
+  X(null, '노병이 깃대에 감아 두었던 헝겊을 풀었다. 오래전 양부의 휘하에서 쓰던 표지가 바람을 받았다.'),
 ];
 
 export const roostMorning = [
-  T(null, '제왕 헌은 잣나무를 베어 움막을 지어 두고 떠났다. 북제 군사는 움막이 그대로 있는 것을 보고 이튿날에야 빈 것을 알았다.', { scene: 'ysRoost' }),
+  T(null, '『자치통감』은 이 밤을 달리 전한다. 우문춘의 군사들이 잣나무로 지은 움막이 그대로여서, 북제군은 우문헌이 떠난 줄을 이튿날에야 알았다.', { scene: 'ysRoost' }),
   X('fieldNurse', '장군님… 저는 어느 부대인지 잊어버렸습니다. 밤새 뛰었더니 깃발이 다 똑같아 보입니다.', {
     choices: [
       { text: '“오늘부터 내 부대다.”', reply: [X('fieldNurse', '정말입니까? …그런데 장군님 부대는 앞에 서는 부대라면서요. 저, 혹시 뒤쪽에 있는 부대는 없습니까?')] },
@@ -77,6 +79,7 @@ export const beardOfWudi = [
       { text: '“장군이 버틴 성벽 위에서라면 누구든.”', reply: [X('liangshiyan', '하하, 여인들까지 돌을 날라 사흘 만에 성벽을 고쳤네. 그 사람들이 진짜 장수였어.')] },
     ],
   }),
+  X(null, '무제의 턱에 남은 흰 수염 한 올이 양사언의 젖은 손등에 붙어 있었다.'),
 ];
 
 export const princeDies = [

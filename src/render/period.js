@@ -72,6 +72,11 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='guoziyi' ? ({turk:'kultegin',huihe:'kultegin',tubo:'guoziyi'}[nation]??'guoziyi') :
+    book==='liyuanhao' ? ({khitan:'xiuge',dasong:'yuefei',huihe:'kultegin'}[side]??'liyuanhao') :
+    book==='aguda' ? (side==='khitan'?'xiuge':'aguda') :
+    book==='yangsu' ? ({turk:'kultegin',chen:'liuyu',beiqi:'tuobatao'}[side]??'yangsu') :
+    book==='xiuge' ? (side==='dasong'?'yuefei':'xiuge') :
     book==='nurhaci' ? ({mongol:'genghis',daming:'qijiguang',jurchen:weapon==='musket'?'qijiguang':'nurhaci'}[side]??'nurhaci') :
     book==='huoqubing' ? (side==='hunnu'?'weiqing':'huoqubing') :
     book==='qijiguang' ? (side==='mongol'?'genghis':'qijiguang') :
@@ -301,6 +306,35 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu')dress='bronze';
+  // 경양의 회흘과 토번이 같은 편으로 오는 대목. 수비대와 지원 기병을 시각적으로 구분한다.
+  // https://zh.wikisource.org/wiki/舊唐書/卷120
+  if(book==='guoziyi'){
+    const light=r.type==='archer'||r.type==='horsearcher';
+    dress=light?'quilt':'scale';hat=light?'cap':ally?'cone':'band';
+    if(nation==='tubo'){dress=light?'cloth':'scale';hat='wrap';}
+    if(nation==='huihe'||side==='turk'){dress='leather';hat='cap';}
+  }
+  // 요사 권34 병위지·권115 서하외기, 송사 권485 하국전. 활·창·철기를 병종별 표본으로 나눈다.
+  // https://zh.wikisource.org/wiki/遼史/卷34 · https://zh.wikisource.org/wiki/遼史/卷115
+  // https://zh.wikisource.org/wiki/宋史/卷485 · https://zh.wikisource.org/wiki/金史/卷2
+  if(book==='aguda'||book==='liyuanhao'||book==='xiuge'){
+    const heavy=r.type==='cavalry'||r.type==='spear'||r.type==='infantry';
+    dress=heavy?'scale':'leather';hat=heavy?'cone':'cap';
+    if(side==='khitan'){dress=r.type==='archer'?'leather':'scale';hat=r.type==='horsearcher'?'cap':'cone';}
+    if(side==='dasong'){dress=heavy?'scale':'quilt';hat=heavy?'brim':'cap';}
+    if(side==='jurchen'||side==='wugu'){dress=heavy?'leather':'cloth';hat='band';}
+    if(side==='tangut' && !heavy){dress='quilt';hat='wrap';}
+    if(side==='tubo'){hat='wrap';dress=heavy?'scale':'cloth';}
+    if(side==='huihe'){dress='leather';hat='cap';}
+  }
+  if(book==='yangsu'){
+    const light=r.type==='archer'||r.type==='horsearcher';
+    dress=light?'cloth':'scale';hat=light?'cap':'cone';
+    if(side==='chen'||side==='hanwang')hat='band';
+    if(side==='beiqi'){hat='cap';dress=light?'leather':'scale';}
+    if(side==='jiangnan'){dress=general?'leather':'cloth';hat='wrap';}
+    if(side==='turk'){dress='leather';hat='cap';}
+  }
   // 진시황릉 병마용의 작은 갑편을 참고했다. 백기 이후의 표본으로 전국 칠국의 재질·색까지 추정하지 않는다.
   // https://www.metmuseum.org/perspectives/terracotta-warriors-age-of-empires
   if(book==='baiqi'){
@@ -859,10 +893,60 @@ function reedLion(p,d,a,i){
   return canvas;
 }
 
+// 『서하서사』 권12. 낙타 안장의 선풍포를 나타낸다. 받침과 회전각은 작은 화면을 위한 각색이다.
+// https://zh.wikisource.org/wiki/西夏書事/12
+function camelThrower(p,d,a,i,m){
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=128;
+  const c=canvas.getContext('2d'),{line,oval,poly,dot,rod}=pen(c);
+  if(d===6){c.translate(128,0);c.scale(-1,1);}
+  if(a===5)c.globalAlpha=1-i*.12;
+  const dark='#754332',coat='#b16d3a',light='#e4a35d';
+  const phase=i*Math.PI/4, walking=a===1||a===5;
+  const rise=walking?Math.round(2*Math.abs(Math.sin(phase))):0;
+  c.translate(m.lean||0,(m.bob||0)-rise);
+  function leg(x,front,near){
+    const cycle=phase+(near?0:Math.PI)+(front ? .55 : 0);
+    const stride=walking?Math.round(8*Math.cos(cycle)):0;
+    const lift=walking?Math.max(0,Math.round(7*Math.sin(cycle))):0;
+    const knee=x+(front?3:-5)+Math.round(stride*.5),foot=x+stride;
+    const y=(near?113:109)+rise-lift, kneeY=92-lift;
+    line(ink,x,71,knee,kneeY,10);line(ink,knee,kneeY,foot,y,7);
+    line(near?coat:dark,x,71,knee,kneeY,8);line(near?light:dark,knee,kneeY,foot,y,4);
+    oval(ink,foot+1,y,5,2);dot(near?coat:dark,foot-2,y-2,6,2);
+  }
+  leg(39,false,false);leg(83,true,false);
+  line(ink,24,65,14,89,5);line(dark,24,65,14,88,3);oval(ink,13,89,3,5);
+  poly(coat,[19,63],[29,45],[40,53],[58,54],[73,45],[83,57],[91,60],[98,50],[96,31],[105,33],[109,55],[104,71],[95,78],[79,80],[56,85],[34,82],[20,76]);
+  poly(dark,[21,70],[51,77],[83,72],[93,74],[74,81],[54,84],[32,81],[23,77]);
+  leg(29,false,true);leg(76,true,true);
+  line(light,81,58,94,65,3);line(light,95,64,101,51,3);line(light,101,51,99,35,3);
+  poly(coat,[97,33],[92,23],[99,26],[107,26],[120,34],[120,40],[109,41],[99,37]);
+  dot(ink,103,30,4,4);dot(shine,104,30,2,1);dot(ink,117,34,2,2);line(ink,112,38,119,38);
+  line(p.cloth[1],110,30,108,40,3);line(dark,108,40,67,57,2);
+  poly(p.cloth[1],[31,55],[76,54],[75,74],[64,79],[31,75]);
+  for(let j=34;j<74;j+=7)dot(gold,j,71,3,3);
+  rod(29,54,78,54,5);rod(43,51,58,36,5);rod(71,52,58,36,4);
+  // 뒷다리 곁에서 줄을 잡은 포수와 돌을 놓는 투석 팔.
+  c.save();c.translate(15,61);c.scale(.50,.50);
+  body(c,0,0,p,m,false);head(c,0,0,p);c.restore();
+  const angle=-.28-(m.windup||0)*.34+(m.reach||0)*2.34;
+  const ax=Math.cos(angle),ay=Math.sin(angle);
+  const x=58-29*ax,y=36-29*ay;
+  rod(x,y,58+15*ax,36+15*ay,4);
+  line(ink,58+15*ax,36+15*ay,29,70,2);
+  line(gold,58+15*ax,36+15*ay,30,70);
+  rod(10,65,30,70,4,p.body[1]);oval(p.skin[1],30,70,3);
+  oval(ink,58,36,5);oval(gold,58,36,3);
+  if(a!==2||i<4||i===7){oval(ink,x,y-1,6,5);oval('#848797',x,y-2,4,3);dot(shine,x-2,y-4,3,1);}
+  return canvas;
+}
+
 export function periodFrame(r,p,d,a,i){
   if(p.weapon==='lion'||p.weapon==='lioness')return reedLion(p,d,a,i);
   const mounted=p.weapon!=='scout' && ['cavalry','horsearcher'].includes(r.type);
   const m=pose(a,i,mounted?1:0);
+  if(p.weapon==='camelThrower')return camelThrower(p,d,a,i,m);
   if(p.weapon==='rocket')return vehicle(r,d,a,i,m);
   // 원래 선체의 갑판·노·덮개와 지원선 표시를 그대로 쓴다.
   if(r.afloat && p.key==='nelson' && ['commandShip','aidShip'].includes(p.weapon)){

@@ -1,3 +1,4 @@
+import { thirtySixthAftermath } from './group36.js';
 import { thirtyFifthAftermath } from './group35.js';
 import { thirtyFourthAftermath } from './group34.js';
 import { thirtyThirdAftermath } from './group33.js';
@@ -79,7 +80,7 @@ export const aftermath = {
   ...twentyFifthAftermath,
   ...twentySixthAftermath,
   ...twentyEighthAftermath,
-  ...twentyNinthAftermath,...thirtiethAftermath,...thirtyFirstAftermath,...thirtyThirdAftermath,...thirtyFourthAftermath,...thirtyFifthAftermath,
+  ...twentyNinthAftermath,...thirtiethAftermath,...thirtyFirstAftermath,...thirtyThirdAftermath,...thirtyFourthAftermath,...thirtyFifthAftermath,...thirtySixthAftermath,
   ...twentySeventhAftermath,
 };
 

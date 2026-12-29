@@ -16,6 +16,7 @@ export const nineArmies = [
       { text: '“그대가 총대장이라면 나는 따르겠소.”', reply: [X('liguangbi', '나도 공이라면 따르겠소. 둘이 다 그러니 아무도 못 정하는 것이오.')] },
     ],
   }),
+  X(null, '두 사람의 군막 밖에서 각기 다른 북소리가 울렸다. 나머지 일곱 군대에도 저마다 북이 있었다.'),
 ];
 
 export const ratPrice = [
@@ -29,6 +30,7 @@ export const ratPrice = [
       { text: '“…내가 그 회의에 있었네.”', reply: [X('puguhuaien', '저도 있었습니다. 아무도 안 된다고 하지 않았지요.')] },
     ],
   }),
+  X(null, '어둠 속에서 물이 둑에 닿는 소리가 났다. 새벽에 들려온 쥐 한 마리 값은 전날보다 더 올랐다.'),
 ];
 
 export const cutBridge = [
@@ -91,6 +93,7 @@ export const wrongReward = [
       { text: '“군량이 먼저 왔더라면.”', reply: [X('guoxi', '세 번 아뢴 글이 서울의 책상 위에 그대로 있었답니다.')] },
     ],
   }),
+  X(null, '곽희가 두고 간 등잔이 작아졌다. 강주에 온 첫날밤은 그렇게 지나갔다.'),
 ];
 
 export const thousandEdicts = [

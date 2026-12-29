@@ -140,7 +140,7 @@ export const huoshanBehind = fight('곽산의 골짜기', 'hanwang', `
   win: 'zhaozikai',
   turns: [
     [1, [], S(null, '량이 조자개에게 십여만 명을 주어 지름길을 목책으로 끊고, 고벽에 오십 리에 걸쳐 진을 치게 했다. 양소는 여러 장수로 앞을 막게 하고, 스스로 기병을 이끌고 몰래 곽산으로 들어가 벼랑과 골짜기를 따라 나아갔다.'), X('maitiezhang', '벼랑에서 말이 웁니다. 사람도 울고 싶은데 군법이 무서워 못 웁니다.')],
-    [4, [come('gaobiCaptain', 'cavalry-1', 'cavalry-2')], T(null, '곧바로 그 진영을 가리켜 북을 울리고 불을 놓으니, 북쪽 군대는 어찌할 바를 모르고 서로 짓밟았다.'), G('스물여덟 해 전에 이 고개를 보아 두었다. 그때 내가 뒤로 돌아야겠다고 했지.')],
+    [4, [come('gaobiCaptain', 'cavalry-1', 'cavalry-2')], T(null, '곧바로 그 진영을 가리켜 북을 울리고 불을 놓으니, 북쪽 군대는 어찌할 바를 모르고 서로 짓밟았다.'), G('고개 위에서 앞만 보고 있다. 우리 북을 등 뒤에서 듣게 해 주자.')],
     [8, [startle('hanwang'), weaken(0.82, 'zhaozikai', 'gaobiCaptain')], S(null, '한 번 싸워 깨뜨리니 죽고 다친 이가 수만이었다.')],
   ],
 });

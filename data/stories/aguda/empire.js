@@ -18,6 +18,7 @@ export const easternCherish = [
       { text: '“곡신, 우리 글자로 답장을 써라.”', reply: [X('xiyin', '예. 첫 번째로 쓰는 나라 글이 되겠군요. …‘싫다’는 석 자면 되겠습니다. 만들어 두기를 잘했습니다.')] },
     ],
   }),
+  X(null, '요에서 온 글은 돌아갔다. 새 글자를 익히는 붓 소리만 한동안 그 자리에 남았다.'),
 ];
 
 export const fiveBirds = [
@@ -32,6 +33,7 @@ export const fiveBirds = [
       { text: '“불은 저만하면 되었다. 꺼라.”', reply: [X('dumu', '형님, 이미 바람을 탔습니다. 켜기는 쉬웠는데… 물을 가져오라 하겠습니다.')] },
     ],
   }),
+  X(null, '말에서 내려 뒤돌아본 오란전이 어느새 멀었다. 바다를 돌아가는 사신의 짐에 연경 이야기가 실렸다.'),
 ];
 
 export const warmHouse = [
@@ -46,6 +48,7 @@ export const warmHouse = [
       { text: '“그 돌 나르는 이들은 겨울에 따뜻하오?”', reply: [X('makuo', '그 말씀은… 제가 받아 적지 않겠습니다. 외워 가겠습니다.')] },
     ],
   }),
+  X(null, '마확은 집을 떠나며 문턱을 한 번 더 살폈다. 발을 놓는 자리가 반들반들했다.'),
 ];
 
 export const ghostOfLiao = [
@@ -85,6 +88,7 @@ export const unsaddledPardon = [
       { text: '“말을 가져가라. 밤새 생각하고 아침에 돌려다오.”', reply: [X('yuduLiao', '……. 아침까지요. 예. 말에게 물을 먹이고, 돌려 드리러 오겠습니다.')] },
     ],
   }),
+  X(null, '말이 고개를 흔들자 고삐 끝의 쇠가 울렸다. 말고삐를 쥘 사람의 손은 풀려 있었다.'),
 ];
 
 export const emptyCity = [
@@ -97,6 +101,7 @@ export const emptyCity = [
       { text: '대답하지 못한다.', reply: [X('yanjingWife', '예전에 빚진 사람들 딸을 돌려보내 준 임금이 있었다던데, 그분은 어디 가셨습니까?')] },
     ],
   }),
+  X(null, '문을 여는 소리가 한참을 울렸다. 닫힌 가게의 덧문들은 그 뒤에도 움직이지 않았다.'),
 ];
 
 export const lastSummer = [

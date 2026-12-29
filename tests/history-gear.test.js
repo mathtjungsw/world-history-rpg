@@ -18,7 +18,8 @@ const group31=['timur','tranhungdao','babur','hashiba','nelson'];
 const group33=['charlemagne','zhuyuanzhang','sundiata','pachacuti','ashurbanipal'];
 const group34=['jayavarman','shapur','yuefei','suvorov'];
 const group35=['baiqi','nurhaci','huoqubing','qijiguang','liuyu'];
-const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30,group31,group33,group34,group35);
+const group36=['guoziyi','liyuanhao','aguda','yangsu','xiuge'];
+const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30,group31,group33,group34,group35,group36);
 const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington thutmose itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
 function lineup(book,chapter){
   const entry=books.get(book);
@@ -36,7 +37,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('110편 본편 2815개 임무와 28~31·33~35묶음 재현 150개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('115편 본편 2990개 임무와 28~31·33~36묶음 재현 165개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0,replays=0;
   for(const book of campaigns)for(const step of [...books.get(book).steps,...(recent.includes(book)?books.get(book).exercises??[]:[])]){
     const {id,battle}=step;
@@ -56,9 +57,28 @@ test('110편 본편 2815개 임무와 28~31·33~35묶음 재현 150개에서 초
     }
     if(books.get(book).exercises?.includes(step))replays++;else battles++;
   }
-  assert.equal(new Set(campaigns).size,110);
-  assert.equal(battles,2815);
-  assert.equal(replays,150);
+  assert.equal(new Set(campaigns).size,115);
+  assert.equal(battles,2990);
+  assert.equal(replays,165);
+});
+
+test('36묶음에서 거란·여진 기병과 송군 쇠뇌, 서하 투석기, 수군의 큰 배와 경선을 가려 쓴다',()=>{
+  assert.equal(find('guoziyi','jingyangRing','yaogeluo').label,'회흘 기병의 활');
+  assert.equal(find('guoziyi','jingyangRing','mazhongying').label,'토번 기병의 창');
+  assert.equal(find('liyuanhao','ganzhouRaid','liyuanhao').weapon,'horse');
+  const cam=find('liyuanhao','baoanMask','poxiGunner');
+  assert.equal(cam.weapon,'camelThrower');
+  assert.equal(cam.effect,'stones');
+  assert.equal(find('liyuanhao','xhFu','archer-1').weapon,'cross');
+  assert.equal(find('aguda','womuhanWall','aguda').label,'여진 기병의 활');
+  assert.equal(find('aguda','xiaohailiFall','xiaohaili').label,'거란 기병의 창');
+  assert.equal(find('yangsu','wolfTailNight','yangsu').label,'황룡선');
+  assert.equal(find('yangsu','wolfTailNight','qixin').label,'청룡선');
+  assert.equal(find('yangsu','ysWater','yangsu').weapon,'towerShip');
+  assert.equal(find('yangsu','zhejiangSmoke','laihuer').weapon,'cutter');
+  assert.equal(find('yangsu','allCavalry','datou').weapon,'bow');
+  assert.equal(find('xiuge','gaolianghe','xiuge').label,'거란 기병의 창');
+  assert.equal(find('xiuge','gaolianghe','archer-1').weapon,'cross');
 });
 
 test('35묶음은 장비에 따라 활·쇠뇌·화승총과 장창·낭선을 구별하고 강에서는 군선을 쓴다',()=>{

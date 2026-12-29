@@ -93,8 +93,12 @@ for(const book of books) {
       const time = lifespan(book);
       assert.ok(time.kind==='assumed' && time.reason && time.age>0,'출생 미상 인물의 게임상 가정 나이·이유 누락');
       assert.ok(steps.some(step=>step.history),'기준 시점이 있는 장면 누락');
-      for (const step of steps.filter(s=>s.battle || s.history))
-        assert.ok(eventInfo(book,step)?.age.includes('게임상 가정'),'당시 나이와 가정 표시 누락 '+step.id);
+      for (const step of steps.filter(s=>s.battle || s.history)) {
+        const age=eventInfo(book,step)?.age;
+        if(!step.battle && !time.open && Number.isInteger(step.history[0]) && step.history[0]>time.end)
+          assert.equal(age,'','사후 장면에 나이 표시 '+step.id);
+        else assert.ok(age?.includes('게임상 가정'),'당시 나이와 가정 표시 누락 '+step.id);
+      }
     }
     unique(exercises.map(s=>s.id));
     for (const s of exercises) assert.ok(s.battle && steps.some(t => t.id===s.id && !t.battle),'별도 재현과 본편 이야기 '+s.id);
