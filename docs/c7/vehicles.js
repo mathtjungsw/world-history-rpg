@@ -91,7 +91,7 @@ export function vehicle(r,d,a,i,m,commander=null){
     const w=28-j*7,h=15-j*3,z=4+j*13
     box(-3,w,h,z,10,kind==='iron'?steel:r.type==='seki'?red:wood)
     for(let x=-w+1;x<w-4;x+=7)dot(ink,...pt(x,s>0?-h:h,z+6),4,4)
-    for(const k of [-1,1])face(kind==='iron'?'#303849':r.type==='nuseon'?red:blue,
+    for(const k of [-1,1])face(kind==='iron'?'#303849':r.archers?r.standard:r.type==='nuseon'?red:blue,
      [-w-5,k*(h+3),z+9],[w,k*(h+3),z+9],[w-4,0,z+16],[-w,0,z+16])
     beam([-w,0,z+16],[w-4,0,z+16],2,gold)
    }
@@ -123,7 +123,11 @@ export function vehicle(r,d,a,i,m,commander=null){
    }
   }
   flag(-22,Math.min(59,kind==='tower'?34+tiers*9:43),r.standard??(r.type==='healer'?'#36845b':r.type==='strategist'?blue:red))
-  if(r.type==='nuseon')flag(16,49,gold)
+  if(r.type==='nuseon' && r.archers){
+   // 후한 강동의 누선. 누각 지붕과 앞 갑판의 궁수를 진영색으로 맞춘다.
+   crew(32,0,5,r.standard)
+   flag(16,49,r.standard)
+  }else if(r.type==='nuseon')flag(16,49,gold)
   if(r.type==='healer'||r.type==='strategist'){
    const [u,b]=pt(0,0,33)
    for(let k=-2;k<=2;k++)line(r.type==='healer'?'#78dd85':shine,u,b,u+k*5,b-13+Math.abs(k)*2,4)

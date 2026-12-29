@@ -23,7 +23,10 @@ test('사후 장면은 지문 또는 다른 화자로 읽고 기존 결말의 �
 
 test('자료명에 전설이 있는 학술서, 설화, 문헌 해설, 이설을 따로 구분한다', () => {
   const basil = lines('basilII').filter(l => l.from[1]?.includes('학살자 전설'));
-  assert.ok(basil.length && basil.every(l => l.from[0] === '기록'));
+  assert.deepEqual(new Set(basil.map(l=>l.from[0])),new Set(['기록','이설']));
+  const scenes=chronicles.find(b=>b.id==='basilII').steps;
+  assert.equal(scenes.find(s=>s.id==='kleidionStory').lines[0].from[0],'기록');
+  assert.equal(scenes.find(s=>s.id==='bsPrisoners').lines[0].from[0],'이설');
   assert.equal(lines('eulji')[0].from[0], '전승');
   assert.equal(lines('eulji').find(l => l.text.startsWith('둑을 터뜨려')).from[0], '해설');
   assert.equal(lines('hodong').filter(l => l.from[0] === '전승').length, 4);

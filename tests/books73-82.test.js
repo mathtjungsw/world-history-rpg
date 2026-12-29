@@ -11,7 +11,7 @@ const list = 'zhouyu yeon guiscard sunce basilII shivaji williamI subutai jangbo
 const books = list.map(id => chronicles.find(b=>b.id===id));
 
 test('73~82편 · 이야기 사이의 전투와 진영, 최소 및 최대 편성 복원',()=>{
-  assert.deepEqual(books.map(b=>b.steps.filter(s=>s.battle).length),[13,1,7,15,6,6,9,12,0,1]);
+  assert.deepEqual(books.map(b=>b.steps.filter(s=>s.battle).length),[20,2,30,25,29,6,9,12,0,1]);
   for(const {id,side,steps} of books){
     assert.equal(steps[0].id,'opening');
     assert.equal(steps.at(-1).id,'farewell');

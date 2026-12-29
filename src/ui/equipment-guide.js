@@ -23,6 +23,10 @@ const notes = {
 
 function caption({campaign,chapter,sea},group){
   if(campaign==='alpArslan')return '셀주크의 기마 궁수와 동로마 쪽 병사들의 투구와 복식을 구별했어요.';
+  if(campaign==='zhouyu'||campaign==='sunce')return '강 위에서는 노를 저어 배를 움직이고 활로 상대를 노려요. 적벽에서는 불붙인 배가 흐름을 바꿔요.';
+  if(campaign==='yeon')return chapter==='ygTwo'?'두 성의 이름과 위치는 전해지지 않아요. 지도에는 신라의 두 수비대를 목표로 표시했어요.':'방효태군이 강가에 진을 쳤어요. 사수의 정확한 위치는 여러 설이 있어요.';
+  if(campaign==='guiscard')return '노르만 기병은 창을 들고 말을 타요. 바다에서는 노를 젓고 활을 쏘는 군선에 올라요.';
+  if(campaign==='basilII')return '동로마 보병은 검과 사슬갑옷으로 표현했어요. 전투마다 상대 부대와 지형을 먼저 살펴보세요.';
   if(campaign==='yoshitsune')return '육지에서는 활과 창을 든 무사, 바다에서는 노를 젓고 활을 쏘는 군선을 만나요.';
   if(campaign==='masamuneD')return '다테군의 창과 기마대, 후기 전장에 등장하는 화승식 조총을 구분해 보세요.';
   if(campaign==='themistocles')return '해전에서는 노를 젓는 배를 타요. 충각으로 들이받는 배와 활을 쏘는 배를 서로 다른 병종으로 구분했어요.';

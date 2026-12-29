@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>이릉에서 온 편지 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　73~77편</span><a href="../../">게임 열기</a></header>
+<h1>이릉에서 온 편지</h1>
+<p>감녕이 이릉에 갇혔어요. 구하러 가면 우리 진영은 누가 지킬까요? 두 화면을 번갈아 보며 주유가 지나갈 길을 찾아보세요.</p>
+<div class="compare" role="group" aria-label="이릉 구원 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 전장</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 전장</label>
+<figure class="then"><img src="beforeField.png" alt="이전 이릉 전장의 산길과 적군 배치"></figure>
+<figure class="now"><img src="zhouyuField.png" alt="이릉 구원군과 포위군 사이에 열린 길"></figure>
+</div>
+<nav aria-label="장면으로 이동"><a href="#zhouyu">주유</a><a href="#yeon">연개소문</a><a href="#guiscard">기스카르</a><a href="#sunce">손책</a><a href="#basilII">바실리오스 2세</a></nav>
+<section id="zhouyu"><h2>남아서 지킨 사람</h2>
+<p>여몽은 능통에게 뒤를 맡기자고 제안했어요. 2턴에 적 선봉이 한 차례 쉬면 주유를 합류 지점으로 보내 보세요.</p>
+<div class="duo">
+<figure><b>이릉 포위선과 합류 지점</b><img loading="lazy" width="390" height="844" src="zhouyuMap.png" alt="이릉 포위선과 합류 지점"></figure>
+<figure><b>능통이 본진을 맡다</b><img loading="lazy" width="390" height="844" src="zhouyuTurn.png" alt="능통이 본진을 맡다"></figure>
+</div></section>
+<section id="chibi"><h2>불을 놓고 어떻게 돌아올까</h2>
+<p>황개가 큰 배 뒤에 작은 배를 매어 둔 까닭을 살펴보세요. 화면 속 지붕이 있는 배는 활을 쏘는 누선이에요.</p>
+<div class="duo">
+<figure><b>적벽에서 마주한 양쪽 군선</b><img loading="lazy" width="390" height="844" src="chibiShips.png" alt="적벽에서 마주한 양쪽 군선"></figure>
+<figure><b>작은 배의 쓰임새</b><img loading="lazy" width="390" height="844" src="chibiAfter.png" alt="작은 배의 쓰임새"></figure>
+</div></section>
+<section id="records"><h2>같은 불길을 두고</h2>
+<p>주유전은 황개의 화공을, 무제기는 역병과 철수를 다뤄요. 조조가 스스로 배를 태웠다고 쓴 편지는 어디에 남았을까요?</p>
+<div class="duo">
+<figure><b>주유전과 무제기, 편지 한 통</b><img loading="lazy" width="390" height="844" src="afterReport.png" alt="주유전과 무제기, 편지 한 통"></figure>
+<figure><b>역사 탐구에서 두 기록 비교하기</b><img loading="lazy" width="390" height="844" src="zyReportSources.png" alt="역사 탐구에서 두 기록 비교하기"></figure>
+</div></section>
+<section id="yeon"><h2>강이 얼었다는 소식</h2>
+<p>압록강에는 아들 남생이 갔고 사수에서는 연개소문이 직접 싸웠어요. 출생 연도가 알려지지 않아 나이에 게임상 가정이라는 표시가 붙어요.</p>
+<div class="duo">
+<figure><b>661년 압록강과 평양</b><img loading="lazy" width="390" height="844" src="afterIce.png" alt="661년 압록강과 평양"></figure>
+<figure><b>662년 사수에서 맞선 상대</b><img loading="lazy" width="390" height="844" src="yeonAfter.png" alt="662년 사수에서 맞선 상대"></figure>
+</div></section>
+<section id="winter"><h2>사수의 두 깃발</h2>
+<p>성 아래의 소정방과 강가의 방효태를 구별해 보세요. 사수의 정확한 위치는 의견이 갈려요.</p>
+<div class="duo">
+<figure><b>사수의 겨울 전장</b><img loading="lazy" width="390" height="844" src="yeonField.png" alt="사수의 겨울 전장"></figure>
+<figure><b>강가의 선봉과 본진</b><img loading="lazy" width="390" height="844" src="yeonTurn.png" alt="강가의 선봉과 본진"></figure>
+</div></section>
+<section id="guiscard"><h2>본대와 벌어진 거리</h2>
+<p>뒤라키온에서 앞장선 도끼병이 추격에 나섰어요. 뒤따르던 군대와의 거리가 벌어지면 어느 쪽이 불리해질까요?</p>
+<div class="duo">
+<figure><b>해안에 늘어선 두 군대</b><img loading="lazy" width="390" height="844" src="guiscardField.png" alt="해안에 늘어선 두 군대"></figure>
+<figure><b>고립된 보병의 전투력 변화</b><img loading="lazy" width="390" height="844" src="guiscardTurn.png" alt="고립된 보병의 전투력 변화"></figure>
+</div></section>
+<section id="sunce"><h2>숲으로 들어온 추격대</h2>
+<p>손책이 다쳤다는 소식을 듣고 우자가 나섰어요. 거짓 부고와 매복 이야기를 읽고 숲속의 적 지휘대를 찾아보세요.</p>
+<div class="duo">
+<figure><b>말릉의 매복</b><img loading="lazy" width="390" height="844" src="sunceField.png" alt="말릉의 매복"></figure>
+<figure><b>추격대의 발이 묶이다</b><img loading="lazy" width="390" height="844" src="sunceTurn.png" alt="추격대의 발이 묶이다"></figure>
+</div></section>
+<section id="basilII"><h2>산 너머에서 들린 함성</h2>
+<p>황제가 목책을 정면에서 공격하는 동안 크시피아스는 어디로 갔을까요? 완독 뒤에는 성을 지켰던 주민의 삶도 되짚어 볼 수 있어요.</p>
+<div class="duo">
+<figure><b>클레이디온의 우회군</b><img loading="lazy" width="390" height="844" src="basilIITurn.png" alt="클레이디온의 우회군"></figure>
+<figure><b>완독 해설에서 기록 읽기</b><img loading="lazy" width="390" height="844" src="basilII2.png" alt="완독 해설에서 기록 읽기"></figure>
+</div></section>
+
+<p>휴대폰 크기로 실행한 Chrome 화면 18장이에요. 복습과 전투는 검사용 저장을 사용했어요. 대화와 전투 효과에는 게임을 위한 각색이 포함돼요.</p>
+<nav aria-label="더 보기"><a href="../../">게임 열기</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/history-group22.md">기록과 출처</a><a href="../ui-group21/">앞선 다섯 편</a></nav>
+</html>

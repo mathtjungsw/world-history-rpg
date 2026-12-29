@@ -18,7 +18,8 @@
 
 ## 역사·시나리오 리마스터 H1~H20 · 실행 중
 
-- **4단계 개별 리마스터 21묶음 완료**. [110~114편](docs/history-group21.md) 본편 41개 임무를 78개로 늘렸다. 독립 이야기 61장과 전후 이야기·역사 탐구 139개를 연결했다. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group21/). 다음은 22묶음 73~77편 주유·연개소문·로베르트 기스카르·손책·바실리오스 2세다. 31묶음 이후에는 32묶음을 건너뛴다.
+- **4단계 개별 리마스터 22묶음 완료**. [73~77편](docs/history-group22.md) 본편 42개 임무를 106개로 늘렸다. 독립 이야기 41장과 전후 이야기·역사 탐구 147개를 연결했다. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group22/). 다음은 23묶음 78~82편 시바지·정복왕 윌리엄·수부타이·장보고·샤카다. 31묶음 이후에는 32묶음을 건너뛴다.
+- **4단계 개별 리마스터 21묶음 완료**. [110~114편](docs/history-group21.md) 본편 41개 임무를 78개로 늘렸다. 독립 이야기 61장과 전후 이야기·역사 탐구 139개를 연결했다. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group21/). [22묶음](docs/history-group22.md)으로 이어진다.
 - **4단계 개별 리마스터 20묶음 완료**. [105~109편](docs/history-group20.md) 본편 53전에서 104전으로 확장, 독립 이야기 56장과 전후 이야기·역사 탐구 161개. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group20/). [21묶음](docs/history-group21.md)으로 이어진다.
 - **4단계 개별 리마스터 19묶음 완료**. [101~104편](docs/history-group19.md) 본편 41전에서 84전으로 확장, 일반 이야기 37장과 전후 이야기·역사 탐구 121개. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group19/). [20묶음](docs/history-group20.md)으로 이어진다.
 - **4단계 개별 리마스터 32묶음 완료**. [39~43편](docs/history-group32.md) 본편 53전과 별도 재현 11전, 일반 이야기 136장·역사 탐구 189개. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group32/). [19묶음](docs/history-group19.md)으로 복귀했다.
