@@ -198,6 +198,7 @@ import { steps as henriIVSteps } from './scenario-henriIV.js';
 import { steps as seleukosSteps } from './scenario-seleukos.js';
 import { steps as kulteginSteps } from './scenario-kultegin.js';
 import { steps as trinringSteps } from './scenario-trinring.js';
+import { steps as murongkeSteps } from './scenario-murongke.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1522,6 +1523,18 @@ export const chronicles = [
     note: '당나라 책은 이 사람을 논흠릉이라 부르며 가장 두려운 상대로 적었다. 가르친링이 직접 이끌었다고 전하거나 그렇게 추정하는 싸움만 순서대로 담았다. 돈황에서 나온 토번의 연대기와 『구당서』, 『신당서』, 『자치통감』을 바탕으로 했고, 지휘관을 추정한 싸움과 결과를 모르는 싸움은 제작 자료에 밝혔다.',
     saveKey: 'yeoljeon-trinring',
     steps: trinringSteps,
+  },
+  {
+    id: 'murongke', name: '모용각',
+    years: '321?~367년', life: [321, 367],
+    home: { name: '극성', lon: 121.2, lat: 41.5 },
+    era: '4세기, 전연',
+    place: '요서와 하북, 황하 남쪽',
+    about: '금잎 하나를 모자에 숨긴 넷째 아들, 서두르지 않는 장수가 되다.',
+    side: 'murong',
+    note: '선비족의 나라 전연에서 왕의 눈길을 받지 못하던 아들이 장수로 자라는 이야기다. 모용각이 직접 싸우거나 이끌었다고 적힌 싸움만 순서대로 담았다. 『진서』와 『자치통감』, 『삼국사기』를 바탕으로 했고, 싸운 날을 모르는 국경의 싸움과 나란히 나선 원정에서 그가 맡은 몫을 모르는 싸움은 제작 자료에 밝혔다.',
+    saveKey: 'yeoljeon-murongke',
+    steps: murongkeSteps,
   },
 ];
 

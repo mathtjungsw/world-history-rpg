@@ -259,6 +259,12 @@ export const INK = {
   huihe: ramp('0a2a22 14493a 22705a 3c9a7e 7cc6ac c8eadc'),
   yanqi: ramp('0a2c26 134c40 24725e 46997e 86c4a8 d2efde'), // 가르친링 편의 언기. 호수 옆 오아시스 나라
   tubo: ramp('300a12 5e1422 962438 c44a58 e08e92 f6d2d0'),
+  // 모용각 편. 전연의 금잎 빛, 후조의 마른 풀빛, 우문부의 자두 빛, 염위의 붉은 두건, 단감의 솔잎 빛
+  murong: ramp('34190a 683512 a05c1c cc8a34 ecba6c fce6be'),
+  houzhao: ramp('1c200e 383f1c 5b642c 7f8a44 abb476 dde2b8'),
+  yuwen: ramp('2a1032 4e2058 78387e a25ca6 cc92cc f0d2ee'),
+  ranwei: ramp('34080e 64121c 941e2c bf3c48 df7c80 f8c8c6'),
+  duankan: ramp('06281e 0d4a38 186e54 2f9476 6cc0a4 c0ead8'),
   // 유유 편. 북부군의 짙은 청록, 오두미도의 바랜 살굿빛, 환초의 자줏빛, 북위의 어두운 풀빛
   beifu: ramp('062028 0c3a46 14586a 217e94 52acc0 b2e2ec'),
   wudou: ramp('2e1c0c 573617 855828 b2803e d4aa6a f2dcb0'),

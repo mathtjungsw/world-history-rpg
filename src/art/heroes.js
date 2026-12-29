@@ -2000,7 +2000,44 @@ function thutmose(p, team) {
     },
   });
   p.recolor(tanned);
-}// ---- 가르친링: 붉은 비단을 높이 감은 모자, 붉은 흙을 칠한 볼, 터키석을 단 땋은 머리, 무릎까지 덮는 쇠비늘 갑옷, 등에 멘 이 빠진 냄비, 야크 꼬리를 단 창과 둥근 방패
+}// ---- 모용각: 흰 털을 댄 검은 투구, 관자놀이 옆으로 삐져나온 금잎 하나, 금잎 빛 겉옷과 검은 비늘 갑옷, 목과 가슴에 쇠사슬을 두른 붉은 말, 낮게 든 창
+// 쇠사슬로 말을 이은 방진은 염대의 기록을, 금잎은 모용이라는 이름의 전승을 따랐다. 색과 옷의 자세한 모양은 게임용 각색이다.
+const mkFur = (x, y) => (Math.floor(x * 0.9 + y * 0.6) % 3 === 0 ? -1 : 0.4);
+const mkChain = (p, dots) => { for (const [i, [x, y]] of dots.entries()) p.paint(ellipse(x, y, i % 2 ? 2.2 : 3.3, i % 2 ? 3 : 2.4), INK.steel, { tone: i % 2 ? 0.6 : 1.4 }).paint(ellipse(x, y, i % 2 ? 0.7 : 1.5, 0.9), INK.black, { tone: 0.4 }); };
+function murongkeHead(p, team) {
+  p.paint(curve([[31, 24], [21, 32], [17, 47], [25, 54], [37, 50], [38, 36], [41, 27]]), INK.black, { tone: 0.8, detail: scales });
+  face(p);
+  p.paint(limb(44, 30, 1.6, 53, 30.6, 1.5), INK.hair, { tone: 0.3 }).paint(limb(58, 30.6, 1.5, 66, 29.4, 1.6), INK.hair, { tone: 0.3 }).paint(curve([[53, 47], [62, 46], [61, 52], [57, 55]]), INK.hair, { tone: 0.4 });
+  p.paint(curve([[27, 28], [27, 14], [37, 5], [49, 1], [62, 6], [69, 16], [70, 26], [48, 22]]), INK.black, { tone: 1, detail: (x) => (Math.floor(x) % 9 === 0 ? -1.2 : 0.2) }).paint(limb(50, 2, 1.8, 54, 20, 1.6), INK.bronze, { tone: 1.1 });
+  p.paint(curve([[48, 1], [41, -8], [28, -9], [15, -1], [9, 14], [20, 6], [33, 3], [45, 5]]), team, { tone: 1, detail: mkFur }).paint(ellipse(49, 0, 3.2, 2.8), INK.bronze, { tone: 1.3 });
+  p.paint(curve([[24, 32], [24, 22], [36, 17], [59, 15], [71, 19], [74, 28], [48, 26]]), INK.snow, { tone: 0.7, detail: mkFur });
+  // 털 밑으로 삐져나온 금잎 하나
+  p.paint(limb(34, 29, 1, 33, 36, 1), INK.bronze, { tone: 1 }).paint(curve([[33, 35], [28, 41], [32, 49], [37, 42]]), INK.yellow, { tone: 1.5 });
+}
+function murongkeBody(p, team) {
+  p.paint(curve([[34, 62], [62, 62], [70, 80], [48, 83], [27, 80]]), team, { tone: 0.5 }).paint(limb(28, 79, 2, 69, 79, 2), INK.snow, { tone: 0.8 });
+  p.paint(curve([[35, 47], [61, 47], [67, 58], [65, 71], [31, 71], [30, 57]]), INK.black, { tone: 1.1, detail: scales });
+  for (const [a, b, c, t] of [[33, 41, 31, 1], [64, 57, 67, 0.6]]) p.paint(curve([[a, 46], [b, 48], [b - 1, 70], [c, 72], [c - 1, 56]]), team, { tone: t });
+  p.paint(limb(37, 47, 3, 60, 47, 3), INK.snow, { tone: 0.8, detail: mkFur }).paint(limb(32, 68, 2.6, 64, 68, 2.6), INK.leather, { tone: 0.8 }).paint(ellipse(48, 68, 4, 3.4), INK.bronze, { tone: 1.4 });
+}
+const murongkeSpear = (p) => p.paint(limb(24, 74, 1.7, 88, 37, 1.5), INK.leather, { tone: 0.9 }).paint(shape([[98, 31], [89, 42], [84, 34]], { round: 0.2 }), INK.steel, { tone: 1.5 }).paint(curve([[82, 42], [77, 38], [74, 45], [70, 50], [77, 51], [83, 47]]), INK.snow, { tone: 0.8 });
+function murongke(p, team) {
+  horse(p, team, INK.jujube, { mane: INK.black, cloth: team, socks: INK.black });
+  mkChain(p, [[60, 63], [64, 66], [68, 67], [72, 65], [76, 61]]);
+  mkChain(p, [[58, 72], [62, 76], [67, 78], [72, 77], [77, 74], [82, 72], [87, 71], [92, 71]]);
+  p.place(0.76, 4, 1);
+  murongkeBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 5, 49, 64, 4), team, { tone: 0.6 }).paint(limb(47, 61, 3.8, 50, 66, 3.6), INK.leather, { tone: 0.7 }).paint(ellipse(52, 68, 5.6, 3.2), INK.leather, { tone: 0.9 });
+  p.place(0.74, 5, 5);
+  murongkeHead(p, team);
+  p.place();
+  murongkeSpear(p);
+  p.paint(limb(49, 43, 4.8, 57, 50, 4), team, { tone: 1 }).paint(limb(57, 50, 3.6, 62, 51, 3.2), INK.black, { tone: 1, detail: scales }).paint(ellipse(63, 51, 3.5, 3.3), INK.skin, { tone: 0.7 });
+}
+
+
+// ---- 가르친링: 붉은 비단을 높이 감은 모자, 붉은 흙을 칠한 볼, 터키석을 단 땋은 머리, 무릎까지 덮는 쇠비늘 갑옷, 등에 멘 이 빠진 냄비, 야크 꼬리를 단 창과 둥근 방패
 // 붉은 얼굴 칠과 온몸을 덮는 갑옷은 『신당서』 토번전에, 높은 모자는 돈황 벽화에 나온다. 냄비와 방패의 야크 무늬는 게임용 각색이다.
 function trinringHead(p, team) {
   p.paint(limb(32, 28, 4, 24, 47, 3), INK.hair, { tone: 0.4, detail: plumeLine }); for (const [x, y, r] of [[28, 37, 2.2], [24, 49, 3]]) p.paint(ellipse(x, y, r, r), INK.water, { tone: 1.4 });
@@ -4350,6 +4387,16 @@ export const HEROES = {
     },
     // 바이욘의 웃는 얼굴
     flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
+  },
+  murongke: {
+    draw: murongke,
+    bust(p, team) {
+      murongkeSpear(p);
+      murongkeBody(p, team);
+      murongkeHead(p, team);
+    },
+    // 가지에 매달린 금잎. 모용이라는 이름이 나왔다는 흔들리는 관의 모양이다
+    flag: { ink: INK.murong, edge: INK.black, mark: ['....#....', '.#..#..#.', '###.#.###', '.#..#..#.', '..#.#.#..', '...###...', '#...#...#', '##..#..##', '#.#.#.#.#', '...###...', '....#....'] },
   },
   trinring: {
     draw: trinring,

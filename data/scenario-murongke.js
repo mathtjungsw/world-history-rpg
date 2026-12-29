@@ -1,0 +1,55 @@
+import { at } from './battles/army.js';
+import { axeRoad, cartMother, fifteen, goldLeaf, madUncle, oldArcher, redHorse, rideAgain, seated, thousand, whiteHare } from './stories/murongke/north.js';
+import { boatsFirst, bronzeHorse, dryGrass, lastAsk, lateDoctor, milletField, moveOffice, oldLove, oneAttendant, redDragon, regent, returnSeal, slowWar, stillFace, threeNames, twoLeaves } from './stories/murongke/south.js';
+import { biebu, buyeo, jicheng, nansu, pingguo, sanzang, yuwen } from './battles/murongke/liaoxi.js';
+import { hutuo, ji, liantai, lukou, wuji, zhongshan } from './battles/murongke/hebei.js';
+import { guanggu, jinyong, wuyang, yewang, zishui } from './battles/murongke/henan.js';
+
+// 모용각 편의 순서. 모용각이 직접 싸우거나 이끌었다고 적힌 싸움만 전투로 담는다. 다른 형제와 장수가 이끈 싸움, 싸우지 않고 물러난 출정은 이야기로만 전한다. 근거는 docs/murongke.md에 적었다.
+export const steps = [
+  { id: 'goldLeaf', name: '금잎 하나', lines: goldLeaf },
+  { id: 'fifteen', name: '문지방의 금', lines: fifteen },
+  { id: 'redHorse', name: '떠나지 않는 말', lines: redHorse },
+  { id: 'jicheng', name: '극성의 새벽', battle: at(jicheng, 1, 1) },
+  { id: 'sanzang', name: '삼장구의 눈길', battle: at(sanzang, 2, 3) },
+  { id: 'seated', name: '앉아 버틴 장수', lines: seated },
+  { id: 'biebu', name: '열세 살과 함께 간 길', battle: at(biebu, 4, 5) },
+  { id: 'madUncle', name: '미친 척한 큰아버지', lines: madUncle },
+  { id: 'pingguo', name: '평곽의 국경', battle: at(pingguo, 6, 7) },
+  { id: 'cartMother', name: '덜컹거리는 수레', lines: cartMother },
+  { id: 'yuwen', name: '세 갈래 길', battle: at(yuwen, 8, 9) },
+  { id: 'rideAgain', name: '마당 한 바퀴', lines: rideAgain },
+  { id: 'nansu', name: '남소성', battle: at(nansu, 10, 11) },
+  { id: 'buyeo', name: '부여의 들판', battle: at(buyeo, 12, 13) },
+  { id: 'whiteHare', name: '흰 토끼', lines: whiteHare },
+  { id: 'axeRoad', name: '산을 깎는 길', lines: axeRoad },
+  { id: 'ji', name: '계성의 수비대', battle: at(ji, 14, 16) },
+  { id: 'thousand', name: '천 명의 이름', lines: thousand },
+  { id: 'oldArcher', name: '안 맞히는 솜씨', lines: oldArcher },
+  { id: 'zhongshan', name: '중산의 감나무', battle: at(zhongshan, 16, 18) },
+  { id: 'liantai', name: '염대, 쇠사슬 방진', battle: at(liantai, 18, 20) },
+  { id: 'redDragon', name: '쓰러진 붉은 말', lines: redDragon },
+  { id: 'hutuo', name: '호타하의 불청객', battle: at(hutuo, 20, 22) },
+  { id: 'dryGrass', name: '풀이 마른 산', lines: dryGrass },
+  { id: 'milletField', name: '노구의 조밭', lines: milletField },
+  { id: 'wuji', name: '무극의 천자', battle: at(wuji, 22, 24) },
+  { id: 'threeNames', name: '이름이 세 개', lines: threeNames },
+  { id: 'lukou', name: '노구의 안국왕', battle: at(lukou, 24, 26) },
+  { id: 'boatsFirst', name: '강가의 빈 배', lines: boatsFirst },
+  { id: 'zishui', name: '치수의 들판', battle: at(zishui, 26, 28) },
+  { id: 'slowWar', name: '무 농사', lines: slowWar },
+  { id: 'guanggu', name: '광고의 긴 울타리', battle: at(guanggu, 28, 30) },
+  { id: 'lateDoctor', name: '늦게 간 의원', lines: lateDoctor },
+  { id: 'bronzeHorse', name: '마흔아홉 살 된 말', lines: bronzeHorse },
+  { id: 'wuyang', name: '동군의 무양', battle: at(wuyang, 30, 32) },
+  { id: 'regent', name: '형의 이불', lines: regent },
+  { id: 'oneAttendant', name: '따르는 사람 하나', lines: oneAttendant },
+  { id: 'yewang', name: '야왕의 마지막 밤', battle: at(yewang, 32, 34) },
+  { id: 'moveOffice', name: '창고 옆 방', lines: moveOffice },
+  { id: 'jinyong', name: '금용성의 오백 명', battle: at(jinyong, 34, 36) },
+  { id: 'stillFace', name: '변하지 않는 얼굴', lines: stillFace },
+  { id: 'returnSeal', name: '돌려주는 도장', lines: returnSeal },
+  { id: 'lastAsk', name: '마지막 부탁', lines: lastAsk },
+  { id: 'oldLove', name: '옛사람이 남긴 사랑', lines: oldLove },
+  { id: 'twoLeaves', name: '흔들리는 것들', lines: twoLeaves },
+];

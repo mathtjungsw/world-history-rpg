@@ -29,6 +29,7 @@ import { henriIVStoryInquiry } from './group-henriIV.js';
 import { seleukosStoryInquiry } from './group-seleukos.js';
 import { kulteginStoryInquiry } from './group-kultegin.js';
 import { trinringStoryInquiry } from './group-trinring.js';
+import { murongkeStoryInquiry } from './group-murongke.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
@@ -124,4 +125,5 @@ export const storyInquiries = {
   ...seleukosStoryInquiry,
   ...kulteginStoryInquiry,
   ...trinringStoryInquiry,
+  ...murongkeStoryInquiry,
 };
