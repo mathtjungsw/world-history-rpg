@@ -226,5 +226,13 @@ export const references = {
     "https://archive.org/details/ranjitsinghsikh00grif",
     "오즈번 『란지트 싱의 궁정과 진영』(1840)",
     "https://archive.org/details/courtcampofrunje00osboiala"
+  ],
+  "bela": [
+    "파울레르 『아르파드 왕조 시대의 헝가리 역사』 2권(1899)",
+    "https://archive.org/details/magyarnemzettr02paul",
+    "로게리우스 『슬픈 노래』(1240년대) — 몽골군에게 붙잡혔던 성직자의 기록",
+    "https://archive.org/details/ChronicaMinora",
+    "스플리트의 토마스 『살로나 역사』(13세기) — 왕을 직접 본 성직자의 책",
+    "https://archive.org/details/sim_monumenta-germaniae-historica_1892_29"
   ]
 };

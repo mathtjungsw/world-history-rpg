@@ -316,6 +316,10 @@ export const INK = {
   asenid: ramp('2a0a12 561424 8e2238 bc4860 dc9098 f6dadc'), // 칼로얀 편. 아센 왕조의 포도줏빛
   latinos: ramp('0c2634 184a62 2c7698 549ec0 98cade daeff8'), // 라틴 제국의 물빛
   khalsa: ramp('3a1c04 7a3e08 d8921c ecb048 f8d890 fdf4dc'), // 란지트 싱 편. 손도장의 사프란빛
+  arpad: ramp('2c060c 5c1020 981c30 bc3042 e07878 fae0dc'), // 벨러 4세 편. 아르파드 문장의 붉은 줄
+  halych: ramp('0a2430 124a5e 1e7892 4ca2b8 92ccd8 dcf0f2'),
+  babenberg: ramp('1c1c24 3a3a48 66667a 9494a6 c4c4d0 f0f0f4'),
+  premysl: ramp('2c2006 5c440e 98741a c49e3a e2c97c f6ecc8'),
   misl: ramp('0c1c3c 1c3868 3660a0 6c94cc b0c8ec ecf2fc'), // 다른 시크 우두머리들의 푸른빛
   nawab: ramp('08280e 14501e 287c34 58a860 a4d4a4 e6f6e4'), // 나와브들의 초록
   pahari: ramp('241a10 48341e 745836 a08458 d0bc94 f4ecdc'), // 산기슭의 흙빛
