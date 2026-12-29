@@ -567,9 +567,9 @@ export const chronicles = [
     home: { name: '회음', lon: 119.0, lat: 33.5 },
     era: '진나라 말, 초한전쟁',
     place: '회음, 진창, 정형, 유수, 해하, 장락궁',
-    about: '남의 가랑이 밑을 기었던 젊은이에서, 지는 법을 모르는 대장군이 된 사람.',
+    about: '회음에서 끼니를 얻던 청년이 정형에서 군사들과 저녁을 걸고 약속했다.',
     side: 'han',
-    note: '밥을 얻어먹던 회음의 젊은이가 대장군이 되어 나무통으로 강을 건너고, 강을 등지고 싸우고, 모래주머니로 강을 막는 이야기. 그리고 왕이 된 뒤에 벌어진 일. 유방 편, 항우 편과 이어지며 짧은 편이다',
+    note: '정형 어귀에서 버린 북과 깃발, 유수에 쌓은 모래주머니, 해하에서 물러섰다가 다시 내딛는 걸음. 한신이 한나라에 왕을 청하던 때와 왕의 자리를 잃은 뒤를 유방·항우 편과 함께 읽을 수 있다. 생년은 추정이다.',
     saveKey: 'yeoljeon-hanxin',
     steps: hanxinSteps,
   },
@@ -584,7 +584,7 @@ export const chronicles = [
     place: '국내성, 관미성, 염수, 아리수, 신라성, 대방, 동부여',
     about: '열여덟에 왕이 되어 스스로 해의 이름을 짓고, 말 위에서 땅을 넓힌 고구려의 왕.',
     side: 'goguryeo',
-    note: '열여덟의 왕이 벼랑 위의 관미성을 일곱 길로 오르고, 소금물 가의 비려를 치고, 배를 이끌어 아리수를 건너는 이야기. 414년에 세운 비석의 글을 따라가며, 비문에 왕이 몸소 나섰다고 적힌 싸움을 중심으로 담았다',
+    note: '열여덟의 왕이 벼랑 위의 관미성을 일곱 길로 오르고, 염수의 패려를 치고, 여러 성을 거쳐 아리수를 건너는 이야기. 414년에 세운 비석의 글을 따라가며, 비문에 왕이 몸소 나섰다고 적힌 싸움을 중심으로 담았다. 신라 구원군을 보낸 일과 왕이 직접 나선 일을 구분했다.',
     saveKey: 'yeoljeon-gwanggaeto',
     steps: gwanggaetoSteps,
   },
@@ -598,7 +598,7 @@ export const chronicles = [
     place: '서라벌, 낭비성, 대량성, 도살성, 황산벌, 사비성, 평양 가는 길',
     about: '가야 왕의 후손으로 태어나 다섯 임금을 섬기며 삼국통일을 이끈 신라의 장군.',
     side: 'silla',
-    note: '홀로 말을 달려 구덩이를 뛰어넘은 낭비성부터, 연을 띄워 별을 되돌린 명활성, 관창과 계백의 황산벌, 어깨를 드러내고 쌀을 나른 겨울 길까지. 『삼국사기』 김유신전을 따라가며, 그가 직접 이끈 싸움만 담았다',
+    note: '홀로 말을 달려 구덩이를 뛰어넘은 낭비성부터, 연을 띄워 별을 되돌린 명활성, 관창과 계백의 황산벌, 어깨를 드러내고 쌀을 나른 겨울 길까지. 『삼국사기』 김유신전을 따라가며, 전투와 보급을 함께 지휘한 과정을 담았다.',
     saveKey: 'yeoljeon-gimyusin',
     steps: gimyusinSteps,
   },
@@ -610,9 +610,9 @@ export const chronicles = [
     home: { name: '사비', lon: 126.9, lat: 36.3 },
     era: '백제, 삼국 시대',
     place: '사비성, 황산벌',
-    about: '군사 오천으로 황산벌에 나가 신라의 오만과 다섯 번 맞선 백제의 마지막 장군.',
+    about: '황산벌 세 진영을 지킨 장군. 한 번 놓아준 소년이 다시 말을 몰고 돌아왔다.',
     side: 'baekje',
-    note: '호랑이가 길렀다는 아이가 달솔이 되어, 성충과 흥수의 말이 버려진 뒤 황산벌로 나간다. 한 전투를 여러 국면으로 나누었다. 김유신 편의 황산벌을 맞은편에서 볼 수 있다',
+    note: '기록에 처음 모습을 드러낸 달솔 계백이 황산벌에서 보낸 하루. 네 차례의 싸움과 관창이 다시 온 때를 나누어 따라간다. 같은 날을 신라군 쪽에서 본 김유신 편과 대조할 수 있다.',
     saveKey: 'yeoljeon-gyebaek',
     steps: gyebaekSteps,
   },
@@ -1642,6 +1642,7 @@ export const chronicles = [
   },
 ];
 
+import { historicalFormation } from './campaigns/relief.js';
 import { installFieldRevision } from './campaigns/field-revision.js';
 import { installRoutes } from './campaigns/routes.js';
 import { riverRows } from '../src/battle/rivers.js';
@@ -1661,6 +1662,9 @@ for (const book of chronicles) {
     }
     if (siege) book.steps[i] = { ...step, battle: { ...step.battle, siege } };
   }
+  if (book.id==='gimyusin' || book.id==='gyebaek') {
+    for (const step of book.steps) if (step.battle) step.battle=historicalFormation(book.id,step.id,step.battle);
+  }
   // 기존 전장의 강과 성문을 적용한 뒤 분리해야 진행 중인 전투도 같은 지도에서 이어진다.
   separateReenactments(book);
   applyCampaignLevels(book);
@@ -1671,8 +1675,8 @@ for (const book of chronicles) {
     installRoutes(book);
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
-    // 25~28·32묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    // 25~29·32묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

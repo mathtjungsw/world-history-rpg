@@ -13,7 +13,8 @@ import { kits } from '../docs/c9/kits.js';
 
 const books=new Map(chronicles.map(b=>[b.id,b]));
 const group28=['scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang'];
-const campaigns=group28.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
+const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek');
+const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
 function lineup(book,chapter){
   const entry=books.get(book);
   const d=[...entry.steps,...(entry.exercises??[])].find(s=>s.id===chapter&&s.battle).battle;
@@ -30,9 +31,9 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('85편 본편 2169개 임무와 28묶음 재현 66개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('89편 본편 2233개 임무와 28·29묶음 재현 74개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0,replays=0;
-  for(const book of campaigns)for(const step of [...books.get(book).steps,...(group28.includes(book)?books.get(book).exercises:[])]){
+  for(const book of campaigns)for(const step of [...books.get(book).steps,...(recent.includes(book)?books.get(book).exercises??[]:[])]){
     const {id,battle}=step;
     if(!battle)continue;
     const all=lineup(book,id);
@@ -50,8 +51,8 @@ test('85편 본편 2169개 임무와 28묶음 재현 66개에서 초기 부대�
     }
     if(books.get(book).exercises?.includes(step))replays++;else battles++;
   }
-  assert.equal(battles,2169);
-  assert.equal(replays,66);
+  assert.equal(battles,2233);
+  assert.equal(replays,74);
 });
 
 test('청강 수군과 당의 기마 궁수, 테르모필레 마지막 근접전과 안데스 투석구',()=>{

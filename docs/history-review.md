@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) · [25묶음](history-group25.md) · [26묶음](history-group26.md) · [27묶음](history-group27.md) · [28묶음](history-group28.md) 총 139편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~28묶음을 마쳤다. 다음은 29묶음 25~28편 한신·광개토대왕·김유신·계백이다. 31묶음 이후에는 32묶음을 건너뛴다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) · [25묶음](history-group25.md) · [26묶음](history-group26.md) · [27묶음](history-group27.md) · [28묶음](history-group28.md) · [29묶음](history-group29.md) 총 143편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~29묶음을 마쳤다. 다음은 30묶음 29~33편 을지문덕·강감찬·시몬 볼리바르·술레이만·벨리사리우스다. 31묶음 이후에는 32묶음을 건너뛴다.
 
 ## 133~182편
 
@@ -201,10 +201,10 @@
 |28|22|베르킨게토릭스|17|완료|완료|완료|완료|[사건표](vercingetorix.md) · [적용·검증](history-group28.md)|
 |28|23|관우|15|완료|완료|완료|완료|[사건표](guanyu.md) · [적용·검증](history-group28.md) · [H5 결과 5건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 6줄](history-h7.md) · [H8 탐구 5개](history-h8.md)|
 |28|24|제갈량|17|완료|완료|완료|완료|[사건표](zhugeliang.md) · [적용·검증](history-group28.md) · [H3 본편 25전 · 별도 재현 6전](history-h3-participation.md) · [H4 시점 5건](history-h4.md) · [H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 6줄](history-h7.md) · [H8 탐구 2개](history-h8.md)|
-|29|25|한신|14|대기|대기|대기|대기||
-|29|26|광개토대왕|14|대기|대기|대기|대기||
-|29|27|김유신|17|대기|대기|대기|대기||
-|29|28|계백|6|대기|대기|대기|대기|[H4 시점 13건](history-h4.md) · [H5 결과 6건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 6줄](history-h7.md) · [H8 탐구 6개](history-h8.md)|
+|29|25|한신|19|완료|완료|완료|완료|[사건표](hanxin.md) · [적용·검증](history-group29.md)|
+|29|26|광개토대왕|11|완료|완료|완료|완료|[사건표](gwanggaeto.md) · [적용·검증](history-group29.md)|
+|29|27|김유신|27|완료|완료|완료|완료|[사건표](gimyusin.md) · [적용·검증](history-group29.md)|
+|29|28|계백|7|완료|완료|완료|완료|[사건표](gyebaek.md) · [적용·검증](history-group29.md) · [H4 시점 13건](history-h4.md) · [H5 결과 6건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 6줄](history-h7.md) · [H8 탐구 6개](history-h8.md)|
 |30|29|을지문덕|7|대기|대기|대기|대기|[H4 시점 11건](history-h4.md)|
 |30|30|강감찬|6|대기|대기|대기|대기||
 |30|31|시몬 볼리바르|21|대기|대기|대기|대기|[H12 장비](history-h12.md)|

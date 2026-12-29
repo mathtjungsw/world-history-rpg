@@ -6,3 +6,6 @@ export const H = R('회음후열전');
 export const HAN = R('한서 한신전');
 export const X = adapted;
 export const ask = (text, ...choices) => X(null, text, { choices: choices.map(([words, ...reply]) => ({ text: words, reply })) });
+
+export const context = (mode, role, text) => [mode, role, text,
+  ['『사기』 권92 회음후열전','https://zh.wikisource.org/wiki/史記/卷092']];

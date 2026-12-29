@@ -22,6 +22,18 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group,weapons){
+  if(campaign==='hanxin')return chapter==='redFlags'
+    ? '조군이 진영을 비운 사이 한신의 경기병이 붉은 깃발을 세웠어요. 정면의 보병과 달리 말을 탄 부대는 멀리 돌아갈 수 있어요.'
+    : '한나라와 맞선 여러 나라가 창과 활을 함께 썼어요. 옷감의 색과 깃발은 전장에서 편을 가려 볼 수 있게 정했어요.';
+  if(campaign==='gwanggaeto')return sea
+    ? '해상 교전을 가정한 재현이에요. 큰 배와 작은 배의 차림은 게임에서 역할을 구분하도록 그렸어요.'
+    : '고구려의 기병과 활을 쓰는 병사를 살펴보세요. 관미성을 공격한 일곱 길의 위치와 부대별 차림은 상상해 그렸어요.';
+  if(campaign==='gimyusin')return ['pyoha','kyPyoTurn'].includes(chapter)
+    ? '김유신전에 표하에서 쇠뇌를 한꺼번에 쏘았다는 대목이 있어요. 신라군의 보행 사수를 쇠뇌로 표시하고 기병의 활과 구별했어요.'
+    : '황산의 세 진영을 마주한 신라군도, 표하에 군량을 나른 부대도 같은 신라 장비를 바탕으로 그렸어요. 색은 진영을 가르는 표시예요.';
+  if(campaign==='gyebaek')return ['twoYouths','gbRider'].includes(chapter)
+    ? '신라본기는 관창이 갑옷을 입힌 말을 타고 창을 들었다고 전해요. 기병의 돌격과 백제 보병의 방어를 비교해 보세요.'
+    : '계백이 험한 자리를 먼저 골랐어요. 보병 뒤에서 쏘는 궁병과 골짜기로 들어오는 기병을 살펴보세요.';
   // 폴리비오스 『역사』 6.23 로마 보병의 긴 방패와 검 https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/6*.html#23
   if(campaign==='scipio'){
     if(sea)return '뱃머리의 충각을 내밀고 다가오는 삼단노선과 갑판에서 돌을 날리는 오단노선을 구분했어요. 배에 탄 장수는 배의 사거리를 사용해요.';

@@ -22,13 +22,13 @@ export const khitan = fight('돌아온 만 명', 'khitan', `
   size: [5, 6], spots: [[1, 4], [1, 5], [2, 3], [2, 6]], choose: 'galno yeommo maenggwang goik jinjasa silseong',
   win: 'khitanChief', bonus: 9,
   turns: [
-    [1, [], GO(null, '9월, 왕은 북쪽으로 거란을 쳤다.'), X('modulu', '저 천막들 뒤에 우리말을 쓰는 사람들이 있습니다. 여러 해 전 북쪽 변경 여덟 마을에서 끌려간 이들입니다.')],
+    [1, [], GO(null, '9월, 고구려가 북쪽으로 거란을 쳤다.'), X('modulu', '저 천막들 뒤에 우리말을 쓰는 사람들이 있습니다. 여러 해 전 북쪽 변경 여덟 마을에서 끌려간 이들입니다.')],
     [3, [come('khitanChief', 'archer-1')], X('khitanChief', '열네 해나 지난 일을 이제 와서 따지는가?')],
     [6, [weaken(0.88, 'khitanChief')], GO(null, '남녀 오백 명을 사로잡고, 잡혀가 있던 본국 백성 일만 명을 불러 타일러 데리고 돌아왔다.')],
   ],
 });
 
-// 부산을 지나 염수 가에서 비려의 세 부락을 친 싸움. 비려는 거란의 한 갈래로 본다.
+// 부산을 지나 염수 가에서 비려의 세 부락을 친 싸움. 패려(비려)를 거란계로 보는 해석을 반영한다.
 export const yeomsu = fight('소금물 가의 육칠백 영', 'khitan', `
   mm...f......f
   m............
@@ -40,13 +40,13 @@ export const yeomsu = fight('소금물 가의 육칠백 영', 'khitan', `
   ......f......
   m............
   mm...f......f`, {
-  name: '비려', me: [['gwanggaeto', 2, 5]],
+  name: '패려', me: [['gwanggaeto', 2, 5]],
   foe: [['piryeoChief', 12, 2, 4], ['horsearcher', 7, 3], ['horsearcher', 7, 6], ['horsearcher', 9, 8], ['cavalry', 8, 4], ['cavalry', 8, 1], ['cavalry', 8, 8], ['archer', 10, 2]],
   names: { cavalry: '부락의 기병', horsearcher: '부락의 궁기병' },
   size: [5, 6], spots: [[2, 4], [2, 6], [1, 5], [3, 5], [1, 4]], choose: 'galno modulu yeommo maenggwang goik jinjasa silseong',
   win: 'piryeoChief', bonus: 10,
   turns: [
-    [1, [], STELE(null, '영락 5년 을미년, 왕은 비려가 사람들을 돌려보내지 않으므로 몸소 군사를 거느리고 가서 쳤다.'), X('gwanggaeto', '부락이 셋이니 셋을 따로 만난다. 서로 소식을 전하기 전에 달려라.')],
+    [1, [], STELE(null, '영락 5년, 왕은 몸소 군사를 이끌고 패려를 쳤다. 패려를 치게 된 까닭은 비문이 닳아 모두 읽을 수 없다.'), X('gwanggaeto', '부락이 셋이니 셋을 따로 만난다. 서로 소식을 전하기 전에 달려라.')],
     [4, [come('piryeoChief', 'archer-1')], X('piryeoChief', '산을 두 번이나 넘어 여기까지 왕이 왔다고? 말을 모두 끌어내라!')],
     [7, [weaken(0.88, 'piryeoChief')], STELE(null, '염수 가에 이르러 세 부락의 육칠백 영을 깨뜨렸다. 얻은 소와 말과 양 떼는 이루 셀 수 없었다.')],
   ],
@@ -136,13 +136,13 @@ export const royalBanner = fight('길을 끊은 왕의 깃발', 'yamato', `
   rr...........
   rr..f....f...`, {
   me: [['gwanggaeto', 6, 0], ['maenggwang', 7, 1]],
-  foe: [['waeLord', 3, 5, 5], ['waeVanguard', 7, 5, 3], ['infantry', 5, 4], ['infantry', 5, 6], ['spear', 8, 4], ['spear', 8, 6], ['archer', 4, 3], ['archer', 4, 7], ['cavalry', 10, 5, 0, undefined, '백제 기병'], ['cavalry', 10, 8, 0, undefined, '백제 기병']],
+  foe: [['waeLord', 3, 5, 5], ['waeVanguard', 7, 5, 3], ['infantry', 5, 4], ['infantry', 5, 6], ['spear', 8, 4], ['spear', 8, 6], ['archer', 4, 3], ['archer', 4, 7], ['cavalry', 10, 5, 0, undefined, '후위 기병'], ['cavalry', 10, 8, 0, undefined, '후위 기병']],
   size: [6, 7], spots: [[5, 1], [6, 1], [8, 1], [7, 2], [7, 0]], choose: 'galno modulu damsi yeommo jinjasa goik',
   win: 'waeLord waeVanguard', bonus: 11,
   turns: [
-    [1, [], STELE(null, '왕이 몸소 군사를 거느리고 가서 쳤다. 평양에서 …의 선봉이 서로 만났다.'), X('gwanggaeto', '줄이 길게 늘어졌다. 머리도 꼬리도 치지 말고 허리로 들어간다. 왕의 깃발을 앞에 세워라.')],
+    [1, [], STELE(null, '왕이 몸소 이끌고 … 평양을 거쳐 … 양쪽의 선봉이 마주쳤다.'), X('gwanggaeto', '줄이 길게 늘어졌다. 머리도 꼬리도 치지 말고 허리로 들어간다. 왕의 깃발을 앞에 세워라.')],
     [4, [come('cavalry-1', 'cavalry-2')], X('waeLord', '저 깃발이다! 저 깃발만 꺾으면 끝난다!')],
-    [8, [weaken(0.86, 'waeLord')], STELE(null, '왕의 깃발을 든 군사가 길을 끊고 들이치니 왜구가 무너져 졌다. 벤 것이 셀 수 없었다.')],
+    [8, [weaken(0.86, 'waeLord')], STELE(null, '왕의 군대가 길목을 끊고 들이쳤다.')],
   ],
 });
 
@@ -166,6 +166,6 @@ export const yeoseong = fight('동부여의 여성', 'buyeo', `
   turns: [
     [1, [], STELE(null, '20년 경술년, 동부여는 옛날 추모왕의 속민이었는데 도중에 배반하여 조공하지 않았다. 왕이 몸소 군사를 거느리고 가서 쳤다.'), X('georyeon', '아버지, 저 성이 시조께서 떠나오신 나라입니까?'), X('gwanggaeto', '그 나라에서 갈라진 곳이라 들었다. 그러니 문이 열리면 거기서 멈춘다.')],
     [4, [startle('buyeo'), come('buyeoCaptain', 'cavalry-1')], X('buyeoCaptain', '눈길이 막혔을 터인데, 저 깃발이 어떻게 여기에…!')],
-    [8, [weaken(0.84, 'buyeoKing')], STELE(null, '군사가 여성에 이르자 부여는 온 나라가 놀라 복종했다.')],
+    [8, [weaken(0.84, 'buyeoKing')], STELE(null, '군대가 여성에 이르자 부여가 놀랐다. 뒤이어 몇 글자가 보이지 않고 왕이 돌아왔다는 말이 이어진다.')],
   ],
 });

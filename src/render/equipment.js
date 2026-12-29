@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
   scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
   lishimin:'frontier', saladin:'frontier', jeanne:'frontier', wanggeon:'frontier',
@@ -86,7 +87,7 @@ function arm(book,step,u,group,own,hero) {
     // 한수 범람 때 방덕은 작은 배를 탔다. 적의 선박 분류와 능력치는 저장 그대로 유지한다.
     // 『삼국지』 권18 방덕전 https://zh.wikisource.org/wiki/三國志/卷18
     if(book==='guanyu' && step==='sevenArmies' && !own)return officer==='pangde'?'cutter':'raft';
-    if(['nobunaga','liubei','richard','gyeonhwon','guanyu','zhugeliang'].includes(book)){
+    if(['nobunaga','liubei','richard','gyeonhwon','guanyu','zhugeliang','gwanggaeto','gimyusin'].includes(book)){
       if(type==='strategist')return 'commandShip';
       if(type==='healer')return 'aidShip';
       if(book==='nobunaga')return type==='atake'?'atake':'seki';
@@ -138,6 +139,8 @@ function arm(book,step,u,group,own,hero) {
       if(u.corps==='javelin'||/투창/.test(u.name))return 'javelin';
       if(!own && /투석병|돌팔매/.test(u.name))return 'sling';
     }
+    if(book==='gimyusin' && own && ['pyoha','kyPyoTurn'].includes(step) && !hero)return 'cross';
+    if(book==='hanxin' && !own && side==='qin' && !hero)return 'cross';
     if(book==='richard' && (/쇠뇌|석궁/.test(u.name)||['basileP','cadoc'].includes(officer)))return 'cross';
     if(book==='liubei' && u.corps==='cross')return 'cross';
     if(['zhugeliang','guanyu','vercingetorix'].includes(book) &&
@@ -216,7 +219,9 @@ export function equipment(campaign,step,u,own){
   if(!weapon)return null;
   const nation=u.officer==='zieten'?'prussia':u.side;
   const napoleonic=lineBattles.has(book);
-  const label=book==='xiangyu' && u.officer==='xiangyu' && weapon==='horse' ? '항우의 극' :
+  const label=book==='gimyusin' && weapon==='cross' ? '표하의 쇠뇌' :
+    book==='gyebaek' && u.officer==='gwanchang' && weapon==='horse' ? '관창의 기창' :
+    book==='xiangyu' && u.officer==='xiangyu' && weapon==='horse' ? '항우의 극' :
     book==='scipio' && u.type==='horsearcher' && weapon==='javelin' ? '말 위에서 던지는 투창' :
     book==='scipio' && weapon==='sling' ? '발레아레스 투석구' :
     (book==='vercingetorix'||book==='scipio') && u.side==='rome' && weapon==='sword' ? '군단병의 검과 방패' :

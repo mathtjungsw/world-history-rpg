@@ -64,6 +64,10 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='hanxin' ? (side==='chu'?'xiangyu':'liubang') :
+    book==='gyebaek' ? 'gimyusin' :
+    book==='gimyusin' ? ({baekje:'gyebaek',goguryeo:'gwanggaeto'}[side]??'gimyusin') :
+    book==='gwanggaeto' ? (side==='baekje'?'gyebaek':'gwanggaeto') :
     book==='scipio' ? (side==='tribe'?'vercingetorix':'hannibal') :
     book==='gyeonhwon' ? ({goryeo:'wanggeon',silla:'gimyusin'}[side]??'gyeonhwon') :
     book==='vercingetorix' ? (side==='rome'?'caesar':'vercingetorix') :

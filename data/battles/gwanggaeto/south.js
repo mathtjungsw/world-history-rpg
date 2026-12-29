@@ -26,8 +26,8 @@ export const seokhyeon = fight('석현의 열 성', 'baekje', `
   size: [5, 6], spots: [[1, 4], [2, 5], [2, 3], [1, 5]], choose: 'modulu galno maenggwang jinjasa goik silseong',
   win: 'seokhyeonLord', bonus: 10,
   turns: [
-    [1, [startle('baekje')], BAEK(null, '가을 7월, 고구려 왕 담덕이 군사 사만을 거느리고 북쪽 변경을 쳐 석현 등 열 남짓한 성을 빼앗았다.'), G('yeommo')('폐하, 적은 놀라 한 차례를 쉽니다. 그 틈에 나아가십시오. 부대를 누르고 갈 칸이나 붉게 보이는 적을 누르면 됩니다.'), G('yeommo')('폐하는 말을 달리며 두 칸 밖을 쏘십니다. 지더라도 겪은 만큼 강해지니, ‘자동 전투’보다 직접 움직여 보십시오.')],
-    [3, [come('infantry-1', 'infantry-2', 'spear-1', 'cavalry-1')], X('seokhyeonLord', '열여덟에 왕이 된 애송이라 들었다. 도성에 알려라! 우리가 막고 있겠다!')],
+    [1, [startle('baekje')], BAEK(null, '가을 7월, 고구려 왕 담덕이 군사 사만을 거느리고 백제의 북쪽 변경을 공격했다.'), G('yeommo')('폐하, 적은 놀라 한 차례를 쉽니다. 그 틈에 나아가십시오. 부대를 누르고 갈 칸이나 붉게 보이는 적을 누르면 됩니다.'), G('yeommo')('폐하는 말을 달리며 두 칸 밖을 쏘십니다. 지더라도 겪은 만큼 강해지니, ‘자동 전투’보다 직접 움직여 보십시오.')],
+    [3, [come('infantry-1', 'infantry-2', 'spear-1', 'cavalry-1')], X('seokhyeonLord', '젊은 왕이라 들었다. 도성에 알려라! 우리가 막고 있겠다!')],
     [6, [weaken(0.9, 'seokhyeonLord')], BAEK(null, '백제 왕은 담덕이 군사를 잘 부린다는 말을 듣고 나가 막지 못했다. 한수 북쪽의 여러 마을이 많이 떨어졌다.')],
   ],
 });
@@ -52,7 +52,7 @@ export const gwanmi = fight('일곱 갈래 길', 'baekje', `
   turns: [
     [1, [], GO(null, '성은 네 면이 깎아지른 벼랑이고 바닷물이 둘러 있었다. 왕은 군사를 일곱 길로 나누었다.'), X('gwanggaeto', '한 길로 오르면 한 번 막히면 끝이다. 북쪽과 남쪽 나루에도 내려라. 저들이 어느 벼랑을 볼지 모르게 하라.')],
     [4, [come('jingamo', 'cavalry-1', 'cavalry-2')], X('jingamo', '사흘이면 물러갈 줄 알았거늘. 왕께서는 아직 사냥터에 계시느냐?')],
-    [8, [weaken(0.88, 'gwanmiLord')], GO(null, '스무 날을 쳐서 마침내 성을 빼앗았다.')],
+    [8, [weaken(0.88, 'gwanmiLord')], GO(null, '관미성 공격은 모두 스무 날에 걸쳐 이어졌다.')],
   ],
 });
 
@@ -75,7 +75,7 @@ export const sugok = fight('수곡성 아래의 오천 기', 'baekje', `
   turns: [
     [1, [], GO(null, '가을 7월, 백제가 쳐들어왔다. 왕은 정예 기병 오천을 거느리고 맞받아쳤다.'), X('gwanggaeto', '성벽에 기대지 마라. 저들이 진을 다 펴기 전에 들판에서 친다.')],
     [3, [come('jinmu', 'archer-1', 'archer-2')], X('jinmu', '성을 두고 나왔다고? 저 깃발은… 왕이 직접 왔구나!')],
-    [6, [weaken(0.88, 'jinmu')], GO(null, '백제군이 크게 졌고 남은 적은 밤에 달아났다.')],
+    [6, [weaken(0.88, 'jinmu')], GO(null, '백제군의 남은 병사들은 밤에 물러났다고 한다.')],
   ],
 });
 
@@ -102,7 +102,7 @@ export const paesu = fight('패수 위의 칠천', 'baekje', `
   ],
 });
 
-// 396년, 왕이 몸소 수군을 거느렸다. 바다에서 싸웠다는 기록은 없고, 백제 수군과의 싸움은 각색이다.
+// 영락 6년의 군종은 판독이 엇갈린다. 별도 재현에서만 함대끼리의 싸움을 그린다.
 export const westSea = sail('바다로 내려간 왕', 'baekje', `
   sssssssss....
   sssssssss....
@@ -119,7 +119,7 @@ export const westSea = sail('바다로 내려간 왕', 'baekje', `
   size: [5, 6], spots: [[1, 3], [1, 5], [2, 4], [0, 4], [2, 6]], choose: 'maenggwang modulu damsi galno yeommo jinjasa goik silseong',
   win: 'baekjeAdmiral', bonus: 10,
   turns: [
-    [1, [], STELE(null, '6년 병신년, 왕이 몸소 수군을 거느리고 백잔을 쳤다.'), X('gwanggaeto', '산길마다 성이 있으니 산으로 가지 않는다. 바다에는 성을 쌓지 못했겠지.')],
+    [1, [], STELE(null, '6년 병신년, 왕이 몸소 군사를 거느리고 백제를 쳤다.'), X('gwanggaeto', '산길마다 성이 있으니 산으로 가지 않는다. 바다에는 성을 쌓지 못했겠지.')],
     [3, [come('baekjeAdmiral')], X('baekjeAdmiral', '고구려가 배를? 말 타는 자들이 물 위에서 무엇을 하겠느냐!')],
     [6, [weaken(0.88, 'baekjeAdmiral')], X(null, '배들이 갯벌에 닿았다. 비문에는 이때 빼앗은 성의 이름이 쉰 개 넘게 이어진다. 각미성, 미추성, 아단성….')],
   ],
@@ -143,7 +143,7 @@ export const adan = fight('강이 보이는 아단성', 'baekje', `
   size: [6, 7], spots: [[2, 3], [2, 5], [1, 3], [1, 5], [2, 6], [1, 6]], choose: 'maenggwang modulu damsi yeommo galno jinjasa goik silseong',
   win: 'adanLord', bonus: 11,
   turns: [
-    [1, [], STELE(null, '일팔성, 구모로성, 각모로성… 아단성, 고리성… 을 쳐서 빼앗고, 그 나라의 성에 다가갔다.'), X('gwanggaeto', '저 언덕에 서면 강 건너 백제의 도성이 보인다. 저들도 그것을 안다.')],
+    [1, [], STELE(null, '비문에 남은 성 이름은 영팔성, 구모로성, 각모로성에서 아단성, 고리성으로 이어진다.'), X('gwanggaeto', '저 언덕에 서면 강 건너 백제의 도성이 보인다. 저들도 그것을 안다.')],
     [4, [come('cavalry-1', 'cavalry-2')], X('adanLord', '이 언덕을 잃으면 도성은 맨살이다. 한 사람도 물러서지 마라!')],
     [8, [weaken(0.88, 'adanLord')], X(null, '성 위에 붉은 깃발이 오르자 강 건너에서 북소리가 급해졌다.')],
   ],
@@ -167,8 +167,8 @@ export const arisu = fight('아리수를 건너다', 'baekje', `
   size: [6, 7], spots: [[3, 4], [3, 6], [2, 4], [2, 6], [1, 5], [3, 8]], choose: 'maenggwang modulu damsi yeommo galno jinjasa goik silseong',
   win: 'asin', bonus: 12,
   turns: [
-    [1, [], STELE(null, '적이 의에 복종하지 않고 감히 나와 싸우니, 왕이 크게 노하여 아리수를 건넜다.'), X('gwanggaeto', '할아버지의 원수를 갚는 싸움이라 말하는 이가 많다. 그러나 나는 이 강을 오래 건너다니고 싶지 않다. 오늘 끝낸다.')],
+    [1, [], STELE(null, '백제군이 출격해 싸웠다. 왕은 크게 노해 아리수를 건넜다.'), X('gwanggaeto', '할아버지의 원수를 갚는 싸움이라 말하는 이가 많다. 그러나 나는 이 강을 오래 건너다니고 싶지 않다. 오늘 끝낸다.')],
     [4, [come('jinmu', 'wangjeHong')], X('jinmu', '물러설 성이 없다! 왕께서 등 뒤에 계신다!')],
-    [8, [weaken(0.86, 'asin')], X('asin', '왜에 보낸 사람은 아직 소식이 없는가….'), STELE(null, '왕은 군사를 보내 성을 압박했다. 백잔의 군사는 제 소굴로 돌아갔고, 왕은 곧 성을 에워쌌다.')],
+    [8, [weaken(0.86, 'asin')], X('asin', '왜에 보낸 사람은 아직 소식이 없는가….'), STELE(null, '고구려군이 백제의 왕성을 압박하고 에워쌌다.')],
   ],
 });

@@ -27,7 +27,7 @@ export const chencangRoad = fight('옛길로 돌아온 군대', 'qin', `
   size: [5, 6], spots: [[2, 5], [3, 6], [2, 7], [3, 5]], choose: 'fankuai caocan luwan zhoubo xiahouying guanying kongcong chenhe',
   win: 'zhanghan', bonus: 10,
   turns: [
-    [1, [startle('qin')], GAO(null, '8월, 한왕은 한신의 계책을 써서 옛길로 돌아 나와 옹왕 장한을 습격했다.'), G('liubang')('대장군의 첫 싸움이오. 적은 놀라 한 차례를 쉴 테니 그 틈에 나아갑시다. 부대를 누르고 갈 칸이나 붉게 보이는 적을 누르면 되오.'), G('liubang')('지더라도 겪은 만큼 강해지니 다시 덤비면 되오. ‘자동 전투’도 있지만 직접 움직이는 편이 훨씬 낫소.')],
+    [1, [startle('qin')], GAO(null, '8월, 한왕은 한신의 계책을 써서 옛길로 돌아 나와 옹왕 장한을 습격했다.'), G('liubang')('이 재현에서는 대장군이 앞에 서시오. 적은 놀라 한 차례를 쉴 테니 그 틈에 나아갑시다. 부대를 누르고 갈 칸이나 붉게 보이는 적을 누르면 되오.'), G('liubang')('지더라도 겪은 만큼 강해지니 다시 덤비면 되오. ‘자동 전투’도 있지만 직접 움직이는 편이 훨씬 낫소.')],
     [3, [come('infantry-1', 'infantry-2', 'spear-1', 'cavalry-1')], novel(null, '장한은 불탄 벼랑길만 지켜보고 있었다. 길이 고쳐지려면 몇 해가 걸린다고 믿었기 때문이다.'), X('zhanghan', '한신이라니, 남의 가랑이 밑을 기었다던 그자 말이냐?')],
     [6, [weaken(0.9, 'zhanghan')], GAO(null, '장한은 진창에서 한나라 군대를 맞아 싸웠으나 져서 달아났다.')],
   ],
@@ -50,7 +50,7 @@ export const jingAndSuo = fight('경현과 삭정 사이', 'chu', `
   size: [5, 6], spots: [[1, 4], [1, 5], [2, 5], [1, 6]], choose: 'caocan luwan kongcong fankuai chenhe fukuan xiahouying',
   win: 'zhonglimo', bonus: 10,
   turns: [
-    [1, [], HUAI(null, '한신은 흩어진 군사를 다시 거두어 형양에서 한왕과 만났다.'), X('hanxin', '기병에게 쫓겨 여기까지 왔으니 여기서는 기병을 세워 막는다. 관 장군, 말 탄 자를 모두 맡기겠소.')],
+    [1, [], HUAI(null, '팽성에서 한군이 무너지자 한신은 흩어진 군사를 다시 거두어 형양에서 한왕과 만났다.'), X('hanxin', '기병에게 쫓겨 여기까지 왔으니 여기서는 기병을 세워 막는다. 관 장군, 말 탄 자를 모두 맡기겠소.')],
     [4, [], record('번역등관열전', null, '관영이 낭중기병을 이끌고 형양 동쪽에서 초나라 기병을 쳐 크게 깨뜨렸다.')],
     [7, [weaken(0.9, 'zhonglimo')], HUAI(null, '경현과 삭정 사이에서 초나라를 깨뜨리니, 초나라 군대는 끝내 서쪽으로 나아가지 못했다.')],
   ],
