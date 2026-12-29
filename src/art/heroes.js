@@ -6075,3 +6075,7 @@ HEROES.alaung.flag.mark = ["..#######..", ".#.......#.", ".#.##.##.#.", ".#.#...
 HEROES.jagiello = { ...HEROES.charlesbold, flag: { ...HEROES.charlesbold.flag, ink: INK.jagiellon, edge: INK.bronze } };
 // 야기에우워 집안의 겹십자
 HEROES.jagiello.flag.mark = ['....###....', '....###....', '..#######..', '..#######..', '....###....', '.#########.', '.#########.', '....###....', '....###....', '....###....', '....###....'];
+
+HEROES.askia = { ...HEROES.sonniali, flag: { ...HEROES.sonniali.flag, ink: INK.songhai, edge: INK.leaf } };
+// 김이 오르는 밥그릇
+HEROES.askia.flag.mark = ['..#..#..#..', '.#..#..#...', '..#..#..#..', '.#..#..#...', '...........', '###########', '#.........#', '#.........#', '.#.......#.', '..#######..', '...#####...'];

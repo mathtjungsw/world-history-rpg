@@ -644,6 +644,7 @@ const assignments = {
   svyatoslav: ['rush','너희에게 간다','간다고 말했으니 가야지. 따라와!'],
   charlesbold: ['rush','용담한 돌격','종이에 적힌 대로! 맨 앞은 나다!'],
   jagiello: ['pincer','겨울 숲의 몰이','사냥하듯 양쪽에서 몰아라!'],
+  askia: ['pincer','백 아들의 울타리','흩어지지 마라. 양쪽에서 감싸라!'],
   ismail: ['rush','붉은 모자의 돌격','모자만 보고 따라와라!'],
 };
 

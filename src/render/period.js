@@ -102,6 +102,8 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='batu' ? 'richard' :
     // 기사단은 판금을 덧댄 뾰족한 투구, 오폴레는 이웃 체코와 가까운 차림, 1382년의 비타우타스와 1431년의 볼린 군대는 루테니아의 사슬 갑옷을 표본으로 삼는다.
     book==='jagiello' ? ({ordensland:'guesclin',opole:'zizka'}[side]??'jagiello') :
+    // 손니 바루와 칸타의 군대는 어제까지 같은 송가이군이었다. 표본은 같이 두고 머리에 쓴 것으로 나눈다.
+    book==='askia' ? ({tuareg:'yusuf',hausa:'saladin',baru:'askia',kebbi:'askia',fula:'askia'}[side]??'sundiata') :
     book==='jebe' && /^ep166(?:Wusha|x0|x1|Second)$/.test(kit.chapter) ? 'aguda' :
     book==='jebe' && /^ep166(?:Winter|x4|x5)$/.test(kit.chapter) ? 'richard' :
     book==='jebe' && /^ep166(?:Zava|x3|Amol|Maragha|Hamadan|Ardabil|Ganja|Shamakhi)$/.test(kit.chapter) ? 'saladin' : null);
@@ -116,6 +118,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(!ally && book==='jagiello' && side==='trakai')hat='cap';
   if(!ally && book==='jagiello' && side==='volhyn')dress='scale';
   if(!ally && book==='jagiello' && side==='opole')hat='brim';
+  if(!ally && book==='askia')hat={tuareg:'wrap',hausa:'wrap',fula:'brim',hillfolk:'band',borgu:'band',kebbi:'band'}[side]??'cap';
   if(!ally && book==='akbar' && kit?.chapter==='ep122Thanesar')dress='cloth';
   const south = key==='shaka', native = ['mexico','maya','andes','mapuche'].includes(group)||['itzcoatl','pachacuti'].includes(key);
   if(group==='maya')hat='band';
@@ -128,7 +131,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     else if(book==='tipu')hat='tricorne';
   }
   if(south) dress='leather';
-  if(key==='sundiata')hat='wrap';
+  if(key==='sundiata' && book!=='askia')hat='wrap';
   if(key==='nelson')hat='tricorne';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu'||key==='baiqi')dress='bronze';
@@ -143,7 +146,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     if(['cone','visor','crest'].includes(hat))hat='cap';
   }
   const cloth=ally?['#102e54','#23589a','#72bfe7']:['#561922','#a6382c','#ff9663'];
-  const skin=key==='suppiluliuma'?tones.warm:group==='kush'||group==='rifle'?tones.south:egypt?tones.egypt:south||key==='sundiata'||key==='ezana'||(key==='nzinga' && weapon!=='musket')?tones.south:
+  const skin=key==='suppiluliuma'?tones.warm:group==='kush'||group==='rifle'?tones.south:egypt?tones.egypt:south||key==='sundiata'||key==='askia'||key==='ezana'||(key==='nzinga' && weapon!=='musket')?tones.south:
     ['coat','plate','mail'].includes(dress)?tones.light:tones.warm;
   const metal=egypt||dress==='bronze'||['baiqi','guanyiwu','pachacuti'].includes(key)?hues.bronze:
     native?['#261b25','#48352c','#a9784b']:hues.plate;

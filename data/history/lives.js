@@ -45,6 +45,7 @@ import { sonnialiLife } from './group-sonniali.js';
 import { svyatoslavLife } from './group-svyatoslav.js';
 import { charlesboldLife } from './group-charlesbold.js';
 import { jagielloLife } from './group-jagiello.js';
+import { askiaLife } from './group-askia.js';
 
 // 영입 후 열람하는 인물별 해설. 본편 세이브나 승리 보고서를 합치지 않는다.
 export const lives = {
@@ -70,6 +71,7 @@ export const lives = {
   svyatoslav:svyatoslavLife,
   charlesbold:charlesboldLife,
   jagiello:jagielloLife,
+  askia:askiaLife,
   ...seventhLives, ...eighthLives, ...group32Lives, ...twentyThirdLives, ...twentySecondLives, ...twentyFirstLives, ...twentiethLives, ...nineteenthLives, ...eighteenthLives, ...seventeenthLives, ...sixteenthLives, ...fifteenthLives, ...fourteenthLives, ...thirteenthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
   ...fourthLives,
   ...thirdLives,

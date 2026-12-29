@@ -146,5 +146,13 @@ export const references = {
     "https://archive.org/details/cronicaconflictu00celi",
     "프로하스카 『브와디스와프 야기에우워 왕』 1권",
     "https://archive.org/details/prochaska-jagiello-t.-1-1908"
+  ],
+  "askia": [
+    "『타리크 앗수단』 — 우다스 프랑스어역",
+    "https://archive.org/details/tarikhessoudanpa00sadauoft",
+    "『타리크 알파타시』 — 우다스·델라포스 판",
+    "https://archive.org/details/32882019262941-tarikhelfettach",
+    "유네스코 『아프리카 통사』 4권",
+    "https://archive.org/details/general-history-of-africa-vol-4"
   ]
 };

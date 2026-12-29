@@ -204,6 +204,7 @@ import { steps as sonnialiSteps } from './scenario-sonniali.js';
 import { steps as svyatoslavSteps } from './scenario-svyatoslav.js';
 import { steps as charlesboldSteps } from './scenario-charlesbold.js';
 import { steps as jagielloSteps } from './scenario-jagiello.js';
+import { steps as askiaSteps } from './scenario-askia.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1600,6 +1601,18 @@ export const chronicles = [
     note: '아침마다 마른 가지를 꺾어 던지던 리투아니아의 대공이 폴란드의 왕이 된 이야기다. 야기에우워가 직접 싸우거나 현장에서 이끌었다고 적힌 싸움만 담았다. 폴란드의 드우고시와 1410년의 연대기, 기사단 쪽의 비간트와 포실게를 바탕으로 했다. 책마다 말이 다른 곳은 밝히고, 그가 저지른 일도 감추지 않았다.',
     saveKey: 'yeoljeon-jagiello',
     steps: jagielloSteps,
+  },
+  {
+    id: 'askia', name: '아스키아 무함마드', short: '아스키아',
+    years: '1443?~1538년', life: [1443, 1538],
+    home: { name: '가오', lon: -0.05, lat: 16.27, region: 'westafrica' },
+    era: '15~16세기, 송가이의 아스키아 왕조',
+    place: '나이저강 굽이와 사하라의 남쪽',
+    about: '사람을 숨겨 주던 장수가 송가이의 왕이 되어 사방으로 나아가다.',
+    side: 'songhai',
+    note: '늘 밥 한 그릇을 더 담게 하던 장수가 새 왕조를 연 이야기다. 아스키아가 직접 나섰다고 적힌 싸움만 담았다. 팀북투 학자들이 남긴 두 타리크를 바탕으로 했다. 두 책이 서로 다른 말을 하는 곳은 함께 밝히고, 붙잡혀 온 사람들의 일도 감추지 않았다.',
+    saveKey: 'yeoljeon-askia',
+    steps: askiaSteps,
   },
 ];
 

@@ -301,6 +301,11 @@ export const INK = {
   jenne: ramp('062814 0f4c2a 1c7846 40a66c 90d2aa d6f1df'),
   tuareg: ramp('0c123e 1a266e 2c44a4 5470ca 96ace6 d6e0f9'),
   fula: ramp('2e0a32 5a1a5e 8c348e b860b8 dea6dc f7dff5'),
+  baru: ramp('330612 6a0e24 a41c3c d8486a f096ac fcdce4'), // 아스키아 무함마드 편. 손니 바루의 군대
+  maga: ramp('2c0c22 5a1a46 8e3270 c05c9e e4a0cc f8dcee'), // 바카르 마가
+  borgu: ramp('08240a 144c18 268030 4cae54 94d498 d8f2da'), // 보르구
+  hausa: ramp('262004 4e440a 847414 b8a430 dccc74 f6efc4'), // 카트시나
+  kebbi: ramp('12121c 2a2a3c 48485e 747490 a8a8c0 dedeea'), // 칸타
   // 유유 편. 북부군의 짙은 청록, 오두미도의 바랜 살굿빛, 환초의 자줏빛, 북위의 어두운 풀빛
   beifu: ramp('062028 0c3a46 14586a 217e94 52acc0 b2e2ec'),
   wudou: ramp('2e1c0c 573617 855828 b2803e d4aa6a f2dcb0'),
