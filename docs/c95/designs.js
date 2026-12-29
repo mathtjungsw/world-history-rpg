@@ -198,6 +198,7 @@ alooma turban full black a03c1e dark 벽돌빛 천을 두른 흰 터번과 짙�
 kaloyan crown full brown 8e2238 fair 붉은 돌을 박은 금관과 짙은 갈색 수염, 포도줏빛 겉옷
 afonso coif full brown 2450a0 fair 쇠사슬 두건과 갈색 수염, 흰 겉옷에 푸른 띠
 ranjit wrap full brown d8921c bronze 높게 감은 사프란빛 터번과 갈색 수염, 흰 옷에 진주 한 줄
+bela crown short brown b83048 bronze 단순한 금관과 짧은 갈색 수염, 붉고 흰 줄무늬의 겉옷
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

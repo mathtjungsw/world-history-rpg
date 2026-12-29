@@ -97,6 +97,7 @@ alooma|보르누 사이파와|spear|quilt|wrap|a03c1e|mal2|추정|솜을 누빈 
 kaloyan|아센 왕조 불가리아|sword|mail|cone|8e2238|byzantine carol|추정|사슬갑옷과 뾰족한 투구, 검은 13세기 발칸의 성당 벽화와 유물을 넓게 참고한 추정이다. 쿠만 기병의 올가미와 갈고리는 코니아테스의 글에 있다. 포도줏빛은 게임용 각색이다.
 afonso|부르고뉴 왕조 포르투갈|sword|mail|nasal|2450a0|europe|추정|사슬갑옷과 코를 가린 투구, 긴 방패는 12세기 이베리아의 조각과 그림을 넓게 참고한 추정이다. 『리스본에서 온 편지』에도 쇠사슬 옷과 쇠뇌, 사다리가 나온다. 푸른색은 뒷날 전해진 왕의 방패에서 고른 게임용 각색이다.
 ranjit|펀자브의 시크 왕국|sword|mail|wrap|d8921c|india2|추정|터번과 휜 칼, 둥근 방패는 19세기 초 펀자브의 그림과 여행기를 넓게 참고한 추정이다. 오즈번은 왕이 흰옷에 진주 한 줄만 걸쳤다고 적었다. 사프란빛은 손도장 이야기에서 고른 게임용 각색이다.
+bela|아르파드 왕조 헝가리|sword|mail|cone|b83048|europe|추정|사슬 갑옷과 투구, 세모꼴 방패는 13세기 헝가리 왕의 인장과 이웃 나라의 그림을 넓게 참고한 추정이다. 붉고 흰 줄무늬는 아르파드 왕가의 문장에서 고른 색이다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')
  return {ids:ids.split(' '),name,weapon,dress,hat,color:'#'+color,refs:refs.split(' '),confidence,note}

@@ -211,6 +211,7 @@ import { steps as aloomaSteps } from './scenario-alooma.js';
 import { steps as kaloyanSteps } from './scenario-kaloyan.js';
 import { steps as afonsoSteps } from './scenario-afonso.js';
 import { steps as ranjitSteps } from './scenario-ranjit.js';
+import { steps as belaSteps } from './scenario-bela.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1691,6 +1692,18 @@ export const chronicles = [
     note: '여러 무리로 나뉜 펀자브를 한 나라로 묶은 왕의 이야기다. 그가 직접 싸우거나 현장에서 지휘했다고 적힌 싸움 스무 번만 전투로 담았다. 국경에 있던 영국 관리들의 보고와 왕을 만난 사람들의 글, 라호르에 살던 인도 학자의 역사를 견주었다. 어긴 약속과 약탈당한 도시의 일도 감추지 않았다.',
     saveKey: 'yeoljeon-ranjit',
     steps: ranjitSteps,
+  },
+  {
+    id: 'bela', name: '벨러 4세', short: '벨러',
+    years: '1206~1270년', life: [1206, 1270],
+    home: { name: '부다', lon: 19.04, lat: 47.5 },
+    era: '13세기, 아르파드 왕조의 헝가리',
+    place: '할리치의 산길에서 아드리아 바다의 섬과 비딘까지',
+    about: '의자를 태운 왕이 나라를 잃고 돌아와 돌을 쌓다.',
+    side: 'arpad',
+    note: '몽골군에게 쫓겨 바다 끝까지 갔다가 돌아와 나라를 다시 세운 헝가리 왕의 이야기다. 그가 직접 지휘했거나 현장에 있었던 싸움 열네 번만 전투로 담았다. 붙잡혔다 살아난 성직자의 기록과 바닷가 도시의 책, 왕의 문서를 모은 역사책을 견주었다. 진 싸움과 남의 마을에 남긴 상처도 감추지 않았다.',
+    saveKey: 'yeoljeon-bela',
+    steps: belaSteps,
   },
 ];
 

@@ -437,6 +437,11 @@ export const SIDES = {
   // 칼로얀 편. 동로마(romaioi)는 스뱌토슬라프 편의 것을 함께 쓴다
   asenid: { name: '불가리아' },
   latinos: { name: '라틴' }, // 1204년에 콘스탄티노폴리스를 차지한 십자군의 제국. 살라딘 편의 십자군(crusader)과 구별한다
+  // 벨러 4세 편. 불가리아(asenid)와 몽골(mongol)은 다른 편의 것을 함께 쓴다
+  arpad: { name: '헝가리' }, // 아르파드 왕조. 16세기의 헝가리(hungary)와는 차림이 다르다
+  halych: { name: '루시' }, // 할리치와 볼히니아의 공들
+  babenberg: { name: '오스트리아' },
+  premysl: { name: '보헤미아' },
   // 란지트 싱 편
   khalsa: { name: '시크' }, // 란지트 싱의 군대
   misl: { name: '미슬' }, // 그와 맞선 시크 우두머리들
