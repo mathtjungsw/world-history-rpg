@@ -67,15 +67,18 @@ npm run check-build
 빠른 검사 예시에서 ieyasu를 새 열전 ID로 바꾼다. 마지막 명령은 전체 열전 검사다.
 
 ~~~sh
-node tools/check-books.mjs ieyasu
-node tools/check-books.mjs ieyasu --all-guests --lineups
+node tools/check-books.mjs ieyasu --lineups
+node --test tests/guest-sampling.test.js
 node --test tests/registration.test.js tests/album.test.js tests/atlas.test.js tests/interlude.test.js tests/backup.test.js tests/pwa.test.js
 node --test tests/history-gear.test.js tests/h12-waterloo.test.js tests/history-missions.test.js
 node --test tests/c8.test.js tests/c85.test.js tests/c9.test.js tests/c95.test.js tests/c10.test.js tests/c11.test.js tests/portrait14.test.js
 node tools/check-books.mjs
 ~~~
 
-- 빠른 검사는 원본 자료의 연결, 추천 편성·영입 예시, 저장 복원과 턴 사건을 검사한다. 선택 사항인 --all-guests는 각 전투에서 영입 가능한 모든 열전 주인공을 나눠 출전시켜 레벨과 경험치도 검사한다. --lineups는 본래 출전 후보의 모든 조합에서 배치 위치, 중복, 선택 복원을 대조한다. 이 검사는 모든 조합의 전투를 끝까지 실행하거나 사료의 진위를 검증하지 않는다. 새 열전 전용 테스트에서 선택 가능한 최소·최대 편성, 불리한 출전 조합, 이벤트, 실제 승패와 구버전 저장을 더 확인한다.
+- 빠른 검사는 모든 대상 전장의 원본 자료 연결, 추천 편성, 저장 복원과 턴 사건을 검사한다. `--lineups`는 초빙과 별개로 기본 후보의 모든 조합에서 배치 위치, 중복, 선택 복원을 대조한다. 새 편은 최소·최대 편성, 불리한 조합, 이벤트, 승패와 구버전 저장도 확인한다.
+- **초빙은 몬테카를로 표본 검사가 기본이다.** [검사 코드](../tools/check-guests.mjs)는 실제 영입 가능한 열전 주인공만 사용한다. 전장마다 적과 기존 장수의 중복 차단, 후보 명단 전체와 추천 편성을 대조한 뒤 후보를 중복 없이 최대 4명 뽑는다. 첫 장수는 레벨 1로, 다른 장수는 성장시킨 상태로 출전시켜 진영과 레벨·경험치, 편성·저장 복원을 확인한다. 본편과 별도 재현을 검사하고 `tests/scenario.test.js`에서는 보관 전투까지 포함한다. 표본 통과는 모든 초빙 조합의 승리를 보장하지 않는다.
+- 기본 시드는 UTC 날짜다. 같은 자료·시드·열전 ID·전투 ID에서는 실행 순서와 무관하게 같은 표본을 뽑는다. 오류가 나면 출력된 `guestSeed` 또는 `GUEST_SEED` 값과 해당 열전 ID를 기록한다. PowerShell에서는 예를 들어 `$env:GUEST_SEED='2026-12-29'`를 설정하고 해당 명령을 다시 실행한다. 재현 후에는 `Remove-Item Env:GUEST_SEED`로 임시 설정을 해제한다. 다른 표본을 원하면 다른 값을 쓴다.
+- 특정 편의 초빙 오류를 추적할 때만 `--all-guests`로 해당 편에서 모든 영입 후보를 출전시킬 수 있다. 일상 검수·신규 제작·리마스터에서는 이 옵션을 빼고, 시드와 표본 출전 건수를 인계한다. 새로 바뀐 초빙 규칙과 알려진 오류에는 별도로 고정된 사례를 남긴다.
 - 자동 전투 점검은 tools/simulate.mjs의 campaign을 사용한다. 기존 난이도 검사는 각 편의 첫 기준 이탈에서 멈춘다. 이전부터 실패하는 편이 있으므로 수정 전후와 새 편 결과를 구분한다. 기존 규칙이나 테스트 기준을 임의로 완화하지 않는다.
 
 ### 난이도가 목표 사이에 걸릴 때
@@ -90,7 +93,7 @@ node --input-type=module -e "import {books,campaign} from './tools/simulate.mjs'
 npm test
 ~~~
 
-- 오래 걸리는 검사는 무작위 표본(몬테카를로)으로 줄였다(2026-12-29 사용자 결정). `tests/sampling.js`가 돌릴 때마다 다른 표본을 뽑는다. 새로 만들거나 고친 열전은 `CHECK_BOOKS=열전ID`로 표본 없이 모두 검사하고, 실패하면 화면에 나온 `CHECK_SEED` 값으로 그대로 되풀이한다. 전투 규칙이나 편성 코드를 바꿨을 때는 `CHECK_ALL=1`로 모두 돌린다.
+- 초빙 말고 오래 걸리는 기본 편성의 순서 대조, 지도 이름표, 그림 검사도 무작위 표본(몬테카를로)으로 줄였다(2026-12-29 사용자 결정). `tests/sampling.js`가 돌릴 때마다 다른 표본을 뽑는다. 새로 만들거나 고친 열전은 `CHECK_BOOKS=열전ID`로 표본 없이 모두 검사하고, 실패하면 화면에 나온 `CHECK_SEED` 값으로 그대로 되풀이한다. 전투 규칙이나 편성 코드를 바꿨을 때는 `CHECK_ALL=1`로 모두 돌린다.
 
 ~~~sh
 CHECK_BOOKS=ieyasu node --test tests/scenario.test.js tests/atlas.test.js tests/art.test.js
