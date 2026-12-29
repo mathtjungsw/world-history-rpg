@@ -234,5 +234,17 @@ export const references = {
     "https://archive.org/details/ChronicaMinora",
     "스플리트의 토마스 『살로나 역사』(13세기) — 왕을 직접 본 성직자의 책",
     "https://archive.org/details/sim_monumenta-germaniae-historica_1892_29"
+  ],
+  "dusan": [
+    "이레체크 『세르비아인의 역사』 1권(1911) — 문서와 연대기를 견준 책",
+    "https://archive.org/details/geschichtederser00jire",
+    "칸타쿠제노스 『회고록』 3권(14세기, 라틴어 번역이 붙은 1832년 판) — 두샨의 벗이자 적이 쓴 책",
+    "https://archive.org/details/ioanniscantacuz03joangoog",
+    "템펄리 『세르비아 역사』(1919)",
+    "https://archive.org/details/historyofserbia00temp",
+    "오르비니 『슬라브인의 왕국』(1601) — 두 세기 뒤에 모은 전승",
+    "https://archive.org/details/ilregnodeglislav00orbi",
+    "노바코비치 『스테판 두샨 황제의 법전』(1898)",
+    "https://archive.org/details/zakonikstefanadu00novauoft"
   ]
 };

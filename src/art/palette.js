@@ -320,6 +320,11 @@ export const INK = {
   halych: ramp('0a2430 124a5e 1e7892 4ca2b8 92ccd8 dcf0f2'),
   babenberg: ramp('1c1c24 3a3a48 66667a 9494a6 c4c4d0 f0f0f4'),
   premysl: ramp('2c2006 5c440e 98741a c49e3a e2c97c f6ecc8'),
+  nemanjic: ramp('2a1804 583808 b07c14 d8a63c f0cc7c fcf0d0'), // 스테판 두샨 편. 옛 바다 지도에 그려진 노란 깃발
+  raska: ramp('240c06 4c1c0e 80361c b05c34 d89c78 f6dece'),
+  bosnia: ramp('08201a 124036 24705c 4c9c84 96cab6 def2ea'),
+  palaiologos: ramp('180c30 301c5c 4e2e90 7a58b8 b4a0dc e8e0f6'),
+  anjou: ramp('0a1230 162458 2a4698 5476c4 a0b6e4 e2eaf8'),
   misl: ramp('0c1c3c 1c3868 3660a0 6c94cc b0c8ec ecf2fc'), // 다른 시크 우두머리들의 푸른빛
   nawab: ramp('08280e 14501e 287c34 58a860 a4d4a4 e6f6e4'), // 나와브들의 초록
   pahari: ramp('241a10 48341e 745836 a08458 d0bc94 f4ecdc'), // 산기슭의 흙빛

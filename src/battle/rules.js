@@ -442,6 +442,12 @@ export const SIDES = {
   halych: { name: '루시' }, // 할리치와 볼히니아의 공들
   babenberg: { name: '오스트리아' },
   premysl: { name: '보헤미아' },
+  // 스테판 두샨 편. 불가리아(asenid)는 칼로얀 편의 것을 함께 쓴다
+  nemanjic: { name: '세르비아' }, // 네마니치 왕조
+  raska: { name: '왕의 군대' }, // 두샨의 아버지 우로시 3세를 따르는 세르비아 군대
+  bosnia: { name: '보스니아' },
+  palaiologos: { name: '동로마' }, // 14세기의 동로마. 10~12세기의 동로마(romaioi)와는 차림이 다르다
+  anjou: { name: '헝가리' }, // 앙주 왕조의 헝가리. 아르파드 왕조(arpad)나 16세기의 헝가리(hungary)와는 차림이 다르다
   // 란지트 싱 편
   khalsa: { name: '시크' }, // 란지트 싱의 군대
   misl: { name: '미슬' }, // 그와 맞선 시크 우두머리들

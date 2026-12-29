@@ -5356,5 +5356,26 @@ export const skills={
     null
    ]
   ]
+ },
+ "dusan": {
+  "effect": "rush",
+  "name": "정오의 나팔",
+  "line": "나팔을 불어라! 앞만 보고 달려!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    1176
+   ],
+   [
+    1,
+    0,
+    588
+   ]
+  ]
  }
 }

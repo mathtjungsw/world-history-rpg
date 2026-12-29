@@ -212,6 +212,7 @@ import { steps as kaloyanSteps } from './scenario-kaloyan.js';
 import { steps as afonsoSteps } from './scenario-afonso.js';
 import { steps as ranjitSteps } from './scenario-ranjit.js';
 import { steps as belaSteps } from './scenario-bela.js';
+import { steps as dusanSteps } from './scenario-dusan.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1704,6 +1705,18 @@ export const chronicles = [
     note: '몽골군에게 쫓겨 바다 끝까지 갔다가 돌아와 나라를 다시 세운 헝가리 왕의 이야기다. 그가 직접 지휘했거나 현장에 있었던 싸움 열네 번만 전투로 담았다. 붙잡혔다 살아난 성직자의 기록과 바닷가 도시의 책, 왕의 문서를 모은 역사책을 견주었다. 진 싸움과 남의 마을에 남긴 상처도 감추지 않았다.',
     saveKey: 'yeoljeon-bela',
     steps: belaSteps,
+  },
+  {
+    id: 'dusan', name: '스테판 두샨', short: '두샨',
+    years: '1308?~1355년', life: [1308, 1355],
+    home: { name: '스코페', lon: 21.43, lat: 42.0 },
+    era: '14세기, 네마니치 왕조의 세르비아',
+    place: '림강의 교회에서 테살로니키 앞과 보스니아까지',
+    about: '어린 날 콘스탄티노폴리스의 성벽 돌을 세던 왕.',
+    side: 'nemanjic',
+    note: '쫓겨난 아버지와 낯선 도시에서 자란 세르비아 왕의 이야기다. 그가 군대를 이끌었다고 적힌 싸움 열한 번만 전투로 담았다. 벗이었다가 적이 된 동로마 황제의 회고록과 라구사의 문서, 세르비아의 옛 책을 모은 역사책을 견주었다. 아버지와의 싸움과 도시 사람들이 겪은 일도 감추지 않았다.',
+    saveKey: 'yeoljeon-dusan',
+    steps: dusanSteps,
   },
 ];
 

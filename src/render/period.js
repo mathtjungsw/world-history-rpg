@@ -51,6 +51,7 @@ const foeDress = {
   afonso:{leones:['richard','quilt','cone'],gharb:['abdrahman','quilt','wrap'],muwahhid:['yusuf','cloth','wrap']},
   ranjit:{misl:['shivaji','quilt','wrap'],nawab:['akbar','cotton','wrap'],pahari:['shershah','leather','band'],gorkha:['tipu','cloth','cap'],barakzai:['nader','linen','wrap']},
   bela:{asenid:['kaloyan','scale','cone'],halych:['jagiello','leather','cone'],mongol:['genghis','leather','cap'],babenberg:['richard','mail','visor'],premysl:['zizka','quilt','brim']},
+  dusan:{asenid:['kaloyan','scale','cone'],raska:['kaloyan','quilt','cone'],bosnia:['bela','leather','brim'],palaiologos:['basilII','scale','brim'],anjou:['guesclin','plate','visor']},
   kaloyan:{romaioi:['basilII','scale','cone'],latinos:['richard','mail','visor']},
   alooma:{ngafata:['sundiata','cloth','band'],amsaka:['sundiata','leather','cap'],kano:['askia','cotton','cap'],tuareg:['yusuf','linen','wrap'],tubu:['yusuf','leather','wrap'],mandara:['sonniali','cloth','cap'],ngizim:['sundiata','linen','band'],makari:['sonniali','cotton','band'],bulala:['askia','mail','cone'],kenaniyya:['askia','cloth','brim']},
   jaume:{ricos:['jaume','mail','brim'],urgell:['jaume','quilt','cone'],empuries:['jaume','leather','cone'],mayurqa:['abdrahman','cloth','wrap'],balansiya:['abdrahman','quilt','wrap'],xateba:['abdrahman','linen','cap'],azraq:['yusuf','leather','wrap'],mursiya:['abdrahman','scale','wrap']},
