@@ -1,3 +1,4 @@
+import { group29Field } from './group29-fields.js';
 import { group28Field } from './group28-fields.js';
 import { twentyThirdGroupField } from './group23-fields.js';
 import { twentySecondGroupField } from './group22-fields.js';
@@ -115,13 +116,13 @@ export function installFieldRevision(book) {
     }
     if (fieldSettings[key]) data=fieldStrength(data,officers,fieldSettings[key]);
     if (data===step.battle) {
-      const updated=group28Field(key,group27Field(key,group26Field(key,group25Field(key,group24Field(key,group32Field(key,data,officers),officers),officers),officers),officers),officers);
+      const updated=group29Field(key,group28Field(key,group27Field(key,group26Field(key,group25Field(key,group24Field(key,group32Field(key,data,officers),officers),officers),officers),officers),officers),officers);
       if(updated!==data) book.steps[i]={...step,battle:updated};
       continue;
     }
     const battle={...data,fieldVersion:1};
     Object.defineProperty(battle,'priorField',{value:step.battle});
     if (step.battle.priorRoute) Object.defineProperty(battle,'priorRoute',{value:step.battle.priorRoute});
-    book.steps[i]={...step,battle:group28Field(key,group27Field(key,group26Field(key,group25Field(key,group24Field(key,group32Field(key,battle,officers),officers),officers),officers),officers),officers)};
+    book.steps[i]={...step,battle:group29Field(key,group28Field(key,group27Field(key,group26Field(key,group25Field(key,group24Field(key,group32Field(key,battle,officers),officers),officers),officers),officers),officers),officers)};
   }
 }

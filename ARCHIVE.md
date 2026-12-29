@@ -13,6 +13,15 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계 25~28편에서 보존한 8전
+
+[분리 근거](docs/history-group29.md) · 본편에서 같은 ID의 이야기를 읽고 완독 후 별도 재현할 수 있다. 진행 중이던 전투도 그 상태로 이어갈 수 있다.
+
+|열전|가상 재현|근거|
+|---|---|---|
+|[한신](docs/hanxin.md)|chencangRoad · linziGate|진창에서의 현장 지휘와 임치 성문 교전의 근거 부족|
+|[광개토대왕](docs/gwanggaeto.md)|khitan · westSea · sillaCity · jongbal · daebangSea · yeoseong|친정과 파병을 구별하고, 특정 해전·여성 교전의 불확실성을 반영|
+
 ## 4단계 20~24편에서 보존한 60전
 
 - [스키피오](docs/scipio.md) `rhoneScouts`, `trebiaRear`, `sigaHarbor`, `castulo`, `agathoclesTower`, `syphaxCamp`, `zamaScouts`, `cillaHill`, `verminaDay`. 앞서간 정찰대, 다른 지휘관이 맡은 전투, 같은 사건일 수 있는 포로 이야기를 구분했다.

@@ -1,3 +1,5 @@
+import { mission, prepareMissions } from './campaigns/group29-missions.js';
+import { adapted, commentary } from './stories/lines.js';
 import { at } from './battles/army.js';
 import { daebangSea, jongbal, khitan, royalBanner, sillaCity, yeomsu, yeoseong } from './battles/gwanggaeto/far.js';
 import { adan, arisu, gwanmi, paesu, seokhyeon, sugok, westSea } from './battles/gwanggaeto/south.js';
@@ -5,12 +7,12 @@ import { brokenOath, carriageAtWall, governorRan, governorsTomb, kinOfGoguryeo, 
 import { anotherHostage, followers, keepersOfTomb, stoneOfSixMeters, thirtyNine } from './stories/gwanggaeto/stone.js';
 import { eggAndTurtles, eighteenKing, foreverServant, frozenArmy, hostageFromSilla, huntHome, huntingKing, nineTemples, princeOfBow } from './stories/gwanggaeto/young.js';
 
-// 광개토대왕 편의 순서. id는 저장에 쓰므로 바꾸지 않는다. 비문에 왕이 몸소 나섰다고 적힌 싸움을 중심으로 넣었다.
+// 광개토대왕 편의 순서. id는 저장에 쓰므로 바꾸지 않는다. 영락 기년과 신라본기에 맞춰 즉위 뒤 실성을 만난다. 친정과 파견은 구분한다.
 export const steps = [
   { id: 'princeOfBow', name: '활을 든 태자', lines: princeOfBow },
   { id: 'eggAndTurtles', name: '거북이 놓은 다리', lines: eggAndTurtles },
-  { id: 'hostageFromSilla', name: '신라에서 온 볼모', lines: hostageFromSilla },
   { id: 'eighteenKing', name: '열여덟의 영락대왕', lines: eighteenKing },
+  { id: 'hostageFromSilla', name: '신라에서 온 볼모', lines: hostageFromSilla },
   { id: 'seokhyeon', name: '석현의 열 성', battle: at(seokhyeon, 1, 6.75, 'galno jinjasa goik silseong modulu maenggwang') },
   { id: 'khitan', name: '돌아온 만 명', battle: at(khitan, 4, 3.75, 'yeommo goik jinjasa silseong galno maenggwang') },
   { id: 'gwanmi', name: '일곱 갈래 길', battle: at(gwanmi, 6, 5.75) },
@@ -23,7 +25,22 @@ export const steps = [
   { id: 'frozenArmy', name: '청목령의 눈', lines: frozenArmy },
   { id: 'whiteFootMonk', name: '발이 흰 스님', lines: whiteFootMonk },
   { id: 'westSea', name: '바다로 내려간 왕', battle: at(westSea, 13, 11.5, 'maenggwang damsi galno jinjasa silseong modulu yeommo goik') },
+  ...mission('ggYeongpal','비문에 먼저 새긴 성','adan','fort','beat','백제군','영팔성 수비대',[
+    commentary('광개토왕비 영락 6년',null,'백제 원정에 나선 왕의 군대가 취한 성 가운데 영팔성이 먼저 새겨졌다. 성들을 찾아가는 순서와 개별 전술은 상상으로 이었다.',{scene:'gungnaeThrone'}),
+    adapted(null,'말에 오르려던 담덕의 귀에 성 이름을 서툴게 되뇌는 소리가 들렸다. 병사가 손바닥에 글자를 쓰다 지웠다.'),
+    adapted('gwanggaeto','오늘 밤은 내가 물을 때 그 이름만 대면 된다. 다음 성은 그때 함께 외우자.'),
+  ],'영팔성 수비대를 물리치고 성으로 통하는 길을 여시오.'),
   { id: 'adan', name: '강이 보이는 아단성', battle: at(adan, 14, 14.75) },
+  ...mission('ggGucheon','성 이름이 끝나는 곳','adan','fort','pair','백제군','구천성 수비대',[
+    commentary('광개토왕비 영락 6년',null,'아단성 다음에도 성들의 이름이 길게 이어진다. 구천성 뒤에는 글자가 닳았고, 조금 건너 백제 도성이 보인다.',{scene:'greatStone'}),
+    adapted(null,'영팔성 앞에서 손바닥에 글자를 쓰던 병사의 갑옷 안에 이제 작은 나뭇조각들이 한 움큼이다.'),
+    adapted('gwanggaeto','길이 둘이니 하나씩 맡자. 서로 다른 곳으로 간다 해도 만날 곳의 이름은 같구나. 구천성이다.'),
+  ],'두 길을 가로막은 구천성 수비대와 선봉대를 꺾으시오.'),
+  ...mission('ggSortie','도성에서 나온 군사들','adan','plain','hold','백제군','백제 출격대',[
+    commentary('광개토왕비 영락 6년',null,'왕이 이끈 군대가 도성에 다가서자 백제군이 여러 차례 나와 싸웠다. 고구려군 뒤에는 아직 강을 건널 채비를 하는 이들이 있다.',{scene:'eastCastle'}),
+    adapted(null,'맨 앞에 선 군사가 활을 들어 보였다. 시위가 다 젖어 있었다. 담덕이 자기 활을 건넸다.'),
+    adapted('gwanggaeto','건널 사람들까지 싸움에 끌어들이진 말자. 여기서 저들을 받아 내겠다.'),
+  ],'백제군의 출격을 막아 강을 건널 시간을 버시오.'),
   { id: 'arisu', name: '아리수를 건너다', battle: at(arisu, 16, 16.25) },
   { id: 'foreverServant', name: '무릎 꿇은 왕', lines: foreverServant },
   { id: 'brokenOath', name: '어긴 맹세', lines: brokenOath },
@@ -48,3 +65,4 @@ export const steps = [
   { id: 'thirtyNine', name: '서른아홉', lines: thirtyNine },
   { id: 'stoneOfSixMeters', name: '들판에 선 돌', lines: stoneOfSixMeters },
 ];
+prepareMissions(steps);

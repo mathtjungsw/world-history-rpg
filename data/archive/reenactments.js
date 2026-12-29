@@ -1,3 +1,5 @@
+import { dispatched as hanxin29 } from '../history/group29-hanxin.js';
+import { dispatched as gwanggaeto29 } from '../history/group29-gwanggaeto.js';
 import { dispatched as scipio28 } from '../history/group28-scipio.js';
 import { dispatched as gyeonhwon28 } from '../history/group28-gyeonhwon.js';
 import { dispatched as vercingetorix28 } from '../history/group28-vercingetorix.js';
@@ -26,6 +28,7 @@ const replays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,['
 const booksOfFiction = new Set(['daxingBlade','warmWine','hulaoGate','chezhouGate','snowWangzhong','yanjinBlade','donglingPass','luoyangArrow','templeAmbush','stationFire','yellowFerry','threeDrums','huarongBlade','changshaGate','threeRebels','firstCatch','lushuiNight','wineCamp','cartPit','earthBags','flyingKnives','beastKing','rattanArmor','jiangweiTrap','ironCarts','eightGates','stormValley']);
 const novelReplays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,[booksOfFiction.has(id)?'소설 재현':'가상 재현',s.name,s.lines]]));
 const accounts = {
+  hanxin:replays(hanxin29), gwanggaeto:replays(gwanggaeto29),
   scipio:replays(scipio28), gyeonhwon:replays(gyeonhwon28), vercingetorix:replays(vercingetorix28), guanyu:novelReplays(guanyu28),
   nobunaga:replays(nobunaga27), washington:replays(washington27), liubei:replays(liubei27), wellington:replays(wellington27), richard:replays(richard27),
   lishimin:replays(lishimin26), saladin:replays(saladin26), jeanne:replays(jeanne26), wanggeon:replays(wanggeon26),

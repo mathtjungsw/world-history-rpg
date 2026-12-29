@@ -4,7 +4,6 @@ import { adapted as X, guideBy as G, record } from '../lines.js';
 // 660년 7월 황산벌. 『삼국사기』에는 네 번 싸워 모두 이기고, 반굴과 관창이 뛰어들고, 마지막에 힘이 다해 졌다고만 적혀 있다.
 // 네 싸움을 세 진영과 가운데 벌판으로 나눈 것, 맵과 배치, 병력, 턴, 고르는 장수의 구성은 모두 게임용 각색이다. 레벨은 순서표(scenario-gyebaek.js)에서 정한다.
 const SIL = (by, text) => record('삼국사기 신라본기', by, text);
-const BAEK = (by, text) => record('삼국사기 백제본기', by, text);
 const LIVES = (by, text) => record('삼국사기 열전', by, text);
 const fight = (title, map, data) => open(title, 'silla', map, { mine: 'baekje', ...data });
 
@@ -70,7 +69,7 @@ export const middleCamp = fight('세 번째 싸움, 냇가의 가운데 진영',
   size: [4, 6], spots: [[4, 3], [4, 5], [3, 4], [3, 3], [3, 5]], choose: 'dochim sangyeong chungsang jisusin heukchi boksin satak',
   win: 'beopmin', bonus: 10,
   turns: [
-    [1, [], X('beopmin', '스무 해 전 대야성에서 누이를 잃었다. 저 진영 너머가 사비다. 냇물을 건너라!'), X('gyebaek', '냇물은 두 곳만 얕다. 건너는 자를 하나씩 맞아라.')],
+    [1, [], X('beopmin', '열여덟 해 전 대야성에서 누이를 잃었다. 저 진영 너머가 사비다. 냇물을 건너라!'), X('gyebaek', '냇물은 두 곳만 얕다. 건너는 자를 하나씩 맞아라.')],
     [4, [come('cheonjon', 'spear-1', 'archer-1', 'cavalry-2')], X('cheonjon', '화살을 아끼지 마라. 저들은 화살이 떨어지면 끝이다.')],
     [7, [weaken(0.9, 'beopmin', 'cheonjon')], LIVES(null, '이렇게 나아가고 물러나기를 거듭하였다.')],
   ],
@@ -96,8 +95,8 @@ export const fourVictories = fight('네 번째 싸움, 유신과 마주 서다',
   turns: [
     [1, [], X('gimyusin', '세 번을 따로 가서 세 번을 졌다. 이번에는 세 길이 한꺼번에 간다.'), X('gyebaek', '김유신이 몸소 나왔다. 저 사람만 물리치면 신라군은 오늘 더 오지 못한다.')],
     [3, [come('heumsun', 'pumil')], X('heumsun', '왼쪽은 내가 간다!'), X('pumil', '오른쪽은 내가 맡겠소!')],
-    [6, [come('cavalry-1')], BAEK(null, '신라 군사와 싸워 네 번 맞붙어 모두 이겼다.')],
-    [9, [weaken(0.88, 'gimyusin', 'heumsun', 'pumil')], SIL(null, '유신 등은 네 번 싸웠으나 이롭지 못하였고, 군사들의 힘이 다하였다.')],
+    [6, [come('cavalry-1')], X('sangyeong','물러서던 기병이 방향을 틀었습니다. 이번에는 이쪽입니다!')],
+    [9, [weaken(0.88, 'gimyusin', 'heumsun', 'pumil')], X('heumsun','걸음을 맞춰라. 앞사람이 멈출 때마다 뒤에서 넘어지고 있다!')],
   ],
 });
 
@@ -118,7 +117,7 @@ export const twoYouths = fight('홀로 달려온 두 젊은이', `
   size: [4, 6], spots: [[4, 4], [4, 6], [3, 4], [3, 6], [3, 5]], choose: 'sangyeong chungsang dochim jisusin heukchi boksin heungsu',
   win: 'bangul gwanchang', bonus: 9,
   turns: [
-    [1, [], LIVES('bangul', '예.'), LIVES(null, '반굴은 아버지의 명을 받고 곧장 백제군의 진영으로 뛰어들었다.'), X('gyebaek', '이번에는 군사가 아니라 아이들을 보냈다. 유신이 노리는 것은 땅이 아니다.')],
+    [1, [], LIVES('bangul', '예.'), LIVES(null, '반굴은 아버지의 명을 받고 곧장 백제군의 진영으로 뛰어들었다.'), X('gyebaek', '이번에는 군사가 아니라 아이들을 보냈다. 깨진 울타리로 따라 들어오는 군사를 살펴라.')],
     [2, [], LIVES(null, '관창은 말에 올라 창을 비껴들고 적진으로 곧장 달려들었다.')],
     [4, [come('spear-1', 'spear-2', 'infantry-1')], X('gwanchang', '장수를 베지 못하면 깃발이라도 뽑아 가겠다!')],
   ],
@@ -145,6 +144,6 @@ export const lastStand = fight('마지막 싸움, 힘이 다할 때까지', `
     [1, [], SIL(null, '온 군사가 이를 보고 강개하여 죽을 마음을 먹고, 북을 치고 소리 지르며 나아왔다.'), X('gyebaek', '오늘 이기려는 것이 아니다. 하루를 늦추면 사비가 하루를 더 산다. 자리를 지켜라!')],
     [3, [come('gimyusin', 'cheonjon')], X('gimyusin', '저 사람을 쉬게 해 주어라. 북을 멈추지 마라.')],
     [6, [come('archer-1', 'archer-2')], X('chungsang', '왼쪽 진영도 오른쪽 진영도 깃발이 보이지 않습니다. 남은 것은 여기뿐입니다.'), X('gyebaek', '그러면 여기가 백제다.')],
-    [8, [], BAEK(null, '군사가 적고 힘이 다하여 마침내 졌다.')],
+    [8, [], X('gyebaek','내 목소리가 들리는 사람은 대답해 다오. 어디까지 들리는지 알고 싶다.')],
   ],
 });

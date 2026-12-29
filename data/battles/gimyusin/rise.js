@@ -51,7 +51,7 @@ export const gahye = fight('가혜 나루를 열다', 'baekje', `
   turns: [
     [1, [], YU(null, '가을 9월, 왕이 상장군으로 삼아 백제의 가혜성, 성열성, 동화성 등 일곱 성을 치게 했다.'), X('gimyusin', '마른 길은 두 군데다. 물속에서 싸우지 말고 저들이 물에 들어서게 하라.')],
     [4, [come('infantry-1', 'infantry-2', 'cavalry-1')], X('gahyeLord', '대야성을 얻은 뒤로 신라는 막기만 했다. 이번엔 저쪽에서 왔구나.')],
-    [7, [weaken(0.9, 'gahyeLord')], YU(null, '크게 이겼다. 이로써 가혜 나루가 열렸다.')],
+    [7, [weaken(0.9, 'gahyeLord')], X('gimyusin','두 줄로 건너라. 한꺼번에 물가로 내려서면 앞에 선 사람부터 떠밀린다.')],
   ],
 });
 
@@ -73,7 +73,7 @@ export const maeripo = fight('매리포성으로 되돌린 말', 'baekje', `
   turns: [
     [1, [], YU(null, '정월, 돌아와 아직 왕을 뵙지 못했는데 급한 소식이 왔다. 백제의 큰 군사가 매리포성을 친다는 것이었다. 유신은 명을 듣고 곧 떠나 처자도 만나지 않았다.'), X(null, '이 싸움의 백제 장수는 기록에 이름이 없다. 세 해 전 대야성을 빼앗은 윤충으로 각색했다.')],
     [3, [come('yunchung', 'archer-1')], X('yunchung', '김유신은 막 돌아갔다 들었다. 갑옷도 벗지 않고 되돌아왔단 말이냐?')],
-    [6, [weaken(0.9, 'yunchung')], YU(null, '맞받아쳐 달아나게 하고 이천 명을 베었다.')],
+    [6, [weaken(0.9, 'yunchung')], X('cheonjon','저쪽은 우리가 이렇게 빨리 돌아올 줄 몰랐나 봅니다. 창끝이 제각각입니다!')],
   ],
 });
 
@@ -95,7 +95,7 @@ export const myeonghwal = fight('명활성의 반란', 'bidam', `
   turns: [
     [1, [], YU(null, '비담 등은 명활성에 머물고 왕의 군사는 월성에 진을 쳐, 열흘을 치고 막아도 결판이 나지 않았다.'), X('gimyusin', '어제 떨어진 별은 하늘로 돌아갔다. 저들도 그 이야기를 들었다. 지금이다.')],
     [3, [come('yeomjong', 'infantry-1', 'infantry-2', 'spear-1', 'spear-2')], X('yeomjong', '별이 도로 올라가다니, 그럴 리가 없다! 흔들리지 마라!')],
-    [7, [weaken(0.88, 'bidam')], YU(null, '장수와 군사들을 다그쳐 힘껏 치니 비담 등이 져서 달아났다.')],
+    [7, [weaken(0.88, 'bidam')], X('gimyusin','성 안에 있는 자들도 저 불빛을 보았다. 깃발이 흔들리는 쪽을 쳐라!')],
   ],
 });
 
@@ -119,7 +119,7 @@ export const musan = fight('무산성 아래의 소나무', 'baekje', `
     [1, [], YU(null, '겨울 10월, 백제 군사가 무산, 감물, 동잠의 세 성을 에워쌌다. 유신이 보병과 기병 일만으로 막았으나 힘겨운 싸움에 기운이 다했다.'), LIVES('gimyusin', '날이 추워진 뒤에야 소나무와 잣나무가 늦게 시드는 것을 안다 했네. 오늘 일이 급하네. 그대가 아니면 누가 여러 사람의 마음을 일으키겠는가?')],
     [2, [], LIVES('binyeongja', '이 많은 사람 가운데 저에게 일을 맡기시니 저를 알아주신 것입니다. 마땅히 죽음으로 갚겠습니다.')],
     [4, [come('uijik', 'archer-1', 'archer-2')], X('uijik', '한 사람이 창을 비껴들고 온다. 저자를 막아라! 뒤에 또 오느냐?')],
-    [7, [weaken(0.88, 'uijik')], YU(null, '군사들이 이를 보고 감격하여 다투어 나아가 삼천 명을 베었다.')],
+    [7, [weaken(0.88, 'uijik')], X('gimyusin','비령자가 간 길이 어디냐! 길을 열어 줬으면 응답을 해야지!')],
   ],
 });
 
@@ -143,7 +143,7 @@ export const yogeo = fight('세 길로 나눈 군사', 'baekje', `
   turns: [
     [1, [], SIL(null, '3월, 백제 장군 의직이 서쪽 변경을 쳐 요거 등 십여 성을 빼앗았다. 유신은 군사를 세 길로 나누어 끼고 쳤다.'), X('gimyusin', '산 북쪽과 남쪽, 가운데. 셋이 한꺼번에 닿으면 저들은 돌아볼 곳이 없다.')],
     [3, [come('uijik', 'archer-1', 'archer-2')], X('uijik', '무산에서 진 빚을 갚으려 했더니, 또 저 깃발이냐.')],
-    [6, [weaken(0.88, 'uijik')], SIL(null, '백제 군사가 져서 달아나자 뒤쫓아 거의 다 죽였다.')],
+    [6, [weaken(0.88, 'uijik')], X('gimyusin','오른쪽에서 나팔이 울렸다! 이제 우리도 밀어붙여라.')],
   ],
 });
 
@@ -166,7 +166,7 @@ export const okmun = fight('옥문곡의 매복', 'baekje', `
   turns: [
     [1, [startle('baekje')], YU(null, '대량성 밖에 이르자 백제가 맞서 막았다. 거짓으로 져서 이기지 못하는 체하며 옥문곡에 이르렀다. 백제는 얕보고 크게 몰려왔다.'), X('gimyusin', '아직이다. 저들의 꼬리까지 골짜기에 들어오면 북을 친다.')],
     [3, [come('daeryangLord', 'baekjeCaptain', 'archer-1', 'archer-2')], X('baekjeCaptain', '수풀이 움직인다…? 함정이다, 물러서라!')],
-    [7, [weaken(0.88, 'daeryangLord', 'baekjeCaptain')], YU(null, '숨은 군사가 일어나 앞뒤를 쳐 크게 이겼다. 백제 장군 여덟을 사로잡고 천 명을 베었다.')],
+    [7, [weaken(0.88, 'daeryangLord', 'baekjeCaptain')], X('gimyusin','앞쪽만 보고 덤비지 마라. 골짜기에 남은 군사들이 보일 때까지 기다려라.')],
   ],
 });
 
@@ -187,9 +187,9 @@ export const akseong = fight('악성에 오른 깃발', 'baekje', `
   size: [6, 7], spots: [[2, 3], [2, 6], [1, 3], [1, 5], [0, 4], [1, 6]], choose: 'heumsun cheonjon jinchun milbon alcheon gimchunchu pumil',
   win: 'akseongLord', bonus: 11,
   turns: [
-    [1, [], YU(null, '이긴 기세를 타고 백제 땅으로 들어가 악성 등 열두 성을 쳐서 빼앗았다.'), X('gimyusin', '두 분의 뼈는 고향으로 돌아갔다. 이제 산 사람들의 땅을 찾을 차례다.')],
+    [1, [], YU(null,'유신은 백제 땅으로 들어가 악성 등 여러 성을 공격했다.'), X('gimyusin','두 사람의 뼈는 고향으로 돌아갔다. 따라오느라 지친 사람부터 쉬게 해라.')],
     [4, [come('cavalry-1', 'cavalry-2')], X('akseongLord', '장군 여덟을 돌려받자마자 성을 잃을 수는 없다. 문을 닫아걸어라!')],
-    [8, [weaken(0.88, 'akseongLord')], YU(null, '이만여 명을 베고 구천 명을 사로잡았다. 왕은 공을 따져 이찬으로 올렸다.')],
+    [8, [weaken(0.88, 'akseongLord')], X('gimyusin','성문에 모이지 마라. 눈앞의 길은 넓어도 그 너머는 좁다.')],
   ],
 });
 
@@ -210,9 +210,9 @@ export const jinrye = fight('진례의 아홉 성', 'baekje', `
   size: [6, 7], spots: [[2, 9], [3, 8], [1, 7], [0, 8], [2, 7], [4, 9]], choose: 'heumsun cheonjon jinchun milbon alcheon gimchunchu pumil',
   win: 'jinryeCastle baekjeCaptain', bonus: 12,
   turns: [
-    [1, [], YU(null, '상주행군대총관이 되어 다시 적의 땅에 들어가 진례 등 아홉 성을 무찔렀다.'), X('gimyusin', '성이 둘이면 서로 바라본다. 가까운 쪽의 눈부터 가려라.')],
+    [1, [], YU(null,'상주행군대총관이 된 유신은 다시 백제 땅으로 들어가 진례 등 아홉 성을 쳤다.'), X('gimyusin','성이 둘이면 서로 바라본다. 가까운 쪽의 눈부터 가려라.')],
     [4, [come('baekjeCaptain', 'cavalry-1', 'cavalry-2')], X('jinryeCastle', '봉화를 올려라! 저쪽 성에서 군사가 나오면 함께 친다!')],
-    [8, [weaken(0.88, 'jinryeCastle', 'baekjeCaptain')], YU(null, '구천여 명을 베고 육백 명을 사로잡았다.')],
+    [8, [weaken(0.88, 'jinryeCastle', 'baekjeCaptain')], X('gimyusin','서로 다른 성에서 신호가 울리는구나. 고개를 지키는 부대는 그 자리에서 움직이지 마라.')],
   ],
 });
 
@@ -235,6 +235,6 @@ export const dosal = fight('도살성의 거짓 소식', 'baekje', `
   turns: [
     [1, [startle('baekje')], YU(null, '첩자가 돌아가 은상에게 알렸다. 은상 등은 군사가 더 온다 여겨 의심하고 두려워하지 않을 수 없었다.'), X('gimyusin', '올 구원군은 없다. 저들이 뒤를 돌아보는 동안이 우리의 구원군이다. 모두 나가자!')],
     [3, [come('jeongjung', 'jagyeon', 'cavalry-1', 'cavalry-2')], X('eunsang', '하루만 늦게 쳤어야 했나. 아니, 하루 먼저 쳤어야 했나…!')],
-    [8, [weaken(0.86, 'eunsang')], YU(null, '달솔 정중을 사로잡고 좌평 은상과 달솔 자견을 베었다. 말 일만 마리와 갑옷 천팔백 벌을 얻었다.')],
+    [8, [weaken(0.86, 'eunsang')], X('gimyusin','지금쯤 저들도 알았겠지. 없는 군사를 기다리는 동안 여기까지 밀렸다는 걸.')],
   ],
 });

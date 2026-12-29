@@ -43,6 +43,7 @@ export const assumedAges = {
 // 사건의 절대 연도가 불명확한 경우에만, 나이 계산에 사용할 연도를 따로 정한다.
 // 사료에 표시하는 연도는 그대로 둔다. 같은 사건을 다른 열전에서 다뤄도 한 해를 쓴다.
 export const assumedEventYears = {
+  gyebaek: { tigerChild: 625 }, // 설화 속 어린이를 열 살로 둔 게임 설정이다.
   jangbogo:{jbXu:818,jbLi:819,jbSlave:827,convoyStory:837,jbWed:840,jbDate:841},
   yeon: { ygHeirs: 665 },
   ...romeYears,

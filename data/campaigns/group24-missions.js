@@ -77,7 +77,7 @@ function prepareField(id,title,{map,task,enemy,leader,order},template,variant={}
     ...(map==='fort' && {siege:rampart(rows,8)}),...(sea && {sea:true,...((variant.ship??template.ship) && {ship:variant.ship??template.ship})}),...(template.build && {build:template.build}),
     goal:'목표: '+objective+' · '+commander+' 퇴각 시 패배 · 도전: '+bonus[0].text,
     units:[...allies,...guards],muster:army,bonus,
-    win:hold?[{type:'after',turn:4},{type:'rout',side:foe}]:beat(...guards.slice(0,pair?2:1).map(u=>u.id)),
+    win:hold?[{type:'after',turn:4},{type:'rout',side:foe}]:beat(...guards.slice(0,pair?2:1).map(u=>u.id??u.officer)),
     lose:fall(focus),
     turns:[{turn:1,talk:[adapted(focus,order),note(objective+' 작전입니다.')]}]
   };

@@ -7,6 +7,15 @@ const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
+  ['gimyusin','김유신','silla',[
+    ['군량 담당관','gimchunchu',except('okmun akseong jinrye')],
+    ['기마 선봉장','gwanchang',except('hwangsan')],
+    ['별동대장','bangul',except('hwangsan')],
+    ['군사 참모','wonhyo',except('juryu')],
+  ]],
+  ['gyebaek','계백','baekje',[
+    ['수비대장','heungsu',except('fourVictories twoYouths lastStand')],
+  ]],
   ['jiangwei','강유','shu',[
     ['전위대장','zhangyiBoqi',only('ep132x6')],
     ['관문 수비장','wangping',only('ep132x0 ep132x1')],

@@ -26,7 +26,7 @@ export const backToRiver = fight('등 뒤의 강', 'zhao', `
   win: { hold: 7 },
   turns: [
     [1, [], HUAI(null, '한신은 먼저 만 명을 내보내 강을 등지고 진을 치게 했다. 조나라 군대가 바라보고 크게 웃었다.'), G('zhanger')('일곱 턴만 버티면 됩니다. 뒤가 강이라 에워싸이지는 않습니다. 서로 붙어 서서 앞만 막으십시오.')],
-    [2, [come('chenyu', 'infantry-1', 'infantry-2', 'infantry-3', 'archer-1', 'archer-2')], HUAI(null, '날이 밝자 한신이 대장의 깃발과 북을 세우고 정형 어귀로 나왔다. 한참 싸우다가 거짓으로 북과 깃발을 버리고 강가의 진으로 달아났다.')],
+    [2, [come('chenyu', 'infantry-1', 'infantry-2', 'infantry-3', 'archer-1', 'archer-2')], HUAI(null, '강을 등지고 서 있던 부대가 진을 열어 한신과 장이를 들였다. 다시 싸움이 거세졌다.')],
     [4, [], HUAI(null, '조나라는 과연 성채를 비우고 나와 한나라의 북과 깃발을 다투어 주웠다.'), X('hanxin', '더 물러날 곳은 없다. 앞에 있는 자만 보아라!')],
     [6, [weaken(0.92, 'chenyu')], HUAI(null, '강가의 군대가 모두 죽기로 싸우니 이길 수가 없었다.')],
   ],
@@ -122,7 +122,7 @@ export const linziGate = fight('임치의 늦은 성문', 'qi', `
   turns: [
     [1, [], record('역생육가열전', null, '제왕 전광은 한나라 군대가 왔다는 말을 듣고 역이기가 자기를 팔았다고 여겼다. 그를 삶아 죽이고 군사를 이끌고 동쪽으로 달아났다.')],
     [4, [come('cavalry-1', 'cavalry-2')], X('tianheng', '왕께서 동쪽으로 떠나셨다. 해가 질 때까지만 문을 막으면 된다!')],
-    [7, [weaken(0.9, 'tianheng')], record('전담열전', null, '재상 전횡은 박으로, 전광은 성양으로 달아났다. 한신은 임치를 차지하고 동쪽으로 고밀까지 제왕을 쫓았다.')],
+    [7, [weaken(0.9, 'tianheng')], record('전담열전', null, '재상 전횡은 박으로, 제왕 전광은 고밀로, 재상을 대리하던 전광은 성양으로 달아났다.')],
   ],
 });
 
@@ -143,7 +143,7 @@ export const sandbags = fight('모래주머니 일만 개', 'chu', `
   size: [5, 6], spots: [[3, 4], [3, 3], [4, 6], [3, 5]], choose: 'guanying lizuoche fukuan kongcong chenhe kuaitong',
   win: 'longju', bonus: 10,
   turns: [
-    [1, [], HUAI(null, '한신은 밤에 자루 일만여 개를 만들어 모래를 채우고 유수의 위쪽을 막았다. 군사 절반을 이끌고 건너가 용저를 치다가, 지는 척 돌아서 달아났다.')],
+    [1, [], HUAI(null, '밤에 모래를 채운 자루 일만여 개로 유수 상류를 막았다. 한신은 용저를 친 뒤 짐짓 물러났다.')],
     [2, [come('longju', 'zhoulan')], HUAI('longju', '한신이 겁쟁이인 줄은 내 진작 알고 있었다!')],
     [4, [startle('chu'), ...['longju', 'zhoulan', 'infantry-1', 'infantry-2', 'cavalry-1', 'cavalry-2'].map((unit) => ({ type: 'hurt', unit, rate: 0.15 }))], HUAI(null, '용저가 강을 건너자 한신이 사람을 시켜 모래 자루를 터뜨렸다. 큰물이 쏟아져 내려와 용저의 군사는 절반 넘게 건너지 못했다.')],
     [6, [weaken(0.88, 'longju')], GAO(null, '기병대장 관영이 들이쳐 초나라 군대를 크게 깨뜨리고 용저를 죽였다.')],
@@ -168,13 +168,13 @@ export const chengyangChase = fight('성양까지', 'qi', `
   size: [5, 6], spots: [[2, 5], [2, 4], [1, 4], [2, 6]], choose: 'caocan lizuoche fukuan kongcong chenhe kuaitong',
   win: 'tianguang', bonus: 10,
   turns: [
-    [1, [], record('한서 한신전', null, '한신은 달아나는 적을 성양까지 쫓아가 전광을 사로잡았다. 초나라 군사가 모두 항복하고, 마침내 제나라가 평정되었다.'), X('hanxin', '쉬지 마라. 오늘 놓치면 내년에 다시 싸워야 한다.')],
+    [1, [], HUAI(null, '용저가 죽자 물 동쪽의 부대가 흩어져 달아나고 제왕 전광도 자리를 떴다.'), X('hanxin', '쉬지 마라. 오늘 놓치면 내년에 다시 싸워야 한다.')],
     [4, [come('tianguangXiang')], X('tianguang', '역이기의 혀에 한 번, 한신의 칼에 한 번. 제나라가 두 번 속았구나.')],
     [7, [weaken(0.9, 'tianguang')], CAO(null, '제나라를 평정해 일흔 남짓한 고을을 얻었다.')],
   ],
 });
 
-// 해하. 한신이 삼십만으로 앞에 서고 공 장군이 왼쪽, 비 장군이 오른쪽에 섰다. 한신은 밀리는 척 물러났다가 다시 들이쳤다.
+// 해하. 한신이 삼십만으로 앞에 서고 공 장군이 왼쪽, 비 장군이 오른쪽에 섰다. 고조본기의 첫 교전은 불리했다. 거짓으로 물러섰다고 쓰지는 않았다.
 export const thirtyMyriad = fight('해하의 삼십만', 'chu', `
   mmmm.......mmmm
   mm...........mm
@@ -194,7 +194,7 @@ export const thirtyMyriad = fight('해하의 삼십만', 'chu', `
   win: 'xiangyu', bonus: 12,
   turns: [
     [1, [], GAO(null, '회음후가 삼십만을 거느리고 앞에서 맞섰다. 공 장군이 왼쪽, 비 장군이 오른쪽에 서고, 한왕은 그 뒤에 있었다. 항우의 군사는 십만쯤 되었다.')],
-    [3, [], GAO(null, '회음후가 먼저 맞붙었으나 밀려 물러났다.'), X('hanxin', '물러나되 달아나지는 마라. 가운데가 비어야 좌우가 닫힌다.')],
+    [3, [], GAO(null, '회음후가 먼저 맞붙었으나 밀려 물러났다.'), X('hanxin', '무너진 곳을 메워라. 양쪽에서 오는 북소리를 놓치지 마라.')],
     [5, [weaken(0.92, 'xiangyu')], GAO(null, '공 장군과 비 장군이 좌우에서 치니 초나라 군대가 밀렸다. 회음후가 다시 들이쳐 해하에서 크게 이겼다.')],
     [7, [weaken(0.92, 'xiangyu', 'zhonglimo', 'jibu')], record('항우본기', null, '밤에 한나라 군대가 사방에서 초나라 노래를 불렀다.'), X('xiangyu', '창을 들고 내 장막 앞에 서 있던 자였다. 그때 그자가 하던 말이 무엇이었더냐.')],
   ],

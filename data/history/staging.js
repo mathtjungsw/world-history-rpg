@@ -1,3 +1,4 @@
+import { twentyNinthEvents } from './group29.js';
 // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
 import { twentyEighthEvents } from './group28.js';
 import { twentySeventhEvents } from './group27.js';
@@ -2960,8 +2961,8 @@ const staging = {
 };
 
 // 실제 생년과 해당 사건의 연도를 함께 아는 장면에서만 연령대별 초상을 고른다.
-const birthYears={scipio:-236,gyeonhwon:867,vercingetorix:-82,guanyu:162,zhugeliang:181,nobunaga:1534,washington:1732,liubei:161,wellington:1769,richard:1157};
-for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents})){
+const birthYears={hanxin:-231,gwanggaeto:374,gimyusin:595,gyebaek:615,scipio:-236,gyeonhwon:867,vercingetorix:-82,guanyu:162,zhugeliang:181,nobunaga:1534,washington:1732,liubei:161,wellington:1769,richard:1157};
+for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents})){
   const poses=staging[book]??={};
   for(const [id,[year]] of Object.entries(entries)){
     if(!year)continue;
