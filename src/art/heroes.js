@@ -2000,7 +2000,42 @@ function thutmose(p, team) {
     },
   });
   p.recolor(tanned);
-}// ---- 손니 알리: 물빛 천과 금 고리를 얹은 흰 터번, 가죽 부적 두 줄, 물빛 겉옷, 안장 뒤에 매단 금 그은 바가지, 검은 말, 높이 든 긴 창
+}// ---- 스뱌토슬라프: 민머리에 늘어뜨린 머리 한 가닥, 긴 콧수염, 진주와 붉은 돌의 금귀고리, 깨끗한 흰 옷, 등에 멘 안장, 두 갈래 표식을 그린 붉은 방패, 높이 든 칼
+// 생김새와 흰 옷은 레온 디아코노스의 글을 따랐다. 방패와 옷깃의 색, 등에 멘 안장은 게임용 각색이다.
+const svLock = (x, y) => (Math.floor(x * 0.6 - y * 0.8 + 90) % 4 === 0 ? -1.1 : 0.3);
+function svyatoslavHead(p) {
+  face(p);
+  p.paint(curve([[33, 34], [28, 21], [34, 9], [47, 4], [60, 8], [67, 20], [65, 30], [48, 28]]), INK.skin, { tone: 0.6, contrast: 1.6 });
+  p.paint(curve([[34, 36], [30, 24], [36, 18], [50, 15], [62, 18], [65, 26], [64, 40], [50, 46], [38, 44]]), INK.skin, { tone: 0.6, edge: false, contrast: 0.8 });
+  for (const x of [47, 59]) p.line(INK.hair, 0, x - 2, 30, x + 3, 31, 2.4).dot(INK.hair, -1, x, 34, 4, 5).dot(INK.sea, 4, x + 1, 35, 2, 3).dot(INK.cream, 4, x + 2, 34, 1, 2);
+  p.dot(INK.skin, 1, 57, 38, 2, 2);
+  p.paint(curve([[52, 6], [40, 1], [27, 4], [18, 15], [13, 32], [14, 47], [20, 51], [22, 38], [27, 23], [36, 13], [50, 11]]), INK.sand, { tone: 0.7, detail: svLock }).paint(limb(12, 43, 2.2, 22, 45, 2.2), INK.rome, { tone: 1 });
+  p.paint(curve([[53, 39], [44, 40], [36, 46], [32, 56], [37, 56], [43, 48], [53, 44], [60, 47], [64, 56], [68, 55], [66, 45], [61, 39]]), INK.sand, { tone: 0.6, detail: svLock });
+  p.paint(ellipse(34, 43, 3.6, 3.8), INK.yellow, { tone: 1.2 }).paint(ellipse(30, 48, 2.2, 2.2), INK.snow, { tone: 1.6 }).paint(ellipse(37, 48.6, 2.2, 2.2), INK.snow, { tone: 1.6 }).paint(ellipse(33.6, 50.4, 2, 2.2), INK.rome, { tone: 1.6 });
+}
+function svyatoslavBody(p, team) {
+  p.paint(curve([[34, 47], [61, 47], [68, 60], [71, 77], [48, 80], [25, 77], [29, 60]]), INK.snow, { tone: 0.6, detail: (x) => (Math.floor(x) % 8 === 0 ? -1.1 : 0.2) });
+  p.paint(limb(26, 75, 2, 70, 75, 2), team, { tone: 0.9 }).paint(curve([[40, 46], [49, 58], [58, 46], [62, 48], [49, 65], [36, 48]]), team, { tone: 0.8 });
+  p.paint(limb(31, 66, 2.8, 65, 66, 2.8), INK.leather, { tone: 0.8 }).paint(ellipse(50, 66, 4, 3.6), INK.bronze, { tone: 1.2 });
+}
+const svyatoslavSaddle = (p) => p.paint(curve([[14, 50], [24, 44], [34, 47], [36, 60], [30, 72], [18, 72], [10, 62]]), INK.horse, { tone: 0.8 }).paint(curve([[10, 50], [16, 42], [23, 46], [18, 58], [20, 72], [12, 74], [7, 62]]), INK.leather, { tone: 1.1 }).paint(ellipse(24, 58, 3.4, 5), INK.horse, { tone: -0.5 });
+// 붉은 방패. 두 갈래로 갈라진 류리크 집안의 표식
+const svyatoslavShield = (p, team) => {
+  p.paint(ellipse(28, 65, 16, 17), INK.bronze, { tone: 0.6 }).paint(ellipse(28, 65, 13.6, 14.6), team, { tone: 0.6 });
+  p.paint(limb(21, 56, 1.8, 22, 69, 1.8), INK.cream, { tone: 1.2 }).paint(limb(35, 56, 1.8, 34, 69, 1.8), INK.cream, { tone: 1.2 }).paint(limb(22, 69, 1.8, 34, 69, 1.8), INK.cream, { tone: 1.2 }).paint(limb(28, 69, 1.8, 28, 76, 1.8), INK.cream, { tone: 1.2 });
+};
+const svyatoslavSword = (p) => p.paint(shape([[73, 52], [84, 8], [89, 1], [91, 9], [80, 54]], { round: 0.5 }), INK.steel, { tone: 1 }).line(INK.steel, 1, 78, 48, 87, 12, 1.2).paint(limb(69, 51, 2.6, 85, 55, 2.6), INK.bronze, { tone: 1 }).paint(limb(76, 55, 2.2, 74, 64, 2.2), INK.leather, { tone: 0.6 }).paint(ellipse(73, 67, 3.4, 3), INK.bronze, { tone: 1.2 });
+function svyatoslav(p, team) {
+  svyatoslavSaddle(p);
+  legs(p);
+  svyatoslavBody(p, team);
+  svyatoslavHead(p);
+  svyatoslavSword(p);
+  arm(p, INK.snow, [62, 54], [75, 60]);
+  svyatoslavShield(p, team);
+}
+
+// ---- 손니 알리: 물빛 천과 금 고리를 얹은 흰 터번, 가죽 부적 두 줄, 물빛 겉옷, 안장 뒤에 매단 금 그은 바가지, 검은 말, 높이 든 긴 창
 // 솜을 누빈 말 옷은 순디아타 편과 같은 땅의 차림을 이어 썼다. 바가지와 옷의 모양은 게임용 각색이다.
 const snWrap = (x, y) => (Math.floor(y * 0.9 + x * 0.4 + 60) % 6 === 0 ? -1.3 : 0.3);
 function sonnialiHead(p, team) {
@@ -4455,6 +4490,18 @@ export const HEROES = {
     },
     // 바이욘의 웃는 얼굴
     flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
+  },
+  svyatoslav: {
+    draw: svyatoslav,
+    bust(p, team) {
+      svyatoslavBody(p, team);
+      svyatoslavHead(p);
+      svyatoslavSword(p);
+      arm(p, INK.snow, [62, 54], [75, 60]);
+      svyatoslavShield(p, team);
+    },
+    // 아래로 자루가 달린 두 갈래 표식. 류리크 집안의 인장과 돈에 남은 모양에서 떠올렸다
+    flag: { ink: INK.rusi, edge: INK.snow, mark: ['##.......##', '##.......##', '.##.....##.', '.##.....##.', '.##.....##.', '.##.....##.', '.#########.', '..#######..', '....###....', '....###....', '.....#.....'] },
   },
   sonniali: {
     draw: sonniali,

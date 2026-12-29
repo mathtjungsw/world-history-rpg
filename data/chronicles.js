@@ -201,6 +201,7 @@ import { steps as trinringSteps } from './scenario-trinring.js';
 import { steps as murongkeSteps } from './scenario-murongke.js';
 import { steps as ghoridSteps } from './scenario-ghorid.js';
 import { steps as sonnialiSteps } from './scenario-sonniali.js';
+import { steps as svyatoslavSteps } from './scenario-svyatoslav.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1561,6 +1562,18 @@ export const chronicles = [
     note: '강가에서 자란 왕자가 말과 배를 함께 부리며 나이저강 굽이를 오르내리는 이야기다. 손니 알리가 직접 싸우거나 이끌었다고 적힌 싸움만 담았다. 『타리크 앗수단』과 『타리크 알파타시』를 바탕으로 했는데, 두 책은 모두 그에게 쫓긴 팀북투 학자들의 뒷사람이 썼다. 그가 저지른 일은 감추지 않고, 책마다 다른 말은 나란히 밝혔다. 장수를 따로 보낸 원정은 넣지 않았다.',
     saveKey: 'yeoljeon-sonniali',
     steps: sonnialiSteps,
+  },
+  {
+    id: 'svyatoslav', name: '스뱌토슬라프 1세',
+    years: '942?~972년', life: [942, 972],
+    home: { name: '키이우', lon: 30.52, lat: 50.45, region: 'easteurope' },
+    era: '10세기, 류리크 왕조의 키이우 루시',
+    place: '키이우와 볼가, 도나우강과 드니프로강',
+    about: '안장을 베고 자는 공이 “너희에게 간다”고 알리다.',
+    side: 'rusi',
+    note: '솥도 천막도 없이 다니던 키이우의 공이 초원과 도나우강을 오가는 이야기다. 스뱌토슬라프가 직접 싸우거나 이끌었다고 적힌 싸움만 담았다. 『루시 원초 연대기』와 동로마의 역사가 레온 디아코노스, 스킬리체스의 책을 바탕으로 했다. 세 책의 말이 다른 곳은 나란히 밝히고, 그가 저지른 일도 감추지 않았다.',
+    saveKey: 'yeoljeon-svyatoslav',
+    steps: svyatoslavSteps,
   },
 ];
 

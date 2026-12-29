@@ -271,6 +271,14 @@ export const INK = {
   yuwen: ramp('2a1032 4e2058 78387e a25ca6 cc92cc f0d2ee'),
   ranwei: ramp('34080e 64121c 941e2c bf3c48 df7c80 f8c8c6'),
   duankan: ramp('06281e 0d4a38 186e54 2f9476 6cc0a4 c0ead8'),
+  // 스뱌토슬라프 편. 루시의 붉은 방패 빛, 하자르의 해 질 녘 보랏빛, 야시와 카소그의 산 그늘 빛, 뱌티치의 이끼 빛, 불가리아의 짙은 초록, 페체네그의 마른 풀 빛, 10세기 동로마의 자줏빛
+  rusi: ramp('3a0c08 701a12 b2321e e05a3a f4a084 fddacd'),
+  khazar: ramp('1c1440 342878 5444b0 7c6cd8 b0a6ec dedaf9'),
+  alania: ramp('102432 1e465e 34708e 5a9cba 9accdd d8eef6'),
+  vyatich: ramp('1a2408 344614 567024 80a03c b4ca7c e2edc4'),
+  preslav: ramp('0a2c1c 145438 228458 46b27e 90d6b0 d4f2e2'),
+  pecheneg: ramp('302004 5e420c 94701c c89e38 e6ca7e f8edcc'),
+  romaioi: ramp('280a30 4e185a 7c2e8c aa52ba d49adc f4dcf6'),
   // 손니 알리 편. 송가이의 강물 빛, 모시의 붉은 흙빛, 툰디의 절벽 황토 빛, 젠네의 논 빛, 투아레그의 쪽빛, 풀라니의 자주 빛
   songhai: ramp('07222e 0c4256 126e88 2f9eb4 82cfd8 d2f0f0'),
   mossi: ramp('360d08 6c1f12 ac3c1e d86c3a f2ae84 fcdecc'),

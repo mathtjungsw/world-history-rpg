@@ -198,5 +198,13 @@ export const references = {
   "sonniali": [
     "『타리크 앗수단』 — 앗사디, 우다스 프랑스어 번역",
     "https://archive.org/details/tarikhessoudanpa00sadauoft"
+  ],
+  "svyatoslav": [
+    "『루시 원초 연대기』 — 레제 프랑스어 번역",
+    "https://archive.org/details/bub_gb_2c4OAAAAQAAJ",
+    "레온 디아코노스 『역사』 — 하제 라틴어 번역, 본판",
+    "https://archive.org/details/leonisdiaconica00liutgoog",
+    "스킬리체스·케드레노스 『역사 개요』 — 본판",
+    "https://archive.org/details/GeorgiusCedrenusCompendiumHistoriarumTomusAlterGRLT"
   ]
 };
