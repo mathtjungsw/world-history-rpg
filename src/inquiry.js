@@ -1,3 +1,4 @@
+import { thirteenthInquiries } from '../data/history/group13.js';
 import { twelfthInquiries } from '../data/history/group12.js';
 import { eleventhInquiries } from '../data/history/group11.js';
 import { tenthInquiries } from '../data/history/group10.js';
@@ -33,7 +34,7 @@ import { outcomes } from '../data/history/outcomes.js';
 export const battleInquiries = {
   ...fourthInquiries,
   ...thirdInquiries,
-  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...rajendraInquiry, ...theodoricInquiry, ...clovisInquiry, ...yusufInquiry, ...abdrahmanInquiry, ...suppiluliumaInquiry, ...samudraguptaInquiry, ...ezanaInquiry, ...henriIVInquiry, ...seleukosInquiry, ...seventhInquiries, ...eighthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries };
+  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...rajendraInquiry, ...theodoricInquiry, ...clovisInquiry, ...yusufInquiry, ...abdrahmanInquiry, ...suppiluliumaInquiry, ...samudraguptaInquiry, ...ezanaInquiry, ...henriIVInquiry, ...seleukosInquiry, ...seventhInquiries, ...eighthInquiries, ...thirteenthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries };
 
 // 전투 직전의 연결 대화도 전투와 같은 단계 ID를 사용한다. 전투 뒤 장면임을 따로 확인한다.
 export function inquiryFor(book, step, aftermath = false) {

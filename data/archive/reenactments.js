@@ -4,6 +4,13 @@ import { adapted, commentary, disputed, fiction, record } from '../stories/lines
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 const accounts = {
+  leloi:{
+    ep125x1:['가상 재현','산으로 올라온 값',[
+      commentary('대월사기전서 본기 권10',null,'레러이는 코끼리 네 마리와 자기 말까지 잡아 군사들을 먹였다. 도망치다 붙잡힌 이는 목을 베도록 했다. 부하들이 쉬기를 원하자 마침내 사신을 보내 휴전을 청했다.',{scene:'cliff'}),
+      adapted('leloiAid','싸울 때보다 밥을 지을 때 사람이 더 잘 보입니다. 오늘도 빈자리가 하나 늘었습니다.'),
+      adapted('leloi','붙잡은 이들을 벌한 손으로 화친을 청해야겠구나. 사신에게 길을 내 주게.'),
+    ]],
+  },
   zhangliao:{
     ep120x4:['가상 재현','산을 내려온 사람들',[
       commentary('삼국지 권17 · 장료전',null,'장료는 조국과 상산에서 산을 따라 자리 잡았던 여러 무리와 흑산의 손경 등에게서 항복을 받아 냈다. 장료전은 이곳에서 부딪쳐 싸운 경과를 따로 전하지 않는다.',{scene:'cliff'}),

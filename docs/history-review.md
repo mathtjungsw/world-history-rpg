@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) 총 59편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 다음은 13묶음 124~127편이다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) 총 63편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 다음은 14묶음 128~132편이다.
 
 ## 133~182편
 
@@ -100,10 +100,10 @@
 |12|121|정지|10|완료|완료|완료|완료|[사건표](jeongji.md) · [적용·검증](history-group12.md)|
 |12|122|아크바르|14|완료|완료|완료|완료|[사건표](akbar.md) · [적용·검증](history-group12.md)|
 |12|123|반초|12|완료|완료|완료|완료|[사건표](banchao.md) · [적용·검증](history-group12.md)|
-|13|124|주세페 가리발디|16|대기|대기|대기|대기|[H12 장비](history-h12.md)|
-|13|125|레러이|7|대기|대기|대기|대기||
-|13|126|표트르 대제|12|대기|대기|대기|대기|[H12 장비](history-h12.md)|
-|13|127|카를 12세|14|대기|대기|대기|대기|[H12 장비](history-h12.md)|
+|13|124|주세페 가리발디|49|완료|완료|완료|완료|[사건표](garibaldi.md) · [적용·검증](history-group13.md) · [H12 장비](history-h12.md)|
+|13|125|레러이|29|완료|완료|완료|완료|[사건표](leloi.md) · [적용·검증](history-group13.md)|
+|13|126|표트르 대제|28|완료|완료|완료|완료|[사건표](peterI.md) · [적용·검증](history-group13.md) · [H12 장비](history-h12.md)|
+|13|127|카를 12세|33|완료|완료|완료|완료|[사건표](charlesXII.md) · [적용·검증](history-group13.md) · [H12 장비](history-h12.md)|
 |14|128|호동|0|대기|대기|대기|대기|[H4 시점 3건](history-h4.md)|
 |14|129|하랄 3세|7|대기|대기|대기|대기||
 |14|130|할리드 이븐 알왈리드|15|대기|대기|대기|대기||

@@ -50,6 +50,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   const opponent=!ally && group==='frontier' && (
     book==='gimchunchu' ? 'gyebaek' :
     book==='luxun'||book==='simayi'||book==='zhangliao' ? ({shu:'liubei',wu:'sunce',wei:'zhangliao'}[side]??'lvbu') :
+    book==='leloi' ? (side==='daming'?'xuda':side==='lanxang'?'naresuan':'leloi') :
     book==='spartacus' ? 'scipio' :
     book==='jeongji' ? 'yoshitsune' :
     book==='akbar' ? (/^ep122(?:x1|x9|Hajipur)$/.test(kit.chapter)?'shershah':'akbar') :
@@ -469,6 +470,10 @@ export function periodFrame(r,p,d,a,i){
   if(p.weapon==='cog')return cog(r,p,d,a,i,m);
   if(p.weapon==='warship'||p.weapon==='cutter'){
     const type=p.weapon==='warship'?'nuseon':'kwaeseon';
+    return vehicle({type,id:'sea-'+type,afloat:true,standard:p.cloth[1]},d,a,i,m);
+  }
+  if(p.weapon==='gunboat'||p.weapon==='frigate'){
+    const type=p.weapon;
     return vehicle({type,id:'sea-'+type,afloat:true,standard:p.cloth[1]},d,a,i,m);
   }
   if(p.weapon==='brig')return vehicle({type:'gunboat',id:'sea-gunboat',afloat:true,standard:p.cloth[1]},d,a,i,m);

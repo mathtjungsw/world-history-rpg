@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>강 건너 사라진 코끼리 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　124~127편</span><a href="../../">게임 열기</a></header>
+<h1>강 건너 사라진 코끼리</h1>
+<p>레러이의 카르우 전장이 달라졌어요. 아래 버튼을 번갈아 눌러 강을 건널 만한 곳을 찾아보세요.</p>
+<div class="compare" role="group" aria-label="카르우 전장 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 전장</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 전장</label>
+<figure class="then"><img src="beforeField.png" alt="물길이 끊긴 이전 카르우 전장"></figure>
+<figure class="now"><img src="leloiField.png" alt="북쪽 다리와 남쪽 길을 선택할 수 있는 카르우 전장"></figure>
+</div>
+<p>휴대폰 크기로 실행해 찍은 화면이에요. 전장의 지형과 두 번째 턴에 일어나는 효과는 게임을 위해 각색했어요.</p>
+<h2>카르우의 두 갈래 길</h2>
+<p>북쪽에서 적을 붙잡고 남쪽으로 돌아갈까요? 전체 지도에서 두 길과 적 지휘대의 거리를 가늠해 보세요.</p>
+<div class="duo">
+<figure><b>이전 전체 지도</b><img loading="lazy" width="390" height="844" src="beforeMap.png" alt="이전 전체 지도 게임 화면"></figure>
+<figure><b>바뀐 전체 지도</b><img loading="lazy" width="390" height="844" src="leloiMap.png" alt="바뀐 전체 지도 게임 화면"></figure>
+</div>
+<h2>찌린산 · 전투를 멈춘 까닭</h2>
+<p>이전에는 네 턴을 견디는 전투였어요. 이제는 군량이 동난 산에서 부하들이 레러이에게 무엇을 청했는지 읽을 수 있어요. 예전 전투는 완독 뒤 가상 재현에서 다시 즐길 수 있어요.</p>
+<div class="duo">
+<figure><b>이전 본편의 방어 임무</b><img loading="lazy" width="390" height="844" src="beforeChiLinh.png" alt="이전 본편의 방어 임무 게임 화면"></figure>
+<figure><b>새 본편의 휴전 이야기</b><img loading="lazy" width="390" height="844" src="afterChiLinh.png" alt="새 본편의 휴전 이야기 게임 화면"></figure>
+</div>
+<h2>레러이 · 산에서 강으로</h2>
+<p>군사를 먹여 살리기도 버거웠던 시절을 지나 카르우에 이르렀어요. 코끼리를 강 건너로 보낼 때 레러이는 어떻게 적의 눈을 돌렸을까요?</p>
+<div class="duo">
+<figure><b>찌린산을 돌아보는 역사 탐구</b><img loading="lazy" width="390" height="844" src="ep125x1Question.png" alt="찌린산을 돌아보는 역사 탐구 게임 화면"></figure>
+<figure><b>카르우의 매복</b><img loading="lazy" width="390" height="844" src="leloiTurn.png" alt="카르우의 매복 게임 화면"></figure>
+</div>
+<h2>가리발디 · 마차에서 내린 명령</h2>
+<p>다리를 다친 가리발디가 마차로 전선에 왔어요. 흩어진 포병을 언덕에 모으면 전황이 어떻게 달라질까요?</p>
+<div class="duo">
+<figure><b>베체카의 언덕</b><img loading="lazy" width="390" height="844" src="garibaldiField.png" alt="베체카의 언덕 게임 화면"></figure>
+<figure><b>예비 포대의 일제 사격</b><img loading="lazy" width="390" height="844" src="garibaldiTurn.png" alt="예비 포대의 일제 사격 게임 화면"></figure>
+</div>
+<h2>카를 12세 · 나르바의 눈보라</h2>
+<p>눈을 등진 스웨덴군이 러시아군의 포위선으로 접근하고 있어요. 두 통로로 갈라져 들어갈지 한쪽에 집중할지 선택해 보세요.</p>
+<div class="duo">
+<figure><b>숲을 지나 포위선으로</b><img loading="lazy" width="390" height="844" src="charlesXIIField.png" alt="숲을 지나 포위선으로 게임 화면"></figure>
+<figure><b>등 뒤에서 불어온 눈보라</b><img loading="lazy" width="390" height="844" src="charlesXIITurn.png" alt="등 뒤에서 불어온 눈보라 게임 화면"></figure>
+</div>
+<h2>표트르 대제 · 같은 날, 다른 자리</h2>
+<p>나르바 결전 때 표트르는 어디에 있었을까요? 그가 전날 떠났다는 사실과 떠난 까닭을 두고 엇갈리는 설명을 나눠 읽어 보세요.</p>
+<div class="duo">
+<figure><b>주인 없는 막사</b><img loading="lazy" width="390" height="844" src="afterNarva.png" alt="주인 없는 막사 게임 화면"></figure>
+<figure><b>출발 시점과 동기를 구분하는 탐구</b><img loading="lazy" width="390" height="844" src="ep126LeaveQuestion.png" alt="출발 시점과 동기를 구분하는 탐구 게임 화면"></figure>
+</div>
+<h2>강구트 · 돛과 노</h2>
+<p>바람이 멎었을 때 어느 쪽이 더 자유롭게 움직일까요? 배가 지나갈 좁은 물길을 살펴보세요.</p>
+<div class="duo">
+<figure><b>두 함대 사이의 물길</b><img loading="lazy" width="390" height="844" src="peterIField.png" alt="두 함대 사이의 물길 게임 화면"></figure>
+<figure><b>노를 저어 넘어간 봉쇄선</b><img loading="lazy" width="390" height="844" src="peterITurn.png" alt="노를 저어 넘어간 봉쇄선 게임 화면"></figure>
+</div>
+<h2>전투가 끝나도 남는 기록</h2>
+<p>폴타바에서 내가 이룬 목표와 두 왕의 운명을 나란히 읽어 보세요. 완독한 인물의 도감에서는 함께했던 사람을 골라 관련 장면을 다시 찾을 수 있어요.</p>
+<article><img loading="lazy" src="peterIReview.png" alt="폴타바의 내 기록과 역사 속 결과"></article>
+<figure class="wide"><img loading="lazy" src="peterI1.png" alt="표트르의 인물 관계와 관련 장면"></figure>
+<nav><a href="../../">게임으로 가기</a><a href="../ui-group12/">관음포 전후 비교</a><a href="../ui-bars/">연대보기 비교</a></nav>
+</html>

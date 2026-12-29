@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  leloi:'frontier',
   spartacus:'frontier', zhangliao:'frontier', jeongji:'frontier', akbar:'frontier', banchao:'frontier',
   gimchunchu:'frontier', luxun:'frontier', simayi:'frontier', hamilcar:'frontier',
   quangTrung:'frontier', alaung:'frontier',
@@ -28,6 +29,7 @@ const labels = {
   canoe:'노로 젓는 카누', brig:'포를 실은 베르간틴', cross:'석궁', sword:'검',
   warship:'화포를 실은 전선', cutter:'노를 젓는 가벼운 군선',
   cog:'사각 돛을 단 중세 범선',
+  gunboat:'포를 실은 작은 군선', frigate:'돛과 함포를 갖춘 군함',
   bayonet:'총검을 단 장총', musket:'장총', square:'방진을 지키는 총검', guard:'방진의 사격대',
   sabre:'기병도', cuirass:'흉갑과 기병도', lance:'기병창', fieldGun:'야전포', horseGun:'기마포병의 야전포',
   healer:'구호용 약낭', strategist:'지휘봉과 문서', wild:'야생 코끼리',
@@ -35,7 +37,7 @@ const labels = {
 const effects = {
   scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
   square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', canoe:'arrows', pike:'thrust',
-  cog:'arrows', warship:'cannon', cutter:'arrows',
+  gunboat:'shot', frigate:'cannon', cog:'arrows', warship:'cannon', cutter:'arrows',
   mace:'ram', club:'ram', sword:'slash', sabre:'slash', cuirass:'slash', bow:'arrows',
 };
 const lineBattles = new Set(['napoleon','wellington','ney']);
@@ -58,6 +60,7 @@ function tradition(book,step,unit,own) {
 function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
+    if(book==='peterI'||book==='garibaldi')return type==='frigate'?'frigate':'gunboat';
     if(book==='quangTrung'||book==='alaung'||book==='jeongji')return type==='kwaeseon'?'cutter':'warship';
     if(book==='blackPrince' && step==='ep161Winchelsea')return 'cog';
     if(group==='mexico')return 'canoe';

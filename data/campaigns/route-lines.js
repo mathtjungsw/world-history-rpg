@@ -1,6 +1,21 @@
 // 이미 각색으로 표시된 본편 2턴 대사 중 옛 목표가 남은 문장만 바꾼다.
 // 화자와 각색 표시는 원본을 유지하고, 각 전투의 도입 대화에 이어서 읽는다.
 export const routeLines = {
+  'garibaldi/ep124Patrol': '쌀을 실은 배가 우리 돛을 볼 수 있게 앞에서 길을 열어라!',
+  'garibaldi/ep124Norte': '큰길을 비우고 뒤로 돈다. 석호가 보이는 쪽으로!',
+  'garibaldi/ep124Martin': '배 밑이 모래를 벗어났다. 물살이 센 쪽으로 키를 돌려라!',
+  'garibaldi/ep124Cerrito': '돛이 찢어져도 멈추지 마라. 저 굽이만 지나면 포가 닿지 않는다!',
+  'garibaldi/ep124Morazzone': '문밖에서 발을 낮춰라. 길을 알려 준 집이 드러나선 안 된다!',
+  'garibaldi/ep124Corsini': '먼저 올라간 이들이 우릴 기다린다. 별장으로 오르는 길로 가자!',
+  'garibaldi/ep124Laveno': '어둠 속에서 대열이 끊기지 않게 호숫가에서 다시 모인다!',
+  'garibaldi/ep124Reggio': '아래에서 바다를 보고 있다. 골목으로 이어진 길을 먼저 잡아라!',
+  'garibaldi/ep124Suello': '먼저 고개로 올라가라. 뒤에 오는 의용대가 길을 잃지 않게!',
+  'garibaldi/ep124Monterotondo': '짚더미 위로 불길이 번진다. 문이 꺾이면 그 안으로 들어간다!',
+  'garibaldi/ep124Dijon': '총성이 멎는 틈에 이름을 불러라. 외곽에서 대열을 다시 세운다!',
+  'charlesXII/ep127Rajovka': '숲 바깥으로 우리 군기가 보인다. 저 말들이 오는 쪽으로 길을 뚫어라!',
+  'charlesXII/ep127Desna': '바퀴가 빠지지 않을 언덕까지 내가 먼저 가겠다. 강을 건너라!',
+  'charlesXII/ep127Sorties': '삽으로 길을 낸 곳까지 조용히 가자. 그 너머가 적의 진지다!',
+  'charlesXII/ep127Ice': '섬이 우리를 가려 줄 때 얼음 위를 지나 뷔그되로 오른다!',
   'zhouyu/crossing': '백부, 내가 나루에 서거든 뒷배들을 대게!',
   'zhouyu/yiling': '답장은 이릉에 가서 내 입으로 하겠다. 포위망을 뚫어라!',
 

@@ -1,3 +1,4 @@
+import { thirteenthReferences } from './group13.js';
 import { twelfthReferences } from './group12.js';
 import { eleventhReferences } from './group11.js';
 import { tenthReferences } from './group10.js';
@@ -11,7 +12,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -182,22 +183,6 @@ export const references = {
   "ramesses": [
     "위키백과 · 람세스 2세",
     "https://en.wikipedia.org/wiki/Ramesses_II"
-  ],
-  "garibaldi": [
-    "위키백과 · 주세페 가리발디",
-    "https://en.wikipedia.org/wiki/Giuseppe_Garibaldi"
-  ],
-  "leloi": [
-    "위키백과 · 레러이",
-    "https://en.wikipedia.org/wiki/L%C3%AA_L%E1%BB%A3i"
-  ],
-  "peterI": [
-    "위키백과 · 표트르 대제",
-    "https://en.wikipedia.org/wiki/Peter_the_Great"
-  ],
-  "charlesXII": [
-    "위키백과 · 카를 12세",
-    "https://en.wikipedia.org/wiki/Charles_XII_of_Sweden"
   ],
   "hodong": [
     "한국민족문화대백과사전 · 호동왕자",

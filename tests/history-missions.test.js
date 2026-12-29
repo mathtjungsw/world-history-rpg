@@ -17,7 +17,7 @@ const save = state => JSON.parse(JSON.stringify(state));
 const command = state => getUnit(state,state.route.unit);
 const round = state => {endTurn(state);endTurn(state);};
 
-test('H13 · 기존 209개 목표와 잘랄 웃딘의 새 길목 4개를 구분하고 모든 경유지에 주인공이 직접 닿는다',()=>{
+test('H13 · 기존 213개와 가리발디·카를의 새 목표 15개를 포함해 모든 경유지에 주인공이 직접 닿는다',()=>{
   const kinds = new Set();
   let total=0, pairs=0, holds=0;
   for (const [key,d] of battles) {
@@ -44,7 +44,7 @@ test('H13 · 기존 209개 목표와 잘랄 웃딘의 새 길목 4개를 구분�
     total++;
     if (d.route.stages.length===2) pairs++;
   }
-  assert.deepEqual([total,kinds.size,pairs,holds],[213,13,51,12]);
+  assert.deepEqual([total,kinds.size,pairs,holds],[228,13,51,12]);
 });
 
 test('H13 · 장료가 돌아오는 곳에서 출발해도 구출 전 승리할 수 없고 이동 취소로는 구출되지 않는다',()=>{
@@ -137,5 +137,5 @@ test('H13 · 구 지도·적 레벨로 저장한 전투와 새 전투를 각각 
       checked++;
     }
   }
-  assert.equal(checked,984);
+  assert.equal(checked,1014);
 });

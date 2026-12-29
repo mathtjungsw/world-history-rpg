@@ -108,7 +108,7 @@ test('성: 짓는 방식마다 다른 그림이고 빈틈이 없으며, 이웃�
 test('성: 열전의 땅에 맞는 방식으로 짓는다', () => {
   const used = Object.fromEntries(chronicles.map(({ id, steps }) => [id, [...new Set(steps.filter(({ battle }) => battle?.rows.some((row) => row.includes('c')))
     .map(({ battle }) => battle.build ?? ''))].sort()]));
-  const { hannibal, scipio, alexander, caesar, vercingetorix, napoleon, genghis, saladin, jeanne, washington, wellington, richard, bolivar, suleiman, belisarius, timur, babur, nelson, thutmose, lakshmibai, cyrus, chandragupta, charlemagne, sundiata, pachacuti, ashurbanipal, jayavarman, shapur, suvorov, huoqubing, qijiguang, liuyu, guoziyi, liyuanhao, aguda, yangsu, xiuge, surena, abumuslim, krishnadevaraya, itzcoatl, charles5, baibars, gustav, sobieski, bayinnaung, ismail, shershah, tuobatao, licunxu, rajendra, theodoric, clovis, yusuf, abdrahman, suppiluliuma, samudragupta, ezana, henriIV, seleukos, guiscard, williamI, shivaji, basilII, subutai, vladIII, pyrrhus, mehmedII, frederick, nader, edwardI, zizka, marius, staufen, pompey, alfred, bruce, tupacInca, tecumseh, weiqing, alpArslan, ramesses, piye, ahmoseI, samori, nzinga, hunyadi, savoyE, jebe, batu, jalal, ghazniM, bajirao, tipu, uzunAq, quangTrung, alaung, gimchunchu, hamilcar, akbar, banchao, ...others } = used;
+  const { hannibal, scipio, alexander, caesar, vercingetorix, napoleon, genghis, saladin, jeanne, washington, wellington, richard, bolivar, suleiman, belisarius, timur, babur, nelson, thutmose, lakshmibai, cyrus, chandragupta, charlemagne, sundiata, pachacuti, ashurbanipal, jayavarman, shapur, suvorov, huoqubing, qijiguang, liuyu, guoziyi, liyuanhao, aguda, yangsu, xiuge, surena, abumuslim, krishnadevaraya, itzcoatl, charles5, baibars, gustav, sobieski, bayinnaung, ismail, shershah, tuobatao, licunxu, rajendra, theodoric, clovis, yusuf, abdrahman, suppiluliuma, samudragupta, ezana, henriIV, seleukos, guiscard, williamI, shivaji, basilII, subutai, vladIII, pyrrhus, mehmedII, frederick, nader, edwardI, zizka, marius, staufen, pompey, alfred, bruce, tupacInca, tecumseh, weiqing, alpArslan, ramesses, piye, ahmoseI, samori, nzinga, hunyadi, savoyE, jebe, batu, jalal, ghazniM, bajirao, tipu, uzunAq, quangTrung, alaung, gimchunchu, hamilcar, akbar, banchao, garibaldi, leloi, peterI, charlesXII, ...others } = used;
   assert.deepEqual(akbar, ['indic']);
   assert.deepEqual(banchao, ['stockade']);
   assert.deepEqual(gimchunchu, ['', 'stockade']);
@@ -179,7 +179,9 @@ test('성: 열전의 땅에 맞는 방식으로 짓는다', () => {
   assert.deepEqual(alpArslan, ['islam']);
   assert.deepEqual(qijiguang, ['', 'greatwall', 'stockade']);
   for (const one of [liuyu, guoziyi, liyuanhao, aguda, yangsu, xiuge]) assert.deepEqual(one, ['', 'stockade']);
-  for (const one of [jeanne, washington, bolivar, nelson, gustav]) assert.deepEqual(one, ['west']);
+  for (const one of [jeanne, washington, bolivar, nelson, gustav, garibaldi, peterI]) assert.deepEqual(one, ['west']);
+  assert.deepEqual(leloi, ['']);
+  assert.deepEqual(charlesXII, ['stockade']);
   // 강감찬 편처럼 성이 없는 열전도 있다
   for (const [id, one] of Object.entries(others)) assert.deepEqual(one.filter(Boolean), [], id);
 });
