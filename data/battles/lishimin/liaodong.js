@@ -46,7 +46,7 @@ export const baiyan = fight('백암성의 깃발', 'goguryeo', `
   size: [7, 8], spots: [[2, 4], [2, 6], [2, 5], [1, 4], [1, 6], [3, 3]], choose: 'zhangsunwuji jiangxingben lidaozong mawenju ashinashier xuewanche xuewanbei xuerengui qiuxinggong',
   win: 'godolbal sondaeeum',
   turns: [
-    [1, [], X('qibiheli', '오골성에서 구원병이 왔습니다. 제가 앞서 치겠습니다!'), T(null, '계필하력이 창에 허리를 찔렸다. 상처를 묶고 다시 나가 싸워 적을 물리쳤다.')],
+    [1, [], T(null, '오골성에서 온 구원병과 맞선 계필하력이 창에 찔렸다. 설만비가 그를 구했고, 계필하력은 상처를 묶고 다시 싸웠다.'), T(null, '이제 이세적이 백암성 남서쪽을 치고 황제가 북서쪽에 나왔다.')],
     [3, [come('godolbal', 'cavalry-3')], X('godolbal', '저 장수의 허리를 찌른 것이 나다! 다음은 누구냐!')],
     [6, [come('sondaeeum', 'infantry-1', 'infantry-2')], T('sondaeeum', '항복하고 싶지만 성안에 따르지 않는 자가 있습니다.'), T(null, '황제가 당나라 깃발을 주며 말했다. “정말 항복하려거든 이것을 성 위에 세워라.” 깃발이 서자 성안 사람들은 당나라 군사가 이미 올라온 줄 알고 모두 따랐다.')],
   ],

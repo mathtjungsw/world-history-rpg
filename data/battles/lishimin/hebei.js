@@ -127,7 +127,7 @@ export const jiyin = fight('서원랑의 열 성', 'bandit', `
   size: [7, 8], spots: [[2, 6], [2, 5], [1, 4], [1, 6], [3, 5], [2, 3]], choose: 'yuchijingde qinshubao chengzhijie fangxuanling lidaozong zhaizhangsun wangjunguo qiuxinggong lijunxian',
   win: 'xuyuanlang',
   turns: [
-    [1, [], T(null, '세민이 서원랑을 쳐서 십여 성을 떨어뜨리니 그 소리가 회수와 사수를 흔들었다. 두복위가 두려워 스스로 장안에 들어가겠다고 청했다.'), X('xuyuanlang', '하왕도 정왕도 한동왕도 갔다. 이제 산동에 왕은 나 하나인가?')],
+    [1, [], T(null, '세민은 유흑달을 친 뒤 장안으로 불려 갔다. 서원랑을 칠 형세를 설명하자 고조는 다시 세민을 여양으로 보내 제음에 모이는 대군에 합류하게 했다.'), X('xuyuanlang', '하왕도 정왕도 한동왕도 갔다. 이제 산동에 왕은 나 하나인가?')],
     [4, [come('infantry-2', 'spear-3', 'spear-4')], X('lishiji', '남은 성은 제가 맡겠습니다. 왕께서는 장안을 살피십시오. 그쪽이 더 걱정입니다.')],
     [7, [come('xuyuanlang')], T(null, '세민은 이세적 등에게 뒤를 맡기고 군사를 돌렸다. 서원랑은 이듬해 성을 버리고 달아나다 들사람들에게 죽었다.')],
   ],

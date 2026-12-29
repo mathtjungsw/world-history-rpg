@@ -196,7 +196,7 @@ export const gongsan = fight('공산 동수', 'hubaekje', `
   size: [6, 7], spots: [[7, 5], [6, 4], [8, 4], [7, 6]], choose: 'baksugyeong ieom hongyu baksulhui yugeumpil baehyeongyeong choieung bokjigyeom gyeongwon neungdal',
   win: { reach: [[5, 11], [6, 11], [7, 11], [8, 11], [9, 11]], to: '남쪽 골짜기' },
   turns: [
-    [1, [], T(null, '9월. 신라 도성이 짓밟혔다는 소식에 임금이 크게 노했다. 정예 기병 5천을 이끌고 공산 동수에서 견훤을 맞았으나 크게 불리했다.'), T(null, '견훤의 군사가 임금을 에워싸 몹시 급했다.'), G('sinsunggyeom')('남쪽 골짜기로 나가십시오. 길을 막은 군사만 치우고 뒤는 돌아보지 마십시오. 저와 김락이 막겠습니다.')],
+    [1, [], T(null, '9월, 공산 동수. 견훤을 가로막으려던 기병 오천이 되레 밀렸다.'), T(null, '견훤의 군사가 임금을 에워싸 몹시 급했다.'), G('sinsunggyeom')('남쪽 골짜기로 나가십시오. 길을 막은 군사만 치우고 뒤는 돌아보지 마십시오. 저와 김락이 막겠습니다.')],
     [3, [weaken(0.85, 'sinsunggyeom', 'gimnak')], X('gyeonhwon', '저기 왕건이 있다. 다른 자는 두고 저 사람만 잡아라!'), X('gimnak', '대량성에서 이긴 것이 겨우 두 달 전인데, 싸움이란 알 수 없는 것이오. 어서 가십시오, 전하!')],
     [5, [come('gyeonhwon')], X('sinsunggyeom', '기장 네 사람이 밤에 찾아뵈었던 일을 기억하십니까. 그날 고른 임금이 옳았습니다. 가십시오!')],
     [7, [weaken(0.8, 'sinsunggyeom', 'gimnak')], T(null, '대장 신숭겸과 김락이 힘껏 싸우다 전사했다. 모든 군사가 무너지고 임금은 겨우 몸만 빠져나왔다.')],

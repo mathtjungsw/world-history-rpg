@@ -187,4 +187,5 @@ export const barleyEar = [
       { text: '“처음의 저이를 기억하겠소.”', reply: [adapted('bokjigyeom', '저희도 처음의 전하를 기억하고 있겠습니다.')] },
     ],
   }),
+  adapted(null, '한 사람이 궁예가 나간 북문을 닫았다. 안뜰에는 아직도 새 임금을 찾는 사람들이 들어오고 있었다.'),
 ];

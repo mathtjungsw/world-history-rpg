@@ -57,7 +57,7 @@ export const nicePromise = [
 ];
 
 export const cherascoClock = [
-  lock(null, '한 달도 되지 않아 사르데냐의 군대는 거의 사라졌다. 토리노에서 십 마일도 안 되는 케라스코에서 나폴레옹은 왕에게 줄 조건을 불러 주었다.', { scene: 'palaceNight' }),
+  lock(null, '한 달도 되지 않아 사르데냐의 군대는 거의 사라졌다. 토리노 남쪽 케라스코에서 나폴레옹은 왕에게 줄 조건을 불러 주었다.', { scene: 'palaceNight' }),
   adapted('colli', '한밤중에 이런 조건을 받으라는 말입니까? 하루만 더 주십시오.'),
   adapted('napoleon', '새벽 두 시에 공격하라는 명령을 이미 내렸습니다. 나는 싸움에서 질 수는 있어도, 느긋해서 시간을 잃는 일은 없을 것이오.', {
     choices: [
@@ -92,6 +92,7 @@ export const mantuaKeys = [
       { text: '편지로 경의를 전한다', reply: [adapted('serurier', '적에게 이런 편지를 쓰는 장군은 처음 봅니다.')] },
     ],
   }),
+  adapted(null, '협상장 바깥에서는 성 안으로 들여보낼 첫 빵 수레가 기다리고 있었다.'),
 ];
 
 export const brokenVase = [
@@ -132,7 +133,7 @@ export const redTide = [
 ];
 
 export const plagueHouse = [
-  lock(null, '야파를 빼앗은 뒤, 항복한 포로 수백 명이 바닷가로 끌려가 총살되었다. 그중에는 엘아리시에서 다시 싸우지 않겠다고 약속하고 풀려난 이들도 있었다고 한다.', { scene: 'jaffaShore' }),
+  lock(null, '야파를 빼앗은 뒤, 항복한 수많은 포로가 바닷가로 끌려가 총살되었다. 그중에는 엘아리시에서 다시 싸우지 않겠다고 약속하고 풀려난 이들도 있었다고 한다.', { scene: 'jaffaShore' }),
   adapted(null, '먹일 빵이 없었다는 것이 변명이었다. 그의 이름에 오래도록 남은 그늘이다.'),
   adapted(null, '곧 군대에 페스트가 퍼졌다. 사령관이 병원으로 쓰던 수도원을 찾았다.', { scene: 'plagueHospital' }),
   adapted('desgenettes', '병 이름을 말하지 마십시오. 두려움이 병보다 빨리 퍼집니다.', {

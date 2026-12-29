@@ -8,8 +8,13 @@ import { group32Archives } from '../history/group32.js';
 import { dispatched as yi25 } from '../history/group25-yiseonggye.js';
 import { dispatched as cao25 } from '../history/group25-caocao.js';
 import { dispatched as caesar25 } from '../history/group25-caesar.js';
+import { dispatched as lishimin26 } from '../history/group26-lishimin.js';
+import { dispatched as saladin26 } from '../history/group26-saladin.js';
+import { dispatched as jeanne26 } from '../history/group26-jeanne.js';
+import { dispatched as wanggeon26 } from '../history/group26-wanggeon.js';
 const replays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,['가상 재현',s.name,s.lines]]));
 const accounts = {
+  lishimin:replays(lishimin26), saladin:replays(saladin26), jeanne:replays(jeanne26), wanggeon:replays(wanggeon26),
   caesar:replays(caesar25),yiseonggye:replays(yi25),caocao:replays(cao25),
   yisunsin:{jeorido:['가상 재현',dispatched.jeorido.name,dispatched.jeorido.lines]},
   ...group32Archives,

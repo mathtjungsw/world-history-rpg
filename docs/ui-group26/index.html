@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>나일강을 거슬러 온 보고 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+
+  section{scroll-margin-top:14px;margin:34px auto}
+  section h2{border-top:1px solid #3a485d;padding-top:24px}
+  .compare{margin:12px auto 24px}
+  .compare figcaption{text-align:center}
+  nav a:focus-visible,nav a:hover{border-color:#ffdd95}
+  nav a{padding:11px 14px}
+  .duo img{width:100%;height:auto}
+</style>
+<header><span>세계사 열전　/　10~14편</span><a href="../../">게임 열기</a></header>
+<h1>나일강을 거슬러 온 보고</h1>
+<p>1169년, 다미에타가 포위됐어요. 원군과 식량을 실은 배가 강을 따라 내려갈 때 재상 살라딘은 어디에 있었을까요?</p>
+<div class="compare" role="group" aria-label="다미에타 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 · 전투</label><input id="now" type="radio" name="compare" checked><label for="now">현재 · 원군 이야기</label>
+<figure class="then"><img width="390" height="844" src="previous.png" alt="예전 본편에서 살라딘이 출전한 다미에타 방어전"><figcaption>예전에는 살라딘이 다미에타에서 직접 싸웠어요.</figcaption></figure>
+<figure class="now"><img width="390" height="844" src="damietta.png" alt="살라딘이 이집트 사정 때문에 떠나기 어려웠다는 기록"><figcaption>두 기록을 따라 이제 카이로에서 수비대를 돕는 살라딘을 만나요. 예전 전투는 가상 재현에 남겼어요.</figcaption></figure>
+</div>
+<nav aria-label="장면으로 이동"><a href="#dispatch">다미에타 기록</a><a href="#napoleon">나폴레옹</a><a href="#lishimin">이세민</a><a href="#saladin">살라딘</a><a href="#jeanne">잔 다르크</a><a href="#wanggeon">왕건</a><a href="#reading">다시 읽기</a></nav>
+<section id="dispatch"><h2>강을 따라 오간 소식</h2>
+<p>이전 버전에서 이 전투를 저장했다면 그 턴부터 계속 싸울지, 본편의 새 이야기로 돌아갈지 고를 수 있어요.</p>
+<div class="duo">
+<figure><b>저장한 다미에타 전투를 여는 두 방법</b><img loading="lazy" width="390" height="844" src="resume.png" alt="저장한 다미에타 전투를 여는 두 방법"></figure>
+<figure><b>이븐 알아시르와 이븐 샤다드가 전한 이야기</b><img loading="lazy" width="390" height="844" src="damiettaSources.png" alt="이븐 알아시르와 이븐 샤다드가 전한 이야기"></figure>
+</div></section>
+<section id="napoleon"><h2>프라첸 고지에 생긴 틈</h2>
+<p>연합군이 두 마을을 향해 내려가면서 중앙이 얇아졌어요. 고지에 올라가는 길목을 어느 부대에 맡길까요?</p>
+<div class="duo">
+<figure><b>아우스터리츠에 모인 두 군대</b><img loading="lazy" width="390" height="844" src="napoleonField.png" alt="아우스터리츠에 모인 두 군대"></figure>
+<figure><b>술트의 진격과 연합군 보병의 위기</b><img loading="lazy" width="390" height="844" src="napoleonTurn.png" alt="술트의 진격과 연합군 보병의 위기"></figure>
+</div></section>
+<section id="lishimin"><h2>곡수 너머의 신호</h2>
+<p>굴돌통의 보병이 강을 건너 싸우기 시작했어요. 연기를 보고 달려온 이세민의 기병이 정군을 양쪽에서 몰아붙여요.</p>
+<div class="duo">
+<figure><b>곡수 건너편의 정군</b><img loading="lazy" width="390" height="844" src="lishiminField.png" alt="곡수 건너편의 정군"></figure>
+<figure><b>연기를 본 이세민의 돌격</b><img loading="lazy" width="390" height="844" src="lishiminTurn.png" alt="연기를 본 이세민의 돌격"></figure>
+</div></section>
+<section id="flags"><h2>북소리는 얼마나 멀리 들릴까</h2>
+<p>안문에 갇힌 황제를 구하러 나섰을 때 이세민은 깃발과 북을 넉넉히 챙기자고 했어요. 그 까닭을 기록에서 찾아보세요.</p>
+<div class="duo">
+<figure><b>넓게 펼친 깃발과 밤새 이어진 북소리</b><img loading="lazy" width="390" height="844" src="yanmen.png" alt="넓게 펼친 깃발과 밤새 이어진 북소리"></figure>
+<figure><b>구원군이 많아 보인 까닭</b><img loading="lazy" width="390" height="844" src="yanmenQuestion.png" alt="구원군이 많아 보인 까닭"></figure>
+</div></section>
+<section id="saladin"><h2>호수는 보이지만</h2>
+<p>하틴에서 살라딘은 낙타로 물을 실어 날랐어요. 더위와 연기 속에 물을 구하지 못한 십자군에게 어떤 일이 일어났을까요?</p>
+<div class="duo">
+<figure><b>하틴의 뿔을 향한 두 진영</b><img loading="lazy" width="390" height="844" src="saladinField.png" alt="하틴의 뿔을 향한 두 진영"></figure>
+<figure><b>갈증에 지친 십자군 창병</b><img loading="lazy" width="390" height="844" src="saladinTurn.png" alt="갈증에 지친 십자군 창병"></figure>
+</div></section>
+<section id="night"><h2>시농으로 가는 밤길</h2>
+<p>잔의 일행은 적에게 들키지 않으려 주로 밤에 길을 걸었어요. 오랜 시간이 지나 호위자들은 무엇을 기억했을까요?</p>
+<div class="duo">
+<figure><b>호위자들이 기억하는 잔의 여정</b><img loading="lazy" width="390" height="844" src="nightRoad.png" alt="호위자들이 기억하는 잔의 여정"></figure>
+<figure><b>증언으로 읽는 밤길의 어려움</b><img loading="lazy" width="390" height="844" src="nightRoadQuestion.png" alt="증언으로 읽는 밤길의 어려움"></figure>
+</div></section>
+<section id="jeanne"><h2>도랑 끝의 흰 깃발</h2>
+<p>물러나던 군사들이 잔의 깃발을 보고 돌아왔어요. 깃발을 누가 들고 있었는지는 목격자마다 다르게 기억했어요.</p>
+<div class="duo">
+<figure><b>오를레앙의 투렐을 향한 공격</b><img loading="lazy" width="390" height="844" src="jeanneField.png" alt="오를레앙의 투렐을 향한 공격"></figure>
+<figure><b>깃발 앞으로 돌아온 군사들</b><img loading="lazy" width="390" height="844" src="jeanneTurn.png" alt="깃발 앞으로 돌아온 군사들"></figure>
+</div></section>
+<section id="wanggeon"><h2>왕이 빠져나갈 길</h2>
+<p>공산 동수에서 왕건이 포위됐어요. 신숭겸과 김락이 버티는 동안 좁은 길을 따라 왕건을 피신시키세요.</p>
+<div class="duo">
+<figure><b>공산에서 포위된 왕건</b><img loading="lazy" width="390" height="844" src="wanggeonField.png" alt="공산에서 포위된 왕건"></figure>
+<figure><b>두 장수의 분전과 멈춰 선 추격대</b><img loading="lazy" width="390" height="844" src="wanggeonTurn.png" alt="두 장수의 분전과 멈춰 선 추격대"></figure>
+</div></section>
+<section id="reading"><h2>전투가 끝난 뒤</h2>
+<p>지난 장 복습에서 전투 뒤에 벌어진 일을 읽을 수 있어요. 열전을 마치면 도감에서 인물을 평가한 근거도 살펴보세요.</p>
+<div class="duo">
+<figure><b>하틴에서 붙잡힌 포로들의 서로 다른 운명</b><img loading="lazy" width="390" height="844" src="saladinReview.png" alt="하틴에서 붙잡힌 포로들의 서로 다른 운명"></figure>
+<figure><b>나폴레옹의 삶을 평가하는 근거</b><img loading="lazy" width="390" height="844" src="napoleon2.png" alt="나폴레옹의 삶을 평가하는 근거"></figure>
+</div></section>
+<p>Chrome에서 휴대폰 크기인 390×844로 촬영한 20장이에요. 전투와 복습에는 검사용 저장을 썼어요. 대사와 전투 효과에는 게임을 위한 각색이 포함돼요.</p>
+<nav aria-label="더 보기"><a href="../../">게임 열기</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/history-group26.md">기록과 출처</a><a href="../ui-group25/">앞선 다섯 편</a></nav>
+</html>

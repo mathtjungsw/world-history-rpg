@@ -22,6 +22,12 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group,weapons){
+  if(campaign==='wanggeon')return weapons.has('towerShip')||weapons.has('cutter')
+    ? '나주로 가는 물길에서는 누선과 쾌선이 싸워요. 배에 탄 동안에는 장수의 원래 무기 대신 배의 사거리를 확인하세요.'
+    : '고려와 후백제의 기병은 길을 따라 멀리 움직여요. 숲과 고개가 많으면 보병이 먼저 닿을 수도 있어요.';
+  if(campaign==='jeanne')return '백년전쟁의 성벽 앞에서는 궁병과 보병이 함께 싸워요. 잉글랜드 장궁병처럼 먼 곳에서 활을 쏘는 병사의 사거리를 살펴보세요.';
+  if(campaign==='saladin')return '말을 타고 활을 쏘는 병사와 창을 들고 달려드는 기병은 공격할 수 있는 거리가 달라요. 두 부대의 사거리를 비교해 보세요.';
+  if(campaign==='lishimin')return '이세민은 보병과 기병을 함께 움직였어요. 곡수 전투에서는 보병이 강을 건너 신호를 보낸 뒤 기병이 내려와요.';
   if(campaign==='genghis')return weapons.has('elephant')
     ?'호라즘 쪽에는 코끼리도 등장해요. 등 위의 기수와 몽골의 기마 궁수가 어떻게 다른지 살펴보세요.'
     :'말을 탄 부대도 활을 쏘는 궁기병과 창을 들고 다가가는 기병으로 나뉘어요. 달아나는 적을 쫓기 전에 사거리를 비교해 보세요.';

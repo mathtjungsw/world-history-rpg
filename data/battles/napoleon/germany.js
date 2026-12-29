@@ -177,7 +177,7 @@ export const elster = fight('엘스터 다리', 'allied', `
   turns: [
     [1, [], S(null, '10월 19일 아침, 프랑스로 가는 길은 엘스터강의 깊은 물 위에 놓인 다리 하나였다. 성문마다 연합군이 밀려들었다.')],
     [3, [weaken(0.88, 'gyulay', 'infantry-3', 'musket-2', 'musket-3'), come('sacken', 'bennigsen', 'infantry-1', 'infantry-2')], X('poniatowski', '폴란드 병사가 뒤를 맡겠습니다. 모두 죽을 준비가 되어 있습니다.')],
-    [6, [startle('allied'), come('blucher', 'cannon-1', 'cannon-2')], B(null, '군대가 다 건너기 전에 다리가 폭파되었다.'), X(null, '사흘 전 원수가 된 포니아토프스키는 말을 탄 채 강에 뛰어들었다가 돌아오지 못했다.')],
+    [6, [startle('allied'), come('blucher', 'cannon-1', 'cannon-2')], X(null, '황제가 다리를 건너자 짐수레와 병사들이 좁은 길에서 뒤엉켰다. 뒤에는 아직 포니아토프스키의 병사들이 남아 있었다.')],
   ],
 });
 

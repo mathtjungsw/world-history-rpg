@@ -1,3 +1,4 @@
+import { twentySixthStories } from './group26.js';
 import { twentyFifthStories } from './group25.js';
 import { twentyFourthStories } from './group24.js';
 import { twentyThirdStories } from './group23.js';
@@ -151,4 +152,5 @@ export const storyInquiries = {
   ...askiaStoryInquiry,
   ...twentyFourthStories,
   ...twentyFifthStories,
+  ...twentySixthStories,
 };

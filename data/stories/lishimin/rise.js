@@ -27,6 +27,7 @@ export const prisonTalk = [
       { text: '“아버지께서 허락하실지...”', reply: [adapted('liuwenjing', '그 어른을 움직일 사람이 하나 있습니다. 함께 술을 마시는 배적이지요.')] },
     ],
   }),
+  adapted(null, '문지기가 열쇠를 흔들며 다가오자 두 사람이 동시에 목소리를 낮췄다.'),
 ];
 
 export const oneNight = [
@@ -41,7 +42,7 @@ export const oneNight = [
   }),
   mirror('liyuan', '내가 어찌 차마 너를 고발하겠느냐. 부디 입 밖에 내지 마라.'),
   mirror('liyuan', '하룻밤 네 말을 생각해 보니 참으로 이치가 있다. 이제 집을 깨뜨리고 몸을 망치는 것도 너에게 달렸고, 집을 바꾸어 나라를 만드는 것도 너에게 달렸다.'),
-  adapted(null, '뒷날의 책들은 거사가 세민의 뜻이었다고 적는다. 그러나 책을 쓴 이들은 이미 황제가 된 세민의 신하였고, 이연이 스스로 준비했다고 전하는 기록도 있다.'),
+  adapted(null, '뒷날의 책들은 거사가 세민의 뜻이었다고 적는다. 한편 거병에 참여한 온대아는 『대당창업기거주』에서 이연이 아들들에게 일을 맡기는 모습을 그렸다.'),
 ];
 
 export const jinyangDawn = [
@@ -112,6 +113,7 @@ export const limiSigh = [
       { text: '“누가 사슴을 먼저 잡나 보자.”', reply: [adapted('zhaizhangsun', '농서 사람에게 그런 내기를 거시면 안 됩니다!')] },
     ],
   }),
+  adapted(null, '활을 건네받은 적장손이 활시위를 한 번 튕겼다. 말을 탄 일행은 나란히 사냥터로 향했다.'),
 ];
 
 export const hedongLetter = [

@@ -78,7 +78,11 @@ test('H14 · 사다리와 돌파구가 성벽과 구별되고 문 위 수비대�
 });
 
 test('H14 · 성에서 매턴 피해를 회복하는 적에게만 사격하는 상황에서 우회한다',()=>{
-  const s=createBattle(fields.get('napoleon/fortAlexandria').priorField,officers);
+  // 26묶음에서 적 전력이 한 번 더 바뀌었다. H14의 사다리를 놓기 전 원래 성을 재현한다.
+  let original=fields.get('napoleon/fortAlexandria');
+  while(original.priorField)original=original.priorField;
+  assert.ok(!original.siege);
+  const s=createBattle(original,officers);
   const hero=getUnit(s,'napoleon');
   for(const u of s.units) if(!['napoleon','koraim','musket-1','musket-2','cannon-1'].includes(u.id))u.troops=0;
   Object.assign(hero,{x:6,y:3,troops:466});

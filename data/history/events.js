@@ -1,3 +1,4 @@
+import { twentySixthEvents } from './group26.js';
 import { twentyFifthEvents } from './group25.js';
 import { twentyFourthEvents } from './group24.js';
 import { twentyThirdEvents } from './group23.js';
@@ -70,6 +71,10 @@ for (const [book,events] of Object.entries(twentyFourthEvents)) {
 }
 
 for (const [book,events] of Object.entries(twentyFifthEvents)) {
+  historyEvents[book]={...historyEvents[book], ...events};
+}
+
+for (const [book,events] of Object.entries(twentySixthEvents)) {
   historyEvents[book]={...historyEvents[book], ...events};
 }
 
