@@ -974,7 +974,7 @@ export const chronicles = [
     place: '이궐, 언과 영, 화양, 장평',
     about: '한 번도 졌다는 기록이 없는 진나라의 장군. 장평의 일로 두려운 이름이 되었다.',
     side: 'qinguo',
-    note: '미현의 군사로 나와 이궐에서 두 나라를 깨뜨리고, 초나라의 서울을 빼앗고, 장평에서 조나라의 온 군대를 에워싼 장군의 이야기. 전투는 모두 백기가 이끌었다고 적힌 싸움이다. 기록이 한 줄뿐인 곳이 많아 적장의 이름과 싸움의 모습은 각색이 많다. 항복한 군사를 죽인 일과 마지막 말도 숨기지 않고 담았다. 벤 머리의 수는 부풀었을 수 있다. 태어난 해는 알려지지 않아 연대표의 시작은 어림한 것이다.',
+    note: '다섯이 가면 다섯이 돌아오겠다던 아이가 수많은 사람의 목숨을 결정하는 무안군이 된다. 소려의 말로만 남은 조나라 성들과 장평의 포로, 끝내 출전하지 않은 한단을 함께 읽는다.',
     saveKey: 'yeoljeon-baiqi',
     steps: baiqiSteps,
   },
@@ -988,7 +988,7 @@ export const chronicles = [
     place: '구러산, 울라, 사르후, 선양과 랴오양, 영원',
     about: '갑옷 열세 벌로 일어나 여진을 하나로 모으고 후금을 세웠다. 청나라의 시조다.',
     side: 'manju',
-    note: '할아버지와 아버지를 잃은 스물다섯 살 청년이 갑옷 열세 벌로 일어나, 아홉 부족을 깨뜨리고 명나라의 네 길 대군을 하나씩 무너뜨리는 이야기. 전투는 모두 누르하치가 직접 싸웠거나 그 자리에서 이끌었다고 적힌 싸움이다. 실록은 이긴 쪽이 적은 책이라 적의 수가 부풀었을 수 있다. 강홍립과 조선 군사의 일, 아우와 맏아들의 죽음, 랴오둥 백성의 괴로움도 이야기로 담았다. 이름이 전하지 않는 성의 대장과 의원, 장사꾼은 지은 사람이다.',
+    note: '조부와 아버지가 남긴 갑옷에서 출발한 누르하치. 여러 성과 마을을 묶어 후금을 세우기까지 함께 싸운 사람들과 그 지배 아래 들어간 사람들의 서로 다른 사정을 따라간다.',
     saveKey: 'yeoljeon-nurhaci',
     steps: nurhaciSteps,
   },
@@ -1002,7 +1002,7 @@ export const chronicles = [
     place: '정양의 북쪽, 하서, 기련산, 큰 사막, 낭거서산',
     about: '스무 살에 표기장군이 되어 흉노를 멀리 몰아냈다. 스물네 살쯤에 죽었다.',
     side: 'han',
-    note: '아버지를 모르고 자란 열여덟 살이 팔백 기병으로 이름을 떨치고, 다섯 해 동안 기련산과 사막 북쪽까지 달리는 짧은 이야기. 흉노를 치러 나간 여섯 번의 싸움만 담았다. 싸운 곳과 상대는 무제가 상을 내리며 한 말을 따랐고, 벤 머리의 수는 이긴 쪽이 센 것이다. 굶주린 군사를 돌보지 않은 일과 이감을 쏘아 죽인 일, 산을 잃은 흉노 사람들의 노래도 이야기로 담았다. 길잡이와 의원, 이름이 전하지 않는 흉노의 대장은 지은 사람이다.',
+    note: '위청을 따라간 소년은 만 기를 거느린 표기장군이 된다. 여섯 출전의 여러 국면을 달리고, 그 길을 돌아오지 못한 말들과 하서에서 끌려온 사람들을 만난다.',
     saveKey: 'yeoljeon-huoqubing',
     steps: huoqubingSteps,
   },
@@ -1016,7 +1016,7 @@ export const chronicles = [
     place: '태주, 복건의 바닷가, 남오섬, 계주의 만리장성',
     about: '광부와 농민을 뽑아 왜구를 물리치고 만리장성을 지켰다.',
     side: 'daming',
-    note: '책 읽기를 좋아한 가난한 장수가 열두 명이 서로 지키는 원앙진을 만들어 절강과 복건의 바다를 되찾고, 만리장성을 열여섯 해 지키는 이야기. 싸운 곳과 날짜는 『명사』와 『주해도편』, 담륜의 상소를 따랐다. 왜구에는 중국 사람이 많았고, 벤 머리의 수는 이긴 쪽이 센 것이다. 항복한 이들을 죽인 일, 물러선 군사를 벤 일, 왕직을 속여 부른 일도 이야기로 담았다. 아내가 성을 지킨 일과 아들을 베었다는 일은 전해 오는 이야기다. 이름 없는 두령과 의원, 길잡이는 지은 사람이다.',
+    note: '남쪽에서는 갯벌을 건너고 북쪽에서는 성을 고친다. 왜구에 맞서 군대를 훈련한 척계광의 전장부터 그의 병서가 조선에서 읽히기까지.',
     saveKey: 'yeoljeon-qijiguang',
     steps: qijiguangSteps,
   },
@@ -1030,7 +1030,7 @@ export const chronicles = [
     place: '경구, 건강, 회계의 바닷가, 산동의 광고, 황하의 북쪽 언덕',
     about: '짚신을 팔던 가난뱅이에서 긴 칼 하나로 황제가 되었다.',
     side: 'beifu',
-    note: '노름빚에 묶였던 짚신 장수가 손은과 노순, 환현, 남연과 북위의 기병을 물리치고 남조의 첫 나라 송을 세우는 이야기. 싸움의 차례와 말은 『송서』와 『자치통감』, 『진서』를 따랐다. 『송서』는 유유가 세운 나라의 역사책이라 그에게 후하고 적의 수를 크게 적었다. 광고에서 삼천 명을 죽인 일, 함께 일어선 동지들을 없앤 일, 자리를 물려준 황제를 죽인 일도 담았다. 뱀과 약초 이야기는 전승이고, 이름 없는 두령과 의원, 뱃사공은 지은 사람이다.',
+    note: '경구의 젊은 병사가 반란과 북벌을 거쳐 황제가 된다. 유유가 맡은 전장과 부장들이 달려 보낸 승전보를 가르며 남연과 후진을 넘어간다.',
     saveKey: 'yeoljeon-liuyu',
     steps: liuyuSteps,
   },
@@ -1701,8 +1701,8 @@ for (const book of chronicles) {
     installRoutes(book);
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
-    // 25~34묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    // 25~35묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

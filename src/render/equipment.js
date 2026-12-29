@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  baiqi:'frontier', nurhaci:'frontier', huoqubing:'frontier', qijiguang:'frontier', liuyu:'frontier',
   jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
   charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
@@ -43,6 +44,7 @@ const campaigns = {
   garibaldi:'line', samori:'rifle', menelikII:'rifle', tipu:'mysore',
 };
 const labels = {
+  langxian:'가지 달린 대나무 창 낭선',
   scythe:'긴 자루에 날을 세운 전투용 낫',
   lion:'수사자', lioness:'암사자',
   bronze:'청동 날과 가죽 방패', bow:'활과 화살통', chariot:'두 필이 끄는 전차와 활',
@@ -61,6 +63,7 @@ const labels = {
   healer:'구호용 약낭', strategist:'지휘봉과 문서', wild:'야생 코끼리', elephant:'전투 코끼리와 기수',
 };
 const effects = {
+  langxian:'thrust',
   scythe:'slash', lion:'ram',lioness:'slash',
   elephant:'ram', scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
   square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', raft:'arrows', canoe:'arrows', pike:'thrust',
@@ -96,7 +99,7 @@ function arm(book,step,u,group,own,hero) {
     // 한수 범람 때 방덕은 작은 배를 탔다. 적의 선박 분류와 능력치는 저장 그대로 유지한다.
     // 『삼국지』 권18 방덕전 https://zh.wikisource.org/wiki/三國志/卷18
     if(book==='guanyu' && step==='sevenArmies' && !own)return officer==='pangde'?'cutter':'raft';
-    if(['nobunaga','liubei','richard','gyeonhwon','guanyu','zhugeliang','gwanggaeto','gimyusin','tranhungdao','zhuyuanzhang','jayavarman','yuefei'].includes(book)){
+    if(['nobunaga','liubei','richard','gyeonhwon','guanyu','zhugeliang','gwanggaeto','gimyusin','tranhungdao','zhuyuanzhang','jayavarman','yuefei','liuyu'].includes(book)){
       if(type==='strategist')return 'commandShip';
       if(type==='healer')return 'aidShip';
       if(book==='nobunaga')return type==='atake'?'atake':'seki';
@@ -124,6 +127,20 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
+  // 후대 진시황릉의 쇠뇌 출토는 병장기의 표본이다. 전국의 모든 궁병에게 같은 무기를 주지 않는다.
+  // https://archaeology.org/news/2015/03/20/150320-china-qin-crossbow/
+  if(book==='baiqi' && type==='archer' && (own||/쇠뇌|석궁/.test(u.name)))return 'cross';
+  // 한대 쇠뇌 방아쇠. 이광의 활과 강노장군 이저가 지휘한 쇠뇌 부대를 구분한다.
+  // https://www.metmuseum.org/art/collection/search/61048
+  if(book==='huoqubing' && type==='archer' && officer==='liju')return 'cross';
+  if((book==='nurhaci'||book==='qijiguang') && type==='musket')return 'musket';
+  // 『기효신서』 권1·6. 낭선과 장창의 역할을 다른 부대 표본으로 보인다. 실물 소유자 추정은 하지 않는다.
+  // https://zh.wikisource.org/wiki/紀效新書/卷六
+  if(book==='qijiguang' && type==='spear' && own){
+    return ['wuweizhong','qijiguangRelief_wuweizhong'].includes(officer)?'langxian':'pike';
+  }
+  // https://zh.wikisource.org/wiki/資治通鑑/卷118 각월진의 주초석이 가져온 큰 쇠뇌
+  if(book==='liuyu' && step==='crescentMoon' && own && type==='archer')return 'cross';
   if(book==='suvorov'){
     if(type==='spear' && /낫병/.test(u.name))return 'scythe';
     if(type==='cavalry' && /창기병/.test(u.name))return 'lance';
@@ -262,6 +279,17 @@ export function equipment(campaign,step,u,own){
   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
   const label=victory?'기함 빅토리호 · 전열함':
+    book==='baiqi' && weapon==='cross' ? (own?'진군의 쇠뇌':'보행 사수의 쇠뇌') :
+    book==='baiqi' && weapon==='chariot' ? '전국시대의 전차와 활' :
+    book==='nurhaci' && weapon==='fieldGun' ? (step==='ningyuan'?'영원성의 서양 대포':'명군의 화포') :
+    book==='nurhaci' && weapon==='bow' && u.type==='horsearcher' ? (u.side==='mongol'?'할하 기병의 활':'여진 기병의 활') :
+    book==='huoqubing' && weapon==='cross' ? '강노장군 부대의 쇠뇌' :
+    book==='huoqubing' && weapon==='bow' && u.side==='hunnu' && u.type==='horsearcher' ? '흉노 기병의 활' :
+    book==='qijiguang' && weapon==='pike' ? '명군의 장창' :
+    book==='qijiguang' && weapon==='musket' && own ? '화승을 붙여 쏘는 조총' :
+    book==='liuyu' && weapon==='cross' ? '각월진에 보낸 큰 쇠뇌' :
+    book==='liuyu' && weapon==='towerShip' ? '높은 갑판을 갖춘 군선' :
+    book==='liuyu' && own && weapon==='sword' && step==='haiyanSortie' ? '결사대의 짧은 칼' :
     book==='jayavarman' && weapon==='cutter' ? '노를 나란히 젓는 긴 군선' :
     book==='jayavarman' && weapon==='elephant' ? '코끼리와 등 위의 전사' :
     book==='shapur' && own && weapon==='horse' ? '사산 기병의 긴 창' :

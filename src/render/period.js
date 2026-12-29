@@ -67,6 +67,10 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='nurhaci' ? ({mongol:'genghis',daming:'qijiguang',jurchen:weapon==='musket'?'qijiguang':'nurhaci'}[side]??'nurhaci') :
+    book==='huoqubing' ? (side==='hunnu'?'weiqing':'huoqubing') :
+    book==='qijiguang' ? (side==='mongol'?'genghis':'qijiguang') :
+    book==='liuyu' ? ({tuoba:'tuobatao',yan:'murongke'}[side]??'liuyu') :
     book==='shapur' ? (side==='rome'?'trajan':'shapur') :
     book==='yuefei' ? (side==='jin'?'aguda':'yuefei') :
     book==='timur' ? ({steppe:'genghis',jochi:'genghis',india:'babur',hospital:'richard'}[side]??'timur') :
@@ -291,7 +295,52 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   }
   if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
-  if(key==='guanyiwu'||key==='baiqi')dress='bronze';
+  if(key==='guanyiwu')dress='bronze';
+  // 진시황릉 병마용의 작은 갑편을 참고했다. 백기 이후의 표본으로 전국 칠국의 재질·색까지 추정하지 않는다.
+  // https://www.metmuseum.org/perspectives/terracotta-warriors-age-of-empires
+  if(book==='baiqi'){
+    const light=r.type==='archer'||r.type==='horsearcher';
+    dress=light?'cloth':'scale';
+    hat=ally?'cap':'band';
+    if(side==='hanguo'){dress=light?'cloth':'leather';hat='cap';}
+    if(side==='weiguo'){dress=light?'quilt':'scale';hat='band';}
+    if(side==='chuguo'){dress=light?'cloth':'leather';hat='band';}
+    if(side==='zhaoguo'){dress=light?'leather':'scale';hat=light?'cap':'cone';}
+  }
+  // 만주실록 권2의 철갑·솜갑옷과 권6의 총포. 예허에 파견된 명 사수는 여진 쪽에서 싸운다.
+  // https://zh.wikisource.org/wiki/清實錄/滿洲實錄/卷二
+  if(book==='nurhaci'){
+    const gun=weapon==='musket'||weapon==='fieldGun';
+    const heavy=r.type==='cavalry'||r.type==='spear';
+    dress=heavy?'scale':'quilt';hat=heavy?'cone':'cap';
+    if(side==='jurchen'){dress=heavy?'quilt':'leather';hat=heavy?'cap':'band';}
+    if(side==='daming'||gun){dress=gun?'cloth':'scale';hat=gun?'cap':'cone';}
+    if(side==='mongol'){dress='leather';hat='cap';}
+  }
+  // 흉노 열전의 마상 궁술과 한의 기병을 구분한다. 색과 쓰개는 게임에서 알아보는 표식이다.
+  // https://zh.wikisource.org/wiki/史記/卷110
+  if(book==='huoqubing'){
+    dress=ally?(r.type==='archer'?'cloth':'scale'):'leather';
+    hat=ally?(r.type==='cavalry'?'cone':'cap'):(r.type==='horsearcher'?'cap':'band');
+  }
+  // 왜구는 단일한 군복을 가정하지 않는다. 명의 장창수와 낭선수를 무기와 차림으로도 구분했다.
+  if(book==='qijiguang'){
+    dress=['spear','infantry','cavalry'].includes(r.type)?'scale':'cloth';hat=dress==='scale'?'cone':'cap';
+    if(weapon==='langxian'){dress='quilt';hat='cap';}
+    if(side==='wokou'){dress=['spear','infantry'].includes(r.type)?'leather':'cloth';hat='band';}
+    if(side==='haidao'){dress='cloth';hat='wrap';}
+    if(side==='mongol'){dress='leather';hat='cap';}
+  }
+  // 송서 무제기 상. 해염에서는 결사대가 갑옷을 벗고 짧은 병기를 들었다.
+  // https://zh.wikisource.org/wiki/宋書/卷1
+  if(book==='liuyu'){
+    const light=r.type==='archer'||r.type==='horsearcher';
+    dress=light?'cloth':'scale';hat=light?'cap':'cone';
+    if(ally && kit?.chapter==='haiyanSortie' && r.type==='infantry'){dress='cloth';hat='band';}
+    if(side==='wudou'){dress='cloth';hat='wrap';}
+    if(side==='huanchu'){dress=light?'cloth':'leather';hat='cap';}
+    if(side==='tuoba'||side==='yan'){dress=light?'leather':'scale';hat=light?'cap':'cone';}
+  }
   if(key==='alexander' && side==='tribe'){dress='cloth';hat='cap';}
   if(key==='ashurbanipal' && !ally){dress='linen';hat='band';}
   if(r.id==='janissary')hat='wrap';
@@ -622,6 +671,20 @@ export function foot(r,p,d,a,i,m,portrait){
     arm(1,u,v);
     if(spear){
       rod(u-9,v+29,tip,top,3);
+      if(weapon==='langxian'){
+        // 기효신서 권6의 죽지와 끝날. 찌르는 자세에 맞춰 가지도 자루와 함께 기울인다.
+        const dx=tip-u,dy=top-v,len=Math.hypot(dx,dy)||1;
+        line('#89954b',u,v,tip,top,3);
+        for(let n=0;n<4;n++){
+          const k=.23+n*.14,px=u+k*dx,py=v+k*dy;
+          const span=13-n*2;
+          for(const sign of [-1,1]){
+            const tx=px+(9*dx-sign*span*dy)/len,ty=py+(9*dy+sign*span*dx)/len;
+            rod(px,py,tx,ty,2,'#a8a35c');
+            line('#eee0a1',tx-1,ty+1,tx+1,ty-1,2);
+          }
+        }
+      }
       poly(p.native?'#4a3531':metal[1],[tip-6,top+6],[tip+3,top-9],[tip+5,top+6]);
       if(['phalanx','white','javelin'].includes(r.id))line(r.id==='white'?shine:cloth[1],tip,top+8,tip-16,top+4,4);
     }else if(p.native){
@@ -640,7 +703,7 @@ export function foot(r,p,d,a,i,m,portrait){
     }
     const sx=x-18+Math.round((m.guardUp||0)*16),sy=y+28-(m.guardUp||0)*12;
     arm(-1,sx,sy);
-    if(!['pike','scout'].includes(weapon)&&(p.dress!=='coat'||r.type==='shield'))shield(c,sx,sy,p,r.type==='shield'||r.id==='legion');
+    if(!['pike','langxian','scout'].includes(weapon)&&(p.dress!=='coat'||r.type==='shield'))shield(c,sx,sy,p,r.type==='shield'||r.id==='legion');
   }
   return canvas;
 }

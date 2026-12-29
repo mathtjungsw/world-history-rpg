@@ -13,6 +13,18 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계 53~57편에서 보존한 14전
+
+[35묶음](docs/history-group35.md)에서 같은 ID의 이야기로 바꿨다. 예전 저장의 교전은 그대로 이어지며 완독 뒤 옛 지도를 다시 열 수 있다.
+
+|열전|보존한 전투 ID|구분한 내용|
+|---|---|---|
+|[백기](docs/baiqi.md)|wanForge · longCanal · yilingFire · jinglingMarsh · reliefRoad|완의 지휘관, 수로 습격, 이릉의 불과 경릉까지의 진격, 하내에서 진왕이 맡은 동원|
+|[누르하치](docs/nurhaci.md)|kalka|홍타이지가 추격한 선봉과 뒤늦게 합류한 본대|
+|[곽거병](docs/huoqubing.md)|goldenIdol · junqiFord · juyanLake · twoKings|금인 획득, 균기와 거연 통과, 조파노의 전공|
+|[척계광](docs/qijiguang.md)|xinheFort · peachPass|신하소 구원과 도림 지휘 여부|
+|[유유](docs/liuyu.md)|jumieWater · xiangyangChase|맹용부의 선봉과 왕진악 등의 추격|
+
 ## 4단계 49~52편에서 보존한 12전
 
 [분리 내역](docs/history-group34.md) · 본편의 같은 ID에서는 관련 기록과 대화를 읽고, 완독 뒤 재현에서 옛 전장을 고를 수 있다. 구판에서 싸우고 있던 중이면 그대로 이어갈 수 있다.

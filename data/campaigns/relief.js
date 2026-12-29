@@ -8,6 +8,38 @@ const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
+  ['baiqi','백기','qinguo',[
+    ['관중 부장','renbi',standIn],['객장','simacuo',only('yuanAgain')],['정찰 장교','weiSili',standIn],
+    ['전차 지휘관','mengwu',standIn],['서부 장교','zhangtang',standIn],['촉군 길잡이','zhangruo',standIn],
+    ['위 전선 부장','huyangQin',except('twoTowns')],['함곡관 교위','mengao',standIn],
+    ['전군 지휘관','wangheQin',except('xingWall taihangRoad yewangSurrender')],['선발대장','wanglingQin',standIn],['북로 장교','simageng',standIn]
+  ]],
+  ['nurhaci','누르하치','manju',[
+    ['군중 서기','gongzhenglu',standIn],['산길 의원','ginsengHealer',standIn],['장계 서기','erdeni',standIn],
+    ['문서 담당관','fanwencheng',standIn],['화포 부장','liyongfang',standIn],['몽골 기병장','unege',standIn],
+    ['근위 기병장','yotoM',standIn],['선봉 장교','cuyen',only('hoifa')]
+  ]],
+  ['huoqubing','곽거병','han',[
+    ['행군 참모','zhangqian',standIn],
+    ['돌격 기수','mengyi',standIn],['호위 교위','gaobushi',only('qilianSlope ludePlain')],
+    ['선봉 교위','puduo',only('qilianSlope ludePlain')],['궁기병장','xuziwei',only('zhangquCatch bijuqiFight hqLeft drumAndFlag gongluRiver leftWiseKing')],
+    ['선발 장교','zhaoponu',except('hqRanks eightHundred hunyeCamp')]
+  ]],
+  ['qijiguang','척계광','daming',[
+    ['연해 부장','yudayou',only('qiLongshan qiJinyun qiYanmen cenHarbor oneMonth pinghaiVan pinghaiNest qiMeiling wupingHall')],['수비 교위','lutang',only('qiRock')],
+    ['공방 감독','wuchengqi',standIn],['행군 참모','tanlun',only('qiYanmen geBay pinghaiVan pinghaiNest stoneHorse eightTowers threeNests')],
+    ['우초 부장','chendacheng',only('flowerStreet gualingRiver longSand')],['선봉 대장','dingbangyan',only('flowerStreet gualingRiver pineBranch oneLane baishuiyang longSand')],
+    ['산길 초관','hushouren',only('horseNose fishBridge eightTowers')],['돌격 부장','zhangyuanxun',only('caipiRidge')],['정찰 장교','lounan',only('wisteriaPass longSand')],
+    ['중군 장교','chenhao',only('flowerStreet pinghaiVan pinghaiNest threeNests wangcangPing')],['선발대장','zhaodahe',only('pineBranch oneLane baishuiyang longSand')],
+    ['병비관','tangyaochen',only('pineBranch oneLane baishuiyang')],['호위 부장','wuweizhong',only('oneLane')],['전위 교위','wangrulong',only('horseNose eightTowers threeNests wangcangPing')],
+    ['좌군 장교','zhujiulong',only('pinghaiVan pinghaiNest eightTowers')],['중군 부장','dingmao',only('pinghaiVan pinghaiNest eightTowers')],['좌초 지휘관','liuxian',only('pinghaiVan pinghaiNest')],
+    ['감군','wangdaokun',only('horseNose stoneHorse eightTowers threeNests wangcangPing caipiRidge')],['추격대장','lichaoM',only('threeNests qiFuning yongningChase')],
+    ['우군 부장','gengzongyuan',only('wangcangPing')],['대오 장교','jinke',standIn],['수군 장교','fuyingjia',standIn],['변장','shichen',standIn],['기병 장교','luoduan',standIn],['장성 수비장','qijimei',standIn]
+  ]],
+  ['liuyu','유유','beifu',[
+    ['경구 기병장','liujingxuan',except('lyShibu lyDongyang dongyangHills yongjiaRiver jinanSea')],
+    ['동정 장교','wangzhene',except('linquWagons linquCity')]
+  ]],
   ['jayavarman','자야바르만 7세','khmer',[
     ['선봉대장','srindra',standIn],['왕실 기병장','princeIn',standIn],['의관','jayakirti',standIn],
     ['호위대장','nripasimha',standIn],['참모','jayamangala',standIn],['행군 장교','indraLavo',standIn],

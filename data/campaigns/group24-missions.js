@@ -29,7 +29,7 @@ const details={
   yiSally:[[5,5],[5,6]],yiHwajun:[[6,2],[7,2]],yiSeopyeong:[[6,6],[7,6]],yiJeoryeong:[[4,2],[5,2]],
   yiRescue:[[4,3],[4,4]],yiDay:[[6,2],[6,3]],yiJangdo:[[6,6],[7,6]],yiMyo:[[4,6],[5,6]]
 };
-const starts=[[1,4],[2,4],[1,3],[1,5],[2,3],[2,5],[1,2],[1,6],[2,2]];
+const starts=[[1,4],[2,4],[1,3],[1,5],[2,3],[2,5],[1,2],[1,6],[2,2],[2,6]];
 const leaders={liubang:'유방',xiangyu:'항우',hannibal:'한니발',yisunsin:'이순신'};
 
 function prepareField(id,title,{map,task,enemy,leader,order},template,variant={}) {

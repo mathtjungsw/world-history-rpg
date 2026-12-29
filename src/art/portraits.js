@@ -7,7 +7,7 @@ import { ALEXANDER } from './portraits-alexander.js';
 import { CAESAR } from './portraits-caesar.js';
 import { CAOCAO } from './portraits-caocao.js';
 import { NAPOLEON } from './portraits-napoleon.js';
-import { TANG } from './portraits-tang.js';
+import { TANG, scroll } from './portraits-tang.js';
 import { CHUHAN } from './portraits-chuhan.js';
 import { GORYEO } from './portraits-goryeo.js';
 import { JOSEON } from './portraits-joseon.js';
@@ -15,7 +15,7 @@ import { MONGOL } from './portraits-mongol.js';
 import { ROME } from './portraits-rome.js';
 import { JEANNE } from './portraits-jeanne.js';
 import { NOBUNAGA } from './portraits-nobunaga.js';
-import { WANGGEON } from './portraits-wanggeon.js';
+import { WANGGEON, brush } from './portraits-wanggeon.js';
 import { WASHINGTON } from './portraits-washington.js';
 import { WELLINGTON } from './portraits-wellington.js';
 import { LIUBEI } from './portraits-liubei.js';
@@ -24,7 +24,7 @@ import { SCIPIO } from './portraits-scipio.js';
 import { GYEONHWON } from './portraits-gyeonhwon.js';
 import { GUANYU } from './portraits-guanyu.js';
 import { ZHUGELIANG } from './portraits-zhugeliang.js';
-import { HANXIN } from './portraits-hanxin.js';
+import { HANXIN, slips, map as campaignMap } from './portraits-hanxin.js';
 import { GIMYUSIN } from './portraits-gimyusin.js';
 import { GYEBAEK } from './portraits-gyebaek.js';
 import { EULJI } from './portraits-eulji.js';
@@ -39,7 +39,7 @@ import { HIDEYOSHI } from './portraits-hideyoshi.js';
 import { NELSON } from './portraits-nelson.js';
 import { THUTMOSE } from './portraits-thutmose.js';
 import { LAKSHMIBAI } from './portraits-lakshmibai.js';
-import { GUANYIWU } from './portraits-guanyiwu.js';
+import { GUANYIWU, deep, lacquer, bronze, coiffure } from './portraits-guanyiwu.js';
 import { CYRUS } from './portraits-cyrus.js';
 import { CHANDRAGUPTA } from './portraits-chandragupta.js';
 import { CHARLEMAGNE } from './portraits-charlemagne.js';
@@ -85,10 +85,10 @@ import { SHAPUR } from './portraits-shapur.js';
 import { YUEFEI } from './portraits-yuefei.js';
 import { SUVOROV } from './portraits-suvorov.js';
 import { BAIQI } from './portraits-baiqi.js';
-import { NURHACI } from './portraits-nurhaci.js';
-import { HUOQUBING } from './portraits-huoqubing.js';
-import { QIJIGUANG } from './portraits-qijiguang.js';
-import { LIUYU } from './portraits-liuyu.js';
+import { NURHACI, winged2, kettle, felt, brigandine, gun, cannon } from './portraits-nurhaci.js';
+import { HUOQUBING, iron as hanHelmet, chisel } from './portraits-huoqubing.js';
+import { QIJIGUANG, banded, abacus } from './portraits-qijiguang.js';
+import { LIUYU, paired, dome, reins, longSword, herbs } from './portraits-liuyu.js';
 import { GUOZIYI } from './portraits-guoziyi.js';
 import { LIYUANHAO } from './portraits-liyuanhao.js';
 import { AGUDA } from './portraits-aguda.js';
@@ -972,6 +972,40 @@ const originalFaces={
   jiangwei:55, choiyeong:59, zhangliao:63, gimchunchu:67, simayi:71, luxun:75, zhaoyun:79,
   zhangfei:83, lvbu:87, weiqing:90, shingen:94, lijingTang:97, pompey:101,
 };
+// 대역도 소속 열전의 옷과 장비를 유지한다. 도감에서 같은 배경을 씌워도 역할을 알아볼 수 있게 한다.
+function reliefGear(book,name,i){
+  const base={baiqi:INK.qinguo,nurhaci:INK.manju,huoqubing:INK.han,qijiguang:INK.daming,liuyu:INK.beifu}[book];
+  const cloth=[base,INK.night,INK.leather,INK.jujube,INK.water][i%5];
+  const trim=[INK.bronze,INK.silver,INK.rome][i%3];
+  const steel=i%2?INK.iron:INK.steel;
+  if(book==='baiqi'){
+    const advisor=/객장|길잡이/.test(name);
+    return {wear:advisor?deep(cloth,INK.qinguo):lacquer(i%2?INK.qinguo:INK.leather,trim),
+      hat:advisor||i%3===0?coiffure(cloth,trim):bronze(i%2?INK.rome:INK.qinguo),
+      over:advisor?campaignMap:/정찰/.test(name)?portraitBow:/전차/.test(name)?reins:i%3===0?slips:longSword};
+  }
+  if(book==='huoqubing'){
+    if(/참모/.test(name))return {wear:deep(INK.night,base),hat:headcloth(base),over:slips};
+    return {wear:lacquer(steel,trim),hat:hanHelmet(steel,i%2?INK.rome:base),
+      over:/궁기/.test(name)?portraitBow:i%2?reins:longSword};
+  }
+  if(book==='liuyu'){
+    const mounted=/기병/.test(name);
+    return {wear:paired(steel,base),hat:mounted?dome(steel,base):headcloth(INK.night),over:mounted?portraitBow:campaignMap};
+  }
+  if(book==='nurhaci'){
+    if(/서기|담당관|의원/.test(name))return {wear:deep(cloth,base),hat:i%2?felt:headcloth(cloth),
+      over:/의원/.test(name)?herbs:/군중/.test(name)?brush:/장계/.test(name)?scroll:campaignMap};
+    return {wear:brigandine(base,trim),hat:i%2?kettle(steel,cloth):winged2(steel,trim),
+      over:/화포/.test(name)?cannon:/몽골/.test(name)?portraitBow:i%2?longSword:reins};
+  }
+  if(/공방|참모|병비관|감군/.test(name))return {
+    wear:deep(cloth,base),hat:/공방/.test(name)?banded(cloth):headcloth(INK.black),
+    over:/공방/.test(name)?chisel:/병비관/.test(name)?abacus:/참모/.test(name)?campaignMap:scroll};
+  return {wear:brigandine(i%2?base:cloth,trim),
+    hat:/산길|정찰|수군/.test(name)?banded(cloth):i%3?kettle(steel,cloth):winged2(steel,trim),
+    over:/기병/.test(name)?reins:/대오|장성|중군 부장/.test(name)?gun:[longSword,portraitBow,campaignMap][i%3]};
+}
 const nextFace=new Map();
 for (const {id,book,side,name} of relief) {
   const i=nextFace.get(book)??originalFaces[book]??0;
@@ -979,7 +1013,11 @@ for (const {id,book,side,name} of relief) {
   const face={frame:[18+i%5,72+i%4,10+i%6],open:3+i%3,brow:.35+(i%9)*.1,nose:10+i%5};
   const scholar = name.endsWith('참모') || id==='ashurbanipalRelief_adadShum';
   const metal = side === 'pompey' ? INK.bronze : INK.steel;
-  if(book==='jayavarman'){
+  if(['baiqi','nurhaci','huoqubing','qijiguang','liuyu'].includes(book)){
+    ALL[id]=campaignPerson({...face,skin:[INK.tan,INK.skin,INK.pale][i%3],thick:2+i%3,
+      mouth:i%4===1?'smile':'calm',lip:1+i%5,chin:i%3===1?4+i%7:null,beard:i%3===2?3+i%6:null,
+      ...reliefGear(book,name,i)});
+  }else if(book==='jayavarman'){
     ALL[id]=campaignPerson({...face,skin:INK.tan,wear:khmerJacket(INK.khmer),
       hat:i%2?khmerKnot():both(cropHair(),khmerSash(INK.khmer))});
   }else if(book==='shapur'){

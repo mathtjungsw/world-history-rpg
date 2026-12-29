@@ -44,6 +44,7 @@ export const liguangEnd = [
       { text: '아무 말도 하지 못한다.', reply: [X('ligan', '…괜찮습니다. 장군은 거짓말을 못 하시는군요.')] },
     ],
   }),
+  X(null, '멀리서 돌아온 이감의 북은 아버지가 돌아오지 않은 집에 남았다.'),
 ];
 
 export const emptyGate = [
@@ -56,6 +57,7 @@ export const emptyGate = [
       { text: '참새 옆에 말없이 앉는다.', reply: [X('weiqing', '…그래, 가끔 와서 이렇게 앉았다 가거라. 여기서는 아무도 너에게 이기라고 하지 않으니.')] },
     ],
   }),
+  X(null, '수레가 많아진 쪽 대문 안에서 곽거병은 익숙한 얼굴들을 하나씩 알아보았다.'),
 ];
 
 export const ganquanDeer = [
@@ -70,6 +72,7 @@ export const ganquanDeer = [
       { text: '활을 내려놓고 다시 들지 않는다.', reply: [X('renan', '늦었습니다. 그래도 내려놓는 편이 낫겠지요.')] },
     ],
   }),
+  X(null, '이감이 빼앗은 북은 오래 울렸지만 사냥터에서 날아간 화살은 소리가 짧았다.'),
 ];
 
 export const oneMemorial = [

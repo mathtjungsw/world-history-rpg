@@ -23,7 +23,7 @@ export const cenHarbor = fight('잠항의 왼쪽 길', 'wokou', `
   ],
 });
 
-// 여름, 기한 안에 이기지 못하면 서울로 끌려간다. 적의 물길 앞에 진을 쳤다.
+// 가을, 기한 안에 이기지 못하면 서울로 끌려간다. 적의 물길 앞에 진을 쳤다.
 export const oneMonth = fight('기한 한 달', 'wokou', `
   mmmm....mmmm
   mm..cccc..mm
@@ -87,8 +87,8 @@ export const dragonHill = fight('용산의 두령들', 'wokou', `
   size: [5, 7], spots: [[1, 4], [2, 5], [2, 3], [1, 6], [0, 5], [2, 6]], choose: TAI,
   win: 'longshanFirst longshanSecond longshanThird',
   turns: [
-    [1, [], M(null, '척계광이 급히 영해로 달려가 도저를 막고, 용산에서 이겨 안문령까지 쫓았다.'), G('앞에서 칼을 흔드는 셋이 우두머리다. 저 셋이 쓰러지면 나머지는 돌아선다.')],
-    [4, [come('archer-1', 'archer-2')], X('longshanFirst', '활을 든 저 장수를 쏘아라! 저자 하나 때문에 다들 버티고 서 있다!')],
-    [7, [startle('wokou'), weaken(0.86, 'longshanFirst', 'longshanSecond', 'longshanThird')], X('qijiguang', '활을 다오. …됐다. 이제 북을 쳐라.')],
+    [1, [], M(null, '척계광이 급히 영해로 달려가 도저를 막고, 용산에서 이겨 안문령까지 쫓았다.'), G('고가루에선 한 사람의 활을 바라봤다. 오늘은 세 무리가 함께 돌아서게 우리가 직접 양옆을 누른다.')],
+    [4, [come('archer-1', 'archer-2')], X('longshanFirst', '바깥쪽으로 길을 열어라! 저들이 양쪽으로 벌어지고 있다!')],
+    [7, [startle('wokou'), weaken(0.86, 'longshanFirst', 'longshanSecond', 'longshanThird')], X('qijiguang', '다 모였느냐? 그럼 북을 쳐라. 나란히 나간다.')],
   ],
 });
