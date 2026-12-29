@@ -15,6 +15,7 @@ export const nobodyStood = [
       { text: '“사실은 나도 좀 후회돼.”', reply: [adapted('laelius', '그 말은 나한테만 해. 그리고 배에서는 내 옆자리에 앉아.')] },
     ],
   }),
+  adapted(null, '들판에서 집까지 걸음을 옮기는 동안 라일리우스는 몇 번이고 친구를 불러 봤다. 마지막에는 이름 대신 “사령관”이라고 불렀다.'),
 ];
 
 export const templeHour = [
@@ -26,6 +27,7 @@ export const templeHour = [
       { text: '“그건 비밀이야.”', reply: [adapted('laelius', '그 얼굴이 문제야. 진짜 같잖아.')] },
     ],
   }),
+  adapted(null, '신전에서 나온 두 사람은 한참을 말없이 걸었다. 라일리우스가 먼저 입을 열었다. “그럼 배를 몇 척 가져갈지는 둘이서 정해도 되겠군.”'),
 ];
 
 export const fishermen = [
@@ -77,7 +79,7 @@ export const alluciusGift = [
 ];
 
 export const drillDays = [
-  P(10)(null, '도시에 머무는 동안 스키피오는 닷새를 한 바퀴로 훈련을 정했다. 첫날은 무장하고 서른 스타디온을 달리고, 둘째 날은 무기를 닦고, 셋째 날은 쉬고, 넷째 날은 가죽을 씌운 나무칼로 겨루었다. 닷새째에는 다시 달렸다.', S('drillYard')),
+  P(10)(null, '도시에 머무는 동안 스키피오는 훈련과 휴식을 번갈아 넣었다. 첫날은 무장하고 서른 스타디온을 달리고, 둘째 날은 무기를 닦고, 셋째 날은 쉬고, 넷째 날은 가죽을 씌운 나무칼로 겨루었다. 닷새째에는 다시 달렸다.', S('drillYard')),
   P(10)(null, '그는 대장간과 배 짓는 곳을 날마다 돌았다. 온 도시가 전쟁의 일터 같았다고 폴리비오스는 적었다.'),
   adapted('digitius', '장군님, 셋째 날 말입니다. 쉬는 날에도 쉬는 연습을 해야 합니까?', {
     choices: [
@@ -85,6 +87,7 @@ export const drillDays = [
       { text: '“넷째 날에 나와 겨뤄 보겠나?”', reply: [adapted('digitius', '……장군님, 저는 갑자기 셋째 날이 아주 좋아졌습니다.')] },
     ],
   }),
+  adapted(null, '셋째 날 디기티우스는 해가 중천에 오르도록 잤다. 눈을 떴을 때 머리맡에는 나무칼 두 자루가 가지런히 놓여 있었다.'),
 ];
 
 export const notKing = [
@@ -146,6 +149,7 @@ export const nightMeeting = [
       { text: '“아프리카에서 다시 만납시다.”', reply: [adapted('masinissa', '제가 먼저 가서 기다리겠습니다. 왕으로 기다릴지 도둑으로 기다릴지는, 저도 모르겠습니다.')] },
     ],
   }),
+  adapted(null, '두 사람은 나란히 걷다가 서로 다른 쪽에서 기다리던 말에 올랐다. 발굽 소리가 멀어지고 나서야 횃불을 다시 켰다.'),
 ];
 
 export const mercyTwice = [

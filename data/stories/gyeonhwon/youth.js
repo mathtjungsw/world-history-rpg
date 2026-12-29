@@ -1,6 +1,6 @@
 import { adapted, record } from '../lines.js';
 
-// 태어난 해부터 912년까지. 『삼국사기』 견훤전과 신라본기, 『삼국유사』, 『고려사』를 따른다.
+// 태어난 해부터 909년까지. 『삼국사기』 견훤전과 신라본기, 『삼국유사』, 『고려사』를 따른다.
 const samguk = (by, text, more) => record('삼국사기', by, text, more);
 const yusa = (by, text, more) => record('삼국유사', by, text, more);
 const reign = (by, text, more) => record('고려사 태조세가', by, text, more);
@@ -106,13 +106,13 @@ export const geumseongTurns = [
 ];
 
 export const smallBoat = [
-  reign(null, '912년. 덕진포에서 배가 불타고, 빠져 죽은 군사가 절반이 넘었다. 5백여 명의 머리가 베였다. 견훤은 작은 배를 타고 달아났다.', { scene: 'burnedShore' }),
+  reign(null, '909년 무렵. 왕건이 놓은 불에 타거나 물에 빠진 이가 절반이 넘었다. 베이거나 사로잡힌 군사가 오백여 명이었다. 견훤은 작은 배를 타고 달아났다.', { scene: 'burnedShore' }),
   adapted('neungae', '형님, 옷이 다 젖었습니다. 이거라도 걸치시지요.', {
     choices: [
       { text: '“살아남은 배가 몇 척이냐?”', reply: [adapted('neungae', '세다가 그만두었습니다. 내일 다시 세지요. 내일은 더 올지도 모르니까요.')] },
       { text: '“바람이 그자 편이었다.”', reply: [adapted('neungae', '바람을 기다린 것이겠지요. 우리는 기다리지 않았고요.')] },
     ],
   }),
-  adapted('gyeonhwon', '나는 마흔여섯이고 저쪽은 서른여섯이다. 십 년을 더 산 사람이 바람 하나를 못 보았다.'),
+  adapted('gyeonhwon', '바닷가에 처음 선 것이 언제였더라. 저 사람보다 십 년을 더 살고도 바람 하나를 못 보았다.'),
   reign(null, '이 싸움으로 삼한 땅의 절반 넘게를 궁예가 차지했다고 『고려사』는 적었다.'),
 ];

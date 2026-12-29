@@ -288,7 +288,7 @@ export const sonsCamp = fight('아들의 진영', 'hubaekje', same(jungunMap), {
   win: 'singeom',
   turns: [
     [1, [], T(null, '왕건이 효봉 들에게 신검이 있는 곳을 물었다. “중군에 있습니다.” 왕건은 대장군 공훤에게 중군을 곧장 치게 했다.'),
-      G('gonghwon')('상보, 제가 앞에 서겠습니다. 옛날에는 가은에서 서로 마주 보고 싸웠지요.')],
+      G('gonghwon')('상보, 제가 중군을 치겠습니다. 왼쪽 기병과 함께 나아가 주십시오.')],
     [4, [come('cavalry-1', 'cavalry-2')], X('singeom', '아버지……. 제 얼굴을 보러 오셨습니까, 목을 가지러 오셨습니까.')],
     [6, [startle('hubaekje'), weaken(0.9, 'heungang', 'budal', 'sodal', 'ubong')], T(null, '삼군이 함께 나아가 치니 백제군이 크게 무너졌다. 창끝을 돌려 저희끼리 치기까지 했다.')],
     [9, [come('singeom')], X('gyeonhwon', '……')],

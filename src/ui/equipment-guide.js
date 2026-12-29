@@ -22,6 +22,38 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group,weapons){
+  // 폴리비오스 『역사』 6.23 로마 보병의 긴 방패와 검 https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/6*.html#23
+  if(campaign==='scipio'){
+    if(sea)return '뱃머리의 충각을 내밀고 다가오는 삼단노선과 갑판에서 돌을 날리는 오단노선을 구분했어요. 배에 탄 장수는 배의 사거리를 사용해요.';
+    if(weapons.has('sling'))return '돌을 끈으로 휘둘러 날리는 발레아레스 투석병을 찾아보세요. 짧은 창을 던지는 누미디아 기병과 달리 걸어서 이동해요.';
+    if(weapons.has('elephant'))return chapter==='zama'
+      ? '스키피오는 코끼리가 통과할 길을 남겨 뒀어요. 말과 달리 넓은 등을 가진 코끼리와 로마 보병의 방패를 살펴보세요.'
+      : '기수를 태운 코끼리와 양옆에서 움직이는 기병이 있어요. 로마 보병이 받을 공격 범위를 먼저 살펴보세요.';
+    return weapons.has('javelin')?'짧은 창을 던지는 병사를 게임에서는 궁병이나 궁기병으로 분류해요. 이동한 뒤 던질 수 있는 거리는 병종에 따라 달라요.'
+      :'길쭉한 방패를 든 로마 보병이 앞을 맡아요. 검이나 창이 닿는 곳과 말을 타고 돌아갈 수 있는 길을 살펴보세요.';
+  }
+  if(campaign==='gyeonhwon'){
+    if(sea)return '큰 군선은 누선으로, 노를 저어 움직이는 작은 배는 쾌선으로 그렸어요. 두 선박의 사거리와 물길에서 움직일 수 있는 칸을 비교해 보세요.';
+    if(chapter==='sonsCamp')return '견훤은 이제 고려군의 왼쪽 기병을 지휘해요. 창을 든 기병의 진영과 상대편에 선 신검의 이름을 확인하세요.';
+    return '활과 화살통을 멘 궁병과 창을 앞세운 기병이 함께 움직여요. 성문을 지날 때는 뒤에서 활을 쏠 수 있는 자리를 남겨 보세요.';
+  }
+  if(campaign==='vercingetorix' && chapter==='fabiusCamp')return '진영을 지킨 로마군은 성벽에서 무거운 화살과 돌을 날렸어요. 이 재현에서는 발사 장치를 작은 쇠뇌로 줄여 그렸어요.';
+  if(campaign==='vercingetorix')return weapons.has('javelin')
+    ? '로마 투창병은 짧은 창을 들고, 갈리아 궁수는 화살통을 메고 있어요. 게임에서는 둘 다 궁병의 사거리를 사용해요.'
+    : '갈리아의 둥근 방패와 로마 군단병의 긴 방패를 구분해 보세요. 공격 범위와 이동 거리는 게임 병종을 따릅니다.';
+  if(campaign==='guanyu'){
+    if(chapter==='sevenArmies')return '관우는 큰 배를 몰고 왔고 방덕은 작은 배에 올랐어요. 물에 갇힌 병사는 뗏목으로 표현했어요. 적군의 병종은 기존 선박의 규칙을 따릅니다.';
+    if(sea)return '누선에는 궁수가 높은 갑판에 서 있어요. 물살을 타고 움직이는 쾌선과 사거리를 비교해 보세요.';
+    if(chapter==='gyBaimaRide'||chapter==='baimaYan')return '관우가 장료와 함께 조조군 선봉에 섰어요. 장병도는 게임 속 관우를 알아보도록 그린 무기예요. 기록은 안량을 찌른 무기의 이름을 밝히지 않아요.';
+    return '관우의 긴 칼과 기병이 든 창을 살펴보세요. 말에 타도 숲이나 여울로 들어갈 때는 이동할 수 있는 칸이 달라져요.';
+  }
+  if(campaign==='zhugeliang'){
+    if(sea)return '이 재현에서는 지휘 부채를 든 제갈량이 지휘선에 타요. 장수의 병종과 배에 올라 달라진 역할을 함께 확인하세요.';
+    if(weapons.has('elephant'))return '소설에서 온 남중의 동물 부대를 그린 재현이에요. 실제로 제갈량이 이 코끼리 부대와 싸웠다는 뜻은 아니에요.';
+    // 『삼국지』 권35 제갈량전 주석에 실린 『한진춘추』 https://zh.wikisource.org/wiki/三國志/卷35
+    if(chapter==='luchengHills')return '『한진춘추』는 촉군이 위군에게서 각노라는 쇠뇌를 빼앗았다고 전해요. 이 전장에서는 가로로 활대를 얹고 방아쇠를 당기는 병사로 표현했어요.';
+    return '제갈량은 학자의 옷차림에 지휘 부채를 들고 있어요. 책략을 쓸 위치와 앞을 지켜 줄 보병이 닿을 곳을 함께 살펴보세요.';
+  }
   if(campaign==='nobunaga')return sea
     ? '덩치 큰 안택선과 날렵한 세키부네가 물길을 두고 싸워요. 강어귀를 막으려면 어느 쪽이 먼저 닿을지 이동 범위를 살펴보세요.'
     : weapons.has('musket')?'화승식 철포는 불붙은 심지로 화약에 불을 붙여요. 총을 쏘는 병사와 앞을 지키는 창병의 사거리를 비교해 보세요.'

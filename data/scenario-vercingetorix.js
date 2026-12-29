@@ -1,3 +1,5 @@
+import { mission, prepareMissions } from './campaigns/group28-missions.js';
+import { adapted } from './stories/lines.js';
 import { at, built } from './battles/army.js';
 import { lastDay, midnightHorn, plainRiders, reliefArrives, roadToAlesia, steepWall, threeColumns, wallBuilders } from './battles/vercingetorix/alesia.js';
 import { dailyRiders, fabiusCamp, gergoviaWall, tenthLegion, whiteHill } from './battles/vercingetorix/gergovia.js';
@@ -28,9 +30,19 @@ export const steps = built('classic', [
   { id: 'emptyHilltop', name: '투구를 쓴 짐꾼들', lines: emptyHilltop },
   { id: 'gergoviaWall', name: '게르고비아의 성벽', battle: at(gergoviaWall, 17, 17.25) },
   { id: 'tenthLegion', name: '언덕 아래의 제10군단', battle: at(tenthLegion, 19, 15.75, 'arvernianDruid gaulArcher critognatus lucterius cotuatus vercassivellaunus teutomatus avaricumSurvivor') },
+  ...mission('vgRefusal','다시 펼쳐진 전열','tenthLegion','plain','hold','로마군','로마 정찰대',[
+    adapted(null,'카이사르가 이튿날 다시 군단을 늘어세웠다. 성 아래의 기병들 사이로 흙먼지가 한 줄 일었다.',{scene:'mountainPass'}),
+    adapted('gaulArcher','저들이 언덕을 오르던 날에는 한발 늦을까 뛰어 내려왔습니다. 오늘은 왜 기다립니까?'),
+    adapted('vercingetorix','발밑을 보게. 어제 저들이 그토록 힘들게 올라온 길을 우리가 왜 내려가야 하나?'),
+  ],'들판에 나온 기병을 견제하고 언덕을 지켜라.'),
   { id: 'whyNotDown', name: '내려가지 않은 까닭', lines: whyNotDown },
   { id: 'bibracteVote', name: '비브락테의 한목소리', lines: bibracteVote },
   { id: 'threeColumns', name: '두 번 뚫겠다는 맹세', battle: at(threeColumns, 20, 19.75, 'arvernianDruid critognatus eporedorix avaricumSurvivor gaulArcher vercassivellaunus teutomatus lucterius litaviccus viridomarus') },
+  ...mission('vgBank','강가에 남은 보병','threeColumns','river','hold','로마군','게르만 기병대',[
+    adapted(null,'기병들이 앞뒤로 로마군을 에워쌌다. 강가의 보병들 눈에는 언덕 위의 말들이 한 줌 검은 점으로 보였다.',{scene:'brokenBridge'}),
+    adapted('gaulArcher','언덕을 내려오는 말들이 보입니다. 우리 기병이 아닙니다!'),
+    adapted('vercingetorix','그 뒤에 우리 사람들이 쫓겨 오고 있다. 물을 등진 채 길을 열어 줘라.'),
+  ],'흩어지는 기병을 받아 내며 강변을 지켜라.'),
   { id: 'roadToAlesia', name: '알레시아로 가는 길', battle: at(roadToAlesia, 22, 24, 'arvernianDruid gaulArcher vercassivellaunus eporedorix avaricumSurvivor teutomatus lucterius litaviccus viridomarus') },
   { id: 'plainRiders', name: '성문을 닫아라', battle: at(plainRiders, 24, 23.75, 'arvernianDruid vercassivellaunus critognatus teutomatus avaricumSurvivor gaulArcher litaviccus viridomarus eporedorix') },
   { id: 'secondWatch', name: '말없이 떠난 기병', lines: secondWatch },
@@ -40,9 +52,20 @@ export const steps = built('classic', [
   { id: 'reliefArrives', name: '들판을 메운 기병', battle: at(reliefArrives, 29, 28.25, 'viridomarus eporedorixYoung lucterius arvernianDruid mandubianChief vercassivellaunus sedulius gaulArcher critognatus avaricumSurvivor teutomatus') },
   { id: 'midnightHorn', name: '한밤의 나팔', battle: at(midnightHorn, 31, 31, 'viridomarus vercassivellaunus arvernianDruid avaricumSurvivor mandubianChief sedulius eporedorixYoung lucterius gaulArcher critognatus teutomatus') },
   { id: 'northCamp', name: '산 뒤에 숨은 육만', lines: northCamp },
+  ...mission('vgFlat','들판 쪽의 깊은 도랑','steepWall','plain','pair','로마군','참호 수비대',[
+    adapted(null,'성에서 내려온 사람들이 땅에 길게 뻗은 그림자를 따라갔다. 한낮에도 바닥이 보이지 않는 도랑 앞에 발걸음이 멎었다.',{scene:'alesia'}),
+    adapted('gaulArcher','흙을 가져다 부어도 맞은편 말뚝 끝밖에 안 보입니다.'),
+    adapted('vercingetorix','앞사람을 밀지 마라. 도랑 앞에서 몸을 돌릴 자리부터 만들어라.'),
+  ],'참호 앞의 저지선을 밀어내고 비탈로 길을 내라.'),
   { id: 'steepWall', name: '갈고리로 뜯어낸 벽', battle: at(steepWall, 34, 33.25) },
   { id: 'lastDay', name: '붉은 망토가 보일 때까지', battle: at(lastDay, 36, 34, 'arvernianDruid critognatus avaricumSurvivor mandubianChief teutomatus commius viridomarus eporedorixYoung lucterius gaulArcher') },
+  ...mission('vgBack','성으로 되돌아가는 길','lastDay','gorge','hold','로마군','포위군',[
+    adapted(null,'산 너머 올랐던 먼지가 가라앉았다. 성 안에서 나온 사람들에게 돌아가라는 소리가 넘어왔다. 돌아갈 곳이 남은 사람은 이쪽뿐이었다.',{scene:'alesia'}),
+    adapted('gaulArcher','방금까지 저기서 우리 이름을 부르고 있었는데요.'),
+    adapted('vercingetorix','나도 들었다. 이 길로 올라갈 사람의 이름을 하나라도 더 불러라.'),
+  ],'성으로 물러나는 대열의 뒤를 지켜라.'),
   { id: 'offerMe', name: '나를 내놓겠다', lines: offerMe },
   { id: 'seatedCaesar', name: '앉아 있는 카이사르', lines: seatedCaesar },
   { id: 'sixYears', name: '여섯 해', lines: sixYears },
 ]);
+prepareMissions(steps);

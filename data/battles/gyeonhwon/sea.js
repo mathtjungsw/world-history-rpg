@@ -57,11 +57,11 @@ export const geumseongSiege = fight('금성의 열흘', 'goryeo', same(najuMap),
       G('gyeonhwon')('남쪽 문이 가장 넓다. 문 앞에 나온 군사부터 치고, 안의 활은 성벽 그늘에서 피해라.')],
     [4, [come('infantry-1', 'infantry-2')], X('jonghui', '열흘째다. 배에서 소식이 올 때까지만 버텨라!')],
     [7, [come('cavalry-1', 'cavalry-2')], X('gyeonhwon', '내 땅의 옆구리에 박힌 가시다. 이걸 두고 북쪽을 볼 수는 없다.')],
-    [9, [], S(null, '궁예가 수군을 보내 뒤를 들이치자 견훤은 군사를 이끌고 물러났다. 금성은 끝내 나주라는 새 이름으로 남았다.')],
+    [9, [], S(null, '궁예는 수군을 보내 포위군을 습격하게 했다.')],
   ],
 });
 
-// 912년. 덕진포. 불타는 바다에서 작은 배를 타고 달아났다. 맵은 왕건 편과 같다.
+// 909년 무렵. 덕진포. 불타는 바다에서 작은 배를 타고 달아났다. 맵은 왕건 편과 같다.
 export const burningSea = sail('덕진포, 불타는 바다', 'goryeo', same(deokjinpoMap), {
   name,
   me: [['gyeonhwon', 6, 5], ['neungae', 6, 4]],
@@ -85,7 +85,7 @@ export const daeya916 = fight('두 번째 대야성', 'silla', same(daeryangMap)
   size: [5, 6], spots: [[1, 6], [2, 5], [2, 4], [0, 5]], choose: FOUND,
   win: 'daeyaCaptain',
   turns: [
-    [1, [], S(null, '신덕왕 5년 8월. 견훤이 대야성을 쳤으나 이기지 못했다.'),
+    [1, [], S(null, '신덕왕 5년 8월. 견훤은 대야성과 구사성을 공격했다.'),
       G('chuheojo')('이번에는 성 밖에 나온 장수부터 잡읍시다. 저 사람만 없으면 다음에는 문이 열릴 겁니다.')],
     [4, [come('spear-1', 'infantry-1')], X('daeyaCaptain', '열다섯 해 전에 돌아간 사람이 또 왔구나. 이번에도 돌아가게 해 주마!')],
     [7, [], S(null, '성은 끝내 떨어지지 않았다. 그해 10월 땅이 흔들리고 우레 같은 소리가 났다.')],
@@ -126,8 +126,8 @@ export const gusa = fight('구사의 산성', 'silla', `
   size: [5, 6], spots: [[7, 8], [8, 8], [9, 9], [9, 8]], choose: KING,
   win: 'gusaLord',
   turns: [
-    [1, [], T(null, '견훤이 신라를 침범하여 대량과 구사 두 고을을 빼앗고 진례군까지 이르렀다.'),
-      G('yonggae')('문이 하나뿐인 산성이오. 밖의 군사를 치우고, 문은 튼튼한 장수가 맡읍시다.')],
+    [1, [], T(null, '견훤이 신라의 대량과 구사 두 고을을 공격했다.'),
+      G('yonggae')('먼저 성 밖의 군사를 물립시다. 문을 지날 때는 튼튼한 장수가 앞서시오.')],
     [4, [come('spear-1')], X('gusaLord', '대야성이 하루아침에 무너졌다니, 믿을 수가 없다!')],
     [7, [], X('gyeonhwon', '하루아침이 아니다. 스무 해다.')],
   ],

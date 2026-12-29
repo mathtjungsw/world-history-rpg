@@ -39,7 +39,7 @@ export const emptySeats = [
     ],
   }),
   adapted('gyeonhwon', '예순여덟이다. 내가 데려온 사람보다 나를 떠난 사람이 많구나.'),
-  adapted(null, '이 게임에서는 떠난 사람들을 이 뒤의 백제 싸움에 부르지 않는다.'),
+  adapted(null, '장수들의 자리를 거두라는 분부가 없었다. 시종은 저녁에도 빈자리마다 물그릇을 놓았다.'),
 ];
 
 export const northWord = [
@@ -113,7 +113,7 @@ export const southPalace = [
       { text: '“쇠털 하나 못 뽑는다고 쓴 편지, 태웠소?”', reply: [adapted('wanggeon', '아껴 두었습니다. 글씨가 좋더군요.')] },
     ],
   }),
-  samguk(null, '먼저 항복해 와 있던 백제 사람 신강을 견훤의 시중을 드는 관리로 삼았다.'),
+  reign(null, '먼저 항복해 와 있던 백제 사람 신강을 견훤의 시중을 드는 관리로 삼았다.'),
   adapted('gyeonhwon', '서른 해를 싸운 사람이 내 이부자리를 살핀다. 내 아들은 문도 열지 않았는데.'),
 ];
 

@@ -18,7 +18,8 @@
 
 ## 역사·시나리오 리마스터 H1~H20 · 실행 중
 
-- **4단계 개별 리마스터 27묶음 완료**. [15~19편](docs/history-group27.md)에 현장 참여와 지휘 범위를 확인한 임무 53개를 더했다. 파견·항복 등 42건은 본편에서 읽고 완독 뒤 옛 전장을 재현할 수 있다. 본편 289전, 이야기 320장, 탐구 546개. [휴대폰 비교 화면 20장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group27/). 다음은 28묶음 20~24편 스키피오·견훤·베르킨게토릭스·관우·제갈량이다. 31묶음 이후에는 32묶음을 건너뛴다.
+- **4단계 개별 리마스터 28묶음 완료**. [20~24편](docs/history-group28.md)에 현장 지휘와 참전 기록을 대조해 임무 31개를 더했다. 소설과 파견, 비전투 장면 60건은 본편 이야기와 완독 뒤 재현으로 옮겼다. 본편 115전, 이야기 257장, 탐구 341개. [휴대폰 비교 화면 20장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group28/). 다음은 29묶음 25~28편 한신·광개토대왕·김유신·계백이다. 31묶음 이후에는 32묶음을 건너뛴다.
+- **4단계 개별 리마스터 27묶음 완료**. [15~19편](docs/history-group27.md)에 현장 참여와 지휘 범위를 확인한 임무 53개를 더했다. 파견·항복 등 42건은 본편에서 읽고 완독 뒤 옛 전장을 재현할 수 있다. 본편 289전, 이야기 320장, 탐구 546개. [휴대폰 비교 화면 20장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group27/). [28묶음](docs/history-group28.md)으로 이어진다.
 - **4단계 개별 리마스터 26묶음 완료**. [10~14편](docs/history-group26.md)에 현장 참여와 지휘 범위를 확인한 임무 53개를 더했다. 파견과 협상 등 27건은 본편에서 읽고 완독 뒤 옛 전장을 재현할 수 있다. 본편 259전, 이야기 264장, 탐구 460개. [휴대폰 비교 화면 20장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group26/). [27묶음](docs/history-group27.md)으로 이어진다.
 - **4단계 개별 리마스터 25묶음 완료**. [5~9편](docs/history-group25.md)에 직접 지휘한 임무 78개를 더하고 베네티·벨로바키·야둔촌·남산·원소 본영은 본편 이야기와 완독 뒤 재현으로 나눴다. 본편 260전, 이야기 314장, 탐구 486개. [휴대폰 비교 화면 20장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group25/). [26묶음](docs/history-group26.md)으로 이어진다.
 - **4단계 개별 리마스터 24묶음 완료**. [1~4편](docs/history-group24.md) 본편을 102전에서 155전으로 늘렸다. 유방과 항우가 함께한 싸움, 한니발의 남이탈리아 원정, 이순신의 포구별 전투를 보강했다. 절이도는 본편에서 두 기록을 읽고 옛 전투는 완독 뒤 가상 재현으로 연다. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group24/). [25묶음](docs/history-group25.md)으로 이어진다.

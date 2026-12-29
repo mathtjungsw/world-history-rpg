@@ -68,7 +68,10 @@ test('미승리·전투 중·전투 직전·자유 전투·재현 임무에는 �
 test('같은 사건을 양측의 관점으로 묻고 소설·주석과 본문을 구별한다', () => {
   const get = key => inquiryFor(...fixture(key),true);
   assert.notEqual(get('liubang/pengcheng').question,get('xiangyu/pengcheng').question);
-  assert.match(get('guanyu/huarongBlade').sources[1][0],/연의/);
+  const huarong=inquiryFor(...fixture('guanyu/huarongBlade',false));
+  assert.equal(get('guanyu/huarongBlade'),null);
+  assert.match(huarong.sources[0][0],/연의/);
+  assert.ok(huarong.sources.some(([source])=>source.includes('삼국지') && !source.includes('연의')));
   assert.equal(get('zhanghe/ep142x1').sources.length,2);
   assert.match(inquiryFor(...fixture('gimchunchu/ep115x0',false)).sources[0][0],/삼국사기/);
 });

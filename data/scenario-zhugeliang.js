@@ -1,3 +1,5 @@
+import { mission, prepareMissions } from './campaigns/group28-missions.js';
+import { adapted } from './stories/lines.js';
 import { at } from './battles/army.js';
 import { bambooBridge, chencangSiege, eightGates, ironCarts, jiangweiTrap, jianweiGuard, luchengHills, mumenArrows, northPlain, shangguiBarley, stormValley, wangshuangChase, xixianRoad } from './battles/zhugeliang/north.js';
 import { beastKing, cartPit, earthBags, firstCatch, flyingKnives, lushuiNight, rattanArmor, threeRebels, wineCamp, yuexiForts } from './battles/zhugeliang/south.js';
@@ -28,10 +30,30 @@ export const steps = [
   { id: 'quietYear', name: '문을 닫고 쉬는 해', lines: quietYear },
   { id: 'heartOfWar', name: '마음을 치는 싸움', lines: heartOfWar },
   { id: 'yuexiForts', name: '비수의 보루', battle: at(yuexiForts, 18, 17.25) },
+  ...mission('zlGaoding','비수에 모인 군사','yuexiForts','grove','pair','고정의 군사','보루 수비대',[
+    adapted(null,'모우와 정작 곳곳에 흩어져 있던 고정의 부대가 비수 가까이 모여들었다. 수가 줄어들기를 기다리자는 의견이 나왔다.',{scene:'southRoad'}),
+    adapted('masu','한 곳에 저렇게 많이 모이면 치기 어려워지지 않겠습니까?'),
+    adapted('zhugeliang','지금 앞만 보고 달리면 돌아가는 길에도 저 보루마다 군사를 남겨야 하네.'),
+  ],'모여든 군사를 돌파해 비수의 전선을 정리하게.'),
   { id: 'threeRebels', name: '세 갈래의 의심', battle: at(threeRebels, 19, 19.25, 'zhaoyun wangping zhangyiBogong madai mazhong lvkai weiyan masu') },
   { id: 'mapOfLvkai', name: '여개의 지도', lines: mapOfLvkai },
+  ...mission('zlLushui','노수를 건넌 군사들','firstCatch','river','beat','남중군','강 건너 경계대',[
+    adapted(null,'물안개가 개자 나무에 매어 놓은 배가 보였다. 편지 한 장을 품에 넣은 군사가 나오더니 물을 건너는 사람마다 이름을 불렀다.',{scene:'luLanterns'}),
+    adapted('lvkai','앞서 간 사람과 뒤에 남은 사람의 말이 서로 통하지 않을 겁니다.'),
+    adapted('zhugeliang','그러니 나루를 지키는 이들에게도 들려주게. 우리가 어디로 가는지, 누구를 찾는지.'),
+  ],'노수 너머로 진군해 나루 앞을 확보하게.'),
   { id: 'firstCatch', name: '첫 번째, 금대산 골짜기', battle: at(firstCatch, 22, 21.5, 'zhaoyun weiyan wangping zhangyiBoqi lvkai masu zhangyiBogong madai lihui') },
+  ...mission('zlMeng','잡은 이를 놓아주다','firstCatch','gorge','beat','맹획의 군사','맹획의 친위대',[
+    adapted(null,'길 양쪽에 나뭇가지를 꽂아 둔 곳에서 말들이 걸음을 멈췄다. 맹획을 알아보는 사람이 앞으로 나섰다.',{scene:'nanzhongVillage'}),
+    adapted('masu','저분을 붙잡은 뒤에 어떻게 하시겠습니까?'),
+    adapted('zhugeliang','돌아가면 우리 진영이 어떻더라고 말할지부터 물어보겠네.'),
+  ],'맹획 곁의 호위대를 물리되 그를 생포하게.'),
   { id: 'showTheCamp', name: '진영을 보여 주다', lines: showTheCamp },
+  ...mission('zlAgain','한 번 더 겨루자던 사람','cartPit','grove','pair','남중군','다시 모인 군사',[
+    adapted(null,'진영을 보고 돌아간 맹획의 사람들은 흩어지지 않았다. 지난번에 지나간 길목에 이번에는 지키는 사람들이 있었다.',{scene:'campShow'}),
+    adapted('menghuo','내 오늘은 그대 진영에 나 있는 길을 다 알고 왔소.'),
+    adapted('zhugeliang','그래서 그 길을 막지 않고 기다렸소. 그대가 다시 온 이유를 듣고 싶었소.'),
+  ],'다시 모인 두 부대를 밀어내게.'),
   { id: 'lushuiNight', name: '두 번째, 한밤의 노수', battle: at(lushuiNight, 24, 25, 'wangping zhangyiBoqi lvkai mazhong masu madai weiyan zhaoyun') },
   { id: 'wineCamp', name: '세 번째, 보물을 든 손님', battle: at(wineCamp, 27, 26.25, 'weiyan wangping madai lvkai zhangyiBoqi zhaoyun mazhong masu') },
   { id: 'cartPit', name: '네 번째, 수레 앞의 함정', battle: at(cartPit, 28, 27.5) },
@@ -44,6 +66,11 @@ export const steps = [
   { id: 'buns', name: '노수의 만두', lines: buns },
   { id: 'memorial', name: '출사표', lines: memorial },
   { id: 'ziwuRoad', name: '쓰지 않은 자오곡', lines: ziwuRoad },
+  ...mission('zlQishan','첫 북벌의 본대','xixianRoad','fort','beat','위군','기산 수비대',[
+    adapted(null,'조운과 등지가 기곡으로 떠났다. 조진이 그쪽으로 군사를 옮기는 동안 제갈량은 서쪽 기산으로 진로를 잡았다.',{scene:'ziwuPeaks'}),
+    adapted('weiyan','저 성을 보고도 우리가 장안으로 가리라 여길까요?'),
+    adapted('zhugeliang','그것을 확인하려면 우선 기산 아래 우리 깃발부터 세워야 하네.'),
+  ],'기산의 바깥 수비대를 밀어내고 진지를 잡게.'),
   { id: 'jiangweiTrap', name: '꾀를 알아본 젊은 장수', battle: at(jiangweiTrap, 41, 40, 'weiyan guanxing zhangbao madai feiyi zhaoyun wangping zhangyiBoqi') },
   { id: 'angelica', name: '당귀와 원지', lines: angelica },
   { id: 'ironCarts', name: '눈 덮인 구덩이', battle: at(ironCarts, 42, 41.5, 'guanxing weiyan zhangyiBogong liaohua feiyi zhangbao madai jiangwei') },
@@ -53,11 +80,21 @@ export const steps = [
   { id: 'tearsForMasu', name: '마속의 편지', lines: tearsForMasu },
   { id: 'silkOfZhaoyun', name: '조운의 비단', lines: silkOfZhaoyun },
   { id: 'chencangSiege', name: '진창의 스무 날', battle: at(chencangSiege, 46, 44.75, 'jiangwei gaoxiang wuban zhangyiBoqi feiyi madai weiyan wangping liaohua chenshi') },
+  ...mission('zlTunnel','성 밑에서 들리는 소리','chencangSiege','fort','hold','위군','학소의 수비대',[
+    adapted(null,'불에 탄 사다리를 치웠다. 진창 성벽 아래로 굴을 파던 병사 하나가 삽자루를 땅에 대고 귀를 붙였다.',{scene:'winterSilk'}),
+    adapted('weiyan','땅속에서 우리 것과 엇박자로 쇳소리가 들립니다.'),
+    adapted('zhugeliang','학소도 이쪽으로 굴을 파고 있군. 뒤의 사람부터 밖으로 내보내게.'),
+  ],'땅굴에서 빠져나오는 군사들을 엄호하게.'),
   { id: 'wangshuangChase', name: '쫓아온 왕쌍', battle: at(wangshuangChase, 47, 40.75, 'jiangwei gaoxiang wangping weiyan zhangyiBoqi wuban yangyi') },
   { id: 'jianweiGuard', name: '건위에 나온 제갈량', battle: at(jianweiGuard, 47, 47.5, 'wangping zhangyiBoqi wuyi liaohua feiyi chenshi jiangwei weiyan') },
   { id: 'monthOfRain', name: '한 달의 비', lines: monthOfRain },
   { id: 'eightGates', name: '여덟 개의 문', battle: at(eightGates, 50, 47.75, 'guanxing wangping zhangyiBogong madai feiyi jiangwei weiyan liaohua') },
   { id: 'trustOfSoldiers', name: '돌아갈 차례', lines: trustOfSoldiers },
+  ...mission('zlWood','목우가 닿은 기산','shangguiBarley','fort','beat','위군','기산 외곽 수비대',[
+    adapted(null,'나무로 짠 운반구가 기산 아래 멎었다. 비어 돌아갈 짐칸에 병사들이 고향으로 보낼 편지를 얹어 놓았다.',{scene:'woodenOx'}),
+    adapted('weiyan','위에서 구원하러 온다는 소식입니다. 포위를 거두시겠습니까?'),
+    adapted('zhugeliang','여기 남을 군사와 나를 따라갈 군사로 나누세. 편지는 전부 가지고 돌아가게 하고.'),
+  ],'바깥 수비대를 물리치고 포위망을 세우게.'),
   { id: 'shangguiBarley', name: '상규의 보리', battle: at(shangguiBarley, 51, 52, 'weiyan gaoxiang zhangyiBoqi madai yangyi feiyi jiangwei wuban wangping') },
   { id: 'luchengHills', name: '노성의 두 산', battle: at(luchengHills, 56, 54.5, 'weiyan wuban wangping jiangwei zhangyiBoqi madai feiyi gaoxiang wuyi yangyi') },
   { id: 'mumenArrows', name: '목문의 화살', battle: at(mumenArrows, 57, 56, 'weiyan guanxing mengyan wangping lvkai yangyi jiangwei') },
@@ -65,6 +102,11 @@ export const steps = [
   { id: 'woodenOx', name: '삐걱거리는 나무 소', lines: woodenOx },
   { id: 'farmingSoldiers', name: '위수 가의 밭', lines: farmingSoldiers },
   { id: 'northPlain', name: '북원의 덜 쌓은 보루', battle: at(northPlain, 57, 55.75, 'weiyan jiangwei mengyan zhangyiBogong gaoxiang wuyi liaohua yangyi') },
+  ...mission('zlYang','양수의 밤','northPlain','gorge','hold','위군','곽회의 복병',[
+    adapted(null,'서쪽으로 길게 늘어서던 횃불이 꺼졌다. 밤을 틈타 양수로 다가간 병사들은 이미 위군이 언덕을 차지한 것을 보았다.',{scene:'weiFields'}),
+    adapted('weiyan','아무도 없는 줄 알았던 능선에 방패가 꽉 들어찼습니다.'),
+    adapted('zhugeliang','먼저 와 기다린 자들이군. 저 비탈에 사람을 더 올려보내지 말게.'),
+  ],'위군의 반격을 막고 오장원으로 병력을 거두게.'),
   { id: 'bambooBridge', name: '무공수의 대나무 다리', battle: at(bambooBridge, 60, 56.5, 'lvkai zhangyiBogong liaohua yangyi weiyan jiangwei wuyi gaoxiang') },
   { id: 'stormValley', name: '상방곡의 불과 비', battle: at(stormValley, 61, 61) },
   { id: 'womansClothes', name: '여인의 두건', lines: womansClothes },
@@ -74,3 +116,4 @@ export const steps = [
   { id: 'deadChasesLiving', name: '죽은 제갈량과 산 중달', lines: deadChasesLiving },
   { id: 'mulberryTrees', name: '뽕나무 팔백 그루', lines: mulberryTrees },
 ];
+prepareMissions(steps);
