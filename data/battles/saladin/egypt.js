@@ -103,7 +103,7 @@ export const twoPalaces = fight('두 궁궐 사이', 'fatimid', `
   size: [5, 6], spots: [[7, 8], [4, 7], [8, 7], [5, 10], [7, 10]], choose: 'isaHakkari yazkush harimi qaraqush mashtub jurdik fadil',
   win: 'sudanChief',
   turns: [
-    [1, [], A(null, '1169년, 궁궐의 환관 무타민 알킬라파가 죽자 궁궐의 수단 병사들이 분노해 오만이 넘게 모였다. 두 궁궐 사이에서 싸움이 벌어졌다.'), X('turanshah', '형님은 제 등만 보고 오시오. 길은 내가 뚫겠소.')],
+    [1, [], A(null, '1169년, 궁궐의 환관 무타민 알킬라파가 죽자 궁궐의 수단 병사들이 분노해 오만이 넘게 모였다. 두 궁궐 사이에서 싸움이 벌어졌다.'), X('turanshah', '유수프, 내 등만 보고 따라와라. 길은 내가 뚫을 테니.')],
     [4, [weaken(0.92, 'spear-1', 'spear-2', 'infantry-1')], A(null, '살라딘은 사람을 보내 병사들이 살던 만수라 구역에 불을 놓았다. 집과 식구가 있는 곳이었다. 소식을 듣자 그들은 등을 보였다.')],
     [6, [come('sudanChief', 'infantry-2')], X('sudanChief', '물러설 집이 없어졌다! 여기서 싸우다 죽자!')],
     [9, [], A(null, '그들이 목숨을 빌어 기자로 건너가도록 허락받은 뒤, 투란샤가 강을 건너가 남은 이들을 베었다. 살라딘의 자리는 이렇게 굳어졌고, 많은 사람이 죽었다.')],

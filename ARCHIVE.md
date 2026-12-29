@@ -13,6 +13,15 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계 10~14편에서 보존한 27전
+
+- [이세민](docs/lishimin.md) `yanmen`, `openGates`, `gaozhi`, `zhezhi`, `huanyuan`, `niukou`, `wulong`, `rainNight`, `xuanwuGate`. 안문에서 제안한 계책, 병중에 맡긴 지휘, 항복과 교섭, 현무문 밖 수비를 구별한다.
+- [살라딘](docs/saladin.md) `damietta`, `sicilians`, `siegeTowers`, `ambush`. 군사와 식량을 보낸 다미에타, 시칠리아 함대를 물리친 알렉산드리아 주민과 수비병, 아크레 성 안팎의 역할을 구별한다.
+- [잔 다르크](docs/jeanne.md) `nightRoad`, `grainBoats`, `patayHedge`, `patay`, `troyes`, `melun`. 은밀히 지난 밤길, 군량을 들인 날, 선봉이 앞서 싸운 파테, 트루아의 교섭과 믈룅에서 들은 예고를 읽는다.
+- [왕건](docs/wanggeon.md) `yangsanRescue`, `yeomhae`, `neungchang`, `najuSiege`, `hwanseongilRevolt`, `mariseong`, `jeosubong`, `illicheon`. 양산 구원 명령과 해상 나포, 나주 포위와 환선길의 도주, 마리성을 언급한 편지, 고창의 저수봉과 일리천의 투항을 읽는다.
+
+본편에는 같은 ID의 이야기와 탐구를 둔다. 이전 전장 저장과 기록은 유지하고 완독 뒤 [가상 재현](docs/history-group26.md)에서 다시 지휘할 수 있다.
+
 ## 4단계 5~9편에서 보존한 5전
 
 - [카이사르](docs/caesar.md) `veneti`, `bellovaci`. 해전은 데키무스 브루투스가, 벨로바키족의 매복에 맞선 싸움은 선발대가 맡았다. 본편에서는 카이사르가 각각 무엇을 볼 수 있었고 언제 현장에 다다랐는지 읽는다.

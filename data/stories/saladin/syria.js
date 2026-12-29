@@ -1,4 +1,4 @@
-import { adapted, record } from '../lines.js';
+import { adapted, oral, record } from '../lines.js';
 
 // 1174년부터 1186년까지
 const nawadir = (by, text, more) => record('술탄의 진기한 일들', by, text, more);
@@ -101,7 +101,7 @@ export const buriPrice = [
 
 export const weddingTower = [
   kamil(null, '1183년 가을, 살라딘이 다시 카라크를 에워쌌다. 산마루에 선 성과 마을은 깊은 도랑으로 나뉘어 있었다.', { scene: 'weddingCastle' }),
-  adapted(null, '서쪽에 전하는 이야기로는 그날 성안에서 혼례가 있었다고 한다. 신랑은 토론의 험프리, 신부는 왕의 어린 누이였다.'),
+  oral('카라크 혼례 이야기', null, '그 무렵 성안에서 혼례가 열렸다. 신랑은 토론의 험프리, 신부는 왕의 이복누이 이사벨이었다.'),
   adapted(null, '신랑의 어머니가 잔치 음식을 담아 살라딘에게 보냈다. 살라딘이 물었다. “신랑 신부가 자는 탑은 어느 것이오?”'),
   adapted('taqi', '저 탑이라고 합니다. 투석기가 바로 겨누고 있는데요.', {
     choices: [
@@ -109,7 +109,7 @@ export const weddingTower = [
       { text: '음식을 병사들과 나눈다', reply: [adapted('taqi', '적의 잔칫상이라니. ...양고기가 아주 부드럽습니다. 저 탑은 쏘지 말까요?')] },
     ],
   }),
-  adapted(null, '그날 밤 그 탑에는 돌이 날아오지 않았다고 한다. 살라딘 쪽의 책에는 이 이야기가 없다.'),
+  oral('카라크 혼례 이야기', null, '그날 밤 그 탑에는 돌이 날아오지 않았다고 한다. 이븐 샤다드의 공성 기록에서는 이 대목을 확인하기 어렵다.'),
 ];
 
 export const harranBed = [

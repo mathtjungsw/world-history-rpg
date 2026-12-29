@@ -1,3 +1,5 @@
+import { mission, prepareMissions } from './campaigns/group26-missions.js';
+import { adapted } from './stories/lines.js';
 import { at, built } from './battles/army.js';
 import { abensberg, aspern, eckmuhl, essling, landshut, madrid, ratisbon, somosierra, wagram, wagramSecond, znaim } from './battles/napoleon/danube.js';
 import { aboukir, acre, cairo, elarish, fortAlexandria, jaffa, pyramids, salahieh, shubra, tabor } from './battles/napoleon/egypt.js';
@@ -15,6 +17,11 @@ import { afterToulon, brokenVase, cherascoClock, fatherSword, littleCorporal, ma
 // 나폴레옹 편의 순서. id는 저장에 쓰므로 바꾸지 않는다.
 export const steps = built('west', [
   { id: 'snowFort', name: '브리엔의 눈 요새', lines: snowFort },
+  ...mission('npMadd','해협 건너 라마달레나','ohara','river','hold','사르데냐 수비대','섬의 포대',[
+    adapted(null,'1793년 2월, 코르시카 의용병이 사르데냐 앞바다의 산토스테파노섬에 내렸다. 포병 장교 보나파르트는 바다 건너 라마달레나를 겨누었다.',{scene:'niceCoast'}),
+    adapted(null,'해협 저쪽을 보고 밀려드는 작은 배도 살피라는 명령에 포수들이 두 갈래로 나뉘었다.'),
+    adapted('napoleon','눈 요새를 지킬 때는 눈덩이가 바닥난 적이 없었지. 이 포탄은 헤아려 가며 써야 한다.'),
+  ],'포대를 지키고 배가 접근할 시간을 벌어라.'),
   { id: 'ohara', name: '오하라의 습격', battle: at(ohara, 1, 1) },
   { id: 'littleGibraltar', name: '작은 지브롤터', battle: at(littleGibraltar, 4, 1.5, 'dugommier muiron junot marmont desgenettes victor massena suchet cervoni') },
   { id: 'afterToulon', name: '하사 쥐노와 뮈롱', lines: afterToulon },
@@ -31,11 +38,31 @@ export const steps = built('west', [
   { id: 'littleCorporal', name: '꼬마 하사', lines: littleCorporal },
   { id: 'pavia', name: '파비아의 닫힌 문', battle: at(pavia, 24, 23.25) },
   { id: 'borghetto', name: '보르게토와 발레조', battle: at(borghetto, 28, 25.75, 'lannes augereau serurier rampon massena kilmaine berthier') },
+  ...mission('npMantua','호수 건너 첫 교두보','borghetto','river','strike','만토바 수비대','교두보 수비대',[
+    adapted(null,'6월 초, 프랑스군은 물길과 둑이 둘러싼 만토바에 다가섰다. 산조르조는 성으로 가는 길목에 있었다.',{scene:'mantuaMarsh'}),
+    adapted(null,'물 한가운데 우뚝 솟은 성을 보며 공병 하나가 가늘고 긴 둑의 너비부터 쟀다.'),
+    adapted('napoleon','성벽을 잴 줄 알았는데 그보다 앞서 걸릴 곳을 찾았군.'),
+  ],'성 밖 교두보를 확보하라.'),
   { id: 'lonato', name: '로나토의 콰스다노비치', battle: at(lonato, 29, 27) },
   { id: 'castiglione', name: '카스틸리오네 들판', battle: at(castiglione, 31, 31) },
   { id: 'rovereto', name: '로베레토의 협곡', battle: at(rovereto, 34, 34, 'massena joubert junot berthier augereau rampon murat') },
+  ...mission('npPrim','프리몰라노의 후위','rovereto','gorge','strike','오스트리아군','골짜기의 후위대',[
+    adapted(null,'9월 7일, 부름저의 뒤를 따라 브렌타강을 내려왔다. 프리몰라노에서 오스트리아 후위가 좁은 골짜기를 막았다.',{scene:'frenchCamp'}),
+    adapted(null,'총성이 절벽에 부딪혀 돌아오자 새로 온 병사는 적이 양쪽에 있다고 외쳤다.'),
+    adapted('napoleon','눈으로 본 것만 보고하게. 메아리까지 적으로 치면 여긴 온통 적이야.'),
+  ],'바위 사이를 막은 후위대를 밀어내라.'),
   { id: 'bassano', name: '바사노의 추격', battle: at(bassano, 38, 35) },
+  ...mission('npCerea','체레아에서 만난 추격대','bassano','plain','hold','오스트리아군','부름저의 전위',[
+    adapted(null,'9월 11일, 오스트리아군의 퇴로를 자르려던 프랑스군이 체레아 근처에서 적과 맞닥뜨렸다.',{scene:'frenchCamp'}),
+    adapted(null,'“장군님, 저 들판에는 우리 기병만 있는 게 아닙니다!” 전령이 길을 돌려 달려왔다.'),
+    adapted('napoleon','뒤따라오던 병사들이 들어올 자리를 비워 두게. 명령을 기다리느라 저 길을 막아선 안 돼.'),
+  ],'흩어진 부대가 모일 때까지 버텨라.'),
   { id: 'sangiorgio', name: '산조르조 성문', battle: at(sangiorgio, 40, 38.75, 'massena bon kilmaine berthier augereau murat lannes marmont') },
+  ...mission('npBrenta','다시 마주한 브렌타강','caldiero','river','hold','오스트리아군','알빈치의 방어대',[
+    adapted(null,'11월 초, 알빈치가 만토바를 구하러 왔다. 두 달 전 부름저를 쫓아 내려온 바사노 근처에서 이번에는 프랑스군이 강을 거슬러 올라갔다.',{scene:'rainCamp'}),
+    adapted(null,'지도 모퉁이의 지난번 진격로가 빗물에 번져 있었다.'),
+    adapted('napoleon','길을 아는 건 우리뿐만이 아니다. 이쪽이 막히면 두 사단이 만날 자리를 정해 둬라.'),
+  ],'두 사단이 물러날 길을 지켜라.'),
   { id: 'caldiero', name: '칼디에로의 진눈깨비', battle: at(caldiero, 42, 41.25, 'joubert berthier kilmaine bon augereau victor marmont muiron') },
   { id: 'arcole', name: '아르콜레의 둑길', battle: at(arcole, 44, 43.75) },
   { id: 'arcoleThird', name: '아르콜레의 나팔수', battle: at(arcoleThird, 48, 48.25) },
@@ -44,14 +71,19 @@ export const steps = built('west', [
   { id: 'mantuaKeys', name: '외투를 두른 사람', lines: mantuaKeys },
   { id: 'tagliamento', name: '탈리아멘토강', battle: at(tagliamento, 56, 56.25, 'duroc massena berthier larrey murat serurier kellermann marmont') },
   { id: 'neumarkt', name: '노이마르크트 고개', battle: at(neumarkt, 58, 54.75) },
+  ...mission('npUnz','무어강을 따라 북쪽으로','neumarkt','river','strike','오스트리아군','운츠마르크트 후위대',[
+    adapted(null,'1797년 4월, 알프스를 넘은 프랑스군은 무어강을 따라 운츠마르크트에 다가섰다. 오스트리아군이 후위를 세우고 거리를 벌리고 있었다.',{scene:'frenchCamp'}),
+    adapted(null,'행군 중 마을에서 길을 묻던 통역병이 빈까지 남은 거리를 받아 왔다.'),
+    adapted('napoleon','그보다 먼저 물었어야 할 게 있다. 여기서 빵을 구울 수 있는 화덕이 몇 개나 되지?'),
+  ],'강가의 후위대를 몰아내라.'),
   { id: 'brokenVase', name: '깨진 도자기', lines: brokenVase },
   { id: 'scholarsShip', name: '학자들의 배', lines: scholarsShip },
   { id: 'fortAlexandria', name: '알렉산드리아의 성벽', battle: at(fortAlexandria, 59, 59.5) },
   { id: 'shubra', name: '슈브라키트의 네모 진', battle: at(shubra, 64, 67, 'desaix reynier bon murat larrey marmont lannes caffarelli rapp') },
   { id: 'pyramids', name: '피라미드의 그늘', battle: at(pyramids, 66, 69.25, 'bon murat lannes larrey berthier reynier marmont rapp caffarelli') },
+  { id: 'salahieh', name: '살라히에의 뒤쫓기', battle: at(salahieh, 71, 70, 'duroc reynier larrey murat lasalle rapp junot') },
   { id: 'cairo', name: '카이로의 좁은 골목', battle: at(cairo, 70, 70) },
   { id: 'redTide', name: '홍해의 밀물', lines: redTide },
-  { id: 'salahieh', name: '살라히에의 뒤쫓기', battle: at(salahieh, 71, 70, 'duroc reynier larrey murat lasalle rapp junot') },
   { id: 'elarish', name: '엘아리시 요새', battle: at(elarish, 74, 74, 'reynier caffarelli bon murat larrey kleber lannes junot berthier') },
   { id: 'jaffa', name: '야파의 성벽', battle: at(jaffa, 76, 74.25, 'junot caffarelli desgenettes berthier bon kleber murat larrey') },
   { id: 'plagueHouse', name: '야파의 그늘', lines: plagueHouse },
@@ -78,6 +110,11 @@ export const steps = built('west', [
   { id: 'burnedLetter', name: '불태운 편지', lines: burnedLetter },
   { id: 'czarnowo', name: '차르노보의 밤', battle: at(czarnowo, 113, 114.25) },
   { id: 'walewskaStory', name: '바르샤바의 무도회', lines: walewskaStory },
+  ...mission('npHoff','호프의 얼어붙은 다리','eylau','river','pair','러시아군','후위 보병',[
+    adapted(null,'1807년 2월 6일, 뮈라가 동프로이센의 좁은 다리에서 러시아군의 후위와 맞섰다. 뒤따라온 황제가 싸움에 개입했다.',{scene:'brienneSnow'}),
+    adapted(null,'다리를 건너려는 말과 건너오려는 부상병이 입구에서 엉켰다.'),
+    adapted('napoleon','사람을 내보낼 때까진 기병을 붙들어 두게. 고삐가 풀리면 저기서부터 엉망이 돼.'),
+  ],'좁은 길을 지키는 두 부대를 격파하라.'),
   { id: 'eylauVillage', name: '아일라우의 교회', battle: at(eylauVillage, 117, 116.25) },
   { id: 'eylau', name: '아일라우의 눈보라', battle: at(eylau, 120, 117.25, 'davout augereau senarmont larrey friant lasalle ney soult bessieres') },
   { id: 'heilsberg', name: '하일스베르크의 보루', battle: at(heilsberg, 122, 120.5, 'soult murat lannes percy larrey berthier sainthilaire senarmont lasalle') },
@@ -99,6 +136,16 @@ export const steps = built('west', [
   { id: 'divorce', name: '조제핀과의 이별', lines: divorce },
   { id: 'romeKing', name: '로마왕', lines: romeKing },
   { id: 'niemen', name: '네만강의 징조', lines: niemen },
+  ...mission('npOstro','오스트로브노의 숲길','smolensk','gorge','strike','러시아군','숲의 후위대',[
+    adapted(null,'1812년 7월 26일, 뮈라와 외젠의 부대가 어제부터 맞서던 전장에 나폴레옹이 다가왔다. 러시아군이 숲 사이 길을 막았다.',{scene:'frenchCamp'}),
+    adapted(null,'부관이 수풀 밖을 가리켰다. “어제와는 군복의 표지가 다릅니다.”'),
+    adapted('napoleon','새 부대를 내세워 시간을 벌 셈이군. 어제 싸운 상대만 세어서는 안 되겠어.'),
+  ],'숲길을 가로막은 부대를 물리쳐라.'),
+  ...mission('npVite','비테프스크 앞의 비탈','smolensk','plain','strike','러시아군','팔렌의 후위대',[
+    adapted(null,'이튿날인 7월 27일 새벽, 황제는 비테프스크 앞의 전초에 섰다. 저편 언덕에는 러시아군의 불빛이 남아 있었다.',{scene:'frenchCamp'}),
+    adapted(null,'부관들은 드디어 러시아 주력과 붙겠다며 망원경을 돌려 보았다.'),
+    adapted('napoleon','언덕 아래 기병부터 살피게. 오늘 싸울 상대는 저들이니.'),
+  ],'언덕 아래의 기병을 밀어내라.'),
   { id: 'smolensk', name: '스몰렌스크의 성벽', battle: at(smolensk, 153, 153.5) },
   { id: 'shevardino', name: '셰바르디노 보루', battle: at(shevardino, 157, 159.5) },
   { id: 'fleches', name: '보로디노의 화살 보루', battle: at(fleches, 162, 161.5, 'davout murat friant junot lariboisiere larrey poniatowski nansouty rapp') },
@@ -109,17 +156,37 @@ export const steps = built('west', [
   { id: 'neyReturns', name: '돌아온 네', lines: neyReturns },
   { id: 'berezina', name: '베레지나강의 두 다리', battle: at(berezina, 171, 173.5) },
   { id: 'sledge', name: '한 걸음 차이', lines: sledge },
+  ...mission('npRippach','리파흐의 포연','lutzen','plain','hold','러시아군','추격을 늦추는 기병',[
+    adapted(null,'1813년 5월 1일, 군대를 새로 꾸린 황제가 바이센펠스를 떠났다. 리파흐 근처에서 앞선 병사들이 포화를 만났다.',{scene:'frenchCamp'}),
+    adapted(null,'날아오는 포탄에 참모들이 엎드렸다. 베시에르 원수가 나가 있는 쪽이었다.'),
+    adapted('napoleon','선두에 사람을 보내라. 뒤에서 기다리는 부대가 아직 이 들판에 들어서지 않도록.'),
+  ],'포화 속에서 행군 대열을 지켜라.'),
   { id: 'lutzen', name: '뤼첸의 네 마을', battle: at(lutzen, 174, 173.75, 'marmont drouot bertrand eugene lauriston macdonald mortier larrey duroc') },
   { id: 'bautzen', name: '바우첸의 두 줄 진지', battle: at(bautzen, 176, 176) },
   { id: 'reichenbach', name: '라이헨바흐의 뒤쫓기', battle: at(reichenbach, 179, 176.5) },
   { id: 'durocNight', name: '뒤로크의 밤', lines: durocNight },
   { id: 'metternichHat', name: '떨어진 모자', lines: metternichHat },
+  ...mission('npBobr','보브르강 너머의 길','dresden','river','strike','프로이센·러시아 연합군','퇴로를 지키는 부대',[
+    adapted(null,'휴전이 끝나고 황제는 블뤼허를 붙잡으러 슐레지엔으로 나갔다. 뢰벤베르크에 놓인 다리 너머로 고지가 보였다.',{scene:'frenchCamp'}),
+    adapted(null,'강을 건넌 병사들은 고지 위에 늘어선 상대가 생각보다 적다고 했다.'),
+    adapted('napoleon','강만 넘고 적을 놓친다면 지난 원정처럼 또 들판만 얻는 셈이야.'),
+  ],'고지로 오르는 길을 열어라.'),
   { id: 'dresden', name: '드레스덴의 비', battle: at(dresden, 182, 179.75, 'ney mortier victor drouot vandamme marmont nansouty murat mouton') },
+  ...mission('npPeters','페터스발데의 기병','dresden','gorge','strike','프로이센군','슐레지엔 경기병',[
+    adapted(null,'드레스덴에서 이긴 뒤에도 황제의 부하들은 곳곳에서 패했다. 9월에는 보헤미아로 넘어가는 산마루에서 프로이센군과 마주쳤다.',{scene:'rainCamp'}),
+    adapted(null,'폴란드 창기병들이 투구에 맺힌 물을 훔치고는 비탈 너머를 굽어보았다.'),
+    adapted('napoleon','골짜기 아래로 끝없이 추격하지는 마라. 이 산마루에서 서로 보이는 곳까지다.'),
+  ],'산마루의 경기병을 격퇴하라.'),
   { id: 'wachau', name: '라이프치히 바하우', battle: at(wachau, 184, 181.75, 'victor poniatowski oudinot mortier macdonald lauriston drouot augereau nansouty') },
   { id: 'probstheida', name: '프롭스트하이다', battle: at(probstheida, 186, 183.25) },
   { id: 'elster', name: '엘스터 다리', battle: at(elster, 188, 186.75, 'victor lauriston mortier drouot larrey macdonald bertrand oudinot reynier') },
   { id: 'hanau', name: '하나우의 숲', battle: at(hanau, 190, 190, 'macdonald bertrand larrey ney nansouty friant marmont victor mortier') },
   { id: 'nationalGuard', name: '내 아내와 내 아이', lines: nationalGuard },
+  ...mission('npSaint','한겨울의 생디지에','brienne','river','strike','러시아군','란스코이의 엄호대',[
+    adapted(null,'1814년 1월, 파리를 떠난 황제는 눈비를 맞으며 마른강을 따라갔다. 블뤼허를 뒤쫓는 길에 생디지에의 다리가 놓여 있었다.',{scene:'brienneSnow'}),
+    adapted(null,'프랑스 땅에서 길을 묻자 한 소년이 우물까지 이어진 지름길을 알려 주었다.'),
+    adapted('napoleon','몇 해 전엔 이런 눈길을 지나야 집에 갔지. 이번에는 그 집들이 싸움터구나.'),
+  ],'다리를 지키는 부대를 밀어내라.'),
   { id: 'brienne', name: '브리엔 성의 저녁', battle: at(brienne, 192, 191.5, 'ney victor marmont drouot lefebvre grouchy mortier gerard larrey') },
   { id: 'larothiere', name: '라로티에르의 눈보라', battle: at(larothiere, 195, 191.5, 'victor marmont gerard ney drouot larrey oudinot grouchy nansouty') },
   { id: 'champaubert', name: '샹포베르의 진흙길', battle: at(champaubert, 196, 197) },
@@ -136,7 +203,17 @@ export const steps = built('west', [
   { id: 'adieu', name: '퐁텐블로의 작별', lines: adieu },
   { id: 'elba', name: '작은 섬의 임금', lines: elba },
   { id: 'laffrey', name: '라프레의 풀밭', lines: laffrey },
+  ...mission('npGilly','질리로 향하는 길','ligny','plain','strike','프로이센군','질리에 남은 부대',[
+    adapted(null,'1815년 6월 15일, 다시 황제가 된 나폴레옹은 상브르강을 지나 샤를루아에 들어왔다. 동쪽의 질리에 프로이센군이 버텼다.',{scene:'frenchCamp'}),
+    adapted(null,'부관이 적이 물러날 길을 따라 손가락으로 선을 그었다. 그 곁에 영국군이 올 만한 길도 그렸다.'),
+    adapted('napoleon','내가 보려는 곳은 두 선이 만나는 자리다. 그들이 만나기 전에 우리가 먼저 가야 한다.'),
+  ],'질리의 길목을 열어라.'),
   { id: 'ligny', name: '리니의 불타는 마을', battle: at(ligny, 227, 225.75) },
+  ...mission('npGenappe','비를 뚫고 제나프로','hougoumont','plain','hold','웰링턴의 연합군','후미를 지키는 기병',[
+    adapted(null,'6월 17일, 리니에서 싸운 황제가 물러나는 웰링턴의 뒤를 쫓았다. 제나프를 지나 북쪽으로 이어진 길에 비가 거세졌다.',{scene:'rainCamp'}),
+    adapted(null,'진창에 바퀴가 잠길 때마다 포병이 말을 한 필씩 더 붙였다.'),
+    adapted('napoleon','선두만 달리면 포가 길에 남는다. 오늘은 포차가 오르는 데 맞춰 움직여라.'),
+  ],'포차가 도착할 때까지 전위를 지켜라.'),
   { id: 'quatreBras', name: '비 오는 전날 밤', lines: quatreBras },
   { id: 'hougoumont', name: '우구몽 농장', battle: at(hougoumont, 230, 230.5, 'friant kellermann gerard gourgaud cambronne mouton reille larrey erlon') },
   { id: 'lahaye', name: '라에생트와 기병 돌격', battle: at(lahaye, 234, 235.75, 'erlon friant mouton cambronne reille larrey kellermann drouot gourgaud') },
@@ -146,3 +223,4 @@ export const steps = built('west', [
   { id: 'betsyGarden', name: '벳시의 정원', lines: betsyGarden },
   { id: 'willows', name: '버드나무 아래', lines: willows },
 ]);
+prepareMissions(steps);

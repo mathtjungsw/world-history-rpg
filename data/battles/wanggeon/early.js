@@ -73,7 +73,7 @@ export const geumseong = fight('금성, 뒤에서 온 배', 'hubaekje', `
   turns: [
     [1, [], T(null, '천복 3년 3월. 왕건이 수군을 이끌고 서해를 돌아 광주 경계에 닿아 금성군을 쳤다.'), G('wanggeon')('견훤은 북쪽만 보고 있소. 등 뒤의 바다에서 우리가 올 줄은 모를 것이오. 알아채기 전에 성문 앞까지 밀고 갑시다.')],
     [4, [come('infantry-2')], X('geumseongChief', '바다에서 군사가 왔다고? 그럴 리가 있나!')],
-    [7, [come('infantry-3')], T(null, '금성을 빼앗고 둘레의 고을 열 남짓을 얻었다. 금성의 이름을 나주로 고치고 군사를 나누어 지키게 한 뒤 돌아왔다.')],
+    [7, [come('infantry-3')], T(null, '왕건의 수군이 금성을 빼앗았다. 여기에서 멈추지 않고 인근 군현들로 향했다.')],
   ],
 });
 
@@ -120,7 +120,7 @@ export const sahwajin = fight('사화진, 견훤을 만나다', 'hubaekje', `
   size: [5, 6], spots: [[1, 4], [1, 6], [2, 3], [2, 7]], choose: 'sinsunggyeom ieom hongyu baehyeongyeong jonghui bokjigyeom taepyeong yugeumpil wangsingnyeom baksulhui',
   win: 'baekjeVanguard gyeonhwon',
   turns: [
-    [1, [], T(null, '천우 3년. 궁예가 왕건에게 정기장군 검식 들과 군사 3천을 이끌고 상주 사화진을 치게 했다. 견훤이 나와 맞섰다.'), G('geomsik')('저 큰 깃발이 견훤입니다. 어릴 때 호랑이가 와서 젖을 먹였다는 사람이지요. 앞장선 군사부터 떼어 놓고 싸워야 합니다.')],
+    [1, [], T(null, '천우 3년. 왕건과 검식은 상주 사화진에서 견훤과 여러 차례 맞붙었다.'), G('geomsik')('저 큰 깃발이 견훤입니다. 어릴 때 호랑이가 와서 젖을 먹였다는 사람이지요. 앞장선 군사부터 떼어 놓고 싸워야 합니다.')],
     [4, [come('infantry-1', 'spear-1')], X('gyeonhwon', '저 젊은 장수가 바다로 돌아와 금성을 훔쳐 간 왕건인가. 얼굴을 봐 두어야겠다.')],
     [7, [come('gyeonhwon')], X('wanggeon', '저 사람은 물러설 때도 줄이 흐트러지지 않는구나. 오래 싸우게 될 상대다.')],
     [9, [startle('hubaekje')], T(null, '여러 번 싸워 모두 이겼다. 땅이 넓어지고 군사와 말이 강해지자, 궁예는 신라를 삼킬 마음을 품고 신라를 멸도라 부르게 했다.')],

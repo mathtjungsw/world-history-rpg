@@ -154,4 +154,5 @@ export const lagnyBaby = [
       { text: '아기 어머니의 손을 잡는다', reply: [adapted(null, '아무도 말하지 않았다. 처녀들이 하나둘 다가와 손을 포갰다.')] },
     ],
   }),
+  adapted(null, '잔은 어머니 품에서 빈 세례 그릇으로 떨어진 물방울 하나를 바라보았다.'),
 ];

@@ -273,7 +273,7 @@ export const znaim = fight('츠나임의 천둥비', 'austria', `
   size: [6, 7], spots: [[4, 9], [5, 9], [1, 5], [6, 10]], choose: 'davout oudinot drouot nansouty eugene macdonald larrey bertrand percy',
   win: 'reuss bellegarde',
   turns: [
-    [1, [], X(null, '7월 11일, 츠나임에서 마르몽이 먼저 따라잡아 혼자 대공의 군대에 매달렸다.')],
+    [1, [], X(null, '7월 11일, 전날부터 츠나임에서 카를 대공과 싸우던 마르몽에게 마세나에 이어 황제가 합류했다.')],
     [3, [weaken(0.9, 'musket-1', 'musket-2')], X('massena', '비가 쏟아져 총이 나가지 않는다. 기병을 내보내라!')],
     [6, [come('infantry-3')], R(null, '츠나임에서 또 한 번 밀리자 대공이 휴전을 청했다. 7월 12일, 싸움터 한가운데를 흰 깃발을 든 장교들이 달렸다.')],
   ],

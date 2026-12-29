@@ -26,6 +26,7 @@ export const desaixDead = [
       { text: '“그의 말을 들려다오.”', reply: [adapted('rapp', '포탄이 이제 우리를 못 알아보겠다고 농담하셨습니다. 유럽을 떠난 지 오래되어서요.')] },
     ],
   }),
+  adapted(null, '드제의 부관들은 훗날 보나파르트 곁에서 일하게 된다. 그날은 누구도 내일 일을 더 묻지 않았다.'),
 ];
 
 export const powderCart = [
@@ -68,12 +69,13 @@ export const boulogne = [
 export const unhappyMack = [
   lock(null, '1805년 10월 20일, 울름의 문이 열렸다. 이만 명이 넘는 오스트리아군이 황제 앞을 줄지어 지나며 무기를 내려놓았다. 장군만 열여덟 명이었다.', { scene: 'ulmParade' }),
   record('로즈 나폴레옹 1세의 생애', 'mack', '여기, 불행한 마크가 있습니다.'),
-  adapted(null, '프랑스 병사들은 싸우지도 않고 이긴 것이 어리둥절했다.', {
+  adapted(null, '포위망의 다른 쪽에 있던 병사가 물었다. “나는 한 발도 못 쐈는데 마크가 벌써 나오는 건가?”', {
     choices: [
       { text: '칼을 돌려준다', reply: [adapted('mack', '칼보다 지도를 돌려주시오. 어디서부터 잘못됐는지 보고 싶소.')] },
       { text: '모닥불 곁으로 부른다', reply: [adapted('mack', '폐하는 비에 젖은 외투를 입고 계시는군요. 황제인 줄 몰랐습니다.')] },
     ],
   }),
+  adapted(null, '한 병사가 젖은 군화를 벗어 뒤집었다. 며칠 동안 에워싸느라 걸어온 거리가 밑창에 그대로 남아 있었다.'),
 ];
 
 export const torchNight = [
@@ -85,6 +87,7 @@ export const torchNight = [
       { text: '“오늘은 다들 일찍 자라.”', reply: [adapted('sentry', '폐하 때문에 잠이 다 달아났습니다!')] },
     ],
   }),
+  adapted(null, '횃불이 꺼진 뒤에도 병사들 사이에는 내일 꼭 살아서 보자는 인사가 남았다.'),
 ];
 
 export const burnedLetter = [
@@ -148,7 +151,7 @@ export const lannesLast = [
       { text: '“자네는 살 것이다.”', reply: [adapted('lannes', '폐하께서 거짓말을 하실 때는 늘 목소리가 커지십니다.')] },
     ],
   }),
-  adapted(null, '5월 31일, 란이 죽었다. 원수 가운데 처음으로 싸움터에서 잃은 사람이었고, 황제에게 바른말을 하던 드문 사람이었다.'),
+  adapted(null, '5월 31일, 란이 죽었다. 에슬링에서 입은 상처 때문이었다. 그는 황제에게 바른말을 하던 드문 사람이었다.'),
 ];
 
 export const divorce = [

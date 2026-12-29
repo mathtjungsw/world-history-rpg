@@ -19,7 +19,7 @@ export const niemen = [
 ];
 
 export const moscowFire = [
-  segur(null, '보로디노 전날, 파리에서 온 상자가 열렸다. 아기 로마왕의 그림이었다. 황제는 그것을 막사 밖에 내놓아 늙은 병사들에게 보여 주었다.', { scene: 'frenchCamp' }),
+  segur(null, '모스크바에 들어서기 전 일이었다. 보로디노 전날, 파리에서 온 상자가 열렸다. 아기 로마왕의 그림이었다. 황제는 그것을 막사 밖에 내놓아 늙은 병사들에게 보여 주었다.', { scene: 'frenchCamp' }),
   lock(null, '9월 14일, 텅 빈 모스크바에 들어갔다. 그날 밤부터 불이 났다. 나흘 동안 탔고 도시의 다섯에 넷이 사라졌다.', { scene: 'moscowFire' }),
   adapted('napoleon', '제 손으로 불을 놓다니! 이 사람들은 스키타이인이로구나.'),
   adapted('berthier', '크렘린의 화약고 지붕에 불똥이 떨어지고 있습니다. 나가셔야 합니다.', {
@@ -42,6 +42,7 @@ export const neyReturns = [
       { text: '말없이 창밖을 본다', reply: [adapted('davout', '…제가 기다리지 못했습니다.')] },
     ],
   }),
+  adapted(null, '모닥불 옆의 자리를 비켜 주는 병사들 사이로 네가 몸을 낮추고 앉았다.'),
 ];
 
 export const sledge = [
@@ -106,6 +107,7 @@ export const adieu = [
       { text: '“내 운명을 슬퍼하지 마라.”', reply: [adapted('cambronne', '엘바까지 제가 모시겠습니다. 섬이 작아도 근위대 설 자리는 있겠지요.')] },
     ],
   }),
+  adapted(null, '마차가 궁의 뜰을 빠져나갔다. 한동안 아무도 해산 명령을 내리지 않았다.'),
 ];
 
 export const elba = [

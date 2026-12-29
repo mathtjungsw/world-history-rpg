@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) · [25묶음](history-group25.md) 총 124편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~25묶음을 마쳤다. 다음은 26묶음 10~14편 나폴레옹·이세민·살라딘·잔 다르크·왕건이다. 31묶음 이후에는 32묶음을 건너뛴다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) · [25묶음](history-group25.md) · [26묶음](history-group26.md) 총 129편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~26묶음을 마쳤다. 다음은 27묶음 15~19편 오다 노부나가·조지 워싱턴·유비·웰링턴·리처드다. 31묶음 이후에는 32묶음을 건너뛴다.
 
 ## 133~182편
 
@@ -185,11 +185,11 @@
 |25|7|카이사르|64|완료|완료|완료|완료|[사건표](caesar.md) · [적용·검증](history-group25.md) · [H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
 |25|8|이성계|33|완료|완료|완료|완료|[사건표](yiseonggye.md) · [적용·검증](history-group25.md)|
 |25|9|조조|70|완료|완료|완료|완료|[사건표](caocao.md) · [적용·검증](history-group25.md) · [H5 결과 8건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 9줄](history-h7.md) · [H8 탐구 8개](history-h8.md)|
-|26|10|나폴레옹|90|대기|대기|대기|대기|[H4 시점 4건](history-h4.md) · [H5 결과 5건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 5줄](history-h7.md) · [H8 탐구 5개](history-h8.md) · [H12 워털루](history-h12-waterloo.md) · [H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
-|26|11|이세민|41|대기|대기|대기|대기|[H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
-|26|12|살라딘|52|대기|대기|대기|대기|[H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
-|26|13|잔 다르크|24|대기|대기|대기|대기||
-|26|14|왕건|26|대기|대기|대기|대기||
+|26|10|나폴레옹|105|완료|완료|완료|완료|[사건표](napoleon.md) · [적용·검증](history-group26.md) · [H4 시점 4건](history-h4.md) · [H5 결과 5건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 5줄](history-h7.md) · [H8 탐구 5개](history-h8.md) · [H12 워털루](history-h12-waterloo.md) · [H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
+|26|11|이세민|40|완료|완료|완료|완료|[사건표](lishimin.md) · [적용·검증](history-group26.md) · [H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
+|26|12|살라딘|67|완료|완료|완료|완료|[사건표](saladin.md) · [적용·검증](history-group26.md) · [H14 전술](history-h14-events.md) · [모의전](history-h14.md)|
+|26|13|잔 다르크|22|완료|완료|완료|완료|[사건표](jeanne.md) · [적용·검증](history-group26.md)|
+|26|14|왕건|25|완료|완료|완료|완료|[사건표](wanggeon.md) · [적용·검증](history-group26.md)|
 |27|15|오다 노부나가|38|대기|대기|대기|대기||
 |27|16|조지 워싱턴|20|대기|대기|대기|대기|[H12 장비](history-h12.md)|
 |27|17|유비|43|대기|대기|대기|대기|[H5 결과 10건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 7줄](history-h7.md) · [H8 탐구 10개](history-h8.md)|

@@ -1,3 +1,4 @@
+import { twentySixthOutcomes } from './group26.js';
 import { twentyFifthOutcomes } from './group25.js';
 import { twentyFourthOutcomes } from './group24.js';
 import { twentyThirdOutcomes } from './group23.js';
@@ -61,4 +62,5 @@ export const outcomes = {
   ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...licunxuOutcomes, ...rajendraOutcomes, ...theodoricOutcomes, ...clovisOutcomes, ...yusufOutcomes, ...abdrahmanOutcomes, ...suppiluliumaOutcomes, ...samudraguptaOutcomes, ...ezanaOutcomes, ...henriIVOutcomes, ...seleukosOutcomes, ...kulteginOutcomes, ...trinringOutcomes, ...seventhOutcomes, ...eighthOutcomes, ...murongkeOutcomes, ...ghoridOutcomes, ...sonnialiOutcomes, ...svyatoslavOutcomes, ...charlesboldOutcomes, ...jagielloOutcomes, ...askiaOutcomes, ...jaumeOutcomes, ...group32Outcomes, ...twentyThirdOutcomes, ...twentySecondOutcomes, ...twentyFirstOutcomes, ...twentiethOutcomes, ...nineteenthOutcomes, ...eighteenthOutcomes, ...seventeenthOutcomes, ...sixteenthOutcomes, ...fifteenthOutcomes, ...fourteenthOutcomes, ...thirteenthOutcomes, ...twelfthOutcomes, ...eleventhOutcomes, ...tenthOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes,
   ...twentyFourthOutcomes,
   ...twentyFifthOutcomes,
+  ...twentySixthOutcomes,
 };

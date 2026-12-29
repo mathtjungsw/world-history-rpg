@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  lishimin:'frontier', saladin:'frontier', jeanne:'frontier', wanggeon:'frontier',
   genghis:'frontier', alexander:'frontier', caesar:'frontier', yiseonggye:'frontier', caocao:'frontier',
   liubang:'frontier', xiangyu:'frontier', hannibal:'frontier', yisunsin:'frontier',
   shivaji:'frontier', williamI:'frontier', subutai:'frontier', jangbogo:'frontier', shaka:'frontier',
@@ -89,6 +90,7 @@ function arm(book,step,u,group,own,hero) {
     if(['zhouyu','sunce'].includes(book))return type==='nuseon'?'towerShip':'cutter';
     if(book==='guiscard')return type==='kwaeseon'?'cutter':'galley';
     if(['yoshitsune','jangbogo','shivaji'].includes(book))return 'cutter';
+    if(book==='wanggeon')return type==='kwaeseon'?'cutter':type==='nuseon'?'towerShip':type==='healer'?'aidShip':type==='strategist'?'commandShip':null;
     if(book==='edwardI')return 'cog';
     if(['haraldIII','alfred','pompey','lijingTang'].includes(book))return 'cutter';
     if(book==='naresuan'||book==='pyrrhus'||book==='mehmedII')return type==='kwaeseon'?'cutter':'warship';
@@ -123,6 +125,7 @@ function arm(book,step,u,group,own,hero) {
       if(u.corps==='javelin'||/투창/.test(u.name))return 'javelin';
       if(!own && /투석병|돌팔매/.test(u.name))return 'sling';
     }
+    if(book==='jeanne' && !hero && /쇠뇌|석궁/.test(u.name))return 'cross';
     if(book==='caocao' && !own && (u.corps==='cross'||(!hero && ['ye','hanshui'].includes(step))))return 'cross';
     if(book==='hannibal' && !own){
       if(/투창|벨리테스/.test(u.name))return 'javelin';
@@ -173,8 +176,10 @@ function arm(book,step,u,group,own,hero) {
 // 같은 진영 코드도 열전과 전장에 따라 다른 군대일 수 있다. 초빙한 주인공은 고유 차림을 유지한다.
 export function equipment(campaign,step,u,own){
   const hero=kits.get(u.officer);
-  // 조운 편의 고정 동료는 아직 개별 장비표가 없어도 같은 시대의 장비를 쓴다.
-  const companion=campaign==='alexander' && u.officer==='seleukos' ||
+  // 고정 동료와 상대 장수는 아직 개별 장비표가 없어도 같은 시대의 장비를 쓴다.
+  const companion=campaign==='saladin' && !own && u.officer==='richard' ||
+    campaign==='wanggeon' && u.officer==='gyeonhwon' ||
+    campaign==='alexander' && u.officer==='seleukos' ||
     campaign==='caesar' && !own && u.officer==='vercingetorix' ||
     campaign==='caocao' && ['liubei','guanyu'].includes(u.officer) ||
     (campaign==='liubang' && own || campaign==='xiangyu' && !own) && u.officer==='hanxin' ||
@@ -192,6 +197,9 @@ export function equipment(campaign,step,u,own){
   const nation=u.officer==='zieten'?'prussia':u.side;
   const napoleonic=lineBattles.has(book);
   const label=book==='xiangyu' && u.officer==='xiangyu' && weapon==='horse' ? '항우의 극' :
+    book==='jeanne' && !own && u.side==='england' && weapon==='bow' ? '잉글랜드 장궁' :
+    book==='wanggeon' && weapon==='cutter' ? '쾌선' :
+    book==='wanggeon' && weapon==='towerShip' ? '누선' :
     book==='alexander' && weapon==='pike' ? '마케도니아의 장창' :
     book==='caesar' && u.corps==='legion' ? '군단병의 검과 방패' :
     book==='tecumseh' && weapon==='musket' ? '장총' :

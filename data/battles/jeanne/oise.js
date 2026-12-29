@@ -45,8 +45,8 @@ export const lagny = fight('라니의 산울타리', 'burgundy', `
   size: [6, 7], spots: [[2, 6], [3, 5], [1, 5], [3, 4], [3, 6]], choose: 'kennedy baretta pasquerel pierreArc aulon xaintrailles metz lore maitreJean',
   win: 'franquet',
   turns: [
-    [1, [], F(null, '약탈한 물건을 싣고 돌아가던 프랑케 다라스의 삼사백 명과 라니 가까이에서 마주쳤다. 그들은 잉글랜드 사람들처럼 산울타리를 등지고 활을 겨누었다.')],
-    [3, [come('archer-1', 'archer-2')], F(null, '두 번 돌격해 두 번 밀려났다. 세 번째에야 산울타리가 무너졌다.')],
+    [1, [], C(null, '라니에서 사람들과 쇠뇌, 화기가 도착했다. 프랑케 다라스의 궁병들에게 막혔던 기마대 옆으로 새로운 대열이 들어섰다.')],
+    [3, [come('archer-1', 'archer-2')], X('jeanne', '말을 뒤로 물려 주세요. 이제는 우리를 도우러 온 분들에게 자리를 내줘야 해요.')],
     [6, [come('franquet', 'infantry-2', 'infantry-3')], X('franquet', '저 아이가 귀신을 부린다 해도 좋다. 화살은 귀신도 뚫는다. 버텨라!')],
     [8, [], T('jeanne', '프랑케를 파리의 우리 편 한 사람과 바꾸려고 했어요. 그런데 그 사람이 이미 죽었대요. 그래서 바이이에게 넘겼고, 프랑케는 제 죄를 인정하고 재판을 받아 죽었어요.')],
   ],

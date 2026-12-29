@@ -21,9 +21,9 @@ export const homs = fight('홈스의 성채', 'zengid', `
   size: [5, 6], spots: [[5, 9], [8, 9], [7, 9], [4, 8], [9, 8]], choose: 'farrukhshah isaHakkari taqi jurdik yazkush isfahani fadil buri harimi',
   win: 'homsCaptain',
   turns: [
-    [1, [], A(null, '1174년 겨울, 다마스쿠스가 문을 열어 준 뒤 살라딘은 홈스로 올라갔다. 도시는 얻었으나 성채가 버텼다.'), X('ibnMuqaddam', '성채를 지키는 이들은 누르 앗딘의 어린 아들을 섬긴다고 합니다.'), X('saladin', '나도 그분의 종이다. 저들과 다투고 싶지 않지만, 길을 막으면 열어야 한다.')],
+    [1, [], A(null, '1175년, 알레포에서 내려온 살라딘은 지난겨울 시가지만 얻고 지나친 홈스로 돌아왔다. 성채가 여전히 버티고 있었다.'), X('ibnMuqaddam', '성채를 지키는 이들은 누르 앗딘의 어린 아들을 섬긴다고 합니다.'), X('saladin', '나도 그분의 종이다. 저들과 다투고 싶지 않지만, 길을 막으면 열어야 한다.')],
     [4, [come('cavalry-1', 'cavalry-2')], X('homsCaptain', '알레포에서 사람이 온다! 화살을 아껴라!')],
-    [7, [come('infantry-2', 'spear-3')], A(null, '1175년 3월, 굴을 파고 화살을 퍼부은 끝에 성채가 넘어왔다. 뒤이어 바알베크도 손에 들어왔다.')],
+    [7, [come('infantry-2', 'spear-3')], A(null, '홈스 성채를 얻기 위해 살라딘의 군사들은 땅굴을 파고 화살을 퍼부었다.')],
   ],
 });
 
@@ -252,7 +252,7 @@ export const jacobsFord = fight('야곱의 여울', 'frank', `
   size: [7, 8], spots: [[12, 4], [12, 6], [13, 5], [12, 3], [12, 7], [13, 4]], choose: 'taqi isfahani farrukhshah jurdik ibnMuqaddam mashtub yazkush dildirim buri fadil',
   win: 'fordMaster',
   turns: [
-    [1, [], A(null, '프랑크가 요르단강의 여울에 성을 쌓았다. 살라딘은 육만 디나르를 줄 테니 허물라고 했으나 거절당했다. 1179년 8월, 그가 직접 왔다.'), A('jawali', '굴을 파기 전에 먼저 한 번 부딪쳐 저들의 힘을 맛봅시다. 아마 버티지 못할 것입니다.')],
+    [1, [], A(null, '프랑크가 요르단강의 여울에 성을 쌓았다. 살라딘은 육만 디나르를 줄 테니 허물라고 했으나 거절당했다. 첫 공격 뒤 물러나 있던 살라딘은 1179년 8월 다시 왔다.'), A('jawali', '굴을 파기 전에 먼저 한 번 부딪쳐 저들의 힘을 맛봅시다. 아마 버티지 못할 것입니다.')],
     [3, [], A(null, '낡은 옷을 입은 한 평민이 바깥담에 먼저 올라 싸웠다. 그를 따라 사람들이 올라가 바깥담을 빼앗았다.')],
     [5, [come('infantry-2', 'infantry-3')], A(null, '성벽 밑에 굴을 파고 불을 놓았지만 벽이 무너지지 않았다. 벽 두께가 아홉 자였다. 살라딘은 물을 날라 불을 끄게 하고, 더 깊이 파서 다시 불을 놓았다.')],
     [8, [weaken(0.9, 'fordMaster', 'archer-3', 'archer-4')], A(null, '벽이 무너지고 여섯째 날에 성이 넘어왔다. 살라딘은 성을 땅바닥까지 허물고, 갇혀 있던 사람들을 풀어 주었다.')],

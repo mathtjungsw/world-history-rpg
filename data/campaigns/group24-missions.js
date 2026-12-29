@@ -33,7 +33,8 @@ const starts=[[1,4],[2,4],[1,3],[1,5],[2,3],[2,5],[1,2],[1,6]];
 const leaders={liubang:'유방',xiangyu:'항우',hannibal:'한니발',yisunsin:'이순신'};
 
 function prepareField(id,title,{map,task,enemy,leader,order},template,variant={}) {
-  const {focus,sides:[side,foe],muster}=template;
+  const {focus,sides:[side,enemySide],muster}=template;
+  const foe=variant.foe??enemySide;
   const rows=[...ground[map]],sea=['sea','bay','strait'].includes(map);
   for(const [x,y] of variant.tiles??details[id]??[]){
     const tile=rows[y][x];
@@ -73,7 +74,7 @@ function prepareField(id,title,{map,task,enemy,leader,order},template,variant={}
   const bonus=hold?alive(side):within(8);
   return {
     title,rows,focus,sides:[side,foe],sideNames:{[side]:template.sideNames?.[side]??commander+'군',[foe]:enemy},
-    ...(map==='fort' && {siege:rampart(rows,8)}),...(sea && {sea:true,...(template.ship && {ship:template.ship})}),...(template.build && {build:template.build}),
+    ...(map==='fort' && {siege:rampart(rows,8)}),...(sea && {sea:true,...((variant.ship??template.ship) && {ship:variant.ship??template.ship})}),...(template.build && {build:template.build}),
     goal:'목표: '+objective+' · '+commander+' 퇴각 시 패배 · 도전: '+bonus[0].text,
     units:[...allies,...guards],muster:army,bonus,
     win:hold?[{type:'after',turn:4},{type:'rout',side:foe}]:beat(...guards.slice(0,pair?2:1).map(u=>u.id)),

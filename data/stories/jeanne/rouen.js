@@ -45,6 +45,7 @@ export const chainedCell = [
       { text: '사슬을 들어 보인다', reply: [adapted('warwickEarl', '한 번 달아나려 했으니 어쩔 수 없다.')] },
     ],
   }),
+  adapted(null, '문밖에서 빗장이 걸렸다. 잠시 뒤 잔은 복도에 돌아온 발소리를 세기 시작했다.'),
 ];
 
 export const stateOfGrace = [

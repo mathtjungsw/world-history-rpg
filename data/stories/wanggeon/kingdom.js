@@ -30,6 +30,7 @@ export const buyBack = [
       { text: '“솜옷 한 해 더 입으면 되지.”', reply: [adapted('taepyeong', '저는 이미 세 해째 입고 있습니다만.')] },
     ],
   }),
+  adapted(null, '다음 날 아침, 헤어져 살던 식구들이 문간에서 서로의 이름을 확인했다.'),
 ];
 
 export const cheongjuMen = [

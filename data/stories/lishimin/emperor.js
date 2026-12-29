@@ -37,6 +37,7 @@ export const locust = [
 ];
 
 export const bowMaker = [
+  adapted(null, '백성의 어려움을 묻던 황제는 지난해 소우에게 들려준 활 이야기를 떠올렸다.', { scene: 'eastPalace' }),
   mirror('lishimin', '나는 어려서부터 활을 좋아해 좋은 활 열 개 남짓을 얻고 이보다 나은 것은 없다고 여겼소. 얼마 전 활 만드는 장인에게 보였소.', { scene: 'eastPalace' }),
   mirror('bowyer', '모두 좋은 재목이 아닙니다. 나무의 속이 곧지 않으면 결이 모두 비뚤어져, 활이 아무리 세도 화살이 곧게 나가지 않습니다.'),
   mirror('lishimin', '나는 활과 화살로 천하를 정했는데도 활을 다 알지 못했소. 하물며 천하의 일을 어찌 두루 알겠소!'),
@@ -59,9 +60,9 @@ export const hawk = [
     ],
   }),
   tales(null, '말은 끝나지 않았고, 새매는 품속에서 죽었다.'),
-  tales('lishimin', '언젠가 이 시골 늙은이를 죽이고 말겠다!', { scene: 'innerPalace' }),
-  tales('empressZhangsun', '임금이 밝으면 신하가 곧다고 들었습니다. 위징이 바른말을 하는 것은 폐하가 밝으시기 때문이니, 어찌 하례드리지 않겠습니까?'),
-  tales(null, '황후는 물러나 예복을 갖추어 입고 뜰에 서 있었다.'),
+  mirror(null, '또 하루는 황제가 조정에서 돌아와 위징을 두고 시골 늙은이를 죽이고 말겠다며 분을 냈다. 장손황후가 물러나 예복을 갖추고 뜰에 섰다.', { scene: 'innerPalace' }),
+  mirror('empressZhangsun', '임금이 밝으면 신하가 곧다고 들었습니다. 위징이 바른말을 하는 것은 폐하가 밝으시기 때문이니, 어찌 하례드리지 않겠습니까?'),
+  adapted(null, '황제가 말없이 자리에서 일어났다. 황후가 뜰에 서 있던 자리까지 걸어가는 동안 화가 가라앉았다.'),
 ];
 
 export const heavenKhan = [
