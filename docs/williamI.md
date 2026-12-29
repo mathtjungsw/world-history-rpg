@@ -1,13 +1,58 @@
-# 정복왕 윌리엄 · 1028~1087년 무렵
+# 정복왕 윌리엄 · 1028년 무렵~1087년
 
-[세계사백과 정복왕 윌리엄 연표](https://www.worldhistory.org/timeline/William_the_Conqueror/) · 생년 추정. 헤이스팅스 이후 진압의 피해도 다룬다.
+[열전 순서와 대화](../data/scenario-williamI.js) · [사건별 근거·결과·탐구와 완독 해설](../data/history/group23-williamI.js)
 
-발에뒤느의 반란 → 돔프롱의 포위선 → 알랑송의 밤길 → 바라빌의 밀물 → 헤이스팅스의 비탈 → 엑서터의 문 → 고립된 요크성 → 아들의 기병대 → 망트의 불길
+79편 · 23묶음. 기존 아홉 전투의 키와 순서를 유지하고 전장 14곳을 보강했다. 전투 23개, 도입과 결말을 제외한 독립 이야기 10개다. 고향 팔레즈에서 열리지 않던 성문과 도버 해협 너머에서 받은 열쇠, 아버지에게 성문을 닫은 아들, 무덤이 될 땅의 주인까지 따라간다.
 
-기록은 요약했다. 독백과 선택지, 지형, 호위 장수 네 명, 국지 목표와 해협돌격 기술은 게임용 창작이다. 복식은 문명별 대표 장비를 활용한 도안이다.
+장수 네 명, 발소리와 장부에 관한 대화, 출전 병력, 지형·국지 목표, 해협돌격 기술, 헤이스팅스에서 대열이 흐트러지는 시점과 수치 효과는 게임을 위해 꾸몄다. 복식은 문명별 대표 장비를 활용했다. 승리 조건은 현장의 한 가지 임무에 한정한다. 돌에서 퇴각에 성공해도 포위 진영을 잃고 제르베루아에서 버텨도 왕은 물러난다.
 
-## 참전 근거와 선별
+## 장면별 근거
 
-[순서표](../data/scenario-williamI.js) · [영국 인명사전 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [노르망디 전역](https://www.nationalgeographic.com/history/article/bayeux-tapestry-norman-conquest-archival)
+| 장면 | 시점 | 장소 | 상대 | 윌리엄의 역할 | 자료 |
+| --- | --- | --- | --- | --- | --- |
+| 집으로 들어가는 싸움 | 1043년 무렵 | 팔레즈 | 튀르스탱군 | 후견인과 함께 고향 성을 되찾으러 온 소년 공작 | [글래스고대, 주미에주의 기욤이 적은 팔레즈 공략](https://theses.gla.ac.uk/5126/1/1999CrawPhD.pdf#page=61) · [『앵글로노르만 연구』 팔레즈 공방전](https://api.pageplace.de/preview/DT0400.9781846150197_A43376608/preview-9781846150197_A43376608.pdf#page=16) · [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) |
+| 외로운 밤길 | 1047년 | 발로뉴에서 팔레즈까지 | 이야기 | 친족의 모의를 피해 밤길을 달린 공작 | [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) |
+| 발에뒤느의 반란 | 1047년 | 캉 근교 발에뒤느 | 반란 귀족군 | 앙리 1세와 연합해 반란 귀족들과 싸운 공작 | [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) |
+| 강 한가운데의 돌집 | 1047년 이후 | 리슬강의 브리온 | 브리온 수비대 | 사촌 기의 거점을 봉쇄한 포위군 지휘자 | [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) · [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) |
+| 왕에게 진 빚 | 1048년 | 앙주의 물리에른 | 앙주 수비대 | 앙리 1세의 앙주 원정에 참가한 공작 | [『케임브리지 중세사』 제3권 109쪽](https://upload.wikimedia.org/wikipedia/commons/8/8d/Cambridge_Medieval_History_Volume_3.pdf#page=152) · [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) |
+| 돔프롱의 포위선 | 1040년대 말~1050년대 초 | 멘 경계 돔프롱 | 앙주군 | 앙주군의 구원을 경계하며 성을 포위한 공작 | [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) · [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [옥스퍼드대 연구 자료, 마옌과 돔프롱](https://ora.ox.ac.uk/objects/uuid%3A9ae937a7-29b5-4847-a8b0-f0e2eaef60cf/files/r1z40kt888#page=122) |
+| 알랑송의 밤길 | 돔프롱 포위 중 | 사르트강 알랑송 | 알랑송 수비대 | 밤을 틈타 강가의 방어 시설을 급습한 공작 | [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) · [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) |
+| 숙부의 성 | 1053년 | 아르크 | 아르크 수비대 | 숙부의 반란 거점을 에워싼 공작 | [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) |
+| 강 건너 승전보 | 1054년 | 센강 유역 | 이야기 | 앙리의 본대를 견제하며 별군의 소식을 기다린 공작 | [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) |
+| 바라빌의 밀물 | 1057년 무렵 | 바라빌의 디브강 | 프랑스군 | 밀물에 고립된 연합군 후미를 공격한 공작 | [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [세계사백과, 윌리엄 연표](https://www.worldhistory.org/timeline/William_the_Conqueror/) · [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) |
+| 르망으로 가는 수레 | 1063년 | 멘의 르망 외곽 | 멘 방어군 | 상속권을 주장하며 도시 외곽을 압박한 공작 | [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) · [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) |
+| 마옌의 성채 | 1063년 | 마옌 | 마옌 수비대 | 르망의 항복 뒤에도 버티는 영주의 성을 친 공작 | [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) · [옥스퍼드대 연구 자료, 마옌과 돔프롱](https://ora.ox.ac.uk/objects/uuid%3A9ae937a7-29b5-4847-a8b0-f0e2eaef60cf/files/r1z40kt888#page=122) |
+| 창끝의 열쇠 | 1064년 무렵 | 브르타뉴의 디낭 | 코낭군 | 브르타뉴 원정 중 디낭을 공격한 공작 | [디킨슨대, 바이외 자수 제19장면](https://dcc.dickinson.edu/source/bayeux-tapestry-scene-19-siege-dinan-soldiers-william-duke-normandy-attack-motte-and-bailey) · [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) |
+| 맹세에 빠진 말 | 1066년 1월 | 잉글랜드와 노르망디 | 이야기 | 해럴드의 맹세를 들어 왕위를 요구한 공작 | [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) · [『앵글로색슨 연대기』 11세기](https://avalon.law.yale.edu/medieval/ang11.asp) |
+| 떠나는 배에 실린 말들 | 1066년 9월 | 생발레리에서 페븐시까지 | 이야기 | 함대와 기병을 해협 너머로 옮긴 원정군 지휘자 | [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [『앵글로색슨 연대기』 11세기](https://avalon.law.yale.edu/medieval/ang11.asp) |
+| 헤이스팅스의 비탈 | 1066년 10월 14일 | 헤이스팅스 근교 | 해럴드군 | 전사 소문 속에서 대열을 돌려세운 침공군 지휘자 | [잉글리시 헤리티지, 헤이스팅스 전투의 전개](https://www.english-heritage.org.uk/siteassets/home/learn/teaching-resources/1066_rebrand_sequencing_a4_final.pdf#page=2) · [바이외 박물관, 헤이스팅스 전투](https://www.bayeuxmuseum.com/en/the-bayeux-tapestry/discover-the-bayeux-tapestry/the_battle_of_hastings/) |
+| 화살 한 땀 | 1066년의 전투를 그린 자수 | 헤이스팅스 | 이야기 | 승자의 눈으로도 다 볼 수 없던 해럴드의 최후 | [바이외 박물관, 헤이스팅스 전투](https://www.bayeuxmuseum.com/en/the-bayeux-tapestry/discover-the-bayeux-tapestry/the_battle_of_hastings/) · [잉글리시 헤리티지, 바이외 자수와 화살](https://www.english-heritage.org.uk/learn/histories/1066-and-the-norman-conquest/8-facts-about-1066/) |
+| 환호와 불길 | 1066년 12월 25일 | 웨스트민스터 | 이야기 | 잉글랜드 왕으로 기름부음을 받은 윌리엄 | [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [『앵글로색슨 연대기』 11세기](https://avalon.law.yale.edu/medieval/ang11.asp) |
+| 엑서터의 문 | 1068년 | 엑서터 | 엑서터 수비대 | 잉글랜드 병사들도 데리고 서부 도시를 포위한 왕 | [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [『앵글로색슨 연대기』 11세기](https://avalon.law.yale.edu/medieval/ang11.asp) |
+| 고립된 요크성 | 1069년 초 | 요크 | 북부 반란군 | 포위된 왕군의 성을 구하러 온 왕 | [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) · [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) |
+| 갈대 속의 배 | 1069년 가을 | 험버강 남쪽 린지 | 덴마크군 | 덴마크군 거점을 습격한 왕 | [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) |
+| 북쪽을 등지고 | 1069년 가을 | 스태퍼드 | 중부 반란군 | 중부에서 일어난 저항군과 맞선 왕 | [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) · [윌리엄 원정 연표, 1069년 북부와 스태퍼드](https://api.pageplace.de/preview/DT0400.9781000042306_A39874887/preview-9781000042306_A39874887.pdf#page=24) |
+| 끊어진 다리의 세 주 | 1069년 늦가을 | 에어강 | 북부 저항군 | 리수아가 찾은 여울로 본대를 건네는 왕 | [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) · [윌리엄 원정 연표, 1069년 북부와 스태퍼드](https://api.pageplace.de/preview/DT0400.9781000042306_A39874887/preview-9781000042306_A39874887.pdf#page=24) |
+| 빈 곡물 자루 | 1069~1070년 겨울 | 요크에서 더럼 사이 | 이야기 | 북부의 곡식과 가축을 파괴하게 한 정복자 | [『앵글로색슨 연대기』 11세기](https://avalon.law.yale.edu/medieval/ang11.asp) · [세계사백과, 윌리엄의 북부 초토화](https://www.worldhistory.org/article/1319/william-the-conquerors-harrying-of-the-north/) |
+| 갈대밭 위의 다리 | 1071년 | 일리섬 | 일리 저항군 | 배와 지상군을 동원해 섬을 포위한 왕 | [『앵글로색슨 연대기』 11세기](https://avalon.law.yale.edu/medieval/ang11.asp) · [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) |
+| 반대 방향의 뱃길 | 1072~1073년 | 스코틀랜드에서 해협까지 | 이야기 | 스코틀랜드 왕과 합의하고 대륙으로 군대를 옮긴 왕 | [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [『앵글로색슨 연대기』 11세기](https://avalon.law.yale.edu/medieval/ang11.asp) |
+| 다시 사르트강으로 | 1073년 | 사르트강의 프레네 | 위베르군 | 멘을 되찾으려 프레네를 포위한 왕 | [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) · [윌리엄 원정 연표, 1073년 멘](https://api.pageplace.de/preview/DT0400.9781000042306_A39874887/preview-9781000042306_A39874887.pdf#page=30) · [『앵글로색슨 연대기』 11세기](https://avalon.law.yale.edu/medieval/ang11.asp) |
+| 돌 성문에서 돌아서다 | 1076년 | 브르타뉴의 돌 | 프랑스 구원군 | 프랑스 구원군 앞에서 포위를 푼 왕 | [『앵글로색슨 연대기』 11세기](https://avalon.law.yale.edu/medieval/ang11.asp) · [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) |
+| 어머니의 짐 꾸러미 | 1070년대 말 | 노르망디 | 이야기 | 장남에게 영지를 넘기기를 거부한 아버지 | [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [캉 노르만 세계 자료관, 공작과 이웃 영주들](https://mondes-normands.caen.fr/angleterre/histoires/5/histoirenorm5_4.htm) |
+| 아들의 기병대 | 1079년 초 | 제르베루아 | 로베르군 | 장남의 거점을 포위하다 반격을 받은 아버지 | [『앵글로색슨 연대기』 11세기](https://avalon.law.yale.edu/medieval/ang11.asp) · [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) |
+| 포도덩굴 아래의 진지 | 1083~1084년 무렵 | 멘의 생트쉬잔 | 위베르군 | 성을 직접 살피고 맞은편에 거점을 마련한 왕 | [프랭크 스텐턴, 『정복왕 윌리엄과 노르만인의 지배』](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html) · [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [캉 노르만 세계 자료관, 공작과 이웃 영주들](https://mondes-normands.caen.fr/angleterre/histoires/5/histoirenorm5_4.htm) |
+| 세 번 묻는 땅의 주인 | 1085년 성탄절~1086년 | 글로스터와 잉글랜드 각지 | 이야기 | 정복 전후의 토지와 가치를 조사시킨 왕 | [영국 국립문서보관소, 둠즈데이 북](https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/medieval/domesday/) · [영국 국립문서보관소, 둠즈데이 북 읽는 법](https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/domesday-book/) · [『앵글로색슨 연대기』 11세기](https://avalon.law.yale.edu/medieval/ang11.asp) |
+| 망트의 불길 | 1087년 여름 | 벡생의 망트 | 프랑스 수비대 | 국경을 넘어 망트를 친 노르망디 공작 | [『영국 인명사전』 정복왕 윌리엄 전기](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00)) · [『앵글로색슨 연대기』 11세기](https://avalon.law.yale.edu/medieval/ang11.asp) |
 
-‌영국 인명사전의 공작 시기 발에뒤느·돔프롱·알랑송·바라빌, 해협 원정 헤이스팅스와 즉위 후 엑서터·요크 구원, 장남과의 제르베루아 교전 및 망트 입성 기록을 따랐다. 요크 첫 입성은 제외하고 제르베루아는 포위 실패로 끝낸다.
+## 직접 참전과 지휘 범위
+
+- 생년은 추정이다. 어린 공작의 후견인들과 오스베른의 죽음, 외삼촌에게 보호받은 일은 [『영국 인명사전』](https://en.wikisource.org/wiki/William_the_Conqueror_(DNB00))의 서두를 참조했다. 팔레즈는 주미에주의 기욤이 소년의 군사 활동으로 꼽은 사건이다. [옥스퍼드대 연구 121쪽](https://ora.ox.ac.uk/objects/uuid%3A9ae937a7-29b5-4847-a8b0-f0e2eaef60cf/files/r1z40kt888#page=143)에 따라 후견인 라울이 지휘한 군대와 함께한 것으로 다뤘다. 그 전에 틸리에르의 성을 내주게 한 사건은 전투 수에 넣지 않았다.
+- 발에뒤느의 야전과 브리온에서 이어진 장기 봉쇄는 장소와 상대의 처지가 다르다. 1048년 물리에른은 왕과 공작의 앙주 원정이다. 뒤이은 돔프롱·알랑송 작전의 정확한 연대에는 이견이 있으므로 날짜를 고정하지 않았다. 돔프롱 포위를 남겨 둔 채 감행한 알랑송 야습을 따로 다루고, 포로에게 가한 신체 훼손을 승리의 조건으로 삼지 않았다.
+- 아르크에서는 공작이 직접 꾸린 포위선만 다룬다. 그가 지휘를 맡긴 뒤 왕의 병력을 친 생토뱅 매복, 부하들이 이긴 모르트메르를 별도 전투로 배정하지 않았다. 바라빌은 [세계사백과 연표](https://www.worldhistory.org/timeline/William_the_Conqueror/)의 1057년과 『영국 인명사전』의 1058년을 병기한다.
+- 멘의 르망은 외곽 공격을 직접 지휘한 국면이다. 시민들이 굴복한 뒤 도심을 공격하는 전투는 없다. 조프루아의 마옌은 별개의 포위와 주둔이다. 디낭의 열쇠는 바이외 자수에 표현된 장면이다. 코낭이 물러난 앞선 돌에 따로 전투를 만들지 않았다. 1076년에 윌리엄이 패한 돌은 같은 곳에서 일어난 다른 원정이다.
+- 해럴드의 맹세는 노르만 측 주장과 잉글랜드 측이 남긴 왕위 계승 과정을 나란히 다룬다. 헤이스팅스에서는 공작의 사망설과 추격에 따른 대열 이탈을 가져왔다. 해럴드의 최후는 자수의 화살을 설명하는 박물관과 19세기 수선을 지적하는 잉글리시 헤리티지의 차이를 별도로 읽는다. 사우스워크의 분견대 교전과 런던의 항복은 윌리엄의 독립 전투로 세지 않았다.
+- 엑서터는 왕이 간 1068년 포위에 한한다. 1069년 요크 구원과 가을의 린지·스태퍼드·에어강은 상대와 현장이 바뀐다. 첫 요크 입성, 덴마크군의 요크 공격, 부하들이 린지에 남아 벌인 습격, 슈루즈베리 방면의 싸움은 제외했다. 스태퍼드 반란의 구체적 동기는 확인되지 않는다. 에어강은 [스텐턴 278~279쪽](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html)의 본대 통과를 그린다. 먼저 여울을 찾아 실제로 적과 싸운 리수아의 선발대, 왕이 보낸 요크 성 수리 부대는 별도로 세지 않았다. 본대가 받는 저항은 각색이다.
+- 북부 초토화의 민간인 피해는 이야기에서 읽는다. 피해 규모는 수치로 고정하지 않는다. 겨울철 체스터 행군과 스코틀랜드 왕의 인질 제공만으로 교전을 만들지 않았다. 일리섬 진입은 『앵글로색슨 연대기』 1071년 기사에 나오는 수륙 봉쇄와 다리 건설에 근거했다. 다리의 모양과 세부 경로는 재구성했다.
+- 1073년 프레네는 사르트강 골짜기의 포위다. 보몽은 함께 넘겨받았고 실레는 본격 포위 전 굴복했다. 르망과 협상한 결과도 같은 전투 뒤에 붙인다. 1075년 백작의 반란 진압은 왕의 부재 중에 이뤄졌다. 로베르의 제르베루아 출격에서 죽은 토키와 다친 부자는 『앵글로색슨 연대기』 1079년 기사에 따른다.
+- 생트쉬잔은 [박물관의 1083~1086년](https://museedupatrimoine.fr/castello-di-sainte-suzanne-mayenne/822.html?id=822&lang=en)과 캉 자료의 1084년을 참고했다. [스텐턴 361쪽의 오르데리크 인용](https://www.gutenberg.org/cache/epub/59444/pg59444-images.html)은 지형과 보급 때문에 성을 완전 봉쇄할 수 없었다고 설명한다. 왕이 몸소 군대를 이끌고 가서 맞은편에 진지를 세우는 초기 작전까지만 다뤘다. 진지 보호 임무에서 적이 들이닥치는 모습은 각색이며, 함락이나 왕의 직접 돌격은 확인되지 않는다. 알랭 등 부하들의 장기 교전은 제외했다.
+- 둠즈데이 북의 토지 조사와 캉에서의 장례를 연결했다. 조사에서 같은 땅의 여러 시점을 물은 것은 영국 국립문서보관소 자료에 따랐고, 이름이 셋인 한 밭은 대화에 쓸 예로 꾸몄다. 망트 이후 연대기가 전하는 병과 전기가 전하는 안장 부상 일화를 구분했다. 루앙에서의 죽음과 캉 수도원의 묏자리 분쟁은 『영국 인명사전』의 끝부분에 근거했다.

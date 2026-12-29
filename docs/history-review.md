@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) 총 110편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~22묶음을 마쳤다. 다음은 23묶음 78~82편 시바지·정복왕 윌리엄·수부타이·장보고·샤카다. 31묶음 이후에는 32묶음을 건너뛴다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) 총 115편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~23묶음을 마쳤다. 다음은 24묶음 1~4편 유방·항우·한니발·이순신이다. 31묶음 이후에는 32묶음을 건너뛴다.
 
 ## 133~182편
 
@@ -164,11 +164,11 @@
 |22|75|로베르트 기스카르|30|완료|완료|완료|완료|[사건표](guiscard.md) · [적용·검증](history-group22.md)|
 |22|76|손책|25|완료|완료|완료|완료|[사건표](sunce.md) · [적용·검증](history-group22.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
 |22|77|바실리오스 2세|29|완료|완료|완료|완료|[사건표](basilII.md) · [적용·검증](history-group22.md)|
-|23|78|시바지|6|대기|대기|대기|대기||
-|23|79|정복왕 윌리엄|9|대기|대기|대기|대기||
-|23|80|수부타이|12|대기|대기|대기|대기|[H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md) · [H13 전용 임무](history-h13.md)|
-|23|81|장보고|0|대기|대기|대기|대기|[H4 시점 1건](history-h4.md)|
-|23|82|샤카|1|대기|대기|대기|대기||
+|23|78|시바지|31|완료|완료|완료|완료|[사건표](shivaji.md) · [적용·검증](history-group23.md)|
+|23|79|정복왕 윌리엄|23|완료|완료|완료|완료|[사건표](williamI.md) · [적용·검증](history-group23.md)|
+|23|80|수부타이|28|완료|완료|완료|완료|[사건표](subutai.md) · [적용·검증](history-group23.md) · [H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md) · [H13 전용 임무](history-h13.md)|
+|23|81|장보고|0|완료|완료|완료|완료|[사건표](jangbogo.md) · [적용·검증](history-group23.md) · [H4 시점 1건](history-h4.md)|
+|23|82|샤카|3|완료|완료|완료|완료|[사건표](shaka.md) · [적용·검증](history-group23.md)|
 
 ## 1~72편
 

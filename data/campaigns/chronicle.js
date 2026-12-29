@@ -166,6 +166,11 @@ const adjustedBonus = {
 
 // 구판의 편성 및 레벨 기준을 지킨다.
 const originalSlots={
+  shivaji:['pratapgad','panhala','pune','surat','suratAgain','dindori'],
+  williamI:['valDunes','domfront','alencon','varaville','hastings','exeter','yorkRelief','gerberoi','mantes'],
+  subutai:['huanzhou','chanHe','yuYu','georgia','buZu','kalka','tongPass','sanFeng','bianSiege','huangLong','bachman','mohi'],
+  jangbogo:['cheonghae','convoy'],
+  shaka:['gqokli','mhlatuze'],
   zhouyu:['crossing','moling','huShu','jiangCheng','wan','xunyang','shaXian','maBao','dengLong','jiangxia','chibi','yiling','jiangling'],
   yeon:['sasu'],
   guiscard:['civitate','reggio','bari','palermo','salerno','dyrrhachium','corfu'],
@@ -590,12 +595,16 @@ const exchanges = {
   panhala:['shivajiGuard','저희가 뒤를 맡겠습니다. 성에 닿거든 포성으로 알려 주십시오.'],
   hastings:['williamIGuard','공작님! 뒤쪽에서 벌써 바닷가로 말을 돌립니다. 공작님이 쓰러졌답니다!'],
   kalka:['jebe','정찰대가 마지막 깃발까지 세고 왔다. 저들이 건너온 길이 꼬박 하루 거리야.'],
-  cheonghae:['jangbogoBow','대장님, 작은 배 아래서 뭔가 움직입니다. 쏘아도 되겠습니까?'],
-  gqokli:['shakaScout','물이 거의 떨어졌습니다. 아래로 내려가는 발자국이 자꾸 늘어납니다.'],
 };
 // 각 장은 ID, 제목, 지형, 임무, 상대, 사료 요약, 주인공의 답, 전장 지시, 답에 앞선 대화 순서다.
 // 대화는 [화자 ID 또는 null, 본문, 선택 사항인 발화 맥락] 배열이다.
 const dialogueLine = ([speaker, words, voice]) => adapted(speaker, words, voice && { voice });
+// 구판 재현 전장은 본편의 같은 ID를 가진 이야기와 별도로 불러온다.
+export function exercise(info,label,chapter){
+  const [id,title]=chapter;
+  return {id,name:label+' · '+title,battle:historicalFormation(info.id,id,field(info,chapter,0))};
+}
+
 export function chronicle(info, source, intro, chapters, ending) {
   const say = text=>adapted(info.id,text);
   // 자료명 대신 붙였던 인물별 종합 요약은 해설로 내보낸다. 개별 장면의 전승·이설이 우선이다.
@@ -612,20 +621,20 @@ export function chronicle(info, source, intro, chapters, ending) {
     const [id,title,map,,,summary,line,,dialogue=[]] = chapter;
     const conversation = dialogue.map(dialogueLine);
     if(map==='story'){
-      const first = ['ep127Gate','ep129Bird','ep129Gold','ep129Cargo','ep129Portage'].includes(id)
+      const first = ['gqokliStory','skForestTale','ep127Gate','ep129Bird','ep129Gold','ep129Cargo','ep129Portage'].includes(id)
         ? oral(titleOfSource,null,summary,{scene:'night'}) : /^ep128(?:x[012]|Promise)$/.test(id)
         ? oral('삼국사기 고구려본기 · 호동 설화',null,summary,{scene:'river'})
-        : (['ygAnsi','ygHeirs','zyCouncil','zyReport','zyTwo','rgDuchess','rgRansom','scNorth','scLetter','bsPrisoners','bsCousin','myOar','myShip','myLetter','dmSeal','dmBrother','dmFace','dmCurrent','tmBridge','tmKing','rrScroll','rrTwo','tcWabash','tcHouse','tcSash','ksExam','ksDoor','ksRoll','gyReport','gyCloth','tsDuel','tsSaltGift','tsWill','leShade','leGo','ljOrder','ljDeath','rbWash','rbFire','tySea','tySouth','tyHeir','zfKnot','zfBoat','afBread','ukDuel','ukSalt','gpMut','fbKnee','jzPortrait','jzWitness','jzStones','nsSon','eiKnife','gmTrophy','gmMarsh','mmBosnia','vlCount','nrKhraeng','nrPrachin','nrDuel','lbGuests','lbWife','ep128Other','ep129Serk','ep129Palace','ep129Farms','ep129Scar',
+        : (['svBaskets','wcOath','wcArrow','suGanja','suJebe','suBian','suBridge','jbLi','jbDate','gqokli','skSpear','skGrief','ygAnsi','ygHeirs','zyCouncil','zyReport','zyTwo','rgDuchess','rgRansom','scNorth','scLetter','bsPrisoners','bsCousin','myOar','myShip','myLetter','dmSeal','dmBrother','dmFace','dmCurrent','tmBridge','tmKing','rrScroll','rrTwo','tcWabash','tcHouse','tcSash','ksExam','ksDoor','ksRoll','gyReport','gyCloth','tsDuel','tsSaltGift','tsWill','leShade','leGo','ljOrder','ljDeath','rbWash','rbFire','tySea','tySouth','tyHeir','zfKnot','zfBoat','afBread','ukDuel','ukSalt','gpMut','fbKnee','jzPortrait','jzWitness','jzStones','nsSon','eiKnife','gmTrophy','gmMarsh','mmBosnia','vlCount','nrKhraeng','nrPrachin','nrDuel','lbGuests','lbWife','ep128Other','ep129Serk','ep129Palace','ep129Farms','ep129Scar',
           'ep130Badr','ep130Desert','ep130Malik','ep130Order','ep130Recall','ep132Home','ep132Ambition',
           'ep125Robe','ep125Pretender','ep126Leave','ep126Legend','ep126Son','ep115Wa','ep119Pyre','ep119Turn','ep121East','ep123Captive','ep163Guns','ep166Last','ep167Ice','ep171Lines','ep178Cholula','ep178Acalan','ep179Paddle','ep180Fate'].includes(id)?disputed:explain)(titleOfSource,null,summary,{scene:'river'});
       steps.push({id,name:title,lines:[first,...conversation,say(line)]});
       continue;
     }
-    const tell = id==='gqokli' ? oral : ['reggio','corfu','shen','jingCi','bsChrys','bsTriad','abydos','bsRescue','vidin','vardar','bsOhrid','bsGeorgia','aaEast','aaGha','aaSag','aaKhuttal','aaHerat','aaMang','aaFeint','myRoku','myIchi','myAwa','myShido','myWave','myKawa','dmAwa','dmWind','dmSuri','dmMatsu','dmTen','tmMar','tmSal','rrSher','rrJer','rrGate','rrAgain','tcMad','tcCane','tcCreek','tcBuc','tcMau','tcDet','ksGeo','ksLast','wqLong','gyHigh','gyInner','gyAsh','gyStones','tsFour','tsTurn','ljQing','ljWater','ljGu','ljDing','rbTro','rbElg','rbUry','rbGlou','rbBrand','rbDun','tyChi','tyXau','tyPuna','zfCamp','zfFall','zfQu','afMer','afChip','afLea','afSeven','afRoch','ukFour','ukTed','ukHit','ukToy','gpLyc','gpMem','gpAes','gpClu','gpKor','gpCal','fbCastle','fbAdr','fbCar','fbAlex','jzNek','jzRab','jzKut','jzHor','jzPri','nsZohab','nsAndalal','eiEvesham','eiGurdon','eiGalilee','gmVer','gmCapitol','gmTol','vlFagaras','vlLast','pyAsc','pyLastStand','pyArg','frReich','lbYan','lbYang','nrKhang','nrClimb','nrSarai','nrSittaung','nrLongvek','nrThaKhoi',
+    const tell = id==='skForest' ? oral : ['svJavli','pratapgad','svRustam','svDilir','domfront','varaville','wcSuzanne','mantes','chanHe','suTorch','suNakh','suKhunan','kalka','suTorzhok','suDanube','mhlatuze','skSikh','reggio','corfu','shen','jingCi','bsChrys','bsTriad','abydos','bsRescue','vidin','vardar','bsOhrid','bsGeorgia','aaEast','aaGha','aaSag','aaKhuttal','aaHerat','aaMang','aaFeint','myRoku','myIchi','myAwa','myShido','myWave','myKawa','dmAwa','dmWind','dmSuri','dmMatsu','dmTen','tmMar','tmSal','rrSher','rrJer','rrGate','rrAgain','tcMad','tcCane','tcCreek','tcBuc','tcMau','tcDet','ksGeo','ksLast','wqLong','gyHigh','gyInner','gyAsh','gyStones','tsFour','tsTurn','ljQing','ljWater','ljGu','ljDing','rbTro','rbElg','rbUry','rbGlou','rbBrand','rbDun','tyChi','tyXau','tyPuna','zfCamp','zfFall','zfQu','afMer','afChip','afLea','afSeven','afRoch','ukFour','ukTed','ukHit','ukToy','gpLyc','gpMem','gpAes','gpClu','gpKor','gpCal','fbCastle','fbAdr','fbCar','fbAlex','jzNek','jzRab','jzKut','jzHor','jzPri','nsZohab','nsAndalal','eiEvesham','eiGurdon','eiGalilee','gmVer','gmCapitol','gmTol','vlFagaras','vlLast','pyAsc','pyLastStand','pyArg','frReich','lbYan','lbYang','nrKhang','nrClimb','nrSarai','nrSittaung','nrLongvek','nrThaKhoi',
       'ep129Rus','ep129Pirates','ep129x3','ep129Kalf',
       'ep130x7','ep130x9','ep130x11','ep130x12','ep130x13','ep130Anbar','ep130Bosra','ep130Fihl','ep130Homs','ep130Zafar','ep130Madhar','ep130Zand','ep130Sandauda','ep130Qinnasrin',
       'ep132x4','ep132x8','ep124Boyada','ep126Helsinki','ep125Nga','ep125Do','ep125Da','ep119Pincer','ep119Picenum','ep119Coast','ep119x6','ep120Ruxu','ep123x5','ep115South','ep116x8','ep117x3','ep117Mian','ep118Italium','ep118x8','ep130x13','frZorn','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep148Fangcheng','ep149Cheonseong','ep149Gibeol','ep151Matsuida','ep153Nagasawa','ep153Yoshida','ep154Saru','ep154Oshiki','ep155x0','ep156x0','ep156Hyria','ep157Cappadocia','ep157Tifata','ep159x1','ep159Horse','ep159Wood','ep159x2','ep159x3','ep160x0','ep160x1','ep160Otonete','ep162x0','ep163x0','ep163x1','ep163x2','ep163Wallachia','ep163Vidin','ep166Second','ep166Kipchak','ep167Moscow','ep167x2','ep167Halych','ep168Irghiz','ep168Punjab','ep168Uch','ep168Daquq','ep168x5','ep168Lori','ep168Bolnisi','ep170x5','ep172x3','ep178Chila','ep178Xochi','ep178Bridges','ep182x8','ep174x3','ep175Sobidu','ep175x1','ep175Dwe','ep176Gosa','ep176Dodota','ep176Haro','ep176Camp','ep176Rescue','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
-    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['nsHerNight','gmDusk','vlNight','mmNight','gpLyc','ljKui','tcCane','tcCreek','tcWatch','myMiku','myHome','myAwa','ksNight','wqYou','wqNight'].includes(id)?'night':scenes[map]});
+    const first = tell(titleOfSource,null,summary,{scene:['nsHerNight','gmDusk','vlNight','mmNight','gpLyc','ljKui','tcCane','tcCreek','tcWatch','myMiku','myHome','myAwa','ksNight','wqYou','wqNight'].includes(id)?'night':scenes[map]});
     // 위청의 구판 저장은 실제 출전 장수를 유지하도록 전장 개정 단계에서 직책을 적용한다.
     const battle=field(info,chapter,index++);
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[dialogueLine(exchanges[id])]:[]),...conversation,say(line)]},

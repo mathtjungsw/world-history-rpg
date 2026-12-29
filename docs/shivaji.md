@@ -1,13 +1,68 @@
 # 시바지 · 1630~1680년
 
-[마라타 스와라지의 창건자 시바지](https://library.bjp.org/jspui/bitstream/123456789/827/1/Shivaji%20the%20founder%20of%20Maratha%20Swaraj%20-%20History.pdf#page=196) · 프라탑가드의 회담은 선제공격 주체를 단정하지 않는다.
+[열전 순서와 대화](../data/scenario-shivaji.js) · [장면별 출처·결과·탐구·완독 해설](../data/history/group23-shivaji.js)
 
-프라탑가드의 회담 → 판할라에서 빠져나온 밤 → 푸네의 밤손님 → 수라트의 수레 → 두 번째 수라트 → 바니와 딘도리 사이
+78편 · 23묶음. 기존 여섯 전투의 열전 키, 전투 키, 순서, 지도, 상대와 승리 조건을 유지하고 25전을 더해 총 31전이다. 앞뒤 장면 외에 독립 이야기 8개를 넣었다. 푸란다르에서 아버지를 구하려던 아들이 남쪽에서 동생과 상속을 다투고, 아그라에서 함께 도망쳤던 아들이 무굴 진영으로 넘어가는 과정까지 이어진다. 게임 승패와 역사에서 얻거나 잃은 것은 전투 뒤 따로 설명한다.
 
-기록은 요약했다. 독백과 선택지, 지형, 호위 장수 네 명, 국지 목표와 산성매복 기술은 게임용 창작이다. 복식은 문명별 대표 장비를 활용한 도안이다.
+## 장면별 근거
 
-## 참전 근거와 선별
+| 장면 | 시점 | 장소 | 상대 | 시바지의 역할 | 자료 |
+| --- | --- | --- | --- | --- | --- |
+| 열쇠가 두 개인 집 | 1648년 무렵 | 푸네와 남부 데칸 | 이야기 | 아버지가 섬기던 비자푸르의 산성을 얻는 아들 | [마하라슈트라주 지리지 제3부 · 푸네와 초기 산성](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=7) |
+| 아버지의 성 하나 | 1648년 무렵 | 푸란다르 기슭 | 파테 칸의 군대 | 파테 칸의 공격을 맞은 성의 지휘자 | [사르카르 『시바지와 그 시대』 38쪽 · 푸란다르 방어](https://ignca.gov.in/Asi_data/29442.pdf#page=61) · [마하라슈트라주 지리지 제3부 · 푸네와 초기 산성](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=7) |
+| 계곡을 내려다보는 집 | 1656년 1월 | 자블리 계곡 | 모레 가문 수비대 | 모레 가문의 본거지를 공격한 지휘관 | [사르카르 『시바지와 그 시대』 42쪽 · 모레 일가의 죽음](https://ignca.gov.in/Asi_data/29442.pdf#page=65) · [사르카르 『시바지와 그 시대』 47쪽 · 모레 가문 전승 검토](https://ignca.gov.in/Asi_data/29442.pdf#page=70) |
+| 한 말의 쌀이 남을 때 | 1656년 봄 | 라이리 산성 | 라이리 수비대 | 모레 일가가 피한 성을 포위한 지휘관 | [사르카르 『시바지와 그 시대』 · 라이리 포위](https://ignca.gov.in/Asi_data/29442.pdf#page=66) |
+| 밤에 벽을 타는 사람들 | 1657년 4월 | 준나르 | 준나르 경비대 | 무굴 영내 도시를 야습한 지휘관 | [사르카르 『시바지와 그 시대』 · 준나르 야습](https://ignca.gov.in/Asi_data/29442.pdf#page=73) · [마하라슈트라주 지리지 제3부 · 1657년 무굴 전선](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=8) |
+| 말이 먼저 고개를 떨군다 | 1657년 6월 | 아마드나가르 부근 | 나시리 칸의 기병 | 나시리 칸의 반격을 받은 시바지 | [사르카르 『시바지와 그 시대』 · 나시리 칸의 반격](https://ignca.gov.in/Asi_data/29442.pdf#page=74) · [마하라슈트라주 지리지 제3부 · 1657년 무굴 전선](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=8) |
+| 프라탑가드의 회담 | 1659년 11월 | 프라탑가드 기슭 | 비자푸르군 | 비자푸르 장수 아프잘 칸을 만난 시바지 | [사르카르 『시바지와 그 시대』 3장 부록 · 아프잘 칸 회담의 여러 기록](https://ignca.gov.in/Asi_data/29442.pdf#page=95) · [마하라슈트라주 지리지 제3부 · 아프잘 칸의 죽음](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=9) |
+| 아들의 깃발 | 1659년 말에서 1660년 초 사이 | 콜라푸르와 판할라 일대 | 루스탐 자만군 | 루스탐 자만의 군세와 싸운 지휘관 | [사르카르 『시바지와 그 시대』 263쪽 · 루스탐 자만](https://en.wikisource.org/wiki/Page:Shivaji_and_His_Times.djvu/283) · [마하라슈트라주 지리지 제3부 · 판할라와 움바르킨드](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=10) |
+| 참호를 건넌 밤 | 1660년 · 판할라 포위 중 | 판할라 성 밖 | 비자푸르 포위대 | 시디 자우하르의 포위선을 야습한 지휘관 | [사르카르 『시바지와 그 시대』 4장 · 판할라에서 출격](https://ignca.gov.in/Asi_data/29442.pdf#page=99) |
+| 판할라에서 빠져나온 밤 | 1660년 우기 | 판할라에서 비샬가드로 | 포위군 | 포위망을 벗어나 추격을 피한 시바지 | [사르카르 『시바지와 그 시대』 4장 · 판할라 탈출과 푸네 야습, 첫 수라트](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_4) · [마하라슈트라주 지리지 제3부 · 판할라와 움바르킨드](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=10) |
+| 대포가 멈춘 숲 | 1661년 2월 | 움바르킨드 고개 | 카르탈라브 칸의 군대 | 콘칸으로 내려오는 무굴군을 막은 지휘관 | [사르카르 『시바지와 그 시대』 83~84쪽 · 카르탈라브 칸](https://ignca.gov.in/Asi_data/29442.pdf#page=106) · [마하라슈트라주 지리지 제3부 · 판할라와 움바르킨드](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=10) |
+| 상관에 남은 빚 | 1661년 3월 | 콘칸의 라자푸르 | 항구 경비대 | 항구를 습격해 점령한 시바지 | [사르카르 『시바지와 그 시대』 85쪽 · 라자푸르 점령](https://ignca.gov.in/Asi_data/29442.pdf#page=108) · [사르카르 『시바지와 그 시대』 384쪽 · 영국 상관과 판할라](https://en.wikisource.org/wiki/Page:Shivaji_and_His_Times.djvu/404) |
+| 푸네의 밤손님 | 1663년 4월 | 푸네의 샤이스타 칸 숙소 | 무굴군 | 무굴 총독의 거처에 잠입한 시바지 | [사르카르 『시바지와 그 시대』 4장 · 판할라 탈출과 푸네 야습, 첫 수라트](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_4) |
+| 수라트의 수레 | 1664년 1월 | 무굴의 무역항 수라트 | 무굴 수비대 | 부유한 항구를 급습한 지휘관 | [사르카르 『시바지와 그 시대』 4장 · 판할라 탈출과 푸네 야습, 첫 수라트](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_4) |
+| 아버지를 잡은 사람 | 1664년 하반기 | 무드홀 인근 | 고르파데군 | 바지 고르파데의 합류를 막은 지휘관 | [마하라슈트라주 지리지 제3부 · 쿠달과 무드홀](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=16) · [사르데사이 『마라타 신사』 158쪽 · 고르파데 집안과 카와스 칸](https://ignca.gov.in/Asi_data/74790.pdf#page=162) |
+| 합류가 끊긴 자리 | 1664년 · 무드홀 전투 뒤 | 쿠달로 향하는 길 | 카와스 칸의 군대 | 카와스 칸의 군대와 맞붙은 시바지 | [사르데사이 『마라타 신사』 158쪽 · 고르파데 집안과 카와스 칸](https://ignca.gov.in/Asi_data/74790.pdf#page=162) · [마하라슈트라주 지리지 제3부 · 쿠달과 무드홀](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=16) |
+| 산을 싣고 바다로 | 1665년 2월 | 카나라 해안 바스루르 | 바스루르 경비대 | 직접 선단을 이끈 항구 습격대장 | [사르카르 『시바지와 그 시대』 274쪽 · 바스루르 원정](https://en.wikisource.org/wiki/Page:Shivaji_and_His_Times.djvu/294) |
+| 스물셋을 넘기는 손 | 1665년 6월 | 푸란다르 앞 자이 싱의 진영 | 이야기 | 무굴과 성을 두고 교섭한 시바지 | [사르카르 『시바지와 그 시대』 5장 · 푸란다르 협상](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_5) |
+| 동생이 서 있는 쪽 | 1665년 12월 25일 | 비자푸르로 가는 길 | 비자푸르 야전군 | 무굴군을 도와 싸운 형 | [사르카르 『시바지와 그 시대』 128~129쪽 · 비자푸르 원정](https://ignca.gov.in/Asi_data/29442.pdf#page=151) |
+| 코끼리 등에 두 사람 | 1665년 12월 28일 | 비자푸르 방면의 새 야영지 | 비자푸르 기병대 | 키라트 싱과 선봉을 이끈 시바지 | [사르카르 『시바지와 그 시대』 128~129쪽 · 비자푸르 원정](https://ignca.gov.in/Asi_data/29442.pdf#page=151) |
+| 이번엔 문밖에서 | 1666년 1월 | 판할라 산성 | 판할라 수비대 | 비자푸르군을 돌리려 성을 공격한 시바지 | [사르카르 『시바지와 그 시대』 · 판할라 새벽의 패퇴](https://ignca.gov.in/Asi_data/29442.pdf#page=154) |
+| 아그라에서 사라진 두 사람 | 1666년 여름 | 무굴 황제의 도시 아그라 | 이야기 | 아들 삼바지와 억류된 시바지 | [사르카르 『시바지와 그 시대』 6장 · 아그라 억류와 탈출](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_6) · [사르카르 『시바지와 그 시대』 150~151쪽 · 바구니 이야기와 경비 측 보고](https://ignca.gov.in/Asi_data/29442.pdf#page=173) |
+| 밥자리가 빈 까닭 | 1670년 2월 | 콘다나를 바라보는 마라타 진영 | 이야기 | 타나지의 전사 소식을 받은 시바지 | [사르카르 『시바지와 그 시대』 7장 · 산성 탈환과 수라트 재습](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_7) |
+| 같은 밧줄, 다른 밤 | 1670년 2월 무렵 | 북부 콘칸 마훌리 | 마노하르 다스 수비대 | 야간 등반대를 올려보낸 시바지 | [사르카르 『시바지와 그 시대』 7장 · 산성 탈환과 수라트 재습](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_7) |
+| 고개 아래 남은 초소 | 1670년 · 마훌리에서 물러난 뒤 | 칼리안과 비완디 | 우즈바크 칸의 주둔군 | 무굴 전초 기지를 공격한 시바지 | [사르카르 『시바지와 그 시대』 7장 · 산성 탈환과 수라트 재습](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_7) |
+| 두 번째 수라트 | 1670년 10월 초 | 수라트 | 무굴 수비대 | 재건된 무역항을 다시 습격한 시바지 | [사르카르 『시바지와 그 시대』 7장 · 산성 탈환과 수라트 재습](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_7) · [마하라슈트라주 지리지 제3부 · 딘도리 전투](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=15) |
+| 바니와 딘도리 사이 | 1670년 10월 17일 | 바니와 딘도리 사이 | 다우드 칸의 무굴군 | 짐과 본대를 이동시키고 후위를 나눈 지휘관 | [사르카르 『시바지와 그 시대』 176~177쪽 · 프라타프 라오와 후위](https://ignca.gov.in/Asi_data/29442.pdf#page=199) · [마하라슈트라주 지리지 제3부 · 딘도리 전투](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=15) |
+| 보고서 첫 줄의 사람들 | 1672년 | 살헤르에서 온 보고 | 이야기 | 구원군의 승리를 전해 들은 군주 | [마하라슈트라주 지리지 제3부 · 살헤르 구원군](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=15) · [사르카르 『시바지와 그 시대』 8장 · 살헤르와 1673~74년의 전쟁](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_8) |
+| 카드라에서 멈춘 말 | 1673년 10~12월 | 서부 비자푸르에서 카나라의 카드라까지 | 비자푸르 추격군 | 카나라 원정을 직접 이끈 시바지 | [사르카르 『시바지와 그 시대』 8장 · 살헤르와 1673~74년의 전쟁](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_8) · [마하라슈트라주 지리지 제3부 · 카나라와 라이가드 대관식](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=17) |
+| 길을 없앤 사람들 | 1674년 1월 무렵 | 콘칸으로 내려가는 고개 | 무굴 원정대 | 산길을 끊고 파수대를 배치한 지휘관 | [사르카르 『시바지와 그 시대』 8장 · 살헤르와 1673~74년의 전쟁](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_8) |
+| 열쇠 위의 왕관 | 1674년 6월 | 라이가드 | 이야기 | 독립 군주의 자격을 선포한 시바지 | [마하라슈트라주 지리지 제3부 · 카나라와 라이가드 대관식](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=17) · [사르카르 『시바지와 그 시대』 · 라이리 포위](https://ignca.gov.in/Asi_data/29442.pdf#page=66) |
+| 포위군의 바깥 울타리 | 1675년 4~5월 | 고아 인근 폰다 | 폰다 수비대 | 공성과 구원군 차단을 지휘한 시바지 | [사르카르 『시바지와 그 시대』 289쪽 · 폰다 포위](https://en.wikisource.org/wiki/Page:Shivaji_and_His_Times.djvu/309) · [마하라슈트라주 지리지 제3부 · 카나라와 라이가드 대관식](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=17) |
+| 한여름에 넘겨준 포위진 | 1677년 5월 | 남인도 벨로르 성 밖 | 벨로르 수비대 | 직접 포위한 뒤 현장을 넘긴 군주 | [사르카르 『시바지와 그 시대』 342쪽 · 벨로르 앞의 시바지](https://en.wikisource.org/wiki/Page:Shivaji_and_His_Times.djvu/362) · [마하라슈트라주 지리지 제3부 · 남부 원정과 형제의 회담](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=18) |
+| 달이 질 때까지 | 1677년 6월 하순 | 티루바디 부근 | 셰르 칸 로디군 | 셰르 칸 로디의 군세와 싸운 지휘관 | [사르카르 『시바지와 그 시대』 342~343쪽 · 티루바디](https://en.wikisource.org/wiki/Page:Shivaji_and_His_Times.djvu/362) · [마하라슈트라주 지리지 제3부 · 남부 원정과 형제의 회담](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=18) |
+| 아버지 몫을 나누는 법 | 1677년 7월 | 콜레룬강 북쪽 | 이야기 | 부친의 옛 영지를 요구한 형 | [마하라슈트라주 지리지 제3부 · 남부 원정과 형제의 회담](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=18) · [사르카르 『시바지와 그 시대』 128~129쪽 · 비자푸르 원정](https://ignca.gov.in/Asi_data/29442.pdf#page=151) |
+| 흙으로 쌓은 스물일곱 날 | 1678년 2월 무렵 | 벨바디의 토성 | 벨바디 수비대 | 귀환 도중 작은 성을 포위한 시바지 | [사르카르 『시바지와 그 시대』 354쪽 · 벨바디 포위와 상인의 편지](https://en.wikisource.org/wiki/Page:Shivaji_and_His_Times.djvu/374) |
+| 아들이 넘어간 진영 | 1678년 12월 | 데칸의 파랄리에서 무굴 진영으로 | 이야기 | 삼바지와 갈등한 아버지 | [마하라슈트라주 지리지 제3부 · 삼바지와 잘나 원정](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=19) |
+| 맡겨 둔 물건 | 1679년 11월 | 무굴 영내 잘나 | 잘나 경비대 | 비자푸르를 도우려 후방을 습격한 시바지 | [마하라슈트라주 지리지 제3부 · 삼바지와 잘나 원정](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=19) · [사르카르 『시바지와 그 시대』 377쪽 · 잘나 약탈](https://en.wikisource.org/wiki/Page:Shivaji_and_His_Times.djvu/397) |
+| 사흘 밤, 빈 안장 | 1679년 말 | 잘나에서 돌아오는 산길 | 란마스트 칸의 추격군 | 무굴 추격망에서 빠져나간 시바지 | [사르카르 『시바지와 그 시대』 379쪽 · 바히르지의 안내](https://en.wikisource.org/wiki/Page:Shivaji_and_His_Times.djvu/399) · [마하라슈트라주 지리지 제3부 · 삼바지와 잘나 원정](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=19) |
 
-[순서표](../data/scenario-shivaji.js) · [마하라슈트라 주 역사편 제3부 1장](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=15) · [제2부 9장](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_II/chapter_9.pdf#page=74)
+## 판본과 시기
 
-‌1659년 프라탑가드, 1660년 판할라 탈출, 1663년 푸네 잠입과 1664년 수라트 원정을 유지했다. 1670년 10월 두 번째 수라트 약탈과 귀환 중 바니·딘도리 지휘를 구분했다. 판할라 후위전과 부하의 성 탈환은 제외했다.
+- 구판의 참고 문헌인 [『마라타 스와라지의 창건자 시바지』](https://library.bjp.org/jspui/bitstream/123456789/827/1/Shivaji%20the%20founder%20of%20Maratha%20Swaraj%20-%20History.pdf#page=196)와 [마하라슈트라주 지리지 제2부 9장](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_II/chapter_9.pdf#page=74)도 함께 남긴다. 기존 네 동료와 산성매복 기술은 게임용 창작이며 복식은 문명별 대표 장비를 활용한 도안이다.
+- 마하라슈트라주 지리지 역사의 마라타 시기 제1장을 전체 연표로 삼고 자두나트 사르카르의 『시바지와 그 시대』를 대조했다. 위키문헌 영문판과 인도 국립예술센터 소장본은 같은 저작의 다른 판본으로, 같은 설명을 거듭 읽어도 서로 독립적인 두 증언으로 세지 않는다. 문헌에 실린 옛 기록과 저자의 해석도 구분한다. 무드홀에서는 고빈드 사카람 사르데사이의 『마라타 신사』가 소개하는 서신과 주 지리지를 함께 읽었다.
+- [사타라 지리지의 출생일 주석](https://gazetteers.maharashtra.gov.in/Satara/english/SDGrevised/2%20HISTORY.pdf#page=28)이 소개한 1630년을 기존 열전과 동일하게 썼다. [구 푸네 지리지](https://www.gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/Poona%20District/Poona-II/history_Musalmans.html)처럼 1627년을 택한 글도 있으므로 다른 판본에서 사망 당시 나이를 옮기지 않았다. [주 지리지 제20쪽](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=20)에 따라 1680년 4월 병사를 결말로 삼고 정확한 일자는 유보했다.
+- 자블리에서 모레 일가가 죽은 순서와 프라탑가드 천막 안의 선제 공격은 전승이 엇갈린다. 사르카르는 아프잘 칸 쪽에 먼저 해칠 생각이 있었다고 해석한다. 게임은 칸이 치명상을 입은 뒤 바깥에서 벌어진 싸움만 다룬다. 루스탐 자만과 파즐 칸의 출전 시점은 1659년 말에서 1660년 초 사이로 열어 두고 게임 연령은 앞 연도를 쓴다.
+- 라자푸르는 판할라 포위 때의 영국 상관 관계자들의 행동과 습격·억류를 연결했다. 상관 이야기를 다룬 앞 판본의 월 표기와 지역 정복을 다룬 기록이 맞지 않아 점령은 [주 지리지 제16쪽](https://gazetteers.maharashtra.gov.in/cultural.maharashtra.gov.in/english/gazetteer/History%20Part/History_III/chapter_1.pdf#page=16)과 사르카르의 제4장에 따라 1661년 3월로 두었다. 상관 공격과 항구 점령을 별도 전투로 세지 않았다.
+- 주 지리지는 무드홀 공격 전 카와스 칸이 시바지를 물리쳤다고 쓰고, 사르데사이는 무드홀 뒤 시바지가 스스로 승리를 주장한 편지를 싣는다. 무드홀 전후 순서와 교전 수를 일치하는 것처럼 맞추지 않았다. 처음의 패배는 배경, 무드홀은 지원군 차단, 뒤의 충돌은 서신에 따른 전투로 다뤘다. 카와스 칸이 이때 죽었다는 소문은 사르데사이가 각주에서 바로잡는다.
+- 아그라에서는 탈출 사실, 과자 바구니를 전하는 서사, 경비 책임자가 설명하지 못한 경위를 구분한다. 같은 사르카르의 두 판본에 수록된 서로 다른 진술을 비교할 수 있다. 1674년 초 콘칸 고개 방어와 영국 상인의 편지에 등장하는 딜리르 칸의 패전이 같은 사건이라는 것은 사르카르의 추정이다. 피해 수치는 확정하지 않았다.
+
+## 참전과 각색의 경계
+
+- 시르왈의 카브지, 상가메슈와르의 타나지, 콘다나 탈환대, 살헤르의 프라타프 라오와 모로판트, 1673년 판할라 탈환 및 네사리에서 싸운 부하들의 공적은 주인공의 별도 전투로 올리지 않았다. 옛 산성을 협상으로 얻은 일, 푸란다르 조약, 진지 요새의 교섭도 전투 수에 보태지 않았다.
+- 판할라는 포위 참호를 향한 야간 출격, 포위가 풀리지 않은 뒤 비샬가드로 탈출한 일, 1666년 반대로 성을 공격하다 패한 일이다. 바지 프라부가 남아서 싸운 일을 따로 플레이하지 않는다. 비자푸르의 1665년 12월 25일과 28일은 행군을 재개하기 전후 다른 부대 배치로 벌어진 싸움이다. 첫 전투의 네타지 후위전과 둘째 전투의 자이 싱의 돌격은 각 전투 안에 남겼다.
+- 딘도리에서는 시바지가 병력을 나눠 먼저 움직였다. 프라타프 라오 등이 지휘한 후위의 전투를 시바지의 일대일 결투로 옮기지 않았다. 카나라에서 그가 이끈 원정은 한 전투로 묶고 각지에서 별동대가 입은 패배를 더 세지 않았다. 티루바디 방면 전투는 [셰르 칸을 뒤쫓아 시바지가 직접 이동한 대목](https://en.wikisource.org/wiki/Page:Shivaji_and_His_Times.djvu/363)까지 한 번으로 처리했다. 벨로르는 1677년 5월 포위에 참여한 일만 맡고 1678년 최종 항복은 결과로 전한다.
+- 잘나의 약탈과 별도로 무굴 증원이 와서 일행 전체가 포위될 위험에 처한 뒤의 탈출을 다뤘다. [시도지 님발카르가 지휘한 후위](https://en.wikisource.org/wiki/Page:Shivaji_and_His_Times.djvu/398)는 별도 전투로 만들지 않았다. 추격군을 붙들며 퇴로를 여는 목표는 시바지의 생환을 위한 게임 구성이다.
+- 대사, 심리, 문지기와 짐꾼, 열쇠 꾸러미와 저울, 약탈을 따라다니는 장부는 창작이다. 바스루르와 라자푸르, 잘나 등은 본인이 나선 습격에 근거했다. 항구나 시가지 경비대의 구성, 개별 저항의 정도, 이동과 방어 목표, 성벽 배치, 전장 지형은 재구성했다. 고아 앞을 지나는 선단의 항해를 포르투갈 함대와의 해전으로 그리지 않았다.
+- 푸네의 북소리는 [사르카르 제4장 제6절](https://en.wikisource.org/wiki/Shivaji_and_His_Times/Chapter_4)에 나오는 악대와 야습의 소란에 근거한다. 전투 중 혼란이 일어나는 차례와 한 부대에 미치는 효과는 게임 장치다. 부상한 샤이스타 칸이 살아남았고 숙소에서 여성도 희생되었다는 대목을 함께 남겼다.

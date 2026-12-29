@@ -49,7 +49,9 @@ export function eventInfo(book,step) {
   const data = step?.history;
   if (!data) return null;
   const [year,date,place,role,source] = data;
-  const assumedYear = year === null ? assumedEventYears[book.id]?.[step.id.replace(/Story$/, '')] : undefined;
+  // 독립 장면에도 구판의 Story ID가 남아 있다. 전투의 도입부만 전투와 연도를 공유한다.
+  const years = assumedEventYears[book.id];
+  const assumedYear = year === null ? years?.[step.id] ?? years?.[step.id.replace(/Story$/, '')] : undefined;
   const age = ageAt(book,year ?? assumedYear);
   return { date, place, role, source, age, assumedYear, where:date+' · '+place,
     who:[book.name,role,age].filter(Boolean).join(' · ') };
