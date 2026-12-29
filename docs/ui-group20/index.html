@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>행주산성에 불이 붙던 날 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　105~109편</span><a href="../../">게임 열기</a></header>
+<h1>행주산성에 불이 붙던 날</h1>
+<p>권율이 지키는 울타리에 불이 붙었어요. 적이 다가오는 길과 강가의 지형이 어떻게 바뀌었는지 두 버튼으로 비교해 보세요.</p>
+<div class="compare" role="group" aria-label="행주 전장 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 전장</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 전장</label>
+<figure class="then"><img src="beforeFire.png" alt="행주산성 울타리 방어전의 이전 배치"></figure>
+<figure class="now"><img src="gwonyulField.png" alt="행주산성의 비탈과 강변 사이로 이어지는 진입로"></figure>
+</div>
+<nav aria-label="장면으로 이동"><a href="#gwonyul">권율</a><a href="#kimsimin">김시민</a><a href="#shingen">다케다 신겐</a><a href="#tecumseh">테쿰세</a><a href="#weiqing">위청</a></nav>
+<section id="gwonyul"><h2>불길을 막을 준비</h2>
+<p>병사들이 성책으로 달려가요. 공격이 한곳에 집중되기 전에 무엇을 해 두었을까요? 두 번째 턴의 전황과 전투 뒤의 탐구를 이어서 읽어 보세요.</p>
+<div class="duo">
+<figure><b>울타리에 번진 불길</b><img loading="lazy" width="390" height="844" src="gwonyulTurn.png" alt="울타리에 번진 불길"></figure>
+<figure><b>실제로 준비해 둔 것</b><img loading="lazy" width="390" height="844" src="gwonyulAfter.png" alt="실제로 준비해 둔 것"></figure>
+</div></section>
+<section id="kimsimin"><h2>김시민이 기다린 순간</h2>
+<p>남강을 등진 진주성에 조총 소리가 울려요. 성 안에서 포와 북으로 대답하기까지, 목사는 왜 기다렸을까요?</p>
+<div class="duo">
+<figure><b>두 번째 턴에 열릴 성문</b><img loading="lazy" width="390" height="844" src="kimsiminField.png" alt="두 번째 턴에 열릴 성문"></figure>
+<figure><b>함성이 잦아들 무렵</b><img loading="lazy" width="390" height="844" src="kimsiminTurn.png" alt="함성이 잦아들 무렵"></figure>
+</div></section>
+<section id="exam"><h2>무과로 들어갔을까, 음서였을까?</h2>
+<p>같은 인물의 첫 관직을 두 자료가 다르게 설명해요. 근거 자료를 펼쳐 두 글을 직접 읽어 볼 수 있어요.</p>
+<div class="duo">
+<figure><b>김시민이 처음 맡은 일</b><img loading="lazy" width="390" height="844" src="afterExam.png" alt="김시민이 처음 맡은 일"></figure>
+<figure><b>갈리는 두 설명</b><img loading="lazy" width="390" height="844" src="ksExamSources.png" alt="갈리는 두 설명"></figure>
+</div></section>
+<section id="water"><h2>작은 문을 두고 갈린 의견</h2>
+<p>김시민은 수문으로 노약자를 먼저 내보내자고 해요. 같은 성을 지키는 이광악은 왜 목소리를 높여 말렸을까요?</p>
+<div class="duo">
+<figure><b>노약자를 먼저 내보내자는 제안</b><img loading="lazy" width="390" height="844" src="afterWater.png" alt="노약자를 먼저 내보내자는 제안"></figure>
+<figure><b>기록을 어떻게 읽을까</b><img loading="lazy" width="390" height="844" src="ksWaterQuestion.png" alt="기록을 어떻게 읽을까"></figure>
+</div></section>
+<section id="shingen"><h2>안개가 걷히기 전에</h2>
+<p>가와나카지마에서 말발굽 소리가 들려요. 신겐의 본진과 강 사이에 적이 얼마나 가까이 왔는지 살펴보세요.</p>
+<div class="duo">
+<figure><b>가와나카지마의 강줄기</b><img loading="lazy" width="390" height="844" src="shingenField.png" alt="가와나카지마의 강줄기"></figure>
+<figure><b>안개 속의 말발굽</b><img loading="lazy" width="390" height="844" src="shingenTurn.png" alt="안개 속의 말발굽"></figure>
+</div></section>
+<section id="tecumseh"><h2>숲에서 계속 나오는 전사들</h2>
+<p>디트로이트 요새 안에서 바라보면 병력이 몇 명으로 보였을까요? 테쿰세의 전사들이 숲길을 따라 움직인 사연을 전황에서 읽을 수 있어요.</p>
+<div class="duo">
+<figure><b>요새 앞 숲길</b><img loading="lazy" width="390" height="844" src="tecumsehField.png" alt="요새 앞 숲길"></figure>
+<figure><b>같은 길을 도는 이유</b><img loading="lazy" width="390" height="844" src="tecumsehTurn.png" alt="같은 길을 도는 이유"></figure>
+</div></section>
+<section id="weiqing"><h2>수레 뒤에서 바라본 사막</h2>
+<p>위청의 기병이 수레 사이로 나서자 흉노 기병이 맞섰어요. 해가 기울고 모래바람이 불자 양쪽 군대 모두 앞을 보기 어려워졌어요.</p>
+<div class="duo">
+<figure><b>막북의 두 군대</b><img loading="lazy" width="390" height="844" src="weiqingField.png" alt="막북의 두 군대"></figure>
+<figure><b>시야를 가린 모래</b><img loading="lazy" width="390" height="844" src="weiqingTurn.png" alt="시야를 가린 모래"></figure>
+</div></section>
+<section id="date"><h2>위청의 첫 출전은 언제였을까?</h2>
+<p>복습 화면에 기원전 129년 뒤로 한 글자가 더 붙어요. 《사기》와 《한서》가 첫 출전의 시기를 어떻게 기록했는지 살펴보세요.</p>
+<div class="duo">
+<figure><b>용성 전투의 시기와 결과</b><img loading="lazy" width="390" height="844" src="weiqingReview.png" alt="용성 전투의 시기와 결과"></figure>
+<figure><b>한 해 차이의 근거</b><img loading="lazy" width="390" height="844" src="wqLongSources.png" alt="한 해 차이의 근거"></figure>
+</div></section>
+
+<p>휴대폰 크기로 실행한 Chrome 화면 18장이에요. 복습과 전투는 검사용 저장을 사용했어요. 대화와 전투 효과에는 게임을 위한 각색이 포함돼요.</p>
+<nav aria-label="더 보기"><a href="../../">게임 열기</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/history-group20.md">기록과 출처</a><a href="../ui-group19/">앞선 네 편</a></nav>
+</html>

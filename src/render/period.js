@@ -48,6 +48,9 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='shingen' ? (side==='uesugi'?'kenshin':'nobunaga') :
+    book==='tecumseh' ? 'washington' :
+    book==='weiqing' ? 'banchao' :
     book==='leonidas' ? (side==='persia'?'cyrus':'leonidas') :
     book==='bruce' ? (side==='england'?'edwardI':'bruce') :
     book==='lijingTang' ? (side==='turk'?'kultegin':'lijingTang') :
@@ -99,7 +102,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   let [dress,hat] = egypt ? (nile[side]??['linen','band']) : [row.dress,row.hat];
   // 반초의 서역 상대는 후대 몽골 장비를 쓰지 않고 천옷과 모자로 단순화한다.
   if(!ally && book==='marius' && side==='numidia'){dress='cloth';hat='cap';}
-  if(!ally && book==='banchao'){dress='cloth';hat='cap';}
+  if(!ally && (book==='banchao'||book==='weiqing')){dress='cloth';hat='cap';}
   if(!ally && book==='akbar' && kit?.chapter==='ep122Thanesar')dress='cloth';
   const south = key==='shaka', native = ['mexico','maya','andes','mapuche'].includes(group)||['itzcoatl','pachacuti'].includes(key);
   if(group==='maya')hat='band';

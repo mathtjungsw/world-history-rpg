@@ -1,3 +1,4 @@
+import { twentiethInquiries } from '../data/history/group20.js';
 import { nineteenthInquiries } from '../data/history/group19.js';
 import { group32Inquiries } from '../data/history/group32.js';
 import { murongkeInquiry } from '../data/history/group-murongke.js';
@@ -47,7 +48,7 @@ import { outcomes } from '../data/history/outcomes.js';
 export const battleInquiries = {
   ...fourthInquiries,
   ...thirdInquiries,
-  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...rajendraInquiry, ...theodoricInquiry, ...clovisInquiry, ...yusufInquiry, ...abdrahmanInquiry, ...suppiluliumaInquiry, ...samudraguptaInquiry, ...ezanaInquiry, ...henriIVInquiry, ...seleukosInquiry, ...kulteginInquiry, ...trinringInquiry, ...seventhInquiries, ...eighthInquiries, ...murongkeInquiry, ...ghoridInquiry, ...sonnialiInquiry, ...svyatoslavInquiry, ...group32Inquiries, ...nineteenthInquiries, ...eighteenthInquiries, ...seventeenthInquiries, ...sixteenthInquiries, ...fifteenthInquiries, ...fourteenthInquiries, ...thirteenthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries };
+  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...rajendraInquiry, ...theodoricInquiry, ...clovisInquiry, ...yusufInquiry, ...abdrahmanInquiry, ...suppiluliumaInquiry, ...samudraguptaInquiry, ...ezanaInquiry, ...henriIVInquiry, ...seleukosInquiry, ...kulteginInquiry, ...trinringInquiry, ...seventhInquiries, ...eighthInquiries, ...murongkeInquiry, ...ghoridInquiry, ...sonnialiInquiry, ...svyatoslavInquiry, ...group32Inquiries, ...twentiethInquiries, ...nineteenthInquiries, ...eighteenthInquiries, ...seventeenthInquiries, ...sixteenthInquiries, ...fifteenthInquiries, ...fourteenthInquiries, ...thirteenthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries };
 
 // 전투 직전의 연결 대화도 전투와 같은 단계 ID를 사용한다. 전투 뒤 장면임을 따로 확인한다.
 export function inquiryFor(book, step, aftermath = false) {

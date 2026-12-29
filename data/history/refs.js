@@ -1,3 +1,4 @@
+import { twentiethReferences } from './group20.js';
 import { nineteenthReferences } from './group19.js';
 import { group32References } from './group32.js';
 import { eighteenthReferences } from './group18.js';
@@ -19,7 +20,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...group32References, ...nineteenthReferences, ...eighteenthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...group32References, ...twentiethReferences, ...nineteenthReferences, ...eighteenthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -62,26 +63,6 @@ export const references = {
   "shaka": [
     "케임브리지 아프리카사 샤카와 줄루",
     "https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344"
-  ],
-  "shingen": [
-    "위키백과 · 다케다 신겐",
-    "https://en.wikipedia.org/wiki/Takeda_Shingen"
-  ],
-  "tecumseh": [
-    "캐나다 인명사전 테쿰세전",
-    "https://www.biographi.ca/en/bio/tecumseh_5F.html"
-  ],
-  "kimsimin": [
-    "한국민족문화대백과사전 김시민",
-    "https://encykorea.aks.ac.kr/Article/E0009658"
-  ],
-  "weiqing": [
-    "사기 권111 위장군표기열전",
-    "https://zh.wikisource.org/wiki/史記/卷111"
-  ],
-  "gwonyul": [
-    "한국민족문화대백과사전 권율",
-    "https://encykorea.aks.ac.kr/Article/E0007022"
   ],
   "alpArslan": [
     "튀르키예 이슬람백과사전 알프 아르슬란",

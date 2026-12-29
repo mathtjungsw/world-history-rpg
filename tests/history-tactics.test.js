@@ -107,6 +107,10 @@ test('H14 · 구버전과 새 편성의 맵·적 전력·명단을 각각 복구
     if(key==='gwakjaeu/ep138x0') {
       assert.ok(allies(old).every(u=>u.type==='nuseon'));
       assert.deepEqual(allies(old).map(u=>({...u,type:'kwaeseon'})),allies(fresh),key);
+    } else if (key.startsWith('weiqing/')) {
+      // 새 위청 편은 타 방면 장수를 같은 병종의 직책으로 교체한다. 그 외 수치와 순서는 모두 보존한다.
+      const restored=allies(fresh).map(u=>({...u,id:u.id.replace(/^weiqingRelief_/,'')}));
+      assert.deepEqual(allies(old),restored,key);
     } else assert.deepEqual(allies(old),allies(fresh),key);
     assert.deepEqual(old.win,fresh.win,key);
     assert.deepEqual(old.lose,fresh.lose,key);

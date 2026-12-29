@@ -22,6 +22,11 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group){
+  if(campaign==='shingen')return '기마 무사와 창을 든 보병이 함께 움직여요. 후기 전장에서는 조총을 든 부대도 만나요.';
+  if(campaign==='tecumseh')return '전사들이 숲에서 쓰는 긴 총과 미군의 총을 게임에서는 같은 총병으로 분류해요. 숲길과 시야를 살펴보세요.';
+  if(campaign==='kimsimin')return chapter==='ksNorth'?'북방의 여진 세력과 맞선 때예요. 진주성에서 만나는 일본 조총대와 구별해요.':'성 밖에서 조총을 쏘는 일본군과 활을 든 조선군을 구분해요. 포를 쏘는 상황은 전황에도 나와요.';
+  if(campaign==='weiqing')return '말을 타고 활을 쓰는 흉노군과 한나라의 강노 부대를 구분해요. 한군의 쇠뇌는 게임에서 궁병으로 표시해요.';
+  if(campaign==='gwonyul')return '일본군 조총과 조선군의 활을 구분해요. 행주의 물동이와 돌은 이야기와 전황에서 만나요.';
   if(campaign==='leonidas')return '스파르타군의 창과 방패, 페르시아군의 활을 표현했어요. 마지막 근접전에서는 창이 부러져 칼을 뽑는 이야기가 나와요.';
   if(campaign==='bruce')return '기병과 긴 창을 든 보병이 맞서요. 라우던힐에서는 도랑과 늪 사이로 좁아진 길을 살펴보세요.';
   if(campaign==='lijingTang')return sea?'누선과 쾌선은 장강 수군의 큰 배와 작은 배를 구분한 게임 속 분류예요.':'당의 보병과 궁병, 초원에서 말을 탄 궁수를 구분했어요.';

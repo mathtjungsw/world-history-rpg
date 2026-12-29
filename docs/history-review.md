@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) 총 95편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19묶음을 마쳤다. 다음은 20묶음 105~109편 다케다 신겐·테쿰세·김시민·위청·권율이다. 31묶음 이후에는 32묶음을 건너뛴다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) 총 100편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19·20묶음을 마쳤다. 다음은 21묶음 110~114편 알프 아르슬란·미나모토노 요시쓰네·다테 마사무네·테미스토클레스·람세스 2세다. 31묶음 이후에는 32묶음을 건너뛴다.
 
 ## 133~182편
 
@@ -142,11 +142,11 @@
 |19|102|로버트 1세|35|완료|완료|완료|완료|[사건표](bruce.md) · [적용·검증](history-group19.md)|
 |19|103|레오니다스 1세|5|완료|완료|완료|완료|[사건표](leonidas.md) · [적용·검증](history-group19.md)|
 |19|104|투팍 잉카 유팡키|26|완료|완료|완료|완료|[사건표](tupacInca.md) · [적용·검증](history-group19.md) · [H12 장비](history-h12-america-nile.md)|
-|20|105|다케다 신겐|22|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-command.md)|
-|20|106|테쿰세|9|대기|대기|대기|대기||
-|20|107|김시민|7|대기|대기|대기|대기|[H7 관계 2줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
-|20|108|위청|8|대기|대기|대기|대기|[H4 시점 8건](history-h4.md)|
-|20|109|권율|7|대기|대기|대기|대기|[H12 인물](history-h12-portraits.md)|
+|20|105|다케다 신겐|46|완료|완료|완료|완료|[사건표](shingen.md) · [적용·검증](history-group20.md) · [H3 기본 편성 대조](history-h3-command.md)|
+|20|106|테쿰세|21|완료|완료|완료|완료|[사건표](tecumseh.md) · [적용·검증](history-group20.md)|
+|20|107|김시민|12|완료|완료|완료|완료|[사건표](kimsimin.md) · [적용·검증](history-group20.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
+|20|108|위청|11|완료|완료|완료|완료|[사건표](weiqing.md) · [적용·검증](history-group20.md) · [H4 시점 8건](history-h4.md)|
+|20|109|권율|14|완료|완료|완료|완료|[사건표](gwonyul.md) · [적용·검증](history-group20.md) · [H12 인물](history-h12-portraits.md)|
 |21|110|알프 아르슬란|12|대기|대기|대기|대기||
 |21|111|미나모토노 요시쓰네|6|대기|대기|대기|대기|[H12 인물](history-h12-portraits.md)|
 |21|112|다테 마사무네|11|대기|대기|대기|대기||

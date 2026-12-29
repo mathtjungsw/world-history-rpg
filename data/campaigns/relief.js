@@ -60,10 +60,16 @@ const positions = [
     ['기병 교위','zhangliao',except('lbYang lbLuo lbIntercept lbNight')],
     ['호위 기장','chenglian',except('lbFinal lbNight')],
   ]],
+  ['weiqing','위청','han',[
+    ['중군 기장','gongsunao',only('wqYou wqFirst wqAgain wqRing wqWing wqNight')],
+    ['좌군 기장','gongsunhe',only('wqYou wqFirst wqAgain wqRing wqWing wqNight')],
+    ['보병 교위','sujian',only('wqHe wqPu wqFu wqYou wqFirst')],
+    ['궁수 교위','liju',only('wqYou wqFirst wqAgain')],
+  ]],
   ['shingen','다케다 신겐','takeda',[
-    ['선봉 기장','yamagata',except('tsSu tsAn tsNag')],
-    ['기마대장','katsuyori',only('tsMin tsSur tsHoj tsOdaw tsMi tsMika tsNoda')],
-    ['창대장','okabe',only('tsHoj tsOdaw tsMi tsMika tsNoda')],
+    ['선봉 기장','yamagata',except('tsUeh tsSu tsAn tsNag tsKo')],
+    ['기마대장','katsuyori',only('tsKura tsMin tsIiya tsSur tsSatta tsOmi tsHachi tsHoj tsOdaw tsMi tsKam tsHana tsToku tsFukaza tsFuta tsMika tsNoda')],
+    ['창대장','okabe',only('tsHoj tsOdaw tsMi tsKam tsHana tsToku tsFukaza tsFuta tsMika tsNoda')],
   ]],
   ['lijingTang','이정','tang',[
     ['보병 교위','zhanggongjin',only('ljDing ljYin')],
