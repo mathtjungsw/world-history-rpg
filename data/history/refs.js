@@ -194,5 +194,9 @@ export const references = {
   "ghorid": [
     "주즈자니 『나시르 연대기』 — 래버티 영역 1권",
     "https://archive.org/details/tabaqat-i-nasiri-volume-1"
+  ],
+  "sonniali": [
+    "『타리크 앗수단』 — 앗사디, 우다스 프랑스어 번역",
+    "https://archive.org/details/tarikhessoudanpa00sadauoft"
   ]
 };

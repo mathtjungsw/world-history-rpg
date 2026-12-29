@@ -271,6 +271,13 @@ export const INK = {
   yuwen: ramp('2a1032 4e2058 78387e a25ca6 cc92cc f0d2ee'),
   ranwei: ramp('34080e 64121c 941e2c bf3c48 df7c80 f8c8c6'),
   duankan: ramp('06281e 0d4a38 186e54 2f9476 6cc0a4 c0ead8'),
+  // 손니 알리 편. 송가이의 강물 빛, 모시의 붉은 흙빛, 툰디의 절벽 황토 빛, 젠네의 논 빛, 투아레그의 쪽빛, 풀라니의 자주 빛
+  songhai: ramp('07222e 0c4256 126e88 2f9eb4 82cfd8 d2f0f0'),
+  mossi: ramp('360d08 6c1f12 ac3c1e d86c3a f2ae84 fcdecc'),
+  dogon: ramp('2c1a08 5a3a12 926022 be8a40 e0be86 f7e7ca'),
+  jenne: ramp('062814 0f4c2a 1c7846 40a66c 90d2aa d6f1df'),
+  tuareg: ramp('0c123e 1a266e 2c44a4 5470ca 96ace6 d6e0f9'),
+  fula: ramp('2e0a32 5a1a5e 8c348e b860b8 dea6dc f7dff5'),
   // 유유 편. 북부군의 짙은 청록, 오두미도의 바랜 살굿빛, 환초의 자줏빛, 북위의 어두운 풀빛
   beifu: ramp('062028 0c3a46 14586a 217e94 52acc0 b2e2ec'),
   wudou: ramp('2e1c0c 573617 855828 b2803e d4aa6a f2dcb0'),

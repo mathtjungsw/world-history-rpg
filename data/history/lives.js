@@ -37,6 +37,7 @@ import { seleukosLife } from './group-seleukos.js';
 import { kulteginLife } from './group-kultegin.js';
 import { trinringLife } from './group-trinring.js';
 import { ghoridLife } from './group-ghorid.js';
+import { sonnialiLife } from './group-sonniali.js';
 
 // 영입 후 열람하는 인물별 해설. 본편 세이브나 승리 보고서를 합치지 않는다.
 export const lives = {
@@ -58,6 +59,7 @@ export const lives = {
   trinring:trinringLife,
   murongke:murongkeLife,
   ghorid:ghoridLife,
+  sonniali:sonnialiLife,
   ...seventhLives, ...eighthLives, ...group32Lives, ...nineteenthLives, ...eighteenthLives, ...seventeenthLives, ...sixteenthLives, ...fifteenthLives, ...fourteenthLives, ...thirteenthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
   ...fourthLives,
   ...thirdLives,
