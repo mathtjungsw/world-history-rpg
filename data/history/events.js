@@ -1,3 +1,4 @@
+import { twentyFourthEvents } from './group24.js';
 import { twentyThirdEvents } from './group23.js';
 import { twentySecondEvents } from './group22.js';
 import { twentyFirstEvents } from './group21.js';
@@ -62,6 +63,10 @@ export const historyEvents = {
   ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,
   ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...rajendraEvents, ...theodoricEvents, ...clovisEvents, ...yusufEvents, ...abdrahmanEvents, ...suppiluliumaEvents, ...samudraguptaEvents, ...ezanaEvents, ...henriIVEvents, ...seleukosEvents, ...kulteginEvents, ...trinringEvents, ...seventhEvents, ...eighthEvents, ...murongkeEvents, ...ghoridEvents, ...sonnialiEvents, ...svyatoslavEvents, ...charlesboldEvents, ...jagielloEvents, ...askiaEvents, ...group32Events, ...twentyThirdEvents, ...twentySecondEvents, ...twentyFirstEvents, ...twentiethEvents, ...nineteenthEvents, ...eighteenthEvents, ...seventeenthEvents, ...sixteenthEvents, ...fifteenthEvents, ...fourteenthEvents, ...thirteenthEvents, ...twelfthEvents, ...eleventhEvents, ...tenthEvents
 };
+
+for (const [book,events] of Object.entries(twentyFourthEvents)) {
+  historyEvents[book]={...historyEvents[book], ...events};
+}
 
 // 사건 검색에서 보완한 시점도 이야기·출전·복습에 같은 자료로 표시한다.
 for (const [key,site] of Object.entries(sites)) {

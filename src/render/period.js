@@ -48,6 +48,8 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='liubang'||book==='xiangyu' ? ({qin:'wangjian',han:'liubang',chu:'xiangyu'}[side]??book) :
+    book==='hannibal' ? (side==='rome'?'scipio':side==='tribe'?'vercingetorix':book) :
     book==='yeon' ? (side==='silla'?'gimyusin':'lishimin') :
     book==='zhouyu'||book==='sunce' ? (side==='wei'?'caocao':'sunce') :
     book==='guiscard' ? (side==='byzantium'?'basilII':/^rg(?:Enna|First|Chain|Sortie)$|^palermo$/.test(kit.chapter)?'alpArslan':'guiscard') :
@@ -119,6 +121,8 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(!ally && book==='jagiello' && side==='volhyn')dress='scale';
   if(!ally && book==='jagiello' && side==='opole')hat='brim';
   if(!ally && book==='askia')hat={tuareg:'wrap',hausa:'wrap',fula:'brim',hillfolk:'band',borgu:'band',kebbi:'band'}[side]??'cap';
+  // 같은 진영 코드를 쓰는 연군·한왕 신의 군대·진희군과 백등산의 흉노를 구분한다.
+  if(!ally && book==='liubang' && kit?.chapter==='baideng'){dress='cloth';hat='cap';}
   if(!ally && book==='akbar' && kit?.chapter==='ep122Thanesar')dress='cloth';
   const south = key==='shaka', native = ['mexico','maya','andes','mapuche'].includes(group)||['itzcoatl','pachacuti'].includes(key);
   if(group==='maya')hat='band';
@@ -347,7 +351,7 @@ export function foot(r,p,d,a,i,m,portrait){
     rod(x-15,y+20,x-29,y-17,9,wood);
     for(let j=0;j<3;j++)line(shine,x-30+j*4,y-16,x-35+j*4,y-28,2);
   }
-  if(r.id==='phalanx'||r.id==='javelin')for(let j=0;j<3;j++){
+  if(r.id==='phalanx'||r.id==='javelin'||weapon==='javelin')for(let j=0;j<3;j++){
     const a=x-20-j*8;
     rod(a-2,y+44,a+13,13+j*4,3);
     poly(metal[1],[a+10,15+j*4],[a+16,5+j*4],[a+17,16+j*4]);
@@ -358,7 +362,19 @@ export function foot(r,p,d,a,i,m,portrait){
   if(r.id==='white')line(shine,x-12,y+6,x+12,y+20,4);
   if(r.id==='samurai')for(const s of [-1,1])line(gold,x+4+s*8,y-25,x+4+s*21,y-38,4);
   const u=x+25+go*6,v=y+21-(m.cheer||0)*17;
-  if(weapon==='sling'){
+  if(weapon==='javelin'||weapon==='stone'){
+    const launch=m.windup||0, sx=x+13+go*26-launch*21,sy=y+7+go*5-launch*13;
+    arm(1,sx,sy);arm(-1,x-17,y+23);
+    if(weapon==='javelin'){
+      shield(c,x-16,y+26,p,false);
+      if(!m.release){
+        rod(sx-22,sy+12,sx+21,sy-10,3);
+        poly(metal[2],[sx+18,sy-13],[sx+31,sy-16],[sx+22,sy-6]);
+      }
+    }else if(!m.release){
+      oval(ink,sx,sy-6,8,7);oval('#93989f',sx,sy-7,6,5);dot(shine,sx-3,sy-11,4,3);
+    }
+  }else if(weapon==='sling'){
     // 한 손에 돌을 쥐고 뒷손으로 끈을 놓는다.
     const sx=x+18+go*16,sy=y+6-go*7,tx=sx-38+go*67,ty=sy-33+go*30;
     arm(1,sx,sy);arm(-1,x-21,y+21);
@@ -510,6 +526,11 @@ function cog(r,p,d,a,i,m){
 export function periodFrame(r,p,d,a,i){
   const mounted=p.weapon!=='scout' && ['cavalry','horsearcher'].includes(r.type);
   const m=pose(a,i,mounted?1:0);
+  if(p.weapon==='rocket')return vehicle(r,d,a,i,m);
+  // 원래 선체의 갑판·노·덮개와 지원선 표시를 그대로 쓴다.
+  if(r.afloat && ['panok','turtle','atake','seki','commandShip','aidShip','quinquereme'].includes(p.weapon)){
+    return vehicle({...r,standard:p.cloth[1],sailBand:p.cloth[1]},d,a,i,m);
+  }
   if(p.weapon==='canoe')return canoe(p,d,a,i,m);
   if(p.weapon==='cog')return cog(r,p,d,a,i,m);
   if(p.weapon==='towerShip'){

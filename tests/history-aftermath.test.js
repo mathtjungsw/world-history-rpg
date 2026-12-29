@@ -60,7 +60,9 @@ test('승리 기록이 없거나 훈련·별도 재현·골라 하기인 경우 
 test('도입에서 미리 말하던 승패는 결과창으로, 사후의 지문은 화자 없이 둔다', () => {
   const b = book('liubang');
   const before = id => b.steps[b.steps.indexOf(lookup(b.id,id))-1].lines.map(l=>l.text).join(' ');
-  assert.match(before('dang'),/탕현/);
+  const xiao=lookup('liubang','lbXiao'),dang=lookup('liubang','dang');
+  assert.equal(b.steps.indexOf(dang),b.steps.indexOf(xiao)+1);
+  assert.match(interlude(b.id,xiao,dang).lines.map(l=>l.text).join(' '),/탕현/);
   assert.match(before('dongyuan'),/동원성/);
   assert.doesNotMatch(before('jingsuo'),/서쪽으로 가지 못했다/);
   assert.match(outcomes['liubang/jingsuo'][1],/격파/);

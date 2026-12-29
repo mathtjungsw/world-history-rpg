@@ -14,6 +14,7 @@ export const xingyangBefore = [
       { text: '결코 잊지 않겠다고 말한다', reply: [adapted('jixin', '그 말씀이면 넉넉합니다. 어서 채비하십시오.')] },
     ],
   }),
+  adapted(null, '기신은 한왕의 수레에 오르기 전에 평소 유방이 앉던 쪽을 한 번 돌아본다.'),
 ];
 
 export const xingyangAfter = [

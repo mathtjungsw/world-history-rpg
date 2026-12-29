@@ -220,10 +220,10 @@ export const jangnimpo = {
   focus: 'yisunsin',
 };
 
-// 9월 1일 아침. 부산으로 가는 길에 화준구미, 다대포, 서평포, 절영도에서 스물네 척을 깨뜨렸다. 게임에서는 한 싸움으로 묶었다.
+// 9월 1일 아침. 부산으로 가는 길에 화준구미, 다대포, 서평포, 절영도에서 스물네 척을 깨뜨렸다. 이 전장은 다대포 앞의 교전만 다룬다.
 export const dadaepo = {
   title: '다대포 해전',
-  goal: '목표: 포구마다 묶인 큰 왜선 네 척을 모두 격파 · 이순신이 퇴각하면 패배 · 도전: 장수 전원 생존',
+  goal: '목표: 포구에 묶인 큰 왜선 네 척을 모두 격파 · 이순신이 퇴각하면 패배 · 도전: 장수 전원 생존',
   sea: true,
   rows: [
     'mmfmmmmmfmmmmmm',
@@ -250,8 +250,8 @@ export const dadaepo = {
   lose: fall('yisunsin'),
   bonus: alive('joseon'),
   turns: [
-    { turn: 1, talk: [report(null, '9월 1일, 몰운대를 지나자 샛바람이 갑자기 일고 물결이 거세어 배를 부리기 어려웠다. 화준구미에서 큰 왜선 다섯 척, 다대포 앞에서 여덟 척, 서평포 앞에서 아홉 척을 만났다.'), adapted('jeonggeol', '내 나이 일흔이 넘었지만 바람 읽는 눈은 아직 밝소. 기슭에 붙어 가면 노가 덜 밀리오.')] },
-    { turn: 4, effects: [come('seki-3', 'seki-4')], talk: [report(null, '절영도에서도 두 척을 만나 모두 깨뜨렸다. 배에 가득 실린 물건은 건지지 못하게 하고 함께 불태웠다.'), adapted('yisunsin', '작은 배를 부산 앞바다로 보내 살펴라. 이제 뿌리가 가깝다.')] },
+    { turn: 1, talk: [report(null, '9월 1일, 다대포 앞에서 적선 여덟 척을 만났다.'), adapted('jeonggeol', '내 나이 일흔이 넘었지만 바람 읽는 눈은 아직 밝소. 기슭에 붙어 가면 노가 덜 밀리오.')] },
+    { turn: 4, effects: [come('seki-3', 'seki-4')], talk: [adapted('jeonggeol', '포구 안쪽에서도 배가 움직이네!'), adapted('yisunsin', '기슭의 배에 눈을 빼앗기지 마라. 우리 배 사이로 못 들어오게 막아라.')] },
   ],
   focus: 'yisunsin',
 };

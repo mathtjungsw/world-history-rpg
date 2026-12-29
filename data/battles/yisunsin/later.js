@@ -190,7 +190,7 @@ export const eoran = {
   focus: 'yisunsin',
 };
 
-// 1597년 9월 7일. 낮의 싸움과 밤의 싸움을 하나로 묶었다.
+// 1597년 9월 7일. 추격을 마친 뒤 밤의 방어.
 export const byeokpajin = {
   title: '벽파진 해전',
   goal: '목표: 7턴까지 버티거나 적 전멸 · 이순신이 퇴각하면 패배 · 도전: 장수 전원 생존',
@@ -220,7 +220,7 @@ export const byeokpajin = {
   lose: fall('yisunsin'),
   bonus: alive('joseon'),
   turns: [
-    { turn: 1, talk: [diary(null, '9월 7일. 적선 열세 척이 곧장 우리 배로 달려왔다. 맞아 싸우자 뱃머리를 돌려 달아났다. 바람과 물살이 모두 거슬러 멀리 쫓지 못했다.'), diary('yisunsin', '오늘 밤에는 반드시 적이 밤을 틈타 놀라게 할 것이다. 배마다 준비하고 기다려라.')] },
+    { turn: 1, talk: [diary(null, '9월 7일 밤. 낮에는 적선 열세 척이 곧장 우리 배로 달려왔다. 맞아 싸우자 뱃머리를 돌려 달아났다. 바람과 물살이 모두 거슬러 멀리 쫓지 못했다.'), diary('yisunsin', '오늘 밤에는 반드시 적이 밤을 틈타 놀라게 할 것이다. 배마다 준비하고 기다려라.')] },
     { turn: 3, effects: [come('waCaptain', 'atake-1')], talk: [diary(null, '밤 열 시 무렵 적선이 포를 쏘며 덤볐다. 여러 배가 겁을 먹은 듯하여 다시 엄하게 명령하고, 내가 탄 배가 곧장 적 앞으로 나아가 포를 쏘았다.'), life(null, '적이 밤에 놀라게 하여 재미를 본 것은 한산도에서였다. 이번에도 그러려 했으나 우리 배는 움직이지 않았다.')] },
   ],
   focus: 'yisunsin',
@@ -262,7 +262,7 @@ export const jeorido = {
   focus: 'yisunsin',
 };
 
-// 1598년 10월 2일~3일. 땅에서 치기로 한 명나라 유정의 군대는 움직이지 않았다. 밀물이 올 때까지 갇힌 명나라 배를 지킨다.
+// 1598년 10월 3일 밤. 땅에서 치기로 한 명나라 유정의 군대는 움직이지 않았다. 밀물이 올 때까지 갇힌 명나라 배를 지킨다.
 export const yegyo = {
   title: '순천 왜교성 전투',
   goal: '목표: 8턴까지 버티거나 고니시 격파 · 이순신이나 진린이 퇴각하면 패배 · 도전: 장수 전원 생존',
@@ -295,7 +295,7 @@ export const yegyo = {
   bonus: alive('joseon'),
   turns: [
     { turn: 1, talk: [life(null, '이순신이 썰물을 보고 진린에게 배를 돌리라고 했으나 진린은 듣지 않았다. 명나라 배 열아홉 척이 얕은 물에 얹혀 적에게 에워싸였다.'), life('yisunsin', '앉아서 볼 수는 없다. 적은 얹힌 배를 보고 반드시 욕심을 내어 덤빌 것이다. 너희는 힘껏 싸워 지키다가, 밀물이 들거든 곧 돌아오너라.')] },
-    { turn: 4, effects: [come('atake-1', 'atake-2')], talk: [life(null, '앞서 이순신의 처사촌 형인 사도첨사 황세득이 탄환에 맞아 숨졌다. 장수들이 조문하자 이순신이 말했다.'), life('yisunsin', '세득은 나랏일로 죽었으니, 그 죽음이 영광스럽소.')] },
+    { turn: 4, effects: [come('atake-1', 'atake-2')], talk: [life(null, '전날 이순신의 처사촌 형인 사도첨사 황세득이 탄환에 맞아 숨졌다. 장수들이 조문하자 이순신이 말했다.'), life('yisunsin', '세득은 나랏일로 죽었으니, 그 죽음이 영광스럽소.')] },
     { turn: 6, talk: [adapted('jinrin', '물이 든다! 배가 떠오른다! 조금만 더 버텨라!')] },
   ],
   focus: 'yisunsin',

@@ -18,7 +18,8 @@
 
 ## 역사·시나리오 리마스터 H1~H20 · 실행 중
 
-- **4단계 개별 리마스터 23묶음 완료**. [78~82편](docs/history-group23.md) 본편 28개 임무를 85개로 늘렸다. 독립 이야기 50장과 전후 이야기·역사 탐구 135개를 연결했다. 장보고의 가상 해전 2개와 샤카의 전승 재현 1개는 별도로 유지한다. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group23/). 다음은 24묶음 1~4편 유방·항우·한니발·이순신이다. 31묶음 이후에는 32묶음을 건너뛴다.
+- **4단계 개별 리마스터 24묶음 완료**. [1~4편](docs/history-group24.md) 본편을 102전에서 155전으로 늘렸다. 유방과 항우가 함께한 싸움, 한니발의 남이탈리아 원정, 이순신의 포구별 전투를 보강했다. 절이도는 본편에서 두 기록을 읽고 옛 전투는 완독 뒤 가상 재현으로 연다. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group24/). 다음은 25묶음 5~9편 칭기즈 칸·알렉산드로스·카이사르·이성계·조조다. 31묶음 이후에는 32묶음을 건너뛴다.
+- **4단계 개별 리마스터 23묶음 완료**. [78~82편](docs/history-group23.md) 본편 28개 임무를 85개로 늘렸다. 독립 이야기 50장과 전후 이야기·역사 탐구 135개를 연결했다. 장보고의 가상 해전 2개와 샤카의 전승 재현 1개는 별도로 유지한다. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group23/). [24묶음](docs/history-group24.md)으로 이어진다.
 - **4단계 개별 리마스터 22묶음 완료**. [73~77편](docs/history-group22.md) 본편 42개 임무를 106개로 늘렸다. 독립 이야기 41장과 전후 이야기·역사 탐구 147개를 연결했다. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group22/). [23묶음](docs/history-group23.md)으로 이어진다.
 - **4단계 개별 리마스터 21묶음 완료**. [110~114편](docs/history-group21.md) 본편 41개 임무를 78개로 늘렸다. 독립 이야기 61장과 전후 이야기·역사 탐구 139개를 연결했다. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group21/). [22묶음](docs/history-group22.md)으로 이어진다.
 - **4단계 개별 리마스터 20묶음 완료**. [105~109편](docs/history-group20.md) 본편 53전에서 104전으로 확장, 독립 이야기 56장과 전후 이야기·역사 탐구 161개. [휴대폰 비교 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group20/). [21묶음](docs/history-group21.md)으로 이어진다.

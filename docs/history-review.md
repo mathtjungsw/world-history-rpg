@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) 총 115편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~23묶음을 마쳤다. 다음은 24묶음 1~4편 유방·항우·한니발·이순신이다. 31묶음 이후에는 32묶음을 건너뛴다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) 총 119편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~24묶음을 마쳤다. 다음은 25묶음 5~9편 칭기즈 칸·알렉산드로스·카이사르·이성계·조조다. 31묶음 이후에는 32묶음을 건너뛴다.
 
 ## 133~182편
 
@@ -175,10 +175,10 @@
 
 |묶음|편|인물|본편 임무|조사|이야기|전장|검증|근거·보류·반영 기록|
 |---|---|---|---:|---|---|---|---|---|
-|24|1|유방|25|대기|대기|대기|대기|[H4 시점 1건](history-h4.md) · [H5 결과 25건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 12줄](history-h7.md) · [H8 탐구 25개](history-h8.md)|
-|24|2|항우|19|대기|대기|대기|대기|[H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
-|24|3|한니발|33|대기|대기|대기|대기|[H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 3줄](history-h7.md) · [H8 탐구 2개](history-h8.md)|
-|24|4|이순신|25|대기|대기|대기|대기|[H4 시점 25건](history-h4.md) · [H5 결과 25건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 14줄](history-h7.md) · [H8 탐구 25개](history-h8.md)|
+|24|1|유방|49|완료|완료|완료|완료|[사건표](liubang.md) · [적용·검증](history-group24.md) · [H4 시점 1건](history-h4.md) · [H5 결과 25건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 12줄](history-h7.md) · [H8 탐구 25개](history-h8.md)|
+|24|2|항우|31|완료|완료|완료|완료|[사건표](xiangyu.md) · [적용·검증](history-group24.md) · [H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
+|24|3|한니발|43|완료|완료|완료|완료|[사건표](hannibal.md) · [적용·검증](history-group24.md) · [H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 3줄](history-h7.md) · [H8 탐구 2개](history-h8.md)|
+|24|4|이순신|32|완료|완료|완료|완료|[사건표](yisunsin.md) · [적용·검증](history-group24.md) · [H4 시점 25건](history-h4.md) · [H5 결과 25건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 14줄](history-h7.md) · [H8 탐구 25개](history-h8.md)|
 |25|5|칭기즈 칸|28|대기|대기|대기|대기|[H3 본편 26전 · 별도 재현 2전](history-h3-participation.md)|
 |25|6|알렉산드로스|30|대기|대기|대기|대기||
 |25|7|카이사르|42|대기|대기|대기|대기|[H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|

@@ -33,6 +33,7 @@ export const mother = [
       { text: '할머니 곁을 비우지 마라', reply: [adapted('yihoe', '예. 하루도 비우지 않겠습니다.')] },
     ],
   }),
+  adapted(null, '아들이 손을 풀어 아버지의 풀린 옷고름을 매만진다.'),
 ];
 
 export const twelve = [
@@ -53,7 +54,7 @@ export const baeseol = [
   diary(null, '9월 2일. 이날 새벽, 경상우수사 배설이 달아났다.', { scene: 'moonSea' }),
   diary(null, '9월 4일. 된바람이 크게 불었다. 배들을 겨우 지켜 냈다.'),
   adapted('songhuirip', '배설을 따라 떠난 군사는 없습니다. 열두 척 그대로입니다.'),
-  diary(null, '9월 7일. 정탐 나갔던 군관 임중형이 와서 알렸다. “적선 쉰다섯 척 가운데 열세 척이 벌써 어란 앞바다에 왔습니다. 우리 수군을 노리는 것 같습니다.”', { scene: 'joseonSea' }),
+  diary(null, '9월 7일. 정탐 나갔던 군관이 돌아와 알렸다. “적선 쉰다섯 척 가운데 열세 척이 벌써 어란 앞바다에 왔습니다. 우리 수군을 노리는 것 같습니다.”', { scene: 'joseonSea' }),
 ];
 
 export const eve = [
@@ -61,7 +62,9 @@ export const eve = [
   diary(null, '9월 15일. 적은 수의 수군으로 명량을 등지고 진을 칠 수는 없었다. 이순신은 진을 우수영 앞바다로 옮기고 장수들을 불러 모았다.', { scene: 'strait' }),
   diary('yisunsin', '병법에 이르기를 죽고자 하면 살고, 살고자 하면 죽는다고 했다. 또 한 사람이 길목을 지키면 천 사람을 두렵게 할 수 있다고 했다. 이는 지금 우리를 두고 한 말이다.'),
   diary('yisunsin', '너희 장수들은 살 생각을 하지 마라. 조금이라도 명령을 어기면 군법으로 다스리겠다!'),
-  adapted('anwi', '……예, 장군.'),
+  adapted('anwi', '……예, 장군.', {
+    voice: ['현장', '거제현령 안위', '이튿날 대장선 앞에서 싸우게 되는 안위가 출전을 앞두고 느꼈을 불안을 각색했다.', ['국사편찬위원회 우리역사넷 · 명량해전', 'https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i302300']],
+  }),
   adapted(null, '거제현령 안위의 목소리가 떨린다. 이순신이 그를 돌아본다.', {
     choices: [
       { text: '두려운 것은 부끄러운 일이 아니다', reply: [adapted('anwi', '장군께서도…… 두려우십니까?'), adapted('yisunsin', '두렵다. 그래도 앞에 설 것이다.')] },

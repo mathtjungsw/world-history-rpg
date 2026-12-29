@@ -1,3 +1,4 @@
+import { dispatched } from '../history/group24-yisunsin.js';
 import { adapted, commentary, disputed, fiction, record } from '../stories/lines.js';
 
 // 본편에서는 주인공이 했던 일을 읽고, 기존 전투는 같은 ID의 별도 재현으로 보존한다.
@@ -5,6 +6,7 @@ import { adapted, commentary, disputed, fiction, record } from '../stories/lines
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 import { group32Archives } from '../history/group32.js';
 const accounts = {
+  yisunsin:{jeorido:['가상 재현',dispatched.jeorido.name,dispatched.jeorido.lines]},
   ...group32Archives,
   lvbu:{
     lbHao:['가상 재현','하내 말씨였다',[

@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  liubang:'frontier', xiangyu:'frontier', hannibal:'frontier', yisunsin:'frontier',
   shivaji:'frontier', williamI:'frontier', subutai:'frontier', jangbogo:'frontier', shaka:'frontier',
   zhouyu:'frontier', yeon:'frontier', guiscard:'frontier', sunce:'frontier', basilII:'frontier',
   alpArslan:'frontier', yoshitsune:'frontier', masamuneD:'frontier', themistocles:'frontier',
@@ -38,6 +39,9 @@ const labels = {
   mac:'흑요석 날을 끼운 목검', club:'목제 곤봉', mace:'곤봉과 직물 장식', sling:'돌팔매와 투석구',
   canoe:'노로 젓는 카누', brig:'포를 실은 베르간틴', cross:'석궁', sword:'검',
   trireme:'충각을 단 삼단노선', galley:'활을 쏘는 군선', towerShip:'높은 갑판에서 활을 쏘는 누선',
+  quinquereme:'투석기를 실은 오단노선', javelin:'던지는 짧은 창', stone:'던지거나 굴리는 돌',
+  panok:'화포를 실은 판옥선', turtle:'덮개와 용머리가 있는 거북선', seki:'세키부네', atake:'높은 누각의 아타케부네',
+  commandShip:'지휘선', aidShip:'구호선', rocket:'신기전 발사대',
   warship:'화포를 실은 전선', cutter:'노를 젓는 가벼운 군선',
   cog:'사각 돛을 단 중세 범선',
   gunboat:'포를 실은 작은 군선', frigate:'돛과 함포를 갖춘 군함',
@@ -49,6 +53,8 @@ const effects = {
   elephant:'ram', scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
   square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', canoe:'arrows', pike:'thrust',
   trireme:'ram', galley:'arrows', towerShip:'arrows',
+  quinquereme:'boulder', javelin:'arrows', stone:'stones', panok:'cannon', turtle:'cannon',
+  seki:'slash', atake:'shot', commandShip:'gust', aidShip:'ram', rocket:'volley',
   gunboat:'shot', frigate:'cannon', cog:'arrows', warship:'cannon', cutter:'arrows',
   mace:'ram', club:'ram', sword:'slash', sabre:'slash', cuirass:'slash', bow:'arrows',
 };
@@ -73,6 +79,11 @@ function tradition(book,step,unit,own) {
 function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
+    if(book==='hannibal'||book==='yisunsin'){
+      if(type==='strategist')return 'commandShip';
+      if(type==='healer')return 'aidShip';
+      return ['trireme','quinquereme','panok','turtle','seki','atake'].includes(type)?type:null;
+    }
     if(book==='themistocles')return type==='nuseon'?'galley':'trireme';
     if(['zhouyu','sunce'].includes(book))return type==='nuseon'?'towerShip':'cutter';
     if(book==='guiscard')return type==='kwaeseon'?'cutter':'galley';
@@ -88,7 +99,7 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
-  if(['naresuan','pyrrhus','nader'].includes(book) && type==='elephant')return 'elephant';
+  if(['naresuan','pyrrhus','nader','hannibal'].includes(book) && type==='elephant')return 'elephant';
   if(type==='healer'||type==='strategist'||type==='chariot')return type;
   if(type==='cannon')return officer==='mercerC'?'horseGun':'fieldGun';
   if(type==='horsearcher')return 'bow';
@@ -103,6 +114,18 @@ function arm(book,step,u,group,own,hero) {
     return group==='expedition'?'lance':'horse';
   }
   if(type==='musket'||type==='archer'){
+    if(book==='yisunsin'){
+      if(u.corps==='rocket')return 'rocket';
+      if(!own && side==='wa')return 'musket';
+    }
+    if(book==='hannibal' && !own){
+      if(/투창|벨리테스/.test(u.name))return 'javelin';
+      if(/돌팔매/.test(u.name))return 'sling';
+      if(/돌을 던지|바위를 굴리/.test(u.name))return 'stone';
+    }
+    // 광무에서 누번은 말을 타고 활을 쏘았다. 숨겨 둔 쇠뇌는 초군 보행 사수로 표현한다.
+    if((book==='liubang'||book==='xiangyu') && !hero &&
+        (side==='qin' || (side==='chu' && step==='guangwu')))return 'cross';
     if(type==='musket' && (group==='regional'||group==='frontier'))return 'musket';
     if(group==='andes')return 'sling';
     if(book==='weiqing' && own && type==='archer' && !hero)return 'cross';
@@ -144,7 +167,9 @@ function arm(book,step,u,group,own,hero) {
 export function equipment(campaign,step,u,own){
   const hero=kits.get(u.officer);
   // 조운 편의 고정 동료는 아직 개별 장비표가 없어도 같은 시대의 장비를 쓴다.
-  const companion=campaign==='lijingTang' && own && u.officer==='lishimin' ||
+  const companion=(campaign==='liubang' && own || campaign==='xiangyu' && !own) && u.officer==='hanxin' ||
+    campaign==='hannibal' && !own && u.officer==='scipio' ||
+    campaign==='lijingTang' && own && u.officer==='lishimin' ||
     campaign==='zhangfei' && own && ['liubei','zhaoyun','guanyu','zhugeliang'].includes(u.officer) ||
     campaign==='zhaoyun' && own && ['liubei','zhangfei','zhugeliang','huangzhong'].includes(u.officer);
   const book=!u.afloat && hero && !companion ? hero.id : campaign;
@@ -156,7 +181,8 @@ export function equipment(campaign,step,u,own){
   if(!weapon)return null;
   const nation=u.officer==='zieten'?'prussia':u.side;
   const napoleonic=lineBattles.has(book);
-  const label=book==='tecumseh' && weapon==='musket' ? '장총' :
+  const label=book==='xiangyu' && u.officer==='xiangyu' && weapon==='horse' ? '항우의 극' :
+    book==='tecumseh' && weapon==='musket' ? '장총' :
     group==='frontier' && weapon==='musket' ? '화승식 조총' :
     group==='frontier' && u.type==='horsearcher' ? '말 위에서 쏘는 활' :
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];

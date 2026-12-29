@@ -1,3 +1,4 @@
+import { twentyFourthLives } from './group24.js';
 import { twentyThirdLives } from './group23.js';
 import { twentySecondLives } from './group22.js';
 import { twentyFirstLives } from './group21.js';
@@ -144,5 +145,6 @@ export const lives = {
     question:'탄금대에서 패한 까닭은 배수진 하나로 설명될까?',
     reading:'『선조수정실록』은 진 앞의 논과 정찰의 어려움을 전한다. 전투 장소가 적의 접근을 제한할 수도 있었다는 연구는 적정 판단과 진을 나간 시점에 주목한다. 지형을 고른 일과 그 위에서 내린 명령을 나누어 볼 수 있다.',
     sources:[sinSources.border,sinSources.chungju,sinSources.study]
-  }
+  },
+  ...twentyFourthLives,
 };

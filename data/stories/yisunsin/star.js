@@ -1,4 +1,4 @@
-import { adapted, record, results } from '../lines.js';
+import { adapted, disputed, record, results } from '../lines.js';
 
 const life = (by, text, more) => record('이충무공전서 행록', by, text, more);
 const diary = (by, text, more) => record('난중일기', by, text, more);
@@ -12,7 +12,8 @@ export const luck = [
   diary('yisunsin', '이는 참으로 하늘이 내린 행운이다.', { scene: 'moonSea' }),
   life(null, '높은 산에 올라 싸움을 지켜보던 피란민들은 바다를 뒤덮은 적선에 에워싸인 우리 배를 보고 울부짖었다. 구름과 안개가 걷히듯 적이 물러났을 때, 통제사의 배는 그대로 우뚝 서 있었다.', { scene: 'strait' }),
   diary(null, '9월 17일. 어외도에 이르니 피란선 삼백여 척이 먼저 와 있었다. 사람들은 수군이 크게 이긴 것을 알고 앞다투어 축하하며 양식을 가져다주었다.', { scene: 'joseonSea' }),
-  adapted('songyeojong', '열세 척으로 삼백 척을 막았다니, 손주에게 말해도 믿지 않을 겁니다.'),
+  adapted('songyeojong', '열세 척으로 저 바다를 막았다니, 손주에게 말해도 믿지 않을 겁니다.'),
+  disputed('난중일기 친필본과 전서본', null, '명량의 적선 수를 두고 친필 일기에는 백서른여 척, 뒤에 간행된 전서에는 삼백서른여 척으로 전한다. 실제 싸운 배와 뒤에 있던 배를 달리 셌다는 풀이도 있다.'),
 ];
 
 export const sonMyeon = [
@@ -26,12 +27,16 @@ export const sonMyeon = [
       { text: '잠깐만 혼자 있게 해 달라고 한다', reply: [adapted(null, '군사는 말없이 문을 닫고, 아무도 오지 못하게 멀찍이 서서 지켰다.')] },
     ],
   }),
+  adapted(null, '문밖의 군사는 다른 이의 발소리가 들릴 때마다 고개를 가로저었다.'),
 ];
 
 export const ally = [
   life(null, '1598년 2월, 이순신은 고금도로 군영을 옮겼다. 따라온 백성이 수만 집이었고, 군대의 위세는 한산도 때의 열 배나 되었다.', { scene: 'joseonPort' }),
   life(null, '7월, 명나라 수군 도독 진린이 군사 오천 명을 이끌고 왔다. 성격이 사납다고 소문난 사람이었다.', { scene: 'joseonSea' }),
-  record('징비록', 'yuseongryong', '안타깝다, 이순신의 군대가 장차 또 지게 되었구나. 진린과 함께 있으면 부딪치고 어긋나 장수의 권한을 빼앗길 것이다.', { scene: 'joseonHall' }),
+  record('징비록', 'yuseongryong', '안타깝다, 이순신의 군대가 장차 또 지게 되었구나. 진린과 함께 있으면 부딪치고 어긋나 장수의 권한을 빼앗길 것이다.', {
+    scene: 'joseonHall',
+    voice: ['회상', '징비록을 쓴 류성룡', '진린과 이순신이 잘 지낼지 걱정했다고 훗날 돌아보는 대목이다. 고금도에서 두 사람에게 한 말로 보지 않는다.', ['한국민족문화대백과사전 · 이순신', 'https://encykorea.aks.ac.kr/Article/E0044900']],
+  }),
   life(null, '이순신은 술과 고기를 넉넉히 마련하고 멀리까지 나가 진린을 맞았다. 그러나 명나라 군사들이 백성의 물건을 빼앗자, 어느 날 군영의 집을 모두 헐고 자기 짐까지 배로 옮기게 했다. 진린이 깜짝 놀라 까닭을 물었다.', { scene: 'joseonPort' }),
   life('yisunsin', '우리 군사와 백성은 하늘 같은 장수가 온다 하여 부모처럼 기다렸습니다. 그런데 이제 빼앗기만 하니 모두 달아나려 합니다. 대장인 나 혼자 남을 수 없어 함께 떠나려는 것입니다.'),
   life('jinrin', '가지 마시오! 공의 말을 모두 따르겠소.'),
