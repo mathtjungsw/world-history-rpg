@@ -35,13 +35,14 @@ import { seleukosAftermath } from './group-seleukos.js';
 import { kulteginAftermath } from './group-kultegin.js';
 import { trinringAftermath } from './group-trinring.js';
 import { murongkeAftermath } from './group-murongke.js';
+import { ghoridAftermath } from './group-ghorid.js';
 
 // 본편 열전 ID/전투 단계 ID → 전투 직후의 창작 장면. 화자가 null이면 지문이다.
 export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...murongkeAftermath, ...seventhAftermath, ...eighthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...murongkeAftermath, ...ghoridAftermath, ...seventhAftermath, ...eighthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
@@ -107,4 +108,5 @@ export const afterScenes = {
   'kultegin/tudun': 'frontier', 'kultegin/mingsha': 'frontier', 'kultegin/bayirku': 'river', 'kultegin/kyrgyz': 'cliff', 'kultegin/bolchu': 'frontier', 'kultegin/karaturgesh': 'frontier', 'kultegin/koshu': 'siege', 'kultegin/karluk': 'river', 'kultegin/az': 'river', 'kultegin/izgil': 'cliff', 'kultegin/togu': 'river', 'kultegin/kushlagak': 'frontier', 'kultegin/bo': 'frontier', 'kultegin/chush': 'frontier', 'kultegin/ezginti': 'frontier', 'kultegin/amga': 'siege',
   'trinring/wuhai': 'frontier', 'trinring/dafei': 'frontier', 'trinring/qinghai': 'river', 'trinring/songzhou': 'cliff', 'trinring/yanqi': 'siege', 'trinring/yinshi': 'river', 'trinring/lintao': 'siege', 'trinring/suluohan': 'cliff', 'trinring/tsongkha': 'river',
   'murongke/jicheng': 'siege', 'murongke/sanzang': 'frontier', 'murongke/biebu': 'frontier', 'murongke/pingguo': 'river', 'murongke/yuwen': 'frontier', 'murongke/nansu': 'siege', 'murongke/buyeo': 'frontier', 'murongke/ji': 'siege', 'murongke/zhongshan': 'siege', 'murongke/liantai': 'frontier', 'murongke/hutuo': 'river', 'murongke/wuji': 'frontier', 'murongke/lukou': 'siege', 'murongke/zishui': 'river', 'murongke/guanggu': 'siege', 'murongke/wuyang': 'river', 'murongke/yewang': 'siege', 'murongke/jinyong': 'siege',
+  'ghorid/raghzar': 'frontier', 'ghorid/ghazna': 'siege', 'ghorid/gardez': 'siege', 'ghorid/multan': 'siege', 'ghorid/uch': 'siege', 'ghorid/sankuran': 'frontier', 'ghorid/kayadara': 'cliff', 'ghorid/peshawar': 'siege', 'ghorid/lahore': 'river', 'ghorid/debal': 'siege', 'ghorid/ravi': 'frontier', 'ghorid/khusrau': 'siege', 'ghorid/rudbar': 'river', 'ghorid/tabarhinda': 'siege', 'ghorid/tarain': 'frontier', 'ghorid/tarainAgain': 'river', 'ghorid/chandwar': 'river', 'ghorid/thangir': 'siege', 'ghorid/shadyakh': 'siege', 'ghorid/quhistan': 'siege', 'ghorid/karasu': 'river', 'ghorid/hazarasp': 'river', 'ghorid/andkhud': 'siege', 'ghorid/jhelum': 'river', 'ghorid/jud': 'siege',
 };

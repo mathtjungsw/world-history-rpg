@@ -186,6 +186,7 @@ seleukos horn none brown 187286 fair 황소 뿔을 단 청동 투구와 수염 �
 kultegin crown none black 2f7391 tan 흰 새를 세운 금관과 여러 갈래로 땋은 머리
 trinring turban short black 962438 tan 붉은 비단을 높이 감은 모자와 붉은 흙을 칠한 볼
 murongke fur point black a05c1c fair 흰 털을 댄 검은 투구와 옆으로 나온 금잎 하나
+ghorid wrap full black 9e1c48 bronze 뾰족한 투구에 두른 석류빛 터번과 금색 옷깃
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

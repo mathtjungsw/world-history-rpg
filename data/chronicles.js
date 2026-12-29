@@ -199,6 +199,7 @@ import { steps as seleukosSteps } from './scenario-seleukos.js';
 import { steps as kulteginSteps } from './scenario-kultegin.js';
 import { steps as trinringSteps } from './scenario-trinring.js';
 import { steps as murongkeSteps } from './scenario-murongke.js';
+import { steps as ghoridSteps } from './scenario-ghorid.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1535,6 +1536,18 @@ export const chronicles = [
     note: '선비족의 나라 전연에서 왕의 눈길을 받지 못하던 아들이 장수로 자라는 이야기다. 모용각이 직접 싸우거나 이끌었다고 적힌 싸움만 순서대로 담았다. 『진서』와 『자치통감』, 『삼국사기』를 바탕으로 했고, 싸운 날을 모르는 국경의 싸움과 나란히 나선 원정에서 그가 맡은 몫을 모르는 싸움은 제작 자료에 밝혔다.',
     saveKey: 'yeoljeon-murongke',
     steps: murongkeSteps,
+  },
+  {
+    id: 'ghorid', name: '고르의 무함마드',
+    years: '1149?~1206년', life: [1149, 1206],
+    home: { name: '피루즈쿠', lon: 64.52, lat: 34.4 },
+    era: '12세기 뒤, 고르 왕조',
+    place: '고르의 산골과 가즈니, 북인도',
+    about: '요새에 갇혀 석류를 나누던 아우가 형의 나라를 넓히러 떠나다.',
+    side: 'ghorid',
+    note: '산골 왕가의 두 형제가 나라를 함께 이루어 가는 이야기다. 무이즈 웃딘 무함마드가 직접 싸우거나 이끌었다고 적힌 싸움만 순서대로 담았다. 『나시르 연대기』와 『타지 울마아시르』, 『이븐 알아시르의 역사』를 바탕으로 하고, 맞선 쪽의 짧은 기록과 뒤늦은 전승은 따로 밝혔다. 노예 장수들이 혼자 이끈 싸움은 넣지 않았다.',
+    saveKey: 'yeoljeon-ghorid',
+    steps: ghoridSteps,
   },
 ];
 

@@ -202,6 +202,7 @@ seleukos s - 187286
 kultegin p r 2f7391
 trinring s - 962438
 murongke p R a05c1c
+ghorid s B 9e1c48
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

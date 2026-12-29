@@ -223,5 +223,9 @@ export const references = {
   "murongke": [
     "『진서』 권111 모용위 재기 — 모용각",
     "https://zh.wikisource.org/wiki/晉書/卷111"
+  ],
+  "ghorid": [
+    "주즈자니 『나시르 연대기』 — 래버티 영역 1권",
+    "https://archive.org/details/tabaqat-i-nasiri-volume-1"
   ]
 };
