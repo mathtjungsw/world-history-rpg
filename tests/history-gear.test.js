@@ -13,8 +13,9 @@ import { kits } from '../docs/c9/kits.js';
 
 const books=new Map(chronicles.map(b=>[b.id,b]));
 const group28=['scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang'];
-const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek');
-const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
+const group30=['eulji','ganggamchan','bolivar','suleiman','belisarius'];
+const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30);
+const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
 function lineup(book,chapter){
   const entry=books.get(book);
   const d=[...entry.steps,...(entry.exercises??[])].find(s=>s.id===chapter&&s.battle).battle;
@@ -31,7 +32,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('89편 본편 2233개 임무와 28·29묶음 재현 74개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('93편 본편 2322개 임무와 28~30묶음 재현 81개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0,replays=0;
   for(const book of campaigns)for(const step of [...books.get(book).steps,...(recent.includes(book)?books.get(book).exercises??[]:[])]){
     const {id,battle}=step;
@@ -51,8 +52,29 @@ test('89편 본편 2233개 임무와 28·29묶음 재현 74개에서 초기 부�
     }
     if(books.get(book).exercises?.includes(step))replays++;else battles++;
   }
-  assert.equal(battles,2233);
-  assert.equal(replays,74);
+  assert.equal(battles,2322);
+  assert.equal(replays,81);
+});
+
+test('수나라 궁병·거란 궁기병과 야네로, 오스만 포위군, 동로마의 상대를 구분한다',()=>{
+  function dress(book,chapter,id){
+    const {unit,own,kit}=lineup(book,chapter).find(({unit:u})=>u.officer===id);
+    return clothing(book,unit.side,artFor(unit),own,unit.general,kit);
+  }
+  assert.equal(dress('eulji','salsu','soldierArcher').dress,'quilt');
+  assert.equal(find('eulji','burningCamp','gangisik').book,'eulji');
+  assert.equal(dress('ganggamchan','heunghwa','soldierHorsearcher').key,'xiuge');
+  assert.equal(dress('ganggamchan','heunghwa','gangminchem').dress,'scale');
+  assert.equal(find('bolivar','vargas','rondon').weapon,'lance');
+  assert.equal(find('bolivar','vargas','bolivar').weapon,'sabre');
+  assert.equal(find('suleiman','viennaSortie','soldierSpear').weapon,'pike');
+  assert.equal(find('suleiman','viennaSortie','ilyasY').effect,'shot');
+  assert.equal(dress('suleiman','mohacsCharge','soldierCavalry').dress,'plate');
+  assert.equal(dress('suleiman','van','vanWarden').key,'ismail');
+  assert.equal(find('belisarius','tricamarum','soldierCavalry').effect,'slash');
+  for(const id of ['soldierHorsearcher','soldierArcher'])assert.equal(find('belisarius','tricamarum',id).weapon,'javelin');
+  assert.equal(find('belisarius','nikaGate','soldierArcher').effect,'stones');
+  assert.equal(find('belisarius','membresa','soldierArcher').weapon,'bow');
 });
 
 test('청강 수군과 당의 기마 궁수, 테르모필레 마지막 근접전과 안데스 투석구',()=>{

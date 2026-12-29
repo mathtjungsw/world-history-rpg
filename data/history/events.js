@@ -1,3 +1,4 @@
+import { thirtiethEvents } from './group30.js';
 import { twentyNinthEvents } from './group29.js';
 import { twentyEighthEvents } from './group28.js';
 import { twentySeventhEvents } from './group27.js';
@@ -93,7 +94,7 @@ for (const [key,site] of Object.entries(sites)) {
 }
 
 // 같은 사건의 종전 별칭을 살리고 상세 검토에서 확정한 시점·역할을 우선한다.
-for (const [book,events] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents})) {
+for (const [book,events] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents})) {
   historyEvents[book]={...historyEvents[book], ...events};
 }
 

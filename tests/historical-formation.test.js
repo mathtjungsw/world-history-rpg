@@ -43,7 +43,19 @@ test('시기별 편성표의 실제 전투 ID, 병과와 인물 자료가 모두
   assert.equal(new Set(relief.map(r => r.id)).size, relief.length);
   for (const r of relief) {
     for (const key of r.only ?? r.except) assert.ok(choices(r.book,key).includes(r.model) === Boolean(r.only), key);
-    assert.ok(one(r.book).steps.some(s => s.battle?.muster?.choose.some(p => p.officer === r.id)),r.id);
+    const found=one(r.book).steps.some(({battle})=>{
+      if(!battle)return false;
+      if(battle.muster?.choose.some(p=>p.officer===r.id))return true;
+      // 고정 부대에만 서는 대역은 직전 전장과 같은 위치·레벨의 원래 장수를 대신한다.
+      const i=battle.units.findIndex(p=>p.officer===r.id);
+      if(i<0)return false;
+      const original=battle.priorField.units[i];
+      assert.equal(original.officer,r.model);
+      assert.equal(original.side,r.side);
+      assert.deepEqual(battle.units[i],{...original,officer:r.id});
+      return true;
+    });
+    assert.ok(found,r.id);
     assert.equal(officers[r.id].type,officers[r.model].type);
     assert.equal(people[r.id].side,r.side);
     assert.ok(officers[r.id].fictional && PORTRAITS.includes(r.id));

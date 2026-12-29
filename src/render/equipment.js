@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  eulji:'frontier', ganggamchan:'frontier', suleiman:'frontier', belisarius:'frontier',
   hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
   scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
@@ -118,11 +119,20 @@ function arm(book,step,u,group,own,hero) {
   if(['naresuan','pyrrhus','nader','hannibal','alexander','genghis','caesar','scipio','zhugeliang'].includes(book) && type==='elephant')return 'elephant';
   if(type==='healer'||type==='strategist'||type==='chariot')return type;
   if(type==='cannon')return officer==='mercerC'?'horseGun':'fieldGun';
+  // 프로코피우스 『전쟁사』 3·4권. 반달군의 칼과 무어인의 투창을 구별한다.
+  // https://www.gutenberg.org/files/16765/16765-h/16765-h.htm
+  if(book==='belisarius' && !own){
+    if(side==='vandal' && /투창/.test(u.name))return 'javelin';
+    if(side==='vandal' && type==='cavalry' && step==='tricamarum')return 'sabre';
+    if(step==='nikaGate' && type==='archer' && /지붕/.test(u.name))return 'stone';
+  }
   if(book==='scipio' && type==='horsearcher' && (/투창/.test(u.name)||officer==='dacamas'))return 'javelin';
   if(type==='horsearcher')return 'bow';
   if(mounted.has(type)){
     if(group==='nile'||group==='mexico'||group==='andes'||group==='maya')return 'scout';
     if(group==='line'){
+      // 콜롬비아 공화국은행 · 론돈의 창기병 https://enciclopedia.banrepcultural.org/index.php?title=Lanceros
+      if(book==='bolivar' && (['rondon','paez'].includes(officer)||/야네로|창기병/.test(u.name)))return 'lance';
       if(side==='france' && (heavyHorse.has(officer)||u.corps==='heavy'||
         (officer==='soldierCavalry' && ['greatSquares','laHaye','quatreBrasEvening'].includes(step))))return 'cuirass';
       if(['erlonAttack','genappe'].includes(step) && side==='france' && officer==='soldierCavalry')return 'lance';
@@ -183,6 +193,7 @@ function arm(book,step,u,group,own,hero) {
     if(type==='spear' && ['peterI','charlesXII'].includes(book))return 'pike';
     return 'bayonet';
   }
+  if(book==='suleiman' && side==='habsburg' && type==='spear' && /장창/.test(u.name))return 'pike';
   if(book==='nobunaga' && type==='spear' && /장창/.test(u.name))return 'pike';
   if(book==='alexander' && own && type==='spear')return 'pike';
   if(book==='shaka' && (type==='infantry'||type==='spear'))return 'spear';
@@ -198,7 +209,8 @@ function arm(book,step,u,group,own,hero) {
 export function equipment(campaign,step,u,own){
   const hero=kits.get(u.officer);
   // 고정 동료와 상대 장수는 아직 개별 장비표가 없어도 같은 시대의 장비를 쓴다.
-  const companion=campaign==='nobunaga' && own && ['hashiba','ieyasu'].includes(u.officer) ||
+  const companion=campaign==='eulji' && own && u.officer==='gangisik' ||
+    campaign==='nobunaga' && own && ['hashiba','ieyasu'].includes(u.officer) ||
     campaign==='liubei' && own && ['guanyu','zhugeliang'].includes(u.officer) ||
     campaign==='saladin' && !own && u.officer==='richard' ||
     campaign==='wanggeon' && u.officer==='gyeonhwon' ||
@@ -219,7 +231,16 @@ export function equipment(campaign,step,u,own){
   if(!weapon)return null;
   const nation=u.officer==='zieten'?'prussia':u.side;
   const napoleonic=lineBattles.has(book);
-  const label=book==='gimyusin' && weapon==='cross' ? '표하의 쇠뇌' :
+  const label=book==='eulji' && u.side==='sui' && weapon==='bow' && u.type==='archer' ? '수나라 보병의 활' :
+    book==='ganggamchan' && u.side==='khitan' && u.type==='horsearcher' ? '거란 궁기병의 활' :
+    book==='bolivar' && weapon==='lance' ? '야네로의 기병창' :
+    book==='suleiman' && weapon==='fieldGun' ? (['mohacsCharge','mohacsKing'].includes(step)?'야전포':'화포') :
+    book==='suleiman' && weapon==='musket' ? '화승총' :
+    book==='suleiman' && weapon==='pike' ? '독일 보병의 장창' :
+    book==='belisarius' && weapon==='stone' ? '지붕에서 던지는 돌' :
+    book==='belisarius' && weapon==='sabre' ? '반달 기병의 검' :
+    book==='belisarius' && weapon==='javelin' ? (u.type==='horsearcher'?'말 위에서 던지는 투창':'무어 보병의 투창') :
+    book==='gimyusin' && weapon==='cross' ? '표하의 쇠뇌' :
     book==='gyebaek' && u.officer==='gwanchang' && weapon==='horse' ? '관창의 기창' :
     book==='xiangyu' && u.officer==='xiangyu' && weapon==='horse' ? '항우의 극' :
     book==='scipio' && u.type==='horsearcher' && weapon==='javelin' ? '말 위에서 던지는 투창' :

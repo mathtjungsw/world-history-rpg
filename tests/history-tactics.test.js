@@ -6,6 +6,7 @@ import { createBattle, getUnit, canEnter } from '../src/battle/state.js';
 import { startEvents } from '../src/battle/events.js';
 import { reachable } from '../src/battle/movement.js';
 import { phaseOf, phaseDetail } from '../src/ui/phase-report.js';
+import { relief } from '../data/campaigns/relief.js';
 import { fieldSettings } from '../data/campaigns/field-settings.js';
 import { tacticalEvents } from '../data/campaigns/tactical-events.js';
 import { resumeBattle, usableBattle } from '../src/save.js';
@@ -111,11 +112,19 @@ test('H14 · 구버전과 새 편성의 맵·적 전력·명단을 각각 복구
     if(key==='gwakjaeu/ep138x0') {
       assert.ok(allies(old).every(u=>u.type==='nuseon'));
       assert.deepEqual(allies(old).map(u=>({...u,type:'kwaeseon'})),allies(fresh),key);
-    } else if (key.startsWith('weiqing/')) {
-      // 새 위청 편은 타 방면 장수를 같은 병종의 직책으로 교체한다. 그 외 수치와 순서는 모두 보존한다.
-      const restored=allies(fresh).map(u=>({...u,id:u.id.replace(/^weiqingRelief_/,'')}));
-      assert.deepEqual(allies(old),restored,key);
-    } else assert.deepEqual(allies(old),allies(fresh),key);
+    } else {
+      // 이 전장에서 명시적으로 교체한 직책만 원래 ID로 대조한다. 위치와 시작 수치, 순서는 같아야 한다.
+      const [book,step]=key.split('/');
+      const before=allies(old);
+      const restored=allies(fresh).map((u,i)=>{
+        if(u.id===before[i]?.id)return u;
+        const substitute=relief.find(r=>r.book===book && r.id===u.id &&
+          (r.only?!r.only.includes(step):r.except.includes(step)));
+        assert.ok(substitute,key+' '+u.id);
+        return {...u,id:substitute.model};
+      });
+      assert.deepEqual(before,restored,key);
+    }
     assert.deepEqual(old.win,fresh.win,key);
     assert.deepEqual(old.lose,fresh.lose,key);
     for(const initial of [old,fresh]){

@@ -49,7 +49,7 @@ export const mindouos = fight('짓다 만 요새', 'sasan', `
   ],
 });
 
-// 530년 7월, 다라의 첫날. 목욕탕 사람이 두 번 말을 달린다.
+// 530년 여름, 다라의 첫날. 목욕탕 사람이 두 번 말을 달린다.
 export const daraFirstDay = fight('다라, 첫날의 두 사람', 'sasan', `
   cc.........mm
   .c..f.......m
@@ -66,7 +66,7 @@ export const daraFirstDay = fight('다라, 첫날의 두 사람', 'sasan', `
   size: [5, 7], spots: [[2, 4], [2, 5], [3, 6], [2, 3]], choose: 'leonB pharas sunicas theoctistus procopiusC aigan',
   win: 'youthP grayRider', bonus: 10,
   turns: [
-    [1, [], P(null, '530년 7월, 다라. 로마군 이만 오천 앞에 페르시아군 사만이 섰다. 한 젊은 페르시아인이 말을 달려 나와 맞설 사람이 있느냐고 외쳤다. 아무도 나서지 못했다.'), G('andreasB')('저는 군인이 아니라 목욕탕 일꾼입니다. 하지만 씨름은 가르쳐 보았지요. 다녀와도 되겠습니까?')],
+    [1, [], P(null, '530년 여름, 다라. 로마군 이만 오천 앞에 페르시아군 사만이 섰다. 한 젊은 페르시아인이 말을 달려 나와 맞설 사람이 있느냐고 외쳤다. 아무도 나서지 못했다.'), G('andreasB')('저는 군인이 아니라 목욕탕 일꾼입니다. 하지만 씨름은 가르쳐 보았지요. 다녀와도 되겠습니까?')],
     [3, [weaken(0.9, 'youthP')], P(null, '안드레아스의 창이 젊은이의 오른쪽 가슴에 꽂혔다. 성벽과 진영에서 큰 함성이 올랐다.')],
     [5, [come('grayRider', 'cavalry-1', 'cavalry-2')], X('grayRider', '젊은 것이 재주를 자랑하다 갔구나. 이 흰머리는 그렇게 쉽지 않다.')],
     [8, [weaken(0.88, 'grayRider')], P(null, '두 말이 머리를 부딪쳐 둘 다 땅에 떨어졌다. 덩치 큰 페르시아인이 일어나려 할 때, 씨름꾼이 먼저 일어나 있었다.')],
@@ -91,7 +91,7 @@ export const daraHill = fight('다라, 언덕 뒤의 삼백 명', 'sasan', `
   size: [6, 8], spots: [[3, 4], [3, 5], [3, 6], [4, 6], [2, 4]], choose: 'sunicas aigan leonB johnNic hermogenesD theoctistus procopiusC andreasB',
   win: 'pityaxes', bonus: 11,
   turns: [
-    [1, [], P(null, '본싸움은 한낮까지 미뤄졌다. 저녁에야 밥을 먹는 페르시아 사람들이 로마군은 배가 고플 것이라고 셈한 것이다. 화살이 구름처럼 오갔고, 바람은 로마 쪽에서 불었다.'), G('pharas')('저는 헤룰리 삼백 명과 언덕 뒤에 숨어 있겠습니다. 저들이 지나가면 뒤에서 치지요.')],
+    [1, [], P(null, '결투 뒤 양군 지휘관이 편지를 주고받았지만 합의하지 못했다. 페르시아군에 증원이 왔다. 본싸움은 한낮까지 미뤄졌다. 화살이 구름처럼 오갔고, 바람은 로마 쪽에서 불었다.'), G('pharas')('저는 헤룰리 삼백 명과 언덕 뒤에 숨어 있겠습니다. 저들이 지나가면 뒤에서 치지요.')],
     [3, [come('infantry-1', 'infantry-2')], P(null, '화살이 떨어지자 창이 부딪쳤다. 페르시아의 오른쪽 부대가 로마의 왼쪽을 밀어붙였다.')],
     [5, [startle('sasan')], P(null, '언덕을 돌아 나온 헤룰리가 뒤를 쳤고, 수니카스와 아이간의 훈족 기병이 옆에서 달려들었다. 페르시아의 오른쪽에서 삼천 명이 쓰러졌다.')],
     [8, [weaken(0.86, 'pityaxes', 'cavalry-1', 'cavalry-2')], X('pityaxes', '뒤에서 화살이 온다! 어디서 나온 자들이냐!')],
@@ -116,7 +116,7 @@ export const daraImmortals = fight('다라, 불사대의 돌격', 'sasan', `
   size: [6, 8], spots: [[3, 3], [3, 5], [3, 4], [2, 6], [2, 3]], choose: 'aigan ascan johnNic leonB buzes pharas hermogenesD theoctistus procopiusC',
   win: 'baresmanas', bonus: 11,
   turns: [
-    [1, [], P(null, '페르시아의 총대장 미라네스가 불사대를 몰래 왼쪽으로 옮겼다. 벨리사리우스와 헤르모게네스도 그것을 보고 수니카스와 아이간을 오른쪽으로 불렀다.'), G('sunicas')('저 애꾸눈이 이번 돌격의 대장입니다. 깃발을 든 자와 저 사람만 쓰러뜨리면 나머지는 무너집니다.')],
+    [1, [], P(null, '페르시아의 총대장 미라네스가 불사대를 몰래 왼쪽으로 옮겼다. 벨리사리우스와 헤르모게네스도 그것을 보고 수니카스와 아이간을 오른쪽으로 불렀다.'), G('sunicas')('바레스마나스가 깃발 곁에 보입니다. 우리 쪽으로 달려오는 기병을 양옆에서 끊읍시다.')],
     [3, [], P(null, '불사대가 로마의 오른쪽을 밀고 깊이 들어왔다. 그러자 양옆에 있던 훈족 기병이 그 가운데를 잘랐다.')],
     [5, [startle('sasan'), weaken(0.88, 'baresmanas')], P(null, '수니카스의 창이 바레스마나스의 깃발을 든 사람을 쓰러뜨렸다. 이어 바레스마나스에게 말을 달렸다.')],
     [8, [come('perozesM', 'infantry-1', 'infantry-2'), weaken(0.86, 'baresmanas', 'cavalry-1', 'cavalry-2')], X('perozesM', '대열을 메워라! 오늘 저녁에는 다라에서 목욕을 하기로 했다!')],

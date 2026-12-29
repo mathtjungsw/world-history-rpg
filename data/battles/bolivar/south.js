@@ -67,9 +67,9 @@ export const ibarra = fight('이바라의 거리', `
   size: [7, 8], spots: [[2, 5], [2, 6], [3, 5], [3, 4], [3, 6], [1, 4]], choose: 'flores palacios foley barreto olearyD paris sandes lara', name: '파스토군',
   win: 'agualongo merchancano', bonus: 14,
   turns: [
-    [1, [], P(null, '1823년 7월. 파스토 사람들이 다시 왕의 깃발을 들고 이바라까지 내려왔다. 이끄는 사람은 원주민 아구스틴 아구알롱고였다. 볼리바르가 서둘러 모은 천오백 명은 거의 다 민병대였다.'), X('agualongo', '왕이 누구인지는 우리가 정한다. 카라카스의 신사들이 정하는 것이 아니다!')],
-    [4, [come('infantry-1', 'infantry-2', 'infantry-3', 'cavalry-1')], P(null, '처음에 흔들렸던 파스토 사람들이 다시 줄을 세우고 여느 때처럼 사납게 싸웠다.')],
-    [8, [weaken(0.85, 'agualongo', 'merchancano'), startle('spain')], P(null, '볼리바르는 아주 어렵게 이겼다. 파스토 사람들은 절반을 잃고 과이타라강 너머 산으로 흩어졌다.')],
+    [1, [], P(null, '1823년 7월. 파스토의 왕당파가 아구스틴 아구알롱고를 따라 이바라까지 내려왔다. 볼리바르가 서둘러 모은 천오백 명은 거의 다 민병대였다.'), X('agualongo', '왕이 누구인지는 우리가 정한다. 카라카스의 신사들이 정하는 것이 아니다!')],
+    [4, [come('infantry-1', 'infantry-2', 'infantry-3', 'cavalry-1')], P(null, '처음에 흔들렸던 파스토의 왕당파가 다시 줄을 세우고 맞섰다.')],
+    [8, [weaken(0.85, 'agualongo', 'merchancano'), startle('spain')], P(null, '파스토의 왕당파가 흩어지면서 산으로 물러났다.')],
   ],
 });
 

@@ -13,6 +13,17 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계 29~33편에서 보존한 7전
+
+[분리 내역](docs/history-group30.md) · 기존 ID로 본편의 이야기를 읽을 수 있다. 완독 후 옛 전장을 재현하거나 진행 중이던 저장을 이어갈 수 있다.
+
+|열전|가상 재현|근거|
+|---|---|---|
+|[을지문덕](docs/eulji.md)|burningCamp · nightChase|목책을 불태운 기록과 별도의 농성, 수의 도주와 문덕의 추격 범위를 구분|
+|[강감찬](docs/ganggamchan.md)|banryeong|반령 들에서 싸운 부원수 강민첨의 공적|
+|[술레이만](docs/suleiman.md)|snowPass · riverNight|산길의 교전 여부와 부다에 도착한 시기|
+|[벨리사리우스](docs/belisarius.md)|firstRaid · nikaGate|첫 습격의 교전 여부와 경마장 군중을 무장 부대로 설정한 각색|
+
 ## 4단계 25~28편에서 보존한 8전
 
 [분리 근거](docs/history-group29.md) · 본편에서 같은 ID의 이야기를 읽고 완독 후 별도 재현할 수 있다. 진행 중이던 전투도 그 상태로 이어갈 수 있다.

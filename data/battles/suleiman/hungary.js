@@ -19,7 +19,7 @@ export const mohacsCharge = fight('모하치, 쇠의 돌격', 'hungary', `
   size: [8, 9], spots: [[10, 3], [10, 6], [9, 4], [9, 6], [11, 3], [11, 5]], choose: 'sinanM baliBey behramP hamonM husrevB skenderC ayasP kasimP mihaloglu',
   win: { hold: 9 },
   turns: [
-    [1, [], M(null, '1526년 8월 29일 오후. 비탈 아래에 헝가리군 이만여 명이 줄을 섰다. 오스만군이 천막을 치기 시작하자, 해가 기우는 것을 본 토모리가 돌격을 명했다.'), G('ibrahimP')('일부러 물러나 끌어들일 것입니다. 적을 다 물리치지 않으셔도 됩니다. 대포 앞까지 올 동안 버티십시오.')],
+    [1, [], M(null, '1526년 8월 29일 오후. 비탈 아래에 헝가리군 이만여 명이 줄을 섰다. 오스만군이 천막을 치기 시작하자, 해가 기우는 것을 본 토모리가 돌격을 명했다.'), G('ibrahimP')('선두가 밀리고 있습니다. 진영을 추스를 동안 아홉 턴을 버티거나 적을 모두 물리치십시오.')],
     [3, [come('tomori', 'infantry-1', 'infantry-2')], C(null, '쇠로 몸을 감싼 기사들이 첫째 줄을 꿰뚫었다. 이브라힘이 이끄는 루멜리아 군사들이 갈라지며 길을 내주었다.')],
     [5, [], C(null, '젊은 기사 서른 명이 술탄을 죽이거나 함께 죽기로 맹세하고 곧장 달려들었다. 창과 화살이 술탄의 갑옷에 부딪쳐 부러졌다.'), X('ilyasY', '파디샤를 에워싸라! 말의 다리를 쳐라!')],
     [7, [weaken(0.85, 'perenyi', 'batthyany', 'cavalry-1', 'cavalry-2', 'cavalry-3', 'cavalry-4'), startle('hungary')], M(null, '바퀴를 쇠사슬로 이은 대포들 앞에서 돌격이 멎었다. 한꺼번에 뿜은 불길에 줄이 통째로 쓰러졌다.')],
@@ -43,10 +43,10 @@ export const mohacsKing = fight('모하치, 비 내리는 저녁', 'hungary', `
   size: [8, 9], spots: [[10, 4], [10, 5], [9, 3], [9, 5], [10, 6], [11, 6]], choose: 'ilyasY sinanM behramP hamonM husrevB skenderC ayasP kasimP mihaloglu',
   win: 'lajos2 tomori', bonus: 13,
   turns: [
-    [1, [startle('hungary')], M(null, '대포 앞에서 멈춘 기사들의 옆과 뒤를 발리 베이의 기병이 감쌌다. 토모리 대주교는 달아나는 군사들을 돌려세우려다 쓰러졌다.'), G('baliBey')('제가 뒤를 막겠습니다. 늪으로 난 길만 남겨 두면 저들은 그리로 갈 것입니다.')],
+    [1, [startle('hungary')], M(null, '헝가리 기사들이 오스만 본대에 바짝 다가섰다. 발리 베이의 기병은 헝가리군의 옆과 뒤를 노렸다.'), G('baliBey')('제가 뒤를 막겠습니다. 토모리와 왕의 두 부대를 꺾어 다시 뭉치지 못하게 하십시오.')],
     [4, [come('cavalry-1', 'cavalry-2', 'infantry-1', 'infantry-2')], X('lajos2', '달아나라고? 스무 살에 왕이면 스무 살에 싸워야지.')],
     [8, [weaken(0.85, 'lajos2', 'cavalry-3', 'cavalry-4', 'spear-1')], M(null, '두 시간이 채 걸리지 않았다. 비가 쏟아졌고, 헝가리군은 주교 일곱과 귀족 오백 명 남짓을 잃었다.')],
-    [10, [], M(null, '라요시 왕은 불어난 개울을 건너려다 말에서 떨어져 깔렸다. 무거운 갑옷 때문에 일어나지 못했다.')],
+    [10, [], M(null, '패주하던 헝가리 왕은 물에 빠져 숨졌다. 뒤따라온 이들이 그를 곧바로 찾아내지 못했다.')],
   ],
 });
 
@@ -75,7 +75,7 @@ export const buda1529 = fight('부다를 되찾다', 'habsburg', `
   ],
 });
 
-// 1529년 10월 6일 새벽. 빈의 수비군이 뛰쳐나온다.
+// 1529년 10월 초 새벽. 빈의 수비군이 뛰쳐나온다.
 export const viennaSortie = fight('빈, 새벽의 출격', 'habsburg', `
   ccc...f......f
   ..cc.........f
@@ -93,7 +93,7 @@ export const viennaSortie = fight('빈, 새벽의 출격', 'habsburg', `
   size: [8, 9], spots: [[10, 4], [10, 6], [11, 4], [11, 5], [11, 6], [9, 6]], choose: 'sinanM baliBey behramP hamonM husrevB skenderC ayasP kasimP mihaloglu',
   win: 'eckR hagenW', bonus: 13,
   turns: [
-    [1, [], S(null, '10월 6일 새벽, 팔천 명이 소금 문으로 쏟아져 나왔다. 땅굴과 대포를 부수려는 것이었다. 그러나 너무 오래 걸려 해가 떠 버렸다.'), G('ibrahimP')('참호 앞에서 받아 내고 양쪽에서 조이십시오. 저들이 성문에서 멀어진 지금이 때입니다.')],
+    [1, [], S(null, '10월 초 새벽. 숨어서 다가온 수비대가 오스만 포대를 덮쳤다. 포를 부수고 성벽 아래로 뻗은 땅굴을 찾으려는 출격이었다.'), G('ibrahimP')('참호 앞에서 받아 내고 양쪽에서 조이십시오. 저들이 성문에서 멀어진 지금이 때입니다.')],
     [4, [come('eckR', 'infantry-2', 'cavalry-1', 'cavalry-2')], X('hagenW', '흙구덩이에서 나와라! 땅속으로만 기어 다닐 셈이냐!')],
     [6, [startle('habsburg')], S(null, '뒤가 끊긴다는 외침에 줄이 흩어졌다. 좁은 다리에 사람이 몰렸고, 볼프 하겐은 몇 사람과 끝까지 버티다 쓰러졌다.')],
     [9, [weaken(0.85, 'eckR', 'hagenW')], S(null, '터키군은 오백 개의 머리와 대장 한 사람을 얻었다고 전하지만, 성문까지 따라 들어가지는 못했다.')],
