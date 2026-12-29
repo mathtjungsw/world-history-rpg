@@ -257,6 +257,7 @@ export const INK = {
   oguz: ramp('3a0e06 6c200e a4381c d45c38 ee9674 fbd6c4'),
   azfolk: ramp('1c1826 382f4a 5c5076 8476a2 b4aaca e2dcec'),
   huihe: ramp('0a2a22 14493a 22705a 3c9a7e 7cc6ac c8eadc'),
+  yanqi: ramp('0a2c26 134c40 24725e 46997e 86c4a8 d2efde'), // 가르친링 편의 언기. 호수 옆 오아시스 나라
   tubo: ramp('300a12 5e1422 962438 c44a58 e08e92 f6d2d0'),
   // 유유 편. 북부군의 짙은 청록, 오두미도의 바랜 살굿빛, 환초의 자줏빛, 북위의 어두운 풀빛
   beifu: ramp('062028 0c3a46 14586a 217e94 52acc0 b2e2ec'),

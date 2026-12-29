@@ -2000,7 +2000,43 @@ function thutmose(p, team) {
     },
   });
   p.recolor(tanned);
-}// ---- 퀼 테긴: 흰 새를 세운 금관, 등 뒤로 날리는 여러 갈래 땋은 머리, 푸른 깃을 젖힌 겉옷과 쇠비늘 갑옷, 앞으로 겨눈 창, 흰 말
+}// ---- 가르친링: 붉은 비단을 높이 감은 모자, 붉은 흙을 칠한 볼, 터키석을 단 땋은 머리, 무릎까지 덮는 쇠비늘 갑옷, 등에 멘 이 빠진 냄비, 야크 꼬리를 단 창과 둥근 방패
+// 붉은 얼굴 칠과 온몸을 덮는 갑옷은 『신당서』 토번전에, 높은 모자는 돈황 벽화에 나온다. 냄비와 방패의 야크 무늬는 게임용 각색이다.
+function trinringHead(p, team) {
+  p.paint(limb(32, 28, 4, 24, 47, 3), INK.hair, { tone: 0.4, detail: plumeLine }); for (const [x, y, r] of [[28, 37, 2.2], [24, 49, 3]]) p.paint(ellipse(x, y, r, r), INK.water, { tone: 1.4 });
+  face(p);
+  p.paint(ellipse(44, 41, 3.6, 2.6), INK.rome, { tone: 0.9, edge: false }).paint(ellipse(64, 40, 2.8, 2.4), INK.rome, { tone: 0.7, edge: false }).paint(ellipse(57, 27, 1.8, 1.6), INK.rome, { tone: 0.8, edge: false });
+  p.paint(limb(44, 29.6, 1.8, 53, 31, 1.6), INK.hair, { tone: 0.3 }).paint(limb(58, 31, 1.6, 66, 29, 1.8), INK.hair, { tone: 0.3 }).paint(limb(50, 43.6, 1.3, 56, 42.6, 1.4), INK.hair, { tone: 0.5 }).paint(limb(57, 42.6, 1.4, 63, 43.4, 1.3), INK.hair, { tone: 0.5 });
+  p.paint(curve([[34, 4], [23, 0], [13, 5], [9, 17], [18, 15], [30, 14]]), team, { tone: 0.3, detail: plumeLine });
+  for (const [y, w, t] of [[0, 13, 1], [7, 16, 0.6], [14, 19, 0.95], [22, 21, 0.6]]) p.paint(curve([[48 - w, y + 6], [47 - w, y], [52 - w, y - 5], [44 + w, y - 7], [49 + w, y - 2], [48 + w, y + 3], [48, y + 5]]), team, { tone: t, detail: (a, b) => (Math.floor(a * 0.5 + b) % 6 === 0 ? -1 : 0.2) });
+  p.paint(ellipse(57, 13, 4.6, 5.4), INK.bronze, { tone: 1.3 }).paint(ellipse(57, 13, 2.2, 2.7), INK.water, { tone: 1.4 });
+}
+function trinringBody(p, team) {
+  // 무릎까지 덮는 쇠비늘 갑옷
+  p.paint(curve([[34, 60], [62, 60], [70, 80], [48, 84], [26, 80]]), INK.iron, { tone: 0.6, detail: scales }).paint(limb(27, 80, 2, 48, 83, 2), INK.bronze, { tone: 1 }).paint(limb(48, 83, 2, 69, 80, 2), INK.bronze, { tone: 1 });
+  p.paint(curve([[35, 47], [61, 47], [67, 58], [65, 70], [31, 70], [30, 57]]), INK.steel, { tone: 0.8, detail: scales });
+  p.paint(curve([[34, 46], [42, 46], [64, 67], [57, 70], [36, 54]]), team, { tone: 0.9 }).line(INK.yellow, 3, 42, 47, 63, 67, 1.6);
+  p.paint(limb(32, 68, 2.6, 64, 68, 2.6), INK.leather, { tone: 0.8 }).paint(ellipse(48, 68, 4, 3.4), INK.bronze, { tone: 1.4 });
+}
+// 등에 멘 이 빠진 쇠 냄비
+const trinringPot = (p) => p.paint(ellipse(19, 57, 14, 15), INK.iron, { tone: 0.5, detail: (x, y) => (Math.floor(Math.hypot(x - 19, y - 57)) % 5 === 0 ? -0.9 : 0.2) }).paint(ellipse(19, 57, 10, 11), INK.black, { tone: 0.7 }).paint(shape([[6, 46], [14, 41], [13, 50]], { round: 0 }), INK.stone, { tone: 0.2 }).paint(limb(31, 47, 1.8, 25, 72, 1.8), INK.leather, { tone: 0.9 });
+const trinringSpear = (p) => { p.paint(limb(76, 84, 1.7, 82, 8, 1.6), INK.leather, { tone: 0.9 }).paint(curve([[82, 15], [76, 17], [72, 26], [73, 38], [77, 33], [80, 24], [84, 34], [88, 37], [88, 25], [86, 17]]), INK.snow, { tone: 0.8, detail: plumeLine }).paint(shape([[84, -10], [88, 6], [82, 14], [77, 5]], { round: 0.2 }), INK.steel, { tone: 1.5 }); };
+// 야크의 뿔을 그린 둥근 방패
+const trinringShield = (p, team, x, y, r) => {
+  p.paint(ellipse(x, y, r, r * 1.05), INK.leather, { tone: 0.7 }).paint(ellipse(x, y, r * 0.86, r * 0.9), team, { tone: 0.5 }).paint(curve([[x - r * 0.3, y - r * 0.1], [x + r * 0.3, y - r * 0.1], [x + r * 0.2, y + r * 0.5], [x, y + r * 0.66], [x - r * 0.2, y + r * 0.5]]), INK.snow, { tone: 0.9, detail: plumeLine });
+  for (const d of [-1, 1]) p.paint(curve([[x + d * r * 0.24, y - r * 0.06], [x + d * r * 0.6, y - r * 0.16], [x + d * r * 0.56, y - r * 0.6], [x + d * r * 0.76, y - r * 0.3], [x + d * r * 0.66, y + r * 0.1], [x + d * r * 0.3, y + r * 0.12]]), INK.cream, { tone: 1.2 }).paint(ellipse(x + d * r * 0.14, y + r * 0.12, 1.2, 1.2), INK.black, { tone: 0.3 });
+};
+function trinring(p, team) {
+  trinringPot(p);
+  legs(p);
+  trinringBody(p, team);
+  trinringSpear(p);
+  p.place(0.92, 4, 5); trinringHead(p, team); p.place();
+  p.paint(limb(62, 53, 5.6, 72, 60, 4.8), INK.steel, { tone: 0.8, detail: scales }).paint(limb(71, 59, 4.4, 74, 56, 4.2), INK.bronze, { tone: 1.1 }).paint(ellipse(78, 54, 4, 3.8), INK.skin, { tone: 0.6 });
+  trinringShield(p, team, 33, 66, 15);
+}
+
+// ---- 퀼 테긴: 흰 새를 세운 금관, 등 뒤로 날리는 여러 갈래 땋은 머리, 푸른 깃을 젖힌 겉옷과 쇠비늘 갑옷, 앞으로 겨눈 창, 흰 말
 // 새를 새긴 관은 비석 터에서 나온 돌머리를, 흰 말과 창은 비문의 싸움 이야기를 따랐다. 색과 옷의 자세한 모양은 게임용 각색이다.
 const kulBraid = (x, y) => (Math.floor(x * 0.7 + y * 0.7) % 4 < 2 ? -1 : 0.4);
 function kulteginHead(p, team) {
@@ -4314,6 +4350,17 @@ export const HEROES = {
     },
     // 바이욘의 웃는 얼굴
     flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
+  },
+  trinring: {
+    draw: trinring,
+    bust(p, team) {
+      trinringPot(p);
+      trinringSpear(p);
+      trinringBody(p, team);
+      p.place(0.92, 4, 5); trinringHead(p, team); p.place();
+    },
+    // 눈보라를 마주 보는 야크의 머리. 어깨를 붙이고 서는 싸움법에서 떠올렸다
+    flag: { ink: INK.tubo, edge: INK.yellow, mark: ['#.......#', '#.......#', '##.....##', '.#######.', '..#####..', '.#.###.#.', '..#####..', '..#####..', '...###...', '..#.#.#..', '..#.#.#..'] },
   },
   kultegin: {
     draw: kultegin,

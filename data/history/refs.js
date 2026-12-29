@@ -264,5 +264,9 @@ export const references = {
   "kultegin": [
     "로스 『오르콘 비문』(1930)",
     "https://archive.org/details/orkhoninscriptions"
+  ],
+  "trinring": [
+    "바코·토마·투생 『돈황의 티베트 역사 문서』(1940~46)",
+    "https://archive.org/details/dli.pahar.2848"
   ]
 };

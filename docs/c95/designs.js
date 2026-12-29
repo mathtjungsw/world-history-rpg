@@ -184,6 +184,7 @@ ezana wrap short black 1c6e54 dark 뒤로 묶은 흰 머릿수건과 금띠의 �
 henriIV helm full grey a8323a fair 투구 뒤로 길게 휘날리는 하얀 깃과 일찍 센 수염, 하얀 어깨띠
 seleukos horn none brown 187286 fair 황소 뿔을 단 청동 투구와 수염 없는 넓은 턱
 kultegin crown none black 2f7391 tan 흰 새를 세운 금관과 여러 갈래로 땋은 머리
+trinring turban short black 962438 tan 붉은 비단을 높이 감은 모자와 붉은 흙을 칠한 볼
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

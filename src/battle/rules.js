@@ -366,6 +366,7 @@ export const SIDES = {
   oguz: { name: '오구즈' },
   azfolk: { name: '아즈' },
   tubo: { name: '토번' },
+  yanqi: { name: '언기' }, // 가르친링 편. 687년 무렵. 토번은 곽자의 편의 tubo를, 당나라는 tang을 그대로 쓴다
   // 유유 편. 5세기 초 동진의 북부군과 그 적들. 남연의 선비는 후연(yan)의 차림을 그대로 쓴다
   beifu: { name: '북부군' },
   wudou: { name: '손은군' }, // 오두미도의 반란군. 뒤에는 노순군
