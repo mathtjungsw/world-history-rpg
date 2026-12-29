@@ -1,5 +1,5 @@
 // npm run build가 게임 파일의 버전을 갱신한다.
-const BUNDLE = 'game.js?v=5c271ad7d799';
+const BUNDLE = 'game.js?v=8ad18e086df7';
 const PREFIX = 'world-history-rpg-';
 const CACHE = `${PREFIX}${BUNDLE.split("=")[1]}`;
 

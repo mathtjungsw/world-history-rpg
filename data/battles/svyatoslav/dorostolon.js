@@ -157,7 +157,7 @@ export const lastDay = fight('성문을 닫고', 'romaioi', `
   theme: 'sand',
   me: [['svyatoslav', 7, 9]],
   foe: [['tzimiskesRU', 7, 0, 4, 'guard'], ['theodorosRU', 5, 2, 2], ['anemasRU', 10, 2, 3], ['sklerosRU', 12, 1, 2, 'guard'], ['cavalry', 2, 3], ['cavalry', 12, 3], ['cavalry', 4, 3], ['spear', 6, 4], ['spear', 8, 4], ['infantry', 7, 4], ['infantry', 9, 4], ['archer', 7, 2], ['archer', 9, 2], ['horsearcher', 3, 2]],
-  size: [8, 10], spots: [[6, 9], [8, 9], [5, 9], [9, 9], [4, 9], [10, 9], [6, 10], [8, 10], [7, 10], [5, 10]], choose: LAST,
+  size: [7, 9], spots: [[6, 9], [8, 9], [5, 9], [9, 9], [4, 9], [10, 9], [6, 10], [8, 10], [7, 10]], choose: LAST,
   win: 'theodorosRU anemasRU',
   turns: [
     [1, [], K(null, '스뱌토슬라프는 아무도 성으로 돌아갈 생각을 하지 못하도록 성문을 닫게 했다.'), K('tzimiskesRU', '저 사람에게 전하라. 많은 이를 죽일 것 없이 우리 둘이 겨루어 끝내자고.'), K('svyatoslav', '내 일은 내가 안다. 사는 게 싫어졌거든 죽는 길은 만 가지나 있으니, 아무거나 마음에 드는 것으로 고르시라.')],

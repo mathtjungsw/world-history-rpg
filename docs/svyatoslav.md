@@ -67,4 +67,4 @@
 
 ## 난이도
 
-자동 전투만으로 이기기까지 진 횟수(목표 5~9패): `kagan` 8 · `sarkel` 6 · `yas` 7 · `kasog` 6 · `vyatichi` 7 · `landing` 6 · `steppe` 5 · `pereyaslavets` 7 · `philippopolis` 6 · `thrace` 6 · `george` 8 · `riders` 6 · `sphengel` 8 · `storm` 5 · `engines` 7 · `ikmor` 5 · `lastDay` 5 · `rapids` 7. 직접 조작한 완주와 실제 휴대폰은 확인하지 않았다.
+자동 전투만으로 이기기까지 진 횟수(목표 5~9패): `kagan` 8 · `sarkel` 6 · `yas` 7 · `kasog` 6 · `vyatichi` 7 · `landing` 6 · `steppe` 5 · `pereyaslavets` 7 · `philippopolis` 6 · `thrace` 6 · `george` 8 · `riders` 6 · `sphengel` 8 · `storm` 5 · `engines` 7 · `ikmor` 5 · `lastDay` 7 · `rapids` 6. 직접 조작한 완주와 실제 휴대폰은 확인하지 않았다.
