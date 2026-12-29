@@ -5,8 +5,8 @@ import { harpagosHost, hyrba, pasargadaeHill } from './battles/cyrus/revolt.js';
 import { clayCylinder, dancingFish, eyeOfEgypt, fourGardens, gyndesRiver, lyreInsteadOfSword, manyEndings, openGate, peopleGoHome, sunOath, swapPrisoners, tombOfCyrus, turningWheel, wingedSon, writingOnWall } from './stories/cyrus/king.js';
 import { croesusPyre, fallenHelmet, grandfatherCaught, hareLetter, harpagosTable, herderHut, mandaneHall, oracleGold, pantheiaArmor, snakesAndHorses, thornField, villageKing, vineDream, whoseTreasure } from './stories/cyrus/young.js';
 
-// 키루스 편의 순서. 키루스가 직접 이끈 싸움만 전투로 만들었다.
-// 마자레스와 하르파고스가 맡은 이오니아 정복, 자세한 기록이 없는 박트리아 전쟁은 이야기로 넘어간다.
+// 원본 ID와 순서를 유지한다. 공성 처리 뒤 sparethraHost와 riverBed는 같은 ID의 장면과 별도 재현으로 나뉜다.
+// 각 기록의 관계와 현장 지휘 여부는 docs/cyrus.md에서 대조한다.
 export const steps = [
   { id: 'vineDream', name: '포도나무 꿈', lines: vineDream },
   { id: 'herderHut', name: '소몰이의 오두막', lines: herderHut },
@@ -37,7 +37,7 @@ export const steps = [
   { id: 'opisBank', name: '티그리스 강가의 오피스', battle: at(opisBank, 13, 13.5, 'amorges hystaspes croesus mazares gadatas hyroiades harpagos eyeDoctor cambysesII chrysantas') },
   { id: 'writingOnWall', name: '벽에 쓴 글씨', lines: writingOnWall },
   { id: 'riverBed', name: '강바닥으로 난 길', battle: at(riverBed, 15, 13.25, 'harpagos hystaspes eyeDoctor mazares croesus hyroiades chrysantas amorges cambysesII') },
-  { id: 'openGate', name: '푸른 가지를 깐 문', lines: openGate },
+  { id: 'openGate', name: '왕보다 먼저 열린 문', lines: openGate },
   { id: 'clayCylinder', name: '진흙 원통', lines: clayCylinder },
   { id: 'peopleGoHome', name: '집으로 가는 사람들', lines: peopleGoHome },
   { id: 'fourGardens', name: '파사르가다이의 정원', lines: fourGardens },

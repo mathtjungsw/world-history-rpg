@@ -31,7 +31,7 @@ export const brokenName = fight('이름이 깨진 도시', 'canaan', `
 });
 
 // 29년. 과수원과 포도주의 땅
-export const arvad = fight('아르바드의 과수원', 'canaan', `
+export const arvad = fight('아르다타의 과수원', 'canaan', `
   ssss...f...f..
   sscccc...f....
   sscc.cc.f..f..
@@ -45,12 +45,12 @@ export const arvad = fight('아르바드의 과수원', 'canaan', `
   theme: undefined,
   me: [['thutmose', 12, 4], ['nebamunC', 11, 6]],
   foe: [['arvadKing', 4, 4, 6, 'guard'], ['portChief', 6, 4, 3, 'guard'], ['archer', 6, 2, 0, 'guard'], ['archer', 6, 6, 0, 'guard'], ['spear', 7, 4, 0, 'guard'], ['infantry', 8, 3, 0, 'advance'], ['infantry', 8, 5, 0, 'advance'], ['spear', 5, 3], ['spear', 5, 5], ['archer', 4, 6, 0, 'guard']],
-  name: '아르바드',
+  name: '아르다타',
   size: [5, 7], spots: [[12, 3], [12, 5], [11, 4], [12, 6], [13, 4], [12, 2]], choose: 'montuiywy nehiK amenmoseC sennefer thutyG dediM yamunedjeh intefH nebamunD tjaneni',
   win: 'arvadKing', bonus: 12,
   turns: [
-    [1, [], A(null, '왕은 아르바드를 치고, 그 곡식과 좋은 나무를 모두 베었다. 때는 가을이라 과수원마다 열매가 가득했다.'), G('nebamunC')('성은 바다를 등지고 있습니다. 육지 쪽 문 하나로만 들어갈 수 있으니 정면이 두껍습니다.')],
-    [4, [come('spear-2', 'spear-3')], X('arvadKing', '바다는 우리 편이다. 저 큰 나라가 배로 올 줄을 누가 알았겠느냐.')],
+    [1, [], A(null, '왕은 아르다타를 치고, 그 곡식과 좋은 나무를 모두 베었다. 때는 가을이라 과수원마다 열매가 가득했다.'), G('nebamunC')('서쪽은 물길입니다. 가운데 난 통로가 좁으니 숲을 끼고 궁병을 먼저 붙이겠습니다.')],
+    [4, [come('spear-2', 'spear-3')], X('arvadKing', '숲 속에서 물길을 따라가라. 우리 나무를 베기 전에 연장을 빼앗아라!')],
     [7, [weaken(0.86, 'arvadKing', 'portChief')], H(null, '이집트군은 메기도에서처럼 도시 둘레의 나무를 베었다. 짧은 포위만으로도 도시는 견디지 못했다.')],
     [9, [startle('canaan'), weaken(0.86, 'arvadKing')], A(null, '포도주는 짜 놓은 채 물처럼 흘렀고, 비탈밭의 곡식은 바닷가의 모래보다 많았다.')],
   ],
@@ -100,9 +100,9 @@ export const simyra = fight('다시 돌아선 시미라', 'canaan', `
   size: [5, 7], spots: [[13, 3], [13, 4], [13, 5], [4, 2], [5, 2], [12, 2]], choose: 'amenmoseC pekhsukher amenemheb sennefer nehiK thutyG montuiywy yamunedjeh nebamunD intefH',
   win: 'simyraChief arvadKing', bonus: 13,
   turns: [
-    [1, [], H(null, '카데시의 포위가 길어지자 바닷가 도시들은 왕이 졌다고 생각했다. 지난해에 바친 것이 아까웠던 아르바드가 먼저 돌아섰다.'), G('nebamunC')('저는 배로 서쪽을 막겠습니다. 폐하께서는 카데시에서 오신 길로 동쪽을 치십시오.')],
+    [1, [], X(null, '왕이 시미라에 이르렀을 때 수비대가 길을 막았다면 어땠을까. 이 싸움은 가상 재현이다.'), G('nebamunC')('저는 배로 서쪽을 막겠습니다. 폐하께서는 카데시에서 오신 길로 동쪽을 치십시오.')],
     [4, [come('infantry-2', 'spear-2')], X('arvadKing', '카데시에서 못 돌아온다더니, 저 금빛 전차는 무엇이냐!')],
-    [7, [weaken(0.84, 'arvadKing', 'simyraChief')], A(null, '왕은 시미라에 이르러 그 도시를 쳤고, 아르바드에 이르러서도 그렇게 하였다.')],
+    [7, [weaken(0.84, 'arvadKing', 'simyraChief')], A(null, '왕은 시미라에 이르렀고, 이어 아르다타에 이르러 카데시에서처럼 했다.')],
   ],
 });
 

@@ -74,7 +74,7 @@ export function usableBattle(saved, fresh) {
   const shape = ({ rows, start }) => JSON.stringify([rows, [...start].sort((a, b) => (a.id < b.id ? -1 : 1))]);
   try {
     if (!saved?.start || saved.result) return null;
-    if (fresh.fieldVersion && !saved.fieldVersion) {
+    while (fresh.fieldVersion && (saved.fieldVersion ?? 0) < fresh.fieldVersion) {
       const before=priorBattle(fresh);
       if (!before) return null;
       fresh=before;

@@ -23,7 +23,7 @@ export const senzar = fight('절벽 위의 센자르', 'canaan', `
   turns: [
     [1, [], M('amenemheb', '센자르 땅에서 왕의 승리를 보았습니다. 나는 왕의 앞에서 맞붙어 싸웠습니다.'), G('amenemheb')('강을 건널 곳은 가운데 얕은 자리 하나입니다. 거기만 지나면 절벽 사이로 문이 보입니다.')],
     [4, [come('infantry-2', 'chariot-1', 'chariot-2')], X('senzarChief', '카데시가 무너졌다고 우리까지 문을 열 줄 아느냐!')],
-    [7, [startle('canaan'), weaken(0.86, 'senzarChief')], H(null, '카데시의 북쪽, 오론테스강을 따라 올라가는 길이 열렸다. 이제 나하린까지 막을 성이 없었다.')],
+    [7, [startle('canaan'), weaken(0.86, 'senzarChief')], X('thutmose', '강을 따라 올라가거라. 저 너머의 나하린은 이 좁은 골짜기보다 넓다.')],
   ],
 });
 
@@ -123,7 +123,7 @@ export const arayna = fight('서로 엎어지며, 아라이나', 'mitanni', `
   turns: [
     [1, [], A(null, '재위 35년. 왕이 아라이나에 이르자, 나하린의 저 적은 말과 사람을 땅끝에서부터 모아 두었다. 그들은 셀 수 없이 많았고, 왕과 싸우려 하였다.'), G('amenemheb')('두 해 전과 다릅니다. 이번에는 먼저 덤벼 옵니다. 자리를 지키다가 앞이 무너질 때 나가십시오.')],
     [3, [come('spear-1', 'spear-2', 'infantry-1')], X('naharinChief', '비석을 뽑아 강에 던져라! 이집트 사람은 다시는 이곳에 서지 못한다!')],
-    [6, [weaken(0.86, 'tikhsiChief', 'aleppoKing')], M('amenemheb', '티크시 땅 메리우의 도시에서 다시 왕의 승리를 보았습니다. 왕의 앞에서 맞붙어 세 사람을 산 채로 붙잡았습니다.')],
+    [6, [weaken(0.86, 'tikhsiChief', 'aleppoKing')], X('amenemheb', '티크시에서 만난 저 방패입니다. 그 옆으로 알레포의 전차가 붙기 전에 갈라놓아야 합니다.')],
     [9, [startle('mitanni'), weaken(0.82, 'naharinChief')], A(null, '그들은 왕 앞에서 서로의 몸 위로 엎어지며 달아났다. 말 백여든 마리와 전차 예순 대가 남았다.')],
   ],
 });

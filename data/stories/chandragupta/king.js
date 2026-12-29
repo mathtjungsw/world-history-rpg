@@ -1,20 +1,20 @@
-import { adapted, fiction, record } from '../lines.js';
+import { adapted, commentary, disputed, fiction, oral, record } from '../lines.js';
 
 // 난다가 떠난 날부터 하얀 언덕까지. 왕이 된 뒤의 이야기는 『무드라락샤사』(연극), 헤마찬드라의 전설, 메가스테네스의 기록이 서로 다른 얼굴을 보여 준다.
-const M = (by, text, more) => record('마하밤사 주석', by, text, more);
-const H = (by, text, more) => record('헤마찬드라 장로전', by, text, more);
+const M = (by, text, more) => oral('마하밤사 주석', by, text, more);
+const H = (by, text, more) => oral('헤마찬드라 장로전', by, text, more);
 const J = (by, text, more) => record('유스티누스', by, text, more);
 const L = (by, text, more) => record('플루타르코스', by, text, more);
 const S = (by, text, more) => record('스트라본 지리지', by, text, more);
 const A = (by, text, more) => record('아피아노스', by, text, more);
 const G = (by, text, more) => record('기르나르 바위 비문', by, text, more);
-const B = (by, text, more) => record('슈라바나벨라골라 비문', by, text, more);
+const B = (by, text, more) => disputed('남인도 자이나교 전승', by, text, more);
 const R = (by, text, more) => record('아소카 비문', by, text, more);
 const D = (by, text, more) => fiction('무드라락샤사', by, text, more);
 const X = adapted;
 
 export const oneCart = [
-  H(null, '난다는 목숨을 청했다. 차나키야는 수레 한 대에 실을 수 있는 만큼만 싣고 떠나라고 했다.', { scene: 'oneCart' }),
+  H(null, '헤마찬드라의 전승에서 난다 왕은 목숨을 청했다. 차나키야는 수레 한 대에 실을 수 있는 만큼만 싣고 떠나라고 했다.', { scene: 'oneCart' }),
   X('dhanananda', '한 대라고? 내 금은 산만 한데…… 이건 어떻게 하고, 저건 또 어떻게 하나.'),
   H(null, '난다는 두 아내와 딸, 보물 조금을 싣고 도시를 나섰다. 딸은 들어오는 찬드라굽타를 보고 눈을 떼지 못했다.'),
   H('dhanananda', '얘야, 마음에 드는 사람을 스스로 고르는 것이 왕의 딸들의 법이다. 내려라. 행복하거라.'),
@@ -35,6 +35,7 @@ export const poisonMaiden = [
   H('chandragupta', '의원을 부르겠소! 뱀독을 푸는 사람을 부르시오!'),
   H(null, '차나키야가 눈썹을 찌푸려 그를 막았다. 나라를 반으로 나누어야 할 벗이었다. 파르바타카는 그렇게 죽었다.'),
   X('chandragupta', '형제처럼 나누자고 한 것은 우리였습니다.', {
+    voice: ['현장', '약속을 지키지 못한 동맹자', '정복한 땅을 함께 나누자던 산의 왕이 숨진 뒤의 마음을 상상했다.', ['헤마찬드라 등 · 자이나교 전승', 'https://puratattva.in/the-mauryas-sources-jain/']],
     choices: [
       { text: '“저는 부르려고 했습니다.”', reply: [X('chanakya', '그랬지. 그리고 부르지 않았지. 그 둘을 다 기억하게.')] },
       { text: '“스승님은 틀리셨습니다.”', reply: [X('chanakya', '그럴지도 모르네. 그래서 악한 일은 내 이름으로 적히게 될 걸세.')] },
@@ -44,7 +45,7 @@ export const poisonMaiden = [
 ];
 
 export const fallingGate = [
-  D(null, '난다의 재상 라크샤사는 도시를 빠져나가며 여러 덫을 남겼다. 목수 다루바르만이 궁전 문에 황금 장식을 달아 두었다.', { scene: 'fallingGate' }),
+  D(null, '이번에는 희곡의 무대로 들어가 보자. 난다의 재상 라크샤사는 도시를 빠져나가며 여러 덫을 남겼다. 목수 다루바르만이 궁전 문에 황금 장식을 달아 두었다.', { scene: 'fallingGate' }),
   D(null, '차나키야는 시키지도 않은 장식이 너무 빨리 끝난 것을 수상히 여겼다. 그날 밤 자정에 새 왕이 들어간다고 온 도시에 알렸다.'),
   D(null, '파르바타카의 아우 바이로다카가 진주로 꾸민 갑옷을 입고, 찬드라굽타의 코끼리에 올라 문으로 들어섰다. 약속받은 반쪽 왕의 행렬이었다.'),
   X('vairodhaka', '형님도 이 문을 보셨으면 좋아하셨을 텐데.'),
@@ -55,6 +56,7 @@ export const fallingGate = [
       { text: '“말라야케투는 쫓지 마십시오.”', reply: [X('chanakya', '쫓지 않겠네. 언젠가 그 아이에게 돌려줄 것이 있을 테니.')] },
     ],
   }),
+  X(null, '왕은 자기 대신 문을 지나간 사람의 이름을 한 번 더 불렀다.'),
 ];
 
 export const antsRice = [
@@ -113,6 +115,7 @@ export const sealRing = [
       { text: '“이제 라크샤사 한 사람 남았습니다.”', reply: [X('chanakya', '그 사람은 이기는 것이 아니라, 얻어야 하네.')] },
     ],
   }),
+  X(null, '멀리서 찢긴 편지 한 장이 진영 사이를 굴렀다.'),
 ];
 
 export const friendForFriend = [
@@ -122,6 +125,7 @@ export const friendForFriend = [
   D('rakshasa', '멈추어라! 죽일 사람은 나다. 그 꽃목걸이는 내 목에 걸어라.'),
   D('chanakya', '재상 라크샤사, 차나키야가 절을 올립니다. 벗의 목숨을 구할 길은 하나뿐입니다. 이 재상의 단검을 받으시지요.'),
   X('rakshasa', '난다를 섬기던 손으로, 난다를 무너뜨린 왕의 칼을 받으라는 것이오?', {
+    voice: ['현장', '난다에 충성한 재상', '희곡 마지막 막에서 라크샤사는 벗의 목숨과 옛 주인에 대한 충성 사이에서 선택한다.', ['무드라락샤사 7막', 'https://indike.org/pramana/in.lit.plays.rajacarita.mudraraksasa.7']],
     choices: [
       { text: '“그 충성이 탐나서 이 모든 일을 했습니다.”', reply: [X('rakshasa', '…한 사람을 얻으려고 온 도시를 무대로 삼았단 말이오?')] },
       { text: '“벗을 위해서 받으십시오. 나를 위해서가 아니라.”', reply: [X('rakshasa', '그렇게 말씀하시니, 거절할 말이 떨어졌습니다.')] },
@@ -131,36 +135,38 @@ export const friendForFriend = [
 ];
 
 export const lakeSudarshana = [
-  L(null, '찬드라굽타는 육십만 군대로 온 인도를 휩쓸어 무릎 꿇렸다고 한다. 어디서 누구와 싸웠는지는 적혀 있지 않다.', { scene: 'lakeSudarshana' }),
-  G(null, '서쪽 끝 기르나르산 밑에는 ‘보기 좋은 호수’가 있다. 마우리아의 왕 찬드라굽타의 총독, 바이샤 푸샤굽타가 둑을 쌓아 만든 호수다.'),
+  L(null, '플루타르코스는 찬드라굽타가 육십만 군대로 온 인도를 정복했다고 썼다. 구체적인 전장은 적지 않았다.', { scene: 'lakeSudarshana' }),
+  G(null, '서쪽 기르나르산 밑에는 ‘보기 좋은 호수’가 있다. 마우리아의 왕 찬드라굽타의 총독, 바이샤 푸샤굽타가 둑을 쌓아 만든 호수다.'),
   X('pushyagupta', '폐하, 이 골짜기는 비가 오면 넘치고 그치면 마릅니다. 둑 하나면 됩니다. 대신 성 하나 지을 돈이 듭니다.', {
     choices: [
       { text: '“성 대신 호수를 짓게.”', reply: [X('pushyagupta', '성은 적이 와야 쓸모가 있지만, 호수는 날마다 쓸모가 있지요.')] },
       { text: '“둑이 몇 해나 가겠는가?”', reply: [X('pushyagupta', '우리 증손자쯤은 물고기를 잡을 겁니다. …그보다 오래가면 좋겠습니다만.')] },
     ],
   }),
-  G(null, '둑은 사백오십 해가 지난 뒤 큰 폭풍에 터졌다. 다시 쌓은 왕이 바위에 글을 새기며 처음 만든 사람의 이름을 적어 두었다.'),
+  G(null, '수백 년 뒤 폭풍으로 둑이 터졌다. 둑을 복구한 루드라다만 왕의 비문이 처음 이곳에 제방을 쌓은 관리의 이름을 전한다.'),
   J(null, '유스티누스는 쓴 말도 남겼다. 남의 지배에서 백성을 건져 낸 사람이, 왕이 되자 그 백성을 종처럼 눌렀다고 했다.'),
   X('chandragupta', '두 이야기가 다 남겠지. 호수도, 원망도.'),
+  commentary('잔사리 · 찬드라굽타 마우리아 연구', null, '북인도와 서쪽에 세력을 뻗은 왕이었다. 그리스 문헌에서 말한 ‘온 인도’를 오늘날 인도 전역으로 옮겨 그리기는 어렵다.'),
 ];
 
 export const fiveHundredElephants = [
-  A(null, '셀레우코스와 찬드라굽타는 전쟁을 벌이다가, 서로를 이해하고 혼인으로 맺어졌다.', { scene: 'fiveHundredElephants' }),
+  A(null, '아피아노스는 셀레우코스와 찬드라굽타가 전쟁 끝에 합의하고 혼인 관계를 맺었다고 전한다.', { scene: 'fiveHundredElephants' }),
   S(null, '셀레우코스는 인더스강 서쪽의 땅을 넘겨주었고, 코끼리 오백 마리를 받았다.'),
   X('seleukos', '오백 마리? …잘못 들었나 했소. 쉰 마리가 아니고 오백?'),
-  X('chandragupta', '우리는 만 마리쯤 더 있소. 다만 먹이는 많이 먹소.', {
+  X('chandragupta', '그 수를 들으시고도 코끼리만 생각하시는군. 그 녀석들을 먹일 풀은 얼마나 필요하겠소?', {
+    voice: ['현장', '합의에 나선 마우리아 왕', '스트라본은 코끼리 오백 마리가 오간 일을 전한다. 두 왕의 만남과 먹이 이야기는 각색이다.', ['스트라본 · 지리지 15.2.9', 'https://penelope.uchicago.edu/thayer/e/roman/texts/strabo/15b%2A.html#9']],
     choices: [
       { text: '“서쪽 싸움에 데려가시오.”', reply: [X('seleukos', '안티고노스가 이걸 보면 어떤 얼굴을 할지, 벌써 보고 싶군.')] },
       { text: '“소년일 때 당신들의 왕을 본 적이 있소.”', reply: [X('seleukos', '…그분을? 어떤 분으로 보였소? 나는 요즘 자꾸 얼굴이 흐려지오.')] },
     ],
   }),
-  X(null, '누가 누구와 혼인했는지, 넘겨준 땅이 어디까지인지는 책마다 다르고 학자들의 생각도 다르다.'),
+  commentary('아피아노스와 스트라본 대조', null, '정확히 누가 혼인했는지는 밝혀지지 않았다. 어느 선까지 땅을 넘겼는지를 두고도 견해가 갈린다.'),
   J(null, '동쪽을 정리한 셀레우코스는 안티고노스와 싸우러 돌아갔다.'),
   L(null, '몇 해 뒤 입소스의 벌판에서 코끼리들이 길을 막아 셀레우코스 쪽이 이겼다.'),
 ];
 
 export const woodenCity = [
-  S(null, '셀레우코스는 메가스테네스를 사신으로 보냈다. 그는 파탈리푸트라에 머물며 본 것과 들은 것을 책으로 남겼다.', { scene: 'woodenCity' }),
+  S(null, '그리스에서 온 메가스테네스가 찬드라굽타의 궁정을 찾았다. 그는 왕도 파탈리푸트라에서 보고 들은 것을 책으로 남겼다.', { scene: 'woodenCity' }),
   S(null, '도시는 길이 여든 스타디온, 너비 열다섯 스타디온. 화살 구멍이 뚫린 나무 성벽이 둘러 있고, 앞에는 해자가 흐른다.'),
   X('megasthenes', '실례지만, 개미가 금을 캔다는 산은 어느 쪽입니까? 코 없는 사람들의 마을도 꼭 보고 싶습니다.'),
   X('chanakya', '…누가 그런 말을 했소?', {
@@ -174,7 +180,7 @@ export const woodenCity = [
 ];
 
 export const changingRooms = [
-  S(null, '왕의 몸을 지키는 일은 여자들이 맡았다. 문밖에는 군사들이 섰다. 왕은 낮에 잠들지 않고, 밤에도 때마다 잠자리를 옮겼다.', { scene: 'changingRooms' }),
+  S(null, '그리스 저자가 전한 궁정 풍습이다. 임금의 몸을 지키는 일은 여인들이 맡았다. 문밖에는 군사들이 섰다. 왕은 낮에 잠들지 않고, 밤에도 때마다 잠자리를 옮겼다.', { scene: 'changingRooms' }),
   X('womanGuard', '폐하, 옮기실 시간입니다. 오늘 밤 세 번째입니다.'),
   X('chandragupta', '숲에서 자던 때가 더 푹 잤던 것 같구나.', {
     choices: [
@@ -188,7 +194,7 @@ export const changingRooms = [
 ];
 
 export const drawnDrop = [
-  M(null, '차나키야는 왕이 독에 당하지 않도록, 왕 모르게 밥에 독을 조금씩 넣어 몸에 익혔다.', { scene: 'drawnDrop' }),
+  M(null, '이번에는 아들 빈두사라의 이름을 풀이하는 옛이야기다. 차나키야가 왕에게 해가 가지 않길 빌며 임금의 밥에 몰래 독을 넣었다고 한다.', { scene: 'drawnDrop' }),
   M(null, '어느 날 왕은 아이를 가진 왕비와 밥을 나누어 먹었다. 차나키야가 달려왔을 때는 이미 늦어 있었다.'),
   X('durdhara', '밥이…… 조금 쓰네요. 전하, 손을 잡아 주세요.'),
   H(null, '왕비 두르다라는 숨을 거두었고, 아기는 살았다. 아기의 이마에 독이 한 방울 떨어진 자국이 있어 빈두사라, 곧 ‘방울’이라고 불렀다.'),
@@ -199,6 +205,7 @@ export const drawnDrop = [
       { text: '아기를 안고 앉아 있는다.', reply: [X('chandragupta', '울어라. 네가 우는 소리가, 이 집에서 처음으로 숨김없는 소리구나.')] },
     ],
   }),
+  X(null, '식어 버린 밥상 한쪽에 왕비의 손이 닿았던 작은 그릇만 남았다.'),
 ];
 
 export const unseenGuests = [
@@ -217,7 +224,7 @@ export const unseenGuests = [
 ];
 
 export const twelveYears = [
-  B(null, '뒷날 남쪽 언덕의 바위에 새긴 글이 전한다. 스승 바드라바후가 북쪽에 열두 해의 가뭄이 올 것을 내다보고 남쪽으로 떠났다고 한다.', { scene: 'twelveYears' }),
+  B(null, '남인도 자이나교 전승에서는 스승 바드라바후가 열두 해의 흉년을 예견하고 수행자들과 함께 남쪽으로 길을 떠난다.', { scene: 'twelveYears' }),
   X('bhadrabahu', '빈 요람에서 아기가 돌아가라고 말하더이다. 열두 해 동안 비가 오지 않을 것이오.'),
   X('chandragupta', '왕이 비를 내리게 할 수는 없지요. 육십만 군대로도.', {
     choices: [
@@ -227,7 +234,7 @@ export const twelveYears = [
   }),
   X('bindusara', '아버지, 가시면 저는 누구에게 묻습니까?'),
   X('chandragupta', '밥을 짓는 할머니에게 물어라. 나는 거기서 제일 많이 배웠다.'),
-  X(null, '이 이야기는 천 년쯤 뒤의 글에 나온다. 북쪽의 책은 그가 나라를 다스리다 세상을 떠났다고만 했다. 어느 쪽인지는 알 수 없다.'),
+  commentary('잔사리 · 찬드라굽타 마우리아 연구', null, '왕이 실제로 퇴위해 남쪽으로 갔는지는 불분명하다. 찬드라굽타와 이 여정을 잇는 자료들은 왕이 살던 때로부터 여러 세기가 지나서야 나타난다.'),
 ];
 
 export const whiteHill = [
@@ -240,15 +247,15 @@ export const whiteHill = [
     ],
   }),
   B(null, '스승이 떠난 뒤 그도 이 언덕에서 조용히 생을 마쳤다. 언덕은 그의 이름을 따 찬드라기리, 곧 찬드라의 언덕이라고 불린다.'),
-  X(null, '소 우리 앞에서 시작한 삶이 온 인도를 지나, 바람 부는 바위 하나 위에서 끝났다.'),
+  X(null, '왕의 이름이 붙은 언덕 위로 바람이 지나간다. 길을 떠났다는 왕의 이야기는 이곳에 남았다.'),
 ];
 
 export const grandsonStone = [
   M(null, '아들 빈두사라가 나라를 물려받았고, 그다음은 손자 아소카였다.', { scene: 'grandsonStone' }),
-  R(null, '아소카는 칼링가를 얻은 싸움에서 십만 명이 죽은 것을 보고 깊이 뉘우쳤다. 그 마음을 온 나라의 바위와 기둥에 새기게 했다.'),
-  R('ashoka', '모든 사람은 나의 자식이다.'),
+  R(null, '아소카의 대암각문 13에는 칼링가 정복으로 십만 명이 죽고 십오만 명이 끌려간 일과 이를 뉘우친 왕의 마음이 새겨졌다.'),
+  record('아소카 별도 칼링가 칙령', 'ashoka', '모든 사람은 나의 자식이다.'),
   X('ashoka', '할아버지는 나라를 하나로 모으셨다. 나는 그것을 무엇으로 묶어야 하는지 늦게야 알았다.'),
   G(null, '기르나르의 호수에는 물길이 더해졌다. 아소카의 총독이 한 일이었다. 할아버지의 둑은 손자의 때에도 물을 담고 있었다.'),
   X('ashoka', '저 바위에 새겨 두어라. 사람과 짐승을 고칠 약초를 심고, 길가에는 나무를 심고, 우물을 파라고.'),
-  X(null, '달을 마신 어머니의 아이가 세운 나라는 백서른일곱 해를 이어 갔다고 옛 책들은 전한다.'),
+  X(null, '공작 마을의 달, 소 우리를 지킨 황소, 길가에 물을 대던 둑. 같은 왕을 두고 후세의 사람들이 저마다 다른 것을 남겼다.'),
 ];

@@ -761,9 +761,9 @@ export const chronicles = [
     home: { name: '테베', lon: 32.66, lat: 25.72 },
     era: '기원전 15세기, 이집트 신왕국 제18왕조',
     place: '이집트 테베, 메기도, 카데시, 유프라테스강',
-    about: '스무 해를 기다려 홀로 왕이 된 뒤, 열일곱 번 원정한 이집트의 파라오.',
+    about: '하트셰프수트와 함께 왕호를 쓰다가 단독으로 이집트를 다스린 파라오.',
     side: 'kemet',
-    note: '신전에서 자란 소년이 여왕의 그늘에서 스무 해를 기다린 뒤, 좁은 산길로 메기도에 나타난다. 열전 가운데 가장 오래된 시대이고, 두 마리 말이 끄는 새 병과 전차가 나온다. 카르나크 벽의 연대기에 왕이 몸소 나섰다고 적힌 싸움만 담고, 벽이 말하지 않은 노예와 이름이 지워진 여왕도 함께 전한다',
+    note: '메기도에서 파라오의 전차는 대열 한가운데 있었다. 카르나크 연대기와 장교 아메넴하브의 무덤 기록을 따라, 왕명에서 사라진 하트셰프수트와 명단에 숫자로 남은 포로들의 흔적을 살핀다.',
     saveKey: 'yeoljeon-thutmose',
     steps: thutmoseSteps,
   },
@@ -778,7 +778,7 @@ export const chronicles = [
     place: '인도 잔시, 칼피, 괄리오르',
     about: '빼앗긴 나라를 되찾아 성벽과 말 위에서 싸운 잔시의 왕비.',
     side: 'jhansi',
-    note: '남편과 나라를 잃은 왕비가 대포를 부어 만들고, 성벽을 다시 쌓고, 아이를 말에 태워 밤길을 달린다. 잔 다르크에 이은 두 번째 여성 주인공이다. 열 번의 전투는 모두 라니가 몸소 나선 싸움이다. 잔시에서 영국인이 학살당한 일은 라니를 탓한 쪽과 아니라고 한 쪽의 기록을 함께 전하고, 도시가 약탈당한 일도 적었다',
+    note: '라니가 현장에서 지휘하거나 참여한 열 번의 싸움을 따라간다. 잔시의 학살을 둘러싼 서로 다른 증언과 함락 뒤의 약탈을 함께 읽는다. 성벽 위의 위치와 개별 대결은 각색했다.',
     saveKey: 'yeoljeon-lakshmibai',
     steps: lakshmibaiSteps,
   },
@@ -792,7 +792,7 @@ export const chronicles = [
     place: '제나라와 노나라, 북쪽의 고죽, 남쪽의 소릉',
     about: '임금을 쏜 화살을 용서받고, 그 임금을 천하의 으뜸으로 만든 재상.',
     side: 'qiguo',
-    note: '벗과 활을 겨누고, 묶인 채 수레에 실려 가다 노래를 부르고, 재상이 되어 제후를 모은다. 전투 아홉 번은 관중이 직접 나섰거나 함께 갔거나 그의 말로 시작한 싸움이다. 산융과 고죽 원정은 역사책의 짧은 기록에 소설 『동주열국지』의 이름을 빌렸고, 초나라와 맞선 전투는 큰 싸움이 없던 대치를 각색했다.',
+    note: '공자 소백의 귀국을 막던 사람이 그를 돕는 재상이 된다. 간시의 화살에는 이설이 있다. 산융과 고죽 원정의 적장과 전술에는 소설 『동주열국지』의 각색이 들어 있다. 비이 도하와 형나라 구원, 채나라 침공과 형 땅 대치의 네 전장은 별도 재현에 남겼다.',
     saveKey: 'yeoljeon-guanyiwu',
     steps: guanyiwuSteps,
   },
@@ -805,9 +805,9 @@ export const chronicles = [
     home: { name: '파사르가다이', lon: 53.18, lat: 30.2 },
     era: '기원전 6세기, 페르시아 아케메네스 왕조',
     place: '페르시아와 메디아, 사르디스, 바빌론, 아락세스강',
-    about: '산에 버려진 아기에서, 세 왕국을 품은 페르시아 제국의 임금이 된 사람.',
+    about: '메디아와 리디아, 바빌로니아를 잇는 제국을 세운 안샨의 왕.',
     side: 'persia',
-    note: '소몰이의 아들로 자라 할아버지의 나라를 얻고, 낙타를 앞세워 리디아를, 강물을 돌려 바빌론을 얻는다. 전투 열한 번은 모두 키루스가 직접 이끈 싸움이다. 헤로도토스와 크테시아스, 크세노폰, 바빌로니아 점토판의 이야기가 서로 달라, 다른 곳마다 책 이름과 함께 적었다.',
+    note: '그리스 전승에 담긴 키루스의 유년기와 마지막 원정을 따라간다. 바빌론에 누가 먼저 들어갔는지는 현지 연대기와 왕의 글을 함께 읽어 본다. 사카전과 강바닥 전투는 별도 재현으로 남겼다.',
     saveKey: 'yeoljeon-cyrus',
     steps: cyrusSteps,
   },
@@ -819,9 +819,9 @@ export const chronicles = [
     home: { name: '파탈리푸트라', lon: 85.14, lat: 25.61 },
     era: '기원전 4세기, 인도 마우리아 왕조',
     place: '펀자브와 마가다, 파탈리푸트라, 인더스강',
-    about: '소치기의 손에서 자라, 인도를 처음으로 하나로 묶은 마우리아의 왕.',
+    about: '인도 북부에 마우리아 왕조를 세우고 서북 변경에서 셀레우코스와 맞선 왕.',
     side: 'maurya',
-    note: '스승 차나키야와 함께 한 번은 크게 지고, 변두리부터 다시 시작해 난다를 무너뜨린다. 전투 아홉 번은 모두 찬드라굽타가 직접 이끈 싸움이다. 싸움을 자세히 적은 옛 기록은 거의 없어, 여러 책의 짧은 말과 전설 사이를 각색으로 이었다. 연극 『무드라락샤사』의 이야기는 소설로 표시했다.',
+    note: '차나키야와 손잡고 난다를 무너뜨린 사연은 불교와 자이나교 전승을 따라간다. 그리스계 기록이 전하는 셀레우코스와의 전쟁은 한 임무로 묶었다. 연극 『무드라락샤사』의 이야기는 소설로 표시했다.',
     saveKey: 'yeoljeon-chandragupta',
     steps: chandraguptaSteps,
   },
@@ -1541,6 +1541,7 @@ export const chronicles = [
 import { installFieldRevision } from './campaigns/field-revision.js';
 import { installRoutes } from './campaigns/routes.js';
 import { riverRows } from '../src/battle/rivers.js';
+import { group32Archives } from './history/group32.js';
 import { separateReenactments } from './archive/reenactments.js';
 import { stageLines } from './history/staging.js';
 import { attachHistory } from './history/events.js';
@@ -1564,6 +1565,8 @@ for (const book of chronicles) {
     installRoutes(book);
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
+    // 32묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
+    if (group32Archives[book.id]) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

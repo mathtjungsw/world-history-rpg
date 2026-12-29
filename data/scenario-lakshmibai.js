@@ -4,11 +4,12 @@ import { bhander, golauli, kotahKiSerai, kunch, morar } from './battles/lakshmib
 import { balladNight, gardenPyre, gopalpurTrees, phoolBagh, summerWell } from './stories/lakshmibai/gwalior.js';
 import { adoptionDay, betwaFires, burnedBooks, juneEighth, notMyJhansi, riverGirl, theatreKing, towerWindow, twoLetters, unsentLetter, widowMorning } from './stories/lakshmibai/jhansi.js';
 
-// 락슈미바이 편의 순서. 라니가 몸소 나선 싸움만 담았다. 카레라와 마우라니푸르, 베트와강, 괄리오르 함락처럼 그 자리에 없던 싸움은 이야기로 전한다.
+// 락슈미바이가 현장에 참여한 작전을 담았다. 4월 3일의 성벽과 거리는 같은 날의 서로 다른 국면이다.
+// 카레라와 마우라니푸르, 베트와강, 괄리오르 최종 함락 등은 자료가 확인하는 지휘 범위에 따라 이야기로 전한다.
 export const steps = [
   { id: 'riverGirl', name: '강가의 아이', lines: riverGirl },
   { id: 'theatreKing', name: '책을 모으는 왕', lines: theatreKing },
-  { id: 'adoptionDay', name: '다섯 살의 왕', lines: adoptionDay },
+  { id: 'adoptionDay', name: '왕이 남긴 편지', lines: adoptionDay },
   { id: 'notMyJhansi', name: '내 잔시를 내놓지 않겠다', lines: notMyJhansi },
   { id: 'widowMorning', name: '읽히지 않는 청원', lines: widowMorning },
   { id: 'juneEighth', name: '1857년 6월 8일', lines: juneEighth },

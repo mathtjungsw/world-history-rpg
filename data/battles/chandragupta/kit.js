@@ -1,5 +1,5 @@
 import { officers } from '../../officers.js';
-import { fiction } from '../../stories/lines.js';
+import { fiction, oral } from '../../stories/lines.js';
 import { alive, beat, come, fall, foes, own, pick, startle, weaken, within } from '../army.js';
 import { adapted, guideBy, record } from '../lines.js';
 
@@ -8,8 +8,9 @@ export { come, startle, weaken };
 
 // 대사의 출처. 뜻을 줄여 옮겼다. 인도 쪽 책은 여러 백 년 뒤에 적힌 종교의 전설이고, 『무드라락샤사』는 연극이라 소설로 적는다.
 const book = (name) => (by, text) => record(name, by, text);
-export const M = book('마하밤사 주석');
-export const H = book('헤마찬드라 장로전');
+const tradition = name => (by, text) => oral(name, by, text);
+export const M = tradition('마하밤사 주석');
+export const H = tradition('헤마찬드라 장로전');
 export const Q = book('밀린다왕문경');
 export const J = book('유스티누스');
 export const S = book('스트라본 지리지');
@@ -32,7 +33,7 @@ function listed(ids) {
 // side: 적. me: [장수, x, y]의 목록이고 첫째는 찬드라굽타다.
 // win: 물리칠 적장의 목록, { hold: 턴 }
 // bonus: 턴 수를 적으면 그 안에 승리, 없으면 장수 전원 생존. turns: [턴, 효과 목록, ...대사]
-export function fight(title, side, map, { me, foe, size, spots, choose, win, bonus, turns, names, ...more }) {
+export function fight(title, side, map, { me, foe, size, spots, choose, win, bonus, turns, names, moments = {}, ...more }) {
   const lead = 'chandragupta';
   const mine = 'maurya';
   const targets = typeof win === 'string' ? win.split(' ') : null;
@@ -47,7 +48,7 @@ export function fight(title, side, map, { me, foe, size, spots, choose, win, bon
     win: targets ? beat(...targets) : [{ type: 'after', turn: win.hold }, { type: 'rout', side }],
     lose: fall(lead),
     bonus: bonus ? within(bonus) : alive(mine),
-    turns: turns.map(([turn, effects, ...talk]) => ({ turn, ...(effects.length && { effects }), ...(talk.length && { talk }) })),
+    turns: turns.map(([turn, effects, ...talk]) => ({ turn, ...moments[turn], ...(effects.length && { effects }), ...(talk.length && { talk }) })),
     focus: lead,
     ...more,
   };
