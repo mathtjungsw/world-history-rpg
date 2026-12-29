@@ -313,6 +313,8 @@ export const INK = {
   shirvan: ramp('30240a 624c14 967824 c4a444 e6d090 faf2d6'), // 시르반
   darband: ramp('16202a 2e4050 4c667a 7490a4 aac0ce e2ecf2'), // 데르벤트
   ilghazi: ramp('0c2214 1a462a 2e7446 509e6a 98cca8 def2e4'), // 일가지의 연합군
+  asenid: ramp('2a0a12 561424 8e2238 bc4860 dc9098 f6dadc'), // 칼로얀 편. 아센 왕조의 포도줏빛
+  latinos: ramp('0c2634 184a62 2c7698 549ec0 98cade daeff8'), // 라틴 제국의 물빛
   bornu: ramp('300e06 64210f a03c1e cc6a40 eaa684 fae0d0'), // 이드리스 알로마 편. 벽돌집의 붉은 벽돌빛
   ngafata: ramp('0a2412 164a26 2a7a40 4fa664 96d2a2 dbf2df'), // 은가파타의 숲
   amsaka: ramp('141c28 283a50 446284 6c8cb0 a8c0d8 e2ecf6'), // 암사카의 방책

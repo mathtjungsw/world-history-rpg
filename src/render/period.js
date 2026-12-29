@@ -47,6 +47,7 @@ const foeDress = {
   sonniali:{mossi:['sundiata','cloth','cap'],hillfolk:['sundiata','cloth','band'],diaghan:['sundiata','quilt','cap'],dogon:['sundiata','leather','band'],tuareg:['yusuf','linen','wrap'],jenne:['sonniali','linen','cap'],mali:['sundiata','quilt','band'],fula:['askia','cloth','brim'],kita:['sonniali','cotton','cap']},
   svyatoslav:{khazar:['kultegin','scale','cap'],alania:['kultegin','leather','cap'],vyatich:['svyatoslav','cloth','band'],preslav:['svyatoslav','leather','cone'],pecheneg:['kultegin','cloth','cap'],romaioi:['basilII','scale','cone']},
   davit:{kakheti:['davit','leather','cone'],turkmen:['saladin','leather','cap'],ganja:['saladin','mail','wrap'],tiflis:['saladin','quilt','wrap'],shirvan:['saladin','linen','wrap'],darband:['saladin','cloth','cap'],ilghazi:['saladin','scale','wrap']},
+  kaloyan:{romaioi:['basilII','scale','cone'],latinos:['richard','mail','visor']},
   alooma:{ngafata:['sundiata','cloth','band'],amsaka:['sundiata','leather','cap'],kano:['askia','cotton','cap'],tuareg:['yusuf','linen','wrap'],tubu:['yusuf','leather','wrap'],mandara:['sonniali','cloth','cap'],ngizim:['sundiata','linen','band'],makari:['sonniali','cotton','band'],bulala:['askia','mail','cone'],kenaniyya:['askia','cloth','brim']},
   jaume:{ricos:['jaume','mail','brim'],urgell:['jaume','quilt','cone'],empuries:['jaume','leather','cone'],mayurqa:['abdrahman','cloth','wrap'],balansiya:['abdrahman','quilt','wrap'],xateba:['abdrahman','linen','cap'],azraq:['yusuf','leather','wrap'],mursiya:['abdrahman','scale','wrap']},
   charlesbold:{ghent:['charlesbold','quilt','brim'],louisxi:['guesclin','plate','visor'],liege:['charlesbold','cloth','cap'],gelre:['charlesbold','mail','brim'],rheinland:['charlesbold','mail','cone'],lorraine:['charlesbold','leather','cone'],swiss:['charlesbold','quilt','cap']},
@@ -228,7 +229,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   }
   const cloth=ally?['#102e54','#23589a','#72bfe7']:['#561922','#a6382c','#ff9663'];
   const skin=key==='suppiluliuma'?tones.warm:group==='kush'||group==='rifle'?tones.south:egypt?tones.egypt:south||key==='sundiata'||key==='askia'||key==='alooma'||key==='sonniali'||key==='ezana'||(key==='nzinga' && weapon!=='musket')?tones.south:
-    ['coat','plate','mail'].includes(dress)||(foe && ['henriIV','charlesbold','svyatoslav'].includes(key))?tones.light:tones.warm;
+    ['coat','plate','mail'].includes(dress)||(foe && ['henriIV','charlesbold','svyatoslav','kaloyan'].includes(key))?tones.light:tones.warm;
   const metal=egypt||dress==='bronze'||['baiqi','guanyiwu','pachacuti'].includes(key)?hues.bronze:
     native?['#261b25','#48352c','#a9784b']:hues.plate;
   const body=group==='line' ? (coats[nation]??cloth) : hues[dress]??cloth;

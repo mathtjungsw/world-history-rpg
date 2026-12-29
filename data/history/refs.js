@@ -188,5 +188,19 @@ export const references = {
     "https://archive.org/details/jstor-25228718",
     "바르트 『북부·중앙아프리카 여행과 발견』 보르누 연표",
     "https://archive.org/details/travelsanddisco02bartgoog"
+  ],
+  "kaloyan": [
+    "빌라르두앵 『콘스탄티노폴리스 정복기』 — 마셜스 영역",
+    "https://www.gutenberg.org/ebooks/6032",
+    "니케타스 코니아테스 『역사』 — 본 판 그리스어",
+    "https://archive.org/details/nicetaechoniata01chongoog",
+    "게오르기오스 아크로폴리테스 『연대기』 — 1903년 판 그리스어",
+    "https://archive.org/details/georgiiacropoli00akrogoog",
+    "타이너 『남슬라브 옛 문서』 교황과 칼로얀의 편지(1863)",
+    "https://archive.org/details/bub_gb_ahptjBz6wEAC",
+    "이레체크 『불가리아사』(1876)",
+    "https://archive.org/details/india.history.resource.86346",
+    "로베르 드 클라리 『콘스탄티노폴리스를 얻은 이들』",
+    "https://archive.org/details/liestoiresdechia00clar"
   ]
 };

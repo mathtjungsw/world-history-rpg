@@ -195,6 +195,7 @@ askia turban full black 3a7a4a dark 초록 모자에 감은 흰 터번, 초록 �
 jaume crown short blond b8862a fair 투구 위에 얹은 낮은 금관과 붉은 줄, 짧은 금빛 수염
 davit crown full black 9c1c48 tan 구슬 줄이 늘어진 둥근 왕관과 짙은 수염, 붉은 겉옷
 alooma turban full black a03c1e dark 벽돌빛 천을 두른 흰 터번과 짙은 수염, 누빈 솜갑옷과 넓은 칼
+kaloyan crown full brown 8e2238 fair 붉은 돌을 박은 금관과 짙은 갈색 수염, 포도줏빛 겉옷
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')
