@@ -5222,5 +5222,41 @@ export const skills={
     355
    ]
   ]
+ },
+ "kaloyan": {
+  "effect": "formation",
+  "name": "거짓 도망",
+  "line": "등을 보여라. 천천히, 화가 날 만큼만!",
+  "rule": "3칸 이내 적과 상하좌우 적의 다음 이동 봉쇄 · 공격 가능",
+  "ms": 960,
+  "impact": 0.56,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    null
+   ],
+   [
+    0,
+    -1,
+    null
+   ],
+   [
+    1,
+    0,
+    null
+   ],
+   [
+    0,
+    1,
+    null
+   ],
+   [
+    -1,
+    0,
+    null
+   ]
+  ]
  }
 }

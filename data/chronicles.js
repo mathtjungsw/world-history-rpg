@@ -208,6 +208,7 @@ import { steps as askiaSteps } from './scenario-askia.js';
 import { steps as jaumeSteps } from './scenario-jaume.js';
 import { steps as davitSteps } from './scenario-davit.js';
 import { steps as aloomaSteps } from './scenario-alooma.js';
+import { steps as kaloyanSteps } from './scenario-kaloyan.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1652,6 +1653,18 @@ export const chronicles = [
     note: '붉은 벽돌집에서 자라 차드호 가의 왕이 된 이드리스의 이야기다. 왕이 직접 이끌었고 상대도 맞서 싸웠다고 적힌 싸움만 전투로 담았다. 곁에서 말을 달린 이맘 이븐 푸르투의 두 책을 바탕으로 했다. 왕을 몹시 떠받드는 책이라 상대를 욕하는 말은 가려 읽고, 붙잡힌 사람들의 일도 감추지 않았다.',
     saveKey: 'yeoljeon-alooma',
     steps: aloomaSteps,
+  },
+  {
+    id: 'kaloyan', name: '칼로얀',
+    years: '1168?~1207년', life: [1168, 1207],
+    home: { name: '터르노보', lon: 25.65, lat: 43.08, region: 'mediterranean' },
+    era: '12~13세기, 제2차 불가리아의 아센 왕조',
+    place: '도나우강 남쪽과 트라키아, 마케도니아',
+    about: '말을 돌보던 볼모가 왕관을 쓰고 두 황제의 땅을 흔들다.',
+    side: 'asenid',
+    note: '콘스탄티노폴리스에 볼모로 잡혔던 막내가 불가리아의 왕이 되어 동로마와 십자군 사이를 달린 이야기다. 왕이 그 자리에 있었다고 적힌 싸움 열한 번만 전투로 담았다. 기록은 거의 모두 그와 싸운 쪽의 글이라 서로 견주어 읽었고, 끌려간 사람들과 지켜지지 않은 약속도 감추지 않았다.',
+    saveKey: 'yeoljeon-kaloyan',
+    steps: kaloyanSteps,
   },
 ];
 

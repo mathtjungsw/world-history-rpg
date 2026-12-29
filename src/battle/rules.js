@@ -434,6 +434,9 @@ export const SIDES = {
   shirvan: { name: '시르반' },
   darband: { name: '데르벤트' },
   ilghazi: { name: '일가지' },
+  // 칼로얀 편. 동로마(romaioi)는 스뱌토슬라프 편의 것을 함께 쓴다
+  asenid: { name: '불가리아' },
+  latinos: { name: '라틴' }, // 1204년에 콘스탄티노폴리스를 차지한 십자군의 제국. 살라딘 편의 십자군(crusader)과 구별한다
   // 이드리스 알로마 편. 투아레그(tuareg)는 손니 알리 편의 것을 함께 쓴다
   bornu: { name: '보르누' },
   ngafata: { name: '은가파타' },

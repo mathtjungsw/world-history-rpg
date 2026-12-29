@@ -6091,3 +6091,7 @@ HEROES.davit.flag.mark = ['...........', '.####.####.', '#....#....#', '#.##.#.#
 HEROES.alooma = { ...HEROES.sonniali, flag: { ...HEROES.sonniali.flag, ink: INK.bornu, edge: INK.snow } };
 // 하나를 빼 둔 벽돌담
 HEROES.alooma.flag.mark = ['####.######', '####.######', '...........', '##.####.###', '##.####.###', '...........', '####.......', '####.......', '...........', '##.####.###', '##.####.###'];
+
+HEROES.kaloyan = { ...HEROES.basilII, flag: { ...HEROES.basilII.flag, ink: INK.asenid, edge: INK.bronze } };
+// 말의 솔빗
+HEROES.kaloyan.flag.mark = ['...........', '....###....', '...#...#...', '...#...#...', '.#########.', '.#########.', '.#########.', '.#.#.#.#.#.', '.#.#.#.#.#.', '.#.#.#.#.#.', '...........'];
