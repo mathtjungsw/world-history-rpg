@@ -22,6 +22,10 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group){
+  if(campaign==='zhaoyun')return '후한 말과 촉한의 기병과 보병을 그렸어요. 장판의 호위와 한수의 쇠뇌는 각 임무에서 따로 살펴보세요.';
+  if(campaign==='vladIII')return '왈라키아의 기병과 오스만 군사가 만나요. 화기는 15세기 초기 휴대 화기로 표현했어요.';
+  if(campaign==='pyrrhus')return '에페이로스의 장창과 방패, 전투 코끼리를 살펴보세요. 이탈리아 원정에서는 로마 보병을 상대해요.';
+  if(campaign==='mehmedII')return '술탄의 원정군에는 기병과 화기를 다루는 보병이 함께했어요. 전투별 부대 수와 배치는 게임에서 정했어요.';
   if(campaign==='yungwan')return chapter==='ykRetreat'?'기병이 쫓아오는 길에서 보병을 지켜 보세요. 윤관이 별무반을 건의한 배경은 전투 뒤에 살펴볼 수 있어요.':'별무반은 말을 탄 신기군과 걸어서 싸우는 신보군, 승려들로 이뤄진 항마군을 함께 편성했어요. 아래 병종은 게임에서 맡은 역할을 보여 줘요.';
   if(campaign==='lvbu')return '기병은 트인 곳에서 움직이기 좋아요. 보병과 궁병이 뒤따를 수 있는 길을 살펴보고 여포의 말을 달려 보세요.';
   if(campaign==='naresuan')return sea?'강을 오가며 싸우던 배를 크기와 무장에 따라 두 종류로 표현했어요.':'아유타야의 전장에는 전투 코끼리와 총을 든 군사들이 함께 등장해요. 아래의 부대별 무장을 살펴보세요.';

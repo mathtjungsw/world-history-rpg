@@ -1527,7 +1527,7 @@ export const chronicles = [
   {
     id: 'murongke', name: '모용각',
     years: '321?~367년', life: [321, 367],
-    home: { name: '극성', lon: 121.2, lat: 41.5 },
+    home: { name: '용성', lon: 120.45, lat: 41.57 },
     era: '4세기, 전연',
     place: '요서와 하북, 황하 남쪽',
     about: '금잎 하나를 모자에 숨긴 넷째 아들, 서두르지 않는 장수가 되다.',

@@ -1,3 +1,4 @@
+import { sixteenthLives } from './group16.js';
 import { fifteenthLives } from './group15.js';
 import { fourteenthLives } from './group14.js';
 import { thirteenthLives } from './group13.js';
@@ -51,7 +52,7 @@ export const lives = {
   kultegin:kulteginLife,
   trinring:trinringLife,
   murongke:murongkeLife,
-  ...seventhLives, ...eighthLives, ...fifteenthLives, ...fourteenthLives, ...thirteenthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
+  ...seventhLives, ...eighthLives, ...sixteenthLives, ...fifteenthLives, ...fourteenthLives, ...thirteenthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
   ...fourthLives,
   ...thirdLives,
   ...secondLives,

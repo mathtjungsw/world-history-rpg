@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  zhaoyun:'frontier', vladIII:'frontier', pyrrhus:'frontier', mehmedII:'frontier',
   yungwan:'frontier', naresuan:'frontier', lvbu:'frontier',
   haraldIII:'frontier', khalid:'frontier', choiyeong:'frontier', jiangwei:'frontier',
   leloi:'frontier',
@@ -53,6 +54,7 @@ function tradition(book,step,unit,own) {
   if((book==='cuauhtemoc'||book==='lautaro') && !own)return 'expedition';
   if(book==='piye' && !own)return 'nile';
   if(book==='ahmoseI' && step==='ep174x2' && !own)return 'kush';
+  if(book==='vladIII')return 'frontier';
   if(!own && ['mamluk','maratha','mysore','ottoman','osman'].includes(unit.side))return 'regional';
   if(book==='tipu' && !own)return step==='ep171x4'||unit.side==='opposition'?'regional':'line';
   if(!own && foreignColumns.has(step))return 'line';
@@ -63,7 +65,7 @@ function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
     if(book==='haraldIII')return 'cutter';
-    if(book==='naresuan')return type==='kwaeseon'?'cutter':'warship';
+    if(book==='naresuan'||book==='pyrrhus'||book==='mehmedII')return type==='kwaeseon'?'cutter':'warship';
     if(book==='peterI'||book==='garibaldi')return type==='frigate'?'frigate':'gunboat';
     if(book==='quangTrung'||book==='alaung'||book==='jeongji')return type==='kwaeseon'?'cutter':'warship';
     if(book==='blackPrince' && step==='ep161Winchelsea')return 'cog';
@@ -72,7 +74,7 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
-  if(book==='naresuan' && type==='elephant')return 'elephant';
+  if((book==='naresuan'||book==='pyrrhus') && type==='elephant')return 'elephant';
   if(type==='healer'||type==='strategist'||type==='chariot')return type;
   if(type==='cannon')return officer==='mercerC'?'horseGun':'fieldGun';
   if(type==='horsearcher')return 'bow';
@@ -119,7 +121,9 @@ function arm(book,step,u,group,own,hero) {
 // 같은 진영 코드도 열전과 전장에 따라 다른 군대일 수 있다. 초빙한 주인공은 고유 차림을 유지한다.
 export function equipment(campaign,step,u,own){
   const hero=kits.get(u.officer);
-  const book=!u.afloat && hero ? hero.id : campaign;
+  // 조운 편의 고정 동료는 아직 개별 장비표가 없어도 같은 시대의 장비를 쓴다.
+  const companion=campaign==='zhaoyun' && own && ['liubei','zhangfei','zhugeliang','huangzhong'].includes(u.officer);
+  const book=!u.afloat && hero && !companion ? hero.id : campaign;
   if(!Object.hasOwn(campaigns,book))return null;
   if(hero && !u.afloat)own=true;
   const group=tradition(book,step,u,own);
