@@ -14,7 +14,7 @@ const M = INK.mahogany, L = INK.leather, G = INK.bronze, W = INK.snow, C = INK.c
 const day = () => new Pixels().paint(FULL, INK.far, { tone: 0.9, detail: (x, y) => y / 34 + (cloud(x * 0.5, y * 2, 14, 5) - 0.5) * 1.3 });
 const straw = (x, y) => (Math.floor(x * 1.2 + Math.sin(y * 0.5) * 2) % 4 === 0 ? -1 : 0.2);
 const wound = (x, y) => (Math.floor(y * 1.3 + x * 0.5 + 60) % 3 === 0 ? -1 : 0.2);
-const moon = (p, x, y, r) => p.paint(ellipse(x, y, r, r), C, { tone: 2 });
+export const moon = (p, x, y, r) => p.paint(ellipse(x, y, r, r), C, { tone: 2 });
 
 // ---- 사람
 
@@ -46,7 +46,7 @@ export const lady = (p, x, y, s, ink, band = ink, more = {}) => {
   const dy = more.sit ? 6.4 * s : 0;
   if (!more.back) for (const side of [-1, 1]) p.paint(ellipse(x + side * 3.7 * s, y + dy - 18.4 * s, 0.6 * s, 0.8 * s), G, { tone: 1.2, edge: false });
 };
-const fighter = (p, x, y, s, ink = INK.mali, { on = 'hunter', metal = null, ...more } = {}) => folk(p, x, y, s, ink, { on, band: metal ?? ink, robe: false, legs: C, ...more });
+export const fighter = (p, x, y, s, ink = INK.mali, { on = 'hunter', metal = null, ...more } = {}) => folk(p, x, y, s, ink, { on, band: metal ?? ink, robe: false, legs: C, ...more });
 // 진흙빛 옷에 사자 갈기를 두른 순디아타
 function mane(p, x, y, s) {
   for (const [far, ink] of [[8, H], [6.4, INK.ginger]]) for (let k = 0; k <= 12; k += 1) {
@@ -80,7 +80,7 @@ const mount = (p, x, y, s, ink, coat, more = {}) => rider(p, x, y, s, ink, coat,
 // ---- 나무와 집
 
 // 굵은 몸통에 짧은 가지를 단 바오바브
-function baobab(p, x, y, s, { leaf = INK.leaf, roots = false, tone = 0 } = {}) {
+export function baobab(p, x, y, s, { leaf = INK.leaf, roots = false, tone = 0 } = {}) {
   if (leaf) for (const [a, b, r] of [[-17, -39, 7], [-7, -45, 8], [6, -46, 8], [17, -39, 7], [0, -39, 7]]) p.paint(ellipse(x + a * s, y + b * s, r * 1.3 * s, r * 0.66 * s), leaf, { tone: tone + 0.1, detail: (c, d) => (cloud(c, d, 3, 7) - 0.5) * 2.6 });
   for (const [a, b, c, d, w] of [[-3, -26, -17, -37, 2], [-1, -28, -6, -43, 1.9], [2, -28, 7, -44, 1.9], [4, -26, 18, -37, 2], [-11, -33, -20, -34, 0.9], [12, -33, 22, -35, 0.9]]) p.paint(limb(x + a * s, y + b * s, w * s, x + c * s, y + d * s, w * 0.45 * s), H, { tone: tone + 0.2 });
   p.paint(curve([[x - 8 * s, y], [x - 6.6 * s, y - 8 * s], [x - 7 * s, y - 18 * s], [x - 5 * s, y - 29 * s], [x, y - 31 * s], [x + 5 * s, y - 29 * s], [x + 7 * s, y - 18 * s], [x + 6.6 * s, y - 8 * s], [x + 8 * s, y]]), H, { tone: tone + 0.2, detail: (a) => (Math.floor((a - x) / s * 0.9 + 40) % 4 === 0 ? -0.8 : 0.15) });
@@ -100,7 +100,7 @@ export function hut(p, x, y, s, { tone = 0, door = true, burnt = false } = {}) {
   p.paint(curve([[x - 13 * s, y - 11 * s], [x - 6 * s, y - 20 * s], [x, y - 28 * s], [x + 6 * s, y - 20 * s], [x + 13 * s, y - 11 * s], [x, y - 9.6 * s]], { round: 0.3 }), INK.bamboo, { tone: tone + 0.1, detail: straw }).paint(ellipse(x, y - 28 * s, 1.8 * s, 1.6 * s), INK.bamboo, { tone: tone + 0.7 });
 }
 // 나무 말뚝이 줄지어 나온 진흙 궁전과 탑. floors 층수
-function mudTower(p, x, y, w, floors, { step = 8, tone = 0.1, lit = false, ink = D } = {}) {
+export function mudTower(p, x, y, w, floors, { step = 8, tone = 0.1, lit = false, ink = D } = {}) {
   for (let k = 0; k < floors; k += 1) {
     const [half, top] = [w * (1 - k * 0.085) / 2, y - (k + 1) * step];
     p.paint(flat(x - half, top, half * 2, step + 0.6), ink, { tone: tone + 0.15, detail: (a, b) => (cloud(a, b, 4, 5) - 0.5) * 1.1 - (a - x) / (w * 0.7) });
@@ -110,13 +110,13 @@ function mudTower(p, x, y, w, floors, { step = 8, tone = 0.1, lit = false, ink =
   const [half, top] = [w * (1 - (floors - 1) * 0.085) / 2, y - floors * step];
   for (const a of [-half + 1.6, 0, half - 1.6]) p.paint(curve([[x + a - 1.8, top + 1], [x + a - 1.4, top - 3], [x + a, top - 6], [x + a + 1.4, top - 3], [x + a + 1.8, top + 1]]), ink, { tone: tone + 0.4 }).paint(ellipse(x + a, top - 6.4, 0.9, 1.1), W, { tone: 0.8 });
 }
-const mudWall = (p, y, h, { tone = 0, from = 0, to = SIZE, ink = D } = {}) => {
+export const mudWall = (p, y, h, { tone = 0, from = 0, to = SIZE, ink = D } = {}) => {
   p.paint(flat(from, y - h, to - from, h), ink, { tone, detail: (a, b) => (cloud(a * 0.7, b, 6, 5) - 0.5) * 1.6 });
   for (let x = from + 6; x < to; x += 14) p.paint(curve([[x - 4, y], [x - 3.4, y - h - 1], [x, y - h - 6], [x + 3.4, y - h - 1], [x + 4, y]]), ink, { tone: tone + 0.4 }).paint(ellipse(x, y - h - 6, 0.9, 1.1), W, { tone: 0.6 });
   for (let x = from + 2; x < to; x += 7) p.paint(limb(x, y - h * 0.62, 0.6, x - 1.2, y - h * 0.62 + 0.8, 0.5), L, { tone: 0.6 });
 };
 // 진흙 방. (gx, gy)가 가장 밝다
-function room(gx, gy, { low = 60, glow = 30, tone = 0, windows = true, hang = null, floor = D } = {}) {
+export function room(gx, gy, { low = 60, glow = 30, tone = 0, windows = true, hang = null, floor = D } = {}) {
   const p = new Pixels(); const near = (x, y, k = 1) => 1.3 - Math.hypot(x - gx, (y - gy) * k) / glow + tone;
   p.paint(flat(0, 0, SIZE, low), D, { tone: -0.5, detail: (x, y) => near(x, y) + (cloud(x, y, 6, 3) - 0.5) * 0.9 });
   if (windows) for (const x of [14, 82]) p.paint(shape([[x, 14], [x + 4.4, 20], [x + 4.4, 30], [x - 4.4, 30], [x - 4.4, 20]], { round: 0.2 }), tone < -0.3 ? INK.night : INK.far, { tone: 1 });
@@ -126,9 +126,9 @@ function room(gx, gy, { low = 60, glow = 30, tone = 0, windows = true, hang = nu
   p.paint(flat(0, low, SIZE, SIZE - low), floor, { tone: -0.9, detail: (x, y) => near(x, y, 0.8) + (cloud(x * 0.6, y * 2, 8, 6) - 0.5) * 0.9 });
   return p;
 }
-const mat = (p, x, y, w, h, ink = R) => p.paint(shape([[x - w * 0.86, y], [x + w * 0.86, y], [x + w, y + h], [x - w, y + h]], { round: 0 }), ink, { tone: 0.1, detail: (a, b) => (Math.floor(b - y) % 5 === 0 ? 1.4 : (Math.floor(a + Math.abs(((b - y) % 5) - 2.5) * 1.4) % 6 === 0 ? 1 : 0)) });
+export const mat = (p, x, y, w, h, ink = R) => p.paint(shape([[x - w * 0.86, y], [x + w * 0.86, y], [x + w, y + h], [x - w, y + h]], { round: 0 }), ink, { tone: 0.1, detail: (a, b) => (Math.floor(b - y) % 5 === 0 ? 1.4 : (Math.floor(a + Math.abs(((b - y) % 5) - 2.5) * 1.4) % 6 === 0 ? 1 : 0)) });
 // 돋을새김한 걸상
-const stool = (p, x, y, s = 1, ink = H) => p.paint(curve([[x - 9 * s, y - 9 * s], [x, y - 7 * s], [x + 9 * s, y - 9 * s], [x + 8 * s, y - 5.4 * s], [x - 8 * s, y - 5.4 * s]]), ink, { tone: 0.8 }).paint(flat(x - 5 * s, y - 6 * s, 3 * s, 5 * s), ink, { tone: 0.2 }).paint(flat(x + 2 * s, y - 6 * s, 3 * s, 5 * s), ink, { tone: 0.2 }).paint(flat(x - 8 * s, y - 1.6 * s, 16 * s, 2 * s), ink, { tone: 0.6 });
+export const stool = (p, x, y, s = 1, ink = H) => p.paint(curve([[x - 9 * s, y - 9 * s], [x, y - 7 * s], [x + 9 * s, y - 9 * s], [x + 8 * s, y - 5.4 * s], [x - 8 * s, y - 5.4 * s]]), ink, { tone: 0.8 }).paint(flat(x - 5 * s, y - 6 * s, 3 * s, 5 * s), ink, { tone: 0.2 }).paint(flat(x + 2 * s, y - 6 * s, 3 * s, 5 * s), ink, { tone: 0.2 }).paint(flat(x - 8 * s, y - 1.6 * s, 16 * s, 2 * s), ink, { tone: 0.6 });
 // 발라폰: 나무 건반 밑에 조롱박이 달렸다
 function balafon(p, x, y, s, { hands = false } = {}) {
   for (const side of [-1, 1]) p.paint(limb(x + side * 13 * s, y, 0.8 * s, x + side * 12 * s, y - 9 * s, 0.8 * s), L, { tone: 0.4 });
@@ -139,25 +139,25 @@ function balafon(p, x, y, s, { hands = false } = {}) {
 }
 // 코라: 조롱박에 긴 목을 단 현악기
 const kora = (p, x, y, s) => { p.paint(limb(x, y - 2 * s, 0.8 * s, x + 6 * s, y - 25 * s, 0.7 * s), H, { tone: 0.8 }).paint(ellipse(x, y - 4 * s, 5.4 * s, 5.2 * s), INK.ginger, { tone: 0.5 }).paint(ellipse(x + 0.6 * s, y - 4.6 * s, 4 * s, 4 * s), C, { tone: 0.7 }); for (const a of [-1, 0, 1]) p.line(W, 3, x + a * s, y - 4 * s, x + (5.6 + a * 0.3) * s, y - 23 * s, 0.35 * s); };
-const djembe = (p, x, y, s) => p.paint(curve([[x - 3 * s, y], [x - 1.6 * s, y - 5 * s], [x - 4 * s, y - 11 * s], [x + 4 * s, y - 11 * s], [x + 1.6 * s, y - 5 * s], [x + 3 * s, y]]), H, { tone: 0.6 }).paint(ellipse(x, y - 11 * s, 4 * s, 1.4 * s), C, { tone: 1 });
-const pot = (p, x, y, s, ink = INK.ginger) => p.paint(curve([[x - 3 * s, y], [x - 5 * s, y - 5 * s], [x - 2.4 * s, y - 9 * s], [x - 3 * s, y - 11 * s], [x + 3 * s, y - 11 * s], [x + 2.4 * s, y - 9 * s], [x + 5 * s, y - 5 * s], [x + 3 * s, y]]), ink, { tone: 0.4, detail: (a, b) => (Math.floor((b - y) / s + 30) === 25 ? 1.6 : 0) });
-const basket = (p, x, y, s, fill = INK.leaf) => { for (const [a, b] of [[-3, -5], [0, -6.4], [3, -5]]) p.paint(ellipse(x + a * s, y + b * s, 2.4 * s, 2 * s), fill, { tone: 0.7 }); p.paint(curve([[x - 5.4 * s, y - 5 * s], [x + 5.4 * s, y - 5 * s], [x + 4 * s, y], [x - 4 * s, y]]), INK.bamboo, { tone: 0.3, detail: (a, b) => ((Math.floor(a) + Math.floor(b)) % 2 ? -0.7 : 0.3) }); };
-const pike = (p, x, y, h, ink = null) => { p.paint(limb(x, y, 0.55, x, y - h, 0.55), L, { tone: 0.8 }).paint(shape([[x, y - h - 6], [x + 1.6, y - h - 2], [x, y - h + 1], [x - 1.6, y - h - 2]], { round: 0.6 }), INK.steel, { tone: 0.9 }); if (ink) p.paint(shape([[x + 0.6, y - h + 1], [x + 7, y - h + 2.6], [x + 0.6, y - h + 6]], { round: 0.2 }), ink, { tone: 0.8 }); };
+export const djembe = (p, x, y, s) => p.paint(curve([[x - 3 * s, y], [x - 1.6 * s, y - 5 * s], [x - 4 * s, y - 11 * s], [x + 4 * s, y - 11 * s], [x + 1.6 * s, y - 5 * s], [x + 3 * s, y]]), H, { tone: 0.6 }).paint(ellipse(x, y - 11 * s, 4 * s, 1.4 * s), C, { tone: 1 });
+export const pot = (p, x, y, s, ink = INK.ginger) => p.paint(curve([[x - 3 * s, y], [x - 5 * s, y - 5 * s], [x - 2.4 * s, y - 9 * s], [x - 3 * s, y - 11 * s], [x + 3 * s, y - 11 * s], [x + 2.4 * s, y - 9 * s], [x + 5 * s, y - 5 * s], [x + 3 * s, y]]), ink, { tone: 0.4, detail: (a, b) => (Math.floor((b - y) / s + 30) === 25 ? 1.6 : 0) });
+export const basket = (p, x, y, s, fill = INK.leaf) => { for (const [a, b] of [[-3, -5], [0, -6.4], [3, -5]]) p.paint(ellipse(x + a * s, y + b * s, 2.4 * s, 2 * s), fill, { tone: 0.7 }); p.paint(curve([[x - 5.4 * s, y - 5 * s], [x + 5.4 * s, y - 5 * s], [x + 4 * s, y], [x - 4 * s, y]]), INK.bamboo, { tone: 0.3, detail: (a, b) => ((Math.floor(a) + Math.floor(b)) % 2 ? -0.7 : 0.3) }); };
+export const pike = (p, x, y, h, ink = null) => { p.paint(limb(x, y, 0.55, x, y - h, 0.55), L, { tone: 0.8 }).paint(shape([[x, y - h - 6], [x + 1.6, y - h - 2], [x, y - h + 1], [x - 1.6, y - h - 2]], { round: 0.6 }), INK.steel, { tone: 0.9 }); if (ink) p.paint(shape([[x + 0.6, y - h + 1], [x + 7, y - h + 2.6], [x + 0.6, y - h + 6]], { round: 0.2 }), ink, { tone: 0.8 }); };
 const skull = (p, x, y, s) => p.paint(ellipse(x, y - 2 * s, 2.1 * s, 2 * s), C, { tone: 0.8 }).paint(flat(x - 1.1 * s, y - 0.8 * s, 2.2 * s, 1.4 * s), C, { tone: 0.5 }).paint(ellipse(x - 0.8 * s, y - 2 * s, 0.55 * s, 0.6 * s), B, { tone: 0, edge: false }).paint(ellipse(x + 0.8 * s, y - 2 * s, 0.55 * s, 0.6 * s), B, { tone: 0, edge: false });
 const owl = (p, x, y, s, { wings = false, dead = false } = {}) => {
   if (wings) for (const side of [-1, 1]) p.paint(curve([[x + side * 1.4 * s, y - 6 * s], [x + side * 9 * s, y - 11 * s], [x + side * 13 * s, y - 6 * s], [x + side * 7 * s, y - 4.4 * s], [x + side * 1.4 * s, y - 2 * s]]), H, { tone: 0.6, detail: (a) => (Math.floor(a) % 3 === 0 ? -0.8 : 0.2) });
   p.paint(ellipse(x, y - 4 * s, dead ? 4.6 * s : 2.8 * s, dead ? 2.6 * s : 4.4 * s), H, { tone: 0.4 });
   for (const side of [-1, 1]) p.paint(ellipse(x + (dead ? 3 : 0) * s + side * 1.1 * s, y - 6.4 * s + (dead ? 2.6 * s : 0), 1 * s, 1 * s), dead ? C : INK.yellow, { tone: dead ? 0 : 1.6 }).paint(ellipse(x + (dead ? 3 : 0) * s + side * 1.1 * s, y - 6.4 * s + (dead ? 2.6 * s : 0), 0.4 * s, 0.4 * s), B, { tone: -2, edge: false });
 };
-const pirogue = (p, x, y, s, tone = 0.2) => p.paint(curve([[x - 18 * s, y - 5 * s], [x - 10 * s, y - 1.6 * s], [x + 10 * s, y - 1.6 * s], [x + 18 * s, y - 5 * s], [x + 11 * s, y + 2 * s], [x - 11 * s, y + 2 * s]]), H, { tone, detail: (a) => (Math.floor((a - x) / s + 40) % 6 === 0 ? 1 : 0) });
-const reeds = (p, xs, y, h) => { for (const [i, x] of xs.entries()) p.paint(limb(x, y, 0.5, x + (i % 2 ? 2 : -1.4), y - h - (i % 3) * 2, 0.3), INK.leaf, { tone: 0.4 }); };
+export const pirogue = (p, x, y, s, tone = 0.2) => p.paint(curve([[x - 18 * s, y - 5 * s], [x - 10 * s, y - 1.6 * s], [x + 10 * s, y - 1.6 * s], [x + 18 * s, y - 5 * s], [x + 11 * s, y + 2 * s], [x - 11 * s, y + 2 * s]]), H, { tone, detail: (a) => (Math.floor((a - x) / s + 40) % 6 === 0 ? 1 : 0) });
+export const reeds = (p, xs, y, h) => { for (const [i, x] of xs.entries()) p.paint(limb(x, y, 0.5, x + (i % 2 ? 2 : -1.4), y - h - (i % 3) * 2, 0.3), INK.leaf, { tone: 0.4 }); };
 const cock = (p, x, y, s) => {
   p.paint(curve([[x - 4 * s, y - 8 * s], [x - 9 * s, y - 14 * s], [x - 11 * s, y - 9 * s], [x - 8 * s, y - 4 * s], [x - 3 * s, y - 4 * s]]), W, { tone: 0.2, detail: (a) => (Math.floor(a) % 2 ? -0.6 : 0.3) }).paint(ellipse(x, y - 6.4 * s, 5.4 * s, 4 * s), W, { tone: 0.9 }).paint(curve([[x + 2 * s, y - 8 * s], [x + 3.4 * s, y - 14 * s], [x + 6.6 * s, y - 14 * s], [x + 5.6 * s, y - 6 * s]]), W, { tone: 1.1 });
   p.paint(curve([[x + 3 * s, y - 14 * s], [x + 4 * s, y - 17.4 * s], [x + 5 * s, y - 15.6 * s], [x + 6.2 * s, y - 17 * s], [x + 6.8 * s, y - 13.6 * s]]), R, { tone: 1 }).paint(shape([[x + 7 * s, y - 13.4 * s], [x + 9.4 * s, y - 12.4 * s], [x + 7 * s, y - 11.6 * s]], { round: 0.1 }), INK.yellow, { tone: 1 }).paint(ellipse(x + 6.6 * s, y - 10.4 * s, 0.9 * s, 1.5 * s), R, { tone: 0.8 }).paint(ellipse(x + 5.6 * s, y - 13 * s, 0.5 * s, 0.5 * s), B, { tone: -2, edge: false });
   for (const a of [-1.4, 1.8]) p.paint(limb(x + a * s, y - 3 * s, 0.5 * s, x + a * s, y, 0.5 * s), INK.yellow, { tone: 0.8 }).paint(limb(x + (a - 1.6) * s, y - 1.4 * s, 0.4 * s, x + a * s, y - 1.8 * s, 0.4 * s), C, { tone: 1.2 });
 };
-const crowd = (p, xs, y, s, inks, more = {}) => xs.forEach((x, i) => folk(p, x, y + (i % 2) * 1.6 * s, s, inks[i % inks.length], { on: ['wrap', 'hunter', null, 'turban'][i % 4], ...more }));
-const savanna = (p, top, tone = -0.1) => field(p, top, INK.sand, tone);
+export const crowd = (p, xs, y, s, inks, more = {}) => xs.forEach((x, i) => folk(p, x, y + (i % 2) * 1.6 * s, s, inks[i % inks.length], { on: ['wrap', 'hunter', null, 'turban'][i % 4], ...more }));
+export const savanna = (p, top, tone = -0.1) => field(p, top, INK.sand, tone);
 
 export const SUNDIATA = {
   // 모닥불 앞에서 코라를 타는 그리오, 둘러앉은 아이들

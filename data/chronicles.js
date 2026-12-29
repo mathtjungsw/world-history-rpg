@@ -200,6 +200,7 @@ import { steps as kulteginSteps } from './scenario-kultegin.js';
 import { steps as trinringSteps } from './scenario-trinring.js';
 import { steps as murongkeSteps } from './scenario-murongke.js';
 import { steps as ghoridSteps } from './scenario-ghorid.js';
+import { steps as sonnialiSteps } from './scenario-sonniali.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1548,6 +1549,18 @@ export const chronicles = [
     note: '산골 왕가의 두 형제가 나라를 함께 이루어 가는 이야기다. 무이즈 웃딘 무함마드가 직접 싸우거나 이끌었다고 적힌 싸움만 순서대로 담았다. 『나시르 연대기』와 『타지 울마아시르』, 『이븐 알아시르의 역사』를 바탕으로 하고, 맞선 쪽의 짧은 기록과 뒤늦은 전승은 따로 밝혔다. 노예 장수들이 혼자 이끈 싸움은 넣지 않았다.',
     saveKey: 'yeoljeon-ghorid',
     steps: ghoridSteps,
+  },
+  {
+    id: 'sonniali', name: '손니 알리',
+    years: '1435?~1492년', life: [1435, 1492],
+    home: { name: '가오', lon: -0.04, lat: 16.27 },
+    era: '15세기 뒤, 송가이의 손니 왕조',
+    place: '가오와 팀북투, 젠네, 나이저강 굽이',
+    about: '바가지로 강물을 재던 아이가 강 굽이의 모든 고을로 나아가다.',
+    side: 'songhai',
+    note: '강가에서 자란 왕자가 말과 배를 함께 부리며 나이저강 굽이를 오르내리는 이야기다. 손니 알리가 직접 싸우거나 이끌었다고 적힌 싸움만 담았다. 『타리크 앗수단』과 『타리크 알파타시』를 바탕으로 했는데, 두 책은 모두 그에게 쫓긴 팀북투 학자들의 뒷사람이 썼다. 그가 저지른 일은 감추지 않고, 책마다 다른 말은 나란히 밝혔다. 장수를 따로 보낸 원정은 넣지 않았다.',
+    saveKey: 'yeoljeon-sonniali',
+    steps: sonnialiSteps,
   },
 ];
 
