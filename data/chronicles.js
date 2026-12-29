@@ -197,6 +197,7 @@ import { steps as ezanaSteps } from './scenario-ezana.js';
 import { steps as henriIVSteps } from './scenario-henriIV.js';
 import { steps as seleukosSteps } from './scenario-seleukos.js';
 import { steps as kulteginSteps } from './scenario-kultegin.js';
+import { steps as trinringSteps } from './scenario-trinring.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1509,6 +1510,18 @@ export const chronicles = [
     note: '형이 세운 돌비석에는 동생이 탄 말들의 이름과 털빛이 싸움마다 적혀 있다. 퀼 테긴이 직접 돌격했다고 새겨진 싸움만 열여섯 살의 첫 돌격부터 순서대로 담았다. 오르콘강의 돌궐 비문과 『신당서』를 바탕으로 했고, 돌이 깨져 알 수 없는 곳과 해를 어림한 싸움은 제작 자료에 밝혔다.',
     saveKey: 'yeoljeon-kultegin',
     steps: kulteginSteps,
+  },
+  {
+    id: 'trinring', name: '가르친링',
+    years: '640?~699년', life: [640, 699],
+    home: { name: '청해 호숫가', lon: 100.2, lat: 36.9 },
+    era: '7세기, 토번',
+    place: '티베트고원과 청해, 타림분지',
+    about: '한 냄비의 죽을 나눠 먹던 다섯 형제의 둘째, 높은 땅의 나라를 지키다.',
+    side: 'tubo',
+    note: '당나라 책은 이 사람을 논흠릉이라 부르며 가장 두려운 상대로 적었다. 가르친링이 직접 이끌었다고 전하거나 그렇게 추정하는 싸움만 순서대로 담았다. 돈황에서 나온 토번의 연대기와 『구당서』, 『신당서』, 『자치통감』을 바탕으로 했고, 지휘관을 추정한 싸움과 결과를 모르는 싸움은 제작 자료에 밝혔다.',
+    saveKey: 'yeoljeon-trinring',
+    steps: trinringSteps,
   },
 ];
 

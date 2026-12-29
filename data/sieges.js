@@ -315,6 +315,8 @@ export const sieges = {
   'seleukos/babylon': {"version":1,"walls":[2,3,4,5,6,7,8,9,10,15,23,28,31,33,36,41,49,54,55,56,57,59,60,61,62],"passages":[{"name":"강 쪽 문","cells":[[6,2]]},{"name":"성채 앞문","cells":[[6,4]]}]},
   'seleukos/baktria': {"version":1,"walls":[3,4,5,6,7,8,9,10,17,24,31,38,45,46,47,49,50,51,52],"passages":[{"name":"바위 성문","cells":[[6,3]]}]},
   'seleukos/sardeis': {"version":1,"walls":[2,3,4,5,6,7,8,9,10,15,23,28,31,32,33,36,41,49,54,55,56,58,59,60,61,62],"passages":[{"name":"성채의 문","cells":[[5,4]]}]},
+  'trinring/yanqi': {"version":1,"walls":[56,57,58,59,61,62,63,64,66,67,68,69],"passages":[{"name":"성문","cells":[[4,4]]},{"name":"둘째 성문","cells":[[9,4]]}]},
+  'trinring/lintao': {"version":1,"walls":[42,43,44,45,46,48,49,51,52,53,54,55],"passages":[{"name":"서문","cells":[[5,3]]},{"name":"동문","cells":[[8,3]]}]},
   'theodoric/singidunum': {"version":1,"walls":[14,15,16,17,18,19,20,21,22,27,35,40,48,53,61,66,74,79,80,81,82,83,85,86,87],"passages":[{"name":"싱기두눔의 문","cells":[[6,6]],"guard":"gateTH"}]},
   'theodoric/stobi': {"version":1,"walls":[28,29,30,31,32,33,34,41,47,54,60,67,73,80,81,82,84,85,86],"passages":[{"name":"스토비의 문","cells":[[5,6]],"guard":"centurionTH"}]},
   'theodoric/isonzo': {"version":1,"walls":[28,29,30,31,32,33,34,35,36,41,49,54,62,67,68,69,73,74,75],"passages":[{"name":"강가 진의 왼쪽 입구","cells":[[5,5]]},{"name":"강가 진의 가운데 입구","cells":[[6,5]]},{"name":"강가 진의 오른쪽 입구","cells":[[7,5]]}]},

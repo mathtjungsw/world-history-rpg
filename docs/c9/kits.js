@@ -200,6 +200,7 @@ ezana p - 1c6e54
 henriIV s r a8323a
 seleukos s - 187286
 kultegin p r 2f7391
+trinring s - 962438
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()
