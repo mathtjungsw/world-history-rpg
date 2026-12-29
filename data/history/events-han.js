@@ -1,22 +1,12 @@
 // 출생년을 알 수 없어도 사건과 당시 역할은 구분한다. 이설·시점의 근거는 docs/history-h4-han.md 참고.
 const text = (title, path) => [title, 'https://zh.wikisource.org/wiki/' + path];
 const liu = text('삼국지 권32 선주전', '三國志/卷32');
-const zhao = text('삼국지 권36 조운전', '三國志/卷36');
-const zhaoNote = text('삼국지 권36 주석의 조운별전', '三國志/卷36');
 const fei = text('삼국지 권36 장비전', '三國志/卷36');
 const tong = (n, title) => text('자치통감 권' + n + ' ' + title, '資治通鑑/卷0' + n);
 const shu = text('한서 권55 위청곽거병전', '漢書/卷055');
 const shi = text('사기 권111 위장군표기열전', '史記/卷111');
 
 export const hanEvents = {
-  zhaoyun: {
-    zyTian: [null, '190년대 초 무렵', '청주 방면', '유비 휘하 기병 지휘관', zhao],
-    zyBo: [202, '202년', '박망', '유비 휘하 장수', zhaoNote],
-    zyChang: [208, '208년', '당양 장판', '유선과 감부인을 호위한 장수', zhao],
-    zyWest: [214, '214년', '장강 상류에서 강주 방면', '제갈량과 함께 입촉한 지원군 장수', zhao],
-    zyHan: [219, '219년', '한중 북산 부근 한수', '유비의 익군장군', zhaoNote],
-    zyJi: [228, '228년', '기곡', '등지와 함께 별동대를 이끈 진동장군', zhao],
-  },
   zhangfei: {
     zfFall: [196, '196년', '서주 하비', '하비 수비를 맡은 사마', tong(62, '건안 원년')],
     zfBack: [198, '198년 겨울', '하비성 일대', '유비 휘하 장수', fei],

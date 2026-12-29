@@ -48,6 +48,10 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='zhaoyun' ? (side==='wei'?'zhangliao':'lvbu') :
+    book==='vladIII' ? (side==='osman'?'mehmedII':'vladIII') :
+    book==='pyrrhus' ? (side==='rome'?'scipio':side==='carthage'?'hannibal':'alexander') :
+    book==='mehmedII' ? (side==='byzantium'?'basilII':side==='wallachia'?'vladIII':side==='hungary'?'skanderbeg':/^mm(?:Koyul|Konya|East)$/.test(kit.chapter)?'uzunAq':'skanderbeg') :
     book==='yungwan' ? 'aguda' :
     book==='lvbu' ? ({wei:'zhangliao',wu:'sunjian',shu:'liubei'}[side]??'lvbu') :
     book==='naresuan' ? (side==='taungoo'?'bayinnaung':'naresuan') :

@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) 총 72편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 다음은 16묶음 87~91편 조운·블라드 3세·피로스·메흐메트 2세·프리드리히 대왕이다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) 총 77편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 다음은 17묶음 92~95편 나디르 샤·에드워드 1세·얀 지슈카·가이우스 마리우스다.
 
 ## 133~182편
 
@@ -120,11 +120,11 @@
 |15|84|강이식|0|완료|완료|완료|완료|[사건표](gangisik.md) · [적용·검증](history-group15.md) · [H4 시점 1건](history-h4.md)|
 |15|85|나레수안|22|완료|완료|완료|완료|[사건표](naresuan.md) · [적용·검증](history-group15.md)|
 |15|86|여포|21|완료|완료|완료|완료|[사건표](lvbu.md) · [적용·검증](history-group15.md) · [H3 기본 편성 대조](history-h3-china.md) · [H4 시점 12건](history-h4.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
-|16|87|조운|6|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-china.md) · [H4 시점 6건](history-h4.md) · [H5 결과 3건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 4줄](history-h7.md) · [H8 탐구 3개](history-h8.md)|
-|16|88|블라드 3세|6|대기|대기|대기|대기||
-|16|89|피로스|11|대기|대기|대기|대기||
-|16|90|메흐메트 2세|11|대기|대기|대기|대기||
-|16|91|프리드리히 대왕|19|대기|대기|대기|대기|[H12 장비](history-h12.md)|
+|16|87|조운|8|완료|완료|완료|완료|[사건표](zhaoyun.md) · [적용·검증](history-group16.md) · [H3 기본 편성 대조](history-h3-china.md) · [H4 시점 6건](history-h4.md) · [H5 결과 3건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 4줄](history-h7.md) · [H8 탐구 3개](history-h8.md)|
+|16|88|블라드 3세|9|완료|완료|완료|완료|[사건표](vladIII.md) · [적용·검증](history-group16.md)|
+|16|89|피로스|18|완료|완료|완료|완료|[사건표](pyrrhus.md) · [적용·검증](history-group16.md)|
+|16|90|메흐메트 2세|21|완료|완료|완료|완료|[사건표](mehmedII.md) · [적용·검증](history-group16.md)|
+|16|91|프리드리히 대왕|27|완료|완료|완료|완료|[사건표](frederick.md) · [적용·검증](history-group16.md) · [H12 장비](history-h12.md)|
 |17|92|나디르 샤|19|대기|대기|대기|대기||
 |17|93|에드워드 1세|13|대기|대기|대기|대기||
 |17|94|얀 지슈카|14|대기|대기|대기|대기||

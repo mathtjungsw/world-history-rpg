@@ -46,6 +46,7 @@ export const routeLines = {
   'lvbu/lbHao': '이 밤에 내 식솔을 맡길 곳은 고순의 진뿐이다. 서둘러라!',
   'lvbu/lbFinal': '공대에게 돌아가겠다고 했다. 하비 성문까지 달려라!',
 
+  'zhaoyun/zyRide': '장저가 따라온다. 호위 대열에 합류해서 진영까지 길을 열어라!',
   'zhaoyun/zyChang': '그래, 그 끈을 꼭 잡고 있거라. 감부인, 제 곁으로 오십시오!',
 
   'vladIII/vlReturn': '누가 빗장을 풀어 줄지 기다릴 것 없다. 저 고개는 내가 넘는다!',

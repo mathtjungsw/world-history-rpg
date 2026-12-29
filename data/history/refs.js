@@ -1,3 +1,4 @@
+import { sixteenthReferences } from './group16.js';
 import { fifteenthReferences } from './group15.js';
 import { fourteenthReferences } from './group14.js';
 import { thirteenthReferences } from './group13.js';
@@ -14,7 +15,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -57,26 +58,6 @@ export const references = {
   "shaka": [
     "케임브리지 아프리카사 샤카와 줄루",
     "https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344"
-  ],
-  "zhaoyun": [
-    "삼국지 권36 조운전과 주석 운별전",
-    "https://zh.wikisource.org/wiki/三國志/卷36"
-  ],
-  "vladIII": [
-    "블라드 3세 연표와 전쟁 기록",
-    "https://www.medievalists.net/2022/10/VLAD-IMPALER-TIMELINE/"
-  ],
-  "pyrrhus": [
-    "플루타르코스 피로스전",
-    "https://classics.mit.edu/Plutarch/pyrrhus.html"
-  ],
-  "mehmedII": [
-    "튀르키예 이슬람백과 메흐메트 2세전",
-    "https://islamansiklopedisi.org.tr/mehmed-ii"
-  ],
-  "frederick": [
-    "프리드리히 2세 전투 연표·7년 전쟁사",
-    "https://atlasofbattles.com/commanders/frederick-the-great/"
   ],
   "nader": [
     "이란백과사전 나디르 샤·원정 연표",

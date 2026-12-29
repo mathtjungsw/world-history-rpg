@@ -44,10 +44,10 @@ const positions = [
     ['정찰 기장','zhuran',only('ep116x4 ep116Probe ep116x5 ep116x6 ep116x7 ep116x8')],
   ]],
   ['zhaoyun','조운','shu',[
-    ['전위대장','liubei',except('zyWest zyJi')],
-    ['기병 교위','zhangfei',except('zyJi')],
+    ['전위대장','liubei',except('zyWest zyJiang zyRide zyJi')],
+    ['기병 교위','zhangfei',except('zyJiang zyRide zyJi')],
     ['궁수 대장','huangzhong',only('zyHan')],
-    ['행군 참모','zhugeliang',except('zyTian zyBo zyJi')],
+    ['행군 참모','zhugeliang',except('zyTian zyBo zyJiang zyRide zyJi')],
   ]],
   ['zhangfei','장비','shu',[
     ['전위대장','liubei',only('zfBack zfBridge')],
