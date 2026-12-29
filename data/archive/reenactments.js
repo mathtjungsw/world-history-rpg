@@ -5,7 +5,12 @@ import { adapted, commentary, disputed, fiction, record } from '../stories/lines
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 import { group32Archives } from '../history/group32.js';
+import { dispatched as yi25 } from '../history/group25-yiseonggye.js';
+import { dispatched as cao25 } from '../history/group25-caocao.js';
+import { dispatched as caesar25 } from '../history/group25-caesar.js';
+const replays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,['가상 재현',s.name,s.lines]]));
 const accounts = {
+  caesar:replays(caesar25),yiseonggye:replays(yi25),caocao:replays(cao25),
   yisunsin:{jeorido:['가상 재현',dispatched.jeorido.name,dispatched.jeorido.lines]},
   ...group32Archives,
   lvbu:{

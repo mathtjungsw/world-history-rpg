@@ -75,7 +75,7 @@ export const liangField = {
   lose: fall('caocao'),
   bonus: alive('wei'),
   turns: [
-    { turn: 1, talk: [wuji(null, '천자가 동쪽으로 떠나자 양봉이 양현에서 막으려 했으나 미치지 못했다. 10월에 조조가 양봉을 치니, 양봉은 남쪽 원술에게 달아났고 조조는 양현의 진영을 빼앗았다.')] },
+    { turn: 1, talk: [wuji(null, '천자가 동쪽으로 떠나자 양봉이 양현에서 막으려 했으나 미치지 못했다. 10월에 조조가 양봉을 치니, 양봉은 남쪽 원술에게 달아났다. 남은 진영이 조조군을 마주했다.')] },
     { turn: 3, talk: [record('삼국지 서황전', null, '서황은 양봉에게 조조를 따르라고 권했다. 양봉도 그러려 했으나 뒤에 마음을 바꾸었다.'), adapted('caocao', '도끼를 든 저 장수는 죽이지 마라. 내 사람으로 만들고 싶다.')] },
     { turn: 5, effects: [weaken(0.75, 'xuhuang'), come('yangfeng', 'hanxian', 'infantry-1')], talk: [record('삼국지 서황전', null, '조조가 양현에서 양봉을 치자, 서황은 마침내 조조에게 돌아왔다.')] },
   ],
@@ -228,7 +228,7 @@ export const huyang = {
   turns: [
     { turn: 1, talk: [record('삼국지 주 위서', null, '197년 11월, 조조는 다시 남쪽으로 가 육수에 이르렀다. 죽은 장수와 군사를 제사 지내며 흐느껴 우니 모두가 슬퍼했다.')] },
     { turn: 3, talk: [record('삼국지 허저전', 'caocao', '이 사람은 나의 번쾌로다!'), record('삼국지 허저전', null, '허저가 무리를 이끌고 조조에게 왔다. 따라온 용사들은 모두 호위 군사가 되었다.')] },
-    { turn: 5, effects: [come('dengji', 'spear-1', 'infantry-1')], talk: [wuji(null, '유표의 장수 등제가 호양을 지키고 있었다. 조조가 쳐서 등제를 사로잡고, 무음도 쳐서 빼앗았다.')] },
+    { turn: 5, effects: [come('dengji', 'spear-1', 'infantry-1')], talk: [wuji(null, '호양을 지킨 장수는 유표가 거느린 등제였다.')] },
   ],
   focus: 'caocao',
 };
@@ -336,7 +336,7 @@ export const xiapiField = {
   lose: fall('caocao'),
   bonus: alive('wei'),
   turns: [
-    { turn: 1, talk: [wuji(null, '하비에 이르니 여포가 몸소 기병을 이끌고 맞섰다. 크게 깨뜨리고 날랜 장수 성렴을 사로잡았다.')] },
+    { turn: 1, talk: [wuji(null, '하비에 이르니 여포가 몸소 기병을 이끌고 맞섰다. 여포 휘하에는 날랜 장수 성렴이 있었다.')] },
     { turn: 4, effects: [come('lvbu', 'cavalry-4', 'infantry-1')], talk: [adapted('lvbu', '관동의 쥐새끼들이 떼로 몰려왔구나!'), guideBy('caocao')('여포는 하나다. 기병이 돌아 나올 길을 먼저 막아라.')] },
     { turn: 6, talk: [wuji(null, '성 아래까지 쫓아가자 여포가 두려워 항복하려 했다. 진궁 등이 그 뜻을 막고 다시 싸우자고 권했다.')] },
   ],

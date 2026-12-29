@@ -1,4 +1,4 @@
-import { adapted, note, record } from '../lines.js';
+import { adapted, disputed, note, record } from '../lines.js';
 
 // 갈리아의 여덟 해. 『갈리아 원정기』 1~8권을 바탕으로 플루타르코스를 보탰다. 이긴 쪽 장군이 직접 쓴 책이라, 숫자와 까닭은 그의 말이다.
 const book = (number) => (by, text, more) => record(`갈리아 원정기 ${number}권`, by, text, more);
@@ -17,12 +17,17 @@ export const helvetii = [
   one(null, '기원전 58년, 산과 강에 갇혀 살던 헬베티족이 성 열둘과 마을 사백을 스스로 불태웠다. 돌아올 희망을 없애고 온 부족이 서쪽으로 떠나려는 것이었다.', { scene: 'burningCity' }),
   adapted('labienus', '수레가 끝이 없습니다. 여자와 아이까지 모두 나섰답니다. 우리 속주를 지나가게 해 달라고 합니다.'),
   one(null, '카이사르는 날짜를 정해 다시 오라고 미루고, 그 사이 레만호수에서 쥐라산까지 열아홉 마일의 벽을 쌓았다. 그리고 길을 내줄 수 없다고 답했다.', { scene: 'romanCamp' }),
-  one(null, '헬베티족은 다른 길로 돌아 아이두이의 땅에 들어섰다. 아이두이의 디비키아쿠스가 카이사르에게 도움을 청했다.'),
+];
+
+export const allies = [
+  one(null, '헬베티족은 다른 길로 돌아 아이두이의 땅에 들어섰다. 아이두이의 디비키아쿠스가 카이사르에게 도움을 청했다.', { scene: 'gaulTown' }),
   adapted('diviciacus', '밭이 짓밟히고 아이들이 끌려갑니다. 로마는 우리를 벗이라 부르지 않았습니까?'),
+  adapted('caesar', '벗이라 불렀지. 자네가 우리에게 불리한 소식을 들고 올 때도 기억해야 하는 말이군.'),
 ];
 
 export const divico = [
   one(null, '카이사르는 하루 만에 다리를 놓아 강을 건넜다. 이십 일이나 걸려 건넌 헬베티족은 놀라 사신을 보냈다. 우두머리는 옛날 카시우스의 군대를 꺾은 늙은 디비코였다.', { scene: 'romanTent' }),
+  disputed('갈리아 전기 1권 12장 · 플루타르코스 카이사르전 18장', null, '아라르강 싸움을 누가 이끌었을까? 카이사르 자신의 서술과 달리 플루타르코스는 라비에누스의 전공으로 전한다.'),
   one('divico', '평화를 원한다면 당신이 정해 주는 땅에 살겠소. 전쟁을 원한다면 옛날 로마군이 겪은 일을 떠올리시오. 우리는 꾀가 아니라 용기로 싸우라고 배웠소.'),
   one('caesar', '잊지 않았기에 망설이지 않는 것이오. 볼모를 내놓고 빼앗은 것을 갚으면 평화를 맺겠소.'),
   one('divico', '헬베티는 조상 때부터 볼모를 받을 뿐 주지 않소. 그 일은 로마 사람들이 증인이오.'),
@@ -32,6 +37,7 @@ export const divico = [
       { text: '곧바로 뒤쫓을 준비를 시킨다', reply: [adapted('labienus', '기병 사천이 준비되었습니다. 저들도 내일 새벽에 떠날 겁니다.')] },
     ],
   }),
+  adapted(null, '디비코는 지팡이를 들어 방금 건넌 강 너머를 가리켰다. 수레들이 다시 움직이기 시작했다.'),
 ];
 
 export const census = [
@@ -80,6 +86,7 @@ export const honour = [
       { text: '“자네가 버텨 주어 살았네.”', reply: [adapted('baculus', '……그 말씀이면 상처가 다 아뭅니다.')] },
     ],
   }),
+  adapted(null, '한 군사가 돌아온 방패를 뒤집어 손잡이 밑에 새긴 자기 이름을 보여 주었다.'),
 ];
 
 export const thanksgiving = [
@@ -137,7 +144,7 @@ export const dumnorix = [
 ];
 
 export const paint = [
-  five(null, '브리타니아 사람은 모두 대청으로 몸을 푸르게 물들여 싸움터에서 더 무섭게 보인다. 머리카락을 길게 기르고, 윗입술의 수염만 남긴다.', { scene: 'britain' }),
+  five(null, '카이사르는 브리타니아 사람들이 모두 대청으로 몸을 푸르게 물들여 싸움터에서 더 무섭게 보인다고 썼다. 머리카락은 길게 기르고 윗입술의 수염만 남긴다는 말도 덧붙였다.', { scene: 'britain' }),
   five(null, '카시벨라우누스는 군대를 흩고 전차 사천만 남겨, 숲에서 로마군을 지켜보다가 곡식을 구하러 나온 군사를 덮쳤다.', { scene: 'druidWood' }),
   adapted('mandubracius', '숲과 늪이 저 사람의 성벽입니다. 그래도 들어가는 길은 있습니다. 제가 어릴 때 소를 몰던 길이지요.', {
     choices: [
@@ -145,6 +152,7 @@ export const paint = [
       { text: '“반대쪽에도 길이 있는가?”', reply: [adapted('mandubracius', '하나 있습니다. 두 쪽에서 들어가면 빠져나갈 곳이 없습니다.')] },
     ],
   }),
+  adapted(null, '안개가 깔리자 길을 안내하던 만두브라키우스가 말에서 내렸다.'),
 ];
 
 export const letter = [
@@ -217,7 +225,7 @@ export const lutetia = [
 ];
 
 export const lines = [
-  seven(null, '기병을 잃은 베르킨게토릭스는 산꼭대기의 성 알레시아로 들어갔다. 카이사르는 성을 빙 둘러 열한 마일의 벽을 쌓기 시작했다.', { scene: 'alesia' }),
+  seven(null, '알레시아 아래에서 기병을 잃은 베르킨게토릭스는 성을 의지해 버텼다. 카이사르는 성 둘레를 열한 마일의 벽으로 두르려 했다.', { scene: 'alesia' }),
   seven(null, '벽이 다 닫히기 전, 베르킨게토릭스는 기병을 밤중에 내보냈다. 저마다 고향으로 가서 무기를 들 수 있는 사람을 모두 데려오라는 것이었다. 곡식은 서른 날 치였다.'),
   adapted('mamurra', '안쪽을 보는 벽을 다 쌓았습니다. 그런데 바깥에서 구원군이 오면 우리가 갇힙니다.', {
     choices: [
@@ -230,7 +238,7 @@ export const lines = [
 ];
 
 export const lastDay = [
-  seven(null, '마침내 구원군이 닿았다. 보병 이십오만, 기병 팔천이라고 적혀 있다. 성안의 사람들은 산을 메운 군대를 보고 서로 얼싸안았다.', { scene: 'alesia' }),
+  seven(null, '처음 구원군이 왔을 때 성안의 사람들은 산을 메운 군대를 보고 서로 얼싸안았다. 보병 이십오만, 기병 팔천이라고 카이사르는 적었다.', { scene: 'alesia' }),
   seven(null, '두 번의 싸움이 막힌 뒤, 갈리아 사람들은 북쪽 언덕의 진영이 불리한 비탈에 있는 것을 알아냈다. 베르카시벨라우누스가 육만을 이끌고 밤새 그 뒤로 돌아갔다.'),
   adapted('vercassivellaunus', '한낮에 친다. 그때 사촌도 성에서 나올 것이다. 우리 둘이 저 벽 위에서 만나자.', { scene: 'mountainPass' }),
   adapted('antistius', '장군, 붉은 망토는 벗으시지요. 적이 모두 장군만 노릴 겁니다.', { scene: 'romanTent' }),
@@ -265,6 +273,7 @@ export const spring = [
       { text: '활을 강가로 옮긴다', reply: [adapted('caninius', '강은 막혔습니다. 이제 샘만 남았습니다.')] },
     ],
   }),
+  adapted(null, '벼랑 아래 웅크린 병사 한 사람이 젖은 돌에 귀를 바짝 댔다.'),
 ];
 
 export const hands = [

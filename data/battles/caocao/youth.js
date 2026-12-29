@@ -332,7 +332,7 @@ export const taishou = {
   lose: fall('caocao'),
   bonus: within(10),
   turns: [
-    { turn: 1, talk: [wuji(null, '원술은 봉구로 물러났다. 조조가 에워싸기 전에 양읍으로 달아나자, 태수까지 쫓아가 도랑을 터서 성에 물을 댔다.')] },
+    { turn: 1, talk: [wuji(null, '원술이 양읍으로 달아나자 조조는 태수성까지 뒤쫓았다. 성곽 바깥으로 도랑이 흘렀다.')] },
     { turn: 3, effects: [startle('warlord'), weaken(0.9, 'spear-1', 'infantry-1', 'infantry-2')], talk: [adapted('caocao', '물길을 열어라!'), guideBy('caocao')('성안이 어지러워졌다. 지금 문을 밀고 들어간다.')] },
     { turn: 5, effects: [come('yuanshu', 'spear-2', 'archer-3')], talk: [wuji(null, '원술은 영릉으로 달아나고, 조조가 또 쫓자 구강으로 달아났다.')] },
   ],

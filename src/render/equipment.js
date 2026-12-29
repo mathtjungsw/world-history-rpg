@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  genghis:'frontier', alexander:'frontier', caesar:'frontier', yiseonggye:'frontier', caocao:'frontier',
   liubang:'frontier', xiangyu:'frontier', hannibal:'frontier', yisunsin:'frontier',
   shivaji:'frontier', williamI:'frontier', subutai:'frontier', jangbogo:'frontier', shaka:'frontier',
   zhouyu:'frontier', yeon:'frontier', guiscard:'frontier', sunce:'frontier', basilII:'frontier',
@@ -79,7 +80,7 @@ function tradition(book,step,unit,own) {
 function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
-    if(book==='hannibal'||book==='yisunsin'){
+    if(['hannibal','yisunsin','alexander','caesar'].includes(book)){
       if(type==='strategist')return 'commandShip';
       if(type==='healer')return 'aidShip';
       return ['trireme','quinquereme','panok','turtle','seki','atake'].includes(type)?type:null;
@@ -99,7 +100,7 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
-  if(['naresuan','pyrrhus','nader','hannibal'].includes(book) && type==='elephant')return 'elephant';
+  if(['naresuan','pyrrhus','nader','hannibal','alexander','genghis','caesar'].includes(book) && type==='elephant')return 'elephant';
   if(type==='healer'||type==='strategist'||type==='chariot')return type;
   if(type==='cannon')return officer==='mercerC'?'horseGun':'fieldGun';
   if(type==='horsearcher')return 'bow';
@@ -118,6 +119,11 @@ function arm(book,step,u,group,own,hero) {
       if(u.corps==='rocket')return 'rocket';
       if(!own && side==='wa')return 'musket';
     }
+    if(book==='alexander'||book==='caesar'){
+      if(u.corps==='javelin'||/투창/.test(u.name))return 'javelin';
+      if(!own && /투석병|돌팔매/.test(u.name))return 'sling';
+    }
+    if(book==='caocao' && !own && (u.corps==='cross'||(!hero && ['ye','hanshui'].includes(step))))return 'cross';
     if(book==='hannibal' && !own){
       if(/투창|벨리테스/.test(u.name))return 'javelin';
       if(/돌팔매/.test(u.name))return 'sling';
@@ -154,6 +160,7 @@ function arm(book,step,u,group,own,hero) {
     if(type==='spear' && ['peterI','charlesXII'].includes(book))return 'pike';
     return 'bayonet';
   }
+  if(book==='alexander' && own && type==='spear')return 'pike';
   if(book==='shaka' && (type==='infantry'||type==='spear'))return 'spear';
   if(book==='themistocles' && (type==='spear'||(own && type==='infantry')))return 'spear';
   if(book==='leonidas' && own && (type==='infantry'||type==='spear'))return step==='leLast'?'sword':'spear';
@@ -167,7 +174,10 @@ function arm(book,step,u,group,own,hero) {
 export function equipment(campaign,step,u,own){
   const hero=kits.get(u.officer);
   // 조운 편의 고정 동료는 아직 개별 장비표가 없어도 같은 시대의 장비를 쓴다.
-  const companion=(campaign==='liubang' && own || campaign==='xiangyu' && !own) && u.officer==='hanxin' ||
+  const companion=campaign==='alexander' && u.officer==='seleukos' ||
+    campaign==='caesar' && !own && u.officer==='vercingetorix' ||
+    campaign==='caocao' && ['liubei','guanyu'].includes(u.officer) ||
+    (campaign==='liubang' && own || campaign==='xiangyu' && !own) && u.officer==='hanxin' ||
     campaign==='hannibal' && !own && u.officer==='scipio' ||
     campaign==='lijingTang' && own && u.officer==='lishimin' ||
     campaign==='zhangfei' && own && ['liubei','zhaoyun','guanyu','zhugeliang'].includes(u.officer) ||
@@ -182,11 +192,16 @@ export function equipment(campaign,step,u,own){
   const nation=u.officer==='zieten'?'prussia':u.side;
   const napoleonic=lineBattles.has(book);
   const label=book==='xiangyu' && u.officer==='xiangyu' && weapon==='horse' ? '항우의 극' :
+    book==='alexander' && weapon==='pike' ? '마케도니아의 장창' :
+    book==='caesar' && u.corps==='legion' ? '군단병의 검과 방패' :
     book==='tecumseh' && weapon==='musket' ? '장총' :
     group==='frontier' && weapon==='musket' ? '화승식 조총' :
     group==='frontier' && u.type==='horsearcher' ? '말 위에서 쏘는 활' :
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
-  return {book,group,weapon,nation,napoleonic,label,effect:effects[weapon],
+  // 호표기 돌격과 랑가로스의 투창은 전용 병종이 정한 효과를 살린다.
+  const effect=book==='caocao' && u.corps==='tiger' ? 'rush' :
+    book==='alexander' && u.corps==='javelin' ? 'thrust' : effects[weapon];
+  return {book,group,weapon,nation,napoleonic,label,effect,
     ...(weapon==='cog' && {flagship:u.officer===book}),
     ...(group==='frontier' && {chapter:step})};
 }

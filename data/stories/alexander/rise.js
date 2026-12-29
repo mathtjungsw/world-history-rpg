@@ -64,6 +64,7 @@ export const wedding = [
       { text: '말없이 말을 달린다', reply: [adapted('hephaistion', '부케팔로스가 지치겠다. 천천히 가자. 나도 같이 갈게.')] },
     ],
   }),
+  adapted(null, '왕자가 다시 앉은 식탁에서 누구도 그날의 축배 이야기를 꺼내지 않았다.'),
 ];
 
 export const crown = [
@@ -99,8 +100,7 @@ export const sky = [
   arrian('alexander', '너희가 세상에서 가장 두려워하는 것이 무엇이냐?'),
   arrian(null, '왕은 제 이름을 대리라 여겼다. 켈트 사람들은 이렇게 대답했다. “하늘이 우리 위로 무너져 내릴까 두렵소.”'),
   arrian('alexander', '켈트 사람들은 허풍쟁이로구나.'),
-  arrian(null, '그때 이리리아의 클레이토스와 타울란티오이의 왕 글라우키아스가 들고일어나 펠리온을 빼앗았다는 소식이 왔다. 왕은 두 군대 사이에 갇혔다가, 창을 든 병사들의 소리 없는 제식으로 적을 놀라게 하고 강을 건너 빠져나왔다.', { scene: 'mountainPass' }),
-  arrian(null, '사흘째 되는 날, 적이 보초도 세우지 않고 흩어져 잔다는 보고가 들어왔다.'),
+  arrian(null, '그때 이리리아의 클레이토스와 타울란티오이의 왕 글라우키아스가 들고일어나 펠리온을 빼앗았다는 소식이 왔다. 왕이 성을 되찾으러 서둘러 가는 사이, 글라우키아스도 군사를 이끌고 다가왔다.', { scene: 'mountainPass' }),
 ];
 
 export const rumor = [
@@ -115,6 +115,7 @@ export const rumor = [
       { text: '항복하면 용서하겠다고 외치게 한다', reply: [adapted('phoinix', '자유로워지고 싶은 자는 모두 우리에게 오라! 이것이 테바이의 답이다!')] },
     ],
   }),
+  adapted(null, '방패에 꽂힌 화살이 아직 떨렸다. 성 밖에서 기다리던 병사들이 투구를 고쳐 썼다.'),
 ];
 
 export const timokleia = [
@@ -128,6 +129,7 @@ export const timokleia = [
 ];
 
 export const sunlight = [
+  adapted(null, '바다를 건너기 전, 왕은 일찍이 코린토스에서 만난 한 사람을 떠올렸다.', { scene: 'greekCity' }),
   plut(null, '그리스의 대표들이 코린토스에 모여 알렉산드로스를 페르시아 원정의 총사령관으로 뽑았다. 정치가와 철학자가 축하하러 몰려왔지만, 디오게네스만은 오지 않았다.', { scene: 'greekCity' }),
   plut(null, '왕이 직접 찾아가니, 그는 햇볕 아래 누워 있었다. 많은 사람이 몰려오자 조금 몸을 일으켜 왕을 바라보았다.'),
   plut('alexander', '바라는 것이 있으면 말해 보시오.'),

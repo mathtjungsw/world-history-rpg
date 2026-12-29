@@ -1,3 +1,4 @@
+import { twentyFifthLives } from './group25.js';
 import { twentyFourthLives } from './group24.js';
 import { twentyThirdLives } from './group23.js';
 import { twentySecondLives } from './group22.js';
@@ -147,4 +148,5 @@ export const lives = {
     sources:[sinSources.border,sinSources.chungju,sinSources.study]
   },
   ...twentyFourthLives,
+  ...twentyFifthLives,
 };

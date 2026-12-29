@@ -1,4 +1,4 @@
-import { adapted, record, results } from '../lines.js';
+import { adapted, disputed, oral, record, results } from '../lines.js';
 
 const secret = (by, text, more) => record('원조비사', by, text, more);
 const chucai = (by, text, more) => record('원사 야율초재전', by, text, more);
@@ -46,10 +46,11 @@ export const greatKhan = [
       { text: '아버지도 보고 계실까요?', reply: [adapted('hoelun', '흰 매의 꿈이 맞았다고 웃고 있겠지.')] },
     ],
   }),
+  adapted(null, '새로 임명된 천호장들이 하나씩 불려 나왔다. 호엘룬이 살려 낸 집안은 이제 셀 수 없이 많은 집의 운명을 맡았다.'),
 ];
 
 export const goldenBuddha = [
-  record('원사', null, '초원의 남쪽에는 사막을 낀 불교의 나라 서하가 있었다. 칭기즈 칸은 원수를 숨겨 주었다는 까닭으로 몇 차례 군사를 냈고, 1209년에는 스스로 나섰다.', { scene: 'mongolCamp' }),
+  record('원사', null, '초원의 남쪽에는 사막을 낀 불교의 나라 서하가 있었다. 1207년 가을, 칭기즈 칸은 다시 서하로 향했다.', { scene: 'mongolCamp' }),
   adapted('khubilai', '저들은 성을 쌓고 물길을 내어 삽니다. 말 위에서 밥을 먹는 우리와는 싸우는 법이 다를 겁니다.'),
   adapted(null, '모래바람 너머로 높은 산줄기가 보인다. 그 너머가 서하의 도읍이다.', {
     choices: [
@@ -57,30 +58,33 @@ export const goldenBuddha = [
       { text: '먼저 물과 풀이 있는 곳을 찾아라', reply: [adapted('dodai', '우물 자리를 모래 위에 그려 두었습니다. 하루 거리마다 하나씩 있습니다.')] },
     ],
   }),
+  adapted(null, '먼저 돌아온 정찰병이 모래 위에 손가락으로 우물과 성문을 그렸다.'),
 ];
 
 export const wildFox = [
-  record('원사', null, '서하의 도읍 앞에서 칭기즈 칸은 강물을 끌어들여 성을 물에 잠기게 하려 했다. 그러나 둑이 터져 오히려 몽골군의 진영이 물에 잠겼다. 서하 임금은 딸을 보내 화해했다.', { scene: 'greatRiver' }),
+  record('원사', null, '물이 빠진 뒤에도 서하의 도읍은 버텼다. 서하 임금은 딸을 보내 화해를 청했다. 칭기즈 칸의 군대는 성을 남겨 두고 돌아갔다.', { scene: 'greatRiver' }),
   record('원사', null, '1211년, 칭기즈 칸은 대군을 이끌고 남쪽의 금나라로 향했다. 금나라는 오래전 몽골의 칸 암바가이를 붙잡아 죽인 원수였다.', { scene: 'mongolCamp' }),
   record('원사 목화려전', null, '금나라는 야호령 북쪽에 군사를 늘어세우고 사십만이라고 일컬었다.', { scene: 'greatWall' }),
   adapted('jebe', '사십만이라. 화살을 넉넉히 챙겨야겠습니다.'),
 ];
 
 export const arrowWound = [
-  record('원사', null, '이듬해 가을 칭기즈 칸은 금나라의 서경을 에워쌌다가 날아온 화살에 맞아 군사를 돌렸다.', { scene: 'mongolCamp' }),
+  record('원사', null, '1212년 가을, 서경 성 아래에서 화살을 맞은 칭기즈 칸은 포위를 풀고 군사를 돌렸다.', { scene: 'mongolCamp' }),
   record('원사', null, '1213년, 상처가 나은 그는 다시 남쪽으로 내려왔다. 큰 군대가 장성을 넘어 선덕과 덕흥으로 나아갔다.', { scene: 'greatWall' }),
   adapted('boorchu', '칸께서도 이제 앞줄은 젊은이들에게 맡기시지요.'),
   adapted('genghis', '앞에 서지 않는 칸을 누가 따르겠느냐? 다만 방패는 조금 더 큰 것으로 바꾸마.'),
 ];
 
 export const ironGate = [
+  disputed('원조비사·원사', null, '『원조비사』는 제베의 거용관 싸움을 금나라를 처음 치던 해에 놓았다. 이 장면은 『원사』의 1213년 회래 전투에 이어 그린다.', { scene: 'greatWall' }),
   adapted('tolui', '아버지, 저 성벽 좀 보십시오. 산등성이를 따라 끝이 보이지 않습니다. 말을 탄 채로는 넘을 수 없겠습니다.', { scene: 'greatWall' }),
   record('원사 찰팔아화자전', null, '금나라는 거용관을 굳게 믿었다. 쇳물을 부어 관문을 막고, 쇠 마름을 백 리 넘게 깔아 놓고, 날랜 군사에게 지키게 했다.'),
   adapted('jebe', '성은 움직이지 않지만 사람은 움직입니다. 저에게 맡겨 주십시오. 저들이 제 발로 걸어 나오게 하겠습니다.'),
 ];
 
 export const longBeard = [
-  secret(null, '거용관이 무너졌다. 쓰러진 군사가 썩은 나무처럼 쌓였다고 『원조비사』는 적었다. 금나라는 공주와 비단을 보내 화해를 청하고, 이듬해 도읍을 남쪽으로 옮겼다.', { scene: 'greatWall' }),
+  secret(null, '거용관이 무너졌다. 쓰러진 군사가 썩은 나무처럼 쌓였다고 『원조비사』는 적었다.', { scene: 'greatWall' }),
+  record('원사', null, '1214년 금나라는 공주와 비단을 보내 화해를 청했다. 몽골군이 물러가자 같은 해에 황제는 남쪽의 변경(지금의 카이펑)으로 도읍을 옮겼다.', { scene: 'greatWall' }),
   record('원사', null, '1215년, 금나라의 중도가 함락되었다. 지금의 베이징이다. 전쟁으로 북쪽의 수많은 고을이 불타고, 백성들이 목숨과 집을 잃었다.', { scene: 'palace' }),
   chucai(null, '칭기즈 칸은 중도에서 야율초재라는 사람의 이름을 듣고 불러들였다. 키가 여덟 자에 수염이 아름답고 목소리가 우렁찼다. 그는 금나라에 망한 요나라 왕실의 후손이었다.', { scene: 'ger' }),
   chucai('genghis', '요와 금은 대대로 원수이니, 내가 그대를 위해 원수를 갚아 주었다.'),
@@ -93,6 +97,7 @@ export const longBeard = [
       { text: '별을 볼 줄 아느냐고 묻는다', reply: [adapted('chucai', '하늘을 읽는 일은 조금 압니다. 사람을 살피는 일은 더 배워야 하지요.')] },
     ],
   }),
+  adapted(null, '야율초재는 그날 들은 고을 이름들을 종이에 적어 소매 안에 넣었다.'),
 ];
 
 export const heirs = [
@@ -155,9 +160,9 @@ export const unicorn = [
       { text: '조금은 아쉽다', reply: [adapted('chucai', '누구나 아쉽지요. 그러니 남은 날을 어떻게 쓸지가 중요합니다.')] },
     ],
   }),
-  chucai(null, '1224년, 칭기즈 칸이 인도 가까이 이르렀을 때였다. 뿔이 하나이고 사슴처럼 생긴 푸른 짐승이 나타나 사람의 말로 “너희 임금은 어서 돌아가라” 하고 말했다고 한다.', { scene: 'indus' }),
-  chucai('chucai', '이것은 각단이라는 짐승입니다. 살리는 것을 좋아하고 죽이는 것을 싫어합니다. 하늘이 폐하께 백성의 목숨을 아끼라고 보낸 것입니다.'),
-  chucai(null, '칭기즈 칸은 그날로 군사를 돌렸다. 일곱 해 만에 그는 고향의 검은 숲으로 돌아왔다.', { scene: 'steppe' }),
+  oral('원사 야율초재전의 각단 이야기', null, '1224년, 칭기즈 칸이 인도 가까이 이르렀을 때였다. 뿔이 하나이고 사슴처럼 생긴 푸른 짐승이 나타나 사람의 말로 “너희 임금은 어서 돌아가라” 하고 말했다고 한다.', { scene: 'indus' }),
+  oral('원사 야율초재전의 각단 이야기', 'chucai', '이것은 각단이라는 짐승입니다. 살리는 것을 좋아하고 죽이는 것을 싫어합니다. 하늘이 폐하께 백성의 목숨을 아끼라고 보낸 것입니다.'),
+  oral('원사 야율초재전의 각단 이야기', null, '이 말을 듣고 칸이 바로 군사를 돌렸다고 전한다.', { scene: 'steppe' }),
 ];
 
 export const lastRide = [
@@ -171,6 +176,7 @@ export const lastRide = [
       { text: '벗이 있어서 여기까지 왔네', reply: [adapted('boorchu', '저야말로 그날 말젖을 짜고 있기를 잘했습니다.')] },
     ],
   }),
+  adapted(null, '말에 오를 때 칸이 잠깐 안장에 몸을 기댔다. 보오르추가 아무 말 없이 고삐를 잡아 주었다.'),
 ];
 
 export const farewell = [

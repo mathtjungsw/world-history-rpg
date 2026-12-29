@@ -1,3 +1,5 @@
+import { mission, prepareMissions } from './campaigns/group25-missions.js';
+import { record, adapted } from './stories/lines.js';
 import { at } from './battles/army.js';
 import { baima, cangting, guanduSiege, wuchao, xiaopei, xiapiGuan, yanjin, yuanCamp } from './battles/caocao/guandu.js';
 import { bailang, fushui, huguan, liyang, maocheng, nanpi, ye, zhuojun } from './battles/caocao/hebei.js';
@@ -28,18 +30,53 @@ export const steps = [
   { id: 'neihuang', name: '내황의 흉노 기병', battle: at(neihuang, 10, 4.5) },
   { id: 'shouzhang', name: '수장의 청주 황건', battle: at(shouzhang, 11, 9.25, 'caoren yuejin renjun shihuan caohong xiahoudun xiahouyuan caochun') },
   { id: 'woodman', name: '나무로 깎은 사람', lines: woodman },
+  ...mission("ccTogether", "원소와 나란히", "kuangting", "plain", "pair", "공손찬 쪽 연합군", "연합군 지휘대", [
+    record('삼국지 무제기', null, "원술이 형 원소와 틀어져 공손찬에게 손을 내밀었다. 유비는 고당에, 단경은 평원에, 도겸은 발간에 군사를 두었다. 그 압력을 받는 원소에게 조조가 합류했다.", { scene: 'camp' }),
+    adapted('caoren', "원본초의 군사와 섞이면 누가 누구에게 명령을 내립니까?"),
+    adapted('caocao', "그자가 내 군사까지 부리려 하면 어릴 적 별명으로 불러 주마. 우리 깃발은 자네가 지켜."),
+  ], "세 진영에서 모인 적의 앞줄과 지휘대를 갈라놓아라."),
   { id: 'kuangting', name: '광정의 원술', battle: at(kuangting, 13, 10.75) },
+  ...mission("ccFeng", "봉구에 남은 틈", "taishou", "fort", "hold", "원술군", "봉구 수비대", [
+    record('삼국지 무제기', null, "광정에서 물러난 원술이 봉구에 들어갔다. 넓게 벌어진 조조군의 양끝은 아직 서로 닿지 않았다.", { scene: 'siege' }),
+    adapted('xiahoudun', "성문 앞에 사람을 다 쏟아부으면 뒤편 길이 빕니다."),
+    adapted('caocao', "두 곳을 다 지키겠다면 어느 쪽에서 적이 나오는지부터 보게. 횃불을 하나씩만 세워."),
+  ], "포위할 군사가 오는 동안 성 밖의 진을 지켜라."),
   { id: 'taishou', name: '물에 잠긴 태수성', battle: at(taishou, 15, 17.25) },
   { id: 'father', name: '서주로 가는 길', lines: father },
   { id: 'pengchengTao', name: '팽성의 도겸', battle: at(pengchengTao, 17, 17) },
+  ...mission("ccTan", "담현성에 닿은 추격대", "pengchengTao", "fort", "hold", "도겸군", "담현 수비대", [
+    record('후한서 도겸전', null, "『후한서』 도겸전에서는 팽성 일대에서 물러난 도겸이 담현에 들어가 버틴다. 들에서 길게 늘어선 군사들이 성 밑에서 다시 모인다.", { scene: 'siege' }),
+    adapted('caohong', "쫓아온 말부터 물을 먹일까요. 뒤에 오는 부대가 자꾸 쳐집니다."),
+    adapted('caocao', "걸어온 자들부터 먹이게. 말은 담장을 타고 넘지 못할 테니."),
+  ], "담현성 앞에 흩어진 부대가 다시 모일 때까지 버텨라."),
+  ...mission("ccSouth", "서주 남쪽의 세 고을", "pengchengTao", "river", "strike", "서주 수비군", "길목의 수비대", [
+    record('후한서 도겸전', null, "담현을 떠난 조조는 취려와 수릉, 하구로 향했다. 동탁의 난을 피해 관중에서 온 사람들도 이 지방에 살고 있었다. 여기서는 세 고을로 가는 길을 한 전장에 담았다.", { scene: 'river' }),
+    adapted('caoren', "저 짐짝에 서쪽 고을 이름이 쓰여 있습니다. 이쪽 사람들이 아닌 듯합니다."),
+    adapted('caocao', "이제는 우리를 보고 짐을 꾸리는군. 길을 지키는 부대가 어디에 섰는지 보게."),
+  ], "나루를 막은 수비대를 제압하라."),
   { id: 'tandong', name: '담현의 유비', battle: at(tandong, 19, 16.5) },
+  ...mission("ccXiang", "양분의 닫힌 문", "tandong", "fort", "strike", "서주 수비군", "양분 수비대", [
+    record('삼국지 무제기', null, "두 번째 서주 원정이다. 담현 동쪽에서 조표와 유비의 군대를 물리친 조조가 양분으로 나아갔다. 길 위에는 지난해에 이곳을 떠나지 못한 사람들도 남아 있었다.", { scene: 'siege' }),
+    adapted('yujin', "우리가 접근하자 바깥집 사람들이 성으로 몰려듭니다."),
+    adapted('caocao', "뒤에 남은 사람이 원하는 건 무엇이겠나."),
+  ], "양분 수비대가 버티는 성문을 돌파하라."),
   { id: 'threeCities', name: '남은 세 성', lines: threeCities },
   { id: 'biedun', name: '다섯 걸음의 전위', battle: at(biedun, 22, 20.5) },
   { id: 'puyang', name: '불타는 복양성', battle: at(puyang, 23, 22.25, 'xiahouyuan yuejin manchong renjun caoren yujin caohong') },
+  ...mission("ccPu", "왼손에 감은 천", "puyang", "fort", "hold", "여포군", "복양 수비대", [
+    record('삼국지 무제기', null, "조조가 왼손을 데고 말에서 떨어지자 사마 누이(樓異)가 부축해 말에 태웠다. 장수들은 한동안 조조의 생사조차 알지 못했다. 조조는 공성 도구를 서둘러 마련하라고 재촉했다.", { scene: 'siege' }),
+    adapted('dianwei', "손에 감은 천을 새로 갈아야 합니다. 장수들을 대신 불러 오겠습니다."),
+    adapted('caocao', "천은 나중에 갈아도 된다. 내가 걸어서 저자들 앞으로 가야 소문이 멎어."),
+  ], "공격을 다시 시작할 때까지 성 밖에 진을 지켜라."),
   { id: 'locusts', name: '메뚜기와 원소의 편지', lines: locusts },
   { id: 'dingtao', name: '정도의 봄', battle: at(dingtao, 24, 21.5) },
   { id: 'juye', name: '거야의 설란과 이봉', battle: at(juye, 25, 22, 'dianwei yujin xiahouyuan chengyu caoren yuejin renjun') },
   { id: 'dike', name: '보리 거두는 날의 매복', battle: at(dike, 26, 21.5) },
+  ...mission("ccDing", "다시 마주한 정도 남성", "dingtao", "fort", "strike", "여포군", "정도 수비대", [
+    record('삼국지 무제기', null, "여포는 밤을 틈타 떠났다. 조조가 군사를 돌려 정도로 향했다. 봄에 남쪽 성을 끝내 빼앗지 못한 곳이다.", { scene: 'siege' }),
+    adapted('caoren', "지난번에 사다리가 닿지 않던 곳이 보입니다. 성에 덧쌓은 자국도 그대로입니다."),
+    adapted('caocao', "그때 저 위에서 우리를 내려다보던 자들은 남았을까. 여포가 떠난 걸 알려라."),
+  ], "지난봄에 지나친 성문으로 나아가 방어대를 꺾어라."),
   { id: 'yongqiu', name: '옹구 포위전', battle: at(yongqiu, 27, 27) },
   { id: 'banliang', name: '판량의 밤', battle: at(banliang, 28, 26.75, 'dianwei lidian renjun chengyu caoren yuejin xiahouyuan manchong') },
   { id: 'emperor', name: '천자를 허로', lines: emperor },
@@ -49,21 +86,51 @@ export const steps = [
   { id: 'wuyin', name: '무음으로 물러나는 길', battle: at(wuyin, 33, 31.5, 'caoren xiahouyuan yuejin renjun manchong lidian caohong') },
   { id: 'qiyang', name: '원술의 네 장수', battle: at(qiyang, 34, 29.75) },
   { id: 'huyang', name: '호양의 등제', battle: at(huyang, 35, 30.5) },
+  ...mission("ccWu", "무음으로 돌아온 겨울", "huyang", "grove", "pair", "남양 수비군", "무음 방어대", [
+    record('삼국지 무제기', null, "같은 해 정월에 조조는 이 길을 거꾸로 달려왔다. 완성에서 장수의 습격을 받고 간신히 빠져나오던 때다. 겨울에는 호양에서 승리를 거둔 뒤 무음을 공격하러 왔다.", { scene: 'camp' }),
+    adapted('yujin', "저 고갯마루입니다. 지난번에는 아군끼리도 서로 칼을 겨눴습니다."),
+    adapted('caocao', "기억하고 있네. 이번에는 뒤에 남을 자에게 먼저 이름을 물어 주게."),
+  ], "무음의 길목과 안쪽 진을 함께 공략하라."),
   { id: 'barley', name: '보리밭과 매실 숲', lines: barley },
+  ...mission("ccRang", "양현에서 끊긴 뒷길", "huyang", "fort", "hold", "장수군", "장수의 수비대", [
+    record('삼국지 무제기', null, "건안 3년 음력 3월, 조조는 장수의 근거지 양현을 포위했다. 두 달 뒤 유표가 장수를 돕기 위해 움직였다. 성을 에워싼 군사의 등 뒤로 길이 좁아졌다.", { scene: 'siege' }),
+    adapted('caoren', "이상합니다. 우리 짐수레가 오기로 한 길에서 다른 깃발이 올라옵니다."),
+    adapted('caocao', "성 쪽으로 향한 방패를 돌리게. 짐을 버리고 달아나면 내일은 무엇을 먹을 텐가."),
+  ], "짐수레를 뒤로 돌릴 때까지 포위 진영이 무너지지 않게 하라."),
   { id: 'anzhong', name: '안중의 땅길', battle: at(anzhong, 36, 33.75, 'guojia yuejin manchong xunyou renjun xuchu xuhuang yujin caoren lidian') },
   { id: 'pursuit', name: '가후의 두 번째 말', lines: pursuit },
   { id: 'pengcheng', name: '팽성 함락', battle: at(pengcheng, 38, 38.5) },
   { id: 'xiapiField', name: '하비성 밖의 여포', battle: at(xiapiField, 41, 38.25, 'xuchu guojia xuhuang yujin yuejin guanyu caoren zhangfei xunyou renjun') },
+  ...mission("ccOut", "하비의 두 번째 출격", "xiapiField", "plain", "strike", "여포군", "하비의 출격대", [
+    record('삼국지 무제기', null, "성렴이 잡힌 뒤 여포는 항복을 생각했다. 진궁 등은 항복을 만류하고 원술에게 원군을 청했다. 하비성에서 다시 문이 열리고 기병이 나왔다.", { scene: 'camp' }),
+    adapted('liubei', "제가 저 성을 가졌을 때도 여포는 문을 열고 들어왔지요."),
+    adapted('caocao', "오늘 저 문을 열게 만든 건 누굴까. 싸우러 나오는 자들 뒤에도 한 사람이 더 있을 걸세."),
+  ], "성을 나선 적 출격대가 속도를 내기 전에 막아라."),
   { id: 'xiapi', name: '물에 잠긴 하비성', battle: at(xiapi, 42, 42.75, 'guanyu zhangfei xuhuang yujin liubei manchong renjun xuchu guojia xunyou caoren yuejin') },
   { id: 'whiteGate', name: '백문루', lines: whiteGate },
+  ...mission("ccShe", "사견의 닫힌 영문", "xiapi", "fort", "hold", "하내 수비군", "사견의 수비대", [
+    record('삼국지 무제기', null, "사환과 조인이 먼저 황하를 건너 원소에게 구원을 청하러 가던 휴고를 격파했다. 이제 조조가 직접 강을 건넜다. 설홍과 무상이 휴고가 떠난 사견을 지키고 있었다.", { scene: 'siege' }),
+    adapted('caoren', "나간 사람들의 소식이 안에 닿지 않았습니다. 저들은 아직 휴고를 기다리는 모양입니다."),
+    adapted('caocao', "안에서 문을 열어 주려 할 때 맞을 사람이 누군지는 알려 주고 싸워야지."),
+  ], "사견 바깥을 둘러싸고 성에서 대답이 올 때까지 지켜라."),
   { id: 'heroes', name: '영웅과 젓가락', lines: heroes },
   { id: 'tenReasons', name: '열 가지 이길 까닭', lines: tenReasons },
   { id: 'xiaopei', name: '소패의 유비', battle: at(xiaopei, 46, 43.75, 'guojia xuchu xunyou lidian xiahouyuan zhangliao xuhuang caoren yuejin renjun') },
   { id: 'xiapiGuan', name: '하비의 관우', battle: at(xiapiGuan, 49, 47.75) },
+  ...mission("ccChang", "다시 돌아선 창희", "xiaopei", "grove", "strike", "창희군", "창희의 본대", [
+    record('삼국지 무제기', null, "유비가 원소에게 가고 하비의 관우도 조조에게 넘어갔다. 그러나 서주의 군사가 전부 복종한 것은 아니었다. 여포가 패한 뒤 조조에게 받아들여졌던 창희가 유비에게 호응했다.", { scene: 'camp' }),
+    adapted('zhangliao', "그 사람은 우리 영문을 드나들었던 터라 안쪽 사정도 잘 압니다."),
+    adapted('caocao', "나도 그 사람이 어떤 길을 좋아하는지 들은 게 있네. 서로 모르는 길로 가 보세."),
+  ], "돌아가는 길을 막은 창희의 본대를 물리쳐라."),
   { id: 'manifesto', name: '두통이 낫는 글', lines: manifesto },
   { id: 'baima', name: '백마의 안량', battle: at(baima, 50, 51.25, 'xuhuang caoren yuejin renjun xuchu xunyou lidian') },
   { id: 'yanjin', name: '연진의 미끼', battle: at(yanjin, 52, 48, 'xuhuang xuchu yuejin lidian guanyu zhangliao caoren') },
   { id: 'treated', name: '쫓지 마라', lines: treated },
+  ...mission("ccDunes", "모래 언덕의 첫 싸움", "guanduSiege", "plain", "hold", "원소군", "원소의 전진 부대", [
+    record('삼국지 무제기', null, "8월, 원소는 모래 언덕에 기대어 동서 수십 리에 걸쳐 진을 이었다. 조조도 진을 나누어 맞섰다. 한쪽에서 깃발을 내려도 다른 끝에서는 보이지 않을 만큼 전선이 길었다.", { scene: 'camp' }),
+    adapted('yujin', "서쪽도 군사를 달라고 하고 동쪽도 군사를 달라고 합니다. 제게 남은 건 여기 있는 사람뿐입니다."),
+    adapted('caocao', "그럼 이쪽은 자네가 지키게. 나머지 둘 중 한 곳에는 내가 가야겠군."),
+  ], "원소의 첫 공세가 지나갈 때까지 나뉜 진이 무너지지 않게 하라."),
   { id: 'guanduSiege', name: '관도의 토산', battle: at(guanduSiege, 53, 50.25, 'xuchu zhangliao xunyou manchong jiaxu renjun caohong xuhuang caoren yuejin lidian') },
   { id: 'barefoot', name: '맨발로 맞은 손님', lines: barefoot },
   { id: 'wuchao', name: '오소의 불길', battle: at(wuchao, 54, 55) },
@@ -72,7 +139,17 @@ export const steps = [
   { id: 'cangting', name: '창정의 원소군', battle: at(cangting, 58, 55.5, 'xuchu zhangliao yuejin yujin renjun zhanghe chengyu xuhuang caoren lidian') },
   { id: 'tomb', name: '교현의 무덤', lines: tomb },
   { id: 'liyang', name: '여양의 두 형제', battle: at(liyang, 60, 58.25, 'xuchu zhangliao xuhuang yuejin chengyu caoren renjun zhanghe guojia xunyou lidian yujin') },
+  ...mission("ccYe", "업성 앞에 솟은 흙산", "maocheng", "fort", "hold", "원상군", "업의 성문 수비대", [
+    record('삼국지 무제기', null, "지난해 조조가 물러간 뒤 원담과 원상이 싸우기 시작했다. 조조는 원담의 구원 요청을 받아들였다. 이듬해 원상이 다시 원담을 치러 나간 사이 조조는 업에 도착해 흙산을 쌓고 땅굴을 팠다.", { scene: 'siege' }),
+    adapted('caohong', "관도에서 원소가 우리를 내려다보던 높이만큼 올라왔습니다."),
+    adapted('caocao', "저 위에 서 있는 이가 우리라는 걸, 오늘은 자네가 먼저 보았군."),
+  ], "흙산과 굴을 만드는 부대를 보호하며 업성 밖을 지켜라."),
   { id: 'maocheng', name: '모성의 양식 길', battle: at(maocheng, 62, 62.75, 'xuchu zhanghe lidian zhangliao xuhuang guojia renjun') },
+  ...mission("ccHandan", "한단을 지키는 저곡", "maocheng", "fort", "strike", "원상군", "저곡의 방어대", [
+    record('삼국지 무제기', null, "조홍이 업을 에워싸는 사이 조조는 모성에서 윤해를 격파했다. 다음 목표는 한단이다. 원상의 장수 저곡이 그곳을 지키고 있었다.", { scene: 'siege' }),
+    adapted('xunyou', "업이 가까워졌다고 군사들이 기뻐합니다. 한단 쪽으로 돌리면 크게 낙심할 텐데요."),
+    adapted('caocao', "곧장 돌아가면 조홍은 다시 저쪽을 살펴야 하지. 오늘 한단을 거치는 까닭을 알리게."),
+  ], "한단 성문을 지키는 방어대를 꺾어라."),
   { id: 'fushui', name: '부수에 진 친 원상', battle: at(fushui, 64, 60.75) },
   { id: 'ye', name: '업성 함락', battle: at(ye, 65, 66.25) },
   { id: 'ruin', name: '원소의 무덤', lines: ruin },
@@ -85,6 +162,11 @@ export const steps = [
   { id: 'elephant', name: '코끼리의 무게', lines: elephant },
   { id: 'changban', name: '당양의 장판', battle: at(changban, 75, 76.5, 'xuchu zhanghe xunyou wenpin xuhuang jiaxu caochun zhangliao yuejin caoxiu wupu') },
   { id: 'shortSong', name: '술을 마주하고 노래하세', lines: shortSong },
+  ...mission("ccRed", "불길이 일기 전", "chibi", "river", "hold", "손유 연합군", "강안의 연합군", [
+    record('삼국지 주유전', null, "『삼국지』 주유전에서 황개가 불을 쓰기 전에도 양쪽은 한 번 맞붙는다. 조조의 군중에는 이미 병이 돌고 있었다. 첫 교전은 강을 낀 진지에서 버티는 임무로 옮겼다.", { scene: 'river' }),
+    adapted('xuchu', "아침마다 배를 미는 사람을 바꿔 달랍니다. 어제 밀던 사람이 오늘은 일어나질 못합니다."),
+    adapted('caocao', "명부를 다오. 열 사람이 한 배에 타도 노를 잡을 수 있는 손은 몇이나 될까."),
+  ], "병든 군사가 강기슭을 벗어날 때까지 진을 지켜라."),
   { id: 'chibi', name: '적벽의 불길', battle: at(chibi, 78, 80.75, 'zhangliao zhanghe xunyou wenpin jiaxu xuhuang caochun yuejin caoxiu wupu') },
   { id: 'huarong', name: '화용도의 진흙길', battle: at(huarong, 79, 77.25, 'xuchu xuhuang xunyou wupu zhanghe caochun yuejin caoxiu') },
   { id: 'fengxiao', name: '봉효가 있었다면', lines: fengxiao },
@@ -93,6 +175,11 @@ export const steps = [
   { id: 'sandcity', name: '위수의 모래성', battle: at(sandcity, 82, 81.5) },
   { id: 'horses', name: '말을 나란히 하고', lines: horses },
   { id: 'weinan', name: '위남의 결전', battle: at(weinan, 84, 80.25, 'xuhuang jiaxu caoren wenpin xunyou wupu zhanghe caoxiu yujin xiahouyuan') },
+  ...mission("ccAn", "안정을 에워싼 군대", "weinan", "fort", "hold", "양추군", "안정 수비대", [
+    record('삼국지 무제기', null, "위남에서 조조와 싸운 장수들의 행선지는 저마다 달랐다. 조조는 장안에서 군대를 돌려 북쪽으로 갔다. 안정을 에워싸고 손에 넣으려 한 것은 양추와 그가 거느린 사람들이었다.", { scene: 'siege' }),
+    adapted('xuchu', "양추의 사람이 나와 묻습니다. 저 성에 새로 보낼 관리가 누구냐고요."),
+    adapted('caocao', "가만있게. 먼저 저들이 누구 말을 가장 잘 듣는지 물어보게."),
+  ], "안정의 포위선을 유지하고 교섭할 시간을 벌어라."),
   { id: 'emptyBox', name: '빈 그릇', lines: emptyBox },
   { id: 'ruxu', name: '유수구의 강서 영채', battle: at(ruxu, 85, 84.25, 'yuejin xunyou lidian jiaxu wupu xuchu zhangliao zhanghe caoxiu xuhuang') },
   { id: 'zhongmou', name: '아들을 낳는다면', lines: zhongmou },
@@ -106,3 +193,4 @@ export const steps = [
   { id: 'stove', name: '화로 위의 자리', lines: stove },
   { id: 'lastWill', name: '낙양의 봄', lines: lastWill },
 ];
+prepareMissions(steps);

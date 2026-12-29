@@ -78,6 +78,7 @@ export const boat = [
       { text: '“나도 마중을 나갈 뻔했네.”', reply: [adapted('antonius', '작은 배로 말입니까? ……소문이 사실이었군요.')] },
     ],
   }),
+  adapted(null, '두 사람은 늦게 도착한 배들에서 병사들이 모두 내릴 때까지 해변에 서 있었다.'),
 ];
 
 export const roots = [
@@ -123,6 +124,7 @@ export const wished = [
       { text: '“벗도 함께 데려오게.”', reply: [adapted('brutus', '그렇다면 카시우스도 용서해 주십시오. 그 사람도 로마를 위해 싸웠을 뿐입니다.')] },
     ],
   }),
+  adapted(null, '브루투스는 군기를 접어 둔 천막 옆에 한동안 머물렀다.'),
 ];
 
 export const pelusium = [
@@ -146,6 +148,7 @@ export const carpet = [
       { text: '“그 자루, 숨은 쉴 수 있었소?”', reply: [adapted('cleopatra', '여왕 노릇보다는 견딜 만했습니다.')] },
     ],
   }),
+  adapted(null, '아폴로도로스가 빈 자루를 접고 물러났다. 남매의 왕위 문제를 다룰 회담이 시작됐다.'),
 ];
 
 export const wells = [
@@ -192,6 +195,7 @@ export const veni = [
       { text: '“다음 전쟁에서 갚으면 되네.”', reply: [adapted('calvinus', '아프리카 말씀이시군요. 준비하겠습니다.')] },
     ],
   }),
+  adapted(null, '칼비누스가 편지를 봉하고 남은 밀랍을 손으로 굴렸다. 세 낱말을 쓰기에는 종이가 꽤 길었다.'),
 ];
 
 export const quirites = [
@@ -242,7 +246,8 @@ export const triumph = [
     ],
   }),
   note('행렬에는 사슬에 묶인 베르킨게토릭스가 있었다. 여섯 해 만에 햇빛을 본 갈리아의 왕은, 개선식이 끝난 뒤 처형되었다.'),
-  plut(null, '백성을 위해 이만 개가 넘는 식탁이 차려졌다. 그 뒤 사람 수를 헤아려 보니 삼십이만이던 것이 십오만으로 줄어 있었다. 내전이 로마에 남긴 자리였다.', { scene: 'forum' }),
+  plut(null, '백성을 위해 이만 개가 넘는 식탁이 차려졌다. 플루타르코스는 명부 속 인원이 삼십이만에서 십오만으로 줄어든 일을 내전의 참상과 연결했다.', { scene: 'forum' }),
+  suet(null, '수에토니우스에 따르면 줄어든 것은 나라에서 곡물을 받는 사람들의 수였다. 그 차이를 모두 내전의 사망자로 셀 수는 없다.'),
 ];
 
 export const calendar = [
@@ -258,9 +263,9 @@ export const calendar = [
 export const sons = [
   spain(null, '아프리카에서 달아난 이들이 폼페이우스의 두 아들과 함께 에스파냐에서 열세 군단을 모았다. 라비에누스도 그곳에 있었다.', { scene: 'greekCity' }),
   suet(null, '카이사르는 스무나흘의 길을 수레로 달리며 「여행」이라는 시를 지었다.', { scene: 'mountainPass' }),
-  spain(null, '맏아들 그나이우스는 울리아를, 동생 섹스투스는 코르두바를 지키고 있었다. 카이사르가 코르두바로 향하자 그나이우스는 울리아의 포위를 풀고 달려왔다.', { scene: 'greatRiver' }),
-  adapted('maximus', '들판으로 내려오지는 않으려 합니다.'),
-  adapted('caesar', '그럼 가장 아끼는 것을 건드려야지. 불을 크게 피워 두고, 오늘 밤 조용히 강을 건너세.'),
+  spain(null, '맏아들 그나이우스는 울리아를 포위했고, 동생 섹스투스는 코르두바를 지키고 있었다. 카이사르가 코르두바로 향하자 그나이우스는 울리아의 포위를 풀고 달려왔다.', { scene: 'greatRiver' }),
+  adapted('maximus', '그나이우스가 오면 우리가 이 강을 건너기는 더 어려워집니다.'),
+  adapted('caesar', '그가 닿기 전에 다리부터 놓게. 강으로 내리막이 있는 곳을 찾아보세.'),
 ];
 
 export const walls = [
@@ -279,17 +284,18 @@ export const forLife = [
       { text: '말없이 자기 망토를 덮어 준다', reply: [adapted('bogud', '적의 장군에게 덮어 주시는 거요?'), adapted('caesar', '벗이었던 시간이 더 길었소.')] },
     ],
   }),
-  plut(null, '카이사르의 마지막 전쟁이었다. 이번 개선식을 로마 사람들은 기뻐하지 않았다. 다른 나라의 왕이 아니라, 로마에서 가장 컸던 사람의 아들들을 무너뜨린 것이었기 때문이다.', { scene: 'triumph' }),
+  adapted('caesar', '어디로들 갔는지 알아보게. 전쟁이 끝난 줄 알고 집으로 돌아가는 사람도 있을 테니.'),
 ];
 
 export const diadem = [
+  plut(null, '카이사르의 마지막 전쟁이었다. 이번 개선식을 로마 사람들은 기뻐하지 않았다. 다른 나라의 왕이 아니라, 로마에서 가장 컸던 사람의 아들들을 무너뜨린 것이었기 때문이다.', { scene: 'triumph' }),
   plut(null, '로마 사람들은 내전에서 숨을 돌리고 싶어 그를 평생의 독재관으로 뽑았다. 끝도, 책임도 없는 자리였다.', { scene: 'senate' }),
   plut('caesar', '내 이름은 왕이 아니라 카이사르요.', { scene: 'forum' }),
   plut(null, '루페르칼리아 축제 날, 안토니우스가 월계수를 감은 왕의 띠를 내밀었다. 몇 사람만 손뼉을 쳤다. 카이사르가 밀어내자 온 광장이 손뼉을 쳤다. 다시 내밀었고, 다시 밀어냈다.'),
   adapted('antonius', '한 번만 더 권해 볼까요?', {
     choices: [
       { text: '“카피톨리움의 신께 가져다 드리게.”', reply: [adapted('antonius', '사람들이 저렇게 기뻐하는 걸 보니, 답은 나온 것 같군요.')] },
-      { text: '말없이 자리에서 일어선다', reply: [adapted('casca', '……세 번 밀어냈지만, 밀어내는 손이 점점 느려지던데.')] },
+      { text: '말없이 자리에서 일어선다', reply: [adapted('casca', '……두 번이나 밀어냈지만, 밀어내는 손이 점점 느려지던데.')] },
     ],
   }),
   plut(null, '옛 왕을 몰아낸 브루투스의 상에는 누군가 적어 놓았다. “그대가 살아 있었더라면!” 법무관 브루투스의 자리에는 이런 글이 놓였다. “브루투스여, 자고 있는가?”', { scene: 'temple' }),

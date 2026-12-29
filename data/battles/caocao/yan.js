@@ -80,7 +80,7 @@ export const tandong = {
   turns: [
     { turn: 1, talk: [wuji(null, '194년 여름, 조조가 다시 도겸을 쳐 다섯 성을 빼앗고 동해까지 이르렀다. 돌아오다 담현을 지날 때 도겸의 장수 조표와 유비가 동쪽에 머물며 길을 막았다.')] },
     { turn: 3, talk: [adapted('caocao', '저 깃발 아래 귀 큰 사내는 누구냐. 진 치는 솜씨가 제법이구나.')] },
-    { turn: 5, effects: [come('liubei', 'cavalry-2', 'infantry-2', 'archer-2')], talk: [wuji(null, '조조가 쳐서 깨뜨리고 양분을 빼앗았다. 지나간 곳마다 잔혹하게 죽인 일이 많았다.')] },
+    { turn: 5, effects: [come('liubei', 'cavalry-2', 'infantry-2', 'archer-2')], talk: [wuji(null, '담현 동쪽에 주둔한 군대가 조조의 귀로를 가로막았다.')] },
   ],
   focus: 'caocao',
 };
