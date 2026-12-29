@@ -26,6 +26,7 @@ import { svyatoslavSites } from './group-svyatoslav.js';
 import { charlesboldSites } from './group-charlesbold.js';
 import { jagielloSites } from './group-jagiello.js';
 import { askiaSites } from './group-askia.js';
+import { jaumeSites } from './group-jaume.js';
 
 // 같은 전투의 이명은 함께 찾되 시기나 국면이 다른 포위는 별개 항목으로 둔다.
 const twentySixthSites={
@@ -2664,7 +2665,7 @@ const eighthSites={
   'uzunAq/ep172x2':{name:'오틀루크벨리 전투',aliases:['오틀룩벨리의 언덕','오틀룩벨리','Otlukbeli']}
 };
 
-export const sites = { ...murongkeSites, ...ghoridSites, ...sonnialiSites, ...svyatoslavSites, ...charlesboldSites, ...jagielloSites, ...askiaSites, ...group32Sites, ...twentySixthSites, ...twentyFifthSites, ...twentyFourthSites, ...twentyThirdSites, ...twentySecondSites, ...twentyFirstSites, ...twentiethSites, ...nineteenthSites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
+export const sites = { ...murongkeSites, ...ghoridSites, ...sonnialiSites, ...svyatoslavSites, ...charlesboldSites, ...jagielloSites, ...askiaSites, ...jaumeSites, ...group32Sites, ...twentySixthSites, ...twentyFifthSites, ...twentyFourthSites, ...twentyThirdSites, ...twentySecondSites, ...twentyFirstSites, ...twentiethSites, ...nineteenthSites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
 
 // 시점 자료의 사건명과 옛 검색어를 함께 살린다. 역사 퀴즈의 답과 결말은 검색어에 넣지 않는다.
 for(const [book,entries] of Object.entries(twentySeventhEvents)){

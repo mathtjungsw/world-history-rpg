@@ -154,5 +154,15 @@ export const references = {
     "https://archive.org/details/32882019262941-tarikhelfettach",
     "유네스코 『아프리카 통사』 4권",
     "https://archive.org/details/general-history-of-africa-vol-4"
+  ],
+  "jaume": [
+    "하이메 1세 『행적의 책』 — 포스터 영어역 1권",
+    "https://archive.org/details/chronicleofjames01jame",
+    "하이메 1세 『행적의 책』 — 포스터 영어역 2권",
+    "https://archive.org/details/chronicleofjames02jame",
+    "문타네르 『연대기』 — 굿이너프 영어역 1권",
+    "https://archive.org/details/thechronicleoframonmuntarp1",
+    "스위프트 『아라곤 왕 하이메 1세의 생애와 시대』",
+    "https://archive.org/details/lifetimesofjames00swifuoft"
   ]
 };

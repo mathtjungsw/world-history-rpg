@@ -6079,3 +6079,7 @@ HEROES.jagiello.flag.mark = ['....###....', '....###....', '..#######..', '..###
 HEROES.askia = { ...HEROES.sonniali, flag: { ...HEROES.sonniali.flag, ink: INK.songhai, edge: INK.leaf } };
 // 김이 오르는 밥그릇
 HEROES.askia.flag.mark = ['..#..#..#..', '.#..#..#...', '..#..#..#..', '.#..#..#...', '...........', '###########', '#.........#', '#.........#', '.#.......#.', '..#######..', '...#####...'];
+
+HEROES.jaume = { ...HEROES.richard, flag: { ...HEROES.richard.flag, ink: INK.aragon, edge: INK.rome } };
+// 천막에 깃든 제비
+HEROES.jaume.flag.mark = ['#.........#', '##.......##', '.##.....##.', '.###...###.', '..#######..', '...#####...', '....###....', '....###....', '...##.##...', '..##...##..', '..#.....#..'];

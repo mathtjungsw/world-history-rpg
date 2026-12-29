@@ -205,6 +205,7 @@ import { steps as svyatoslavSteps } from './scenario-svyatoslav.js';
 import { steps as charlesboldSteps } from './scenario-charlesbold.js';
 import { steps as jagielloSteps } from './scenario-jagiello.js';
 import { steps as askiaSteps } from './scenario-askia.js';
+import { steps as jaumeSteps } from './scenario-jaume.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1613,6 +1614,18 @@ export const chronicles = [
     note: '늘 밥 한 그릇을 더 담게 하던 장수가 새 왕조를 연 이야기다. 아스키아가 직접 나섰다고 적힌 싸움만 담았다. 팀북투 학자들이 남긴 두 타리크를 바탕으로 했다. 두 책이 서로 다른 말을 하는 곳은 함께 밝히고, 붙잡혀 온 사람들의 일도 감추지 않았다.',
     saveKey: 'yeoljeon-askia',
     steps: askiaSteps,
+  },
+  {
+    id: 'jaume', name: '하이메 1세', short: '하이메',
+    years: '1208~1276년', life: [1208, 1276],
+    home: { name: '발렌시아', lon: -0.38, lat: 39.47 },
+    era: '13세기, 이베리아의 아라곤 왕국',
+    place: '아라곤, 카탈루냐, 마요르카, 발렌시아, 무르시아',
+    about: '제 손으로 칼을 찬 소년 왕이 스스로 남긴 책 한 권.',
+    side: 'aragon',
+    note: '하루 치 빵도 없던 성에서 자란 왕이 자기 이야기를 스스로 말했다. 왕이 현장에 있었다고 그 책에 적힌 싸움만 전투로 담고, 말로 연 성과 싸움 없이 끝난 밤은 이야기로 넣었다. 이긴 왕의 말이므로 자랑과 변명도 함께 읽고, 집을 떠나야 했던 사람들의 일도 감추지 않았다. 평생 곁에 있는 짐꾼 마테우는 지은 인물이다.',
+    saveKey: 'yeoljeon-jaume',
+    steps: jaumeSteps,
   },
 ];
 

@@ -306,6 +306,15 @@ export const INK = {
   borgu: ramp('08240a 144c18 268030 4cae54 94d498 d8f2da'), // 보르구
   hausa: ramp('262004 4e440a 847414 b8a430 dccc74 f6efc4'), // 카트시나
   kebbi: ramp('12121c 2a2a3c 48485e 747490 a8a8c0 dedeea'), // 칸타
+  aragon: ramp('33200a 6a4610 a8781c d8a834 f0d078 fcf0c8'), // 하이메 1세 편. 노랑과 붉은 줄의 아라곤
+  ricos: ramp('2a0a12 561626 8a2a44 b84c68 e096a8 f8dce2'), // 등을 돌린 귀족들
+  urgell: ramp('10201c 22443a 3c705e 62a088 a2ccb8 dff0e6'), // 우르헬
+  mayurqa: ramp('330c08 6e1c12 ac3422 d8604a f0a694 fce0d8'), // 마요르카의 붉고 흰 깃발
+  balansiya: ramp('0a1e34 163e66 266498 4c90c4 98c2e4 dceefa'), // 발렌시아
+  xateba: ramp('2c1806 5a3410 8c5a20 b88440 dcb884 f6e8d0'), // 하티바
+  azraq: ramp('08102e 14245c 244094 4a6cc8 94aee6 dce6fa'), // 푸른 눈
+  mursiya: ramp('200a2a 421a56 6c3488 9860b4 c8a0da f0e0f6'), // 무르시아
+  empuries: ramp('161a20 30383f 525e68 7e8c96 b2bcc4 e6ebee'), // 엠푸리에스
   // 유유 편. 북부군의 짙은 청록, 오두미도의 바랜 살굿빛, 환초의 자줏빛, 북위의 어두운 풀빛
   beifu: ramp('062028 0c3a46 14586a 217e94 52acc0 b2e2ec'),
   wudou: ramp('2e1c0c 573617 855828 b2803e d4aa6a f2dcb0'),

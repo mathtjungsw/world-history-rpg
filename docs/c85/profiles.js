@@ -91,6 +91,7 @@ svyatoslav|키이우 루시|sword|mail|cone|b2321e|europe|추정|뾰족투구와
 charlesbold|부르고뉴 중기병|lance|plate|cone|563094|europe|추정|판금 갑옷과 뒤가 긴 투구, 창을 든 기병은 그 무렵의 군대 규정과 그림을 참고했다. 붉은 빗금 십자는 부르고뉴 군대의 표시이고, 보랏빛은 진영을 나누려고 고른 게임용 각색이다.
 jagiello|폴란드·리투아니아|sword|mail|cone|a8182e|europe|추정|사슬 갑옷과 뾰족한 투구, 창을 든 기사는 그 무렵 중부 유럽의 유물을 참고했다. 왕의 양가죽 외투는 드우고시의 글을 따랐다. 붉은빛은 깃발에서 골랐다.
 askia|송가이 아스키아|spear|cloth|wrap|126e88|mal2|추정|흰 터번과 넓은 겉옷, 긴 창은 두 타리크와 뒤의 서아프리카 차림을 참고했다. 남은 군복은 없다. 물빛은 손니 알리 편의 송가이 군대와 맞추었다.
+jaume|아라곤 연합 왕국|lance|mail|cone|d0a02c|europe|추정|사슬 갑옷과 투구, 누빈 겉옷은 『행적의 책』에 나오는 차림을 참고했다. 노랑과 붉은 줄은 아라곤 왕의 문장에서 골랐고, 병사들의 옷까지 같은 색이었던 것은 아니다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')
  return {ids:ids.split(' '),name,weapon,dress,hat,color:'#'+color,refs:refs.split(' '),confidence,note}
