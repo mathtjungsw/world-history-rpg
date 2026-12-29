@@ -46,6 +46,7 @@ const foeDress = {
   shershah:{tribe:['shershah','leather','band'],india:['shershah','cotton','band'],rajput:['shershah','scale','cone'],babur:['akbar','mail','cone']},
   sonniali:{mossi:['sundiata','cloth','cap'],hillfolk:['sundiata','cloth','band'],diaghan:['sundiata','quilt','cap'],dogon:['sundiata','leather','band'],tuareg:['yusuf','linen','wrap'],jenne:['sonniali','linen','cap'],mali:['sundiata','quilt','band'],fula:['askia','cloth','brim'],kita:['sonniali','cotton','cap']},
   svyatoslav:{khazar:['kultegin','scale','cap'],alania:['kultegin','leather','cap'],vyatich:['svyatoslav','cloth','band'],preslav:['svyatoslav','leather','cone'],pecheneg:['kultegin','cloth','cap'],romaioi:['basilII','scale','cone']},
+  davit:{kakheti:['davit','leather','cone'],turkmen:['saladin','leather','cap'],ganja:['saladin','mail','wrap'],tiflis:['saladin','quilt','wrap'],shirvan:['saladin','linen','wrap'],darband:['saladin','cloth','cap'],ilghazi:['saladin','scale','wrap']},
   jaume:{ricos:['jaume','mail','brim'],urgell:['jaume','quilt','cone'],empuries:['jaume','leather','cone'],mayurqa:['abdrahman','cloth','wrap'],balansiya:['abdrahman','quilt','wrap'],xateba:['abdrahman','linen','cap'],azraq:['yusuf','leather','wrap'],mursiya:['abdrahman','scale','wrap']},
   charlesbold:{ghent:['charlesbold','quilt','brim'],louisxi:['guesclin','plate','visor'],liege:['charlesbold','cloth','cap'],gelre:['charlesbold','mail','brim'],rheinland:['charlesbold','mail','cone'],lorraine:['charlesbold','leather','cone'],swiss:['charlesbold','quilt','cap']},
 };

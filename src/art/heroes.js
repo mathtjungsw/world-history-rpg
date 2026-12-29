@@ -6083,3 +6083,7 @@ HEROES.askia.flag.mark = ['..#..#..#..', '.#..#..#...', '..#..#..#..', '.#..#..#
 HEROES.jaume = { ...HEROES.richard, flag: { ...HEROES.richard.flag, ink: INK.aragon, edge: INK.rome } };
 // 천막에 깃든 제비
 HEROES.jaume.flag.mark = ['#.........#', '##.......##', '.##.....##.', '.###...###.', '..#######..', '...#####...', '....###....', '....###....', '...##.##...', '..##...##..', '..#.....#..'];
+
+HEROES.davit = { ...HEROES.belisarius, flag: { ...HEROES.belisarius.flag, ink: INK.georgia, edge: INK.snow } };
+// 펼친 책
+HEROES.davit.flag.mark = ['...........', '.####.####.', '#....#....#', '#.##.#.##.#', '#....#....#', '#.##.#.##.#', '#....#....#', '#.##.#.##.#', '#....#....#', '#####.#####', '.....#.....'];

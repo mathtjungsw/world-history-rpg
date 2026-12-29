@@ -164,5 +164,19 @@ export const references = {
     "https://archive.org/details/thechronicleoframonmuntarp1",
     "스위프트 『아라곤 왕 하이메 1세의 생애와 시대』",
     "https://archive.org/details/lifetimesofjames00swifuoft"
+  ],
+  "davit": [
+    "『왕 중의 왕 다비트의 전기』 — 브로세 『조지아의 역사』 1부",
+    "https://archive.org/details/histoiredelagor01fgoog",
+    "에데사의 마테오스 『연대기』 — 베드로시안 영어역",
+    "https://archive.org/details/ChronicleMatthewEdessa",
+    "바르단 『역사 모음』 — 베드로시안 영어역",
+    "https://archive.org/details/VardanAreweltsisCompilationOfHistory",
+    "이븐 알아시르 『완전한 역사』 — 『십자군 사가 모음: 동방편』 1권",
+    "https://archive.org/details/recueildeshistor01acad",
+    "드프레메리 『카프카스에 관한 아랍·페르시아 기록』",
+    "https://archive.org/details/b29312462",
+    "안티오키아의 발터 『안티오키아 전쟁기』",
+    "https://archive.org/details/galteriicancell00hagegoog"
   ]
 };

@@ -193,6 +193,7 @@ charlesbold helm none black 563094 fair 금빛 사자를 얹은 투구와 이마
 jagiello crown short grey a8182e fair 벗어진 이마의 작은 금관과 짧은 잿빛 수염, 잿빛 양가죽 외투
 askia turban full black 3a7a4a dark 초록 모자에 감은 흰 터번, 초록 겉옷과 짙은 수염
 jaume crown short blond b8862a fair 투구 위에 얹은 낮은 금관과 붉은 줄, 짧은 금빛 수염
+davit crown full black 9c1c48 tan 구슬 줄이 늘어진 둥근 왕관과 짙은 수염, 붉은 겉옷
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')
