@@ -1,3 +1,4 @@
+import { seventeenthAftermath } from './group17.js';
 import { sixteenthAftermath } from './group16.js';
 import { fifteenthAftermath } from './group15.js';
 import { fourteenthAftermath } from './group14.js';
@@ -39,7 +40,7 @@ export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.

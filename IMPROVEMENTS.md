@@ -18,7 +18,8 @@
 
 ## 역사·시나리오 리마스터 H1~H20 · 실행 중
 
-- **4단계 개별 리마스터 16묶음 완료**. [87~91편](docs/history-group16.md) 본편 53전 → 83전, 이야기 136장, 역사 탐구 126개. 한수에서 장저를 구한 뒤 진영을 지키며, 트르고비슈테 야습은 서로 다른 두 군주 편에서 플레이한다. [휴대폰 비교 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group16/). 다음은 17묶음 92~95편 나디르 샤·에드워드 1세·얀 지슈카·가이우스 마리우스다.
+- **4단계 개별 리마스터 17묶음 완료**. [92~95편](docs/history-group17.md) 본편 60전 → 124전, 이야기 172장, 역사 탐구 164개. 비트코프의 언덕으로 온 지원군과 자마 공성 이틀을 구분해 다뤘다. [휴대폰 전후 비교 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group17/). 다음은 18묶음 96~100편 프리드리히 1세·우에스기 겐신·장비·폼페이우스·알프레드 대왕이다.
+- **4단계 개별 리마스터 16묶음 완료**. [87~91편](docs/history-group16.md) 본편 53전 → 83전, 이야기 136장, 역사 탐구 126개. 한수에서 장저를 구한 뒤 진영을 지키며, 트르고비슈테 야습은 서로 다른 두 군주 편에서 플레이한다. [휴대폰 비교 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group16/). [17묶음 92~95편 기록](docs/history-group17.md)으로 이어진다.
 - **4단계 개별 리마스터 15묶음 완료**. [83~86편](docs/history-group15.md) 본편 22전 → 48전, 이야기 99장과 역사 탐구 91개. 강이식은 전승과 원정 기록을 비교하며 읽고 학맹의 반란은 가상 재현으로 보존했다. [휴대폰 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group15/). [16묶음 87~91편 기록](docs/history-group16.md)으로 이어진다.
 - **4단계 개별 리마스터 14묶음 완료**. [128~132편](docs/history-group14.md) 본편 53전 → 96전, 이야기 172장과 역사 탐구 158개. 호동은 이야기로 진행하고 강화·통진·국산·망수의 전투는 별도 재현으로 보존했다. [휴대폰 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group14/) · [15묶음 83~86편 기록](docs/history-group15.md)으로 이어진다.
 - **4단계 개별 리마스터 13묶음 완료**. [124~127편](docs/history-group13.md) 본편 49전 → 139전, 찌린산은 별도 재현으로 보존했다. 베체카·카르우·강구트·나르바의 전황 변화와 네 편의 전후 장면·역사 탐구 183개를 연결했다. [휴대폰 화면 18장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group13/) · [14묶음 128~132편 기록](docs/history-group14.md)으로 이어진다.

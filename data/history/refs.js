@@ -1,3 +1,4 @@
+import { seventeenthReferences } from './group17.js';
 import { sixteenthReferences } from './group16.js';
 import { fifteenthReferences } from './group15.js';
 import { fourteenthReferences } from './group14.js';
@@ -15,7 +16,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -58,22 +59,6 @@ export const references = {
   "shaka": [
     "케임브리지 아프리카사 샤카와 줄루",
     "https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344"
-  ],
-  "nader": [
-    "이란백과사전 나디르 샤·원정 연표",
-    "https://www.iranicaonline.org/articles/nader-shah/"
-  ],
-  "edwardI": [
-    "영국 인명사전 에드워드 1세전",
-    "https://en.wikisource.org/wiki/Edward_I_%28DNB00%29"
-  ],
-  "zizka": [
-    "위키백과 · 얀 지슈카",
-    "https://en.wikipedia.org/wiki/Jan_%C5%BDi%C5%BEka"
-  ],
-  "marius": [
-    "위키백과 · 가이우스 마리우스",
-    "https://en.wikipedia.org/wiki/Gaius_Marius"
   ],
   "staufen": [
     "위키백과 · 프리드리히 1세",

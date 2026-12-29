@@ -116,6 +116,7 @@ const enemyBonus = {
 };
 
 const maps = {
+  plain:'..ff......ff ...f....ff.. .......f.... .........f.. .....f...... ...f........ ......f..... ....f....ff. .ff....ff...',
   hotGate:'mmmmmmmmmmmm mmmmmmmmmmmm ..mmmmmm.... ....m....... ............ ............ ...sssss.... ssssssssssss ssssssssssss',
   hotRidge:'mmmmmmmmmmmm mmmmmm..mmmm .f.mmm...... ....m....... ............ ....s....... ..sss......s ssssssssssss ssssssssssss',
   hotBeach:'mmmmmmmmmmmm mm...mmmmmmm .......mm... ....f....... ............ ............ ....ss.....s ssssssssssss ssssssssssss',
@@ -133,7 +134,7 @@ const maps = {
   fire:'.sssssss.... sssssssssss. ssssssssssss ssssssssssss ssssssssssss ssssssssssss ssssssssssss ..ssssssssss ...ssssssss.',
   strait:'...ssssss... ..ssssssss.. ssssssssssss ssssssssssss ssssssssssss ssssssssssss ssssssssssss ..ssssssss.. ....ssss....',
 };
-const scenes = { hotGate:'cliff', hotRidge:'cliff', hotBeach:'sea', sea:'sea', strait:'moonSea', fire:'fireSea', pass:'cliff', hill:'frontier', sasuBank:'snow', snow:'snow', coast:'sea', river:'river', ford:'river', wall:'night', fort:'night', ridge:'cliff', grove:'village' };
+const scenes = { plain:'frontier', hotGate:'cliff', hotRidge:'cliff', hotBeach:'sea', sea:'sea', strait:'moonSea', fire:'fireSea', pass:'cliff', hill:'frontier', sasuBank:'snow', snow:'snow', coast:'sea', river:'river', ford:'river', wall:'night', fort:'night', ridge:'cliff', grove:'village' };
 
 // 같은 전역을 다른 인물의 시점에서 볼 때도 이미 등록된 장수를 쓴다.
 const allies = {
@@ -165,6 +166,10 @@ const adjustedBonus = {
 
 // 83~86편 구판의 편성 및 레벨 기준을 지킨다.
 const originalSlots={
+  nader:['nsMash','nsHer','nsDam','nsMur','nsZar','nsWest','nsHer2','nsBag','nsSam','nsKirk','nsGanja','nsYeg','nsQand','nsKhy','nsKarnal','nsKhiva','nsMos','nsSiege','nsLast'],
+  edwardI:['eiNorth','eiLewes','eiDawn','eiEvesham','eiMarsh','eiPort','eiGurdon','eiSiege','eiQaqun','eiBerwick','eiFalkirk','eiCaer','eiStirling'],
+  zizka:['jzNek','jzSud','jzMla','jzPor','jzVit','jzPra','jzRab','jzKut','jzNeb','jzBrod','jzHor','jzStr','jzMal','jzPri'],
+  marius:['gmNum','gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir','gmAqu','gmAix','gmVer','gmTol','gmOst'],
   zhaoyun:['zyTian','zyBo','zyChang','zyWest','zyHan','zyJi'],
   vladIII:['vlReturn','vlFagaras','vlDanube','vlNight','vlBosnia','vlLast'],
   pyrrhus:['pyIpsus','pyPant','pyHer','pyAsc','pyEryx','pyFleet','pyMam','pyBen','pyGal','pySpa','pyArg'],
@@ -199,6 +204,9 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='shimazu'?'seki':id==='antonius'?'quinquereme':id==='cuauhtemoc'?'kwaeseon':id==='cortesC5'?'gunboat':id==='haraldIII'?'kwaeseon':['peterI','garibaldi'].includes(id)?'gunboat':id==='themistocles'?'trireme':['alfred','yoshitsune'].includes(id)?'kwaeseon':['pyrrhus','pompey'].includes(id)?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
   const laterFoes = {
+    ...(key==='jzGate' && {zizka:'hungary'}),
+    ...(['gmWall','gmRecruits','gmGaet','gmDesert'].includes(key) && {marius:'numidia'}),
+    ...(key==='eiGalilee' && {edwardI:'bahri'}),
     ...(['mmKosovo','mmSmederevo'].includes(key) && {mehmedII:'hungary'}),
     ...(['mmCorinth','mmMorea'].includes(key) && {mehmedII:'byzantium'}),
     ...(key==='frHenn' && {frederick:'opposition'}),
@@ -579,17 +587,17 @@ export function chronicle(info, source, intro, chapters, ending) {
       const first = ['ep127Gate','ep129Bird','ep129Gold','ep129Cargo','ep129Portage'].includes(id)
         ? oral(titleOfSource,null,summary,{scene:'night'}) : /^ep128(?:x[012]|Promise)$/.test(id)
         ? oral('삼국사기 고구려본기 · 호동 설화',null,summary,{scene:'river'})
-        : (['mmBosnia','vlCount','nrKhraeng','nrPrachin','nrDuel','lbGuests','lbWife','ep128Other','ep129Serk','ep129Palace','ep129Farms','ep129Scar',
+        : (['jzPortrait','jzWitness','jzStones','nsSon','eiKnife','gmTrophy','gmMarsh','mmBosnia','vlCount','nrKhraeng','nrPrachin','nrDuel','lbGuests','lbWife','ep128Other','ep129Serk','ep129Palace','ep129Farms','ep129Scar',
           'ep130Badr','ep130Desert','ep130Malik','ep130Order','ep130Recall','ep132Home','ep132Ambition',
           'ep125Robe','ep125Pretender','ep126Leave','ep126Legend','ep126Son','ep115Wa','ep119Pyre','ep119Turn','ep121East','ep123Captive','ep163Guns','ep166Last','ep167Ice','ep171Lines','ep178Cholula','ep178Acalan','ep179Paddle','ep180Fate'].includes(id)?disputed:explain)(titleOfSource,null,summary,{scene:'river'});
       steps.push({id,name:title,lines:[first,...conversation,say(line)]});
       continue;
     }
-    const tell = id==='gqokli' ? oral : ['vlFagaras','vlLast','pyAsc','pyLastStand','pyArg','frReich','lbYan','lbYang','nrKhang','nrClimb','nrSarai','nrSittaung','nrLongvek','nrThaKhoi',
+    const tell = id==='gqokli' ? oral : ['jzNek','jzRab','jzKut','jzHor','jzPri','nsZohab','nsAndalal','eiEvesham','eiGurdon','eiGalilee','gmVer','gmCapitol','gmTol','vlFagaras','vlLast','pyAsc','pyLastStand','pyArg','frReich','lbYan','lbYang','nrKhang','nrClimb','nrSarai','nrSittaung','nrLongvek','nrThaKhoi',
       'ep129Rus','ep129Pirates','ep129x3','ep129Kalf',
       'ep130x7','ep130x9','ep130x11','ep130x12','ep130x13','ep130Anbar','ep130Bosra','ep130Fihl','ep130Homs','ep130Zafar','ep130Madhar','ep130Zand','ep130Sandauda','ep130Qinnasrin',
       'ep132x4','ep132x8','ep124Boyada','ep126Helsinki','ep125Nga','ep125Do','ep125Da','ep119Pincer','ep119Picenum','ep119Coast','ep119x6','ep120Ruxu','ep123x5','ep115South','ep116x8','ep117x3','ep117Mian','ep118Italium','ep118x8','ep130x13','frZorn','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep148Fangcheng','ep149Cheonseong','ep149Gibeol','ep151Matsuida','ep153Nagasawa','ep153Yoshida','ep154Saru','ep154Oshiki','ep155x0','ep156x0','ep156Hyria','ep157Cappadocia','ep157Tifata','ep159x1','ep159Horse','ep159Wood','ep159x2','ep159x3','ep160x0','ep160x1','ep160Otonete','ep162x0','ep163x0','ep163x1','ep163x2','ep163Wallachia','ep163Vidin','ep166Second','ep166Kipchak','ep167Moscow','ep167x2','ep167Halych','ep168Irghiz','ep168Punjab','ep168Uch','ep168Daquq','ep168x5','ep168Lori','ep168Bolnisi','ep170x5','ep172x3','ep178Chila','ep178Xochi','ep178Bridges','ep182x8','ep174x3','ep175Sobidu','ep175x1','ep175Dwe','ep176Gosa','ep176Dodota','ep176Haro','ep176Camp','ep176Rescue','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
-    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
+    const first = id==='convoy'?adapted(null,summary,{scene:scenes[map]}):tell(titleOfSource,null,summary,{scene:['nsHerNight','gmDusk','vlNight','mmNight','gpLyc','ljKui','wqYou','wqNight'].includes(id)?'night':scenes[map]});
     steps.push({id:id+'Story',name:title+' · 배경',lines:[first,...(exchanges[id]?[dialogueLine(exchanges[id])]:[]),...conversation,say(line)]},
       {id,name:title,battle:historicalFormation(info.id,id,field(info,chapter,index++))});
   }

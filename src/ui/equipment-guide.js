@@ -22,6 +22,10 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group){
+  if(campaign==='nader')return '나디르의 기병과 총병, 포병이 한 전장에 서요. 병종 이름과 병력은 게임에 맞게 조정했어요.';
+  if(campaign==='edwardI')return sea?'양쪽 배는 중세의 사각 돛을 단 범선으로 그렸어요. 선박 종류와 규모는 각색했어요.':'기사의 돌격과 보병의 창벽이 부딪히는 시대예요. 레반트 원정에서는 맘루크군의 차림을 살펴보세요.';
+  if(campaign==='zizka')return '후스파는 수레로 방책을 쌓고 쇠뇌와 초기 화기로 싸웠어요. 아군 궁수는 쇠뇌를 든 사수로 그렸어요.';
+  if(campaign==='marius')return '로마 공화정의 보병과 기병을 그렸어요. 누미디아의 가벼운 복장과 북방 전사의 방패는 당시 차림을 단순화한 모습이에요.';
   if(campaign==='zhaoyun')return '후한 말과 촉한의 기병과 보병을 그렸어요. 장판의 호위와 한수의 쇠뇌는 각 임무에서 따로 살펴보세요.';
   if(campaign==='vladIII')return '왈라키아의 기병과 오스만 군사가 만나요. 화기는 15세기 초기 휴대 화기로 표현했어요.';
   if(campaign==='pyrrhus')return '에페이로스의 장창과 방패, 전투 코끼리를 살펴보세요. 이탈리아 원정에서는 로마 보병을 상대해요.';

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>비트코프의 포도밭 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　92~95편</span><a href="../../">게임 열기</a></header>
+<h1>비트코프의 포도밭</h1>
+<p>1420년 프라하 외곽에서 얀 지슈카는 좁은 언덕을 지켰어요. 두 화면을 번갈아 보며 바위와 숲 사이로 어느 길이 열려 있는지 찾아보세요.</p>
+<div class="compare" role="group" aria-label="얀 지슈카의 비트코프 전장 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 전장</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 전장</label>
+<figure class="then"><img src="beforeField.png" alt="이전 비트코프 전장 가운데에 흩어진 바위와 나무"></figure>
+<figure class="now"><img src="zizkaField.png" alt="양쪽 비탈 사이로 열린 비트코프의 길"></figure>
+</div>
+<nav aria-label="장면으로 이동"><a href="#zizka">얀 지슈카</a><a href="#nader">나디르 샤</a><a href="#edward">에드워드 1세</a><a href="#marius">마리우스</a></nav>
+<section id="zizka"><h2>언덕 하나가 지킨 길</h2>
+<p>프라하에서 도리깨를 든 보병과 사수들이 올라왔어요. 성벽 밖의 작은 방책을 지키려 그곳까지 달려온 까닭은 뭘까요?</p>
+<div class="duo">
+<figure><b>포도밭을 따라온 지원군</b><img loading="lazy" width="390" height="844" src="zizkaTurn.png" alt="포도밭을 따라온 지원군"></figure>
+<figure><b>프라하와 언덕을 잇는 길</b><img loading="lazy" width="390" height="844" src="zizkaAfter.png" alt="프라하와 언덕을 잇는 길"></figure>
+</div></section>
+<section id="nader"><h2>방아쇠를 당길 때</h2>
+<p>메흐만두스트에서 나디르는 양쪽에 포를 놓았어요. 기병이 눈앞에 다가올 때까지 기다린 까닭을 전황 창에서 읽어 보세요.</p>
+<div class="duo">
+<figure><b>메흐만두스트의 사격선</b><img loading="lazy" width="390" height="844" src="naderField.png" alt="메흐만두스트의 사격선"></figure>
+<figure><b>일제 사격이 시작된 순간</b><img loading="lazy" width="390" height="844" src="naderTurn.png" alt="일제 사격이 시작된 순간"></figure>
+</div></section>
+<section id="edward"><h2>기병이 멈춘 자리</h2>
+<p>폴커크에서 스코틀랜드 창병들은 긴 창을 모아 기병을 막았어요. 에드워드 1세의 궁수와 보병이 가세하면서 어떤 틈이 생겼을까요?</p>
+<div class="duo">
+<figure><b>폴커크의 두 진영</b><img loading="lazy" width="390" height="844" src="edwardIField.png" alt="폴커크의 두 진영"></figure>
+<figure><b>창벽 위로 쏟아진 화살</b><img loading="lazy" width="390" height="844" src="edwardITurn.png" alt="창벽 위로 쏟아진 화살"></figure>
+</div></section>
+<section id="marius"><h2>같은 두 언덕에서 맞는 새벽</h2>
+<p>해 질 녘에 지킨 두 언덕이 다음 날 반격의 출발점이 돼요. 새벽 전투가 어떻게 바뀌었는지 나란히 비교해 보세요.</p>
+<div class="duo">
+<figure><b>이전 새벽 전장</b><img loading="lazy" width="390" height="844" src="beforeDawn.png" alt="이전 새벽 전장"></figure>
+<figure><b>밤새 버틴 두 언덕</b><img loading="lazy" width="390" height="844" src="mariusField.png" alt="밤새 버틴 두 언덕"></figure>
+</div></section>
+<section id="horn"><h2>나팔수의 긴 밤</h2>
+<p>마리우스는 보초가 교대할 때도 신호를 내지 못하게 했어요. 밤새 아낀 나팔 소리가 새벽에 어떤 일을 했는지 확인해 보세요.</p>
+<div class="duo">
+<figure><b>동이 틀 때 내린 명령</b><img loading="lazy" width="390" height="844" src="mariusTurn.png" alt="동이 틀 때 내린 명령"></figure>
+<figure><b>작전 기록과 역사 속 결과</b><img loading="lazy" width="390" height="844" src="mariusReview.png" alt="작전 기록과 역사 속 결과"></figure>
+</div></section>
+<section id="voices"><h2>초상과 상처</h2>
+<p>마리우스는 집정관을 지낸 조상의 초상을 보여 줄 수 없었어요. 살루스티우스가 쓴 연설에서 마리우스가 대신 내보인 것은 무엇일까요?</p>
+<div class="duo">
+<figure><b>로마 민회에서 한 연설</b><img loading="lazy" width="390" height="844" src="afterFaces.png" alt="로마 민회에서 한 연설"></figure>
+<figure><b>새 병사들을 뽑은 방식</b><img loading="lazy" width="390" height="844" src="gmFacesQuestion.png" alt="새 병사들을 뽑은 방식"></figure>
+</div></section>
+<section id="marsh"><h2>어둠 속에서 들린 이름</h2>
+<p>쫓기던 마리우스는 민투르나이에서 목숨을 건졌어요. 방 안에 둘밖에 없었을 때 벌어진 일을 후대의 저자는 어떻게 전했을까요?</p>
+<div class="duo">
+<figure><b>민투르나이의 일화</b><img loading="lazy" width="390" height="844" src="afterMarsh.png" alt="민투르나이의 일화"></figure>
+<figure><b>기록과 극적인 묘사</b><img loading="lazy" width="390" height="844" src="gmMarshQuestion.png" alt="기록과 극적인 묘사"></figure>
+</div></section>
+<section id="album"><h2>완독한 다음 다시 볼 것들</h2>
+<p>장수 도감에서 함께 싸웠던 사람들을 따라 장면으로 돌아갈 수 있어요. 서로 다른 기록이 전쟁을 어떻게 기억하는지도 살펴보세요.</p>
+<div class="duo">
+<figure><b>마리우스 곁의 사람들</b><img loading="lazy" width="390" height="844" src="marius1.png" alt="마리우스 곁의 사람들"></figure>
+<figure><b>나디르의 승리를 읽는 법</b><img loading="lazy" width="390" height="844" src="nader2.png" alt="나디르의 승리를 읽는 법"></figure>
+</div></section>
+
+<p>휴대폰 크기로 실행한 Chrome 화면 18장이에요. 복습과 전투는 검사용 저장을 사용했어요. 대화와 전투 효과에는 게임을 위한 각색이 포함돼요.</p>
+<nav aria-label="더 보기"><a href="../../">게임 열기</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/history-group17.md">기록과 출처</a><a href="../ui-group16/">앞선 다섯 편</a></nav>
+</html>
