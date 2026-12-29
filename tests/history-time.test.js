@@ -27,7 +27,8 @@ test('출생 미상인 인물만 기준 나이와 근거를 가지며 연대 계
     assert.equal(ageAt(b,t.start-1),'');
     assert.ok(b.steps.some(step=>step.history),b.id);
     for (const step of b.steps.filter(s=>s.battle || s.history))
-      assert.match(eventInfo(b,step)?.age || '',/^\d+세 \(게임상 가정\)$/,b.id+'/'+step.id);
+      if(!step.battle && !t.open && Number.isInteger(step.history[0]) && step.history[0]>t.end) assert.equal(eventInfo(b,step).age,'');
+      else assert.match(eventInfo(b,step)?.age || '',/^\d+세 \(게임상 가정\)$/,b.id+'/'+step.id);
   }
   assert.equal(book('yungwan').years,'?~1111년');
   assert.equal(lifespan(book('yungwan')).start,1049);
@@ -101,7 +102,7 @@ test('사건 자료는 실제 단계에만 붙고 출처·연도와 가정용 �
       assert.equal(new URL(url).protocol,'https:',label);
       if (year !== null) {
         assert.ok(Number.isInteger(year) && year !== 0,label);
-        const commemorations={'ganggamchan/windNotWater':1046,'bolivar/homeAgain':1842,'nelson/homeward':1806,'charlemagne/threeKingdoms':843,'ashurbanipal/tabletClosing':-612,'jayavarman/faceClosing':1296,'yuefei/paintedBoat':1162};
+        const commemorations={'ganggamchan/windNotWater':1046,'bolivar/homeAgain':1842,'nelson/homeward':1806,'charlemagne/threeKingdoms':843,'ashurbanipal/tabletClosing':-612,'jayavarman/faceClosing':1296,'yuefei/paintedBoat':1162,'xiuge/morningWords':1004};
         if(Object.hasOwn(commemorations,label)){
           // 장례·기념·조약·함락과 사후의 방문이나 복권에는 사건 연도만 남긴다.
           assert.equal(year,commemorations[label]);

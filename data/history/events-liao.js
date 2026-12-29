@@ -8,7 +8,7 @@ const sheng = n => liao(n, '성종 본기');
 const east = song(27);
 
 // 나이 계산에만 쓰는 설정 연도다. 사건 연도와 따로 둔다.
-export const liaoYears = { wuguWinter: 966, motherAndSon: 982 };
+export const liaoYears = { ministerBowl: 955, xgShiwei: 965, wuguWinter: 966, motherAndSon: 982, restInTurns: 983, uwolIsComing: 989, cattleReturned: 994 };
 
 export const liaoEvents = {
   xiuge: {

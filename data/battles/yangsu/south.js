@@ -134,7 +134,7 @@ export const zhejiangSmoke = sail('절강을 메운 배', 'jiangnan', `
   size: [6, 8], spots: [[5, 8], [7, 8], [5, 7], [6, 7], [7, 7], [4, 8], [8, 8]], choose: 'badan wuyaPilot shiwansui maitiezhang duyanSui yangxuangan fengdeyi junyiSui',
   win: 'gaozhihui',
   turns: [
-    [1, [], T(null, '고지혜가 절강 동쪽 언덕에 진영을 벌였는데 백여 리에 걸쳤다. 배가 강을 덮고 북을 울리며 나아왔다.'), T('laihuer', '오나라 사람은 날래고 배에 능합니다. 죽을 각오를 한 적과 맞서기는 어렵습니다. 공께서는 진을 엄하게 하고 칼을 섞지 마십시오. 저에게 군사 수천을 주시면 몰래 강을 건너 저들의 성채를 덮치겠습니다. 물러나도 돌아갈 데가 없고 나아가도 싸울 수 없게 되니, 한신이 조나라를 깨뜨린 꾀입니다.')],
+    [1, [], X(null, '동쪽 강가로 떠났던 내호아의 배들이 갈대 사이에 닿았다. 물 위에는 아직 연기 한 줄기 보이지 않았다.'), G('먼저 뜬 연기가 어느 쪽으로 눕는지 보아라. 그 바람에 돛을 펴서 고지혜의 큰 배로 간다.')],
     [5, [come('kwaeseon-1', 'kwaeseon-2', 'kwaeseon-3', 'kwaeseon-4')], T(null, '내호아가 가벼운 배 수백 척으로 곧바로 강 언덕에 올라 진영을 덮쳐 깨뜨리고 불을 놓으니, 연기와 불꽃이 하늘을 덮었다.')],
     [8, [startle('jiangnan'), weaken(0.82, 'gaozhihui')], T(null, '적이 뒤를 돌아보고 두려워하자 양소가 군사를 풀어 힘껏 쳐서 크게 깨뜨렸다.'), S(null, '새벽부터 해가 기울 때까지 괴롭게 싸워 이겼다. 고지혜는 바다로 달아났다.')],
   ],
@@ -209,8 +209,8 @@ export const dongyangEmperor = fight('동양의 천자', 'jiangnan', `
   ],
 });
 
-// 590년, 온주
-export const wenzhouXiaoche = fight('온주의 심효철', 'jiangnan', `
+// 강남 원정, 영가
+export const wenzhouXiaoche = fight('영가의 심효철', 'jiangnan', `
   mmmmrrrr.mmm
   mmm.rrr...mm
   mm...cccc..m
@@ -226,7 +226,7 @@ export const wenzhouXiaoche = fight('온주의 심효철', 'jiangnan', `
   size: [6, 8], spots: [[5, 8], [8, 8], [4, 8], [5, 7], [6, 7], [7, 7]], choose: FAR,
   win: 'shenxiaoche',
   turns: [
-    [1, [], T(null, '행군총관 사만세가 동양에서 떠난 뒤 소식이 없었다. 양소는 다시 온주의 심효철을 깨뜨렸다.'), G('사만세의 이천 명은 어디쯤 있느냐? …아무도 모른다고. 그럼 우리가 가는 길에서 만나기를 바라자.')],
+    [1, [], S(null, '왕문진의 무리를 평정하고 또 영가의 심효철을 쳤다.'), G('사만세의 이천 명은 어디쯤 있느냐? …아무도 모른다고. 그럼 우리가 가는 길에서 만나기를 바라자.')],
     [4, [come('spear-2', 'spear-3', 'cavalry-1', 'cavalry-2')], X('shenxiaoche', '섬에도 산에도 우리 사람이 있다. 하나를 끄면 둘이 켜진다!')],
     [7, [weaken(0.84, 'shenxiaoche')], S(null, '심효철을 깨뜨리고 뭍길로 천태를 향해 임해군으로 나아갔다.')],
   ],

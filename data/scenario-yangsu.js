@@ -1,3 +1,6 @@
+import { mission } from './campaigns/group24-missions.js';
+import { prepareCampaign } from './campaigns/group36-yangsu.js';
+import { adapted as say, commentary as explain } from './stories/lines.js';
 import { at } from './battles/army.js';
 import { bambooWhip, beardOfWudi, brotherYue, emperorJoke, fathersFuneral, oddBoy, princeDies, richesChase, roostMorning } from './stories/yangsu/youth.js';
 import { bambooLetter, bloodAndLaughter, brokenMirror, chancellorRight, fiveStorey, fiveTeachings, nameOfYue, privateMatter, riverGod, strawOnHead, unopenedLetters, wolfTailCounsel, zhihuiBound } from './stories/yangsu/river.js';
@@ -34,6 +37,11 @@ export const steps = [
   { id: 'wolfTailCounsel', name: '눈 감은 용', lines: wolfTailCounsel },
   { id: 'wolfTailNight', name: '이리 꼬리 여울의 밤', battle: at(wolfTailNight, 34, 37.75) },
   { id: 'riverGod', name: '강의 신', lines: riverGod },
+  ...mission('ysQiting','바위에 박힌 쇠고리','ironChains','gorge','hold','진','기정 수비장',[
+    explain('자치통감 권177',null,'무협을 지나려던 배들이 멎었다. 여중숙이 바위를 뚫고 걸어 둔 쇠사슬은 강 한가운데서 당겨 풀 수 없었다.',{scene:'ysGorge'}),
+    say('liurenen','밧줄을 잡은 병사 하나가 자꾸 손을 놓습니다. 옆에서 내릴 사람이 벌써 셋이나 쓰러졌습니다.'),
+    say('yangsu','내가 먼저 내리지. 밧줄 끝을 이리 주게. 강물에 등을 대고 서면 한 걸음 밀릴 때마다 한 사람씩 빠진다.'),
+  ],'뒤따르는 배가 댈 자리를 남겨라. 물가에서 네 턴을 버틴다.'),
   { id: 'ironChains', name: '쇠사슬 세 줄', battle: at(ironChains, 37, 38.75) },
   { id: 'yanzhouBeams', name: '여섯 개의 박간', battle: at(yanzhouBeams, 40, 42) },
   { id: 'unopenedLetters', name: '뜯지 않은 글', lines: unopenedLetters },
@@ -48,12 +56,17 @@ export const steps = [
   { id: 'suzhouRelief', name: '여덟 달 버틴 자사', battle: at(suzhouRelief, 52, 52.75) },
   { id: 'songjiangGreat', name: '송강의 큰 싸움', battle: at(songjiangGreat, 55, 54.75) },
   { id: 'yisheStockade', name: '이흡의 목책', battle: at(yisheStockade, 57, 57) },
+  ...mission('ysWater','강을 비워 둔 까닭','zhejiangSmoke','strait','hold','강남 봉기군','동쪽 물길 대장',[
+    explain('자치통감 권177',null,'절강 동쪽 기슭에 고지혜의 진영이 길게 늘어섰다. 내호아는 본대가 버티는 사이에 가벼운 배로 건너가겠다고 청했다.',{scene:'ysRiverGod'}),
+    say('laihuer','앞에 보이는 배를 모두 쫓으면 저들이 물러나 쉴 언덕은 그대로 남습니다. 그 언덕을 제게 주십시오.'),
+    say('yangsu','저편에서 우리 배가 한 척 줄어든 것도 모르게 하세. 자네가 떠난 빈자리는 내 배로 메우지.'),
+  ],'앞에서 흔들어도 따라붙지 마라. 별동대가 건널 동안 네 턴만 이 물길을 지킨다.'),
   { id: 'zhejiangSmoke', name: '절강을 메운 배', battle: at(zhejiangSmoke, 60, 62.5) },
   { id: 'privateMatter', name: '사사로운 일', lines: privateMatter },
   { id: 'yongjiaSea', name: '영가 앞바다', battle: at(yongjiaSea, 64, 69) },
   { id: 'leanValley', name: '사공의 산속 고을', battle: at(leanValley, 67, 68.75) },
   { id: 'dongyangEmperor', name: '동양의 천자', battle: at(dongyangEmperor, 69, 68.25) },
-  { id: 'wenzhouXiaoche', name: '온주의 심효철', battle: at(wenzhouXiaoche, 71, 71) },
+  { id: 'wenzhouXiaoche', name: '영가의 심효철', battle: at(wenzhouXiaoche, 71, 71) },
   { id: 'tiantaiTrail', name: '백 번의 산길', battle: at(tiantaiTrail, 72, 76) },
   { id: 'bambooLetter', name: '대나무 통의 편지', lines: bambooLetter },
   { id: 'quanzhouSurprise', name: '북쪽 사람의 바닷길', battle: at(quanzhouSurprise, 76, 77.5) },
@@ -87,3 +100,5 @@ export const steps = [
   { id: 'noMedicine', name: '식은 약', lines: noMedicine },
   { id: 'treeAtHuayin', name: '화음의 나무', lines: treeAtHuayin },
 ];
+
+prepareCampaign(steps);

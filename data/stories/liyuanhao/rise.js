@@ -1,4 +1,4 @@
-import { adapted, oral, record } from '../lines.js';
+import { adapted, commentary, oral, record } from '../lines.js';
 
 // 붉은 소매의 젊은이에서 1038년 황제가 될 때까지.
 const S = record.bind(null, '송사 하국전');
@@ -18,6 +18,7 @@ export const paintedFace = [
       { text: '그림을 달라고 해서 고쳐 준다.', reply: [X('liyuanhao', '눈을 더 크게. …아니, 내가 지금 당신네 성벽을 보고 있었으니 그 눈이 맞소. 그대로 두시오.')] },
     ],
   }),
+  X(null, '화공이 종이를 만다. 종이 밖으로 삐져나온 붉은 소매 끝을 먹으로 마저 칠한다.'),
 ];
 
 export const brocadeHero = [
@@ -32,6 +33,7 @@ export const brocadeHero = [
       { text: '“침상이든 화살이든, 무릎은 꿇지 않겠습니다.”', reply: [X('lideming', '무릎은 꿇는 것이 어려운 게 아니다. 꿇은 채로 서른 해를 웃는 것이 어렵지.')] },
     ],
   }),
+  X(null, '이덕명이 비단을 둘둘 말아 아들의 안장 밑에 깐다. 채찍에 쓸린 말등을 한번 쓸어 본다.'),
 ];
 
 export const liaoWedding = [
@@ -45,6 +47,7 @@ export const liaoWedding = [
       { text: '“먼 길에 도둑이 많아서요.”', reply: [X('xingping', '그 도둑이 깃발까지 들고 있더군요. …됐습니다. 물이나 한 잔 주세요. 모래가 많은 나라네요.')] },
     ],
   }),
+  X(null, '두 줄로 마주 보던 말들이 나란히 길을 간다. 요에서 가져온 수레바퀴 소리가 그 틈에 섞인다.'),
 ];
 
 export const wrongOfFathers = [
@@ -59,6 +62,7 @@ export const wrongOfFathers = [
     ],
   }),
   H(null, '이원호는 당나라와 송나라가 내린 이씨와 조씨를 버리고 외명씨를 쓰며, 스스로 ‘오졸’이라 일컬었다. 푸른 하늘의 아들이라는 뜻이라고 한다.'),
+  X(null, '사신이 일어설 때까지 탁자에는 송이 내린 이름과 새로 고른 이름이 함께 놓였다.'),
 ];
 
 export const threeDays = [
@@ -72,6 +76,7 @@ export const threeDays = [
     ],
   }),
   X('yelirenrong', '머리는 사흘이면 됩니다. 말과 글과 예법은 서른 해가 걸립니다. 그 서른 해는 저에게 맡겨 주십시오.'),
+  X(null, '길 한복판에 흩어진 머리카락을 쓸어 담는 데는 한나절도 걸리지 않았다.'),
 ];
 
 export const xingqingOffices = [
@@ -84,6 +89,7 @@ export const xingqingOffices = [
       { text: '“고기를 먹을 때 거짓말하는 사람은 없더라.”', reply: [X('yeliwangrong', '…하하, 그건 그렇군요. 입에 문 것을 삼키고 말씀드리겠습니다.')] },
     ],
   }),
+  X(null, '사냥에서 돌아온 이들이 흙 묻은 손으로 땅에 선을 긋는다. 관리 하나가 선을 베껴 관청까지 가져간다.'),
 ];
 
 export const weimuHouse = [
@@ -96,6 +102,7 @@ export const weimuHouse = [
     ],
   }),
   H(null, '같은 해 겨울, 야리씨가 아들 영령가를 낳았다. 얼굴이 자기를 닮아 이원호가 유난히 아꼈다. 책을 엮은 오광성은 이 일을 나란히 적으며 “하늘의 갚음이 어찌 그리 빠른가” 하고 탄식했다.'),
+  commentary('두 기록의 차이', null, '송사 하국전은 어머니의 죽음을 짧게 적는다. 집안의 변과 영령가의 탄생을 응보로 본 것은 훗날 서하서사를 엮은 이의 판단이다.'),
 ];
 
 export const suoshiMusic = [
@@ -107,6 +114,7 @@ export const suoshiMusic = [
     ],
   }),
   H(null, '색씨는 죄를 받을까 두려워 스스로 목숨을 끊었고, 이원호는 그 집안을 없앴다.'),
+  X(null, '골목에서 현을 매는 소리가 사라졌다. 켜다 만 비파 한 대가 아무도 없는 집에 남았다.'),
 ];
 
 export const indianMonk = [
@@ -119,6 +127,7 @@ export const indianMonk = [
     ],
   }),
   S(null, '이원호는 불교의 가르침에 밝았고 서하와 한족의 글에 모두 통했다. 책상에는 법률 책을 두고, 『야전가』와 『태을금감결』이라는 병서를 늘 가지고 다녔다.'),
+  X(null, '승려가 서쪽에서 온 길을 손으로 짚는다. 관문 하나를 지우자 송으로 이어지던 선이 끊긴다.'),
 ];
 
 export const silverTablets = [
@@ -132,6 +141,7 @@ export const silverTablets = [
       { text: '“돌은 몇 걸음이나 나가느냐?”', reply: [X('yeliyuqi', '성벽 위의 사람이 고개를 숙일 만큼은 나갑니다. 고개를 숙인 사람은 화살을 못 쏘지요.')] },
     ],
   }),
+  X(null, '기다리다 지친 포수가 돌을 내려놓자 낙타가 태연히 일어선다. 장부에 돌 한 자루가 더 적힌다.'),
 ];
 
 export const newLetters = [
@@ -146,6 +156,7 @@ export const newLetters = [
     ],
   }),
   X(null, '이 글자는 나라가 망한 뒤 오래도록 읽을 사람이 없었다. 지금은 두 글자 말풀이 책이 발견되어 다시 읽는다.'),
+  X(null, '아이가 방금 쓴 글자 아래 네 다리를 그렸다. 그제야 옆에서 보던 동생도 양이라는 걸 알아보았다.'),
 ];
 
 export const skullCup = [
@@ -158,6 +169,7 @@ export const skullCup = [
       { text: '“무서우냐?”', reply: [X('yeliwangrong', '송나라는 무섭지 않습니다. 제 옆에 앉은 사람이 누구를 먼저 의심할지가 무섭습니다.')] },
     ],
   }),
+  X(null, '빈자리를 돌아서 잔이 한 바퀴 더 돈다. 처음 잔을 든 사람이 누구였는지 이제 아무도 묻지 않는다.'),
 ];
 
 export const mothersFire = [
@@ -171,6 +183,7 @@ export const mothersFire = [
       { text: '“송나라가 스스로 문을 닫았다.”', reply: [X('weixuXia', '예. 그 문을 보고 이제 아무도 그리로 달아나지 않을 겁니다. 그것까지 셈하셨겠지요.')] },
     ],
   }),
+  X(null, '불이 꺼지고도 마구간의 말은 돌아오지 않았다. 사내가 매던 고삐만 말뚝에 남았다.'),
 ];
 
 export const greatXia = [
@@ -182,6 +195,7 @@ export const greatXia = [
       { text: '“저 아래 빈자리가 몇이냐?”', reply: [X('yelirenrong', '세지 마십시오. 오늘 온 사람만 세어도 해가 집니다.')] },
     ],
   }),
+  X(null, '제단 아래서 의복을 거두는 손과 송으로 보낼 문서에 먹을 가는 손이 함께 바빠졌다.'),
 ];
 
 export const letterToSong = [
@@ -195,4 +209,5 @@ export const letterToSong = [
       { text: '“정중하게 썼는데 아쉽구나.”', reply: [X('yangshousu', '글은 아주 정중했습니다. 다만 두 번째 줄에서 황제가 되셨지요.')] },
     ],
   }),
+  X(null, '장터의 빈 좌판에 말이 한 마리 묶였다. 그 말과 바꿀 차를 실은 짐은 관문에 멈춰 섰다.'),
 ];

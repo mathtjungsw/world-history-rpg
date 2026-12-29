@@ -13,6 +13,18 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계 58~62편에서 보존한 15전
+
+[36묶음](docs/history-group36.md)에서 아래 임무의 ID를 본편 이야기로 이어 쓴다. 진행 중인 옛 전투는 그대로 이어갈 수 있고 완독 뒤에는 재현에서 다시 출전할 수 있다.
+
+|열전|보존한 전투 ID|구분한 내용|
+|---|---|---|
+|[곽자의](docs/guoziyi.md)|seventhousand · lingtaiPlain|설충의를 요격한 네 장수와 영대에서 추격한 선발대|
+|[이원호](docs/liyuanhao.md)|daierRaid|태아족을 공격한 연합군과 이원호의 참전 여부|
+|[완안아골타](docs/aguda.md)|juyongStones|거용관 선발대와 황제의 연경 입성|
+|[양소](docs/yangsu.md)|pingyangDitch · luonvStockade · jinyangNorth · yePalace · yanzhouBeams|평양과 진양 등 북주 전선, 연주에서 파견된 함대|
+|[야율휴가](docs/xiuge.md)|yulinValley · mozhouAgain · wallBuilders · mixinThree · jumaFerry · tangheRiders|파견 및 축성 기록과 송 측의 전과에만 등장하는 교전 등|
+
 ## 4단계 53~57편에서 보존한 14전
 
 [35묶음](docs/history-group35.md)에서 같은 ID의 이야기로 바꿨다. 예전 저장의 교전은 그대로 이어지며 완독 뒤 옛 지도를 다시 열 수 있다.

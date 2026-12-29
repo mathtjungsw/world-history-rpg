@@ -1,3 +1,6 @@
+import { mission } from './campaigns/group24-missions.js';
+import { prepareXiuge } from './campaigns/group36-xiuge.js';
+import { shiwei, east, day, yan, juma, front, pass } from './stories/xiuge/campaign.js';
 import { at } from './battles/army.js';
 import { capitalBesieged, cupOfWine, donkeyCart, falseSurrender, fiveCrimes, goldenBowl, ministerBowl, nightClimbers, threeWounds, twoTorches } from './stories/xiuge/rise.js';
 import { backToXiong, heLingtuPlan, liukaiWarns, motherAndSon, moundOfDead, quietRiver, restInTurns, riverBorder, wellOfMud, yangyeHead } from './stories/xiuge/war.js';
@@ -11,6 +14,7 @@ import { beaconTower, junziFrozen, longWallPass, passBeforeJunzi, shaheSummer, t
 export const steps = [
   { id: 'ministerBowl', name: '재상 그릇', lines: ministerBowl },
   { id: 'yulinValley', name: '느릅나무 골짜기', battle: at(yulinValley, 1, 2.75) },
+  ...mission('xgShiwei','실위 방면의 풀숲','wuguWinter','grove','hold','실위','실위 기병장',shiwei,'뒤따라오는 부대가 풀숲을 빠져나갈 때까지 네 턴을 버틴다.'),
   { id: 'wuguWinter', name: '눈밭의 천막들', battle: at(wuguWinter, 2, 3.25) },
   { id: 'cupOfWine', name: '묽은 술과 진한 술', lines: cupOfWine },
   { id: 'capitalBesieged', name: '에워싸인 남경', lines: capitalBesieged },
@@ -25,6 +29,7 @@ export const steps = [
   { id: 'manchengFirst', name: '만성의 첫날', battle: at(manchengFirst, 10, 6.25) },
   { id: 'manchengHill', name: '높은 곳의 깃발', battle: at(manchengHill, 11, 10.5) },
   { id: 'fiveCrimes', name: '다섯 가지 죄', lines: fiveCrimes },
+  ...mission('xgEast','성 밖에서 답한 북','waqiaoEast','river','beat','송','구원대장',east,'구원대장부터 친다. 성에서 군사가 나오기 전에 길을 갈라라.'),
   { id: 'waqiaoEast', name: '와교관의 동쪽 다리', battle: at(waqiaoEast, 12, 14.5) },
   { id: 'waqiaoWater', name: '검은 갑옷 흰 말', battle: at(waqiaoWater, 15, 14.5) },
   { id: 'mozhouChase', name: '막주로 가는 길', battle: at(mozhouChase, 16, 18.75) },
@@ -35,10 +40,13 @@ export const steps = [
   { id: 'restInTurns', name: '번갈아 쉬는 법', lines: restInTurns },
   { id: 'heLingtuPlan', name: '책 속의 싸움', lines: heLingtuPlan },
   { id: 'betweenCamps', name: '두 진영 사이', battle: at(betweenCamps, 24, 27) },
+  ...mission('xgDay','햇빛을 받은 투구','betweenCamps','plain','hold','송','전초대장',day,'일제히 깃발을 세워라. 네 턴 동안 저들을 쉬지 못하게 한다.'),
   { id: 'grainAmbush', name: '숲에 숨은 군사', battle: at(grainAmbush, 26, 27.25) },
   { id: 'mixinThree', name: '미신의 삼백 명', battle: at(mixinThree, 27, 29.75) },
   { id: 'liukaiWarns', name: '유개의 의심', lines: liukaiWarns },
+  ...mission('xgYan','탁주 동쪽의 두 기수','zhuozhouBack','grove','pair','송','동쪽 진장',yan,'먼저 나간 선봉대와 그 뒤의 동쪽 진장을 갈라서 쳐라.'),
   { id: 'backToXiong', name: '웅주로 물러난 조빈', lines: backToXiong },
+  ...mission('xgJuma','북으로 건너온 군대','zhuozhouBack','river','hold','송','도하대장',juma,'네 턴 동안 여울을 지킨다. 진영에서 먼저 뛰쳐나가지 마라.'),
   { id: 'fourDays', name: '나흘 길', battle: at(fourDays, 29, 31.75) },
   { id: 'wellOfMud', name: '진흙을 거른 물', lines: wellOfMud },
   { id: 'zhuozhouBack', name: '되찾은 탁주', battle: at(zhuozhouBack, 31, 33.5) },
@@ -50,16 +58,18 @@ export const steps = [
   { id: 'moundOfDead', name: '높은 무덤', lines: moundOfDead },
   { id: 'riverBorder', name: '황하를 경계로', lines: riverBorder },
   { id: 'yangyeHead', name: '북쪽에서 온 상자', lines: yangyeHead },
-  { id: 'tenBolts', name: '비단 열 필', lines: tenBolts },
+  { id: 'tenBolts', name: '비단 열 꾸러미', lines: tenBolts },
   { id: 'wangduSnow', name: '망도의 눈', battle: at(wangduSnow, 43, 45) },
   { id: 'passBeforeJunzi', name: '먼저 막은 길목', battle: at(passBeforeJunzi, 45, 45.75) },
   { id: 'frozenBows', name: '언 손가락', lines: frozenBows },
+  ...mission('xgFront','선봉을 두른 깃발','passBeforeJunzi','plain','pair','송','선봉 기병장',front,'선봉대와 선봉 기병장의 연락을 끊고 둘 다 무너뜨려라.'),
   { id: 'junziFrozen', name: '군자관의 언 활', battle: at(junziFrozen, 47, 46.75) },
   { id: 'campStool', name: '호상에 앉아', lines: campStool },
   { id: 'emptyVillages', name: '빈 마을', lines: emptyVillages },
   { id: 'emperorVisits', name: '닭 모이 그릇', lines: emperorVisits },
   { id: 'yizhouScout', name: '역주의 말발굽', battle: at(yizhouScout, 49, 49.75) },
   { id: 'longWallPass', name: '장성구', battle: at(longWallPass, 51, 52.25) },
+  ...mission('xgPass','장성구 너머 오륙 리','longWallPass','gorge','beat','송','후위대장',pass,'고개를 넘어간 후위대장을 친다. 도끼 소리가 멎으면 멈춰라.'),
   { id: 'beaconTower', name: '봉화대 앞의 백 대', battle: at(beaconTower, 53, 54) },
   { id: 'tangheRiders', name: '당하의 정새군', battle: at(tangheRiders, 55, 54.5) },
   { id: 'redPearl', name: '다시 태어나는 예', lines: redPearl },
@@ -72,3 +82,4 @@ export const steps = [
   { id: 'rainIce', name: '비가 얼어붙은 저녁', lines: rainIce },
   { id: 'morningWords', name: '아침마다 외우는 말', lines: morningWords },
 ];
+prepareXiuge(steps);

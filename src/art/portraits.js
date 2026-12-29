@@ -7,7 +7,7 @@ import { ALEXANDER } from './portraits-alexander.js';
 import { CAESAR } from './portraits-caesar.js';
 import { CAOCAO } from './portraits-caocao.js';
 import { NAPOLEON } from './portraits-napoleon.js';
-import { TANG, scroll } from './portraits-tang.js';
+import { TANG, scroll, mirror, putou, round, strapHelm, wingHelm } from './portraits-tang.js';
 import { CHUHAN } from './portraits-chuhan.js';
 import { GORYEO } from './portraits-goryeo.js';
 import { JOSEON } from './portraits-joseon.js';
@@ -25,7 +25,7 @@ import { GYEONHWON } from './portraits-gyeonhwon.js';
 import { GUANYU } from './portraits-guanyu.js';
 import { ZHUGELIANG } from './portraits-zhugeliang.js';
 import { HANXIN, slips, map as campaignMap } from './portraits-hanxin.js';
-import { GIMYUSIN } from './portraits-gimyusin.js';
+import { GIMYUSIN, scaled } from './portraits-gimyusin.js';
 import { GYEBAEK } from './portraits-gyebaek.js';
 import { EULJI } from './portraits-eulji.js';
 import { GANGGAMCHAN } from './portraits-ganggamchan.js';
@@ -90,11 +90,11 @@ import { YUEFEI } from './portraits-yuefei.js';
 import { SUVOROV } from './portraits-suvorov.js';
 import { BAIQI } from './portraits-baiqi.js';
 import { NURHACI, winged2, kettle, felt, brigandine, gun, cannon } from './portraits-nurhaci.js';
-import { HUOQUBING, iron as hanHelmet, chisel } from './portraits-huoqubing.js';
+import { HUOQUBING, iron as hanHelmet, chisel, felted, pelts } from './portraits-huoqubing.js';
 import { QIJIGUANG, banded, abacus } from './portraits-qijiguang.js';
 import { LIUYU, paired, dome, reins, longSword, herbs } from './portraits-liuyu.js';
-import { GUOZIYI } from './portraits-guoziyi.js';
-import { LIYUANHAO } from './portraits-liyuanhao.js';
+import { GUOZIYI, furred } from './portraits-guoziyi.js';
+import { LIYUANHAO, khitanHat, khitanLocks } from './portraits-liyuanhao.js';
 import { AGUDA } from './portraits-aguda.js';
 import { XIUGE } from './portraits-xiuge.js';
 import { SURENA } from './portraits-surena.js';
@@ -978,10 +978,39 @@ const originalFaces={
 };
 // 대역도 소속 열전의 옷과 장비를 유지한다. 도감에서 같은 배경을 씌워도 역할을 알아볼 수 있게 한다.
 function reliefGear(book,name,i){
-  const base={baiqi:INK.qinguo,nurhaci:INK.manju,huoqubing:INK.han,qijiguang:INK.daming,liuyu:INK.beifu}[book];
+  const base={baiqi:INK.qinguo,nurhaci:INK.manju,huoqubing:INK.han,qijiguang:INK.daming,liuyu:INK.beifu,
+    guoziyi:INK.tang,yangsu:INK.sui,liyuanhao:INK.tangut,xiuge:INK.khitan,aguda:INK.wanyan}[book];
   const cloth=[base,INK.night,INK.leather,INK.jujube,INK.water][i%5];
   const trim=[INK.bronze,INK.silver,INK.rome][i%3];
   const steel=i%2?INK.iron:INK.steel;
+  const mounted=/기병|기마|기수/.test(name);
+  const advisor=/참모|서기|군정관|막료|서리|사신/.test(name);
+  if(book==='guoziyi'||book==='yangsu'){
+    if(advisor)return {wear:round(base),hat:p=>putou(p,INK.black,trim),over:/사신/.test(name)?scroll:campaignMap};
+    const river=/강상|강변|수군|회수/.test(name);
+    const tang=book==='guoziyi';
+    return {wear:tang||i%2?mirror(steel,trim):scaled(steel,base),
+      hat:river?banded(cloth):tang&&i%3!==0?p=>wingHelm(p,steel,base,trim):p=>strapHelm(p,steel,tang?cloth:base),
+      over:mounted?reins:river||i%3===1?portraitBow:longSword};
+  }
+  if(book==='liyuanhao'){
+    if(advisor)return {wear:round(cloth),hat:headcloth(INK.night),over:/서기|막료/.test(name)?scroll:campaignMap};
+    const scout=/길잡이|척후|순찰|부족/.test(name);
+    return {wear:scout?felted(cloth,base):scaled(steel,i%2?base:INK.jujube),
+      hat:scout?banded(cloth):hanHelmet(steel,i%2?base:INK.jujube),
+      over:mounted?reins:/길잡이/.test(name)?campaignMap:scout||i%2?portraitBow:longSword};
+  }
+  if(book==='aguda'){
+    const elder=/원로/.test(name);
+    return {wear:advisor||elder?felted(cloth,base):both(scaled(steel,cloth),pelts),
+      hat:advisor||elder||i%2?furred(cloth,INK.leather,trim):hanHelmet(steel,base),
+      over:advisor?scroll:mounted?reins:elder?campaignMap:i%3?portraitBow:longSword};
+  }
+  if(book==='xiuge'){
+    return {wear:i%2?both(scaled(steel,base),pelts):felted(cloth,base),
+      hat:i%3?khitanHat(cloth,INK.leather,trim):both(khitanLocks(trim),hanHelmet(steel,base)),
+      over:/전령/.test(name)?scroll:mounted?(i%2?portraitBow:reins):longSword};
+  }
   if(book==='baiqi'){
     const advisor=/객장|길잡이/.test(name);
     return {wear:advisor?deep(cloth,INK.qinguo):lacquer(i%2?INK.qinguo:INK.leather,trim),
@@ -1017,7 +1046,7 @@ for (const {id,book,side,name} of relief) {
   const face={frame:[18+i%5,72+i%4,10+i%6],open:3+i%3,brow:.35+(i%9)*.1,nose:10+i%5};
   const scholar = name.endsWith('참모') || id==='ashurbanipalRelief_adadShum';
   const metal = side === 'pompey' ? INK.bronze : INK.steel;
-  if(['baiqi','nurhaci','huoqubing','qijiguang','liuyu'].includes(book)){
+  if(['baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda'].includes(book)){
     ALL[id]=campaignPerson({...face,skin:[INK.tan,INK.skin,INK.pale][i%3],thick:2+i%3,
       mouth:i%4===1?'smile':'calm',lip:1+i%5,chin:i%3===1?4+i%7:null,beard:i%3===2?3+i%6:null,
       ...reliefGear(book,name,i)});

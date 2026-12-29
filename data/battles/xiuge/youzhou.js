@@ -3,7 +3,7 @@ import { C, G, L, R, S, SOUTH, STEPPE, T, X, YOU, come, fight, startle, weaken }
 
 const K = record.bind(null, '요사 목종 본기');
 
-// 965년 7월, 상경 북쪽의 유림욕. 오고부가 상경까지 내려와 약탈하자 소간을 보냈다.
+// 965년 7월, 상경 북쪽의 유림욕. 오고부가 상경까지 내려와 약탈하자 소알을 보냈다.
 export const yulinValley = fight('느릅나무 골짜기', 'wugu', `
   mmf......fmm
   mf...f....fm
@@ -20,7 +20,7 @@ export const yulinValley = fight('느릅나무 골짜기', 'wugu', `
   size: [4, 6], spots: [[4, 8], [7, 8], [5, 7], [6, 7], [7, 7]], choose: STEPPE,
   win: 'wuguRaider',
   turns: [
-    [1, [], K(null, '오고가 상경 북쪽 유림욕의 백성을 약탈하자 임아 소간을 보내 치게 했다.'), S(null, '오고와 실위가 배반하자 휴가가 소간을 따라 토벌했다.'), X('xiaoganBei', '처음 나온 싸움이지? 골짜기에서는 앞만 보게. 양쪽 비탈은 내가 봄세.')],
+    [1, [], K(null, '오고가 상경 북쪽 유림욕의 백성을 약탈하자 임아 소알을 보내 치게 했다.'), S(null, '오고와 실위가 배반하자 휴가가 소간을 따라 토벌했다.'), X('xiaoganBei', '처음 나온 싸움이지? 골짜기에서는 앞만 보게. 양쪽 비탈은 내가 봄세.')],
     [4, [come('horsearcher-1', 'horsearcher-2', 'cavalry-1')], X('wuguRaider', '상경의 임금은 낮에 자고 밤에 마신다지! 깨기 전에 말이나 다 몰고 가자!')],
     [7, [weaken(0.86, 'wuguRaider')], G('느릅나무 잎이 흔들리지 않는 쪽이 비어 있다. 거기로 돌아라.')],
   ],
@@ -45,7 +45,7 @@ export const wuguWinter = fight('눈밭의 천막들', 'wugu', `
   turns: [
     [1, [], X('wuguChief', '작년에 항복했더니 사슴 세를 두 배로 물렸다. 이제 항복도 비싸서 못 하겠다!'), G('얼음 여울은 가운데 세 칸이다. 말발굽에 털가죽을 감아라. 소리보다 미끄러지는 것이 무섭다.')],
     [4, [come('horsearcher-1', 'horsearcher-2', 'cavalry-1')], X('xiaoganBei', '천막을 태우지는 말게. 겨울에 천막을 태우면 봄에 더 많은 적이 생기네.')],
-    [8, [startle('wugu')], K(null, '967년 정월, 소간과 야율현적이 오고를 토벌하고 돌아왔다.')],
+    [8, [startle('wugu')], K(null, '967년 정월, 소알과 야율현적이 오고를 토벌하고 돌아왔다.')],
   ],
 });
 

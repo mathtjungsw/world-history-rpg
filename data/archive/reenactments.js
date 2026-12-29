@@ -1,3 +1,8 @@
+import { dispatched as guoziyi36 } from '../history/group36-guoziyi.js';
+import { dispatched as liyuanhao36 } from '../history/group36-liyuanhao.js';
+import { dispatched as aguda36 } from '../history/group36-aguda.js';
+import { dispatched as yangsu36 } from '../history/group36-yangsu.js';
+import { dispatched as xiuge36 } from '../history/group36-xiuge.js';
 import { dispatched as baiqi35 } from '../history/group35-baiqi.js';
 import { dispatched as nurhaci35 } from '../history/group35-nurhaci.js';
 import { dispatched as huoqubing35 } from '../history/group35-huoqubing.js';
@@ -47,6 +52,7 @@ const replays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,['
 const booksOfFiction = new Set(['twoEmperors','daxingBlade','warmWine','hulaoGate','chezhouGate','snowWangzhong','yanjinBlade','donglingPass','luoyangArrow','templeAmbush','stationFire','yellowFerry','threeDrums','huarongBlade','changshaGate','threeRebels','firstCatch','lushuiNight','wineCamp','cartPit','earthBags','flyingKnives','beastKing','rattanArmor','jiangweiTrap','ironCarts','eightGates','stormValley']);
 const novelReplays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,[booksOfFiction.has(id)?'소설 재현':'가상 재현',s.name,s.lines]]));
 const accounts = {
+  guoziyi:replays(guoziyi36), liyuanhao:replays(liyuanhao36), aguda:replays(aguda36), yangsu:replays(yangsu36), xiuge:replays(xiuge36),
   baiqi:replays(baiqi35), nurhaci:replays(nurhaci35), huoqubing:replays(huoqubing35), qijiguang:replays(qijiguang35), liuyu:replays(liuyu35),
   jayavarman:replays(jayavarman34), shapur:replays(shapur34), yuefei:replays(yuefei34),
   charlemagne:novelReplays(charlemagne33), sundiata:replays(sundiata33), ashurbanipal:replays(ashurbanipal33),
