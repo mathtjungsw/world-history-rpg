@@ -1631,7 +1631,7 @@ export const chronicles = [
   {
     id: 'davit', name: '다비트 4세', short: '다비트',
     years: '1073년 무렵~1125년', life: [1073, 1125],
-    home: { name: '쿠타이시', lon: 42.70, lat: 42.27, region: 'levant' },
+    home: { name: '쿠타이시', lon: 42.70, lat: 42.27, region: 'easteurope' },
     era: '11~12세기, 카프카스의 조지아 왕국',
     place: '카르틀리, 카헤티, 트빌리시, 시르반, 바시아니',
     about: '낙타에 책을 싣고 다니며 읽은 싸움터의 왕.',
