@@ -1,3 +1,4 @@
+import { eighteenthReferences } from './group18.js';
 import { seventeenthReferences } from './group17.js';
 import { sixteenthReferences } from './group16.js';
 import { fifteenthReferences } from './group15.js';
@@ -16,7 +17,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...eighteenthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -59,26 +60,6 @@ export const references = {
   "shaka": [
     "케임브리지 아프리카사 샤카와 줄루",
     "https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344"
-  ],
-  "staufen": [
-    "위키백과 · 프리드리히 1세",
-    "https://en.wikipedia.org/wiki/Frederick_Barbarossa"
-  ],
-  "kenshin": [
-    "위키백과 · 우에스기 겐신",
-    "https://en.wikipedia.org/wiki/Uesugi_Kenshin"
-  ],
-  "zhangfei": [
-    "삼국지 권36 장비전",
-    "https://zh.wikisource.org/wiki/三國志/卷36"
-  ],
-  "pompey": [
-    "위키백과 · 폼페이우스",
-    "https://en.wikipedia.org/wiki/Pompey"
-  ],
-  "alfred": [
-    "위키백과 · 알프레드 대왕",
-    "https://en.wikipedia.org/wiki/Alfred_the_Great"
   ],
   "lijingTang": [
     "구당서 권67 열전17 이정전",

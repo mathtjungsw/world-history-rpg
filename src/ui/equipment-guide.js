@@ -22,6 +22,11 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group){
+  if(campaign==='staufen')return '황제의 기병과 창병, 도시의 방어 병력이 맞서요. 원정지에 따라 상대편의 차림이 달라져요.';
+  if(campaign==='kenshin')return '센고쿠 시대의 갑옷과 창, 활을 그렸어요. 깃발과 투구로 소속을 살펴보세요.';
+  if(campaign==='zhangfei')return '후한 말의 보병과 기병을 그렸어요. 탕거에서는 사격 부대를 쇠뇌로 표현했어요.';
+  if(campaign==='pompey')return sea?'로마와 해적의 군선은 노를 젓는 배로 단순화했어요.':'로마 내전에서는 양쪽이 비슷한 장비를 써요. 이름과 진영 표시를 함께 보세요.';
+  if(campaign==='alfred')return sea?'양쪽 모두 노와 돛으로 움직이는 배예요. 게임에서는 쾌선으로 분류해요.':'방패를 맞대고 싸우던 웨식스와 덴마크의 보병을 그렸어요.';
   if(campaign==='nader')return '나디르의 기병과 총병, 포병이 한 전장에 서요. 병종 이름과 병력은 게임에 맞게 조정했어요.';
   if(campaign==='edwardI')return sea?'양쪽 배는 중세의 사각 돛을 단 범선으로 그렸어요. 선박 종류와 규모는 각색했어요.':'기사의 돌격과 보병의 창벽이 부딪히는 시대예요. 레반트 원정에서는 맘루크군의 차림을 살펴보세요.';
   if(campaign==='zizka')return '후스파는 수레로 방책을 쌓고 쇠뇌와 초기 화기로 싸웠어요. 아군 궁수는 쇠뇌를 든 사수로 그렸어요.';

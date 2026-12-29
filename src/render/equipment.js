@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  staufen:'frontier', kenshin:'frontier', zhangfei:'frontier', pompey:'frontier', alfred:'frontier',
   nader:'frontier', edwardI:'frontier', zizka:'frontier', marius:'frontier',
   zhaoyun:'frontier', vladIII:'frontier', pyrrhus:'frontier', mehmedII:'frontier',
   yungwan:'frontier', naresuan:'frontier', lvbu:'frontier',
@@ -66,7 +67,7 @@ function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
     if(book==='edwardI')return 'cog';
-    if(book==='haraldIII')return 'cutter';
+    if(['haraldIII','alfred','pompey'].includes(book))return 'cutter';
     if(book==='naresuan'||book==='pyrrhus'||book==='mehmedII')return type==='kwaeseon'?'cutter':'warship';
     if(book==='peterI'||book==='garibaldi')return type==='frigate'?'frigate':'gunboat';
     if(book==='quangTrung'||book==='alaung'||book==='jeongji')return type==='kwaeseon'?'cutter':'warship';
@@ -99,6 +100,7 @@ function arm(book,step,u,group,own,hero) {
     // 사나다마루의 보루 사격과 사천 수비군의 조총. 초빙한 장수의 무기는 바꾸지 않는다.
     if(type==='archer' && own && !hero && ((book==='sanadaN' && step==='ep151x1') ||
         (book==='shimazu' && step==='ep152x3') || (book==='honda' && step==='ep153x4')))return 'musket';
+    if(type==='archer' && !hero && book==='zhangfei' && step==='zfQu')return 'cross';
     if(type==='archer' && own && book==='zizka' && !hero)return 'cross';
     if(type==='archer' && own && book==='lvmeng' && step==='ep143Ruxu')return 'cross';
     if(type==='archer' && own && !hero && book==='banchao' && step==='ep123x1')return 'cross';
@@ -125,7 +127,8 @@ function arm(book,step,u,group,own,hero) {
 export function equipment(campaign,step,u,own){
   const hero=kits.get(u.officer);
   // 조운 편의 고정 동료는 아직 개별 장비표가 없어도 같은 시대의 장비를 쓴다.
-  const companion=campaign==='zhaoyun' && own && ['liubei','zhangfei','zhugeliang','huangzhong'].includes(u.officer);
+  const companion=campaign==='zhangfei' && own && ['liubei','zhaoyun','guanyu','zhugeliang'].includes(u.officer) ||
+    campaign==='zhaoyun' && own && ['liubei','zhangfei','zhugeliang','huangzhong'].includes(u.officer);
   const book=!u.afloat && hero && !companion ? hero.id : campaign;
   if(!Object.hasOwn(campaigns,book))return null;
   if(hero && !u.afloat)own=true;

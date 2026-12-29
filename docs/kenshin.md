@@ -1,11 +1,71 @@
 # 우에스기 겐신 · 1530~1578년
 
-[우에스기 겐신 참전 연표](https://en.wikipedia.org/wiki/Uesugi_Kenshin)
+97편, 개별 리마스터 18묶음. 기존 임무 15개에 19개를 더했다. 본편 임무 34개, 독립 이야기 8장, 도입·전투 배경·결말을 포함한 이야기 44장, 역사 탐구 42개다. 구판 ID와 전장 종류, 승리 목표, 상대 표기는 모두 보존했다.
 
-[나가오카시 인물 자료](https://www.city.nagaoka.niigata.jp/kankou/rekishi/ijin/oitati.html) 이름 변화와 성장기. [사노시 가라사와야마성 자료](https://www.city.sano.lg.jp/kurashi_gyosei/kanko_bunka_sports/bunka_dento/karasawa/3/8737.html) 여러 차례 공격을 대표 공성 하나로 묶었다. 가와나카지마의 대치 기간과 일기토 전설은 독립 전투로 세지 않았다. 데도리가와는 전투 규모와 전개에 이설이 있어 추격전으로 한정했다.
+[조에쓰시 관광 안내 · 겐신 공 연보](https://joetsukankonavi.jp/kenshinkousai/chronology/)와 [나가오카시 · 겐신의 성장](https://www.city.nagaoka.niigata.jp/kankou/rekishi/ijin/oitati.html)를 시기의 뼈대로 삼았다. 아명 도라치요에서 나가오 가게토라로, 1561년 우에스기 마사토라와 데루토라를 거쳐 1570년 무렵부터 법명 겐신으로 이어진다. 겐신의 옛 이름을 물려받은 양자와 겐신 자신을 구분한다. 연보 속 나이는 세는나이가 많아 화면에서 쓰는 연도 차와 다를 수 있다. 월과 계절은 자료에서 쓰는 당시 달력을 따른다.
 
-도치오의 어린 성주 → 처음 건넌 시나노 → 사이가와의 두 진 → 산성 사이의 길 → 강 건너 도야마성 → 누마타의 관문 → 우마야바시의 길 → 오다와라에서 물러날 때 → 하치만바라의 아침 → 가라사와야마의 돌길 → 우스이의 패주 → 어제의 동맹 → 도야마의 강바람 → 나나오의 긴 포위 → 데도리가와의 추격
+## 사건별 대조
 
-전장 지형, 임무, 대화와 호위 네 명은 각색했다.
+시점과 역할은 지역 연보·지방사와 성터 자료를 우선 대조했다. 편지 사본, 후대 군기와 전술 재현은 해당 장면의 주석을 함께 본다. 전투 목표에는 현장에서 지키거나 막아야 할 국지 임무를 배정했다. 한 줄이 독립된 회전 하나를 뜻하지는 않는다.
 
-[도야마시 매장문화재 자료](https://www.city.toyama.toyama.jp/etc/maibun/yasuda/saiseibi/yasuda-saiseibi-2019.pdf#page=29) 1560년 진보와 1570년대 잇코잇키 상대 작전을 구분했다.
+| ID | 시기 | 행적과 현장 | 겐신의 역할 | 상대 또는 형식 | 근거 |
+|---|---|---|---|---|---|
+| ukToc | 1544년 | 도치오의 어린 성주 · 에치고 도치오성 | 산성을 지키는 소년 성주 | 에치고 반란군 | [조에쓰시 관광 안내 · 겐신 공 연보](https://joetsukankonavi.jp/kenshinkousai/chronology/) |
+| ukKuro | 1546년 | 두 번째 봉기 · 에치고 야히코 일대 | 형의 집안에서 반란을 진압한 가게토라 | 구로다 잔여군 | [조에쓰시 관광 안내 · 겐신 공 연보](https://joetsukankonavi.jp/kenshinkousai/chronology/) |
+| ukHouse | 1548년 12월 | 형을 아버지로 부르던 날 · 에치고 가스가야마성 | 나가오 가문의 후계자 | 이야기 | [조에쓰시 관광 안내 · 겐신 공 연보](https://joetsukankonavi.jp/kenshinkousai/chronology/) |
+| ukGuest | 1552년 무렵 | 남쪽에서 온 손님 · 에치고의 오타테 | 우에스기 노리마사를 맞은 에치고의 실력자 | 이야기 | [조에쓰시 관광 안내 · 겐신 공 연보](https://joetsukankonavi.jp/kenshinkousai/chronology/) |
+| ukOne | 1553년 봄 | 처음 건넌 시나노 · 시나노 사라시나군 야와타 | 구원을 청한 무라카미와 연합한 지휘관 | 다케다 전초대 | [나가노시 · 제1차 가와나카지마](https://kawanakajima.nagano.jp/illusts/1st/) |
+| ukFuse | 1553년 늦여름 | 다시 젖은 짚신 · 시나노 후세 | 시나노로 다시 출진한 나가오 당주 | 다케다 전열 | [나가노시 · 제1차 가와나카지마](https://kawanakajima.nagano.jp/illusts/1st/) |
+| ukYaw | 1553년 가을 | 두 번째 야와타 · 시나노 야와타와 아라토성 일대 | 산성으로 접근한 원정군 지휘관 | 다케다 방어대 | [나가노시 · 제1차 가와나카지마](https://kawanakajima.nagano.jp/illusts/1st/) |
+| ukAsahi | 1555년 | 강을 등진 산성 · 젠코지 맞은편 아사히야마성 | 요코야마성을 본진으로 정한 가게토라 | 구리타 수비군 | [나가노시 · 제2차 가와나카지마](https://kawanakajima.nagano.jp/illusts/2nd/) |
+| ukTwo | 1555년 여름 | 사이가와의 두 진 · 가와나카지마의 사이가와 강변 | 다케다군과 강을 사이에 두고 대치한 지휘관 | 다케다 경계대 | [나가노시 · 제2차 가와나카지마](https://kawanakajima.nagano.jp/illusts/2nd/) |
+| ukKuma | 1556년 | 산으로 가던 길 · 에치고 | 출가를 결심했다가 돌아온 당주 | 오쿠마 반란군 | [조에쓰시 관광 안내 · 겐신 공 연보](https://joetsukankonavi.jp/kenshinkousai/chronology/) |
+| ukThree | 1557년 봄 | 산성 사이의 길 · 시나노 야마다와 후쿠시마성 일대 | 다카나시의 구원 요청을 받은 지휘관 | 다케다 선발대 | [나가노시 · 제3차 가와나카지마](https://kawanakajima.nagano.jp/illusts/3rd/) |
+| ukKosa | 1557년 5월 | 짓다 만 성 · 시나노 고사카성 공사 현장 | 아사히야마성을 다시 세운 공격군 지휘관 | 다케다 축성대 | [나가노시 · 제3차 가와나카지마](https://kawanakajima.nagano.jp/illusts/3rd/) |
+| ukIchi | 1557년 6월 | 편지를 들고 온 사내 · 시나노 다카이군 노자와 | 이이야마로 물러났다가 이치카와를 공격한 지휘관 | 이치카와 군사 | [나가노시 · 제3차 가와나카지마](https://kawanakajima.nagano.jp/illusts/3rd/) |
+| ukKyoto | 1559년 | 두 번 절한 사람 · 교토 | 천황과 쇼군을 알현한 에치고의 지배자 | 이야기 | [조에쓰시 관광 안내 · 겐신 공 연보](https://joetsukankonavi.jp/kenshinkousai/chronology/) |
+| ukJin | 1560년 봄 | 강 건너 도야마성 · 엣추 도야마성 | 시이나의 구원 요청에 응한 원정군 지휘관 | 진보 수비대 | [도야마시 매장문화재센터 · 도야마성 연표](https://www.city.toyama.toyama.jp/etc/maibun/toyamajyo/nenpyo/nenpyo.htm) |
+| ukMasu | 1560년 봄 | 골짜기에 버린 짐 · 엣추 마스야마성 | 도야마를 떠난 진보를 추격하는 가게토라 | 진보 잔여군 | [도나미시 구루와노카이 · 마스야마성 세 번의 공방](https://www.city.tonami.lg.jp/blog/kuruwa/369p/) |
+| ukNum | 1560년 늦여름 | 누마타의 관문 · 고즈케 누마타 방면 | 우에스기 노리마사를 앞세워 간토로 내려가는 가게토라 | 호조 방어대 | [가나가와현 문서관 · 간토 진출](https://archives.pref.kanagawa.jp/2024/10/03/kanagawaken-7.pdf#page=16) |
+| ukUma | 1560년 가을 | 우마야바시의 길 · 고즈케 우마야바시성 일대 | 간토의 군사들을 부르는 나가오 당주 | 호조 수비대 | [일본 수자원기구 · 고즈케의 전국시대](https://www.water.go.jp/kanto/gunma/sozoro%20walk/the%20age%20of%20civil%20wars%202.pdf#page=5) |
+| ukOda | 1561년 봄 | 오다와라에서 물러날 때 · 사가미 오다와라성 밖 | 간토 연합군을 이끌고 물러나는 지휘관 | 호조 출격대 | [가나가와현 문서관 · 간토 진출](https://archives.pref.kanagawa.jp/2024/10/03/kanagawaken-7.pdf#page=16) |
+| ukName | 1561년 봄 | 편지에 넣을 석 자 · 가마쿠라 | 우에스기 가문을 이은 마사토라 | 이야기 | [조에쓰시 관광 안내 · 겐신 공 연보](https://joetsukankonavi.jp/kenshinkousai/chronology/) |
+| ukFour | 1561년 가을 | 하치만바라의 아침 · 가와나카지마 하치만바라 | 다케다 본대와 맞선 우에스기 마사토라 | 다케다 본대 | [나가노시 · 제4차 가와나카지마](https://kawanakajima.nagano.jp/illusts/4th/) |
+| ukDuel | 1561년 전투의 후대 전승 | 부채를 든 사람은 앉아 있었나 · 하치만바라를 기억하는 여러 군기 | 후대의 일기토 이야기에 등장하는 마사토라 | 이야기 | [나가노시 · 신겐과 겐신의 일기토 동상](https://kawanakajima.nagano.jp/tour/tour-320/) |
+| ukMasu2 | 1562년 가을 | 지난번에 그린 산길 · 엣추 마스야마성 | 다시 진보와 맞선 우에스기 데루토라 | 진보 수비군 | [도나미시 구루와노카이 · 마스야마성 세 번의 공방](https://www.city.tonami.lg.jp/blog/kuruwa/369p/) |
+| ukKisai | 1563년 초 | 구원이 늦은 자리 · 무사시 기사이성 | 마쓰야마 구원길에서 방향을 튼 데루토라 | 기사이 수비대 | [조에쓰시 관광 안내 · 겐신 공 연보](https://joetsukankonavi.jp/kenshinkousai/chronology/) |
+| ukOyam | 1563년 봄 | 성을 두고 떠날 사람 · 시모쓰케 오야마의 기온성 | 오야마 히데쓰나를 공격한 데루토라 | 오야마 군사 | [오야마시 연보 · 1563년 기온성](https://www.city.oyama.tochigi.jp/data/doc/1741239091_doc_311_0.pdf#page=238) |
+| ukHit | 1564년 초 | 편지 속의 깊은 도랑 · 히타치 오다성 | 오다 우지하루를 공격한 데루토라 | 오다성 방어대 | [나이시 마사히코 · 데루토라 편지 사본과 오다성](https://www.synchronous.jp/articles/-/4408) |
+| ukKar | 1564년 무렵 | 가라사와야마의 돌길 · 시모쓰케 가라사와야마성 | 사노 가문의 산성을 압박한 데루토라 | 사노 수비대 | [사노시 · 가라사와야마성과 겐신](https://www.city.sano.lg.jp/kurashi_gyosei/kanko_bunka_sports/bunka_dento/karasawa/3/8737.html) |
+| ukFifth | 1564년 가을 | 오지 않은 싸움 · 가와나카지마와 시오자키 | 신겐을 기다린 데루토라 | 이야기 | [나가노시 · 제5차 가와나카지마](https://kawanakajima.nagano.jp/illusts/5th/) |
+| ukUsu | 1566년 | 우스이의 패주 · 시모사 우스이성 | 하라 가문의 성을 공격한 데루토라 | 지바 구원군 | [사쿠라시 · 우스이성터](https://www.city.sakura.lg.jp/soshiki/bunkaka/bunkazai/sakurabunkazai/genre/3416.html) |
+| ukSalt | 1568년 무렵을 배경으로 한 전설 | 소를 매던 돌 · 시나노 마쓰모토의 소금 시장 | 후대 미담의 주인공이 된 데루토라 | 이야기 | [일본 국토교통성 · 소를 매던 돌](https://www.mlit.go.jp/tagengo-db/R4-00135%2Chtml) |
+| ukMat | 1568년 | 어제의 동맹 · 엣추 마쓰쿠라성 | 시이나 야스타네와 적이 된 데루토라 | 시이나 수비대 | [우오즈시 · 마쓰쿠라성터](https://www.city.uozu.toyama.jp/attach/EDIT/081/081842.pdf#page=1) |
+| ukMori | 1568년 엣추 출병 중 | 서쪽에서 들은 동쪽 소식 · 엣추 모리야마성 일대 | 엣추의 산성들을 공격한 데루토라 | 모리야마 방어군 | [조에쓰시 관광 안내 · 겐신 공 연보](https://joetsukankonavi.jp/kenshinkousai/chronology/) |
+| ukHon | 1568~1569년 | 옛 공신의 성 · 에치고 혼조성 | 옛 부하의 반란을 진압하러 돌아온 데루토라 | 혼조 시게나가군 | [무라카미성 복원 자료 · 혼조의 이반](https://www.vr-murakamicastle.jp/rekishi/rekishi_01.html) |
+| ukMat2 | 1569년 8월 | 주인이 떠날 산성 · 엣추 마쓰쿠라성 | 다시 엣추로 출진한 데루토라 | 시이나 성병 | [도나미시 구루와노카이 · 데루토라 8월 23일 자 편지](https://www.city.tonami.lg.jp/blog/kuruwa/2181p/) |
+| ukSon | 1570년 무렵 | 가게토라라고 불러 보니 · 에치고 가스가야마성 | 호조 집안에서 양자를 맞은 데루토라 | 이야기 | [나가노시지 2권 · 오타테의 난](https://adeac.jp/nagano-city/texthtml/d100020/ct00000002/ht003110) |
+| ukToy | 1572년 | 도야마의 강바람 · 엣추 도야마성 일대 | 잇코잇키와 맞선 우에스기 겐신 | 엣추 저항군 | [가나자와대 연구 자료 · 잇코잇키와 엣추 전선](https://kanazawa-u.repo.nii.ac.jp/record/2000447/files/AN00227659-70-23-49-a.pdf#page=9) |
+| ukToy2 | 1573년 | 도야마의 새 자물쇠 · 엣추 도야마성 | 다시 성을 공격한 겐신 | 도야마성 수비군 | [도야마시 매장문화재센터 · 도야마성 연표](https://www.city.toyama.toyama.jp/etc/maibun/toyamajyo/nenpyo/nenpyo.htm) |
+| ukKana | 1574년 봄 | 불길이 비친 산 · 고즈케 후지아쿠와 가나야마성 | 간토로 다시 출병한 겐신 | 유라 가문 군사 | [오타시 · 가나야마성 약연표](https://www.city.ota.gunma.jp/page/4142.html) |
+| ukMasu3 | 1576년 늦여름 | 세 번째 산길 · 엣추 마스야마성 | 노토로 가는 길을 확보하려는 겐신 | 마스야마 수비대 | [도나미시 구루와노카이 · 마스야마성 세 번의 공방](https://www.city.tonami.lg.jp/blog/kuruwa/369p/) |
+| ukNan1 | 1576년 겨울~1577년 봄 | 겨울을 넘긴 포위망 · 노토 나나오성 일대 | 하타케야마 측과 교섭하다 포위에 나선 겐신 | 노토 방어대 | [도나미시 구루와노카이 · 나나오성의 공방](https://www.city.tonami.lg.jp/blog/kuruwa/2039p/) |
+| ukNan | 1577년 가을 | 나나오의 긴 포위 · 노토 나나오성 | 나나오성을 다시 포위한 겐신 | 노토 수비대 | [도나미시 구루와노카이 · 나나오성의 공방](https://www.city.tonami.lg.jp/blog/kuruwa/2039p/) |
+| ukTed | 1577년 9월 | 데도리가와의 추격 · 가가 데도리가와 방면 | 물러나는 오다군을 뒤쫓은 겐신 | 오다 후위대 | [데도리가와 전투 연구 · 편지 속 노부나가](https://www.synchronous.jp/articles/-/870) |
+
+## 채택과 제외
+
+- 도치오 첫 싸움은 조에쓰 연보의 1544년설에 따라 주변 성주들의 도움을 받는 장면이다. 구로다 히데타다의 첫 반란은 가게토라가 진압했다고 확실히 적힌 이듬해의 재봉기와 구별했다. 사카도성에서 버틴 나가오 마사카게, 기타조 다카히로와의 싸움은 해당 연보만으로 본인이 어느 공격을 이끌었는지 분리하기 어려워 추가 전투로 잡지 않았다. 오쿠마 도모히데는 가게토라가 돌아와 격파했다는 1556년 기사를 따랐다.
+- [나가노시 · 제1차 가와나카지마](https://kawanakajima.nagano.jp/illusts/1st/)의 구원 출진과 재출진, 그 안에서 날짜와 장소가 바뀌는 후세와 야와타를 갈랐다. 야와타에서 아라토성 수비대가 떠나는 일을 성안 백병전으로 만들지 않았다. 아오야기 방화 등 군대 이름만으로 전하는 세부 행동은 통합했다. 1555년 아사히야마성 공격은 강가의 충돌과 구별했다. 1557년 야마다와 후쿠시마를 묶고, 새 성을 공격한 일과 이치카와가 원군을 청한 노자와를 따로 다룬다. 우와노하라는 양군의 충돌이지만 가게토라 본대의 위치가 모호해 이야기에서 언급했다. 1564년 시오자키에서는 긴 대치 뒤 물러났으므로 독립 이야기만 있다.
+- 1561년 새벽 안개와 접근은 [나가노시 · 제4차 가와나카지마](https://kawanakajima.nagano.jp/illusts/4th/)의 재현을 따랐다. 군대의 이동 시각과 배치는 확정하지 않는다. [나가노시 · 신겐과 겐신의 일기토 동상](https://kawanakajima.nagano.jp/tour/tour-320/)에서 군기에 따라 달라지는 자세와 무기를 확인했다. 1969년 조각을 당시 현장의 증거로 삼지 않는다. 소금 수레 역시 [일본 국토교통성 · 소를 매던 돌](https://www.mlit.go.jp/tagengo-db/R4-00135%2Chtml)의 에도 말기 전설로 읽는다. 두 이야기의 시점은 회고 대상이며 전설이 완성된 해가 아니다.
+- 누마타와 우마야바시는 각각 고갯길과 집결지에서의 작전이다. 나구루미와 시라이 등 지나간 여러 성의 구체적인 공방은 나누지 않았다. 오다와라 시가지의 화재, 철수와 우에스기 가문의 계승을 구별한다. 마쓰야마 구원 실패와 기사이 공격의 순서는 [가조시 인터넷박물관 · 기사이성 전투 이야기](https://www.kazo-dmuseum.jp/04visit/02castle/02.htm)와 맞췄다. 수면에 비친 옷은 고장 이야기로 따로 설명했다. 히타치 오다성의 경우 1564년 8월 4일 자 서신 사본에 기록된 공격을 택했다. 군기에 등장하는 산노도 독립 결전은 보류했다. 히타치의 오다(小田)는 노부나가의 오다(織田)와 다른 집안이다.
+- 사노시가 소개한 1564년 편지와 1566년 편지로 가라사와야마 공격과 거점화를 연결했다. 수차례 공격을 구별할 확실한 지휘 기록이 부족해 대표 임무 하나로 묶었다. 우스이성의 구판 상대 명칭은 지바 구원군이다. 당시 성의 방어 주역은 하라 가문임을 도입·결과·탐구에 밝혔다. 가나야마성은 오타시 연표의 1574년 3월 26일 후지아쿠 포진과 그해 가을 항전을 대조했다. 연보의 공략을 영구 점령으로 해석하지 않았다. 그해 하뉴 구원 요청은 [사키타마 사적박물관의 문서 대조](https://sakitama-muse.spec.ed.jp/cabinets/cabinet_files/download/698/cb19fc7a62e71326ae0c97166f1aad32?frame_id=986#page=35)를 참고해 성마다 공격을 추가하지 않았다.
+- 엣추에서 세 번의 마스야마성 공격은 도나미시 해설의 1560년 가까운 곳에 포진한 뒤 진보의 도주, 1562년 공격과 항복, 1576년 공략으로 갈랐다. 1568년 마쓰쿠라와 모리야마 양쪽 공격은 조에쓰 연보의 열거 순서이며 정확한 선후 관계는 단정하지 않는다. 우오즈까지 총지휘관의 공격을 분리할 자료는 부족하다. 혼조 시게나가의 성은 [무라카미성 복원 자료 · 혼조의 이반](https://www.vr-murakamicastle.jp/rekishi/rekishi_01.html)에서 겐신이 직접 출진했다고 전한다. 주변 교전과 이이노가하라로 불리는 야전은 개별 참전이 모호해 한 포위 임무로 합쳤다. 1569년 마쓰쿠라는 편지에 근거하는 재출진이다.
+- 1572년 도야마에 대해서는 [도야마시 매장문화재센터 · 도야마성 연표](https://www.city.toyama.toyama.jp/etc/maibun/toyamajyo/nenpyo/nenpyo.htm)와 [가나자와대 연구 자료 · 잇코잇키와 엣추 전선](https://kanazawa-u.repo.nii.ac.jp/record/2000447/files/AN00227659-70-23-49-a.pdf#page=9)의 함락 시점을 대조했다. 도야마 일대의 잇코잇키와 교전한 일과 1573년에 다시 성을 공격한 일을 분리했다. 두 번 모두 완전한 점령이 이뤄졌다고 해석하지 않았다.
+- 노토에서 1576년 겨울부터 이듬해 봄까지 첫 포위, 귀환 후 가을의 재포위는 별개다. 아나미즈를 비롯한 주변 거점들은 첫 작전에 포함했다. [나나오시 · 나나오성 유적](https://www.city.nanao.lg.jp/syougai/nanaojoushi.html)에서 하타케야마 가문의 지배가 끝난 시점을 확인했다. 데도리가와에서는 [도나미시 구루와노카이 · 나나오성의 공방](https://www.city.tonami.lg.jp/blog/kuruwa/2039p/)의 추격과 [데도리가와 전투 연구 · 편지 속 노부나가](https://www.synchronous.jp/articles/-/870)의 서신 대조를 함께 읽는다. 오다군의 철수와 추격에 한정하고 양측 총수의 대면, 수천 명 규모의 피해는 단정하지 않는다. 겐신 사후 [나가노시지 2권 · 오타테의 난](https://adeac.jp/nagano-city/texthtml/d100020/ct00000002/ht003110)에서 다룬 후계 다툼은 결말에 남겼다.
+
+## 연출과 저장
+
+길을 돌아올 짚신, 지도에 번진 먹물, 편지를 기다리는 병사, 이름을 부르면 함께 돌아보는 부자의 모습과 모든 대사는 각색이다. 부하 네 명은 가상의 동료다. 방어 시간, 목표 부대, 이동 경로, 안개에 따른 게임 효과는 임무 설계다. 구판 저장을 별도 재현으로 옮긴 전투는 없다.
+
+`node tools/check-books.mjs kenshin`에서 본편 34전, 이야기 44장, 별도 재현 0전과 기본 연결 오류 0건을 확인했다. 공통 저장·편성·화면 검사는 [18묶음 기록](history-group18.md)에 남긴다.

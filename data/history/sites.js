@@ -1,3 +1,4 @@
+import { murongkeSites } from './group-murongke.js';
 import { ancientSites } from './sites-ancient.js';
 import { europeSites } from './sites-europe.js';
 import { koreaSites } from './sites-korea.js';
@@ -18,10 +19,37 @@ import { henriIVSites } from './group-henriIV.js';
 import { seleukosSites } from './group-seleukos.js';
 import { kulteginSites } from './group-kultegin.js';
 import { trinringSites } from './group-trinring.js';
-import { murongkeSites } from './group-murongke.js';
 import { ghoridSites } from './group-ghorid.js';
 
 // 같은 전투의 이명은 함께 찾되 시기나 국면이 다른 포위는 별개 항목으로 둔다.
+const eighteenthSites={
+  'staufen/fbLeg':{name:'레냐노의 사라진 깃발',aliases:['레냐노 전투','롬바르디아 동맹','군기 수레']},
+  'kenshin/ukFour':{name:'하치만바라의 아침',aliases:['제4차 가와나카지마 전투','하치만바라','다케다 신겐']},
+  'kenshin/ukDuel':{name:'부채를 든 사람은 앉아 있었나',aliases:['신겐과의 일기토']},
+  'kenshin/ukSalt':{name:'소를 매던 돌',aliases:['적에게 소금을 보내다']},
+  'kenshin/ukTed':{name:'데도리가와의 추격',aliases:['데도리강']},
+  'zhangfei/zfCamp':{name:'한 성 안의 두 진영',aliases:['조표','단양병']},
+  'zhangfei/zfFall':{name:'안에서 열린 하비',aliases:['여포의 하비 기습']},
+  'zhangfei/zfBoat':{name:'돌아오는 배의 빈자리',aliases:['유선','손부인','조운']},
+  'zhangfei/zfBai':{name:'물살을 거슬러',aliases:['백제성','파동']},
+  'zhangfei/zfYan':{name:'강주의 늙은 장수',aliases:['엄안','강주']},
+  'zhangfei/zfRoad':{name:'손님이 된 포로',aliases:['덕양','장예']},
+  'zhangfei/zfCheng':{name:'성문을 열 사람',aliases:['유장','성도 포위']},
+  'zhangfei/zfStand':{name:'이삿짐이 된 쟁기',aliases:['파서','장합']},
+  'zhangfei/zfQu':{name:'오십 일이 지난 산길',aliases:['와구관','탕거 전투','장합']},
+  'zhangfei/zfGu':{name:'고산의 빈 깃발',aliases:['고산','조휴','오란']},
+  'pompey/gpKor':{name:'바다를 가른 구역선',aliases:['킬리키아 해적']},
+  'pompey/gpLyc':{name:'뤼코스의 달빛',aliases:['뤼코스강','미트리다테스']},
+  'pompey/gpDyr':{name:'뒤라키움의 틈',aliases:['디라키움','카이사르']},
+  'alfred/afNot':{name:'노팅엄의 성가퀴',aliases:['머시아']},
+  'alfred/afAsh':{name:'애시다운의 가시나무',aliases:['애시다운 전투','가시나무']},
+  'alfred/afBread':{name:'뒤집지 못한 빵',aliases:['탄 빵','구운 과자']},
+  'alfred/afSiege':{name:'문 앞에서 보낸 열나흘',aliases:['에딩턴 포위전']},
+  'alfred/afAller':{name:'물가에서 맺은 사이',aliases:['구스룸 세례']},
+  'alfred/afWeald':{name:'두 진영의 한가운데',aliases:['윌드 숲']},
+  'alfred/afDev':{name:'아들에게 가지 못한 날',aliases:['엑서터 구원']},
+  'alfred/afLea':{name:'리강에 세운 두 보루',aliases:['리 강','런던']},
+};
 const seventeenthSites={
   'nader/nsPlain':{name:'발굽을 덮은 소리',aliases:['말리크 마흐무드','호라산']},
   'nader/nsRally':{name:'두 사람의 대답',aliases:['말리크 마흐무드']},
@@ -768,7 +796,7 @@ const eighthSites={
   'uzunAq/ep172x2':{name:'오틀루크벨리 전투',aliases:['오틀룩벨리의 언덕','오틀룩벨리','Otlukbeli']}
 };
 
-export const sites = { ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites, ...murongkeSites, ...ghoridSites };
+export const sites = { ...murongkeSites, ...ghoridSites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
 
 // 도입이 해당 임무와 같은 사건 자료를 쓰는 경우에만 위치를 공유한다.
 export function siteFor(book,step) {

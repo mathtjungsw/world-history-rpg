@@ -164,8 +164,13 @@ const adjustedBonus = {
   ep132x6:-0.25, ep132x7:-0.25, ep132x10:3, ep132x11:0.25, ep132x13:2, ep132x14:-1,
 };
 
-// 83~86편 구판의 편성 및 레벨 기준을 지킨다.
+// 구판의 편성 및 레벨 기준을 지킨다.
 const originalSlots={
+  staufen:['fbDor','fbDam','fbTor','fbRome','fbMil','fbCre','fbMilTwo','fbAnc','fbAlex','fbLeg','fbIco'],
+  kenshin:['ukToc','ukOne','ukTwo','ukThree','ukJin','ukNum','ukUma','ukOda','ukFour','ukKar','ukUsu','ukMat','ukToy','ukNan','ukTed'],
+  zhangfei:['zfFall','zfBack','zfBridge','zfBai','zfYan','zfRoad','zfQu','zfGu'],
+  pompey:['gpAes','gpSen','gpSpo','gpPra','gpUti','gpLau','gpVal','gpSuc','gpMem','gpClu','gpOsc','gpKor','gpLyc','gpCau','gpAba','gpJer','gpBru','gpDyr','gpPha'],
+  alfred:['afNot','afRead','afAsh','afBas','afMer','afWil','afSeven','afWare','afExe','afChip','afMarsh','afEdi','afFour','afRoch','afDev','afLea'],
   nader:['nsMash','nsHer','nsDam','nsMur','nsZar','nsWest','nsHer2','nsBag','nsSam','nsKirk','nsGanja','nsYeg','nsQand','nsKhy','nsKarnal','nsKhiva','nsMos','nsSiege','nsLast'],
   edwardI:['eiNorth','eiLewes','eiDawn','eiEvesham','eiMarsh','eiPort','eiGurdon','eiSiege','eiQaqun','eiBerwick','eiFalkirk','eiCaer','eiStirling'],
   zizka:['jzNek','jzSud','jzMla','jzPor','jzVit','jzPra','jzRab','jzKut','jzNeb','jzBrod','jzHor','jzStr','jzMal','jzPri'],
@@ -204,6 +209,9 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
   const sea = ['sea','fire','strait'].includes(map);
   const ship = id==='shimazu'?'seki':id==='antonius'?'quinquereme':id==='cuauhtemoc'?'kwaeseon':id==='cortesC5'?'gunboat':id==='haraldIII'?'kwaeseon':['peterI','garibaldi'].includes(id)?'gunboat':id==='themistocles'?'trireme':['alfred','yoshitsune'].includes(id)?'kwaeseon':['pyrrhus','pompey'].includes(id)?'quinquereme':id==='jangbogo'?'kwaeseon':'nuseon';
   const laterFoes = {
+    ...(['gpHill','gpForts','gpOld'].includes(key) && {pompey:'rome'}),
+    ...(key==='zfStand' && {zhangfei:'wei'}),
+    ...(['ukFuse','ukYaw','ukAsahi','ukKosa','ukIchi'].includes(key) && {kenshin:'takeda'}),
     ...(key==='jzGate' && {zizka:'hungary'}),
     ...(['gmWall','gmRecruits','gmGaet','gmDesert'].includes(key) && {marius:'numidia'}),
     ...(key==='eiGalilee' && {edwardI:'bahri'}),
@@ -494,9 +502,9 @@ const exchanges = {
   afRead:['alfredGuard','방패 두 장이 떨어져 있습니다. 하나에 왕의 표식이 있습니다.'],
   afChip:[null,'부엌문 하나가 열려 있었다. 왕이 지나는 동안 문을 받쳐 든 손은 떨리지 않았다.'],
   afEdi:['alfredGuard','제 곁의 두 사람은 치펀햄에서 헤어진 형제입니다. 오늘 저 돌 앞에서 만났답니다.'],
-  afLea:['alfredScout','적이 배에서 짐을 내립니다. 말을 구하려는 자들이 벌써 언덕으로 떠났습니다.'],
-  gpLau:[null,'구원하러 왔던 도시에서 연기가 올랐다. 눈앞의 군대만 보고 뒤에 숨은 군대를 놓쳤다.'],
-  gpOsc:['afranius','페르페르나가 로마에서 온 편지들을 갖고 있답니다. 봉인을 보면 누가 적과 통했는지 알 수 있겠지요.'],
+  afLea:['alfredScout','상류에 정박한 배들의 돛대가 보입니다. 노를 저어 빠져나갈 길은 이 물길뿐입니다.'],
+  gpLau:[null,'구원하러 온 폼페이우스의 뒤편에서 적의 군기가 하나 더 올라갔다.'],
+  gpOsc:[null,'페르페르나가 로마에서 온 편지들을 갖고 있다는 전갈이 도착했다.'],
   gpDyr:[null,'포위군 진영을 빠져나온 두 사람이 해안의 미완성 방벽을 모래 위에 그렸다.'],
   gpPha:['scipioMetellus','우리 기병 뒤로 보병이 보입니다. 저 병력은 처음부터 저곳에 있었습니까?'],
   zfFall:[null,'성 밖에서 발굽 소리가 났다. 여포의 이름을 처음 외친 쪽은 성안의 병사였다.'],
@@ -587,13 +595,13 @@ export function chronicle(info, source, intro, chapters, ending) {
       const first = ['ep127Gate','ep129Bird','ep129Gold','ep129Cargo','ep129Portage'].includes(id)
         ? oral(titleOfSource,null,summary,{scene:'night'}) : /^ep128(?:x[012]|Promise)$/.test(id)
         ? oral('삼국사기 고구려본기 · 호동 설화',null,summary,{scene:'river'})
-        : (['jzPortrait','jzWitness','jzStones','nsSon','eiKnife','gmTrophy','gmMarsh','mmBosnia','vlCount','nrKhraeng','nrPrachin','nrDuel','lbGuests','lbWife','ep128Other','ep129Serk','ep129Palace','ep129Farms','ep129Scar',
+        : (['zfKnot','zfBoat','afBread','ukDuel','ukSalt','gpMut','fbKnee','jzPortrait','jzWitness','jzStones','nsSon','eiKnife','gmTrophy','gmMarsh','mmBosnia','vlCount','nrKhraeng','nrPrachin','nrDuel','lbGuests','lbWife','ep128Other','ep129Serk','ep129Palace','ep129Farms','ep129Scar',
           'ep130Badr','ep130Desert','ep130Malik','ep130Order','ep130Recall','ep132Home','ep132Ambition',
           'ep125Robe','ep125Pretender','ep126Leave','ep126Legend','ep126Son','ep115Wa','ep119Pyre','ep119Turn','ep121East','ep123Captive','ep163Guns','ep166Last','ep167Ice','ep171Lines','ep178Cholula','ep178Acalan','ep179Paddle','ep180Fate'].includes(id)?disputed:explain)(titleOfSource,null,summary,{scene:'river'});
       steps.push({id,name:title,lines:[first,...conversation,say(line)]});
       continue;
     }
-    const tell = id==='gqokli' ? oral : ['jzNek','jzRab','jzKut','jzHor','jzPri','nsZohab','nsAndalal','eiEvesham','eiGurdon','eiGalilee','gmVer','gmCapitol','gmTol','vlFagaras','vlLast','pyAsc','pyLastStand','pyArg','frReich','lbYan','lbYang','nrKhang','nrClimb','nrSarai','nrSittaung','nrLongvek','nrThaKhoi',
+    const tell = id==='gqokli' ? oral : ['zfCamp','zfFall','zfQu','afMer','afChip','afLea','afSeven','afRoch','ukFour','ukTed','ukHit','ukToy','gpLyc','gpMem','gpAes','gpClu','gpKor','gpCal','fbCastle','fbAdr','fbCar','fbAlex','jzNek','jzRab','jzKut','jzHor','jzPri','nsZohab','nsAndalal','eiEvesham','eiGurdon','eiGalilee','gmVer','gmCapitol','gmTol','vlFagaras','vlLast','pyAsc','pyLastStand','pyArg','frReich','lbYan','lbYang','nrKhang','nrClimb','nrSarai','nrSittaung','nrLongvek','nrThaKhoi',
       'ep129Rus','ep129Pirates','ep129x3','ep129Kalf',
       'ep130x7','ep130x9','ep130x11','ep130x12','ep130x13','ep130Anbar','ep130Bosra','ep130Fihl','ep130Homs','ep130Zafar','ep130Madhar','ep130Zand','ep130Sandauda','ep130Qinnasrin',
       'ep132x4','ep132x8','ep124Boyada','ep126Helsinki','ep125Nga','ep125Do','ep125Da','ep119Pincer','ep119Picenum','ep119Coast','ep119x6','ep120Ruxu','ep123x5','ep115South','ep116x8','ep117x3','ep117Mian','ep118Italium','ep118x8','ep130x13','frZorn','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep148Fangcheng','ep149Cheonseong','ep149Gibeol','ep151Matsuida','ep153Nagasawa','ep153Yoshida','ep154Saru','ep154Oshiki','ep155x0','ep156x0','ep156Hyria','ep157Cappadocia','ep157Tifata','ep159x1','ep159Horse','ep159Wood','ep159x2','ep159x3','ep160x0','ep160x1','ep160Otonete','ep162x0','ep163x0','ep163x1','ep163x2','ep163Wallachia','ep163Vidin','ep166Second','ep166Kipchak','ep167Moscow','ep167x2','ep167Halych','ep168Irghiz','ep168Punjab','ep168Uch','ep168Daquq','ep168x5','ep168Lori','ep168Bolnisi','ep170x5','ep172x3','ep178Chila','ep178Xochi','ep178Bridges','ep182x8','ep174x3','ep175Sobidu','ep175x1','ep175Dwe','ep176Gosa','ep176Dodota','ep176Haro','ep176Camp','ep176Rescue','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;

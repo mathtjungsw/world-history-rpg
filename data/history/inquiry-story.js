@@ -1,3 +1,5 @@
+import { murongkeStoryInquiry } from './group-murongke.js';
+import { eighteenthStories } from './group18.js';
 import { seventeenthStories } from './group17.js';
 import { sixteenthStories } from './group16.js';
 import { fifteenthStories } from './group15.js';
@@ -31,12 +33,11 @@ import { henriIVStoryInquiry } from './group-henriIV.js';
 import { seleukosStoryInquiry } from './group-seleukos.js';
 import { kulteginStoryInquiry } from './group-kultegin.js';
 import { trinringStoryInquiry } from './group-trinring.js';
-import { murongkeStoryInquiry } from './group-murongke.js';
 import { ghoridStoryInquiry } from './group-ghorid.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
-  ...seventhStories, ...eighthStories, ...seventeenthStories, ...sixteenthStories, ...fifteenthStories, ...fourteenthStories, ...thirteenthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
+  ...seventhStories, ...eighthStories, ...eighteenthStories, ...seventeenthStories, ...sixteenthStories, ...fifteenthStories, ...fourteenthStories, ...thirteenthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
   ...fourthStories,
   ...thirdStories,
   ...secondStories,
