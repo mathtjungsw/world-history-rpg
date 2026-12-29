@@ -178,5 +178,15 @@ export const references = {
     "https://archive.org/details/b29312462",
     "안티오키아의 발터 『안티오키아 전쟁기』",
     "https://archive.org/details/galteriicancell00hagegoog"
+  ],
+  "alooma": [
+    "이븐 푸르투 『이드리스 알로마의 첫 열두 해』 — 팔머 영역(1926)",
+    "https://archive.org/details/first-twelve-years-of-idris-alooma",
+    "이븐 푸르투 『카넴 원정기』 — 레드하우스 영역(1862)",
+    "https://archive.org/details/jstor-25228715",
+    "이븐 푸르투의 보르누 역사 — 레드하우스 영역(1862)",
+    "https://archive.org/details/jstor-25228718",
+    "바르트 『북부·중앙아프리카 여행과 발견』 보르누 연표",
+    "https://archive.org/details/travelsanddisco02bartgoog"
   ]
 };

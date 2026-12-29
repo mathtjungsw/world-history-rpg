@@ -23,7 +23,7 @@ const campaigns = {
   gimchunchu:'frontier', luxun:'frontier', simayi:'frontier', hamilcar:'frontier',
   quangTrung:'frontier', alaung:'frontier',
   jalal:'frontier', ghazniM:'frontier', bajirao:'frontier', uzunAq:'frontier',
-  hunyadi:'frontier', jagiello:'frontier', askia:'frontier', jaume:'frontier', davit:'frontier', jebe:'frontier', batu:'frontier', nzinga:'frontier',
+  hunyadi:'frontier', jagiello:'frontier', askia:'frontier', jaume:'frontier', davit:'frontier', alooma:'frontier', jebe:'frontier', batu:'frontier', nzinga:'frontier',
   germanicus:'frontier', trajan:'frontier', skanderbeg:'frontier', blackPrince:'frontier', guesclin:'frontier',
   honda:'frontier', moriM:'frontier', yuanKhan:'frontier', antonius:'frontier', sulla:'frontier',
   limu:'frontier', xuerengui:'frontier', xuda:'frontier', sanadaN:'frontier', shimazu:'frontier',

@@ -93,6 +93,7 @@ jagiello|폴란드·리투아니아|sword|mail|cone|a8182e|europe|추정|사슬 
 askia|송가이 아스키아|spear|cloth|wrap|126e88|mal2|추정|흰 터번과 넓은 겉옷, 긴 창은 두 타리크와 뒤의 서아프리카 차림을 참고했다. 남은 군복은 없다. 물빛은 손니 알리 편의 송가이 군대와 맞추었다.
 jaume|아라곤 연합 왕국|lance|mail|cone|d0a02c|europe|추정|사슬 갑옷과 투구, 누빈 겉옷은 『행적의 책』에 나오는 차림을 참고했다. 노랑과 붉은 줄은 아라곤 왕의 문장에서 골랐고, 병사들의 옷까지 같은 색이었던 것은 아니다.
 davit|바그라티온 조지아|sword|scale|cone|9c1c48|byzantine carol|추정|비늘 갑옷과 뾰족한 투구는 11~12세기 조지아와 비잔티움의 성인 그림을 참고했다. 남은 군복은 없다. 붉은빛은 티무르 편의 조지아 군대와 맞추었다.
+alooma|보르누 사이파와|spear|quilt|wrap|a03c1e|mal2|추정|솜을 누빈 말갑옷과 가죽 방패, 총병은 이븐 푸르투의 책에 나온다. 옷의 모양은 뒷날의 보르누 기병 그림까지 참고한 추정이고 벽돌빛은 게임용 각색이다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')
  return {ids:ids.split(' '),name,weapon,dress,hat,color:'#'+color,refs:refs.split(' '),confidence,note}

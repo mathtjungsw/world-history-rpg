@@ -1,0 +1,58 @@
+import { at } from './battles/army.js';
+import { boats, brick, drought, guns, moon, names, nephew, pilgrim, throne } from './stories/alooma/bornu.js';
+import { border, boys, envoy, fence, hanno, house, judge, lake, letter, light, tombs } from './stories/alooma/kanem.js';
+import { amsaka, bitukur, gaiawa, majia, maya, sansana, thicket, yamta } from './battles/alooma/trees.js';
+import { agham, ahanama, bani, dankir, kerawa, kusuri, mawa, ngajim, sabal, siktala } from './battles/alooma/roads.js';
+import { aghafi, delih, gharkuwa, ikrima, kenaniyya, kewal, kirsila, milimilih, sima, tusu } from './battles/alooma/kanem.js';
+
+// 이드리스 알로마 편의 순서. 레벨은 싸움의 차례에 따라 정한 게임용 값이다.
+export const steps = [
+  { id: 'brick', name: '붉은 벽돌집', lines: brick },
+  { id: 'drought', name: '일곱 해의 가뭄', lines: drought },
+  { id: 'throne', name: '세 철의 꾀', lines: throne },
+  { id: 'thicket', name: '악사를 데려온 나무꾼', battle: at(thicket, 1, 2) },
+  { id: 'maya', name: '어제 진 자리', battle: at(maya, 2, 3) },
+  { id: 'sansana', name: '두 번째 온 손님', battle: at(sansana, 3, 4) },
+  { id: 'names', name: '이름을 적는 사람', lines: names },
+  { id: 'yamta', name: '성을 한 바퀴', battle: at(yamta, 4, 5) },
+  { id: 'guns', name: '먼 데서 온 총', lines: guns },
+  { id: 'amsaka', name: '새들만 볼 성', battle: at(amsaka, 5, 6) },
+  { id: 'moon', name: '초승달 아래', lines: moon },
+  { id: 'majia', name: '빈 방책 아홉 개', battle: at(majia, 6, 7) },
+  { id: 'gaiawa', name: '먼지 두 개', battle: at(gaiawa, 7, 8) },
+  { id: 'bitukur', name: '잠을 못 잔 쪽', battle: at(bitukur, 8, 9) },
+  { id: 'siktala', name: '물러서지 않는 아홉', battle: at(siktala, 9, 10) },
+  { id: 'dankir', name: '남쪽과 북쪽에서', battle: at(dankir, 10, 11) },
+  { id: 'boats', name: '속 판 통나무', lines: boats },
+  { id: 'ahanama', name: '낙타를 사 두라던 까닭', battle: at(ahanama, 11, 12) },
+  { id: 'nephew', name: '조카가 온 날', lines: nephew },
+  { id: 'kerawa', name: '산을 굶기는 법', battle: at(kerawa, 12, 13) },
+  { id: 'mawa', name: '밤에 나올 사람들', battle: at(mawa, 13, 14) },
+  { id: 'agham', name: '나팔수의 숨', battle: at(agham, 14, 15) },
+  { id: 'bani', name: '메뚜기 떼 같은 화살', battle: at(bani, 15, 16) },
+  { id: 'ngajim', name: '두 편으로 갈린 성', battle: at(ngajim, 16, 17) },
+  { id: 'pilgrim', name: '두 번 건넌 바다', lines: pilgrim },
+  { id: 'judge', name: '판관에게 넘긴 염소', lines: judge },
+  { id: 'kusuri', name: '강가로 나온 추장', battle: at(kusuri, 17, 18) },
+  { id: 'sabal', name: '줄 서기가 끝난 뒤', battle: at(sabal, 18, 19) },
+  { id: 'boys', name: '나무 밑의 소년들', lines: boys },
+  { id: 'letter', name: '두 왕의 편지', lines: letter },
+  { id: 'kirsila', name: '떨어뜨린 투구', battle: at(kirsila, 19, 20) },
+  { id: 'tusu', name: '안개 낀 우물', battle: at(tusu, 20, 21) },
+  { id: 'aghafi', name: '언덕 위에 선 사람', battle: at(aghafi, 21, 22) },
+  { id: 'tombs', name: '모르는 할아버지들', lines: tombs },
+  { id: 'sima', name: '동쪽에서 온 먼지', battle: at(sima, 22, 23) },
+  { id: 'kewal', name: '명절 아침의 말발굽', battle: at(kewal, 23, 24) },
+  { id: 'ikrima', name: '빠르고 약한 북소리', battle: at(ikrima, 24, 25) },
+  { id: 'house', name: '남의 집에서 잔 밤', lines: house },
+  { id: 'delih', name: '방패로 막은 길', battle: at(delih, 25, 26) },
+  { id: 'fence', name: '가시나무의 여섯 가지', lines: fence },
+  { id: 'gharkuwa', name: '가시나무 울타리의 밤', battle: at(gharkuwa, 26, 27) },
+  { id: 'milimilih', name: '잿빛 말 한 마리', battle: at(milimilih, 27, 28) },
+  { id: 'kenaniyya', name: '잠 못 잔 사흘', battle: at(kenaniyya, 28, 29) },
+  { id: 'hanno', name: '소 천 마리', lines: hanno },
+  { id: 'border', name: '한 방에서 정한 국경', lines: border },
+  { id: 'envoy', name: '말 달릴 거리', lines: envoy },
+  { id: 'lake', name: '나무에 숨은 사람', lines: lake },
+  { id: 'light', name: '호수의 빛', lines: light },
+];
