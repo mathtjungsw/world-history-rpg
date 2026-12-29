@@ -189,6 +189,7 @@ murongke fur point black a05c1c fair 흰 털을 댄 검은 투구와 옆으로 �
 ghorid wrap full black 9e1c48 bronze 뾰족한 투구에 두른 석류빛 터번과 금색 옷깃
 sonniali wrap full black 126e88 dark 물빛 천과 금 고리를 얹은 흰 터번, 가죽 부적 두 줄과 금 그은 바가지
 svyatoslav queue moustache blond b2321e fair 민머리에 늘어뜨린 머리 한 가닥과 긴 콧수염, 한쪽 귀고리와 흰 옷
+charlesbold helm none black 563094 fair 금빛 사자를 얹은 투구와 이마를 덮은 검은 머리, 검은 옷과 붉은 빗금 십자
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

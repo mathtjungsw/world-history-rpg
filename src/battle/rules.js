@@ -400,6 +400,14 @@ export const SIDES = {
   zhaoguo: { name: '조' },
   poland: { name: '폴란드' }, // 바르 연맹과 1794년의 봉기군. 전투마다 sideNames에 이름을 적는다
   songhai: { name: '송가이' },
+  toison: { name: '부르고뉴' }, // 15세기 후반, 용담공 샤를 때의 부르고뉴. 잔 다르크 때의 부르고뉴(burgundy)와는 차림이 다르다
+  ghent: { name: '헨트' },
+  louisxi: { name: '프랑스' }, // 루이 11세 때의 프랑스
+  liege: { name: '리에주' }, // 전투마다 sideNames에 리에주와 디낭을 나누어 적는다
+  gelre: { name: '네이메헌' },
+  rheinland: { name: '노이스' }, // 노이스와 황제군
+  lorraine: { name: '로렌' },
+  swiss: { name: '스위스' },
   rusi: { name: '루시' }, // 10세기의 키이우 루시. 나폴레옹 때의 러시아(russia)와는 차림이 다르다
   khazar: { name: '하자르' },
   alania: { name: '야시' }, // 전투마다 sideNames에 야시와 카소그를 나누어 적는다

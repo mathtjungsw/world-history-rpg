@@ -5066,5 +5066,26 @@ export const skills={
     658
    ]
   ]
+ },
+ "charlesbold": {
+  "effect": "rush",
+  "name": "용담한 돌격",
+  "line": "종이에 적힌 대로! 맨 앞은 나다!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    1172
+   ],
+   [
+    1,
+    0,
+    586
+   ]
+  ]
  }
 }

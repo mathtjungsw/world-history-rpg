@@ -642,6 +642,7 @@ const assignments = {
   ghorid: ['volley','네 갈래의 활','부딪치지 마. 돌면서 쏴!'],
   sonniali: ['rush','달리의 창','“달리!” 하고 대답했으면, 이제 달려라!'],
   svyatoslav: ['rush','너희에게 간다','간다고 말했으니 가야지. 따라와!'],
+  charlesbold: ['rush','용담한 돌격','종이에 적힌 대로! 맨 앞은 나다!'],
   ismail: ['rush','붉은 모자의 돌격','모자만 보고 따라와라!'],
 };
 

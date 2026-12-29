@@ -1,0 +1,62 @@
+import { at } from './battles/army.js';
+import { bulwark, corneille, firstLance, goldenTree, peronne, stairs, strawSeat, thistles, twoFathers, unjoyous } from './stories/charlesbold/heir.js';
+import { audience, campCity, frostWine, glove, nesle, plums, sixLines, trier } from './stories/charlesbold/duke.js';
+import { beardCut, capital, lakeTrees, onCredit, pewter, pond, todayTent, visitor, yolande } from './stories/charlesbold/snow.js';
+import { brustem, conflans, dinant, gavere, montlhery, moret, poucques, rupelmonde } from './battles/charlesbold/flanders.js';
+import { amiens, beauvais, charmes, liegeNight, liegeStorm, nancy1, neussField, neussStorm, nijmegen, picquigny } from './battles/charlesbold/rhine.js';
+import { grandson, grandsonCastle, morat, moratStorm, nancy2, nancy5 } from './battles/charlesbold/alps.js';
+
+// 용담공 샤를 편의 순서. 레벨은 싸움의 차례에 따라 정한 게임용 값이다.
+export const steps = [
+  { id: 'firstLance', name: '하늘로 지나간 창', lines: firstLance },
+  { id: 'rupelmonde', name: '첫 갑옷', battle: at(rupelmonde, 1, 2) },
+  { id: 'corneille', name: '형의 자리', lines: corneille },
+  { id: 'poucques', name: '늪 가의 성', battle: at(poucques, 2, 3) },
+  { id: 'gavere', name: '강가의 아버지', battle: at(gavere, 3, 4) },
+  { id: 'twoFathers', name: '불에 던진 종이', lines: twoFathers },
+  { id: 'montlhery', name: '몽레리의 콩밭', battle: at(montlhery, 5, 6) },
+  { id: 'strawSeat', name: '짚단 두 개', lines: strawSeat },
+  { id: 'moret', name: '통으로 만든 다리', battle: at(moret, 6, 7) },
+  { id: 'conflans', name: '콩플랑의 과수원', battle: at(conflans, 7, 8) },
+  { id: 'thistles', name: '제일 긴 자', lines: thistles },
+  { id: 'bulwark', name: '왕과 걷다가', lines: bulwark },
+  { id: 'dinant', name: '구리의 도시', battle: at(dinant, 8, 9) },
+  { id: 'stairs', name: '계단 셋째 돌', lines: stairs },
+  { id: 'unjoyous', name: '비단실 한 올', lines: unjoyous },
+  { id: 'brustem', name: '종이에 적은 배치', battle: at(brustem, 9, 10) },
+  { id: 'goldenTree', name: '금나무와 고래', lines: goldenTree },
+  { id: 'peronne', name: '셋째 밤', lines: peronne },
+  { id: 'liegeNight', name: '벽 하나 사이', battle: at(liegeNight, 10, 11) },
+  { id: 'liegeStorm', name: '대답 없는 성벽', battle: at(liegeStorm, 12, 13) },
+  { id: 'frostWine', name: '모자에 담은 포도주', lines: frostWine },
+  { id: 'audience', name: '월요일과 수요일과 금요일', lines: audience },
+  { id: 'picquigny', name: '긴 둑길', battle: at(picquigny, 13, 14) },
+  { id: 'amiens', name: '아미앵의 성문', battle: at(amiens, 14, 15) },
+  { id: 'sixLines', name: '여섯 줄', lines: sixLines },
+  { id: 'nesle', name: '적지 못한 종이', lines: nesle },
+  { id: 'beauvais', name: '불타는 문', battle: at(beauvais, 15, 16) },
+  { id: 'plums', name: '자두만 먹고 걷다', lines: plums },
+  { id: 'nijmegen', name: '언덕 위의 네이메헌', battle: at(nijmegen, 16, 17) },
+  { id: 'trier', name: '해 뜰 때 떠난 배', lines: trier },
+  { id: 'neussStorm', name: '짧은 사다리', battle: at(neussStorm, 17, 18) },
+  { id: 'campCity', name: '천막의 도시', lines: campCity },
+  { id: 'glove', name: '피 묻은 장갑', lines: glove },
+  { id: 'neussField', name: '황제의 진영 앞', battle: at(neussField, 19, 20) },
+  { id: 'charmes', name: '모젤강의 샤름', battle: at(charmes, 20, 21) },
+  { id: 'nancy1', name: '낭시의 첫 문', battle: at(nancy1, 21, 22) },
+  { id: 'capital', name: '시장 바닥의 물웅덩이', lines: capital },
+  { id: 'grandsonCastle', name: '호숫가의 성', battle: at(grandsonCastle, 22, 23) },
+  { id: 'lakeTrees', name: '이름을 적은 종이', lines: lakeTrees },
+  { id: 'grandson', name: '그랑송의 뿔나팔', battle: at(grandson, 23, 24) },
+  { id: 'pewter', name: '주석인 줄 알고', lines: pewter },
+  { id: 'beardCut', name: '규정 한 상자', lines: beardCut },
+  { id: 'moratStorm', name: '모라의 밤', battle: at(moratStorm, 24, 25) },
+  { id: 'morat', name: '비가 그친 낮', battle: at(morat, 26, 27) },
+  { id: 'yolande', name: '보리밭의 아이', lines: yolande },
+  { id: 'nancy2', name: '겨울의 낭시', battle: at(nancy2, 27, 28) },
+  { id: 'visitor', name: '눈 속에 온 손님', lines: visitor },
+  { id: 'nancy5', name: '투구의 사자', battle: at(nancy5, 28, 29) },
+  { id: 'pond', name: '손톱', lines: pond },
+  { id: 'onCredit', name: '돌아오시는 날', lines: onCredit },
+  { id: 'todayTent', name: '오늘의 천막', lines: todayTent },
+];

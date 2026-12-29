@@ -149,5 +149,13 @@ export const references = {
     "https://archive.org/details/leonisdiaconica00liutgoog",
     "스킬리체스·케드레노스 『역사 개요』 — 본판",
     "https://archive.org/details/GeorgiusCedrenusCompendiumHistoriarumTomusAlterGRLT"
+  ],
+  "charlesbold": [
+    "라 마르슈 『회고록』 2권 — 보느·다르보몽 편",
+    "https://archive.org/details/mmoiresdolivie02lamauoft",
+    "코민 『회고록』 — 스코블 영어 번역",
+    "https://archive.org/details/memoirsphilipde01scobgoog",
+    "커크 『용담공 샤를사』 3권",
+    "https://archive.org/details/historyofcharles03kirkuoft"
   ]
 };

@@ -202,6 +202,7 @@ import { steps as murongkeSteps } from './scenario-murongke.js';
 import { steps as ghoridSteps } from './scenario-ghorid.js';
 import { steps as sonnialiSteps } from './scenario-sonniali.js';
 import { steps as svyatoslavSteps } from './scenario-svyatoslav.js';
+import { steps as charlesboldSteps } from './scenario-charlesbold.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1574,6 +1575,18 @@ export const chronicles = [
     note: '솥도 천막도 없이 다니던 키이우의 공이 초원과 도나우강을 오가는 이야기다. 스뱌토슬라프가 직접 싸우거나 이끌었다고 적힌 싸움만 담았다. 『루시 원초 연대기』와 동로마의 역사가 레온 디아코노스, 스킬리체스의 책을 바탕으로 했다. 세 책의 말이 다른 곳은 나란히 밝히고, 그가 저지른 일도 감추지 않았다.',
     saveKey: 'yeoljeon-svyatoslav',
     steps: svyatoslavSteps,
+  },
+  {
+    id: 'charlesbold', name: '용담공 샤를',
+    years: '1433~1477년', life: [1433, 1477],
+    home: { name: '디종', lon: 5.04, lat: 47.32, region: 'europe' },
+    era: '15세기, 발루아 부르고뉴 공국',
+    place: '플랑드르와 뫼즈강, 솜강과 라인강, 알프스 기슭',
+    about: '배치를 종이에 적어 들고 다닌 공작이 흩어진 땅을 이으려 하다.',
+    side: 'toison',
+    note: '북해에서 산기슭까지 흩어진 땅을 하나로 잇고 싶었던 부르고뉴 공작의 이야기다. 샤를이 직접 싸우거나 현장에서 이끌었다고 적힌 싸움만 담았다. 곁을 지킨 라 마르슈와 떠난 코민, 밀라노 대사들의 편지를 바탕으로 했다. 책마다 말이 다른 곳은 밝히고, 그가 저지른 일도 감추지 않았다.',
+    saveKey: 'yeoljeon-charlesbold',
+    steps: charlesboldSteps,
   },
 ];
 

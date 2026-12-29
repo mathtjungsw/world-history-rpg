@@ -271,6 +271,15 @@ export const INK = {
   yuwen: ramp('2a1032 4e2058 78387e a25ca6 cc92cc f0d2ee'),
   ranwei: ramp('34080e 64121c 941e2c bf3c48 df7c80 f8c8c6'),
   duankan: ramp('06281e 0d4a38 186e54 2f9476 6cc0a4 c0ead8'),
+  // 용담공 샤를 편. 부르고뉴 궁정 옷의 검정에 가까운 보랏빛, 헨트의 흰 두건 빛, 루이 11세의 푸른빛, 리에주의 구리 빛, 네이메헌의 강물 빛, 라인강 도시와 황제군의 누런빛, 로렌의 장밋빛, 스위스의 붉은빛
+  toison: ramp('1a0c34 361a62 563094 8052c0 b090de e2d6f6'),
+  ghent: ramp('2c2a24 58544a 8a8472 b6ae98 dad4c2 f6f3e8'),
+  louisxi: ramp('08184a 123478 2058b2 387edc 7cacf0 c8e0fe'),
+  liege: ramp('381404 702e0a ac5014 dc782c f2ac70 fcdec2'),
+  gelre: ramp('04262a 0a4a50 14747c 2c9ea6 78c8cc c4ebec'),
+  rheinland: ramp('2c2404 5c4a0a 98780f ccaa22 ead26c f9f0c0'),
+  lorraine: ramp('3a0a24 701a4a a63270 d2589c ec9ac4 fbdcea'),
+  swiss: ramp('380406 720a10 b0161e dc3a3a f28a86 fcd4d0'),
   // 스뱌토슬라프 편. 루시의 붉은 방패 빛, 하자르의 해 질 녘 보랏빛, 야시와 카소그의 산 그늘 빛, 뱌티치의 이끼 빛, 불가리아의 짙은 초록, 페체네그의 마른 풀 빛, 10세기 동로마의 자줏빛
   rusi: ramp('3a0c08 701a12 b2321e e05a3a f4a084 fddacd'),
   khazar: ramp('1c1440 342878 5444b0 7c6cd8 b0a6ec dedaf9'),
