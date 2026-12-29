@@ -95,6 +95,7 @@ jaume|아라곤 연합 왕국|lance|mail|cone|d0a02c|europe|추정|사슬 갑옷
 davit|바그라티온 조지아|sword|scale|cone|9c1c48|byzantine carol|추정|비늘 갑옷과 뾰족한 투구는 11~12세기 조지아와 비잔티움의 성인 그림을 참고했다. 남은 군복은 없다. 붉은빛은 티무르 편의 조지아 군대와 맞추었다.
 alooma|보르누 사이파와|spear|quilt|wrap|a03c1e|mal2|추정|솜을 누빈 말갑옷과 가죽 방패, 총병은 이븐 푸르투의 책에 나온다. 옷의 모양은 뒷날의 보르누 기병 그림까지 참고한 추정이고 벽돌빛은 게임용 각색이다.
 kaloyan|아센 왕조 불가리아|sword|mail|cone|8e2238|byzantine carol|추정|사슬갑옷과 뾰족한 투구, 검은 13세기 발칸의 성당 벽화와 유물을 넓게 참고한 추정이다. 쿠만 기병의 올가미와 갈고리는 코니아테스의 글에 있다. 포도줏빛은 게임용 각색이다.
+afonso|부르고뉴 왕조 포르투갈|sword|mail|nasal|2450a0|europe|추정|사슬갑옷과 코를 가린 투구, 긴 방패는 12세기 이베리아의 조각과 그림을 넓게 참고한 추정이다. 『리스본에서 온 편지』에도 쇠사슬 옷과 쇠뇌, 사다리가 나온다. 푸른색은 뒷날 전해진 왕의 방패에서 고른 게임용 각색이다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')
  return {ids:ids.split(' '),name,weapon,dress,hat,color:'#'+color,refs:refs.split(' '),confidence,note}

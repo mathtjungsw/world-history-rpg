@@ -315,6 +315,10 @@ export const INK = {
   ilghazi: ramp('0c2214 1a462a 2e7446 509e6a 98cca8 def2e4'), // 일가지의 연합군
   asenid: ramp('2a0a12 561424 8e2238 bc4860 dc9098 f6dadc'), // 칼로얀 편. 아센 왕조의 포도줏빛
   latinos: ramp('0c2634 184a62 2c7698 549ec0 98cade daeff8'), // 라틴 제국의 물빛
+  borgonha: ramp('0a1636 142c66 2450a0 4a80cc 96bae8 e4f0fc'), // 아폰수 1세 편. 뒷날 전해진 방패의 푸른빛
+  leones: ramp('2c0a20 5a1640 8c2c64 b85c90 dca4c4 f8e4ee'), // 레온과 갈리시아의 자줏빛
+  gharb: ramp('08262a 124a50 20747a 4aa2a4 96ccca dceeec'), // 안달루스 서쪽의 청록
+  muwahhid: ramp('2e1c06 5e3c0c 946018 c48c34 e6c078 f8ecd0'), // 알모아데의 모랫빛
   bornu: ramp('300e06 64210f a03c1e cc6a40 eaa684 fae0d0'), // 이드리스 알로마 편. 벽돌집의 붉은 벽돌빛
   ngafata: ramp('0a2412 164a26 2a7a40 4fa664 96d2a2 dbf2df'), // 은가파타의 숲
   amsaka: ramp('141c28 283a50 446284 6c8cb0 a8c0d8 e2ecf6'), // 암사카의 방책

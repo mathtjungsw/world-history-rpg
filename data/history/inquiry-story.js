@@ -56,6 +56,7 @@ import { jaumeStoryInquiry } from './group-jaume.js';
 import { davitStoryInquiry } from './group-davit.js';
 import { aloomaStoryInquiry } from './group-alooma.js';
 import { kaloyanStoryInquiry } from './group-kaloyan.js';
+import { afonsoStoryInquiry } from './group-afonso.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
@@ -162,6 +163,7 @@ export const storyInquiries = {
   ...davitStoryInquiry,
   ...aloomaStoryInquiry,
   ...kaloyanStoryInquiry,
+  ...afonsoStoryInquiry,
   ...twentyFourthStories,
   ...twentyFifthStories,
   ...twentySixthStories,

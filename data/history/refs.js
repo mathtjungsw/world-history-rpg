@@ -202,5 +202,17 @@ export const references = {
     "https://archive.org/details/india.history.resource.86346",
     "로베르 드 클라리 『콘스탄티노폴리스를 얻은 이들』",
     "https://archive.org/details/liestoiresdechia00clar"
+  ],
+  "afonso": [
+    "『포르투갈 옛 문서집』 역사가편 — 고트인의 연대기, 산타렝 정복기, 성 테오토니우스전",
+    "https://archive.org/details/portugaliaemonumentahistoricascrv1",
+    "『리스본 정복기』 라틴어 — 스텁스 판(1864)",
+    "https://archive.org/details/chroniclesmemori01rica",
+    "에르쿨라누 『포르투갈사』 2권",
+    "https://archive.org/details/historiadeportug02herc",
+    "에르쿨라누 『포르투갈사』 3권",
+    "https://archive.org/details/historiadeportug03herc",
+    "갈방 『아폰수 엔히크스 왕 연대기』 — 후대 전승",
+    "https://www.gutenberg.org/ebooks/18026"
   ]
 };
