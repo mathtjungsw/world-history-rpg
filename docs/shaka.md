@@ -1,9 +1,26 @@
-# 샤카 · 1787~1828년 무렵
+# 샤카 · 방패를 든 사람들의 집
 
-[케임브리지 아프리카사 샤카와 줄루](https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344) · 고클리는 전승으로 분류한다. 연대와 세부 전술은 확정하기 어렵다.
+82편 · 23묶음. 본편 1전에서 3전으로 늘리고 도입·결말을 제외한 이야기 10장을 연결한다. 전장과 장면마다 근거를 열어 볼 수 있다.
 
-고클리 언덕의 전승 → 음흘라투제 물가
+- [스테이플턴의 검토](https://sahistory.org.za/sites/default/files/archive-files/timothy_j._stapleton_a_military_history_of_southbookos.org_.pdf#page=26)를 반영해 연령별 연대와 짧은 창의 기원을 한 사람에게 돌리지 않았다. 고클리의 실재 논쟁은 독립 장면으로 남기고 종전의 고클리 언덕은 전승 재현으로만 연다. 지친 은드완드웨군에 대한 반격은 강 이름이나 연대를 달리 전하는 자료마다 쪼개지 않았다. 검색과 연령 표시는 1819년을 대표로 쓴다.
+- 인시케니는 [음카이카나의 구술](https://emandulo.apc.uct.ac.za/collection/KCAL/4_VOL4/KCAL_JSAVol4_1986_edited_notes_Mqaikana_ka_Yenge_100_p001_p033.pdf#page=24)에서 왕의 동행과 파테니 언덕이 언급된다. 후대 채록임을 밝히고 연도와 당시 나이는 확정하지 않는다. 피해 규모는 단정하지 않는다. [엘드리지의 연구](https://www.cambridge.org/core/books/abs/creation-of-the-zulu-kingdom-18151828/shaka-as-warrior/E85A969F4777356976562284138AE823) 98~100쪽도 대조했다.
+- 시쿠냐나 원정에 따라간 핀의 기록과 후대 편집자가 실은 구술은 별도로 읽는다. 왕이 출정했다는 근거로 채택하되 산을 오르는 선두에서 직접 싸웠다고 그리지 않았다. 딩기스와요가 붙잡힌 싸움과 1828년 군대를 보낸 원정은 이야기로만 다룬다.
+- 전사들의 말과 가족의 대화, 방패를 알아보는 장면, 방패 소리와 소 떼를 반영한 전장의 정확한 배치, 부대 효과·수치는 게임을 위해 구성했다. 점령당한 쪽의 피란과 희생도 함께 다룬다.
 
-기록은 요약했다. 독백과 선택지, 지형, 호위 장수 네 명, 국지 목표와 들소의뿔 기술은 게임용 창작이다. 복식은 문명별 대표 장비를 활용한 도안이다.
+[시나리오](../data/scenario-shaka.js) · [사건·탐구·완독 해설](../data/history/group23-shaka.js) · [검증](history-group23.md)
 
-[스테이플턴 군사사 13쪽](https://sahistory.org.za/sites/default/files/archive-files/timothy_j._stapleton_a_military_history_of_southbookos.org_.pdf#page=26)이 고클리 전투의 실재에 의문을 제기한다. 기존 단계 ID를 유지하고 전승 재현은 완독 후 제공한다. 음흘라투제만 본편에 남기고 1826년 시쿠냐나전은 본인 현장 지휘를 확인하기 전까지 제외한다.
+|장면|시기와 장소|역할|자료|
+|---|---|---|---|
+|skHeir|1816년 무렵 · 음테트와와 줄루의 거처|이야기 · 딩기스와요의 후원으로 집권한 아들|[남아프리카 역사 온라인 · 샤카](https://www.sahistory.org.za/people/shaka-zulu) · [『케임브리지 아프리카사』 5권 · 샤카와 줄루](https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344)|
+|skSpear|집권 초기 · 줄루의 군사 거점|이야기 · 기존 군사 조직을 활용한 지도자|[티머시 스테이플턴 『남아프리카 군사사』 12~14쪽](https://sahistory.org.za/sites/default/files/archive-files/timothy_j._stapleton_a_military_history_of_southbookos.org_.pdf#page=26) · [남아프리카 역사 온라인 · 샤카](https://www.sahistory.org.za/people/shaka-zulu)|
+|skLoss|1817~1818년 무렵 · 음테트와 영역|이야기 · 후원 세력을 잃은 줄루 지도자|[『케임브리지 아프리카사』 5권 · 샤카와 줄루](https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344) · [남아프리카 역사 온라인 · 샤카](https://www.sahistory.org.za/people/shaka-zulu)|
+|gqokliStory|1818~1819년 무렵으로 전하는 이야기 · 고클리 언덕|이야기 · 언덕을 지켰다고 전해지는 샤카|[티머시 스테이플턴 『남아프리카 군사사』 12~14쪽](https://sahistory.org.za/sites/default/files/archive-files/timothy_j._stapleton_a_military_history_of_southbookos.org_.pdf#page=26) · [남아프리카 역사 온라인 · 샤카](https://www.sahistory.org.za/people/shaka-zulu)|
+|gqokli|전승을 읽는 시간 · 고클리 언덕|이야기 · 후대 영웅담의 중심에 선 인물|[티머시 스테이플턴 『남아프리카 군사사』 12~14쪽](https://sahistory.org.za/sites/default/files/archive-files/timothy_j._stapleton_a_military_history_of_southbookos.org_.pdf#page=26) · [엘리자베스 엘드리지 『줄루 왕국의 형성』 4장](https://www.cambridge.org/core/books/abs/creation-of-the-zulu-kingdom-18151828/shaka-as-warrior/E85A969F4777356976562284138AE823)|
+|mhlatuze|1818~1820년 무렵 · 연대 이견 · 음흘라투제강으로 전하는 물가|음흘라투제 물가 · 추격해 온 적에게 반격한 지휘자|[『케임브리지 아프리카사』 5권 · 샤카와 줄루](https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344) · [남아프리카 역사 온라인 · 샤카](https://www.sahistory.org.za/people/shaka-zulu) · [티머시 스테이플턴 『남아프리카 군사사』 12~14쪽](https://sahistory.org.za/sites/default/files/archive-files/timothy_j._stapleton_a_military_history_of_southbookos.org_.pdf#page=26)|
+|skForestTale|1820년대 초 무렵 · 구술 · 파테니 언덕과 인시케니 숲|이야기 · 증언에 등장하는 원정 지휘자|[제임스 스튜어트 문서집 4권 · 음카이카나의 증언 43~44절](https://emandulo.apc.uct.ac.za/collection/KCAL/4_VOL4/KCAL_JSAVol4_1986_edited_notes_Mqaikana_ka_Yenge_100_p001_p033.pdf#page=24) · [엘리자베스 엘드리지 『줄루 왕국의 형성』 4장](https://www.cambridge.org/core/books/abs/creation-of-the-zulu-kingdom-18151828/shaka-as-warrior/E85A969F4777356976562284138AE823)|
+|skForest|1820년대 초 무렵 · 연도 미상 · 인시케니 숲|인시케니 숲의 울림 · 언덕에서 추누 원정을 지휘한 것으로 전하는 왕|[제임스 스튜어트 문서집 4권 · 음카이카나의 증언 43~44절](https://emandulo.apc.uct.ac.za/collection/KCAL/4_VOL4/KCAL_JSAVol4_1986_edited_notes_Mqaikana_ka_Yenge_100_p001_p033.pdf#page=24) · [엘리자베스 엘드리지 『줄루 왕국의 형성』 4장](https://www.cambridge.org/core/books/abs/creation-of-the-zulu-kingdom-18151828/shaka-as-warrior/E85A969F4777356976562284138AE823)|
+|skPort|1824년부터 · 포트나탈 · 지금의 더반|이야기 · 해안의 교역자와 접촉한 왕|[남아프리카 역사 온라인 · 샤카](https://www.sahistory.org.za/people/shaka-zulu) · [티머시 스테이플턴 『남아프리카 군사사』 12~14쪽](https://sahistory.org.za/sites/default/files/archive-files/timothy_j._stapleton_a_military_history_of_southbookos.org_.pdf#page=26)|
+|skSikh|1826년 · 은드완드웨군이 진을 친 산기슭|시쿠냐나의 산기슭 · 원정에 직접 나선 왕|[헨리 프랜시스 핀의 일기 · 1826년 출정](https://emandulo.apc.uct.ac.za/collection/FHYA%20Depot/Fynn_Stuart_James_and_C_Mck_Malcolm_The_Diary_of_Henry_Francis_Fynn_1950.pdf#page=78) · [핀의 일기와 편집자가 덧붙인 증언 · 시쿠냐나 전투](https://emandulo.apc.uct.ac.za/collection/FHYA%20Depot/Fynn_Stuart_James_and_C_Mck_Malcolm_The_Diary_of_Henry_Francis_Fynn_1950.pdf#page=81) · [남아프리카 역사 온라인 · 샤카](https://www.sahistory.org.za/people/shaka-zulu)|
+|skHill|1826년 원정을 돌아보며 · 시쿠냐나 전장의 후방|이야기 · 목격담과 전언에 다르게 비치는 지휘자|[핀의 일기와 편집자가 덧붙인 증언 · 시쿠냐나 전투](https://emandulo.apc.uct.ac.za/collection/FHYA%20Depot/Fynn_Stuart_James_and_C_Mck_Malcolm_The_Diary_of_Henry_Francis_Fynn_1950.pdf#page=81) · [헨리 프랜시스 핀의 일기 · 1826년 출정](https://emandulo.apc.uct.ac.za/collection/FHYA%20Depot/Fynn_Stuart_James_and_C_Mck_Malcolm_The_Diary_of_Henry_Francis_Fynn_1950.pdf#page=78)|
+|skGrief|1827년 10월 이후 · 줄루 왕국|이야기 · 어머니를 잃고 애도를 강요한 왕|[남아프리카 역사 온라인 · 샤카](https://www.sahistory.org.za/people/shaka-zulu) · [티머시 스테이플턴 『남아프리카 군사사』 12~14쪽](https://sahistory.org.za/sites/default/files/archive-files/timothy_j._stapleton_a_military_history_of_southbookos.org_.pdf#page=26)|
+|skAway|1828년 9월 · 콰두쿠자|이야기 · 군대가 떠난 거처에 남은 왕|[남아프리카 역사 온라인 · 샤카](https://www.sahistory.org.za/people/shaka-zulu) · [『케임브리지 아프리카사』 5권 · 샤카와 줄루](https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344)|

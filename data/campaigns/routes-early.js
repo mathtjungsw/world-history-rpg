@@ -1,4 +1,9 @@
 export const earlyRoutes = {
+  'williamI/wcMaine':['break','르망 외곽 길목','르망으로 이어지는 길을 막도록 외곽 요새를 지나 길목을 차지하세요.'],
+  'williamI/wcDinan':['siege','디낭 성문','디낭 수비대가 지키고 있는 성문까지 진격하세요.'],
+  'williamI/wcAire':['ford','에어강 여울','리수아가 찾은 얕은 곳을 따라 본대가 강을 건널 길을 확보하세요.'],
+  'williamI/wcEly':['ford','일리섬 목교','물길을 막은 배들과 호응해 일리섬으로 이어지는 다리를 건너세요.'],
+  'williamI/wcDol':['retreat','돌 성 밖 퇴로','프랑스 구원군이 포위를 좁히기 전에 숲을 지나 철수하세요.'],
   'zhouyu/zyPursue':['pursuit','남군으로 난 길','먼저 간 부대의 흔적을 확인하고 강가의 추격로에 닿으세요.'],
   'guiscard/rgScalea':['retreat','올리브밭 밖 길','흩어진 기사들과 함께 매복이 기다리는 밭을 빠져나오세요.'],
   'guiscard/rgTower':['break','바리 항구 망루','다리 쪽으로 달려오는 수비대를 뚫고 바닷가 망루까지 가세요.'],

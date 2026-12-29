@@ -1,3 +1,4 @@
+import { twentyThirdAftermath } from './group23.js';
 import { twentySecondAftermath } from './group22.js';
 import { twentyFirstAftermath } from './group21.js';
 import { twentiethAftermath } from './group20.js';
@@ -51,7 +52,7 @@ export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...murongkeAftermath, ...ghoridAftermath, ...sonnialiAftermath, ...svyatoslavAftermath, ...charlesboldAftermath, ...group32Aftermath, ...twentySecondAftermath, ...twentyFirstAftermath, ...twentiethAftermath, ...nineteenthAftermath, ...eighteenthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...murongkeAftermath, ...ghoridAftermath, ...sonnialiAftermath, ...svyatoslavAftermath, ...charlesboldAftermath, ...group32Aftermath, ...twentyThirdAftermath, ...twentySecondAftermath, ...twentyFirstAftermath, ...twentiethAftermath, ...nineteenthAftermath, ...eighteenthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.

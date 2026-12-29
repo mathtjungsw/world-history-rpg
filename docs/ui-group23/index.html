@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>투구 아래의 얼굴 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　78~82편</span><a href="../../">게임 열기</a></header>
+<h1>투구 아래의 얼굴</h1>
+<p>윌리엄이 전사했다는 소문이 전장을 흔들었어요. 두 화면을 번갈아 보면서 숲과 비탈 사이로 해럴드의 군기까지 갈 길을 찾아보세요.</p>
+<div class="compare" role="group" aria-label="헤이스팅스 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 전장</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 전장</label>
+<figure class="then"><img src="beforeField.png" alt="이전 헤이스팅스의 숲과 언덕"></figure>
+<figure class="now"><img src="williamIField.png" alt="바뀐 헤이스팅스 언덕의 대열과 숲"></figure>
+</div>
+<nav aria-label="장면으로 이동"><a href="#shivaji">시바지</a><a href="#williamI">윌리엄</a><a href="#subutai">수부타이</a><a href="#jangbogo">장보고</a><a href="#shaka">샤카</a></nav>
+<section id="shivaji"><h2>북을 치라는 명령</h2>
+<p>푸네의 숙소에서 들리는 외침이 북소리에 묻혀요. 경비대 사이로 들어갈 때 북문과 남문 중 어디가 더 가까울까요?</p>
+<div class="duo">
+<figure><b>푸네의 두 통로</b><img loading="lazy" width="390" height="844" src="shivajiField.png" alt="푸네의 두 통로"></figure>
+<figure><b>북소리가 만든 빈틈</b><img loading="lazy" width="390" height="844" src="shivajiTurn.png" alt="북소리가 만든 빈틈"></figure>
+</div></section>
+<section id="williamI"><h2>투구를 들어 보인 공작</h2>
+<p>한쪽에서는 공작이 죽었다는 소문이 돌고, 다른 쪽에서는 적을 쫓던 병사들이 언덕을 내려가요. 전투 뒤 런던에서 일어난 일도 살펴보세요.</p>
+<div class="duo">
+<figure><b>공작의 얼굴과 전황 변화</b><img loading="lazy" width="390" height="844" src="williamITurn.png" alt="공작의 얼굴과 전황 변화"></figure>
+<figure><b>승리 뒤에도 남은 왕위 문제</b><img loading="lazy" width="390" height="844" src="williamIReview.png" alt="승리 뒤에도 남은 왕위 문제"></figure>
+</div></section>
+<section id="arrow"><h2>바이외 자수에 남은 화살</h2>
+<p>왕의 최후를 그린 자수에 나중에 수선한 부분이 있다면 어디까지 읽어 낼 수 있을까요?</p>
+<div class="duo">
+<figure><b>해럴드의 최후를 그린 실 한 땀</b><img loading="lazy" width="390" height="844" src="wcArrow.png" alt="해럴드의 최후를 그린 실 한 땀"></figure>
+<figure><b>박물관과 잉글리시 헤리티지의 해석</b><img loading="lazy" width="390" height="844" src="wcArrowQuestion.png" alt="박물관과 잉글리시 헤리티지의 해석"></figure>
+</div></section>
+<section id="subutai"><h2>눈보라가 덮친 삼봉산</h2>
+<p>금군은 오랜 행군에 지쳐 있었어요. 적의 선봉이 멈추는 한 차례를 이용해 수부타이를 지켜 보세요.</p>
+<div class="duo">
+<figure><b>삼봉산의 좁은 길</b><img loading="lazy" width="390" height="844" src="subutaiField.png" alt="삼봉산의 좁은 길"></figure>
+<figure><b>두 번째 턴의 눈보라</b><img loading="lazy" width="390" height="844" src="subutaiTurn.png" alt="두 번째 턴의 눈보라"></figure>
+</div></section>
+<section id="jangbogo"><h2>정년에게 넘긴 오천 명</h2>
+<p>장보고가 내준 군사는 누가 이끌고 갔을까요? 본기에 나란히 적힌 장수들의 이름에서 단서를 찾아보세요.</p>
+<div class="duo">
+<figure><b>청해진에서 무주로</b><img loading="lazy" width="390" height="844" src="convoy.png" alt="청해진에서 무주로"></figure>
+<figure><b>군사를 보낸 사람과 이끈 사람</b><img loading="lazy" width="390" height="844" src="convoyQuestion.png" alt="군사를 보낸 사람과 이끈 사람"></figure>
+</div></section>
+<section id="ledger"><h2>장부에 다시 나타난 이름</h2>
+<p>한때 정년과 함께 떠난 염장이 돌아왔어요. 그날을 적은 두 기록의 연도에는 다섯 해 차이가 있어요.</p>
+<div class="duo">
+<figure><b>청해진에 찾아온 염장</b><img loading="lazy" width="390" height="844" src="jbDate.png" alt="청해진에 찾아온 염장"></figure>
+<figure><b>두 연도의 근거를 나란히 읽기</b><img loading="lazy" width="390" height="844" src="jbDateSources.png" alt="두 연도의 근거를 나란히 읽기"></figure>
+</div></section>
+<section id="shaka"><h2>강을 등진 군대</h2>
+<p>먼 길을 걸어온 은드완드웨군이 강을 건너려 해요. 뒤처진 선봉대를 붙잡은 뒤 지휘대까지 꺾어야 해요.</p>
+<div class="duo">
+<figure><b>음흘라투제 물가의 두 진영</b><img loading="lazy" width="390" height="844" src="shakaField.png" alt="음흘라투제 물가의 두 진영"></figure>
+<figure><b>걸음이 느려진 선봉대</b><img loading="lazy" width="390" height="844" src="shakaTurn.png" alt="걸음이 느려진 선봉대"></figure>
+</div></section>
+<section id="witness"><h2>방패 너머의 사람들</h2>
+<p>전쟁이 끝난 뒤에도 사람들은 소와 집을 찾아 움직였어요. 구술을 남긴 사람과 글을 편집한 사람을 구별해 읽어 보세요.</p>
+<div class="duo">
+<figure><b>강가에서의 싸움을 어떻게 셀까</b><img loading="lazy" width="390" height="844" src="shakaAfter.png" alt="강가에서의 싸움을 어떻게 셀까"></figure>
+<figure><b>완독 뒤 다시 읽는 기록</b><img loading="lazy" width="390" height="844" src="shaka2.png" alt="완독 뒤 다시 읽는 기록"></figure>
+</div></section>
+
+<p>휴대폰 크기로 실행한 Chrome 화면 18장이에요. 복습과 전투는 검사용 저장을 사용했어요. 대화와 전투 효과에는 게임을 위한 각색이 포함돼요.</p>
+<nav aria-label="더 보기"><a href="../../">게임 열기</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/history-group23.md">기록과 출처</a><a href="../ui-group22/">앞선 다섯 편</a></nav>
+</html>

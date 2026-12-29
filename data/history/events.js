@@ -1,3 +1,4 @@
+import { twentyThirdEvents } from './group23.js';
 import { twentySecondEvents } from './group22.js';
 import { twentyFirstEvents } from './group21.js';
 import { twentiethEvents } from './group20.js';
@@ -57,7 +58,7 @@ export const historyEvents = {
   ...fourthEvents,
   ...secondEvents,
   ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,
-  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...rajendraEvents, ...theodoricEvents, ...clovisEvents, ...yusufEvents, ...abdrahmanEvents, ...suppiluliumaEvents, ...samudraguptaEvents, ...ezanaEvents, ...henriIVEvents, ...seleukosEvents, ...kulteginEvents, ...trinringEvents, ...seventhEvents, ...eighthEvents, ...murongkeEvents, ...ghoridEvents, ...sonnialiEvents, ...svyatoslavEvents, ...charlesboldEvents, ...group32Events, ...twentySecondEvents, ...twentyFirstEvents, ...twentiethEvents, ...nineteenthEvents, ...eighteenthEvents, ...seventeenthEvents, ...sixteenthEvents, ...fifteenthEvents, ...fourteenthEvents, ...thirteenthEvents, ...twelfthEvents, ...eleventhEvents, ...tenthEvents
+  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...rajendraEvents, ...theodoricEvents, ...clovisEvents, ...yusufEvents, ...abdrahmanEvents, ...suppiluliumaEvents, ...samudraguptaEvents, ...ezanaEvents, ...henriIVEvents, ...seleukosEvents, ...kulteginEvents, ...trinringEvents, ...seventhEvents, ...eighthEvents, ...murongkeEvents, ...ghoridEvents, ...sonnialiEvents, ...svyatoslavEvents, ...charlesboldEvents, ...group32Events, ...twentyThirdEvents, ...twentySecondEvents, ...twentyFirstEvents, ...twentiethEvents, ...nineteenthEvents, ...eighteenthEvents, ...seventeenthEvents, ...sixteenthEvents, ...fifteenthEvents, ...fourteenthEvents, ...thirteenthEvents, ...twelfthEvents, ...eleventhEvents, ...tenthEvents
 };
 
 // 사건 검색에서 보완한 시점도 이야기·출전·복습에 같은 자료로 표시한다.

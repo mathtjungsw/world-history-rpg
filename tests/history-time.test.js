@@ -86,7 +86,11 @@ test('사건 자료는 실제 단계에만 붙고 출처·연도와 가정용 �
         assert.equal(assumedEventYears[id]?.[key],undefined,label);
       }
       const intro = b.steps.find(s=>s.id===key+'Story');
-      if (intro) assert.equal(intro.history,data,label);
+      if (intro) {
+        // 장보고와 샤카의 재현 ID는 두 독립 이야기에 남는다. 전투 도입은 여전히 같은 사건이다.
+        if (step.battle) assert.equal(intro.history,data,label);
+        else assert.equal(intro.history,rows[intro.id] ?? data,label);
+      }
       assert.equal(step.battle?.history,undefined,label);
     }
   }

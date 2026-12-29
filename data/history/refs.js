@@ -1,3 +1,4 @@
+import { twentyThirdReferences } from './group23.js';
 import { twentySecondReferences } from './group22.js';
 import { twentyFirstReferences } from './group21.js';
 import { twentiethReferences } from './group20.js';
@@ -22,30 +23,10 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...group32References, ...twentySecondReferences, ...twentyFirstReferences, ...twentiethReferences, ...nineteenthReferences, ...eighteenthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...group32References, ...twentyThirdReferences, ...twentySecondReferences, ...twentyFirstReferences, ...twentiethReferences, ...nineteenthReferences, ...eighteenthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
-  "shivaji": [
-    "마라타 스와라지의 창건자 시바지",
-    "https://library.bjp.org/jspui/bitstream/123456789/827/1/Shivaji%20the%20founder%20of%20Maratha%20Swaraj%20-%20History.pdf#page=196"
-  ],
-  "williamI": [
-    "세계사백과 정복왕 윌리엄 연표",
-    "https://www.worldhistory.org/timeline/William_the_Conqueror/"
-  ],
-  "subutai": [
-    "위키백과 · 수부타이",
-    "https://en.wikipedia.org/wiki/Subutai"
-  ],
-  "jangbogo": [
-    "한국민족문화대백과사전 청해진",
-    "https://encykorea.aks.ac.kr/Article/E0056856"
-  ],
-  "shaka": [
-    "케임브리지 아프리카사 샤카와 줄루",
-    "https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344"
-  ],
   "kimjong": [
     "우리역사넷 · 김종서",
     "https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_30&levelId=kc_n302800"

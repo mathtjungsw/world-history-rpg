@@ -1,3 +1,4 @@
+import { twentyThirdStories } from './group23.js';
 import { twentySecondStories } from './group22.js';
 import { twentyFirstStories } from './group21.js';
 import { twentiethStories } from './group20.js';
@@ -45,7 +46,7 @@ import { charlesboldStoryInquiry } from './group-charlesbold.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
-  ...seventhStories, ...eighthStories, ...group32Stories, ...twentySecondStories, ...twentyFirstStories, ...twentiethStories, ...nineteenthStories, ...eighteenthStories, ...seventeenthStories, ...sixteenthStories, ...fifteenthStories, ...fourteenthStories, ...thirteenthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
+  ...seventhStories, ...eighthStories, ...group32Stories, ...twentyThirdStories, ...twentySecondStories, ...twentyFirstStories, ...twentiethStories, ...nineteenthStories, ...eighteenthStories, ...seventeenthStories, ...sixteenthStories, ...fifteenthStories, ...fourteenthStories, ...thirteenthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
   ...fourthStories,
   ...thirdStories,
   ...secondStories,

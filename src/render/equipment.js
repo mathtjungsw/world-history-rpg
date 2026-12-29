@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  shivaji:'frontier', williamI:'frontier', subutai:'frontier', jangbogo:'frontier', shaka:'frontier',
   zhouyu:'frontier', yeon:'frontier', guiscard:'frontier', sunce:'frontier', basilII:'frontier',
   alpArslan:'frontier', yoshitsune:'frontier', masamuneD:'frontier', themistocles:'frontier',
   shingen:'frontier', tecumseh:'frontier', kimsimin:'frontier', weiqing:'frontier', gwonyul:'frontier',
@@ -75,7 +76,7 @@ function arm(book,step,u,group,own,hero) {
     if(book==='themistocles')return type==='nuseon'?'galley':'trireme';
     if(['zhouyu','sunce'].includes(book))return type==='nuseon'?'towerShip':'cutter';
     if(book==='guiscard')return type==='kwaeseon'?'cutter':'galley';
-    if(book==='yoshitsune')return 'cutter';
+    if(['yoshitsune','jangbogo','shivaji'].includes(book))return 'cutter';
     if(book==='edwardI')return 'cog';
     if(['haraldIII','alfred','pompey','lijingTang'].includes(book))return 'cutter';
     if(book==='naresuan'||book==='pyrrhus'||book==='mehmedII')return type==='kwaeseon'?'cutter':'warship';
@@ -128,6 +129,7 @@ function arm(book,step,u,group,own,hero) {
     if(type==='spear' && ['peterI','charlesXII'].includes(book))return 'pike';
     return 'bayonet';
   }
+  if(book==='shaka' && (type==='infantry'||type==='spear'))return 'spear';
   if(book==='themistocles' && (type==='spear'||(own && type==='infantry')))return 'spear';
   if(book==='leonidas' && own && (type==='infantry'||type==='spear'))return step==='leLast'?'sword':'spear';
   if(type==='spear')return ['expedition','mapuche','rifle','mysore'].includes(group)?'pike':'spear';

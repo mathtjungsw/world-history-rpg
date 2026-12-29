@@ -23,6 +23,11 @@ const notes = {
 
 function caption({campaign,chapter,sea},group){
   if(campaign==='alpArslan')return '셀주크의 기마 궁수와 동로마 쪽 병사들의 투구와 복식을 구별했어요.';
+  if(campaign==='shivaji')return '기병과 화승총을 든 보병이 함께 싸워요. 푸네에서는 담 사이로 들어가 경비대를 노리세요.';
+  if(campaign==='williamI')return '노르만 기병은 창을 들고 달려요. 헤이스팅스에서는 언덕을 내려온 적과 군기를 구별하세요.';
+  if(campaign==='subutai')return '말 위에서 쏘는 활과 기병의 창을 구별했어요. 추격할 때 뒤에 남은 동료의 위치도 살피세요.';
+  if(campaign==='jangbogo')return '가상 해전에서는 배와 노로 물길을 지켜요. 실제 배의 외형과 편성은 게임을 위해 상상했어요.';
+  if(campaign==='shaka')return '줄루 보병의 창과 소가죽 방패를 살펴보세요. 이런 무기를 모두 샤카가 처음 만들었다고 보기는 어려워요.';
   if(campaign==='zhouyu'||campaign==='sunce')return '강 위에서는 노를 저어 배를 움직이고 활로 상대를 노려요. 적벽에서는 불붙인 배가 흐름을 바꿔요.';
   if(campaign==='yeon')return chapter==='ygTwo'?'두 성의 이름과 위치는 전해지지 않아요. 지도에는 신라의 두 수비대를 목표로 표시했어요.':'방효태군이 강가에 진을 쳤어요. 사수의 정확한 위치는 여러 설이 있어요.';
   if(campaign==='guiscard')return '노르만 기병은 창을 들고 말을 타요. 바다에서는 노를 젓고 활을 쏘는 군선에 올라요.';
