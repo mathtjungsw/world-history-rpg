@@ -64,13 +64,14 @@ import { jaumeOutcomes } from './group-jaume.js';
 import { davitOutcomes } from './group-davit.js';
 import { aloomaOutcomes } from './group-alooma.js';
 import { kaloyanOutcomes } from './group-kaloyan.js';
+import { afonsoOutcomes } from './group-afonso.js';
 
 // 본편 열전 ID/전투 단계 ID → [해당 국면의 실제 결과, 영향, [자료명, URL]]
 export const outcomes = {
   ...fourthOutcomes,
   ...thirdOutcomes,
   ...secondOutcomes,
-  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...licunxuOutcomes, ...rajendraOutcomes, ...theodoricOutcomes, ...clovisOutcomes, ...yusufOutcomes, ...abdrahmanOutcomes, ...suppiluliumaOutcomes, ...samudraguptaOutcomes, ...ezanaOutcomes, ...henriIVOutcomes, ...seleukosOutcomes, ...kulteginOutcomes, ...trinringOutcomes, ...seventhOutcomes, ...eighthOutcomes, ...murongkeOutcomes, ...ghoridOutcomes, ...sonnialiOutcomes, ...svyatoslavOutcomes, ...charlesboldOutcomes, ...jagielloOutcomes, ...askiaOutcomes, ...jaumeOutcomes, ...davitOutcomes, ...aloomaOutcomes, ...kaloyanOutcomes, ...group32Outcomes, ...twentyThirdOutcomes, ...twentySecondOutcomes, ...twentyFirstOutcomes, ...twentiethOutcomes, ...nineteenthOutcomes, ...eighteenthOutcomes, ...seventeenthOutcomes, ...sixteenthOutcomes, ...fifteenthOutcomes, ...fourteenthOutcomes, ...thirteenthOutcomes, ...twelfthOutcomes, ...eleventhOutcomes, ...tenthOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes,
+  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...licunxuOutcomes, ...rajendraOutcomes, ...theodoricOutcomes, ...clovisOutcomes, ...yusufOutcomes, ...abdrahmanOutcomes, ...suppiluliumaOutcomes, ...samudraguptaOutcomes, ...ezanaOutcomes, ...henriIVOutcomes, ...seleukosOutcomes, ...kulteginOutcomes, ...trinringOutcomes, ...seventhOutcomes, ...eighthOutcomes, ...murongkeOutcomes, ...ghoridOutcomes, ...sonnialiOutcomes, ...svyatoslavOutcomes, ...charlesboldOutcomes, ...jagielloOutcomes, ...askiaOutcomes, ...jaumeOutcomes, ...davitOutcomes, ...aloomaOutcomes, ...kaloyanOutcomes, ...afonsoOutcomes, ...group32Outcomes, ...twentyThirdOutcomes, ...twentySecondOutcomes, ...twentyFirstOutcomes, ...twentiethOutcomes, ...nineteenthOutcomes, ...eighteenthOutcomes, ...seventeenthOutcomes, ...sixteenthOutcomes, ...fifteenthOutcomes, ...fourteenthOutcomes, ...thirteenthOutcomes, ...twelfthOutcomes, ...eleventhOutcomes, ...tenthOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes,
   ...twentyFourthOutcomes,
   ...twentyFifthOutcomes,
   ...twentySixthOutcomes,

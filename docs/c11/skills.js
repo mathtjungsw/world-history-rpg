@@ -5258,5 +5258,41 @@ export const skills={
     null
    ]
   ]
+ },
+ "afonso": {
+  "effect": "formation",
+  "name": "빗장 걸기",
+  "line": "문을 잠가라! 이번에는 제대로 걸어라!",
+  "rule": "3칸 이내 적과 상하좌우 적의 다음 이동 봉쇄 · 공격 가능",
+  "ms": 960,
+  "impact": 0.56,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    null
+   ],
+   [
+    0,
+    -1,
+    null
+   ],
+   [
+    1,
+    0,
+    null
+   ],
+   [
+    0,
+    1,
+    null
+   ],
+   [
+    -1,
+    0,
+    null
+   ]
+  ]
  }
 }

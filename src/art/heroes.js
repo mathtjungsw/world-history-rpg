@@ -6095,3 +6095,7 @@ HEROES.alooma.flag.mark = ['####.######', '####.######', '...........', '##.####
 HEROES.kaloyan = { ...HEROES.basilII, flag: { ...HEROES.basilII.flag, ink: INK.asenid, edge: INK.bronze } };
 // 말의 솔빗
 HEROES.kaloyan.flag.mark = ['...........', '....###....', '...#...#...', '...#...#...', '.#########.', '.#########.', '.#########.', '.#.#.#.#.#.', '.#.#.#.#.#.', '.#.#.#.#.#.', '...........'];
+
+HEROES.afonso = { ...HEROES.guesclin, flag: { ...HEROES.guesclin.flag, ink: INK.borgonha, edge: INK.snow } };
+// 두 짝 문에 걸린 빗장
+HEROES.afonso.flag.mark = ['####...####', '#..#...#..#', '#..#...#..#', '####...####', '###########', '###########', '####...####', '#..#...#..#', '#..#...#..#', '#..#...#..#', '####...####'];

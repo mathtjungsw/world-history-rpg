@@ -209,6 +209,7 @@ import { steps as jaumeSteps } from './scenario-jaume.js';
 import { steps as davitSteps } from './scenario-davit.js';
 import { steps as aloomaSteps } from './scenario-alooma.js';
 import { steps as kaloyanSteps } from './scenario-kaloyan.js';
+import { steps as afonsoSteps } from './scenario-afonso.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1665,6 +1666,18 @@ export const chronicles = [
     note: '콘스탄티노폴리스에 볼모로 잡혔던 막내가 불가리아의 왕이 되어 동로마와 십자군 사이를 달린 이야기다. 왕이 그 자리에 있었다고 적힌 싸움 열한 번만 전투로 담았다. 기록은 거의 모두 그와 싸운 쪽의 글이라 서로 견주어 읽었고, 끌려간 사람들과 지켜지지 않은 약속도 감추지 않았다.',
     saveKey: 'yeoljeon-kaloyan',
     steps: kaloyanSteps,
+  },
+  {
+    id: 'afonso', name: '아폰수 1세', short: '아폰수',
+    years: '1109?~1185년', life: [1109, 1185],
+    home: { name: '기마랑이스', lon: -8.29, lat: 41.44 },
+    era: '12세기, 포르투갈의 부르고뉴 왕조',
+    place: '미뉴강에서 테주강 남쪽과 바다호스까지',
+    about: '제 손으로 칼을 찬 소년이 새 나라의 첫 왕이라 불리다.',
+    side: 'borgonha',
+    note: '백작의 아들로 태어나 레온의 한 귀퉁이를 왕국으로 만든 이야기다. 그가 그 자리에 있었다고 적힌 싸움 열여섯 번만 전투로 담았다. 왕의 나라에서 쓴 글과 함께 싸운 잉글랜드 사람의 편지, 상대편의 기록을 견주었고, 후대의 기적 이야기는 전승이라고 밝혔다. 성안 사람들이 겪은 일도 감추지 않았다.',
+    saveKey: 'yeoljeon-afonso',
+    steps: afonsoSteps,
   },
 ];
 

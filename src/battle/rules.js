@@ -437,6 +437,11 @@ export const SIDES = {
   // 칼로얀 편. 동로마(romaioi)는 스뱌토슬라프 편의 것을 함께 쓴다
   asenid: { name: '불가리아' },
   latinos: { name: '라틴' }, // 1204년에 콘스탄티노폴리스를 차지한 십자군의 제국. 살라딘 편의 십자군(crusader)과 구별한다
+  // 아폰수 1세 편
+  borgonha: { name: '포르투갈' },
+  leones: { name: '레온' }, // 갈리시아의 백작들까지 함께 묶는다
+  gharb: { name: '안달루스' }, // 이베리아 서쪽의 무슬림 도시들
+  muwahhid: { name: '알모아데' },
   // 이드리스 알로마 편. 투아레그(tuareg)는 손니 알리 편의 것을 함께 쓴다
   bornu: { name: '보르누' },
   ngafata: { name: '은가파타' },
