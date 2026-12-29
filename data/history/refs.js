@@ -219,5 +219,9 @@ export const references = {
   "trinring": [
     "바코·토마·투생 『돈황의 티베트 역사 문서』(1940~46)",
     "https://archive.org/details/dli.pahar.2848"
+  ],
+  "murongke": [
+    "『진서』 권111 모용위 재기 — 모용각",
+    "https://zh.wikisource.org/wiki/晉書/卷111"
   ]
 };

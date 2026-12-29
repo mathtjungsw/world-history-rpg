@@ -638,6 +638,7 @@ const assignments = {
   seleukos: ['pincer','황소의 두 뿔','뿔은 두 개다. 양쪽을 다 봐라!'],
   kultegin: ['rush','세 번째 말의 돌격','말은 또 빌리면 돼. 가자!'],
   trinring: ['pincer','어깨를 붙인 야크','어깨를 붙여라. 바람이 먼저 지친다.'],
+  murongke: ['snare','쇠사슬 방진','비키지 마. 묶인 채로 버티자.'],
   ismail: ['rush','붉은 모자의 돌격','모자만 보고 따라와라!'],
 };
 
