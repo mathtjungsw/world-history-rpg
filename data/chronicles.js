@@ -195,6 +195,7 @@ import { steps as suppiluliumaSteps } from './scenario-suppiluliuma.js';
 import { steps as samudraguptaSteps } from './scenario-samudragupta.js';
 import { steps as ezanaSteps } from './scenario-ezana.js';
 import { steps as henriIVSteps } from './scenario-henriIV.js';
+import { steps as seleukosSteps } from './scenario-seleukos.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1483,6 +1484,18 @@ export const chronicles = [
     note: '피레네 산골의 왕자가 두 믿음으로 갈라진 프랑스를 가로지르며 싸운다. 앙리가 직접 싸우거나 현장에서 지휘한 싸움을 골라 담은 긴 열전이다. 이기지 못한 포위도 그대로 두었다. 쉴리 공작의 회고록과 바츠트랑켈레옹, 윌러트, 베어드의 책을 바탕으로 했고, 기록이 엇갈리는 날짜와 말은 제작 자료에 밝혔다. 솥을 진 요리사 주아네와 이름 없이 자리로 적은 수비장 몇 사람은 게임을 위해 지었다.',
     saveKey: 'yeoljeon-henriIV',
     steps: henriIVSteps,
+  },
+  {
+    id: 'seleukos', name: '셀레우코스',
+    years: '기원전 358?~281년', life: [-358, -281],
+    home: { name: '셀레우케이아', lon: 44.52, lat: 33.09 },
+    era: '기원전 4~3세기, 셀레우코스 왕조',
+    place: '펀자브와 바빌론, 지중해와 소아시아',
+    about: '맨손으로 황소를 붙잡은 방패병, 닻을 들고 길을 떠나다.',
+    side: 'seleucid',
+    note: '알렉산드로스를 따라 인도까지 간 덩치 큰 방패병이, 왕이 죽은 뒤의 세상에서 제자리를 찾아간다. 셀레우코스가 직접 싸우거나 현장에서 지휘한 싸움을 히다스페스강부터 골라 담았다. 이기지 못한 싸움도 그대로 두었다. 아리아노스와 디오도로스, 플루타르코스, 아피아노스, 폴리아이노스와 베번의 책을 바탕으로 했고, 한 줄만 전하는 싸움과 해가 불확실한 싸움은 제작 자료에 밝혔다.',
+    saveKey: 'yeoljeon-seleukos',
+    steps: seleukosSteps,
   },
 ];
 

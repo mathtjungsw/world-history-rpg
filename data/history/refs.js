@@ -290,5 +290,9 @@ export const references = {
   "henriIV": [
     "윌러트 『나바라의 앙리와 위그노』(1893)",
     "https://archive.org/details/henryofnavarrehu00will"
+  ],
+  "seleukos": [
+    "베번 『셀레우코스 왕가』 1권(1902)",
+    "https://archive.org/details/houseofseleucus01bevauoft"
   ]
 };

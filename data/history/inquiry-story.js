@@ -23,6 +23,7 @@ import { suppiluliumaStoryInquiry } from './group-suppiluliuma.js';
 import { samudraguptaStoryInquiry } from './group-samudragupta.js';
 import { ezanaStoryInquiry } from './group-ezana.js';
 import { henriIVStoryInquiry } from './group-henriIV.js';
+import { seleukosStoryInquiry } from './group-seleukos.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
@@ -115,4 +116,5 @@ export const storyInquiries = {
   ...samudraguptaStoryInquiry,
   ...ezanaStoryInquiry,
   ...henriIVStoryInquiry,
+  ...seleukosStoryInquiry,
 };
