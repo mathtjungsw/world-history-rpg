@@ -1,3 +1,4 @@
+import { twentyFirstReferences } from './group21.js';
 import { twentiethReferences } from './group20.js';
 import { nineteenthReferences } from './group19.js';
 import { group32References } from './group32.js';
@@ -20,7 +21,7 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...group32References, ...twentiethReferences, ...nineteenthReferences, ...eighteenthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...group32References, ...twentyFirstReferences, ...twentiethReferences, ...nineteenthReferences, ...eighteenthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
@@ -63,26 +64,6 @@ export const references = {
   "shaka": [
     "케임브리지 아프리카사 샤카와 줄루",
     "https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344"
-  ],
-  "alpArslan": [
-    "튀르키예 이슬람백과사전 알프 아르슬란",
-    "https://islamansiklopedisi.org.tr/alparslan"
-  ],
-  "yoshitsune": [
-    "위키백과 · 미나모토노 요시쓰네",
-    "https://en.wikipedia.org/wiki/Minamoto_no_Yoshitsune"
-  ],
-  "masamuneD": [
-    "센다이시박물관 연표",
-    "https://www.city.sendai.jp/museum/shuzohin/shuzohin/shuzohin-21.html"
-  ],
-  "themistocles": [
-    "플루타르코스 테미스토클레스전",
-    "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Themistocles*.html"
-  ],
-  "ramesses": [
-    "위키백과 · 람세스 2세",
-    "https://en.wikipedia.org/wiki/Ramesses_II"
   ],
   "kimjong": [
     "우리역사넷 · 김종서",

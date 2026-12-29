@@ -48,12 +48,21 @@ const alesia = event('알레시아 공방전', ['알레시아 전투','알레시
 const pharsalus = event('파르살루스 전투', ['파르살로스','파르살루스 회전','Pharsalus'], -48, '테살리아의 파르살루스 부근 · 위치 이설',
   ['카이사르 『내전기』 3권 88~99장','https://www.livius.org/articles/battle/pharsalus-48-bce']);
 
+// 같은 해역의 전투는 위치와 검색어를 공유하고 시점과 역할은 각 임무의 사료를 따른다.
+function locationOf(place){
+  const {name,aliases,loc}=place();
+  return {name,aliases,loc};
+}
 export const ancientSites = {
-  'themistocles/tmMar': marathon('아테네군 중앙에서 참전한 것으로 전해짐'),
-  'themistocles/tmOne': artemisium('아테네 함대 지휘관','기원전 480년 · 해전 첫날'),
-  'themistocles/tmTwo': artemisium('아테네 함대 지휘관','기원전 480년 · 해전 둘째 날'),
-  'themistocles/tmThree': artemisium('아테네 함대 지휘관','기원전 480년 · 해전 셋째 날'),
-  'themistocles/tmSal': salamis('해협에서 싸우자고 주장한 아테네 함대 지휘관'),
+  'themistocles/tmMar':locationOf(marathon),
+  'themistocles/tmOne':locationOf(artemisium),
+  'themistocles/tmOut':locationOf(artemisium),
+  'themistocles/tmTwo':locationOf(artemisium),
+  'themistocles/tmArc':locationOf(artemisium),
+  'themistocles/tmThree':locationOf(artemisium),
+  'themistocles/tmSal':locationOf(salamis),
+  'themistocles/tmLine':locationOf(salamis),
+  'themistocles/tmPress':locationOf(salamis),
 
   'hannibal/saguntum-siege': saguntum('카르타고군 지휘관'),
   'hannibal/cannae': cannae('카르타고군 지휘관'),

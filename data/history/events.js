@@ -1,3 +1,4 @@
+import { twentyFirstEvents } from './group21.js';
 import { twentiethEvents } from './group20.js';
 import { nineteenthEvents } from './group19.js';
 import { group32Events } from './group32.js';
@@ -53,7 +54,7 @@ export const historyEvents = {
   ...fourthEvents,
   ...secondEvents,
   ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,
-  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...rajendraEvents, ...theodoricEvents, ...clovisEvents, ...yusufEvents, ...abdrahmanEvents, ...suppiluliumaEvents, ...samudraguptaEvents, ...ezanaEvents, ...henriIVEvents, ...seleukosEvents, ...kulteginEvents, ...trinringEvents, ...seventhEvents, ...eighthEvents, ...murongkeEvents, ...ghoridEvents, ...sonnialiEvents, ...group32Events, ...twentiethEvents, ...nineteenthEvents, ...eighteenthEvents, ...seventeenthEvents, ...sixteenthEvents, ...fifteenthEvents, ...fourteenthEvents, ...thirteenthEvents, ...twelfthEvents, ...eleventhEvents, ...tenthEvents
+  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...rajendraEvents, ...theodoricEvents, ...clovisEvents, ...yusufEvents, ...abdrahmanEvents, ...suppiluliumaEvents, ...samudraguptaEvents, ...ezanaEvents, ...henriIVEvents, ...seleukosEvents, ...kulteginEvents, ...trinringEvents, ...seventhEvents, ...eighthEvents, ...murongkeEvents, ...ghoridEvents, ...sonnialiEvents, ...group32Events, ...twentyFirstEvents, ...twentiethEvents, ...nineteenthEvents, ...eighteenthEvents, ...seventeenthEvents, ...sixteenthEvents, ...fifteenthEvents, ...fourteenthEvents, ...thirteenthEvents, ...twelfthEvents, ...eleventhEvents, ...tenthEvents
 };
 
 // 사건 검색에서 보완한 시점도 이야기·출전·복습에 같은 자료로 표시한다.

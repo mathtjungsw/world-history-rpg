@@ -22,6 +22,10 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group){
+  if(campaign==='alpArslan')return '셀주크의 기마 궁수와 동로마 쪽 병사들의 투구와 복식을 구별했어요.';
+  if(campaign==='yoshitsune')return '육지에서는 활과 창을 든 무사, 바다에서는 노를 젓고 활을 쏘는 군선을 만나요.';
+  if(campaign==='masamuneD')return '다테군의 창과 기마대, 후기 전장에 등장하는 화승식 조총을 구분해 보세요.';
+  if(campaign==='themistocles')return '해전에서는 노를 젓는 배를 타요. 충각으로 들이받는 배와 활을 쏘는 배를 서로 다른 병종으로 구분했어요.';
   if(campaign==='shingen')return '기마 무사와 창을 든 보병이 함께 움직여요. 후기 전장에서는 조총을 든 부대도 만나요.';
   if(campaign==='tecumseh')return '전사들이 숲에서 쓰는 긴 총과 미군의 총을 게임에서는 같은 총병으로 분류해요. 숲길과 시야를 살펴보세요.';
   if(campaign==='kimsimin')return chapter==='ksNorth'?'북방의 여진 세력과 맞선 때예요. 진주성에서 만나는 일본 조총대와 구별해요.':'성 밖에서 조총을 쏘는 일본군과 활을 든 조선군을 구분해요. 포를 쏘는 상황은 전황에도 나와요.';

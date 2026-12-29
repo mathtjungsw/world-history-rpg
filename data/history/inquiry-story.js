@@ -1,3 +1,4 @@
+import { twentyFirstStories } from './group21.js';
 import { twentiethStories } from './group20.js';
 import { nineteenthStories } from './group19.js';
 import { group32Stories } from './group32.js';
@@ -41,7 +42,7 @@ import { sonnialiStoryInquiry } from './group-sonniali.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
-  ...seventhStories, ...eighthStories, ...group32Stories, ...twentiethStories, ...nineteenthStories, ...eighteenthStories, ...seventeenthStories, ...sixteenthStories, ...fifteenthStories, ...fourteenthStories, ...thirteenthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
+  ...seventhStories, ...eighthStories, ...group32Stories, ...twentyFirstStories, ...twentiethStories, ...nineteenthStories, ...eighteenthStories, ...seventeenthStories, ...sixteenthStories, ...fifteenthStories, ...fourteenthStories, ...thirteenthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
   ...fourthStories,
   ...thirdStories,
   ...secondStories,

@@ -110,7 +110,15 @@ export function vehicle(r,d,a,i,m,commander=null){
      const w=sail?10:14
      poly(j?'#d6b777':shine,[u-w,b+2],[u+w,b],[u+w+2,b+14],[u-w+2,b+16])
      line('#a2794b',u,b+1,u+2,b+15)
-     if(galley)line(red,u-7,b+3,u-5,b+15,4)
+     if(galley && r.sailBand){
+      // 살라미스의 두 함대는 작은 화면에서도 돛 띠와 뱃전으로 구별한다.
+      line(r.sailBand,u-8,b+3,u-6,b+15,7)
+      line(r.sailBand,u+4,b+2,u+6,b+14,7)
+      beam([-L+8,s>0?W:-W,5],[L-14,s>0?W:-W,5],5,r.sailBand)
+      dot(shine,...pt(L-10,0,5),5,5)
+      dot(ink,...pt(L-10,0,5),3,3)
+      if(r.archers)crew(17,0,7,r.sailBand)
+     }else if(galley)line(red,u-7,b+3,u-5,b+15,4)
     }
    }
   }

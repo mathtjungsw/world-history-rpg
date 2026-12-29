@@ -48,6 +48,10 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='alpArslan' ? (side==='byzantium'||kit.chapter==='aaUrf'?'basilII':/^aa(?:Geo|Akh|Sveri|Kartli|Kakheti)$/.test(kit.chapter)?'richard':'alpArslan') :
+    book==='yoshitsune' ? 'yoshitsune' :
+    book==='masamuneD' ? (side==='uesugi'||kit.chapter==='dmFuku'?'kenshin':'masamuneD') :
+    book==='themistocles' ? (side==='persia'?'cyrus':'themistocles') :
     book==='shingen' ? (side==='uesugi'?'kenshin':'nobunaga') :
     book==='tecumseh' ? 'washington' :
     book==='weiqing' ? 'banchao' :
@@ -496,6 +500,9 @@ export function periodFrame(r,p,d,a,i){
   const m=pose(a,i,mounted?1:0);
   if(p.weapon==='canoe')return canoe(p,d,a,i,m);
   if(p.weapon==='cog')return cog(r,p,d,a,i,m);
+  if(p.weapon==='trireme'||p.weapon==='galley'){
+    return vehicle({type:'trireme',id:'sea-trireme',afloat:true,standard:p.cloth[1],sailBand:p.cloth[1],archers:p.weapon==='galley'},d,a,i,m);
+  }
   if(p.weapon==='warship'||p.weapon==='cutter'){
     const type=p.weapon==='warship'?'nuseon':'kwaeseon';
     return vehicle({type,id:'sea-'+type,afloat:true,standard:p.cloth[1]},d,a,i,m);

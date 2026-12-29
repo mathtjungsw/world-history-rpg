@@ -1,3 +1,4 @@
+import { twentyFirstLives } from './group21.js';
 import { twentiethLives } from './group20.js';
 import { nineteenthLives } from './group19.js';
 import { group32Lives } from './group32.js';
@@ -61,7 +62,7 @@ export const lives = {
   murongke:murongkeLife,
   ghorid:ghoridLife,
   sonniali:sonnialiLife,
-  ...seventhLives, ...eighthLives, ...group32Lives, ...twentiethLives, ...nineteenthLives, ...eighteenthLives, ...seventeenthLives, ...sixteenthLives, ...fifteenthLives, ...fourteenthLives, ...thirteenthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
+  ...seventhLives, ...eighthLives, ...group32Lives, ...twentyFirstLives, ...twentiethLives, ...nineteenthLives, ...eighteenthLives, ...seventeenthLives, ...sixteenthLives, ...fifteenthLives, ...fourteenthLives, ...thirteenthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
   ...fourthLives,
   ...thirdLives,
   ...secondLives,
