@@ -26,15 +26,15 @@ const gourd = (p, x, y, s, { water = false, lines = 7 } = {}) => {
   for (let k = 0; k < lines; k += 1) p.paint(limb(x - 2 * s, y - (1 + k * 0.75) * s, 0.24 * s, x + 2 * s, y - (1 + k * 0.75 + (k === 6 ? 0.8 : 0)) * s, 0.24 * s), C, { tone: 1.4, edge: false });
 };
 const shoe = (p, x, y, s) => p.paint(curve([[x - 6 * s, y], [x - 6.4 * s, y - 4 * s], [x - 3 * s, y - 5 * s], [x + 1 * s, y - 3 * s], [x + 6 * s, y - 2 * s], [x + 7 * s, y]]), L, { tone: 1 }).paint(ellipse(x - 3.2 * s, y - 4 * s, 2.6 * s, 0.9 * s), B, { tone: 0.3 }).paint(limb(x + 0.4 * s, y - 3 * s, 0.4 * s, x - 0.6 * s, y - 0.4 * s, 0.4 * s), G, { tone: 1.2 });
-const water = (p, top, bottom, tone = 0.4) => p.paint(flat(0, top, 96, bottom - top), A, { tone, detail: (x, y) => (mod(y + Math.sin(x * 0.3) * 1.4, 5) === 0 ? 1.1 : -0.1) });
-const reeds = (p, list) => { for (const [x, y, s = 1] of list) for (const t of [-6, -2, 2, 6]) p.paint(limb(x + t * 0.5 * s, y, 0.6 * s, x + t * s, y - (14 + (mod(t, 3)) * 2) * s, 0.4 * s), V, { tone: 0.6 }); };
+export const water = (p, top, bottom, tone = 0.4) => p.paint(flat(0, top, 96, bottom - top), A, { tone, detail: (x, y) => (mod(y + Math.sin(x * 0.3) * 1.4, 5) === 0 ? 1.1 : -0.1) });
+export const reeds = (p, list) => { for (const [x, y, s = 1] of list) for (const t of [-6, -2, 2, 6]) p.paint(limb(x + t * 0.5 * s, y, 0.6 * s, x + t * s, y - (14 + (mod(t, 3)) * 2) * s, 0.4 * s), V, { tone: 0.6 }); };
 const millet = (p, x, y, s) => { p.paint(limb(x, y, 0.8 * s, x + 0.6 * s, y - 20 * s, 0.6 * s), V, { tone: 0.6 }); for (const [a, b, t] of [[-4, -8, -50], [4, -12, 50]]) p.paint(ellipse(x + a * s, y + b * s, 1.2 * s, 4.4 * s, t), V, { tone: 0.9 }); p.paint(ellipse(x + 0.8 * s, y - 23 * s, 1.9 * s, 4.6 * s), INK.terracotta, { tone: 0.7, detail: (u, v) => (mod(u + v, 2) ? -0.6 : 0.6) }); };
 // 돔 없이 뾰족하게 솟은 사원의 탑과 담
-const mosque = (p, x, y, s, tone = 0.1) => { mudTower(p, x, y, 22 * s, 4, { step: 9 * s, tone }); mudTower(p, x - 21 * s, y, 24 * s, 2, { step: 7.4 * s, tone: tone - 0.1 }); mudTower(p, x + 22 * s, y, 26 * s, 2, { step: 7.4 * s, tone: tone - 0.2 }); };
-const town = (p, y, list, tone = 0, lit = false) => { for (const [x, w, n] of list) mudTower(p, x, y, w, n, { step: 7, tone, lit }); };
-const book = (p, x, y, s, ink = R) => p.paint(shape([[x - 6 * s, y - 1 * s], [x, y], [x, y - 5.6 * s], [x - 6 * s, y - 6.6 * s]], { round: 0.05 }), C, { tone: 1 }).paint(shape([[x, y], [x + 6 * s, y - 1 * s], [x + 6 * s, y - 6.6 * s], [x, y - 5.6 * s]], { round: 0.05 }), C, { tone: 0.8 }).paint(limb(x - 6 * s, y - 0.4 * s, 0.5 * s, x + 6 * s, y - 0.4 * s, 0.5 * s), ink, { tone: 0.8 });
-const coins = (p, x, y, n, s = 1) => { for (let k = 0; k < n; k += 1) p.paint(ellipse(x + (k % 5) * 3.4 * s - 6 * s, y - Math.floor(k / 5) * 2 * s, 2 * s, 1.1 * s), Y, { tone: 0.8 + (k % 3) * 0.2 }); };
-const saddled = (p, x, y, s, coat, cloth = O) => { standing(p, x, y, s, coat, { saddle: cloth, mane: B }); };
+export const mosque = (p, x, y, s, tone = 0.1) => { mudTower(p, x, y, 22 * s, 4, { step: 9 * s, tone }); mudTower(p, x - 21 * s, y, 24 * s, 2, { step: 7.4 * s, tone: tone - 0.1 }); mudTower(p, x + 22 * s, y, 26 * s, 2, { step: 7.4 * s, tone: tone - 0.2 }); };
+export const town = (p, y, list, tone = 0, lit = false) => { for (const [x, w, n] of list) mudTower(p, x, y, w, n, { step: 7, tone, lit }); };
+export const book = (p, x, y, s, ink = R) => p.paint(shape([[x - 6 * s, y - 1 * s], [x, y], [x, y - 5.6 * s], [x - 6 * s, y - 6.6 * s]], { round: 0.05 }), C, { tone: 1 }).paint(shape([[x, y], [x + 6 * s, y - 1 * s], [x + 6 * s, y - 6.6 * s], [x, y - 5.6 * s]], { round: 0.05 }), C, { tone: 0.8 }).paint(limb(x - 6 * s, y - 0.4 * s, 0.5 * s, x + 6 * s, y - 0.4 * s, 0.5 * s), ink, { tone: 0.8 });
+export const coins = (p, x, y, n, s = 1) => { for (let k = 0; k < n; k += 1) p.paint(ellipse(x + (k % 5) * 3.4 * s - 6 * s, y - Math.floor(k / 5) * 2 * s, 2 * s, 1.1 * s), Y, { tone: 0.8 + (k % 3) * 0.2 }); };
+export const saddled = (p, x, y, s, coat, cloth = O) => { standing(p, x, y, s, coat, { saddle: cloth, mane: B }); };
 const skin = (p, x, y, s) => p.paint(curve([[x - 2.4 * s, y - 7 * s], [x + 2.4 * s, y - 7 * s], [x + 4 * s, y - 2 * s], [x + 2 * s, y], [x - 2 * s, y], [x - 4 * s, y - 2 * s]]), L, { tone: 1 }).paint(limb(x, y - 7 * s, 1 * s, x, y - 9 * s, 0.9 * s), C, { tone: 0.6 });
 
 // ---- 사람
@@ -54,11 +54,11 @@ const omar = (p, x, y, s, more = {}) => folk(p, x, y, s, W, { on: 'turban', band
 const mukhtar = (p, x, y, s, more = {}) => folk(p, x, y, s, N, { on: 'turban', band: N, skin: U, beard: HR, long: 0.3, chain: true, ...more });
 const akil = (p, x, y, s, more = {}) => { folk(p, x, y, s, Q, { on: 'turban', band: N, skin: U, ...more }); const v = y + (more.sit ? 6.4 * s : 0); if (!more.back) p.paint(curve([[x - 3.8 * s, v - 18.4 * s], [x + 3.8 * s, v - 18.4 * s], [x + 3.4 * s, v - 14.4 * s], [x - 3.4 * s, v - 14.4 * s]]), N, { tone: 0.4 }); };
 const soldier = (p, x, y, s, more = {}) => folk(p, x, y, s, O, { on: 'dome', band: O, trim: W, robe: false, legs: C, ...more });
-const mossi = (p, x, y, s, more = {}) => folk(p, x, y, s, X, { on: 'dome', band: H, trim: X, robe: false, legs: C, ...more });
-const farmer = (p, x, y, s, ink = J, more = {}) => folk(p, x, y, s, ink, { robe: false, legs: C, boots: M, ...more });
-const straw = (p, x, y, s, lift = 0) => p.paint(curve([[x - 8 * s, y - 21 * s - lift], [x, y - 31 * s - lift], [x + 8 * s, y - 21 * s - lift], [x, y - 22.4 * s - lift]]), INK.bamboo, { tone: 0.8 });
+export const mossi = (p, x, y, s, more = {}) => folk(p, x, y, s, X, { on: 'dome', band: H, trim: X, robe: false, legs: C, ...more });
+export const farmer = (p, x, y, s, ink = J, more = {}) => folk(p, x, y, s, ink, { robe: false, legs: C, boots: M, ...more });
+export const straw = (p, x, y, s, lift = 0) => p.paint(curve([[x - 8 * s, y - 21 * s - lift], [x, y - 31 * s - lift], [x + 8 * s, y - 21 * s - lift], [x, y - 22.4 * s - lift]]), INK.bamboo, { tone: 0.8 });
 const hats = (p, x, y, s, ink = J) => p.paint(shape([[x - 4.2 * s, y - 22 * s], [x - 3.6 * s, y - 29 * s], [x + 3.6 * s, y - 29 * s], [x + 4.2 * s, y - 22 * s]], { round: 0.1 }), ink, { tone: 0.8 }).paint(limb(x - 4.4 * s, y - 22 * s, 0.7 * s, x + 4.4 * s, y - 22 * s, 0.7 * s), G, { tone: 1 });
-const mount = (p, x, y, s, ink, coat, more = {}) => rider(p, x, y, s, ink, coat, { skin: M, hat: HR, saddle: ink, ...more });
+export const mount = (p, x, y, s, ink, coat, more = {}) => rider(p, x, y, s, ink, coat, { skin: M, hat: HR, saddle: ink, ...more });
 
 export const SONNIALI = {
   // 바가지로 강물의 높이를 재는 할머니와 아이

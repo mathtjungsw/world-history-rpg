@@ -421,6 +421,11 @@ export const SIDES = {
   pecheneg: { name: '페체네그' },
   romaioi: { name: '동로마' }, // 10세기의 동로마. 6세기의 동로마(byzantium)와는 차림이 다르다
   mossi: { name: '모시' },
+  baru: { name: '손니 바루' },
+  maga: { name: '바카르 마가' },
+  borgu: { name: '보르구' },
+  hausa: { name: '카트시나' },
+  kebbi: { name: '칸타' },
   dogon: { name: '툰디' },
   jenne: { name: '젠네' },
   tuareg: { name: '투아레그' },

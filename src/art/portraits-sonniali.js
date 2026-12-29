@@ -24,21 +24,21 @@ const gauge = (p) => {
   p.paint(curve([[60, 70], [100, 66], [101, 84], [93, 99], [80, 104], [66, 98], [60, 84]]), INK.ginger, { tone: 0.7 }).paint(ellipse(80, 68.6, 20, 5), INK.horse, { tone: 0.2 });
   for (let k = 0; k < 7; k += 1) p.line(C, 4, 74 + (k % 2), 78 + k * 3.2, k === 6 ? 88 : 85, 77.6 + k * 3.2 + (k === 6 ? -3 : 0), 1.1);
 };
-const harpoon = (p) => p.paint(limb(82, 104, 2, 88, 24, 1.8), INK.bamboo, { tone: 0.7 }).paint(shape([[89, -2], [94, 14], [90, 12], [90, 26], [86, 26], [87, 12], [82, 13]], { round: 0.1 }), I, { tone: 1.2 }).paint(limb(84, 32, 1.4, 90, 34, 1.4), C, { tone: 1 }).paint(limb(83, 38, 1.4, 89, 40, 1.4), C, { tone: 0.8 });
+export const harpoon = (p) => p.paint(limb(82, 104, 2, 88, 24, 1.8), INK.bamboo, { tone: 0.7 }).paint(shape([[89, -2], [94, 14], [90, 12], [90, 26], [86, 26], [87, 12], [82, 13]], { round: 0.1 }), I, { tone: 1.2 }).paint(limb(84, 32, 1.4, 90, 34, 1.4), C, { tone: 1 }).paint(limb(83, 38, 1.4, 89, 40, 1.4), C, { tone: 0.8 });
 const paddle = (p) => p.paint(limb(80, 104, 2, 86, 34, 2), H, { tone: 0.8 }).paint(curve([[87, 36], [79, 24], [80, 6], [88, -2], [96, 7], [96, 25]]), H, { tone: 1.1 });
-const net = (p) => p.paint(curve([[58, 78], [76, 70], [98, 74], [101, 104], [58, 104]]), C, { tone: 0.2, detail: (x, y) => (mod(x + y, 7) < 1 || mod(x - y, 7) < 1 ? 1.8 : -1.8) });
-const drum = (ink = null) => (p, team) => p.paint(curve([[64, 78], [98, 78], [90, 92], [96, 106], [66, 106], [73, 92]]), H, { tone: 0.6 }).paint(ellipse(81, 77, 17, 5.4), C, { tone: 1 }).paint(limb(67, 82, 1.4, 95, 82, 1.4), ink ?? team, { tone: 1 }).paint(limb(60, 58, 1.8, 74, 74, 1.8), INK.bamboo, { tone: 0.9 }).paint(ellipse(75, 75, 3, 3), L, { tone: 1 });
+export const net = (p) => p.paint(curve([[58, 78], [76, 70], [98, 74], [101, 104], [58, 104]]), C, { tone: 0.2, detail: (x, y) => (mod(x + y, 7) < 1 || mod(x - y, 7) < 1 ? 1.8 : -1.8) });
+export const drum = (ink = null) => (p, team) => p.paint(curve([[64, 78], [98, 78], [90, 92], [96, 106], [66, 106], [73, 92]]), H, { tone: 0.6 }).paint(ellipse(81, 77, 17, 5.4), C, { tone: 1 }).paint(limb(67, 82, 1.4, 95, 82, 1.4), ink ?? team, { tone: 1 }).paint(limb(60, 58, 1.8, 74, 74, 1.8), INK.bamboo, { tone: 0.9 }).paint(ellipse(75, 75, 3, 3), L, { tone: 1 });
 const shoe = (p) => p.paint(curve([[56, 84], [60, 72], [74, 73], [82, 82], [97, 87], [102, 96], [97, 102], [60, 102]]), L, { tone: 1 }).paint(ellipse(68, 76, 9, 4, 10), B, { tone: 0.3 }).paint(limb(58, 101, 1.8, 100, 100, 1.8), H, { tone: 0.4 }).paint(limb(80, 82, 1.8, 76, 98, 1.8), G, { tone: 1.2 }).paint(limb(88, 85, 1.4, 86, 99, 1.4), G, { tone: 1 });
 const stones = (p) => { for (const [x, y, r] of [[70, 97, 9], [87, 95, 10], [79, 82, 9]]) p.paint(curve([[x - r, y + r * 0.6], [x - r * 0.8, y - r * 0.6], [x, y - r], [x + r * 0.9, y - r * 0.4], [x + r, y + r * 0.6]]), INK.stone, { tone: 0.8 }); };
-const brick = (p) => { for (const [x, y] of [[70, 93], [87, 92], [78, 83]]) p.paint(shape([[x - 9, y - 3], [x + 9, y - 4], [x + 9, y + 7], [x - 9, y + 8]], { round: 0.1 }), D, { tone: 0.9 }); };
+export const brick = (p) => { for (const [x, y] of [[70, 93], [87, 92], [78, 83]]) p.paint(shape([[x - 9, y - 3], [x + 9, y - 4], [x + 9, y + 7], [x - 9, y + 8]], { round: 0.1 }), D, { tone: 0.9 }); };
 const onions = (p) => { p.paint(limb(80, 58, 1.4, 80, 80, 1.4), INK.bamboo, { tone: 0.9 }); for (const [x, y] of [[72, 82], [88, 82], [80, 92], [70, 97], [90, 97]]) p.paint(curve([[x, y - 9], [x + 6, y - 1], [x + 4, y + 6], [x - 4, y + 6], [x - 6, y - 1]]), P, { tone: 0.9, detail: (u) => (mod(u, 4) === 0 ? 1 : 0) }); };
 const teaPot = (p) => p.paint(curve([[68, 100], [66, 86], [74, 78], [88, 78], [96, 86], [94, 100]]), G, { tone: 0.9 }).paint(curve([[66, 90], [57, 84], [55, 76], [60, 78], [68, 84]]), G, { tone: 0.6 }).paint(ellipse(81, 76, 5, 3), G, { tone: 1.3 });
 const cattle = (p) => p.paint(curve([[78, 82], [69, 79], [67, 70], [71, 69], [74, 76], [82, 78]]), W, { tone: 0.8 }).paint(curve([[92, 82], [100, 79], [101, 69], [97, 68], [95, 75], [88, 78]]), W, { tone: 0.9 }).paint(shape([[77, 78], [93, 78], [97, 90], [91, 105], [79, 105], [73, 90]], { round: 0.4 }), C, { tone: 0.7 }).paint(ellipse(80, 89, 2, 2.4), B, { tone: 0.2 }).paint(ellipse(90, 89, 2, 2.4), B, { tone: 0.2 }).paint(ellipse(85, 101, 6, 4), H, { tone: 0.8 });
-const blade = (p) => p.paint(shape([[78, 96], [76, 34], [83, 20], [88, 36], [85, 96]], { round: 0.2 }), I, { tone: 1.2 }).paint(limb(72, 95, 2.4, 91, 95, 2.4), G, { tone: 1 }).paint(limb(81, 97, 2.6, 81, 106, 2.4), L, { tone: 0.8 });
+export const blade = (p) => p.paint(shape([[78, 96], [76, 34], [83, 20], [88, 36], [85, 96]], { round: 0.2 }), I, { tone: 1.2 }).paint(limb(72, 95, 2.4, 91, 95, 2.4), G, { tone: 1 }).paint(limb(81, 97, 2.6, 81, 106, 2.4), L, { tone: 0.8 });
 const chain = (p) => { for (const [x, y] of [[62, 98], [69, 95], [76, 92.6], [83, 91], [90, 90]]) p.paint(ellipse(x, y, 4.4, 3), I, { tone: 1.1 }).paint(ellipse(x, y, 2.2, 1.2), B, { tone: 0.3 }); };
 const child = (p) => p.paint(ellipse(82, 58, 12, 13), M, { tone: 0.6 }).paint(curve([[70, 58], [70, 47], [82, 42], [94, 47], [94, 58], [82, 50]]), INK.hair, { tone: 0.5 }).paint(ellipse(77.6, 59, 1.4, 1.8), B, { tone: 0.2 }).paint(ellipse(86, 59, 1.4, 1.8), B, { tone: 0.2 }).paint(curve([[66, 74], [82, 69], [99, 75], [100, 104], [64, 104]]), W, { tone: 0.4 });
 const cap7 = (p) => { for (const y of [34, 38]) p.line(C, 3, 44, y, 52, y, 1.2); };
-const closed = (p, team, skin) => { for (const x of [39, 57]) p.paint(ellipse(x, 48, 6.4, 4.4), skin ?? M, { tone: 0.6 }).paint(limb(x - 5, 49, 0.9, x + 5, 49, 0.9), INK.hair, { tone: 0.4 }); };
+export const closed = (p, team, skin) => { for (const x of [39, 57]) p.paint(ellipse(x, 48, 6.4, 4.4), skin ?? M, { tone: 0.6 }).paint(limb(x - 5, 49, 0.9, x + 5, 49, 0.9), INK.hair, { tone: 0.4 }); };
 
 // ---- 머리에 쓴 것
 
@@ -48,12 +48,12 @@ const crownTurban = (p, team) => {
   p.paint(curve([[24, 16], [40, 5], [60, 5], [75, 18], [73, 24], [58, 14], [40, 14], [27, 23]]), O, { tone: 0.9, detail: (x, y) => (mod(y + x * 0.34, 6) === 0 ? -1.1 : 0.3) });
   p.paint(ellipse(48, 22, 7, 7), G, { tone: 1.2 }).paint(ellipse(48, 22, 4.2, 4.2), L, { tone: 0.6 }).paint(ellipse(48, 22, 2, 2), Y, { tone: 1.4 });
 };
-const skull = (cloth = null, band = W) => (p, team) => {
+export const skull = (cloth = null, band = W) => (p, team) => {
   crop()(p);
   p.paint(curve([[23, 34], [23, 18], [34, 7], [48, 4], [62, 7], [73, 18], [73, 34], [60, 28], [48, 27], [36, 28]]), cloth ?? team, { tone: 0.6, detail: (x) => (mod(Math.abs(x - 48), 9) === 8 ? -1.1 : 0.3) }).paint(limb(23, 33, 3.4, 73, 33, 3.4), band, { tone: 0.9, detail: (x, y) => (mod(x + y, 6) === 0 ? -1.2 : 0.3) }).paint(ellipse(48, 4, 4, 3.4), band, { tone: 1 });
 };
 // 갈기 술을 늘인 모시 기병의 투구
-const maneHelm = (metal = H, tassel = B) => (p, team) => {
+export const maneHelm = (metal = H, tassel = B) => (p, team) => {
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 12, 8], [48 + side * 32, 8], [48 + side * 38, 32], [48 + side * 34, 62], [48 + side * 27, 48], [48 + side * 24, 28]]), tassel, { tone: 0.5, detail: strands });
   p.paint(curve([[22, 35], [22, 19], [33, 7], [48, 2], [63, 7], [74, 19], [74, 35], [60, 29], [48, 28], [36, 29]]), metal, { tone: 0.8, detail: (x) => (mod(Math.abs(x - 48), 10) === 9 ? -1.2 : 0.3) }).paint(limb(22, 34, 3, 74, 34, 3), team, { tone: 0.9 }).paint(shape([[43, 6], [48, -10], [53, 6]], { round: 0.2 }), G, { tone: 1.1 });
 };
@@ -63,11 +63,11 @@ const cliffCap = (feather = false) => (p, team) => {
   p.paint(curve([[24, 35], [9, 26], [22, 16], [38, 7], [58, 7], [74, 16], [87, 26], [72, 35], [60, 29], [48, 28], [36, 29]]), team, { tone: 0.6, detail: (x, y) => (mod(y + Math.abs(x - 48) * 0.5, 8) === 0 ? -1.2 : 0.3) });
   for (const x of [32, 48, 64]) p.paint(ellipse(x, 22, 3.2, 4), W, { tone: 0.9 }).dot(L, 0, x, 19, 1, 6);
 };
-const tallHat = (ink = null, band = C) => (p, team) => {
+export const tallHat = (ink = null, band = C) => (p, team) => {
   crop()(p);
   p.paint(shape([[25, 32], [29, 1], [48, -2], [67, 1], [71, 32], [48, 27]], { round: 0.15 }), ink ?? team, { tone: 0.7, detail: (x) => (mod(Math.abs(x - 48), 8) === 7 ? -1.1 : 0.2) }).paint(limb(23, 33, 3.2, 73, 33, 3.2), band, { tone: 1 });
 };
-const strawHat = (feather = false) => (p, team) => {
+export const strawHat = (feather = false) => (p, team) => {
   crop()(p);
   if (feather) p.paint(ellipse(72, 4, 4, 14, 32), W, { tone: 0.8, detail: strands });
   p.paint(curve([[5, 36], [24, 22], [38, 8], [48, -9], [58, 8], [72, 22], [91, 36], [70, 34], [48, 31], [26, 34]]), INK.bamboo, { tone: 0.7, detail: straw }).paint(limb(30, 20, 3, 66, 20, 3), team, { tone: 1 }).paint(ellipse(48, -7, 3.4, 4), L, { tone: 1 });
@@ -75,12 +75,12 @@ const strawHat = (feather = false) => (p, team) => {
 
 // ---- 묶음
 
-const man = (more) => person({ skin: M, frame: [21, 74, 12], brow: 1, open: 4, thick: 4, nose: 12, hair: INK.hair, ...more });
-const lady = (more) => person({ skin: M, frame: [20, 73, 10], brow: 0.4, open: 5, thick: 2, nose: 11, lash: true, hair: INK.hair, ...more });
-const mossiMan = (more) => man({ brow: 1.6, beard: 3, lip: 3, wear: padded(X, C), hat: maneHelm(), ...more });
+export const man = (more) => person({ skin: M, frame: [21, 74, 12], brow: 1, open: 4, thick: 4, nose: 12, hair: INK.hair, ...more });
+export const lady = (more) => person({ skin: M, frame: [20, 73, 10], brow: 0.4, open: 5, thick: 2, nose: 11, lash: true, hair: INK.hair, ...more });
+export const mossiMan = (more) => man({ brow: 1.6, beard: 3, lip: 3, wear: padded(X, C), hat: maneHelm(), ...more });
 const cliff = (more) => man({ brow: 1.2, wear: both(draped(K), cowryRing), hat: cliffCap(), ...more });
-const desert = (more) => person({ skin: U, frame: [20, 73, 11], brow: 1.4, open: 4, thick: 3, nose: 14, hair: INK.hair, wear: boubou(Q, C), hat: veiled(Q), ...more });
-const herder = (more) => person({ skin: U, frame: [19, 74, 9], brow: 0.6, open: 5, thick: 3, nose: 13, hair: INK.hair, wear: both(draped(P, false), beads(C)), hat: strawHat(), ...more });
+export const desert = (more) => person({ skin: U, frame: [20, 73, 11], brow: 1.4, open: 4, thick: 3, nose: 14, hair: INK.hair, wear: boubou(Q, C), hat: veiled(Q), ...more });
+export const herder = (more) => person({ skin: U, frame: [19, 74, 9], brow: 0.6, open: 5, thick: 3, nose: 13, hair: INK.hair, wear: both(draped(P, false), beads(C)), hat: strawHat(), ...more });
 const djenne = (more) => man({ wear: both(boubou(J, C), charms), hat: tallHat(), ...more });
 
 export const SONNIALI = {

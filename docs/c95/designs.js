@@ -191,6 +191,7 @@ sonniali wrap full black 126e88 dark 물빛 천과 금 고리를 얹은 흰 터�
 svyatoslav queue moustache blond b2321e fair 민머리에 늘어뜨린 머리 한 가닥과 긴 콧수염, 한쪽 귀고리와 흰 옷
 charlesbold helm none black 563094 fair 금빛 사자를 얹은 투구와 이마를 덮은 검은 머리, 검은 옷과 붉은 빗금 십자
 jagiello crown short grey a8182e fair 벗어진 이마의 작은 금관과 짧은 잿빛 수염, 잿빛 양가죽 외투
+askia turban full black 3a7a4a dark 초록 모자에 감은 흰 터번, 초록 겉옷과 짙은 수염
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')

@@ -49,12 +49,13 @@ import { sonnialiInquiry } from '../data/history/group-sonniali.js';
 import { svyatoslavInquiry } from '../data/history/group-svyatoslav.js';
 import { charlesboldInquiry } from '../data/history/group-charlesbold.js';
 import { jagielloInquiry } from '../data/history/group-jagiello.js';
+import { askiaInquiry } from '../data/history/group-askia.js';
 import { outcomes } from '../data/history/outcomes.js';
 
 export const battleInquiries = {
   ...fourthInquiries,
   ...thirdInquiries,
-  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...rajendraInquiry, ...theodoricInquiry, ...clovisInquiry, ...yusufInquiry, ...abdrahmanInquiry, ...suppiluliumaInquiry, ...samudraguptaInquiry, ...ezanaInquiry, ...henriIVInquiry, ...seleukosInquiry, ...kulteginInquiry, ...trinringInquiry, ...seventhInquiries, ...eighthInquiries, ...murongkeInquiry, ...ghoridInquiry, ...sonnialiInquiry, ...svyatoslavInquiry, ...charlesboldInquiry, ...jagielloInquiry, ...group32Inquiries, ...twentyThirdInquiries, ...twentySecondInquiries, ...twentyFirstInquiries, ...twentiethInquiries, ...nineteenthInquiries, ...eighteenthInquiries, ...seventeenthInquiries, ...sixteenthInquiries, ...fifteenthInquiries, ...fourteenthInquiries, ...thirteenthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries,
+  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...rajendraInquiry, ...theodoricInquiry, ...clovisInquiry, ...yusufInquiry, ...abdrahmanInquiry, ...suppiluliumaInquiry, ...samudraguptaInquiry, ...ezanaInquiry, ...henriIVInquiry, ...seleukosInquiry, ...kulteginInquiry, ...trinringInquiry, ...seventhInquiries, ...eighthInquiries, ...murongkeInquiry, ...ghoridInquiry, ...sonnialiInquiry, ...svyatoslavInquiry, ...charlesboldInquiry, ...jagielloInquiry, ...askiaInquiry, ...group32Inquiries, ...twentyThirdInquiries, ...twentySecondInquiries, ...twentyFirstInquiries, ...twentiethInquiries, ...nineteenthInquiries, ...eighteenthInquiries, ...seventeenthInquiries, ...sixteenthInquiries, ...fifteenthInquiries, ...fourteenthInquiries, ...thirteenthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries,
   ...twentyFourthInquiries,
 };
 
