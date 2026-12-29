@@ -261,6 +261,12 @@ export const INK = {
   tubo: ramp('300a12 5e1422 962438 c44a58 e08e92 f6d2d0'),
   // 모용각 편. 전연의 금잎 빛, 후조의 마른 풀빛, 우문부의 자두 빛, 염위의 붉은 두건, 단감의 솔잎 빛
   murong: ramp('34190a 683512 a05c1c cc8a34 ecba6c fce6be'),
+  ghorid: ramp('34061a 680e30 9e1c48 c83c66 e88aa0 fad0da'),
+  ghaznavid: ramp('04260e 0a4a1c 167432 34984e 7cc48c caeacc'),
+  chauhan: ramp('3a1c04 744008 b0680e dc9424 f4c466 fde8be'),
+  solanki: ramp('062c30 0c5258 1a7c82 36a4a6 7ccccc c8ecea'),
+  gahadavala: ramp('121440 22286e 384299 5a68c0 98a2e0 d6dcf6'),
+  khokhar: ramp('1e1a0a 40381a 6a5e2c 938546 bfb27a e6dfb8'),
   houzhao: ramp('1c200e 383f1c 5b642c 7f8a44 abb476 dde2b8'),
   yuwen: ramp('2a1032 4e2058 78387e a25ca6 cc92cc f0d2ee'),
   ranwei: ramp('34080e 64121c 941e2c bf3c48 df7c80 f8c8c6'),

@@ -369,6 +369,12 @@ export const SIDES = {
   yanqi: { name: '언기' }, // 가르친링 편. 687년 무렵. 토번은 곽자의 편의 tubo를, 당나라는 tang을 그대로 쓴다
   // 모용각 편. 4세기. 전연은 유유 편과 광개토대왕 편의 후연(yan)보다 앞선 나라라 차림을 따로 그렸다. 고구려와 부여, 동진(beifu)은 앞의 차림을 그대로 쓴다
   murong: { name: '전연' },
+  ghorid: { name: '고르' },
+  ghaznavid: { name: '가즈니' },
+  chauhan: { name: '차우한' },
+  solanki: { name: '구자라트' },
+  gahadavala: { name: '카나우지' },
+  khokhar: { name: '코카르' },
   houzhao: { name: '후조' }, // 소림과 여호의 군대도 이 차림을 빌려 쓴다
   yuwen: { name: '우문부' },
   ranwei: { name: '염위' },
