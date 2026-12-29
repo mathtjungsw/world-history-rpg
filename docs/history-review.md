@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) 총 91편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 다음은 원래 순서인 19묶음 101~104편 이정·로버트 1세·레오니다스 1세·투팍 잉카 유팡키다. 31묶음 이후에는 32묶음을 건너뛴다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) 총 95편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19묶음을 마쳤다. 다음은 20묶음 105~109편 다케다 신겐·테쿰세·김시민·위청·권율이다. 31묶음 이후에는 32묶음을 건너뛴다.
 
 ## 133~182편
 
@@ -137,10 +137,10 @@
 |18|98|장비|11|완료|완료|완료|완료|[사건표](zhangfei.md) · [적용·검증](history-group18.md) · [H3 기본 편성 대조](history-h3-china.md) · [H4 시점 8건](history-h4.md) · [H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 2개](history-h8.md)|
 |18|99|폼페이우스|32|완료|완료|완료|완료|[사건표](pompey.md) · [적용·검증](history-group18.md) · [H3 기본 편성 대조](history-h3-command.md) · [H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
 |18|100|알프레드 대왕|21|완료|완료|완료|완료|[사건표](alfred.md) · [적용·검증](history-group18.md)|
-|19|101|이정|11|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-command.md) · [H12 인물](history-h12-portraits.md)|
-|19|102|로버트 1세|17|대기|대기|대기|대기||
-|19|103|레오니다스 1세|3|대기|대기|대기|대기||
-|19|104|투팍 잉카 유팡키|10|대기|대기|대기|대기|[H12 장비](history-h12-america-nile.md)|
+|19|101|이정|18|완료|완료|완료|완료|[사건표](lijingTang.md) · [적용·검증](history-group19.md) · [H3 기본 편성 대조](history-h3-command.md) · [H12 인물](history-h12-portraits.md)|
+|19|102|로버트 1세|35|완료|완료|완료|완료|[사건표](bruce.md) · [적용·검증](history-group19.md)|
+|19|103|레오니다스 1세|5|완료|완료|완료|완료|[사건표](leonidas.md) · [적용·검증](history-group19.md)|
+|19|104|투팍 잉카 유팡키|26|완료|완료|완료|완료|[사건표](tupacInca.md) · [적용·검증](history-group19.md) · [H12 장비](history-h12-america-nile.md)|
 |20|105|다케다 신겐|22|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-command.md)|
 |20|106|테쿰세|9|대기|대기|대기|대기||
 |20|107|김시민|7|대기|대기|대기|대기|[H7 관계 2줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|

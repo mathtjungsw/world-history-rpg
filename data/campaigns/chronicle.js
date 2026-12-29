@@ -166,6 +166,10 @@ const adjustedBonus = {
 
 // 구판의 편성 및 레벨 기준을 지킨다.
 const originalSlots={
+  lijingTang:['ljWang','ljJin','ljKui','ljAmb','ljQing','ljJiang','ljDang','ljGu','ljDing','ljYin','ljWest'],
+  bruce:['rbMet','rbDal','rbTur','rbTro','rbLou','rbInv','rbElg','rbBal','rbUry','rbAber','rbBrand','rbDun','rbPer','rbBan','rbDay','rbCar','rbBy'],
+  leonidas:['leGate','leChange','leLast'],
+  tupacInca:['tyQ','tyAng','tyXau','tyHua','tyCha','tyPal','tyChi','tyCan','tyFor','tyCol'],
   staufen:['fbDor','fbDam','fbTor','fbRome','fbMil','fbCre','fbMilTwo','fbAnc','fbAlex','fbLeg','fbIco'],
   kenshin:['ukToc','ukOne','ukTwo','ukThree','ukJin','ukNum','ukUma','ukOda','ukFour','ukKar','ukUsu','ukMat','ukToy','ukNan','ukTed'],
   zhangfei:['zfFall','zfBack','zfBridge','zfBai','zfYan','zfRoad','zfQu','zfGu'],
@@ -251,7 +255,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
       /^ep171(?:Bel|Chit|Coorg|Adoni|Crang|Arc)$/.test(key)?'opposition':'england',
     cuauhtemoc:'kaiser',lautaro:'kaiser',
   };
-  const foe = laterFoes[id]??(id==='haraldIII'&&enemy.includes('잉글랜드')?'england':id==='khalid'?(enemy.includes('동로마')?'byzantium':enemy.includes('사산')?'sasan':'opposition'):id==='peterI'?(enemy.includes('오스만')?'osman':'vasa'):id==='charlesXII'&&enemy.includes('러시아')?'russia':id==='jiangwei'?'wei':id==='choiyeong'&&enemy.includes('왜구')?'wa':id==='jeongji'?'wa':id==='spartacus'?'rome':id==='ramesses'?(key==='rrSher'?'opposition':key==='rrJer'?'canaan':'hatti'):id==='themistocles'?(key==='tmAnd'?'opposition':'persia'):['dmShiro','dmMatsu'].includes(key)?'uesugi':['dmDom','dmTen'].includes(key)?'toyotomi':id==='yoshitsune'?(['myUji','myHome'].includes(key)?'wa':'heike'):id==='gwonyul'?'wa':id==='weiqing'?'hunnu':id==='kimsimin'?(key==='ksNorth'?'jurchen':'wa'):id==='tecumseh'?'continental':['tsOne','tsTwo','tsThree','tsFour'].includes(key)?'uesugi':key==='tsSur'?'imagawa':['tsHoj','tsOdaw','tsMi'].includes(key)?'hojo':['tsMika','tsNoda'].includes(key)?'tokugawa':id==='tupacInca'?(key==='tyCol'?'colla':'sinchi'):id==='leonidas'?'persia':id==='bruce'?(enemy.includes('잉글랜드')||enemy.includes('펨브로크')||key==='rbCar'||key==='rbBy'?'england':'opposition'):key==='ljWang'?'zheng':['ljGu','ljDing','ljYin'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition');
+  const foe = laterFoes[id]??(id==='haraldIII'&&enemy.includes('잉글랜드')?'england':id==='khalid'?(enemy.includes('동로마')?'byzantium':enemy.includes('사산')?'sasan':'opposition'):id==='peterI'?(enemy.includes('오스만')?'osman':'vasa'):id==='charlesXII'&&enemy.includes('러시아')?'russia':id==='jiangwei'?'wei':id==='choiyeong'&&enemy.includes('왜구')?'wa':id==='jeongji'?'wa':id==='spartacus'?'rome':id==='ramesses'?(key==='rrSher'?'opposition':key==='rrJer'?'canaan':'hatti'):id==='themistocles'?(key==='tmAnd'?'opposition':'persia'):['dmShiro','dmMatsu'].includes(key)?'uesugi':['dmDom','dmTen'].includes(key)?'toyotomi':id==='yoshitsune'?(['myUji','myHome'].includes(key)?'wa':'heike'):id==='gwonyul'?'wa':id==='weiqing'?'hunnu':id==='kimsimin'?(key==='ksNorth'?'jurchen':'wa'):id==='tecumseh'?'continental':['tsOne','tsTwo','tsThree','tsFour'].includes(key)?'uesugi':key==='tsSur'?'imagawa':['tsHoj','tsOdaw','tsMi'].includes(key)?'hojo':['tsMika','tsNoda'].includes(key)?'tokugawa':id==='tupacInca'?(['tyCol','tyCoa'].includes(key)?'colla':'sinchi'):id==='leonidas'?'persia':id==='bruce'?(enemy.includes('잉글랜드')||enemy.includes('펨브로크')||key==='rbCar'||key==='rbBy'?'england':'opposition'):key==='ljWang'?'zheng':['ljGu','ljDing','ljYin','ljXia','ljScout'].includes(key)?'turk':id==='alfred'?'danes':['gpBru','gpDyr','gpPha'].includes(key)?'rome':['zfFall','zfBack'].includes(key)?'lu':['zfBridge','zfQu','zfGu'].includes(key)?'wei':['ukOne','ukTwo','ukThree','ukFour'].includes(key)?'takeda':['ukNum','ukUma','ukOda'].includes(key)?'hojo':key==='ukTed'?'oda':['gmMut','gmSic','gmZam','gmCap','gmMol','gmDusk','gmDawn','gmCir'].includes(key)?'numidia':['jzKut','jzNeb','jzBrod'].includes(key)?'hungary':key==='eiQaqun'?'bahri':id==='nader'&&enemy.includes('무굴')?'babur':id==='frederick'?(key==='frRoss'?'newfrance':['frKun','frZorn'].includes(key)?'catherine':key==='frPirna'?'opposition':'austria'):key==='mmNight'?'wallachia':['mmBelgrade','mmJajce'].includes(key)?'hungary':id==='pyrrhus'?(enemy.includes('로마')?'rome':enemy.includes('카르타고')?'carthage':enemy.includes('마케도니아')?'macedon':'greek'):enemy.includes('오스만')?'osman':key==='zyTian'?'hebei':key==='zyJi'?'wei':key==='lbXiapi'?'shu':key==='lbYang'?'wu':id==='naresuan'?(key==='nrLongvek'?'khmer':'taungoo'):id==='shaka'?'ndwandwe':enemy.includes('조인')||enemy.includes('조조')?'wei':id==='yeon'?'tang':enemy.includes('동로마')?'byzantium':'opposition');
   const level = index*2+2;
   const leader = key==='ep137gw'?'백마 탄 지휘대':titles[key] ?? (sea?'기함':'지휘대');
   const count = ['ksLast','gyFire'].includes(key)?5:key==='abydos'||key==='convoy'?3:4;
@@ -273,7 +277,7 @@ function field({id,side,name,era}, [key,title,map,task,enemy,,cry,order], index)
   if(key==='afSeven') guards.push(['kwaeseon',5,5],['kwaeseon',9,2]);
   if(key==='afFour') guards.pop();
   if(['afRoch','afDev','afLea'].includes(key)) guards.push(['archer',5,5]);
-  if(['ljDing','ljYin','ljGu','ljWest'].includes(key)) guards[1][0]='horsearcher';
+  if(['ljDing','ljYin','ljGu','ljWest','ljScout','ljXia','ljRed','ljOx'].includes(key)) guards[1][0]='horsearcher';
   if(id==='lijingTang') {
     if(key==='ljQing') guards.push(['kwaeseon',4,5],['nuseon',8,4]);
     else guards.push(['archer',4,5],['spear',8,4]);
@@ -491,7 +495,7 @@ const exchanges = {
   tyFor:[null,'숲 사이로 우투룬쿠 아차치 일행의 신호가 들렸다. 며칠 만에 처음으로 돌아오는 대답이었다.'],
   leGate:['leonidasGuard','아까 도착한 테스피아이 사람들도 돌담을 쌓고 있습니다.'],
   leChange:['leonidasScout','산길에서 포키스 병사들이 보낸 연락입니다. 해가 지면 다시 올라가겠습니다.'],
-  leLast:[null,'밤에 떠난 정찰병이 돌아왔다. 그는 왕에게만 낮은 목소리로 산 너머에서 본 일을 말했다.'],
+  leLast:[null,'부러진 창 끝이 바닥에서 발에 채였다. 병사들은 허리춤에 손을 댔다.'],
   rbMet:['bruceGuard','주군, 미처 말에 안장을 얹지 못했습니다. 제 말을 타십시오.'],
   rbLou:['bruceScout','메스번에서 우리를 덮쳤던 그 깃발입니다. 이번에는 아직 도랑 너머에 있습니다.'],
   rbDay:['bruceGuard','어제 부러진 도끼 자루는 맡아 두었습니다. 오늘은 긴 창을 여기 두겠습니다.'],
@@ -579,9 +583,9 @@ const dialogueLine = ([speaker, words, voice]) => adapted(speaker, words, voice 
 export function chronicle(info, source, intro, chapters, ending) {
   const say = text=>adapted(info.id,text);
   // 자료명 대신 붙였던 인물별 종합 요약은 해설로 내보낸다. 개별 장면의 전승·이설이 우선이다.
-  const summaryOfLife = source === info.name + ' 생애와 전쟁 기록';
+  const summaryOfLife = source === info.name + ' 생애와 전쟁 기록' || info.id==='tupacInca';
   const explain = summaryOfLife ? commentary : record;
-  const titleOfSource = summaryOfLife ? info.name + ' 편' : source;
+  const titleOfSource = summaryOfLife && info.id!=='tupacInca' ? info.name + ' 편' : source;
   const [name,text,voice,question,a,yes,b,no] = intro;
   const steps = [{id:'opening',name,lines:[
     explain(titleOfSource,null,text,{scene:({jangbogo:'moonSea',guiscard:'sea',zhouyu:'river',yeon:'night',williamI:'night',sunce:'river',subutai:'frontier',shivaji:'cliff',basilII:'alps'})[info.id]??'village'}),say(voice),
@@ -595,13 +599,13 @@ export function chronicle(info, source, intro, chapters, ending) {
       const first = ['ep127Gate','ep129Bird','ep129Gold','ep129Cargo','ep129Portage'].includes(id)
         ? oral(titleOfSource,null,summary,{scene:'night'}) : /^ep128(?:x[012]|Promise)$/.test(id)
         ? oral('삼국사기 고구려본기 · 호동 설화',null,summary,{scene:'river'})
-        : (['zfKnot','zfBoat','afBread','ukDuel','ukSalt','gpMut','fbKnee','jzPortrait','jzWitness','jzStones','nsSon','eiKnife','gmTrophy','gmMarsh','mmBosnia','vlCount','nrKhraeng','nrPrachin','nrDuel','lbGuests','lbWife','ep128Other','ep129Serk','ep129Palace','ep129Farms','ep129Scar',
+        : (['leShade','leGo','ljOrder','ljDeath','rbWash','rbFire','tySea','tySouth','tyHeir','zfKnot','zfBoat','afBread','ukDuel','ukSalt','gpMut','fbKnee','jzPortrait','jzWitness','jzStones','nsSon','eiKnife','gmTrophy','gmMarsh','mmBosnia','vlCount','nrKhraeng','nrPrachin','nrDuel','lbGuests','lbWife','ep128Other','ep129Serk','ep129Palace','ep129Farms','ep129Scar',
           'ep130Badr','ep130Desert','ep130Malik','ep130Order','ep130Recall','ep132Home','ep132Ambition',
           'ep125Robe','ep125Pretender','ep126Leave','ep126Legend','ep126Son','ep115Wa','ep119Pyre','ep119Turn','ep121East','ep123Captive','ep163Guns','ep166Last','ep167Ice','ep171Lines','ep178Cholula','ep178Acalan','ep179Paddle','ep180Fate'].includes(id)?disputed:explain)(titleOfSource,null,summary,{scene:'river'});
       steps.push({id,name:title,lines:[first,...conversation,say(line)]});
       continue;
     }
-    const tell = id==='gqokli' ? oral : ['zfCamp','zfFall','zfQu','afMer','afChip','afLea','afSeven','afRoch','ukFour','ukTed','ukHit','ukToy','gpLyc','gpMem','gpAes','gpClu','gpKor','gpCal','fbCastle','fbAdr','fbCar','fbAlex','jzNek','jzRab','jzKut','jzHor','jzPri','nsZohab','nsAndalal','eiEvesham','eiGurdon','eiGalilee','gmVer','gmCapitol','gmTol','vlFagaras','vlLast','pyAsc','pyLastStand','pyArg','frReich','lbYan','lbYang','nrKhang','nrClimb','nrSarai','nrSittaung','nrLongvek','nrThaKhoi',
+    const tell = id==='gqokli' ? oral : ['ljQing','ljWater','ljGu','ljDing','rbTro','rbElg','rbUry','rbGlou','rbBrand','rbDun','tyChi','tyXau','tyPuna','zfCamp','zfFall','zfQu','afMer','afChip','afLea','afSeven','afRoch','ukFour','ukTed','ukHit','ukToy','gpLyc','gpMem','gpAes','gpClu','gpKor','gpCal','fbCastle','fbAdr','fbCar','fbAlex','jzNek','jzRab','jzKut','jzHor','jzPri','nsZohab','nsAndalal','eiEvesham','eiGurdon','eiGalilee','gmVer','gmCapitol','gmTol','vlFagaras','vlLast','pyAsc','pyLastStand','pyArg','frReich','lbYan','lbYang','nrKhang','nrClimb','nrSarai','nrSittaung','nrLongvek','nrThaKhoi',
       'ep129Rus','ep129Pirates','ep129x3','ep129Kalf',
       'ep130x7','ep130x9','ep130x11','ep130x12','ep130x13','ep130Anbar','ep130Bosra','ep130Fihl','ep130Homs','ep130Zafar','ep130Madhar','ep130Zand','ep130Sandauda','ep130Qinnasrin',
       'ep132x4','ep132x8','ep124Boyada','ep126Helsinki','ep125Nga','ep125Do','ep125Da','ep119Pincer','ep119Picenum','ep119Coast','ep119x6','ep120Ruxu','ep123x5','ep115South','ep116x8','ep117x3','ep117Mian','ep118Italium','ep118x8','ep130x13','frZorn','ep132x4','ep117x4','ep141x8','ep147x6','ep148x2','ep148Fangcheng','ep149Cheonseong','ep149Gibeol','ep151Matsuida','ep153Nagasawa','ep153Yoshida','ep154Saru','ep154Oshiki','ep155x0','ep156x0','ep156Hyria','ep157Cappadocia','ep157Tifata','ep159x1','ep159Horse','ep159Wood','ep159x2','ep159x3','ep160x0','ep160x1','ep160Otonete','ep162x0','ep163x0','ep163x1','ep163x2','ep163Wallachia','ep163Vidin','ep166Second','ep166Kipchak','ep167Moscow','ep167x2','ep167Halych','ep168Irghiz','ep168Punjab','ep168Uch','ep168Daquq','ep168x5','ep168Lori','ep168Bolnisi','ep170x5','ep172x3','ep178Chila','ep178Xochi','ep178Bridges','ep182x8','ep174x3','ep175Sobidu','ep175x1','ep175Dwe','ep176Gosa','ep176Dodota','ep176Haro','ep176Camp','ep176Rescue','ep135x3','ep136x0','ep136x1'].includes(id) ? disputed : explain;
