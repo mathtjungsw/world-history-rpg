@@ -28,13 +28,14 @@ import { samudraguptaAftermath } from './group-samudragupta.js';
 import { ezanaAftermath } from './group-ezana.js';
 import { henriIVAftermath } from './group-henriIV.js';
 import { seleukosAftermath } from './group-seleukos.js';
+import { kulteginAftermath } from './group-kultegin.js';
 
 // 본편 열전 ID/전투 단계 ID → 전투 직후의 창작 장면. 화자가 null이면 지문이다.
 export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...seventhAftermath, ...eighthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...seventhAftermath, ...eighthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
@@ -97,4 +98,5 @@ export const afterScenes = {
   'ezana/agwezat': 'frontier', 'ezana/alaha': 'frontier', 'ezana/fourTribes': 'frontier', 'ezana/kemalke': 'river', 'ezana/seda': 'river', 'ezana/kasu': 'siege',
   'henriIV/arnay': 'river', 'henriIV/eauze': 'siege', 'henriIV/marmande': 'river', 'henriIV/cahors': 'siege', 'henriIV/montdemarsan': 'siege', 'henriIV/fontenay': 'siege', 'henriIV/coutras': 'frontier', 'henriIV/nerac': 'frontier', 'henriIV/marans': 'river', 'henriIV/pontoise': 'siege', 'henriIV/arques': 'frontier', 'henriIV/faubourg': 'siege', 'henriIV/meulan': 'river', 'henriIV/ivry': 'frontier', 'henriIV/aisne': 'river', 'henriIV/chartres': 'siege', 'henriIV/noyon': 'siege', 'henriIV/rouen': 'siege', 'henriIV/aumale': 'river', 'henriIV/bures': 'frontier', 'henriIV/yvetot': 'river', 'henriIV/epernay': 'siege', 'henriIV/dreux': 'siege', 'henriIV/laon': 'siege', 'henriIV/fontaine': 'frontier', 'henriIV/lafere': 'siege', 'henriIV/amiens': 'siege', 'henriIV/charbonnieres': 'cliff',
   'seleukos/hydaspes': 'river', 'seleukos/dyke': 'river', 'seleukos/susa': 'siege', 'seleukos/erythrai': 'siege', 'seleukos/kyreneia': 'siege', 'seleukos/kition': 'siege', 'seleukos/lemnos': 'siege', 'seleukos/gaza': 'frontier', 'seleukos/babylon': 'siege', 'seleukos/reeds': 'river', 'seleukos/media': 'cliff', 'seleukos/dawn': 'frontier', 'seleukos/baktria': 'siege', 'seleukos/indus': 'river', 'seleukos/ipsos': 'frontier', 'seleukos/shieldBearer': 'cliff', 'seleukos/kilikia': 'cliff', 'seleukos/kyrrhestike': 'frontier', 'seleukos/sardeis': 'siege', 'seleukos/koroupedion': 'frontier',
+  'kultegin/tudun': 'frontier', 'kultegin/mingsha': 'frontier', 'kultegin/bayirku': 'river', 'kultegin/kyrgyz': 'cliff', 'kultegin/bolchu': 'frontier', 'kultegin/karaturgesh': 'frontier', 'kultegin/koshu': 'siege', 'kultegin/karluk': 'river', 'kultegin/az': 'river', 'kultegin/izgil': 'cliff', 'kultegin/togu': 'river', 'kultegin/kushlagak': 'frontier', 'kultegin/bo': 'frontier', 'kultegin/chush': 'frontier', 'kultegin/ezginti': 'frontier', 'kultegin/amga': 'siege',
 };

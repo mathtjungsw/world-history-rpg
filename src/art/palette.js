@@ -251,6 +251,11 @@ export const INK = {
   dasong: ramp('34080a 6a1410 a82a18 dc4a28 f4825a fcc4a6'),
   // 곽자의 편. 연나라의 어두운 남보라, 회흘의 풀빛 모전, 토번의 검붉은 옻칠
   dayan: ramp('12102a 26224e 443e80 6a62b0 9c96d6 d6d4f2'),
+  kyrgyz: ramp('2c0a26 561848 86306c b8569a dc94c4 f6d6ea'),
+  turgesh: ramp('3a2404 6a4408 a06c12 ce982c ecc46c faebbe'),
+  karluk: ramp('10280e 204818 387228 5c9e46 98c884 d8f0ca'),
+  oguz: ramp('3a0e06 6c200e a4381c d45c38 ee9674 fbd6c4'),
+  azfolk: ramp('1c1826 382f4a 5c5076 8476a2 b4aaca e2dcec'),
   huihe: ramp('0a2a22 14493a 22705a 3c9a7e 7cc6ac c8eadc'),
   tubo: ramp('300a12 5e1422 962438 c44a58 e08e92 f6d2d0'),
   // 유유 편. 북부군의 짙은 청록, 오두미도의 바랜 살굿빛, 환초의 자줏빛, 북위의 어두운 풀빛
