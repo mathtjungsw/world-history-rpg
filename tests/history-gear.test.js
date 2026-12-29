@@ -12,7 +12,7 @@ import { artFor } from '../docs/c7/registry.js';
 import { kits } from '../docs/c9/kits.js';
 
 const books=new Map(chronicles.map(b=>[b.id,b]));
-const campaigns='napoleon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius'.split(' ');
+const campaigns='napoleon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred'.split(' ');
 function lineup(book,chapter){
   const d=books.get(book).steps.find(s=>s.id===chapter).battle;
   return [...d.units,...(musterOf(d,officers)?.choose??[])].map(p=>{
@@ -28,7 +28,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('56편 1321개 임무에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('61편 1451개 임무에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0;
   for(const book of campaigns)for(const {id,battle} of books.get(book).steps){
     if(!battle)continue;
@@ -47,7 +47,7 @@ test('56편 1321개 임무에서 초기 부대와 합류 후보가 양쪽 모두
     }
     battles++;
   }
-  assert.equal(battles,1321);
+  assert.equal(battles,1451);
 });
 
 test('로마군과 장료의 상대, 왜구, 치토르 사수, 선선의 쇠뇌와 서역 복식을 구분한다',()=>{
@@ -60,6 +60,14 @@ test('로마군과 장료의 상대, 왜구, 치토르 사수, 선선의 쇠뇌�
     assert.ok(ships.length && ships.every(({kit})=>kit.weapon==='cutter'&&kit.effect==='arrows'));
   }
   assert.equal(enemy('zhaoyun','zyRide').key,'zhangliao');
+  assert.equal(enemy('staufen','fbIco').key,'saladin');
+  assert.equal(enemy('kenshin','ukFour').key,'shingen');
+  assert.equal(enemy('zhangfei','zfQu').key,'zhanghe');
+  assert.equal(enemy('pompey','gpDyr').key,'caesar');
+  assert.equal(enemy('alfred','afAsh').key,'haraldIII');
+  for(const [b,id] of [['alfred','afSeven'],['alfred','afFour'],['pompey','gpKor']]){
+    for(const {kit} of lineup(b,id))assert.equal(kit.weapon,'cutter');
+  }
   assert.equal(enemy('edwardI','eiGalilee').key,'baibars');
   assert.equal(enemy('edwardI','eiFalkirk').key,'bruce');
   assert.equal(enemy('nader','nsKarnal').key,'akbar');

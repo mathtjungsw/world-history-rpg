@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) 총 81편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 다음은 18묶음 96~100편 프리드리히 1세·우에스기 겐신·장비·폼페이우스·알프레드 대왕이다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) 총 86편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 32묶음 39~43편 투트모세 3세·락슈미바이·관중·키루스 2세·찬드라굽타를 먼저 진행하고 19묶음 101~104편 이정·로버트 1세·레오니다스 1세·투팍 잉카 유팡키 순서로 돌아간다.
 
 ## 133~182편
 
@@ -130,11 +130,11 @@
 |17|93|에드워드 1세|27|완료|완료|완료|완료|[사건표](edwardI.md) · [적용·검증](history-group17.md)|
 |17|94|얀 지슈카|28|완료|완료|완료|완료|[사건표](zizka.md) · [적용·검증](history-group17.md)|
 |17|95|가이우스 마리우스|24|완료|완료|완료|완료|[사건표](marius.md) · [적용·검증](history-group17.md) · [H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
-|18|96|프리드리히 1세|11|대기|대기|대기|대기|[H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
-|18|97|우에스기 겐신|15|대기|대기|대기|대기||
-|18|98|장비|8|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-china.md) · [H4 시점 8건](history-h4.md) · [H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 2개](history-h8.md)|
-|18|99|폼페이우스|19|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-command.md) · [H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
-|18|100|알프레드 대왕|16|대기|대기|대기|대기||
+|18|96|프리드리히 1세|32|완료|완료|완료|완료|[사건표](staufen.md) · [적용·검증](history-group18.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
+|18|97|우에스기 겐신|34|완료|완료|완료|완료|[사건표](kenshin.md) · [적용·검증](history-group18.md)|
+|18|98|장비|11|완료|완료|완료|완료|[사건표](zhangfei.md) · [적용·검증](history-group18.md) · [H3 기본 편성 대조](history-h3-china.md) · [H4 시점 8건](history-h4.md) · [H5 결과 2건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 2개](history-h8.md)|
+|18|99|폼페이우스|32|완료|완료|완료|완료|[사건표](pompey.md) · [적용·검증](history-group18.md) · [H3 기본 편성 대조](history-h3-command.md) · [H5 결과 1건](history-h5.md) · [H6 전투 뒤](history-h6.md) · [H7 관계 1줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
+|18|100|알프레드 대왕|21|완료|완료|완료|완료|[사건표](alfred.md) · [적용·검증](history-group18.md)|
 |19|101|이정|11|대기|대기|대기|대기|[H3 기본 편성 대조](history-h3-command.md) · [H12 인물](history-h12-portraits.md)|
 |19|102|로버트 1세|17|대기|대기|대기|대기||
 |19|103|레오니다스 1세|3|대기|대기|대기|대기||

@@ -50,9 +50,9 @@ const positions = [
     ['행군 참모','zhugeliang',except('zyTian zyBo zyJiang zyRide zyJi')],
   ]],
   ['zhangfei','장비','shu',[
-    ['전위대장','liubei',only('zfBack zfBridge')],
-    ['기병 교위','zhaoyun',except('zfFall zfBack zfRoad')],
-    ['행군 참모','zhugeliang',except('zfFall zfBack')],
+    ['전위대장','liubei',only('zfBack zfBridge zfCheng')],
+    ['기병 교위','zhaoyun',except('zfCamp zfFall zfBack zfRoad zfStand')],
+    ['행군 참모','zhugeliang',except('zfCamp zfFall zfBack zfStand')],
     ['후위 기장','guanyu',only('zfFall zfBack')],
   ]],
   ['lvbu','여포','lu',[
