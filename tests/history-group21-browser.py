@@ -154,7 +154,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
 
     try:
         # 구판 살라미스와 카데시 전투를 원래 전장 그대로 이어 간다.
-        base=os.environ.get('CHECK_BASE_COMMIT','584af99900ff8ca9158b61337f375d4d02cbcc24')
+        base=os.environ.get('CHECK_BASE_COMMIT','34a0072f25f06779340fdd8bb4b9146fd899a712')
         if base:
             def asset(name):
                 return subprocess.check_output(['git','show',base+':'+name])

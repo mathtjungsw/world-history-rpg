@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>살라미스의 좁은 아침 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　110~114편</span><a href="../../">게임 열기</a></header>
+<h1>살라미스의 좁은 아침</h1>
+<p>산기슭 아래로 물길이 좁아져요. 다가오는 페니키아 선단과 아테네 배를 구분할 수 있도록 돛과 뱃전에 색을 넣었어요. 두 버튼을 번갈아 눌러 비교해 보세요.</p>
+<div class="compare" role="group" aria-label="살라미스 해전 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 전장</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 전장</label>
+<figure class="then"><img src="beforeField.png" alt="누선이 섞여 있던 이전 살라미스 전장"></figure>
+<figure class="now"><img src="themistoclesField.png" alt="해협에서 대치한 파란 돛의 아테네 함대와 붉은 돛의 페니키아 선단"></figure>
+</div>
+<nav aria-label="장면으로 이동"><a href="#themistocles">테미스토클레스</a><a href="#alpArslan">알프 아르슬란</a><a href="#yoshitsune">요시쓰네</a><a href="#masamuneD">다테 마사무네</a><a href="#ramesses">람세스 2세</a></nav>
+<section id="themistocles"><h2>노 끝에 닿은 바람</h2>
+<p>플루타르코스는 테미스토클레스가 바람을 기다렸다고 전해요. 그런데 먼저 적선에 부딪힌 배의 주인은 누구였을까요?</p>
+<div class="duo">
+<figure><b>배가 옆구리를 보이는 순간</b><img loading="lazy" width="390" height="844" src="themistoclesTurn.png" alt="배가 옆구리를 보이는 순간"></figure>
+<figure><b>첫 충돌을 두고 갈린 주장</b><img loading="lazy" width="390" height="844" src="themistoclesAfter.png" alt="첫 충돌을 두고 갈린 주장"></figure>
+</div></section>
+<section id="bridge"><h2>왕이 돌아갈 다리를 끊을까?</h2>
+<p>페르시아군의 퇴로를 막자는 제안이 나왔어요. 그 자리에서 누가 반대했는지 두 글을 열어 직접 비교할 수 있어요.</p>
+<div class="duo">
+<figure><b>안드로스 앞의 논쟁</b><img loading="lazy" width="390" height="844" src="afterBridge.png" alt="안드로스 앞의 논쟁"></figure>
+<figure><b>두 기록을 함께 읽기</b><img loading="lazy" width="390" height="844" src="tmBridgeSources.png" alt="두 기록을 함께 읽기"></figure>
+</div></section>
+<section id="alpArslan"><h2>성을 지나 다시 들판으로</h2>
+<p>알프 아르슬란이 만지케르트 요새를 차지한 이듬해, 이번에는 동로마 황제의 깃발이 들판에 나타나요. 돌아서는 깃발은 어느 쪽을 향한 신호일까요?</p>
+<div class="duo">
+<figure><b>만지케르트의 고지대</b><img loading="lazy" width="390" height="844" src="alpArslanField.png" alt="만지케르트의 고지대"></figure>
+<figure><b>물러서는 대열의 틈</b><img loading="lazy" width="390" height="844" src="alpArslanTurn.png" alt="물러서는 대열의 틈"></figure>
+</div></section>
+<section id="yoshitsune"><h2>야시마의 연기를 본 사람들</h2>
+<p>요시쓰네가 육지로 돌아 들어오자 수비대는 예상보다 큰 군대가 온 줄 알았어요. 싸움이 끝나면 그 연기를 보던 마을 사람들의 처지도 따져 봐요.</p>
+<div class="duo">
+<figure><b>육지에서 다가온 군대</b><img loading="lazy" width="390" height="844" src="yoshitsuneField.png" alt="육지에서 다가온 군대"></figure>
+<figure><b>불길을 보던 두 시선</b><img loading="lazy" width="390" height="844" src="yoshitsuneAfter.png" alt="불길을 보던 두 시선"></figure>
+</div></section>
+<section id="masamuneD"><h2>먼지가 향하는 쪽</h2>
+<p>다테 마사무네가 스리아게하라에서 만난 바람은 어느 쪽으로 불었을까요? 당시 바람을 짐작한 이야기와 게임 속 효과를 구분해 읽어요.</p>
+<div class="duo">
+<figure><b>먼지를 맞으며 나간 앞줄</b><img loading="lazy" width="390" height="844" src="masamuneDField.png" alt="먼지를 맞으며 나간 앞줄"></figure>
+<figure><b>바람이 돌아설 때</b><img loading="lazy" width="390" height="844" src="masamuneDTurn.png" alt="바람이 돌아설 때"></figure>
+</div></section>
+<section id="ramesses"><h2>카데시의 진영을 옮기다</h2>
+<p>이전에는 강 한가운데 보병이 서 있었어요. 병사들이 강 서쪽에 진을 치도록 지형을 바꿨어요.</p>
+<div class="duo">
+<figure><b>이전 진영과 끊어진 물길</b><img loading="lazy" width="390" height="844" src="beforeCamp.png" alt="이전 진영과 끊어진 물길"></figure>
+<figure><b>강 서쪽의 아문 군단</b><img loading="lazy" width="390" height="844" src="ramessesField.png" alt="강 서쪽의 아문 군단"></figure>
+</div></section>
+<section id="river"><h2>라 군단은 어디에 있었나?</h2>
+<p>전체 지도를 열면 진영 옆으로 흐르는 오론테스강이 보여요. 먼저 공격받은 부대와 왕이 있던 곳을 구분해 보세요.</p>
+<div class="duo">
+<figure><b>진영과 강의 위치</b><img loading="lazy" width="390" height="844" src="ramessesMap.png" alt="진영과 강의 위치"></figure>
+<figure><b>두 군단이 겪은 기습</b><img loading="lazy" width="390" height="844" src="ramessesAfter.png" alt="두 군단이 겪은 기습"></figure>
+</div></section>
+<section id="marathon"><h2>정적과 나란히 선 하루</h2>
+<p>살라미스보다 10년 전, 테미스토클레스가 마라톤의 중앙에서 아리스테이데스와 함께 싸웠다고 전한 사람은 누구일까요? 지난 장 복습에서 전열이 무너진 경위와 두 글의 차이를 확인해 보세요.</p>
+<div class="duo">
+<figure><b>게임 기록과 역사 속 결과</b><img loading="lazy" width="390" height="844" src="themistoclesReview.png" alt="게임 기록과 역사 속 결과"></figure>
+<figure><b>플루타르코스와 헤로도토스</b><img loading="lazy" width="390" height="844" src="tmMarSources.png" alt="플루타르코스와 헤로도토스"></figure>
+</div></section>
+
+<p>휴대폰 크기로 실행한 Chrome 화면 18장이에요. 복습과 전투는 검사용 저장을 사용했어요. 대화와 전투 효과에는 게임을 위한 각색이 포함돼요.</p>
+<nav aria-label="더 보기"><a href="../../">게임 열기</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/history-group21.md">기록과 출처</a><a href="../ui-group20/">앞선 다섯 편</a></nav>
+</html>

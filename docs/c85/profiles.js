@@ -87,6 +87,7 @@ trinring|토번|spear|scale|cone|962438|bod|문헌|『신당서』가 적은 온
 murongke|선비 · 전연|rider|scale|cone|a05c1c|jinke|추정|『진서』가 적은 활 잘 쏘는 선비 기병을 떠올렸다. 염대에서는 말을 쇠사슬로 이었다. 투구와 갑옷의 모양은 게임용 각색이다.
 ghorid|고르|sword|mail|wrap|9e1c48|islam india2|추정|쇠그물 갑옷과 터번을 갖춘 이슬람 기병을 참고했다. 『나시르 연대기』는 고르의 깃발이 붉었다고 적었다. 투구와 옷의 모양은 게임용 각색이다.
 sonniali|송가이|spear|cloth|wrap|126e88|mal2|추정|창을 든 기병과 무명옷, 가죽 부적은 말리와 나이저강 굽이의 유물을 참고했다. 그의 초상은 남아 있지 않아 터번과 바가지, 옷의 색은 게임용 각색이다.
+svyatoslav|키이우 루시|sword|mail|cone|b2321e|europe|추정|뾰족투구와 사슬 옷, 검과 둥근 방패를 든 보병은 그 무렵의 유물을 참고했다. 공의 민머리와 흰 옷은 레온 디아코노스의 글을 따랐고 색은 게임용 각색이다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')
  return {ids:ids.split(' '),name,weapon,dress,hat,color:'#'+color,refs:refs.split(' '),confidence,note}

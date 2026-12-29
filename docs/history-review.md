@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) 총 100편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19·20묶음을 마쳤다. 다음은 21묶음 110~114편 알프 아르슬란·미나모토노 요시쓰네·다테 마사무네·테미스토클레스·람세스 2세다. 31묶음 이후에는 32묶음을 건너뛴다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) 총 105편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~21묶음을 마쳤다. 다음은 22묶음 73~77편 주유·연개소문·로베르트 기스카르·손책·바실리오스 2세다. 31묶음 이후에는 32묶음을 건너뛴다.
 
 ## 133~182편
 
@@ -91,6 +91,7 @@
 |199|모용각|18|완료|완료|완료|검토 중|[사건표·적용](murongke.md) · 실물 휴대폰과 수동 완주 미확인|
 |200|고르의 무함마드|25|완료|완료|완료|검토 중|[사건표·적용](ghorid.md) · 실물 휴대폰과 수동 완주 미확인|
 |201|손니 알리|21|완료|완료|완료|검토 중|[사건표·적용](sonniali.md) · 실물 휴대폰과 수동 완주 미확인|
+|202|스뱌토슬라프 1세|18|완료|완료|완료|검토 중|[사건표·적용](svyatoslav.md) · 실물 휴대폰과 수동 완주 미확인|
 
 ## 115~132편
 
@@ -146,11 +147,11 @@
 |20|107|김시민|12|완료|완료|완료|완료|[사건표](kimsimin.md) · [적용·검증](history-group20.md) · [H7 관계 2줄](history-h7.md) · [H8 탐구 1개](history-h8.md)|
 |20|108|위청|11|완료|완료|완료|완료|[사건표](weiqing.md) · [적용·검증](history-group20.md) · [H4 시점 8건](history-h4.md)|
 |20|109|권율|14|완료|완료|완료|완료|[사건표](gwonyul.md) · [적용·검증](history-group20.md) · [H12 인물](history-h12-portraits.md)|
-|21|110|알프 아르슬란|12|대기|대기|대기|대기||
-|21|111|미나모토노 요시쓰네|6|대기|대기|대기|대기|[H12 인물](history-h12-portraits.md)|
-|21|112|다테 마사무네|11|대기|대기|대기|대기||
-|21|113|테미스토클레스|6|대기|대기|대기|대기||
-|21|114|람세스 2세|6|대기|대기|대기|대기|[H12 장비](history-h12-america-nile.md)|
+|21|110|알프 아르슬란|23|완료|완료|완료|완료|[사건표](alpArslan.md) · [적용·검증](history-group21.md)|
+|21|111|미나모토노 요시쓰네|12|완료|완료|완료|완료|[사건표](yoshitsune.md) · [적용·검증](history-group21.md) · [H12 인물](history-h12-portraits.md)|
+|21|112|다테 마사무네|24|완료|완료|완료|완료|[사건표](masamuneD.md) · [적용·검증](history-group21.md)|
+|21|113|테미스토클레스|10|완료|완료|완료|완료|[사건표](themistocles.md) · [적용·검증](history-group21.md)|
+|21|114|람세스 2세|9|완료|완료|완료|완료|[사건표](ramesses.md) · [적용·검증](history-group21.md) · [H12 장비](history-h12-america-nile.md)|
 
 ## 73~82편
 
