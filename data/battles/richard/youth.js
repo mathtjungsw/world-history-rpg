@@ -355,7 +355,7 @@ export const richemont = fight('리슈몽의 사흘', 'aquitaine', `
 });
 
 // 1179년 4월 말. 장사크와 마르시야크, 구르빌, 오빌
-export const genzac = fight('네 성을 한 달에', 'aquitaine', `
+export const genzac = fight('네 성 중 장사크', 'aquitaine', `
   ..ccc....f....
   ..c.c........f
   .....f....ccc.
@@ -372,9 +372,9 @@ export const genzac = fight('네 성을 한 달에', 'aquitaine', `
   size: [5, 6], spots: [[6, 3], [6, 5], [7, 4], [5, 4], [5, 5], [7, 5]], choose: DUKE,
   win: 'rout',
   turns: [
-    [1, [], N(null, '장사크와 마르시야크, 구르빌과 오빌. 랑코뉴의 조프루아를 돕던 성들이 차례로 공작의 앞에 섰다.'), G('richard')('네 성이 서로 돕지 못하게 가운데로 들어왔다. 나뉘어 하나씩 맡아.')],
+    [1, [], N(null, '1179년 4월 하순, 공작 앞에 네 성이 버티고 있었다. 그 가운데 장사크도 있었다.'), G('richard')('네 성이 서로 돕지 못하게 가운데로 들어왔다. 나뉘어 하나씩 맡아.')],
     [4, [come('cavalry-1', 'spear-1')]],
-    [7, [come('spear-2', 'spear-3'), weaken(0.9, 'genzacCaptain')], N(null, '네 성은 모두 떨어져 땅과 같은 높이가 되었다. 남은 것은 아무도 치려고도 하지 않던 성, 타유부르였다.')],
+    [7, [come('spear-2', 'spear-3'), weaken(0.9, 'genzacCaptain')], N(null, '공작은 점령한 성을 허물었다. 봄날이 짧았다. 마르시야크와 구르빌, 오빌에 병력이 더 필요했다.')],
   ],
 });
 

@@ -12,8 +12,14 @@ import { dispatched as lishimin26 } from '../history/group26-lishimin.js';
 import { dispatched as saladin26 } from '../history/group26-saladin.js';
 import { dispatched as jeanne26 } from '../history/group26-jeanne.js';
 import { dispatched as wanggeon26 } from '../history/group26-wanggeon.js';
+import { dispatched as nobunaga27 } from '../history/group27-nobunaga.js';
+import { dispatched as washington27 } from '../history/group27-washington.js';
+import { dispatched as liubei27 } from '../history/group27-liubei.js';
+import { dispatched as wellington27 } from '../history/group27-wellington.js';
+import { dispatched as richard27 } from '../history/group27-richard.js';
 const replays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,['가상 재현',s.name,s.lines]]));
 const accounts = {
+  nobunaga:replays(nobunaga27), washington:replays(washington27), liubei:replays(liubei27), wellington:replays(wellington27), richard:replays(richard27),
   lishimin:replays(lishimin26), saladin:replays(saladin26), jeanne:replays(jeanne26), wanggeon:replays(wanggeon26),
   caesar:replays(caesar25),yiseonggye:replays(yi25),caocao:replays(cao25),
   yisunsin:{jeorido:['가상 재현',dispatched.jeorido.name,dispatched.jeorido.lines]},

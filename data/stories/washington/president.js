@@ -31,6 +31,7 @@ export const treason = [
       { text: '“저녁은 예정대로 먹세.”', reply: [adapted('knox', '…장군 손이 떨리는 것은 처음 보았습니다.')] },
     ],
   }),
+  adapted(null, '식탁을 치우러 온 사람이 손대지 않은 접시 하나를 한동안 들고 서 있었다.'),
 ];
 
 export const andre = [
@@ -148,6 +149,7 @@ export const fraunces = [
       { text: '창가에서 지켜본다', reply: [adapted(null, '배가 곶을 돌아 보이지 않을 때까지, 창가에서 움직이는 이가 없었다.')] },
     ],
   }),
+  adapted(null, '선술집 문이 닫혔다. 탁자 위에는 함께 들어 올렸던 잔이 그대로 남았다.'),
 ];
 
 export const resignation = [

@@ -29,7 +29,7 @@ const details={
   yiSally:[[5,5],[5,6]],yiHwajun:[[6,2],[7,2]],yiSeopyeong:[[6,6],[7,6]],yiJeoryeong:[[4,2],[5,2]],
   yiRescue:[[4,3],[4,4]],yiDay:[[6,2],[6,3]],yiJangdo:[[6,6],[7,6]],yiMyo:[[4,6],[5,6]]
 };
-const starts=[[1,4],[2,4],[1,3],[1,5],[2,3],[2,5],[1,2],[1,6]];
+const starts=[[1,4],[2,4],[1,3],[1,5],[2,3],[2,5],[1,2],[1,6],[2,2]];
 const leaders={liubang:'유방',xiangyu:'항우',hannibal:'한니발',yisunsin:'이순신'};
 
 function prepareField(id,title,{map,task,enemy,leader,order},template,variant={}) {
@@ -55,12 +55,12 @@ function prepareField(id,title,{map,task,enemy,leader,order},template,variant={}
     [sea?'seki':'cavalry',4,5],
     [sea?'atake':'infantry',11,3]
   ];
-  const allies=template.units.filter(u=>u.side===side).map(({officer,level},i)=>({
+  const allies=template.units.filter(u=>u.side===side && !variant.omit?.includes(u.officer)).map(({officer,level},i)=>({
     officer:id==='yiRescue'&&officer==='yieonryang'?'yimonggu':officer,
     side,level,x:starts[i][0],y:starts[i][1]
   }));
   const omit=focus==='hannibal'?['magilus','ducarius',...(['hbSalapia','hbLocriAgain','hbVenusia'].includes(id)?['carthalo']:[])]:[];
-  const choose=muster.choose.filter(u=>!omit.includes(u.officer));
+  const choose=muster.choose.filter(u=>!omit.includes(u.officer) && !variant.omit?.includes(u.officer));
   if(id==='yiSally')choose.unshift({officer:'hwangsedeuk',level:muster.level});
   // 불참자를 빼도 후보 중 최소 한 명은 남겨 실제로 편성을 고를 수 있게 한다.
   const max=Math.min(muster.size[1],allies.length+choose.length-1);

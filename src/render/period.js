@@ -48,6 +48,9 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='richard' ? (side==='ayyubid'?'saladin':side==='cyprus'?'basilII':'richard') :
+    book==='nobunaga' ? (side==='takeda'?'shingen':'nobunaga') :
+    book==='liubei' ? ({wei:'caocao',lu:'lvbu',wu:'zhouyu'}[side]??'liubei') :
     book==='saladin' ? (['frank','crusader'].includes(side)?'richard':'saladin') :
     book==='jeanne' ? (side==='england'?'blackPrince':'jeanne') :
     book==='wanggeon' ? 'wanggeon' :
@@ -127,7 +130,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   // 반초의 서역 상대는 후대 몽골 장비를 쓰지 않고 천옷과 모자로 단순화한다.
   if(!ally && ((book==='alexander' && side==='steppe') ||
     (book==='caocao' && (side==='wuhuan'||(kit?.chapter==='neihuang' && r.type==='horsearcher'))))){dress='cloth';hat='cap';}
-  if(!ally && ((book==='caocao' && side==='yellow')||(book==='yiseonggye' && side==='redturban'))){dress='cloth';hat='band';}
+  if(!ally && (((book==='caocao'||book==='liubei') && side==='yellow')||(book==='yiseonggye' && side==='redturban'))){dress='cloth';hat='band';}
   if(!ally && book==='marius' && side==='numidia'){dress='cloth';hat='cap';}
   if(!ally && (book==='banchao'||book==='weiqing')){dress='cloth';hat='cap';}
   if(!ally && book==='jagiello' && side==='trakai')hat='cap';

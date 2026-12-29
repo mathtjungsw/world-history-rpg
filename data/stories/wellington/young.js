@@ -51,6 +51,7 @@ export const soldierWeight = [
       { text: '“장교가 모르면 누가 알겠나.”', reply: [adapted('oldSergeant', '…그 말씀, 잊지 말아 주십시오. 잊으시는 분이 많았습니다.')] },
     ],
   }),
+  adapted(null, '병사가 짐을 다시 둘러멨다. 가죽끈 하나가 꼬인 채로 어깨를 파고들었다.'),
 ];
 
 export const kittyRefused = [

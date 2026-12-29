@@ -70,6 +70,7 @@ export const barefootMarch = [
       { text: '강물을 오래 바라본다', reply: [adapted('greene', '얼기 시작했습니다. 다 얼면 저쪽이 걸어서 건너옵니다.')] },
     ],
   }),
+  adapted(null, '강가로 내려간 사람들이 배를 한곳에 모았다. 삿대에 얇은 얼음 조각이 달라붙었다.'),
 ];
 
 export const crossing = [

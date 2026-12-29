@@ -1,4 +1,5 @@
 // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
+import { twentySeventhEvents } from './group27.js';
 const staging = {
   napoleon:{
     'snowFort':['young','smile'],
@@ -2953,6 +2954,18 @@ const staging = {
   askia:{secondBowl:['young','smile'],kobi:['young','resolve'],potBehind:['young','smile'],kanki:['young','resolve'],nanaPrayer:['young','normal'],donogha:['young','resolve'],threeLetters:['young','normal'],anfao:['young','resolve'],askiaName:['young','normal'],bakar:['young','resolve'],fishCity:['young','smile'],jinnClass:['young','normal'],whiteCamel:['young','normal'],cairoTurban:['adult','smile'],shrine:['adult','normal'],mossi:['adult','resolve'],baghana:['adult','resolve'],air:['adult','resolve'],longHorn:['adult','smile'],zalen:['adult','resolve'],mariam:['adult','normal'],borgu:['adult','resolve'],umarTears:['adult','normal'],kilanbut:['adult','resolve'],tenServants:['adult','smile'],nightQadi:['adult','normal'],zara:['adult','resolve'],katsina:['adult','resolve'],agadez:['adult','resolve'],share:['adult','normal'],leka:['adult','resolve'],nightRide:['adult','normal'],bellaDrum:['elder','normal'],aliEyes:['elder','smile'],feast:['elder','normal'],island:['elder','normal'],home:['elder','smile'],todayTomb:['adult','normal']},
   sinrip:{ep137gw:['adult','resolve'],ep137x0:['adult','resolve'],ep137js:['adult','smile'],ep137x2:['adult','resolve']},
 };
+
+// 실제 생년과 해당 사건의 연도를 함께 아는 장면에서만 연령대별 초상을 고른다.
+const birthYears={nobunaga:1534,washington:1732,liubei:161,wellington:1769,richard:1157};
+for(const [book,entries] of Object.entries(twentySeventhEvents)){
+  const poses=staging[book]??={};
+  for(const [id,[year]] of Object.entries(entries)){
+    if(!year)continue;
+    const age=year-birthYears[book];
+    poses[id]=[age<30?'young':age<55?'adult':'elder',
+      /Wedding|marriage|homeAgain|peachGarden|assassinTable|kingHanzhong|crownDay/i.test(id)?'smile':'normal'];
+  }
+}
 
 export function stageLines(hero,step,lines) {
   const row=staging[hero]?.[step.replace(/Story$/,'')];

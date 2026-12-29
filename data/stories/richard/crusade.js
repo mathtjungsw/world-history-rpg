@@ -141,7 +141,7 @@ export const acreFires = [
 ];
 
 export const austrianBanner = [
-  N(null, '7월 12일, 아크레가 떨어졌다. 성안을 걷던 왕이 어느 탑에서 낯선 깃발을 보았다. 오스트리아 공작 레오폴트의 것이었다.', { scene: 'mudBanner' }),
+  N(null, '7월 12일, 아크레가 떨어졌다. 성 위 오스트리아 공작 레오폴트의 깃발을 두고 다툼이 있었다고 한다. 여러 기록 가운데 한 갈래는 이렇게 전한다.', { scene: 'mudBanner' }),
   adapted('leopold', '우리 도이치 사람들은 두 해를 이 벽 밑에서 죽었소. 깃발 하나 꽂을 자리는 있을 거요.', {
     choices: [
       { text: '“저 깃발을 끌어내려라!”', reply: [adapted('leopold', '……오늘 일은 기억해 두겠소.')] },
@@ -149,7 +149,7 @@ export const austrianBanner = [
     ],
   }),
   N(null, '그러나 깃발은 벌써 진흙 속에서 짓밟혔고, 공작에게는 모욕의 말까지 쏟아졌다.'),
-  N(null, '레오폴트는 말없이 자기 나라로 돌아갔다. 한순간의 화를 왕은 한 해 반 뒤에 비싼 값으로 갚게 된다.'),
+  N(null, '공작은 얼마 뒤 귀국했다. 누가 깃발을 끌어내리게 했는지, 이 다툼이 나중에 공작의 결정에 얼마나 작용했는지는 분명하지 않다.'),
 ];
 
 export const philippeLeaves = [

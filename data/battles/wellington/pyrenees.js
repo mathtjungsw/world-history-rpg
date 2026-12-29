@@ -365,7 +365,7 @@ export const sanMarcial = fight('산마르시알의 에스파냐군', 'france', 
   size: [5, 6], spots: [[1, 5], [2, 4], [2, 5], [3, 4], [2, 3]], choose: 'longa morillo wellington cole mendizabal alava halkettC mcgrigor',
   win: 'lamartiniere villatte', bonus: 9,
   turns: [
-    [1, [], N(null, '같은 날, 성을 구하러 술트가 강을 건너왔다. 산마르시알의 가파른 비탈에는 프레이레의 에스파냐군만 서 있었다.'), G('freireM')('꼭대기에서 한 번 쏘고 총검으로 민다. 여기는 우리 땅이다!')],
+    [1, [], N(null, '1813년 8월 31일. 산세바스티안의 포위를 풀려는 술트가 비다소아강을 건너왔다. 산마르시알의 가파른 비탈에는 프레이레의 에스파냐군만 서 있었다.'), G('freireM')('꼭대기에서 한 번 쏘고 총검으로 민다. 여기는 우리 땅이다!')],
     [5, [weaken(0.86, 'villatte', 'lamartiniere')], X(null, '프레이레가 영국군을 보내 달라고 하자 웰링턴은 고개를 저었다. “이미 그대들이 이긴 싸움이오. 내가 군대를 보내면 사람들은 영국군이 이겼다고 할 것이오.”')],
   ],
 });

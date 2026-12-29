@@ -1,3 +1,4 @@
+import { twentySeventhEvents } from './group27.js';
 import { twentySixthEvents } from './group26.js';
 import { twentyFifthEvents } from './group25.js';
 import { twentyFourthEvents } from './group24.js';
@@ -83,6 +84,11 @@ for (const [key,site] of Object.entries(sites)) {
   if (!site.history) continue;
   const [book,id] = key.split('/');
   historyEvents[book] = { ...historyEvents[book], [id]:site.history };
+}
+
+// 같은 사건의 종전 별칭을 살리고 상세 검토에서 확정한 시점·역할을 우선한다.
+for (const [book,events] of Object.entries(twentySeventhEvents)) {
+  historyEvents[book]={...historyEvents[book], ...events};
 }
 
 // [연도 또는 null, 표시할 시기, 사건 장소, 당시 역할, [자료 이름, URL]]

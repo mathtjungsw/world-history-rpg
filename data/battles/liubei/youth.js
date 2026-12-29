@@ -3,7 +3,7 @@ import { G, J, N, S, X, come, fight, weaken } from './kit.js';
 // 184년부터 194년까지. 『삼국지』 선주전과 배송지 주의 전략, 태사자전을 따르고, 첫 싸움에는 『삼국지연의』 제1회를 더했다.
 
 // 탁군. 추정을 따라 황건을 쳤다. 정원지와 등무, 대흥산은 연의의 이야기다.
-export const daxing = fight('대흥산의 누런 두건', 'yellow', `
+export const daxing = fight('추정을 따른 의병들', 'yellow', `
   mmmf.....fmm
   mmf.......mm
   mf.........f

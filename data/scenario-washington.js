@@ -1,3 +1,5 @@
+import { mission, prepareMissions } from './campaigns/group27-missions.js';
+import { adapted } from './stories/lines.js';
 import { at } from './battles/army.js';
 import { glen, monongahela, necessity } from './battles/washington/frontier.js';
 import { assunpink, brooklyn, harlem, kipsBay, longIsland, princeton, trenton, whitePlains } from './battles/washington/newyork.js';
@@ -26,9 +28,19 @@ export const steps = [
   { id: 'armyChosen', name: '봉급을 받지 않는 장군', lines: armyChosen },
   { id: 'cambridge', name: '아홉 발의 화약', lines: cambridge },
   { id: 'knoxSledge', name: '책방 주인의 썰매', lines: knoxSledge },
+  ...mission('gwBoston','보스턴을 에워싼 포대','brooklyn','fort','hold','보스턴 주둔군','영국군 포대',[
+    adapted(null,'무거운 포를 끌고 온 썰매는 이제 비었다. 밤에도 찰스강 건너 포구에서 불빛이 보인다. 보스턴 남쪽 고지에 흙을 올리려면 적의 눈을 다른 곳에 붙들어야 한다.',{scene:'sledgeRoad'}),
+    adapted('knox','포가 한 번 울리면 그동안은 수레 소리가 안 들릴 겁니다.'),
+    adapted('washington','그러면 수레꾼이 먼저 출발할 시각을 정해야겠군.'),
+  ],'영국군의 응사에 맞서 포대를 지키세요.'),
   { id: 'dorchester', name: '하룻밤에 솟은 요새', lines: dorchester },
   { id: 'declaration', name: '모든 사람이라고 했지요', lines: declaration },
   { id: 'longIsland', name: '고와누스의 메릴랜드 사람들', battle: at(longIsland, 7, 6) },
+  ...mission('gwHeights','브루클린 방어선의 입구','brooklyn','grove','hold','영국 추격대','추격 선봉',[
+    adapted(null,'들판에서 물러나는 병사들 뒤로 영국군이 다가왔다. 강을 건너온 워싱턴은 브루클린의 방어선에서 흩어진 부대를 다시 세워야 했다.',{scene:'harborHeights'}),
+    adapted('mifflin','저기 오는 대열이 섞였습니다. 누구를 따라야 할지 모르는 눈치예요.'),
+    adapted('washington','깃발을 안으로 들이지 말게. 돌아올 사람들이 볼 수 있게 밖에 세워 두게.'),
+  ],'물러오는 병사들이 들어올 때까지 방어선을 지키세요.'),
   { id: 'brooklyn', name: '안개 낀 브루클린 나루', battle: at(brooklyn, 7, 6.75, 'thacher glover hand knox greene putnam smallwood haslet gistM hamiltonA') },
   { id: 'kipsBay', name: '킵스만에서 북쪽 길로', battle: at(kipsBay, 8, 7.5, 'thacher hamiltonA knox glover haslet gistM smallwood weedon') },
   { id: 'harlem', name: '할렘 고지의 여우 사냥 나팔', battle: at(harlem, 8, 10.75, 'thacher weedon greene putnam hamiltonA leitch reed smallwood gistM hand') },
@@ -38,11 +50,21 @@ export const steps = [
   { id: 'barefootMarch', name: '맨발의 퇴각', lines: barefootMarch },
   { id: 'crossing', name: '성탄절 밤의 강', lines: crossing },
   { id: 'trenton', name: '델라웨어를 건넌 트렌턴의 아침', battle: at(trenton, 11, 12.25, 'craik stark hamiltonA forrest washingtonW stirling knox greene glover monroe mercer') },
+  ...mission('gwRall','트렌턴 과수원에서 돌아온 적','trenton','grove','pair','헤센군','반격 대열',[
+    adapted(null,'흩어지던 헤센 병사들이 랄의 주위로 모였다. 대륙군은 시가로 돌아오는 대열과 남쪽으로 빠져나가려는 병력을 동시에 살펴야 했다.',{scene:'winterMarch'}),
+    adapted('sullivan','장군, 빈 거리로 다시 북소리가 들어옵니다.'),
+    adapted('washington','앞줄을 돌려 세우게. 물러가는 줄 알고 등을 보일 뻔했군.'),
+  ],'다시 진입하는 두 부대를 격파하세요.'),
   { id: 'assunpink', name: '아순핑크의 다리', battle: at(assunpink, 12, 13) },
   { id: 'princeton', name: '프린스턴의 흰 말', battle: at(princeton, 14, 16.25, 'hand greene stark reed sullivan glover craik haslet knox hamiltonA forrest') },
   { id: 'frenchMarquis', name: '배우러 온 후작', lines: frenchMarquis },
   { id: 'chaddsFord', name: '채즈 여울의 안개', battle: at(chaddsFord, 15, 15.5, 'craik maxwell weedon gistM smallwood hand knox pulaski greeneC') },
   { id: 'brandywine', name: '버밍엄 예배당의 언덕', battle: at(brandywine, 15, 14.5, 'craik knox lafayette sullivan pulaski weedon greene hamiltonA muhlenberg stephen') },
+  ...mission('gwClouds','탄약 주머니에 스며든 비','brandywine','plain','hold','영국군','영국군 전위',[
+    adapted(null,'브랜디와인에서 닷새가 지났다. 필라델피아로 가는 길을 다시 가로막은 날, 양쪽의 전위가 총을 쏘기 시작했다. 빗줄기가 점점 굵어졌다.',{scene:'autumnRoad'}),
+    adapted('stirling','저 아래쪽에서 총을 쏘는 소리가 줄었습니다. 탄약을 아끼는 걸까요?'),
+    adapted('washington','우리 병사들의 화약부터 살펴보시오. 마른 헝겊이 있는지도.'),
+  ],'비를 맞은 부대가 물러설 시간을 버세요.'),
   { id: 'germantown', name: '안개 속의 추 저택', battle: at(germantown, 17, 19) },
   { id: 'saratogaNews', name: '북쪽에서 온 소식', lines: saratogaNews },
   { id: 'whitemarsh', name: '화이트마시의 마지막 소총', battle: at(whitemarsh, 20, 22.75) },
@@ -50,6 +72,11 @@ export const steps = [
   { id: 'conway', name: '가장 짧은 편지', lines: conway },
   { id: 'steubenDrill', name: '남작의 하나, 둘', lines: steubenDrill },
   { id: 'monmouth', name: '몬머스의 불볕', battle: at(monmouth, 20, 20.5, 'craik greene stirling wayne lafayette maxwell knox steuben hamiltonA laurens poor') },
+  ...mission('gwCombs','몬머스의 옆구리를 보는 언덕','monmouth','plain','strike','영국군','영국군 측면 부대',[
+    adapted(null,'뜨거운 한낮을 견딘 전열에 포탄이 떨어졌다. 그린이 오른쪽 쿰스 언덕으로 올라가자 영국군의 옆면이 길게 내려다보였다.',{scene:'paradeField'}),
+    adapted('greene','여기서는 영국 포병대의 옆줄이 보입니다. 포를 이 위로 올리겠습니다.'),
+    adapted('washington','길이 가파르니 보병을 붙이시오. 앞에서도 저들을 놓치지 않겠소.'),
+  ],'쿰스 언덕 앞에서 맞서는 적을 격파하세요.'),
   { id: 'cherryValley', name: '불타는 골짜기', lines: cherryValley },
   { id: 'townDestroyer', name: '마을을 부수는 자', lines: townDestroyer },
   { id: 'morristown', name: '더 추운 겨울', lines: morristown },
@@ -60,8 +87,18 @@ export const steps = [
   { id: 'southward', name: '빵 가마와 4백 마일', lines: southward },
   { id: 'homeAgain', name: '여섯 해 만의 집', lines: homeAgain },
   { id: 'villeDeParis', name: '사랑스러운 작은 장군', lines: villeDeParis },
+  ...mission('gwBattery','오후 다섯 시의 첫 포성','yorktown','fort','strike','요크타운 수비군','영국군 보루',[
+    adapted(null,'1781년 10월 9일. 먼저 불을 뿜은 프랑스군 포대에 이어 대륙군의 긴 참호에서도 준비를 마쳤다. 워싱턴이 첫 대포에 다가갔다.',{scene:'warRoom'}),
+    adapted('knox','참호를 판 사람들까지 여기 와서 보고 싶어 합니다.'),
+    adapted('washington','모두가 들을 수 있을 걸세. 포수만 남아도 좋네.'),
+  ],'첫 포격으로 영국군의 방어선을 압박하세요.'),
   { id: 'redoubt9', name: '9번 보루, 규칙대로', battle: at(redoubt9, 20, 22.5) },
   { id: 'redoubt10', name: '10번 보루, 총알 없이', battle: at(redoubt10, 21, 24.25, 'lafayette knox jamesArm wayne thacher laurens fleury muhlenberg angell') },
+  ...mission('gwSignal','두 보루 사이의 신호','yorktown','fort','pair','보루 수비군','안쪽 수비대',[
+    adapted(null,'두 부대는 따로 출발했지만, 어느 한쪽이라도 성벽 아래에서 지체되면 다른 쪽의 옆구리가 드러날 수 있었다. 지휘부는 새로 팔 참호의 끝을 짚었다.',{scene:'cityNight'}),
+    adapted('rochambeau','왼편 신호가 전해지면 바로 공병을 보내겠습니다.'),
+    adapted('washington','오른편에서도 기다리겠습니다. 흙을 팔 사람까지 건너가야 오늘 일이 끝납니다.'),
+  ],'두 진지의 저항을 누르고 두 번째 참호를 이으세요.'),
   { id: 'yorkSortie', name: '요크타운의 마지막 출격', battle: at(yorkSortie, 22, 19.5, 'thacher viomenil steuben lincolnB hamiltonA lamb duplessis laurens gimat') },
   { id: 'yorktown', name: '요크타운, 뒤집힌 세상', battle: at(yorktown, 22, 19.75, 'craik lincolnB steuben laurens viomenil stevensE knox hamiltonA wayne muhlenberg') },
   { id: 'allOver', name: '콘월리스가 잡혔소', lines: allOver },
@@ -80,3 +117,4 @@ export const steps = [
   { id: 'lastNight', name: '마지막 겨울밤', lines: lastNight },
   { id: 'nameByTheRiver', name: '강가에 남은 이름', lines: nameByTheRiver },
 ];
+prepareMissions(steps);

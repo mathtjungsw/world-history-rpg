@@ -161,7 +161,7 @@ export const rancogneLast = fight('늙은 랑코뉴의 마지막', 'aquitaine', 
   turns: [
     [1, [], N(null, '프레트발에서 곧장 남쪽으로 내려온 왕 앞에, 스무 해 묵은 말썽꾼 랑코뉴의 조프루아가 또 서 있었다. 이번에는 필리프에게 충성을 맹세한 뒤였다.'), X('rancogne', '세 번째로군요, 전하. 이 성은 전하가 아주 외우셨겠습니다.')],
     [5, [come('spear-1', 'infantry-1')]],
-    [9, [startle('aquitaine')], N(null, '타유부르와 마르시야크, 조프루아의 모든 성과 땅이 넘어왔다.')],
+    [9, [startle('aquitaine')], N(null, '리처드는 타유부르를 차지했다. 마르시야크도 이번 원정에서 공격할 대상 가운데 하나였다.')],
   ],
 });
 
@@ -212,7 +212,7 @@ export const vaudreuil = fight('무너지는 보드뢰유', 'capet', `
 });
 
 // 1195년 11월. 아르크와 디에프
-export const dieppe = fight('불타는 디에프', 'capet', `
+export const dieppe = fight('아르크 포위와 디에프', 'capet', `
   sssssssssssss
   ssssccs.sssss
   f..cc.....f..
@@ -458,7 +458,7 @@ export const courcelles = fight('쿠르셀의 하루', 'capet', `
   turns: [
     [1, [], V(null, '1198년 9월 27일 일요일, 왕은 당귀의 여울로 엡트강을 건너 프랑스 왕의 땅에 들어섰다.'), G('mercadier')('오늘은 성 둘을 먹고 돌아갑시다.')],
     [5, [come('infantry-1', 'infantry-3')]],
-    [8, [startle('capet')], V(null, '왕은 편지에 적었다. “쿠르셀을 쳐서 성과 탑과 마을, 성주와 그 안의 모든 사람을 얻었다. 같은 날 뷔리의 튼튼한 집도 얻고 밤늦게 돌아왔다.”')],
+    [8, [startle('capet')], V(null, '왕은 편지에 적었다. “쿠르셀을 쳐서 성과 탑과 마을, 성주와 그 안의 모든 사람을 얻었다.”')],
   ],
 });
 
@@ -500,7 +500,7 @@ export const vernon = fight('예순 사람의 꼬리잡기', 'capet', `
   size: [5, 6], spots: [[1, 3], [1, 5], [0, 4], [2, 4], [0, 3]], choose: LATE,
   win: 'drogoMello',
   turns: [
-    [1, [], V(null, '9월 30일, 필리프가 큰 군대로 노르망디에 들어왔다. 군대를 흩어 둔 왕의 곁에는 예순 사람도 없었다. 그래도 왕은 그 꼬리에 달라붙었다.'), G('richard')('큰 짐승은 꼬리부터 문다. 돌아서면 숲으로, 가면 다시 뒤로!')],
+    [1, [], V(null, '9월의 또 다른 접전. 필리프가 큰 군대로 노르망디에 들어왔다. 군대를 흩어 둔 왕의 곁에는 예순 사람도 없었다. 그래도 왕은 그 꼬리에 달라붙었다.'), G('richard')('큰 짐승은 꼬리부터 문다. 돌아서면 숲으로, 가면 다시 뒤로!')],
     [4, [come('cavalry-1', 'cavalry-2')]],
     [7, [startle('capet')], V(null, '곧 기사 이백 명쯤과 메르카디에의 루티에들이 왕의 부름을 받고 달려왔다.')],
   ],

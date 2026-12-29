@@ -12,7 +12,8 @@ test('열전별 전투 연결, 장식 재사용, 화공 시점, 원본 지형 �
   t.after(()=>{delete globalThis.document;});
   let count=0;
   for(const [hero,group] of Object.entries(fields))for(const [id,style] of Object.entries(group)){
-    const data=chronicles.find(b=>b.id===hero).steps.find(s=>s.id===id)?.battle;
+    const book=chronicles.find(b=>b.id===hero);
+    const data=[...book.steps,...book.exercises??[]].find(s=>s.id===id && s.battle)?.battle;
     assert.ok(data,hero+'/'+id);
     const battle={rows:[...data.rows],turn:1};
     const frames=[];
