@@ -210,6 +210,7 @@ jagiello p r a8182e
 askia s b 3a7a4a
 jaume s W b8862a
 davit s w 9c1c48
+alooma s b a03c1e
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

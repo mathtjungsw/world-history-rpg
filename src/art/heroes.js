@@ -6087,3 +6087,7 @@ HEROES.jaume.flag.mark = ['#.........#', '##.......##', '.##.....##.', '.###...#
 HEROES.davit = { ...HEROES.belisarius, flag: { ...HEROES.belisarius.flag, ink: INK.georgia, edge: INK.snow } };
 // 펼친 책
 HEROES.davit.flag.mark = ['...........', '.####.####.', '#....#....#', '#.##.#.##.#', '#....#....#', '#.##.#.##.#', '#....#....#', '#.##.#.##.#', '#....#....#', '#####.#####', '.....#.....'];
+
+HEROES.alooma = { ...HEROES.sonniali, flag: { ...HEROES.sonniali.flag, ink: INK.bornu, edge: INK.snow } };
+// 하나를 빼 둔 벽돌담
+HEROES.alooma.flag.mark = ['####.######', '####.######', '...........', '##.####.###', '##.####.###', '...........', '####.......', '####.......', '...........', '##.####.###', '##.####.###'];

@@ -207,6 +207,7 @@ import { steps as jagielloSteps } from './scenario-jagiello.js';
 import { steps as askiaSteps } from './scenario-askia.js';
 import { steps as jaumeSteps } from './scenario-jaume.js';
 import { steps as davitSteps } from './scenario-davit.js';
+import { steps as aloomaSteps } from './scenario-alooma.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1639,6 +1640,18 @@ export const chronicles = [
     note: '작은 산 하나를 넘기 어렵던 나라를 열여섯에 물려받은 왕의 이야기다. 곁에서 본 이가 쓴 전기에 왕이 직접 나섰다고 적힌 싸움만 전투로 담았다. 왕을 몹시 칭찬하는 책이라, 책이 말하지 않은 죽음과 약속은 아르메니아와 아랍의 기록에서 찾아 함께 적었다. 책을 나르는 마카는 지은 인물이다.',
     saveKey: 'yeoljeon-davit',
     steps: davitSteps,
+  },
+  {
+    id: 'alooma', name: '이드리스 알로마', short: '알로마',
+    years: '1547?~1603년', life: [1547, 1603],
+    home: { name: '비르니 은가자르가무', lon: 12.37, lat: 13.04, region: 'southafrica' },
+    era: '16세기, 보르누의 사이파와 왕조',
+    place: '차드호 둘레와 사하라, 카넴',
+    about: '벽돌집에 숨어 자란 아이가 총과 낙타와 큰 배로 길을 내다.',
+    side: 'bornu',
+    note: '붉은 벽돌집에서 자라 차드호 가의 왕이 된 이드리스의 이야기다. 왕이 직접 이끌었고 상대도 맞서 싸웠다고 적힌 싸움만 전투로 담았다. 곁에서 말을 달린 이맘 이븐 푸르투의 두 책을 바탕으로 했다. 왕을 몹시 떠받드는 책이라 상대를 욕하는 말은 가려 읽고, 붙잡힌 사람들의 일도 감추지 않았다.',
+    saveKey: 'yeoljeon-alooma',
+    steps: aloomaSteps,
   },
 ];
 

@@ -313,6 +313,16 @@ export const INK = {
   shirvan: ramp('30240a 624c14 967824 c4a444 e6d090 faf2d6'), // 시르반
   darband: ramp('16202a 2e4050 4c667a 7490a4 aac0ce e2ecf2'), // 데르벤트
   ilghazi: ramp('0c2214 1a462a 2e7446 509e6a 98cca8 def2e4'), // 일가지의 연합군
+  bornu: ramp('300e06 64210f a03c1e cc6a40 eaa684 fae0d0'), // 이드리스 알로마 편. 벽돌집의 붉은 벽돌빛
+  ngafata: ramp('0a2412 164a26 2a7a40 4fa664 96d2a2 dbf2df'), // 은가파타의 숲
+  amsaka: ramp('141c28 283a50 446284 6c8cb0 a8c0d8 e2ecf6'), // 암사카의 방책
+  kano: ramp('1a1038 36246c 5a40a4 846acc b8a6e4 eae2f8'), // 카노
+  tubu: ramp('0c2622 184c44 2c7a6e 56a698 9ed2c8 def2ee'), // 사막의 투부
+  mandara: ramp('2c2412 56481e 867434 b09c5a d8caa0 f4eedc'), // 만다라의 바위산
+  ngizim: ramp('2c0a24 5a1848 8c2c72 ba569c dea0ca f8deee'), // 은기짐의 네 성
+  makari: ramp('06242c 0c4a58 187a8c 40a4b4 94d2da daf2f4'), // 마카리의 강가
+  bulala: ramp('0e1234 1e2866 34489c 5c74c4 a2b0e2 e0e6f8'), // 카넴의 불랄라
+  kenaniyya: ramp('2a2606 54500e 868224 b2ae48 dcd88e f6f4d0'), // 케나니야
   aragon: ramp('33200a 6a4610 a8781c d8a834 f0d078 fcf0c8'), // 하이메 1세 편. 노랑과 붉은 줄의 아라곤
   ricos: ramp('2a0a12 561626 8a2a44 b84c68 e096a8 f8dce2'), // 등을 돌린 귀족들
   urgell: ramp('10201c 22443a 3c705e 62a088 a2ccb8 dff0e6'), // 우르헬
