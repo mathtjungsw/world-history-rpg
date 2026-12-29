@@ -65,6 +65,7 @@ import { afonsoLife } from './group-afonso.js';
 import { ranjitLife } from './group-ranjit.js';
 import { belaLife } from './group-bela.js';
 import { dusanLife } from './group-dusan.js';
+import { ahmadshahLife } from './group-ahmadshah.js';
 
 // 영입 후 열람하는 인물별 해설. 본편 세이브나 승리 보고서를 합치지 않는다.
 export const lives = {
@@ -99,6 +100,7 @@ export const lives = {
   ranjit:ranjitLife,
   bela:belaLife,
   dusan:dusanLife,
+  ahmadshah:ahmadshahLife,
   ...seventhLives, ...eighthLives, ...group32Lives, ...twentyThirdLives, ...twentySecondLives, ...twentyFirstLives, ...twentiethLives, ...nineteenthLives, ...eighteenthLives, ...seventeenthLives, ...sixteenthLives, ...fifteenthLives, ...fourteenthLives, ...thirteenthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
   ...fourthLives,
   ...thirdLives,

@@ -216,6 +216,7 @@ afonso s W 2450a0
 ranjit s w d8921c
 bela s w b83048
 dusan p w b07c14
+ahmadshah s w 0f6e6a
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

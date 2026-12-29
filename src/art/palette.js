@@ -325,6 +325,11 @@ export const INK = {
   bosnia: ramp('08201a 124036 24705c 4c9c84 96cab6 def2ea'),
   palaiologos: ramp('180c30 301c5c 4e2e90 7a58b8 b4a0dc e8e0f6'),
   anjou: ramp('0a1230 162458 2a4698 5476c4 a0b6e4 e2eaf8'),
+  durrani: ramp('04201e 083e3c 0f6e6a 3c9c94 94ccc2 e2f4ee'), // 아흐마드 샤 두라니 편. 도장에 새긴 공작새의 깃빛
+  mughal: ramp('3a0a12 6c1624 a42c3c cc5c68 eaa4a8 fae4e4'),
+  khurasan: ramp('14143a 282868 4a4a9c 7a7ac4 b8b8e4 ececfa'),
+  jat: ramp('2e2404 5c4a0c 94801e c0ac48 e0d490 f8f2d8'),
+  baloch: ramp('2c140a 582a14 8c4a24 b87a4c dcb48c f6e6d4'),
   misl: ramp('0c1c3c 1c3868 3660a0 6c94cc b0c8ec ecf2fc'), // 다른 시크 우두머리들의 푸른빛
   nawab: ramp('08280e 14501e 287c34 58a860 a4d4a4 e6f6e4'), // 나와브들의 초록
   pahari: ramp('241a10 48341e 745836 a08458 d0bc94 f4ecdc'), // 산기슭의 흙빛

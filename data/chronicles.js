@@ -213,6 +213,7 @@ import { steps as afonsoSteps } from './scenario-afonso.js';
 import { steps as ranjitSteps } from './scenario-ranjit.js';
 import { steps as belaSteps } from './scenario-bela.js';
 import { steps as dusanSteps } from './scenario-dusan.js';
+import { steps as ahmadshahSteps } from './scenario-ahmadshah.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1717,6 +1718,18 @@ export const chronicles = [
     note: '쫓겨난 아버지와 낯선 도시에서 자란 세르비아 왕의 이야기다. 그가 군대를 이끌었다고 적힌 싸움 열한 번만 전투로 담았다. 벗이었다가 적이 된 동로마 황제의 회고록과 라구사의 문서, 세르비아의 옛 책을 모은 역사책을 견주었다. 아버지와의 싸움과 도시 사람들이 겪은 일도 감추지 않았다.',
     saveKey: 'yeoljeon-dusan',
     steps: dusanSteps,
+  },
+  {
+    id: 'ahmadshah', name: '아흐마드 샤 두라니', short: '아흐마드',
+    years: '1722?~1772년', life: [1722, 1772],
+    home: { name: '칸다하르', lon: 65.71, lat: 31.61 },
+    era: '18세기, 두라니 왕조의 아프가니스탄',
+    place: '후라산의 눈길에서 파니파트와 펀자브의 강까지',
+    about: '보리 이삭을 머리에 꽂고 나라를 연 장수.',
+    side: 'durrani',
+    note: '무너진 진영에서 말 사천과 작은 천막을 들고 나온 장수의 이야기다. 그가 직접 싸우거나 현장에서 지휘했다고 적힌 싸움 열다섯 번만 전투로 담았다. 여러 말의 기록을 모은 전기와 파니파트를 눈으로 본 서기의 글을 견주었다. 약탈과 학살을 겪은 사람들의 일도 감추지 않았다.',
+    saveKey: 'yeoljeon-ahmadshah',
+    steps: ahmadshahSteps,
   },
 ];
 
