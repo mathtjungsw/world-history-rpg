@@ -13,6 +13,16 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계 15~19편에서 보존한 42전
+
+- [오다 노부나가](docs/nobunaga.md) `shoryuji`, `kanegasaki`, `hachiso`, `kasugai`, `otaguchi`, `odani`, `fuchu`. 가네가사키에서 본대를 물린 일과 후위에 남은 장수들의 전공을 나눈다.
+- [조지 워싱턴](docs/washington.md) `longIsland`, `brooklyn`, `whitemarsh`, `redoubt9`, `redoubt10`, `yorkSortie`. 롱아일랜드의 스털링과 요크타운의 양쪽 보루 공격대가 맡은 일을 구별한다.
+- [유비](docs/liubei.md) `duchang`, `yangfengRoad`, `chezhouGate`, `adou`, `zhangfeiBridge`, `lingling`, `baishui`, `mianzhuYan`, `rearguard`. 유비가 장판에서 벗어나는 과정과 조운·장비가 각각 지킨 사람과 길을 나눈다.
+- [웰링턴](docs/wellington.md) `obidos`, `sobral`, `majadahonda`, `ventaPozo`, `saintPierreHill`, `genappe`, `cambrai`. 생피에르의 힐과 주나프의 기병이 맡은 전투를 본대의 지휘와 구분한다.
+- [리처드](docs/richard.md) `daxAgain`, `pierreBuffiere`, `brothersRaid`, `didemus`, `squiresTower`, `baggageTrain`, `arsufJacques`, `figCastle`, `nottinghamKeep`, `verneuil`, `issoudun`, `andely`, `dangu`. 파견군의 움직임, 항복과 협상, 왕이 도착하기 전의 후위 싸움을 다룬다.
+
+본편에는 같은 ID의 이야기와 탐구를 둔다. 종전 전장 저장과 기록은 유지하고 완독 뒤 [가상 재현](docs/history-group27.md)에서 다시 지휘할 수 있다.
+
 ## 4단계 10~14편에서 보존한 27전
 
 - [이세민](docs/lishimin.md) `yanmen`, `openGates`, `gaozhi`, `zhezhi`, `huanyuan`, `niukou`, `wulong`, `rainNight`, `xuanwuGate`. 안문에서 제안한 계책, 병중에 맡긴 지휘, 항복과 교섭, 현무문 밖 수비를 구별한다.

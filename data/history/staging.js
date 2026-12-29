@@ -1,4 +1,5 @@
 // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
+import { twentySeventhEvents } from './group27.js';
 const staging = {
   napoleon:{
     'snowFort':['young','smile'],
@@ -2954,6 +2955,18 @@ const staging = {
   jaume:{monzon:['young','normal'],gonio:['young','normal'],lizana:['young','resolve'],albarracin:['young','resolve'],sword:['young','normal'],ahones:['young','resolve'],huesca:['young','smile'],countess:['young','normal'],albelda:['young','resolve'],linyola:['young','resolve'],balaguer:['young','resolve'],supper:['young','smile'],lantern:['young','normal'],santaponsa:['young','resolve'],portopi:['young','resolve'],stars:['young','normal'],trench:['young','normal'],mallorca:['young','resolve'],empty:['young','normal'],inca:['young','resolve'],arta:['young','resolve'],fires:['adult','smile'],snow:['adult','resolve'],bandage:['adult','normal'],burriana:['adult','resolve'],moncada:['adult','resolve'],museros:['adult','resolve'],swallow:['adult','smile'],vow:['adult','normal'],figs:['adult','smile'],russafa:['adult','resolve'],torches:['adult','smile'],boatella:['adult','resolve'],banner:['adult','normal'],queen:['adult','normal'],xativa:['adult','resolve'],biar:['adult','resolve'],rugat:['adult','resolve'],soldWheat:['adult','normal'],alcala:['adult','resolve'],nightRoad:['elder','normal'],murcia:['elder','resolve'],brigola:['elder','resolve'],returned:['elder','normal'],lyon:['elder','smile'],calabuig:['elder','resolve'],lastSword:['elder','normal'],todayDay:['elder','normal']},
   sinrip:{ep137gw:['adult','resolve'],ep137x0:['adult','resolve'],ep137js:['adult','smile'],ep137x2:['adult','resolve']},
 };
+
+// 실제 생년과 해당 사건의 연도를 함께 아는 장면에서만 연령대별 초상을 고른다.
+const birthYears={nobunaga:1534,washington:1732,liubei:161,wellington:1769,richard:1157};
+for(const [book,entries] of Object.entries(twentySeventhEvents)){
+  const poses=staging[book]??={};
+  for(const [id,[year]] of Object.entries(entries)){
+    if(!year)continue;
+    const age=year-birthYears[book];
+    poses[id]=[age<30?'young':age<55?'adult':'elder',
+      /Wedding|marriage|homeAgain|peachGarden|assassinTable|kingHanzhong|crownDay/i.test(id)?'smile':'normal'];
+  }
+}
 
 export function stageLines(hero,step,lines) {
   const row=staging[hero]?.[step.replace(/Story$/,'')];

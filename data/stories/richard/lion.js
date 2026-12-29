@@ -126,6 +126,7 @@ export const saucyCastle = [
       { text: '“한 살배기 내 딸이 참 예쁘지 않으냐!”', reply: [adapted('marshalW', '따님이 벌써 저렇게 크셨군요. 필리프 왕이 청혼하러 오겠습니다. 사다리를 들고요.')] },
     ],
   }),
+  adapted(null, '센강을 오르는 배가 성 아래에서 천천히 방향을 틀었다. 물길은 성을 돌아야 했고 성에서는 그 움직임이 훤히 보였다.'),
 ];
 
 export const bertranForgiven = [
@@ -139,7 +140,7 @@ export const bertranForgiven = [
       { text: '“살아서 햇빛을 보아라.”', reply: [adapted('basileP', '나는 살려 달라고 한 적이 없소.')] },
     ],
   }),
-  N(null, '왕은 그를 풀어 주고 백 실링을 주어 보내라고 명했다. 그러나 왕이 눈을 감은 뒤, 메르카디에는 몰래 그를 다시 붙잡아 죽였다.'),
+  N(null, '한 전승에 따르면 왕은 그에게 백 실링을 주고 풀어 주라고 했다. 왕이 죽은 뒤 메르카디에가 그를 다시 붙잡아 죽였다고 한다. 쇠뇌수의 이름과 뒷일은 기록마다 차이가 있다.'),
 ];
 
 export const lionEnd = [

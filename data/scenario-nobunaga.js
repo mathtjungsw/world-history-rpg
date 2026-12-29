@@ -1,3 +1,5 @@
+import { mission, prepareMissions } from './campaigns/group27-missions.js';
+import { adapted } from './stories/lines.js';
 import { at } from './battles/army.js';
 import { anegawa, hachiso, ikedaCastle, kanegasaki, kasugai, mitsukuri, noda, okawachi, shoryuji, tezutsu } from './battles/nobunaga/capital.js';
 import { akatsuka, dohora, inabayama, ino, jushijo, kaizu, moribe, muraki, okehazama, oura, sarubami, ukino, umegatsubo } from './battles/nobunaga/early.js';
@@ -23,6 +25,11 @@ export const steps = [
   { id: 'ino', name: '이노, 큰 소리 한 번', battle: at(ino, 12, 11.25) },
   { id: 'ukino', name: '우키노의 두 명인', battle: at(ukino, 14, 14.75, 'murai shibata sakumaM sakumaN sassa moriY maeda ikeda otaG kawajiri') },
   { id: 'sickBrother', name: '문병 온 아우', lines: sickBrother },
+  ...mission('nbIwa','이와쿠라의 두 겹 울타리','ukino','fort','strike','이세노카미 집안','이와쿠라 수비대',[
+    adapted(null,'우키노에서 밀려난 오다 일문의 또 한 갈래가 이와쿠라 성을 지켰다. 성 밖의 집들이 불타고 빈터에 말뚝이 올라갔다.',{scene:'owariPlain'}),
+    adapted('shibata','저기까지 울타리를 세우면 이쪽에서도 성이 안 보입니다.'),
+    adapted('nobunaga','그러니 그 앞에 또 한 줄이다. 밤에 들어갈 구멍이 없는지 나도 걸어 보겠다.'),
+  ],'울타리 앞을 지키는 이와쿠라 수비대를 밀어내라.'),
   { id: 'mantisAxe', name: '사마귀의 앞발', lines: mantisAxe },
   { id: 'snakePond', name: '뱀 못', lines: snakePond },
   { id: 'fiftyYears', name: '인생 오십 년', lines: fiftyYears },
@@ -30,10 +37,25 @@ export const steps = [
   { id: 'leftSword', name: '요시모토의 칼', lines: leftSword },
   { id: 'umegatsubo', name: '우메가쓰보의 활솜씨', battle: at(umegatsubo, 21, 24.75, 'shibata sakumaN niwa hashiba sassa murai moriY ikeda otaG iwamuro kawajiri') },
   { id: 'moribe', name: '모리베에 내린 비', battle: at(moribe, 24, 20) },
+  ...mission('nbDawn','해 뜰 무렵의 주시조','jushijo','plain','hold','사이토군','이노구치 선봉',[
+    adapted(null,'모리베에서 싸운 뒤 노부나가는 스노마타에 진을 쳤다. 5월 23일 아침, 이노구치를 나온 군대가 주시조 마을에 늘어섰다.',{scene:'owariPlain'}),
+    adapted('ikeda','마을에 먼저 들어간 자들이 논두렁을 뛰어옵니다. 뒤에서 얼마나 따라오는지 모르겠습니다.'),
+    adapted('nobunaga','돌아오는 사람들 길부터 비워라. 달려오던 기세 그대로 아군을 덮치겠다.'),
+  ],'물러난 아시가루가 대열을 갖출 때까지 버텨라.'),
   { id: 'jushijo', name: '주시조의 밤', battle: at(jushijo, 25, 25) },
+  ...mission('nbOguchi','오구치 성의 바깥 울타리','jushijo','fort','strike','이누야마 측','오구치 경비대',[
+    adapted(null,'미노를 오가는 길에 자기 땅인 오와리에서도 길이 막혔다. 사촌 노부키요의 이누야마를 지키는 오구치 성이었다.',{scene:'odaSiege'}),
+    adapted('nobunaga','시동들이 울타리를 향해 달려간다. 내 말에 손 올려 키를 재던 놈도 있구나.'),
+    adapted('nobunaga','그 뒤를 따라라. 안으로 들어가 흩어지면 데리고 나올 수 없다.'),
+  ],'바깥 울타리를 지키는 병사들을 물리쳐라.'),
   { id: 'wrongHill', name: '산꼭대기로 이사 가자', lines: wrongHill },
   { id: 'sarubami', name: '사루바미의 물길', battle: at(sarubami, 27, 31.75) },
   { id: 'dohora', name: '도보라에 던진 횃불', battle: at(dohora, 31, 30.75) },
+  ...mission('nbKajita','가지타에서 돌아가는 들판','dohora','plain','hold','사이토군','미노 추격대',[
+    adapted(null,'도보라 성을 빼앗은 이튿날, 세키와 이노구치 두 곳에서 사이토군이 나왔다. 다친 병사를 옮기려면 숨을 곳 없는 들판을 가로질러야 했다.',{scene:'odaCamp'}),
+    adapted('otaG','붕대를 감던 손이 떨립니다. 병사들한테는 활을 오래 당겨서 그렇다고 해 뒀습니다.'),
+    adapted('nobunaga','자네가 이 말에 타라. 저들이 우리가 달려 나올 줄 알도록 두어 번만 몰아 보게.'),
+  ],'부상자들이 멀어질 때까지 추격대를 붙들어라.'),
   { id: 'inabayama', name: '이나바산이 기후가 되다', battle: at(inabayama, 33, 35.5, 'inaba murai niwa sassa ikeda otaG shibata sakumaN hashiba moriY') },
   { id: 'gifuSeal', name: '기후와 네 글자 도장', lines: gifuSeal },
   { id: 'wanderingShogun', name: '떠도는 장군', lines: wanderingShogun },
@@ -50,16 +72,46 @@ export const steps = [
   { id: 'kanegasaki', name: '가네가사키에 남은 사람', battle: at(kanegasaki, 45, 44.25) },
   { id: 'twoBullets', name: '지구사 고개의 두 발', lines: twoBullets },
   { id: 'hachiso', name: '오다니 앞의 뒷막이', battle: at(hachiso, 45, 44.5) },
+  ...mission('nbYoko','요코야마의 네 길','anegawa','fort','hold','아자이군','요코야마 수비대',[
+    adapted(null,'하치소산에서 후군이 빠져나오자 노부나가는 방향을 틀었다. 오다니로 가는 길목에 요코야마 성이 버티고 있었다. 도쿠가와 이에야스도 진에 도착했다.',{scene:'odaSiege'}),
+    adapted('ieyasu','이쪽에서 불을 피우면 저쪽 산에서도 셀 수 있겠습니다.'),
+    adapted('nobunaga','세어 보라지. 성 밖에 원군이 오면 우리도 여기서 그 불을 셀 거요.'),
+  ],'요코야마 성을 에워싼 대열을 지켜라.'),
   { id: 'anegawa', name: '아네가와의 새벽', battle: at(anegawa, 45, 48.5, 'kyusaku hanbei inaba hashiba niwa ikeda tadatsugu sakaiU murai shibata') },
   { id: 'redRiver', name: '아네가와의 저녁', lines: redRiver },
+  ...mission('nbSawa','사와야마를 두른 말뚝','noda','gorge','hold','아자이군','이소노의 수비대',[
+    adapted(null,'아네가와에서 이겨 요코야마를 얻었다. 그 남쪽의 사와야마 성은 아자이의 장수 이소노가 여전히 지키고 있었다.',{scene:'odaCamp'}),
+    adapted('niwa','돌아보니 저 성도 길이 넷입니다. 하나를 막으면 셋으로 드나들 겁니다.'),
+    adapted('nobunaga','그러니 이 산을 얼마 만에 내려갈지는 자네한테도 장담할 수 없구나.'),
+  ],'보루 사이로 적이 빠져나가지 못하도록 포위망을 지켜라.'),
   { id: 'noda', name: '노다와 후쿠시마', battle: at(noda, 48, 50.5, 'murai hanbei shibata hashiba sassa ikeda sakumaN niwa takigawa moriY') },
   { id: 'kasugai', name: '가스가이 둑의 창', battle: at(kasugai, 51, 51.25) },
   { id: 'hieiPromise', name: '히에이산에 건넨 말', lines: hieiPromise },
   { id: 'otaguchi', name: '오타구치의 외길', battle: at(otaguchi, 51, 50.75, 'murai hanbei niwa ikeda inaba takigawa kawajiri hachiya otaG') },
   { id: 'shimura', name: '시무라 성', battle: at(shimura, 51, 53.5, 'niwa murai hanbei akechi sassa shibata hashiba takigawa inaba otaG') },
+  ...mission('nbKan','가네가모리의 닫힌 들','shimura','plain','hold','오미 잇코군','가네가모리 수비대',[
+    adapted(null,'시무라가 무너지자 이웃 고을 오가와는 인질을 보냈다. 가네가모리에는 아직 무장한 사람들이 남아 있었다. 노부나가는 주변 논을 베라고 명했다.',{scene:'odaTent'}),
+    adapted('sakumaN','아직 이삭이 여물지도 않았습니다. 말에게 먹일 겁니까?'),
+    adapted('nobunaga','못 먹게 하려는 것이다. 저 사람들이 겨울에 뭘 먹고 사느냐는 질문이겠지.'),
+  ],'가네가모리로 드나드는 길을 막고 포위를 유지하라.'),
   { id: 'hieiFlames', name: '히에이산의 불', lines: hieiFlames },
+  ...mission('nbTora','맏아들이 처음 입은 갑옷','ozuku','gorge','strike','아자이군','오다니 산기슭 수비대',[
+    adapted(null,'1572년 여름, 노부나가의 맏아들 노부타다가 처음 갑옷을 갖춰 입고 함께 출진했다. 부자는 오다니를 마주 보는 두 산으로 군사를 올렸다.',{scene:'odaTent'}),
+    adapted('nobunaga','처음 갑옷을 입은 날엔 한 발을 떼기도 힘들었는데 내 아들은 내 앞을 걷는구나.'),
+    adapted('nobunaga','그렇다고 산 위까지 홀로 보내진 않겠다. 내 깃발이 보이는 데까지 붙어라.'),
+  ],'오다니 성의 물가로 가는 산기슭을 확보하라.'),
+  ...mission('nbOzu','작은 깃발이 사라지는 산','ozuku','grove','hold','아사쿠라군','에치젠 선봉',[
+    adapted(null,'아자이의 구원 요청을 받은 아사쿠라 요시카게가 나타났다. 오즈쿠의 높은 곳에 원군이 자리 잡았다. 이때 노부나가는 아시가루를 조금씩 내보냈다.',{scene:'odaTent'}),
+    adapted('nobunaga','저 나뭇가지 아래로 한 명이 지나갔다. 깃발을 숨기고 가도 저기는 흔들리는구나.'),
+    adapted('nobunaga','해가 지면 저 친구들이 돌아올 길도 찾아 둬야지. 저 아래까지 버텨라.'),
+  ],'아군 정찰대가 돌아올 길을 지켜라.'),
   { id: 'shingenWill', name: '신겐이 남긴 말', lines: shingenWill },
   { id: 'makishima', name: '우지강을 건너 마키시마로', battle: at(makishima, 53, 53, 'akechi hosokawa sakumaN gamo hachiya hashiba araki murai niwa shibata') },
+  ...mission('nbTakashima','호수와 육지에서 동시에','makishima','fort','hold','다카시마 수비군','다나카 수비대',[
+    adapted(null,'요시아키가 교토를 떠났다. 노부나가는 비와호에 띄운 큰 배를 타고 다카시마로 향했다. 호숫가에는 기도와 다나카 두 성이 있었다.',{scene:'ironShips'}),
+    adapted('nobunaga','기슭의 깃발이 먼저 움직였다. 육지에서 두 곳에 붙었구나.'),
+    adapted('nobunaga','배는 이대로 더 가까이 대라. 말 탄 자들이 어디서 내릴지도 보일 만큼.'),
+  ],'육지에서 두 성을 압박하는 대열을 지켜라.'),
   { id: 'ozuku', name: '오즈쿠의 비바람', battle: at(ozuku, 55, 59) },
   { id: 'tonezaka', name: '도네 고개의 추격', battle: at(tonezaka, 59, 62.75) },
   { id: 'odani', name: '오다니, 가운데 성곽', battle: at(odani, 63, 62, 'hanbei murai niwa otaG gamo kyusaku shibata kawajiri hachiya inaba') },
@@ -77,6 +129,11 @@ export const steps = [
   { id: 'echizenHills', name: '에치젠의 산', lines: echizenHills },
   { id: 'azuchiStones', name: '뱀돌과 일곱 층 천수각', lines: azuchiStones },
   { id: 'tennoji', name: '덴노지로 간 홑옷의 백 기', battle: at(tennoji, 71, 72.75) },
+  ...mission('nbOsaka','덴노지의 두 번째 출격','tennoji','plain','pair','혼간지군','오사카 방면 수비대',[
+    adapted(null,'덴노지에 갇혔던 사람들은 원군과 만났다. 그러나 혼간지군이 아직 진을 풀지 않아 다친 노부나가를 두고 다시 싸울지 논의가 벌어졌다.',{scene:'odaCamp'}),
+    adapted('akechi','아까는 저희가 밖으로 나갈 수 없었습니다. 지금은 주군께서 걸으실 수 없지 않습니까.'),
+    adapted('nobunaga','여기서 더 가까이 올 때까지 기다릴 텐가. 부축은 말에 오를 때까지만 해라.'),
+  ],'두 줄로 나아가 오사카 쪽의 수비대와 선봉대를 밀어내라.'),
   { id: 'neneLetter', name: '대머리 쥐의 아내에게', lines: neneLetter },
   { id: 'saika', name: '사이카강의 철포', battle: at(saika, 74, 75.25, 'hosokawa hanbei niwa hashiba akechi takigawa araki murai sakumaN gamo') },
   { id: 'burnedBoats', name: '불탄 배와 시기산', lines: burnedBoats },
@@ -99,3 +156,4 @@ export const steps = [
   { id: 'honnoji', name: '혼노지', battle: at(honnoji, 80, 75, 'hariami yashiro ogura moriB ban takahashi yasuke yuasa') },
   { id: 'embers', name: '재 속에 남은 것', lines: embers },
 ];
+prepareMissions(steps);

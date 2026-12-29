@@ -1,3 +1,5 @@
+import { mission, prepareMissions } from './campaigns/group27-missions.js';
+import { adapted } from './stories/lines.js';
 import { at } from './battles/army.js';
 import { garris, orthez, tarbes, toulouseCalvinet, toulouseSypiere, vic } from './battles/wellington/france.js';
 import { ahmednuggur, argaum, assaye, assayeFord, boxtel, conagull, gawilghur, geldermalsen, kioge, longMarch, malavelly, malpurda, seringapatam, sultanpetDay, sultanpetNight } from './battles/wellington/india.js';
@@ -49,12 +51,20 @@ export const steps = [
   { id: 'cintra', name: '신트라의 종이', lines: cintra },
   { id: 'mooreNews', name: '라코루냐의 소식', lines: mooreNews },
   { id: 'backToLisbon', name: '다시 리스본으로', lines: backToLisbon },
+  ...mission('welVouga','해 뜰 때 도착한 보병','grijo','grove','hold','프랑스 전위대','프랑세스키의 후위',[
+    adapted(null,'북쪽 포르투를 되찾으려면 프랑세스키의 기병부터 떼어 내야 했다. 밤새 보병과 포가 보가강 건너 좁은 길을 기어올랐다.',{scene:'torresHills'}),
+    adapted('wellington','내가 보병과 함께 갈 테니 동이 틀 때까지는 기병이 버텨 줘야겠군.'),
+  ],'포가 고갯길을 빠져나올 때까지 버텨라.'),
   { id: 'grijo', name: '그리조의 소나무 언덕', battle: at(grijo, 30, 30.75) },
   { id: 'douro', name: '도루강의 포도주 거룻배', battle: at(douro, 32, 32.75, 'watersJ amarantePrior sherbrooke murrayG stewartW hill cotton guthrie langwerth') },
   { id: 'misarella', name: '비 내리는 산길의 술트', battle: at(misarella, 34, 34.75, 'wellington murrayG silveira hill guthrie cotton stewartW langwerth') },
   { id: 'torchReview', name: '횃불의 열병식', lines: torchReview },
   { id: 'salinas', name: '살리나스의 탑', battle: at(salinas, 36, 34.25) },
   { id: 'medellinNight', name: '메데인 언덕의 밤', battle: at(medellinNight, 38, 33.5) },
+  ...mission('welDawn','다시 올라오는 루팽','talavera','gorge','hold','프랑스군','루팽의 전열',[
+    adapted(null,'메데인 언덕의 첫날 밤은 끝났지만 군사들은 잠을 이루지 못했다. 하늘이 밝아 오자 어제와 같은 쪽에서 대포 소리가 났다.',{scene:'battleNight'}),
+    adapted('wellington','어둠 속에선 적인지 몰라 고삐를 붙잡힐 뻔했지. 오늘은 저들 눈에도 우리가 잘 보일 게야.'),
+  ],'언덕을 오르는 루팽의 보병을 막아라.'),
   { id: 'talavera', name: '탈라베라의 불볕', battle: at(talavera, 38, 34.5, 'hill ponsonbyF donkin guthrie fletcherR campbellA mackenzieJ langwerth cotton cuesta') },
   { id: 'peerName', name: '웰링턴이라는 이름', lines: peerName },
   { id: 'secretLines', name: '아무도 모르는 방어선', lines: secretLines },
@@ -66,12 +76,24 @@ export const steps = [
   { id: 'redinha', name: '헤지냐의 긴 벌판', battle: at(redinha, 46, 47.25, 'picton cole beckwith murrayG guthrie napierW rossH elderG pack anson') },
   { id: 'cazalNova', name: '카잘노부의 안개', battle: at(cazalNova, 48, 48.5, 'napierG kincaid colborne rossH wellington napierW elderG picton guthrie') },
   { id: 'fozArouce', name: '해 질 녘의 포스 드 아로스', battle: at(fozArouce, 49, 51) },
+  ...mission('welGuarda','구아르다에서 갈라진 길','fozArouce','plain','strike','프랑스 후위','길목의 엄호대',[
+    adapted(null,'먹을 것이 모자라 뒤에 남겨 둔 사단들이 다시 따라붙었다. 로아종의 군대가 높은 구아르다를 차지한 채 버티고 있었다.',{scene:'stormPlain'}),
+    adapted('wellington','우리가 몇인지 고개 너머에선 모를 걸세. 세 길에서 한꺼번에 모습을 보이자고.'),
+  ],'프랑스군의 후퇴를 엄호하는 부대를 몰아내라.'),
   { id: 'sabugal', name: '사부갈의 짙은 안개', battle: at(sabugal, 51, 51.5) },
   { id: 'fuentesVillage', name: '푸엔테스 데 오뇨로의 골목', battle: at(fuentesVillage, 51, 51, 'picton spencerB guthrie rossH williamsW pakenham cameronP mackinnon beckwith') },
   { id: 'fuentesPlain', name: '벌판을 건너는 네모난 방진', battle: at(fuentesPlain, 54, 48.25, 'ramsayN beckwith kincaid arentsschildt colborne guthrie houstonW cotton napierG rossH') },
   { id: 'fuentesChurch', name: '교회 앞의 코노트 연대', battle: at(fuentesChurch, 54, 53.5, 'picton spencerB guthrie dickson wallaceA grattan cadogan cameronP craufurd') },
   { id: 'almeidaEscape', name: '빠져나간 알메이다', lines: almeidaEscape },
   { id: 'downVictory', name: '이긴 싸움이라고 쓰게', lines: downVictory },
+  ...mission('welCristobal','바위에 닿은 삽날','fozArouce','fort','hold','바다호스 수비대','산크리스토발 수비대',[
+    adapted(null,'알부에라에서 물러난 프랑스군이 다시 모이기 전에 바다호스를 빼앗아야 한다. 강 건너 요새의 돌벽이 포탄에 무너져 내렸다.',{scene:'battleNight'}),
+    adapted('wellington','저 돌무더기가 사다리 한 칸쯤은 대신해 주겠지. 돌을 치우는 소리가 들리거든 곧장 알려 주게.'),
+  ],'공격대가 물러날 수 있게 참호를 지켜라.'),
+  ...mission('welSecond','아직 빛이 남았을 때','fozArouce','fort','hold','바다호스 수비대','보루의 수비대',[
+    adapted(null,'지난번에는 자정에야 성 밑에 닿았다. 그사이 수비대는 해자의 돌을 치워 버렸다. 이번엔 어둠이 내리자마자 공격할 참이다.',{scene:'badajozMorning'}),
+    adapted('wellington','사다리가 벽에 닿는지부터 봐야겠어. 벽 위 친구들도 우리만큼 그걸 궁금해하겠지만.'),
+  ],'사다리를 세우는 동안 보루의 반격을 견뎌라.'),
   { id: 'elBodon', name: '엘보돈의 여섯 마일', battle: at(elBodon, 56, 57.75) },
   { id: 'aldea', name: '알데아 다 폰테의 두 번 빼앗긴 마을', battle: at(aldea, 57, 56.75, 'cole wellington rossH guthrie murrayG slade ponsonbyF picton') },
   { id: 'winterGuns', name: '숨겨 온 대포', lines: winterGuns },
@@ -83,6 +105,10 @@ export const steps = [
   { id: 'badajozBreach', name: '칼날이 박힌 돌파구', battle: at(badajozBreach, 62, 54.5, 'harrySmith fletcherR mcgrigor dickson rossH kincaid pakenham gurwood elderG colborne') },
   { id: 'sanVicente', name: '산비센테의 나팔 소리', battle: at(sanVicente, 62, 63.5) },
   { id: 'badajozTears', name: '바다호스의 아침', lines: badajozTears },
+  ...mission('welCayetano','보우스의 두 번째 걸음','salamancaForts','fort','hold','살라망카 수비대','산카예타노 수비대',[
+    adapted(null,'살라망카의 수도원들이 요새로 바뀌었다. 구원군이 성 밖까지 온 사이 공격을 서두르자는 목소리가 높았다.',{scene:'officeCandle'}),
+    adapted('wellington','저 구멍이 정말 사람이 들어갈 만한지, 저녁 빛에 한 번 더 보게.'),
+  ],'성벽 밑까지 진출한 경보병이 고립되지 않도록 버텨라.'),
   { id: 'salamancaForts', name: '살라망카의 수도원 요새', battle: at(salamancaForts, 62, 62.75, 'dickson mcgrigor bock picton burgoyneJF pack alava cole cotton') },
   { id: 'castrejon', name: '카스트레혼의 먼지 속', battle: at(castrejon, 63, 57.5, 'rossH ponsonbyF alava arentsschildt beresford altenV cole anson mcgrigor') },
   { id: 'castrillo', name: '카스트리요의 강가', battle: at(castrillo, 64, 60, 'wellington inglis cotton mcgrigor arentsschildt ponsonbyF rossH anson') },
@@ -91,11 +117,23 @@ export const steps = [
   { id: 'salamancaLeMarchant', name: '르마르샹의 중기병', battle: at(salamancaLeMarchant, 65, 59.75, 'leith rossH fitzroy mcgrigor ponsonby anson ponsonbyF pringleW') },
   { id: 'salamancaArapil', name: '큰 아라필의 저녁', battle: at(salamancaArapil, 66, 68.5, 'pack dickson rossH mcgrigor colborne clinton inglis beresford spryW alava') },
   { id: 'garcia', name: '부서진 방진', battle: at(garcia, 72, 75.75, 'anson arentsschildt wellington rossH mcgrigor cotton ponsonbyF vivian') },
+  ...mission('welRozas','열한 시의 나팔','retiro','plain','strike','마드리드 방어군','라스로사스 앞 엄호대',[
+    adapted(null,'마드리드 쪽에서 올라오던 기병이 라스로사스 근처에 모습을 보였다. 포르투갈 기병 뒤로 독일 용기병이 말머리를 돌렸다.',{scene:'stormPlain'}),
+    adapted('wellington','길이 열려도 끝없이 쫓아갈 순 없어. 나팔 소리를 놓치지 말게.'),
+  ],'아침 길을 막은 프랑스 엄호대를 밀어내라.'),
   { id: 'majadahonda', name: '마하다온다의 세 문', battle: at(majadahonda, 74, 74.5, 'bock ponsonby anson cotton mcgrigor dickson wellington') },
   { id: 'madridEntry', name: '월계수의 마드리드', lines: madridEntry },
   { id: 'retiro', name: '마드리드의 레티로', battle: at(retiro, 74, 79.5, 'alava houstonW burgoyneJF mcgrigor fitzroy pakenham dickson grattan') },
   { id: 'sanMiguel', name: '산미겔의 뒷문', battle: at(sanMiguel, 77, 75.5, 'pack macara dickson wellington alava burgoyneJF jonesJ mcgrigor') },
+  ...mission('welBurgosWall','벽에 기댄 사다리','burgos','fort','hold','부르고스 수비대','외벽 수비대',[
+    adapted(null,'산미겔 언덕에 서고 보니 정작 성을 깨뜨릴 대포가 모자랐다. 돌벽은 그대로인데 부대에 사다리가 돌았다.',{scene:'battleNight'}),
+    adapted('wellington','벽 앞의 빈터를 건너야 하네. 포가 조용해져도 성 안은 조용하지 않을 걸세.'),
+  ],'바깥 성벽에서 쏟아지는 사격을 버텨라.'),
   { id: 'burgos', name: '부르고스 성의 가을비', battle: at(burgos, 78, 79, 'dickson clinton alava pakenham jonesJ pack macara mcgrigor fitzroy') },
+  ...mission('welBurgosLast','산로만 성당 아래','retiro','fort','hold','부르고스 수비대','안쪽 방어선',[
+    adapted(null,'외벽 안쪽에도 벽이 있었다. 산로만 성당 밑으로 판 땅굴에 화약이 들어가는 동안 먼 길에서 적의 구원군이 다가왔다.',{scene:'rainRetreat'}),
+    adapted('wellington','오늘은 시계도 맞춰 두게. 한쪽이 먼저 뛰어나가면 남은 사람들은 연기밖에 보지 못해.'),
+  ],'성당 쪽 공격대가 돌아올 길을 지켜라.'),
   { id: 'ventaPozo', name: '벤타 델 포소의 두 대대', battle: at(ventaPozo, 79, 80.25, 'bock wellington mcgrigor pakenham anson ramsayN ponsonbyF arentsschildt') },
   { id: 'villamuriel', name: '비야무리엘의 여울', battle: at(villamuriel, 80, 80.75) },
   { id: 'sanMunoz', name: '산무뇨스의 도토리 숲', battle: at(sanMunoz, 81, 81, 'kincaid harrySmith rossH colborne vandeleur pagetE barnard wellington mcgrigor kempt') },
@@ -115,15 +153,23 @@ export const steps = [
   { id: 'littleRhune', name: '작은 라륀의 돌 보루', battle: at(littleRhune, 97, 95) },
   { id: 'nivelle', name: '니벨강의 보루 줄', battle: at(nivelle, 97, 98.25, 'cole barnard colborne pakenham mcgrigor inglis colville hill rossH lecor clinton fitzroy') },
   { id: 'sentHome', name: '돌려보낸 이만 명', lines: sentHome },
+  ...mission('welNive','니브강 양쪽의 발자국','bidassoa','river','pair','바욘 방어군','프랑스 전초대',[
+    adapted(null,'니벨강 북쪽은 비가 그칠 줄 몰랐다. 군사와 말에게 먹일 것을 구하려면 다시 니브강 건너로 진을 넓혀야 했다.',{scene:'pyreneesRidge'}),
+    adapted('wellington','한쪽에서 배다리를 놓을 동안 다른 쪽에서 총소리가 들리면 술트가 어느 쪽을 볼까?'),
+  ],'바욘 앞 전초대와 선봉대를 밀어내라.'),
   { id: 'barrouillet', name: '바루예, 시장의 집', battle: at(barrouillet, 99, 96.5, 'robinsonF hayA campbellA2 halkettC stopford mcgrigor wellington pringleW') },
   { id: 'saintPierreHill', name: '생피에르의 힐', battle: at(saintPierreHill, 100, 93.5, 'ashworth pringleW byng rossH wellington stewartW cameronJ lecor mcgrigor') },
+  ...mission('welNivePursuit','오후 두 시의 전진 명령','bidassoa','river','strike','프랑스 후위','니브강변의 후위대',[
+    adapted(null,'오전의 위기를 넘긴 힐에게 증원군이 닿았다. 건너온 웰링턴이 언덕에 섰을 때 강가에서는 아직 사격이 이어지고 있었다.',{scene:'rainRetreat'}),
+    adapted('wellington','힐이 길을 지켰으니 이제 내가 움직일 차례군. 강을 따라가되 양쪽에서 서로 볼 수 있게 하게.'),
+  ],'강변으로 물러나는 후위대를 밀어내라.'),
   { id: 'garris', name: '어둡기 전의 가리스 언덕', battle: at(garris, 101, 101.75, 'hill morillo lecor rossH mcgrigor stewartW byng barnes fitzroy') },
   { id: 'orthez', name: '오르테즈의 늪', battle: at(orthez, 105, 103.75, 'colborne cole hill barnes rossH vivian rossR beresford napierW inglis mcgrigor fitzroy') },
   { id: 'vic', name: '비크드비고르의 포도밭', battle: at(vic, 107, 102.75) },
   { id: 'tarbes', name: '타르브 언덕의 초록 군복', battle: at(tarbes, 107, 110.75, 'kincaid harrySmith hill mcgrigor kempt altenC clinton rossH napierW') },
   { id: 'toulouseCalvinet', name: '칼비네 언덕의 움푹한 길', battle: at(toulouseCalvinet, 107, 108.25, 'altenC mendizabal dickson mcgrigor morillo picton ponsonby rossH') },
   { id: 'toulouseSypiere', name: '툴루즈의 시피에르 능선', battle: at(toulouseSypiere, 109, 104.5) },
-  { id: 'whiteCockade', name: '나흘 늦은 소식', lines: whiteCockade },
+  { id: 'whiteCockade', name: '전투 이틀 뒤에 온 소식', lines: whiteCockade },
   { id: 'comradesPart', name: '흩어지는 군대', lines: comradesPart },
   { id: 'viennaCongress', name: '빈의 편지', lines: viennaCongress },
   { id: 'richmondBall', name: '리치먼드 무도회', lines: richmondBall },
@@ -144,3 +190,19 @@ export const steps = [
   { id: 'walmerChildren', name: '월머성의 아이들', lines: walmerChildren },
   { id: 'ironDuke', name: '나란히 잠든 두 사람', lines: ironDuke },
 ];
+
+prepareMissions(steps);
+
+// 가까운 시기의 출전 규모만 빌리고 지휘관이 다른 원정과 전사자의 자리를 구별한다.
+const columns={
+  welCristobal:'houstonW fletcherR dickson guthrie campbellA hill cole',
+  welSecond:'houstonW dickson fletcherR campbellA guthrie cole hill',
+  welRozas:'urban bock anson cotton mcgrigor ponsonby dickson',
+  welBurgosLast:'burgoyneJF dickson clinton alava jonesJ pack macara mcgrigor fitzroy',
+  welNivePursuit:'hill byng stewartW pringleW lecor clinton fitzroy mcgrigor pack',
+  welNive:'hopeJ hill beresford colborne barnard inglis lecor clinton fitzroy mcgrigor',
+};
+for(const {id,battle} of steps)if(columns[id]){
+  const {muster}=battle;
+  muster.choose=columns[id].split(' ').map(officer=>({officer,level:muster.level}));
+}

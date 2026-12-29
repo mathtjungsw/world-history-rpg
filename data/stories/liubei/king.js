@@ -93,6 +93,7 @@ export const kingHanzhong = [
   ask('단 위에서 남쪽을 보며',
     ['“어머니의 뽕나무가 생각나는구나.”', X('zhangfei', '형님, 수레 덮개는 이제 진짜요!')],
     ['“형주는 별일 없는가?”', X('zhugeliang', '운장이 번성을 에워쌌다 합니다. 소식이 너무 좋아 도리어 걱정입니다.')]),
+  adapted(null, '한중왕에게 올리는 첫 보고들이 단 아래에 쌓였다. 형주에서 보낸 글은 그 가운데 몇 장 되지 않았다.'),
 ];
 
 export const jingLost = [
@@ -113,6 +114,7 @@ export const featherCanopy = [
   ask('아들에게',
     ['뽕나무 이야기를 들려준다', X('liushan', '나무 밑에서 노는 게 더 재미있었겠습니다.'), X('liubei', '……그랬지. 그때는 운장도 익덕도 아직 만나지 않았지만.')],
     ['“무거워서 그렇다.”', X('zhugeliang', '폐하, 함께 들겠습니다.')]),
+  adapted(null, '아들이 나간 뒤 유비는 관을 벗어 두었다. 빈자리 양옆으로 구슬이 한참을 흔들렸다.'),
 ];
 
 export const warnings = [

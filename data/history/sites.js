@@ -1,3 +1,4 @@
+import { twentySeventhEvents } from './group27.js';
 import { murongkeSites } from './group-murongke.js';
 import { ancientSites } from './sites-ancient.js';
 import { europeSites } from './sites-europe.js';
@@ -2665,6 +2666,15 @@ const eighthSites={
 };
 
 export const sites = { ...murongkeSites, ...ghoridSites, ...sonnialiSites, ...svyatoslavSites, ...charlesboldSites, ...jagielloSites, ...askiaSites, ...jaumeSites, ...group32Sites, ...twentySixthSites, ...twentyFifthSites, ...twentyFourthSites, ...twentyThirdSites, ...twentySecondSites, ...twentyFirstSites, ...twentiethSites, ...nineteenthSites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
+
+// 시점 자료의 사건명과 옛 검색어를 함께 살린다. 역사 퀴즈의 답과 결말은 검색어에 넣지 않는다.
+for(const [book,entries] of Object.entries(twentySeventhEvents)){
+  for(const [step,history] of Object.entries(entries)){
+    const key=book+'/'+step, prior=sites[key];
+    if(!prior)sites[key]={name:history[2],aliases:[]};
+    else if(prior.history)sites[key]={...prior,history};
+  }
+}
 
 // 도입이 해당 임무와 같은 사건 자료를 쓰는 경우에만 위치를 공유한다.
 export function siteFor(book,step) {

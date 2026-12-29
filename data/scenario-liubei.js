@@ -1,3 +1,5 @@
+import { mission, prepareMissions } from './campaigns/group27-missions.js';
+import { adapted } from './stories/lines.js';
 import { at } from './battles/army.js';
 import { maanshan, rearguard, xiaoting, yiling } from './battles/liubei/fall.js';
 import { arrowRain, dingjun, guangshi, lujiao } from './battles/liubei/han.js';
@@ -15,12 +17,17 @@ export const steps = [
   { id: 'mulberry', name: '뽕나무 수레 덮개', lines: mulberry },
   { id: 'luzhiSchool', name: '노식의 글방', lines: luzhiSchool },
   { id: 'peachGarden', name: '복숭아밭의 세 사람', lines: peachGarden },
-  { id: 'daxing', name: '대흥산의 누런 두건', battle: at(daxing, 1, 1.25) },
+  { id: 'daxing', name: '추정을 따른 의병들', battle: at(daxing, 1, 1.25) },
   { id: 'deadField', name: '죽은 척 누운 들판', battle: at(deadField, 3, 1.5) },
   { id: 'inspector', name: '말뚝에 묶인 독우', lines: inspector },
   { id: 'danyangRoad', name: '단양 가는 길의 도적', battle: at(danyangRoad, 5, 3.25) },
   { id: 'gaotang', name: '고당을 잃던 날', battle: at(gaotang, 6, 3.75, 'zhangfei liuziping sunqian jianyong zouding') },
   { id: 'qizhou', name: '제 땅의 원소군', battle: at(qizhou, 7, 6) },
+  ...mission('lbPlain','굶주린 평원의 밤','qizhou','grove','hold','약탈 무리','약탈대',[
+    adapted(null,'평원의 창고에는 내어 줄 곡식이 많지 않았다. 고을 바깥에서 무리가 몰려오자 빗장을 닫으려는 이들과 가족을 기다리는 이들이 우물가에서 부딪쳤다.',{scene:'tuntian'}),
+    adapted('guanyu','형님, 성 밖에 아직 밭일 나간 사람들이 있습니다.'),
+    adapted('liubei','먼저 그들의 이름을 적어 다오. 마지막 한 사람을 어떻게 알아보겠느냐.'),
+  ],'고을 밖의 약탈을 막고 백성을 지키세요.'),
   { id: 'assassinTable', name: '자객의 밥상', lines: assassinTable },
   { id: 'duchang', name: '북해를 에워싼 황건', battle: at(duchang, 9, 7.5) },
   { id: 'tanEast', name: '도겸을 도우러 간 담현', battle: at(tanEast, 10, 9.25) },
@@ -48,17 +55,32 @@ export const steps = [
   { id: 'runanFlight', name: '조조가 남쪽으로 오다', battle: at(runanFlight, 36, 38.75, 'zhaoyun gongdu mizhu jianyong zhangfei chendao sunqian') },
   { id: 'thighFlesh', name: '넓적다리 살', lines: thighFlesh },
   { id: 'bowang', name: '박망파의 거짓 불', battle: at(bowang, 38, 39.5, 'chendao sunqian jianyong mizhu yiji guanyu zhangfei') },
+  ...mission('lbDian','박망의 좁은 길에 온 구원군','bowang','gorge','hold','조조군','이전의 구원대',[
+    adapted(null,'복병을 만나 어지러워진 조조군 뒤에 아직 흩어지지 않은 깃발이 보였다. 추격을 경계하던 이전이 남겨 둔 병력을 이끌고 내려왔다.',{scene:'autumnRoad'}),
+    adapted('zhaoyun','길 뒤쪽에서 먼지가 일어납니다. 저들은 앞 대열과 다르게 움직입니다.'),
+    adapted('liubei','우리가 매복할 자리가 있었으니 저들이 숨어 있을 자리도 있었겠지. 군사를 거둔다.'),
+  ],'이전의 지원군을 막아 퇴로를 지키세요.'),
   { id: 'diluLeap', name: '적로', lines: diluLeap },
   { id: 'waterMirror', name: '누운 용과 어린 봉황', lines: waterMirror },
   { id: 'threeVisits', name: '세 번 찾아간 초가', lines: threeVisits },
   { id: 'liubiaoGrave', name: '유표의 무덤', lines: liubiaoGrave },
   { id: 'tenLiADay', name: '하루 십여 리', lines: tenLiADay },
+  ...mission('lbChang','장판의 끊어진 수레 행렬','huarongChase','plain','hold','조조의 정예 기병','추격대',[
+    adapted(null,'사람과 수레가 뒤얽혀 하루에 십여 리밖에 가지 못했다. 갑옷을 벗을 새도 없이 달린 기병대가 당양의 장판에서 대열의 꼬리를 따라잡았다.',{scene:'peopleRoad'}),
+    adapted('jianyong','수레 옆으로 말을 돌릴 자리도 없습니다. 앞에 누가 있는지 보이십니까?'),
+    adapted('liubei','앞사람이 보이지 않는데 뒤에는 벌써 적기가 보이는구려.'),
+  ],'기병의 추격을 버티며 빠져나갈 틈을 찾으세요.'),
   { id: 'adou', name: '품에 안은 아두', battle: at(adou, 40, 36) },
   { id: 'zhangfeiBridge', name: '다리 위의 장비', battle: at(zhangfeiBridge, 41, 34, 'chendao mifang liufeng jianyong') },
   { id: 'leftBehind', name: '버리고 달아난 길', lines: leftBehind },
   { id: 'lusuMeets', name: '노숙이 내민 손', lines: lusuMeets },
   { id: 'redCliff', name: '적벽의 동남풍', battle: at(redCliff, 41, 40, 'huanggai guanyu zhangfei zhaoyun liuqi ganning lusu') },
   { id: 'huarongChase', name: '한발 늦은 화용도', battle: at(huarongChase, 42, 42, 'guanyu zhugeliang chendao liufeng mifang jianyong zhangfei zhaoyun') },
+  ...mission('lbJiang','강릉을 둘러싼 두 군대','huarongChase','fort','hold','조인의 수비군','성문 수비대',[
+    adapted(null,'조조가 물러간 자리에 조인의 군대가 남았다. 주유와 유비는 강릉을 에워싸고 북쪽 길로 오가는 구원병을 경계했다.',{scene:'riverHills'}),
+    adapted('jianyong','오나라 쪽에서 영채를 어디까지 뻗을 건지 물어왔습니다.'),
+    adapted('liubei','우리 깃발을 볼 수 있는 자리까지라고 답하시오. 포위하는 우리가 둘로 잘려서는 안 되오.'),
+  ],'강릉 바깥의 포위선을 지키세요.'),
   { id: 'wuling', name: '무릉의 금선', battle: at(wuling, 43, 42) },
   { id: 'lingling', name: '영릉의 유도', battle: at(lingling, 44, 41.5) },
   { id: 'brideWithBlades', name: '칼을 든 신방', lines: brideWithBlades },
@@ -77,6 +99,11 @@ export const steps = [
   { id: 'giveBackFields', name: '돌려준 밭', lines: giveBackFields },
   { id: 'guangshi', name: '광석의 열 부대', battle: at(guangshi, 58, 58.25) },
   { id: 'lujiao', name: '불타는 녹각', battle: at(lujiao, 60, 59.25, 'weiyan zhaoyun chendao zhangzhu liufeng gaoxiang huangzhong fazheng') },
+  ...mission('lbEast','동쪽 울타리의 장합','lujiao','grove','strike','위군','동쪽 방책 수비대',[
+    adapted(null,'울타리에 불이 번지자 하후연과 장합은 지킬 곳을 나누었다. 유비는 동쪽을 맡은 장합에게 공세를 집중했다.',{scene:'hanzhongRoad'}),
+    adapted('fazheng','저쪽이 얼마나 버티느냐에 따라 남쪽의 병사가 움직일 겁니다.'),
+    adapted('liubei','불빛이 닿지 않는 데까지 살펴보시오. 어느 쪽으로 뛰어오는지 보아야 하오.'),
+  ],'장합이 지키는 동쪽 방어선을 압박하세요.'),
   { id: 'dingjun', name: '정군산의 황충', battle: at(dingjun, 60, 58.25, 'weiyan chendao zhaoyun gaoxiang huangquan zhangzhu liufeng') },
   { id: 'arrowRain', name: '화살비 속의 한중', battle: at(arrowRain, 61, 60.25) },
   { id: 'kingHanzhong', name: '한중왕', lines: kingHanzhong },
@@ -88,8 +115,14 @@ export const steps = [
   { id: 'xiaoting', name: '효정의 여섯 달', battle: at(xiaoting, 63, 60.75, 'fengxi zhangnan furong chenshi zhaorong maliang shamoke xiangchong') },
   { id: 'yiling', name: '마흔 영채의 불', battle: at(yiling, 67, 62, 'xiangchong chenshi zhangnan maliang furong shamoke wuban fengxi zhaorong') },
   { id: 'maanshan', name: '마안산의 하룻밤', battle: at(maanshan, 67, 60, 'furong xiangchong chenshi maliang wuban zhaorong') },
+  ...mission('lbSlope','손환이 먼저 오른 산길','maanshan','gorge','hold','오군','길목을 막은 오군',[
+    adapted(null,'산 아래로 내려가는 길이 또 막혔다. 예전에 손권의 땅에서 보았던 손환이 먼저 요로를 끊었다. 길을 아는 군사들도 고개를 저었다.',{scene:'burningRoad'}),
+    adapted('liubei','저 산길을 끊은 이가 손환이라 했느냐. 내가 경구에서 보았을 때는 어린아이였는데.'),
+    adapted('liubei','가파른 비탈이라도 오른다. 멈추면 뒤에서 올라오는 사람까지 길을 잃는다.'),
+  ],'손환의 군대에 맞서 산길로 빠져나갈 시간을 버세요.'),
   { id: 'rearguard', name: '한나라 장군이 항복하겠느냐', battle: at(rearguard, 68, 62.5, 'chengji xiangchong chenshi zhaorong') },
   { id: 'huangquanLoyal', name: '황권의 처자', lines: huangquanLoyal },
   { id: 'baidiWill', name: '백제성의 부탁', lines: baidiWill },
   { id: 'mulberryShade', name: '뽕나무 그늘', lines: mulberryShade },
 ];
+prepareMissions(steps);

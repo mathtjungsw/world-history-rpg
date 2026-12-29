@@ -58,11 +58,6 @@ export const westOutcomes = {
     '네 원수는 카트르브라에서 웰링턴을 몰아내지 못했지만 연합군의 발을 묶었다.',
     '그동안 리니에서 나폴레옹과 싸우던 블뤼허는 웰링턴의 지원을 받지 못했다.', campaign
   ],
-  'wellington/genappe': [
-    '주나프에서 영국 근위기병이 언덕을 달려 내려가 아군을 뒤쫓던 프랑스 창기병을 밀어냈다.',
-    '쫓기던 기병들이 위기를 벗어나고 웰링턴의 본대는 워털루로 계속 물러날 수 있었다.',
-    ['영국 왕실기병박물관 · 주나프의 제1근위기병연대', 'https://householdcavalrymuseum.co.uk/blog/the-charge-of-the-1st-life-guards-at-genappe/']
-  ],
   'napoleon/hougoumont': [
     '제롬의 병사들은 우구몽 앞 숲을 차지했지만 숲을 벗어나자 농장 수비대의 사격에 막혔다.',
     '연합군의 시선을 끌려던 이 공격에 프랑스군은 오후 내내 병력을 쏟아부었다.', waterloo

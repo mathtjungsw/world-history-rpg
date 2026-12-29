@@ -71,6 +71,7 @@ export const bulletsWhistle = [
       { text: '“요새를 짓겠습니다.”', reply: [adapted('halfking', '저 풀밭에? 언덕에서 내려다보이는 저 물구덩이에?')] },
     ],
   }),
+  adapted(null, '총알 소리를 편지에 옮기던 청년은 손을 멈췄다. 편지를 받을 사람이 그 소리를 어떻게 상상할지 문득 궁금해졌다.'),
 ];
 
 export const candlelight = [

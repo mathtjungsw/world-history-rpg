@@ -211,7 +211,7 @@ export const salamancaForts = fight('살라망카의 수도원 요새', 'france'
   size: [5, 6], spots: [[1, 4], [2, 5], [2, 4], [1, 3], [1, 6]], choose: 'dickson burgoyneJF pack mcgrigor alava cole bock picton cotton',
   win: 'duchemin',
   turns: [
-    [1, [], O(null, '1812년 6월. 살라망카에 들어가니 프랑스군이 수도원 열셋을 헐어 만든 요새 셋이 있었다. 6월 23일 밤의 첫 공격에서 보우스 장군이 쓰러졌다.'), G('clinton')('붉게 달군 포탄을 지붕에 쏘아라. 목재가 산더미다.')],
+    [1, [], O(null, '1812년 6월 27일. 보우스 장군이 쓰러진 첫 공격에서 나흘이 지났다. 포탄을 새로 들여온 연합군은 수도원 자리에 세운 요새 셋을 다시 겨누었다.'), G('clinton')('붉게 달군 포탄을 지붕에 쏘아라. 목재가 산더미다.')],
     [5, [weaken(0.86, 'duchemin', 'musket-1', 'musket-2')], O(null, '6월 27일, 산비센테에 불이 붙었다. 세 시간을 주면 항복하겠다는 말에 웰링턴은 오 분을 주겠다고 했다.')],
   ],
 });

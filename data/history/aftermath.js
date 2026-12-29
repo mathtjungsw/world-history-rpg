@@ -1,3 +1,4 @@
+import { twentySeventhAftermath } from './group27.js';
 import { twentySixthAftermath } from './group26.js';
 import { twentyFifthAftermath } from './group25.js';
 import { twentyFourthAftermath } from './group24.js';
@@ -62,6 +63,7 @@ export const aftermath = {
   ...twentyFourthAftermath,
   ...twentyFifthAftermath,
   ...twentySixthAftermath,
+  ...twentySeventhAftermath,
 };
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.

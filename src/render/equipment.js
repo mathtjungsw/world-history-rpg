@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  nobunaga:'frontier', liubei:'frontier', richard:'frontier',
   lishimin:'frontier', saladin:'frontier', jeanne:'frontier', wanggeon:'frontier',
   genghis:'frontier', alexander:'frontier', caesar:'frontier', yiseonggye:'frontier', caocao:'frontier',
   liubang:'frontier', xiangyu:'frontier', hannibal:'frontier', yisunsin:'frontier',
@@ -81,6 +82,13 @@ function tradition(book,step,unit,own) {
 function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
+    if(['nobunaga','liubei','richard'].includes(book)){
+      if(type==='strategist')return 'commandShip';
+      if(type==='healer')return 'aidShip';
+      if(book==='nobunaga')return type==='atake'?'atake':'seki';
+      if(book==='liubei')return type==='nuseon'?'towerShip':'cutter';
+      return own?'galley':'cog';
+    }
     if(['hannibal','yisunsin','alexander','caesar'].includes(book)){
       if(type==='strategist')return 'commandShip';
       if(type==='healer')return 'aidShip';
@@ -125,6 +133,8 @@ function arm(book,step,u,group,own,hero) {
       if(u.corps==='javelin'||/투창/.test(u.name))return 'javelin';
       if(!own && /투석병|돌팔매/.test(u.name))return 'sling';
     }
+    if(book==='richard' && (/쇠뇌|석궁/.test(u.name)||['basileP','cadoc'].includes(officer)))return 'cross';
+    if(book==='liubei' && u.corps==='cross')return 'cross';
     if(book==='jeanne' && !hero && /쇠뇌|석궁/.test(u.name))return 'cross';
     if(book==='caocao' && !own && (u.corps==='cross'||(!hero && ['ye','hanshui'].includes(step))))return 'cross';
     if(book==='hannibal' && !own){
@@ -163,6 +173,7 @@ function arm(book,step,u,group,own,hero) {
     if(type==='spear' && ['peterI','charlesXII'].includes(book))return 'pike';
     return 'bayonet';
   }
+  if(book==='nobunaga' && type==='spear' && /장창/.test(u.name))return 'pike';
   if(book==='alexander' && own && type==='spear')return 'pike';
   if(book==='shaka' && (type==='infantry'||type==='spear'))return 'spear';
   if(book==='themistocles' && (type==='spear'||(own && type==='infantry')))return 'spear';
@@ -177,7 +188,9 @@ function arm(book,step,u,group,own,hero) {
 export function equipment(campaign,step,u,own){
   const hero=kits.get(u.officer);
   // 고정 동료와 상대 장수는 아직 개별 장비표가 없어도 같은 시대의 장비를 쓴다.
-  const companion=campaign==='saladin' && !own && u.officer==='richard' ||
+  const companion=campaign==='nobunaga' && own && ['hashiba','ieyasu'].includes(u.officer) ||
+    campaign==='liubei' && own && ['guanyu','zhugeliang'].includes(u.officer) ||
+    campaign==='saladin' && !own && u.officer==='richard' ||
     campaign==='wanggeon' && u.officer==='gyeonhwon' ||
     campaign==='alexander' && u.officer==='seleukos' ||
     campaign==='caesar' && !own && u.officer==='vercingetorix' ||
@@ -197,6 +210,11 @@ export function equipment(campaign,step,u,own){
   const nation=u.officer==='zieten'?'prussia':u.side;
   const napoleonic=lineBattles.has(book);
   const label=book==='xiangyu' && u.officer==='xiangyu' && weapon==='horse' ? '항우의 극' :
+    book==='richard' && weapon==='cog' ? '아크레로 가는 수송선' :
+    book==='richard' && weapon==='galley' ? '노를 젓는 갤리선' :
+    book==='nobunaga' && weapon==='musket' ? '화승식 철포' :
+    book==='liubei' && weapon==='cutter' ? '쾌선' :
+    book==='liubei' && weapon==='towerShip' ? '누선' :
     book==='jeanne' && !own && u.side==='england' && weapon==='bow' ? '잉글랜드 장궁' :
     book==='wanggeon' && weapon==='cutter' ? '쾌선' :
     book==='wanggeon' && weapon==='towerShip' ? '누선' :
@@ -207,9 +225,9 @@ export function equipment(campaign,step,u,own){
     group==='frontier' && u.type==='horsearcher' ? '말 위에서 쏘는 활' :
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   // 호표기 돌격과 랑가로스의 투창은 전용 병종이 정한 효과를 살린다.
-  const effect=book==='caocao' && u.corps==='tiger' ? 'rush' :
+  const effect=(book==='caocao'||book==='liubei') && u.corps==='tiger' ? 'rush' :
     book==='alexander' && u.corps==='javelin' ? 'thrust' : effects[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect,
-    ...(weapon==='cog' && {flagship:u.officer===book}),
+    ...(weapon==='cog' && {flagship:book==='richard'?u.officer==='bigShipEmir':u.officer===book}),
     ...(group==='frontier' && {chapter:step})};
 }

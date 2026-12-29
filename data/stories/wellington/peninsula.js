@@ -102,6 +102,7 @@ export const almeidaEscape = [
       { text: '“브르니에는 훌륭하군.”', reply: [adapted('fitzroy', '적인데도요?'), adapted('wellington', '제 할 일을 했네. 우리만 안 했고.')] },
     ],
   }),
+  adapted(null, '비어 버린 요새에서 보초가 설 곳과 서지 않았던 곳을 하나씩 지도에 표시했다.'),
 ];
 
 export const downVictory = [
@@ -114,6 +115,7 @@ export const downVictory = [
       { text: '“병원으로 가세.”', reply: [adapted(null, '다친 군사들 앞에서 웰링턴이 안타깝다고 하자 한 사람이 말했다. “각하께서 계셨으면 우리가 이렇게 많이 여기 있지 않을 겁니다.”')] },
     ],
   }),
+  adapted(null, '승전 소식을 적던 손이 멈췄다. 편지에 동봉할 사상자 명단은 아직 작성 중이었다.'),
 ];
 
 export const winterGuns = [
@@ -138,6 +140,7 @@ export const craufurdGrave = [
       { text: '(함께 물을 건넌다)', reply: [adapted('kincaid', '…차갑군요. 그분답습니다.')] },
     ],
   }),
+  adapted(null, '물가에서 건너편을 바라보면 그가 부하들을 재촉하던 목소리가 들리는 듯했다.'),
 ];
 
 export const badajozTears = [
@@ -151,6 +154,7 @@ export const badajozTears = [
       { text: '“부끄러운 밤이었네.”', reply: [adapted('harrySmith', '용감한 밤이기도 했습니다. 둘 다 같은 사람들이 했다는 것이 저는 무섭습니다.')] },
     ],
   }),
+  adapted(null, '성벽에 난 구멍을 지나 한 가족이 밖으로 걸어 나왔다. 병사들은 뒤늦게 길을 비켰다.'),
 ];
 
 export const parallelMarch = [
@@ -163,6 +167,7 @@ export const parallelMarch = [
       { text: '“자네부터 들게.”', reply: [adapted('alava', '저는 벌써 두 개를 먹었습니다. …왜 갑자기 일어나십니까?')] },
     ],
   }),
+  adapted(null, '망원경을 가져온 부관이 멀리 난 두 줄의 먼지를 가리켰다. 어느 쪽이 먼저 멎는지 지켜봐야 했다.'),
 ];
 
 export const madridEntry = [
@@ -200,6 +205,7 @@ export const vitoriaTreasure = [
       { text: '(둘둘 말린 그림들을 펴 본다)', reply: [adapted('fitzroy', '에스파냐 왕궁의 그림입니다. 돌려줄까요?'), adapted(null, '왕은 돌려받지 않고 선물로 주었다. 그 그림들은 지금도 런던의 그의 집에 걸려 있다.')] },
     ],
   }),
+  adapted(null, '길에는 상자를 부순 나뭇조각이 남았다. 멀어지는 적을 쫓으라는 나팔은 벌써 여러 번 울렸다.'),
 ];
 
 export const batons = [
@@ -235,9 +241,10 @@ export const whiteCockade = [
   adapted('ponsonbyF', '아닙니다. 나폴레옹이 물러났습니다!', {
     choices: [
       { text: '“뭐라고? 정말인가! 만세!”', reply: [adapted(null, '총사령관은 셔츠 바람으로 손가락을 튕기며 그 자리에서 한 바퀴 돌았다. 아무도 본 적 없는 모습이었다.')] },
-      { text: '“…언제 말인가?”', reply: [adapted('ponsonbyF', '엿새입니다. 툴루즈의 싸움보다 나흘 먼저였습니다.'), adapted(null, '방 안이 조용해졌다. 여드레 전이었다면, 그 언덕의 사람들은 살아 있을 터였다.')] },
+      { text: '“…언제 말인가?”', reply: [adapted('ponsonbyF', '엿새입니다. 툴루즈의 싸움보다 나흘 먼저였습니다.'), adapted(null, '방 안이 조용해졌다. 그 언덕에 두고 온 사람들 얼굴이 하나씩 떠올랐다.')] },
     ],
   }),
+  adapted(null, '웰링턴은 소식이 적힌 종이를 펴 놓고 손가락으로 날짜를 짚었다. 퇴위는 4월 6일, 툴루즈 전투는 10일. 그 종이가 도착한 날은 12일이었다.'),
 ];
 
 export const comradesPart = [

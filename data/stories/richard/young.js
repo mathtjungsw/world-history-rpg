@@ -24,6 +24,7 @@ export const ducalRing = [
       { text: '“노래로 다스리겠습니다.”', reply: [adapted('eleanor', '좋지. 노래가 안 통하는 성에는 사다리를 가져가거라.')] },
     ],
   }),
+  adapted(null, '반지에 새긴 무늬를 손끝으로 더듬었다. 이제 영주들이 이 무늬가 찍힌 편지를 받게 될 터였다.'),
 ];
 
 export const laRochelle = [
@@ -124,6 +125,7 @@ export const colombieres = [
       { text: '(한참 동안 얼굴을 바라본다)', reply: [adapted(null, '코에서 피가 흘러 관을 적셨다. 사람들은 죽은 이가 화를 내는 것이라고 수군거렸다. 그는 울면서 관을 따라 걸었다.')] },
     ],
   }),
+  adapted(null, '수도원 바깥에서는 새 임금에게 누구부터 충성을 맹세할지 의논하는 소리가 들렸다.'),
 ];
 
 export const marshalForgiven = [
@@ -154,7 +156,7 @@ export const coronation = [
 ];
 
 export const sellLondon = [
-  N(null, '새 왕의 금고는 비어 있었고, 십자군에는 끝없이 돈이 들었다. 왕은 벼슬과 성과 땅을 팔기 시작했다.', { scene: 'treasureHall' }),
+  N(null, '아버지에게 금고를 물려받았어도 원정에 들어갈 비용은 끝이 보이지 않았다. 왕은 벼슬과 성과 땅을 팔기 시작했다.', { scene: 'treasureHall' }),
   N(null, '걱정하는 신하들에게 왕이 대답했다. “살 사람만 있다면 런던이라도 팔겠다.”'),
   adapted('longchampW', '전하, 스코틀랜드 왕이 은 만 마르크를 내겠답니다. 아버님께서 받아 내신 신하의 맹세를 돌려 달라고요.', {
     choices: [
