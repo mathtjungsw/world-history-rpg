@@ -214,5 +214,17 @@ export const references = {
     "https://archive.org/details/historiadeportug03herc",
     "갈방 『아폰수 엔히크스 왕 연대기』 — 후대 전승",
     "https://www.gutenberg.org/ebooks/18026"
+  ],
+  "ranjit": [
+    "프린셉 『펀자브 시크 세력의 기원』(1834) — 머리와 웨이드의 국경 보고",
+    "https://archive.org/details/originofsikhpowe00prinuoft",
+    "맥그리거 『시크의 역사』 1권(1846)",
+    "https://archive.org/details/historysikhscon00gregoog",
+    "라티프 『펀자브의 역사』(1891)",
+    "https://archive.org/details/dli.ministry.02864",
+    "그리핀 『란지트 싱』(1905년판)",
+    "https://archive.org/details/ranjitsinghsikh00grif",
+    "오즈번 『란지트 싱의 궁정과 진영』(1840)",
+    "https://archive.org/details/courtcampofrunje00osboiala"
   ]
 };

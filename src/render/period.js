@@ -49,6 +49,7 @@ const foeDress = {
   svyatoslav:{khazar:['kultegin','scale','cap'],alania:['kultegin','leather','cap'],vyatich:['svyatoslav','cloth','band'],preslav:['svyatoslav','leather','cone'],pecheneg:['kultegin','cloth','cap'],romaioi:['basilII','scale','cone']},
   davit:{kakheti:['davit','leather','cone'],turkmen:['saladin','leather','cap'],ganja:['saladin','mail','wrap'],tiflis:['saladin','quilt','wrap'],shirvan:['saladin','linen','wrap'],darband:['saladin','cloth','cap'],ilghazi:['saladin','scale','wrap']},
   afonso:{leones:['richard','quilt','cone'],gharb:['abdrahman','quilt','wrap'],muwahhid:['yusuf','cloth','wrap']},
+  ranjit:{misl:['shivaji','quilt','wrap'],nawab:['akbar','cotton','wrap'],pahari:['shershah','leather','band'],gorkha:['tipu','cloth','cap'],barakzai:['nader','linen','wrap']},
   kaloyan:{romaioi:['basilII','scale','cone'],latinos:['richard','mail','visor']},
   alooma:{ngafata:['sundiata','cloth','band'],amsaka:['sundiata','leather','cap'],kano:['askia','cotton','cap'],tuareg:['yusuf','linen','wrap'],tubu:['yusuf','leather','wrap'],mandara:['sonniali','cloth','cap'],ngizim:['sundiata','linen','band'],makari:['sonniali','cotton','band'],bulala:['askia','mail','cone'],kenaniyya:['askia','cloth','brim']},
   jaume:{ricos:['jaume','mail','brim'],urgell:['jaume','quilt','cone'],empuries:['jaume','leather','cone'],mayurqa:['abdrahman','cloth','wrap'],balansiya:['abdrahman','quilt','wrap'],xateba:['abdrahman','linen','cap'],azraq:['yusuf','leather','wrap'],mursiya:['abdrahman','scale','wrap']},
