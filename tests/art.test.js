@@ -170,7 +170,7 @@ test('성: 열전의 땅에 맞는 방식으로 짓는다', () => {
   for (const one of [babur, lakshmibai, abumuslim]) assert.deepEqual(one, ['islam']);
   assert.deepEqual(thutmose, ['levant']);
   assert.deepEqual(cyrus, ['classic', 'levant']);
-  assert.deepEqual(chandragupta, ['classic', 'indic']);
+  assert.deepEqual(chandragupta, ['indic']);
   assert.deepEqual(charlemagne, ['timber', 'west']);
   assert.deepEqual(sundiata, ['mud']);
   assert.deepEqual(pachacuti, ['inca']);
