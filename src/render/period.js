@@ -100,6 +100,8 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='uzunAq' ? (/^ep172(?:Tiflis|Samtskhe|x3)$/.test(kit.chapter)?'richard':
       /^ep172(?:Center|x2)$/.test(kit.chapter)?'suleiman':'saladin') :
     book==='batu' ? 'richard' :
+    // 기사단은 판금을 덧댄 뾰족한 투구, 오폴레는 이웃 체코와 가까운 차림, 1382년의 비타우타스와 1431년의 볼린 군대는 루테니아의 사슬 갑옷을 표본으로 삼는다.
+    book==='jagiello' ? ({ordensland:'guesclin',opole:'zizka'}[side]??'jagiello') :
     book==='jebe' && /^ep166(?:Wusha|x0|x1|Second)$/.test(kit.chapter) ? 'aguda' :
     book==='jebe' && /^ep166(?:Winter|x4|x5)$/.test(kit.chapter) ? 'richard' :
     book==='jebe' && /^ep166(?:Zava|x3|Amol|Maragha|Hamadan|Ardabil|Ganja|Shamakhi)$/.test(kit.chapter) ? 'saladin' : null);
@@ -111,6 +113,9 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   // 반초의 서역 상대는 후대 몽골 장비를 쓰지 않고 천옷과 모자로 단순화한다.
   if(!ally && book==='marius' && side==='numidia'){dress='cloth';hat='cap';}
   if(!ally && (book==='banchao'||book==='weiqing')){dress='cloth';hat='cap';}
+  if(!ally && book==='jagiello' && side==='trakai')hat='cap';
+  if(!ally && book==='jagiello' && side==='volhyn')dress='scale';
+  if(!ally && book==='jagiello' && side==='opole')hat='brim';
   if(!ally && book==='akbar' && kit?.chapter==='ep122Thanesar')dress='cloth';
   const south = key==='shaka', native = ['mexico','maya','andes','mapuche'].includes(group)||['itzcoatl','pachacuti'].includes(key);
   if(group==='maya')hat='band';

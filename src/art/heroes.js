@@ -6070,3 +6070,8 @@ for (const [id, [pose, side]] of Object.entries({
   HEROES[id] = { ...base, flag: { ...base.flag, ink: INK[side] } };
 }
 HEROES.alaung.flag.mark = ["..#######..", ".#.......#.", ".#.##.##.#.", ".#.#...#.#.", ".#...###.#.", ".#.###.#.#.", ".#.#..##.#.", ".#..#..#.#.", ".#.#####.#.", ".#.......#.", "..#######.."];
+
+// 기본 자세를 공유하고 깃발은 소속 진영에 맞춘다. 전장의 장비와 얼굴은 docs/c9/kits.js와 docs/c95/designs.js에서 정한다.
+HEROES.jagiello = { ...HEROES.charlesbold, flag: { ...HEROES.charlesbold.flag, ink: INK.jagiellon, edge: INK.bronze } };
+// 야기에우워 집안의 겹십자
+HEROES.jagiello.flag.mark = ['....###....', '....###....', '..#######..', '..#######..', '....###....', '.#########.', '.#########.', '....###....', '....###....', '....###....', '....###....'];

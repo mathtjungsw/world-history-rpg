@@ -88,6 +88,9 @@ const scribe = (p, x, y, s, more = {}) => man(p, x, y, s, O, { on: 'felt', cap: 
 const boy = (p, x, y, s, ink = Q, more = {}) => person(p, x, y, s, ink, { skin: K, hat: L, robe: false, legs: A, ...more });
 const troop = (p, y, s, ink, from, to, { step = 7, band = ink, on = 'sallet', ...more } = {}) => { for (let x = from; x < to; x += step) man(p, x, y + mod(x, 3) * 0.6, s, ink, { on, band, spear: true, stride: 1, ...more }); };
 
+// 뒤의 유럽 편에서도 쓰는 도구
+export { day, pale, land, hill, water, swordOn, book, tent, folded, coffer, helmet, crown, cask, bare, snowland, stripes, man, dame, cloth, boy, troop };
+
 export const CHARLESBOLD = {
   // 하늘로 지나가는 창과 부러진 창
   cbLance() {

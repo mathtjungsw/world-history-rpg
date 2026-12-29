@@ -203,6 +203,7 @@ import { steps as ghoridSteps } from './scenario-ghorid.js';
 import { steps as sonnialiSteps } from './scenario-sonniali.js';
 import { steps as svyatoslavSteps } from './scenario-svyatoslav.js';
 import { steps as charlesboldSteps } from './scenario-charlesbold.js';
+import { steps as jagielloSteps } from './scenario-jagiello.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1587,6 +1588,18 @@ export const chronicles = [
     note: '북해에서 산기슭까지 흩어진 땅을 하나로 잇고 싶었던 부르고뉴 공작의 이야기다. 샤를이 직접 싸우거나 현장에서 이끌었다고 적힌 싸움만 담았다. 곁을 지킨 라 마르슈와 떠난 코민, 밀라노 대사들의 편지를 바탕으로 했다. 책마다 말이 다른 곳은 밝히고, 그가 저지른 일도 감추지 않았다.',
     saveKey: 'yeoljeon-charlesbold',
     steps: charlesboldSteps,
+  },
+  {
+    id: 'jagiello', name: '야기에우워',
+    years: '1352?~1434년', life: [1352, 1434],
+    home: { name: '빌뉴스', lon: 25.28, lat: 54.69, region: 'easteurope' },
+    era: '14~15세기, 야기에우워 왕조',
+    place: '네만강과 비스와강, 스티르강',
+    about: '폴란드 왕 브와디스와프 2세. 새소리를 좋아한 대공이 기사단과 맞서다.',
+    side: 'jagiellon',
+    note: '아침마다 마른 가지를 꺾어 던지던 리투아니아의 대공이 폴란드의 왕이 된 이야기다. 야기에우워가 직접 싸우거나 현장에서 이끌었다고 적힌 싸움만 담았다. 폴란드의 드우고시와 1410년의 연대기, 기사단 쪽의 비간트와 포실게를 바탕으로 했다. 책마다 말이 다른 곳은 밝히고, 그가 저지른 일도 감추지 않았다.',
+    saveKey: 'yeoljeon-jagiello',
+    steps: jagielloSteps,
   },
 ];
 

@@ -17,7 +17,7 @@ const campaigns = {
   gimchunchu:'frontier', luxun:'frontier', simayi:'frontier', hamilcar:'frontier',
   quangTrung:'frontier', alaung:'frontier',
   jalal:'frontier', ghazniM:'frontier', bajirao:'frontier', uzunAq:'frontier',
-  hunyadi:'frontier', jebe:'frontier', batu:'frontier', nzinga:'frontier',
+  hunyadi:'frontier', jagiello:'frontier', jebe:'frontier', batu:'frontier', nzinga:'frontier',
   germanicus:'frontier', trajan:'frontier', skanderbeg:'frontier', blackPrince:'frontier', guesclin:'frontier',
   honda:'frontier', moriM:'frontier', yuanKhan:'frontier', antonius:'frontier', sulla:'frontier',
   limu:'frontier', xuerengui:'frontier', xuda:'frontier', sanadaN:'frontier', shimazu:'frontier',
@@ -111,6 +111,8 @@ function arm(book,step,u,group,own,hero) {
     // 사나다마루의 보루 사격과 사천 수비군의 조총. 초빙한 장수의 무기는 바꾸지 않는다.
     if(type==='archer' && own && !hero && ((book==='sanadaN' && step==='ep151x1') ||
         (book==='shimazu' && step==='ep152x3') || (book==='honda' && step==='ep153x4')))return 'musket';
+    // 활을 쏘는 사냥꾼과 포수 밖의 성벽 사격은 석궁으로 그린다.
+    if(type==='archer' && !own && book==='jagiello')return 'cross';
     if(type==='archer' && !hero && book==='zhangfei' && step==='zfQu')return 'cross';
     if(type==='archer' && own && book==='zizka' && !hero)return 'cross';
     if(type==='archer' && own && book==='lvmeng' && step==='ep143Ruxu')return 'cross';

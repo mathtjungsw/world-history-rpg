@@ -400,6 +400,11 @@ export const SIDES = {
   zhaoguo: { name: '조' },
   poland: { name: '폴란드' }, // 바르 연맹과 1794년의 봉기군. 전투마다 sideNames에 이름을 적는다
   songhai: { name: '송가이' },
+  jagiellon: { name: '폴란드·리투아니아' }, // 전투마다 sideNames에 빌뉴스군·리투아니아군·폴란드군을 나누어 적는다
+  trakai: { name: '비타우타스' },
+  ordensland: { name: '독일 기사단' }, // 1383~1422년의 프로이센 쪽 기사단. 앞 시대의 튜턴 기사단(teutonic)과는 차림이 다르다
+  opole: { name: '오폴레' },
+  volhyn: { name: '시비드리기에우워' },
   toison: { name: '부르고뉴' }, // 15세기 후반, 용담공 샤를 때의 부르고뉴. 잔 다르크 때의 부르고뉴(burgundy)와는 차림이 다르다
   ghent: { name: '헨트' },
   louisxi: { name: '프랑스' }, // 루이 11세 때의 프랑스
