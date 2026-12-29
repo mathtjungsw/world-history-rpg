@@ -1,3 +1,4 @@
+import { fifteenthReferences } from './group15.js';
 import { fourteenthReferences } from './group14.js';
 import { thirteenthReferences } from './group13.js';
 import { twelfthReferences } from './group12.js';
@@ -13,14 +14,10 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
-  ...seventhReferences, ...eighthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+  ...seventhReferences, ...eighthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,
   ...secondReferences,
-  "gangisik": [
-    "한국민족문화대백과사전 · 강이식",
-    "https://encykorea.aks.ac.kr/Article/E0001350"
-  ],
   "zhouyu": [
     "삼국지 권54 주유전",
     "https://zh.wikisource.org/wiki/三國志/卷54"
@@ -60,18 +57,6 @@ export const references = {
   "shaka": [
     "케임브리지 아프리카사 샤카와 줄루",
     "https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344"
-  ],
-  "yungwan": [
-    "한국민족문화대백과사전 윤관·고려사 윤관전",
-    "https://encykorea.aks.ac.kr/Article/E0042215"
-  ],
-  "naresuan": [
-    "시암학회 논문과 아유타야·버마 연대기 대조",
-    "https://thesiamsociety.org/wp-content/uploads/2005/03/JSS_093_0c_PamareeSurakiat_ThaiBurmeseWarfareDuring16thCentu.pdf"
-  ],
-  "lvbu": [
-    "삼국지 권7 여포전·권1 무제기·권46 손견전 주석",
-    "https://zh.wikisource.org/wiki/三國志/卷07"
   ],
   "zhaoyun": [
     "삼국지 권36 조운전과 주석 운별전",

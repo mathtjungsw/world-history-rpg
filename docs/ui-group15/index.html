@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111928">
+<title>가한촌의 병목 · 세계사 열전</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0 auto;padding:18px 14px 52px;max-width:800px;background:#101826;color:#f6f1df;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+  a{color:#ffe2a4;text-underline-offset:4px}
+  header{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:.04em;color:#e8c27e}
+  h1,h2{font-family:Georgia,"Batang",serif;letter-spacing:-.035em;color:#ffe2a4;margin:28px 0 5px;line-height:1.35}
+  h1{font-size:clamp(24px,6.7vw,36px)}
+  h2{font-size:22px}
+  p{margin:6px 0 15px;color:#d2deea}
+  nav{display:flex;gap:8px;flex-wrap:wrap}
+  nav a{border:1px solid #836d4d;border-radius:6px;padding:8px 12px;background:#222f41;text-decoration:none;font-size:14px}
+  figure{margin:0;min-width:0}
+  img{width:100%;height:auto;display:block;border-radius:7px;box-shadow:0 0 0 1px #43536c}
+  figcaption{color:#d2deea;font-size:14px;margin:10px 0}
+  .duo{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo b{display:block;color:#ffdc8b;margin-bottom:6px}
+  .compare{position:relative;max-width:460px;margin:auto}
+  input{width:1px;height:1px;position:absolute;opacity:0}
+  label{display:inline-block;width:50%;padding:10px 0;text-align:center;cursor:pointer;color:#d2deea;border-bottom:3px solid #40506a;margin-bottom:12px}
+  input:checked+label{border-color:#f6c46a;color:#ffe2a4;background:#1d2b40;font-weight:bold}
+  input:focus-visible+label{outline:2px solid white}
+  #then:checked~.now,#now:checked~.then{display:none}
+  .compare img{max-height:74vh;width:auto;max-width:100%;margin:auto}
+  @media(max-width:550px){.duo{grid-template-columns:1fr}.duo img{max-width:390px;margin:auto}}
+.wide{margin:1rem auto 2rem} .wide img{height:auto;width:100%} article{max-width:390px;margin:auto}</style>
+
+<header><span>세계사 열전　/　83~86편</span><a href="../../">게임 열기</a></header>
+<h1>가한촌의 병목</h1>
+<p>골짜기에서 구원군이 올 때까지 윤관을 지켜야 해요. 전후 화면을 번갈아 보며 동쪽에서 다가오는 적을 어느 길에서 막을지 골라 보세요.</p>
+<div class="compare" role="group" aria-label="윤관의 가한촌 전투 전후 비교">
+<input id="then" type="radio" name="compare"><label for="then">이전 전장</label><input id="now" type="radio" name="compare" checked><label for="now">바뀐 전장</label>
+<figure class="then"><img src="beforeField.png" alt="숲과 평지에 부대가 펼쳐진 옛 가한촌 전장"></figure>
+<figure class="now"><img src="yungwanField.png" alt="산줄기와 골짜기를 따라 적이 접근하는 새 가한촌 전장"></figure>
+</div>
+<nav aria-label="장면으로 이동"><a href="#yun">윤관</a><a href="#gang">강이식</a><a href="#nr">나레수안</a><a href="#lu">여포</a><a href="#album">완독 해설</a></nav>
+<section id="yun"><h2>포위를 어디서 끊을까</h2>
+<p>삼각형 표시는 산지예요. 지도로 보면 골짜기 안쪽에서 부대가 모이는 길목이 보여요.</p>
+<div class="duo">
+<figure><b>이전 가한촌 지도</b><img loading="lazy" width="390" height="844" src="beforeMap.png" alt="이전 가한촌 지도"></figure>
+<figure><b>바뀐 가한촌 지도</b><img loading="lazy" width="390" height="844" src="yungwanMap.png" alt="바뀐 가한촌 지도"></figure>
+</div></section>
+<section id="rescue"><h2>윤관의 손을 잡은 사람</h2>
+<p>척준경이 포위를 뚫고 들어왔을 때 다른 골짜기에서도 군사들이 나타났어요. 누가 이들을 이끌었는지 지난 장 복습에서 읽을 수 있어요.</p>
+<div class="duo">
+<figure><b>골짜기에서 온 구원군</b><img loading="lazy" width="390" height="844" src="yungwanTurn.png" alt="골짜기에서 온 구원군"></figure>
+<figure><b>가한촌에서 영주성까지</b><img loading="lazy" width="390" height="844" src="yungwanReview.png" alt="가한촌에서 영주성까지"></figure>
+</div></section>
+<section id="gang"><h2>평양으로 향한 배에는 무엇이 실렸을까</h2>
+<p>수의 군대가 철수한 까닭을 설명하는 기록이 달라요. 서기의 장부를 따라가며 강이식의 이름이 어느 자료에 나오는지 살펴보세요.</p>
+<div class="duo">
+<figure><b>보급선을 노렸다는 전승</b><img loading="lazy" width="390" height="844" src="afterGangisik.png" alt="보급선을 노렸다는 전승"></figure>
+<figure><b>후대의 해석을 읽는 역사 탐구</b><img loading="lazy" width="390" height="844" src="boatsQuestion.png" alt="후대의 해석을 읽는 역사 탐구"></figure>
+</div></section>
+<section id="nr"><h2>농사라이의 두 코끼리</h2>
+<p>나레수안과 버마 왕세자가 마주친 날을 두 나라의 기록은 다르게 설명해요. 둘째 턴에는 코끼리들이 뒤엉켰다는 해석을 전장에 옮겼어요.</p>
+<div class="duo">
+<figure><b>나레수안의 농사라이 전투</b><img loading="lazy" width="390" height="844" src="naresuanField.png" alt="나레수안의 농사라이 전투"></figure>
+<figure><b>엇갈린 전투 코끼리</b><img loading="lazy" width="390" height="844" src="naresuanTurn.png" alt="엇갈린 전투 코끼리"></figure>
+</div></section>
+<section id="lu"><h2>여포가 들은 하내 말씨</h2>
+<p>한밤중에 하비 관청을 빠져나온 여포가 고순에게 들려준 단서는 목소리였어요. 예전 전투는 가상 재현에서 이어 할 수 있어요.</p>
+<div class="duo">
+<figure><b>구판의 학맹 반란 전투</b><img loading="lazy" width="390" height="844" src="beforeHao.png" alt="구판의 학맹 반란 전투"></figure>
+<figure><b>피신한 여포와 고순의 반격</b><img loading="lazy" width="390" height="844" src="afterHao.png" alt="피신한 여포와 고순의 반격"></figure>
+</div></section>
+<section id="record"><h2>하비에서 누가 군사를 움직였을까</h2>
+<p>직접 진압한 사람이 누구인지 탐구를 열어 확인해 보세요. 구판 전투를 하던 도중이라면 전에 저장한 전장으로 돌아갈 수도 있어요.</p>
+<div class="duo">
+<figure><b>기록에서 찾은 반란 진압자</b><img loading="lazy" width="390" height="844" src="lbHaoQuestion.png" alt="기록에서 찾은 반란 진압자"></figure>
+<figure><b>예전 전투 저장 이어하기</b><img loading="lazy" width="390" height="844" src="replay.png" alt="예전 전투 저장 이어하기"></figure>
+</div></section>
+<section id="xun"><h2>장훈에게서 백 보 떨어진 곳</h2>
+<p>여포가 가까이 오자 한섬과 양봉의 군사들도 움직였어요. 둘째 턴에 적 선봉대에 어떤 일이 생기는지 확인해 보세요.</p>
+<div class="duo">
+<figure><b>장훈의 진영으로 다가가는 여포</b><img loading="lazy" width="390" height="844" src="lvbuField.png" alt="장훈의 진영으로 다가가는 여포"></figure>
+<figure><b>백 보 앞에서 돌아선 군사들</b><img loading="lazy" width="390" height="844" src="lvbuTurn.png" alt="백 보 앞에서 돌아선 군사들"></figure>
+</div></section>
+<section id="album"><h2>완독 후에 다시 읽는 사람들</h2>
+<p>도감에서 인물 관계와 출처를 확인할 수 있어요. 서기처럼 이야기 속에서 만든 인물과 사료에 남은 인물을 구분해서 읽어 보세요.</p>
+<div class="duo">
+<figure><b>강이식의 전승에 등장하는 사람들</b><img loading="lazy" width="390" height="844" src="gangisik1.png" alt="강이식의 전승에 등장하는 사람들"></figure>
+<figure><b>윤관의 선택과 근거 자료</b><img loading="lazy" width="390" height="844" src="yungwan2.png" alt="윤관의 선택과 근거 자료"></figure>
+</div></section>
+
+<p>휴대폰 크기로 실행한 Chrome 화면 18장이에요. 복습과 전투는 검사용 저장을 사용했어요. 대화와 전투 효과에는 게임을 위한 각색이 포함돼요.</p>
+<nav aria-label="더 보기"><a href="../../">게임 열기</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/history-group15.md">기록과 출처</a><a href="../ui-group14/">앞선 다섯 편</a></nav>
+</html>

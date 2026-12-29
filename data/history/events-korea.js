@@ -4,20 +4,12 @@ import { heukEvents } from './group1-heuk.js';
 import { sinEvents, sinSources } from './group1-sin.js';
 const aks = (title, id) => ['한국민족문화대백과사전 · ' + title, 'https://encykorea.aks.ac.kr/Article/' + id];
 const tong = volume => ['자치통감 권' + volume, 'https://zh.wikisource.org/wiki/資治通鑑/卷' + volume];
-const yun = aks('윤관', 'E0042215');
-const goryeo = ['고려사 권96 윤관전', 'https://db.history.go.kr/id/kr_096r_0010_0030_0060'];
 const ansi = aks('안시성전투', 'E0034848');
 const heuk = aks('흑치상지', 'E0065916');
 const cheonmun = aks('천문령전투', 'E0071955');
 const sin = aks('신립', 'E0032901');
 
 export const koreaEvents = {
-  yungwan: {
-    ykRetreat: [1104, '1104년 3월', '고려 동북면', '동북면행영병마도통', yun],
-    ykWinter: [1107, '1107년 겨울', '동음성', '고려군 원수', yun],
-    ykPath: [1108, '1108년 초', '가한촌 길목', '고려군 원수', goryeo],
-    ykGate: [1108, '1108년 초', '영주성 남쪽', '고려군 원수', goryeo]
-  },
   kimjong: {
     opening: [1418,'1418년','강원도','수확 피해를 다시 조사한 감찰',aks('김종서','E0010494')],
     ep133x0: [1433, '1433년 12월', '함길도', '함길도 도관찰사', aks('김종서', 'E0010494')],

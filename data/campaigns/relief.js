@@ -56,9 +56,9 @@ const positions = [
     ['후위 기장','guanyu',only('zfFall zfBack')],
   ]],
   ['lvbu','여포','lu',[
-    ['군사 참모','chengong',except('lbYang lbChang lbYan lbHao')],
-    ['기병 교위','zhangliao',except('lbYang')],
-    ['호위 기장','chenglian',except('lbFinal')],
+    ['군사 참모','chengong',except('lbYang lbLuo lbChang lbStreet lbYan lbHao')],
+    ['기병 교위','zhangliao',except('lbYang lbLuo lbIntercept lbNight')],
+    ['호위 기장','chenglian',except('lbFinal lbNight')],
   ]],
   ['shingen','다케다 신겐','takeda',[
     ['선봉 기장','yamagata',except('tsSu tsAn tsNag')],

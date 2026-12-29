@@ -1,3 +1,4 @@
+import { fifteenthStories } from './group15.js';
 import { fourteenthStories } from './group14.js';
 import { thirteenthStories } from './group13.js';
 import { twelfthStories } from './group12.js';
@@ -31,7 +32,7 @@ import { trinringStoryInquiry } from './group-trinring.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
 export const storyInquiries = {
-  ...seventhStories, ...eighthStories, ...fourteenthStories, ...thirteenthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
+  ...seventhStories, ...eighthStories, ...fifteenthStories, ...fourteenthStories, ...thirteenthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
   ...fourthStories,
   ...thirdStories,
   ...secondStories,

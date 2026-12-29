@@ -18,7 +18,6 @@ export const contextEvents = {
   },
   yeon: { sasu: [662,'662년','평양 인근 사수','고구려 대막리지',aks('사수전투','E0079561')] },
   jangbogo: { cheonghae: [828,'828년','완도 청해진','청해진대사',aks('장보고','E0048474')] },
-  gangisik: { west: [598,'598년 · 전승','요서 방면','전승 속 고구려 장수',aks('강이식','E0001350')] },
   liubang: { feng: [-209,'기원전 209년 무렵','풍읍','패공',['사기 권8 고조본기','https://zh.wikisource.org/wiki/史記/卷008']] },
   zhugeliang: {
     crossbowSilk: [208,'208년','시상','유비의 사절',zhuge],

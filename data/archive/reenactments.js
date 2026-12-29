@@ -4,6 +4,13 @@ import { adapted, commentary, disputed, fiction, record } from '../stories/lines
 // 원문과 대조 근거는 docs/history-h3-participation.md에 있다.
 const novel = (n, text, scene) => fiction('삼국지연의 제' + n + '회', null, text, { scene });
 const accounts = {
+  lvbu:{
+    lbHao:['가상 재현','하내 말씨였다',[
+      commentary('삼국지 권7 여포전 주석 · 영웅기',null,'여포는 아내와 함께 담을 뚫고 빠져나와 고순의 군영으로 달려갔다. 고순이 반란을 일으킨 자를 가려낼 실마리가 있느냐고 물었다.',{scene:'night'}),
+      adapted('lvbu','깜깜해서 얼굴은 못 봤네. 하지만 문을 두드리며 소리치던 그 말씨는 알아. 하내 말씨였어.'),
+      record('삼국지 권7 여포전 주석 · 영웅기',null,'고순은 학맹을 지목했다. 궁수와 쇠뇌병으로 반란군을 물리치고 이튿날 학맹을 죽인 사람도 고순이었다.')
+    ]]
+  },
   choiyeong:{
     ep131x13:['가상 재현','바다가 낮처럼 밝았다',[
       commentary('고려사 권113 최영전 · 강화와 통진',null,'착량에 정박한 고려 전함 수십 척이 밤새 불탔다. 왜구가 강화로 옮겨 가자 우왕은 나세 등을 섬으로 보냈다. 도통사 최영은 승천부에 남아 물길을 지켰다.',{scene:'sea'}),

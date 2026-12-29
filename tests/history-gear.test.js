@@ -12,7 +12,7 @@ import { artFor } from '../docs/c7/registry.js';
 import { kits } from '../docs/c9/kits.js';
 
 const books=new Map(chronicles.map(b=>[b.id,b]));
-const campaigns='napoleon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei'.split(' ');
+const campaigns='napoleon washington wellington bolivar thutmose pachacuti suvorov itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu'.split(' ');
 function lineup(book,chapter){
   const d=books.get(book).steps.find(s=>s.id===chapter).battle;
   return [...d.units,...(musterOf(d,officers)?.choose??[])].map(p=>{
@@ -28,7 +28,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('45편 1085개 임무에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('48편 1133개 임무에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0;
   for(const book of campaigns)for(const {id,battle} of books.get(book).steps){
     if(!battle)continue;
@@ -47,7 +47,7 @@ test('45편 1085개 임무에서 초기 부대와 합류 후보가 양쪽 모두
     }
     battles++;
   }
-  assert.equal(battles,1085);
+  assert.equal(battles,1133);
 });
 
 test('로마군과 장료의 상대, 왜구, 치토르 사수, 선선의 쇠뇌와 서역 복식을 구분한다',()=>{
@@ -59,6 +59,12 @@ test('로마군과 장료의 상대, 왜구, 치토르 사수, 선선의 쇠뇌�
     const ships=lineup('haraldIII',chapter).filter(({unit})=>unit.afloat);
     assert.ok(ships.length && ships.every(({kit})=>kit.weapon==='cutter'&&kit.effect==='arrows'));
   }
+  assert.equal(enemy('yungwan','ykPath').key,'aguda');
+  assert.equal(enemy('lvbu','lbLuo').key,'sunjian');
+  assert.equal(enemy('lvbu','lbPei').key,'liubei');
+  assert.equal(enemy('naresuan','nrSarai').key,'bayinnaung');
+  assert.equal(find('naresuan','nrSarai','elephant-1').effect,'ram');
+  for(const {kit} of lineup('naresuan','nrJantu'))assert.ok(['cutter','warship'].includes(kit.weapon));
   assert.equal(enemy('haraldIII','ep129x5').key,'alfred');
   assert.equal(enemy('khalid','ep130x7').key,'shapur');
   assert.equal(enemy('khalid','ep130x14').key,'belisarius');

@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  yungwan:'frontier', naresuan:'frontier', lvbu:'frontier',
   haraldIII:'frontier', khalid:'frontier', choiyeong:'frontier', jiangwei:'frontier',
   leloi:'frontier',
   spartacus:'frontier', zhangliao:'frontier', jeongji:'frontier', akbar:'frontier', banchao:'frontier',
@@ -33,10 +34,10 @@ const labels = {
   gunboat:'포를 실은 작은 군선', frigate:'돛과 함포를 갖춘 군함',
   bayonet:'총검을 단 장총', musket:'장총', square:'방진을 지키는 총검', guard:'방진의 사격대',
   sabre:'기병도', cuirass:'흉갑과 기병도', lance:'기병창', fieldGun:'야전포', horseGun:'기마포병의 야전포',
-  healer:'구호용 약낭', strategist:'지휘봉과 문서', wild:'야생 코끼리',
+  healer:'구호용 약낭', strategist:'지휘봉과 문서', wild:'야생 코끼리', elephant:'전투 코끼리와 기수',
 };
 const effects = {
-  scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
+  elephant:'ram', scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
   square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', canoe:'arrows', pike:'thrust',
   gunboat:'shot', frigate:'cannon', cog:'arrows', warship:'cannon', cutter:'arrows',
   mace:'ram', club:'ram', sword:'slash', sabre:'slash', cuirass:'slash', bow:'arrows',
@@ -62,6 +63,7 @@ function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
     if(book==='haraldIII')return 'cutter';
+    if(book==='naresuan')return type==='kwaeseon'?'cutter':'warship';
     if(book==='peterI'||book==='garibaldi')return type==='frigate'?'frigate':'gunboat';
     if(book==='quangTrung'||book==='alaung'||book==='jeongji')return type==='kwaeseon'?'cutter':'warship';
     if(book==='blackPrince' && step==='ep161Winchelsea')return 'cog';
@@ -70,6 +72,7 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
+  if(book==='naresuan' && type==='elephant')return 'elephant';
   if(type==='healer'||type==='strategist'||type==='chariot')return type;
   if(type==='cannon')return officer==='mercerC'?'horseGun':'fieldGun';
   if(type==='horsearcher')return 'bow';
