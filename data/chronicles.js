@@ -194,6 +194,7 @@ import { steps as abdrahmanSteps } from './scenario-abdrahman.js';
 import { steps as suppiluliumaSteps } from './scenario-suppiluliuma.js';
 import { steps as samudraguptaSteps } from './scenario-samudragupta.js';
 import { steps as ezanaSteps } from './scenario-ezana.js';
+import { steps as henriIVSteps } from './scenario-henriIV.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1470,6 +1471,18 @@ export const chronicles = [
     note: '형의 등받이 없는 의자를 물려받은 왕이 고원과 강 너머로 군대를 이끈다. 왕이 스스로 돌에 새긴 비문을 뼈대로 삼아, 왕이 군대와 함께 갔다고 적힌 싸움만 전투로 담은 짧은 열전이다. 비문에는 해와 싸움의 경과가 거의 없어 연도와 순서는 가정이고, 자리를 모르는 땅은 모른다고 밝혔다. 모든 수를 두 번 적는 서기 히스바와 석수 타클라 같은 몇 사람은 게임을 위해 지었다.',
     saveKey: 'yeoljeon-ezana',
     steps: ezanaSteps,
+  },
+  {
+    id: 'henriIV', name: '앙리 4세',
+    years: '1553~1610년', life: [1553, 1610],
+    home: { name: '포', lon: -0.37, lat: 43.30, region: 'europe' },
+    era: '16세기, 종교 전쟁으로 갈라진 프랑스',
+    place: '가스코뉴의 언덕, 파리의 성벽, 노르망디와 알프스',
+    about: '마늘 냄새 나는 산골 왕자, 흰 깃을 꽂고 달리다.',
+    side: 'navarre',
+    note: '피레네 산골의 왕자가 두 믿음으로 갈라진 프랑스를 가로지르며 싸운다. 앙리가 직접 싸우거나 현장에서 지휘한 싸움을 골라 담은 긴 열전이다. 이기지 못한 포위도 그대로 두었다. 쉴리 공작의 회고록과 바츠트랑켈레옹, 윌러트, 베어드의 책을 바탕으로 했고, 기록이 엇갈리는 날짜와 말은 제작 자료에 밝혔다. 솥을 진 요리사 주아네와 이름 없이 자리로 적은 수비장 몇 사람은 게임을 위해 지었다.',
+    saveKey: 'yeoljeon-henriIV',
+    steps: henriIVSteps,
   },
 ];
 

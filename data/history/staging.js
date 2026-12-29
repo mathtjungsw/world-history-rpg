@@ -119,6 +119,7 @@ const staging = {
   suppiluliuma:{ashCity:['young','normal'],nailClay:['young','resolve'],twoTablets:['elder','normal']},
   samudragupta:{courtDay:['young','normal'],vinaString:['young','smile'],stoneWords:['elder','normal'],lastNote:['elder','smile']},
   ezana:{emptyStool:['young','normal'],breadCount:['young','smile'],lastLine:['adult','resolve']},
+  henriIV:{potBoy:['young','smile'],arnay:['young','resolve'],wedding:['young','normal'],august:['young','resolve'],hunt:['young','resolve'],eauze:['young','resolve'],marmande:['young','normal'],kitchen:['young','smile'],cahors:['young','resolve'],charbonnieres:['elder','resolve'],henPot:['elder','smile'],lastCoach:['elder','normal']},
   sinrip:{ep137gw:['adult','resolve'],ep137x0:['adult','resolve'],ep137js:['adult','smile'],ep137x2:['adult','resolve']},
 };
 

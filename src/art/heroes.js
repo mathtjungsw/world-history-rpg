@@ -2002,6 +2002,43 @@ function thutmose(p, team) {
   p.recolor(tanned);
 }
 
+// ---- 앙리 4세: 투구 뒤로 크게 넘친 흰 깃, 일찍 센 뾰족한 수염과 치켜든 콧수염, 닳은 갈색 벨벳 윗옷 위의 가슴 갑옷, 흰 띠와 붉은 망토, 기병의 칼, 이마에 흰 깃을 단 밤색 말
+// 투구와 말 머리의 흰 깃은 베어드의 책을, 갑옷에 닳은 갈색 윗옷과 붉은 망토는 윌러트의 책을 따랐다. 말의 털빛과 자세한 생김새는 게임용 각색이다.
+function henriIVHead(p) {
+  p.paint(curve([[28, 24], [24, 38], [28, 52], [38, 52], [41, 34]]), INK.steel, { tone: 0.2 });
+  p.paint(ellipse(50, 33, 16.4, 15.5), INK.tan, { tone: 0.8, contrast: 2.4 });
+  for (const x of [48, 59]) p.dot(INK.hair, -1, x - 1, 31, 6, 8).dot(INK.cream, 4, x, 32, 4, 6).dot(INK.leather, 1, x + 1, 32, 3, 5).dot(INK.hair, -1, x + 2, 34, 1, 2).line(INK.hair, 1, x - 1, 28.6, x + 5, 28, 2);
+  p.paint(limb(56.4, 34, 1.5, 57.6, 39, 1.9), INK.tan, { tone: 1.3 });
+  p.paint(limb(55, 42, 2.1, 45, 38.6, 1.4), INK.silver, { tone: 1.1 }).paint(limb(58, 42, 2.1, 68, 38, 1.4), INK.silver, { tone: 1.1 }).paint(curve([[48, 46], [56, 45], [64, 45.6], [62, 54], [57, 60], [52, 54]]), INK.silver, { tone: 0.8, detail: (x) => (Math.floor(x) % 3 === 0 ? -0.9 : 0.2) });
+  p.paint(curve([[52, 6], [44, -8], [26, -12], [8, -6], [-1, 10], [-1, 30], [6, 43], [9, 30], [18, 18], [32, 12], [46, 13]]), INK.snow, { tone: 0.9, detail: plumeLine }).paint(curve([[50, 8], [36, 2], [20, 8], [13, 22], [15, 35], [21, 24], [34, 15]]), INK.snow, { tone: 0.4, detail: plumeLine });
+  p.paint(curve([[27, 25], [28, 12], [38, 3], [55, 2], [66, 11], [69, 22], [48, 20]]), INK.steel, { tone: 0.6, detail: (x) => (Math.floor(x) % 9 === 0 ? -0.9 : 0.2) });
+  p.paint(curve([[50, 19], [67, 15], [81, 19], [79, 24], [62, 24]]), INK.steel, { tone: 1.3 }).paint(limb(28, 23.6, 1.9, 68, 21, 1.9), INK.bronze, { tone: 1.1 }).paint(ellipse(41, 10, 3, 3), INK.bronze, { tone: 1.4 }).paint(ellipse(33, 38, 2.2, 2.2), INK.bronze, { tone: 1.2 });
+}
+function henriIVBody(p, team) {
+  p.paint(curve([[31, 47], [20, 56], [12, 76], [24, 82], [32, 66]]), INK.rome, { tone: 0.5, detail: (x) => (Math.floor(x) % 6 === 0 ? -0.9 : 0.2) });
+  p.paint(curve([[34, 47], [62, 47], [66, 58], [71, 78], [58, 80], [48, 75], [38, 80], [25, 78], [30, 58]]), INK.leather, { tone: 0.5 });
+  p.paint(curve([[36, 48], [60, 48], [63, 58], [60, 67], [48, 70], [36, 67], [33, 58]]), INK.steel, { tone: 0.6 }).paint(limb(48, 50, 1, 48, 69, 0.9), INK.steel, { tone: 1.6 });
+  p.paint(limb(36, 50, 3.8, 63, 67, 3.8), INK.snow, { tone: 0.8 }).paint(curve([[60, 64], [69, 69], [74, 80], [65, 79], [58, 70]]), INK.snow, { tone: 0.5 }).paint(limb(38, 54, 0.8, 60, 68, 0.8), team, { tone: -0.6 });
+  p.paint(curve([[36, 49], [42, 45], [48, 47], [56, 45], [62, 49], [58, 53], [48, 51], [40, 53]]), INK.snow, { tone: 1 });
+  p.paint(limb(31, 70.6, 2, 66, 70.6, 2), INK.black, { tone: 0.7 }).paint(ellipse(48, 70.6, 3, 2.4), INK.bronze, { tone: 1.2 });
+}
+const henriIVSword = (p, [x, y], [tx, ty]) => p.paint(limb(x, y, 2.4, tx, ty, 1.4), INK.steel, { tone: 1.3 }).paint(limb(x - 4, y - 3.4, 1.6, x + 4.4, y + 2, 1.6), INK.bronze, { tone: 1.1 });
+function henriIV(p, team) {
+  horse(p, team, INK.horse, { mane: INK.black, cloth: INK.rome });
+  for (let i = 0; i < 6; i += 1) p.paint(limb(29 + i * 4.8, 69, 1, 28.6 + i * 4.8, 74, 1), INK.snow, { tone: 1.1 });
+  // 말 이마의 흰 깃
+  p.paint(curve([[74, 37], [69, 29], [73, 19], [80, 17], [81, 24], [79, 35]]), INK.snow, { tone: 0.9, detail: plumeLine }).paint(ellipse(76.6, 37, 2.4, 2), INK.bronze, { tone: 1.2 });
+  p.place(0.76, 4, 1);
+  henriIVBody(p, team);
+  p.place();
+  p.paint(limb(43, 54, 4.8, 48, 62, 4), INK.leather, { tone: 0.2 }).paint(limb(48, 61, 4, 49, 67, 3.4), INK.umber, { tone: 0.6 }).paint(ellipse(51, 69, 5, 2.8), INK.umber, { tone: 0.3 });
+  p.place(0.76, 4, 1);
+  henriIVHead(p);
+  p.place();
+  henriIVSword(p, [68, 36], [90, 5]);
+  p.paint(limb(52, 43, 4.6, 63, 39, 3.6), INK.leather, { tone: 0.9 }).paint(limb(62, 39.4, 3.6, 65, 38, 3.4), INK.snow, { tone: 0.9 }).paint(ellipse(67, 37, 3.2, 3.2), INK.tan, { tone: 0.9 });
+}
+
 // ---- 에자나: 이마에서 뒤로 넘겨 묶은 흰 머릿수건과 금띠의 원반, 술 달린 초록 옷, 등 뒤의 밀 이삭 두 줄기, 긴 창과 둥근 방패
 // 머릿수건과 술 달린 옷, 창, 왕을 양옆에서 감싸는 밀 이삭은 그의 금화에 나온다. 색과 자세한 무늬는 게임용 각색이다.
 function ezanaHead(p) {
@@ -4211,6 +4248,17 @@ export const HEROES = {
     },
     // 바이욘의 웃는 얼굴
     flag: { ink: INK.khmer, edge: INK.bronze, mark: ['...###...', '..#####..', '.#######.', '##.....##', '#.......#', '#.##.##.#', '#...#...#', '#...#...#', '#.#...#.#', '##.###.##', '.#######.'] },
+  },
+  henriIV: {
+    draw: henriIV,
+    bust(p, team) {
+      henriIVBody(p, team);
+      henriIVHead(p);
+      henriIVSword(p, [77, 44], [91, 4]);
+      p.paint(limb(62, 53, 6, 71, 48, 5), INK.leather, { tone: 0.8 }).paint(limb(70, 49, 5, 74, 47, 4.6), INK.snow, { tone: 0.9 }).paint(ellipse(77, 45, 4, 4), INK.tan, { tone: 0.9 });
+    },
+    // 붉은 바탕에 금빛 사슬. 나바라 왕국의 문장
+    flag: { ink: INK.rome, edge: INK.yellow, dots: INK.yellow, mark: ['#########', '##..#..##', '#.#.#.#.#', '#..###..#', '#..#.#..#', '####.####', '#..#.#..#', '#..###..#', '#.#.#.#.#', '##..#..##', '#########'] },
   },
   ezana: {
     draw: ezana,
