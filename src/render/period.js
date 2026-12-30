@@ -73,6 +73,10 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='surena' ? (side==='rome'?'caesar':'surena') :
+    book==='abumuslim' ? (side==='sogd'?'abumuslim':'khalid') :
+    book==='krishnadevaraya' ? (side==='bijapur'?'babur':'krishnadevaraya') :
+    book==='charles5' ? (side==='algiers'||side==='corsair'?'suleiman':'charles5') :
     book==='guoziyi' ? ({turk:'kultegin',huihe:'kultegin',tubo:'guoziyi'}[nation]??'guoziyi') :
     book==='liyuanhao' ? ({khitan:'xiuge',dasong:'yuefei',huihe:'kultegin'}[side]??'liyuanhao') :
     book==='aguda' ? (side==='khitan'?'xiuge':'aguda') :
@@ -307,6 +311,46 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu')dress='bronze';
+  // 기병의 갑옷과 궁기병을 나눈다. https://www.iranicaonline.org/articles/asb-pre-islamic-iran/
+  if(book==='surena'){
+    const heavy=r.type==='cavalry';
+    dress=heavy?'scale':r.type==='horsearcher'?'leather':'cloth';
+    hat=heavy?'cone':'cap';
+    if(side==='rome'){
+      dress=r.type==='archer'?'cloth':'mail';
+      hat=r.type==='archer'?'band':'crest';
+    }else if(!ally)hat=heavy?'cap':'band';
+  }
+  // 타바리 『역사』 7권 356·477쪽의 검은 옷과 시리아군 기병. 쓰개와 갑옷은 전장 구분을 위한 표본이다.
+  // https://shamela.ws/book/9783/4052 · https://shamela.ws/book/9783/4173
+  if(book==='abumuslim'){
+    const horse=r.type==='cavalry';
+    dress=horse?'leather':'cloth';hat='wrap';
+    if(side==='umayyad'){dress=horse?'mail':'leather';hat='cap';}
+    if(side==='syria'){dress=horse?'mail':'quilt';hat=horse?'cone':'band';}
+    if(side==='sogd'){dress='leather';hat=kit?.chapter==='oxusCrossing'?'wrap':'cap';}
+  }
+  if(book==='krishnadevaraya'){
+    dress=r.type==='cavalry'?'mail':'cloth';hat='wrap';
+    if(side==='gajapati'){dress=r.type==='archer'?'cloth':'quilt';hat='band';}
+    if(side==='ummattur'){dress='cotton';hat='cap';}
+    if(side==='bijapur'){dress=r.type==='cavalry'?'mail':'quilt';hat=r.type==='cavalry'?'cone':'wrap';}
+    if(weapon==='musket'||weapon==='catapult'||weapon==='fieldGun'){dress='cloth';hat=ally?'brim':'cap';}
+  }
+  // 메시카와 이웃 도시의 병사 모두 면갑·천옷을 입고 호수에서는 카누를 사용한다. 깃과 띠는 식별용이다.
+  if(book==='itzcoatl'){
+    dress=r.afloat||r.type==='archer'?'cloth':'cotton';
+    hat=ally||general && !r.afloat?'feather':'band';
+    if(side==='xochimilca')hat=general?'feather':'cap';
+    if(side==='tlalhuica')dress='cloth';
+  }
+  if(book==='charles5'){
+    dress=r.type==='cavalry'||r.type==='spear'?'plate':'cloth';
+    hat=r.type==='cavalry'?'visor':'brim';
+    if(side==='corsair'||side==='algiers'){dress=r.type==='cavalry'?'mail':'cloth';hat=side==='corsair'?'wrap':'band';}
+    else if(!ally)hat=r.type==='cavalry'?'cone':'cap';
+    else if(r.type==='horsearcher'){dress='leather';hat='cap';}
+  }
   // 경양의 회흘과 토번이 같은 편으로 오는 대목. 수비대와 지원 기병을 시각적으로 구분한다.
   // https://zh.wikisource.org/wiki/舊唐書/卷120
   if(book==='guoziyi'){
@@ -405,7 +449,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   const metal=egypt||dress==='bronze'||['baiqi','guanyiwu','pachacuti'].includes(key)?hues.bronze:
     native?['#261b25','#48352c','#a9784b']:hues.plate;
   // 넬슨 제독의 푸른 군복을 장교 표본으로 삼는다. https://www.rmg.co.uk/collections/objects/rmgc-object-71237
-  const body=key==='nelson' && ally && general ? ['#101e35','#1c3859','#5a83a5'] : group==='line' ? (coats[nation]??cloth) : hues[dress]??cloth;
+  const body=book==='abumuslim' && ally && dress==='cloth' ? ['#171421','#343143','#79788e'] : key==='nelson' && ally && general ? ['#101e35','#1c3859','#5a83a5'] : group==='line' ? (coats[nation]??cloth) : hues[dress]??cloth;
   return {key,side,dress,hat,cloth,skin,metal,body,general,egypt,native,south,group,weapon,flagship:kit?.flagship};
 }
 
@@ -943,10 +987,38 @@ function camelThrower(p,d,a,i,m){
   return canvas;
 }
 
+// 라이추르 성의 투석기. 누니스는 대포와 투석기를 구분하지만 받침과 팔 모양은 게임용이다.
+function stoneThrower(p,d,a,i,m){
+  const canvas=document.createElement('canvas');
+  canvas.width=canvas.height=128;
+  const c=canvas.getContext('2d'),{rod,line,oval,poly,dot}=pen(c);
+  if(d===6){c.translate(128,0);c.scale(-1,1);}
+  if(a===5)c.globalAlpha=1-i*.12;
+  c.translate(m.lean||0,m.bob||0);
+  for(const x of [38,92]){
+    oval(ink,x,102,13);oval(wood,x,102,10);oval(gold,x,102,4);
+  }
+  rod(18,92,112,92,8);rod(33,89,68,48,7);rod(99,92,68,48,7);
+  rod(48,73,84,73,4);rod(68,49,68,91,4);
+  c.save();c.translate(13,59);c.scale(.52,.52);
+  body(c,0,0,p,m,false);head(c,0,0,p);
+  rod(7,5,21,31,7,p.body[1]);oval(p.skin[1],21,31,4);c.restore();
+  const angle=-.34+(m.reach||0)*2.42-(m.windup||0)*.3;
+  const dx=Math.cos(angle),dy=Math.sin(angle);
+  const x=68-37*dx,y=48-37*dy,bx=68+22*dx,by=48+22*dy;
+  rod(x,y,bx,by,6);oval(ink,68,48,7);oval(gold,68,48,4);
+  line(ink,bx,by,bx-9,by+15,2);line(ink,bx,by,bx+9,by+15,2);
+  poly('#654633',[bx-11,by+12],[bx+11,by+12],[bx+8,by+24],[bx-8,by+24]);
+  line(gold,bx-10,by+13,bx+10,by+13,2);
+  if(a!==2||i<4||i===7){oval(ink,x,y,10);oval('#787990',x,y,8);dot(shine,x-5,y-5,6,2);}
+  return canvas;
+}
+
 export function periodFrame(r,p,d,a,i){
   if(p.weapon==='lion'||p.weapon==='lioness')return reedLion(p,d,a,i);
   const mounted=p.weapon!=='scout' && ['cavalry','horsearcher'].includes(r.type);
   const m=pose(a,i,mounted?1:0);
+  if(p.weapon==='catapult')return stoneThrower(p,d,a,i,m);
   if(p.weapon==='camelThrower')return camelThrower(p,d,a,i,m);
   if(p.weapon==='rocket')return vehicle(r,d,a,i,m);
   // 원래 선체의 갑판·노·덮개와 지원선 표시를 그대로 쓴다.
@@ -998,7 +1070,7 @@ export function periodFrame(r,p,d,a,i){
     });
   }
   if(mounted)return soldier(r,d,a,i,m,style=>{
-    style.heavy=p.group!=='line' && (['heavy','gaema','tiger'].includes(r.id)||p.dress==='plate');
+    style.heavy=p.group!=='line' && (p.key==='surena' && p.dress==='scale'||['heavy','gaema','tiger'].includes(r.id)||p.dress==='plate');
     if(p.weapon==='javelin'){
       style.weapon=(c,x,y)=>{
         const {rod,poly,oval,line}=pen(c);

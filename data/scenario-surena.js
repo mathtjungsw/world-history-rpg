@@ -1,3 +1,6 @@
+import { mission } from './campaigns/group24-missions.js';
+import { prepareCampaign } from './campaigns/group37-surena.js';
+import { commentary as explain, adapted as say } from './stories/lines.js';
 import { at } from './battles/army.js';
 import { armenianRoad, babylonHungry, bridgeFell, cityOfTwoTongues, crownAgain, crownFamily, goldOnScales, hairyPalm, thousandCamels, twoBrothers } from './stories/surena/crown.js';
 import { fathersVoice, kindGuide, oneNight, shoutAtTheWall, springsOfCampania, twoGreeks, underTheCloaks } from './stories/surena/sand.js';
@@ -28,12 +31,27 @@ export const steps = [
   { id: 'springsOfCampania', name: '캄파니아의 샘', lines: springsOfCampania },
   { id: 'underTheCloaks', name: '외투 밑의 갑옷', lines: underTheCloaks },
   { id: 'drumsAndArmor', name: '북과 번개', battle: at(drumsAndArmor, 11, 14.75) },
+  ...mission('suSquare','네 모서리','drumsAndArmor','plain','pair','로마군','방진 지휘관',[
+    explain('크라수스 24장',null,'방패가 몇 겹인지 보이지 않을 만큼 로마 보병이 깊게 늘어섰다. 창을 내리던 파르티아 기병이 갈라져 네모난 대열의 양옆으로 흘렀다.',{scene:'suCloaks'}),
+    say('cataphractSu','창을 거두라고요? 저 앞줄 코앞까지 왔는데요.'),
+    say('surena','네가 지나간 뒤를 보아라. 방패가 우리 쪽으로 돌 때마다 저들 옆구리가 드러난다.')
+  ],'방진을 한쪽으로 쏠리게 하라. 선봉과 지휘부를 양쪽에서 묶어 둔다!'),
   { id: 'lightTroops', name: '가벼운 군사들', battle: at(lightTroops, 14, 18) },
+  ...mission('suWheel','돌아보는 기수','lightTroops','plain','hold','로마군','추격대장',[
+    explain('크라수스 24장',null,'로마 보병이 간격을 좁히려 하면 말 탄 궁수들은 물러나면서도 등 뒤로 활을 당겼다.',{scene:'suThirst'}),
+    say('bowyerSu','활을 다시 매야 합니다. 한 바퀴 더 돌면 저 보병들 손에 잡힙니다.'),
+    say('surena','안으로 빠져라. 저들은 네 말꼬리를 보지만 너는 옆줄의 빈 안장을 봐야 한다.')
+  ],'추격대를 끌고 돌면서 네 턴을 벌어라. 말을 바꿔 탈 시간이 필요하다!'),
   { id: 'arrowCamels', name: '화살 실은 낙타', battle: at(arrowCamels, 16, 18) },
   { id: 'publiusLured', name: '달아나는 척', battle: at(publiusLured, 19, 16.75) },
   { id: 'gaulsBelow', name: '말 밑의 갈리아인', battle: at(gaulsBelow, 20, 16) },
   { id: 'sandHill', name: '모래 언덕', battle: at(sandHill, 21, 19.75) },
   { id: 'twoGreeks', name: '떠나지 않은 사람', lines: twoGreeks },
+  ...mission('suCouriers','두 번째 전령','sandHill','plain','leader','로마군','호송대장',[
+    explain('크라수스 26장',null,'아들이 승리했다는 첫 소식에 크라수스는 비탈에 진을 정돈했다. 그 뒤에 보낸 구원 요청은 처음 몇 사람이 붙잡혀 죽는 바람에 늦어졌다.',{scene:'suHill'}),
+    say('drummerSu','언덕을 내려가는 말들이 있습니다. 이쪽으로 오지 않고 옆으로 샙니다.'),
+    say('surena','저들이 뛰어드는 곳에 아비의 본대가 있다. 먼지를 보아라. 뒤에 또 달려오는 말은 없느냐?')
+  ],'두 진을 잇는 길을 막아라. 호송대를 이끄는 자부터 멈춰 세운다.'),
   { id: 'drumsAgain', name: '다시 울린 북', battle: at(drumsAgain, 22, 23.25) },
   { id: 'fathersVoice', name: '아버지의 목소리', lines: fathersVoice },
   { id: 'abgarBehind', name: '등 뒤의 벗', battle: at(abgarBehind, 23, 24.75) },
@@ -55,3 +73,4 @@ export const steps = [
   { id: 'beforeThirty', name: '서른이 되기 전에', lines: beforeThirty },
   { id: 'farMargiana', name: '동쪽 끝의 물길', lines: farMargiana },
 ];
+prepareCampaign(steps);

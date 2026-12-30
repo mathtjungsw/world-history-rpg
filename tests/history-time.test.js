@@ -102,7 +102,7 @@ test('사건 자료는 실제 단계에만 붙고 출처·연도와 가정용 �
       assert.equal(new URL(url).protocol,'https:',label);
       if (year !== null) {
         assert.ok(Number.isInteger(year) && year !== 0,label);
-        const commemorations={'ganggamchan/windNotWater':1046,'bolivar/homeAgain':1842,'nelson/homeward':1806,'charlemagne/threeKingdoms':843,'ashurbanipal/tabletClosing':-612,'jayavarman/faceClosing':1296,'yuefei/paintedBoat':1162,'xiuge/morningWords':1004};
+        const commemorations={'ganggamchan/windNotWater':1046,'bolivar/homeAgain':1842,'nelson/homeward':1806,'charlemagne/threeKingdoms':843,'ashurbanipal/tabletClosing':-612,'jayavarman/faceClosing':1296,'yuefei/paintedBoat':1162,'xiuge/morningWords':1004,'surena/farMargiana':-23};
         if(Object.hasOwn(commemorations,label)){
           // 장례·기념·조약·함락과 사후의 방문이나 복권에는 사건 연도만 남긴다.
           assert.equal(year,commemorations[label]);

@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  surena:'frontier', abumuslim:'frontier', krishnadevaraya:'frontier', charles5:'frontier',
   guoziyi:'frontier', liyuanhao:'frontier', aguda:'frontier', yangsu:'frontier', xiuge:'frontier',
   baiqi:'frontier', nurhaci:'frontier', huoqubing:'frontier', qijiguang:'frontier', liuyu:'frontier',
   jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
@@ -45,6 +46,7 @@ const campaigns = {
   garibaldi:'line', samori:'rifle', menelikII:'rifle', tipu:'mysore',
 };
 const labels = {
+  catapult:'라이추르의 큰 돌 투석기',
   camelThrower:'발희의 낙타 안장 투석기',
   langxian:'가지 달린 대나무 창 낭선',
   scythe:'긴 자루에 날을 세운 전투용 낫',
@@ -65,6 +67,7 @@ const labels = {
   healer:'구호용 약낭', strategist:'지휘봉과 문서', wild:'야생 코끼리', elephant:'전투 코끼리와 기수',
 };
 const effects = {
+  catapult:'boulder',
   camelThrower:'stones', langxian:'thrust',
   scythe:'slash', lion:'ram',lioness:'slash',
   elephant:'ram', scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
@@ -132,6 +135,15 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
+  // 플루타르코스 『크라수스』 24~25. 궁병으로 등록한 로마 투창병과 활을 쓰는 궁수를 구분한다.
+  if(book==='surena' && officer==='lightRoman')return 'javelin';
+  // 누니스의 라이추르 기록. 대포와 별도로 큰 돌을 던진 TRABUCOS가 있다.
+  // https://www.gutenberg.org/cache/epub/3310/pg3310-images.html
+  if(book==='krishnadevaraya' && officer==='trabucoVj')return 'catapult';
+  if(book==='krishnadevaraya' && type==='elephant')return 'elephant';
+  // 기병인 두 주인공의 고유 도트에는 검이 있다. 일반 기병과 장창병은 그대로 구분한다.
+  if((book==='krishnadevaraya'||book==='charles5') && officer===book)return 'sword';
+  if(book==='charles5' && type==='spear' && side!=='algiers' && side!=='corsair')return 'pike';
   // 서하서사 권12의 발희. 저장된 포병의 능력은 그대로 두고 투석기로 그린다.
   // https://zh.wikisource.org/wiki/西夏書事/12
   if(book==='liyuanhao' && own && type==='cannon')return 'camelThrower';
@@ -291,6 +303,23 @@ export function equipment(campaign,step,u,own){
   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
   const label=victory?'기함 빅토리호 · 전열함':
+    book==='surena' && weapon==='bow' && u.type==='horsearcher' ? '파르티아 궁기병의 활' :
+    book==='surena' && weapon==='horse' && own ? '파르티아 중기병의 긴 창' :
+    book==='surena' && weapon==='javelin' ? '로마 경보병의 투창' :
+    book==='surena' && nation==='rome' && weapon==='sword' ? '군단병의 검과 방패' :
+    book==='abumuslim' && u.officer==='abumuslim' ? '검은 깃발 아래의 지휘 부채' :
+    book==='abumuslim' && weapon==='horse' ? (own?'호라산 기병의 창':nation==='syria'?'시리아 기병의 창':'총독군의 기창') :
+    book==='abumuslim' && weapon==='bow' && nation==='sogd' ? (step==='oxusCrossing'?'지야드군의 활':'소그드의 활') :
+    book==='krishnadevaraya' && u.officer==='krishnadevaraya' ? '말 위에서 휘두르는 왕의 검' :
+    book==='krishnadevaraya' && u.officer==='figueiredoVj' ? '포르투갈 사수의 화승총' :
+    book==='krishnadevaraya' && weapon==='elephant' ? '전투 코끼리와 코끼리꾼' :
+    book==='krishnadevaraya' && weapon==='fieldGun' ? '비자푸르군의 대포' :
+    book==='itzcoatl' && weapon==='mac' ? '흑요석 날을 끼운 마쿠아우이틀' :
+    book==='itzcoatl' && weapon==='bow' && !own && step==='piercedWall' ? '담 구멍에서 쏘는 활' :
+    book==='charles5' && u.officer==='charles5' ? '말 위에서 휘두르는 황제의 검' :
+    book==='charles5' && weapon==='musket' ? '화승총' :
+    book==='charles5' && weapon==='pike' ? '보병 대열의 장창' :
+    book==='charles5' && weapon==='fieldGun' ? '화약을 쓰는 대포' :
     book==='guoziyi' && weapon==='bow' && u.type==='horsearcher' ? (nation==='huihe'?'회흘 기병의 활':nation==='tubo'?'토번 기병의 활':'궁기병의 활') :
     book==='guoziyi' && weapon==='horse' && nation==='tubo' ? '토번 기병의 창' :
     book==='liyuanhao' && weapon==='horse' && own ? '서하 철기의 창' :
@@ -370,6 +399,7 @@ export function equipment(campaign,step,u,own){
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   // 호표기 돌격과 랑가로스의 투창은 전용 병종이 정한 효과를 살린다.
   const effect=(book==='caocao'||book==='liubei'||book==='guanyu') && u.corps==='tiger' ? 'rush' :
+    (book==='krishnadevaraya'||book==='charles5') && weapon==='fieldGun' ? 'cannon' :
     book==='guanyu' && u.officer==='guanyu' && weapon==='horse' ? 'slash' :
     book==='alexander' && u.corps==='javelin' ? 'thrust' : effects[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect,

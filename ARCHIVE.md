@@ -13,6 +13,17 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계 63~67편에서 보존한 19전
+
+[37묶음](docs/history-group37.md)에서 아래 전투의 ID는 본편의 이야기에서 이어진다. 이미 출전한 저장은 이전 전장으로 복원하고 완독 뒤에는 재현으로 다시 열 수 있다.
+
+|열전|보존한 전투 ID|구분한 내용|
+|---|---|---|
+|[수레나](docs/surena.md)|returnRoad · winterTowns · scoutsLost · twentySwords|오로데스 복위의 구체적 전투, 도시 수비대와 척후의 보고, 길을 잃은 로마군 추격|
+|[아부 무슬림](docs/abumuslim.md)|firstRiders · tusanVillage · nasrCamp · nightChase · sogdRoad · oxusCrossing · emptyCamp · lastCamp|별동대의 전투, 지휘가 불분명한 추격과 전투가 확인되지 않는 이동|
+|[크리슈나데바라야](docs/krishnadevaraya.md)|tentRopes · ghatArchers|후대에 전하는 천막 줄과 고갯길 이야기|
+|[이츠코아틀](docs/itzcoatl.md)|swordDance · ocolcoField · piercedWall · boysCanoes · warmValley|다른 지휘관의 작전과 왕이 현장에 있었는지 확실하지 않은 전승|
+
 ## 4단계 58~62편에서 보존한 15전
 
 [36묶음](docs/history-group36.md)에서 아래 임무의 ID를 본편 이야기로 이어 쓴다. 진행 중인 옛 전투는 그대로 이어갈 수 있고 완독 뒤에는 재현에서 다시 출전할 수 있다.

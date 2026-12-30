@@ -19,8 +19,9 @@ const group33=['charlemagne','zhuyuanzhang','sundiata','pachacuti','ashurbanipal
 const group34=['jayavarman','shapur','yuefei','suvorov'];
 const group35=['baiqi','nurhaci','huoqubing','qijiguang','liuyu'];
 const group36=['guoziyi','liyuanhao','aguda','yangsu','xiuge'];
-const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30,group31,group33,group34,group35,group36);
-const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington thutmose itzcoatl frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
+const group37=['surena','abumuslim','krishnadevaraya','itzcoatl','charles5'];
+const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30,group31,group33,group34,group35,group36,group37);
+const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington thutmose frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
 function lineup(book,chapter){
   const entry=books.get(book);
   const d=[...entry.steps,...(entry.exercises??[])].find(s=>s.id===chapter&&s.battle).battle;
@@ -37,7 +38,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('115편 본편 2990개 임무와 28~31·33~36묶음 재현 165개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('119편 본편 3053개 임무와 28~31·33~37묶음 재현 184개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0,replays=0;
   for(const book of campaigns)for(const step of [...books.get(book).steps,...(recent.includes(book)?books.get(book).exercises??[]:[])]){
     const {id,battle}=step;
@@ -57,9 +58,27 @@ test('115편 본편 2990개 임무와 28~31·33~36묶음 재현 165개에서 초
     }
     if(books.get(book).exercises?.includes(step))replays++;else battles++;
   }
-  assert.equal(new Set(campaigns).size,115);
-  assert.equal(battles,2990);
-  assert.equal(replays,165);
+  assert.equal(new Set(campaigns).size,119);
+  assert.equal(battles,3053);
+  assert.equal(replays,184);
+});
+
+test('37묶음은 궁기병과 투창병, 지휘 부채, 라이추르의 투석기와 대포, 호수의 배와 장창을 구별한다',()=>{
+  assert.equal(find('surena','drumsAndArmor','surena').weapon,'bow');
+  assert.equal(find('surena','drumsAndArmor','cataphractSu').label,'파르티아 중기병의 긴 창');
+  assert.equal(find('surena','lightTroops','lightRoman').weapon,'javelin');
+  assert.match(find('abumuslim','mervWall','abumuslim').label,/지휘 부채/);
+  assert.equal(find('abumuslim','strippedWing','bakkarAm').label,'시리아 기병의 창');
+  assert.equal(find('abumuslim','oxusCrossing','ferryAm').label,'지야드군의 활');
+  assert.equal(find('krishnadevaraya','stonePrice','trabucoVj').effect,'boulder');
+  assert.equal(find('krishnadevaraya','stonePrice','cannon-1').effect,'cannon');
+  assert.equal(find('krishnadevaraya','stonePrice','kumaraVj').weapon,'elephant');
+  assert.equal(find('krishnadevaraya','twentyMuskets','figueiredoVj').label,'포르투갈 사수의 화승총');
+  assert.equal(find('itzcoatl','smallDrum','itzcoatl').weapon,'mac');
+  assert.ok(lineup('itzcoatl','boysCanoes').every(({kit})=>kit.weapon==='canoe'));
+  assert.equal(find('charles5','elbeFord','charles5').effect,'slash');
+  assert.equal(find('charles5','elbeFord','quijadaC5').weapon,'pike');
+  assert.equal(find('charles5','elbeFord','aldanaC5').label,'화승총');
 });
 
 test('36묶음에서 거란·여진 기병과 송군 쇠뇌, 서하 투석기, 수군의 큰 배와 경선을 가려 쓴다',()=>{

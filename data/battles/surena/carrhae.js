@@ -20,7 +20,7 @@ export const drumsAndArmor = fight('북과 번개', 'rome', `
   turns: [
     [1, [], P(null, '파르티아 사람은 나팔이 아니라 큰북을 여러 곳에서 한꺼번에 친다. 짐승이 우는 소리와 천둥이 섞인 듯했다.'), G('북! …이제 외투를 벗어라!'), P(null, '덮개를 벗자 투구와 갑옷이 번개처럼 빛났다. 말도 청동과 쇠를 둘렀다.')],
     [4, [come('infantry-1', 'infantry-4', 'cavalry-1', 'cavalry-2')], X('frontCenturion', '눈이 부시면 방패를 봐라! 발은 떼지 마라, 줄이 우리 성벽이다!')],
-    [7, [weaken(0.86, 'frontCenturion')], P(null, '창으로 앞줄을 밀어내려 했으나 줄이 깊고 군사들이 꿋꿋했다. 파르티아군은 흩어지는 척 물러나 네모진 진을 에워쌌다.')],
+    [7, [weaken(0.86, 'frontCenturion')], P(null, '창으로 앞줄을 밀어내려 했으나 줄이 깊고 군사들이 꿋꿋했다.')],
   ],
 });
 

@@ -1,4 +1,5 @@
 import { G, R, X, YOUNG, come, fight, startle, weaken } from './kit.js';
+import { commentary } from '../../stories/lines.js';
 
 // 1510년 무렵. 카베리강의 섬 요새 시바나사무드람. 『라야바차카무』는 하루 싸움에 떨어졌다고 한다. 우마투르의 강가 라자를 눌렀다는 것은 시와 비문에도 나온다.
 export const riverIsland = fight('카베리강의 섬', 'ummattur', `
@@ -18,9 +19,9 @@ export const riverIsland = fight('카베리강의 섬', 'ummattur', `
   size: [4, 6], spots: [[4, 9], [7, 9], [8, 9], [5, 8], [6, 8], [7, 8]], choose: YOUNG,
   win: 'gangaVj',
   turns: [
-    [1, [], R(null, '왕은 먼저 우마투르의 강가 라자가 지키는 시바나사무드람으로 갔다.'), X('gangaVj', '강이 두 팔로 안아 주는 성이다. 왕이 셋 바뀌는 동안 아무도 젖지 않고 건너온 사람이 없다!'), G('그러면 젖으면 되겠군. 여울이 둘이다. 카마, 신발을 벗어라. 나도 벗었다.')],
+    [1, [], commentary('사료 속편 3권 113항',null,'강가 라자는 두 물줄기가 감싼 시바나사무드람을 지켰다. 왕은 언덕에 진을 치고 강길부터 막았다.'), X('gangaVj', '강이 두 팔로 안아 주는 성이다. 왕이 셋 바뀌는 동안 아무도 젖지 않고 건너온 사람이 없다!'), G('그러면 젖으면 되겠군. 여울이 둘이다. 카마, 신발을 벗어라. 나도 벗었다.')],
     [4, [come('spear-1', 'spear-2', 'cavalry-1')], X('kamaVj', '폐하, 경비대장은 폐하 앞에 서는 사람입니다. 자꾸 제 앞으로 가시면 제가 뒤 대장이 됩니다!')],
-    [7, [weaken(0.86, 'gangaVj', 'gateUmVj')], R(null, '성은 하루 싸움에 떨어졌다.')],
+    [7, [weaken(0.86, 'gangaVj', 'gateUmVj')], X('gangaVj','병사들을 강 쪽으로 돌려라! 안개 사이로 그림자가 움직인다!')],
   ],
 });
 

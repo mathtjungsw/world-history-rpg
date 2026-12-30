@@ -1,3 +1,4 @@
+import { thirtySeventhLives } from './group37.js';
 import { thirtySixthLives } from './group36.js';
 import { thirtyFifthLives } from './group35.js';
 import { thirtyFourthLives } from './group34.js';
@@ -181,6 +182,6 @@ export const lives = {
   ...twentyFifthLives,
   ...twentySixthLives,
   ...twentyEighthLives,
-  ...twentyNinthLives,...thirtiethLives,...thirtyFirstLives,...thirtyThirdLives,...thirtyFourthLives,...thirtyFifthLives,...thirtySixthLives,
+  ...twentyNinthLives,...thirtiethLives,...thirtyFirstLives,...thirtyThirdLives,...thirtyFourthLives,...thirtyFifthLives,...thirtySixthLives,...thirtySeventhLives,
   ...twentySeventhLives,
 };

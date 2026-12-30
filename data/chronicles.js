@@ -1121,7 +1121,7 @@ export const chronicles = [
     place: '셀레우키아의 성벽, 카르하이의 모래벌판, 시나카',
     about: '서른이 되기 전에 크라수스의 일곱 군단을 무너뜨리고 왕의 시기로 죽었다.',
     side: 'parthia',
-    note: '왕에게 관을 씌우는 집안의 젊은이가 쫓겨난 왕을 되돌리고, 셀레우키아의 성벽에 맨 먼저 오르고, 화살 실은 낙타로 크라수스의 군단을 에워싸는 짧은 이야기. 싸움과 말은 플루타르코스의 크라수스 전과 디오의 『로마사』를 따랐고, 둘이 어긋나는 곳은 어긋난다고 밝혔다. 파르티아 사람이 남긴 기록은 없다. 남겨진 부상병을 죽인 일, 거짓 화친, 포로를 비웃은 행렬도 이야기로 담았다. 태어난 해는 싸울 때 서른이 안 되었다는 말로 헤아렸다. 이름이 전하지 않는 대장과 집안사람은 지은 사람이다.',
+    note: '왕에게 관을 씌우는 집안의 젊은이가 쫓겨난 왕을 되돌리고, 셀레우키아의 성벽에 맨 먼저 오르고, 화살 실은 낙타로 크라수스의 군단을 에워싸는 짧은 이야기. 싸움과 말은 플루타르코스의 크라수스 전과 디오의 『로마사』를 따랐고, 둘이 어긋나는 곳은 어긋난다고 밝혔다. 카르하이의 전투 경과를 길게 적은 파르티아 쪽 기록은 전하지 않는다. 남겨진 부상병을 죽인 일, 거짓 화친, 포로를 비웃은 행렬도 이야기로 담았다. 태어난 해는 싸울 때 서른이 안 되었다는 말로 헤아렸다. 이름이 전하지 않는 대장과 집안사람은 지은 사람이다.',
     saveKey: 'yeoljeon-surena',
     steps: surenaSteps,
   },
@@ -1135,7 +1135,7 @@ export const chronicles = [
     place: '메르브의 참호, 아물의 나루, 니시빈의 벌판',
     about: '검은 깃발로 왕조를 바꾸고, 자기가 세운 칼리프의 손에 죽었다.',
     side: 'abbasid',
-    note: '태생을 알 수 없는 젊은이가 메르브에서 검은 깃발을 올려 우마이야의 총독을 몰아내고, 강 건너의 반란을 누르고, 니시빈에서 오른쪽 날개를 비우는 꾀로 새 칼리프의 자리를 지켜 주는 짧은 이야기. 싸움과 말은 타바리의 역사를 바탕으로 이븐 할리칸과 마수디를 더했다. 카흐타바의 서쪽 원정과 자브강, 탈라스의 싸움은 보낸 장수들의 것이라 이야기로만 전한다. 동지와 도와준 사람들을 죽인 일도 줄이지 않고 이야기로 담았다. 소그드의 성과 아물의 나루에서 벌어진 싸움은 짧은 기록에서 떠올린 각색이다.',
+    note: '태생을 알 수 없는 젊은이가 메르브에서 검은 깃발을 올려 우마이야의 총독을 몰아내고, 강 건너의 반란을 누르고, 니시빈에서 오른쪽 날개를 비우는 꾀로 새 칼리프의 자리를 지켜 주는 짧은 이야기. 싸움과 말은 타바리의 역사를 바탕으로 이븐 할리칸과 마수디를 더했다. 카흐타바의 서쪽 원정과 자브강, 탈라스의 싸움은 보낸 장수들의 것이라 이야기로만 전한다. 동지와 도와준 사람들을 죽인 일도 줄이지 않고 이야기로 담았다. 부하에게 맡겼거나 본인이 싸웠는지 불확실한 여덟 장면은 이야기로 보고, 완독한 뒤에 옛 전장으로 돌아갈 수 있다.',
     saveKey: 'yeoljeon-abumuslim',
     steps: abumuslimSteps,
   },
@@ -1149,7 +1149,7 @@ export const chronicles = [
     place: '우다야기리의 바윗길, 콘다비두의 여울, 라이추르의 성벽',
     about: '염소의 눈으로 살아난 왕자가 남인도에서 가장 큰 나라의 왕이 되었다.',
     side: 'vijaya',
-    note: '눈을 잃을 뻔한 왕자가 왕이 되어 옛 왕의 유언장에 적힌 성을 하나씩 얻고, 무너지는 군대 앞에서 반지를 맡기고 나서서 라이추르의 싸움을 뒤집는 이야기. 싸움과 말은 스무 해 남짓 뒤에 적힌 페르낭 누니스의 연대기를 바탕으로 도밍구 파이스의 여행기와 비문, 왕이 지은 책을 더했다. 천막 줄과 고갯길, 금 상자의 이야기는 뒷날의 『라야바차카무』에만 있어 전승으로 적었다. 이긴 뒤의 교만과 비자푸르의 불, 저를 살린 재상의 눈을 멀게 한 일도 줄이지 않고 이야기로 담았다.',
+    note: '눈을 잃을 뻔한 왕자가 왕이 되어 옛 왕의 유언장에 적힌 성을 하나씩 얻고, 무너지는 군대 앞에서 반지를 맡기고 나서서 라이추르의 싸움을 뒤집는 이야기. 싸움과 말은 스무 해 남짓 뒤에 적힌 페르낭 누니스의 연대기를 바탕으로 도밍구 파이스의 여행기와 비문, 왕이 지은 책을 더했다. 천막 줄과 고갯길은 후대의 전승으로 구분해 이야기로 남겼다. 비문과 여러 연대기를 견줘 초기 원정부터 살펴본다. 이긴 뒤의 교만과 비자푸르의 불, 저를 살린 재상의 눈을 멀게 한 일도 줄이지 않고 이야기로 담았다.',
     saveKey: 'yeoljeon-krishnadevaraya',
     steps: krishnadevarayaSteps,
   },
@@ -1163,7 +1163,7 @@ export const chronicles = [
     place: '호수 위의 섬, 아스카포찰코의 언덕, 소치밀코의 꽃밭',
     about: '여종의 아들이 공물을 바치던 섬을 멕시코의 주인으로 만들었다.',
     side: 'mexica',
-    note: '테파넥에게 왕을 잃은 섬에서 여종의 아들이 왕이 되어, 떠돌던 조카와 손잡고 아스카포찰코를 무너뜨리고 세 도시의 동맹을 세우는 이야기. 싸움과 말은 백 년 남짓 뒤에 옛 그림책과 노인들의 말을 모아 적은 뒤란, 테소소목, 익스틀릴소치틀, 치말파인, 사아군의 책을 바탕으로 했다. 책마다 제 도시를 앞세워 말이 다르므로, 갈리는 곳은 두 이야기를 함께 담고 대사마다 책 이름을 적었다. 도시를 불태우고 옛 그림책을 태우게 한 일도 빼지 않고 이야기로 담았다.',
+    note: '테파넥에게 왕을 잃은 섬에서 여종의 아들이 왕이 되어, 떠돌던 조카와 손잡고 아스카포찰코를 무너뜨리고 세 도시의 동맹을 세우는 이야기. 싸움과 말은 백 년 남짓 뒤에 옛 그림책과 노인들의 말을 모아 적은 뒤란, 테소소목, 익스틀릴소치틀, 치말파인, 사아군의 책을 바탕으로 했다. 책마다 제 도시를 앞세워 말이 다르므로, 갈리는 곳은 두 이야기를 함께 담고 대사마다 책 이름을 적었다. 호숫가 여러 도시가 남긴 서로 다른 왕의 모습과 옛 그림책을 불태웠다는 기록도 함께 읽는다.',
     saveKey: 'yeoljeon-itzcoatl',
     steps: itzcoatlSteps,
   },
@@ -1177,7 +1177,7 @@ export const chronicles = [
     place: '튀니스와 알제의 바닷가, 라인강과 도나우강, 유스테 수도원',
     about: '평생 길 위에서 싸우다가 제 손으로 왕관을 내려놓은 황제.',
     side: 'kaiser',
-    note: '너무 많은 땅을 물려받은 소년이 황제가 되어 튀니스와 알제로 바다를 건너고, 프랑스와 독일의 제후들과 싸우다가, 통풍 앓는 손으로 왕관을 내려놓고 시계가 있는 수도원으로 가는 이야기. 황제가 몸소 나간 원정의 싸움만 전투로 담았다. 산도발의 역사와 카를이 남긴 회고록, 암스트롱의 전기, 스털링이 쓴 유스테의 나날을 바탕으로 했다. 황제 편에서 적은 책이 많아 적의 말도 함께 찾아 넣었고, 튀니스와 뒤렌의 약탈도 빼지 않고 이야기로 담았다.',
+    note: '너무 많은 땅을 물려받은 소년이 황제가 되어 튀니스와 알제로 바다를 건너고, 프랑스와 독일의 제후들과 싸우다가, 통풍 앓는 손으로 왕관을 내려놓고 시계가 있는 수도원으로 가는 이야기. 황제가 몸소 나간 원정에서 지휘한 싸움을 전투로 담았다. 뒤렌의 포격과 강습처럼 한 전투의 국면을 나눠 다루기도 한다. 산도발의 역사와 카를이 남긴 회고록, 암스트롱의 전기, 스털링이 쓴 유스테의 나날을 바탕으로 했다. 황제 편에서 적은 책이 많아 적의 말도 함께 찾아 넣었고, 튀니스와 뒤렌의 약탈도 빼지 않고 이야기로 담았다.',
     saveKey: 'yeoljeon-charles5',
     steps: charles5Steps,
   },
@@ -1780,7 +1780,7 @@ for (const book of chronicles) {
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
     // 25~36묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

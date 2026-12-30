@@ -8,6 +8,23 @@ const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
+  ['surena','수레나','parthia',[
+    ['기마 전령','vagises',standIn],['친위 기병장','pomaxathres',only('goldenBridle')],
+    ['우익 기병장','sillaces',except('seleuciaWall wallTop')],['사막 길잡이','abgarOs',only('abgarBehind')],['변경 궁기병장','alchaudonius',standIn]
+  ]],
+  ['abumuslim','아부 무슬림','abbasid',[
+    ['호위 창병장','abuIshaqAm',standIn],['교외 순찰장','muhrizAm',standIn],['전위대장','taiAm',standIn],['진중 서기','kamilAm',standIn],['군무 참모','sulaymanAm',standIn],['척후 기병장','humaydAm',standIn],['연락 기병장','nizakAm',standIn]
+  ]],
+  ['krishnadevaraya','크리슈나데바라야','vijaya',[
+    ['선봉 보병장','ramalingaVj',standIn],['경비 창대장','kamaVj',only('stonePrice ringOath lastFiveHundred twentyMuskets')],['기마 순찰장','ayyamarasuVj',standIn],['근위 궁병장','timmapaVj',only('stonePrice ringOath lastFiveHundred twentyMuskets')],['기병 부장','adapaVj',only('stonePrice ringOath lastFiveHundred twentyMuskets')],['후위 보병장','trimbakaVj',only('stonePrice ringOath lastFiveHundred twentyMuskets')],['진중 참모','timmarasuVj',only('boulderRoad saltFord kondavidu kondapalli stonePrice ringOath lastFiveHundred twentyMuskets')],['군영 참모','peddanaVj',standIn],['창병 부장','kondamarasuVj',only('stonePrice ringOath lastFiveHundred twentyMuskets')],['군량 참모','gopaVj',standIn],['코끼리 부대장','kumaraVj',only('stonePrice ringOath lastFiveHundred twentyMuskets')]
+  ]],
+  ['itzcoatl','이츠코아틀','mexica',[
+    ['북문 궁수장','moctezumaIz',only('smallDrum antHill izTexcoco izCoatlichan izSecond acolhuaBridge izAcolman izNortheast coyoacanTemple')],['물가의 방패장','tlacaelelIz',only('smallDrum antHill coyoacanTemple')],['둑길의 창대장','cuauhtlatoaIz',only('canalDock threeDayDike antHill')],['산길 궁수장','xayacamachIz',standIn],['호수의 전사장','nezahualIz',except('smallDrum coyoacanTemple')],['전령대장','telpochIz',standIn],['후위 궁수장','totopillaIz',standIn],['중군 대장','tlacahuepanIz',only('smallDrum antHill coyoacanTemple')],['근위 창대장','cuatlecoatlIz',only('smallDrum antHill coyoacanTemple')],['선봉 대장','epcoatlIz',only('smallDrum antHill coyoacanTemple')],['궁수 대장','tlatolzacaIz',only('smallDrum antHill coyoacanTemple')]
+  ]],
+  ['charles5','카를 5세','kaiser',[
+    ['군영 참모','granvelleC5',standIn],['야전 의관','matthysC5',standIn],['기마 부관','egmontC5',except('algiersHill stormBridge floodRiver')],
+    ['동맹 기병장','mauriceC5',only('elbeFord lochauWood')],['용병 대장','alcibiadesC5',only('metzSnow')],['친위대장','navarreteC5',standIn]
+  ]],
   ['guoziyi','곽자의','tang',[
     ['변방 장교','gaojun',standIn],
     ['별동대장','gongsunqiongyan',standIn],
