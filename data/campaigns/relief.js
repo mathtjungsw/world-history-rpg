@@ -8,6 +8,46 @@ const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
+  ['samudragupta','사무드라굽타','gupta',[
+    ['군무 참모','harishenaSG',standIn],['근위 보병장','dhruvabhutiSG',standIn],['기마 호위장','tilabhattakaSG',standIn]
+  ]],
+  ['ezana','에자나','aksum',[
+    ['왕실 기병장','saizanaEZ',standIn],['고원 궁수장','hadefaEZ',standIn]
+  ]],
+  ['henriIV','앙리 4세','navarre',[
+    ['기마 선봉장','condeH4',only('arnay coutras')],['총병 대장','vivansH4',only('cahors coutras')],
+    ['후위 보병장','beauvoirH4',standIn],['수비 창병장','batzH4',only('eauze montdemarsan')],
+    ['보병 대장','roquelaureH4',only('eauze cahors')],
+    ['포병 대장','rosnyH4',only('mirande beaumont masVerdun marmande cahors fontenay coutras marans faubourg meulan ivry chartres aumale yvetot dreux laon amiens charbonnieres')],
+    ['군무 참모','mornayH4',standIn],['총병 부장','aubigneH4',standIn],['돌격 보병장','lanoueH4',only('marmande ivry')],
+    ['기마 척후장','turenneH4',only('coutras')],['근위 기병장','latremH4',only('coutras')],
+    ['후위 총병장','montgomH4',only('coutras arques')],// 아르크의 샤티용은 출전 명단에 없고 6턴에 구원군을 이끌고 도착한다.
+    ['선봉 총병장','chatillonH4',except('meulan ivry aisne')],
+    ['용병 창대장','galatiH4',only('arques')],['전군 기병장','daumontH4',only('arques ivry')],
+    ['장창대장','bironH4',only('arques ivry aisne rouen yvetot')],['정찰 보병장','chicotH4',only('bures')],
+    ['기병 부장','baronH4',only('ivry aisne noyon rouen yvetot epernay laon fontaine amiens')],
+    ['기마대장','givryH4',only('aumale laon')],['기마 전령','cureeH4',standIn],['기마 호위장','arambureH4',standIn],
+    ['근위 보병장','crillonH4',only('rouen amiens')],['왕실 기병장','vitryH4',only('fontaine')]
+  ]],
+  ['seleukos','셀레우코스','macedon',[
+    ['전열 보병장','ptolemaios',only('gaza')],['보병 부장','leonnatos',standIn]
+  ]],
+  ['seleukos','셀레우코스','seleucid',[
+    ['군무 참모','berossosSL',standIn],
+    ['수비 보병장','patroklesI',standIn],['고참 창병장','kallipposSL',only('babylon reeds media dawn indus ipsos')],
+    ['방패대장','amaktionSL',only('shieldBearer')],['상륙 보병장','polykleitosSL',standIn],
+    ['함대 창병장','menelaosSL',only('kyreneia kition')],['함대 보병장','myrmidonSL',standIn],
+    ['장창대장','polyarchosSL',only('babylon')],['정찰 기병장','demodamasSL',standIn],
+    ['기마 선봉장','antiochosP',only('ipsos')],['궁기병 대장','bactrianChief',standIn],
+    ['동방 기병장','sibyrtios',standIn],['근위 창병장','lysiasSL',standIn],
+    ['군의관','erasistratosSL',standIn],['기병 부장','apollonidesSL',standIn],
+    ['기마 호위장','alexLySL',standIn],['근위 보병장','keraunosSL',standIn]
+  ]],
+  ['kultegin','퀼 테긴','turk',[
+    ['기마 선봉장','tadikKT',standIn],['기마 호위장','yamtarKT',standIn],['궁기병 대장','yeginKT',standIn],
+    ['창병 대장','apaKT',only('bolchu')],['후위 궁기병장','tongaKT',standIn],
+    ['기병 부장','inelKT',only('bolchu')],['군무 참모','tonyukukKT',only('kyrgyz bolchu')]
+  ]],
   ['theodoric','테오도리크','goth',[
     ['친위 보병장','astatTH',standIn],['창병 부장','inviliaTH',standIn],['기병 대장','soasTH',standIn],
     ['후위 기병장','theudimundTH',standIn],['동맹 기병장','fredericTH',standIn],['보병 대장','pitziaTH',standIn],

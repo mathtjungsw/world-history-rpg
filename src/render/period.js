@@ -39,6 +39,9 @@ const coats = {
 };
 // 상대 복식의 기본값. 진영 | 표본 | 옷 | 쓰개. 자료가 적은 군대가 많아 아군과 겉모습을 나누는 추정이다.
 const foeDress = {
+  // 전투의 세력 구분용으로 고른 옷과 쓰개. 키르기스의 흰 모전은 『신당서』 권217하에서 착안했다.
+  kultegin:{tang:['lishimin','scale','cone'],oguz:['kultegin','quilt','cap'],kyrgyz:['kultegin','linen','cap'],turgesh:['kultegin','scale','cap'],karluk:['kultegin','leather','band'],azfolk:['kultegin','cloth','band']},
+  seleukos:{india:['chandragupta','cotton','wrap'],macedon:['alexander','linen','crest'],greek:['alexander','bronze','cone'],carthage:['hannibal','quilt','cone'],steppe:['cyrus','leather','cap'],tribe:['seleukos','cloth','band']},
   rajendra:{kalyani:['rajendra','quilt','cap'],pandya:['rajendra','linen','band'],chera:['rajendra','linen','cap'],odra:['rajendra','cotton','band'],alupa:['rajendra','leather','band']},
   // 4.5단계 2묶음. 무장과 천의 조합은 서로 구별하기 위한 표본이다. 얼굴 가리개와 흰옷은 docs/yusuf.md, docs/abdrahman.md 참조.
   theodoric:{sarmatia:['theodoric','scale','cone'],byzantium:['belisarius','scale','cap'],bulgar:['theodoric','leather','cone'],gepid:['theodoric','quilt','band'],odoacer:['theodoric','mail','cap']},
@@ -325,6 +328,26 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu')dress='bronze';
+  // 4.5단계 3묶음. 각 시대·병종별 도트 표본과 진영 구분을 맞추되 출전 규칙은 그대로 쓴다.
+  if(ally && book==='samudragupta'){
+    dress=r.type==='cavalry'?'scale':r.type==='archer'?'cotton':'quilt';
+    hat='wrap';
+  }
+  if(ally && book==='ezana'){
+    dress=r.type==='archer'?'linen':'leather';hat='wrap';
+  }
+  if(ally && book==='henriIV'){
+    dress=r.type==='cavalry'?'plate':r.type==='musket'?'leather':'quilt';
+    hat=r.type==='cavalry'?'visor':'brim';
+  }
+  if(ally && book==='seleukos'){
+    dress=r.type==='archer'||r.type==='horsearcher'?'cloth':'bronze';
+    hat=dress==='bronze'?'crest':'cap';
+  }
+  if(ally && book==='kultegin'){
+    dress=r.type==='cavalry'?'scale':'leather';
+    hat=r.type==='cavalry'?'wrap':'cone';
+  }
   // 4.5단계 1묶음. 복식 표본과 한계는 docs/c85/profiles.js. 활을 쓰는 기병과 중무장한 기병을 구분한다.
   if(book==='theodoric' && ally){
     dress=r.type==='cavalry'?'mail':r.type==='archer'?'cloth':'leather';

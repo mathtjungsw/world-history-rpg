@@ -22,7 +22,7 @@ function* groups(list, size, at=0) {
 }
 
 test('퀼 테긴 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[16,41]);
+  assert.deepEqual([fights.length,book.steps.length],[15,41]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -52,7 +52,7 @@ test('장수들은 제 때에만 서고, 퀼 테긴이 없던 북정과 716년�
   for (const id of order.slice(order.indexOf('karluk'))) assert.ok(!pool(id).includes('tongaKT'),id);
   // 군대가 떠난 진영에는 형도, 톤유쿠크도, 이넬도 없다
   for (const officer of ['bilgeKT','tonyukukKT','inelKT']) assert.ok(!pool('amga').includes(officer),officer);
-  for (const id of ['beiting','forest','night716']) assert.ok(book.steps.find(s=>s.id===id).lines,id);
+  for (const id of ['bayirku','beiting','forest','night716']) assert.ok(book.steps.find(s=>s.id===id).lines,id);
   // 비문의 형이 새긴 말의 이름은 싸움의 대사에도 남는다
   const words = id => JSON.stringify(fight(id));
   for (const [id,horse] of [['mingsha','케딤릭'],['bolchu','바시구'],['izgil','알프 샬츠'],['togu','아즈만'],['amga','외그시즈']]) assert.ok(words(id).includes(horse),horse);

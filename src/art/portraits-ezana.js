@@ -18,14 +18,14 @@ const X = INK.aksum, Z = INK.agwezat, Q = INK.sarane, N = INK.noba, K = INK.kush
 // ---- 쓰개
 
 // 이마에서 뒤로 넘겨 묶은 머릿수건. disc는 이마의 원반
-const kerchief = (cloth = W, band = G, { disc = false, hair = INK.hair } = {}) => (p) => {
+export const kerchief = (cloth = W, band = G, { disc = false, hair = INK.hair } = {}) => (p) => {
   crop(hair)(p);
   for (const [x, y] of [[80, 58], [87, 46]]) p.paint(curve([[69, 26], [77, 30], [x + 4, y], [x - 5, y + 4], [68, 38]]), cloth, { tone: 0.2, detail: strands });
   p.paint(curve([[22, 36], [20, 21], [31, 6], [48, 1], [65, 6], [76, 21], [74, 36], [61, 29], [48, 27], [35, 29]]), cloth, { tone: 0.6, detail: (x, y) => (Math.floor(Math.atan2(y - 46, x - 48) * 13 + 80) % 3 === 0 ? -1.1 : 0.3) });
   p.paint(curve([[21, 38], [21, 30], [34, 24], [48, 22], [62, 24], [75, 30], [75, 38], [61, 31], [48, 29], [35, 31]]), band, { tone: 0.9, detail: (x) => (Math.floor(x) % 5 === 0 ? -1.2 : 0.3) });
   if (disc) p.paint(ellipse(48, 17, 7, 7), G, { tone: 1.3 }).paint(ellipse(48, 17, 3.6, 3.6), R, { tone: 1 });
 };
-const bandOn = (ink, hair = INK.hair) => (p) => { crop(hair)(p); p.paint(limb(24, 31, 3.2, 72, 31, 3.2), ink, { tone: 0.9 }); };
+export const bandOn = (ink, hair = INK.hair) => (p) => { crop(hair)(p); p.paint(limb(24, 31, 3.2, 72, 31, 3.2), ink, { tone: 0.9 }); };
 // 진흙을 발라 빗어 넘긴 머리와 뿔 장식
 const clay = ({ horn = false, feather = null, hair = INK.ginger } = {}) => (p) => {
   if (horn) for (const d of [-1, 1]) p.paint(curve([[48 + d * 12, 14], [48 + d * 32, 10], [48 + d * 38, -8], [48 + d * 27, 0], [48 + d * 10, 6]]), C, { tone: 0.7, detail: (x) => (Math.floor(x) % 6 === 0 ? -1 : 0.2) });
@@ -60,7 +60,7 @@ const lyre = (p) => { p.paint(ellipse(82, 90, 14, 11), L, { tone: 0.8 }).paint(e
 const lamps = (p) => p.paint(limb(82, 104, 2, 83, 66, 1.8), G, { tone: 0.9 }).paint(ellipse(83, 62, 8, 5), G, { tone: 1 }).paint(curve([[79, 60], [80, 50], [84, 41], [87, 51], [87, 60]]), Y, { tone: 1.6 });
 const stool = (p) => { p.paint(shape([[60, 84], [98, 80], [99, 88], [61, 92]], { round: 0.2 }), L, { tone: 1, detail: (x) => (Math.floor(x) % 6 === 0 ? -1 : 0.2) }); for (const [x, y] of [[66, 91], [80, 90], [94, 88]]) p.paint(limb(x, y, 2.2, x - 1, 104, 2.2), L, { tone: 0.6 }); };
 const cross = (p) => p.paint(limb(48, 80, 1.6, 48, 98, 1.6), G, { tone: 1.2 }).paint(limb(42, 86, 1.6, 54, 86, 1.6), G, { tone: 1.2 });
-const roundShield = (ink) => (p) => p.paint(ellipse(84, 88, 17, 17), L, { tone: 0.5 }).paint(ellipse(84, 88, 13, 13), ink, { tone: 0.6 }).paint(ellipse(84, 88, 5, 5), G, { tone: 1.1 }).paint(ellipse(84, 88, 8.6, 8.6), L, { tone: 0.4, detail: (x, y) => (Math.hypot(x - 84, y - 88) > 7.4 ? 0.4 : -0.4) }).paint(ellipse(84, 88, 4, 4), G, { tone: 1.3 });
+export const roundShield = (ink) => (p) => p.paint(ellipse(84, 88, 17, 17), L, { tone: 0.5 }).paint(ellipse(84, 88, 13, 13), ink, { tone: 0.6 }).paint(ellipse(84, 88, 5, 5), G, { tone: 1.1 }).paint(ellipse(84, 88, 8.6, 8.6), L, { tone: 0.4, detail: (x, y) => (Math.hypot(x - 84, y - 88) > 7.4 ? 0.4 : -0.4) }).paint(ellipse(84, 88, 4, 4), G, { tone: 1.3 });
 const letter = (p) => { scroll(p); p.paint(ellipse(83, 92, 4.4, 4.4), R, { tone: 0.8 }); };
 
 // ---- 묶음

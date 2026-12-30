@@ -2,7 +2,7 @@ import { adapted, guideBy, record } from '../lines.js';
 import { fight as open } from '../gyeonhwon/kit.js';
 import { come, startle, weaken } from '../army.js';
 
-// 퀼 테긴 편의 전투를 짧게 적는 도구. 형 빌게 카간이 세운 돌비석에 퀼 테긴이 말을 타거나 걸어서 돌격했다고 적힌 싸움만 담는다. 참전 근거는 docs/kultegin.md에 정리했다.
+// 퀼 테긴 편의 전투를 짧게 적는 도구. 비문에 왕자의 행동이 남은 싸움은 본편에, 집단의 승리만 적힌 바이르쿠는 재현에 담는다. 참전 근거는 docs/kultegin.md에 정리했다.
 // 줄마다 어느 글의 이야기인지 밝히고, 모두 뜻을 줄여 옮겼다. 비문은 이긴 쪽의 형이 동생을 기리며 쓴 글이라 진 쪽의 말은 전하지 않는다.
 // 맵과 배치, 병력, 턴, 고를 수 있는 장수의 구성은 게임용 각색이고, 레벨은 순서표(scenario-kultegin.js)에서 정한다.
 export { come, startle, weaken };
@@ -14,7 +14,7 @@ export const N = record.bind(null, '신당서 돌궐전');
 export const X = adapted;
 export const G = guideBy('kultegin');
 
-// 때마다 함께 고를 수 있는 장수. 앞에서부터 추천한다. 비문에 이름이 있는 사람도 그 싸움에 함께 있었다는 기록이 없으면 동행은 각색이다.
+// 때마다 함께 고를 수 있는 장수. 앞에서부터 추천한다. 구판 명단을 보존하고 본편에서 동행 기록이 없는 실명 자리는 data/campaigns/relief.js로 교체한다.
 export const YOUNG = 'tadikKT yamtarKT tokanKT temirKT kunKT yeginKT bughaKT apaKT tongaKT inelKT';
 export const SNOW = 'temirKT tokanKT yamtarKT tadikKT kunKT bughaKT yeginKT apaKT tongaKT inelKT';
 export const WEST = 'yamtarKT temirKT kunKT tadikKT bughaKT tokanKT yeginKT apaKT tongaKT';

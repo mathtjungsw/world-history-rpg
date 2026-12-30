@@ -3,7 +3,7 @@ import { adapted, commentary, disputed, record } from '../lines.js';
 // 칸치 앞에서 돌아와 기둥에 글을 새기기까지. 해를 적은 기록이 없어 347~375년 무렵으로 가정
 const P = record.bind(null, '알라하바드 기둥 글');
 const E = record.bind(null, '에란 비문');
-const W = record.bind(null, '왕현책의 기록');
+const W = commentary.bind(null, '마줌다르가 소개한 중국 기록');
 const K = commentary.bind(null, '라이차우두리');
 const M = commentary.bind(null, '마줌다르');
 const A = commentary.bind(null, '앨런 동전 목록');
@@ -72,11 +72,11 @@ export const cutRope = [
 export const forestGate = [
   X(null, '숲의 왕들이 하나씩 나와 나뭇가지를 내려놓았다. 칼 대신이었다.', { scene: 'sgForest' }),
   X('rootHeadSG', '하인이 되라니 되겠소. 그런데 하인은 무엇을 하오? 우리 숲에는 그런 사람이 없어서.'),
-  X('tilabhattakaSG', '길을 막지 말고, 상인을 털지 말고, 코끼리가 있으면 알려 주면 되네.'),
-  X('drumHeadSG', '상인을 안 털면 소금은 어디서 나나?'),
-  X('samudragupta', '사게. 꿀하고 바꾸든지.'),
-  X('drumHeadSG', '바꾼다고? 그 사람들이 우리를 보면 달아나는데? …아, 우리가 털어서 그런가.'),
-  P(null, '왕은 숲 나라의 모든 왕을 섬기는 사람으로 삼았다.'),
+  X('virakaSG', '소금 수레가 지나갈 길을 알려 주시오. 어제도 두 대가 길을 잃었소.'),
+  X('drumHeadSG', '해가 뜰 때 오시오. 길은 우리 북이 알려 줄 테니. 그 대신 우리에게도 소금을 남겨 주겠소?'),
+  X('samudragupta', '남겨 두겠소. 대신 그 수레가 돌아올 때 저 벌통에서 난 꿀을 좀 실어 주시오.'),
+  X('drumHeadSG', '그러려면 북을 아주 살살 쳐야겠군. 벌이 놀라면 수레가 더 빨리 달릴 거요.'),
+  C(null, '길을 안내할 것인지, 수레가 지나가게 할 것인지, 무엇을 나누기로 했는지 알 길은 없다. 숲의 왕들 쪽에서 대화를 상상해 보았다.'),
 ];
 
 export const borderLetters = [
@@ -101,7 +101,7 @@ export const lankaGuest = [
       { text: '“소한테도 사과하시오.”', reply: [X('lankaEnvoySG', '두 분이 하셨습니다. 떠나는 날 아침에. 소는 별말 없었답니다.')] },
     ],
   }),
-  C(null, '왕은 비슈누를 섬겼지만 허락했다. 300년쯤 뒤 현장이 갔을 때 그 절에는 승려가 천 명 가까이 있었다. 이 사절의 말은 지은 것이다.'),
+  C(null, '중국 기록에 따르면 사무드라굽타는 절을 지어도 좋다고 했다. 300년쯤 뒤 현장이 갔을 때 그 절에는 승려가 천 명 가까이 있었다. 이 사절의 말은 지은 것이다.'),
 ];
 
 export const horseDay = [

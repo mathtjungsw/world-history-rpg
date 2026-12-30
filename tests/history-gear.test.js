@@ -69,6 +69,24 @@ test('124편 본편 3208개 임무와 28~31·33~38묶음 재현 196개에서 초
   assert.equal(replays,196);
 });
 
+test('4.5단계 세 번째 다섯 편에서 전투와 재현 양군의 장비·연출을 확인하고 병종과 승급을 지킨다',()=>{
+  const third=['samudragupta','ezana','henriIV','seleukos','kultegin'];
+  const {battles,replays}=checkGear(third,third);
+  assert.equal(battles+replays,90);
+  assert.equal(find('samudragupta','ahichhatra','samudragupta').effect,'arrows');
+  assert.equal(find('samudragupta','ahichhatra','gopalaSG').weapon,'elephant');
+  assert.equal(find('ezana','agwezat','ezana').weapon,'spear');
+  assert.equal(find('ezana','agwezat','berekaEZ').effect,'ram');
+  assert.equal(find('henriIV','arnay','henriIV').weapon,'sword');
+  assert.equal(find('henriIV','arnay','musket-1').effect,'shot');
+  assert.equal(find('henriIV','amiens','cannon-1').effect,'cannon');
+  assert.equal(find('seleukos','ipsos','spear-1').weapon,'pike');
+  assert.equal(find('seleukos','hydaspes','chariot-1').weapon,'chariot');
+  assert.equal(find('seleukos','indus','chandragupta').weapon,'elephant');
+  assert.equal(find('kultegin','mingsha','archer-1').weapon,'cross');
+  assert.equal(find('kultegin','kyrgyz','kultegin').weapon,'horse');
+});
+
 test('4.5단계 두 번째 다섯 편은 본편 59전과 재현 3전에서 장비와 연출을 지정하고 병종과 승급을 유지한다',()=>{
   const second=['theodoric','clovis','yusuf','abdrahman','suppiluliuma'];
   assert.deepEqual(checkGear(second,second),{battles:59,replays:3});

@@ -36,7 +36,7 @@ const plaits = (hair = HR, tie = G) => (p) => {
 };
 const domed = (p, cloth, detail) => p.paint(curve([[24, 32], [26, 16], [36, 6], [48, 3], [60, 6], [70, 16], [72, 32], [48, 26]]), cloth, { tone: 0.8, detail });
 // 털 챙을 접어 올린 둥근 모자
-const furHat = (cloth = Q, fur = H, knob = G, hair = HR, tie = G) => (p) => {
+export const furHat = (cloth = Q, fur = H, knob = G, hair = HR, tie = G) => (p) => {
   plaits(hair, tie)(p); domed(p, cloth, (x) => (mod(Math.abs(x - 48), 9) === 8 ? -1.2 : 0.1));
   p.paint(ellipse(48, 2, 3.6, 3.4), knob, { tone: 1.2 }).paint(curve([[20, 37], [22, 26], [35, 20], [61, 20], [74, 26], [76, 37], [48, 31]]), fur, { tone: 0.8, detail: pelt });
 };
@@ -91,7 +91,7 @@ const beastHood = (p) => {
 
 // ---- 옷과 손에 든 것
 
-const lapel = (cloth = Q, inside = C, trim = G) => (p, team) => {
+export const lapel = (cloth = Q, inside = C, trim = G) => (p, team) => {
   felted(cloth, trim)(p, team);
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 3, 84], [48 + side * 13, 72], [48 + side * 27, 79], [48 + side * 21, 94], [48 + side * 7, 97]]), inside, { tone: side < 0 ? 0.8 : 0.4, detail: strands });
 };

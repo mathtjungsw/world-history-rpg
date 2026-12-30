@@ -13726,7 +13726,7 @@ export const officers = {
   durEZ: { name: '낙타꾼 두르', type: 'infantry', troops: 1130, attack: 92, defense: 90, intellect: 77, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   karmiEZ: { name: '길잡이 카르미', type: 'spear', troops: 1120, attack: 93, defense: 88, intellect: 82, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
   abaalkewoEZ: { name: '아바알케오', type: 'infantry', troops: 1130, attack: 94, defense: 93, intellect: 86, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
-  saltHeadEZ: { name: '하삿 대장', type: 'archer', troops: 1080, attack: 93, defense: 84, intellect: 75, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
+  saltHeadEZ: { name: '산길 대장', type: 'archer', troops: 1080, attack: 93, defense: 84, intellect: 75, tactics: {}, growth: { troops: 48, attack: 4, defense: 2, intellect: 1 } },
   roadHeadEZ: { name: '길목 대장', type: 'spear', troops: 1120, attack: 94, defense: 91, intellect: 74, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
   saraneHeadEZ: { name: '사라네 대장', type: 'infantry', troops: 1130, attack: 94, defense: 94, intellect: 80, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   saneEZ: { name: '사네 족장', type: 'spear', troops: 1120, attack: 93, defense: 92, intellect: 78, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },

@@ -1,5 +1,8 @@
 import { dispatched as baibars38 } from '../history/group38-baibars.js';
 import { dispatched as sobieski38 } from '../history/group38-sobieski.js';
+import { dispatched as samudragupta453 } from '../history/group-samudragupta.js';
+import { dispatched as seleukos453 } from '../history/group-seleukos.js';
+import { dispatched as kultegin453 } from '../history/group-kultegin.js';
 import { dispatched as suppiluliuma452 } from '../history/group-suppiluliuma.js';
 import { dispatched as yusuf452 } from '../history/group-yusuf.js';
 import { dispatched as abdrahman452 } from '../history/group-abdrahman.js';
@@ -64,6 +67,7 @@ const replays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,['
 const booksOfFiction = new Set(['twoEmperors','daxingBlade','warmWine','hulaoGate','chezhouGate','snowWangzhong','yanjinBlade','donglingPass','luoyangArrow','templeAmbush','stationFire','yellowFerry','threeDrums','huarongBlade','changshaGate','threeRebels','firstCatch','lushuiNight','wineCamp','cartPit','earthBags','flyingKnives','beastKing','rattanArmor','jiangweiTrap','ironCarts','eightGates','stormValley']);
 const novelReplays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,[booksOfFiction.has(id)?'소설 재현':'가상 재현',s.name,s.lines]]));
 const accounts = {
+  samudragupta:replays(samudragupta453), seleukos:replays(seleukos453), kultegin:replays(kultegin453),
   suppiluliuma:replays(suppiluliuma452),
   yusuf:replays(yusuf452), abdrahman:replays(abdrahman452),
   rajendra:replays(rajendra45),

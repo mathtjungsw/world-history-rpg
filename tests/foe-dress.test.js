@@ -6,7 +6,7 @@ import { clothing } from '../src/render/period.js';
 import { equipment } from '../src/render/equipment.js';
 
 // 진영별 복식표가 있는 열전. 적군이 아군 옷을 색만 바꿔 입지 않아야 한다.
-const books = ['theodoric','yusuf','abdrahman','suppiluliuma','rajendra','clovis','samudragupta','ezana','henriIV','shershah','sonniali','svyatoslav','charlesbold','jaume','davit','alooma','kaloyan','afonso','ranjit','bela','dusan','ahmadshah','ottokar','eupator','mumin'];
+const books = ['seleukos','kultegin','theodoric','yusuf','abdrahman','suppiluliuma','rajendra','clovis','samudragupta','ezana','henriIV','shershah','sonniali','svyatoslav','charlesbold','jaume','davit','alooma','kaloyan','afonso','ranjit','bela','dusan','ahmadshah','ottokar','eupator','mumin'];
 
 test('진영별 복식표가 있는 모든 전투에서 적군의 옷과 쓰개가 아군과 다르다', () => {
   for (const id of books) {
@@ -27,6 +27,21 @@ test('진영별 복식표가 있는 모든 전투에서 적군의 옷과 쓰개�
     }
     assert.equal(new Set(looks.values()).size, looks.size, id + ': 적 진영끼리도 구별한다');
   }
+});
+
+test('4.5단계 세 번째 다섯 편의 양군 옷과 병종별 무장을 구분한다',()=>{
+  function look(book,step,side,type,own=false){
+    return clothing(book,side,{type,id:type},own,false,equipment(book,step,{side,type},own));
+  }
+  assert.equal(look('samudragupta','kosala','gupta','archer',true).dress,'cotton');
+  assert.equal(look('ezana','kasu','aksum','infantry',true).hat,'wrap');
+  assert.equal(look('ezana','kasu','kush','archer').dress,'linen');
+  assert.equal(look('henriIV','ivry','navarre','cavalry',true).dress,'plate');
+  assert.equal(look('henriIV','ivry','navarre','musket',true).hat,'brim');
+  assert.equal(look('seleukos','hydaspes','macedon','infantry',true).dress,'bronze');
+  assert.equal(look('seleukos','ipsos','macedon','infantry').dress,'linen');
+  assert.equal(look('kultegin','tudun','tang','spear').key,'lishimin');
+  assert.equal(look('kultegin','kyrgyz','kyrgyz','cavalry').hat,'cap');
 });
 
 test('4.5단계 두 번째 다섯 편에서 사슬 갑옷과 가벼운 옷, 천 쓰개, 하티의 청동 장비를 구별한다',()=>{

@@ -22,7 +22,7 @@ function* groups(list, size, at=0) {
 }
 
 test('사무드라굽타 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[17,41]);
+  assert.deepEqual([fights.length,book.steps.length],[16,41]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -46,7 +46,7 @@ test('사무드라굽타 편의 모든 기본 편성과 다른 열전 주인공�
 test('장수들은 제 때에만 서고, 싸우지 않은 상대는 이야기로 둔다', () => {
   const mine = id => createBattle(fight(id),officers).units.filter(u=>u.side!==fight(id).sides[1]).map(u=>u.officer);
   const pool = id => [...mine(id),...musterOf(fight(id),officers).choose.map(p=>p.officer)];
-  const late = ['matila','mathura','susunia','atavika'], inland = ['ahichhatra','kosala','mahakantara','kaurala'];
+  const late = ['matila','mathura','susunia'], inland = ['ahichhatra','kosala','mahakantara','kaurala'];
   for (const {id} of fights) {
     assert.ok(mine(id).includes('samudragupta'),id);
     // 드루바부티는 남쪽에서 돌아온 뒤 물러났고, 어부는 바다를 본 뒤에 만난다
@@ -56,7 +56,7 @@ test('장수들은 제 때에만 서고, 싸우지 않은 상대는 이야기로
   // 남쪽의 왕 열둘은 저마다 한 번씩만 맞선다
   const kings = ['mahendraSG','vyaghraSG','mantaSG','svamidattaSG','damanaSG','kuberaSG','giriSG','nilaSG','hastivarmanSG','ugrasenaSG','vishnugopaSG','dhananjayaSG'];
   for (const king of kings) assert.equal(fights.filter(({battle})=>battle.units.some(u=>u.officer===king)).length,1,king);
-  for (const id of ['kotaRope','borderLetters','lankaGuest','horseDay']) assert.ok(book.steps.find(s=>s.id===id).lines,id);
+  for (const id of ['kotaRope','atavika','borderLetters','lankaGuest','horseDay']) assert.ok(book.steps.find(s=>s.id===id).lines,id);
 });
 
 test('모든 단계의 시점과 전투별 결과·뒷장면·질문, 연속 전투의 도입과 완독 저장', () => {

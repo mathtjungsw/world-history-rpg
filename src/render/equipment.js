@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  samudragupta:'frontier', ezana:'frontier', henriIV:'frontier', seleukos:'frontier', kultegin:'frontier',
   theodoric:'frontier', clovis:'frontier', yusuf:'frontier', abdrahman:'frontier',
   ismail:'frontier', shershah:'frontier', tuobatao:'frontier', licunxu:'frontier', rajendra:'frontier',
   baibars:'frontier', bayinnaung:'frontier', ieyasu:'frontier', gustav:'frontier', sobieski:'frontier',
@@ -139,6 +140,15 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
+  // 4.5단계 3묶음. docs/c9/kits.js의 무기와 각 전투의 부대 이름을 함께 본다.
+  if(['samudragupta','ezana','seleukos'].includes(book) && type==='elephant')return 'elephant';
+  if(book==='henriIV'){
+    if(officer===book)return 'sword';
+    if(type==='spear')return 'pike';
+    if(type==='cavalry')return /창기병/.test(u.name)?'lance':'sword';
+  }
+  if(book==='seleukos' && type==='spear' && (side==='macedon'||own))return 'pike';
+  if(book==='kultegin' && !own && side==='tang' && type==='archer' && /쇠뇌/.test(u.name))return 'cross';
   // 4.5단계 2묶음. 고유 도트의 기마 무기와 이름에 직책이 남은 동료를 구분한다. docs/c9/kits.js, docs/clovis.md, docs/yusuf.md
   if((book==='theodoric'||book==='clovis') && officer===book)return 'sword';
   if(book==='clovis' && officer==='wakoCL')return 'axe';
@@ -306,6 +316,7 @@ export function equipment(campaign,step,u,own){
     campaign==='saladin' && !own && u.officer==='richard' ||
     campaign==='wanggeon' && u.officer==='gyeonhwon' ||
     campaign==='alexander' && u.officer==='seleukos' ||
+    campaign==='seleukos' && !own && u.officer==='chandragupta' ||
     campaign==='caesar' && !own && u.officer==='vercingetorix' ||
     campaign==='caocao' && ['liubei','guanyu'].includes(u.officer) ||
     (campaign==='liubang' && own || campaign==='xiangyu' && !own) && u.officer==='hanxin' ||
@@ -328,6 +339,16 @@ export function equipment(campaign,step,u,own){
   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
   const label=victory?'기함 빅토리호 · 전열함':
+    book==='samudragupta' && u.officer===book ? '사무드라굽타의 활' :
+    book==='ezana' && u.officer===book ? '악숨 왕의 창과 방패' :
+    book==='ezana' && weapon==='elephant' ? '베레카의 코끼리' :
+    book==='henriIV' && u.officer===book ? '앙리의 기마검' :
+    book==='henriIV' && weapon==='musket' ? '보병의 화승총' :
+    book==='henriIV' && weapon==='pike' ? '장창병의 긴 창' :
+    book==='seleukos' && u.officer===book ? '셀레우코스의 검과 방패' :
+    book==='seleukos' && weapon==='pike' ? '마케도니아식 장창' :
+    book==='kultegin' && u.officer===book ? (step==='tudun'?'퀼 테긴의 창':'퀼 테긴의 기병창') :
+    book==='kultegin' && weapon==='cross' ? '삭방군의 쇠뇌' :
     book==='theodoric' && u.officer===book ? '테오도리크의 검' :
     book==='clovis' && u.officer===book ? '클로비스의 검' :
     book==='clovis' && weapon==='axe' ? '와코의 도끼' :
@@ -460,7 +481,7 @@ export function equipment(campaign,step,u,own){
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   // 호표기 돌격과 랑가로스의 투창은 전용 병종이 정한 효과를 살린다.
   const effect=(book==='caocao'||book==='liubei'||book==='guanyu') && u.corps==='tiger' ? 'rush' :
-    ['krishnadevaraya','charles5','bayinnaung','gustav','sobieski','ismail','shershah'].includes(book) && weapon==='fieldGun' ? 'cannon' :
+    ['krishnadevaraya','charles5','bayinnaung','gustav','sobieski','ismail','shershah','henriIV'].includes(book) && weapon==='fieldGun' ? 'cannon' :
     book==='guanyu' && u.officer==='guanyu' && weapon==='horse' ? 'slash' :
     book==='alexander' && u.corps==='javelin' ? 'thrust' : effects[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect,

@@ -1,3 +1,4 @@
+import { mirande, beaumont, masVerdun } from './battles/henriIV/armagnac.js';
 import { at } from './battles/army.js';
 import { august, garlic, hunt, kitchen, lioness, mayor, potBoy, psalmNight, reeds, takenFlags, wedding, whiteMoustache } from './stories/henriIV/gascony.js';
 import { bedside, bells, breadWine, hatsDown, knock, openLetter, pardon, twoHenrys, wallBaskets, whichDoor } from './stories/henriIV/crown.js';
@@ -16,6 +17,9 @@ export const steps = [
   { id: 'august', name: '빈 침대', lines: august },
   { id: 'hunt', name: '사냥에서 돌아오지 않다', lines: hunt },
   { id: 'eauze', name: '닫힌 쇠창살', battle: at(eauze, 3, 4) },
+  { id: 'mirande', name: '성벽을 넘은 한 사람', battle: at(mirande, 3, 5) },
+  { id: 'beaumont', name: '포도밭에 엎드린 총병', battle: at(beaumont, 4, 6) },
+  { id: 'masVerdun', name: '교회 밖에서 보낸 밤', battle: at(masVerdun, 4, 7) },
   { id: 'marmande', name: '포탄 백이십 발', battle: at(marmande, 5, 5) },
   { id: 'kitchen', name: '깃털 없는 저녁상', lines: kitchen },
   { id: 'cahors', name: '카오르의 골목', battle: at(cahors, 7, 8) },

@@ -1490,7 +1490,7 @@ export const chronicles = [
     place: '악숨, 알라하, 케말케 여울, 나일강 가',
     about: '돌에 숫자를 새긴 왕. 못 건넌다던 강 앞에 서다.',
     side: 'aksum',
-    note: '형의 등받이 없는 의자를 물려받은 왕이 고원과 강 너머로 군대를 이끈다. 왕이 스스로 돌에 새긴 비문을 뼈대로 삼아, 왕이 군대와 함께 갔다고 적힌 싸움만 전투로 담은 짧은 열전이다. 비문에는 해와 싸움의 경과가 거의 없어 연도와 순서는 가정이고, 자리를 모르는 땅은 모른다고 밝혔다. 모든 수를 두 번 적는 서기 히스바와 석수 타클라 같은 몇 사람은 게임을 위해 지었다.',
+    note: '우사나스의 뒤를 이은 왕이 고원과 강 너머로 군대를 이끈다. 왕이 스스로 돌에 새긴 비문을 뼈대로 삼아, 왕이 군대와 함께 갔다고 적힌 싸움만 전투로 담은 짧은 열전이다. 비문에는 해와 싸움의 경과가 거의 없어 연도와 순서는 가정이고, 자리를 모르는 땅은 모른다고 밝혔다. 모든 수를 두 번 적는 서기 히스바와 석수 타클라 같은 몇 사람은 게임을 위해 지었다.',
     saveKey: 'yeoljeon-ezana',
     steps: ezanaSteps,
   },
@@ -1499,7 +1499,7 @@ export const chronicles = [
     years: '1553~1610년', life: [1553, 1610],
     home: { name: '포', lon: -0.37, lat: 43.30, region: 'europe' },
     era: '16세기, 종교 전쟁으로 갈라진 프랑스',
-    place: '가스코뉴의 언덕, 파리의 성벽, 노르망디와 알프스',
+    place: '가스코뉴의 미랑드와 보몽, 파리의 성벽, 노르망디와 알프스',
     about: '마늘 냄새 나는 산골 왕자, 흰 깃을 꽂고 달리다.',
     side: 'navarre',
     note: '피레네 산골의 왕자가 두 믿음으로 갈라진 프랑스를 가로지르며 싸운다. 앙리가 직접 싸우거나 현장에서 지휘한 싸움을 골라 담은 긴 열전이다. 이기지 못한 포위도 그대로 두었다. 쉴리 공작의 회고록과 바츠트랑켈레옹, 윌러트, 베어드의 책을 바탕으로 했고, 기록이 엇갈리는 날짜와 말은 제작 자료에 밝혔다. 솥을 진 요리사 주아네와 이름 없이 자리로 적은 수비장 몇 사람은 게임을 위해 지었다.',
@@ -1806,7 +1806,7 @@ for (const book of chronicles) {
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
     // 25~36묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','rajendra','yusuf','abdrahman','suppiluliuma'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','rajendra','yusuf','abdrahman','suppiluliuma','samudragupta','seleukos','kultegin'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

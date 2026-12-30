@@ -20,7 +20,7 @@ export const steps = [
   { id: 'goldMark', name: '손톱만 한 십자', lines: goldMark },
   { id: 'wrongLetter', name: '형제가 하나 늘다', lines: wrongLetter },
   { id: 'thriceOath', name: '맹세 세 번', lines: thriceOath },
-  { id: 'saturday', name: '여드레, 토요일', lines: saturday },
+  { id: 'saturday', name: '돌의 뒷면', lines: saturday },
   { id: 'kemalke', name: '못 건넌다던 강', battle: at(kemalke, 7, 11) },
   { id: 'sheCamel', name: '암낙타를 탄 소금 장수', lines: sheCamel },
   { id: 'seda', name: '스물사흘째 강가', battle: at(seda, 8, 13) },

@@ -22,7 +22,7 @@ function* groups(list, size, at=0) {
 }
 
 test('셀레우코스 1세 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[20,51]);
+  assert.deepEqual([fights.length,book.steps.length],[18,51]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -54,7 +54,7 @@ test('장수들은 제 때에만 서고, 셀레우코스가 없던 바빌론 습
     for (const id of order) if (after(id,last)) assert.ok(!pool(id).includes(officer),`${officer} ${id}`);
   // 코끼리와 인도 사람들은 찬드라굽타와 약속을 맺은 다음에야, 마지막 망명자들은 마지막 두 싸움에만 함께한다
   for (const [officer,last] of [['hastiSL','indus'],['alexLySL','kyrrhestike'],['keraunosSL','kyrrhestike'],['malakonSL','kyrrhestike'],['polyarchosSL','gaza'],['menonSL','hydaspes']]) for (const id of order) if (!after(id,last)) assert.ok(!pool(id).includes(officer),`${officer} ${id}`);
-  assert.ok(book.steps.find(s=>s.id==='emptyCity').lines);
+  for(const id of ['emptyCity','baktria','sardeis'])assert.ok(book.steps.find(s=>s.id===id).lines,id);
 });
 
 test('모든 단계의 시점과 전투별 결과·뒷장면·질문, 연속 전투의 도입과 완독 저장', () => {
