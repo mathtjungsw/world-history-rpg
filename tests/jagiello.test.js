@@ -23,7 +23,7 @@ function* groups(list, size, at=0) {
 }
 
 test('야기에우워 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[26,47]);
+  assert.deepEqual([fights.length,book.steps.length],[25,47]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -54,7 +54,7 @@ test('장수들은 기록에 맞는 때에만 서고, 왕이 가지 않은 싸�
   // 비타우타스는 1382년에 맞은편에 섰고, 1390년에는 기사단 쪽으로 넘어가 있었다
   const foe = id => createBattle(fight(id),officers).units.filter(u=>u.side===fight(id).sides[1]).map(u=>u.officer);
   assert.ok(foe('vilnius').includes('youngvytJG'));
-  for (const id of ['vilnius','trakai82','trakai83','brest','kamieniec','grodno','olsztyn','wielun','opole','radzyn','stir','lutsk']) absent([id],'vytautasJG');
+  for (const id of ['vilnius','trakai82','trakai83','brest','kamieniec','grodno','olsztyn','opole','radzyn','stir','lutsk']) absent([id],'vytautasJG');
   assert.ok(mine('grunwald').includes('vytautasJG'));
   // 스키르가일라는 1397년에, 스피트코는 1399년에 죽었다
   absent(from('bydgoszcz'),'skirgailaJG'); absent(from('bydgoszcz'),'spytekJG');

@@ -39,11 +39,11 @@ const loros = (cloth) => (p) => {
   for (const x of [31, 48, 65]) p.paint(ellipse(x, 86 + (x === 48 ? 2 : 0), 2.2, 2.2), R, { tone: 1.2, edge: false });
 };
 // 비늘 갑옷 위의 겉옷
-const tabard = (cloth, trim = G) => (p) => { scaled(S)(p); p.paint(shape([[24, 80], [38, 77], [48, 90], [58, 77], [72, 80], [68, 104], [28, 104]], { round: 0.15 }), cloth, { tone: 0.7 }); p.paint(limb(26, 97, 1.6, 70, 97, 1.6), trim, { tone: 1 }); };
+export const tabard = (cloth, trim = G) => (p) => { scaled(S)(p); p.paint(shape([[24, 80], [38, 77], [48, 90], [58, 77], [72, 80], [68, 104], [28, 104]], { round: 0.15 }), cloth, { tone: 0.7 }); p.paint(limb(26, 97, 1.6, 70, 97, 1.6), trim, { tone: 1 }); };
 // 앞을 여민 카프탄
-const kaftan = (cloth, trim) => (p) => { plain(cloth)(p); p.paint(limb(40, 78, 2.6, 60, 104, 2.6), trim, { tone: 0.9 }).paint(limb(57, 78, 2, 51, 90, 2), trim, { tone: 0.6 }); for (const s of [-1, 1]) p.paint(ellipse(48 + s * 27, 92, 5, 2.4), trim, { tone: 0.8 }); };
+export const kaftan = (cloth, trim) => (p) => { plain(cloth)(p); p.paint(limb(40, 78, 2.6, 60, 104, 2.6), trim, { tone: 0.9 }).paint(limb(57, 78, 2, 51, 90, 2), trim, { tone: 0.6 }); for (const s of [-1, 1]) p.paint(ellipse(48 + s * 27, 92, 5, 2.4), trim, { tone: 0.8 }); };
 // 킵차크의 뾰족한 모자와 두 갈래 땋은 머리
-const kipchak = (cloth, trim, hair) => (p) => {
+export const kipchak = (cloth, trim, hair) => (p) => {
   for (const s of [-1, 1]) for (let k = 0; k < 6; k += 1) p.paint(ellipse(48 + s * (26 + k * 0.4), 42 + k * 8, 3.6, 4.8), hair, { tone: k % 2 ? 0.2 : 0.8 });
   p.paint(curve([[25, 32], [30, 14], [42, -2], [52, -5], [60, 8], [69, 20], [71, 32], [48, 27]]), cloth, { tone: 0.7 }).paint(curve([[22, 34], [26, 25], [48, 22], [70, 25], [74, 34], [48, 31]]), trim, { tone: 0.7, detail: strands });
 };

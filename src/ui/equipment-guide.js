@@ -22,6 +22,13 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group,weapons){
+  if(campaign==='charlesbold')return '부르고뉴 중기병은 판금 갑옷으로, 궁병은 누빈 옷으로 구별했어요. 장창병의 긴 창, 석궁과 손에 들고 쏘는 화기도 살펴보세요.';
+  if(campaign==='jagiello')return '왕은 기병창을 들고 있어요. 비타우타스와 기사단의 병사들은 서로 다른 투구를 썼어요. 전투에서 어느 편인지 알아볼 수 있게 고른 모양이에요.';
+  if(campaign==='askia')return chapter==='kobi'
+    ? '손니 알리 편과 같은 코비 전투예요. 왕은 기병창, 그의 휘하에 있던 무함마드는 검으로 구별했어요.'
+    : '송가이 기병은 누빈 옷, 보병은 넓은 무명옷으로 그렸어요. 바루와 칸타의 부대도 한때 같은 군대에 속해서 쓰개로 구별했어요.';
+  if(campaign==='jaume')return '『행적의 책』에 나오는 사슬 갑옷과 누빈 옷을 참고했어요. 성벽 위에서 쏘는 석궁은 활을 가로로 눕히고 걸쇠로 시위를 고정해요.';
+  if(campaign==='davit')return '조지아 성인 그림 속 비늘 갑옷을 기병에게 입혔어요. 말을 타고 활을 쏘는 궁기병은 가벼운 가죽옷으로 구별했어요.';
   if(campaign==='trinring')return '당나라 기록은 토번의 갑옷이 두 눈만 남길 만큼 몸을 덮었다고 해요. 게임에서는 궁병의 가벼운 옷과 앞줄의 갑옷을 구별했어요.';
   if(campaign==='murongke')return chapter==='liantai'
     ? '염대에서는 전연의 기병이 말을 쇠사슬로 이어 대열을 지켰다고 해요. 게임에서는 모용각이 기병창을 들고 각 부대는 따로 움직여요.'

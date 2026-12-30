@@ -22,7 +22,7 @@ const mod = (x, n) => ((Math.floor(x) % n) + n) % n;
 // 노랑과 붉은 줄의 겉옷
 const pales = (p) => { mail(p); p.paint(shape([[14, 80], [36, 76], [48, 87], [60, 76], [82, 80], [86, 104], [10, 104]], { round: 0.25 }), K, { tone: 0.8 }); for (const x of [20, 33, 46, 59, 72]) p.paint(shape([[x, 82 + Math.max(0, 5 - Math.abs(x - 45) * 0.35)], [x + 6, 82 + Math.max(0, 5 - Math.abs(x - 42) * 0.35)], [x + 6, 104], [x - 1, 104]], { round: 0 }), R, { tone: 0.6, edge: false }); };
 // 사슬 옷 위의 겉옷. mark는 가슴의 무늬
-const coat = (cloth, mark = null, sign = 'cross') => (p) => {
+export const coat = (cloth, mark = null, sign = 'cross') => (p) => {
   mail(p); p.paint(shape([[14, 80], [36, 76], [48, 87], [60, 76], [82, 80], [86, 104], [10, 104]], { round: 0.25 }), cloth, { tone: 0.6, detail: (x) => (mod(x, 11) === 0 ? -0.8 : 0.1) });
   if (mark && sign === 'cross') p.paint(limb(48, 89, 2.4, 48, 104, 2.4), mark, { tone: 0.8 }).paint(limb(39, 95, 2.4, 57, 95, 2.4), mark, { tone: 0.8 });
   if (mark && sign === 'bar') p.paint(limb(18, 92, 3, 78, 92, 3), mark, { tone: 0.7 });

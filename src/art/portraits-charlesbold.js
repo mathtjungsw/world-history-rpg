@@ -115,7 +115,7 @@ const youth = one({ frame: [20, 70, 11], brow: 1, open: 6, thick: 3, mouth: 'cal
 const grown = one({ frame: [22, 74, 13], brow: 1.8, open: 5, thick: 4, mouth: 'calm', nose: 12, hair: INK.hair, wear: black, hat: bowls(INK.hair), over: both(blue, neckScar) });
 
 // 뒤의 유럽 편에서도 쓰는 도구
-export { sallet, barbute, hood, kerchief, plate, whiteCross, halberd, pike, crossbow, gun, barrel, folded, pot, hammer, horn, flask, linenRoll, flower, apron, beads, keys };
+export { saltire, sallet, barbute, hood, kerchief, plate, whiteCross, halberd, pike, crossbow, gun, barrel, folded, pot, hammer, horn, flask, linenRoll, flower, apron, beads, keys };
 
 export const CHARLESBOLD = {
   charlesbold: (p, team) => (p.age === 'young' ? youth : grown)(p, team),

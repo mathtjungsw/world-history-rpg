@@ -44,7 +44,7 @@ export const botora = fight('안 자는 사람', 'turkmen', `
   win: 'spyDT botoraDT',
   turns: [
     [1, [], D(null, '강가에서 겨울을 나는 투르크 사람들의 밀정이 늘 왕을 따라다녔다. 왕은 일부러 멀리 서쪽 압하지야로 가곤 했다. 이번에도 게구티를 거쳐 후프타까지 갔다. 그들은 마음 놓고 보토라로 넘어왔다.'), X('spyDT', '틀림없습니다. 왕은 서쪽 끝에 있습니다. 제가 이 눈으로 봤다니까요. 닷새 전에요.'), G('닷새면 돌아오지요. 저는 원래 잠이 없습니다.')],
-    [4, [come('horsearcher-1', 'cavalry-1', 'spyDT')], X('atrakDT', '사위, 나는 초원에서 온 사람이라 새벽이 좋네. 적은 아침잠이 많구먼!')],
+    [4, [come('horsearcher-1', 'cavalry-1', 'spyDT')], X('atrakDT', '전하, 저 사람들이 아직 말에 오르지도 못했습니다!')],
     [7, [startle('turkmen'), weaken(0.86, 'botoraDT', 'spyDT')], D(null, '2월 14일이었다. 말에 올라 달아난 이는 겨우 몇이었다.')],
   ],
 });
@@ -92,7 +92,7 @@ export const ashorni = fight('초겨울의 천막', 'turkmen', `
   win: 'potDT ashorDT',
   turns: [
     [1, [], D(null, '시르반과 데르벤트의 주인들이 서로 싸워 아프리둔이 죽고 시르반 사람들이 크게 졌다. 그해 11월, 왕은 남쪽 아쇼르니아로 내려가 투르크 사람들을 덮쳤다.'), X('potDT', '국이 막 끓었는데! 한 숟갈만! 한 숟갈만 뜨고 싸우자!'), X('brotherDT', '무슨 국인데요?')],
-    [4, [come('cavalry-1', 'horsearcher-1', 'potDT')], G('처남, 국은 나중에!')],
+    [4, [come('cavalry-1', 'horsearcher-1', 'potDT')], G('대장, 국은 나중에!')],
     [7, [startle('turkmen'), weaken(0.86, 'ashorDT', 'potDT')], D(null, '큰 짐과 많은 포로를 얻었다고 했다. 천막마다 살던 식구들이 있었을 텐데 책은 그 수도 이름도 적지 않았다.')],
   ],
 });
@@ -164,7 +164,7 @@ export const barda = fight('강물이 불어서', 'turkmen', `
   win: 'floodDT bardaDT',
   turns: [
     [1, [], D(null, '봄에 므트크바리강이 둑을 넘었다. 투르크 사람들은 그 물을 믿고 바르다에 편하게 자리 잡았다. 왕은 킵차크 기병들과 함께 헤엄쳐 강을 건넜다.'), X('floodDT', '저 물을 누가 건너? 물고기나 건너지.'), G('물고기는 아니고요. 옷이 좀 젖었습니다.')],
-    [4, [come('cavalry-1', 'horsearcher-1', 'floodDT')], X('atrakDT', '말이 나보다 헤엄을 잘 치더군. 앞으로 존댓말을 써야겠어.')],
+    [4, [come('cavalry-1', 'horsearcher-1', 'floodDT')], X('atrakDT', '말이 저보다 헤엄을 잘 칩니다. 앞으로는 존댓말을 써야겠습니다.')],
     [7, [startle('turkmen'), weaken(0.86, 'bardaDT', 'floodDT')], D(null, '왕은 이틀을 머물며 바르다 둘레를 헐고 많은 짐과 함께 돌아왔다. 6월이었다. 간자와 트빌리시와 드마니시의 상인들은 얼굴과 손을 검게 칠하고 술탄에게 하소연하러 갔다.')],
   ],
 });
@@ -210,7 +210,7 @@ export const tbilisi = fight('사백 년 만의 문', 'tiflis', `
   win: 'tifgateDT councilDT',
   turns: [
     [1, [], D(null, '이듬해 왕은 트빌리시를 단번에 얻었다. 사백 년 가까이 무슬림의 도시였다. 전기는 이 큰 일을 겨우 몇 줄로 적었다.'), A(null, '트빌리시는 이듬해까지 에워싸여 몹시 어려워졌다. 사람들은 마침내 도시의 재판관과 설교자를 보내 살려 달라고 했다. 조지아 사람들은 듣지 않고 두 사람을 불태웠다고 했다.'), X('councilDT', '젊은 우리가 한 달씩 돌아가며 다스렸소. 하필 이번 달이 나요?')],
-    [4, [come('spear-1', 'infantry-1', 'tifgateDT')], X('demetreDT', '아버지, 저 안에 누가 사는지 아세요?'), G('안다. 그래서 천천히 가자는 거야. …그런데 아무도 천천히 가지 않는구나.')],
+    [4, [come('spear-1', 'infantry-1', 'tifgateDT')], X('demetreDT', '전하, 저 안에 누가 사는지 아십니까?'), G('안다. 그래서 천천히 가자는 거야. …그런데 아무도 천천히 가지 않는구나.')],
     [7, [startle('tiflis'), weaken(0.86, 'councilDT', 'tifgateDT')], M(null, '왕의 군대는 도시에서 많은 사람을 죽였다. 붙잡힌 오백 명은 말뚝에 꿰어 죽였다. 왕의 전기에는 이 일이 없다.')],
   ],
 });

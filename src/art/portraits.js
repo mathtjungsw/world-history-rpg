@@ -13,7 +13,7 @@ import { GORYEO } from './portraits-goryeo.js';
 import { JOSEON } from './portraits-joseon.js';
 import { MONGOL } from './portraits-mongol.js';
 import { ROME } from './portraits-rome.js';
-import { JEANNE } from './portraits-jeanne.js';
+import { JEANNE, jack as fieldJack, fur as furCoat, chaperons, kettles } from './portraits-jeanne.js';
 import { NOBUNAGA, k as fieldKabuto, lace as lacedArmor, chon as topHair, kamishimo as formalDress } from './portraits-nobunaga.js';
 import { WANGGEON, brush } from './portraits-wanggeon.js';
 import { WASHINGTON } from './portraits-washington.js';
@@ -72,11 +72,12 @@ import { MURONGKE, furHelm as yanHelm } from './portraits-murongke.js';
 import { GHORID, ghurHelm } from './portraits-ghorid.js';
 import { SONNIALI } from './portraits-sonniali.js';
 import { SVYATOSLAV, chain as rusMail, coned as rusHelm } from './portraits-svyatoslav.js';
-import { CHARLESBOLD } from './portraits-charlesbold.js';
-import { JAGIELLO } from './portraits-jagiello.js';
+import { CHARLESBOLD, saltire as burgundyCross, sallet as burgundyHelm, plate as steelPlate,
+  pike as longPike, crossbow as fieldCrossbow, hammer as fieldHammer, linenRoll as fieldBandage } from './portraits-charlesbold.js';
+import { JAGIELLO, bascinet, lamellar as balticScales, kepure, shelom } from './portraits-jagiello.js';
 import { ASKIA } from './portraits-askia.js';
-import { JAUME } from './portraits-jaume.js';
-import { DAVIT } from './portraits-davit.js';
+import { JAUME, coat as aragonCoat } from './portraits-jaume.js';
+import { DAVIT, tabard as caucasusScales, kaftan as caucasusCoat, kipchak as steppeHat } from './portraits-davit.js';
 import { ALOOMA } from './portraits-alooma.js';
 import { KALOYAN } from './portraits-kaloyan.js';
 import { AFONSO } from './portraits-afonso.js';
@@ -108,7 +109,7 @@ import { KRISHNADEVARAYA } from './portraits-krishnadevaraya.js';
 import { YANGSU } from './portraits-yangsu.js';
 import { GWANGGAETO } from './portraits-gwanggaeto.js';
 import { VERCINGETORIX } from './portraits-vercingetorix.js';
-import { SALADIN, bow as portraitBow, winds as wrappedCloth, quilt as fieldQuilt, hairs as looseLocks, spear as staffSpear } from './portraits-saladin.js';
+import { SALADIN, nasals, spires, mailed, bow as portraitBow, winds as wrappedCloth, quilt as fieldQuilt, hairs as looseLocks, spear as staffSpear } from './portraits-saladin.js';
 import { WEST } from './portraits-west.js';
 import { flat } from './terrain.js';
 
@@ -991,6 +992,7 @@ function reliefGear(book,name,i){
   const base={baiqi:INK.qinguo,nurhaci:INK.manju,huoqubing:INK.han,qijiguang:INK.daming,liuyu:INK.beifu,
     guoziyi:INK.tang,yangsu:INK.sui,liyuanhao:INK.tangut,xiuge:INK.khitan,aguda:INK.wanyan,
     surena:INK.parthia,abumuslim:INK.abbasid,krishnadevaraya:INK.vijaya,itzcoatl:INK.mexica,charles5:INK.kaiser,
+    charlesbold:INK.toison,jagiello:INK.jagiellon,askia:INK.songhai,jaume:INK.aragon,davit:INK.georgia,
     trinring:INK.tubo,murongke:INK.murong,ghorid:INK.ghorid,sonniali:INK.songhai,svyatoslav:INK.rusi,
     samudragupta:INK.gupta,ezana:INK.aksum,henriIV:INK.navarre,kultegin:INK.turk,
     theodoric:INK.goth,clovis:INK.merovi,yusuf:INK.murabit,abdrahman:INK.umayyad,suppiluliuma:INK.hatti,
@@ -1002,6 +1004,33 @@ function reliefGear(book,name,i){
   const mounted=/기병|기마|기수/.test(name);
   const advisor=/참모|서기|군정관|막료|서리|사신/.test(name);
   const carried=advisor?scroll:/궁기병|궁수/.test(name)?portraitBow:mounted?reins:/창병|장창|창대장/.test(name)?staffSpear:longSword;
+  if(book==='charlesbold'||book==='jagiello'){
+    const hair=[INK.leather,INK.ginger,INK.sand,INK.hair][i%4];
+    const civil=advisor||/의원|의무|군의/.test(name), engineer=/공성|포병|화포|공병/.test(name);
+    const light=/궁수|궁병|석궁/.test(name)||engineer;
+    const over=civil?(advisor?scroll:fieldBandage):engineer?fieldHammer:/석궁/.test(name)?fieldCrossbow:
+      /창병|창대장|장창/.test(name)?longPike:carried;
+    if(book==='charlesbold')return {skin:i%3?INK.pale:INK.skin,hair,over,
+      wear:civil?furCoat(cloth,INK.hide):light||!mounted?burgundyCross(INK.water,INK.snow):steelPlate(steel,base),
+      hat:civil?chaperons(cloth,trim):burgundyHelm(steel,cloth,i%2?null:INK.snow)};
+    const east=/리투아니아|루테니아|궁기병/.test(name);
+    return {skin:i%3?INK.pale:INK.skin,hair,over,
+      wear:civil?furCoat(cloth,INK.hide):east?balticScales(steel,base):light?fieldJack(cloth):steelPlate(steel,cloth),
+      hat:civil?kepure(cloth,INK.hide,hair):east?shelom(steel,trim):light?kettles(steel,base):bascinet(steel,trim,i%2?null:base)};
+  }
+  if(book==='jaume'){
+    const light=advisor||/의무|공성|공병|투석/.test(name);
+    return {skin:i%2?INK.tan:INK.skin,hair:i%3?INK.leather:INK.hair,
+      wear:light?fieldJack(cloth):aragonCoat(cloth,i%2?INK.rome:base,'bar'),
+      hat:advisor?looseLocks(INK.leather):light?kettles(steel,cloth):i%3?nasals(steel,base):mailed(steel),
+      over:/공성|공병|투석/.test(name)?fieldHammer:/의무/.test(name)?fieldBandage:carried};
+  }
+  if(book==='davit'){
+    const steppe=/궁기병/.test(name),civil=advisor||/의무|의원|군의/.test(name);
+    return {skin:i%3?INK.skin:INK.tan,wear:civil||steppe?caucasusCoat(cloth,trim):caucasusScales(cloth,trim),
+      hat:steppe?steppeHat(base,INK.hide,INK.hair):civil?looseLocks(INK.leather):i%2?spires(steel,base):mailed(steel),
+      over:civil&&!advisor?fieldBandage:carried};
+  }
   if(book==='trinring'){
     return {skin:i%2?INK.tan:INK.umber,wear:advisor?chuba(cloth,trim):scaled(steel,base),
       hat:advisor||i%3===1?tuboWrap(cloth,trim):tuboHelm(steel,cloth),over:carried};
@@ -1013,6 +1042,12 @@ function reliefGear(book,name,i){
   if(book==='ghorid'){
     return {skin:i%3?INK.tan:INK.umber,wear:advisor?reliefCaftan(cloth,trim):fieldQuilt(cloth,trim),
       hat:advisor||i%4===2?wrappedCloth(INK.cream,{tail:true,cap:base}):ghurHelm(cloth,steel,trim),over:carried};
+  }
+  if(book==='askia'){
+    const lining=i%2?INK.sand:INK.water;
+    return {skin:i%2?INK.umber:INK.mahogany,
+      wear:advisor?boubou(cloth,lining):aksumPad(lining,i%3?cloth:INK.leather),
+      hat:advisor||i%2?riverWrap(i%3?INK.cream:cloth,{tail:true}):riverCap(cloth,{band:lining}),over:carried};
   }
   if(book==='sonniali'){
     return {skin:i%2?INK.mahogany:INK.umber,wear:advisor||i%3===2?boubou(cloth,INK.cream):aksumPad(i%2?INK.cream:cloth,base),
@@ -1207,7 +1242,7 @@ for (const {id,book,side,name} of relief) {
       face:{wide:face.frame[0],jaw:face.frame[2],chin:face.frame[1]},look:{brow:face.brow,open:face.open,nose:face.nose,thick:2+i%3},
       hat:civil?'band':mounted?'boeotian':i%2?'phrygian':'crested',metal:i%2?INK.iron:INK.bronze,
       behind:pike?['sarissa']:mounted?[/궁기병/.test(name)?'bow':'spear']:[],extra:civil?['scroll']:mounted?[]:['shield']});
-  }else if(['trinring','murongke','ghorid','sonniali','svyatoslav','samudragupta','ezana','henriIV','kultegin','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','ismail','shershah','tuobatao','licunxu','rajendra','theodoric','clovis','yusuf','abdrahman','suppiluliuma'].includes(book)){
+  }else if(['charlesbold','jagiello','askia','jaume','davit','trinring','murongke','ghorid','sonniali','svyatoslav','samudragupta','ezana','henriIV','kultegin','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','ismail','shershah','tuobatao','licunxu','rajendra','theodoric','clovis','yusuf','abdrahman','suppiluliuma'].includes(book)){
     ALL[id]=campaignPerson({...face,skin:[INK.tan,INK.skin,INK.pale][i%3],thick:2+i%3,
       mouth:i%4===1?'smile':'calm',lip:1+i%5,chin:i%3===1?4+i%7:null,beard:i%3===2?3+i%6:null,
       ...reliefGear(book,name,i)});

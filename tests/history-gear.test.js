@@ -431,3 +431,18 @@ test('28묶음은 지휘하는 군대에 맞는 옷을 입고 책사는 천옷�
   assert.equal(profile('zhugeliang','upriver','zhugeliang').dress,'cloth');
   assert.equal(profile('vercingetorix','gergoviaWall','archer-1').key,'caesar');
 });
+
+test('4.5단계 다섯 번째 묶음에서 본편과 재현의 모든 장비와 사격·포격 연출을 검사한다',()=>{
+  const fifth=['charlesbold','jagiello','askia','jaume','davit'];
+  const {battles,replays}=checkGear(fifth,fifth);
+  assert.deepEqual({battles,replays},{battles:103,replays:14});
+  for(const [book,step] of [['charlesbold','rupelmonde'],['askia','kobi'],['jaume','mallorca'],['davit','didgori']]){
+    assert.equal(find(book,step,book).weapon,'sword');
+  }
+  assert.equal(find('jagiello','grunwald','jagiello').weapon,'horse');
+  assert.equal(find('charlesbold','poucques','archer-1').weapon,'cross');
+  assert.equal(find('charlesbold','neussStorm','archer-1').effect,'shot');
+  assert.equal(find('charlesbold','neussStorm','cannon-1').effect,'cannon');
+  assert.equal(find('charlesbold','neussStorm','spear-1').weapon,'pike');
+  assert.equal(find('jaume','mallorca','archer-1').weapon,'cross');
+});

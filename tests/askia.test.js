@@ -23,7 +23,7 @@ function* groups(list, size, at=0) {
 }
 
 test('아스키아 무함마드 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[15,38]);
+  assert.deepEqual([fights.length,book.steps.length],[11,38]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -58,10 +58,11 @@ test('장수들은 기록에 맞는 때에만 서고, 얻지 못한 싸움은 �
   absent(before('mossi'),'masonAM'); absent(before('mossi'),'musaAM');
   for (const id of ['youbaboAM','solimanAM']) absent(before('borgu'),id);
   // 우마르가 텐디르마에 남았거나 따로 싸운 동쪽 원정에는 세우지 않는다. 칸타는 아가데즈에서만 함께 싸우고 다음 해에 맞은편에 선다
-  absent(['air','katsina','agadez','leka'],'umarAM');
+  absent(['agadez'],'umarAM');
+  assert.deepEqual(book.exercises.map(s=>s.id),['air','zara','katsina','leka']);
   assert.deepEqual(order.filter(id=>pool(id).includes('kantaAM')),['agadez']);
-  assert.ok(fight('leka').units.some(u=>u.officer==='kebbiAM'));
-  assert.deepEqual(order.filter(id=>fight(id).goal.includes('버티기')),['donogha','borgu','leka']);
+  assert.ok(book.exercises.find(s=>s.id==='leka').battle.units.some(u=>u.officer==='kebbiAM'));
+  assert.deepEqual(order.filter(id=>fight(id).goal.includes('버티기')),['donogha','borgu']);
 });
 
 test('양쪽 군대는 전장에서 서로 다른 시대 표본과 차림을 쓴다', () => {

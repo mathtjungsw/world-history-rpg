@@ -22,7 +22,7 @@ function* groups(list, size, at=0) {
 }
 
 test('용담공 샤를 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[24,51]);
+  assert.deepEqual([fights.length,book.steps.length],[23,51]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);

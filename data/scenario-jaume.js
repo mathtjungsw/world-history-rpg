@@ -1,3 +1,4 @@
+import { cellas, cervello, montcada, peniscola, ponsano } from './battles/jaume/sieges.js';
 import { at } from './battles/army.js';
 import { countess, gonio, huesca, lantern, monzon, supper, sword } from './stories/jaume/boy.js';
 import { bandage, empty, fires, snow, stars, swallow, trench, vow } from './stories/jaume/nest.js';
@@ -15,7 +16,12 @@ export const steps = [
   { id: 'lizana', name: '무릎까지 묻힌 사람', battle: at(lizana, 1, 2) },
   { id: 'albarracin', name: '다 아는 비밀', battle: at(albarracin, 2, 3) },
   { id: 'sword', name: '제 손으로 찬 칼', lines: sword },
+  { id: 'cervello', name: '열사흘째의 언덕', battle: at(cervello, 2, 3) },
+  { id: 'montcada', name: '사흘 치 양식', battle: at(montcada, 3, 4) },
+  { id: 'peniscola', name: '바다에 남긴 길', battle: at(peniscola, 3, 4) },
   { id: 'ahones', name: '안장 위의 추격', battle: at(ahones, 3, 4) },
+  { id: 'ponsano', name: '밀을 실어 가던 길', battle: at(ponsano, 3, 4) },
+  { id: 'cellas', name: '여드레를 빌려 주다', battle: at(cellas, 4, 5) },
   { id: 'huesca', name: '양을 사 오는 밤', lines: huesca },
   { id: 'countess', name: '볼로냐에서 배운 말', lines: countess },
   { id: 'albelda', name: '안 온 사람들', battle: at(albelda, 4, 5) },

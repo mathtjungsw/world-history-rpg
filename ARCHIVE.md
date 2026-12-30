@@ -13,6 +13,17 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4.5단계 203~207편에서 보존한 14전
+
+[검수와 출처](docs/history-45-5.md) · 현장 지휘 또는 실제 교전이 불분명하다. 같은 ID의 이야기를 본편에서 읽고, 옛 지도와 편성으로 가상 재현을 열 수 있다. 이미 전투 중인 저장은 계속 진행할 수 있다.
+
+|열전|가상 재현의 ID|
+|---|---|
+|용담공 샤를|샤름 `charmes`|
+|야기에우워|비엘룬 `wielun`|
+|아스키아 무함마드|아이르 `air`, 자라 `zara`, 카트시나 `katsina`, 레카 `leka`|
+|다비트 4세|제다자데니 `zeda`, 기시 `gishi`, 로레 `lore`, 카발라 `qabala`, 굴리스탄 `gulistan`, 드마니시 `dmanisi`, 가그 `gagi`, 비그리트 `bigrit`|
+
 ## 4.5단계 198~202편에서 보존한 8전
 
 [검수와 출처](docs/history-45-4.md) · 옛 지형·편성·전장 번호를 보존했다. 아래 ID로 저장한 전투를 계속할 수 있고, 새 본편에서는 같은 ID로 이야기를 읽는다.

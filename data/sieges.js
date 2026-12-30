@@ -1,6 +1,11 @@
 // 벽 번호는 0부터 시작하는 행 × 지도 너비 + 열. 통로는 [열, 행] 좌표다.
 // 성문의 첫 칸은 기존 틈, 추가 칸은 인접한 벽을 연 곳이다. 돌파구는 모두 벽에서 연다.
 export const sieges = {
+  'jaume/peniscola': {version:1,walls:[18,19,20,24,25,26],passages:[{name:'서문',cells:[[6,1]]},{name:'중문',cells:[[7,1]]},{name:'동문',cells:[[8,1]]}]},
+  'jaume/cervello': {version:1,walls:[46,47,48,49,52,53,54,57,58],passages:[{name:'서문 왼쪽',cells:[[5,3]]},{name:'서문 오른쪽',cells:[[6,3]]},{name:'동문 왼쪽',cells:[[10,3]]},{name:'동문 오른쪽',cells:[[11,3]]}]},
+  'jaume/montcada': {version:1,walls:[45,46,47,50,51,52,53,54,57,58,59],passages:[{name:'서문 왼쪽',cells:[[3,3]]},{name:'서문 오른쪽',cells:[[4,3]]},{name:'동문 왼쪽',cells:[[10,3]]},{name:'동문 오른쪽',cells:[[11,3]]}]},
+  'jaume/ponsano': {version:1,walls:[45,46,47,48,51,52,55,56,57,58,59],passages:[{name:'서문 왼쪽',cells:[[4,3]]},{name:'서문 오른쪽',cells:[[5,3]]},{name:'동문 왼쪽',cells:[[8,3]]},{name:'동문 오른쪽',cells:[[9,3]]}]},
+  'jaume/cellas': {version:1,walls:[45,46,47,50,51,52,53,54,57,58,59],passages:[{name:'서문 왼쪽',cells:[[3,3]]},{name:'서문 오른쪽',cells:[[4,3]]},{name:'동문 왼쪽',cells:[[10,3]]},{name:'동문 오른쪽',cells:[[11,3]]}]},
   'henriIV/masVerdun': {version:1,walls:[18,19,20,31,33,44,46],passages:[{name:'교회 남문',cells:[[6,3]]}]},
   'suppiluliuma/kutmar': {version:1,walls:[2,3,4,5,6,7,8,9,10,15,23,28,36,41,49,54,55,56,59,60,61,62],passages:[
     {name:'남문 서쪽',cells:[[5,4]]},{name:'남문 동쪽',cells:[[6,4]]}

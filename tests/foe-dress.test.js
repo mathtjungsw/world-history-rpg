@@ -6,7 +6,7 @@ import { clothing } from '../src/render/period.js';
 import { equipment } from '../src/render/equipment.js';
 
 // 진영별 복식표가 있는 열전. 적군이 아군 옷을 색만 바꿔 입지 않아야 한다.
-const books = ['trinring','murongke','ghorid','seleukos','kultegin','theodoric','yusuf','abdrahman','suppiluliuma','rajendra','clovis','samudragupta','ezana','henriIV','shershah','sonniali','svyatoslav','charlesbold','jaume','davit','alooma','kaloyan','afonso','ranjit','bela','dusan','ahmadshah','ottokar','eupator','mumin'];
+const books = ['trinring','murongke','ghorid','seleukos','kultegin','theodoric','yusuf','abdrahman','suppiluliuma','rajendra','clovis','samudragupta','ezana','henriIV','shershah','sonniali','svyatoslav','charlesbold','jagiello','askia','jaume','davit','alooma','kaloyan','afonso','ranjit','bela','dusan','ahmadshah','ottokar','eupator','mumin'];
 
 test('진영별 복식표가 있는 모든 전투에서 적군의 옷과 쓰개가 아군과 다르다', () => {
   for (const id of books) {
@@ -188,4 +188,16 @@ test('34묶음은 같은 병종도 시대와 진영을 구분하고 연합군의
   const ally=look('suvorov','catherine','infantry',true,'coburg');
   assert.notDeepEqual(russian.body,ally.body);
   assert.equal(look('suvorov','ottoman','cavalry',false).hat,'wrap');
+});
+
+test('4.5단계 다섯 번째 묶음에서 사수와 기병을 구별하고 송가이군의 옷을 잇는다',()=>{
+  const look=(book,side,type,own=true)=>clothing(book,side,{type,id:type},own,false,equipment(book,'',{side,type},own));
+  assert.equal(look('charlesbold','toison','cavalry').dress,'plate');
+  assert.equal(look('charlesbold','toison','archer').dress,'quilt');
+  assert.equal(look('jagiello','ordensland','cavalry',false).dress,'plate');
+  for(const type of ['archer','cavalry','infantry']){
+    for(const part of ['dress','hat'])assert.equal(look('askia','songhai',type)[part],look('sonniali','songhai',type)[part]);
+  }
+  assert.equal(look('jaume','aragon','archer').hat,'brim');
+  assert.equal(look('davit','georgia','horsearcher').dress,'leather');
 });

@@ -1,6 +1,10 @@
 import { dispatched as trinring454 } from '../history/group-trinring.js';
 import { dispatched as ghorid454 } from '../history/group-ghorid.js';
 import { dispatched as sonniali454 } from '../history/group-sonniali.js';
+import { dispatched as charlesbold455 } from '../history/group-charlesbold.js';
+import { dispatched as jagiello455 } from '../history/group-jagiello.js';
+import { dispatched as askia455 } from '../history/group-askia.js';
+import { dispatched as davit455 } from '../history/group-davit.js';
 import { dispatched as baibars38 } from '../history/group38-baibars.js';
 import { dispatched as sobieski38 } from '../history/group38-sobieski.js';
 import { dispatched as samudragupta453 } from '../history/group-samudragupta.js';
@@ -70,6 +74,8 @@ const replays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,['
 const booksOfFiction = new Set(['twoEmperors','daxingBlade','warmWine','hulaoGate','chezhouGate','snowWangzhong','yanjinBlade','donglingPass','luoyangArrow','templeAmbush','stationFire','yellowFerry','threeDrums','huarongBlade','changshaGate','threeRebels','firstCatch','lushuiNight','wineCamp','cartPit','earthBags','flyingKnives','beastKing','rattanArmor','jiangweiTrap','ironCarts','eightGates','stormValley']);
 const novelReplays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[id,[booksOfFiction.has(id)?'소설 재현':'가상 재현',s.name,s.lines]]));
 const accounts = {
+  davit:replays(davit455),
+  charlesbold:replays(charlesbold455), jagiello:replays(jagiello455), askia:replays(askia455),
   trinring:replays(trinring454), ghorid:replays(ghorid454), sonniali:replays(sonniali454),
   samudragupta:replays(samudragupta453), seleukos:replays(seleukos453), kultegin:replays(kultegin453),
   suppiluliuma:replays(suppiluliuma452),

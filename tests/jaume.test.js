@@ -24,7 +24,7 @@ function* groups(list, size, at=0) {
 }
 
 test('하이메 1세 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[23,48]);
+  assert.deepEqual([fights.length,book.steps.length],[28,53]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -58,8 +58,9 @@ test('장수들은 기록에 맞는 때에만 서고, 얻지 못한 싸움은 �
   assert.deepEqual(order.filter(id=>pool(id).includes('auremJM')),['balaguer']);
   absent(before('murcia'),'pereJM'); absent(before('murcia'),'jacmeJM');
   // 처음에 맞선 리사나의 로드리고는 왕과 화해한 뒤에만 함께한다
-  absent(before('burriana'),'rodrigoJM');
-  assert.deepEqual(order.filter(id=>fight(id).goal.includes('버티기')),['albarracin','inca','rugat']);
+  absent(before('cellas'),'rodrigoJM');
+  assert.ok(pool('cellas').includes('rodrigoJM'));
+  assert.deepEqual(order.filter(id=>fight(id).goal.includes('버티기')),['albarracin','montcada','inca','rugat']);
 });
 
 test('양쪽 군대는 전장에서 서로 다른 시대 표본과 차림을 쓴다', () => {

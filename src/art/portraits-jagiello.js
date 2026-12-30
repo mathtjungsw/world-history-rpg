@@ -19,20 +19,20 @@ const mod = (x, n) => ((Math.floor(x) % n) + n) % n;
 // ---- 쓴 것
 
 // 뾰족한 투구와 어깨까지 내린 사슬 두건
-const bascinet = (metal = S, trim = null, plume = null) => (p, team) => {
+export const bascinet = (metal = S, trim = null, plume = null) => (p, team) => {
   p.paint(curve([[17, 82], [18, 36], [30, 14], [48, 10], [66, 14], [78, 36], [79, 82], [68, 76], [69, 44], [60, 34], [48, 31], [36, 34], [27, 44], [28, 76]]), I, { tone: 0.2, detail: (x, y) => ((Math.floor(x / 2) + Math.floor(y / 2)) % 2 ? -0.8 : 0.4) });
   if (plume) p.paint(curve([[47, -8], [56, -18], [74, -16], [86, 0], [84, 12], [74, 0], [60, -4]]), plume, { tone: 0.7, detail: strands });
   p.paint(curve([[21, 38], [23, 20], [34, 6], [48, -9], [62, 6], [73, 20], [75, 38], [62, 31], [48, 29], [34, 31]]), metal, { tone: 0.6, detail: (x) => (Math.abs(x - 48) < 1.3 ? 1.2 : 0) });
   p.paint(limb(23, 35, 1.8, 48, 28.5, 1.8), trim ?? team, { tone: 0.9 }).paint(limb(48, 28.5, 1.8, 73, 35, 1.8), trim ?? team, { tone: 0.7 });
 };
 // 털 테를 두른 리투아니아의 펠트 모자
-const kepure = (cloth, trim = L, hair = L) => (p) => {
+export const kepure = (cloth, trim = L, hair = L) => (p) => {
   hairs(hair)(p);
   p.paint(curve([[23, 28], [26, 10], [38, -2], [52, -4], [66, 6], [73, 27], [48, 22]]), cloth, { tone: 0.6, detail: (x, y) => (mod(x + y * 0.6, 11) === 0 ? -0.9 : 0.1) });
   p.paint(curve([[18, 34], [20, 23], [34, 17], [48, 15], [62, 17], [76, 23], [78, 34], [64, 29], [48, 27], [32, 29]]), trim, { tone: 0.7, detail: strands });
 };
 // 뾰족한 루테니아 투구
-const shelom = (metal = S, trim = Q) => (p) => {
+export const shelom = (metal = S, trim = Q) => (p) => {
   p.paint(curve([[18, 78], [20, 40], [32, 30], [48, 28], [64, 30], [76, 40], [78, 78], [69, 72], [69, 46], [48, 33], [27, 46], [27, 72]]), I, { tone: 0.2, detail: (x, y) => ((Math.floor(x / 2) + Math.floor(y / 2)) % 2 ? -0.8 : 0.4) });
   p.paint(curve([[23, 36], [26, 18], [40, 4], [47, -14], [49, -14], [56, 4], [70, 18], [73, 36], [48, 29]]), metal, { tone: 0.6, detail: (x) => (Math.abs(x - 48) < 1.2 ? 1.2 : 0) }).paint(limb(23, 34, 2.2, 73, 34, 2.2), trim, { tone: 1 });
 };
@@ -68,7 +68,7 @@ const surcoat = (cloth = W, cross = B) => (p) => {
   if (cross) p.paint(limb(48, 88, 2.6, 48, 104, 2.6), cross, { tone: 0.8 }).paint(limb(37, 95, 2.6, 59, 95, 2.6), cross, { tone: 0.8 });
 };
 // 비늘을 이어 붙인 동쪽의 갑옷
-const lamellar = (metal = S, trim = L) => (p) => {
+export const lamellar = (metal = S, trim = L) => (p) => {
   p.paint(curve([[12, 104], [16, 84], [34, 76], [48, 82], [62, 76], [80, 84], [84, 104]]), metal, { tone: 0.4, detail: (x, y) => (mod(y, 6) === 0 ? -1.6 : mod(x + (mod(y, 12) < 6 ? 2 : 0), 5) === 0 ? -1 : 0.5) });
   p.paint(limb(34, 76, 2, 48, 84, 2), trim, { tone: 0.9 }).paint(limb(62, 76, 2, 48, 84, 2), trim, { tone: 0.8 });
 };

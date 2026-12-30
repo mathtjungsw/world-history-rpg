@@ -52,6 +52,8 @@ const foeDress = {
   ezana:{agwezat:['ezana','leather','band'],sarane:['ezana','cloth','band'],noba:['ezana','leather','cap'],kush:['ezana','linen','band']},
   henriIV:{lily:['henriIV','quilt','cap'],ligue:['henriIV','leather','cone'],tercio:['charles5','plate','cone'],savoia:['henriIV','plate','cap']},
   shershah:{tribe:['shershah','leather','band'],india:['shershah','cotton','band'],rajput:['shershah','scale','cone'],babur:['akbar','mail','cone']},
+  jagiello:{trakai:['jagiello','mail','cap'],ordensland:['guesclin','plate','visor'],opole:['zizka','mail','brim'],volhyn:['jagiello','scale','cone']},
+  askia:{mossi:['sundiata','cloth','cap'],hillfolk:['sundiata','cloth','band'],baru:['askia','cotton','cap'],maga:['sundiata','quilt','cap'],fula:['askia','cloth','brim'],tuareg:['yusuf','linen','wrap'],mali:['sundiata','quilt','band'],borgu:['sundiata','leather','band'],hausa:['askia','mail','wrap'],kebbi:['askia','cotton','band']},
   trinring:{tang:['lishimin','scale','crest'],yanqi:['kultegin','quilt','wrap']},
   murongke:{houzhao:['tuobatao','quilt','cap'],yuwen:['murongke','leather','band'],goguryeo:['gwanggaeto','scale','crest'],buyeo:['gwanggaeto','leather','cone'],ranwei:['liuyu','scale','cap'],duankan:['murongke','quilt','band'],beifu:['liuyu','cloth','band']},
   ghorid:{iran:['ghorid','mail','cone'],oguz:['kultegin','leather','cap'],ghaznavid:['ghazniM','quilt','cone'],fatimid:['ghorid','linen','wrap'],chauhan:['samudragupta','quilt','cap'],solanki:['samudragupta','cotton','wrap'],gahadavala:['samudragupta','scale','wrap'],khwarezm:['ghorid','scale','cone'],nizari:['ghorid','cloth','wrap'],khitan:['xiuge','scale','cap'],khokhar:['ghorid','leather','band']},
@@ -191,10 +193,6 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='uzunAq' ? (/^ep172(?:Tiflis|Samtskhe|x3)$/.test(kit.chapter)?'richard':
       /^ep172(?:Center|x2)$/.test(kit.chapter)?'suleiman':'saladin') :
     book==='batu' ? 'richard' :
-    // 기사단은 판금을 덧댄 뾰족한 투구, 오폴레는 이웃 체코와 가까운 차림, 1382년의 비타우타스와 1431년의 볼린 군대는 루테니아의 사슬 갑옷을 표본으로 삼는다.
-    book==='jagiello' ? ({ordensland:'guesclin',opole:'zizka'}[side]??'jagiello') :
-    // 손니 바루와 칸타의 군대는 어제까지 같은 송가이군이었다. 표본은 같이 두고 머리에 쓴 것으로 나눈다.
-    book==='askia' ? ({tuareg:'yusuf',hausa:'saladin',baru:'askia',kebbi:'askia',fula:'askia'}[side]??'sundiata') :
     book==='jebe' && /^ep166(?:Wusha|x0|x1|Second)$/.test(kit.chapter) ? 'aguda' :
     book==='jebe' && /^ep166(?:Winter|x4|x5)$/.test(kit.chapter) ? 'richard' :
     book==='jebe' && /^ep166(?:Zava|x3|Amol|Maragha|Hamadan|Ardabil|Ganja|Shamakhi)$/.test(kit.chapter) ? 'saladin' : null);
@@ -296,10 +294,6 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   }
   if(book==='gyeonhwon' && !ally && (side==='bandit'||side==='warlord')){dress='cloth';hat='band';}
   if(!ally && (book==='banchao'||book==='weiqing')){dress='cloth';hat='cap';}
-  if(!ally && book==='jagiello' && side==='trakai')hat='cap';
-  if(!ally && book==='jagiello' && side==='volhyn')dress='scale';
-  if(!ally && book==='jagiello' && side==='opole')hat='brim';
-  if(!ally && book==='askia')hat={tuareg:'wrap',hausa:'wrap',fula:'brim',hillfolk:'band',borgu:'band',kebbi:'band'}[side]??'cap';
   // 같은 진영 코드를 쓰는 연군·한왕 신의 군대·진희군과 백등산의 흉노를 구분한다.
   if(!ally && book==='liubang' && kit?.chapter==='baideng'){dress='cloth';hat='cap';}
   if(!ally && book==='akbar' && kit?.chapter==='ep122Thanesar')dress='cloth';
@@ -331,6 +325,22 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu')dress='bronze';
+  // 4.5단계 5묶음. 기병과 보행 사수를 구별하고 송가이는 손니 알리 편과 같은 차림으로 잇는다.
+  if(ally && book==='charlesbold'){
+    dress=r.type==='cavalry'?'plate':r.type==='archer'||r.type==='cannon'?'quilt':'mail';
+    hat=r.type==='cavalry'||dress==='quilt'?'cone':'visor';
+  }
+  if(ally && (book==='jagiello'||book==='jaume')){
+    dress=r.type==='archer'?'quilt':'mail';
+    hat=r.type==='archer'?'brim':'cone';
+  }
+  if(ally && book==='askia'){
+    dress=r.type==='cavalry'?'quilt':'cloth';hat='wrap';
+  }
+  if(ally && book==='davit'){
+    dress=r.type==='archer'?'quilt':r.type==='horsearcher'?'leather':'scale';
+    hat=r.type==='horsearcher'?'band':'cone';
+  }
   // 4.5단계 4묶음. docs/c85/profiles.js의 무장 표본을 병종에 맞춰 나눈다.
   if(ally && book==='trinring'){
     dress=r.type==='archer'?'leather':'scale';hat='cone';
