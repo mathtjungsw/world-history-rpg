@@ -9,13 +9,13 @@ const el=(tag,text)=>{
 };
 
 // 열전과 도감에서 모두 영입 여부를 확인한다. 다른 편에서 만났다는 사실만으로는 열리지 않는다.
-export function lifeRecord(book,owned) {
+export function lifeRecord(book,owned,connections) {
   const data=owned && book && Object.hasOwn(lives,book.id) && lives[book.id];
   if(!data)return null;
-  return {label:'완독 해설',detail:['생애 연표 · 인물 관계 · 평가와 근거'],run:()=>openRecord(book,data)};
+  return {label:'완독 해설',detail:['생애 연표 · 인물 관계 · 평가와 근거'],run:()=>openRecord(book,data,connections)};
 }
 
-function openRecord(book,data) {
+function openRecord(book,data,connections) {
   const dialog=el('dialog');
   dialog.className='life-record';
   dialog.setAttribute('aria-labelledby','life-title');
@@ -31,6 +31,7 @@ function openRecord(book,data) {
   tabs.setAttribute('aria-label','완독 해설 주제');
   body.tabIndex=0;
   const titles=['생애 연표','인물 관계','평가와 근거'];
+  let ties;
   function show(i) {
     for (const [j,tab] of [...tabs.children].entries()) tab.setAttribute('aria-pressed',String(j===i));
     body.setAttribute('aria-label',titles[i]);
@@ -46,13 +47,21 @@ function openRecord(book,data) {
       }
     }else{
       if(!i && assumptionLabel(book))body.append(el('small',assumptionLabel(book)));
+      if(i===1 && connections) ties ??= connections.ties(book);
       const list=el('ol');
       for(const [title,text,scene] of i?data.ties:data.years){
         const item=el('li');
         item.append(el('strong',title),el('p',text));
         if(scene){
           const chapter=book.steps.find(s=>s.id===scene);
-          if(chapter)item.append(el('small','관련 장면 · '+chapter.name.replace(/ · 배경$/,'')));
+          const read=i===1 && ties?.get(scene);
+          if(read){
+            const button=el('button','장면 읽기 · '+chapter.name+' ›');
+            button.className='view-link';
+            button.dataset.step=scene;
+            button.onclick=read;
+            item.append(button);
+          } else if(chapter)item.append(el('small','관련 장면 · '+chapter.name.replace(/ · 배경$/,'')));
         }
         list.append(item);
       }

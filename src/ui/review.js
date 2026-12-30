@@ -5,6 +5,7 @@ import { voiceLabel, voiceNote } from './voice.js';
 import { references } from '../../data/history/refs.js';
 import { siteFor } from '../../data/history/sites.js';
 import { eventMap } from './event-map.js';
+import { viewpointFor } from '../viewpoints.js';
 
 function node(tag, cls, text) {
   const el = document.createElement(tag);
@@ -122,13 +123,13 @@ function reviewDetail(book,chapter,people) {
 }
 
 // 독립된 읽기 창. 본편 메뉴·대사·전투는 그 아래에 그대로 둔다.
-export function openReview(book,archives,people,first) {
-  const dialog = node('dialog');
-  dialog.id = 'review';
-  dialog.setAttribute('aria-labelledby','review-heading');
+export function openReview(book,archives,people,first,{connections,returnTo}={}) {
+  const dialog = node('dialog','chapter-reader');
+  dialog.id = returnTo ? 'related-review' : 'review';
+  dialog.setAttribute('aria-labelledby',dialog.id+'-heading');
   const header = node('div','review-header');
   const heading = node('h2','',book.name+' 편');
-  heading.id = 'review-heading';
+  heading.id = dialog.id+'-heading';
   const headingText = node('div');
   const caption = node('small','','지난 장 복습');
   headingText.append(caption,heading);
@@ -224,20 +225,29 @@ export function openReview(book,archives,people,first) {
     const at = rows.indexOf(chapter);
     caption.textContent = '지난 장 복습 · '+archive.label;
     controls.hidden = true;
-    body.replaceChildren(reviewDetail(book,chapter,people));
+    const page = reviewDetail(book,chapter,people);
+    const event = connections && viewpointFor(book,book.steps[chapter.index]);
+    if (event) {
+      // 사건 연표의 복습 목록은 한 검색 결과로 좁혀져 있다. 다른 시선에서는 같은 칸의 관련 장 전체를 쓴다.
+      const origin = {label:archive.label,chapters:archive.source ?? archive.chapters};
+      const link = button(event.title+' · 다른 시선 보기 ›',()=>connections.open(event,book,origin),'view-link');
+      page.querySelector('h3').after(link);
+    }
+    body.replaceChildren(page);
     // 목록은 최신순, 앞뒤 이동은 사건의 시간 순서를 따른다.
     const prev = button('이전 장',()=>showPage(rows[at+1]));
     const next = button('다음 장',()=>showPage(rows[at-1]));
     prev.disabled = at === rows.length-1;
     next.disabled = at === 0;
-    nav.replaceChildren(prev,button('목록',()=>showList(chapter),'primary'),next);
+    const back = button(returnTo ?? '목록',()=>returnTo ? dialog.close() : showList(chapter),'primary');
+    nav.replaceChildren(prev,back,next);
     redraw();
     body.scrollTop = 0;
     body.focus({preventScroll:true});
   }
 
   dialog.oncancel = event => {
-    if (selected) {
+    if (selected && !returnTo) {
       event.preventDefault();
       showList(selected);
     }

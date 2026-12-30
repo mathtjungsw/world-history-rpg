@@ -3,6 +3,7 @@ import { catchUp } from './save.js';
 import { eventInfo } from './history-time.js';
 import { inquiryText } from './inquiry.js';
 import { outcomes } from '../data/history/outcomes.js';
+import { backgroundOf } from './viewpoints.js';
 import { reviewSections } from './review-text.js';
 
 const valid = record => Number.isSafeInteger(record?.turns) && record.turns > 0;
@@ -36,7 +37,7 @@ export function reviewArchive(book, saved) {
     } else if (!step.lines) continue;
     const moment = eventInfo(book,step);
     chapters.push({
-      index, id:step.id, title:step.name, moment, report,
+      bookId:book.id, index, id:step.id, backgroundOf:backgroundOf(book,step), title:step.name, moment, report,
       // 결말처럼 기록에 따라 달라지는 장은 그 시점까지의 전적만 건넨다.
       read() {
         const records = {};

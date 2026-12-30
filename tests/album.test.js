@@ -201,7 +201,7 @@ test('도감: 열전에서 빼어 모아 둔 전투와 이야기에서 만난 �
 
 test('도감: 이야기에만 나오는 사람도 그 이야기를 읽으면 실린다', () => {
   const told = tales(books, new Set(Object.keys(bios).filter((id) => !officers[id])));
-  assert.deepEqual(Object.keys(bios).filter((id) => !officers[id] && !told[id]), [], '이야기에서 말하지 않아 도감에 실릴 수 없는 소개');
+  assert.deepEqual(Object.keys(bios).filter((id) => !officers[id] && !told[id]), [], '등장한 이야기가 없어 도감에 실릴 수 없는 소개');
   const liubang = books.find(({ id }) => id === 'liubang');
   const storage = box();
   const album = createAlbum(storage);
@@ -218,6 +218,31 @@ test('도감: 이야기에만 나오는 사람도 그 이야기를 읽으면 실
   for (const one of listTold(new Set(books.flatMap((each) => everyStep(each).map((step) => `${each.id}/${step.id}`))), told, people)) {
     for (const [title, lines] of profileOf(one, officers, {}, bios)) for (const line of lines) assert.ok(typeof line === 'string' && line && !/undefined|null/.test(line), `${one.id} ${title}`);
   }
+});
+
+test('도감: 망송망첸은 해당 이야기 기록으로만 열고 신원이 불명확한 찬보의 말을 인용하지 않는다', () => {
+  const id = 'mangsongTR';
+  const one = books.find(b => b.id === 'trinring');
+  const story = one.steps.find(s => s.id === 'likeness');
+  const mention = story.lines.find(line => line.albumMentions?.includes(id));
+  assert.equal(mention.by, null);
+  assert.equal(mention.from[0], '해설');
+  assert.ok(mention.text.includes(people[id].name));
+  const index = tales(books, new Set([id]));
+  const storage = box();
+  const album = createAlbum(storage);
+  album.hear(one, one.steps.filter(s => s !== story));
+  album.hear({id:'other'}, [story]);
+  assert.deepEqual(listTold(album.heard(), index, people), []);
+  album.hear(one, [story]);
+  const [person] = listTold(createAlbum(storage).heard(), index, people);
+  assert.equal(person.id, id);
+  assert.equal(person.seen.length, 1);
+  assert.equal(person.seen[0].step, story.id);
+  assert.deepEqual(person.seen[0].lines, []);
+  const facts = Object.fromEntries(profileOf(person, officers, {}, bios));
+  assert.deepEqual(facts['인물'], [bios[id]]);
+  assert.equal(facts['남긴 말'], undefined);
 });
 
 test('도감 검색은 공백과 여러 열전의 만남을 반영하고 원래 순서를 유지한다', () => {

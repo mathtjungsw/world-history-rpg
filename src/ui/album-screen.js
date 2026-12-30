@@ -192,7 +192,7 @@ export function showBiography({ dialog, art, name, marks, facts }, unit, bios,se
   facts.parentElement.scrollTop = 0;
 }
 
-export function showProfile({ dialog, art, name, marks, facts }, one, officers, owned, bios) {
+export function showProfile({ dialog, art, name, marks, facts }, one, officers, owned, bios, connections) {
   dialog.classList.toggle('met', !one.owned);
   portraitControls(dialog,art,{officer:one.id,side:one.side});
   name.textContent = one.name ?? officers[one.id].name;
@@ -212,7 +212,7 @@ export function showProfile({ dialog, art, name, marks, facts }, one, officers, 
   }));
   dialog.querySelector('.xp-meter')?.remove();
   if (one.owned) marks.after(experienceMeter(unitOf(one, officers, owned)));
-  const record=lifeRecord(one.book,one.owned && one.book?.id===one.id && owned[one.id]);
+  const record=lifeRecord(one.book,one.owned && one.book?.id===one.id && owned[one.id],connections);
   if(record) {
     const term=document.createElement('dt'), value=document.createElement('dd');
     term.textContent=record.label;

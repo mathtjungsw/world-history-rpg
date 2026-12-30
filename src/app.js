@@ -12,6 +12,8 @@ import { createLibrary, overview } from './ui/library.js';
 import { reviewArchive } from './review.js';
 import { lifeRecord } from './ui/life-record.js';
 import { openReview } from './ui/review.js';
+import { createConnections } from './ui/viewpoints.js';
+import { viewpointFor, viewsForBook } from './viewpoints.js';
 import { showEvents } from './ui/event-browser.js';
 import { createVault, dailyBackup } from './backup.js';
 import { backupMenu } from './ui/backup-menu.js';
@@ -64,7 +66,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   window.addEventListener('beforeunload', e => {
     if (vault.dirty()) { e.preventDefault(); e.returnValue = true; }
   });
-  const story = createStoryScreen({ people, elements: elements.story, onMenu: () => openMenu() });
+  const story = createStoryScreen({ people, elements: elements.story, onMenu: () => openMenu(), onView: currentView });
   const muster = createMusterScreen({
     officers, elements: elements.muster, onMenu: () => openMenu(),
     onBiography: unit => showBiography(profile, unit, bios),
@@ -121,6 +123,10 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   // 저장을 연다. 따로 모아 둔 차례에서 멈춘 저장이면 다음 차례로 옮긴다.
   const read = (one, slot) => skipShelf(one.save.load(slot), one);
   const latest = (one) => catchUp(read(one) ?? one.progress, one.steps);
+  const connections = createConnections(books,people,one=>reviewArchive(one,latest(one)));
+  function currentView(event,one) {
+    connections.open(event,one,{label:'현재 진행',chapters:reviewArchive(one,one.progress)});
+  }
   const summary = ({ steps }, records = {}) =>
     steps.filter(({ id, battle: data }) => data && records[id]).map(({ id, battle: data }) => describeReport(data, records[id]));
   const showScreen = (name) => {
@@ -415,6 +421,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         { label: '게임 방법', run: () => showMenu('게임 방법',
           [
             ['첫 열전 고르기', '열전 선택에서 인물을 고르세요. 짧은 이야기로 시작하려면 계백 편을 추천해요.'],
+            ['같은 사건, 다른 시선', '열전 선택의 사건 연표에서 서로 다른 입장을 비교해요. 해당 장면의 메뉴나 지도 · 연표에서도 살펴보고, 읽던 곳으로 돌아올 수 있어요.'],
             ['지난 장 복습', '열전 상세 화면이나 본편 메뉴에서 지난 장의 대화와 전투 기록을 다시 읽어요. 현재 장을 마치면 목록에 추가돼요. 복습 중에는 진행과 보상이 그대로예요.'],
             ['출전과 턴 진행', '출전할 장수를 골라 부대를 누르고, 이동할 칸과 행동을 선택하세요. 턴 종료를 누르면 적이 움직여요.'],
             ['휴대폰 뒤로가기', '휴대폰 뒤로가기로 열린 창을 닫거나 이전 대사로 돌아가요. 전투 중에는 선택을 취소하고, 첫 화면에서는 게임을 닫지 않아요.'],
@@ -477,7 +484,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     sort.value = prefs.order;
     if (!sort.value) sort.value = 'book';
     function open(one) {
-      if (!one.pending) return showProfile(profile, one, officers, owned, bios);
+      if (!one.pending) return showProfile(profile, one, officers, owned, bios, connections);
       const scroll = title.heading.closest('section').scrollTop;
       showBook(one.book, () => {
         showAlbum(filter, prefs);
@@ -561,7 +568,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         if (!cache.has(one.id)) cache.set(one.id,reviewArchive(one,latest(one)));
         return cache.get(one.id);
       };
-      stopEvents = showEvents(library.root,books,eventState,open,archive,people);
+      stopEvents = showEvents(library.root,books,eventState,open,archive,people,connections);
     } else if (seen && view==='years') back = yearButton(title.atlas,seen,yearsState);
     else if (seen) back = title.atlas.querySelector(`[data-id="${seen}"]`);
     if (view === 'years' && back && yearsState.offset != null) {
@@ -580,7 +587,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     })).filter(a=>a.chapters.length);
     return archives.length ? [{
       label:'지난 장 복습',
-      run:() => openReview(one,archives,people)
+      run:() => openReview(one,archives,people,null,{connections})
     }] : [];
   }
 
@@ -608,7 +615,10 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       art: portrait(one),
       items: [
         ...(going ? [{ label: '이어서 하기', primary: true, run: () => begin(one, saved) }] : []),
-        ...[lifeRecord(one,mine)].filter(Boolean),
+        ...[lifeRecord(one,mine,connections)].filter(Boolean),
+        ...viewsForBook(one).map(event=>({
+          label:event.title+' · 다른 시선', run:()=>connections.open(event,one)
+        })),
         ...reviewItem(one,saved,slots),
         ...(mine && one.free.steps.length ? [{ label: !total ? '가상 전투 골라 하기' : '전투 골라 하기', detail: [!total ? '실제 참전 기록과 구분한 가상 전투입니다.' : one.exercises ? '본편 전투와 별도 재현을 따로 고를 수 있어요.' : '원하는 전투를 다시 하며 내 장수를 키워요.'], primary: !going, run: () => showFree(one) }] : []),
         {
@@ -712,12 +722,14 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       ]);
       return;
     }
+    const view = viewpointFor(book,story.currentStep() ?? stepOf(book,book.progress));
     const able = book.save.available();
     const one = books.find(({ id }) => id === book.id);
     const message = [text, vault.dirty() ? '기기 저장에 실패했어요. 저장 관리에서 백업하세요.'
       : !able ? NO_STORAGE : updater.ready() ? NEW_VERSION : ''].filter(Boolean).join('\n');
     showMenu('메뉴', [book.name + ' 편 · ' + placeOf(book,book.progress), message].filter(Boolean).join('\n'), [
       ...(book.isFree ? [{ label: '전투 목록으로', run: () => { leave(); showFree(one); } }] : [
+        ...(view ? [{label:view.title+' · 다른 시선',run:()=>currentView(view,book)}] : []),
         ...reviewItem(one,book.progress),
         { label: '저장하기', disabled: !able, run: showSave },
         { label: '불러오기', disabled: !SLOTS.some((slot) => book.save.load(slot)), run: () => showLoad(book, true, () => openMenu()) },
@@ -774,7 +786,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   });
 
   installMobileBack(window, () => {
-    const modal = document.querySelector('#review[open]') ?? document.activeElement?.closest('dialog[open]') ??
+    const modal = document.querySelector('#related-review[open]') ?? document.querySelector('#viewpoints[open]') ??
+      document.querySelector('#review[open]') ?? document.activeElement?.closest('dialog[open]') ??
       document.querySelector('#confirm-action[open]') ?? document.querySelector('dialog[open]');
     if (modal) {
       // 결과창의 닫기 금지와 하위 메뉴의 뒤로가기를 그대로 따른다.

@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**열전 선택 → 사건 연표 → 같은 사건, 다른 시선**에서 자마·적벽·모히·테노치티틀란·노량·워털루를 비교하세요. 지나온 장은 인물별로 다시 읽을 수 있습니다. [화면 20장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h15/) · [역사 자료와 읽는 법](docs/history-h15.md)
+
 [게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [213~217편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-45-7/) · [일곱 번째 묶음과 4.5단계 검수](docs/history-45-7.md)
 
 [208~212편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-45-6/) · [여섯 번째 묶음 역사 검수](docs/history-45-6.md)

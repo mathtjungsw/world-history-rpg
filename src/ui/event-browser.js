@@ -1,9 +1,10 @@
-import { findEvents, fold } from '../event-index.js';
+import { battleHeadings, findEvents, fold } from '../event-index.js';
 import { eventInfo } from '../history-time.js';
 import { portraitName } from '../art/index.js';
 import { drawWhenSeen } from './album-screen.js';
 import { eventMap } from './event-map.js';
 import { openReview } from './review.js';
+import { viewpointFor, viewpoints } from '../viewpoints.js';
 
 const node = (tag,cls,text='') => {
   const n = document.createElement(tag);
@@ -18,7 +19,7 @@ function button(label,cls,run) {
   return b;
 }
 
-function caseNotes(event) {
+function caseNotes(event,role) {
   const {book,steps,loc} = event;
   const part = node('div','case-notes');
   if (loc) part.append(eventMap(book,steps.find(step=>step.battle) ?? steps[0]));
@@ -28,7 +29,7 @@ function caseNotes(event) {
   for (const step of steps) {
     const moment = eventInfo(book,step);
     if (!moment) continue;
-    const text = moment.where+'\n'+moment.who;
+    const text = moment.where+'\n'+(role || moment.who);
     if (!seen.has(text)) part.append(node('p','event-role',text));
     seen.add(text);
     sources.set(moment.source[1],moment.source[0]);
@@ -44,7 +45,7 @@ function caseNotes(event) {
 }
 
 // 사건 검색은 본편의 시작 위치를 받지 않는다. 열전 상세로 가거나 이미 지나온 장을 읽기만 한다.
-export function showEvents(root,books,state,open,archiveFor,people) {
+export function showEvents(root,books,state,open,archiveFor,people,connections) {
   const tools = node('div','event-tools');
   const query = node('input','');
   query.type = 'search';
@@ -86,9 +87,16 @@ export function showEvents(root,books,state,open,archiveFor,people) {
     query.scrollIntoView({block:'center'});
     query.focus({preventScroll:true});
   });
-  results.append(info,grid,more,back);
+  const expand = button('','event-extra',()=>{
+    state.expanded = !state.expanded;
+    state.limit = 12;
+    update(true);
+  });
+  results.append(info,expand,grid,more,back);
   const hint = node('p','event-hint','지난 장은 자동 저장 기준으로 복습할 수 있어요.');
-  root.append(tools,suggestions,hint,results);
+  const compare = button('같은 사건, 다른 시선','view-link view-hub',()=>connections.open());
+  compare.append(node('small','',viewpoints.length+'개 사건  ›'));
+  root.append(tools,suggestions,compare,hint,results);
   let watch = ()=>{};
   let found = [];
   function reset(text) {
@@ -102,11 +110,17 @@ export function showEvents(root,books,state,open,archiveFor,people) {
     state.period = period.value;
     if (restore !== true) {
       state.limit = 12;
+      state.expanded = false;
       state.returnTo = null;
     }
     mapped.setAttribute('aria-pressed',String(state.mapped));
     for (const chip of suggestions.children) chip.setAttribute('aria-pressed',String(chip.textContent===fold(state.query)));
-    found = findEvents(books,state);
+    const all = findEvents(books,state);
+    const main = battleHeadings(all,state.query);
+    expand.hidden = main.length===all.length;
+    expand.textContent = state.expanded ? '같은 전투명만 보기' : '함께 찾은 '+(all.length-main.length)+'건도 보기';
+    expand.setAttribute('aria-expanded',String(!!state.expanded));
+    found = state.expanded ? all : main;
     render();
   }
   function render(from=0) {
@@ -116,13 +130,17 @@ export function showEvents(root,books,state,open,archiveFor,people) {
     if (!found.length) grid.append(node('p','no-hits','찾은 사건이 없어요. 검색어나 시기를 바꿔 보세요.'));
     for (const event of found.slice(from,state.limit)) {
       const {book,name,steps,date,place,loc} = event;
+      const passed = archiveFor(book).filter(ch=>steps.some(s=>s.id===ch.id));
+      const scene = steps.map(step=>viewpointFor(book,step)).find(Boolean);
+      const person = scene?.people.find(p=>p.book===book.id);
+      const safeTitle = !passed.length && person?.unread?.[steps[0].id];
       const card = node('article','event-card');
       const meta = node('div','event-meta');
       const face = node('canvas','event-face');
       face.dataset.art = portraitName({officer:book.id,side:book.side});
       face.setAttribute('aria-hidden','true');
       const heading = node('div','');
-      heading.append(node('small','',date ?? '시기 자료 미등록'),node('h2','',name));
+      heading.append(node('small','',date ?? '시기 자료 미등록'),node('h2','',safeTitle || name));
       const who = [book.name+' 편',place,steps.length>1 && steps.length+'개 장'].filter(Boolean).join(' · ');
       heading.append(node('p','',who));
       meta.append(face,heading);
@@ -132,7 +150,7 @@ export function showEvents(root,books,state,open,archiveFor,people) {
         const notes = node('details','event-notes');
         notes.append(node('summary','',loc?'전장 지도와 근거':'사건 시기와 근거'));
         const expand = () => {
-          if (notes.open && !notes.querySelector('.case-notes')) notes.append(caseNotes(event));
+          if (notes.open && !notes.querySelector('.case-notes')) notes.append(caseNotes(event,safeTitle && person.role));
         };
         notes.ontoggle = expand;
         notes.open = key === state.returnTo?.key ? state.returnTo.expanded :
@@ -146,13 +164,13 @@ export function showEvents(root,books,state,open,archiveFor,people) {
         open(book);
       });
       volume.dataset.key = key;
-      const passed = archiveFor(book).filter(ch=>steps.some(s=>s.id===ch.id));
       const review = button(passed.length?'복습하기':'진행 후 복습','',()=>{
-        if (passed.length) openReview(book,[{label:'자동 저장',chapters:passed}],people,passed.length===1 ? passed[0] : null);
+        if (passed.length) openReview(book,[{label:'자동 저장',chapters:passed,source:archiveFor(book)}],people,passed.length===1 ? passed[0] : null,{connections});
       });
       review.disabled = !passed.length;
       actions.append(volume,review);
       meta.after(actions);
+      if (scene) actions.after(button(scene.title+' · 다른 시선 보기 ›','view-link',()=>connections.open(scene,book)));
       grid.append(card);
     }
     more.hidden = state.limit>=found.length;

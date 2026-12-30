@@ -164,7 +164,7 @@ export function listAlbum(met, owned, places, books = []) {
   });
 }
 
-// 이야기에만 나오는 사람마다 말한 이야기. { 사람: [{ book, step, name, lines }] }. ids: 도감에 실을 사람
+// 이야기에만 나오는 사람마다 등장한 이야기. { 사람: [{ book, step, name, lines }] }. ids: 도감에 실을 사람
 export function tales(books, ids) {
   const places = {};
   for (const book of books) {
@@ -173,6 +173,8 @@ export function tales(books, ids) {
       const said = {};
       const listen = (line) => {
         if (ids.has(line.by)) (said[line.by] ??= []).push(line);
+        // 해설에 이름만 나오는 사람도 연결한다. 해설을 그 사람의 말로 싣지는 않는다.
+        for (const who of line.albumMentions ?? []) if (ids.has(who)) said[who] ??= [];
         for (const { reply = [] } of line.choices ?? []) reply.forEach(listen);
       };
       (typeof lines === 'function' ? lines({}, []) : lines).forEach(listen);

@@ -46,6 +46,19 @@ export function matchesEvent(event,q) {
   return false;
 }
 
+// 여러 편에 같은 전투명이 있으면 해당 표제를 먼저 보여 준다.
+// 더 넓은 지명·별칭 검색 결과도 버리지 않고 따로 펼칠 수 있다.
+export function battleHeadings(results,query) {
+  const q = fold(query);
+  if (!q) return results;
+  const main = results.filter(e=>{
+    const name = fold(e.name.replace(/\([^()]*\)$/,''));
+    return /(?:전투|대전|해전|포위전)$/.test(name) &&
+      (name===q || name.replace(/(?:전투|대전|해전|포위전)$/,'')===q);
+  });
+  return new Set(main.map(e=>e.book.id)).size>=2 ? main : results;
+}
+
 // 시기가 불명확한 전투를 인물의 생년·나이 계산용 연도로 정렬하지 않는다.
 export function findEvents(books,{query='',period='',mapped=false}={}) {
   const q = fold(query);
