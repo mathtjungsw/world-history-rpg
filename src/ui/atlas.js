@@ -1,4 +1,6 @@
 import { laneCenters, placeSpanNames } from './span-layout.js';
+import { regionOf } from '../region.js';
+export { regionOf };
 import { COLS, REGIONS } from '../../data/regions.js';
 import { LAND, WORLD } from '../../data/world.js';
 import { lifespan, lifeLabel, assumptionLabel, yearIndex } from '../history-time.js';
@@ -194,9 +196,6 @@ const landLayers = (rows, from = 0) => [
   { rows, from, color: '#a98a58' },
 ];
 
-const inside = ([west, south, east, north], { lon, lat }) => lon >= west && lon <= east && lat >= south && lat <= north;
-// 칠한 네모로는 이웃 지역에 들어가는 곳(만주의 허투알라)은 home.region에 지역을 적는다
-export const regionOf = ({ home }) => REGIONS.find(({ id, box }) => (home.region ? id === home.region : inside(box, home)));
 
 // 세계지도는 북쪽으로 갈수록 넓어지는 메르카토르 도법으로 그린다. 열전이 몰린 북반구가 크게 보인다. 위쪽 끝에서 몇 줄 아래인지 돌려준다.
 const stretch = (lat) => Math.log(Math.tan((45 + lat / 2) * Math.PI / 180)) * 180 / Math.PI;
@@ -556,7 +555,7 @@ function centuryName({one,time}, pick) {
 }
 
 // 상세 화면에서 돌아와도 열어 둔 여러 세기와 선택한 보기, 인물의 위치를 복구한다.
-export function showYears(root, chronicles, pick, state, seen) {
+export function showYears(root, chronicles, pick, state, seen, compareTime) {
   const groups = centuryGroups(chronicles);
   const panel = root.closest('#title');
   const tools = textNode('div','','years-tools');
@@ -567,6 +566,12 @@ export function showYears(root, chronicles, pick, state, seen) {
   tools.append(jump,scaled,simple);
   const content = textNode('div','','years-body');
   root.replaceChildren(tools,content);
+  if (compareTime) {
+    const launch = textNode('button','동시대 세계','co-launch');
+    launch.append(textNode('span','같은 해, 다른 지역  ›'));
+    launch.onclick = ()=>compareTime();
+    tools.after(launch);
+  }
 
   function open(one,button) {
     button ??= content.querySelector('[data-id="'+one.id+'"]');

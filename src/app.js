@@ -12,6 +12,7 @@ import { createLibrary, overview } from './ui/library.js';
 import { reviewArchive } from './review.js';
 import { lifeRecord } from './ui/life-record.js';
 import { openReview } from './ui/review.js';
+import { createContemporaries } from './ui/contemporaries.js';
 import { createConnections } from './ui/viewpoints.js';
 import { viewpointFor, viewsForBook } from './viewpoints.js';
 import { showEvents } from './ui/event-browser.js';
@@ -66,7 +67,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   window.addEventListener('beforeunload', e => {
     if (vault.dirty()) { e.preventDefault(); e.returnValue = true; }
   });
-  const story = createStoryScreen({ people, elements: elements.story, onMenu: () => openMenu(), onView: currentView });
+  const story = createStoryScreen({ people, elements: elements.story, onMenu: () => openMenu(), onView: currentView, onCompare: (one,step)=>compareTime(one,step) });
   const muster = createMusterScreen({
     officers, elements: elements.muster, onMenu: () => openMenu(),
     onBiography: unit => showBiography(profile, unit, bios),
@@ -123,7 +124,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   // 저장을 연다. 따로 모아 둔 차례에서 멈춘 저장이면 다음 차례로 옮긴다.
   const read = (one, slot) => skipShelf(one.save.load(slot), one);
   const latest = (one) => catchUp(read(one) ?? one.progress, one.steps);
-  const connections = createConnections(books,people,one=>reviewArchive(one,latest(one)));
+  const compareTime = createContemporaries(books);
+  const connections = { ...createConnections(books,people,one=>reviewArchive(one,latest(one))), compareTime };
   function currentView(event,one) {
     connections.open(event,one,{label:'현재 진행',chapters:reviewArchive(one,one.progress)});
   }
@@ -421,6 +423,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         { label: '게임 방법', run: () => showMenu('게임 방법',
           [
             ['첫 열전 고르기', '열전 선택에서 인물을 고르세요. 짧은 이야기로 시작하려면 계백 편을 추천해요.'],
+            ['동시대 세계', '열전 선택의 연대보기에서 같은 해 다른 지역의 사건을 읽거나 인물을 골라 비교해요. 생년을 모르면 활동 자료가 있는 시기만 사용해요.'],
             ['같은 사건, 다른 시선', '열전 선택의 사건 연표에서 서로 다른 입장을 비교해요. 해당 장면의 메뉴나 지도 · 연표에서도 살펴보고, 읽던 곳으로 돌아올 수 있어요.'],
             ['지난 장 복습', '열전 상세 화면이나 본편 메뉴에서 지난 장의 대화와 전투 기록을 다시 읽어요. 현재 장을 마치면 목록에 추가돼요. 복습 중에는 진행과 보상이 그대로예요.'],
             ['출전과 턴 진행', '출전할 장수를 골라 부대를 누르고, 이동할 칸과 행동을 선택하세요. 턴 종료를 누르면 적이 움직여요.'],
@@ -546,7 +549,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       atlas: { map: (root) => (zoomed ? showRegion(root, region, chronicles, open) : showWorld(root, chronicles, (one) => {
         showBooks(undefined, one);
         title.atlas.querySelector('button').focus({ preventScroll: true });
-      })), years: (root) => showYears(root, chronicles, open, yearsState, seen) }[view],
+      })), years: (root) => showYears(root, chronicles, open, yearsState, seen, compareTime) }[view],
       items: [
         zoomed ? { label: '세계지도로', back: true, run: () => {
           showBooks();
@@ -629,6 +632,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
           sure: going ? '하던 진행을 지우고 처음부터' : '',
           run: () => begin(one, { step: one.steps[0].id, battle: null, records: {}, roster: {}, ...(mine && { again: true }) }),
         },
+        { label: '동시대 세계', run: () => compareTime(one) },
         { label: '불러오기', disabled: !slots.length, run: () => showLoad(one, going, () => menu.dialog.close()) },
         { label: '뒤로', back: true, run: back },
       ],
@@ -722,7 +726,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       ]);
       return;
     }
-    const view = viewpointFor(book,story.currentStep() ?? stepOf(book,book.progress));
+    const step = story.currentStep() ?? stepOf(book,book.progress);
+    const view = viewpointFor(book,step);
     const able = book.save.available();
     const one = books.find(({ id }) => id === book.id);
     const message = [text, vault.dirty() ? '기기 저장에 실패했어요. 저장 관리에서 백업하세요.'
@@ -731,6 +736,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
       ...(book.isFree ? [{ label: '전투 목록으로', run: () => { leave(); showFree(one); } }] : [
         ...(view ? [{label:view.title+' · 다른 시선',run:()=>currentView(view,book)}] : []),
         ...reviewItem(one,book.progress),
+        { label:'동시대 세계', run:()=>compareTime(one,step) },
         { label: '저장하기', disabled: !able, run: showSave },
         { label: '불러오기', disabled: !SLOTS.some((slot) => book.save.load(slot)), run: () => showLoad(book, true, () => openMenu()) },
       ]),
@@ -786,7 +792,8 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
   });
 
   installMobileBack(window, () => {
-    const modal = document.querySelector('#related-review[open]') ?? document.querySelector('#viewpoints[open]') ??
+    const modal = document.querySelector('#contemporaries[open]') ??
+      document.querySelector('#related-review[open]') ?? document.querySelector('#viewpoints[open]') ??
       document.querySelector('#review[open]') ?? document.activeElement?.closest('dialog[open]') ??
       document.querySelector('#confirm-action[open]') ?? document.querySelector('dialog[open]');
     if (modal) {

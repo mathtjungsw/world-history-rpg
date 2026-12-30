@@ -3,7 +3,8 @@
 ## 세계사 전체 연결 · 5단계 진행 중
 
 - [H11·H15 같은 사건, 다른 시선](docs/history-h15.md)에서 여섯 사건의 주인공 17명과 본편 74장을 연결했다. 완독 해설의 인물 관계 1,281건도 지난 장으로 이어진다. [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h15/).
-- 다음 작업은 H16 동시대 비교와 H19 읽은 내용의 자율 복습이다. H20에서 전체 검증을 마친다.
+- [H16 동시대 세계](docs/history-h16.md)에서 같은 해 다른 지역의 사건 11쌍을 해설하고, 217명의 생애·활동 구간과 연도별 근거를 구분해 보여 준다. [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h16/).
+- 다음 작업은 H19 읽은 내용의 자율 복습이다. H20에서 전체 검증을 마친다.
 
 ## 신규 열전 보강 · 4.5단계
 

@@ -1858,3 +1858,102 @@ button.view-link {
   #viewpoints .view-body { padding:12px; }
   #viewpoints h2 { font-size:1.1rem; }
 }
+
+/* 동시대 세계 */
+#title-atlas button.co-launch,button.co-link {
+  position:static; width:100%; height:auto; min-height:46px; display:flex;
+  justify-content:space-between; align-items:center; gap:8px;
+  padding:10px 14px; margin:8px 0; text-align:left; line-height:1.45;
+  border:1px solid #927a52; background:linear-gradient(120deg,#3c332d,#1b2c42); color:#ffdfa4;
+  white-space:normal; font-size:15px; border-radius:7px;
+}
+.co-launch span { font-size:14px; font-weight:500; }
+#contemporaries {
+  --co-a:#a1eddf; --co-b:#ffdb94;
+  padding:0; border:1px solid #b39058; border-radius:12px; overflow:hidden;
+  width:min(860px,96vw); max-width:96vw; text-align:left;
+  height:min(860px,calc(var(--app-height,100dvh) - 20px)); max-height:96dvh;
+  color:#f5f1e9; background:linear-gradient(150deg,#20324b,#101b2e 75%);
+  word-break:keep-all; overflow-wrap:anywhere; font-size:16px; line-height:1.55;
+}
+#contemporaries[open] { display:flex; flex-direction:column; }
+#contemporaries :is(header,footer,.co-tools) { display:flex; gap:8px; align-items:center; justify-content:space-between; }
+#contemporaries :is(header,footer) { padding:10px 16px; background:#101b2e; }
+#contemporaries header { border-bottom:1px solid #a38960; }
+#contemporaries footer { border-top:1px solid #41536a; }
+#contemporaries .co-body {
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  flex:1; min-height:0; padding:16px; scrollbar-color:#8092ac #111c30;
+}
+#contemporaries h2 { font-size:1.3rem; line-height:1.3; color:#fff2d8; }
+#contemporaries h3 { margin:14px 0 4px; color:var(--co-b); font-size:1.13rem; line-height:1.45; }
+#contemporaries h3.co-question { margin-top:0; }
+#contemporaries p { margin:6px 0; line-height:1.65; }
+#contemporaries .co-hint { color:#c3d4eb; font-size:.91rem; margin:7px 0; }
+#contemporaries small { display:block; font-size:.88rem; color:var(--co-a); }
+#contemporaries :is(header small,small.feature) { color:var(--co-b); }
+#contemporaries :is(button,input,select) {
+  font:inherit; line-height:1.4; font-size:15px; min-height:44px; height:auto; padding:9px 12px;
+}
+#contemporaries :is(input,select) {
+  width:100%; border-radius:6px; border:1px solid #607893; background:#101d31; color:#fcf2dc;
+  font-size:16px; min-width:0;
+}
+#contemporaries input::placeholder { color:#c7d3e6; }
+#contemporaries header button { flex:none; width:auto; }
+#contemporaries .co-tools { margin:12px 0; }
+#contemporaries :is(.co-tools,footer)>* { flex:1; min-width:0; }
+#contemporaries .co-action { color:#ffe2a4; font-weight:700; border-color:#a98c5d; background:#39312e; }
+#contemporaries button[aria-pressed=true] { background:#144141; color:var(--co-a); border-color:#72cbc7; }
+#contemporaries :is(.co-examples,.co-rows,.co-sides) {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr)); gap:12px;
+  margin-top:12px; align-items:stretch;
+}
+#contemporaries .co-rows { grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:8px; }
+#contemporaries :is(.co-pair,.co-side,.co-row,.co-chart,.co-note) {
+  background:linear-gradient(115deg,#243851,#182338); border:1px solid #465f7e;
+  border-radius:9px; text-align:left; padding:14px; min-width:0;
+}
+#contemporaries :is(.co-pair,.co-person) { display:flex; align-items:center; gap:12px; }
+#contemporaries canvas {
+  image-rendering:pixelated; width:64px; height:64px; background:#111d31; flex:none;
+  border:1px solid #b59861; border-radius:5px;
+}
+#contemporaries .co-faces { display:flex; flex:none; }
+#contemporaries .co-faces canvas { width:46px; height:46px; }
+#contemporaries .co-faces canvas + canvas { margin:22px 0 0 -16px; }
+#contemporaries :is(.co-row,.co-pair) b { display:block; color:#ffedc8; font-size:1.03rem; margin:2px 0; }
+#contemporaries :is(.co-row span,.co-person span,.co-pair span span) { display:block; color:#d9e4f4; font-size:.91rem; }
+#contemporaries .co-row small { margin-top:4px; }
+#contemporaries .co-row { padding:10px 13px; }
+#contemporaries .co-person strong { display:block; font-size:1.16rem; color:#fff2d4; margin:1px 0; }
+#contemporaries .co-place { padding-top:10px; margin-top:12px; border-top:1px solid #405973; color:var(--co-b); display:block; }
+#contemporaries .co-place+small { margin-top:5px; }
+#contemporaries summary { cursor:pointer; color:#f8db9e; font-size:.93rem; min-height:44px; padding:11px 0; }
+#contemporaries .co-source { display:block; min-height:44px; padding:10px 0 4px; font-size:.9rem; color:var(--co-a); text-underline-offset:4px; }
+#contemporaries .co-note { margin:12px 0; border-color:#5f737c; background:#17283b; }
+#contemporaries .co-note b { color:var(--co-a); }
+#contemporaries .co-chart { background:#101c30; }
+#contemporaries .co-lane>div:first-child { display:flex; justify-content:space-between; gap:4px 10px; flex-wrap:wrap; align-items:center; }
+#contemporaries .co-lane span { color:#c4d5ea; font-size:.9rem; }
+#contemporaries .co-chart>strong { color:var(--co-b); display:block; font-size:1rem; }
+#contemporaries .co-track { position:relative; height:12px; margin:6px 0 14px; border-radius:3px; background:#25344c; }
+#contemporaries .co-track i { position:absolute; height:100%; border-radius:3px; background:#4faaa9; }
+#contemporaries .co-track .approx { background:repeating-linear-gradient(120deg,#458c92 0 5px,#24535f 5px 9px); }
+#contemporaries .co-track .co-overlap { background:var(--co-b); }
+#contemporaries .co-track .co-mark { top:-3px; height:18px; width:3px; transform:translateX(-50%); box-shadow:0 0 0 1px #223245; background:white; }
+#contemporaries button:hover { border-color:var(--co-b); }
+@media(min-width:800px) and (min-height:630px) {
+  #contemporaries :is(.co-note,.co-chart,.co-side) { padding:10px 14px; }
+  #contemporaries .co-note { margin:8px 0; }
+  #contemporaries .co-note p { margin:0; }
+  #contemporaries .co-track { margin:4px 0 9px; }
+}
+@media(max-width:375px),(max-height:500px) {
+  #contemporaries :is(header,footer) { padding:6px 12px; }
+  #contemporaries h2 { font-size:1.08rem; }
+  #contemporaries :is(.co-body,.co-pair,.co-side,.co-chart) { padding:11px; }
+  #contemporaries :is(.co-person,.co-pair) { gap:8px; }
+  #contemporaries .co-faces canvas { width:38px; height:38px; }
+  #contemporaries :is(select,button) { padding:8px; font-size:14px; }
+}

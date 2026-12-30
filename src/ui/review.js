@@ -226,6 +226,10 @@ export function openReview(book,archives,people,first,{connections,returnTo}={})
     caption.textContent = '지난 장 복습 · '+archive.label;
     controls.hidden = true;
     const page = reviewDetail(book,chapter,people);
+    if (connections?.compareTime) {
+      const compare = button('동시대 세계 · 다른 지역 인물 비교 ›',()=>connections.compareTime(book,book.steps[chapter.index]),'co-link');
+      page.querySelector('h3').after(compare);
+    }
     const event = connections && viewpointFor(book,book.steps[chapter.index]);
     if (event) {
       // 사건 연표의 복습 목록은 한 검색 결과로 좁혀져 있다. 다른 시선에서는 같은 칸의 관련 장 전체를 쓴다.

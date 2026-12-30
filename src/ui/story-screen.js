@@ -22,7 +22,7 @@ const meaning = {
 
 // 대화 장면. 전투 중에는 맵 위에 겹쳐 보여 준다.
 // 한 줄: { by, text, from: [종류, 편명], scene, choices: [{ text, reply: [줄...] }] }
-export function createStoryScreen({ people, elements, onMenu, onView }) {
+export function createStoryScreen({ people, elements, onMenu, onView, onCompare }) {
   const { root, scene, haze, speaker, name, source, line, choices, next, skip, menu } = elements;
   let current = null;
   const inquiry = createInquiry(root);
@@ -95,6 +95,13 @@ export function createStoryScreen({ people, elements, onMenu, onView }) {
     const {book, index} = current;
     heading.textContent = book.name + ' · 생애 연표';
     entries.replaceChildren(...journey(book, index));
+    if (onCompare && !book.isFree) {
+      const compare = document.createElement('button');
+      compare.className = 'co-link';
+      compare.textContent = '동시대 세계 · 다른 지역 인물 비교 ›';
+      compare.onclick = ()=>onCompare(book,book.steps[index]);
+      entries.prepend(compare);
+    }
     const view = viewpointFor(book,book.steps[index]);
     if (view && onView) {
       const link = document.createElement('button');
