@@ -246,5 +246,15 @@ export const references = {
     "https://archive.org/details/ilregnodeglislav00orbi",
     "노바코비치 『스테판 두샨 황제의 법전』(1898)",
     "https://archive.org/details/zakonikstefanadu00novauoft"
+  ],
+  "ahmadshah": [
+    "간다 싱 『아흐마드 샤 두라니: 현대 아프가니스탄의 아버지』(1959) — 여러 말의 기록을 모은 전기",
+    "https://archive.org/details/dli.csl.5426",
+    "사르카르 『무굴 제국의 몰락』 2권 — 마라타와 무굴 쪽 문서로 본 역사",
+    "https://archive.org/details/fall-of-the-mughal-empire-02",
+    "카시 라지 판딧 『파니파트 마지막 싸움의 기록』(1791년 영어 옮김의 다시 낸 책) — 두 진영을 오간 서기의 목격담",
+    "https://archive.org/details/dli.csl.6002",
+    "페리에 『아프간인의 역사』(1858) — 백 년 뒤 여행가의 책",
+    "https://archive.org/details/10433437bsb"
   ]
 };

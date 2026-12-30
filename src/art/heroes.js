@@ -6100,6 +6100,9 @@ HEROES.afonso = { ...HEROES.guesclin, flag: { ...HEROES.guesclin.flag, ink: INK.
 // 두 짝 문에 걸린 빗장
 HEROES.afonso.flag.mark = ['####...####', '#..#...#..#', '#..#...#..#', '####...####', '###########', '###########', '####...####', '#..#...#..#', '#..#...#..#', '#..#...#..#', '####...####'];
 
+HEROES.ahmadshah = { ...HEROES.shershah, flag: { ...HEROES.shershah.flag, ink: INK.durrani, edge: INK.yellow } };
+// 머리에 꽂은 보리 이삭
+HEROES.ahmadshah.flag.mark = ['.....#.....', '....###....', '..#.###.#..', '..#######..', '...#####...', '..#.###.#..', '..#######..', '...#####...', '.....#.....', '.....#.....', '....##.....'];
 HEROES.ranjit = { ...HEROES.shershah, flag: { ...HEROES.shershah.flag, ink: INK.khalsa, edge: INK.snow } };
 // 종이에 찍은 손바닥
 HEROES.ranjit.flag.mark = ['....#......', '..#.#.#....', '..#.#.#.#..', '..#.#.#.#..', '..#.#.#.#..', '#.#######..', '##.######..', '.########..', '..#######..', '...#####...', '....###....'];

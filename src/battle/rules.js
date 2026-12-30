@@ -448,6 +448,12 @@ export const SIDES = {
   bosnia: { name: '보스니아' },
   palaiologos: { name: '동로마' }, // 14세기의 동로마. 10~12세기의 동로마(romaioi)와는 차림이 다르다
   anjou: { name: '헝가리' }, // 앙주 왕조의 헝가리. 아르파드 왕조(arpad)나 16세기의 헝가리(hungary)와는 차림이 다르다
+  // 아흐마드 샤 두라니 편. 페르시아(afshar)와 마라타(maratha), 시크(misl)는 다른 편의 것을 함께 쓴다
+  durrani: { name: '아프간' }, // 두라니 왕조. 란지트 싱 편의 바라크자이(barakzai)와는 차림이 다르다
+  mughal: { name: '무굴' }, // 18세기 라호르와 델리의 군대
+  khurasan: { name: '후라산' }, // 헤라트와 니샤푸르, 마슈하드의 군대
+  jat: { name: '자트' },
+  baloch: { name: '발루치' },
   // 란지트 싱 편
   khalsa: { name: '시크' }, // 란지트 싱의 군대
   misl: { name: '미슬' }, // 그와 맞선 시크 우두머리들
