@@ -216,6 +216,7 @@ import { steps as dusanSteps } from './scenario-dusan.js';
 import { steps as ahmadshahSteps } from './scenario-ahmadshah.js';
 import { steps as ottokarSteps } from './scenario-ottokar.js';
 import { steps as eupatorSteps } from './scenario-eupator.js';
+import { steps as muminSteps } from './scenario-mumin.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1756,6 +1757,18 @@ export const chronicles = [
     note: '산에 숨어 지내던 왕자가 흑해의 왕이 되어 로마와 맞서는 긴 이야기다. 왕이 직접 그 자리에 있었다고 적힌 싸움 열아홉 번만 전투로 담았고, 장군들이 대신 싸운 큰 전투는 이야기로 옮겼다. 아피아노스와 플루타르코스, 라이나흐의 전기를 견주었다. 왕이 명령한 학살과 식구들의 죽음도 감추지 않고 짧게 적었다.',
     saveKey: 'yeoljeon-eupator',
     steps: eupatorSteps,
+  },
+  {
+    id: 'mumin', name: '압드 알무민',
+    years: '1094?~1163년', life: [1094, 1163],
+    home: { name: '타지라', lon: -1.6, lat: 35.15 },
+    era: '12세기, 무와히드 왕조',
+    place: '아틀라스산에서 마라케시와 튀니스, 마흐디야까지',
+    about: '빵 한 장의 빚을 잊지 않은 옹기장이의 아들.',
+    side: 'muwahhid',
+    note: '배고프던 학생이 길에서 스승을 만나 산으로 들어가고, 산에서 내려와 큰 나라를 세우는 이야기다. 그가 직접 그 자리에 있었다고 적힌 싸움 열아홉 번만 전투로 담았다. 알모아데라고도 부르는 무와히드 사람들의 이야기를 네 권의 옛 책으로 견주었다. 빵값 장부와 몇몇 동료는 지은 것이고, 도시에서 일어난 학살도 감추지 않고 짧게 적었다.',
+    saveKey: 'yeoljeon-mumin',
+    steps: muminSteps,
   },
 ];
 

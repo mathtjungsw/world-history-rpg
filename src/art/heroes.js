@@ -6108,6 +6108,9 @@ HEROES.ahmadshah.flag.mark = ['.....#.....', '....###....', '..#.###.#..', '..##
 HEROES.eupator = { ...HEROES.alexander, flag: { ...HEROES.alexander.flag, ink: INK.pontos, edge: INK.yellow } };
 // 폰토스 왕들이 은화에 새긴 별과 초승달
 HEROES.eupator.flag.mark = ['.....#.....', '..#..#..#..', '...#.#.#...', '....###....', '.#########.', '....###....', '...#.#.#...', '#.#..#..#.#', '##.......##', '.###...###.', '...#####...'];
+// 압드 알무민. 살라딘의 두건과 갑옷을 모랫빛으로 바꾸고, 깃발에는 칼집 세 줄을 낸 빵을 넣는다
+HEROES.mumin = { ...HEROES.saladin, flag: { ...HEROES.saladin.flag, ink: INK.muwahhid, edge: INK.leather } };
+HEROES.mumin.flag.mark = ['...........', '...#####...', '..#######..', '.###.##.##.', '.##.##.###.', '##.##.##.##', '.###.##.##.', '.##.##.###.', '..#######..', '...#####...', '...........'];
 HEROES.ottokar = { ...HEROES.guesclin, flag: { ...HEROES.guesclin.flag, ink: INK.premysl, edge: INK.snow } };
 HEROES.ottokar.flag.mark = ['.....#.....', '.....#.....', '.#########.', '.#...#...#.', '###..#..###', '#.#..#..#.#', '###..#..###', '.....#.....', '.....#.....', '....###....', '..#######..'];
 HEROES.ranjit = { ...HEROES.shershah, flag: { ...HEROES.shershah.flag, ink: INK.khalsa, edge: INK.snow } };

@@ -51,6 +51,7 @@ const foeDress = {
   afonso:{leones:['richard','quilt','cone'],gharb:['abdrahman','quilt','wrap'],muwahhid:['yusuf','cloth','wrap']},
   ranjit:{misl:['shivaji','quilt','wrap'],nawab:['akbar','cotton','wrap'],pahari:['shershah','leather','band'],gorkha:['tipu','cloth','cap'],barakzai:['nader','linen','wrap']},
   bela:{asenid:['kaloyan','scale','cone'],halych:['jagiello','leather','cone'],mongol:['genghis','leather','cap'],babenberg:['richard','mail','visor'],premysl:['zizka','quilt','brim']},
+  mumin:{murabit:['yusuf','quilt','wrap'],ghomara:['yusuf','leather','band'],zenata:['yusuf','leather','wrap'],sebta:['abdrahman','linen','cap'],sanhaja:['saladin','quilt','cap'],barghawata:['yusuf','leather','cap'],tunis:['saladin','linen','wrap'],normans:['richard','mail','cone']},
   eupator:{rome:['caesar','mail','crest'],kappadok:['cyrus','quilt','wrap'],karia:['alexander','bronze','crest'],rhodos:['alexander','linen','crest'],lykia:['alexander','leather','feather'],achaioi:['kultegin','leather','wrap'],kyzikos:['alexander','quilt','crest'],perinthos:['alexander','leather','band'],chotene:['cyrus','cloth','wrap']},
   ottokar:{vaclav:['bela','mail','cone'],wittel:['zizka','quilt','brim'],samb:['jagiello','leather','cap'],arpad:['bela','quilt','cone'],krain:['zizka','leather','brim'],rudolf:['richard','quilt','visor']},
   ahmadshah:{afshar:['nader','quilt','cone'],mughal:['akbar','quilt','cap'],khurasan:['nader','mail','cone'],jat:['shivaji','cotton','band'],baloch:['tipu','linen','cap'],maratha:['shivaji','quilt','cap'],misl:['akbar','cloth','band']},

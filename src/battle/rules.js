@@ -482,6 +482,11 @@ export const SIDES = {
   leones: { name: '레온' }, // 갈리시아의 백작들까지 함께 묶는다
   gharb: { name: '안달루스' }, // 이베리아 서쪽의 무슬림 도시들
   muwahhid: { name: '알모아데' },
+  // 압드 알무민 편
+  sanhaja: { name: '산하자' },
+  sebta: { name: '세우타' },
+  barghawata: { name: '바르가와타' },
+  tunis: { name: '튀니스' },
   // 이드리스 알로마 편. 투아레그(tuareg)는 손니 알리 편의 것을 함께 쓴다
   bornu: { name: '보르누' },
   ngafata: { name: '은가파타' },
