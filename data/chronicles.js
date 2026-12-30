@@ -214,6 +214,7 @@ import { steps as ranjitSteps } from './scenario-ranjit.js';
 import { steps as belaSteps } from './scenario-bela.js';
 import { steps as dusanSteps } from './scenario-dusan.js';
 import { steps as ahmadshahSteps } from './scenario-ahmadshah.js';
+import { steps as ottokarSteps } from './scenario-ottokar.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1730,6 +1731,18 @@ export const chronicles = [
     note: '무너진 진영에서 말 사천과 작은 천막을 들고 나온 장수의 이야기다. 그가 직접 싸우거나 현장에서 지휘했다고 적힌 싸움 열다섯 번만 전투로 담았다. 여러 말의 기록을 모은 전기와 파니파트를 눈으로 본 서기의 글을 견주었다. 약탈과 학살을 겪은 사람들의 일도 감추지 않았다.',
     saveKey: 'yeoljeon-ahmadshah',
     steps: ahmadshahSteps,
+  },
+  {
+    id: 'ottokar', name: '오타카르 2세', short: '오타카르',
+    years: '1233?~1278년', life: [1233, 1278],
+    home: { name: '프라하', lon: 14.4, lat: 50.09, region: 'easteurope' },
+    era: '13세기, 프르셰미슬 왕조의 보헤미아',
+    place: '프라하에서 잠비아의 눈밭과 도나우강까지',
+    about: '온 나라의 저울에 도장을 찍은 “철의 왕”.',
+    side: 'premysl',
+    note: '아버지와 다툰 왕자가 보헤미아의 왕이 되는 이야기다. 그가 직접 군대를 이끌었다고 적힌 싸움 열세 번만 전투로 담았다. 프라하와 빈의 연대기, 체코 역사가의 책과 맞은편 왕의 전기를 견주었다. 새 도시 때문에 떠난 사람들과 전쟁을 겪은 국경 마을의 일도 함께 적었다.',
+    saveKey: 'yeoljeon-ottokar',
+    steps: ottokarSteps,
   },
 ];
 

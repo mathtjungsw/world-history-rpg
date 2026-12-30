@@ -100,6 +100,7 @@ ranjit|펀자브의 시크 왕국|sword|mail|wrap|d8921c|india2|추정|터번과
 bela|아르파드 왕조 헝가리|sword|mail|cone|b83048|europe|추정|사슬 갑옷과 투구, 세모꼴 방패는 13세기 헝가리 왕의 인장과 이웃 나라의 그림을 넓게 참고한 추정이다. 붉고 흰 줄무늬는 아르파드 왕가의 문장에서 고른 색이다.
 dusan|네마니치 왕조 세르비아|lance|mail|cone|b07c14|byzantine carol|추정|사슬 갑옷과 뾰족한 투구, 긴 창은 14세기 발칸의 성당 벽화와 유물을 넓게 참고한 추정이다. 금빛과 붉은 쌍두 독수리는 14세기 바다 지도에 그려진 세르비아 깃발에서 떠올린 게임용 각색이다.
 ahmadshah|두라니 왕조 아프간|sword|leather|wrap|0f6e6a|islam india2|추정|큰 숄을 감은 터번과 가죽 외투, 헐렁한 바지는 라호르 박물관의 초상과 여행기를 옮긴 전기의 글을 따랐다. 휜 칼과 둥근 방패는 그 무렵 페르시아와 인도의 유물을 넓게 참고한 추정이다. 공작 깃 빛깔은 도장의 공작새에서 고른 게임용 각색이다.
+ottokar|프르셰미슬 왕조 보헤미아|lance|mail|visor|a8842a|europe|추정|사슬 갑옷과 통 모양 투구, 천을 두른 큰 말은 13세기 왕의 인장과 이웃 나라의 책 그림을 넓게 참고한 추정이다. 쇠를 두른 말을 많이 탔다는 말은 연대기에 나온다. 금빛은 “황금의 왕”이라는 별명에서 고른 게임용 각색이다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')
  return {ids:ids.split(' '),name,weapon,dress,hat,color:'#'+color,refs:refs.split(' '),confidence,note}

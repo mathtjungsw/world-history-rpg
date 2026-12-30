@@ -5413,5 +5413,26 @@ export const skills={
     null
    ]
   ]
+ },
+ "ottokar": {
+  "effect": "rush",
+  "name": "철갑의 줄",
+  "line": "철갑부터 세워라. 줄은 흐트러지지 않게!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    1184
+   ],
+   [
+    1,
+    0,
+    592
+   ]
+  ]
  }
 }

@@ -442,6 +442,12 @@ export const SIDES = {
   halych: { name: '루시' }, // 할리치와 볼히니아의 공들
   babenberg: { name: '오스트리아' },
   premysl: { name: '보헤미아' },
+  // 오타카르 2세 편
+  vaclav: { name: '왕의 군대' },
+  wittel: { name: '바이에른' },
+  samb: { name: '잠비아' },
+  krain: { name: '크라인' },
+  rudolf: { name: '독일' },
   // 스테판 두샨 편. 불가리아(asenid)는 칼로얀 편의 것을 함께 쓴다
   nemanjic: { name: '세르비아' }, // 네마니치 왕조
   raska: { name: '왕의 군대' }, // 두샨의 아버지 우로시 3세를 따르는 세르비아 군대

@@ -74,6 +74,7 @@ import { ranjitEvents } from './group-ranjit.js';
 import { belaEvents } from './group-bela.js';
 import { dusanEvents } from './group-dusan.js';
 import { ahmadshahEvents } from './group-ahmadshah.js';
+import { ottokarEvents } from './group-ottokar.js';
 import { sites } from './sites.js';
 
 export const historyEvents = {
@@ -81,7 +82,7 @@ export const historyEvents = {
   ...fourthEvents,
   ...secondEvents,
   ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,
-  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...rajendraEvents, ...theodoricEvents, ...clovisEvents, ...yusufEvents, ...abdrahmanEvents, ...suppiluliumaEvents, ...samudraguptaEvents, ...ezanaEvents, ...henriIVEvents, ...seleukosEvents, ...kulteginEvents, ...trinringEvents, ...seventhEvents, ...eighthEvents, ...murongkeEvents, ...ghoridEvents, ...sonnialiEvents, ...svyatoslavEvents, ...charlesboldEvents, ...jagielloEvents, ...askiaEvents, ...jaumeEvents, ...davitEvents, ...aloomaEvents, ...kaloyanEvents, ...afonsoEvents, ...ranjitEvents, ...belaEvents, ...dusanEvents, ...ahmadshahEvents, ...group32Events, ...twentyThirdEvents, ...twentySecondEvents, ...twentyFirstEvents, ...twentiethEvents, ...nineteenthEvents, ...eighteenthEvents, ...seventeenthEvents, ...sixteenthEvents, ...fifteenthEvents, ...fourteenthEvents, ...thirteenthEvents, ...twelfthEvents, ...eleventhEvents, ...tenthEvents
+  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...rajendraEvents, ...theodoricEvents, ...clovisEvents, ...yusufEvents, ...abdrahmanEvents, ...suppiluliumaEvents, ...samudraguptaEvents, ...ezanaEvents, ...henriIVEvents, ...seleukosEvents, ...kulteginEvents, ...trinringEvents, ...seventhEvents, ...eighthEvents, ...murongkeEvents, ...ghoridEvents, ...sonnialiEvents, ...svyatoslavEvents, ...charlesboldEvents, ...jagielloEvents, ...askiaEvents, ...jaumeEvents, ...davitEvents, ...aloomaEvents, ...kaloyanEvents, ...afonsoEvents, ...ranjitEvents, ...belaEvents, ...dusanEvents, ...ahmadshahEvents, ...ottokarEvents, ...group32Events, ...twentyThirdEvents, ...twentySecondEvents, ...twentyFirstEvents, ...twentiethEvents, ...nineteenthEvents, ...eighteenthEvents, ...seventeenthEvents, ...sixteenthEvents, ...fifteenthEvents, ...fourteenthEvents, ...thirteenthEvents, ...twelfthEvents, ...eleventhEvents, ...tenthEvents
 };
 
 for (const [book,events] of Object.entries(twentyFourthEvents)) {
