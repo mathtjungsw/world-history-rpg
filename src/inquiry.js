@@ -73,12 +73,13 @@ import { dusanInquiry } from '../data/history/group-dusan.js';
 import { ahmadshahInquiry } from '../data/history/group-ahmadshah.js';
 import { ottokarInquiry } from '../data/history/group-ottokar.js';
 import { eupatorInquiry } from '../data/history/group-eupator.js';
+import { muminInquiry } from '../data/history/group-mumin.js';
 import { outcomes } from '../data/history/outcomes.js';
 
 export const battleInquiries = {
   ...fourthInquiries,
   ...thirdInquiries,
-  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...rajendraInquiry, ...theodoricInquiry, ...clovisInquiry, ...yusufInquiry, ...abdrahmanInquiry, ...suppiluliumaInquiry, ...samudraguptaInquiry, ...ezanaInquiry, ...henriIVInquiry, ...seleukosInquiry, ...kulteginInquiry, ...trinringInquiry, ...seventhInquiries, ...eighthInquiries, ...murongkeInquiry, ...ghoridInquiry, ...sonnialiInquiry, ...svyatoslavInquiry, ...charlesboldInquiry, ...jagielloInquiry, ...askiaInquiry, ...jaumeInquiry, ...davitInquiry, ...aloomaInquiry, ...kaloyanInquiry, ...afonsoInquiry, ...ranjitInquiry, ...belaInquiry, ...dusanInquiry, ...ahmadshahInquiry, ...ottokarInquiry, ...eupatorInquiry, ...group32Inquiries, ...twentyThirdInquiries, ...twentySecondInquiries, ...twentyFirstInquiries, ...twentiethInquiries, ...nineteenthInquiries, ...eighteenthInquiries, ...seventeenthInquiries, ...sixteenthInquiries, ...fifteenthInquiries, ...fourteenthInquiries, ...thirteenthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries,
+  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...rajendraInquiry, ...theodoricInquiry, ...clovisInquiry, ...yusufInquiry, ...abdrahmanInquiry, ...suppiluliumaInquiry, ...samudraguptaInquiry, ...ezanaInquiry, ...henriIVInquiry, ...seleukosInquiry, ...kulteginInquiry, ...trinringInquiry, ...seventhInquiries, ...eighthInquiries, ...murongkeInquiry, ...ghoridInquiry, ...sonnialiInquiry, ...svyatoslavInquiry, ...charlesboldInquiry, ...jagielloInquiry, ...askiaInquiry, ...jaumeInquiry, ...davitInquiry, ...aloomaInquiry, ...kaloyanInquiry, ...afonsoInquiry, ...ranjitInquiry, ...belaInquiry, ...dusanInquiry, ...ahmadshahInquiry, ...ottokarInquiry, ...eupatorInquiry, ...muminInquiry, ...group32Inquiries, ...twentyThirdInquiries, ...twentySecondInquiries, ...twentyFirstInquiries, ...twentiethInquiries, ...nineteenthInquiries, ...eighteenthInquiries, ...seventeenthInquiries, ...sixteenthInquiries, ...fifteenthInquiries, ...fourteenthInquiries, ...thirteenthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries,
   ...twentyFourthInquiries,
   ...twentyFifthInquiries,
   ...twentySixthInquiries,

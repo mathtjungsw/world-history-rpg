@@ -239,13 +239,13 @@ export const MUMIN = {
   // 지브롤터 바위와 짓고 있는 도시
   muRock() {
     const p = day(); p.paint(curve([[30, 48], [36, 30], [46, 14], [54, 8], [66, 20], [78, 34], [96, 40], [96, 50], [30, 50]]), K, { tone: 0.4, detail: (x, y) => (cloud(x * 1.2, y, 5, 4) - 0.5) * 2 }); waves(p, Q, 46, 0.1); mudWall(p, 54, 9, { tone: 0.5, from: 40, towers: [46, 62, 78, 92], ink: D }); earth(p, 54, D, 0.1); galley(p, 14, 52, 0.55, { ink: O });
-    stones(p, 70, 74, 12, 6, 4); mu(p, 24, 94, 1.3, { old: true, right: [6, -15] }); tur(p, 46, 94, 1.2, O, W, B, { skin: F }); plain(p, 74, 93, 1.2, D, W, { skin: N, left: [-6, -13], right: [5, -11] }); for (const [x, y] of [[88, 80], [91, 88]]) sheet(p, x, y, 6, 7);
+    stones(p, 70, 74, 12, 6, 4); mu(p, 24, 94, 1.3, { old: true, right: [6, -15] }); tur(p, 46, 94, 1.2, O, W, Y, { skin: F }); plain(p, 74, 93, 1.2, D, W, { skin: N, left: [-6, -13], right: [5, -11] }); for (const [x, y] of [[88, 80], [91, 88]]) sheet(p, x, y, 6, 7);
     return p;
   },
   // 강을 건너는 끝없는 군대를 바라보며
   muRiver() {
     const p = dusk(); sun(p, 76, 24, 7); ridge(p, L, 42, 6, 6, 0); mosque(p, 20, 44, 0.55, { h: 24 }); field(p, 44, D, -0.2); spears(p, [34, 41, 48, 55, 62, 69, 76, 83, 90], 52, 10); ranks(p, [34, 41, 48, 55, 62, 69, 76, 83, 90], 54, 0.42); river(p, 58, 13, 1); boat(p, 70, 64, 12); boat(p, 40, 63, 9); field(p, 74, D, 0);
-    mu(p, 34, 94, 1.3, { old: true, sit: true }); tur(p, 60, 94, 1.2, O, W, B, { skin: F, left: [-5, -12] }); plain(p, 84, 93, 1.1, L, A, { left: [4, -13] }); p.paint(limb(92, 92, 0.8, 90, 56, 0.8), L, { tone: 0.8 }).paint(ellipse(90, 54, 2, 5), L, { tone: 1 }); wahid(p, 12, 93, 1.1); loaf(p, 47, 88, 1.1);
+    mu(p, 34, 94, 1.3, { old: true, sit: true }); tur(p, 60, 94, 1.2, O, W, Y, { skin: F, left: [-5, -12] }); plain(p, 84, 93, 1.1, L, A, { left: [4, -13] }); p.paint(limb(92, 92, 0.8, 90, 56, 0.8), L, { tone: 0.8 }).paint(ellipse(90, 54, 2, 5), L, { tone: 1 }); wahid(p, 12, 93, 1.1); loaf(p, 47, 88, 1.1);
     return p;
   },
   // 말 탄 고향 사람들과 항아리를 안은 할머니
@@ -257,13 +257,13 @@ export const MUMIN = {
   // 살레의 진영, 병상 곁의 두 아들
   muHeir() {
     const p = room({ night: true, window: INK.dawn }); lamp(p, 78, 26); bed(p, 22, 70, 50, O); sleeper(p, 34, 66, 7, { skin: F, hat: W, beard: E }); p.paint(curve([[40, 78], [42, 66], [70, 66], [73, 78]]), O, { tone: 0.4 });
-    tur(p, 18, 95, 1.25, R, D, B, { skin: F, look: -0.8 }); tur(p, 78, 95, 1.25, O, W, B, { skin: F, left: [-5, -12] }); sheet(p, 68, 84, 7, 8);
+    tur(p, 18, 95, 1.25, R, D, B, { skin: F, look: -0.8 }); tur(p, 78, 95, 1.25, O, W, Y, { skin: F, left: [-5, -12] }); sheet(p, 68, 84, 7, 8);
     return p;
   },
   // 산속의 두 무덤과 펼친 장부
   muLast() {
     const p = dusk(); snowPeaks(p, 42, 5); field(p, 46, X, -0.4); mosque(p, 74, 56, 0.8, { h: 24 }); for (const x of [18, 38]) p.paint(curve([[x - 8, 62], [x - 6, 55], [x, 52], [x + 6, 55], [x + 8, 62]]), D, { tone: 0.5 }).paint(flat(x - 1.4, 45, 2.8, 9), K, { tone: 0.8 });
-    tur(p, 24, 94, 1.25, O, W, B, { skin: F, right: [5, -12] }); wahid(p, 74, 94, 1.25, { left: [-5, -12] }); ledger(p, 49, 80, 1.5); knife(p, 48, 91, 1.2); jarOne(p, 90, 92, 0.8);
+    tur(p, 24, 94, 1.25, O, W, Y, { skin: F, right: [5, -12] }); wahid(p, 74, 94, 1.25, { left: [-5, -12] }); ledger(p, 49, 80, 1.5); knife(p, 48, 91, 1.2); jarOne(p, 90, 92, 0.8);
     return p;
   },
 };

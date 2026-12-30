@@ -37,7 +37,7 @@ export const sebta = fight('카디의 도시', 'sebta', `
   f.............f`, {
   me: [['mumin', 7, 8], ['jamiQM', 5, 8]],
   foe: [['iyadQM', 7, 1, 2, 'guard'], ['harborQM', 6, 3, 1], ['infantry', 9, 3], ['infantry', 4, 4], ['spear', 10, 4], ['archer', 5, 1], ['archer', 9, 1], ['spear', 7, 4]],
-  size: [4, 6], spots: [[6, 8], [8, 8], [9, 8], [5, 9], [6, 9], [7, 9], [8, 9], [9, 9]], choose: ROAD,
+  size: [4, 6], spots: [[6, 8], [8, 8], [9, 8], [5, 9], [6, 9], [7, 9], [8, 9], [9, 9]], choose: HILL,
   names: { infantry: '세우타 시민', spear: '세우타 뱃사람' },
   win: { hold: 7 },
   turns: [
@@ -126,12 +126,13 @@ export const oran = fight('오란의 벼랑', 'murabit', `
   ...............
   ....f.....f....
   ...............
+  .....m...m.....
   .f...........f.
   mm...........mm`, {
   build: 'timber',
-  me: [['mumin', 7, 8], ['hafsQM', 5, 8]],
-  foe: [['tashfinQM', 7, 3, 2, 'guard'], ['filuQM', 4, 4, 1], ['cavalry', 11, 4], ['cavalry', 2, 4], ['spear', 6, 4], ['infantry', 9, 4], ['archer', 5, 3], ['archer', 9, 3]],
-  size: [4, 6], spots: [[4, 8], [6, 8], [8, 8], [9, 8], [6, 9], [7, 9], [8, 9], [9, 9]], choose: WEST,
+  me: [['mumin', 7, 10], ['hafsQM', 4, 9]],
+  foe: [['tashfinQM', 7, 3, 2, 'guard'], ['filuQM', 4, 3, 1], ['cavalry', 11, 3], ['cavalry', 2, 3], ['spear', 6, 3], ['infantry', 9, 3], ['archer', 6, 2], ['archer', 8, 2]],
+  size: [4, 6], spots: [[3, 9], [6, 9], [8, 9], [11, 9], [7, 9], [6, 10], [8, 10], [9, 10]], choose: WEST,
   win: 'tashfinQM filuQM',
   turns: [
     [1, [], H(null, '1145년 3월, 타슈핀은 오란으로 물러나 바다 건너에서 올 배를 기다렸다. 무와히드군이 그 진영을 갑자기 덮쳤다.'), X('hafsQM', '배 열 척이 저기 떠 있소. 저 사람만 못 보고 있군.'), G('배보다 먼저 닿아야 한다. 벼랑 쪽은 비워 둬라. 발밑이 없다.')],

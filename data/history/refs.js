@@ -278,5 +278,15 @@ export const references = {
     "https://archive.org/details/romanhistoryapp01whitgoog",
     "플루타르코스 『영웅전』의 술라·루쿨루스·폼페이우스·마리우스 — 맞은편 장군들의 전기",
     "https://www.gutenberg.org/ebooks/674"
+  ],
+  "mumin": [
+    "이븐 아비 자르 『루드 알키르타스』(보미에 옮김, 1860) — 14세기 페스에서 쓴 왕조사",
+    "https://archive.org/details/roudhelkartashis00ibnauoft",
+    "이븐 할둔 『베르베르인의 역사』 2권(드 슬란 옮김, 1854) — 부족마다 나누어 쓴 14세기의 역사",
+    "https://archive.org/details/bub_gb_TXVBAAAAIAAJ",
+    "이븐 알아시르 『마그레브와 스페인 연대기』(파냥 옮김, 1898) — 모술의 역사가가 해마다 적은 기록",
+    "https://archive.org/details/ibnelathirannale00ibna",
+    "마라쿠시 『알모하드의 역사』(파냥 옮김, 1893) — 임금의 손자들을 만난 마라케시 사람의 책",
+    "https://archive.org/details/histoiredesalmo00margoog"
   ]
 };

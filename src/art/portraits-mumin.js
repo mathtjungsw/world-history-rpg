@@ -8,7 +8,7 @@ import { book, bow, coronet, gown, hairs, mail, mailed, nasals, quilt, scaled, s
 import { axeL, cap, collar, crest, herbs, hideShield, hood, hooded, key, kite, plaits, robe, scroll, shovel, staff } from './portraits-yusuf.js';
 
 // 압드 알무민 편의 인물. 압드 알무민의 흰 얼굴과 새까만 머리, 다부진 몸은 마라쿠시의 글을 따랐다.
-// 왼쪽의 갈색 살갗과 양손, 어린 임금의 나이처럼 책에 적힌 몇 가지를 빼면 얼굴과 옷의 색, 손에 든 것은 모두 게임용 각색이다.
+// 유수프의 금빛 수염은 『루드 알키르타스』, 어린 임금의 나이는 이븐 알아시르를 따랐고, 그 밖의 얼굴과 옷의 색, 손에 든 것은 모두 게임용 각색이다.
 
 const { bronze: G, steel: S, iron: I, leather: L, rome: R, cream: C, snow: W, leaf: V, water: A, hide: H, black: B, sand: D, ginger: Y, silver: E, adobe: J, sea: Q, umber: U, tan: T, skin: N, pale: F, night: K } = INK;
 const O = INK.muwahhid, M = INK.murabit, Z = INK.zenata, X = INK.ghomara, P = INK.sanhaja, SB = INK.sebta, BG = INK.barghawata, TN = INK.tunis, NR = INK.normans;
@@ -140,6 +140,6 @@ export const MUMIN = {
   arabQM: berber({ frame: [21, 76, 11], brow: 1, open: 3, thick: 4, nose: 16, hair: E, beard: 3, lip: 5, under: scimitar, wear: robe(C, L), hat: desert(R, B), over: wrinkles }),
   aytQM: berber({ skin: U, frame: [21, 75, 11], brow: 2.2, open: 5, thick: 5, mouth: 'shout', nose: 14, beard: 3, lip: 4, under: sword, wear: robe(I, R, null), hat: wrap(I) }),
   builderQM: berber({ skin: N, frame: [22, 74, 13], brow: -0.4, open: 4, thick: 3, mouth: 'smile', nose: 13, hair: L, beard: 1, lip: 4, under: trowel, wear: linen(D), hat: both(bald(L), (p) => p.paint(limb(25, 28, 2.8, 71, 28, 2.8), W, { tone: 0.8 })) }),
-  yusufQM: hero({ frame: [20, 73, 10], brow: 0, thick: 3, beard: 1, lip: 3, under: null, wear: sleeve(O, G), hat: wrap(W, { cap: Q, jewel: X, tail: true }), over: book }),
+  yusufQM: hero({ frame: [20, 73, 10], brow: 0, thick: 3, hair: Y, beard: 1, lip: 3, under: null, wear: sleeve(O, G), hat: wrap(W, { cap: Q, jewel: X, tail: true }), over: book }),
   muhammadQM: hero({ frame: [20, 72, 11], brow: -1, open: 4, thick: 3, mouth: 'frown', beard: 0, lip: 4, under: null, wear: sleeve(R, G), hat: wrap(D, { cap: R }) }),
 };
