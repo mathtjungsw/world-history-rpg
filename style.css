@@ -1506,6 +1506,60 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
   button { transition:background-color .12s,border-color .12s,box-shadow .12s; }
 }
 
+/* 자율 복습 */
+.chapter-reader .study-one,.chapter-reader .study-retry {
+  background:#193b43; color:#b6f2df; border-color:#579a95; font-weight:700; padding:9px 12px;
+}
+.chapter-reader .study-one { text-align:left; margin-bottom:8px; }
+.chapter-reader .study-one::after { content:"›"; float:right; }
+.study { display:grid; gap:12px; padding:6px 0; min-width:0; }
+.study > * { min-width:0; }
+.chapter-reader .study h3 { margin:0 0 4px; font-size:1.24em; line-height:1.5; text-wrap:pretty; }
+.study .study-kicker,.study-meta { font-size:.92em; color:var(--gold); font-weight:700; }
+.study-meta { display:flex; justify-content:space-between; }
+.study-meta span { font-variant-numeric:tabular-nums; color:#e3e8f8; }
+.study-track { display:flex; gap:5px; margin:-3px 0 6px; }
+.study-track i { flex:1; height:4px; border-radius:4px; background:#465974; }
+.study-track .here { background:var(--gold); }
+.study-track .done { background:#7fd5c0; }
+.study-note { color:var(--muted); font-size:.9em; }
+.study button {
+  display:flex; text-align:left; align-items:center; gap:12px; padding:13px;
+  font-size:1em; line-height:1.5; border-color:#516788; border-radius:9px; min-width:0;
+}
+.study button > * { min-width:0; }
+.study button:hover { border-color:var(--gold); background:#314363; }
+.study .study-mode { justify-content:space-between; background:#1d304d; }
+.study-mode[data-kind=mix] { border-color:#bd9866; background:linear-gradient(105deg,#433328,#282938); }
+.study-mode strong { flex:none; font-size:.92em; color:var(--gold); }
+.study-mode small { display:block; margin-top:4px; font-size:.88em; color:#c2d0e6; }
+.study .study-choice { background:#203550; padding-block:16px; }
+.study-choice span { flex:none; display:grid; place-items:center; color:var(--gold); border:1px solid #9f865d; background:#1a2437; width:30px; height:30px; border-radius:50%; }
+.study-choice b { font-weight:600; }
+.study-result { color:#ffe2a4; font-weight:700; }
+.study-reason { display:grid; gap:6px; background:#17243a; border:1px solid #405572; border-left:4px solid #879ebd; border-radius:8px; padding:12px; }
+.study-reason small,.study-summary small { color:#d4dff0; font-size:.86em; }
+.study-reason.supported { background:#15353c; border-color:#437d7b; border-left-color:#87dbc6; }
+.study-reason.supported small { color:#a5f2dc; }
+.study-reason p { font-size:.94em; line-height:1.65; color:#dbe6f4; }
+.study-sources { padding:12px 4px 0; border-top:1px solid #51617a; }
+.chapter-reader .study-sources a { color:#a1e8d8; }
+.study .study-read,.study .study-summary { font-size:.93em; padding:10px 12px; }
+.study-totals { display:flex; gap:6px; margin-bottom:4px; text-align:center; }
+.study-totals span { background:#142137; border:1px solid #415672; border-radius:8px; padding:6px 0; flex:1; }
+.study-totals b { display:block; font-size:1.4em; color:var(--gold); }
+.study-totals span:first-child b { color:#9ce4cf; }
+.study .study-summary { align-items:start; gap:10px; }
+.study-summary small { flex:none; color:var(--gold); padding-top:2px; }
+.study .study-retry { justify-content:center; }
+@media(max-width:380px),(max-height:500px) {
+  .study { gap:9px; padding-top:1px; }
+  .study button { padding:10px; gap:9px; }
+  .chapter-reader .study h3 { font-size:1.12em; }
+  .study .study-summary { display:grid; gap:4px; }
+  .chapter-reader .review-nav button { min-width:0; font-size:14px; }
+}
+
 /* 지난 장 복습 */
 .chapter-reader {
   --gold:#ffda96; --muted:#bdcde4;

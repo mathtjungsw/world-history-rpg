@@ -7,19 +7,9 @@ import { siteFor } from '../../data/history/sites.js';
 import { eventMap } from './event-map.js';
 import { viewpointFor } from '../viewpoints.js';
 
-function node(tag, cls, text) {
-  const el = document.createElement(tag);
-  if (cls) el.className = cls;
-  if (text != null) el.textContent = text;
-  return el;
-}
-
-function button(label, run, cls) {
-  const b = node('button',cls,label);
-  b.type = 'button';
-  b.onclick = run;
-  return b;
-}
+import { node, button, reference } from './review-elements.js';
+import { studyCards } from '../study.js';
+import { startStudy } from './study.js';
 
 function face(id,side,age,expression) {
   const canvas = node('canvas','review-face');
@@ -32,14 +22,6 @@ function more(label,...parts) {
   const details = node('details');
   details.append(node('summary','',label),...parts);
   return details;
-}
-
-function reference([name,url]) {
-  const link = node('a','source-link',name+'\u00a0↗');
-  link.href = url;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  return link;
 }
 
 function passage({by,from,text,voice,choices,portraitAge,expression},people) {
@@ -147,6 +129,13 @@ export function openReview(book,archives,people,first,{connections,returnTo}={})
   dialog.append(header,controls,body,nav);
   document.body.append(dialog);
   let archive = archives[0], filter = '전체', selected = null, rows = [];
+  let study = null;
+  function practice(cards,scope) {
+    study = startStudy({ body, nav, caption, controls, cards, scope, label:archive.label,
+      read:chapter=>reviewDetail(book,chapter,people),
+      redraw, onExit:()=>{ study=null; }
+    });
+  }
   let stopArt = ()=>{}, offset = 0;
 
   function redraw() {
@@ -190,7 +179,10 @@ export function openReview(book,archives,people,first,{connections,returnTo}={})
       tabs.append(tab);
     }
     if (tabs.childElementCount > 2) controls.append(tabs);
-    body.replaceChildren(node('p','review-note','지나온 장을 최근 순으로 모았어요. 복습해도 진행과 보상은 그대로예요.'));
+    const cards = studyCards(book,rows);
+    body.replaceChildren(node('p','review-note',cards.length ?
+      '지나온 장을 다시 읽거나 문제를 풀어 보세요. 진행과 보상은 그대로예요.' :
+      '아직 이 목록에는 근거가 갖춰진 복습 문제가 없어요. 지나온 장은 다시 읽을 수 있어요.'));
     const list = node('div','review-list');
     for (const chapter of rows) {
       const {report,index,moment,title,id} = chapter;
@@ -210,7 +202,8 @@ export function openReview(book,archives,people,first,{connections,returnTo}={})
       list.append(row);
     }
     body.append(list);
-    nav.replaceChildren(button('닫기',()=>dialog.close(),'primary'));
+    nav.replaceChildren(button('닫기',()=>dialog.close(),cards.length?'':'primary'));
+    if (cards.length) nav.append(button('자율 복습',()=>practice(cards,filter),'primary study-launch'));
     redraw();
     body.scrollTop = backTo ? offset : 0;
     if (backTo) {
@@ -237,6 +230,9 @@ export function openReview(book,archives,people,first,{connections,returnTo}={})
       const link = button(event.title+' · 다른 시선 보기 ›',()=>connections.open(event,book,origin),'view-link');
       page.querySelector('h3').after(link);
     }
+    const single = studyCards(book,[chapter]);
+    if (single.length) page.querySelector('h3').after(
+      button('이 장의 문제 풀기',()=>practice(single,null),'study-one'));
     body.replaceChildren(page);
     // 목록은 최신순, 앞뒤 이동은 사건의 시간 순서를 따른다.
     const prev = button('이전 장',()=>showPage(rows[at+1]));
@@ -251,7 +247,10 @@ export function openReview(book,archives,people,first,{connections,returnTo}={})
   }
 
   dialog.oncancel = event => {
-    if (selected && !returnTo) {
+    if (study) {
+      event.preventDefault();
+      study.back();
+    } else if (selected && !returnTo) {
       event.preventDefault();
       showList(selected);
     }
