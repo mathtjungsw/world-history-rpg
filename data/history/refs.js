@@ -256,5 +256,19 @@ export const references = {
     "https://archive.org/details/dli.csl.6002",
     "페리에 『아프간인의 역사』(1858) — 백 년 뒤 여행가의 책",
     "https://archive.org/details/10433437bsb"
+  ],
+  "ottokar": [
+    "팔라츠키 『보헤미아 역사』 2권 1부(1839) — 문서와 연대기를 모아 쓴 체코 역사가의 책",
+    "https://archive.org/details/10945643bsb",
+    "『게르만 사료집』 9권의 프라하 연대기 — 코스마스의 뒤를 이은 성당 사람들의 글과 오타카르 연대기",
+    "https://archive.org/details/gri_33125006186635",
+    "『게르만 사료집』 9권의 빈 연대기 — 오스트리아 쪽에서 해마다 적은 글",
+    "https://archive.org/details/gri_33125006186635",
+    "레들리히 『루돌프 폰 합스부르크』(1903) — 맞은편 왕의 전기",
+    "https://archive.org/details/bub_gb_2IXTAAAAMAAJ",
+    "로렌츠 『13·14세기 독일사』 1권 — 바이에른 쪽 기록을 견준 책",
+    "https://archive.org/details/lorenz-deutsche-geschichte-im-13-und-14-jahrhundert-v-1",
+    "슈타이어마르크의 운문 연대기 — 한 세대 뒤에 쓴 긴 시",
+    "https://archive.org/details/00000779bsb"
   ]
 };

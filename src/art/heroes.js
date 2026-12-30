@@ -6103,6 +6103,10 @@ HEROES.afonso.flag.mark = ['####...####', '#..#...#..#', '#..#...#..#', '####...
 HEROES.ahmadshah = { ...HEROES.shershah, flag: { ...HEROES.shershah.flag, ink: INK.durrani, edge: INK.yellow } };
 // 머리에 꽂은 보리 이삭
 HEROES.ahmadshah.flag.mark = ['.....#.....', '....###....', '..#.###.#..', '..#######..', '...#####...', '..#.###.#..', '..#######..', '...#####...', '.....#.....', '.....#.....', '....##.....'];
+
+// 오타카르 2세: 금빛 바탕에 흰 테, 나라의 무게를 하나로 맞춘 저울
+HEROES.ottokar = { ...HEROES.guesclin, flag: { ...HEROES.guesclin.flag, ink: INK.premysl, edge: INK.snow } };
+HEROES.ottokar.flag.mark = ['.....#.....', '.....#.....', '.#########.', '.#...#...#.', '###..#..###', '#.#..#..#.#', '###..#..###', '.....#.....', '.....#.....', '....###....', '..#######..'];
 HEROES.ranjit = { ...HEROES.shershah, flag: { ...HEROES.shershah.flag, ink: INK.khalsa, edge: INK.snow } };
 // 종이에 찍은 손바닥
 HEROES.ranjit.flag.mark = ['....#......', '..#.#.#....', '..#.#.#.#..', '..#.#.#.#..', '..#.#.#.#..', '#.#######..', '##.######..', '.########..', '..#######..', '...#####...', '....###....'];

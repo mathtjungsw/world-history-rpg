@@ -51,6 +51,7 @@ const foeDress = {
   afonso:{leones:['richard','quilt','cone'],gharb:['abdrahman','quilt','wrap'],muwahhid:['yusuf','cloth','wrap']},
   ranjit:{misl:['shivaji','quilt','wrap'],nawab:['akbar','cotton','wrap'],pahari:['shershah','leather','band'],gorkha:['tipu','cloth','cap'],barakzai:['nader','linen','wrap']},
   bela:{asenid:['kaloyan','scale','cone'],halych:['jagiello','leather','cone'],mongol:['genghis','leather','cap'],babenberg:['richard','mail','visor'],premysl:['zizka','quilt','brim']},
+  ottokar:{vaclav:['bela','mail','cone'],wittel:['zizka','quilt','brim'],samb:['jagiello','leather','cap'],arpad:['bela','quilt','cone'],krain:['zizka','leather','brim'],rudolf:['richard','quilt','visor']},
   ahmadshah:{afshar:['nader','quilt','cone'],mughal:['akbar','quilt','cap'],khurasan:['nader','mail','cone'],jat:['shivaji','cotton','band'],baloch:['tipu','linen','cap'],maratha:['shivaji','quilt','cap'],misl:['akbar','cloth','band']},
   dusan:{asenid:['kaloyan','scale','cone'],raska:['kaloyan','quilt','cone'],bosnia:['bela','leather','brim'],palaiologos:['basilII','scale','brim'],anjou:['guesclin','plate','visor']},
   kaloyan:{romaioi:['basilII','scale','cone'],latinos:['richard','mail','visor']},

@@ -325,6 +325,11 @@ export const INK = {
   bosnia: ramp('08201a 124036 24705c 4c9c84 96cab6 def2ea'),
   palaiologos: ramp('180c30 301c5c 4e2e90 7a58b8 b4a0dc e8e0f6'),
   anjou: ramp('0a1230 162458 2a4698 5476c4 a0b6e4 e2eaf8'),
+  vaclav: ramp('2a0c1c 561a38 88305a b85c88 dca0c0 f8e2ee'), // 오타카르 2세 편. 1248년 늙은 왕을 따른 군대
+  wittel: ramp('0c2040 1a3e74 2c66a8 5c94d0 a4c8ec e4f0fc'), // 바이에른의 흰빛과 푸른빛
+  samb: ramp('16240c 2c4818 4e7428 80a452 b8d08e eaf4d8'), // 잠비아의 숲
+  krain: ramp('0c2430 1a4658 2e7086 5e9eb2 a2cad6 e2f2f6'),
+  rudolf: ramp('300c08 641c10 a83a20 d06c48 eeb090 fce8dc'), // 루돌프의 군대
   durrani: ramp('04201e 083e3c 0f6e6a 3c9c94 94ccc2 e2f4ee'), // 아흐마드 샤 두라니 편. 도장에 새긴 공작새의 깃빛
   mughal: ramp('3a0a12 6c1624 a42c3c cc5c68 eaa4a8 fae4e4'),
   khurasan: ramp('14143a 282868 4a4a9c 7a7ac4 b8b8e4 ececfa'),
