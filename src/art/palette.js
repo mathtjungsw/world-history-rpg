@@ -325,6 +325,15 @@ export const INK = {
   bosnia: ramp('08201a 124036 24705c 4c9c84 96cab6 def2ea'),
   palaiologos: ramp('180c30 301c5c 4e2e90 7a58b8 b4a0dc e8e0f6'),
   anjou: ramp('0a1230 162458 2a4698 5476c4 a0b6e4 e2eaf8'),
+  pontos: ramp('1c0e26 3a2046 62386e 8e5c9c c49cce f0e2f2'), // 미트리다테스 6세 편. 왕의 자줏빛
+  kappadok: ramp('2c1a06 5a380e 946420 c0903c e2c484 f8ecca'),
+  karia: ramp('0a2422 144844 247a70 50a698 9cd2c6 e0f4ee'),
+  rhodos: ramp('0a1c38 163c6c 2866a6 5494d0 a0c8ea e2f0fa'), // 섬의 바닷빛
+  lykia: ramp('14240a 2a4614 4a7424 78a24a b2d088 e8f4d4'),
+  achaioi: ramp('1e1c1a 3c3834 645e58 928a82 c6beb4 f2ece4'),
+  kyzikos: ramp('0c2030 183e58 2c6a8a 5c9ab8 a2cade e4f2f8'),
+  perinthos: ramp('30120a 602814 9c4826 c87848 e8b48e faeadc'),
+  chotene: ramp('24200c 48421a 78702e a49c54 d0ca90 f4f2d8'),
   vaclav: ramp('2a0c1c 561a38 88305a b85c88 dca0c0 f8e2ee'), // 오타카르 2세 편. 1248년 늙은 왕을 따른 군대
   wittel: ramp('0c2040 1a3e74 2c66a8 5c94d0 a4c8ec e4f0fc'), // 바이에른의 흰빛과 푸른빛
   samb: ramp('16240c 2c4818 4e7428 80a452 b8d08e eaf4d8'), // 잠비아의 숲

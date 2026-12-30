@@ -215,6 +215,7 @@ import { steps as belaSteps } from './scenario-bela.js';
 import { steps as dusanSteps } from './scenario-dusan.js';
 import { steps as ahmadshahSteps } from './scenario-ahmadshah.js';
 import { steps as ottokarSteps } from './scenario-ottokar.js';
+import { steps as eupatorSteps } from './scenario-eupator.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1743,6 +1744,18 @@ export const chronicles = [
     note: '아버지와 다툰 왕자가 보헤미아의 왕이 되는 이야기다. 그가 직접 군대를 이끌었다고 적힌 싸움 열세 번만 전투로 담았다. 프라하와 빈의 연대기, 체코 역사가의 책과 맞은편 왕의 전기를 견주었다. 새 도시 때문에 떠난 사람들과 전쟁을 겪은 국경 마을의 일도 함께 적었다.',
     saveKey: 'yeoljeon-ottokar',
     steps: ottokarSteps,
+  },
+  {
+    id: 'eupator', name: '미트리다테스 6세', short: '미트리다테스',
+    years: '기원전 132?~63년', life: [-132, -63],
+    home: { name: '시노페', lon: 35.15, lat: 42.03, region: 'easteurope' },
+    era: '기원전 2~1세기, 폰토스 왕국',
+    place: '흑해의 시노페에서 에게해와 캅카스까지',
+    about: '스물두 가지 말로 병사들에게 인사한 왕.',
+    side: 'pontos',
+    note: '산에 숨어 지내던 왕자가 흑해의 왕이 되어 로마와 맞서는 긴 이야기다. 왕이 직접 그 자리에 있었다고 적힌 싸움 열아홉 번만 전투로 담았고, 장군들이 대신 싸운 큰 전투는 이야기로 옮겼다. 아피아노스와 플루타르코스, 라이나흐의 전기를 견주었다. 왕이 명령한 학살과 식구들의 죽음도 감추지 않고 짧게 적었다.',
+    saveKey: 'yeoljeon-eupator',
+    steps: eupatorSteps,
   },
 ];
 

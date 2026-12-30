@@ -448,6 +448,16 @@ export const SIDES = {
   samb: { name: '잠비아' },
   krain: { name: '크라인' },
   rudolf: { name: '독일' },
+  // 미트리다테스 6세 편. 로마(rome)는 다른 편의 것을 함께 쓴다
+  pontos: { name: '폰토스' },
+  kappadok: { name: '카파도키아' },
+  karia: { name: '카리아' },
+  rhodos: { name: '로도스' },
+  lykia: { name: '리키아' },
+  achaioi: { name: '아카이아이' }, // 캅카스 바닷가에 살던 부족. 그리스 본토의 아카이아와 다르다
+  kyzikos: { name: '키지코스' },
+  perinthos: { name: '페린토스' },
+  chotene: { name: '코테네' },
   // 스테판 두샨 편. 불가리아(asenid)는 칼로얀 편의 것을 함께 쓴다
   nemanjic: { name: '세르비아' }, // 네마니치 왕조
   raska: { name: '왕의 군대' }, // 두샨의 아버지 우로시 3세를 따르는 세르비아 군대
