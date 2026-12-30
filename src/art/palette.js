@@ -334,6 +334,10 @@ export const INK = {
   kyzikos: ramp('0c2030 183e58 2c6a8a 5c9ab8 a2cade e4f2f8'),
   perinthos: ramp('30120a 602814 9c4826 c87848 e8b48e faeadc'),
   chotene: ramp('24200c 48421a 78702e a49c54 d0ca90 f4f2d8'),
+  sanhaja: ramp('2a0e0a 521c12 8a3420 b85c3c e09a78 f8dccc'), // 압드 알무민 편. 부지의 산하자
+  sebta: ramp('06262a 0e4a50 1c7880 48a4a8 92d2d2 dcf4f2'),
+  barghawata: ramp('1e220a 3a4214 62702a 8e9c4c bec88a eef0d2'),
+  tunis: ramp('2a0c22 501a40 82346a ac5c92 d69cc2 f6def0'),
   vaclav: ramp('2a0c1c 561a38 88305a b85c88 dca0c0 f8e2ee'), // 오타카르 2세 편. 1248년 늙은 왕을 따른 군대
   wittel: ramp('0c2040 1a3e74 2c66a8 5c94d0 a4c8ec e4f0fc'), // 바이에른의 흰빛과 푸른빛
   samb: ramp('16240c 2c4818 4e7428 80a452 b8d08e eaf4d8'), // 잠비아의 숲
