@@ -1,8 +1,8 @@
 import { at } from './battles/army.js';
 import { ashCity, brokenNail, coldCamp, cowCount, longLetter, lostChariot, nailClay, nineTribes, oathDay, sameThing, sisterRoad, whoGoes } from './stories/suppiluliuma/anatolia.js';
 import { badNews, captives, dryWell, haniAngry, kutmarKey, lastNail, oneYear, princeRope, qatnaHouse, sickWall, sixHundred, sonName, takuwaDoor, threeChariots, twoTablets, upperStep, widowLetter } from './stories/suppiluliuma/syria.js';
-import { kummaha, samuha, tiwatassa, trap, tuwanuwa, twelve } from './battles/suppiluliuma/anatolia.js';
-import { abina, almina, arahti, carchemish, isuwa, kadesh, sapidduwa, suta } from './battles/suppiluliuma/syria.js';
+import { anisa, huwana, nahhuriya, sapparanda, kummaha, samuha, tiwatassa, trap, tuwanuwa, twelve } from './battles/suppiluliuma/anatolia.js';
+import { abina, almina, arahti, carchemish, isuwa, kadesh, kutmar, sapidduwa, suta } from './battles/suppiluliuma/syria.js';
 
 // 수필룰리우마 1세 편의 순서. 왕자나 왕으로서 몸소 나간 싸움만 전투로 담고, 아들과 장수를 보낸 싸움과 적이 무기를 내려놓은 일은 이야기로 적는다(docs/suppiluliuma.md).
 export const steps = [
@@ -15,6 +15,10 @@ export const steps = [
   { id: 'kummaha', name: '쿰마하 아래', battle: at(kummaha, 3, 6) },
   { id: 'whoGoes', name: '누가 가겠느냐', lines: whoGoes },
   { id: 'twelve', name: '제가 가겠습니다', battle: at(twelve, 4, 8) },
+  { id: 'anisa', name: '먼저 온 전갈', battle: at(anisa, 4, 8) },
+  { id: 'huwana', name: '여섯 갈래 발자국', battle: at(huwana, 4, 9) },
+  { id: 'sapparanda', name: '새로 그은 일곱 줄', battle: at(sapparanda, 5, 9) },
+  { id: 'nahhuriya', name: '지나온 길의 먼지', battle: at(nahhuriya, 5, 10) },
   { id: 'coldCamp', name: '티완자나의 밤', lines: coldCamp },
   { id: 'tuwanuwa', name: '혼자 달린 전차', battle: at(tuwanuwa, 5, 10) },
   { id: 'oathDay', name: '두 번째 손톱', lines: oathDay },
@@ -25,6 +29,7 @@ export const steps = [
   { id: 'lostChariot', name: '삐걱거리는 바퀴', lines: lostChariot },
   { id: 'sameThing', name: '나도 하겠소', lines: sameThing },
   { id: 'isuwa', name: '강을 건넌 사람들', battle: at(isuwa, 7, 14) },
+  { id: 'kutmar', name: '문턱 너머의 우물', battle: at(kutmar, 8, 15) },
   { id: 'kutmarKey', name: '뚫린 지붕', lines: kutmarKey },
   { id: 'suta', name: '슈타의 문', battle: at(suta, 8, 15) },
   { id: 'dryWell', name: '마른 두레박', lines: dryWell },

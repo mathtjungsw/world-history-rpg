@@ -1,6 +1,8 @@
 # 세계사 열전
 
-[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [183~187편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-45-1/) · [4.5단계 계획](docs/history-45.md) · [첫 묶음 역사 검수](docs/history-45-1.md)
+[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [188~192편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-45-2/) · [두 번째 묶음 역사 검수](docs/history-45-2.md)
+
+[183~187편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-45-1/) · [4.5단계 계획](docs/history-45.md) · [첫 묶음 역사 검수](docs/history-45-1.md)
 
 [68~72편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group38/) · [38묶음 역사 검수](docs/history-group38.md)
 
@@ -212,9 +214,9 @@
 | 187 | [라젠드라 1세](docs/rajendra.md) | 9 | 툴루바 → 이디투라이 → 콜리파카이 → 만나이카다캄 → 도누르 → 판디야 → 케랄라 → 무상기 → 오타 · [재현 2전](ARCHIVE.md) |
 | 188 | [테오도리크](docs/theodoric.md) | 9 | 바바이 → 싱기두눔 → 스토비 → 불가르 → 울카강 → 이손초강 → 베로나 → 아다강 → 라벤나 소나무 숲 |
 | 189 | [클로비스 1세](docs/clovis.md) | 8 | 수아송 → 베르됭 → 튀링겐 → 알라만 → 디종 → 부예 → 앙굴렘 → 캉브레 |
-| 190 | [유수프 이븐 타슈핀](docs/yusuf.md) | 16 | 타루단트 → 메디우나 → 세프루 → 페스 → 파자즈 → 메라센 → 구마라 → 페스 2차 → 우타트 → 뎀나 → 기야타 → 나쿠르 → 틀렘센 → 잘라카 → 알레도 → 톨레도 |
-| 191 | [압드 알라흐만 1세](docs/abdrahman.md) | 10 | 무사라 → 톨레도 → 톨레도 2차 → 카르모나 → 칼라아트 라우와크 → 벰베사르강 → 사라고사 → 피레네 → 사라고사 2차 → 카즐로나 |
-| 192 | [수필룰리우마 1세](docs/suppiluliuma.md) | 14 | 사무하 → 함정 → 쿰마하 → 열두 부족 → 투와누와 → 티와타사산 → 이수와 → 슈타 → 아라흐티 → 킨자(카데시) → 아비나 → 알미나 → 카르케미시 → 사피두와 |
+| 190 | [유수프 이븐 타슈핀](docs/yusuf.md) | 15 | 타루단트 → 메디우나 → 세프루 → 페스 → 파자즈 → 메라센 → 페스 2차 → 우타트 → 뎀나 → 기야타 → 나쿠르 → 틀렘센 → 잘라카 → 알레도 → 톨레도 · [재현 1전](ARCHIVE.md) |
+| 191 | [압드 알라흐만 1세](docs/abdrahman.md) | 9 | 무사라 → 톨레도 → 톨레도 2차 → 카르모나 → 칼라아트 라우와크 → 벰베사르강 → 사라고사 → 사라고사 2차 → 카즐로나 · [재현 1전](ARCHIVE.md) |
+| 192 | [수필룰리우마 1세](docs/suppiluliuma.md) | 18 | 사무하 → 함정 → 쿰마하 → 열두 부족 → 아니사 방면 → 후와나 → 사파란다 → 나후리야 방면 → 투와누와 → 티와타사산 → 이수와 → 쿠트마르 → 슈타 → 아라흐티 → 킨자(카데시) → 아비나 → 알미나 → 카르케미시 · [재현 1전](ARCHIVE.md) |
 | 193 | [사무드라굽타](docs/samudragupta.md) | 17 | 아히차트라 → 코살라 → 마하칸타라 → 카우랄라 → 코투라 → 에란다팔라 → 데바라슈트라 → 피슈타푸라 → 아바묵타 → 벵기 → 팔라카 → 칸치 → 쿠스탈라푸라 → 마틸라 → 마투라 → 수수니아 → 숲 나라 |
 | 194 | [에자나](docs/ezana.md) | 6 | 아그웨잣 → 알라하 → 네 부족 → 케말케 여울 → 세다강 가 → 카수 |
 | 195 | [앙리 4세](docs/henriIV.md) | 28 | 아르네르뒤크 → 카오르 → 쿠트라 → 아르크 → 이브리 → 루앙 → 퐁텐프랑세즈 → 아미앵 → 샤르보니에르 |

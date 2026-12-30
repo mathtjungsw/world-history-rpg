@@ -40,6 +40,10 @@ const coats = {
 // 상대 복식의 기본값. 진영 | 표본 | 옷 | 쓰개. 자료가 적은 군대가 많아 아군과 겉모습을 나누는 추정이다.
 const foeDress = {
   rajendra:{kalyani:['rajendra','quilt','cap'],pandya:['rajendra','linen','band'],chera:['rajendra','linen','cap'],odra:['rajendra','cotton','band'],alupa:['rajendra','leather','band']},
+  // 4.5단계 2묶음. 무장과 천의 조합은 서로 구별하기 위한 표본이다. 얼굴 가리개와 흰옷은 docs/yusuf.md, docs/abdrahman.md 참조.
+  theodoric:{sarmatia:['theodoric','scale','cone'],byzantium:['belisarius','scale','cap'],bulgar:['theodoric','leather','cone'],gepid:['theodoric','quilt','band'],odoacer:['theodoric','mail','cap']},
+  yusuf:{sus:['yusuf','cloth','band'],zenata:['yusuf','leather','wrap'],ghomara:['yusuf','quilt','cap'],castile:['richard','mail','cone']},
+  abdrahman:{fihr:['abdrahman','leather','cap'],abbasid:['abdrahman','quilt','cone'],yaman:['abdrahman','linen','band'],ansar:['abdrahman','mail','wrap']},
   clovis:{syagrius:['belisarius','scale','cone'],goth:['theodoric','mail','cone'],burgund:['clovis','leather','cone'],thoring:['clovis','quilt','cap'],alaman:['clovis','leather','band'],salian:['clovis','cloth','band']},
   samudragupta:{naga:['samudragupta','linen','band'],kosala:['samudragupta','cotton','cap'],atavi:['samudragupta','leather','feather'],kalinga:['samudragupta','quilt','band'],vengi:['samudragupta','cloth','band'],pallava:['samudragupta','cloth','cap'],pushkara:['samudragupta','quilt','cap']},
   ezana:{agwezat:['ezana','leather','band'],sarane:['ezana','cloth','band'],noba:['ezana','leather','cap'],kush:['ezana','linen','band']},
@@ -322,6 +326,33 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu')dress='bronze';
   // 4.5단계 1묶음. 복식 표본과 한계는 docs/c85/profiles.js. 활을 쓰는 기병과 중무장한 기병을 구분한다.
+  if(book==='theodoric' && ally){
+    dress=r.type==='cavalry'?'mail':r.type==='archer'?'cloth':'leather';
+    hat=r.type==='cavalry'?'cone':'cap';
+  }
+  if(book==='clovis' && ally){
+    dress=r.type==='cavalry'?'mail':r.type==='archer'?'cloth':'quilt';
+    hat=r.type==='cavalry'||r.type==='archer'?'cap':'band';
+  }
+  if(book==='yusuf' && ally){
+    dress=r.type==='archer'?'linen':'quilt';hat='wrap';
+  }
+  if(book==='abdrahman' && ally){
+    dress=r.type==='cavalry'?'quilt':'cloth';hat='wrap';
+  }
+  if(book==='suppiluliuma'){
+    // 청동색 금속 팔레트는 기존 nile을 유지한다. 전차병과 보조 인력의 옷을 구분한다.
+    if(ally){
+      dress=r.type==='chariot'?'bronze':r.type==='spear'?'leather':'linen';
+      hat=r.type==='chariot'||r.type==='spear'?'cone':'cap';
+    }else if(side==='mitanni'){
+      dress=r.type==='chariot'?'bronze':'quilt';hat='wrap';
+    }else if(side==='kadesh'){
+      dress=r.type==='chariot'?'bronze':'cloth';hat='braid';
+    }else if(side==='canaan'){
+      dress=r.type==='chariot'?'leather':'linen';hat='band';
+    }
+  }
   if(book==='ismail'){
     const heavy=r.type==='cavalry';
     dress=heavy?'mail':r.type==='horsearcher'?'leather':'quilt';

@@ -8,6 +8,32 @@ const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
+  ['theodoric','테오도리크','goth',[
+    ['친위 보병장','astatTH',standIn],['창병 부장','inviliaTH',standIn],['기병 대장','soasTH',standIn],
+    ['후위 기병장','theudimundTH',standIn],['동맹 기병장','fredericTH',standIn],['보병 대장','pitziaTH',standIn],
+    ['장창대장','ibbaTH',standIn]
+  ]],
+  ['clovis','클로비스 1세','merovi',[
+    ['왕의 참모','aurelianCL',standIn],['기마 호위장','sigivaldCL',standIn],['선봉 기병장','theudericCL',standIn]
+  ]],
+  ['yusuf','유수프','murabit',[
+    ['기마 선봉장','sirYU',only('zallaqa')],['창병 대장','jadaliYU',standIn],['보병 부장','masufiYU',standIn],
+    ['전군 보병장','mudrikYU',standIn],['선봉 창병장','dawudYU',only('zallaqa')],['보병 대장','salihYU',standIn],
+    ['기마 호위장','mazdaliYU',standIn]
+  ]],
+  ['abdrahman','압드 알라흐만 1세','umayyad',[
+    ['창병 대장','ubaydDK',only('musara')],['창병 부장','sabbahDK',only('musara')],['군무 참모','khalidDK',standIn],
+    ['보병 부장','asimDK',only('musara')],['기병 대장','habibDK',only('musara')],['기마 전령','nuaymDK',only('musara')],
+    ['궁기병 대장','shajraDK',only('musara')],['기마 척후장','tammamDK',standIn],['근위 보병장','badrDK',only('carmona')],
+    ['전군 보병장','marwaniDK',standIn],['선봉 창병장','baziDK',only('bembezar')],
+    ['보병 대장','qaqaaDK',standIn]
+  ]],
+  ['suppiluliuma','수필룰리우마 1세','hatti',[
+    ['왕실 보병장','himuiliSP',standIn],['전차 부장','hannuttiSP',standIn],['근위 창병장','zitaSP',standIn],
+    ['전군 창병장','kuwatnazitiSP',standIn],['보병 대장','lupakkiSP',standIn],['궁정 서기','hattusazitiSP',standIn],
+    ['궁수 대장','antaratliSP',standIn],['보병 부장','urawanniSP',standIn],['선봉 보병장','tarhuntazalmaSP',standIn],
+    ['전차 대장','arnuwandaSP',standIn],['창병 부장','piyasiliSP',standIn]
+  ]],
   ['ismail','이스마일 1세','safavid',[
     ['추장 친위장','husaynLalaIS',only('sharur almaQulaq usta mahmudi')],['선봉 부장','abdalIS',only('sharur almaQulaq mahmudi')],
     ['군영 의관','healerIS',standIn],['기병 대장','bayramIS',only('kurFord sharur almaQulaq usta mahmudi')],

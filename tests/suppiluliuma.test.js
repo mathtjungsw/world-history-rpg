@@ -22,7 +22,8 @@ function* groups(list, size, at=0) {
 }
 
 test('수필룰리우마 1세 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[14,43]);
+  assert.deepEqual([fights.length,book.steps.length],[18,48]);
+  assert.deepEqual(book.exercises.map(s=>s.id),['sapidduwa']);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -46,12 +47,11 @@ test('수필룰리우마 1세 편의 모든 기본 편성과 다른 열전 주�
 test('장수들은 제 때에만 서고, 직접 싸우지 않은 일은 이야기로 둔다', () => {
   const mine = id => createBattle(fight(id),officers).units.filter(u=>u.side!==fight(id).sides[1]).map(u=>u.officer);
   const pool = id => [...mine(id),...musterOf(fight(id),officers).choose.map(p=>p.officer)];
-  const prince = ['samuha','trap','kummaha','twelve','tuwanuwa'], syria = ['isuwa','suta','arahti','kadesh','abina'];
   for (const {id} of fights) {
     assert.ok(mine(id).includes('suppiluliuma'),id);
-    // 아버지는 왕자 때의 쿰마하에만, 아들들은 시리아 원정 뒤에만 나온다
+    // 아버지는 쿰마하에서만 동행한다. 왕자들의 포위전 동행은 확정하지 않는다.
     assert.equal(pool(id).includes('tudhaliyaSP'),id==='kummaha',id);
-    for (const son of ['arnuwandaSP','piyasiliSP']) if (prince.includes(id) || syria.includes(id)) assert.ok(!pool(id).includes(son),id+son);
+    for (const son of ['arnuwandaSP','piyasiliSP']) assert.ok(!pool(id).includes(son),id+son);
     if (['samuha','trap','kummaha','twelve','tuwanuwa','tiwatassa','isuwa'].includes(id)) assert.ok(!pool(id).includes('antaratliSP'),id);
   }
   // 카르케미시를 에워쌀 때 두 장수는 암카에 있었다

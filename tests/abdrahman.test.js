@@ -22,7 +22,8 @@ function* groups(list, size, at=0) {
 }
 
 test('압드 알라흐만 1세 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[10,41]);
+  assert.deepEqual([fights.length,book.steps.length],[9,41]);
+  assert.deepEqual(book.exercises.map(s=>s.id),['pyrenees']);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -48,12 +49,12 @@ test('아부 사바흐와 바지, 알카아카아는 제 때에만 서고, 직�
   const pool = id => [...mine(id),...musterOf(fight(id),officers).choose.map(p=>p.officer)];
   for (const {id} of fights) {
     assert.ok(mine(id).includes('abdrahman'),id);
-    assert.equal(pool(id).includes('sabbahDK'),['musara','toledo','toledo2'].includes(id),id);
-    assert.equal(pool(id).includes('baziDK'),['bembezar','zaragoza','pyrenees','zaragoza2','cazlona'].includes(id),id);
-    assert.equal(pool(id).includes('qaqaaDK'),['zaragoza','pyrenees','zaragoza2','cazlona'].includes(id),id);
+    assert.equal(pool(id).includes('sabbahDK'),id==='musara',id);
+    assert.equal(pool(id).includes('baziDK'),id==='bembezar',id);
+    assert.equal(pool(id).includes('qaqaaDK'),false,id);
   }
   // 벼슬을 버린 뒤의 압드 알라 이븐 할리드와 쫓겨난 베드르는 전장에 나오지 않는다
-  for (const id of ['bembezar','zaragoza','pyrenees','zaragoza2','cazlona']) for (const gone of ['khalidDK','badrDK']) assert.ok(!pool(id).includes(gone),id+gone);
+  for (const id of ['bembezar','zaragoza','zaragoza2','cazlona']) for (const gone of ['khalidDK','badrDK']) assert.ok(!pool(id).includes(gone),id+gone);
   for (const id of ['stirrup','rainDuel','threeTrades','schoolmaster','shutGate']) assert.ok(book.steps.find(s=>s.id===id).lines,id);
 });
 

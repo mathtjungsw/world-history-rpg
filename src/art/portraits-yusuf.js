@@ -17,7 +17,7 @@ const folds = (x, y) => (Math.floor(y + x * 0.3) % 6 === 0 ? -1.2 : 0.2);
 // ---- 옷과 머리
 
 // 콧등부터 턱 밑까지 가린 천. low를 주면 턱 아래로 내려 얼굴이 보인다.
-const litham = (cloth, { low = 0, tail = true } = {}) => (p) => {
+export const litham = (cloth, { low = 0, tail = true } = {}) => (p) => {
   const y = 51 + low;
   p.paint(curve([[23, y - 7], [34, y - 1], [48, y - 4], [62, y - 1], [73, y - 7], [76, y + 12], [70, y + 27], [48, y + 34], [26, y + 27], [20, y + 12]]), cloth, { tone: 0.5, detail: folds });
   p.paint(curve([[24, y + 9], [44, y + 12], [70, y + 3], [73, y + 9], [48, y + 21], [26, y + 17]]), cloth, { tone: 0.95, edge: false, detail: folds });

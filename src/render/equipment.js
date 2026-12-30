@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  theodoric:'frontier', clovis:'frontier', yusuf:'frontier', abdrahman:'frontier',
   ismail:'frontier', shershah:'frontier', tuobatao:'frontier', licunxu:'frontier', rajendra:'frontier',
   baibars:'frontier', bayinnaung:'frontier', ieyasu:'frontier', gustav:'frontier', sobieski:'frontier',
   surena:'frontier', abumuslim:'frontier', krishnadevaraya:'frontier', charles5:'frontier',
@@ -138,6 +139,11 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
+  // 4.5단계 2묶음. 고유 도트의 기마 무기와 이름에 직책이 남은 동료를 구분한다. docs/c9/kits.js, docs/clovis.md, docs/yusuf.md
+  if((book==='theodoric'||book==='clovis') && officer===book)return 'sword';
+  if(book==='clovis' && officer==='wakoCL')return 'axe';
+  if(book==='yusuf' && officer==='yubaYU')return 'cross';
+  if(book==='abdrahman' && officer===book)return 'bow';
   // 4.5단계 1묶음. 고유 도트의 활과 창, 코끼리, 덕승 나루 결사대의 도끼를 구별한다.
   // 이스마일의 활은 docs/ismail.md, 덕승은 『자치통감』 권270 https://zh.wikisource.org/wiki/資治通鑑/卷270
   if(book==='ismail' && officer===book)return 'bow';
@@ -322,6 +328,14 @@ export function equipment(campaign,step,u,own){
   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
   const label=victory?'기함 빅토리호 · 전열함':
+    book==='theodoric' && u.officer===book ? '테오도리크의 검' :
+    book==='clovis' && u.officer===book ? '클로비스의 검' :
+    book==='clovis' && weapon==='axe' ? '와코의 도끼' :
+    book==='yusuf' && weapon==='cross' ? '유바의 쇠뇌' :
+    book==='yusuf' && own && weapon==='horse' ? '무라비트 기병의 창' :
+    book==='abdrahman' && u.officer===book ? '압드 알라흐만의 활' :
+    book==='suppiluliuma' && weapon==='chariot' ? (own?'하티의 전차와 활':'전차와 활') :
+    book==='suppiluliuma' && weapon==='spear' ? '청동 날을 단 창과 방패' :
     book==='ismail' && u.officer===book ? '이스마일의 활' :
     book==='ismail' && weapon==='fieldGun' ? '사슬로 이은 대포' :
     book==='ismail' && weapon==='musket' ? '오스만군의 화승총' :

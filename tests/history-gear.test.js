@@ -69,6 +69,19 @@ test('124편 본편 3208개 임무와 28~31·33~38묶음 재현 196개에서 초
   assert.equal(replays,196);
 });
 
+test('4.5단계 두 번째 다섯 편은 본편 59전과 재현 3전에서 장비와 연출을 지정하고 병종과 승급을 유지한다',()=>{
+  const second=['theodoric','clovis','yusuf','abdrahman','suppiluliuma'];
+  assert.deepEqual(checkGear(second,second),{battles:59,replays:3});
+  assert.equal(find('theodoric','babai','theodoric').effect,'slash');
+  assert.equal(find('clovis','verdun','clovis').weapon,'sword');
+  assert.equal(find('clovis','verdun','wakoCL').weapon,'axe');
+  assert.equal(find('yusuf','zallaqa','yubaYU').weapon,'cross');
+  assert.equal(find('yusuf','zallaqa','yusuf').weapon,'horse');
+  assert.equal(find('abdrahman','musara','abdrahman').effect,'arrows');
+  assert.equal(find('suppiluliuma','tuwanuwa','suppiluliuma').weapon,'chariot');
+  assert.equal(find('suppiluliuma','kutmar','infantry-1').weapon,'bronze');
+});
+
 test('4.5단계 첫 다섯 편의 본편과 재현 양쪽에서 무기와 연출을 지정하고 병종과 승급을 유지한다',()=>{
   const first=['ismail','shershah','tuobatao','licunxu','rajendra'];
   const {battles,replays}=checkGear(first,first);

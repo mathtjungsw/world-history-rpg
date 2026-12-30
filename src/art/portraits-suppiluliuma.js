@@ -98,6 +98,7 @@ const folk = (more) => person({ skin: INK.skin, frame: [21, 75, 12], hair: K, ..
 const syrian = (more) => person({ skin: INK.tan, frame: [20, 74, 9], hair: B, ...more });
 const nile = (more) => person({ skin: INK.tan, frame: [19, 73, 9], hair: B, ...more, over: both(kohl, ...(more.over ? [more.over] : [])) });
 
+export { mantle, corslet, crested, skull, letter, curvedSword, reins };
 export const SUPPILULIUMA = {
   // ---- 히타이트
   suppiluliuma: hit({ frame: [20, 74, 11], brow: 1.4, open: 5, thick: 4, nose: 15, under: both(lituus, nailTablet), wear: mantle(T, G, W), hat: skull(INK.kemet, K) }),

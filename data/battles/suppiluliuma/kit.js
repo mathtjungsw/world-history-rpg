@@ -1,7 +1,7 @@
 import { adapted, guideBy, record } from '../lines.js';
 import { commentary, disputed } from '../../stories/lines.js';
 import { fight as open } from '../gyeonhwon/kit.js';
-import { come, startle, weaken } from '../army.js';
+import { beat, come, startle, weaken } from '../army.js';
 
 // 수필룰리우마 1세 편의 전투를 짧게 적는 도구. 왕자나 왕으로서 몸소 나간 싸움만 담는다.
 // 차례와 대화는 아들 무르실리 2세가 엮은 『수필룰리우마의 업적』을 따르고, 시리아 원정은 미탄니 왕과 맺은 조약의 머리말로 채운다.
@@ -27,5 +27,10 @@ export const LATE = 'himuiliSP hannuttiSP urawanniSP kuwatnazitiSP lupakkiSP tar
 
 const NAMES = { kaska: '카스카', hayasa: '하야사', arzawa: '아르자와', isuwa: '이수와', mitanni: '미탄니', kadesh: '킨자', canaan: '아비나' };
 const WORDS = { infantry: '보병', spear: '창병', archer: '궁병', chariot: '전차' };
-export const fight = (title, side, map, { name = NAMES[side], names, ...data }) =>
-  open(title, side, map, { mine: 'hatti', build: 'levant', name, names: { ...Object.fromEntries(Object.entries(WORDS).map(([type, word]) => [type, `${name} ${word}`])), ...names }, ...data });
+export const fight = (title, side, map, { name = NAMES[side], names, win, ...data }) => {
+  // 이름이 전하지 않는 지휘관 자리에도 개별 부대 ID로 격파 목표를 걸 수 있다.
+  const target = win.targets;
+  // 공통 생성기는 장수 ID로 목표 문구를 만든다. 일반 병사 목표는 주인공 이름으로 임시 생성한 문구만 교체한다.
+  const battle = open(title, side, map, { mine: 'hatti', build: 'levant', name, names: { ...Object.fromEntries(Object.entries(WORDS).map(([type, word]) => [type, `${name} ${word}`])), ...names }, ...data, win: target ? data.me[0][0] : win });
+  return target ? { ...battle, goal: battle.goal.replace(/^[^·]+/, `목표: ${win.label} 격파 `), win: beat(...target) } : battle;
+};

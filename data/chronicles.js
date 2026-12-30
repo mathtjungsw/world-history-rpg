@@ -1463,10 +1463,10 @@ export const chronicles = [
     years: '?~기원전 1322년 무렵', life: [-1377, -1322],
     home: { name: '하투사', lon: 34.62, lat: 40.02, region: 'levant' },
     era: '기원전 14세기, 히타이트',
-    place: '하투사, 사무하, 투와누와, 유프라테스강, 카데시, 카르케미시',
+    place: '하투사, 사무하, 사파란다, 투와누와, 쿠트마르, 카데시, 카르케미시',
     about: '불탄 수도에서 자라 히타이트를 이집트와 겨루는 나라로 키운 대왕.',
     side: 'hatti',
-    note: '재가 된 수도에서 왕자가 점토에 손톱을 눌러 맹세한다. 그가 몸소 나선 싸움만 전투로 담고, 아들과 장수를 보낸 싸움은 이야기로 넣었다. 아들이 엮은 『업적』의 깨진 토판과 미탄니 조약을 따랐으며, 해를 적은 기록이 없어 연도는 가정이다. 글자가 깨진 자리는 깨졌다고 밝혔다. 서기 아르마지티와 ‘늙은 여인’ 하파, 마부 쿠르샤는 게임을 위해 지었다.',
+    note: '재가 된 수도에서 왕자가 점토에 손톱을 눌러 맹세한다. 그가 몸소 나선 싸움만 전투로 담고, 아들과 장수를 보낸 싸움은 이야기로 넣었다. 아들이 엮은 『업적』과 샤티와자 조약에서 아르자와 추격과 쿠트마르 공략의 흔적을 따라간다. 연도는 추정이며, 토판이 깨져 교전 여부가 불분명한 사피두와는 이야기로 읽는다. 서기 아르마지티와 ‘늙은 여인’ 하파, 마부 쿠르샤는 게임을 위해 지었다.',
     saveKey: 'yeoljeon-suppiluliuma',
     steps: suppiluliumaSteps,
   },
@@ -1806,7 +1806,7 @@ for (const book of chronicles) {
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
     // 25~36묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','rajendra'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','rajendra','yusuf','abdrahman','suppiluliuma'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }
