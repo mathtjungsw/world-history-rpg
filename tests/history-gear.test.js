@@ -20,7 +20,8 @@ const group34=['jayavarman','shapur','yuefei','suvorov'];
 const group35=['baiqi','nurhaci','huoqubing','qijiguang','liuyu'];
 const group36=['guoziyi','liyuanhao','aguda','yangsu','xiuge'];
 const group37=['surena','abumuslim','krishnadevaraya','itzcoatl','charles5'];
-const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30,group31,group33,group34,group35,group36,group37);
+const group38=['baibars','bayinnaung','ieyasu','gustav','sobieski'];
+const recent=group28.concat('hanxin','gwanggaeto','gimyusin','gyebaek',group30,group31,group33,group34,group35,group36,group37,group38);
 const campaigns=recent.concat('nobunaga liubei richard napoleon lishimin saladin jeanne wanggeon washington wellington thutmose frederick tupacInca ramesses garibaldi peterI charlesXII savoyE ney jalal ghazniM bajirao tipu uzunAq piye ahmoseI samori menelikII nzinga cortesC5 cuauhtemoc lautaro quangTrung alaung gimchunchu luxun simayi hamilcar spartacus zhangliao jeongji akbar banchao leloi haraldIII khalid choiyeong jiangwei yungwan naresuan lvbu zhaoyun vladIII pyrrhus mehmedII nader edwardI zizka marius staufen kenshin zhangfei pompey alfred lijingTang bruce leonidas shingen tecumseh kimsimin weiqing gwonyul alpArslan yoshitsune masamuneD themistocles'.split(' '));
 function lineup(book,chapter){
   const entry=books.get(book);
@@ -38,7 +39,7 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('119편 본편 3053개 임무와 28~31·33~37묶음 재현 184개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+test('124편 본편 3208개 임무와 28~31·33~38묶음 재현 196개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
   let battles=0,replays=0;
   for(const book of campaigns)for(const step of [...books.get(book).steps,...(recent.includes(book)?books.get(book).exercises??[]:[])]){
     const {id,battle}=step;
@@ -58,9 +59,26 @@ test('119편 본편 3053개 임무와 28~31·33~37묶음 재현 184개에서 초
     }
     if(books.get(book).exercises?.includes(step))replays++;else battles++;
   }
-  assert.equal(new Set(campaigns).size,119);
-  assert.equal(battles,3053);
-  assert.equal(replays,184);
+  assert.equal(new Set(campaigns).size,124);
+  assert.equal(battles,3208);
+  assert.equal(replays,196);
+});
+
+test('38묶음의 성벽 투석기와 석궁, 하천의 배와 전투 코끼리, 철포와 장창, 기병창을 구별한다',()=>{
+  assert.equal(find('baibars','acreGate','aframBB').effect,'boulder');
+  assert.equal(find('baibars','acreGate','orchardBB').weapon,'cross');
+  assert.equal(find('baibars','caesarea','cannon-1').weapon,'catapult');
+  assert.equal(find('bayinnaung','peguRiver','bayinnaung').weapon,'cutter');
+  assert.equal(find('bayinnaung','peguRiver','nuseon-1').effect,'cannon');
+  assert.equal(find('bayinnaung','naungyo','bayinnaung').weapon,'elephant');
+  assert.equal(find('ieyasu','iyTerabe','ieyasu').weapon,'sword');
+  assert.equal(find('ieyasu','iyKaminogo','musket-1').label,'철포대의 화승총');
+  assert.equal(find('gustav','oland','archer-1').weapon,'cross');
+  assert.equal(find('gustav','oland','spear-1').weapon,'pike');
+  assert.equal(find('gustav','lech','musket-1').effect,'shot');
+  assert.equal(find('gustav','lutzen','gustav').weapon,'sword');
+  assert.equal(find('sobieski','soZborow','sobieski').weapon,'lance');
+  assert.equal(find('sobieski','beresteczko','cannon-1').effect,'cannon');
 });
 
 test('37묶음은 궁기병과 투창병, 지휘 부채, 라이추르의 투석기와 대포, 호수의 배와 장창을 구별한다',()=>{

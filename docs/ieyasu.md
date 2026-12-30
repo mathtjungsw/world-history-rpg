@@ -6,7 +6,7 @@
 
 - [일본 국립공문서관 관계 연표](https://www.archives.go.jp/exhibition/digital/ieyasu/history.html)에서 개명, 아네가와, 미카타가하라, 나가시노, 나가쿠테, 히데요시의 비밀 방문과 이튿날 알현, 에도 이주, 세키가하라, 쇼군직 승계, 오사카 화의, 슨푸 문고 처분을 확인했다. 출생은 덴분 11년 음력 12월 26일로 서력 환산 연도는 1543년이다. 미카타가하라의 1572년은 일본 연호에 맞춘 표기다.
 - [오카자키성 공원 생애 연표](https://okazaki-kanko.jp/okazaki-park/feature/history/about)와 [세 번의 위기](https://okazaki-kanko.jp/okazaki-park/feature/history/crises)에서 어린 시절과 볼모 교환, 미카와 잇코잇키, 하마마쓰 출병과 패전을 확인했다.
-- [나고야시 오다카성 터](https://www.city.nagoya.jp/kankou/rekishi/1017203/1017386.html)와 [아이치현 마루네·와시즈 요새](https://rekishi-kanko.pref.aichi.jp/place/place4.html)를 첫 두 임무의 바탕으로 삼았다.
+- [나고야시 오다카성 터](https://www.city.nagoya.jp/kankou/rekishi/1017203/1017386.html)와 [아이치현 마루네·와시즈 요새](https://rekishi-kanko.pref.aichi.jp/place/place4.html)를 오다카와 마루네 임무의 바탕으로 삼았다.
 - [가케가와시 역사적 풍치 유지 향상 계획 제1장](https://www.city.kakegawa.shizuoka.jp/fs/1/7/6/4/7/0/_/keikakusyo.pdf#page=36)에서 우지자네와 아사히나 야스토모의 관계를 확인했다. [시의 다카텐진성 자료](https://www.city.kakegawa.shizuoka.jp/gyosei/docs/8328.html)와 기존 노부나가 편의 신장공기 요약을 포위전의 바탕으로 삼았다.
 - [일본 국립공문서관 혼노지의 변](https://www.archives.go.jp/exhibition/digital/ieyasu/contents1_07/)에서 사카이 체류, 고카·이가 사람들의 도움과 귀환 시점을 확인했다.
 - [우에다시 사나다 관련 자료](https://www.city.ueda.nagano.jp/uploaded/attachment/12630.pdf#page=2)와 [오사카시 덴노지구의 사나다 유적 안내](https://www.city.osaka.lg.jp/tennoji/page/0000643507.html)를 마지막 전투의 참고로 삼았다.
@@ -17,6 +17,21 @@
 
 미카타가하라는 귀환이 성공 조건이고 대패라는 결말을 유지한다. 가케가와의 격파는 화의 직전의 국지전이다. 이가의 경로와 적은 가상이며 세키가하라에서는 진영 변경의 영향을 4턴에 서군 일부의 약화로 표현했다. 오사카 겨울에는 본진의 화의 대기를, 여름에는 노부시게의 돌격을 다룬다. 계승과 외교는 이야기로만 진행한다.
 
+## 38묶음의 참전 재검토
+
+[사건별 근거와 대화](../data/history/group38-ieyasu.js) · [본편 순서](../data/scenario-ieyasu.js) · [새 전장](../data/campaigns/group38-ieyasu.js)
+
+|추가 임무|따라가는 기록과 각색 범위|
+|---|---|
+|데라베 첫 출진|[오카자키성 연표](https://okazaki-kanko.jp/okazaki-park/feature/history/about)의 1558년 조. 요시모토가 스즈키 시게타쓰를 공격하라고 한 명령을 받았다. 본편의 혼다 자리에는 이때 가상의 미카와 보병장을 쓴다.|
+|나카지마·니시오·도조|같은 연표의 1561년 조에 모토야스가 공격한 상대가 각각 적혀 있다. 연표의 나열 순서를 따랐다. 각 성의 정확한 공격 날짜나 모두 같은 날 함락됐다고 가정하지 않는다. 니시오는 사이조와 같은 성이다.|
+|가미노고|1562년 조의 우도노 나가테루 공격과 기요스 동맹을 나란히 읽는다. 1565년 요시다와 다하라는 개성 기록으로 다룬다.|
+|요코야마 포위와 구원군|[『신장공기』 권3](https://rosettalibrary.com/read/shincho-koki/ja/4)은 이에야스가 다쓰가하나에 진을 친 것과 구원군의 전개를 전한다. 네 턴의 진지 방어를 거쳐 야전으로 넘어간다. 독립된 두 회전을 뜻하지 않는다.|
+|다카텐진 포위선|가케가와시 연표에서 본인이 보루를 세워 감시를 강화한 1580년 작전과 1581년 수비군 출격을 구분했다. [『신장공기』 권14](https://rosettalibrary.com/read/shincho-koki/ja/15)에서 도쿠가와군이 맞선 대목을 근거로 주군이 그 밤에 직접 싸웠다고 단정할 수 없어 기존 `siege`는 이야기와 완독 후 재현으로 남겼다.|
+|오다와라|1590년 조에 명시된 선봉 출전을 따른다. 전초장을 상대하는 임무는 공방의 시작을 표현한 각색이다. 정복 후 본거지를 옮기는 일까지 이어진다.|
+
+[『신장공기』 권8](https://rosettalibrary.com/read/shincho-koki/ja/9)의 말막이 울타리와 별동대 이야기는 나가시노에서 비교한다. 게임의 2턴 약화 효과는 기병의 진입을 방해하는 역할을 나타낸다. 이가 귀환은 공문서관이 전하는 자야 시로지로와 현지인들의 도움을 따라가며, 무장한 적과의 돌파전 `iga`는 완독 후 재현에서만 새로 시작할 수 있다. 두 전투 모두 구판에서 시작한 전장은 그대로 이어진다.
+
 ## 파일
 
-data/scenario-ieyasu.js에 16개 이야기 장면과 13개 전투를 배치했다. data/stories/ieyasu.js와 data/battles/ieyasu.js에서 내용을 관리한다. 보관 지도 3개의 사용 범위는 [보관 목록](../ARCHIVE.md)에 기록했다. 전용 도트와 추가 장수는 기존 일본 전국 시대 그림 및 자료 모듈에 등록했다.
+data/scenario-ieyasu.js에 일반 이야기 20장, 임무 배경 8장과 본편 19개 전투를 배치했다. data/stories/ieyasu.js와 data/battles/ieyasu.js에서 내용을 관리한다. 보관 지도 3개의 사용 범위는 [보관 목록](../ARCHIVE.md)에 기록했다. 전용 도트와 추가 장수는 기존 일본 전국 시대 그림 및 자료 모듈에 등록했다.

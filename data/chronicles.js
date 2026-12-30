@@ -1193,7 +1193,7 @@ export const chronicles = [
     place: '나일강의 병영, 시리아 바닷가의 성들, 유프라테스강과 룸의 고원',
     about: '은화 팔백 닢에 팔린 소년에서 몽골을 막은 술탄이 된 사람.',
     side: 'bahri',
-    note: '노예 시장에서 물려진 소년이 나일강 가의 병영에서 자라 만수라의 골목을 지키고, 세 해를 떠돌다 돌아와 아인잘루트에서 몽골을 막고, 왕을 죽이고 왕이 되어 바닷가의 성들을 하나씩 무너뜨리는 이야기. 몸소 싸우거나 이끈 싸움만 전투로 담았다. 마크리지의 술탄 역사와 주앵빌의 회고록, 티레의 성전기사가 남긴 연대기, 호워스와 레인풀의 역사를 바탕으로 했다. 깨뜨린 약속과 안티오키아의 약탈도 빼지 않고, 두 편의 책이 다르게 적은 일은 다르게 적혔다고 밝혔다.',
+    note: '노예 시장에서 물려진 소년이 나일강 가의 병영에서 자라 만수라의 골목을 지키고, 세 해를 떠돌다 돌아와 아인잘루트에서 몽골을 막고, 쿠투즈 암살에 가담해 술탄이 되고 바닷가의 성들을 하나씩 무너뜨리는 이야기. 몸소 싸우거나 이끈 싸움만 전투로 담았다. 마크리지의 술탄 역사와 주앵빌의 회고록, 티레의 성전기사가 남긴 연대기, 호워스와 레인풀의 역사를 바탕으로 했다. 깨뜨린 약속과 안티오키아의 약탈도 빼지 않고, 두 편의 책이 다르게 적은 일은 다르게 적혔다고 밝혔다.',
     saveKey: 'yeoljeon-baibars',
     steps: baibarsSteps,
   },
@@ -1246,7 +1246,7 @@ export const chronicles = [
     era: '일본 전국 시대와 에도 시대', place: '오카자키, 하마마쓰, 세키가하라, 에도, 오사카',
     about: '볼모로 집을 떠난 소년. 거듭 살아 돌아와 쇼군 자리를 아들에게 물려주었다.',
     side: 'tokugawa',
-    note: '적에게 쌀을 빼앗기지 않는 법, 진 싸움에서 살아 돌아오는 법, 마침내 손에 넣은 자리를 내주는 법. 세 번의 귀향을 따라 미카와에서 에도까지 간다.',
+    note: '적에게 쌀을 빼앗기지 않는 법, 진 싸움에서 살아 돌아오는 법, 마침내 손에 넣은 자리를 내주는 법. 데라베의 첫 출진에서 간토 이주까지 세 번의 귀향을 따라간다. 다카텐진의 마지막 출격과 이가 귀환은 기록을 읽고 완독 뒤 가상 전투로 되짚는다.',
     saveKey: 'yeoljeon-ieyasu', steps: ieyasuSteps,
   },
   zhouyu, yeon, guiscard, sunce, basilII, shivaji, williamI, subutai, jangbogo, shaka,
@@ -1806,7 +1806,7 @@ for (const book of chronicles) {
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
     // 25~36묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

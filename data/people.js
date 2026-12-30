@@ -698,7 +698,7 @@ export const people = {
     ...['oyaS', 'otaSakon'].map((id) => from(id, 'ikko')),
     ...['akutaA', 'kumaiE'].map((id) => from(id, 'shimazu')),
     ...['matsudaY', 'mamiyaY', 'otaU', 'hirosawaS'].map((id) => from(id, 'hojo')),
-    ...['honda','ieyasu','hidetada','masazumi'].map((id) => from(id, 'tokugawa')),
+    ...['honda','ieyasu','hidetada','masazumi','ishikawaK'].map((id) => from(id, 'tokugawa')),
     // 넬슨 편
     ...['nelson', 'despardE', 'polsonJ', 'dancerT', 'lawrieJ', 'mounseyJ', 'hintonM', 'dixonC', 'kingJ', 'cunninghamC', 'andrewsG', 'hosteW', 'nisbetJ', 'jeffersonM', 'villettesW', 'duncanJ', 'stuartC', 'hallowellB', 'serocoldW', 'paoliP', 'fremantleT', 'cockburnG', 'hardyT', 'culverhouseJ', 'prestonDA', 'collingwoodC', 'troubridgeT', 'saumarezJ', 'berryE', 'millerR', 'fearneyW', 'piersonC', 'sykesJ', 'bowenR', 'thompsonTB', 'hoodSam', 'foleyT', 'louisT', 'ballA', 'peardS', 'parkerET', 'riouE', 'gravesR', 'blighW', 'stewartCol', 'murrayNav', 'goreJ', 'fyersW', 'somervilleP', 'cotgraveI', 'harveyE', 'blackwoodH', 'adairC', 'pascoJ', 'beattyW', 'scottA', 'pellewI', 'yuleJ', 'pollardJ'].map((id) => from(id, 'britain')),
     ...['bartoloCaptain', 'ayssaJ', 'stuartJac', 'cordovaJ', 'geraldinoT', 'winthuysenF', 'tyrasonM', 'moleCaptain', 'gutierrezA', 'cisnerosB'].map((id) => from(id, 'spain')),

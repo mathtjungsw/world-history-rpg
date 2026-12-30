@@ -8,6 +8,24 @@ const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
+  ['baibars','바이바르스','bahri',[
+    ['선봉 장교','sunqurBB',except('mansurah salihiyya')],['기병 부장','aidekinBB',standIn],['술탄의 전령','atabegBB',standIn],
+    ['궁정 의관','nafisBB',standIn],['진중 서기','abdzahirBB',standIn],['군영 참모','khadirBB',standIn],
+    ['보급 담당관','hannaBB',standIn],['기마 정찰장','isaBB',standIn],['우익 지휘관','mansurBB',only('ainJalut')]
+  ]],
+  ['gustav','구스타브 아돌프','vasa',[
+    ['근위 기병장','larssonGA',only('vittsjo')],['군영 서기','skytteGA',standIn],['왕실 기병장','gyllenGA',standIn],['국왕 참모','axelGA',only('gaDuna riga')],['보급 참모','sadlerGA',standIn],['수비 부관','thurnGA',only('mewe')],['선임 부장','jakobGA',only('gdov gaPskov gaDuna riga wallhof')],['좌익 사령관','hornGA',except('dirschau stuhm oppenheim gaCastle')],['예비 기병장','bernardGA',except('breitenfeld')],['후위 보병장','lillieGA',except('gaDonau lech gaIngolstadt gaRevetment')],['본영 군목','fabriciusGA',standIn]
+  ]],
+  ['sobieski','얀 소비에스키','rzecz',[
+    ['기마 부관','czarnieckiSO',only('warsaw soWarka')],['창기병 대장','polanowskiSO',only('podhajce podhajceNight')],['야전 참모','orchowskiSO',standIn],['우익 대장','wilczkowskiSO',only('podhajce podhajceNight')],['기병 부대장','potockiSO',only('cudnow soLubar soCudnow slobodyszcza chocim chocimBridge soProbe soRamp')],['야전 의관','jonasSO',standIn],['기마 전령','starhemSO',standIn],['왕실 기수','kalmukSO',only('parkanyFirst parkany')],['기병 선봉장','hanenkoSO',only('kalnik')],['정찰대장','sirkoSO',standIn],['근위 장교','matczSO',only('vienna soVienna')],['동맹 기병장','lorraineSO',only('vienna soVienna parkany')],['강변 척후장','ruszczycSO',only('niemirow')],['호위대장','jakubSO',only('vienna soVienna parkanyFirst parkany szecseny pererita soRoman')],['중군 지휘관','jablonSO',only('podhajce podhajceNight braclaw kalnik niemirow komarno kalusz soKrasno soNarol soHoryniec chocim chocimBridge soProbe soRamp bar leopol soJanow zurawno zurawnoRiver vienna soVienna parkanyFirst parkany steppe pererita soRoman')],['포병 장교','katskiSO',only('chocim chocimBridge soProbe soRamp bar leopol soJanow zurawno zurawnoRiver vienna soVienna parkany jazlowiec')],['예비대장','sieniawSO',only('braclaw kalnik chocim chocimBridge soProbe soRamp leopol zurawno zurawnoRiver vienna soVienna')]
+  ]],
+  ['bayinnaung','바인나웅','taungoo',[
+    ['왕실 참모','tihathuBN',standIn],['근위 코끼리장','kamaniBN',only('duel bnTimber mound')],['따웅우 부장','minkhaungBN',only('ava kamphaeng longkali bnTimber mound bends openGate mekong')],['북로 부장','minsawBN',only('kamphaeng longkali bnTimber mound bends openGate mekong')],['남로 부장','tadoduBN',only('prome kamphaeng longkali')],['강변 수군장','payuBN',only('bnMartabanDitch martaban')],['몬 출신 참모','dalaBN',only('chiangmai bnTimber mound bends openGate mekong')],['용병 총대장','cayeyroBN',only('bnMartabanDitch martaban')],['포르투갈 총병장','soaresBN',only('duel')],['왕자 근위장','nandaBN',only('lakeElephant kamphaeng longkali bnTimber mound bends openGate mekong lastSnow')],['샨 출신 부장','mobyeBN',standIn],['측근 서기관','nawadeBN',standIn],['도성 수비장','sithuBN',standIn],['물길 대장','kyandawBN',only('mekong')],['시암 부장','thammaBN',only('bnTimber mound openGate')]
+  ]],
+  ['ieyasu','도쿠가와 이에야스','tokugawa',[
+    ['미카와 보병장','honda',except('iyTerabe')],['선봉 창대장','sakakibara',except('mikawa')],['동맹 보병장','hirateN',standIn],['산길 수비장','okudaira',standIn],
+    ['선봉 기병장','iiN',only('nagakute sekigahara')],['동군 기병장','fukushimaM',only('sekigahara')],['동군 참모','kurodaN',only('sekigahara')]
+  ]],
   ['surena','수레나','parthia',[
     ['기마 전령','vagises',standIn],['친위 기병장','pomaxathres',only('goldenBridle')],
     ['우익 기병장','sillaces',except('seleuciaWall wallTop')],['사막 길잡이','abgarOs',only('abgarBehind')],['변경 궁기병장','alchaudonius',standIn]

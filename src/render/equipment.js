@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  baibars:'frontier', bayinnaung:'frontier', ieyasu:'frontier', gustav:'frontier', sobieski:'frontier',
   surena:'frontier', abumuslim:'frontier', krishnadevaraya:'frontier', charles5:'frontier',
   guoziyi:'frontier', liyuanhao:'frontier', aguda:'frontier', yangsu:'frontier', xiuge:'frontier',
   baiqi:'frontier', nurhaci:'frontier', huoqubing:'frontier', qijiguang:'frontier', liuyu:'frontier',
@@ -100,6 +101,7 @@ function tradition(book,step,unit,own) {
 function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
+    if(book==='bayinnaung')return type==='strategist'?'commandShip':type==='healer'?'aidShip':type==='nuseon'?'warship':'cutter';
     if(book==='nelson')return type==='strategist'?'commandShip':type==='healer'?'aidShip':type;
     // 한수 범람 때 방덕은 작은 배를 탔다. 적의 선박 분류와 능력치는 저장 그대로 유지한다.
     // 『삼국지』 권18 방덕전 https://zh.wikisource.org/wiki/三國志/卷18
@@ -135,6 +137,17 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
+  // 38묶음. 주인공은 C9 고유 도트의 손무기에 맞추고, 포병으로 저장한 중세 공성대는 투석기로 그린다.
+  // 마크리지 『맘루크 술탄들의 역사』 https://archive.org/details/histoiredessulta01maqr
+  if(book==='baibars' && type==='cannon')return 'catapult';
+  if((book==='baibars'||book==='gustav') && type==='archer' && /석궁/.test(u.name))return 'cross';
+  if((book==='baibars'||book==='gustav') && officer===book)return 'sword';
+  if(book==='sobieski' && (officer===book||type==='cavalry' && /창기병/.test(u.name)))return 'lance';
+  if(book==='bayinnaung' && type==='elephant')return 'elephant';
+  if(book==='ieyasu' && type==='spear' && /장창/.test(u.name))return 'pike';
+  // 도지 『구스타브 아돌프』 https://archive.org/details/gustavusadolphus00dodg
+  if(book==='gustav' && type==='spear')return 'pike';
+  if((book==='gustav'||book==='sobieski') && type==='cavalry')return 'sabre';
   // 플루타르코스 『크라수스』 24~25. 궁병으로 등록한 로마 투창병과 활을 쓰는 궁수를 구분한다.
   if(book==='surena' && officer==='lightRoman')return 'javelin';
   // 누니스의 라이추르 기록. 대포와 별도로 큰 돌을 던진 TRABUCOS가 있다.
@@ -303,6 +316,22 @@ export function equipment(campaign,step,u,own){
   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
   const label=victory?'기함 빅토리호 · 전열함':
+    book==='baibars' && weapon==='catapult' ? '성벽에 돌을 던지는 투석기' :
+    book==='baibars' && u.officer===book ? '바이바르스의 기마검' :
+    book==='baibars' && weapon==='cross' ? '석궁과 짧은 화살' :
+    book==='bayinnaung' && weapon==='warship' ? '대포를 실은 큰 배' :
+    book==='bayinnaung' && weapon==='elephant' ? '전투 코끼리와 코끼리꾼' :
+    book==='bayinnaung' && weapon==='musket' ? '화승을 쓰는 총' :
+    book==='ieyasu' && weapon==='musket' ? '철포대의 화승총' :
+    book==='ieyasu' && weapon==='pike' ? '아시가루의 장창' :
+    book==='ieyasu' && u.officer===book ? '이에야스의 검' :
+    book==='gustav' && u.officer===book ? '국왕의 기마검' :
+    book==='gustav' && weapon==='pike' ? '대열을 지키는 장창' :
+    book==='gustav' && weapon==='musket' ? '총병의 머스킷' :
+    book==='gustav' && weapon==='fieldGun' ? '포대의 대포' :
+    book==='sobieski' && weapon==='lance' ? '폴란드 기병의 긴 창' :
+    book==='sobieski' && weapon==='bow' && nation==='krym' ? '크림 타타르 기병의 활' :
+    book==='sobieski' && weapon==='musket' ? '보병과 용기병의 장총' :
     book==='surena' && weapon==='bow' && u.type==='horsearcher' ? '파르티아 궁기병의 활' :
     book==='surena' && weapon==='horse' && own ? '파르티아 중기병의 긴 창' :
     book==='surena' && weapon==='javelin' ? '로마 경보병의 투창' :
@@ -399,7 +428,7 @@ export function equipment(campaign,step,u,own){
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   // 호표기 돌격과 랑가로스의 투창은 전용 병종이 정한 효과를 살린다.
   const effect=(book==='caocao'||book==='liubei'||book==='guanyu') && u.corps==='tiger' ? 'rush' :
-    (book==='krishnadevaraya'||book==='charles5') && weapon==='fieldGun' ? 'cannon' :
+    ['krishnadevaraya','charles5','bayinnaung','gustav','sobieski'].includes(book) && weapon==='fieldGun' ? 'cannon' :
     book==='guanyu' && u.officer==='guanyu' && weapon==='horse' ? 'slash' :
     book==='alexander' && u.corps==='javelin' ? 'thrust' : effects[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect,

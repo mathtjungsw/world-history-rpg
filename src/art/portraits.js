@@ -14,7 +14,7 @@ import { JOSEON } from './portraits-joseon.js';
 import { MONGOL } from './portraits-mongol.js';
 import { ROME } from './portraits-rome.js';
 import { JEANNE } from './portraits-jeanne.js';
-import { NOBUNAGA } from './portraits-nobunaga.js';
+import { NOBUNAGA, k as fieldKabuto, lace as lacedArmor, chon as topHair, kamishimo as formalDress } from './portraits-nobunaga.js';
 import { WANGGEON, brush } from './portraits-wanggeon.js';
 import { WASHINGTON } from './portraits-washington.js';
 import { WELLINGTON } from './portraits-wellington.js';
@@ -48,8 +48,9 @@ import { SUNDIATA } from './portraits-sundiata.js';
 import { PACHACUTI, bob as looseHair } from './portraits-pachacuti.js';
 import { ITZCOATL } from './portraits-itzcoatl.js';
 import { BAIBARS } from './portraits-baibars.js';
-import { GUSTAV } from './portraits-gustav.js';
+import { GUSTAV, lobster as potHelm, doublet as officerCoat, cap as fieldCap, steel as breastplate, baton as staff, rapier } from './portraits-gustav.js';
 import { SOBIESKI } from './portraits-sobieski.js';
+import { jacket as fieldJacket, topknot as monKnot, wrapped as monCap, leafBook as leafPages, ankus as hookBN, paddle as oarBN } from './portraits-jayavarman.js';
 import { BAYINNAUNG } from './portraits-bayinnaung.js';
 import { ISMAIL } from './portraits-ismail.js';
 import { SHERSHAH } from './portraits-shershah.js';
@@ -989,12 +990,35 @@ const originalFaces={
 function reliefGear(book,name,i){
   const base={baiqi:INK.qinguo,nurhaci:INK.manju,huoqubing:INK.han,qijiguang:INK.daming,liuyu:INK.beifu,
     guoziyi:INK.tang,yangsu:INK.sui,liyuanhao:INK.tangut,xiuge:INK.khitan,aguda:INK.wanyan,
-    surena:INK.parthia,abumuslim:INK.abbasid,krishnadevaraya:INK.vijaya,itzcoatl:INK.mexica,charles5:INK.kaiser}[book];
+    surena:INK.parthia,abumuslim:INK.abbasid,krishnadevaraya:INK.vijaya,itzcoatl:INK.mexica,charles5:INK.kaiser,
+    baibars:INK.bahri,gustav:INK.vasa,sobieski:INK.rzecz,bayinnaung:INK.taungoo,ieyasu:INK.tokugawa}[book];
   const cloth=[base,INK.night,INK.leather,INK.jujube,INK.water][i%5];
   const trim=[INK.bronze,INK.silver,INK.rome][i%3];
   const steel=i%2?INK.iron:INK.steel;
   const mounted=/기병|기마|기수/.test(name);
   const advisor=/참모|서기|군정관|막료|서리|사신/.test(name);
+  if(book==='baibars'){
+    const civil=advisor||/의관|담당관/.test(name);
+    return {wear:civil?reliefCaftan(cloth,trim):lamellae(steel,base),
+      hat:civil?reliefTurban({cloth,peak:base}):spangen({metal:steel,band:cloth}),
+      over:/의관/.test(name)?herbs:civil?scroll:mounted?reins:portraitBow};
+  }
+  if(book==='gustav'||book==='sobieski'){
+    const civil=advisor||/의관|군목/.test(name);
+    return {skin:i%2?INK.pale:INK.skin,wear:civil?officerCoat(cloth,trim):breastplate(steel,base),
+      hat:civil||i%4===0?fieldCap(cloth):potHelm(steel,trim,mounted?cloth:null),
+      over:/의관/.test(name)?herbs:civil?scroll:mounted?reins:i%2?staff:rapier};
+  }
+  if(book==='bayinnaung'){
+    if(/포르투갈|용병/.test(name))return {wear:breastplate(steel,base),hat:reliefMorion(steel,cloth),over:rapier};
+    return {skin:i%3?INK.tan:INK.umber,wear:advisor?fieldJacket(base,trim):reliefQuilt(cloth,trim),
+      hat:i%2?monKnot(INK.hair,trim):monCap(cloth,trim),
+      over:advisor?leafPages:/코끼리/.test(name)?hookBN:/수군|물길/.test(name)?oarBN:longSword};
+  }
+  if(book==='ieyasu'){
+    return {skin:INK.skin,wear:advisor?formalDress(base):lacedArmor(steel),
+      hat:advisor?p=>topHair(p):fieldKabuto(steel,undefined,cloth),over:advisor?campaignMap:mounted?reins:longSword};
+  }
   if(book==='surena'){
     const guide=/길잡이|전령/.test(name);
     return {wear:guide?reliefCaftan(cloth,trim):lamellae(steel,base),
@@ -1086,7 +1110,7 @@ for (const {id,book,side,name} of relief) {
   const face={frame:[18+i%5,72+i%4,10+i%6],open:3+i%3,brow:.35+(i%9)*.1,nose:10+i%5};
   const scholar = name.endsWith('참모') || id==='ashurbanipalRelief_adadShum';
   const metal = side === 'pompey' ? INK.bronze : INK.steel;
-  if(['baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda','surena','abumuslim','krishnadevaraya','itzcoatl','charles5'].includes(book)){
+  if(['baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu'].includes(book)){
     ALL[id]=campaignPerson({...face,skin:[INK.tan,INK.skin,INK.pale][i%3],thick:2+i%3,
       mouth:i%4===1?'smile':'calm',lip:1+i%5,chin:i%3===1?4+i%7:null,beard:i%3===2?3+i%6:null,
       ...reliefGear(book,name,i)});

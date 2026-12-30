@@ -1,3 +1,4 @@
+import { thirtyEighthStories } from './group38.js';
 import { thirtySeventhStories } from './group37.js';
 import { thirtySixthStories } from './group36.js';
 import { thirtyFifthStories } from './group35.js';
@@ -188,6 +189,6 @@ export const storyInquiries = {
   ...twentyFifthStories,
   ...twentySixthStories,
   ...twentyEighthStories,
-  ...twentyNinthStories,...thirtiethStories,...thirtyFirstStories,...thirtyThirdStories,...thirtyFourthStories,...thirtyFifthStories,...thirtySixthStories,...thirtySeventhStories,
+  ...twentyNinthStories,...thirtiethStories,...thirtyFirstStories,...thirtyThirdStories,...thirtyFourthStories,...thirtyFifthStories,...thirtySixthStories,...thirtySeventhStories,...thirtyEighthStories,
   ...twentySeventhStories,
 };

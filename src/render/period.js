@@ -75,6 +75,11 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='baibars' ? (side==='ilkhan'?'genghis':side==='cairo'?'baibars':'richard') :
+    book==='bayinnaung' ? (side==='ayutthaya'?'naresuan':'bayinnaung') :
+    book==='ieyasu' ? ({oda:'nobunaga',toyotomi:'hashiba',takeda:'shingen'}[side]??'ieyasu') :
+    book==='gustav' ? (side==='rzecz'?'sobieski':side==='tercio'?'charles5':'gustav') :
+    book==='sobieski' ? (side==='vasa'?'gustav':side==='krym'?'uzunAq':'sobieski') :
     book==='surena' ? (side==='rome'?'caesar':'surena') :
     book==='abumuslim' ? (side==='sogd'?'abumuslim':'khalid') :
     book==='krishnadevaraya' ? (side==='bijapur'?'babur':'krishnadevaraya') :
@@ -313,6 +318,35 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu')dress='bronze';
+  // 38묶음. 갑옷과 쓰개는 지역과 병종을 나타내는 표본이며 개인 유물의 복원은 아니다.
+  if(book==='baibars'){
+    const horse=r.type==='cavalry';
+    dress=horse?'mail':'quilt';hat=ally||side==='cairo'?'wrap':horse?'visor':'brim';
+    if(side==='ilkhan'){dress=horse?'scale':'leather';hat=horse?'cone':'cap';}
+    if(weapon==='catapult'){dress='cloth';hat=ally?'wrap':'cap';}
+  }
+  if(book==='bayinnaung'){
+    dress=r.type==='elephant'||r.type==='cavalry'?'quilt':'cloth';
+    hat=ally?'band':side==='ayutthaya'?'cone':'cap';
+    if(weapon==='musket'||weapon==='fieldGun')hat=ally?'brim':'band';
+  }
+  if(book==='ieyasu'){
+    dress=general||r.type==='cavalry'||r.type==='spear'?'scale':'quilt';
+    hat=general||r.type==='cavalry'?'cone':'brim';
+    if(side==='ikko'||side==='bandit'){dress='cloth';hat=side==='ikko'?'wrap':'band';}
+  }
+  if(book==='gustav'){
+    dress=r.type==='spear'||r.type==='cavalry'?'plate':'cloth';
+    hat=ally?'brim':r.type==='cavalry'?'visor':'cap';
+    if(side==='rzecz'||side==='muscovy'){dress=r.type==='cavalry'?'mail':'cloth';hat=r.type==='cavalry'?'cone':'cap';}
+    if(r.type==='horsearcher'){dress='leather';hat='cap';}
+  }
+  if(book==='sobieski'){
+    dress=r.type==='cavalry'?'plate':'cloth';hat=r.type==='cavalry'?'cone':'cap';
+    if(side==='vasa')hat='brim';
+    if(side==='krym'||side==='kozak'){dress=r.type==='cavalry'?'mail':'cloth';hat='cap';}
+    if(side==='osman'){dress=r.type==='cavalry'?'mail':'cloth';hat='wrap';}
+  }
   // 기병의 갑옷과 궁기병을 나눈다. https://www.iranicaonline.org/articles/asb-pre-islamic-iran/
   if(book==='surena'){
     const heavy=r.type==='cavalry';

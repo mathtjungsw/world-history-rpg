@@ -154,6 +154,84 @@ export const BAIBARS = {
     p.paint(ellipse(13, 86, 5, 2), INK.adobe, { tone: 0.8 }).paint(ellipse(13, 85.4, 4, 1.3), L, { tone: -0.6 });
     return p;
   },
+  // 파리스쿠르의 소식. 뒤의 투란샤 피살 장면과 구분해 강가에서 소식을 듣는 병사들을 그린다.
+  bbRansom() {
+    const p = dusk();
+    sun(p, 73, 26, 7);
+    ridge(p, INK.far, 40, 5, 4, 0.2);
+    for (const [x,y,s] of [[6,43,.8],[14,43,.5],[43,42,.35],[87,42,.6]]) palm(p,x,y,s,-.3);
+    pavilion(p, 24, 42, .55, INK.cairo);
+    waves(p, S, 43, -.3);
+    glitter(p, 73, 44);
+    galley(p, 60, 52, .55, {ink:INK.frank, sail:true});
+    mud(p, 66, .2);
+    tents(p, [[7,70,.7],[93,73,.8]], O);
+    lancer(p, 77, 74, .92, O, K, {lance:true});
+    // 1250년의 두 젊은 맘루크. 아직 왕의 흰 터번을 쓰지 않는다.
+    bb(p, 25, 87, 1.52, {hat:'cap',look:.75,right:[8,-13]});
+    mamluk(p, 51, 90, 1.48, INK.cairo, {look:-.85,left:[-8,-12]});
+    paper(p, 37, 67, 7, 9);
+    return p;
+  },
+  bbOuterWall() {
+    const p = daylight();
+    // 외벽에 매듭지은 고삐가 사다리를 대신한다.
+    p.paint(flat(0,0,96,71), D, {tone:-.6,detail:(x,y)=>
+      y%9<.58 || (x+Math.floor(y/9)*9)%19<.62 ? -1.9 : cloud(x,y,9,3)-.5});
+    mud(p, 71, .2);
+    for (const x of [23,63,84]) {
+      for (let i=0;i<4;i++) {
+        const y=15+i*15;
+        p.paint(limb(x+2,y-2,.64,x-1,y+1,1.06),I,{tone:.35});
+        p.paint(curve([[x-1,y],[x-3,y+6],[x+2,y+14],[x+4,y+7],[x,y+1],[x+2,y+8],[x+1,y+11],[x-1,y+7]]),L,{tone:.3});
+      }
+    }
+    mamluk(p, 63, 50, 1.12, O, {back:true,right:[4,-30],left:[-3,-21]});
+    mamluk(p, 84, 71, .98, INK.cairo, {back:true,right:[3,-29]});
+    mamluk(p, 23, 84, 1.34, O, {back:true,left:[-2,-28],right:[6,-19]});
+    bb(p, 43, 92, 1.44, {look:-.8,left:[-9,-20]});
+    return p;
+  },
+  bbCoastWatch() {
+    const p = seaView(false, 43);
+    galley(p, 30, 50, .56, {ink:INK.frank});
+    field(p, 59, INK.bamboo, .1);
+    castle(p, 77, 61, 1.28, -.3);
+    banner(p, 77, 25, 9, R, .7);
+    woods(p, [[5,68,.8],[19,64,.48],[93,78,.7]], .3);
+    lancer(p, 31, 80, 1.08, O, X, {lance:true});
+    riding(p, 60, 90, 1.44);
+    return p;
+  },
+  bbAkkarCamp() {
+    const p = dusk();
+    ridge(p, INK.rock, 51, 19, 4, -.65);
+    p.paint(curve([[29,56],[41,48],[49,40],[83,38],[101,46],[101,58]]), INK.rock,
+      {tone:-.45,detail:(x,y)=>2*(cloud(x*.6,y,4,5)-.45)});
+    castle(p, 70, 44, .87, -.3);
+    field(p, 52, INK.bamboo, -.5);
+    tents(p, [[11,58,.7],[34,57,.58],[87,58,.6]], O);
+    pavilion(p, 30, 73, 1.44, INK.cairo, -.45);
+    // 돌이 날아와 무너진 지줏대와 밀려난 서류.
+    p.paint(limb(10,64,1,48,83,1.35), L, {tone:.4});
+    paper(p, 32, 79, 8, 6);
+    paper(p, 20, 75, 7, 6);
+    p.paint(ellipse(39,76,5.5,5), M, {tone:-.4});
+    mamluk(p, 57, 79, 1.17, O, {sit:true,look:-.9,left:[-7,-5]});
+    bb(p, 76, 89, 1.5, {look:-.8,pose:'fold'});
+    return p;
+  },
+  bbOrchardRoad() {
+    const p = daylight();
+    ridge(p, A, 41, 9, 4, 0);
+    castle(p, 56, 46, .68, .2);
+    field(p, 46, INK.grass, .1);
+    p.paint(shape([[51,45],[58,45],[34,62],[77,96],[25,96],[23,65]]),D,{tone:.55,edge:false});
+    woods(p, [[13,49,.58],[25,53,.64],[91,57,.81],[72,60,.71],[8,75,1.1],[91,82,1.12]], .2);
+    lancer(p, 36, 64, .63, O, L, {lance:true});
+    riding(p, 58, 84, 1.34);
+    return p;
+  },
   // 강가의 불타는 나무 탑
   bbTower() {
     const p = dusk();

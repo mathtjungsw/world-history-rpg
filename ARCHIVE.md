@@ -13,6 +13,15 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4단계 68~72편에서 보존한 12전
+
+[38묶음](docs/history-group38.md)에서 본편의 같은 ID로 당시 기록을 읽고, 완독 후 전투 골라 하기에서 예전 전장을 재현한다. 진행 중인 구판 전투는 그 전장으로 돌아간다.
+
+- [바이바르스](docs/baibars.md) · 파리스쿠르와 바이산에서 특정 지휘를 맡았는지 따로 확인하기 어렵다. `fariskur`, `baysan`
+- [얀 소비에스키](docs/sobieski.md) · 트렘보블라 수비군과 빈 구원 좌익, 에스테르곰에서 왕이 내린 공격 결정과 폴란드군의 불참를 구분했다. `trembowla`, `nussdorf`, `esztergom`
+- [바인나웅](docs/bayinnaung.md) · 군주가 파견한 군사, 별도 지휘를 확인하기 어려운 전투, 포위와 항복을 재구성한 장면이다. `peguRiver`, `taungoo`, `lowTide`, `phitsanulok`, `warBoats`
+- [이에야스](docs/ieyasu.md) · 다카텐진 수비대의 최후와 이가 귀환을 직접 맞서는 전투로 구성한 두 곳이다. `siege`, `iga`
+
 ## 4단계 63~67편에서 보존한 19전
 
 [37묶음](docs/history-group37.md)에서 아래 전투의 ID는 본편의 이야기에서 이어진다. 이미 출전한 저장은 이전 전장으로 복원하고 완독 뒤에는 재현으로 다시 열 수 있다.

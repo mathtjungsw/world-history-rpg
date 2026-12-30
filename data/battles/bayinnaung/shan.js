@@ -69,7 +69,7 @@ export const snowPass = fight('눈 덮인 고개', 'shan', `
   size: [6, 8], spots: [[4, 9], [7, 9], [4, 8], [5, 8], [6, 8], [7, 8], [8, 8]], choose: EMPIRE, theme: 'snow',
   win: 'mogaungBN monyinBN',
   turns: [
-    [1, [], F(null, '모가웅과 모닌의 성주는 성을 버리고 눈 덮인 산으로 달아났다. 더운 평야에서 온 군사들은 난생처음 눈을 밟았다.'), X('minsawBN', '형님, 하늘에서 소금이 내립니다. 그런데 짜지가 않습니다.')],
+    [1, [], F(null, '모가웅과 모닌의 성주는 성을 버리고 눈 덮인 산으로 달아났다. 더운 평야에서 온 추격대가 낯선 눈길을 밟았다.'), X('minsawBN', '형님, 하늘에서 소금이 내립니다. 그런데 짜지가 않습니다.')],
     [3, [come('cavalry-1', 'horsearcher-1', 'infantry-2')], X('mogaungBN', '저 맨발들이 여기까지 따라왔다고? 내일이면 발가락이 도망칠 거다.')],
     [6, [weaken(0.84, 'mogaungBN', 'monyinBN'), startle('shan')], F(null, '두 성주는 마침내 내려와 왕들의 왕에게 충성을 맹세했다.')],
   ],

@@ -17,8 +17,8 @@ function* groups(list, size, at=0) {
   }
 }
 
-test('이에야스 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.equal(fights.length,13);
+test('이에야스 편의 모든 기본 편성과 초빙 표본의 출전 자리', () => {
+  assert.equal(fights.length,19);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -29,7 +29,9 @@ test('이에야스 편의 모든 기본 편성과 다른 열전 주인공의 출
       assert.deepEqual(pickedIn(battle,officers,state),picked);
     }
     const data = withGuests(battle,officers,owned);
-    for (const guest of data.muster.choose.filter(p=>p.guest)) for (let i=0;i<max;i++) {
+    // 전체 초빙 조합은 check-books --lineups에서 시드별로 표본을 뽑는다.
+    const guest=data.muster.choose.find(p=>p.guest);
+    for (let i=0;i<max;i++) {
       const chosen = pool.slice(0,max);
       chosen[i]=guest.officer;
       createBattle(data,officers,owned,chosen);
@@ -39,13 +41,15 @@ test('이에야스 편의 모든 기본 편성과 다른 열전 주인공의 출
 
 test('이에야스의 귀환·탈출과 엔딩 및 전용 장면', () => {
   const records = {};
-  for (const {id,battle} of fights) {
+  const escape=book.exercises.find(s=>s.id==='iga');
+  assert.ok(escape?.battle);
+  for (const {id,battle} of [...fights,escape]) {
     if (['otaka','retreat','iga'].includes(id)) {
       assert.equal(battle.win[0].type,'reach');
       assert.equal(battle.win[0].unit,'ieyasu');
       assert.ok(battle.win[0].cells.length>=2);
     }
-    records[id] = {turns:5,bonus:[]};
+    if(id!=='iga')records[id] = {turns:5,bonus:[]};
   }
   assert.equal(catchUp({step:'end',records},book.steps).step,'end');
   for (const name of ['ieChild','ieRice','ieDesk','ieLamp','ieCamp']) {

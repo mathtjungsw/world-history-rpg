@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) · [25묶음](history-group25.md) · [26묶음](history-group26.md) · [27묶음](history-group27.md) · [28묶음](history-group28.md) · [29묶음](history-group29.md) · [30묶음](history-group30.md) · [31묶음](history-group31.md) · [33묶음](history-group33.md) · [34묶음](history-group34.md) · [35묶음](history-group35.md) · [36묶음](history-group36.md) · [37묶음](history-group37.md) 총 177편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~31묶음과 33~37묶음을 마쳤다. 다음은 38묶음 68~72편 바이바르스·구스타브 아돌프·얀 소비에스키·바인나웅·도쿠가와 이에야스다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) · [25묶음](history-group25.md) · [26묶음](history-group26.md) · [27묶음](history-group27.md) · [28묶음](history-group28.md) · [29묶음](history-group29.md) · [30묶음](history-group30.md) · [31묶음](history-group31.md) · [33묶음](history-group33.md) · [34묶음](history-group34.md) · [35묶음](history-group35.md) · [36묶음](history-group36.md) · [37묶음](history-group37.md) · [38묶음](history-group38.md) 총 182편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~31묶음과 33~38묶음을 마쳤다. 기준 182편의 개별 검수를 마쳤다. 다음은 5단계 세계사 전체 연결(H11·H15·H16·H19·H20)이다. 183편 이후의 신규 열전은 별도로 검수한다.
 
 ## 133~182편
 
@@ -254,8 +254,8 @@
 |37|65|크리슈나데바라야|18|완료|완료|완료|완료|[사건표](krishnadevaraya.md) · [적용·검증](history-group37.md)|
 |37|66|이츠코아틀|17|완료|완료|완료|완료|[사건표](itzcoatl.md) · [적용·검증](history-group37.md) · [H12 장비](history-h12-america-nile.md)|
 |37|67|카를 5세|19|완료|완료|완료|완료|[사건표](charles5.md) · [적용·검증](history-group37.md)|
-|38|68|바이바르스|19|대기|대기|대기|대기||
-|38|69|구스타브 아돌프|21|대기|대기|대기|대기||
-|38|70|얀 소비에스키|27|대기|대기|대기|대기||
-|38|71|바인나웅|29|대기|대기|대기|대기||
-|38|72|도쿠가와 이에야스|13|대기|대기|대기|대기||
+|38|68|바이바르스|22|완료|완료|완료|완료|[사건표](baibars.md) · [적용·검증](history-group38.md)|
+|38|69|구스타브 아돌프|32|완료|완료|완료|완료|[사건표](gustav.md) · [적용·검증](history-group38.md)|
+|38|70|얀 소비에스키|52|완료|완료|완료|완료|[사건표](sobieski.md) · [적용·검증](history-group38.md)|
+|38|71|바인나웅|30|완료|완료|완료|완료|[사건표](bayinnaung.md) · [적용·검증](history-group38.md)|
+|38|72|도쿠가와 이에야스|19|완료|완료|완료|완료|[사건표](ieyasu.md) · [적용·검증](history-group38.md)|

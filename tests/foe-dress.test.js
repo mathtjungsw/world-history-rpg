@@ -29,6 +29,26 @@ test('아홉 편과 하이메 1세 편, 다비트 4세 편의 모든 전투에�
   }
 });
 
+test('38묶음은 맘루크와 기사단, 동남아 전투 코끼리, 일본 철포대, 스웨덴과 폴란드 전선의 차림을 구별한다',()=>{
+  function look(book,side,type,own=false){
+    const kit=equipment(book,'',{side,type},own);
+    return clothing(book,side,{type,id:type},own,false,kit);
+  }
+  assert.equal(look('baibars','bahri','cavalry',true).hat,'wrap');
+  assert.equal(look('baibars','templar','cavalry').hat,'visor');
+  assert.equal(look('baibars','ilkhan','horsearcher').dress,'leather');
+  assert.equal(look('bayinnaung','taungoo','elephant',true).hat,'band');
+  assert.equal(look('bayinnaung','ayutthaya','elephant').hat,'cone');
+  assert.equal(look('ieyasu','tokugawa','cavalry',true).dress,'scale');
+  assert.equal(look('ieyasu','oda','musket').hat,'brim');
+  assert.equal(look('ieyasu','ikko','infantry').hat,'wrap');
+  assert.equal(look('gustav','vasa','musket',true).dress,'cloth');
+  assert.equal(look('gustav','tercio','cavalry').dress,'plate');
+  assert.equal(look('sobieski','rzecz','cavalry',true).dress,'plate');
+  assert.equal(look('sobieski','osman','cavalry').hat,'wrap');
+  assert.equal(look('sobieski','vasa','musket').hat,'brim');
+});
+
 test('37묶음은 철갑기병과 궁기병, 호라산군과 시리아군, 데칸과 북아프리카의 차림을 구별한다',()=>{
   function look(book,side,type,own,step=''){
     const kit=equipment(book,step,{side,type},own);

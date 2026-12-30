@@ -47,12 +47,12 @@ export const bends = fight('굽은 길의 란상군', 'lanxang', `
   turns: [
     [1, [], M(null, '란상의 왕 세타티랏이 아유타야를 구하러 왔다. 바인나웅은 붙잡은 오야 람의 이름으로 “버마군은 지쳤으니 서둘러 오라”는 편지를 쓰게 하고, 굽은 길에 아바 왕을 숨겼다.'), G('곧은 길에서는 많은 쪽이 이긴다. 굽은 길에서는 먼저 온 쪽이 이긴다.')],
     [3, [come('elephant-1', 'elephant-2', 'elephant-3', 'cavalry-1')], X('setthaBN', '오야 람의 글씨가 맞다. 그런데 이 사람이 언제부터 나를 형제라고 불렀지?')],
-    [5, [weaken(0.84, 'lagunBN', 'elephant-1', 'elephant-2'), startle('lanxang')], M(null, '아바 왕의 군사가 길 양쪽에서 일어나 란상군의 허리를 끊었다. 바인나웅은 지름길로 달려가 앞을 막았다.')],
+    [5, [weaken(0.84, 'lagunBN', 'elephant-1', 'elephant-2'), startle('lanxang')], M(null, '아바 왕의 군사가 길 양쪽에서 일어나 란상군의 허리를 끊었다. 뒤에서 총성을 들은 바인나웅이 지름길로 달려와 추격에 나섰다.')],
     [7, [weaken(0.86, 'setthaBN')], X('minsawBN', '형님, 저쪽 대숲으로 달아납니다!')],
   ],
 });
 
-// 1569년 8월 30일. 밤에 열린 문
+// 1569년 8월. 밤에 열린 문
 export const openGate = fight('밤에 열린 문', 'ayutthaya', `
   .ccccccccccc.
   .c...c.c...c.
@@ -70,7 +70,7 @@ export const openGate = fight('밤에 열린 문', 'ayutthaya', `
   size: [7, 9], spots: [[4, 8], [7, 8], [8, 8], [5, 9], [6, 9], [7, 9], [4, 9]], choose: LAST, theme: 'night',
   win: 'mahinBN',
   turns: [
-    [1, [], M(null, '볼모로 잡혀 있던 아욱뱌 셋키는 사슬을 찬 채 성 앞으로 달아나는 척했다. 반갑게 맞은 마힌은 그에게 성벽을 맡겼다. 1569년 8월 30일 밤, 그가 문을 열었다.'), X('setkiBN', '문은 열었소. 이제 내 이름은 양쪽 책에 다 나쁘게 적히겠군.')],
+    [1, [], M(null, '볼모로 잡혀 있던 아욱뱌 셋키는 사슬을 찬 채 성 앞으로 달아나는 척했다. 반갑게 맞은 마힌은 그에게 성벽을 맡겼다. 1569년 8월 어느 밤, 그가 문을 열었다.'), X('setkiBN', '문은 열었소. 이제 내 이름은 양쪽 책에 다 나쁘게 적히겠군.')],
     [3, [come('spear-2', 'spear-3', 'infantry-2')], X('mahinBN', '문지기는 어디 갔느냐? 누가 문을… 셋키, 그대였나?')],
     [5, [], X('thammaBN', '처남, 칼을 내려놓게. 이 도시는 내가 불타지 않게 하겠네.')],
     [7, [weaken(0.84, 'mahinBN', 'yothaBN'), startle('ayutthaya')], M(null, '열 달을 버틴 아유타야가 하룻밤에 떨어졌다. 하비는 그 밤이 아니었다면 곧 온 홍수 때문에 끝내 떨어지지 않았으리라고 적었다.')],
@@ -118,8 +118,8 @@ export const lastSnow = fight('예순에 오른 눈 산', 'shan', `
   size: [6, 8], spots: [[4, 8], [7, 8], [8, 8], [5, 9], [6, 9], [7, 9], [4, 9]], choose: LAST, theme: 'snow', build: 'timber',
   win: 'mogaungBN mohnyinBN',
   turns: [
-    [1, [], H(null, '모가웅과 모닌은 잠잠하다가도 다시 일어섰다. 1575년, 예순이 된 바인나웅은 또 한 번 북쪽의 눈 산으로 올라갔다.'), X('nandaBN', '아버지, 이번에는 제가 앞에 서겠습니다. 아버지는 뒤에서…'), G('뒤에서는 눈이 더 많이 보일 뿐이다. 같이 가자.')],
+    [1, [], H(null, '모가웅과 모닌은 잠잠하다가도 다시 일어섰다. 1575년, 예순을 앞둔 바인나웅은 다시 북쪽으로 군대를 이끌었다.'), X('nandaBN', '아버지, 이번에는 제가 앞에 서겠습니다. 아버지는 뒤에서…'), G('뒤에서는 눈이 더 많이 보일 뿐이다. 같이 가자.')],
     [3, [come('cavalry-1', 'cavalry-2', 'horsearcher-1', 'spear-2')], X('mohnyinBN', '늙은 사자가 산에 또 올라왔구나. 이 산은 늙지 않는다!')],
-    [6, [weaken(0.84, 'mogaungBN', 'mohnyinBN'), startle('shan')], H(null, '모닌의 성주는 쓰러지고 모가웅의 성주는 눈 속으로 달아났다. 굶주린 그는 이듬해 붙잡혀 내려왔다.')],
+    [6, [weaken(0.84, 'mogaungBN', 'mohnyinBN'), startle('shan')], H(null, '모닌의 성주는 쓰러지고 모가웅의 성주는 눈 속으로 달아났다. 왕세자가 추격에 나섰다.')],
   ],
 });

@@ -1,3 +1,4 @@
+import { thirtyEighthInquiries } from '../data/history/group38.js';
 import { thirtySeventhInquiries } from '../data/history/group37.js';
 import { thirtySixthInquiries } from '../data/history/group36.js';
 import { thirtyFifthInquiries } from '../data/history/group35.js';
@@ -84,7 +85,7 @@ export const battleInquiries = {
   ...twentyFifthInquiries,
   ...twentySixthInquiries,
   ...twentyEighthInquiries,
-  ...twentyNinthInquiries,...thirtiethInquiries,...thirtyFirstInquiries,...thirtyThirdInquiries,...thirtyFourthInquiries,...thirtyFifthInquiries,...thirtySixthInquiries,...thirtySeventhInquiries,
+  ...twentyNinthInquiries,...thirtiethInquiries,...thirtyFirstInquiries,...thirtyThirdInquiries,...thirtyFourthInquiries,...thirtyFifthInquiries,...thirtySixthInquiries,...thirtySeventhInquiries,...thirtyEighthInquiries,
   ...twentySeventhInquiries,
 };
 

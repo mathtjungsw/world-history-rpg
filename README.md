@@ -1,6 +1,8 @@
 # 세계사 열전
 
-[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [63~67편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group37/) · [37묶음 역사 검수](docs/history-group37.md)
+[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [68~72편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group38/) · [38묶음 역사 검수](docs/history-group38.md)
+
+[63~67편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group37/) · [37묶음 역사 검수](docs/history-group37.md)
 
 [58~62편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group36/) · [36묶음 역사 검수](docs/history-group36.md)
 
@@ -239,7 +241,7 @@
 
 ## 제72편 도쿠가와 이에야스
 
-열전 선택에서 ‘이에야스’를 검색한다. 16장면과 13전으로 구성했고, 마지막 장면을 마치면 내 장수로 얻는다. [제작 자료와 역사적 배경](docs/ieyasu.md)에서 기록과 각색 범위를 확인할 수 있다.
+열전 선택에서 ‘이에야스’를 검색한다. 이야기 28장과 본편 19전으로 구성했고, 마지막 장면을 마치면 내 장수로 얻는다. [제작 자료와 역사적 배경](docs/ieyasu.md)에서 기록과 각색 범위를 확인할 수 있다.
 
 ## 전투 사이 이야기
 
