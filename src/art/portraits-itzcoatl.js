@@ -253,3 +253,5 @@ export const ITZCOATL = {
   ravineTlaIz: person({ skin: U, frame: [23, 74, 14], brow: 1.8, open: 4, thick: 4, mouth: 'frown', nose: 13, wear: cotton(), hat: both(cottonHat({ inks: [R, R] }), stripes(null)), over: pike }),
   cottonTlaIz: person({ skin: T, frame: [20, 73, 11], brow: 1, open: 5, thick: 3, mouth: 'smile', nose: 12, wear: tilma(W, null), hat: cottonHat({ inks: [F] }), over: bow }),
 };
+
+export { cotton, cottonHat, knot, tilma, buckler, bow, blade };

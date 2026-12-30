@@ -1,3 +1,4 @@
+import { thirtySeventhEvents } from './group37.js';
 import { thirtySixthEvents } from './group36.js';
 import { thirtyFifthEvents } from './group35.js';
 import { thirtyFourthEvents } from './group34.js';
@@ -2975,8 +2976,8 @@ const staging = {
 };
 
 // 실제 생년과 해당 사건의 연도를 함께 아는 장면에서만 연령대별 초상을 고른다.
-const birthYears={guoziyi:697,liyuanhao:1003,aguda:1068,yangsu:544,xiuge:943,baiqi:-326,nurhaci:1559,huoqubing:-140,qijiguang:1528,liuyu:363,jayavarman:1125,shapur:206,yuefei:1103,suvorov:1730,charlemagne:742,zhuyuanzhang:1328,sundiata:1217,pachacuti:1418,ashurbanipal:-685,timur:1336,tranhungdao:1228,babur:1483,hashiba:1537,nelson:1758,eulji:562,ganggamchan:948,bolivar:1783,suleiman:1494,belisarius:500,hanxin:-231,gwanggaeto:374,gimyusin:595,gyebaek:615,scipio:-236,gyeonhwon:867,vercingetorix:-82,guanyu:162,zhugeliang:181,nobunaga:1534,washington:1732,liubei:161,wellington:1769,richard:1157};
-for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents,...thirtyFirstEvents,...thirtyThirdEvents,...thirtyFourthEvents,...thirtyFifthEvents,...thirtySixthEvents})){
+const birthYears={surena:-82,abumuslim:718,krishnadevaraya:1471,itzcoatl:1380,charles5:1500,guoziyi:697,liyuanhao:1003,aguda:1068,yangsu:544,xiuge:943,baiqi:-326,nurhaci:1559,huoqubing:-140,qijiguang:1528,liuyu:363,jayavarman:1125,shapur:206,yuefei:1103,suvorov:1730,charlemagne:742,zhuyuanzhang:1328,sundiata:1217,pachacuti:1418,ashurbanipal:-685,timur:1336,tranhungdao:1228,babur:1483,hashiba:1537,nelson:1758,eulji:562,ganggamchan:948,bolivar:1783,suleiman:1494,belisarius:500,hanxin:-231,gwanggaeto:374,gimyusin:595,gyebaek:615,scipio:-236,gyeonhwon:867,vercingetorix:-82,guanyu:162,zhugeliang:181,nobunaga:1534,washington:1732,liubei:161,wellington:1769,richard:1157};
+for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents,...thirtyFirstEvents,...thirtyThirdEvents,...thirtyFourthEvents,...thirtyFifthEvents,...thirtySixthEvents,...thirtySeventhEvents})){
   const poses=staging[book]??={};
   for(const [id,[year]] of Object.entries(entries)){
     if(!year)continue;

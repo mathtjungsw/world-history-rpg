@@ -6,7 +6,7 @@ import { firstRiders, mervWall, nasrCamp, nightChase, tusanVillage } from './bat
 import { oxusCrossing, sogdRoad } from './battles/abumuslim/oxus.js';
 import { bareHorses, emptyCamp, lastCamp, platformMonths, strippedWing, theReturn } from './battles/abumuslim/nisibin.js';
 
-// 아부 무슬림 편의 순서. 타바리가 적은 차례를 따른다. 아부 무슬림이 직접 이끌었거나 제 진영에서 지휘한 싸움만 전투로 담는다.
+// 아부 무슬림 편의 순서. 타바리가 적은 차례를 따른다. 자세한 참전 판단은 docs/abumuslim.md 참조. 가상 교전과 파견은 보관 목록에서 이야기와 재현으로 분리한다.
 export const steps = [
   { id: 'saddleBoy', name: '쿠파의 마구장이', lines: saddleBoy },
   { id: 'greatRock', name: '온 땅의 바위', lines: greatRock },

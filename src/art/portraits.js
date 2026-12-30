@@ -970,7 +970,12 @@ for (const [hero,n,existing] of laterFaces) {
   }
 }
 import { close as cropHair, sash as khmerSash, jacket as khmerJacket, topknot as khmerKnot } from './portraits-jayavarman.js';
-import { both, kulah, lamellae, spangen } from './portraits-belisarius.js';
+import { both, kulah, lamellae, spangen, caftan as reliefCaftan } from './portraits-belisarius.js';
+import { wound as reliefTurban } from './portraits-timur.js';
+import { quilted as reliefQuilt } from './portraits-chandragupta.js';
+import { kullayi, padded as reliefPadded, letterVj } from './portraits-krishnadevaraya.js';
+import { cotton as cottonIz, cottonHat, knot as knotIz, tilma, buckler as bucklerIz, bow as bowIz, blade as bladeIz } from './portraits-itzcoatl.js';
+import { cuirass as reliefCuirass, beret as reliefBeret, morion as reliefMorion } from './portraits-suleiman.js';
 
 // 33묶음까지의 얼굴 번호는 유지한다. 앞에 새 열전을 넣어도 다른 편의 장수가 바뀌지 않게 편별로 센다.
 const originalFaces={
@@ -982,12 +987,43 @@ const originalFaces={
 // 대역도 소속 열전의 옷과 장비를 유지한다. 도감에서 같은 배경을 씌워도 역할을 알아볼 수 있게 한다.
 function reliefGear(book,name,i){
   const base={baiqi:INK.qinguo,nurhaci:INK.manju,huoqubing:INK.han,qijiguang:INK.daming,liuyu:INK.beifu,
-    guoziyi:INK.tang,yangsu:INK.sui,liyuanhao:INK.tangut,xiuge:INK.khitan,aguda:INK.wanyan}[book];
+    guoziyi:INK.tang,yangsu:INK.sui,liyuanhao:INK.tangut,xiuge:INK.khitan,aguda:INK.wanyan,
+    surena:INK.parthia,abumuslim:INK.abbasid,krishnadevaraya:INK.vijaya,itzcoatl:INK.mexica,charles5:INK.kaiser}[book];
   const cloth=[base,INK.night,INK.leather,INK.jujube,INK.water][i%5];
   const trim=[INK.bronze,INK.silver,INK.rome][i%3];
   const steel=i%2?INK.iron:INK.steel;
   const mounted=/기병|기마|기수/.test(name);
   const advisor=/참모|서기|군정관|막료|서리|사신/.test(name);
+  if(book==='surena'){
+    const guide=/길잡이|전령/.test(name);
+    return {wear:guide?reliefCaftan(cloth,trim):lamellae(steel,base),
+      hat:guide?kulah({cloth,band:trim}):spangen({metal:steel,band:base,plume:cloth}),
+      over:/길잡이/.test(name)?campaignMap:/궁기병/.test(name)?portraitBow:reins};
+  }
+  if(book==='abumuslim'){
+    return {wear:advisor?reliefCaftan(base,trim):lamellae(steel,base),
+      hat:advisor||i%2?reliefTurban({cloth:base,peak:INK.night}):spangen({metal:steel,band:base}),
+      over:advisor?scroll:mounted?reins:i%2?portraitBow:longSword};
+  }
+  if(book==='krishnadevaraya'){
+    return {skin:[INK.tan,INK.umber,INK.mahogany][i%3],wear:advisor?robe:reliefQuilt(cloth,trim),
+      hat:advisor||i%2?kullayi({cloth,band:trim,plain:!advisor}):reliefPadded(cloth,trim),
+      over:advisor?letterVj(base):/궁병/.test(name)?portraitBow:mounted||/코끼리/.test(name)?reins:longSword};
+  }
+  if(book==='itzcoatl'){
+    const colors=[base,INK.snow,INK.leaf,INK.rome];
+    const mark=colors[i%4];
+    return {skin:i%2?INK.tan:INK.umber,lip:null,chin:null,beard:null,
+      wear:i%3?cottonIz(mark):tilma(mark,base),
+      hat:i%2?knotIz({band:mark,ears:base}):cottonHat({inks:[mark,INK.snow,base]}),
+      over:/궁수/.test(name)?bowIz:/방패|전령/.test(name)?bucklerIz(mark):bladeIz};
+  }
+  if(book==='charles5'){
+    const civil=advisor||/의관/.test(name);
+    return {skin:i%2?INK.pale:INK.skin,wear:civil?robe:reliefCuirass(steel,cloth),
+      hat:civil?reliefBeret(cloth):reliefMorion(steel,cloth),
+      over:advisor?scroll:civil?herbs:mounted?reins:longSword};
+  }
   if(book==='guoziyi'||book==='yangsu'){
     if(advisor)return {wear:round(base),hat:p=>putou(p,INK.black,trim),over:/사신/.test(name)?scroll:campaignMap};
     const river=/강상|강변|수군|회수/.test(name);
@@ -1049,7 +1085,7 @@ for (const {id,book,side,name} of relief) {
   const face={frame:[18+i%5,72+i%4,10+i%6],open:3+i%3,brow:.35+(i%9)*.1,nose:10+i%5};
   const scholar = name.endsWith('참모') || id==='ashurbanipalRelief_adadShum';
   const metal = side === 'pompey' ? INK.bronze : INK.steel;
-  if(['baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda'].includes(book)){
+  if(['baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda','surena','abumuslim','krishnadevaraya','itzcoatl','charles5'].includes(book)){
     ALL[id]=campaignPerson({...face,skin:[INK.tan,INK.skin,INK.pale][i%3],thick:2+i%3,
       mouth:i%4===1?'smile':'calm',lip:1+i%5,chin:i%3===1?4+i%7:null,beard:i%3===2?3+i%6:null,
       ...reliefGear(book,name,i)});

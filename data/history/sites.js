@@ -1,3 +1,4 @@
+import { thirtySeventhEvents } from './group37.js';
 import { thirtySixthEvents } from './group36.js';
 import { thirtyFifthEvents } from './group35.js';
 import { thirtyFourthEvents } from './group34.js';
@@ -2686,7 +2687,7 @@ const eighthSites={
 export const sites = { ...murongkeSites, ...ghoridSites, ...sonnialiSites, ...svyatoslavSites, ...charlesboldSites, ...jagielloSites, ...askiaSites, ...jaumeSites, ...davitSites, ...aloomaSites, ...kaloyanSites, ...afonsoSites, ...ranjitSites, ...belaSites, ...dusanSites, ...ahmadshahSites, ...ottokarSites, ...eupatorSites, ...group32Sites, ...twentySixthSites, ...twentyFifthSites, ...twentyFourthSites, ...twentyThirdSites, ...twentySecondSites, ...twentyFirstSites, ...twentiethSites, ...nineteenthSites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
 
 // 시점 자료의 사건명과 옛 검색어를 함께 살린다. 역사 퀴즈의 답과 결말은 검색어에 넣지 않는다.
-for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents,...thirtyFirstEvents,...thirtyThirdEvents,...thirtyFourthEvents,...thirtyFifthEvents,...thirtySixthEvents})){
+for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents,...thirtyFirstEvents,...thirtyThirdEvents,...thirtyFourthEvents,...thirtyFifthEvents,...thirtySixthEvents,...thirtySeventhEvents})){
   for(const [step,history] of Object.entries(entries)){
     const key=book+'/'+step, prior=sites[key];
     if(!prior)sites[key]={name:history[2],aliases:[]};

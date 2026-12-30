@@ -29,6 +29,26 @@ test('아홉 편과 하이메 1세 편, 다비트 4세 편의 모든 전투에�
   }
 });
 
+test('37묶음은 철갑기병과 궁기병, 호라산군과 시리아군, 데칸과 북아프리카의 차림을 구별한다',()=>{
+  function look(book,side,type,own,step=''){
+    const kit=equipment(book,step,{side,type},own);
+    return clothing(book,side,{type,id:type},own,false,kit);
+  }
+  assert.equal(look('surena','parthia','cavalry',true).dress,'scale');
+  assert.equal(look('surena','parthia','horsearcher',true).dress,'leather');
+  assert.equal(look('surena','rome','infantry',false).hat,'crest');
+  assert.equal(look('abumuslim','abbasid','infantry',true).hat,'wrap');
+  assert.equal(look('abumuslim','syria','cavalry',false).dress,'mail');
+  assert.equal(look('abumuslim','sogd','archer',false,'oxusCrossing').hat,'wrap');
+  assert.equal(look('abumuslim','sogd','archer',false,'sogdRoad').hat,'cap');
+  assert.equal(look('krishnadevaraya','bijapur','cavalry',false).hat,'cone');
+  assert.equal(look('krishnadevaraya','gajapati','elephant',false).hat,'band');
+  assert.equal(look('itzcoatl','tepanec','spear',false).hat,'band');
+  assert.equal(look('itzcoatl','mexica','infantry',true).dress,'cotton');
+  assert.equal(look('charles5','algiers','cavalry',false).dress,'mail');
+  assert.equal(look('charles5','lily','cavalry',false).dress,'plate');
+});
+
 test('36묶음의 혼성 포위군, 거란과 서하 중기병, 남방 봉기군과 돌궐군을 구별한다',()=>{
   function look(book,side,type,own,officer){
     const kit=equipment(book,'',{side,type,officer},own);

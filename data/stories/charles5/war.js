@@ -17,6 +17,7 @@ export const ghostEmperor = [
       { text: '“그 소문을 그대에게 누가 팔았나?”', reply: [X('dukeWilliamC5', '공짜였습니다. 생각해 보니 그게 제일 비쌌네요. 도시 하나 값이었습니다.')] },
     ],
   }),
+  X(null, '공작이 물러간 뒤 카를은 천천히 장갑을 벗었다. 손가락 마디가 퉁퉁 부어 있었다.'),
 ];
 
 export const hollowArmor = [
@@ -40,6 +41,7 @@ export const lanternRetreat = [
       { text: '“솥은 아직 따뜻하오? 먹고 갑시다.”', reply: [X('gonzagaC5', '…프랑스 왕이 남기고 간 콩입니다. 화가 나는데 맛있군요. 이게 제일 분합니다.')] },
     ],
   }),
+  X(null, '아침 안개가 걷히자 어젯밤까지 불이 있던 자리에 수레바퀴 두 줄만 길게 패여 있었다.'),
 ];
 
 export const emptyChair = [
@@ -64,6 +66,7 @@ export const parisRoad = [
       { text: '“독일에 끝내지 못한 일이 있소.”', reply: [X('granvelleC5', '루터 말씀이시군요. 스물세 해 전 그날 방에서 나가신 뒤로 폐하는 아직 그 방에 계십니다.')] },
     ],
   }),
+  X(null, '전령이 지도 위의 파리를 손으로 가렸다. 그 아래로 빵을 실은 수레가 지나야 할 길이 길게 드러났다.'),
 ];
 
 export const aliveOrDead = [
@@ -76,6 +79,7 @@ export const aliveOrDead = [
       { text: '“네가 황제였으면 더 잘했을 텐데.”', reply: [X('maryC5', '알아요. 하지만 저는 턱이 작아서요. 가세요. 뒤는 제가 볼게요.')] },
     ],
   }),
+  X(null, '막사를 나서는 사람들 사이에서 같은 말로 기도하는 목소리가 들렸다. 강 저편에서도 들을 수 있는 말이었다.'),
 ];
 
 export const fifthToast = [

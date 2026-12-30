@@ -22,6 +22,24 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group,weapons){
+  if(campaign==='surena'){
+    if(weapons.has('javelin'))return '로마의 투창병 대장은 궁병 칸에 있어도 가까이 다가가 짧은 창을 던져요. 파르티아 궁기병은 말 위에서 활을 쏴요.';
+    return '파르티아 궁기병은 활을, 중기병은 긴 창을 사용했어요. 말과 기수의 갑옷까지 입힌 부대와 가볍게 움직이는 사수를 비교해 보세요.';
+  }
+  if(campaign==='abumuslim'){
+    if(chapter==='oxusCrossing'||chapter==='sogdRoad')return '소그드의 성과 아물의 나루는 가상 재현이에요. 같은 진영으로 표시되는 소그드군과 지야드군의 쓰개를 다르게 그렸어요.';
+    return '아바스 운동의 검은 옷을 호라산군의 옷빛에 반영했어요. 니시빈에서 맞선 시리아군은 기병과 장비에서 우세했다고 전해요. 지휘 부채는 책략가를 알아보는 표시예요.';
+  }
+  if(campaign==='krishnadevaraya'){
+    if(weapons.has('catapult'))return '라이추르 수비군은 대포와 함께 큰 돌을 던지는 투석기도 썼어요. 두 부대 모두 포병으로 움직이지만 발사 장치와 날아가는 물체가 달라요.';
+    if(chapter==='twentyMuskets')return '피게이레두가 이끄는 포르투갈 사수들은 성벽 위를 화승총으로 겨눴어요. 벽 아래에서 돌을 빼내던 병사들을 엄호했어요.';
+    return '남인도 군대의 말과 코끼리는 전장에서 맡은 역할이 달라요. 왕은 말을 타고 검을 들고, 코끼리꾼은 코끼리 등에 올라타요.';
+  }
+  if(campaign==='itzcoatl'){
+    if(sea)return '쿠이틀라우악의 물길에서 양쪽 모두 노로 젓는 카누를 타요. 멕시카 젊은이들이 날아오는 화살을 방패로 쳐 냈다는 이야기가 전해져요.';
+    return chapter==='piercedWall'?'소치밀코의 궁수는 담에 낸 작은 구멍으로 화살을 쏘았어요. 공격하는 쪽은 막대와 괭이를 들고 담까지 다가갔어요.':'마쿠아우이틀은 흑요석 날을 나무에 끼운 무기예요. 면갑과 천옷을 입은 전사들에게 달아 준 깃과 띠는 진영을 알아보는 표식이에요.';
+  }
+  if(campaign==='charles5')return '장창을 든 보병이 대열을 지키는 동안 사수들은 화승에 불을 붙여 총을 쐈어요. 갑옷을 입은 기병은 북아프리카와 유럽 전선에 맞춰 차림을 달리했어요.';
   if(campaign==='guoziyi'){
     if(chapter==='jingyangRing')return '경양에서는 회흘과 토번이 함께 왔어요. 같은 편으로 표시된 두 부대의 쓰개와 옷을 구별해 보세요.';
     return '곽자의는 삭방군을 이끌었고 회흘의 기병이 당을 도와 싸울 때도 있었어요. 당과 연의 중무장한 병사, 활을 들고 말을 탄 사수를 구분해 그렸어요.';
@@ -343,7 +361,7 @@ function caption({campaign,chapter,sea},group,weapons){
   if(campaign==='daejo')return '나라를 세우기 전이에요. 고구려 유민과 말갈 병력이 함께 이해고의 추격군을 막아요.';
   if(campaign==='sinrip')return chapter==='ep137x2'?'북방과 달리 일본군 조총병이 등장해요. 사거리와 뒤쪽 강 사이에서 기병이 움직일 길을 살펴보세요.':'함경도 국경의 기병과 활을 살펴보세요. 적은 이 전투에서 맞선 여진 병력만 가리켜요.';
   if(campaign==='kimjong')return '이 장수의 출전은 가상 전투예요. 실제 전투에 참전한 기록으로 보지 마세요.';
-  if(sea)return campaign==='itzcoatl'?'호수에서는 노를 저어 움직이는 낮은 카누를 사용했어요.':'호수의 좁은 물길을 오가는 카누와 포를 실은 에스파냐의 베르간틴을 비교해 보세요.';
+  if(sea)return '호수의 좁은 물길을 오가는 카누와 포를 실은 에스파냐의 베르간틴을 비교해 보세요.';
   if(chapter==='ep178x2')return '셈포알라에서 코르테스와 맞선 나르바에스도 에스파냐 지휘관이었어요. 양쪽 모두 원정대 장비를 사용해요.';
   if(chapter==='niy')return '니이의 기록에는 코끼리 사냥이 등장해요. 이곳의 야생 코끼리에는 병사나 전투용 덮개가 없어요.';
   if(['wellington','napoleon','ney'].includes(campaign)&&Object.hasOwn(waterloo,chapter))return waterloo[chapter];
