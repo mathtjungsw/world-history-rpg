@@ -38,4 +38,4 @@
 
 - [판정](../src/contemporaries.js) · [비교 화면](../src/ui/contemporaries.js) · [자료 검사](../tests/history-h16.test.js) · [브라우저 검사](../tests/history-h16-browser.py)
 - Chrome에서 320×568, 390×844, 844×390, 1280×800 화면으로 열기·비교·복귀와 저장 불변을 검사했다. 휴대폰 크기는 브라우저 모의 환경으로 확인했다. 이전 공개판의 저장을 유지한 채 새 캐시로 바꾸고 오프라인에서 이어하기도 확인했다.
-- [H19 자율 복습](history-h19.md)을 적용했다. 다음은 H20 통합 검증이다.
+- [H19 자율 복습](history-h19.md)을 적용했다. [H20 통합 검증](history-h20.md)을 마쳤다.

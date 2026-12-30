@@ -1,5 +1,5 @@
 import { afterBattle } from './aftermath.js';
-import { describeReport } from './battle/events.js';
+import { describeReport, heldTurns } from './battle/events.js';
 import { missedRecords } from './history-outcome.js';
 import { interlude } from './interlude.js';
 
@@ -38,7 +38,7 @@ export function reviewSections(book, step, records = {}) {
   const bridge = interlude(book.id,book.steps[index-1],step);
   if (bridge) sections.push({title:'출전 전',lines:bridge.lines});
   const battle = bridge?.battle ?? step.battle;
-  const held = battle.win?.some(goal => goal.type === 'after' && goal.turn + 1 === report.turns);
+  const held = heldTurns(battle,report.turns);
   for (const {turn,talk} of battle.turns ?? []) {
     if (turn > report.turns || (turn === report.turns && held)) continue;
     const lines = talk?.filter(line=>line.from?.[0] !== '안내');

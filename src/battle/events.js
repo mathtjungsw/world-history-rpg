@@ -65,8 +65,18 @@ export const checkBonus = (state, data) =>
 // 이긴 전투를 부르는 말. 팽성처럼 이기는 것이 목표가 아닌 전투는 자료에 따로 적는다.
 export const victoryOf = (data) => ({ title: '승리', verb: '승리', ...data.victory });
 
-// 버티는 전투는 걸린 턴이 뜻이 없으므로 report에 적은 말을 쓴다.
-export const outcomeOf = (data, turns) => victoryOf(data).report ?? `${turns}턴 만에 ${victoryOf(data).verb}`;
+// 버티기는 다음 턴 사건보다 먼저 판정한다. 저장된 판정 턴과 끝까지 버틴 턴 수를 구분한다.
+export const heldTurns = (data, turns) =>
+  data.win?.find(goal=>goal.type==='after' && goal.turn+1===turns)?.turn;
+
+export function outcomeOf(data, turns, neutral=false) {
+  const victory = victoryOf(data);
+  if (victory.report) return victory.report;
+  const held = heldTurns(data,turns);
+  if (held) return held+'턴 버티기 성공';
+  const verb = neutral && victory.title==='승리' ? '목표 달성' : victory.verb;
+  return turns+'턴 만에 '+verb;
+}
 
 export const describeReport = (data, { turns, bonus }) =>
   [`${data.title}: ${outcomeOf(data, turns)}`, ...bonus.map(({ text, done }) => `${text} ${done ? '달성' : '실패'}`)].join(' · ');

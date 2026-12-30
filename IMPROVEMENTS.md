@@ -1,11 +1,11 @@
 # 세계사 열전형 턴제 RPG (가칭)
 
-## 세계사 전체 연결 · 5단계 진행 중
+## 세계사 전체 연결 · 5단계 완료
 
 - [H11·H15 같은 사건, 다른 시선](docs/history-h15.md)에서 여섯 사건의 주인공 17명과 본편 74장을 연결했다. 완독 해설의 인물 관계 1,281건도 지난 장으로 이어진다. [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h15/).
 - [H16 동시대 세계](docs/history-h16.md)에서 같은 해 다른 지역의 사건 11쌍을 해설하고, 217명의 생애·활동 구간과 연도별 근거를 구분해 보여 준다. [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h16/).
 - [H19 자율 복습](docs/history-h19.md)을 지난 장 복습에 연결했다. 217편의 역사 탐구 9,269문항과 182편의 사건 순서 1,717문항을 활용한다. [전후 화면 17장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h19/).
-- 다음은 H20 통합 검증이다.
+- [H20 통합 검증](docs/history-h20.md)을 마쳤다. [217편 검수표](docs/history-h20-books.md)에 본편·재현·복습·결말 연결을 정리하고 버티기 결과 표시와 업데이트 중단 시 오프라인 재실행을 수정했다. [화면 9장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h20/).
 
 ## 신규 열전 보강 · 4.5단계
 
@@ -29,9 +29,9 @@
 - [휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group6/)에서 두 보기를 전환할 수 있다. 184편을 출생 시점 기준 29개 세기로 묶는다. 기본 ‘간단히’는 세기와 인원만 보여 주고 누르면 이름과 생몰년을 여러 칸으로 펼친다. 기원전과 서기 사이에 0년을 만들지 않는다. 미상·추정·게임상 가정을 구분한다.
 - 세기를 여러 개 펼치거나 모두 접을 수 있다. 연대 이동은 선택한 세기를 펼친다. 상세 화면에서 돌아오면 열어 둔 세기와 이름의 위치를 유지한다. ‘비율대로’는 기존 일정한 100년 간격이다. 390×844의 명단 영역은 모두 접었을 때 1,450px, 비율대로는 30,252px였다. 320·390·1280px에서 두 보기의 인물 184명과 순서가 일치했다.
 
-## 역사·시나리오 리마스터 H1~H20 · 실행 중
+## 역사·시나리오 리마스터 H1~H20 · 완료
 
-- **4단계 개별 리마스터 38묶음 완료**. [68~72편](docs/history-group38.md)에 임무 58개를 더하고 12전은 재현에 보존했다. 본편 155전, 이야기 225장, 탐구 322개와 [모바일 비교 30장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group38/)을 연결했다. 기준 182편의 개별 검수를 마쳤다. 다음은 5단계 세계사 전체 연결(H11·H15·H16·H19·H20)이다. 183편 이후의 신규 열전은 별도로 검수한다.
+- **4단계 개별 리마스터 38묶음 완료**. [68~72편](docs/history-group38.md)에 임무 58개를 더하고 12전은 재현에 보존했다. 본편 155전, 이야기 225장, 탐구 322개와 [모바일 비교 30장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group38/)을 연결했다. 기준 182편의 개별 검수를 마쳤다. 이후 4.5단계에서 183~217편을 보강하고 5단계 세계사 전체 연결과 통합 검증을 마쳤다.
 - **4단계 개별 리마스터 37묶음 완료**. [63~67편](docs/history-group37.md)에 임무 23개를 추가하고 19전을 재현으로 보존했다. 본편 76전·이야기 179장·역사 탐구 232개와 [휴대폰 비교 30장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group37/)을 연결했다. 처음 정한 182편 중 177편을 마쳤다. [38묶음](docs/history-group38.md)으로 이어진다.
 - **4단계 개별 리마스터 36묶음 완료**. [58~62편](docs/history-group36.md)에 45개 임무를 더하고 15전을 재현으로 옮겼다. 본편 175전·이야기 231장·역사 탐구 361개와 [휴대폰 비교 30장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group36/)을 연결했다. 처음 정한 182편 중 172편을 마쳤다. [37묶음](docs/history-group37.md)으로 이어진다.
 - **4단계 개별 리마스터 35묶음 완료**. [53~57편](docs/history-group35.md)에 임무 44개를 더하고 14전을 완독 뒤 재현으로 옮겼다. 본편 184전·이야기 193장·역사 탐구 333개. [휴대폰 비교 30장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group35/). [36묶음](docs/history-group36.md)으로 이어진다.

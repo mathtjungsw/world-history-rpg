@@ -1,5 +1,9 @@
 # 세계사 열전
 
+**역사 리마스터 5단계 완료** · [게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [곽재우 편 전후 화면 9장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h20/) · [217편 검수표](docs/history-h20-books.md) · [통합 검증과 한계](docs/history-h20.md)
+
+버티기 임무는 실제로 버틴 턴 수를 표시합니다. 설치를 마친 뒤 업데이트 도중 연결이 끊겨도 이전 설치본으로 다시 열 수 있습니다.
+
 **열전 상세 또는 본편 메뉴 → 지난 장 복습 → 자율 복습**에서 한 번에 다섯 문제까지 풀어 보세요. 자료에 맞는 해석을 찾거나 어느 사건이 먼저였는지 살펴봅니다. 건너뛰어도 게임 진행과 보상은 그대로입니다. [화면 17장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h19/) · [읽은 범위와 출제 방식](docs/history-h19.md)
 
 **열전 선택 → 연대보기 → 동시대 세계**에서 이순신이 명량에서 싸우던 1597년, 프랑스 아미앵에서는 무슨 일이 있었는지 살펴보세요. 11가지 사례를 읽거나 직접 두 인물을 골라 시기를 비교할 수 있습니다. [화면 23장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h16/) · [비교 기준과 자료](docs/history-h16.md)

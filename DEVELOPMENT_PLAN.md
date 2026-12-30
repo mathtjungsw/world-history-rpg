@@ -1,11 +1,11 @@
 # 세계사 열전 개발 계획
 
-## 역사 리마스터 5단계 · 세계사 전체 연결
+## 역사 리마스터 5단계 · 세계사 전체 연결 완료
 
 1. 적용 완료. [H11·H15 같은 사건, 다른 시선](docs/history-h15.md)에서 여섯 사건의 주인공 17명과 본편 74장을 연결했다. 완독 해설의 인물 관계 1,281건도 지난 장으로 이어진다. [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h15/).
 2. 적용 완료. [H16 동시대 세계](docs/history-h16.md)에서 같은 해 다른 지역의 사건 11쌍을 해설하고, 217명의 생애·활동 구간과 연도별 근거를 구분해 보여 준다. [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h16/).
 3. 적용 완료. [H19 자율 복습](docs/history-h19.md)을 지난 장 복습에 연결했다. 217편의 역사 탐구 9,269문항과 182편의 사건 순서 1,717문항을 활용한다. [전후 화면 17장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h19/). 답변 여부에 따른 보상이나 진행 차이는 없다.
-4. 다음은 H20 통합 검증이다. 본편·재현·이야기 전용, 저장·결말·전투, 모바일과 PC, 새 버전과 오프라인 갱신을 통합 검증한다. 실제 확인한 범위와 한계를 구별한다.
+4. [H20 통합 검증](docs/history-h20.md)을 마쳤다. [217편 검수표](docs/history-h20-books.md)에 본편·재현·복습·결말 연결을 정리하고 버티기 결과 표시와 업데이트 중단 시 오프라인 재실행을 수정했다. [화면 9장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h20/).
 
 ## 역사 리마스터 4.5단계
 
@@ -23,7 +23,7 @@
 
 ## 역사·시나리오 리마스터
 
-[전체 실행 계획과 완료 기준](docs/history-remaster.md) · [182편 개별 검수표](docs/history-review.md)
+[전체 실행 계획과 완료 기준](docs/history-remaster.md) · [개별 검수표](docs/history-review.md)
 
 **난이도 결정** · 추천 편성·초빙 없음·패배 경험치 누적으로 자동 전투 5~9패 후 승리를 우선한다. 조정해도 목표를 맞추기 어려우면 쉬운 쪽보다 어려운 쪽을 고르고 실제 승리까지 확인한다. [예외 처리와 기록](docs/authoring.md#난이도가-목표-사이에-걸릴-때)
 

@@ -112,6 +112,23 @@ test('인터넷이 있으면 새 파일을 받아 담고, 없으면 담아 둔 �
   assert.equal(await live.fire('fetch', { request: { method: 'GET', url: 'https://example.com/other/' } }), undefined);
 });
 
+test('새 게임을 받기 전에 HTML과 CSS가 먼저 와도 마지막 오프라인 설치본을 보존한다', async () => {
+  const root = 'https://example.com/game/';
+  const kept = { './':'previous', [root]:'previous', [root+'style.css']:'style' };
+  const live = worker({ kept });
+  for (const file of ['', 'index.html', '?check=new', 'style.css', 'game.js?v=next']) {
+    assert.equal((await live.fire('fetch', page(file))).value.ok, true);
+  }
+  assert.deepEqual(Object.fromEntries(live.stores.get(cacheName)),kept);
+  for (const broken of [{online:false},{status:503}]) {
+    const down = worker({ kept, ...broken });
+    for (const file of ['', 'index.html', '?check=new']) {
+      assert.equal((await down.fire('fetch',page(file,{mode:'navigate'}))).value,'previous');
+    }
+    assert.equal((await down.fire('fetch',page('style.css'))).value,'style');
+  }
+});
+
 test('설치 정보의 아이콘은 적힌 크기 그대로다', () => {
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.equal(manifest.start_url, './');

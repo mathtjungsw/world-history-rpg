@@ -1,4 +1,4 @@
-import { outcomeOf, victoryOf } from '../battle/events.js';
+import { outcomeOf } from '../battle/events.js';
 import { showGrowth } from './officer-card.js';
 
 function node(tag, text) {
@@ -54,7 +54,7 @@ export function showResultContent(result, data, { report, history, gains=[], tra
   } else {
     title.textContent = history?.reenactment ? '재현 임무 성공' : '작전 성공';
     const task = data.goal.replace(/^목표:\s*/,'').split(' · ')[0].trim();
-    const resultLine = victoryOf(data).title === '승리' ? report.turns+'턴 만에 목표 달성' : outcomeOf(data,report.turns);
+    const resultLine = outcomeOf(data,report.turns,true);
     text.textContent = [
       task,
       resultLine,

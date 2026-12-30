@@ -8,6 +8,7 @@ import { eventMap } from './event-map.js';
 import { viewpointFor } from '../viewpoints.js';
 
 import { node, button, reference } from './review-elements.js';
+import { heldTurns } from '../battle/events.js';
 import { studyCards } from '../study.js';
 import { startStudy } from './study.js';
 
@@ -68,7 +69,8 @@ function reviewDetail(book,chapter,people) {
   }
   if (report) {
     const score = node('section','review-score');
-    score.append(node('h4','','내 기록 · '+report.turns+'턴에 작전 성공'));
+    const held = heldTurns(book.steps[index].battle,report.turns);
+    score.append(node('h4','','내 기록 · '+(held ? held+'턴 버티기 성공' : report.turns+'턴에 작전 성공')));
     if (battle.title !== title) score.append(node('b','',battle.title));
     score.append(node('p','',battle.goal.split(' · ')[0].replace(/^목표:\s*/,'')));
     for (const {done,text} of report.bonus) score.append(node('small','',(done?'달성':'미달성')+' · '+text));
@@ -193,7 +195,8 @@ export function openReview(book,archives,people,first,{connections,returnTo}={})
       row.dataset.step = id;
       const number = node('span','review-number',String(index+1).padStart(2,'0'));
       const info = node('span','review-label');
-      const status = report ? '전투 · '+report.turns+'턴' : '이야기';
+      const held = report && heldTurns(book.steps[index].battle,report.turns);
+      const status = report ? '전투 · '+(held ? held+'턴 버팀' : report.turns+'턴') : '이야기';
       info.append(node('small','',[status,moment?.date].filter(Boolean).join(' · ')),node('b','',title));
       row.classList.toggle('fight',Boolean(report));
       const arrow = node('span','review-arrow','›');

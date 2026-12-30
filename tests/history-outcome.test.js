@@ -4,10 +4,26 @@ import { chronicles } from '../data/chronicles.js';
 import { outcomes } from '../data/history/outcomes.js';
 import { victoryHistory, missedRecords } from '../src/history-outcome.js';
 import { interlude } from '../src/interlude.js';
+import { heldTurns, outcomeOf, describeReport } from '../src/battle/events.js';
 
 const book = id => chronicles.find(b=>b.id===id);
 const chapter = (id,key) => book(id).steps.find(s=>s.id===key);
 const result = (id,key,turns) => victoryHistory(book(id),chapter(id,key),{turns});
+
+test('버티기 완료 턴과 다음 아군 턴의 승리 판정을 구분하고 조기 승리와 전용 결말은 보존한다', () => {
+  const battle = chapter('gwakjaeu','ep138Jangmun').battle;
+  const report = Object.freeze({ turns:5, bonus:[] });
+  assert.equal(heldTurns(battle,5),4);
+  assert.equal(outcomeOf(battle,5,true),'4턴 버티기 성공');
+  assert.match(describeReport(battle,report),/4턴 버티기 성공/);
+  assert.equal(report.turns,5);
+  assert.equal(heldTurns(battle,3),undefined);
+  assert.equal(outcomeOf(battle,3,true),'3턴 만에 지켜 냄');
+  const plain = {win:battle.win};
+  assert.equal(outcomeOf(plain,5,true),'4턴 버티기 성공');
+  assert.equal(outcomeOf(plain,3,true),'3턴 만에 목표 달성');
+  assert.equal(outcomeOf({...plain,victory:{report:'포위에서 벗어남'}},5),'포위에서 벗어남');
+});
 
 test('결과와 영향은 본편 전투에만 연결하고 출처를 남긴다', () => {
   for (const [key,entry] of Object.entries(outcomes)) {

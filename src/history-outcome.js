@@ -1,10 +1,11 @@
 import { outcomes } from '../data/history/outcomes.js';
+import { heldTurns } from './battle/events.js';
 
 // 연출과 보상을 재생하지 않도록 대화의 표시용 값만 복사한다.
 // 버티기는 다음 아군 턴의 사건이 시작되기 전에 승리 판정이 난다.
 export function missedRecords(battle, turns) {
   if (!Number.isSafeInteger(turns) || turns < 1) return [];
-  const held = battle.win?.some(goal => goal.type === 'after' && turns === goal.turn + 1);
+  const held = heldTurns(battle,turns);
   const seen = new Set();
   const notes = [];
   for (const event of battle.turns ?? []) {

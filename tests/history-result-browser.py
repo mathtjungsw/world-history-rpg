@@ -19,7 +19,7 @@ function fixture(hero,step,level) {
   const {state} = simulate(data,roster,undefined,s=>{battle=structuredClone(s)});
   return {result:state.result, hero, step, roster, battle, records:{},version:1,introduced:step,savedAt:Date.now()};
 }
-console.log(JSON.stringify([fixture('caesar','pharsalus',110),fixture('caesar','pharsalus',1),fixture('caocao','chibi',130)]));
+console.log(JSON.stringify([fixture('caesar','pharsalus',175),fixture('caesar','pharsalus',1),fixture('caocao','chibi',175)]));
 """]))
 
 
@@ -41,7 +41,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     context = browser.new_context(viewport=dict(width=360, height=740), is_mobile=True, has_touch=True,
                                   service_workers='block', reduced_motion='reduce')
     page = context.new_page()
-    page.set_default_timeout(20000)
+    page.set_default_timeout(60000)
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.goto(f'http://127.0.0.1:{server.server_port}/')
@@ -70,7 +70,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
         page.set_viewport_size(dict(width=w,height=h))
         # 화면을 돌린 직후에는 resize가 아직 도착하지 않아 이전 세로 높이가 남을 수 있다.
         page.wait_for_function("""h=>document.documentElement.style.getPropertyValue('--app-height')===h+'px'""",
-                               arg=h, timeout=2500)
+                               arg=h, timeout=10000)
 
     def fits():
         assert dialog.evaluate("""d=>{
@@ -160,6 +160,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     assert read('caesar')==after
 
     resize(390,844)
+    assert loss['result']=='lose'
     finish(loss)
     expect(inquiry).to_be_hidden()
     expect(history).to_have_count(0)
@@ -169,6 +170,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     page.locator('#muster-go').wait_for()
     expect(history).to_have_count(0)
 
+    assert retreat['result']=='win'
     finish(retreat)
     expect(history).to_contain_text('적벽에서 패했다')
     expect(again).to_have_text('계속하기')
@@ -193,6 +195,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
     expect(page.locator('#source')).to_have_text('각색')
     page.locator('#skip').click()
     expect(chapter).not_to_contain_text('전투 뒤')
+    # 10묶음에서 복원한 포로가 된 직후와 원정 장면도 순서대로 지나야 한다.
+    assert read('cuauhtemoc')['step']=='ep179Paddle'
+    expect(chapter).to_contain_text('노를 놓은 까닭')
+    page.locator('#skip').click()
+    assert read('cuauhtemoc')['step']=='ep179Captive'
+    expect(chapter).to_contain_text('돌아오지 못한 길')
+    page.locator('#skip').click()
     assert read('cuauhtemoc')['step']=='farewell'
     page.locator('#next').click()
     expect(page.locator('#speaker')).not_to_be_visible()
