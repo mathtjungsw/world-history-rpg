@@ -1,3 +1,4 @@
+import { sails, tide } from './battles/afonso/river.js';
 import { at } from './battles/army.js';
 import { altar, letters, monk, mother, ounces, rope, tent, thousand, women } from './stories/afonso/prince.js';
 import { bath, bolt, fivedays, last, lie, nightmen, pact, queen, swimmer, today, wall } from './stories/afonso/king.js';
@@ -32,7 +33,9 @@ export const steps = [
   { id: 'lisboa', name: '바닷물이 드는 탑', battle: at(lisboa, 10, 11) },
   { id: 'fivedays', name: '세 개의 문, 닷새', lines: fivedays },
   { id: 'sixty', name: '갑옷을 두고 온 예순 명', battle: at(sixty, 11, 12) },
+  { id: 'sails', name: '돛을 세는 나루', battle: at(sails, 12, 13) },
   { id: 'queen', name: '다른 왕비가 계신 곳', lines: queen },
+  { id: 'tide', name: '강을 떠날 바람', battle: at(tide, 12, 13) },
   { id: 'alcacer', name: '배가 오지 않은 여름', battle: at(alcacer, 12, 13) },
   { id: 'campo', name: '바다를 건너온 북소리', battle: at(campo, 13, 14) },
   { id: 'nightmen', name: '비 오는 밤의 사다리', lines: nightmen },

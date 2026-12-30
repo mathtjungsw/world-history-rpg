@@ -27,7 +27,7 @@ const tsar = (hair) => (p) => {
   for (const x of [20, 76]) for (let k = 0; k < 5; k += 1) p.paint(ellipse(x, 36 + k * 5, 1.9, 2.1), W, { tone: 1.1 });
 };
 // 사슬 옷 위의 겉옷. mark는 가슴의 무늬
-const coat = (cloth, mark = null, sign = 'cross') => (p) => {
+export const coat = (cloth, mark = null, sign = 'cross') => (p) => {
   mail(p); p.paint(shape([[14, 80], [36, 76], [48, 87], [60, 76], [82, 80], [86, 104], [10, 104]], { round: 0.25 }), cloth, { tone: 0.6, detail: (x) => (mod(x, 11) === 0 ? -0.8 : 0.1) });
   if (mark && sign === 'cross') p.paint(limb(48, 89, 2.4, 48, 104, 2.4), mark, { tone: 0.8 }).paint(limb(39, 95, 2.4, 57, 95, 2.4), mark, { tone: 0.8 });
   if (mark && sign === 'bar') p.paint(limb(18, 92, 3, 78, 92, 3), mark, { tone: 0.7 });
@@ -39,7 +39,7 @@ const crossOn = (p) => p.paint(limb(48, 84, 1.4, 48, 98, 1.4), G, { tone: 1.2 })
 // 주교의 어깨띠. 십자가가 줄지어 있다
 const omophor = (cloth) => (p) => { stole(cloth)(p); p.paint(curve([[24, 80], [36, 76], [48, 90], [60, 76], [72, 80], [54, 98], [54, 104], [42, 104], [42, 98]]), W, { tone: 0.7 }); for (const [x, y] of [[33, 83], [63, 83], [48, 98]]) p.paint(limb(x, y - 3.4, 1.1, x, y + 3.4, 1.1), R, { tone: 1, edge: false }).paint(limb(x - 3, y - 0.6, 1.1, x + 3, y - 0.6, 1.1), R, { tone: 1, edge: false }); };
 // 쿠만의 뾰족한 펠트 모자와 땋은 머리
-const kuman = (felt, trim) => (p) => { peaked(felt, trim, B)(p); for (const x of [19, 77]) for (let k = 0; k < 4; k += 1) p.paint(ellipse(x + (k % 2), 46 + k * 7, 3, 4.2), B, { tone: 0.6 + (k % 2) * 0.4 }); };
+export const kuman = (felt, trim) => (p) => { peaked(felt, trim, B)(p); for (const x of [19, 77]) for (let k = 0; k < 4; k += 1) p.paint(ellipse(x + (k % 2), 46 + k * 7, 3, 4.2), B, { tone: 0.6 + (k % 2) * 0.4 }); };
 
 // ---- 손에 든 것
 

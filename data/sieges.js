@@ -1,6 +1,15 @@
 // 벽 번호는 0부터 시작하는 행 × 지도 너비 + 열. 통로는 [열, 행] 좌표다.
 // 성문의 첫 칸은 기존 틈, 추가 칸은 인접한 벽을 연 곳이다. 돌파구는 모두 벽에서 연다.
 export const sieges = {
+  'ranjit/jassarwal': {version:1,walls:[4,10,31,32,33,34,37,38,39,42,43,44],passages:[{name:'서문 왼쪽',cells:[[5,2]]},{name:'서문 오른쪽',cells:[[6,2]]},{name:'동문 왼쪽',cells:[[10,2]]},{name:'동문 오른쪽',cells:[[11,2]]}]},
+  'ranjit/gujratFirst': {version:1,walls:[3,11,30,31,32,35,36,37,38,39,42,43,44],passages:[{name:'서문 왼쪽',cells:[[3,2]]},{name:'서문 오른쪽',cells:[[4,2]]},{name:'동문 왼쪽',cells:[[10,2]]},{name:'동문 오른쪽',cells:[[11,2]]}]},
+  'ranjit/sujanpur': {version:1,walls:[4,10,32,33,34,37,38,41,42,43],passages:[{name:'서문 왼쪽',cells:[[5,2]]},{name:'서문 오른쪽',cells:[[6,2]]},{name:'동문 왼쪽',cells:[[9,2]]},{name:'동문 오른쪽',cells:[[10,2]]}]},
+  'ranjit/bandFort': {version:1,walls:[2,10,30,31,32,35,36,37,40,41,42,43,44],passages:[{name:'서문 왼쪽',cells:[[3,2]]},{name:'서문 오른쪽',cells:[[4,2]]},{name:'동문 왼쪽',cells:[[8,2]]},{name:'동문 오른쪽',cells:[[9,2]]}]},
+  'ranjit/dipalpur': {version:1,walls:[3,11,30,31,32,33,36,37,38,39,42,43,44],passages:[{name:'서문 왼쪽',cells:[[4,2]]},{name:'서문 오른쪽',cells:[[5,2]]},{name:'동문 왼쪽',cells:[[10,2]]},{name:'동문 오른쪽',cells:[[11,2]]}]},
+  'ranjit/multanTown': {version:1,walls:[3,4,5,6,7,8,9,10,11,18,26,45,46,47,48,51,52,53,56,57,58,59],passages:[{name:'서문 왼쪽',cells:[[4,3]]},{name:'서문 오른쪽',cells:[[5,3]]},{name:'동문 왼쪽',cells:[[9,3]]},{name:'동문 오른쪽',cells:[[10,3]]}]},
+  'ranjit/sialkot': {version:1,walls:[3,11,31,32,33,34,37,38,41,42,43,44],passages:[{name:'서문 왼쪽',cells:[[5,2]]},{name:'서문 오른쪽',cells:[[6,2]]},{name:'동문 왼쪽',cells:[[9,2]]},{name:'동문 오른쪽',cells:[[10,2]]}]},
+  'afonso/sails': {version:1,walls:[45,46,47,48,51,52,53,54,57,58,59],passages:[{name:'서문 왼쪽',cells:[[4,3]]},{name:'서문 오른쪽',cells:[[5,3]]},{name:'동문 왼쪽',cells:[[10,3]]},{name:'동문 오른쪽',cells:[[11,3]]}]},
+  'afonso/tide': {version:1,walls:[30,31,32,33,34,37,38,39,40,43,44],passages:[{name:'서문 왼쪽',cells:[[5,2]]},{name:'서문 오른쪽',cells:[[6,2]]},{name:'동문 왼쪽',cells:[[11,2]]},{name:'동문 오른쪽',cells:[[12,2]]}]},
   'jaume/peniscola': {version:1,walls:[18,19,20,24,25,26],passages:[{name:'서문',cells:[[6,1]]},{name:'중문',cells:[[7,1]]},{name:'동문',cells:[[8,1]]}]},
   'jaume/cervello': {version:1,walls:[46,47,48,49,52,53,54,57,58],passages:[{name:'서문 왼쪽',cells:[[5,3]]},{name:'서문 오른쪽',cells:[[6,3]]},{name:'동문 왼쪽',cells:[[10,3]]},{name:'동문 오른쪽',cells:[[11,3]]}]},
   'jaume/montcada': {version:1,walls:[45,46,47,50,51,52,53,54,57,58,59],passages:[{name:'서문 왼쪽',cells:[[3,3]]},{name:'서문 오른쪽',cells:[[4,3]]},{name:'동문 왼쪽',cells:[[10,3]]},{name:'동문 오른쪽',cells:[[11,3]]}]},

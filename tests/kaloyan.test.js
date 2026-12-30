@@ -24,7 +24,7 @@ function* groups(list, size, at=0) {
 }
 
 test('칼로얀 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[11,28]);
+  assert.deepEqual([fights.length,book.steps.length],[10,28]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -54,9 +54,10 @@ test('장수들은 기록에 맞는 때에만 선다', () => {
   for (const id of order) assert.ok(mine(id).includes('kaloyan'),id);
   // 이름난 이들은 1205년부터 함께하고, 코차스는 여름에 집으로 돌아간 때에는 서지 않는다
   for (const id of ['kotzasKL','manastrasKL','shishmanKL','borilKL','strezKL','slavKL','stoneKL','paulKL']) absent(before('orestias'),id);
-  absent(['serres','relief','philippopolis'],'kotzasKL');
+  absent(['serres','philippopolis'],'kotzasKL');
   // 프로사코스를 지키던 장수는 1205년의 테살로니키 쪽 싸움에만 나온다
-  assert.deepEqual(order.filter(id=>pool(id).includes('shishmanKL')),['serres','relief']);
+  absent(order,'shishmanKL');
+  assert.ok(pool('serres').includes('kaloyanRelief_shishmanKL'));
   // 파울리키아 사람들이 왕을 부른 것은 필리포폴리스 때의 일이다
   absent(before('philippopolis'),'paulKL');
   // 왕이 없던 싸움은 전투로 만들지 않았다

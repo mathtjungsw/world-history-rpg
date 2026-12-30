@@ -1,7 +1,7 @@
 import { at } from './battles/army.js';
 import { boats, brick, drought, guns, moon, names, nephew, pilgrim, throne } from './stories/alooma/bornu.js';
 import { border, boys, envoy, fence, hanno, house, judge, lake, letter, light, tombs } from './stories/alooma/kanem.js';
-import { amsaka, bitukur, gaiawa, majia, maya, sansana, thicket, yamta } from './battles/alooma/trees.js';
+import { amsaka, bitukur, gaiawa, majia, mamuka, maya, sansana, thicket, yamta } from './battles/alooma/trees.js';
 import { agham, ahanama, bani, dankir, kerawa, kusuri, mawa, ngajim, sabal, siktala } from './battles/alooma/roads.js';
 import { aghafi, delih, gharkuwa, ikrima, kenaniyya, kewal, kirsila, milimilih, sima, tusu } from './battles/alooma/kanem.js';
 
@@ -14,6 +14,7 @@ export const steps = [
   { id: 'maya', name: '어제 진 자리', battle: at(maya, 2, 3) },
   { id: 'sansana', name: '두 번째 온 손님', battle: at(sansana, 3, 4) },
   { id: 'names', name: '이름을 적는 사람', lines: names },
+  { id: 'mamuka', name: '같은 토요일, 다른 길', battle: at(mamuka, 3, 4) },
   { id: 'yamta', name: '성을 한 바퀴', battle: at(yamta, 4, 5) },
   { id: 'guns', name: '먼 데서 온 총', lines: guns },
   { id: 'amsaka', name: '새들만 볼 성', battle: at(amsaka, 5, 6) },

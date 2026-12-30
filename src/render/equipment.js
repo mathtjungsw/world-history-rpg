@@ -141,6 +141,11 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
+  // 4.5단계 6묶음. docs/c9/kits.js와 전장별 병사 이름을 대조한다.
+  if(officer===book && ['alooma','kaloyan','afonso','ranjit','bela'].includes(book))return 'sword';
+  if(['alooma','ranjit','bela'].includes(book) && /돌 던지는 이/.test(u.name))return 'stone';
+  if(book==='kaloyan' && /쇠뇌병/.test(u.name))return 'cross';
+  if(book==='afonso' && officer==='javelinAF')return 'javelin';
   // 4.5단계 5묶음. 주인공의 무기는 docs/c9/kits.js, 부대의 무기는 전장 명칭을 따른다.
   if(officer===book && ['charlesbold','askia','jaume','davit'].includes(book))return 'sword';
   if(book==='charlesbold'){
@@ -350,6 +355,13 @@ export function equipment(campaign,step,u,own){
   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
   const label=victory?'기함 빅토리호 · 전열함':
+    book==='alooma' && u.officer===book ? '이드리스의 검' :
+    book==='kaloyan' && u.officer===book ? '칼로얀의 검' :
+    book==='afonso' && u.officer===book ? '아폰수의 검' :
+    book==='ranjit' && u.officer===book ? '란지트 싱의 기마검' :
+    book==='bela' && u.officer===book ? '벨러 4세의 검' :
+    book==='ranjit' && weapon==='musket' ? '펀자브 전장의 장총' :
+    book==='ranjit' && weapon==='fieldGun' ? '포대의 대포' :
     book==='charlesbold' && u.officer===book ? '용담공 샤를의 검' :
     book==='jagiello' && u.officer===book ? '야기에우워의 기병창' :
     book==='askia' && u.officer===book ? '아스키아의 기마검' :
@@ -504,7 +516,7 @@ export function equipment(campaign,step,u,own){
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   // 호표기 돌격과 랑가로스의 투창은 전용 병종이 정한 효과를 살린다.
   const effect=(book==='caocao'||book==='liubei'||book==='guanyu') && u.corps==='tiger' ? 'rush' :
-    ['krishnadevaraya','charles5','bayinnaung','gustav','sobieski','ismail','shershah','henriIV','charlesbold','jagiello'].includes(book) && weapon==='fieldGun' ? 'cannon' :
+    ['krishnadevaraya','charles5','bayinnaung','gustav','sobieski','ismail','shershah','henriIV','charlesbold','jagiello','ranjit'].includes(book) && weapon==='fieldGun' ? 'cannon' :
     book==='guanyu' && u.officer==='guanyu' && weapon==='horse' ? 'slash' :
     book==='alexander' && u.corps==='javelin' ? 'thrust' : effects[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect,

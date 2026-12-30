@@ -4,7 +4,7 @@
 
 - 사용자 결정으로 5단계 전에 [183~217편을 7묶음으로 보강](docs/history-45.md)한다. 이후 신규 편에는 [공동 제작 지침](docs/authoring.md)을 적용한다.
 
-[1묶음 183~187편](docs/history-45-1.md) · [2묶음 188~192편](docs/history-45-2.md) · [3묶음 193~197편](docs/history-45-3.md) · [4묶음 198~202편](docs/history-45-4.md) · [5묶음 203~207편](docs/history-45-5.md) 완료. 다음은 6묶음 208~212편이다.
+[1묶음 183~187편](docs/history-45-1.md) · [2묶음 188~192편](docs/history-45-2.md) · [3묶음 193~197편](docs/history-45-3.md) · [4묶음 198~202편](docs/history-45-4.md) · [5묶음 203~207편](docs/history-45-5.md) · [6묶음 208~212편](docs/history-45-6.md) 완료. 다음은 7묶음 213~217편이다.
 
 ## 연대보기의 전체 폭에 생애 막대와 이름 배치 · 적용 완료
 

@@ -10,7 +10,7 @@ export const R = record.bind(null, '로게리우스의 슬픈 노래');
 export const T = record.bind(null, '스플리트의 토마스');
 export const X = adapted;
 export const G = guideBy('bela');
-// 때마다 함께 고를 수 있는 장수. 앞에서부터 추천한다. 그 싸움에 이름이 적히지 않은 사람의 동행은 각색이다.
+// 때마다 함께 고를 수 있는 장수. 앞에서부터 추천한다. 본편에서 참전 근거가 없는 실명 동행은 익명 장수로 교체한다.
 export const FIRST = 'denesBE paulBE herbordBE balazsBE kumanBE boatBE agnesBE simonBE';
 export const FLOOD = 'kalmanBE ugrinBE ernyeBE andrasBE moricBE rolandBE denesBE herbordBE balazsBE martonBE agnesBE simonBE boatBE';
 export const HOME = 'ernyeBE herbordBE moricBE andrasBE rolandBE balazsBE martonBE rogerBE agnesBE simonBE boatBE';

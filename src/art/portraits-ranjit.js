@@ -17,7 +17,7 @@ const W = INK.snow, C = INK.cream, D = INK.sand, G = INK.bronze, S = INK.steel, 
 // ---- 쓴 것과 손에 든 것
 
 // 앞이 뾰족하게 엇갈리도록 높게 감은 시크 터번
-const dastar = ({ cloth = K, under = W, gem = null, plume = null } = {}) => (p) => {
+export const dastar = ({ cloth = K, under = W, gem = null, plume = null } = {}) => (p) => {
   if (plume) p.paint(curve([[50, 12], [48, -4], [54, -18], [66, -21], [62, -10], [57, -1], [56, 14]]), plume, { tone: 0.8, detail: strands });
   p.paint(curve([[22, 36], [22, 18], [32, 2], [48, -4], [64, 2], [74, 18], [74, 36], [62, 27], [48, 18], [34, 27]]), cloth, { tone: 0.2 });
   for (let k = 0; k < 5; k += 1) p.paint(limb(24 + k * 1.2, 33 - k * 6.4, 3.2, 49 + k * 3.4, 14 - k * 3.4, 2.6), cloth, { tone: 0.5 + (k % 2) * 0.5 });
@@ -37,7 +37,7 @@ const kukri = (p) => p.paint(limb(80, 104, 3, 82, 86, 3), L, { tone: 0.7 }).pain
 // 금줄을 단 군복의 높은 깃과 짧은 머리
 const officer = (ink, white = W) => (p) => { p.paint(curve([[2, 97], [8, 86], [28, 78], [48, 84], [68, 78], [88, 86], [95, 97]]), ink, { tone: 0.3 }).paint(shape([[34, 74], [62, 74], [66, 88], [48, 97], [30, 88]], { round: 0.1 }), white, { tone: 0.8 }); for (const d of [-1, 1]) { p.paint(shape([[48 + d * 15, 70], [48 + d * 22, 76], [48 + d * 10, 92], [48 + d * 5, 88]], { round: 0.1 }), ink, { tone: 0.8 }); p.paint(ellipse(48 + d * 36, 86, 8, 4, d * 18), G, { tone: 1, detail: (x) => (Math.floor(x) % 3 === 0 ? -1 : 0.3) }); } for (const y of [88, 94]) for (const d of [-8, 8]) p.paint(ellipse(48 + d, y, 1.6, 1.6), G, { tone: 1.2 }); };
 const crop = (hair) => (p) => p.paint(curve([[23, 46], [22, 26], [28, 11], [42, 4], [60, 6], [72, 16], [75, 30], [73, 46], [70, 34], [62, 24], [50, 19], [36, 23], [27, 34]]), hair, { tone: 0.6, detail: strands }).paint(curve([[34, 22], [44, 8], [62, 9], [70, 22], [58, 17], [46, 17]]), hair, { tone: 0.9, detail: strands });
-const ramrod = (p) => p.paint(limb(84, 26, 1.4, 84, 104, 1.4), I, { tone: 0.9 }).paint(ellipse(84, 24, 3.4, 3.4), G, { tone: 1 });
+export const ramrod = (p) => p.paint(limb(84, 26, 1.4, 84, 104, 1.4), I, { tone: 0.9 }).paint(ellipse(84, 24, 3.4, 3.4), G, { tone: 1 });
 const goad = (p) => p.paint(limb(88, 20, 1.6, 82, 104, 1.8), L, { tone: 0.8 }).paint(curve([[84, 24], [96, 18], [99, 28], [94, 25], [89, 30]]), I, { tone: 0.9 });
 const oar = (p) => p.paint(limb(86, 44, 1.8, 83, 104, 1.8), L, { tone: 0.8 }).paint(curve([[80, 44], [80, 16], [87, 8], [94, 16], [93, 44], [87, 48]]), L, { tone: 0.5 });
 const rock = (p) => p.paint(shape([[66, 84], [74, 70], [90, 68], [101, 80], [98, 97], [74, 99]], { round: 0.2 }), INK.stone, { tone: 0.5 });

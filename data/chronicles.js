@@ -1664,7 +1664,7 @@ export const chronicles = [
   },
   {
     id: 'kaloyan', name: '칼로얀',
-    years: '1168?~1207년', life: [1168, 1207],
+    years: '?~1207년', life: [1168, 1207],
     home: { name: '터르노보', lon: 25.65, lat: 43.08, region: 'mediterranean' },
     era: '12~13세기, 제2차 불가리아의 아센 왕조',
     place: '도나우강 남쪽과 트라키아, 마케도니아',
@@ -1806,7 +1806,7 @@ for (const book of chronicles) {
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
     // 25~36묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','rajendra','yusuf','abdrahman','suppiluliuma','samudragupta','seleukos','kultegin','trinring','ghorid','sonniali','charlesbold','jagiello','askia','davit'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','rajendra','yusuf','abdrahman','suppiluliuma','samudragupta','seleukos','kultegin','trinring','ghorid','sonniali','charlesbold','jagiello','askia','davit','alooma','kaloyan','afonso','bela'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

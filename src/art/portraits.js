@@ -79,10 +79,10 @@ import { ASKIA } from './portraits-askia.js';
 import { JAUME, coat as aragonCoat } from './portraits-jaume.js';
 import { DAVIT, tabard as caucasusScales, kaftan as caucasusCoat, kipchak as steppeHat } from './portraits-davit.js';
 import { ALOOMA } from './portraits-alooma.js';
-import { KALOYAN } from './portraits-kaloyan.js';
-import { AFONSO } from './portraits-afonso.js';
-import { RANJIT } from './portraits-ranjit.js';
-import { BELA } from './portraits-bela.js';
+import { KALOYAN, coat as asenMail, kuman as cumanCap } from './portraits-kaloyan.js';
+import { AFONSO, coat as condadoMail } from './portraits-afonso.js';
+import { RANJIT, dastar, ramrod as artilleryRod } from './portraits-ranjit.js';
+import { BELA, striped as arpadMail } from './portraits-bela.js';
 import { DUSAN } from './portraits-dusan.js';
 import { AHMADSHAH } from './portraits-ahmadshah.js';
 import { OTTOKAR } from './portraits-ottokar.js';
@@ -974,7 +974,7 @@ for (const [hero,n,existing] of laterFaces) {
 }
 import { close as cropHair, sash as khmerSash, jacket as khmerJacket, topknot as khmerKnot } from './portraits-jayavarman.js';
 import { both, kulah, lamellae, spangen, caftan as reliefCaftan } from './portraits-belisarius.js';
-import { wound as reliefTurban } from './portraits-timur.js';
+import { wound as reliefTurban, coat as punjabCoat } from './portraits-timur.js';
 import { quilted as reliefQuilt, draped as tamilDrape, sideKnot as tamilKnot, turban as tamilWrap } from './portraits-chandragupta.js';
 import { kullayi, padded as reliefPadded, letterVj } from './portraits-krishnadevaraya.js';
 import { cotton as cottonIz, cottonHat, knot as knotIz, tilma, buckler as bucklerIz, bow as bowIz, blade as bladeIz } from './portraits-itzcoatl.js';
@@ -992,6 +992,7 @@ function reliefGear(book,name,i){
   const base={baiqi:INK.qinguo,nurhaci:INK.manju,huoqubing:INK.han,qijiguang:INK.daming,liuyu:INK.beifu,
     guoziyi:INK.tang,yangsu:INK.sui,liyuanhao:INK.tangut,xiuge:INK.khitan,aguda:INK.wanyan,
     surena:INK.parthia,abumuslim:INK.abbasid,krishnadevaraya:INK.vijaya,itzcoatl:INK.mexica,charles5:INK.kaiser,
+    alooma:INK.bornu,kaloyan:INK.asenid,afonso:INK.borgonha,ranjit:INK.khalsa,bela:INK.arpad,
     charlesbold:INK.toison,jagiello:INK.jagiellon,askia:INK.songhai,jaume:INK.aragon,davit:INK.georgia,
     trinring:INK.tubo,murongke:INK.murong,ghorid:INK.ghorid,sonniali:INK.songhai,svyatoslav:INK.rusi,
     samudragupta:INK.gupta,ezana:INK.aksum,henriIV:INK.navarre,kultegin:INK.turk,
@@ -1004,6 +1005,29 @@ function reliefGear(book,name,i){
   const mounted=/기병|기마|기수/.test(name);
   const advisor=/참모|서기|군정관|막료|서리|사신/.test(name);
   const carried=advisor?scroll:/궁기병|궁수/.test(name)?portraitBow:mounted?reins:/창병|장창|창대장/.test(name)?staffSpear:longSword;
+  const medic=/의무|의원|군의/.test(name);
+  if(book==='alooma'){
+    const over=medic?fieldBandage:/총병/.test(name)?gun:carried;
+    return {skin:i%2?INK.mahogany:INK.umber,over,
+      wear:medic||advisor?boubou(cloth,INK.sand):aksumPad(i%2?base:cloth,i%3?INK.cream:INK.sand),
+      hat:mounted&&i%2?riverCap(steel,{band:cloth}):riverWrap(i%3?cloth:INK.cream,{tail:true})};
+  }
+  if(book==='ranjit'){
+    const under=/총병/.test(name)?reliefMusket:/포병|화포/.test(name)?artilleryRod:medic?fieldBandage:carried;
+    return {skin:i%3?INK.tan:INK.umber,hair:i%4?INK.hair:INK.iron,beard:5+i%7,lip:5+i%6,
+      wear:punjabCoat(i%2?INK.cream:cloth,base,trim),hat:dastar({cloth:i%3?cloth:base,under:i%2?INK.snow:INK.sand}),under};
+  }
+  if(book==='kaloyan'||book==='afonso'||book==='bela'){
+    const hair=[INK.hair,INK.leather,INK.ginger,INK.sand][i%4],steppe=/궁기병|정찰궁수/.test(name);
+    const civil=medic||advisor;
+    const tabard=book==='kaloyan'?asenMail(base,trim,i%2?'bar':'cross'):
+      book==='afonso'?condadoMail(i%2?INK.snow:cloth,i%2?base:INK.snow,'bar'):
+      arpadMail(undefined,i%3?base:cloth,i%2?INK.cream:trim);
+    return {skin:book==='afonso'&&i%3===0||steppe?INK.tan:i%2?INK.pale:INK.skin,hair,
+      wear:civil?furCoat(cloth,INK.hide):steppe?reliefCaftan(cloth,trim):tabard,
+      hat:civil?looseLocks(hair):steppe?cumanCap(cloth,INK.hide):i%3?nasals(steel,cloth):mailed(steel),
+      over:medic?fieldBandage:carried};
+  }
   if(book==='charlesbold'||book==='jagiello'){
     const hair=[INK.leather,INK.ginger,INK.sand,INK.hair][i%4];
     const civil=advisor||/의원|의무|군의/.test(name), engineer=/공성|포병|화포|공병/.test(name);
@@ -1242,7 +1266,7 @@ for (const {id,book,side,name} of relief) {
       face:{wide:face.frame[0],jaw:face.frame[2],chin:face.frame[1]},look:{brow:face.brow,open:face.open,nose:face.nose,thick:2+i%3},
       hat:civil?'band':mounted?'boeotian':i%2?'phrygian':'crested',metal:i%2?INK.iron:INK.bronze,
       behind:pike?['sarissa']:mounted?[/궁기병/.test(name)?'bow':'spear']:[],extra:civil?['scroll']:mounted?[]:['shield']});
-  }else if(['charlesbold','jagiello','askia','jaume','davit','trinring','murongke','ghorid','sonniali','svyatoslav','samudragupta','ezana','henriIV','kultegin','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','ismail','shershah','tuobatao','licunxu','rajendra','theodoric','clovis','yusuf','abdrahman','suppiluliuma'].includes(book)){
+  }else if(['alooma','kaloyan','afonso','ranjit','bela','charlesbold','jagiello','askia','jaume','davit','trinring','murongke','ghorid','sonniali','svyatoslav','samudragupta','ezana','henriIV','kultegin','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','ismail','shershah','tuobatao','licunxu','rajendra','theodoric','clovis','yusuf','abdrahman','suppiluliuma'].includes(book)){
     ALL[id]=campaignPerson({...face,skin:[INK.tan,INK.skin,INK.pale][i%3],thick:2+i%3,
       mouth:i%4===1?'smile':'calm',lip:1+i%5,chin:i%3===1?4+i%7:null,beard:i%3===2?3+i%6:null,
       ...reliefGear(book,name,i)});

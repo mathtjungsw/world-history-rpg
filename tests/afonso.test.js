@@ -24,7 +24,7 @@ function* groups(list, size, at=0) {
 }
 
 test('아폰수 1세 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[16,36]);
+  assert.deepEqual([fights.length,book.steps.length],[17,38]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -58,7 +58,7 @@ test('장수들은 기록에 맞는 때에만 선다', () => {
   // 피사의 기술자와 글랜빌의 허비는 리스본 포위에만 있었다
   for (const id of ['pisanAF','herveyAF']) assert.deepEqual(order.filter(one=>pool(one).includes(id)),['lisboa']);
   // 1154년에 태어난 산슈와 에보라를 얻은 제랄두
-  absent(before('tui'),'sanchoAF'); absent(before('moura'),'geraldoAF'); absent(after('valdevez').filter(id=>id!=='trancoso' && id!=='vineyard'),'egasAF');
+  absent(before('tui'),'sanchoAF'); absent(before('badajoz'),'geraldoAF'); absent(after('valdevez').filter(id=>id!=='trancoso' && id!=='vineyard'),'egasAF');
   // 왕이 없던 싸움은 전투로 만들지 않았다
   for (const id of ['leiria','beja','evora','arganal','triana','abrantes']) assert.ok(!order.includes(id),id);
 });

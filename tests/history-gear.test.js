@@ -446,3 +446,19 @@ test('4.5단계 다섯 번째 묶음에서 본편과 재현의 모든 장비와 
   assert.equal(find('charlesbold','neussStorm','spear-1').weapon,'pike');
   assert.equal(find('jaume','mallorca','archer-1').weapon,'cross');
 });
+
+test('4.5단계 여섯 번째 묶음에서 본편·재현의 모든 부대와 돌·쇠뇌·투창·총포를 검사한다',()=>{
+  const sixth=['alooma','kaloyan','afonso','ranjit','bela'];
+  const {battles,replays}=checkGear(sixth,sixth);
+  assert.equal(battles+replays,103);
+  for(const [book,step] of [['alooma','milimilih'],['kaloyan','constantia'],['afonso','sanmamede'],['ranjit','miani'],['bela','bodon']]){
+    assert.equal(find(book,step,book).weapon,'sword');
+  }
+  assert.equal(find('alooma','yamta','stoneBO').effect,'stones');
+  assert.equal(find('alooma','maya','gunBO').effect,'shot');
+  assert.equal(find('kaloyan','orestias','archer-1').weapon,'cross');
+  assert.equal(find('kaloyan','herakleia','crossKL').weapon,'cross');
+  assert.equal(find('afonso','allariz','javelinAF').weapon,'javelin');
+  assert.equal(find('ranjit','gujratFirst','cannon-1').effect,'cannon');
+  assert.equal(find('bela','jaroslav','archer-1').weapon,'stone');
+});

@@ -11,7 +11,7 @@ export const L = record.bind(null, '라티프의 펀자브 역사');
 export const F = record.bind(null, '그리핀의 란지트 싱');
 export const X = adapted;
 export const G = guideBy('ranjit');
-// 때마다 함께 고를 수 있는 장수. 앞에서부터 추천한다. 그 싸움에 이름이 적히지 않은 사람의 동행은 각색이다.
+// 때마다 함께 고를 수 있는 장수. 앞에서부터 추천한다. 본편에서 참전 근거가 없는 실명 동행은 익명 장수로 교체한다.
 export const FIRST = 'dalRS smithRS boatRS bullockRS mashkiRS clerkRS';
 export const YOUNG = 'sadaRS dalRS kalianRS smithRS boatRS bullockRS azizRS mashkiRS clerkRS';
 export const DOAB = 'kalianRS sadaRS smithRS gausRS boatRS bullockRS azizRS mashkiRS clerkRS';

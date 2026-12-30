@@ -1,3 +1,4 @@
+import { hoflein } from './battles/bela/expeditions.js';
 import { at } from './battles/army.js';
 import { father, hunger, pilis, shine } from './stories/bela/young.js';
 import { chairs, julian, koten, ransom, rumor } from './stories/bela/king.js';
@@ -19,6 +20,7 @@ export const steps = [
   { id: 'hunger', name: '마지막 배의 빈자리', lines: hunger },
   { id: 'jaroslav', name: '돌 두 개', battle: at(jaroslav, 5, 6) },
   { id: 'shine', name: '번쩍이는 성벽', lines: shine },
+  { id: 'hoflein', name: '모든 성인의 축일', battle: at(hoflein, 5, 6) },
   { id: 'chairs', name: '태운 의자', lines: chairs },
   { id: 'julian', name: '팔리지 않은 수도사', lines: julian },
   { id: 'koten', name: '나라 끝까지 나간 마중', lines: koten },

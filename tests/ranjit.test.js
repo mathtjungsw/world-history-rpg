@@ -24,7 +24,7 @@ function* groups(list, size, at=0) {
 }
 
 test('란지트 싱 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[20,45]);
+  assert.deepEqual([fights.length,book.steps.length],[30,55]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);

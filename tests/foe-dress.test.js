@@ -201,3 +201,17 @@ test('4.5단계 다섯 번째 묶음에서 사수와 기병을 구별하고 송�
   assert.equal(look('jaume','aragon','archer').hat,'brim');
   assert.equal(look('davit','georgia','horsearcher').dress,'leather');
 });
+
+test('4.5단계 여섯 번째 묶음에서 보르누와 펀자브, 유럽 기사와 궁기병의 복식을 나눈다',()=>{
+  const look=(book,side,type,own=true)=>clothing(book,side,{type,id:type},own,false,equipment(book,'',{side,type},own));
+  assert.equal(look('alooma','bornu','cavalry').dress,'quilt');
+  assert.equal(look('alooma','bornu','musket').dress,'cloth');
+  assert.equal(look('alooma','bulala','cavalry',false).dress,'mail');
+  assert.equal(look('ranjit','khalsa','musket').hat,'wrap');
+  assert.equal(look('ranjit','khalsa','cavalry').dress,'mail');
+  for(const [book,side] of [['kaloyan','asenid'],['afonso','borgonha'],['bela','arpad']]){
+    assert.equal(look(book,side,'cavalry').dress,'mail');
+    assert.equal(look(book,side,'archer').dress,'quilt');
+    if(book!=='afonso')assert.equal(look(book,side,'horsearcher').dress,'leather');
+  }
+});

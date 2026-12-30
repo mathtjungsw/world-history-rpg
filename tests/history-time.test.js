@@ -27,7 +27,7 @@ test('출생 미상인 인물만 기준 나이와 근거를 가지며 연대 계
     assert.equal(ageAt(b,t.start-1),'');
     assert.ok(b.steps.some(step=>step.history),b.id);
     for (const step of b.steps.filter(s=>s.battle || s.history))
-      if(['trinring/toadSong','trinring/eastward','murongke/twoLeaves','ghorid/scattered','ghorid/redFlower','sonniali/todayGao'].includes(b.id+'/'+step.id)){
+      if(['trinring/toadSong','trinring/eastward','murongke/twoLeaves','ghorid/scattered','ghorid/redFlower','sonniali/todayGao','kaloyan/comb'].includes(b.id+'/'+step.id)){
         assert.ok(step.lines && !step.battle);
         assert.equal(step.history[0],null);
         assert.equal(eventInfo(b,step).assumedYear,undefined);

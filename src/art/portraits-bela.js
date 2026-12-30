@@ -25,7 +25,7 @@ const lily = (hair) => (p) => {
   p.paint(ellipse(48, 21, 3, 2.6), V, { tone: 1.1 }).paint(ellipse(34, 23, 2, 2), R, { tone: 1 }).paint(ellipse(62, 23, 2, 2), R, { tone: 1 });
 };
 // 붉은 바탕에 흰 줄을 두른 겉옷
-const striped = (base = mail, cloth = K, bar = W) => (p) => {
+export const striped = (base = mail, cloth = K, bar = W) => (p) => {
   base(p); p.paint(shape([[14, 80], [36, 76], [48, 87], [60, 76], [82, 80], [86, 104], [10, 104]], { round: 0.25 }), cloth, { tone: 0.6, detail: (x) => (mod(x, 12) === 0 ? -0.8 : 0.1) });
   for (const y of [90, 99]) p.paint(limb(12, y, 1.8, 84, y, 1.8), bar, { tone: 0.8, edge: false });
 };

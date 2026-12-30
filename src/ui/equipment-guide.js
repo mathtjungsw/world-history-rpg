@@ -22,6 +22,11 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group,weapons){
+  if(campaign==='alooma')return '이맘의 원정기에는 방패를 든 병사들이 총병을 엄호하는 모습이 나와요. 보르누 기병의 누빈 옷과 머릿수건은 후대 그림도 참고해 그렸어요.';
+  if(campaign==='kaloyan')return '불가리아 기병은 사슬 갑옷과 뾰족한 투구로, 쿠만 궁기병은 가죽옷과 활로 구별했어요. 라틴군의 쇠뇌병도 찾아보세요.';
+  if(campaign==='afonso')return '포르투갈 기사에게는 12세기 이베리아의 조각과 그림을 참고해 사슬 갑옷과 투구를 입혔어요. 알라리스에서는 짧은 창을 던지는 보병도 만나요.';
+  if(campaign==='ranjit')return '펀자브 그림을 참고해 터번을 두른 기병과 장총을 든 총병을 그렸어요. 포대에서 쏘는 대포와 총병의 사격도 구별했어요.';
+  if(campaign==='bela')return '13세기 헝가리 왕의 인장을 참고해 기사에게 사슬 갑옷과 투구를 입혔어요. 쿠만 궁기병은 가죽옷과 활을 든 모습으로 그렸어요.';
   if(campaign==='charlesbold')return '부르고뉴 중기병은 판금 갑옷으로, 궁병은 누빈 옷으로 구별했어요. 장창병의 긴 창, 석궁과 손에 들고 쏘는 화기도 살펴보세요.';
   if(campaign==='jagiello')return '왕은 기병창을 들고 있어요. 비타우타스와 기사단의 병사들은 서로 다른 투구를 썼어요. 전투에서 어느 편인지 알아볼 수 있게 고른 모양이에요.';
   if(campaign==='askia')return chapter==='kobi'

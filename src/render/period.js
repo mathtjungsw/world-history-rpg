@@ -325,6 +325,17 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu')dress='bronze';
+  // 4.5단계 6묶음. docs/c85/profiles.js의 차림을 병종별로 나눈 추정이다.
+  if(ally && book==='alooma'){
+    dress=r.type==='cavalry'?'quilt':'cloth';hat='wrap';
+  }
+  if(ally && ['kaloyan','afonso','bela'].includes(book)){
+    dress=r.type==='horsearcher'?'leather':r.type==='archer'?'quilt':'mail';
+    hat=r.type==='horsearcher'||r.type==='archer'?'cap':'cone';
+  }
+  if(ally && book==='ranjit'){
+    dress=r.type==='cavalry'?'mail':'cloth';hat='wrap';
+  }
   // 4.5단계 5묶음. 기병과 보행 사수를 구별하고 송가이는 손니 알리 편과 같은 차림으로 잇는다.
   if(ally && book==='charlesbold'){
     dress=r.type==='cavalry'?'plate':r.type==='archer'||r.type==='cannon'?'quilt':'mail';

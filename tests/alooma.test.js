@@ -24,7 +24,7 @@ function* groups(list, size, at=0) {
 }
 
 test('이드리스 알로마 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[28,48]);
+  assert.deepEqual([fights.length,book.steps.length],[24,49]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -57,7 +57,7 @@ test('장수들은 기록에 맞는 때에만 선다', () => {
   // 얌타의 추장은 암사카를 처음 시험한 날에만 선다
   assert.deepEqual(order.filter(id=>pool(id).includes('yamtaBO')),['yamta']);
   // 카넴 원정에서 이름이 나오는 사람들
-  for (const id of ['meydelaBO','hannuBO','semhBO','kuluymaBO','aishaBO','birBO','delatuBO']) absent(before('kirsila'),id);
+  for (const id of ['meydelaBO','hannuBO','semhBO','kuluymaBO','aishaBO','birBO','delatuBO']) absent(order,id);
   // 심에 남은 네 장수는 같은 날의 케왈에 없었고, 델라투는 그 원정길에서 죽었다
   absent(['kewal'],'birBO'); absent(after('sima'),'delatuBO');
   // 왕이 없던 싸움과 마주 싸운 이가 없던 습격은 전투로 만들지 않았다

@@ -24,7 +24,7 @@ function* groups(list, size, at=0) {
 }
 
 test('벨러 4세 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[14,35]);
+  assert.deepEqual([fights.length,book.steps.length],[12,36]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -55,10 +55,10 @@ test('장수들은 기록에 맞는 때에만 선다', () => {
   // 보고메르는 비딘에서 사로잡혔다. 콜로만과 우그린은 모히를 넘기지 못했다
   absent(after('bodon'),'bogomerBE'); absent(after('mohi'),'kalmanBE'); absent(after('mohi'),'ugrinBE');
   // 1241년에 만난 사람들, 1243년 뒤에 온 사위, 1253년에 처음 따라나선 아들
-  for (const officer of ['ernyeBE','andrasBE','moricBE','kalmanBE','ugrinBE']) absent(before('rakos'),officer);
-  absent(before('lajta'),'rastislavBE'); absent(before('olmutz'),'istvanBE'); absent(before('vidin'),'bendeBE');
+  for (const officer of ['ernyeBE','andrasBE','moricBE','kalmanBE','ugrinBE']) absent(before('mohi'),officer);
+  absent(order,'rastislavBE'); absent(before('olmutz'),'istvanBE'); absent(before('vidin'),'bendeBE');
   // 쿠만 사람들은 1241년 봄에 떠났다가 뒤에 돌아왔다
-  absent(['rakos','mohi','sopron'],'kumanBE');
+  absent(['mohi','sopron'],'kumanBE');
   // 왕이 없던 싸움은 전투로 만들지 않았다
   for (const id of ['spalato','zara','staatz','deva','feketehalom','isaszeg','iskar']) assert.ok(!order.includes(id),id);
 });

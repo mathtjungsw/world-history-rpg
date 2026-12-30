@@ -96,7 +96,7 @@ for(const book of books) {
       for (const step of steps.filter(s=>s.battle || s.history)) {
         const age=eventInfo(book,step)?.age;
         // 연도가 비어 있는 추모·사후 장면에는 당사자의 생전 나이를 붙이지 않는다.
-        if(['trinring/toadSong','trinring/eastward','murongke/twoLeaves','ghorid/scattered','ghorid/redFlower','sonniali/todayGao'].includes(book.id+'/'+step.id)){
+        if(['trinring/toadSong','trinring/eastward','murongke/twoLeaves','ghorid/scattered','ghorid/redFlower','sonniali/todayGao','kaloyan/comb'].includes(book.id+'/'+step.id)){
           assert.ok(step.lines && !step.battle && step.history[0]===null);
           assert.equal(eventInfo(book,step).assumedYear,undefined);
           assert.equal(age,'','사후 장면에 나이 표시 '+step.id);
