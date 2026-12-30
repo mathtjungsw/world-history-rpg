@@ -270,5 +270,13 @@ export const references = {
     "https://archive.org/details/lorenz-deutsche-geschichte-im-13-und-14-jahrhundert-v-1",
     "슈타이어마르크의 운문 연대기 — 한 세대 뒤에 쓴 긴 시",
     "https://archive.org/details/00000779bsb"
+  ],
+  "eupator": [
+    "라이나흐 『미트리다테스 에우파토르, 폰토스의 왕』(1890) — 흩어진 고대 기록과 동전, 비문을 모아 쓴 전기",
+    "https://archive.org/details/mithridateeupato00rein",
+    "아피아노스 『로마사』의 미트리다테스 전쟁(화이트 옮김, 1899) — 2세기 알렉산드리아 사람이 쓴 전쟁사",
+    "https://archive.org/details/romanhistoryapp01whitgoog",
+    "플루타르코스 『영웅전』의 술라·루쿨루스·폼페이우스·마리우스 — 맞은편 장군들의 전기",
+    "https://www.gutenberg.org/ebooks/674"
   ]
 };

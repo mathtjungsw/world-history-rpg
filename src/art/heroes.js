@@ -6105,6 +6105,9 @@ HEROES.ahmadshah = { ...HEROES.shershah, flag: { ...HEROES.shershah.flag, ink: I
 HEROES.ahmadshah.flag.mark = ['.....#.....', '....###....', '..#.###.#..', '..#######..', '...#####...', '..#.###.#..', '..#######..', '...#####...', '.....#.....', '.....#.....', '....##.....'];
 
 // 오타카르 2세: 금빛 바탕에 흰 테, 나라의 무게를 하나로 맞춘 저울
+HEROES.eupator = { ...HEROES.alexander, flag: { ...HEROES.alexander.flag, ink: INK.pontos, edge: INK.yellow } };
+// 폰토스 왕들이 은화에 새긴 별과 초승달
+HEROES.eupator.flag.mark = ['.....#.....', '..#..#..#..', '...#.#.#...', '....###....', '.#########.', '....###....', '...#.#.#...', '#.#..#..#.#', '##.......##', '.###...###.', '...#####...'];
 HEROES.ottokar = { ...HEROES.guesclin, flag: { ...HEROES.guesclin.flag, ink: INK.premysl, edge: INK.snow } };
 HEROES.ottokar.flag.mark = ['.....#.....', '.....#.....', '.#########.', '.#...#...#.', '###..#..###', '#.#..#..#.#', '###..#..###', '.....#.....', '.....#.....', '....###....', '..#######..'];
 HEROES.ranjit = { ...HEROES.shershah, flag: { ...HEROES.shershah.flag, ink: INK.khalsa, edge: INK.snow } };

@@ -218,6 +218,7 @@ bela s w b83048
 dusan p w b07c14
 ahmadshah s w 0f6e6a
 ottokar p B a8842a
+eupator p w 62386e
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()
