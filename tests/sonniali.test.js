@@ -22,7 +22,7 @@ function* groups(list, size, at=0) {
 }
 
 test('손니 알리 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[21,46]);
+  assert.deepEqual([fights.length,book.steps.length],[21,49]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -52,13 +52,13 @@ test('장수들은 기록에 맞는 때에만 서고, 손니 알리가 이끌지
   for (const id of order) assert.ok(mine(id).includes('sonniali'),id);
   // 나디는 코비의 첫 싸움 뒤 세상을 떠났고, 바그나는 아자와드 원정에서 죽었다
   absent(after('kobi'),'naddiSN'); absent(after('azawad'),'baghnaSN');
-  // 무크타르는 팀북투를 얻은 뒤부터 갇히기 앞까지만 함께한다
-  absent(before('azawad'),'mukhtarSN'); absent(after('gurma'),'mukhtarSN');
-  // 디르마코이는 존조부터, 아들 바루는 뒤의 원정부터 선다
-  absent(before('djondjo'),'dirmaSN'); absent(before('du'),'baruSN');
-  for (const [id,officer] of [['kobi','naddiSN'],['kobi','askiaSN'],['azawad','baghnaSN'],['djondjo','dirmaSN'],['lastGurma','baruSN']]) assert.ok(pool(id).includes(officer),id+officer);
+  // 무크타르의 팀북투 지휘를 손니 알리의 출전 명단에 섞지 않는다
+  absent(order,'mukhtarSN');
+  // 디르마코이와 아들 바루의 동행은 확인되지 않는다
+  absent(order,'dirmaSN'); absent(order,'baruSN');
+  for (const [id,officer] of [['kobi','naddiSN'],['kobi','askiaSN'],['azawad','baghnaSN'],['jenne','wankiSN'],['lastGurma','sonnialiRelief_baruSN']]) assert.ok(pool(id).includes(officer),id+officer);
   // 끝내 얻지 못한 돔은 버티면 끝난다
-  assert.deepEqual(order.filter(id=>fight(id).goal.includes('버티기')),['dom']);
+  assert.deepEqual(order.filter(id=>fight(id).goal.includes('버티기')),['maliAgain','dom']);
 });
 
 test('모든 단계의 시점과 전투별 결과·뒷장면·질문, 연속 전투의 도입과 완독 저장', () => {

@@ -43,7 +43,7 @@ export const pereyaslavets = fight('저녁에 이긴 싸움', 'preslav', `
   turns: [
     [1, [], P(null, '그가 페레야슬라베츠로 돌아오자 불가리아 사람들은 성문을 닫았다. 그러고는 나와서 크게 싸웠고, 이기기 시작했다.'), X('pereyaslavRU', '여기가 네 땅의 한가운데라고 했다지? 우리는 여기서 태어났는데 그런 말은 처음 듣는다.'), G('…화를 내니까 할 말이 더 없네. 방패나 올려.')],
     [4, [come('cavalry-1', 'cavalry-2', 'spear-1', 'spear-3')], P('svyatoslav', '여기서 쓰러질 모양이다. 그렇다면 사내답게 싸우자, 형제들이여, 드루지나여!')],
-    [7, [startle('preslav'), weaken(0.86, 'pereyaslavRU', 'pereyaslavBowRU')], P(null, '저녁 무렵 스뱌토슬라프가 이겼다. 그는 성을 힘으로 빼앗았다.')],
+    [7, [startle('preslav'), weaken(0.86, 'pereyaslavRU', 'pereyaslavBowRU')], X('svyatoslav', '해가 지기 전에 문 앞을 비워라. 우리 그림자가 저 문까지 길어졌다.')],
   ],
 });
 // 969~970년. 필리포폴리스.

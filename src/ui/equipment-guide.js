@@ -22,6 +22,16 @@ const notes = {
 };
 
 function caption({campaign,chapter,sea},group,weapons){
+  if(campaign==='trinring')return '당나라 기록은 토번의 갑옷이 두 눈만 남길 만큼 몸을 덮었다고 해요. 게임에서는 궁병의 가벼운 옷과 앞줄의 갑옷을 구별했어요.';
+  if(campaign==='murongke')return chapter==='liantai'
+    ? '염대에서는 전연의 기병이 말을 쇠사슬로 이어 대열을 지켰다고 해요. 게임에서는 모용각이 기병창을 들고 각 부대는 따로 움직여요.'
+    : '마갑을 두른 말 위에서 창을 쓰는 모용각과 가벼운 차림으로 말 위에서 활을 쏘는 궁기병을 구분했어요.';
+  if(campaign==='ghorid')return chapter==='tarain'
+    ? '고빈드 라이의 코끼리로 달려들 때 무함마드가 든 무기는 창이었다고 해요. 게임에서는 다른 전투와 같은 기마검을 씁니다.'
+    : chapter==='tarainAgain' ? '주즈자니는 고르의 궁기병이 코끼리와 거리를 두고 싸웠다고 적었어요. 게임의 기병과 궁기병은 공격 범위가 달라요.'
+    : '고르 기병에게는 사슬 갑옷을, 궁기병에게는 가벼운 가죽옷을 입혔어요. 병사마다 어떤 옷을 입었는지는 알기 어려워요.';
+  if(campaign==='sonniali')return '나이저강 일대의 기병과 무명옷을 참고했어요. 손니 알리의 기병창과 군사들이 머리에 감은 천의 색은 게임에서 정한 모습입니다.';
+  if(campaign==='svyatoslav')return '루시 보병의 검과 사슬 갑옷, 궁병의 누빈 옷을 구별했어요. 모두가 사슬 갑옷을 갖춘 것은 아니었어요.';
   if(campaign==='samudragupta')return '왕에게는 활을 들려 주었어요. 비문에 이름이 남은 왕들의 부대와 전투 코끼리의 수, 복식은 전장에 맞춰 상상했어요.';
   if(campaign==='ezana')return '에자나의 창과 방패, 궁병의 가벼운 옷을 살펴보세요. 코끼리꾼 베레카는 게임에서 만든 동료예요. 비문에 전투 코끼리가 나왔다고 보기는 어려워요.';
   if(campaign==='henriIV')return weapons.has('fieldGun')

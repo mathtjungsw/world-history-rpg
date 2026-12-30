@@ -22,7 +22,7 @@ function* groups(list, size, at=0) {
 }
 
 test('가르친링 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[9,32]);
+  assert.deepEqual([fights.length,book.steps.length],[6,32]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -51,10 +51,10 @@ test('장수들은 제 때에만 서고, 싸우지 않은 성과 마지막 겨�
   // 타구는 694년에 붙잡혔고, 궁톤은 695년에 처형되었다
   for (const id of order.slice(order.indexOf('lintao'))) for (const officer of ['staguTR','tsennyenTR']) assert.ok(!pool(id).includes(officer),id+officer);
   // 논궁인은 664년에 태어났다
-  for (const id of ['wuhai','dafei','qinghai']) assert.ok(!pool(id).includes('gongrenTR'),id);
+  for (const id of ['dafei','qinghai']) assert.ok(!pool(id).includes('gongrenTR'),id);
   // 임도와 소라한산은 찬파와 함께 싸웠다고 적혔다
   for (const id of ['lintao','suluohan']) assert.ok(mine(id).includes('tsenbaTR'),id);
-  for (const id of ['openGate','coldSpring','lastPot']) assert.ok(book.steps.find(s=>s.id===id).lines,id);
+  for (const id of ['openGate','coldSpring','lastPot','wuhai','yanqi','yinshi']) assert.ok(book.steps.find(s=>s.id===id).lines,id);
   // 왕효걸은 청해에서 붙잡혔다가 소라한산에서 다시 만난다
   for (const id of ['qinghai','suluohan']) assert.ok(createBattle(fight(id),officers).units.some(u=>u.officer==='wangxiaojieTR'),id);
 });

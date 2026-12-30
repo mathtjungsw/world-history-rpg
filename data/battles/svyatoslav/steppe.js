@@ -39,7 +39,7 @@ export const sarkel = fight('하얀 벽돌의 성', 'khazar', `
   size: [6, 8], spots: [[6, 8], [8, 8], [5, 8], [9, 8], [6, 9], [8, 9], [7, 9], [4, 9]], choose: YOUNG,
   win: 'brickRU sarkelRU',
   turns: [
-    [1, [], P(null, '스뱌토슬라프는 하자르를 이기고 그들의 성과 벨라야 베자를 빼앗았다.'), X('sarkelRU', '이 벽돌은 백 년 넘게 여기 쌓여 있었다. 너는 몇 살이냐?'), G('스물 좀 넘었어. 벽돌은 나이 들면 무거워지나? 나는 천막도 없어서 모르겠네.')],
+    [1, [], P(null, '하자르와 맞선 스뱌토슬라프 앞에 벨라야 베자라는 이름의 성이 있었다.'), X('sarkelRU', '이 벽돌은 백 년 넘게 여기 쌓여 있었다. 너는 몇 살이냐?'), G('스물 좀 넘었어. 벽돌은 나이 들면 무거워지나? 나는 천막도 없어서 모르겠네.')],
     [3, [come('spear-1', 'spear-2', 'horsearcher-1')], X('brickRU', '저 사람들, 안장을 깔고 자더라! 밤에 다 봤다! 성을 줘도 못 쓸 사람들이야!')],
     [6, [startle('khazar'), weaken(0.86, 'sarkelRU', 'brickRU')], X('sarkelRU', '문 쪽 셋째 줄 벽돌은 헐겁다. 조심해라. …왜 알려 주는지는 나도 모르겠다.')],
   ],
@@ -61,7 +61,7 @@ export const yas = fight('야시의 산바람', 'alania', `
   size: [6, 8], spots: [[6, 8], [8, 8], [5, 8], [9, 8], [6, 9], [8, 9], [7, 9], [4, 8]], choose: YOUNG,
   win: 'yasBowRU yasRU',
   turns: [
-    [1, [], P(null, '그는 야시와 카소그도 이겼다.'), X('yasRU', '강 사람이 산에는 왜 왔느냐? 여기는 배를 댈 데도 없는데.'), G('배는 두고 왔어. 말도 빌린 거고. …산이 이렇게 높은 줄은 몰랐네. 고개가 아프다.')],
+    [1, [], P(null, '연대기에서 하자르 뒤에 나오는 이웃은 야시와 카소그다.'), X('yasRU', '강 사람이 산에는 왜 왔느냐? 여기는 배를 댈 데도 없는데.'), G('배는 두고 왔어. 말도 빌린 거고. …산이 이렇게 높은 줄은 몰랐네. 고개가 아프다.')],
     [3, [come('cavalry-1', 'cavalry-2', 'horsearcher-1')], X('yasBowRU', '바람이 내려간다! 바람보다 먼저 쏘지 마라, 바람이 화낸다!')],
     [6, [startle('alania'), weaken(0.86, 'yasRU', 'yasBowRU')], X('yasRU', '됐다. 바람이 너희 쪽으로 돌아섰다. 바람과는 싸우지 않는다.')],
   ],
@@ -107,7 +107,7 @@ export const vyatichi = fight('쟁기와 은화', 'vyatich', `
   size: [6, 8], spots: [[6, 8], [8, 8], [5, 8], [9, 8], [6, 9], [8, 9], [7, 9], [4, 8]], choose: YOUNG,
   win: 'vyatichBowRU vyatichRU',
   turns: [
-    [1, [], P(null, '966년, 스뱌토슬라프는 뱌티치를 이기고 공물을 매겼다.'), X('vyatichRU', '하자르가 없어졌다기에 잔치를 했다. 이틀 만에 네가 왔다. 누가 오든 은화는 쟁기 하나에 하나로구나.'), G('…그 말이 맞아서 할 말이 없네. 그래도 온다고 한 건 온 거야.')],
+    [1, [], P(null, '966년, 스뱌토슬라프가 다시 뱌티치 사람들을 찾아갔다.'), X('vyatichRU', '하자르가 없어졌다기에 잔치를 했다. 이틀 만에 네가 왔다. 누가 오든 은화는 쟁기 하나에 하나로구나.'), G('…그 말이 맞아서 할 말이 없네. 그래도 온다고 한 건 온 거야.')],
     [3, [come('spear-2', 'infantry-1', 'infantry-3')], X('vyatichBowRU', '나무 뒤에 서라! 나무가 많다! 한 사람에 두 그루씩은 돌아간다!')],
     [6, [startle('vyatich'), weaken(0.86, 'vyatichRU', 'vyatichBowRU')], X('vyatichRU', '알았다. 다만 셀 때는 부러진 쟁기는 빼 다오. 하자르 놈들은 그것까지 셌다.')],
   ],
@@ -130,7 +130,7 @@ export const steppe = fight('돌아온 공', 'pecheneg', `
   size: [7, 9], spots: [[6, 7], [8, 7], [4, 7], [9, 7], [6, 8], [8, 8], [7, 8], [5, 8], [10, 7]], choose: HOME,
   win: 'pechenegRiderRU pechenegRU',
   turns: [
-    [1, [], P(null, '그는 어머니와 아이들에게 입을 맞추고, 페체네그에게 당한 일을 슬퍼했다. 그리고 군사를 모아 그들을 초원으로 몰아냈다.'), X('pechenegRU', '프레티치, 너냐? 우리는 칼과 화살을 바꾼 사이 아니냐! 왜 거기 서 있느냐?'), X('preticzRU', '그 칼 잘 쓰고 있네! 미안하네만 오늘은 우리 공이 정말로 오셨네!')],
+    [1, [], P(null, '그는 어머니와 아이들에게 입을 맞추고, 페체네그에게 당한 일을 슬퍼했다. 그리고 군사를 모았다.'), X('pechenegRU', '그 장수가 아니군! 지난번 칼을 바꾼 프레티치는 어디 있느냐?'), X('preticzRU', '그 장수와 바꾼 칼은 아직 잘 드나? 오늘은 공께서 직접 오셨다!')],
     [3, [come('horsearcher-1', 'horsearcher-2', 'cavalry-1', 'cavalry-2')], X('pechenegRiderRU', '돌아라! 돌면서 쏴라! 멈추면 저 사람하고 이야기를 해야 한다!')],
     [6, [startle('pecheneg'), weaken(0.86, 'pechenegRU', 'pechenegRiderRU')], X('pechenegRU', '초원은 넓다. 오늘 비켜 준 자리는 내일도 거기 있다. 스뱌토슬라프, 길에서 다시 보자.')],
   ],

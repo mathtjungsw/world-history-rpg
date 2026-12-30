@@ -95,7 +95,12 @@ for(const book of books) {
       assert.ok(steps.some(step=>step.history),'기준 시점이 있는 장면 누락');
       for (const step of steps.filter(s=>s.battle || s.history)) {
         const age=eventInfo(book,step)?.age;
-        if(book.id==='ezana' && step.id==='afterStone'){
+        // 연도가 비어 있는 추모·사후 장면에는 당사자의 생전 나이를 붙이지 않는다.
+        if(['trinring/toadSong','trinring/eastward','murongke/twoLeaves','ghorid/scattered','ghorid/redFlower','sonniali/todayGao'].includes(book.id+'/'+step.id)){
+          assert.ok(step.lines && !step.battle && step.history[0]===null);
+          assert.equal(eventInfo(book,step).assumedYear,undefined);
+          assert.equal(age,'','사후 장면에 나이 표시 '+step.id);
+        }else if(book.id==='ezana' && step.id==='afterStone'){
           assert.ok(step.lines && !step.battle && step.history[0]===null && step.history[1].includes('치세 뒤'));
           assert.equal(age,'','왕이 바뀐 뒤의 장면에 에자나 나이 표시');
         }else if(!step.battle && !time.open && Number.isInteger(step.history[0]) && step.history[0]>time.end)

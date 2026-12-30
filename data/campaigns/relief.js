@@ -8,6 +8,38 @@ const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
+  ['trinring','가르친링','tubo',[
+    ['기병 대장','tsenbaTR',only('lintao suluohan')],['기마 선봉장','staguTR',standIn],
+    ['군무 참모','suheguiTR',standIn],['궁기병 대장','tsennyenTR',standIn],['기마 척후장','badisheTR',standIn],
+    ['후위 궁기병장','gongrenTR',standIn],['군무 서기','zhongcongTR',standIn],['근위 창병장','mangpojeTR',standIn]
+  ]],
+  ['murongke','모용각','murong',[
+    ['전열 기병장','liupeiMK',only('jicheng yuwen')],['보병 대장','muyugenMK',only('jicheng yuwen buyeo wuji')],
+    ['기마 선봉장','murongchuiMK',only('biebu yuwen jinyong')],
+    ['중군 보병장','murongjunMK',only('yuwen buyeo')],['장창대장','xianyuliangMK',only('ji')],
+    ['수비 창병장','gaokaiMK',only('liantai')],['기마 척후장','yuewanMK',only('lukou')],
+    ['군무 참모','yangwuMK',only('zishui guanggu wuyang')],['선봉 창대장','fuyanMK',only('yewang')],
+    ['군정관','huangfuzhenMK',only('yewang')],['후위 궁기병장','fengyiMK',standIn],['궁수장','jiajianMK',standIn]
+  ]],
+  ['ghorid','고르의 무함마드','ghorid',[
+    ['보병 대장','oathGH',only('raghzar')],['보병 부장','kharnakGH',standIn],
+    ['궁기병 대장','yildizGH',standIn],['군무 참모','sirajGH',standIn],['후위 궁기병장','qubachaGH',standIn],
+    ['군정관','qiwamGH',standIn],['장창대장','kharmilGH',only('ravi')],
+    ['기마 선봉장','aibakGH',only('tarainAgain chandwar thangir jhelum jud')],['기마 척후장','tughrilGH',only('thangir')],
+    ['수비 보병장','tulakiGH',only('tabarhinda quhistan')],['기마 호위장','khaljGH',only('tarain')],
+    ['기병 부장','ayyahGH',only('andkhud')],['근위 기병장','iltutmishGH',only('jhelum')]
+  ]],
+  ['sonniali','손니 알리','songhai',[
+    ['기마 선봉장','askiaSN',only('kobi')],['보병 대장','umarSN',only('kobi')],
+    ['전열 보병장','afnunSN',only('kobi')],['궁수장','usmanSN',only('kobi')],['나루 창병장','wankiSN',only('jenne')],
+    ['기마 척후장','baghnaSN',only('azawad')],['선단 보병장','bakarSN',standIn],['기마 호위장','mukhtarSN',standIn],
+    ['군무 서기','ibrahimSN',standIn],['기병 대장','dirmaSN',standIn],['기병 부장','baruSN',standIn]
+  ]],
+  ['svyatoslav','스뱌토슬라프 1세','rusi',[
+    ['기마 척후장','sveneldRU',standIn],['고참 보병장','asmudRU',standIn],['보병 대장','ikmorRU',only('ikmor')],
+    ['선봉 보병장','sphengelRU',only('sphengel')],['군무 참모','kalokyrRU',standIn],['수비 창병장','preticzRU',standIn],
+    ['궁기병 대장','boyRU',standIn]
+  ]],
   ['samudragupta','사무드라굽타','gupta',[
     ['군무 참모','harishenaSG',standIn],['근위 보병장','dhruvabhutiSG',standIn],['기마 호위장','tilabhattakaSG',standIn]
   ]],

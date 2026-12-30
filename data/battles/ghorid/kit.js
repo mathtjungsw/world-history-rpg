@@ -1,3 +1,4 @@
+import { disputed } from '../../stories/lines.js';
 import { adapted, guideBy, record } from '../lines.js';
 import { fight as open } from '../gyeonhwon/kit.js';
 import { come, startle, weaken } from '../army.js';
@@ -8,7 +9,8 @@ export { come, startle, weaken };
 export const N = record.bind(null, '나시르 연대기');
 export const T = record.bind(null, '타지 울마아시르');
 export const A = record.bind(null, '이븐 알아시르의 역사');
-export const F = record.bind(null, '피리슈타의 역사');
+export const F = disputed.bind(null, '피리슈타의 역사 · 래버티 영역의 주석에서 재인용');
+export const D = disputed.bind(null, '나시르 연대기 · 래버티 영역의 본문과 주석');
 export const P = record.bind(null, '프라반다친타마니');
 export const W = record.bind(null, '자와미 울히카야트');
 export const X = adapted;

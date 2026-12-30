@@ -27,7 +27,12 @@ test('출생 미상인 인물만 기준 나이와 근거를 가지며 연대 계
     assert.equal(ageAt(b,t.start-1),'');
     assert.ok(b.steps.some(step=>step.history),b.id);
     for (const step of b.steps.filter(s=>s.battle || s.history))
-      if(b.id==='ezana' && step.id==='afterStone'){
+      if(['trinring/toadSong','trinring/eastward','murongke/twoLeaves','ghorid/scattered','ghorid/redFlower','sonniali/todayGao'].includes(b.id+'/'+step.id)){
+        assert.ok(step.lines && !step.battle);
+        assert.equal(step.history[0],null);
+        assert.equal(eventInfo(b,step).assumedYear,undefined);
+        assert.equal(eventInfo(b,step).age,'');
+      }else if(b.id==='ezana' && step.id==='afterStone'){
         // 후대 석수의 장면에는 선왕의 마지막 활동 연도나 나이를 임의로 붙이지 않는다.
         assert.ok(step.lines && !step.battle);
         assert.equal(step.history[0],null);
@@ -108,7 +113,7 @@ test('사건 자료는 실제 단계에만 붙고 출처·연도와 가정용 �
       assert.equal(new URL(url).protocol,'https:',label);
       if (year !== null) {
         assert.ok(Number.isInteger(year) && year !== 0,label);
-        const commemorations={'ganggamchan/windNotWater':1046,'bolivar/homeAgain':1842,'nelson/homeward':1806,'charlemagne/threeKingdoms':843,'ashurbanipal/tabletClosing':-612,'jayavarman/faceClosing':1296,'yuefei/paintedBoat':1162,'xiuge/morningWords':1004,'surena/farMargiana':-23,'gustav/riddarholm':1634,'kultegin/twenty':732};
+        const commemorations={'ganggamchan/windNotWater':1046,'bolivar/homeAgain':1842,'nelson/homeward':1806,'charlemagne/threeKingdoms':843,'ashurbanipal/tabletClosing':-612,'jayavarman/faceClosing':1296,'yuefei/paintedBoat':1162,'xiuge/morningWords':1004,'surena/farMargiana':-23,'gustav/riddarholm':1634,'kultegin/twenty':732,'trinring/yellow':724,'murongke/oldLove':370,'sonniali/askiaCry':1493};
         if(Object.hasOwn(commemorations,label)){
           // 장례·기념·조약·함락과 사후의 방문이나 복권에는 사건 연도만 남긴다.
           assert.equal(year,commemorations[label]);

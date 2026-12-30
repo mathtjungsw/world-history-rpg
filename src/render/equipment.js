@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  trinring:'frontier', murongke:'frontier', ghorid:'frontier', sonniali:'frontier', svyatoslav:'frontier',
   samudragupta:'frontier', ezana:'frontier', henriIV:'frontier', seleukos:'frontier', kultegin:'frontier',
   theodoric:'frontier', clovis:'frontier', yusuf:'frontier', abdrahman:'frontier',
   ismail:'frontier', shershah:'frontier', tuobatao:'frontier', licunxu:'frontier', rajendra:'frontier',
@@ -140,6 +141,9 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
+  // 4.5단계 4묶음. 고유 도트의 검과 창을 따르고 타라인의 전투 코끼리를 기병과 구별한다.
+  if(book==='ghorid' && type==='elephant')return 'elephant';
+  if(['ghorid','trinring','svyatoslav'].includes(book) && officer===book)return 'sword';
   // 4.5단계 3묶음. docs/c9/kits.js의 무기와 각 전투의 부대 이름을 함께 본다.
   if(['samudragupta','ezana','seleukos'].includes(book) && type==='elephant')return 'elephant';
   if(book==='henriIV'){
@@ -339,6 +343,11 @@ export function equipment(campaign,step,u,own){
   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
   const label=victory?'기함 빅토리호 · 전열함':
+    book==='trinring' && u.officer===book ? '가르친링의 검' :
+    book==='murongke' && u.officer===book ? '모용각의 기병창' :
+    book==='ghorid' && u.officer===book ? '무함마드의 기마검' :
+    book==='sonniali' && u.officer===book ? '손니 알리의 기병창' :
+    book==='svyatoslav' && u.officer===book ? '루시 공의 검' :
     book==='samudragupta' && u.officer===book ? '사무드라굽타의 활' :
     book==='ezana' && u.officer===book ? '악숨 왕의 창과 방패' :
     book==='ezana' && weapon==='elephant' ? '베레카의 코끼리' :

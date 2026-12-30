@@ -1532,19 +1532,19 @@ export const chronicles = [
   },
   {
     id: 'trinring', name: '가르친링',
-    years: '640?~699년', life: [640, 699],
+    years: '?~699년', life: [640, 699],
     home: { name: '청해 호숫가', lon: 100.2, lat: 36.9 },
     era: '7세기, 토번',
     place: '티베트고원과 청해, 타림분지',
     about: '한 냄비의 죽을 나눠 먹던 다섯 형제의 둘째, 높은 땅의 나라를 지키다.',
     side: 'tubo',
-    note: '당나라 책은 이 사람을 논흠릉이라 부르며 가장 두려운 상대로 적었다. 가르친링이 직접 이끌었다고 전하거나 그렇게 추정하는 싸움만 순서대로 담았다. 돈황에서 나온 토번의 연대기와 『구당서』, 『신당서』, 『자치통감』을 바탕으로 했고, 지휘관을 추정한 싸움과 결과를 모르는 싸움은 제작 자료에 밝혔다.',
+    note: '당나라 책은 이 사람을 논흠릉이라 부르며 가장 두려운 상대로 적었다. 둔황에서 나온 토번 연대기와 당나라 역사서, 『자치통감』을 대조해 가르친링의 지휘가 확인되는 싸움을 골랐다. 오해·언기·인식가하에서는 그가 직접 지휘했는지 불분명해 이야기로 다룬다. 세 전투는 완독한 뒤 재현할 수 있다.',
     saveKey: 'yeoljeon-trinring',
     steps: trinringSteps,
   },
   {
     id: 'murongke', name: '모용각',
-    years: '321?~367년', life: [321, 367],
+    years: '?~367년', life: [321, 367],
     home: { name: '용성', lon: 120.45, lat: 41.57 },
     era: '4세기, 전연',
     place: '요서와 하북, 황하 남쪽',
@@ -1556,25 +1556,25 @@ export const chronicles = [
   },
   {
     id: 'ghorid', name: '고르의 무함마드',
-    years: '1149?~1206년', life: [1149, 1206],
+    years: '?~1206년', life: [1149, 1206],
     home: { name: '피루즈쿠', lon: 64.52, lat: 34.4 },
     era: '12세기 뒤, 고르 왕조',
     place: '고르의 산골과 가즈니, 북인도',
     about: '요새에 갇혀 석류를 나누던 아우가 형의 나라를 넓히러 떠나다.',
     side: 'ghorid',
-    note: '산골 왕가의 두 형제가 나라를 함께 이루어 가는 이야기다. 무이즈 웃딘 무함마드가 직접 싸우거나 이끌었다고 적힌 싸움만 순서대로 담았다. 『나시르 연대기』와 『타지 울마아시르』, 『이븐 알아시르의 역사』를 바탕으로 하고, 맞선 쪽의 짧은 기록과 뒤늦은 전승은 따로 밝혔다. 노예 장수들이 혼자 이끈 싸움은 넣지 않았다.',
+    note: '산골 왕가의 두 형제가 나라를 함께 이루어 가는 이야기다. 무이즈 웃딘 무함마드가 직접 싸우거나 이끌었다고 적힌 싸움만 순서대로 담았다. 『나시르 연대기』와 『타지 울마아시르』, 『이븐 알아시르의 역사』를 바탕으로 하고, 맞선 쪽의 짧은 기록과 뒤늦은 전승은 따로 밝혔다. 가르데즈와 첫 라호르 원정은 교전이 분명하지 않아 이야기로 다룬다. 장수들이 따로 이끈 전투는 넣지 않았다.',
     saveKey: 'yeoljeon-ghorid',
     steps: ghoridSteps,
   },
   {
     id: 'sonniali', name: '손니 알리',
-    years: '1435?~1492년', life: [1435, 1492],
+    years: '?~1492년', life: [1435, 1492],
     home: { name: '가오', lon: -0.04, lat: 16.27 },
     era: '15세기 뒤, 송가이의 손니 왕조',
     place: '가오와 팀북투, 젠네, 나이저강 굽이',
     about: '바가지로 강물을 재던 아이가 강 굽이의 모든 고을로 나아가다.',
     side: 'songhai',
-    note: '강가에서 자란 왕자가 말과 배를 함께 부리며 나이저강 굽이를 오르내리는 이야기다. 손니 알리가 직접 싸우거나 이끌었다고 적힌 싸움만 담았다. 『타리크 앗수단』과 『타리크 알파타시』를 바탕으로 했는데, 두 책은 모두 그에게 쫓긴 팀북투 학자들의 뒷사람이 썼다. 그가 저지른 일은 감추지 않고, 책마다 다른 말은 나란히 밝혔다. 장수를 따로 보낸 원정은 넣지 않았다.',
+    note: '강가에서 자란 왕자가 말과 배를 함께 부리며 나이저강 굽이를 오르내리는 이야기다. 손니 알리가 직접 싸우거나 이끌었다고 적힌 싸움만 담았다. 뒤에 팀북투의 학자들이 남긴 『타리크 앗수단』과 『타리크 알파타시』를 읽으며 정복을 당한 사람들의 처지도 살핀다. 야누와 앙쿤드는 『타리크 알파타시』 끝에 덧붙은 전승을 따라간다.',
     saveKey: 'yeoljeon-sonniali',
     steps: sonnialiSteps,
   },
@@ -1806,7 +1806,7 @@ for (const book of chronicles) {
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
     // 25~36묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','rajendra','yusuf','abdrahman','suppiluliuma','samudragupta','seleukos','kultegin'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','rajendra','yusuf','abdrahman','suppiluliuma','samudragupta','seleukos','kultegin','trinring','ghorid','sonniali'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

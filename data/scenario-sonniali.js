@@ -1,3 +1,5 @@
+import { maliAgain } from './battles/sonniali/ford.js';
+import { yanu, ankand } from './battles/sonniali/late.js';
 import { at } from './battles/army.js';
 import { burnt, calabash, camels, emptySaddle, fivePrayers, fourCorners, hiddenMan, oneShoe, sameCarpet, sleepingKing, sonniHill, theHill, throne, twoLetters, twoTeachers } from './stories/sonniali/water.js';
 import { aisha, arafat, askiaCry, hauki, koui, sandRiver, tilaWall, todayGao, twoDeaths, walata } from './stories/sonniali/flood.js';
@@ -32,7 +34,8 @@ export const steps = [
   { id: 'sonniHill', name: '손니의 언덕', lines: sonniHill },
   { id: 'jenne', name: '물에 갇힌 성', battle: at(jenne, 15, 16) },
   { id: 'sameCarpet', name: '같은 양탄자', lines: sameCarpet },
-  { id: 'mali', name: '말리의 두 번째 해', battle: at(mali, 16, 17) },
+  { id: 'mali', name: '갈대에 걸린 사자', battle: at(mali, 16, 17) },
+  { id: 'maliAgain', name: '북이 그칠 때까지', battle: at(maliAgain, 17, 18) },
   { id: 'fulani', name: '풀밭의 소 떼', battle: at(fulani, 18, 19) },
   { id: 'aisha', name: '아침별', lines: aisha },
   { id: 'bara', name: '바라의 여왕', battle: at(bara, 19, 20) },
@@ -48,6 +51,8 @@ export const steps = [
   { id: 'tilaWall', name: '틸라의 문', lines: tilaWall },
   { id: 'arafat', name: '아라파의 저주', lines: arafat },
   { id: 'hauki', name: '오늘 밤 자는 이는', lines: hauki },
+  { id: 'yanu', name: '야누의 숲길', battle: at(yanu, 30, 31) },
+  { id: 'ankand', name: '배 이백 척', battle: at(ankand, 31, 32) },
   { id: 'lastGurma', name: '자그라니와 풀라니', battle: at(lastGurma, 31, 32) },
   { id: 'koui', name: '어제는 없던 강', lines: koui },
   { id: 'twoDeaths', name: '또 하나의 마지막', lines: twoDeaths },

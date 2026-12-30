@@ -52,6 +52,9 @@ const foeDress = {
   ezana:{agwezat:['ezana','leather','band'],sarane:['ezana','cloth','band'],noba:['ezana','leather','cap'],kush:['ezana','linen','band']},
   henriIV:{lily:['henriIV','quilt','cap'],ligue:['henriIV','leather','cone'],tercio:['charles5','plate','cone'],savoia:['henriIV','plate','cap']},
   shershah:{tribe:['shershah','leather','band'],india:['shershah','cotton','band'],rajput:['shershah','scale','cone'],babur:['akbar','mail','cone']},
+  trinring:{tang:['lishimin','scale','crest'],yanqi:['kultegin','quilt','wrap']},
+  murongke:{houzhao:['tuobatao','quilt','cap'],yuwen:['murongke','leather','band'],goguryeo:['gwanggaeto','scale','crest'],buyeo:['gwanggaeto','leather','cone'],ranwei:['liuyu','scale','cap'],duankan:['murongke','quilt','band'],beifu:['liuyu','cloth','band']},
+  ghorid:{iran:['ghorid','mail','cone'],oguz:['kultegin','leather','cap'],ghaznavid:['ghazniM','quilt','cone'],fatimid:['ghorid','linen','wrap'],chauhan:['samudragupta','quilt','cap'],solanki:['samudragupta','cotton','wrap'],gahadavala:['samudragupta','scale','wrap'],khwarezm:['ghorid','scale','cone'],nizari:['ghorid','cloth','wrap'],khitan:['xiuge','scale','cap'],khokhar:['ghorid','leather','band']},
   sonniali:{mossi:['sundiata','cloth','cap'],hillfolk:['sundiata','cloth','band'],diaghan:['sundiata','quilt','cap'],dogon:['sundiata','leather','band'],tuareg:['yusuf','linen','wrap'],jenne:['sonniali','linen','cap'],mali:['sundiata','quilt','band'],fula:['askia','cloth','brim'],kita:['sonniali','cotton','cap']},
   svyatoslav:{khazar:['kultegin','scale','cap'],alania:['kultegin','leather','cap'],vyatich:['svyatoslav','cloth','band'],preslav:['svyatoslav','leather','cone'],pecheneg:['kultegin','cloth','cap'],romaioi:['basilII','scale','cone']},
   davit:{kakheti:['davit','leather','cone'],turkmen:['saladin','leather','cap'],ganja:['saladin','mail','wrap'],tiflis:['saladin','quilt','wrap'],shirvan:['saladin','linen','wrap'],darband:['saladin','cloth','cap'],ilghazi:['saladin','scale','wrap']},
@@ -328,6 +331,24 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu')dress='bronze';
+  // 4.5단계 4묶음. docs/c85/profiles.js의 무장 표본을 병종에 맞춰 나눈다.
+  if(ally && book==='trinring'){
+    dress=r.type==='archer'?'leather':'scale';hat='cone';
+  }
+  if(ally && book==='murongke'){
+    dress=r.type==='archer'?'cloth':r.type==='horsearcher'?'leather':'scale';
+    hat=r.type==='archer'||r.type==='horsearcher'?'cap':'cone';
+  }
+  if(ally && book==='ghorid'){
+    dress=r.type==='cavalry'?'mail':r.type==='horsearcher'?'leather':'quilt';hat='wrap';
+  }
+  if(ally && book==='sonniali'){
+    dress=r.type==='cavalry'?'quilt':'cloth';hat='wrap';
+  }
+  if(ally && book==='svyatoslav'){
+    dress=r.type==='archer'||r.type==='horsearcher'?'quilt':'mail';
+    hat=dress==='mail'?'cone':'cap';
+  }
   // 4.5단계 3묶음. 각 시대·병종별 도트 표본과 진영 구분을 맞추되 출전 규칙은 그대로 쓴다.
   if(ally && book==='samudragupta'){
     dress=r.type==='cavalry'?'scale':r.type==='archer'?'cotton':'quilt';

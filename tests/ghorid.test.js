@@ -22,7 +22,7 @@ function* groups(list, size, at=0) {
 }
 
 test('고르의 무함마드 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[25,53]);
+  assert.deepEqual([fights.length,book.steps.length],[23,53]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -54,15 +54,15 @@ test('장수들은 살아 있던 때에만 서고, 무함마드가 이끌지 않
   absent(from('karasu'),'ghiyathGH'); absent(from('karasu'),'kharnakGH');
   // 하르밀은 안드후드의 싸움 앞날 밤에 떠났다
   absent(from('andkhud'),'kharmilGH');
-  // 아이바크는 무르갑강에서 붙잡혔다가 풀려난 뒤부터, 할지의 젊은이는 타라인부터, 아이야 자키는 니샤푸르부터 선다
+  // 아이바크는 무르갑강에서 붙잡혔다가 풀려난 뒤부터, 할지의 젊은이는 타라인부터, 아이야 자키는 안드후드에 선다
   absent(until('rudbar'),'aibakGH'); absent(until('tabarhinda'),'khaljGH'); absent(until('thangir'),'ayyahGH');
   // 라호르에서 코끼리를 얻은 뒤에야 몰이꾼이 함께하고, 일투트미시는 젤룸에서 처음 나온다
-  absent(until('lahore'),'mahoutGH'); absent(until('andkhud'),'iltutmishGH');
+  absent(until('peshawar'),'mahoutGH'); absent(until('andkhud'),'iltutmishGH');
   // 시라즈 웃딘은 라호르가 떨어진 뒤에 카디가 되었다
   absent(until('khusrau'),'sirajGH');
   for (const [id,officer] of [['raghzar','ghiyathGH'],['tabarhinda','tulakiGH'],['tarain','khaljGH'],['tarainAgain','aibakGH'],['chandwar','aibakGH'],['thangir','tughrilGH'],['shadyakh','ghiyathGH'],['andkhud','ayyahGH'],['jhelum','aibakGH']]) assert.ok(mine(id).includes(officer),id);
-  // 후스라우 말리크는 세 번, 프리트비라지와 고빈드 라이는 두 번 만난다
-  for (const [officer,n] of [['khusrauGH',3],['prithviGH',2],['govindGH',2],['khwarazmGH',2]]) assert.equal(order.filter(id=>createBattle(fight(id),officers).units.some(u=>u.officer===officer)).length,n,officer);
+  // 첫 라호르는 교섭 장면으로 남기고 후스라우 말리크는 두 번, 프리트비라지와 고빈드 라이는 두 번 만난다
+  for (const [officer,n] of [['khusrauGH',2],['prithviGH',2],['govindGH',2],['khwarazmGH',2]]) assert.equal(order.filter(id=>createBattle(fight(id),officers).units.some(u=>u.officer===officer)).length,n,officer);
 });
 
 test('모든 단계의 시점과 전투별 결과·뒷장면·질문, 연속 전투의 도입과 완독 저장', () => {

@@ -38,13 +38,13 @@ const plaits = (hair = HR, bead = A) => (p) => {
 // 이마와 두 볼, 턱에 붉은 흙을 칠한 얼굴
 const ochre = (p) => { for (const [x, y, a, b] of [[34, 57, 4.4, 3.4], [62, 57, 4.4, 3.4], [48, 36, 2.6, 2.2]]) p.paint(ellipse(x, y, a, b), R, { tone: 0.8, edge: false, contrast: 0.4 }); };
 // 비단을 여러 번 감아 높이 올린 모자. tall은 감은 층의 수
-const coiled = (cloth = O, gem = G, tall = 4, hair = HR, bead = A) => (p) => {
+export const coiled = (cloth = O, gem = G, tall = 4, hair = HR, bead = A) => (p) => {
   plaits(hair, bead)(p);
   for (let k = tall - 1; k >= 0; k -= 1) { const y = 25 - k * 8, w = 25 - k * 2.6; p.paint(curve([[48 - w, y + 5], [48 - w - 2, y], [48 - w + 4, y - 5], [48 + w - 4, y - 7], [48 + w + 2, y - 2], [48 + w, y + 4], [48, y + 5]]), cloth, { tone: [0.5, 0.9, 0.6, 1, 0.7][k], detail: (x, v) => (mod(x * 0.5 + v, 7) === 0 ? -1 : 0.2) }); }
   p.paint(curve([[62, 28 - tall * 8], [76, 23 - tall * 8], [80, 34 - tall * 8], [70, 38 - tall * 8]]), cloth, { tone: 0.9 }); if (gem) p.paint(ellipse(48, 18, 4, 4.4), gem, { tone: 1.2 });
 };
 // 눈만 남기고 얼굴까지 덮는 쇠비늘 투구. 아래로 내려 두면 얼굴이 보인다
-const sealed = (metal = S, plume = O, shut = false) => (p) => {
+export const sealed = (metal = S, plume = O, shut = false) => (p) => {
   coif(p, I);
   if (shut) p.paint(curve([[27, 48], [48, 53], [69, 48], [73, 62], [66, 78], [48, 84], [30, 78], [23, 62]]), I, { tone: 0.5, detail: (x, y) => (mod(x + (mod(y, 6) < 3 ? 0 : 3), 6) === 0 || mod(y, 3) === 0 ? -1.1 : 0.4) });
   p.paint(curve([[24, 32], [27, 16], [38, 6], [48, 1], [58, 6], [69, 16], [72, 32], [48, 27]]), metal, { tone: 0.7, detail: (x) => (mod(Math.abs(x - 48), 8) === 7 ? -1.3 : 0.2) }).paint(limb(24, 31, 2.6, 72, 31, 2.6), G, { tone: 1 });
@@ -77,7 +77,7 @@ const cropped = (cloth = X, metal = null) => (p) => {
 // ---- 옷과 손에 든 것
 
 // 넓은 깃을 한쪽으로 여민 토번의 긴 옷
-const chuba = (cloth = O, trim = Y, inside = C) => (p, team) => {
+export const chuba = (cloth = O, trim = Y, inside = C) => (p, team) => {
   felted(cloth, trim)(p, team);
   p.paint(curve([[24, 78], [36, 71], [50, 86], [66, 104], [52, 104], [38, 92]]), trim, { tone: 0.8, detail: (x, y) => (mod(x + y, 8) < 2 ? -1 : 0.3) }).paint(curve([[72, 77], [61, 71], [49, 85], [55, 91]]), inside, { tone: 0.8, detail: strands });
 };

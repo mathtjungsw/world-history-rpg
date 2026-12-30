@@ -45,7 +45,7 @@ const childIn = (p) => { p.paint(ellipse(80, 80, 11, 12), T, { tone: 0.7 }).pain
 // ---- 머리에 쓴 것
 
 // 뾰족한 쇠투구에 석류빛 천을 두른 고르의 투구
-const ghurHelm = (cloth = O, metal = S, gem = G) => (p) => {
+export const ghurHelm = (cloth = O, metal = S, gem = G) => (p) => {
   hairline(p, 34, B);
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 20, 30], [48 + side * 29, 34], [48 + side * 31, 58], [48 + side * 28, 76], [48 + side * 22, 66]]), metal, { tone: side < 0 ? 0.3 : 0, detail: (x, y) => (mod(x + mod(y, 6) * 1.4, 5) === 0 || mod(y, 4) === 0 ? -1 : 0.4) });
   p.paint(curve([[29, 26], [33, 10], [43, 0], [48, -10], [53, 0], [63, 10], [67, 26], [48, 21]]), metal, { tone: 0.8, detail: (x) => (mod(Math.abs(x - 48), 8) === 7 ? -1.2 : 0.2) }).paint(ellipse(48, -8, 2.6, 4), G, { tone: 1.2 });

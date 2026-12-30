@@ -24,7 +24,7 @@ const sidelock = (hair = D) => (p) => {
   p.paint(ellipse(19, 65, 2.4, 2.4), W, { tone: 1.2 }).paint(ellipse(27, 65, 2.4, 2.4), W, { tone: 1.2 }).paint(ellipse(23, 67, 2.5, 3), R, { tone: 1.3 });
 };
 const cone = (metal = S, band = null, nasal = true) => (p, team) => spangen({ metal, band: band ?? team, nasal })(p, team);
-const coned = (metal, band, plume) => spangen({ metal, band, plume, nasal: true });
+export const coned = (metal, band, plume) => spangen({ metal, band, plume, nasal: true });
 // 관자놀이에 매단 일곱 잎 고리
 const temple = (p) => { for (const x of [21, 75]) { p.paint(ellipse(x, 50, 5.4, 5.4), E, { tone: 1 }).paint(ellipse(x, 49, 2.6, 2.6), INK.pale, { tone: 0.2 }); for (const t of [-1, 0, 1]) p.paint(ellipse(x + t * 4.4, 56 - Math.abs(t) * 2, 1.8, 2.6), E, { tone: 0.8 }); } };
 // 챙을 접어 올린 높은 펠트 모자
@@ -56,7 +56,7 @@ const vine = (p) => { p.paint(limb(24, 30, 2.4, 72, 30, 2.4), L, { tone: 0.8 });
 
 // 깨끗한 흰 옷. 목둘레에만 붉은 띠
 const white = (p, team) => { linen(W)(p, team); p.paint(curve([[34, 73], [48, 87], [62, 73], [66, 76], [48, 93], [30, 76]]), O, { tone: 0.8, detail: (x) => (mod(x, 5) === 0 ? 1.4 : 0) }); };
-const chain = (over) => both(mail, (p, team) => p.paint(curve([[2, 104], [8, 84], [28, 74], [42, 78], [34, 92], [28, 104]]), over ?? team, { tone: 0.4, detail: (x, y) => (mod(x + y * 0.3, 8) === 0 ? -1 : 0.2) }).paint(ellipse(38, 79, 4.4, 4.4), G, { tone: 1.1 }));
+export const chain = (over) => both(mail, (p, team) => p.paint(curve([[2, 104], [8, 84], [28, 74], [42, 78], [34, 92], [28, 104]]), over ?? team, { tone: 0.4, detail: (x, y) => (mod(x + y * 0.3, 8) === 0 ? -1 : 0.2) }).paint(ellipse(38, 79, 4.4, 4.4), G, { tone: 1.1 }));
 const bridle = (p) => {
   p.paint(ellipse(82, 82, 13, 13), L, { tone: 0.9 }).paint(ellipse(82, 82, 9.4, 9.4), INK.night, { tone: 0.4 }).paint(limb(70, 90, 2, 56, 104, 2), L, { tone: 0.8 }).paint(limb(92, 90, 2, 98, 104, 2), L, { tone: 0.6 });
   for (const [x, y] of [[69, 82], [95, 82]]) p.paint(ellipse(x, y, 4, 4), I, { tone: 1.4 }).paint(ellipse(x, y, 1.8, 1.8), B, { tone: 0.4 });

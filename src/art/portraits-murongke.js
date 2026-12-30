@@ -39,7 +39,7 @@ const buyao = (felt = O, twigs = 5, band = G, hair = HR) => (p) => {
   p.paint(limb(24, 31, 3.6, 72, 31, 3.6), band, { tone: 0.9, detail: (x) => (mod(x, 8) < 2 ? -1.2 : 0.3) }).paint(ellipse(48, 30, 3.8, 3.8), R, { tone: 1.2 });
 };
 // 털을 댄 투구. tag면 관자놀이 옆에 금잎 하나가 삐져나온다
-const furHelm = (metal = I, plume = O, fur = H, tag = false) => (p) => {
+export const furHelm = (metal = I, plume = O, fur = H, tag = false) => (p) => {
   hairline(p, 34);
   for (const side of [-1, 1]) p.paint(curve([[48 + side * 18, 28], [48 + side * 28, 31], [48 + side * 32, 50], [48 + side * 30, 66], [48 + side * 23, 63], [48 + side * 20, 46]]), metal, { tone: side < 0 ? 0.4 : 0, detail: (x, y) => (mod(y, 7) === 0 || mod(x + (mod(y, 14) < 7 ? 0 : 4), 8) === 0 ? -1.2 : 0.3) });
   if (plume) p.paint(curve([[47, 1], [40, -7], [27, -7], [14, 2], [8, 18], [20, 9], [33, 5], [45, 7]]), plume, { tone: 0.9, detail: strands });

@@ -50,13 +50,13 @@ test('장수들은 기록에 맞는 때에만 서고, 그가 이끌지 않은 �
   const from = id => order.slice(order.indexOf(id)), after = id => from(id).slice(1), before = id => order.slice(0,order.indexOf(id));
   const absent = (ids,officer) => { for (const id of ids) assert.ok(!pool(id).includes(officer),id+officer); };
   for (const id of order) assert.ok(mine(id).includes('svyatoslav'),id);
-  // 스승 아스무드는 하자르와 싸우던 때까지, 프레티치는 키이우를 구한 싸움에만 선다
-  absent(from('landing'),'asmudRU'); absent(order.filter(id=>id!=='steppe'),'preticzRU');
+  // 아스무드와 프레티치는 이야기에서만 등장한다
+  absent(order,'asmudRU'); absent(order,'preticzRU');
   // 고삐를 든 소년은 키이우의 포위에서 처음 나오고, 이야기에서 스베넬드를 따라간다
   absent(before('steppe'),'boyRU'); absent(['rapids'],'boyRU'); absent(['rapids'],'sveneldRU');
   // 칼로키로스는 도로스톨론에 없었고, 스펭켈로스와 이크모르는 각자 쓰러진 싸움까지만 선다
   absent(from('george'),'kalokyrRU'); absent(after('sphengel'),'sphengelRU'); absent(after('ikmor'),'ikmorRU');
-  for (const [id,officer] of [['kagan','asmudRU'],['steppe','preticzRU'],['steppe','boyRU'],['lastDay','boyRU'],['thrace','kalokyrRU'],['sphengel','sphengelRU'],['ikmor','ikmorRU'],['rapids','oarRU']]) assert.ok(pool(id).includes(officer),id+officer);
+  for (const [id,officer] of [['kagan','svyatoslavRelief_asmudRU'],['steppe','svyatoslavRelief_preticzRU'],['steppe','svyatoslavRelief_boyRU'],['lastDay','svyatoslavRelief_boyRU'],['thrace','svyatoslavRelief_kalokyrRU'],['sphengel','sphengelRU'],['ikmor','ikmorRU'],['rapids','oarRU']]) assert.ok(pool(id).includes(officer),id+officer);
   // 이기지 못한 싸움은 버티면 끝난다
   assert.deepEqual(order.filter(id=>fight(id).goal.includes('버티기')),['sphengel','ikmor','rapids']);
 });

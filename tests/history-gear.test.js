@@ -69,6 +69,22 @@ test('124편 본편 3208개 임무와 28~31·33~38묶음 재현 196개에서 초
   assert.equal(replays,196);
 });
 
+test('4.5단계 네 번째 다섯 편에서 양군과 후보의 무기·연출과 재현의 장비를 검사한다',()=>{
+  const fourth=['trinring','murongke','ghorid','sonniali','svyatoslav'];
+  const {battles,replays}=checkGear(fourth,fourth);
+  assert.equal(battles+replays,94);
+  assert.equal(find('trinring','dafei','trinring').weapon,'sword');
+  assert.equal(find('murongke','liantai','murongke').weapon,'horse');
+  assert.equal(find('ghorid','tarainAgain','ghorid').weapon,'sword');
+  assert.equal(find('ghorid','tarainAgain','elephant-1').effect,'ram');
+  for(const step of ['kobi','mali','maliAgain','yanu','ankand'])assert.equal(find('sonniali',step,'sonniali').weapon,'horse');
+  for(const [step,side] of [['mali','mali'],['maliAgain','mali'],['yanu','jenne'],['ankand','jenne']]){
+    const foe=lineup('sonniali',step).find(entry=>!entry.own);
+    assert.equal(foe.kit.nation,side);
+  }
+  assert.equal(find('svyatoslav','kagan','svyatoslav').weapon,'sword');
+});
+
 test('4.5단계 세 번째 다섯 편에서 전투와 재현 양군의 장비·연출을 확인하고 병종과 승급을 지킨다',()=>{
   const third=['samudragupta','ezana','henriIV','seleukos','kultegin'];
   const {battles,replays}=checkGear(third,third);

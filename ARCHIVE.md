@@ -13,6 +13,21 @@
 |제갈량|박망 `bowangFire`, 신야 `xinyeFire`, 짚배 `strawBoats`, 적벽 `redCliffWind`, 금안교 `jinyanLure`|영릉 `linglingLure`|
 |칭기즈 칸|없음|홀라안 쿠트 `hulaan`, 오트라르 `otrar`|
 
+## 4.5단계 198~202편에서 보존한 8전
+
+[검수와 출처](docs/history-45-4.md) · 옛 지형·편성·전장 번호를 보존했다. 아래 ID로 저장한 전투를 계속할 수 있고, 새 본편에서는 같은 ID로 이야기를 읽는다.
+
+|가상 재현|본편에서 읽는 기록|
+|---|---|
+|[오해](docs/trinring.md) `trinring/wuhai`|곽대봉이 군량을 잃었다. 대비천의 지휘자를 이 기습의 지휘자로 단정하기 어렵다.|
+|[언기](docs/trinring.md) `trinring/yanqi`|언기 함락과 가르친링의 서쪽 원정을 같은 사건으로 확정할 근거가 부족하다.|
+|[인식가하](docs/trinring.md) `trinring/yinshi`|위대가의 원정과 설해는 기록에 남았으나 상대 지휘관은 불분명하다.|
+|[가르데즈](docs/ghorid.md) `ghorid/gardez`|도시를 얻었다는 글에서 성을 강습했는지는 확인되지 않는다.|
+|[라호르 1차](docs/ghorid.md) `ghorid/lahore`|볼모와 코끼리 인도, 화해는 기록되어 있다. 전투는 확인되지 않는다.|
+|[바라](docs/sonniali.md) `sonniali/bara`|바라와 산하자 누누를 얻었다. 여왕의 이름과 교전 여부를 구별한다.|
+|[존조](docs/sonniali.md) `sonniali/djondjo`|말 탄 사람의 출입에 얽힌 일화로 공성전을 확정하지 않는다.|
+|[쿤타](docs/sonniali.md) `sonniali/kunta`|복속한 지명 목록에 등장하지만 전투와 지휘 경로는 분명하지 않다.|
+
 ## 4.5단계 193~197편에서 보존한 4전
 
 [검수와 출처](docs/history-45-3.md) · 본편에 같은 ID의 이야기를 넣고 예전 전투를 완독 뒤 재현에 보존했다. 전투를 저장해 뒀다면 기존 편성으로 계속할 수 있다.
