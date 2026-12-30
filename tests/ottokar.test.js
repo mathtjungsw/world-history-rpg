@@ -24,7 +24,7 @@ function* groups(list, size, at=0) {
 }
 
 test('오타카르 2세 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[13,41]);
+  assert.deepEqual([fights.length,book.steps.length],[19,47]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -50,7 +50,7 @@ test('장수들은 기록에 맞는 때에만 선다', () => {
   const mine = id => units(id).filter(u=>u.side!==fight(id).sides[1]).map(u=>u.officer);
   const pool = id => [...mine(id),...musterOf(fight(id),officers).choose.map(p=>p.officer)];
   const order = fights.map(s=>s.id);
-  const before = id => order.slice(0,order.indexOf(id)), after = id => order.slice(order.indexOf(id)+1);
+  const after = id => order.slice(order.indexOf(id)+1);
   const absent = (ids,officer) => { for (const id of ids) assert.ok(!pool(id).includes(officer),id+officer); };
   for (const id of order) assert.ok(mine(id).includes('ottokar'),id);
   // 연대기에 적힌 죽음 뒤에는 서지 않는다
@@ -59,11 +59,16 @@ test('장수들은 기록에 맞는 때에만 선다', () => {
   assert.deepEqual(order.filter(id=>pool(id).includes('poppoOT')),['rudau']);
   // 주교는 1278년 싸움에 없었고, 밀로타의 후위는 싸우지 않고 떠났으므로 마지막 원정에서는 고를 수 없다
   for (const officer of ['brunoOT','milotaOT','paltOT']) absent(['drosen','durnkrut'],officer);
-  assert.deepEqual(order.filter(id=>pool(id).includes('mikulOT')),['sopron','drosen','durnkrut']);
+  assert.deepEqual(order.filter(id=>pool(id).includes('mikulOT')),['rab','durnkrut']);
   assert.deepEqual(order.filter(id=>foes(id).includes('istvanBE')),['marchfeld','rabnitz']);
   assert.deepEqual(order.filter(id=>foes(id).includes('rudoOT')),['durnkrut']);
+  assert.deepEqual(order.slice(8,14),['devin','pressb','vineyards','danube','wiesel','rabnitz']);
+  assert.deepEqual(order.slice(-5),['rab','sopron','drosen','laa','durnkrut']);
+  assert.equal(ottokarEvents.ottokar.laa[0],1278);
+  assert.equal(ottokarEvents.ottokar.styria[0],1253);
+  assert.equal(fight('laa').win[0].type,'reach');
   // 그가 이끈 것이 분명하지 않거나 싸움 없이 끝난 원정은 전투로 만들지 않았다
-  for (const id of ['prague','crusade','island','vienna','snow','salzburg','laa','staatz']) assert.ok(!fights.some(s=>s.id===id),id);
+  for (const id of ['prague','crusade','island','vienna','snow','salzburg','ried','staatz']) assert.ok(!fights.some(s=>s.id===id),id);
 });
 
 test('양쪽 군대는 전장에서 서로 다른 시대 표본과 차림을 쓴다', () => {
@@ -77,6 +82,8 @@ test('양쪽 군대는 전장에서 서로 다른 시대 표본과 차림을 쓴
 
 test('모든 단계의 시점과 전투별 결과·뒷장면·질문, 연속 전투의 도입과 완독 저장', () => {
   assert.deepEqual(Object.keys(ottokarEvents.ottokar).sort(),book.steps.map(s=>s.id).sort());
+  assert.equal(ottokarEvents.ottokar.today[0],null);
+  assert.deepEqual(Object.keys(ottokarStoryInquiry).sort(),book.steps.filter(s=>s.lines).map(s=>'ottokar/'+s.id).sort());
   const keys = fights.map(s=>'ottokar/'+s.id).sort();
   for (const group of [ottokarOutcomes,ottokarAftermath,ottokarInquiry]) assert.deepEqual(Object.keys(group).sort(),keys);
   for (const key of Object.keys(ottokarStoryInquiry)) assert.ok(book.steps.some(s=>s.lines && 'ottokar/'+s.id===key),key);

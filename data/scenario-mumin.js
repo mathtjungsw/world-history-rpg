@@ -1,3 +1,4 @@
+import { nawazir, tlemcen } from './battles/mumin/expeditions.js';
 import { at } from './battles/army.js';
 import { bread, clay, dream, ferry, mellala, names, pit } from './stories/mumin/youth.js';
 import { foothill, lion, secret } from './stories/mumin/heir.js';
@@ -23,6 +24,7 @@ export const steps = [
   { id: 'lion', name: '사자와 말하는 새', lines: lion },
   { id: 'tadla', name: '산 아래 첫 원정', battle: at(tadla, 3, 4) },
   { id: 'tasha', name: '이름이 셋인 바위 성', battle: at(tasha, 4, 5) },
+  { id: 'nawazir', name: '물러서면 따라오는 군대', battle: at(nawazir, 4, 5) },
   { id: 'foothill', name: '치지 않은 북', lines: foothill },
   { id: 'ghiyata', name: '산이 먼저 아는 길', battle: at(ghiyata, 5, 6) },
   { id: 'karnata', name: '마른 땅과 진흙', battle: at(karnata, 6, 7) },
@@ -30,6 +32,7 @@ export const steps = [
   { id: 'masufa', name: '넘어온 사람들', lines: masufa },
   { id: 'sebta', name: '카디의 도시', battle: at(sebta, 7, 8) },
   { id: 'muluya', name: '강가의 요새들', battle: at(muluya, 8, 9) },
+  { id: 'tlemcen', name: '두 진영 사이의 도시', battle: at(tlemcen, 9, 10) },
   { id: 'sirat', name: '돌아온 원군', battle: at(sirat, 9, 10) },
   { id: 'sakhra', name: '자랑하는 손님', battle: at(sakhra, 10, 11) },
   { id: 'oran', name: '오란의 벼랑', battle: at(oran, 11, 12) },

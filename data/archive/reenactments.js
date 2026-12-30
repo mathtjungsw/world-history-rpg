@@ -5,6 +5,9 @@ import { dispatched as charlesbold455 } from '../history/group-charlesbold.js';
 import { dispatched as jagiello455 } from '../history/group-jagiello.js';
 import { dispatched as askia455 } from '../history/group-askia.js';
 import { dispatched as davit455 } from '../history/group-davit.js';
+import { dispatched as dusan457 } from '../history/group-dusan.js';
+import { dispatched as ahmadshah457 } from '../history/group-ahmadshah.js';
+import { dispatched as mumin457 } from '../history/group-mumin.js';
 import { dispatched as alooma456 } from '../history/group-alooma.js';
 import { dispatched as kaloyan456 } from '../history/group-kaloyan.js';
 import { dispatched as afonso456 } from '../history/group-afonso.js';
@@ -80,6 +83,9 @@ const novelReplays=rows=>Object.fromEntries(Object.entries(rows).map(([id,s])=>[
 const accounts = {
   bela:replays(bela456),
   kaloyan:replays(kaloyan456), afonso:replays(afonso456),
+  dusan:replays(dusan457),
+  ahmadshah:replays(ahmadshah457),
+  mumin:replays(mumin457),
   alooma:replays(alooma456),
   davit:replays(davit455),
   charlesbold:replays(charlesbold455), jagiello:replays(jagiello455), askia:replays(askia455),

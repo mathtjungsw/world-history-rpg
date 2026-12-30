@@ -30,7 +30,7 @@ const loros = (cloth, band = Q) => (p) => {
   for (const [x, y] of [[29, 83], [39, 91], [57, 91], [67, 83]]) p.paint(ellipse(x, y, 2.4, 2.4), R, { tone: 1 }); p.paint(ellipse(48, 98, 3.4, 3.4), V, { tone: 1.1 });
 };
 // 사슬 옷 위의 겉옷. sign은 가슴의 무늬
-const coat = (cloth, mark = null, sign = 'eagle') => (p) => {
+export const coat = (cloth, mark = null, sign = 'eagle') => (p) => {
   mail(p); p.paint(shape([[14, 80], [36, 76], [48, 87], [60, 76], [82, 80], [86, 104], [10, 104]], { round: 0.25 }), cloth, { tone: 0.6, detail: (x) => (mod(x, 11) === 0 ? -0.8 : 0.1) });
   if (sign === 'eagle' && mark) p.paint(curve([[48, 90], [54, 93], [68, 87], [64, 97], [54, 99], [48, 104], [42, 99], [32, 97], [28, 87], [42, 93]]), mark, { tone: 0.8 }).paint(limb(45, 91, 1.6, 41, 87, 1.4), mark, { tone: 1 }).paint(limb(51, 91, 1.6, 55, 87, 1.4), mark, { tone: 1 });
   if (sign === 'cross') p.paint(limb(48, 88, 2.4, 48, 104, 2.4), mark, { tone: 0.8 }).paint(limb(38, 95, 2.4, 58, 95, 2.4), mark, { tone: 0.8 });

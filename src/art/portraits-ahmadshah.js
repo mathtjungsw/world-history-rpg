@@ -18,7 +18,7 @@ const fold = (x, y) => (Math.floor(x + y * 0.1) % 4 === 0 ? -1 : 0.2);
 // ---- 쓴 것과 손에 든 것
 
 // 한쪽 끝을 가슴까지 길게 늘어뜨린 아프간의 터번
-const lungi = ({ cloth = W, peak = K, gem = null, left = false } = {}) => (p) => {
+export const lungi = ({ cloth = W, peak = K, gem = null, left = false } = {}) => (p) => {
   const m = (x) => (left ? 96 - x : x);
   p.paint(curve([[70, 24], [78, 34], [82, 56], [84, 82], [76, 86], [73, 60], [68, 38]].map(([x, y]) => [m(x), y])), cloth, { tone: 0.1, detail: fold }).paint(limb(m(76), 82, 1.6, m(84), 80, 1.6), peak, { tone: 0.6 });
   wound({ cloth, peak, gem, tail: false })(p);

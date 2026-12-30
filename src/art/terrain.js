@@ -361,6 +361,9 @@ const DRAW = {
   n: look => crossing(look,false,true), N: look => crossing(look,true,true),
   '.': plain, f: forest, m: mountain, r: river, c: castle, s: (look) => river(look, INK.sea), w: (look) => river(look, INK.sea, true) };
 
+// 전장 자료를 검사할 때도 실제로 그릴 수 있는 지형만 허용한다.
+export const canDrawTerrain = mark => Object.hasOwn(DRAW,mark);
+
 // 이웃 칸에 따라 모양이 달라지는 지형과, 서로 이어지는 지형
 const WATER = 'rswdbBnN';
 const JOINED = { ...Object.fromEntries([...WATER].map(mark => [mark,WATER])), c: 'c' };

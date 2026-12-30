@@ -15,7 +15,7 @@ const folds = (x, y) => (mod(y + x * 0.35, 7) === 0 ? -1.1 : 0.2);
 
 // ---- 옷
 
-const tunic = (cloth = null, trim = C) => (p, team) => p.paint(curve([[4, 104], [10, 84], [28, 74], [68, 74], [86, 84], [92, 104]]), cloth ?? team, { tone: 0.3, detail: folds }).paint(curve([[34, 74], [48, 84], [62, 74], [58, 73], [48, 79], [38, 73]]), trim, { tone: 0.7 });
+export const tunic = (cloth = null, trim = C) => (p, team) => p.paint(curve([[4, 104], [10, 84], [28, 74], [68, 74], [86, 84], [92, 104]]), cloth ?? team, { tone: 0.3, detail: folds }).paint(curve([[34, 74], [48, 84], [62, 74], [58, 73], [48, 79], [38, 73]]), trim, { tone: 0.7 });
 const peplos = (cloth = null, neck = F, pins = B) => (p, team) => {
   p.paint(curve([[8, 104], [14, 84], [30, 75], [66, 75], [82, 84], [88, 104]]), neck, { tone: 0.2, contrast: 2 });
   p.paint(curve([[8, 104], [16, 84], [27, 77], [38, 88], [48, 92], [58, 88], [69, 77], [80, 84], [88, 104]]), cloth ?? team, { tone: 0.4, detail: (x) => (mod(x, 6) === 0 ? -1 : 0.2) });

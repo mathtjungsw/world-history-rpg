@@ -1,6 +1,16 @@
 // 벽 번호는 0부터 시작하는 행 × 지도 너비 + 열. 통로는 [열, 행] 좌표다.
 // 성문의 첫 칸은 기존 틈, 추가 칸은 인접한 벽을 연 곳이다. 돌파구는 모두 벽에서 연다.
 export const sieges = {
+  'ahmadshah/nun': {"version":1,"walls":[0,14,15,29,30,44,45,46,47,48,50,51,52,53,54,56,57,58,59],"passages":[{"name":"서쪽 문","cells":[[4,3]]},{"name":"동쪽 문","cells":[[10,3]]}]},
+  'ahmadshah/mashhadFirst': {"version":1,"walls":[45,46,47,48,50,51,52,53,54,56,57,58,59],"passages":[{"name":"서쪽 문","cells":[[4,3]]},{"name":"동쪽 문","cells":[[10,3]]}]},
+  'ahmadshah/mashhadAgain': {"version":1,"walls":[0,14,15,29,30,44,45,46,47,48,50,51,52,53,54,56,57,58,59],"passages":[{"name":"서쪽 문","cells":[[4,3]]},{"name":"동쪽 문","cells":[[10,3]]}]},
+  'ahmadshah/dig': {"version":1,"walls":[45,46,47,48,50,51,52,53,54,56,57,58,59],"passages":[{"name":"서쪽 문","cells":[[4,3]]},{"name":"동쪽 문","cells":[[10,3]]}]},
+  'ahmadshah/aligarh': {"version":1,"walls":[0,14,15,29,30,44,45,46,47,48,50,51,52,53,54,56,57,58,59],"passages":[{"name":"서쪽 문","cells":[[4,3]]},{"name":"동쪽 문","cells":[[10,3]]}]},
+  'ottokar/devin': {"version":1,"walls":[4,10,30,31,32,33,35,36,37,38,39,41,42,43,44],"passages":[{"name":"서쪽 문","cells":[[4,2]]},{"name":"동쪽 문","cells":[[10,2]]}]},
+  'ottokar/vineyards': {"version":1,"walls":[4,10,30,31,32,33,35,36,37,38,39,41,42,43,44],"passages":[{"name":"서쪽 문","cells":[[4,2]]},{"name":"동쪽 문","cells":[[10,2]]}]},
+  'ottokar/rab': {"version":1,"walls":[4,10,30,31,32,33,35,36,37,38,39,41,42,43,44],"passages":[{"name":"서쪽 문","cells":[[4,2]]},{"name":"동쪽 문","cells":[[10,2]]}]},
+  'ottokar/laa': {"version":1,"walls":[4,10,30,31,32,33,35,36,37,38,39,41,42,43,44],"passages":[{"name":"서쪽 문","cells":[[4,2]]},{"name":"동쪽 문","cells":[[10,2]]}]},
+  'mumin/tlemcen': {"version":1,"walls":[45,46,47,48,50,51,52,53,54,56,57,58,59],"passages":[{"name":"서쪽 문","cells":[[4,3]]},{"name":"동쪽 문","cells":[[10,3]]}]},
   'ranjit/jassarwal': {version:1,walls:[4,10,31,32,33,34,37,38,39,42,43,44],passages:[{name:'서문 왼쪽',cells:[[5,2]]},{name:'서문 오른쪽',cells:[[6,2]]},{name:'동문 왼쪽',cells:[[10,2]]},{name:'동문 오른쪽',cells:[[11,2]]}]},
   'ranjit/gujratFirst': {version:1,walls:[3,11,30,31,32,35,36,37,38,39,42,43,44],passages:[{name:'서문 왼쪽',cells:[[3,2]]},{name:'서문 오른쪽',cells:[[4,2]]},{name:'동문 왼쪽',cells:[[10,2]]},{name:'동문 오른쪽',cells:[[11,2]]}]},
   'ranjit/sujanpur': {version:1,walls:[4,10,32,33,34,37,38,41,42,43],passages:[{name:'서문 왼쪽',cells:[[5,2]]},{name:'서문 오른쪽',cells:[[6,2]]},{name:'동문 왼쪽',cells:[[9,2]]},{name:'동문 오른쪽',cells:[[10,2]]}]},

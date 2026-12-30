@@ -202,6 +202,17 @@ test('4.5단계 다섯 번째 묶음에서 사수와 기병을 구별하고 송�
   assert.equal(look('davit','georgia','horsearcher').dress,'leather');
 });
 
+test('4.5단계 마지막 묶음은 발칸과 보헤미아 기사, 두라니와 폰토스, 무와히드군의 차림을 나눈다',()=>{
+  const look=(book,side,type)=>clothing(book,side,{type,id:type},true,false,equipment(book,'',{side,type},true));
+  assert.equal(look('dusan','nemanjic','cavalry').hat,'cone');
+  assert.equal(look('ottokar','premysl','cavalry').hat,'visor');
+  assert.equal(look('ahmadshah','durrani','musket').hat,'wrap');
+  assert.equal(look('ahmadshah','durrani','cavalry').dress,'leather');
+  assert.equal(look('eupator','pontos','cavalry').dress,'scale');
+  assert.equal(look('eupator','pontos','archer').dress,'cloth');
+  assert.equal(look('mumin','muwahhid','infantry').dress,'cloth');
+});
+
 test('4.5단계 여섯 번째 묶음에서 보르누와 펀자브, 유럽 기사와 궁기병의 복식을 나눈다',()=>{
   const look=(book,side,type,own=true)=>clothing(book,side,{type,id:type},own,false,equipment(book,'',{side,type},own));
   assert.equal(look('alooma','bornu','cavalry').dress,'quilt');

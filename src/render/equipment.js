@@ -141,6 +141,16 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
+  // 4.5단계 7묶음. 병과와 무기가 다른 장수·병사는 전장 이름과 docs/c9/kits.js를 따른다.
+  if(officer===book && ['dusan','ottokar','eupator','mumin'].includes(book))return 'lance';
+  if(book==='ahmadshah'){
+    if(officer===book)return 'sword';
+    if(type==='elephant')return 'elephant';
+    if(type==='horsearcher' && /말 탄 총잡이/.test(u.name))return 'musket';
+  }
+  if(book==='ottokar' && (officer==='hynekOT'||/석궁병/.test(u.name)))return 'cross';
+  if(book==='eupator' && (officer==='slingEU'||/돌팔매꾼/.test(u.name)))return 'sling';
+  if(book==='mumin' && officer==='stoneQM')return 'stone';
   // 4.5단계 6묶음. docs/c9/kits.js와 전장별 병사 이름을 대조한다.
   if(officer===book && ['alooma','kaloyan','afonso','ranjit','bela'].includes(book))return 'sword';
   if(['alooma','ranjit','bela'].includes(book) && /돌 던지는 이/.test(u.name))return 'stone';
@@ -355,6 +365,15 @@ export function equipment(campaign,step,u,own){
   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
   const label=victory?'기함 빅토리호 · 전열함':
+    book==='dusan' && u.officer===book ? '두샨의 기병창' :
+    book==='ahmadshah' && u.officer===book ? '아흐마드 샤의 굽은 검' :
+    book==='ottokar' && u.officer===book ? '오타카르의 기병창' :
+    book==='eupator' && u.officer===book ? '미트리다테스의 긴 창' :
+    book==='mumin' && u.officer===book ? '압드 알무민의 긴 창' :
+    book==='ahmadshah' && weapon==='musket' ? (u.type==='horsearcher'||u.officer==='khushalAH'?'말 위에서 쏘는 장총':'총병의 장총') :
+    book==='ahmadshah' && weapon==='fieldGun' ? (/낙타포/.test(u.name)?'낙타에 실은 작은 포':'포병의 대포') :
+    book==='eupator' && u.side==='rome' && weapon==='sword' ? '로마군의 검과 방패' :
+    book==='mumin' && u.officer==='stoneQM' ? '성벽에서 굴리는 돌' :
     book==='alooma' && u.officer===book ? '이드리스의 검' :
     book==='kaloyan' && u.officer===book ? '칼로얀의 검' :
     book==='afonso' && u.officer===book ? '아폰수의 검' :
@@ -516,7 +535,7 @@ export function equipment(campaign,step,u,own){
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   // 호표기 돌격과 랑가로스의 투창은 전용 병종이 정한 효과를 살린다.
   const effect=(book==='caocao'||book==='liubei'||book==='guanyu') && u.corps==='tiger' ? 'rush' :
-    ['krishnadevaraya','charles5','bayinnaung','gustav','sobieski','ismail','shershah','henriIV','charlesbold','jagiello','ranjit'].includes(book) && weapon==='fieldGun' ? 'cannon' :
+    ['krishnadevaraya','charles5','bayinnaung','gustav','sobieski','ismail','shershah','henriIV','charlesbold','jagiello','ranjit','ahmadshah'].includes(book) && weapon==='fieldGun' ? 'cannon' :
     book==='guanyu' && u.officer==='guanyu' && weapon==='horse' ? 'slash' :
     book==='alexander' && u.corps==='javelin' ? 'thrust' : effects[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect,

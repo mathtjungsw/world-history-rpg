@@ -447,6 +447,23 @@ test('4.5단계 다섯 번째 묶음에서 본편과 재현의 모든 장비와 
   assert.equal(find('jaume','mallorca','archer-1').weapon,'cross');
 });
 
+test('4.5단계 마지막 묶음은 기병창과 검, 기마 총격, 코끼리, 석궁과 돌팔매를 구별한다',()=>{
+  const last=['dusan','ahmadshah','ottokar','eupator','mumin'];
+  const {battles,replays}=checkGear(last,last);
+  assert.equal(battles+replays,last.flatMap(id=>[...books.get(id).steps,...(books.get(id).exercises??[])]).filter(s=>s.battle).length);
+  for(const book of last){
+    const step=books.get(book).steps.find(s=>s.battle);
+    assert.equal(find(book,step.id,book).weapon,book==='ahmadshah'?'sword':'lance');
+  }
+  assert.equal(find('ahmadshah','manupur','elephant-1').effect,'ram');
+  assert.equal(find('ahmadshah','amritsar','horsearcher-1').effect,'shot');
+  assert.equal(find('ahmadshah','lahore','cannon-1').effect,'cannon');
+  assert.equal(find('ottokar','brux','hynekOT').weapon,'cross');
+  assert.equal(find('eupator','chotene','slingEU').effect,'stones');
+  assert.equal(find('eupator','chotene','archer-1').weapon,'sling');
+  assert.equal(find('mumin','tasha','stoneQM').effect,'stones');
+});
+
 test('4.5단계 여섯 번째 묶음에서 본편·재현의 모든 부대와 돌·쇠뇌·투창·총포를 검사한다',()=>{
   const sixth=['alooma','kaloyan','afonso','ranjit','bela'];
   const {battles,replays}=checkGear(sixth,sixth);

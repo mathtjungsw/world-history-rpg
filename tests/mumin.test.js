@@ -24,7 +24,7 @@ function* groups(list, size, at=0) {
 }
 
 test('압드 알무민 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[19,49]);
+  assert.deepEqual([fights.length,book.steps.length],[20,51]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -56,11 +56,11 @@ test('장수들은 기록에 맞는 때에만 선다', () => {
   // 기록에 적힌 죽음과 갇힘, 넘어온 때를 지킨다
   absent(after('bahira'),'bashirQM'); absent(before('muluya'),'barrazQM'); absent(before('sirat'),'makhukhQM');
   absent(before('barghawata'),'atiyyaQM'); absent(after('alu'),'atiyyaQM'); absent(after('alu'),'yaghmurQM');
-  assert.deepEqual(order.filter(id=>pool(id).includes('hasanQM')),['tunis','mahdia']);
+  assert.deepEqual(order.filter(id=>pool(id).includes('hasanQM')),['mahdia']);
   assert.deepEqual(order.filter(id=>foes(id).includes('tashfinQM')),['karnata','oran']);
   assert.deepEqual(order.filter(id=>foes(id).includes('sahrawiQM')),['fas','barghawata']);
   // 아들과 장군이 대신 싸운 전투, 싸우지 않고 물러난 만남은 만들지 않았다
-  for (const id of ['foothill','setif','masa','qala','gabes','algiers','niebla','gibraltar']) assert.ok(!fights.some(s=>s.id===id),id);
+  for (const id of ['foothill','ghiyata','setif','masa','qala','gabes','algiers','niebla','gibraltar']) assert.ok(!fights.some(s=>s.id===id),id);
 });
 
 test('양쪽 군대는 전장에서 서로 다른 시대 표본과 차림을 쓴다', () => {
@@ -76,6 +76,8 @@ test('모든 단계의 시점과 전투별 결과·뒷장면·질문, 연속 전
   assert.deepEqual(Object.keys(muminEvents.mumin).sort(),book.steps.map(s=>s.id).sort());
   const keys = fights.map(s=>'mumin/'+s.id).sort();
   for (const group of [muminOutcomes,muminAftermath,muminInquiry]) assert.deepEqual(Object.keys(group).sort(),keys);
+  assert.deepEqual(Object.keys(muminStoryInquiry).sort(),book.steps.filter(s=>s.lines).map(s=>'mumin/'+s.id).sort());
+  assert.ok(fights.some(s=>s.id==='tlemcen') && fights.some(s=>s.id==='nawazir'));
   for (const key of Object.keys(muminStoryInquiry)) assert.ok(book.steps.some(s=>s.lines && 'mumin/'+s.id===key),key);
   for (const [,,id] of muminLife.ties) assert.ok(book.steps.some(s=>s.id===id),id);
   for (const [i,step] of book.steps.entries()) {

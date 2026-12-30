@@ -7,6 +7,7 @@ import { people } from '../data/people.js';
 import { bios } from '../data/bios.js';
 import { signatures } from '../src/battle/signature.js';
 import { heroes } from '../src/art/units.js';
+import { canDrawTerrain } from '../src/art/terrain.js';
 import { PORTRAITS } from '../src/art/portraits.js';
 import { SCENES } from '../src/art/scenes.js';
 import { createBattle } from '../src/battle/state.js';
@@ -125,6 +126,11 @@ for(const book of books) {
     if(exercises.includes(step)) { replays++; roster={}; }
     else fights++;
     assert.ok(data.rows.length<=12 && data.rows[0].length<=15,'전장 크기');
+    for(const [y,row] of data.rows.entries()) {
+      assert.equal(row.length,data.rows[0].length,`전장 ${y+1}행의 길이`);
+      for(let x=0;x<row.length;x++)if(!canDrawTerrain(row[x]))
+        assert.fail(`그릴 수 없는 지형 ${JSON.stringify(row[x])} (${x}, ${y})`);
+    }
     if(lineups && data.muster) checkLineups(data);
     roster=joinedRoster(data,officers,roster);
     const state=createBattle(data,officers,roster);

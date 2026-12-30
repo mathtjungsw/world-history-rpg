@@ -1718,7 +1718,7 @@ export const chronicles = [
     place: '림강의 교회에서 테살로니키 앞과 보스니아까지',
     about: '어린 날 콘스탄티노폴리스의 성벽 돌을 세던 왕.',
     side: 'nemanjic',
-    note: '쫓겨난 아버지와 낯선 도시에서 자란 세르비아 왕의 이야기다. 그가 군대를 이끌었다고 적힌 싸움 열한 번만 전투로 담았다. 벗이었다가 적이 된 동로마 황제의 회고록과 라구사의 문서, 세르비아의 옛 책을 모은 역사책을 견주었다. 아버지와의 싸움과 도시 사람들이 겪은 일도 감추지 않았다.',
+    note: '쫓겨난 아버지와 낯선 도시에서 자란 세르비아 왕의 이야기다. 두샨이 군대를 이끈 싸움을 따라가며 성이 넘어간 날과 직접 싸운 날을 구별했다. 벗이었다가 적이 된 동로마 황제의 회고록과 라구사의 문서, 세르비아의 옛 책을 모은 역사책을 견주었다. 아버지와의 싸움과 도시 사람들이 겪은 일도 감추지 않았다.',
     saveKey: 'yeoljeon-dusan',
     steps: dusanSteps,
   },
@@ -1730,7 +1730,7 @@ export const chronicles = [
     place: '후라산의 눈길에서 파니파트와 펀자브의 강까지',
     about: '보리 이삭을 머리에 꽂고 나라를 연 장수.',
     side: 'durrani',
-    note: '무너진 진영에서 말 사천과 작은 천막을 들고 나온 장수의 이야기다. 그가 직접 싸우거나 현장에서 지휘했다고 적힌 싸움 열다섯 번만 전투로 담았다. 여러 말의 기록을 모은 전기와 파니파트를 눈으로 본 서기의 글을 견주었다. 약탈과 학살을 겪은 사람들의 일도 감추지 않았다.',
+    note: '무너진 진영에서 말 사천과 작은 천막을 들고 나온 장수의 이야기다. 왕이 진두에 섰던 싸움을 따라가며 포위를 거두고 돌아간 곳에도 다시 찾아간다. 여러 말의 기록을 모은 전기와 파니파트를 눈으로 본 서기의 글을 견주었다. 약탈과 학살을 겪은 사람들의 일도 감추지 않았다.',
     saveKey: 'yeoljeon-ahmadshah',
     steps: ahmadshahSteps,
   },
@@ -1742,7 +1742,7 @@ export const chronicles = [
     place: '프라하에서 잠비아의 눈밭과 도나우강까지',
     about: '온 나라의 저울에 도장을 찍은 “철의 왕”.',
     side: 'premysl',
-    note: '아버지와 다툰 왕자가 보헤미아의 왕이 되는 이야기다. 그가 직접 군대를 이끌었다고 적힌 싸움 열세 번만 전투로 담았다. 프라하와 빈의 연대기, 체코 역사가의 책과 맞은편 왕의 전기를 견주었다. 새 도시 때문에 떠난 사람들과 전쟁을 겪은 국경 마을의 일도 함께 적었다.',
+    note: '아버지와 다툰 왕자가 보헤미아의 왕이 되는 이야기다. 왕이 이끈 군대를 따라 강을 건너고 열엿새를 버틴 작은 도시 앞에 선다. 프라하와 빈의 연대기, 체코 역사가의 책과 맞은편 왕의 전기를 견주었다. 새 도시 때문에 떠난 사람들과 전쟁을 겪은 국경 마을의 일도 함께 적었다.',
     saveKey: 'yeoljeon-ottokar',
     steps: ottokarSteps,
   },
@@ -1754,7 +1754,7 @@ export const chronicles = [
     place: '흑해의 시노페에서 에게해와 캅카스까지',
     about: '스물두 가지 말로 병사들에게 인사한 왕.',
     side: 'pontos',
-    note: '산에 숨어 지내던 왕자가 흑해의 왕이 되어 로마와 맞서는 긴 이야기다. 왕이 직접 그 자리에 있었다고 적힌 싸움 열아홉 번만 전투로 담았고, 장군들이 대신 싸운 큰 전투는 이야기로 옮겼다. 아피아노스와 플루타르코스, 라이나흐의 전기를 견주었다. 왕이 명령한 학살과 식구들의 죽음도 감추지 않고 짧게 적었다.',
+    note: '산에 숨어 지내던 왕자가 흑해의 왕이 되어 로마와 맞서는 긴 이야기다. 왕이 직접 참여한 싸움은 전투로, 장군들이 대신 싸운 큰 전투는 이야기로 만난다. 아피아노스와 플루타르코스, 라이나흐의 전기를 견주었다. 왕이 명령한 학살과 식구들의 죽음도 감추지 않고 짧게 적었다.',
     saveKey: 'yeoljeon-eupator',
     steps: eupatorSteps,
   },
@@ -1766,7 +1766,7 @@ export const chronicles = [
     place: '아틀라스산에서 마라케시와 튀니스, 마흐디야까지',
     about: '빵 한 장의 빚을 잊지 않은 옹기장이의 아들.',
     side: 'muwahhid',
-    note: '배고프던 학생이 길에서 스승을 만나 산으로 들어가고, 산에서 내려와 큰 나라를 세우는 이야기다. 그가 직접 그 자리에 있었다고 적힌 싸움 열아홉 번만 전투로 담았다. 알모아데라고도 부르는 무와히드 사람들의 이야기를 네 권의 옛 책으로 견주었다. 빵값 장부와 몇몇 동료는 지은 것이고, 도시에서 일어난 학살도 감추지 않고 짧게 적었다.',
+    note: '배고프던 학생이 길에서 스승을 만나 산으로 들어가고, 산에서 내려와 큰 나라를 세우는 이야기다. 포위한 성 밖에 선 왕과 성안에서 물길을 지켜보던 사람들의 눈으로 전쟁을 겪는다. 알모아데라고도 부르는 무와히드 사람들의 이야기를 네 권의 옛 책으로 견주었다. 빵값 장부와 몇몇 동료는 지은 것이고, 도시에서 일어난 학살도 감추지 않고 짧게 적었다.',
     saveKey: 'yeoljeon-mumin',
     steps: muminSteps,
   },
@@ -1806,7 +1806,7 @@ for (const book of chronicles) {
     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
     // 25~36묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','rajendra','yusuf','abdrahman','suppiluliuma','samudragupta','seleukos','kultegin','trinring','ghorid','sonniali','charlesbold','jagiello','askia','davit','alooma','kaloyan','afonso','bela'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','rajendra','yusuf','abdrahman','suppiluliuma','samudragupta','seleukos','kultegin','trinring','ghorid','sonniali','charlesbold','jagiello','askia','davit','alooma','kaloyan','afonso','bela','dusan','ahmadshah','ottokar','eupator','mumin'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
   }
 }

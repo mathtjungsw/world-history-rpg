@@ -1,6 +1,8 @@
 # 세계사 열전
 
-[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [208~212편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-45-6/) · [여섯 번째 묶음 역사 검수](docs/history-45-6.md)
+[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [213~217편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-45-7/) · [일곱 번째 묶음과 4.5단계 검수](docs/history-45-7.md)
+
+[208~212편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-45-6/) · [여섯 번째 묶음 역사 검수](docs/history-45-6.md)
 
 [203~207편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-45-5/) · [다섯 번째 묶음 역사 검수](docs/history-45-5.md)
 

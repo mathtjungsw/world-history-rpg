@@ -325,6 +325,20 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu')dress='bronze';
+  // 4.5단계 7묶음. docs/c85/profiles.js의 시기별 차림은 복식 추정이며 장비 수치와 무관하다.
+  if(ally && (book==='dusan'||book==='ottokar')){
+    dress=r.type==='archer'?'quilt':'mail';
+    hat=r.type==='archer'?'cap':book==='ottokar'?'visor':'cone';
+  }
+  if(ally && book==='ahmadshah'){
+    dress=r.type==='cavalry'?'leather':'cotton';hat='wrap';
+  }
+  if(ally && book==='eupator'){
+    dress=r.type==='archer'||r.type==='horsearcher'?'cloth':'scale';hat='cap';
+  }
+  if(ally && book==='mumin'){
+    dress=r.type==='cavalry'?'mail':'cloth';hat='wrap';
+  }
   // 4.5단계 6묶음. docs/c85/profiles.js의 차림을 병종별로 나눈 추정이다.
   if(ally && book==='alooma'){
     dress=r.type==='cavalry'?'quilt':'cloth';hat='wrap';

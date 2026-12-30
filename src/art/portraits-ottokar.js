@@ -19,7 +19,7 @@ const mod = (x, n) => ((Math.floor(x) % n) + n) % n;
 // ---- 쓴 것과 입은 것
 
 // 사슬 옷 위의 겉옷. sign은 가슴의 무늬
-const coat = (cloth, mark = null, sign = 'bar') => (p) => {
+export const coat = (cloth, mark = null, sign = 'bar') => (p) => {
   mail(p); p.paint(shape([[14, 80], [36, 76], [48, 87], [60, 76], [82, 80], [86, 104], [10, 104]], { round: 0.25 }), cloth, { tone: 0.6, detail: (x) => (mod(x, 11) === 0 ? -0.8 : 0.1) });
   if (sign === 'bar' && mark) p.paint(limb(12, 94, 3.4, 84, 94, 3.4), mark, { tone: 0.8, edge: false });
   if (sign === 'cross') p.paint(limb(48, 89, 2.4, 48, 104, 2.4), mark, { tone: 0.8 }).paint(limb(39, 95, 2.4, 57, 95, 2.4), mark, { tone: 0.8 });

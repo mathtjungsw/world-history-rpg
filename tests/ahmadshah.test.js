@@ -24,7 +24,7 @@ function* groups(list, size, at=0) {
 }
 
 test('아흐마드 샤 두라니 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[15,41]);
+  assert.deepEqual([fights.length,book.steps.length],[23,50]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -54,16 +54,16 @@ test('장수들은 기록에 맞는 때에만 선다', () => {
   const absent = (ids,officer) => { for (const id of ids) assert.ok(!pool(id).includes(officer),id+officer); };
   for (const id of order) assert.ok(mine(id).includes('ahmadshah'),id);
   // 나시르 칸은 1758년에만 맞섰고, 쿤지푸라에서 죽은 압두스 사마드 칸은 파니파트에 서지 않는다
-  assert.deepEqual(order.filter(id=>foes(id).includes('nasirAH')),['kalat']);
+  assert.deepEqual(order.filter(id=>foes(id).includes('nasirAH')),['mastung','kalat']);
   assert.ok(!pool('kalat').includes('nasirAH'));
-  absent(after('barari'),'samadAH'); absent(after('panipat'),'ataiAH');
+  absent(after('aligarh'),'samadAH'); absent(after('panipat'),'ataiAH');
   // 인도의 동맹은 파니파트 앞뒤에만, 다르웨시 알리 칸은 헤라트를 얻은 뒤에만 함께 선다
   for (const officer of ['shujaAH','bangashAH']) assert.deepEqual(order.filter(id=>pool(id).includes(officer)),['panipat'],officer);
-  for (const officer of ['rahmatAH','dundiAH']) assert.deepEqual(order.filter(id=>pool(id).includes(officer)),['barari','panipat'],officer);
-  assert.deepEqual(order.filter(id=>pool(id).includes('najibAH')),['ballabh','barari','panipat']);
+  for (const officer of ['rahmatAH','dundiAH']) assert.deepEqual(order.filter(id=>pool(id).includes(officer)),['panipat'],officer);
+  assert.deepEqual(order.filter(id=>pool(id).includes('najibAH')),['aligarh','panipat']);
   absent([...before('herat'),'herat'],'darweshAH');
   // 피난민을 뒤쫓은 학살과 왕이 없던 싸움은 전투로 만들지 않았다
-  for (const id of ['kup','ghallughara','mathura','gokul','mastung','jullundur','sikandarabad','gujranwala','aligarh']) assert.ok(!fights.some(s=>s.id===id),id);
+  for (const id of ['kup','ghallughara','mathura','gokul','barari','jullundur','sikandarabad','gujranwala','pringowadh']) assert.ok(!fights.some(s=>s.id===id),id);
 });
 
 test('양쪽 군대는 전장에서 서로 다른 시대 표본과 차림을 쓴다', () => {
@@ -79,6 +79,8 @@ test('모든 단계의 시점과 전투별 결과·뒷장면·질문, 연속 전
   assert.deepEqual(Object.keys(ahmadshahEvents.ahmadshah).sort(),book.steps.map(s=>s.id).sort());
   const keys = fights.map(s=>'ahmadshah/'+s.id).sort();
   for (const group of [ahmadshahOutcomes,ahmadshahAftermath,ahmadshahInquiry]) assert.deepEqual(Object.keys(group).sort(),keys);
+  assert.deepEqual(Object.keys(ahmadshahStoryInquiry).sort(),book.steps.filter(s=>s.lines).map(s=>'ahmadshah/'+s.id).sort());
+  assert.deepEqual(fights.filter(s=>s.id.startsWith('mashhad')).map(s=>s.id),['mashhadFirst','mashhadAgain','mashhad']);
   for (const key of Object.keys(ahmadshahStoryInquiry)) assert.ok(book.steps.some(s=>s.lines && 'ahmadshah/'+s.id===key),key);
   for (const [,,id] of ahmadshahLife.ties) assert.ok(book.steps.some(s=>s.id===id),id);
   for (const [i,step] of book.steps.entries()) {

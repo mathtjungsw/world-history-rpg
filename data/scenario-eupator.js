@@ -8,7 +8,7 @@ import { kappa, laodi, patara, pitane, rhodos, strato } from './battles/eupator/
 import { achaioi, halys } from './battles/eupator/calm.js';
 import { chalke, kabeira, kyzikos, perin } from './battles/eupator/third.js';
 import { arsan, komana, lykos, zela } from './battles/eupator/back.js';
-import { chotene, dasteira, korax } from './battles/eupator/last.js';
+import { chotene, dasteira, korax, rescue } from './battles/eupator/last.js';
 
 // 미트리다테스 6세 편의 순서. 레벨은 싸움의 차례에 따라 정한 게임용 값이다.
 export const steps = [
@@ -51,6 +51,7 @@ export const steps = [
   { id: 'komana', name: '바람이 말린 싸움', battle: at(komana, 15, 16) },
   { id: 'zela', name: '진흙 도랑', battle: at(zela, 16, 17) },
   { id: 'lifted', name: '높이 들린 손', lines: lifted },
+  { id: 'rescue', name: '안장 위에는 아무도 없었다', battle: at(rescue, 17, 18) },
   { id: 'dasteira', name: '그림자에 던진 창', battle: at(dasteira, 17, 18) },
   { id: 'hypsi', name: '편자와 신발 한 짝', lines: hypsi },
   { id: 'chotene', name: '돌멩이 인사', battle: at(chotene, 18, 19) },

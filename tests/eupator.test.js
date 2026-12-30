@@ -24,7 +24,7 @@ function* groups(list, size, at=0) {
 }
 
 test('미트리다테스 6세 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[19,49]);
+  assert.deepEqual([fights.length,book.steps.length],[20,50]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -57,10 +57,14 @@ test('장수들은 기록에 맞는 때에만 선다', () => {
   absent(after('pitane'),'archelaosEU'); absent(after('rhodos').filter(id=>id!=='patara'),'arkathiasEU'); absent(after('kyzikos'),'aristonikosEU');
   for (const officer of ['dorylaosEU','hermaiosEU','ptolemaiosEU','olthakosEU','mariusEU','metrodorosEU']) absent(after('kabeira'),officer);
   assert.deepEqual(order.filter(id=>pool(id).includes('tigranesEU')),['arsan']);
-  assert.deepEqual(order.filter(id=>pool(id).includes('princeEU')),['pitane']);
-  assert.deepEqual(order.filter(id=>pool(id).includes('hypsikrateiaEU')),['dasteira','chotene','korax']);
+  assert.deepEqual(order.filter(id=>pool(id).includes('princeEU')),[]);
+  assert.deepEqual(order.filter(id=>pool(id).includes('hypsikrateiaEU')),['dasteira']);
   assert.deepEqual(order.filter(id=>foes(id).includes('lucullusEU')),['kyzikos','kabeira','arsan']);
-  assert.deepEqual(order.filter(id=>foes(id).includes('pompeiusEU')),['dasteira']);
+  assert.deepEqual(order.filter(id=>foes(id).includes('pompeiusEU')),['rescue','dasteira']);
+  assert.deepEqual(order.filter(id=>pool(id).includes('timotheosEU')),['zela']);
+  assert.deepEqual(order.filter(id=>pool(id).includes('gordiosEU')),['halys']);
+  assert.deepEqual(order.filter(id=>pool(id).includes('menandrosEU')),['kabeira']);
+  for (const officer of ['bituitosEU','gaiosEU','pharnakesEU','archelaosEU']) absent(order,officer);
   // 장군들이 대신 싸운 큰 전투와 왕이 도착하기 전에 끝난 전투는 만들지 않았다
   for (const id of ['amnias','piraeus','chaeronea','orchomenos','miletopolis','lemnos','tigranocerta','panti']) assert.ok(!fights.some(s=>s.id===id),id);
 });
@@ -78,7 +82,7 @@ test('모든 단계의 시점과 전투별 결과·뒷장면·질문, 연속 전
   assert.deepEqual(Object.keys(eupatorEvents.eupator).sort(),book.steps.map(s=>s.id).sort());
   const keys = fights.map(s=>'eupator/'+s.id).sort();
   for (const group of [eupatorOutcomes,eupatorAftermath,eupatorInquiry]) assert.deepEqual(Object.keys(group).sort(),keys);
-  for (const key of Object.keys(eupatorStoryInquiry)) assert.ok(book.steps.some(s=>s.lines && 'eupator/'+s.id===key),key);
+  assert.deepEqual(Object.keys(eupatorStoryInquiry).sort(),book.steps.filter(s=>s.lines).map(s=>'eupator/'+s.id).sort());
   for (const [,,id] of eupatorLife.ties) assert.ok(book.steps.some(s=>s.id===id),id);
   for (const [i,step] of book.steps.entries()) {
     const prev = book.steps[i-1];

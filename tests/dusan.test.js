@@ -24,7 +24,7 @@ function* groups(list, size, at=0) {
 }
 
 test('스테판 두샨 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[11,37]);
+  assert.deepEqual([fights.length,book.steps.length],[8,37]);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);
@@ -49,16 +49,16 @@ test('장수들은 기록에 맞는 때에만 선다', () => {
   const mine = id => createBattle(fight(id),officers).units.filter(u=>u.side!==fight(id).sides[1]).map(u=>u.officer);
   const pool = id => [...mine(id),...musterOf(fight(id),officers).choose.map(p=>p.officer)];
   const order = fights.map(s=>s.id);
-  const after = id => order.slice(order.indexOf(id)+1), before = id => order.slice(0,order.indexOf(id));
-  const absent = (ids,officer) => { for (const id of ids) assert.ok(!pool(id).includes(officer),id+officer); };
   for (const id of order) assert.ok(mine(id).includes('dusan'),id);
-  // 아버지는 벨부즈드에만 함께 섰고, 보고예와 수마는 1332년에 반란을 일으켰다
   assert.deepEqual(order.filter(id=>pool(id).includes('decanDU')),['velbuzd']);
-  for (const officer of ['bogojeDU','sumaDU']) assert.deepEqual(order.filter(id=>pool(id).includes(officer)),['nerodim']);
-  // 시르기안네스는 1334년에만, 칸타쿠제노스는 1343년에만 함께 싸웠다. 흐렐랴는 1341년 무렵 떠났다
-  assert.deepEqual(order.filter(id=>pool(id).includes('syrgiDU')),['axios']);
   assert.deepEqual(order.filter(id=>pool(id).includes('kantaDU')),['ser']);
-  absent(after('axios'),'hreljaDU'); absent(before('janina'),'borilDU');
+  for (const officer of ['bogojeDU','sumaDU','syrgiDU','hreljaDU','borilDU','palmanDU']) {
+    assert.ok(order.every(id=>!pool(id).includes(officer)),officer);
+  }
+  for (const id of ['axios','janina','rudnik']) {
+    assert.ok(book.steps.find(s=>s.id===id)?.lines.length>=6);
+    assert.ok(dusanStoryInquiry['dusan/'+id]);
+  }
   // 왕이 없던 싸움과 싸우지 않고 끝난 일은 전투로 만들지 않았다
   for (const id of ['zeta','hungary1335','serres1342','vardar1343','stephaniana','berrhoea','didymoteicho','klis','bobovac']) assert.ok(!fights.some(s=>s.id===id),id);
 });
@@ -74,6 +74,8 @@ test('양쪽 군대는 전장에서 서로 다른 시대 표본과 차림을 쓴
 
 test('모든 단계의 시점과 전투별 결과·뒷장면·질문, 연속 전투의 도입과 완독 저장', () => {
   assert.deepEqual(Object.keys(dusanEvents.dusan).sort(),book.steps.map(s=>s.id).sort());
+  assert.equal(dusanEvents.dusan.today[0],null);
+  assert.deepEqual(Object.keys(dusanStoryInquiry).sort(),book.steps.filter(s=>s.lines).map(s=>'dusan/'+s.id).sort());
   const keys = fights.map(s=>'dusan/'+s.id).sort();
   for (const group of [dusanOutcomes,dusanAftermath,dusanInquiry]) assert.deepEqual(Object.keys(group).sort(),keys);
   for (const key of Object.keys(dusanStoryInquiry)) assert.ok(book.steps.some(s=>s.lines && 'dusan/'+s.id===key),key);
