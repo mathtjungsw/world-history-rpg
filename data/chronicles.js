@@ -1375,7 +1375,7 @@ export const chronicles = [
     steps: shershahSteps,
   },
   {
-    id: 'tuobatao', name: '탁발도',
+    id: 'tuobatao', name: '탁발도', countingAge: true,
     years: '408~452년', life: [408, 452],
     home: { name: '평성', lon: 113.3, lat: 40.08, region: 'china' },
     era: '남북조가 갈라지던 5세기 전반',
@@ -1387,7 +1387,7 @@ export const chronicles = [
     steps: tuobataoSteps,
   },
   {
-    id: 'licunxu', name: '이존욱',
+    id: 'licunxu', name: '이존욱', countingAge: true,
     years: '885~926년', life: [885, 926],
     home: { name: '진양', lon: 112.5, lat: 37.75, region: 'china' },
     era: '당나라가 무너진 뒤의 오대, 10세기 초',

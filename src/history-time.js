@@ -42,6 +42,8 @@ export function ageAt(book,year) {
   if (kind === 'unknown' || year < start || year > end) return '';
   const age = yearIndex(year) - yearIndex(start);
   if (kind === 'assumed') return age + '세 (게임상 가정)';
+  // 본문에서 태어난 해를 한 살로 세는 열전은 같은 장면에 두 기준을 함께 적는다.
+  if (book.countingAge && kind==='known') return '연 나이 '+age+'세 · 세는나이 '+(age+1)+'세';
   return uncertain.test(book.years.split('~')[0]) ? '약 ' + age + '세 (추정)' : age + '세';
 }
 

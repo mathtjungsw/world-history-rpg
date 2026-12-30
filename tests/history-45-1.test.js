@@ -24,6 +24,17 @@ const fields=new Map(books.flatMap(b=>fights(b).map(s=>[b.id+'/'+s.id,s.battle])
 const copy=data=>JSON.parse(JSON.stringify(data));
 const report=()=>({turns:3,bonus:[]});
 
+test('당시의 세는나이와 출생 연도 차를 같은 화면에서 구분한다',()=>{
+  const age=(book,id)=>eventInfo(book,book.steps.find(s=>s.id===id)).age;
+  assert.equal(age(books[2],'nurseNight'),'연 나이 15세 · 세는나이 16세');
+  assert.equal(age(books[3],'hundredSong'),'연 나이 4세 · 세는나이 5세');
+  assert.equal(age(books[3],'orientalCup'),'연 나이 10세 · 세는나이 11세');
+  assert.equal(age(books[3],'threeArrows'),'연 나이 23세 · 세는나이 24세');
+  assert.equal(age(books[3],'xingjiao'),'연 나이 41세 · 세는나이 42세');
+  assert.equal(age(books[0],'redHat'),'7세');
+  assert.match(age(books[4],'vanavasi'),/게임상 가정/);
+});
+
 test('183~187편의 76전 · 시점·근거·전투 뒤 대화와 탐구',()=>{
   assert.deepEqual(books.map(b=>b.id),['ismail','shershah','tuobatao','licunxu','rajendra']);
   assert.equal(fields.size,76);

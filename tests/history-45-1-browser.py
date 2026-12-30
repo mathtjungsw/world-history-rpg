@@ -235,6 +235,9 @@ with ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('CHECK_PORT','8451')))
             expect(page.get_by_role('button',name='완독 해설')).to_have_count(0)
             click('이어서 하기')
             page.locator('#story:visible').wait_for()
+            if sid in ('nurseNight','hundredSong'):
+                expected='연 나이 15세 · 세는나이 16세' if sid=='nurseNight' else '연 나이 4세 · 세는나이 5세'
+                expect(page.locator('#story')).to_contain_text(expected)
             for n,line in enumerate(scene['lines']):
                 if n:
                     option=page.locator('#choices button:visible').first
@@ -387,6 +390,8 @@ with ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('CHECK_PORT','8451')))
             expect(report).to_contain_text(event)
             expect(report).to_contain_text(effect)
             assert report.locator('a').get_attribute('href').startswith('https://')
+            if hero=='ismail':
+                expect(report.locator('a')).to_contain_text('히즈라력 916년(서기 1510년 12월)')
             capture(hero+'Turn')
             page.locator('#field-report form button').click()
             page.locator('#overview').click()

@@ -41,7 +41,7 @@ const settings={
 };
 const moments={
   'ismail/mahmudi':{
-    title:'검은 물을 건넌 추격대',source:['하산 룸루 『아흐산 앗타와리흐』 916년 · 마흐무디','https://archive.org/details/in.ernet.dli.2015.279269'],
+    title:'검은 물을 건넌 추격대',source:['하산 룸루 『아흐산 앗타와리흐』 히즈라력 916년(서기 1510년 12월) · 마흐무디','https://archive.org/details/in.ernet.dli.2015.279269'],
     text:'아미르 베그의 말들이 물을 건너 달아난다. 추격에 나선 우즈베크 기병이 건너편에 닿자, 앞서 달리던 기수들이 일제히 말머리를 돌린다.',
     detail:'추격대의 대열이 엉켜 적 기병 두 부대가 한 차례 움직이지 못해요.',
     effect:{type:'confuse',units:['cavalry-3','cavalry-4']}

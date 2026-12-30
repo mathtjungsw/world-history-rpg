@@ -26,7 +26,7 @@ const me = '황제 탁발도';
 
 export const tuobataoEvents = {
   tuobatao: {
-    nurseNight: [423,'423년 겨울','평성의 궁','열여섯 살 새 황제 탁발도',empress],
+    nurseNight: [423,'423년 겨울','평성의 궁','막 즉위한 북위 황제',empress],
     yunzhong: [424,'424년 8월','음산 남쪽의 운중','포위당한 '+me,rouran],
     thousandGlyphs: [425,'425년 3월','평성','글자를 고친 '+me,early],
     iceNight: [426,'426년 10~11월','황하의 군자진','언 강을 건넌 '+me,early],
