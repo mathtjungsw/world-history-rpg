@@ -39,9 +39,9 @@ function find(book,chapter,id){
   return found.kit;
 }
 
-test('124편 본편 3208개 임무와 28~31·33~38묶음 재현 196개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+function checkGear(entries,withReplays){
   let battles=0,replays=0;
-  for(const book of campaigns)for(const step of [...books.get(book).steps,...(recent.includes(book)?books.get(book).exercises??[]:[])]){
+  for(const book of entries)for(const step of [...books.get(book).steps,...(withReplays.includes(book)?books.get(book).exercises??[]:[])]){
     const {id,battle}=step;
     if(!battle)continue;
     const all=lineup(book,id);
@@ -59,9 +59,32 @@ test('124편 본편 3208개 임무와 28~31·33~38묶음 재현 196개에서 초
     }
     if(books.get(book).exercises?.includes(step))replays++;else battles++;
   }
+  return {battles,replays};
+}
+
+test('124편 본편 3208개 임무와 28~31·33~38묶음 재현 196개에서 초기 부대와 합류 후보가 양쪽 모두 장비와 연출을 가지며 전투 상태는 바뀌지 않는다',()=>{
+  const {battles,replays}=checkGear(campaigns,recent);
   assert.equal(new Set(campaigns).size,124);
   assert.equal(battles,3208);
   assert.equal(replays,196);
+});
+
+test('4.5단계 첫 다섯 편의 본편과 재현 양쪽에서 무기와 연출을 지정하고 병종과 승급을 유지한다',()=>{
+  const first=['ismail','shershah','tuobatao','licunxu','rajendra'];
+  const {battles,replays}=checkGear(first,first);
+  assert.equal(battles+replays,78);
+  assert.equal(find('ismail','mantash','ismail').effect,'arrows');
+  assert.equal(find('ismail','chaldiran','musket-1').effect,'shot');
+  assert.equal(find('ismail','almaQulaq','cannon-1').effect,'cannon');
+  assert.equal(find('shershah','garhiPass','cannon-1').label,'배에서 내린 대포');
+  assert.equal(find('shershah','surajgarh','elephant-1').weapon,'elephant');
+  assert.equal(find('tuobatao','yunzhong','tuobatao').weapon,'horse');
+  assert.equal(find('tuobatao','yunzhong','horsearcher-1').weapon,'bow');
+  assert.equal(find('licunxu','desheng','jianjiLX').weapon,'axe');
+  assert.equal(find('licunxu','desheng','infantry-1').effect,'slash');
+  assert.equal(find('rajendra','musangi','rajendra').weapon,'elephant');
+  assert.equal(find('rajendra','musangi','elephant-1').effect,'ram');
+  assert.equal(find('rajendra','mannai','chandranRJ').weapon,'spear');
 });
 
 test('38묶음의 성벽 투석기와 석궁, 하천의 배와 전투 코끼리, 철포와 장창, 기병창을 구별한다',()=>{

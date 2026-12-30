@@ -3,7 +3,7 @@ import { clothNews, hundredSong, loudSnore, orientalCup, peachWater, songOrders,
 import { dinnerList, donkeyFlags, emptyPlace, heldReins, moneyRoom, motherVisit, silverSpears, spearTaken, threeGenerals, westWing } from './stories/licunxu/river.js';
 import { burntLutes, coldBread, droppedCup, emptyYear, jadeSeal, lastSupper, liTianxia, newAltar, openGate, stoneBridge, strawSquares, tigerSkin, trampledField, twoHouses } from './stories/licunxu/south.js';
 import { baixiang, pingyang, sanchui, weizhou, youzhou } from './battles/licunxu/east.js';
-import { desheng, dikeRing, henan, huliu, liyang, midriver, panzhang, qingping, weixian, yangliu, yuancheng } from './battles/licunxu/river.js';
+import { desheng, dikeRing, henan, huliu, liyang, midriver, panzhang, puyang, qingping, weixian, yangliu, yuancheng } from './battles/licunxu/river.js';
 import { qicheng, wangdu, xincheng, xingjiao, yangliuDitch, zhenzhou, zhongdu } from './battles/licunxu/last.js';
 
 // 이존욱 편의 순서. 장종이 몸소 싸우거나 현장에서 이끈 싸움만 전투로 담고, 장수들만 보낸 원정과 싸우지 않고 끝난 출정은 이야기나 문서(docs/licunxu.md)에 적는다.
@@ -39,6 +39,7 @@ export const steps = [
   { id: 'westWing', name: '기다리자는 말', lines: westWing },
   { id: 'huliu', name: '산을 얻는 쪽', battle: at(huliu, 25, 33) },
   { id: 'emptyPlace', name: '식은 밥 한 그릇', lines: emptyPlace },
+  { id: 'puyang', name: '강을 건넌 장수', battle: at(puyang, 26, 36) },
   { id: 'desheng', name: '배로 쌓은 성벽', battle: at(desheng, 27, 38) },
   { id: 'dinnerList', name: '멈춘 붓', lines: dinnerList },
   { id: 'panzhang', name: '들판의 세 사람', battle: at(panzhang, 29, 38) },

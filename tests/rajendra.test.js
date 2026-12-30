@@ -22,7 +22,8 @@ function* groups(list, size, at=0) {
 }
 
 test('라젠드라 1세 편의 모든 기본 편성과 다른 열전 주인공의 출전 자리', () => {
-  assert.deepEqual([fights.length,book.steps.length],[11,35]);
+  assert.deepEqual([fights.length,book.steps.length],[9,35]);
+  assert.deepEqual(book.exercises.map(s=>s.id),['vanavasi','kandalur']);
   const owned = Object.fromEntries(chronicles.map(b=>[b.id,{level:1,exp:0}]));
   for (const {id,battle} of fights) {
     const {choose,min,max} = musterOf(battle,officers);

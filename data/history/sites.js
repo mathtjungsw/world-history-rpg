@@ -2686,7 +2686,44 @@ const eighthSites={
   'uzunAq/ep172x2':{name:'오틀루크벨리 전투',aliases:['오틀룩벨리의 언덕','오틀룩벨리','Otlukbeli']}
 };
 
-export const sites = { ...murongkeSites, ...ghoridSites, ...sonnialiSites, ...svyatoslavSites, ...charlesboldSites, ...jagielloSites, ...askiaSites, ...jaumeSites, ...davitSites, ...aloomaSites, ...kaloyanSites, ...afonsoSites, ...ranjitSites, ...belaSites, ...dusanSites, ...ahmadshahSites, ...ottokarSites, ...eupatorSites, ...muminSites, ...group32Sites, ...twentySixthSites, ...twentyFifthSites, ...twentyFourthSites, ...twentyThirdSites, ...twentySecondSites, ...twentyFirstSites, ...twentiethSites, ...nineteenthSites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
+// 4.5단계 첫 묶음. 지점이 불분명한 전장에는 좌표를 추정해 넣지 않는다.
+const firstSupplement={
+  'ismail/mantash':{name:'만타시 요새',aliases:['슈라겔']},
+  'ismail/kurFord':{name:'쿠라강 도하',aliases:['쿠윤 울루미','샤키']},
+  'ismail/jabani':{name:'자바니 전투',aliases:['시르반']},
+  'ismail/baku':{name:'바쿠 포위전',aliases:['카스피해']},
+  'ismail/almaQulaq':{name:'알마 쿨라키 전투',aliases:['하마단']},
+  'ismail/gulkhandan':{name:'굴이한단 성',aliases:['엘부르즈산맥']},
+  'ismail/firuzkuh':{name:'피루즈쿠 성',aliases:['피루즈쿠']},
+  'ismail/usta':{name:'우스타 성의 산길',aliases:['우스타']},
+  'ismail/yazd':{name:'야즈드',aliases:[]},
+  'ismail/kharput':{name:'하르푸트',aliases:['유프라테스강']},
+  'shershah/groveVillage':{name:'사사람 인근의 숲 마을',aliases:['비하르']},
+  'shershah/kutbBengal':{name:'비하르와 벵골 사이',aliases:['벵골']},
+  'shershah/banaras':{name:'바라나시',aliases:['베나레스','갠지스강']},
+  'shershah/jaunpur':{name:'자운푸르 포위전',aliases:['자운푸르']},
+  'shershah/convoy':{name:'갠지스강 가의 두 진영',aliases:['갠지스강']},
+  'shershah/gakkhar':{name:'소금산맥 북쪽 산길',aliases:['소금산맥']},
+  'tuobatao/solstice':{name:'통만성 원정',aliases:['하나라','통만성']},
+  'tuobatao/hugu':{name:'강호고 산채',aliases:['화룡']},
+  'tuobatao/bailong':{name:'서하의 산',aliases:['서하']},
+  'tuobatao/egen':{name:'알근하',aliases:[]},
+  'tuobatao/fenqu':{name:'분수 물굽이',aliases:['하동','설영종']},
+  'licunxu/weizhou':{name:'위주 관음문',aliases:['위주']},
+  'licunxu/pingyang':{name:'평양에서 백경령까지',aliases:['백경령']},
+  'licunxu/weixian':{name:'위현의 물굽이',aliases:['위현']},
+  'licunxu/qingping':{name:'청평 전투',aliases:['박주']},
+  'licunxu/liyang':{name:'여양 전투',aliases:['황하']},
+  'licunxu/midriver':{name:'양류의 황하 도하',aliases:['양류','황하']},
+  'licunxu/dikeRing':{name:'행대촌 앞 제방',aliases:['마가도']},
+  'licunxu/panzhang':{name:'황하 남쪽 반장',aliases:['반장']},
+  'licunxu/henan':{name:'양촌 건너편 황하 남안',aliases:['하남']},
+  'licunxu/qicheng':{name:'척성 전투',aliases:['덕승']},
+  'licunxu/xincheng':{name:'신성과 사하',aliases:['사하']},
+  'licunxu/yangliuDitch':{name:'양류와 박주 동쪽 강가',aliases:['박주']},
+};
+
+export const sites = { ...firstSupplement, ...murongkeSites, ...ghoridSites, ...sonnialiSites, ...svyatoslavSites, ...charlesboldSites, ...jagielloSites, ...askiaSites, ...jaumeSites, ...davitSites, ...aloomaSites, ...kaloyanSites, ...afonsoSites, ...ranjitSites, ...belaSites, ...dusanSites, ...ahmadshahSites, ...ottokarSites, ...eupatorSites, ...muminSites, ...group32Sites, ...twentySixthSites, ...twentyFifthSites, ...twentyFourthSites, ...twentyThirdSites, ...twentySecondSites, ...twentyFirstSites, ...twentiethSites, ...nineteenthSites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
 
 // 시점 자료의 사건명과 옛 검색어를 함께 살린다. 역사 퀴즈의 답과 결말은 검색어에 넣지 않는다.
 for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents,...thirtyFirstEvents,...thirtyThirdEvents,...thirtyFourthEvents,...thirtyFifthEvents,...thirtySixthEvents,...thirtySeventhEvents,...thirtyEighthEvents})){

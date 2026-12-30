@@ -974,7 +974,7 @@ for (const [hero,n,existing] of laterFaces) {
 import { close as cropHair, sash as khmerSash, jacket as khmerJacket, topknot as khmerKnot } from './portraits-jayavarman.js';
 import { both, kulah, lamellae, spangen, caftan as reliefCaftan } from './portraits-belisarius.js';
 import { wound as reliefTurban } from './portraits-timur.js';
-import { quilted as reliefQuilt } from './portraits-chandragupta.js';
+import { quilted as reliefQuilt, draped as tamilDrape, sideKnot as tamilKnot, turban as tamilWrap } from './portraits-chandragupta.js';
 import { kullayi, padded as reliefPadded, letterVj } from './portraits-krishnadevaraya.js';
 import { cotton as cottonIz, cottonHat, knot as knotIz, tilma, buckler as bucklerIz, bow as bowIz, blade as bladeIz } from './portraits-itzcoatl.js';
 import { cuirass as reliefCuirass, beret as reliefBeret, morion as reliefMorion } from './portraits-suleiman.js';
@@ -991,12 +991,34 @@ function reliefGear(book,name,i){
   const base={baiqi:INK.qinguo,nurhaci:INK.manju,huoqubing:INK.han,qijiguang:INK.daming,liuyu:INK.beifu,
     guoziyi:INK.tang,yangsu:INK.sui,liyuanhao:INK.tangut,xiuge:INK.khitan,aguda:INK.wanyan,
     surena:INK.parthia,abumuslim:INK.abbasid,krishnadevaraya:INK.vijaya,itzcoatl:INK.mexica,charles5:INK.kaiser,
+    ismail:INK.safavid,shershah:INK.sur,tuobatao:INK.tuoba,licunxu:INK.hedong,rajendra:INK.chola,
     baibars:INK.bahri,gustav:INK.vasa,sobieski:INK.rzecz,bayinnaung:INK.taungoo,ieyasu:INK.tokugawa}[book];
   const cloth=[base,INK.night,INK.leather,INK.jujube,INK.water][i%5];
   const trim=[INK.bronze,INK.silver,INK.rome][i%3];
   const steel=i%2?INK.iron:INK.steel;
   const mounted=/기병|기마|기수/.test(name);
   const advisor=/참모|서기|군정관|막료|서리|사신/.test(name);
+  if(book==='ismail'||book==='shershah'){
+    const civil=advisor||/의관/.test(name);
+    const clothBand=book==='ismail'?INK.rome:base;
+    return {skin:book==='shershah'?[INK.tan,INK.umber,INK.mahogany][i%3]:i%2?INK.tan:INK.skin,
+      wear:civil?reliefCaftan(cloth,trim):i%2?lamellae(steel,base):reliefQuilt(cloth,trim),
+      hat:civil||i%3?reliefTurban({cloth,peak:clothBand}):spangen({metal:steel,band:clothBand}),
+      over:/의관/.test(name)?herbs:civil?scroll:/궁|사냥/.test(name)?portraitBow:mounted?reins:longSword};
+  }
+  if(book==='tuobatao'||book==='licunxu'){
+    const north=book==='tuobatao';
+    if(advisor)return {wear:north?felted(cloth,base):round(cloth),hat:north?headcloth(base):p=>putou(p,INK.black,trim),over:scroll};
+    return {wear:north&&i%3===0?felted(cloth,base):north||i%2?scaled(steel,base):mirror(steel,trim),
+      hat:north?kulah({cloth,band:trim}):p=>strapHelm(p,steel,cloth),
+      over:/궁/.test(name)?portraitBow:mounted?reins:longSword};
+  }
+  if(book==='rajendra'){
+    const skin=[INK.umber,INK.tan,INK.mahogany][i%3];
+    const sash=name==='산길 수비장'?INK.odra:cloth;
+    return {skin,wear:i%3===1?reliefQuilt(sash,trim):tamilDrape(skin,sash,trim,1+i%2),
+      hat:i%2?tamilKnot(INK.black,sash):tamilWrap(sash,trim),over:/궁/.test(name)?portraitBow:mounted?reins:longSword};
+  }
   if(book==='baibars'){
     const civil=advisor||/의관|담당관/.test(name);
     return {wear:civil?reliefCaftan(cloth,trim):lamellae(steel,base),
@@ -1110,7 +1132,7 @@ for (const {id,book,side,name} of relief) {
   const face={frame:[18+i%5,72+i%4,10+i%6],open:3+i%3,brow:.35+(i%9)*.1,nose:10+i%5};
   const scholar = name.endsWith('참모') || id==='ashurbanipalRelief_adadShum';
   const metal = side === 'pompey' ? INK.bronze : INK.steel;
-  if(['baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu'].includes(book)){
+  if(['baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','ismail','shershah','tuobatao','licunxu','rajendra'].includes(book)){
     ALL[id]=campaignPerson({...face,skin:[INK.tan,INK.skin,INK.pale][i%3],thick:2+i%3,
       mouth:i%4===1?'smile':'calm',lip:1+i%5,chin:i%3===1?4+i%7:null,beard:i%3===2?3+i%6:null,
       ...reliefGear(book,name,i)});

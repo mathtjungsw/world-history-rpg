@@ -101,7 +101,7 @@ export const garhiPass = fight('벵골의 문', 'india', `
   ],
 });
 
-// 1538년 3월 무렵. 빌리러 왔다가 가진 산성
+// 1538년 봄. 빌리러 왔다가 가진 산성
 export const rohtasGate = fight('빌린 성', 'rajput', `
   mmmcccccccmmm
   mmc.......cmm
@@ -120,7 +120,7 @@ export const rohtasGate = fight('빌린 성', 'rajput', `
   name: '로타스', names: { infantry: '산성의 보병', spear: '산문의 창병', archer: '산성의 활잡이' }, win: 'rohtasSS',
   turns: [
     [1, [], A(null, '왕은 셰르 칸의 가족을 들이겠다고 허락했다. 셰르 칸은 제 사람들을 먼저 올려 보내고 뒤따라 들어왔다. 그러고는 수비병에게 말했다. “아프간 사람들과 한곳에 있을 수 없을 테니, 나가라.”'), X('rohtasSS', '손님이 주인더러 나가라 하시오? 이 성은 빌려준 것이오!'), G('…안다. 그래도 오늘 밤 내 식구들은 이 담 안에서 자야 한다.')],
-    [3, [come('spear-2', 'spear-3', 'infantry-3')], X('adilSS', '아버지, 저 사람들이 전에 삼촌 식구를 재워 준 사람들 아닙니까?')],
+    [3, [come('spear-2', 'spear-3', 'infantry-3')], X('adilSS', '나리, 전에 아우님 식구를 이 성에 들여보낸 수비병들입니다. 저들을 정말 내쫓으시렵니까?')],
     [5, [weaken(0.86, 'rohtasSS', 'spear-1')], X('rohtasSS', '문을 열어 준 것은 우리 쪽이다. 문을 잠글 줄 몰랐던 게 아니야!')],
   ],
 });

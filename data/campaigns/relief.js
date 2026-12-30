@@ -8,6 +8,50 @@ const beforeJingchu = except('ep117x0 ep117x1 ep117x2 ep117x3 ep117x4 ep117x5 ep
 const yiling = only('ep116x4 ep116Probe ep116x5 ep116x6');
 const greece = only('gpDyr gpPha');
 const positions = [
+  ['ismail','이스마일 1세','safavid',[
+    ['추장 친위장','husaynLalaIS',only('sharur almaQulaq usta mahmudi')],['선봉 부장','abdalIS',only('sharur almaQulaq mahmudi')],
+    ['군영 의관','healerIS',standIn],['기병 대장','bayramIS',only('kurFord sharur almaQulaq usta mahmudi')],
+    ['군무 참모','khadimIS',only('almaQulaq chaldiran')],['사냥꾼 대장','hunterIS',standIn],
+    ['군영 서기','scribeIS',standIn],['궁기병장','qarachaIS',standIn],
+    ['기마 부장','muhammadUIS',only('baku sharur almaQulaq')],['창병 부장','abdiIS',only('sharur almaQulaq usta')],
+    ['보병 장교','iliasIS',only('baku')],['참모장','najmGoldIS',only('firuzkuh')],['성문 공격대장','mahmudQIS',only('firuzkuh')],
+    ['기마 선봉장','amirBegIS',only('mahmudi')],['작전 참모','najmSaniIS',only('mahmudi')]
+  ]],
+  ['shershah','셰르 샤','sur',[
+    ['장창대장','nizamSS',standIn],['선봉 기병장','shujaatSS',only('kutbBengal chausa')],['궁수 대장','habibSS',only('kutbBengal gakkhar raisin')],
+    ['기마 전령','qutbSonSS',standIn],['기병 부장','jalalSS',only('bilgram')],['기마 장교','adilSS',only('bilgram raisin')],
+    ['보병 부장','isaHajibSS',only('raisin kalinjar')],['궁기병 대장','jalalJaluSS',only('chausa bilgram')],
+    ['선임 기병장','haibatSS',only('chausa bilgram gakkhar')],['창병 부장','sarmastSS',only('chausa bilgram')],
+    ['기마 척후장','qutbLodiSS',only('bilgram')],['후위 기병장','hajiSS',standIn],['보병 대장','azamSS',standIn],
+    ['기마 호위장','husainJSS',only('bilgram')],['기병 지휘관','barmazidSS',standIn],['총병 대장','daryaSS',only('kalinjar')],
+    ['궁수 부장','mahmudGSS',only('samel')]
+  ]],
+  ['tuobatao','탁발도','tuoba',[
+    ['선봉 궁기병장','doudaitianTW',only('solstice tongwan lishui chungu helong')],['기병 부장','tuobaqiTW',only('tongwan helong')],
+    ['궁기병 대장','heduoluoTW',only('tongwan guzang')],['기마 호위장','weijuanTW',standIn],
+    ['전군 기병장','tuobajianTW',only('tongwan guzang')],['기마 부관','xijinTW',only('helong')],
+    ['창병 부장','tuobapiTW',only('guzang')],['창병 대장','chenjianTW',only('bailong')],
+    ['기마 선봉장','yuanheTW',only('bailong guzang')],['보병 부장','yifuTW',only('guzang')],['군영 참모','lixiaoboTW',standIn],['황제의 참모','cuihaoTW',only('tongwan guzang fenqu')]
+  ]],
+  ['licunxu','이존욱','hedong',[
+    ['기마 선봉장','siyuanLX',only('sanchui baixiang weizhou yuancheng qicheng zhongdu')],
+    ['전군 보병장','cunshenLX',only('sanchui pingyang yuancheng yangliu huliu qicheng')],
+    ['보병 장교','cunzhangLX',only('sanchui baixiang')],['궁기병 부장','shijiantangLX',only('baixiang weizhou yuancheng')],
+    ['창병 대장','jianjiLX',only('baixiang weizhou yuancheng yangliu huliu desheng')],['궁기병 대장','anjinquanLX',only('baixiang')],
+    ['기병 부장','xingqinLX',only('dikeRing panzhang')],['보병 부장','luqiLX',only('weixian zhongdu')],
+    ['기병 대장','jingtangLX',only('qingping yuancheng')],['창병 부장','yanbaoLX',only('huliu zhenzhou')],
+    ['선봉 보병장','congkeLX',only('huliu qicheng zhongdu')],['기마 호위장','sizhaoLX',only('huliu wangdu')],
+    ['군영 참모','chongtaoLX',only('zhenzhou yangliuDitch')],['선봉 창병장','fuxiLX',only('zhenzhou')],['보병 대장','cunjinLX',standIn],
+    ['궁수 대장','yanqingLX',only('xingjiao')],['기마 척후장','yanxiaoLX',standIn]
+  ]],
+  ['rajendra','라젠드라 1세','chola',[
+    ['남로 대장','ramanRJ',standIn],['왕실 기병장','vandiyaRJ',standIn],['선봉 창병장','chandranRJ',only('mannai')],
+    ['기병 부장','nolambaRJ',standIn],['궁수 대장','manijaRJ',standIn],['기마 선봉장','sundaraRJ',standIn],
+    ['전군 보병장','araiyanRJ',standIn],['창병 부장','arulmoliRJ',standIn],['보병 부장','pallavaRJ',standIn]
+  ]],
+  ['rajendra','오타 왕','odra',[
+    ['산길 수비장','kulutaRJ',except('odda')]
+  ]],
   ['baibars','바이바르스','bahri',[
     ['선봉 장교','sunqurBB',except('mansurah salihiyya')],['기병 부장','aidekinBB',standIn],['술탄의 전령','atabegBB',standIn],
     ['궁정 의관','nafisBB',standIn],['진중 서기','abdzahirBB',standIn],['군영 참모','khadirBB',standIn],

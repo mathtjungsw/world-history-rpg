@@ -37,7 +37,7 @@ const coats = {
   austrianAlly:['#6b675c','#dcd6ba','#fff9e8'],
   redshirts:['#701d2b','#ba3630','#ec7647'],
 };
-// 장비표가 없는 열전의 상대 복식. 진영 | 표본 | 옷 | 쓰개. 자료가 적은 군대가 많아 아군과 겉모습을 나누는 추정이다.
+// 상대 복식의 기본값. 진영 | 표본 | 옷 | 쓰개. 자료가 적은 군대가 많아 아군과 겉모습을 나누는 추정이다.
 const foeDress = {
   rajendra:{kalyani:['rajendra','quilt','cap'],pandya:['rajendra','linen','band'],chera:['rajendra','linen','cap'],odra:['rajendra','cotton','band'],alupa:['rajendra','leather','band']},
   clovis:{syagrius:['belisarius','scale','cone'],goth:['theodoric','mail','cone'],burgund:['clovis','leather','cone'],thoring:['clovis','quilt','cap'],alaman:['clovis','leather','band'],salian:['clovis','cloth','band']},
@@ -75,6 +75,9 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
       kit.chapter==='ep135x1'?'heukchi':book);
   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
   const opponent=!ally && group==='frontier' && (
+    book==='ismail' ? ({steppe:'uzunAq',uzbek:'babur'}[side]??'ismail') :
+    book==='tuobatao' ? (['yan','juqu','beifu'].includes(side)?'liuyu':'tuobatao') :
+    book==='licunxu' ? (side==='khitan'?'xiuge':kit.chapter==='xingjiao'?'licunxu':'guoziyi') :
     book==='baibars' ? (side==='ilkhan'?'genghis':side==='cairo'?'baibars':'richard') :
     book==='bayinnaung' ? (side==='ayutthaya'?'naresuan':'bayinnaung') :
     book==='ieyasu' ? ({oda:'nobunaga',toyotomi:'hashiba',takeda:'shingen'}[side]??'ieyasu') :
@@ -187,7 +190,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='jebe' && /^ep166(?:Zava|x3|Amol|Maragha|Hamadan|Ardabil|Ganja|Shamakhi)$/.test(kit.chapter) ? 'saladin' : null);
   const foe=!ally && (!kit || group==='frontier') && foeDress[book]?.[side];
   const key=foe?.[0] || opponent || frontier || (group==='regional' ? ({mamluk:'baibars',maratha:'shivaji',mysore:'tipu'}[side]??'suleiman')
-    : traditionKey[group]??(ally||kit ? book : book==='ismail' && side==='steppe' ? 'uzunAq' : book==='shershah' && side==='portugal' ? 'cortesC5' : book==='tuobatao' ? ({rouran:'genghis',helian:'genghis',yan:'liuyu',juqu:'liuyu',beifu:'liuyu'}[side]??bySide[side]??book) : book==='licunxu' ? ({houliang:'guoziyi',dayan:'guoziyi',khitan:'xiuge'}[side]??book) : bySide[side]??book));
+    : traditionKey[group]??(ally||kit ? book : bySide[side]??book));
   const row = lookup.get(key);
   if(!row) return null;
   let [dress,hat] = egypt ? (nile[side]??['linen','band']) : [row.dress,row.hat];
@@ -318,6 +321,47 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(key==='nelson')hat=general?'tricorne':'brim';
   if(key==='washington' && side==='hessian')hat='brim';
   if(key==='guanyiwu')dress='bronze';
+  // 4.5단계 1묶음. 복식 표본과 한계는 docs/c85/profiles.js. 활을 쓰는 기병과 중무장한 기병을 구분한다.
+  if(book==='ismail'){
+    const heavy=r.type==='cavalry';
+    dress=heavy?'mail':r.type==='horsearcher'?'leather':'quilt';
+    hat=ally?'wrap':side==='steppe'||side==='uzbek'?'cap':'cone';
+    if(side==='osman'){hat=heavy?'cone':'wrap';if(!heavy)dress='cloth';}
+    if(weapon==='fieldGun'){dress='cloth';hat='cap';}
+  }
+  if(book==='shershah'){
+    if(ally){
+      dress=r.type==='cavalry'||general && r.type==='infantry'?'mail':r.type==='archer'||r.type==='musket'?'cloth':'quilt';
+      hat='wrap';
+    }
+    // 벵골 진영에는 배에서 대포를 내린 포르투갈 부대가 섞여 있다. 캄포스 37~41쪽, docs/shershah.md
+    if(!ally && kit?.chapter==='garhiPass' && (weapon==='musket'||weapon==='fieldGun')){
+      dress='cloth';hat='brim';
+    }else if(!ally && side==='babur' && r.type!=='cavalry'){
+      dress=r.type==='archer'||r.type==='musket'||weapon==='fieldGun'?'cloth':'quilt';hat='cap';
+    }
+    if(!ally && side==='rajput' && r.type==='archer'){dress='cotton';hat='cap';}
+  }
+  if(book==='tuobatao'){
+    const light=r.type==='horsearcher'||r.type==='archer';
+    dress=light?'leather':r.type==='cavalry'||r.type==='spear'?'scale':'quilt';
+    hat=light?'cap':'cone';
+    if(side==='rouran'){dress='leather';hat='cap';}
+    if(side==='helian'||side==='juqu')hat='cap';
+    if(side==='tribe'){dress='cloth';hat='band';}
+    if(side==='beifu' && light){dress='cloth';hat='band';}
+  }
+  if(book==='licunxu'){
+    const light=r.type==='horsearcher'||r.type==='archer';
+    dress=light?'leather':'scale';
+    hat=light||side==='khitan'?'cap':'cone';
+    if(side==='houliang'){dress=light?'quilt':'scale';hat=light?'band':'cap';}
+    if(weapon==='axe'){dress='quilt';hat=ally?'cap':'band';}
+  }
+  if(book==='rajendra' && ally){
+    dress=r.type==='cavalry'?'quilt':'cloth';
+    hat=r.type==='archer'?'band':'wrap';
+  }
   // 38묶음. 갑옷과 쓰개는 지역과 병종을 나타내는 표본이며 개인 유물의 복원은 아니다.
   if(book==='baibars'){
     const horse=r.type==='cavalry';
@@ -527,6 +571,11 @@ function head(c,x,y,p){
       line(trim,u-5,y-20,u,top+2,2);
     }
   }else if(hat==='wrap'){
+    // 키질바시의 두건 위로 솟은 붉은 부분만 표시해 아군 파란색을 유지한다.
+    if(p.key==='ismail' && p.side==='safavid'){
+      line(ink,x-3,y-31,x-4,y-43,8);
+      line('#ce3834',x-3,y-31,x-4,y-43,5);
+    }
     oval(ink,x,y-24,18,12);oval(cloth[1],x,y-24,16,10);
     for(let j=0;j<3;j++)line(shine,x-14,y-26+4*j,x+14,y-32+4*j,2);
     line(cloth[1],x-14,y-17,x-20,y+6,6);
@@ -789,7 +838,13 @@ export function foot(r,p,d,a,i,m,portrait){
     const tip=Math.min(119,u+10+19*go-(m.windup||0)*14),top=v-(spear?46:36)+go*32;
     m.origin?.(c,tip,top);
     arm(1,u,v);
-    if(spear){
+    if(weapon==='axe'){
+      // 덕승 나루에서 휘두르는 도끼. 창병으로 저장한 이건급도 같은 도끼를 쥔다.
+      rod(u-4,v+8,tip,top,4);
+      poly(ink,[tip-3,top-4],[tip+11,top-8],[tip+15,top+8],[tip-3,top+4]);
+      poly(metal[1],[tip-2,top-3],[tip+10,top-6],[tip+13,top+6],[tip-2,top+3]);
+      line(metal[2],tip+10,top-6,tip+13,top+6,2);
+    }else if(spear){
       rod(u-9,v+29,tip,top,3);
       if(weapon==='langxian'){
         // 기효신서 권6의 죽지와 끝날. 찌르는 자세에 맞춰 가지도 자루와 함께 기울인다.

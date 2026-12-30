@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
 import { kits } from '../../docs/c9/kits.js';
 
 const campaigns = {
+  ismail:'frontier', shershah:'frontier', tuobatao:'frontier', licunxu:'frontier', rajendra:'frontier',
   baibars:'frontier', bayinnaung:'frontier', ieyasu:'frontier', gustav:'frontier', sobieski:'frontier',
   surena:'frontier', abumuslim:'frontier', krishnadevaraya:'frontier', charles5:'frontier',
   guoziyi:'frontier', liyuanhao:'frontier', aguda:'frontier', yangsu:'frontier', xiuge:'frontier',
@@ -50,7 +51,7 @@ const labels = {
   catapult:'라이추르의 큰 돌 투석기',
   camelThrower:'발희의 낙타 안장 투석기',
   langxian:'가지 달린 대나무 창 낭선',
-  scythe:'긴 자루에 날을 세운 전투용 낫',
+  axe:'도끼', scythe:'긴 자루에 날을 세운 전투용 낫',
   lion:'수사자', lioness:'암사자',
   bronze:'청동 날과 가죽 방패', bow:'활과 화살통', chariot:'두 필이 끄는 전차와 활',
   scout:'도보 정찰병의 짧은 창', spear:'창과 방패', horse:'기마 정찰병의 창', pike:'긴 창',
@@ -70,7 +71,7 @@ const labels = {
 const effects = {
   catapult:'boulder',
   camelThrower:'stones', langxian:'thrust',
-  scythe:'slash', lion:'ram',lioness:'slash',
+  axe:'slash', scythe:'slash', lion:'ram',lioness:'slash',
   elephant:'ram', scout:'thrust', sling:'stones', cross:'arrows', musket:'shot', guard:'shot', bayonet:'thrust',
   square:'thrust', lance:'thrust', horse:'thrust', brig:'cannon', raft:'arrows', canoe:'arrows', pike:'thrust',
   trireme:'ram', galley:'arrows', towerShip:'arrows',
@@ -137,6 +138,11 @@ function arm(book,step,u,group,own,hero) {
     return null;
   }
   if(side==='herd')return 'wild';
+  // 4.5단계 1묶음. 고유 도트의 활과 창, 코끼리, 덕승 나루 결사대의 도끼를 구별한다.
+  // 이스마일의 활은 docs/ismail.md, 덕승은 『자치통감』 권270 https://zh.wikisource.org/wiki/資治通鑑/卷270
+  if(book==='ismail' && officer===book)return 'bow';
+  if((book==='shershah'||book==='rajendra') && type==='elephant')return 'elephant';
+  if(book==='licunxu' && step==='desheng' && (officer==='jianjiLX'||/도끼병/.test(u.name)))return 'axe';
   // 38묶음. 주인공은 C9 고유 도트의 손무기에 맞추고, 포병으로 저장한 중세 공성대는 투석기로 그린다.
   // 마크리지 『맘루크 술탄들의 역사』 https://archive.org/details/histoiredessulta01maqr
   if(book==='baibars' && type==='cannon')return 'catapult';
@@ -316,6 +322,18 @@ export function equipment(campaign,step,u,own){
   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
   const label=victory?'기함 빅토리호 · 전열함':
+    book==='ismail' && u.officer===book ? '이스마일의 활' :
+    book==='ismail' && weapon==='fieldGun' ? '사슬로 이은 대포' :
+    book==='ismail' && weapon==='musket' ? '오스만군의 화승총' :
+    book==='shershah' && weapon==='fieldGun' ? (step==='garhiPass'?'배에서 내린 대포':step==='bilgram'?'수레 위의 대포':'대포') :
+    book==='shershah' && weapon==='musket' ? (!own && step==='garhiPass'?'포르투갈 부대의 화승총':'화승총') :
+    book==='shershah' && weapon==='elephant' ? '전투 코끼리와 기수' :
+    book==='tuobatao' && weapon==='horse' ? (own?'북위 기병의 창':'기병의 창') :
+    book==='tuobatao' && u.type==='horsearcher' ? '궁기병의 활과 화살통' :
+    book==='licunxu' && weapon==='axe' ? (own?'밧줄을 끊는 결사대의 도끼':'몽충 수비대의 도끼') :
+    book==='licunxu' && weapon==='horse' && own ? '사타 기병의 창' :
+    book==='rajendra' && weapon==='elephant' ? (own?'촐라의 전투 코끼리':'전투 코끼리와 기수') :
+    book==='rajendra' && weapon==='spear' ? '창과 둥근 방패' :
     book==='baibars' && weapon==='catapult' ? '성벽에 돌을 던지는 투석기' :
     book==='baibars' && u.officer===book ? '바이바르스의 기마검' :
     book==='baibars' && weapon==='cross' ? '석궁과 짧은 화살' :
@@ -428,7 +446,7 @@ export function equipment(campaign,step,u,own){
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   // 호표기 돌격과 랑가로스의 투창은 전용 병종이 정한 효과를 살린다.
   const effect=(book==='caocao'||book==='liubei'||book==='guanyu') && u.corps==='tiger' ? 'rush' :
-    ['krishnadevaraya','charles5','bayinnaung','gustav','sobieski'].includes(book) && weapon==='fieldGun' ? 'cannon' :
+    ['krishnadevaraya','charles5','bayinnaung','gustav','sobieski','ismail','shershah'].includes(book) && weapon==='fieldGun' ? 'cannon' :
     book==='guanyu' && u.officer==='guanyu' && weapon==='horse' ? 'slash' :
     book==='alexander' && u.corps==='javelin' ? 'thrust' : effects[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect,

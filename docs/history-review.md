@@ -9,7 +9,7 @@
 - 전장 — 실제 역할·목표·지형·사건, 편성·복식과 시대 고증. 이야기 전용은 별도 재현과 본편 구분 확인
 - 검증 — 기존 저장과 이어하기, 선택·조작·승패·완독·도감, 모바일 표시
 
-[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) · [25묶음](history-group25.md) · [26묶음](history-group26.md) · [27묶음](history-group27.md) · [28묶음](history-group28.md) · [29묶음](history-group29.md) · [30묶음](history-group30.md) · [31묶음](history-group31.md) · [33묶음](history-group33.md) · [34묶음](history-group34.md) · [35묶음](history-group35.md) · [36묶음](history-group36.md) · [37묶음](history-group37.md) · [38묶음](history-group38.md) 총 182편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~31묶음과 33~38묶음을 마쳤다. 기준 182편의 개별 검수를 마쳤다. 다음은 5단계 세계사 전체 연결(H11·H15·H16·H19·H20)이다. 183편 이후의 신규 열전은 별도로 검수한다.
+[1묶음](history-group1.md) · [2묶음](history-group2.md) · [3묶음](history-group3.md) · [4묶음](history-group4.md) · [5묶음](history-group5.md) · [6묶음](history-group6.md) · [9묶음](history-group9.md) · [7묶음](history-group7.md) · [8묶음](history-group8.md) · [10묶음](history-group10.md) · [11묶음](history-group11.md) · [12묶음](history-group12.md) · [13묶음](history-group13.md) · [14묶음](history-group14.md) · [15묶음](history-group15.md) · [16묶음](history-group16.md) · [17묶음](history-group17.md) · [18묶음](history-group18.md) · [32묶음](history-group32.md) · [19묶음](history-group19.md) · [20묶음](history-group20.md) · [21묶음](history-group21.md) · [22묶음](history-group22.md) · [23묶음](history-group23.md) · [24묶음](history-group24.md) · [25묶음](history-group25.md) · [26묶음](history-group26.md) · [27묶음](history-group27.md) · [28묶음](history-group28.md) · [29묶음](history-group29.md) · [30묶음](history-group30.md) · [31묶음](history-group31.md) · [33묶음](history-group33.md) · [34묶음](history-group34.md) · [35묶음](history-group35.md) · [36묶음](history-group36.md) · [37묶음](history-group37.md) · [38묶음](history-group38.md) 총 182편 검토 완료. 아흐모세 1세가 속한 9묶음을 먼저 진행했다. 사용자 요청으로 18묶음 직후에 투트모세 3세가 속한 32묶음(39~43편)을 먼저 마쳤다. 원래 순서로 복귀해 19~31묶음과 33~38묶음을 마쳤다. 기준 182편의 개별 검수를 마쳤다. [4.5단계](history-45.md)에서 183~217편을 7묶음으로 보강한 뒤 5단계로 진행한다.
 
 ## 133~182편
 
@@ -68,15 +68,15 @@
 
 ## 183편부터
 
-새로 추가한 편은 역사 리마스터 기준(H4~H14)으로 처음부터 만든다. 완료 표시는 자동 검사와 휴대폰 크기 화면에서 확인한 범위다.
+183~217편의 4.5단계 보강 여부는 마지막 칸의 묶음 기록과 [진행표](history-45.md)에서 확인한다. 이후 신규 열전은 [제작 지침](authoring.md)에 따라 처음부터 같은 기준을 적용한다. 완료 표시는 자동 검사와 휴대폰 크기 화면에서 확인한 범위다.
 
 |편|인물|본편 임무|조사|이야기|전장|검증|근거|
 |---|---|---:|---|---|---|---|---|
-|183|이스마일 1세|15|완료|완료|완료|검토 중|[사건표·적용](ismail.md) · 실물 휴대폰과 수동 완주 미확인|
-|184|셰르 샤|14|완료|완료|완료|검토 중|[사건표·적용](shershah.md) · 실물 휴대폰과 수동 완주 미확인|
-|185|탁발도|14|완료|완료|완료|검토 중|[사건표·적용](tuobatao.md) · 실물 휴대폰과 수동 완주 미확인|
-|186|이존욱|23|완료|완료|완료|검토 중|[사건표·적용](licunxu.md) · 실물 휴대폰과 수동 완주 미확인|
-|187|라젠드라 1세|11|완료|완료|완료|검토 중|[사건표·적용](rajendra.md) · 실물 휴대폰과 수동 완주 미확인|
+|183|이스마일 1세|15|완료|완료|완료|완료|[사건표·적용](ismail.md) · [4.5단계 1묶음](history-45-1.md) · 실물 휴대폰과 수동 완주 미확인|
+|184|셰르 샤|14|완료|완료|완료|완료|[사건표·적용](shershah.md) · [4.5단계 1묶음](history-45-1.md) · 실물 휴대폰과 수동 완주 미확인|
+|185|탁발도|14|완료|완료|완료|완료|[사건표·적용](tuobatao.md) · [4.5단계 1묶음](history-45-1.md) · 실물 휴대폰과 수동 완주 미확인|
+|186|이존욱|24|완료|완료|완료|완료|[사건표·적용](licunxu.md) · [4.5단계 1묶음](history-45-1.md) · 실물 휴대폰과 수동 완주 미확인|
+|187|라젠드라 1세|9|완료|완료|완료|완료|[사건표·적용](rajendra.md) · [4.5단계 1묶음](history-45-1.md) · 실물 휴대폰과 수동 완주 미확인|
 |188|테오도리크|9|완료|완료|완료|검토 중|[사건표·적용](theodoric.md) · 실물 휴대폰과 수동 완주 미확인|
 |189|클로비스 1세|8|완료|완료|완료|검토 중|[사건표·적용](clovis.md) · 실물 휴대폰과 수동 완주 미확인|
 |190|유수프 이븐 타슈핀|16|완료|완료|완료|검토 중|[사건표·적용](yusuf.md) · 실물 휴대폰과 수동 완주 미확인|

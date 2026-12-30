@@ -1,6 +1,8 @@
 # 세계사 열전
 
-[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [68~72편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group38/) · [38묶음 역사 검수](docs/history-group38.md)
+[게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [183~187편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-45-1/) · [4.5단계 계획](docs/history-45.md) · [첫 묶음 역사 검수](docs/history-45-1.md)
+
+[68~72편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group38/) · [38묶음 역사 검수](docs/history-group38.md)
 
 [63~67편 휴대폰 비교](https://mathtjungsw.github.io/world-history-rpg/docs/ui-group37/) · [37묶음 역사 검수](docs/history-group37.md)
 
@@ -206,8 +208,8 @@
 | 183 | [이스마일 1세](docs/ismail.md) | 15 | 만타시의 요새 → 쿠라강 → 자바니 → 바쿠 → 샤루르 → 하마단 → 굴이한단 → 피루즈쿠 → 우스타 → 야즈드 → 하르푸트 → 데르벤트 → 메르브 성문 → 마흐무디 → 찰디란 |
 | 184 | [셰르 샤](docs/shershah.md) | 14 | 숲의 마을 → 쿠트브 칸 → 수라지가르 → 텔리아가르히 → 로타스 → 바라나시 → 자운푸르 → 차우사 → 보급대 → 빌그람 → 가카르 → 라이신 → 사멜 → 칼린자르 |
 | 185 | [탁발도](docs/tuobatao.md) | 14 | 운중 → 통만성 기습 → 통만성 → 율수 → 평량 → 화룡성 → 강호고 → 백룡의 산 → 고장성 → 알근하 → 분수 → 현호성 → 활대 → 우이성 |
-| 186 | [이존욱](docs/licunxu.md) | 23 | 삼수강 → 백향 → 위주 → 평양 → 유주 → 위현 → 청평 → 원성 → 여양 → 양류 → 황하 도하 → 마가도 → 호류피 → 덕승 → 반장 → 하남 → 척성 → 진주 → 신성 → 망도 → 박주의 새 성 → 중도 → 흥교문 |
-| 187 | [라젠드라 1세](docs/rajendra.md) | 11 | 툴루바 → 이디투라이 → 바나바시 → 콜리파카이 → 만나이카다캄 → 도누르 → 판디야 → 케랄라 → 칸달루르 살라이 → 무상기 → 오타 |
+| 186 | [이존욱](docs/licunxu.md) | 24 | 삼수강 → 백향 → 위주 → 평양 → 유주 → 위현 → 청평 → 원성 → 여양 → 양류 → 황하 도하 → 마가도 → 호류피 → 복양 → 덕승 → 반장 → 하남 → 척성 → 진주 → 신성 → 망도 → 박주의 새 성 → 중도 → 흥교문 |
+| 187 | [라젠드라 1세](docs/rajendra.md) | 9 | 툴루바 → 이디투라이 → 콜리파카이 → 만나이카다캄 → 도누르 → 판디야 → 케랄라 → 무상기 → 오타 · [재현 2전](ARCHIVE.md) |
 | 188 | [테오도리크](docs/theodoric.md) | 9 | 바바이 → 싱기두눔 → 스토비 → 불가르 → 울카강 → 이손초강 → 베로나 → 아다강 → 라벤나 소나무 숲 |
 | 189 | [클로비스 1세](docs/clovis.md) | 8 | 수아송 → 베르됭 → 튀링겐 → 알라만 → 디종 → 부예 → 앙굴렘 → 캉브레 |
 | 190 | [유수프 이븐 타슈핀](docs/yusuf.md) | 16 | 타루단트 → 메디우나 → 세프루 → 페스 → 파자즈 → 메라센 → 구마라 → 페스 2차 → 우타트 → 뎀나 → 기야타 → 나쿠르 → 틀렘센 → 잘라카 → 알레도 → 톨레도 |
