@@ -21,6 +21,7 @@ export function battleControls(saved) {
   return {
     manual: speeds.includes(saved?.manual) ? saved.manual : 1,
     automatic: speeds.includes(saved?.automatic) ? saved.automatic : 2,
+    ...(typeof saved?.autoSkill === 'boolean' && {autoSkill:saved.autoSkill}),
     talkAuto: saved?.talkAuto !== false,
     talkDelay: talkSeconds(saved?.talkDelay),
     advance: saved?.advance === true,
@@ -56,7 +57,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
       <button type="button" aria-haspopup="dialog"></button>
     </div>
     <label class="corps-auto"><input type="checkbox"> 자동 전투도 양측 특수 병종 전술 사용 · 불리하면 해제</label>
-    <label class="skill-auto"><input type="checkbox"> 이번 전투 고유 기술 자동 사용 · 적 2부대 이상</label>
+    <label class="skill-auto"><input type="checkbox"> 고유 기술 자동 사용 · 적 2부대 이상 · 다음 전투에도 유지</label>
     <label class="strategy-auto"><input type="checkbox"> 이번 전투 책략가 자동 강화 · 20레벨 이상, 5턴부터 화계 강화와 보충분 사용</label>
     </div><p class="skill-warning"></p>
     <div class="unit-card"><canvas width="64" height="64" aria-hidden="true"></canvas>
@@ -102,7 +103,8 @@ export function createTactics(canvas, stage, view, inspect, save) {
   };
   skillAuto.onchange = () => {
     if (mode !== 'idle') return;
-    state.autoSkill = skillAuto.checked;
+    prefs.autoSkill = state.autoSkill = skillAuto.checked;
+    persist();
     save();
   };
   const weather=el('.weather-toggle input');
@@ -182,6 +184,12 @@ export function createTactics(canvas, stage, view, inspect, save) {
     close();
     map.close();
     state = next;
+    // 처음 한 번은 업데이트 전에 켜 둔 전투도 이어받는다. 이후에는 마지막 선택이 우선한다.
+    if (prefs.autoSkill === undefined && state.autoSkill === true) {
+      prefs.autoSkill = true;
+      persist();
+    }
+    state.autoSkill = prefs.autoSkill === true;
     player = data.sides[0];
     lead = data.focus;
     el('.mission').dataset.goal = data.goal.split(' · ').join('\n');

@@ -8,6 +8,16 @@ test('기존 수동·자동 속도를 기본값으로 쓰고 잘못된 설정은
   assert.deepEqual(battleControls({manual:0,automatic:3,advance:'false'}), defaults);
 });
 
+test('고유 기술 자동 사용은 켜기와 끄기를 기억하고 구형 설정·잘못된 값과 구분한다', () => {
+  for (const autoSkill of [true,false]) {
+    const saved = battleControls({autoSkill,automatic:4,autoStrategy:true});
+    assert.equal(saved.autoSkill,autoSkill);
+    assert.equal(saved.automatic,4);
+    assert.equal(saved.autoStrategy,undefined);
+  }
+  for (const autoSkill of [null,1,'false',undefined]) assert.equal(battleControls({autoSkill}).autoSkill,undefined);
+});
+
 test('배속과 자동 선택을 각각 복원한다', () => {
   const saved = {manual:4, automatic:1, advance:true, grid:false, unitMotion:false, weather:false};
   assert.deepEqual(battleControls(saved), {...saved, talkAuto:true, talkDelay:3});

@@ -119,7 +119,7 @@ test('적 청룡참은 예고한 위치를 확인하고 회피 또는 대상 퇴
   }
 });
 
-test('아군 자동 사용은 선택한 전투에서만 가능하고 구형 전투에는 소급하지 않는다',()=>{
+test('고유 기술 자동 사용은 설정이 켜져 있고 적이 두 부대 이상일 때만 가능하며 구형 전투에 기술을 추가하지 않는다',()=>{
   const s=scenario();
   const u=s.units[0];
   assert.notEqual(decide(s,u.id,{rash:true}).action.name,'signature');
