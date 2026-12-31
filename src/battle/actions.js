@@ -9,6 +9,7 @@ import { getUnit, inBattle, terrainAt } from './state.js';
 import { enhancedAuto, formationOf, replenish } from './strategy.js';
 import { applyCare, care } from './medicine.js';
 import { AUTO_COVER_TURN, canGuard } from './cover.js';
+import { navalPreview } from './naval.js';
 import { pushOption } from './maneuver.js';
 import { withdrawalCells } from './ranged.js';
 
@@ -71,6 +72,19 @@ export function attack(state, attackerId, defenderId, withdraw, push = false) {
       .some(c=>c.x===withdraw.x && c.y===withdraw.y)) throw Error('사격 후 이동할 수 없는 칸이다');
   const to = push && pushOption(state,attacker,defender,outcome)?.to;
   if (push && !to) throw Error('밀어낼 수 없는 상대다');
+  return resolveAttack(state,attacker,defender,outcome,withdraw,to);
+}
+
+// 이동과 공격을 한 행동으로 확정한다. 돌입만 하고 대기하거나 다른 적을 칠 수 없다.
+export function navalAttack(state,id,targetId,cell) {
+  const unit=ready(state,id);
+  const {spot,fight}=navalPreview(state,id,targetId,cell);
+  unit.facing=pathFacing(spot.path,spot.path.length-1,unit.facing);
+  Object.assign(unit,{x:spot.x,y:spot.y,navalUsed:true});
+  return resolveAttack(state,unit,getUnit(state,targetId),fight);
+}
+
+function resolveAttack(state,attacker,defender,outcome,withdraw,to) {
   faceTarget(attacker, defender);
   if (outcome.counter) faceTarget(defender, attacker);
   defender.troops = outcome.defenderLeft;
