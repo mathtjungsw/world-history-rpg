@@ -20,7 +20,7 @@ export function approaches(state, id) {
     const moved = { ...state, units: state.units.map((one) => (one === unit ? { ...unit, x, y } : one)) };
     for (const target of attackTargets(moved, id)) {
       if (near.has(target.id)) continue;
-      const { counter, extra } = forecastAttack(moved, id, target.id);
+      const { counter, extra } = forecastAttack(moved, id, target.id, unit);
       const rank = [counter, -extra.reduce((sum,h) => sum+h.damage,0), -terrainAt(state, { x, y }).cover, cost];
       if (best.has(target.id) && !better(rank, best.get(target.id))) continue;
       best.set(target.id, rank);

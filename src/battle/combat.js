@@ -5,6 +5,7 @@ import { distance, getUnit, inBattle, terrainAt, unitAt } from './state.js';
 import { fieldPlan, fireStrength, planOf, planTarget } from './strategy.js';
 import { care, careTargets, forecastCare } from './medicine.js';
 import { coverSource } from './cover.js';
+import { focused, FOCUS_BONUS } from './ranged.js';
 
 // 여기 있는 함수는 결과를 계산만 하고 상태를 바꾸지 않는다.
 // 실제 공격도 같은 계산을 쓰므로 예상 피해와 실제 피해가 항상 같다.
@@ -70,16 +71,18 @@ export function attackTargets(state, id) {
   return state.units.filter((one) => inBattle(one) && one.side !== unit.side && inRange(unit, one));
 }
 
-export function forecastAttack(state, attackerId, defenderId) {
+export function forecastAttack(state, attackerId, defenderId, origin) {
   const attacker = getUnit(state, attackerId);
   const defender = getUnit(state, defenderId);
-  const damage = strike(state, attacker, defender, attacker.troops, 1);
+  const focus = focused(state,attacker,defender,origin);
+  const damage = strike(state, attacker, defender, attacker.troops, focus ? 1 + FOCUS_BONUS/100 : 1);
   const defenderLeft = defender.troops - damage;
   // 혼란에 빠진 부대는 반격하지 못한다.
   const canCounter = defenderLeft > 0 && !defender.confused && !defender.disrupted && canReply(defender, attacker);
   const counter = canCounter ? strike(state, defender, attacker, defenderLeft, COMBAT.counter) : 0;
   return {
     advantage: advantage(attacker, defender),
+    ...(focus && {focus:true}),
     damage,
     defenderLeft,
     extra: extraHits(state, attacker, defender),

@@ -10,11 +10,25 @@ const attackStops = (state,u) => u.ai === 'guard' ? [{ x:u.x, y:u.y, stop:true }
 export function cavalryThreats(state, unit, target, result) {
   const counts = { spear:0, infantry:0 };
   if (unit.type !== 'cavalry' || unit.afloat || !result.attackerLeft) return counts;
-  const after = result.defenderLeft ? state : { ...state, units:state.units.filter(u => u.id !== target.id) };
+  return threatsAfter(state,unit,target,result,counts);
+}
+
+// 포격으로 함께 퇴각하는 적과 궁기병이 사격 후 옮길 위치까지 반영한다.
+export function cavalryRisk(state, unit, target, result, withdraw) {
+  if (!result.attackerLeft) return 0;
+  return threatsAfter(state,unit,target,result,{cavalry:0},withdraw).cavalry;
+}
+
+function threatsAfter(state, unit, target, result, counts, withdraw) {
+  const position = withdraw ? {...unit,x:withdraw.x,y:withdraw.y} : unit;
+  const fallen = (result.extra ?? []).filter(h=>!h.left).map(h=>h.id);
+  if (!result.defenderLeft) fallen.push(target.id);
+  const after = !withdraw && !fallen.length ? state : { ...state,
+    units:state.units.filter(u=>!fallen.includes(u.id)).map(u=>u===unit ? position : u) };
   for (const foe of after.units) {
     if (foe.side === unit.side || !inBattle(foe) || foe.confused || foe.afloat || !Object.hasOwn(counts,foe.type)) continue;
     for (const at of attackStops(after,foe)) {
-      if (at.stop && canStrike(foe,unit,at)) {
+      if (at.stop && canStrike(foe,position,at)) {
         counts[foe.type]++;
         break;
       }

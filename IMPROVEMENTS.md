@@ -15,7 +15,8 @@
 - **B3 완료**. [치료사 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/)에 강화 회복, 지원 경험치, 간파·구호와 선택형 구조 우선을 정리했다. [구조 우선을 매번 켜면 길어지는 전투](docs/balance/b3.md)는 B12·B13에서 다시 본다.
 - **B4 완료**. [본편 12곳·재현 2곳 통행 개선](docs/balance/b4.md)과 [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/). 직전 판에서 이어하던 전투는 패배 후 재출전할 때 변경한다.
 - **B5 완료**. [보병 엄호 대기·창병 관통·기병의 공격 후 위험 예고](docs/balance/b5.md) · [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/). 전황의 보병 자동 엄호는 처음에는 꺼져 있고, 같은 브라우저에서 마지막 선택을 기억한다.
-- **B6부터 대기**. 육상·함선·특수 병종, 성장, 자동 전투, 전수 검증 순서로 진행한다. [B1~B13 상세 개선계획](docs/balance/plan.md) · [진행표](DEVELOPMENT_PLAN.md)
+- **B6 완료**. [궁기병의 사격 후 이동과 총병의 집중 사격, 궁병·포병의 반격권과 피해 예고](docs/balance/b6.md) · [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/). 자동 집중 사격은 9턴부터 적용하며 마지막 선택을 기억한다. 선택했을 때의 난이도 편차는 B12·B13에서 다시 확인한다.
+- **B7부터 대기**. 육상·함선·특수 병종, 성장, 자동 전투, 전수 검증 순서로 진행한다. [B1~B13 상세 개선계획](docs/balance/plan.md) · [진행표](DEVELOPMENT_PLAN.md)
 
 ## 2026-12-31 전투 편의와 음악
 

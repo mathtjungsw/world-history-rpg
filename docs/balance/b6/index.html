@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1523">
+<title>한 칸 차이로 달라지는 사격 · 세계사 열전 B6</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1523;color:#e7edf5;font:16px/1.58 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;color-scheme:dark}
+main{max-width:922px;margin:auto;padding:18px clamp(12px,4vw,32px) 48px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,small{font-size:.88rem;color:#bdcadb}
+a{color:#83e2db;text-underline-offset:.2em}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(1.45rem,5vw,2rem);margin-top:20px}
+h2{font-size:1.18rem}
+strong,h2,header span{color:#ffda96}
+p{margin:8px 0 16px}
+section{margin:20px 0;padding:16px 0;border-block:1px solid #3b4a62}
+nav{justify-content:flex-start}
+button{font:inherit;font-weight:600;padding:10px 16px;flex:1;border:1px solid #4d657d;color:#cfdfec;background:#172338;border-radius:9px;cursor:pointer;min-height:46px}
+button[aria-pressed=true]{color:#15202e;background:#efce90;border-color:#ffde9d}
+button:focus-visible{outline:3px solid #75f7e3;outline-offset:3px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+figure{max-width:390px;width:100%;margin-inline:auto}
+img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:8px;border:1px solid #445675}
+figcaption{min-height:5em;margin:5px 0;font-size:.95rem}
+.switch{display:flex;gap:8px;margin:10px 0}
+small{display:block}
+footer{border-top:1px solid #3b4a62;margin-top:24px;padding-top:12px}
+@media(max-width:715px){.gallery{grid-template-columns:100%}figure{scroll-margin-top:8px}figcaption{min-height:5em}}
+</style>
+</head>
+<body>
+<main>
+  <header><span>세계사 열전 · B6</span><a href="../../../">게임 열기 ↗</a></header>
+  <h1>한 칸 차이로 달라지는 사격</h1>
+  <p>궁기병은 쏜 뒤 한 칸 물러날 수 있고, 총병은 자리를 지키면 더 강해집니다. <strong>이전</strong>과 <strong>개선 후</strong>를 눌러 같은 전장에서 달라진 명령과 피해를 비교하세요.</p>
+  <nav aria-label="병종으로 이동"><a href="#horse">궁기병</a><a href="#musket">총병</a><a href="#archer">궁병</a><a href="#cannon">포병</a></nav>
+  <div class="gallery">
+    <figure id="horse">
+      <h2>궁기병 · 이성계</h2>
+      <div class="switch" role="group" aria-label="궁기병 · 이성계 전후 비교">
+        <button aria-pressed="false" data-frame="before" data-caption="반격 피해 441명을 받고 사격한 자리에 남습니다.">이전</button>
+        <button aria-pressed="true" data-frame="after" data-caption="왼쪽을 고르면 반격 피해 441명을 받은 뒤 초록 칸으로 이동합니다. 이동 해제로 취소할 수 있습니다.">개선 후</button>
+      </div>
+      <figcaption aria-live="polite">왼쪽을 고르면 반격 피해 441명을 받은 뒤 초록 칸으로 이동합니다. 이동 해제로 취소할 수 있습니다.</figcaption>
+      <img src="horse-after.png" width="390" height="844" alt="왼쪽을 고르면 반격 피해 441명을 받은 뒤 초록 칸으로 이동합니다. 이동 해제로 취소할 수 있습니다.">
+    </figure>
+    <figure id="musket">
+      <h2>총병 · 오다 노부나가</h2>
+      <div class="switch" role="group" aria-label="총병 · 오다 노부나가 전후 비교">
+        <button aria-pressed="false" data-frame="before" data-caption="거리 두 칸에서 제자리 사격으로 1,125명의 피해를 줍니다.">이전</button>
+        <button aria-pressed="true" data-frame="after" data-caption="제자리 두 칸 사격에 위력 15%가 더해져 1,294명의 피해를 줍니다. 먼저 이동하면 일반 사격으로 바뀝니다.">개선 후</button>
+      </div>
+      <figcaption aria-live="polite">제자리 두 칸 사격에 위력 15%가 더해져 1,294명의 피해를 줍니다. 먼저 이동하면 일반 사격으로 바뀝니다.</figcaption>
+      <img src="musket-after.png" width="390" height="844" alt="제자리 두 칸 사격에 위력 15%가 더해져 1,294명의 피해를 줍니다. 먼저 이동하면 일반 사격으로 바뀝니다.">
+    </figure>
+    <figure id="archer">
+      <h2>궁병 · 이순신</h2>
+      <div class="switch" role="group" aria-label="궁병 · 이순신 전후 비교">
+        <button aria-pressed="false" data-frame="before" data-caption="적에게 900명의 피해를 주고 반격을 받지 않습니다.">이전</button>
+        <button aria-pressed="true" data-frame="after" data-caption="사격 거리 3칸과 적의 반격 거리 2칸을 나란히 표시합니다. 피해량은 같습니다.">개선 후</button>
+      </div>
+      <figcaption aria-live="polite">사격 거리 3칸과 적의 반격 거리 2칸을 나란히 표시합니다. 피해량은 같습니다.</figcaption>
+      <img src="archer-after.png" width="390" height="844" alt="사격 거리 3칸과 적의 반격 거리 2칸을 나란히 표시합니다. 피해량은 같습니다.">
+    </figure>
+    <figure id="cannon">
+      <h2>포병 · 나폴레옹</h2>
+      <div class="switch" role="group" aria-label="포병 · 나폴레옹 전후 비교">
+        <button aria-pressed="false" data-frame="before" data-caption="주변 부대의 피해 앞에 더하기 기호만 붙어 있습니다.">이전</button>
+        <button aria-pressed="true" data-frame="after" data-caption="공격 대상 옆에 있는 두 부대에 각각 위력 20%가 적용됩니다. 사격 후 접근 가능한 적 기병 1부대도 보입니다.">개선 후</button>
+      </div>
+      <figcaption aria-live="polite">공격 대상 옆에 있는 두 부대에 각각 위력 20%가 적용됩니다. 사격 후 접근 가능한 적 기병 1부대도 보입니다.</figcaption>
+      <img src="cannon-after.png" width="390" height="844" alt="공격 대상 옆에 있는 두 부대에 각각 위력 20%가 적용됩니다. 사격 후 접근 가능한 적 기병 1부대도 보입니다.">
+    </figure>
+  </div>
+  <section>
+    <h2>궁기병의 이동 칸이 안 보일 때</h2>
+    <p>이동하기 전에 두 칸 떨어진 적을 고르세요. 사격하는 곳과 도착할 곳 모두 적과 맞붙어 있지 않아야 합니다. 적에게서 멀어지며 이동력 1로 갈 수 있는 빈칸만 파랗게 표시됩니다. 반격으로 퇴각할 때는 이동할 수 없습니다.</p>
+    <h2>총병을 자동으로 지휘하려면</h2>
+    <p>총병 장수가 있는 전투에서 <strong>전황 → 총병 자동 집중 사격</strong>을 켜세요. 9턴부터 적용되며 같은 브라우저에서 다른 열전에도 유지됩니다. 직접 지휘하면 첫 턴부터 쓸 수 있습니다.</p>
+    <h2>사거리와 포격은 어떻게 읽나요?</h2>
+    <p>직접 지휘에서 40레벨 일반 궁병은 세 칸까지 쏘고 두 칸까지 반격합니다. 40레벨 포병은 표적의 위, 오른쪽, 아래, 왼쪽 순으로 적만 두 부대까지 더 맞힙니다. 적 기병 경고는 공격 직후의 배치와 통행 가능 여부로 계산합니다.</p>
+    <small>390픽셀 너비의 Chrome에서 각 열전의 실제 지도를 열어 비교했습니다. 확인하기 쉽게 시험용 저장에서 장수와 적을 40레벨, 병력 3,000명, 공격·방어 100으로 맞추고 위치를 조정했습니다. 원래 전투의 배치와 능력치는 그대로입니다.</small>
+  </section>
+  <p>기존에 진행 중인 전투는 이전 규칙으로 마칩니다. 새 출전이나 재도전부터 사격 후 이동과 집중 사격을 사용할 수 있습니다.</p>
+  <footer><a href="../">병종별 기록</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/balance/b6.md">전체 변경 내역</a><a href="../../../">게임 열기 ↗</a></footer>
+</main>
+<script>
+for (const figure of document.querySelectorAll('figure')) {
+  const img=figure.querySelector('img');
+  const caption=figure.querySelector('figcaption');
+  for (const button of figure.querySelectorAll('button')) {
+    button.onclick=()=>{
+      for(const b of figure.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+      img.src=figure.id+'-'+button.dataset.frame+'.png';
+      img.alt=caption.textContent=button.dataset.caption;
+    };
+  }
+}
+</script>
+</body>
+</html>

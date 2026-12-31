@@ -76,9 +76,9 @@ function tacticScore(state, id, name, target, weight) {
   return target.troops * weight.confuse;
 }
 
-function optionsHere(state, id, weight) {
+function optionsHere(state, id, weight, home) {
   const attacks = attackTargets(state, id).map((target) => {
-    const { damage, counter, extra } = forecastAttack(state, id, target.id);
+    const { damage, counter, extra } = forecastAttack(state, id, target.id, home);
     return {
       action: { type: 'attack', target: target.id },
       score: damageScore(state, target, damage, weight) - counter * weight.counter
@@ -136,13 +136,13 @@ export function decide(state, id, { rash = false } = {}) {
       if (errands.length) {
         // 맡은 일이 있으면 그쪽으로 가면서, 도착한 자리에서 할 수 있는 가장 좋은 행동을 한다.
         const far = farFrom(cell);
-        const here = optionsHere(state, id, weight).filter(({ score }) => score > 0)
+        const here = optionsHere(state, id, weight, home).filter(({ score }) => score > 0)
           .reduce((a, b) => (b.score > a.score ? b : a), { action: { type: 'wait' }, score: 0 });
         const total = here.score + cover(cell) - danger - (far === Infinity ? 1e6 : far * weight.errand) + (far === 0 ? 1e6 : 0);
         if (!best || total > best.total) best = { total, move: { x: cell.x, y: cell.y }, action: here.action };
         continue;
       }
-      for (const { action, score } of optionsHere(state, id, weight)) {
+      for (const { action, score } of optionsHere(state, id, weight, home)) {
         if (action.type==='attack' && blocked.has(action.target)) continue;
         const total = score + cover(cell) - cell.cost - danger;
         if (!best || total > best.total) best = { total, move: { x: cell.x, y: cell.y }, action };

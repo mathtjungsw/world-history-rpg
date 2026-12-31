@@ -8,6 +8,7 @@ import { countLabel, lessonNote, reserveNote } from '../battle/lessons.js';
 import { statusNote, strategyNote } from '../battle/strategy.js';
 import { medicNote } from '../battle/medicine.js';
 import { AUTO_COVER_TURN, canGuard, coverStatus, guardNote } from '../battle/cover.js';
+import { AUTO_FOCUS_TURN, FOCUS_BONUS, shooter, shootingNote } from '../battle/ranged.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { experienceMeter } from './officer-card.js';
 import { dangerCells, ground } from '../battle/overview.js';
@@ -19,7 +20,7 @@ import { fillArt, portraitName } from '../art/index.js';
 const PREFS = 'yeoljeon-battle-controls';
 const speeds = [1, 2, 4];
 // 전황의 자동 지휘 선택은 열전과 무관하게 저장하고, 남은 사용 횟수는 전투마다 관리한다.
-const autoOrders = {autoSkill:'skill', autoStrategy:'strategy', autoMedic:'medic', autoCorps:'corps', autoCover:'cover'};
+const autoOrders = {autoSkill:'skill', autoStrategy:'strategy', autoMedic:'medic', autoCorps:'corps', autoCover:'cover', autoFocus:'focus'};
 
 export function battleControls(saved) {
   const orders = {};
@@ -83,6 +84,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
     <label class="skill-auto"><input type="checkbox"> 고유 기술 자동 사용 · 적 2부대 이상</label>
     <label class="strategy-auto"><input type="checkbox"> 책략가 자동 강화 · 20레벨 이상, 5턴부터 화계 강화와 보충분 사용</label>
     <label class="medic-auto"><input type="checkbox"> 치료사 구조 우선 · 회복 강화와 위급한 아군 우선 치료</label>
+    <label class="focus-auto"><input type="checkbox"> 총병 자동 집중 사격 · ${AUTO_FOCUS_TURN}턴부터 제자리 두 칸 사격 위력 +${FOCUS_BONUS}%</label>
     <label class="cover-auto"><input type="checkbox"> 보병 자동 엄호 · ${AUTO_COVER_TURN}턴부터 대기 시 인접 아군의 일반 피해 10% 감소</label>
     </div><p class="skill-warning"></p>
     <div class="unit-card"><canvas width="64" height="64" aria-hidden="true"></canvas>
@@ -229,6 +231,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
     const friendly = alive.filter(u => u.side === player);
     el('.skill-auto').hidden = !friendly.some(u=>skillOf(u));
     el('.strategy-auto').hidden = !friendly.some(u=>u.strategy && u.strategy.plan!=='ward');
+    el('.focus-auto').hidden = !friendly.some(u=>shooter(u) && u.type==='musket');
     el('.cover-auto').hidden = !friendly.some(canGuard);
     el('.medic-auto').hidden = !friendly.some(u=>u.medic);
     el('.corps-auto').hidden = !!briefing.training || !alive.some(u=>u.corps && !u.officer.startsWith('drill-'));
@@ -254,9 +257,9 @@ export function createTactics(canvas, stage, view, inspect, save) {
       const skills = Object.keys(u.tactics).map(id => countLabel(u, id));
       const route = el('.rank-route');
       const cover = coverStatus(state,u);
-      route.hidden = !path && !statusNote(u) && !u.medic && !cover && !canGuard(u);
+      route.hidden = !path && !statusNote(u) && !u.medic && !cover && !canGuard(u) && !shooter(u);
       route.textContent = [path?.route, path?.detail, skillNote(u), u.bound ? '이동 봉쇄 · 이동 불가, 공격 가능' : '',
-        statusNote(u), cover, canGuard(u) && guardNote, unitNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : '',
+        statusNote(u), cover, canGuard(u) && guardNote, shootingNote(u), unitNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : '',
         (u.strategy || u.medic) && reserveNote(u,state),strategyNote(u,state.turn),medicNote(u)].filter(Boolean).join('\n');
       el('.training').hidden = !canLearn(state,u);
       if (canLearn(state,u)) el('.training').replaceChildren(experienceMeter(u));

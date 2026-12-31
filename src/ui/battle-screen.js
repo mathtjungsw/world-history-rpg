@@ -14,6 +14,8 @@ import { openResult, showResultContent } from './result.js';
 import { createTactics } from './tactics.js';
 import { cavalryThreats, ground } from '../battle/overview.js';
 import { canGuard, coverSource, coverStatus, guardNote } from '../battle/cover.js';
+import { FOCUS_BONUS, shootingNote, withdrawalCells } from '../battle/ranged.js';
+import { direction, ranged, shotPreview } from './ranged-orders.js';
 import { musterOf, pickedIn } from '../battle/muster.js';
 import { resumeBattle } from '../save.js';
 import { decide, nextToAct } from '../ai/decide.js';
@@ -155,7 +157,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   const targetsAlly = (action,unit) => action === 'heal' || !!care[action] || (action === 'plan' && planOf(unit).ally);
   const bindText = h => h.disrupt ? '이동 봉쇄·교란' : '이동 봉쇄';
 
-  function forecastText({ unit: id, action, target: targetId }) {
+  function forecastText({ unit: id, action, target: targetId, withdraw }) {
     const unit = getUnit(state, id);
     const target = getUnit(state, targetId);
     const learned = (defeated) => {
@@ -178,6 +180,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       const edge = { [COMBAT.strong]: ' · 상성 유리', [COMBAT.weak]: ' · 상성 불리' }[advantage] ?? '';
       const cover = counter && coverSource(state,unit) ? ' (엄호 −10%)' : '';
       const back = counter ? `반격 피해 ${counter}${cover} (${left(attackerLeft)})` : '반격 없음';
+      if (ranged(unit)) return shotPreview(state,unit,target,result,withdraw,edge,back,learned(!defenderLeft));
       if (extra.length) {
         const row = (name, amount, rest) => name + ' −' + amount + (rest ? ' (잔여 ' + rest + ')' : ' 퇴각');
         return [
@@ -310,6 +313,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         || '메뉴에서 행동을 고르세요.';
       const strategy = unit.strategy ? [planOf(unit).name+' · '+planOf(unit).range+'칸 · '+planOf(unit).detail] : [];
       if (canGuard(unit)) strategy.push(guardNote);
+      if (shootingNote(unit)) strategy.push(shootingNote(unit));
       if (unit.medic) strategy.push('회복 최대 '+medicRate(unit)+'% · 지원 경험치 '+unit.medic.earned+'/'+SUPPORT_LIMIT);
       panel.show([guide,...strategy,describe(unit)].join('\n'), [
         { label: `다음 부대 (${waiting().length})`, disabled: Boolean(unit.movedFrom) || waiting().length < 2, run: selectNext },
@@ -332,9 +336,14 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       if (plan?.aid) view.marks.push({x:plan.aid.x,y:plan.aid.y,kind:'help'});
       for (const hit of plan?.extra ?? []) view.marks.push({x:hit.x,y:hit.y,kind:'secondary'});
       const type = now.action === 'attack' ? 'attack' : 'tactic';
+      let exits = [];
       if (type === 'attack') {
-        for (const hit of forecastAttack(state, now.unit, now.target).extra) {
-          view.marks.push({ x: hit.x, y: hit.y, kind:'secondary' });
+        const fight = forecastAttack(state, now.unit, now.target);
+        for (const hit of fight.extra) view.marks.push({ x: hit.x, y: hit.y, kind:'secondary' });
+        exits = withdrawalCells(state,view.selection,getUnit(state,now.target),fight);
+        for (const cell of exits) {
+          const chosen = cell.x===now.withdraw?.x && cell.y===now.withdraw.y;
+          view.marks.push({...cell,kind:chosen ? 'help' : 'move'});
         }
       }
       if (now.action === 'signature') {
@@ -343,21 +352,30 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         }
       }
       const buttons = [
-        { label: plan?.name ?? actionName(now.action), primary: true, run: () => act(now.unit, { type, name: now.action, target: now.target }) },
-        { label: '뒤로', run: cancel },
+        { label: now.withdraw ? '쏘고 이동' : plan?.name ?? actionName(now.action), primary: true, run: () => confirmAction(now) },
+        { label: now.withdraw ? '이동 해제' : '뒤로', run: cancel },
       ];
       const { name, side } = view.selection;
       const again = getUnit(state, now.target).side === side ? '선택한 아군' : '붉은 적';
-      const hint = plan?.aid ? ' · 아군 2부대 회복' : view.marks.length > 1 ? ' · 빗금도 대상' : '';
-      if ((type === 'attack' || now.action === 'signature' || plan) && (hint || !stage.shows({x,y}))) {
+      const hint = plan?.aid ? ' · 아군 2부대 회복' : view.marks.some(m=>m.kind==='secondary') ? ' · 빗금도 대상' : '';
+      if ((type === 'attack' || now.action === 'signature' || plan) && (hint || exits.length || !stage.shows({x,y}))) {
         // 추가 피격자까지 보이도록 공격 범위 쪽으로 시선을 옮긴다.
-        const center = hint ? {x, y: y + 1.5} : {x,y};
+        const center = exits.length ? view.selection : hint ? {x, y: y + 1.5} : {x,y};
         lookAt(center, ZOOM_TURN, view.marks);
       }
-      panel.show(`${name}의 ${plan?.name ?? actionName(now.action)}${hint}\n${again}을 한 번 더 눌러도 돼요.`, buttons, view.selection);
+      if (exits.length) {
+        const options = exits.map(cell=>({
+          label: direction(view.selection,cell)+' 한 칸', run:()=>chooseExit(cell),
+          primary: cell.x===now.withdraw?.x && cell.y===now.withdraw.y,
+        }));
+        panel.show(now.withdraw ? '초록 칸으로 이동합니다. 쏘고 이동을 눌러 확정하세요.' :
+          '사격 후 이동할 파란 칸이나 방향을 고르세요. 그대로 공격하면 제자리에 남습니다.', options, view.selection);
+      } else {
+        panel.show(`${name}의 ${plan?.name ?? actionName(now.action)}${hint}\n${again}을 한 번 더 눌러도 돼요.`, buttons, view.selection);
+      }
       command.show({
         unit:view.selection, at: { x, y },
-        note: now.action === 'signature' || plan || (view.selection.medic && now.action === 'heal')
+        note: now.action === 'signature' || plan || (type==='attack' && ranged(view.selection)) || (view.selection.medic && now.action === 'heal')
           ? forecastText(now) : forecastText(now).replace(': ', '\n').replaceAll(' · ', '\n'),
         avoid: [...view.marks, { x: view.selection.x, y: view.selection.y, kind: 'attack' }, ...others(now.unit)],
         buttons,
@@ -405,8 +423,19 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     if (list.length) select(list[(at + 1) % list.length]);
   }
 
+  function confirmAction(now) {
+    return act(now.unit, { type:now.action==='attack' ? 'attack' : 'tactic', name:now.action,
+      target:now.target, withdraw:now.withdraw });
+  }
+
+  function chooseExit({x,y}) {
+    const selected = mode.withdraw?.x===x && mode.withdraw.y===y;
+    setMode({...mode,withdraw:selected ? null : {x,y}});
+  }
+
   function cancel() {
-    if (mode.name === 'confirm' && mode.from === 'target') setMode({ name: 'target', unit: mode.unit, action: mode.action });
+    if (mode.name==='confirm' && mode.withdraw) setMode({...mode,withdraw:null});
+    else if (mode.name === 'confirm' && mode.from === 'target') setMode({ name: 'target', unit: mode.unit, action: mode.action });
     else if (mode.name === 'confirm' || mode.name === 'target') setMode({ name: 'unit', unit: mode.unit });
     else if (mode.name === 'unit') {
       if (undoMove(state, mode.unit)) select(getUnit(state, mode.unit));
@@ -437,10 +466,11 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     },
     // 같은 상대를 한 번 더 누르면 확정하고, 다른 상대를 누르면 바꾼다.
     confirm: (cell) => {
+      if (mode.action==='attack' && view.marks.some(m=>(m.kind==='move'||m.kind==='help') && m.x===cell.x && m.y===cell.y)) return chooseExit(cell);
       const target = targetsOf(mode.unit, mode.action).find(({ x, y }) => x === cell.x && y === cell.y);
       if (!target) return cancel();
       if (target.id !== mode.target) return aim(getUnit(state, mode.unit), mode.action, target, mode.from);
-      return act(mode.unit, { type: mode.action === 'attack' ? 'attack' : 'tactic', name: mode.action, target: target.id });
+      return confirmAction(mode);
     },
   };
 
@@ -483,7 +513,11 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   async function playMove(unit, cell) {
     const path = moveUnit(state, unit.id, cell.x, cell.y);
     if (path.length < 2) return;
-    const initial = unit.movedFrom.facing;
+    await animateWalk(unit,path,unit.movedFrom.facing);
+  }
+
+  async function animateWalk(unit,path,initial) {
+    const cell=path[path.length-1];
     view.places.set(unit.id, { ...path[0], facing: pathFacing(path, 1, initial) });
     const camera = lookAt(cell);
     await motion(STEP_MS * (path.length - 1), (t) => {
@@ -530,7 +564,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   }
 
   // unit이 target에게 kind 효과를 낸다. 맞는 순간에 land를 부르고, land가 보여 주는 것까지 끝나기를 기다린다.
-  async function strike(kind, unit, target, land) {
+  async function strike(kind, unit, target, land, stay) {
     const { impact, melee } = EFFECTS[kind];
     const harms = unit !== target && kind !== 'heal';
     const [a, b] = [{ x: unit.x, y: unit.y }, { x: target.x, y: target.y }];
@@ -556,6 +590,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     view.places.delete(unit.id);
     view.places.delete(target.id);
     view.flashes.delete(target.id);
+    // 사격 후 이동은 규칙상 한 행동이다. 반격 연출까지는 원래 위치를 유지한다.
+    if (stay) view.places.set(stay.id,{x:stay.x,y:stay.y,facing:stay.facing});
     await landed;
   }
 
@@ -568,8 +604,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   }
 
   // 바로 옆에 뜨는 피해와 겹치지 않게 조금 위에 띄운다.
-  const showExp = ({ id, exp }) => {
-    const { x, y } = getUnit(state, id);
+  const showExp = ({ id, exp, at }) => {
+    const { x, y } = at ?? getUnit(state, id);
     return popup({ x, y: y - 0.45 }, `경험치 +${exp}`, 'note');
   };
 
@@ -701,10 +737,11 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       const [weapon, reply] = [weaponOf(unit,gear(unit)), weaponOf(target,gear(target))];
       const guarded = coverSource(state,target);
       const protectedReply = coverSource(state,unit);
+      const origin = action.withdraw ? { ...unit } : null;
       let fight;
       await strike(weapon, unit, target, () => {
         const before = unit.troops;
-        fight = attack(state, id, target.id);
+        fight = attack(state, id, target.id, action.withdraw);
         view.troops.set(id, before);
         // 반격으로 레벨이 오르면 늘어난 병력은 반격한 뒤에 보여 준다.
         view.troops.set(target.id, fight.defenderLeft);
@@ -712,19 +749,24 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
           const other = getUnit(state, extra.id);
           return [hit(other, extra.damage), showFall(other)];
         });
-        return Promise.all([...effects, hit(target, fight.damage), showFall(target), ...fight.gains.filter((gain) => !fight.counter || gain.id === id).map(showExp)]);
-      });
+        const gains = fight.gains.filter(g=>!fight.counter || g.id===id)
+          .map(g=>showExp(origin && g.id===id ? {...g,at:origin} : g));
+        return Promise.all([...effects, hit(target, fight.damage), showFall(target), ...gains]);
+      },origin);
       const { counter, gains } = fight;
       if (counter) {
-        await strike(reply, target, unit, () => {
+        await strike(reply, target, origin ?? unit, () => {
           view.troops.clear();
-          return Promise.all([hit(unit, counter), showFall(unit), ...gains.filter((gain) => gain.id === target.id).map(showExp)]);
-        });
+          return Promise.all([hit(origin ?? unit, counter), showFall(unit), ...gains.filter((gain) => gain.id === target.id).map(showExp)]);
+        },origin);
       }
       view.troops.clear();
-      const more = fight.extra.map(h => (unit.type === 'spear' ? ' · 관통 ' : ' · ') + getUnit(state,h.id).name + ' −' + h.damage).join('');
+      if (fight.path) await animateWalk(unit,fight.path,origin.facing);
+      const more = fight.extra.map(h => (unit.type === 'spear' ? ' · 관통 ' : ' · 포격 ') + getUnit(state,h.id).name + ' −' + h.damage).join('');
       const aid = guard => guard ? ' ('+guard.name+' 엄호)' : '';
-      tactics.record(`${unit.name} → ${target.name} −${fight.damage}` + aid(guarded) + more + (counter ? ` · 반격 −${counter}` + aid(protectedReply) : ''));
+      const focus = fight.focus ? ' 집중 사격 +'+FOCUS_BONUS+'%' : '';
+      const step = fight.path ? ' · 사격 후 '+direction(origin,unit)+' 한 칸 이동' : '';
+      tactics.record(`${unit.name}${focus} → ${target.name} −${fight.damage}` + aid(guarded) + more + (counter ? ` · 반격 −${counter}` + aid(protectedReply) : '') + step);
       await showLevels(gains);
       return;
     }

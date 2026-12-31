@@ -1,5 +1,5 @@
 // npm run build가 게임 파일의 버전을 갱신한다.
-const BUNDLE = 'game.js?v=b867ef91ba01';
+const BUNDLE = 'game.js?v=66abaa11327f';
 const PREFIX = 'world-history-rpg-';
 const CACHE = `${PREFIX}${BUNDLE.split("=")[1]}`;
 // 곡을 교체할 때만 이 버전을 올린다. 설치 중에는 음악을 내려받지 않는다.
