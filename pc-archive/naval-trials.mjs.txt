@@ -1,0 +1,69 @@
+// 지도·편성 후보를 게임 자료와 분리해 열전 첫 전투부터 비교한다.
+import { books,battles,simulate } from '../simulate.mjs';
+import { officers } from '../../data/officers.js';
+import { TYPES } from '../../src/battle/rules.js';
+import { joinedRoster,recommended } from '../../src/battle/muster.js';
+import { rosterOf } from '../../src/battle/growth.js';
+import { stalled } from '../../src/battle/progress.js';
+
+const channels = {ep126x11:[4,4],ep126x4:[0,1]};
+const regions = ['garibaldi','peterI','nelson'];
+const boat = [...regions,'cortesC5','cuauhtemoc'];
+
+function experiment(name,ids,change = (_,d)=>d) {
+  for(const id of ids) {
+    let roster = {};
+    const rows = [], book = books.find(b=>b.id===id);
+    let failed;
+    for(const {id:step,battle} of battles(book)) {
+      const data = change(step,battle,id);
+      roster = joinedRoster(data,officers,roster);
+      let n = 0;
+      for(;n<80;n++) {
+        const {state} = simulate(data,roster,undefined,undefined,60,{
+          turn(s) { if(stalled(s))throw Error(id+'/'+step+' 정체'); }
+        });
+        roster={...roster,...rosterOf(state)};
+        if(state.result==='win')break;
+      }
+      rows.push([step,n]);
+      if(n===80) {failed=step;break;}
+    }
+    const low=rows.filter(([,n])=>n<5).length, high=rows.filter(([,n])=>n>9).length;
+    console.log(JSON.stringify({name,id,total:rows.length,low,high,max:Math.max(...rows.map(([,n])=>n)),failed,rows}));
+  }
+}
+
+// 폭이 좁아진 곳을 열어 보거나 선두와 후열의 자리를 맞바꿔 본다. 실제 맵과 출전 자료는 그대로 둔다.
+experiment('channel',['peterI'],(step,d)=>{
+  if(!channels[step])return d;
+  const [x,y]=channels[step];
+  const rows = [...d.rows];
+  rows[y]=rows[y].slice(0,x)+'s'+rows[y].slice(x+1);
+  return {...d,rows};
+});
+experiment('position',regions,(step,d)=>{
+  if(!d.sea || d.ship!=='gunboat' || !d.units.some(p=>p.side!==d.sides[0] && (p.ship??officers[p.officer].sea)==='frigate'))return d;
+  const spots=[...d.muster.spots];
+  [spots[0],spots[2]]=[spots[2],spots[0]];
+  return {...d,muster:{...d.muster,spots}};
+});
+experiment('relief',['garibaldi','peterI'],(step,d)=>{
+  if(!d.sea || d.ship!=='gunboat')return d;
+  const relief=d.muster.choose.find(p=>officers[p.officer].type==='healer');
+  if(!relief)throw Error(step);
+  const picks=recommended(d,officers);
+  picks[picks.length-1]=relief.officer;
+  return {...d,muster:{...d.muster,suggest:picks}};
+});
+
+// 개발용 프로세스 안에서만 수치를 바꾸고 매 시험 직후 돌려놓는다.
+for(const [ship,key,ids] of [
+  ['gunboat','move',boat],['turtle','move',['yisunsin']],
+  ['trireme','move',['alexander','caesar','themistocles','hannibal','richard','antonius','scipio','pyrrhus','pompey']],
+  ['liner','range',['nelson']],
+]) {
+  TYPES[ship][key]++;
+  try { experiment(ship+'-'+key,ids); }
+  finally { TYPES[ship][key]--; }
+}

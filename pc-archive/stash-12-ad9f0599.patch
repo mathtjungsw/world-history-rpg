@@ -1,0 +1,337 @@
+diff --git a/data/campaigns/field-settings.js b/data/campaigns/field-settings.js
+index d9280841faf71e6422e221582aad8cada7a3a291..ca06af710a886032d877ac4edd63627c32e03e4c 100644
+--- a/data/campaigns/field-settings.js
++++ b/data/campaigns/field-settings.js
+@@ -1,6 +1,72 @@
+ // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
+ // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
+ export const fieldSettings = {
++  // 4단계 열두 번째 묶음. 본편 순서, 추천 편성, 초빙 없음.
++  'spartacus/ep119x1':[74],
++  'spartacus/ep119Furius':[94],
++  'spartacus/ep119Salinae':[87],
++  'spartacus/ep119x2':[154],
++  'spartacus/ep119x3':[143],
++  'spartacus/ep119Pincer':[87],
++  'spartacus/ep119x4':[182,1],
++  'spartacus/ep119Picenum':[74],
++  'spartacus/ep119Thurii':[81],
++  'spartacus/ep119x5':[138,6],
++  'spartacus/ep119Coast':[94],
++  'spartacus/ep119Samnite':[111],
++  'spartacus/ep119Sorties':[74],
++  'spartacus/ep119x6':[141,10],
++  'spartacus/ep119Lake':[117],
++  'spartacus/ep119Petelia':[68],
++  'spartacus/ep119x7':[122,15],
++  'zhangliao/ep120Pei':[117],
++  'zhangliao/ep120x0':[90,1],
++  'zhangliao/ep120x1':[133],
++  'zhangliao/ep120YeFirst':[87],
++  'zhangliao/ep120x3':[122],
++  'zhangliao/ep120Ye':[74],
++  'zhangliao/ep120Nanpi':[74],
++  'zhangliao/ep120Coast':[68],
++  'zhangliao/ep120Cong':[81],
++  'zhangliao/ep120Jiangxia':[61],
++  'zhangliao/ep120x5':[154,6],
++  'zhangliao/ep120Supply':[87],
++  'zhangliao/ep120x6':[178,6],
++  'zhangliao/ep120x7':[146,10],
++  'zhangliao/ep120x8':[138,10],
++  'zhangliao/ep120Hefei':[68],
++  'zhangliao/ep120x9':[138,15],
++  'zhangliao/ep120Ruxu':[65],
++  'zhangliao/ep120x10':[74,28],
++  'jeongji/ep121Winter':[74],
++  'jeongji/ep121x2':[94],
++  'jeongji/ep121x4':[87],
++  'jeongji/ep121Joyang':[102],
++  'jeongji/ep121Gunsan':[111],
++  'jeongji/ep121Spring':[78],
++  'jeongji/ep121x6':[170,3],
++  'jeongji/ep121Namwon':[81],
++  'akbar/ep122Paronkh':[117],
++  'akbar/ep122x3':[154],
++  'akbar/ep122Mine':[122],
++  'akbar/ep122x4':[154],
++  'akbar/ep122x5':[165],
++  'akbar/ep122x6':[122],
++  'akbar/ep122x7':[122],
++  'akbar/ep122x8':[103],
++  'akbar/ep122Drums':[94],
++  'akbar/ep122x9':[111],
++  'akbar/ep122x10':[127],
++  'banchao/ep123x1':[122],
++  'banchao/ep123x2':[110],
++  'banchao/ep123Weitou':[117],
++  'banchao/ep123x3':[122],
++  'banchao/ep123Fan':[111],
++  'banchao/ep123First':[143],
++  'banchao/ep123x4':[154],
++  'banchao/ep123x5':[184],
++  'banchao/ep123x6':[143],
++  'banchao/ep123Yanqi':[109],
+   // 4단계 열한 번째 묶음. 본편 순서, 추천 편성, 초빙 없음.
+   'gimchunchu/ep115Irye':[133],
+   'gimchunchu/ep115South':[143],
+diff --git a/data/history/aftermath.js b/data/history/aftermath.js
+index fd6286301e85c84394b0e6e272df57ffa93e968a..dcc2318b9896ae78b36617e19181e8111d19d61d 100644
+--- a/data/history/aftermath.js
++++ b/data/history/aftermath.js
+@@ -1,3 +1,4 @@
++import { twelfthAftermath } from './group12.js';
+ import { eleventhAftermath } from './group11.js';
+ import { tenthAftermath } from './group10.js';
+ import { eighthAftermath } from './group8.js';
+@@ -22,7 +23,7 @@ export const aftermath = {
+   ...fourthAftermath,
+   ...thirdAftermath,
+   ...secondAftermath,
+-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...seventhAftermath, ...eighthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
++  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...seventhAftermath, ...eighthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+ };
+ 
+ // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
+diff --git a/data/history/events.js b/data/history/events.js
+index 85bdc3ee944dec48d48f4887248610b3684c9e77..400b6544a432dba0013ddbea11b637de6b039665 100644
+--- a/data/history/events.js
++++ b/data/history/events.js
+@@ -1,3 +1,4 @@
++import { twelfthEvents } from './group12.js';
+ import { eleventhEvents } from './group11.js';
+ import { tenthEvents } from './group10.js';
+ import { eighthEvents } from './group8.js';
+@@ -28,7 +29,7 @@ export const historyEvents = {
+   ...fourthEvents,
+   ...secondEvents,
+   ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,
+-  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...seventhEvents, ...eighthEvents, ...eleventhEvents, ...tenthEvents
++  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...seventhEvents, ...eighthEvents, ...twelfthEvents, ...eleventhEvents, ...tenthEvents
+ };
+ 
+ // 사건 검색에서 보완한 시점도 이야기·출전·복습에 같은 자료로 표시한다.
+diff --git a/data/history/inquiry-story.js b/data/history/inquiry-story.js
+index bfb7b87ae6b18143e7685d764d9f988a347bae74..629ebb0cc50dd86f4e9da61c669eff9ac84f0215 100644
+--- a/data/history/inquiry-story.js
++++ b/data/history/inquiry-story.js
+@@ -1,3 +1,4 @@
++import { twelfthStories } from './group12.js';
+ import { eleventhStories } from './group11.js';
+ import { tenthStories } from './group10.js';
+ import { eighthStories } from './group8.js';
+@@ -16,7 +17,7 @@ import { licunxuStoryInquiry } from './group-licunxu.js';
+ 
+ const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
+ export const storyInquiries = {
+-  ...seventhStories, ...eighthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
++  ...seventhStories, ...eighthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
+   ...fourthStories,
+   ...thirdStories,
+   ...secondStories,
+diff --git a/data/history/lives.js b/data/history/lives.js
+index 7b1aee8a4f7a5b300fa6bcbbcec06148c84380a2..35c763218245d3a97c41357361394e7aade9b23e 100644
+--- a/data/history/lives.js
++++ b/data/history/lives.js
+@@ -1,3 +1,4 @@
++import { twelfthLives } from './group12.js';
+ import { eleventhLives } from './group11.js';
+ import { tenthLives } from './group10.js';
+ import { eighthLives } from './group8.js';
+@@ -21,7 +22,7 @@ export const lives = {
+   shershah:shershahLife,
+   tuobatao:tuobataoLife,
+   licunxu:licunxuLife,
+-  ...seventhLives, ...eighthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
++  ...seventhLives, ...eighthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
+   ...fourthLives,
+   ...thirdLives,
+   ...secondLives,
+diff --git a/data/history/outcomes.js b/data/history/outcomes.js
+index ace61432b71c6cf2a958b045c20c1cf1edcdec52..9cb8c830751e4627892fc068e4f00bffe90fcd8f 100644
+--- a/data/history/outcomes.js
++++ b/data/history/outcomes.js
+@@ -1,3 +1,4 @@
++import { twelfthOutcomes } from './group12.js';
+ import { eleventhOutcomes } from './group11.js';
+ import { tenthOutcomes } from './group10.js';
+ import { eighthOutcomes } from './group8.js';
+@@ -23,5 +24,5 @@ export const outcomes = {
+   ...fourthOutcomes,
+   ...thirdOutcomes,
+   ...secondOutcomes,
+-  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...licunxuOutcomes, ...seventhOutcomes, ...eighthOutcomes, ...eleventhOutcomes, ...tenthOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes
++  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...licunxuOutcomes, ...seventhOutcomes, ...eighthOutcomes, ...twelfthOutcomes, ...eleventhOutcomes, ...tenthOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes
+ };
+diff --git a/data/history/refs.js b/data/history/refs.js
+index a298aff27ff2fa5efc615f140eeea5aa905b3dfb..8cb59d46c7243026e9be5ae0d2eccdd991ada4de 100644
+--- a/data/history/refs.js
++++ b/data/history/refs.js
+@@ -1,3 +1,4 @@
++import { twelfthReferences } from './group12.js';
+ import { eleventhReferences } from './group11.js';
+ import { tenthReferences } from './group10.js';
+ import { eighthReferences } from './group8.js';
+@@ -10,7 +11,7 @@ import { thirdReferences } from './group3.js';
+ import { secondReferences } from './group2.js';
+ // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
+ export const references = {
+-  ...seventhReferences, ...eighthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
++  ...seventhReferences, ...eighthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+   ...fourthReferences,
+   ...thirdReferences,
+   ...secondReferences,
+@@ -182,26 +183,6 @@ export const references = {
+     "위키백과 · 람세스 2세",
+     "https://en.wikipedia.org/wiki/Ramesses_II"
+   ],
+-  "spartacus": [
+-    "위키백과 · 스파르타쿠스",
+-    "https://en.wikipedia.org/wiki/Spartacus"
+-  ],
+-  "zhangliao": [
+-    "위키백과 · 장료",
+-    "https://en.wikipedia.org/wiki/Zhang_Liao"
+-  ],
+-  "jeongji": [
+-    "한국민족문화대백과사전 · 정지",
+-    "https://encykorea.aks.ac.kr/Article/E0050940"
+-  ],
+-  "akbar": [
+-    "위키백과 · 아크바르",
+-    "https://en.wikipedia.org/wiki/Akbar"
+-  ],
+-  "banchao": [
+-    "위키백과 · 반초",
+-    "https://en.wikipedia.org/wiki/Ban_Chao"
+-  ],
+   "garibaldi": [
+     "위키백과 · 주세페 가리발디",
+     "https://en.wikipedia.org/wiki/Giuseppe_Garibaldi"
+diff --git a/data/history/sites.js b/data/history/sites.js
+index bd45d344232efd9d9f2b2e4a140bcab1cac4fde3..5941f56097c081302e13480fa05fdd2cf1b07184 100644
+--- a/data/history/sites.js
++++ b/data/history/sites.js
+@@ -8,6 +8,48 @@ import { tuobataoSites } from './group-tuobatao.js';
+ import { licunxuSites } from './group-licunxu.js';
+ 
+ // 같은 전투의 이명은 함께 찾되 시기나 국면이 다른 포위는 별개 항목으로 둔다.
++const twelfthSites={
++  'spartacus/ep119x0':{name:'카푸아 탈출',aliases:['검투사 봉기','제3차 노예 전쟁','Capua']},
++  'spartacus/ep119x1':{name:'베수비오산 전투',aliases:['베수비우스','베수비오','Vesuvius']},
++  'spartacus/ep119x4':{name:'무티나 전투',aliases:['무티나','모데나','Mutina']},
++  'spartacus/ep119x6':{name:'크라수스의 참호 돌파',aliases:['크라수스','참호','봉쇄선']},
++  'spartacus/ep119x7':{name:'스파르타쿠스의 최후',aliases:['크라수스','마지막 결전','제3차 노예 전쟁']},
++  'zhangliao/ep120Pei':{name:'소패 공격',aliases:['고순','유비','여포','小沛']},
++  'zhangliao/ep120x1':{name:'동해 창희 포위',aliases:['동해군','삼공산','창희','하후연']},
++  'zhangliao/ep120YeFirst':{name:'업성 공격 (203년)',aliases:['업성','업현','원상','鄴']},
++  'zhangliao/ep120Ye':{name:'업성 포위 (204년)',aliases:['업성','업현','심배','장하','鄴']},
++  'zhangliao/ep120x4':{name:'조국과 상산의 귀순',aliases:['흑산','손경','상산']},
++  'zhangliao/ep120Nanpi':{name:'남피 전투',aliases:['남피','원담','南皮']},
++  'zhangliao/ep120x5':{name:'백랑산 전투',aliases:['백랑산','오환','답돈','白狼山']},
++  'zhangliao/ep120Supply':{name:'잠산 대치',aliases:['천주산','진란','우금']},
++  'zhangliao/ep120x6':{name:'천주산 공격',aliases:['잠산','진란','매성']},
++  'zhangliao/ep120Ruxu':{name:'유수구의 선봉',aliases:['유수구','장패','濡須口']},
++  'zhangliao/ep120x10':{name:'동구 전투',aliases:['해릉','여범','조휴','洞口']},
++  'jeongji/ep121x0':{name:'순천·낙안 전투',aliases:['순천','낙안','왜구']},
++  'jeongji/ep121x1':{name:'순천·낙안 전투',aliases:['순천','낙안','승전보']},
++  'jeongji/ep121x2':{name:'옥과 미라사 전투',aliases:['미라사','동복','지용기']},
++  'jeongji/ep121x3':{name:'옥과 미라사 전투',aliases:['영광','광주','동복']},
++  'jeongji/ep121x5':{name:'전라도순문사의 임무',aliases:['순문사','화순']},
++  'jeongji/ep121Jinpo':{name:'진포 해전 (1382년)',aliases:['진포','정지의 진포 해전']},
++  'jeongji/ep121Gunsan':{name:'군산도 추격',aliases:['군산도','진포 해전']},
++  'jeongji/ep121x6':{name:'관음포 해전',aliases:['관음포 대첩','남해','박두양']},
++  'jeongji/ep121Namwon':{name:'남원 전투',aliases:['남원','팔라현','왜구']},
++  'akbar/ep122x0':{name:'제2차 파니파트 전투',aliases:['파니파트','파니팟','Panipat','헤무']},
++  'akbar/ep122Mine':{name:'치토르의 폭파갱',aliases:['치토르 포위','치토르가르','Chittor']},
++  'akbar/ep122x4':{name:'치토르 포위',aliases:['치토르가르','자이말','Chittor']},
++  'akbar/ep122x5':{name:'란탐보르 포위',aliases:['란탐보르','Ranthambore']},
++  'akbar/ep122x8':{name:'아마다바드 전투',aliases:['아메다바드','사바르마티','구자라트','Ahmedabad']},
++  'akbar/ep122Drums':{name:'아마다바드 전투',aliases:['아메다바드','구자라트','Ahmedabad']},
++  'akbar/ep122x10':{name:'아시르가르 포위',aliases:['아시르가르','칸데시','Asirgarh']},
++  'banchao/ep123x1':{name:'선선의 흉노 사절 습격',aliases:['선선','흉노','鄯善']},
++  'banchao/ep123x2':{name:'소륵 반탁성 방어',aliases:['소륵','반탁성','疏勒']},
++  'banchao/ep123First':{name:'사차 원정 (84년)',aliases:['사차','莎車']},
++  'banchao/ep123x5':{name:'사차의 거짓 철군',aliases:['사차','구자','莎車']},
++  'banchao/ep123x6':{name:'총령 너머의 월지군',aliases:['총령','월지','대월지']},
++  'banchao/ep123Yanqi':{name:'언기 원정',aliases:['언기','갈대다리','焉耆']},
++  'banchao/ep123x7':{name:'언기 원정 이후의 서역',aliases:['언기','서역도호']}
++};
++
+ const eleventhSites={
+   'gimchunchu/ep115Irye':{name:'이례성 공격',aliases:['이례성','백제 부흥 운동']},
+   'gimchunchu/ep115South':{name:'사비 남령 전투',aliases:['사비 남쪽 고개','백제 부흥 운동']},
+@@ -50,7 +92,7 @@ const eighthSites={
+   'uzunAq/ep172x2':{name:'오틀루크벨리 전투',aliases:['오틀룩벨리의 언덕','오틀룩벨리','Otlukbeli']}
+ };
+ 
+-export const sites = { ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites };
++export const sites = { ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites };
+ 
+ // 도입이 해당 임무와 같은 사건 자료를 쓰는 경우에만 위치를 공유한다.
+ export function siteFor(book,step) {
+diff --git a/data/history/staging.js b/data/history/staging.js
+index c713edce3b814a25dbe586117c1c245ca7ad9075..b7f3e37076ec934621dfa59fcf5b55b155fe85d2 100644
+--- a/data/history/staging.js
++++ b/data/history/staging.js
+@@ -1,5 +1,20 @@
+ // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
+ const staging = {
++  spartacus:{ep119x0:['adult','normal','village'],ep119x1:['adult','resolve','cliff'],ep119x4:['adult','resolve','river'],
++    ep119Coast:['adult','normal','sea'],ep119x6:['adult','resolve','snow'],ep119x7:['adult','resolve','frontier']},
++  zhangliao:{opening:['young','normal','frontier'],ep120Pei:['adult','resolve','siege'],ep120x0:['adult','resolve','river'],
++    ep120Fire:['adult','normal','night'],ep120x6:['adult','resolve','cliff'],ep120Seal:['adult','normal','night'],
++    ep120Hefei:['adult','resolve','siege'],ep120x9:['adult','resolve','river'],ep120Mother:['elder','smile','village'],
++    ep120Guard:['elder','normal','village'],ep120x10:['elder','resolve','river']},
++  jeongji:{ep121Names:['adult','normal','village'],ep121Jinpo:['adult','resolve','sea'],ep121Graves:['adult','normal','sea'],
++    ep121x6:['adult','resolve','sea'],ep121Hold:['adult','normal','sea'],ep121Prison:['adult','normal','night']},
++  akbar:{opening:['young','normal','frontier'],ep122Seal:['young','normal','siege'],ep122x0:['young','resolve','frontier'],
++    ep122x1:['young','resolve','cliff'],ep122x2:['young','normal','village'],ep122Amber:['young','normal','village'],ep122Paronkh:['young','resolve','village'],
++    ep122x4:['adult','resolve','night'],ep122x8:['adult','resolve','river'],ep122Hajipur:['adult','resolve','river'],ep122x10:['elder','resolve','siege']},
++  banchao:{ep123x0:['adult','resolve','frontier'],ep123x1:['adult','resolve','night'],ep123x2:['adult','resolve','siege'],
++    ep123x6:['elder','resolve','frontier'],ep123Seal:['elder','normal','village'],ep123Yanqi:['elder','resolve','river'],
++    ep123x7:['elder','normal','frontier'],ep123Envoy:['elder','normal','sea'],ep123Letter:['elder','normal','night'],
++    ep123Sister:['elder','normal','night'],ep123Handover:['elder','normal','village']},
+   gimchunchu:{ep115x0:['adult','normal','night'],ep115Rabbit:['adult','normal','night'],ep115Ships:['elder','resolve','river'],ep115Irye:['elder','resolve','siege'],ep115Wang:['elder','resolve','river']},
+   luxun:{ep116Letter:['adult','normal','night'],ep116Probe:['adult','resolve','cliff'],ep116x5:['adult','resolve','night'],ep116x8:['adult','normal','river'],ep116Court:['elder','normal','night']},
+   simayi:{ep117Yangping:['adult','resolve','cliff'],ep117Arrow:['adult','normal','night'],ep117x7:['elder','resolve','siege'],ep117Gate:['elder','resolve','river']},
+diff --git a/docs/c85/people.js b/docs/c85/people.js
+index 5023c5c23dc5846261059a577367f157e5b65d69..308ed33536035c80715666248e5a1920aadb2d2b 100644
+--- a/docs/c85/people.js
++++ b/docs/c85/people.js
+@@ -1 +1 @@
+-export const people=[["liubang","유방","china","기원전 256?~195년"],["xiangyu","항우","china","기원전 232~202년"],["hannibal","한니발","mediterranean","기원전 247~183년 무렵"],["yisunsin","이순신","korea","1545~1598년"],["genghis","칭기즈 칸","china","1162?~1227년"],["alexander","알렉산드로스","mediterranean","기원전 356~323년"],["caesar","카이사르","mediterranean","기원전 100~44년"],["yiseonggye","이성계","korea","1335~1408년"],["caocao","조조","china","155~220년"],["napoleon","나폴레옹","europe","1769~1821년"],["lishimin","이세민","china","598~649년"],["saladin","살라딘","levant","1137?~1193년"],["jeanne","잔 다르크","europe","1412?~1431년"],["wanggeon","왕건","korea","877~943년"],["nobunaga","오다 노부나가","japan","1534~1582년"],["washington","조지 워싱턴","americas","1732~1799년"],["liubei","유비","china","161~223년"],["wellington","웰링턴","europe","1769~1852년"],["richard","리처드","europe","1157~1199년"],["scipio","스키피오","mediterranean","기원전 236?~183년 무렵"],["gyeonhwon","견훤","korea","867~936년"],["vercingetorix","베르킨게토릭스","europe","기원전 82?~46년"],["guanyu","관우","china","162?~220년"],["zhugeliang","제갈량","china","181~234년"],["hanxin","한신","china","기원전 231?~196년"],["gwanggaeto","광개토대왕","korea","374~412년"],["gimyusin","김유신","korea","595~673년"],["gyebaek","계백","korea","?~660년"],["eulji","을지문덕","korea","?~?, 612년에 활약"],["ganggamchan","강감찬","korea","948~1031년"],["bolivar","시몬 볼리바르","americas","1783~1830년"],["suleiman","술레이만","mediterranean","1494~1566년"],["belisarius","벨리사리우스","mediterranean","500?~565년"],["timur","티무르","steppe","1336~1405년"],["tranhungdao","쩐흥다오","china","1228?~1300년"],["babur","바부르","steppe","1483~1530년"],["hashiba","도요토미 히데요시","japan","1537?~1598년"],["nelson","허레이쇼 넬슨","europe","1758~1805년"],["thutmose","투트모세 3세","levant","기원전 1481?~1425년?"],["lakshmibai","락슈미바이","india","1828?~1858년"],["guanyiwu","관중","china","기원전 720?~645년"],["cyrus","키루스 2세","levant","기원전 600?~530년"],["chandragupta","찬드라굽타","india","기원전 340?~297년"],["charlemagne","카롤루스 대제","europe","742?~814년"],["zhuyuanzhang","주원장","china","1328~1398년"],["sundiata","순디아타 케이타","westafrica","1217?~1255년?"],["pachacuti","파차쿠티","andes","1418?~1471년?"],["ashurbanipal","아슈르바니팔","levant","기원전 685?~631년?"],["jayavarman","자야바르만 7세","southeast","1125?~1218년?"],["shapur","샤푸르 1세","levant","215?~270년 무렵"],["yuefei","악비","china","1103~1142년"],["suvorov","수보로프","easteurope","1730~1800년"],["baiqi","백기","china","?~기원전 257년"],["nurhaci","누르하치","china","1559~1626년"],["huoqubing","곽거병","china","기원전 140~117년"],["qijiguang","척계광","china","1528~1588년"],["liuyu","유유","china","363~422년"],["guoziyi","곽자의","china","697~781년"],["liyuanhao","이원호","china","1003~1048년"],["aguda","완안아골타","china","1068~1123년"],["yangsu","양소","china","544~606년"],["xiuge","야율휴가","china","?~998년"],["surena","수레나","levant","?~기원전 53년 무렵"],["abumuslim","아부 무슬림","steppe","718?~755년"],["krishnadevaraya","크리슈나데바라야","india","1471?~1529년"],["itzcoatl","이츠코아틀","americas","1380?~1440년"],["charles5","카를 5세","europe","1500~1558년"],["baibars","바이바르스","levant","1228?~1277년"],["gustav","구스타브 아돌프","easteurope","1594~1632년"],["sobieski","얀 소비에스키","easteurope","1629~1696년"],["bayinnaung","바인나웅","southeast","1516~1581년"],["ieyasu","도쿠가와 이에야스","japan","1543~1616년"],["zhouyu","주유","china","175~210년"],["yeon","연개소문","korea","?~665년 무렵"],["guiscard","로베르트 기스카르","mediterranean","1015~1085년 무렵"],["sunce","손책","china","175~200년"],["basilII","바실리오스 2세","mediterranean","958~1025년"],["shivaji","시바지","india","1630~1680년"],["williamI","정복왕 윌리엄","europe","1028~1087년 무렵"],["subutai","수부타이","china","1175~1248년 무렵"],["jangbogo","장보고","korea","?~846년"],["shaka","샤카","southafrica","1787~1828년 무렵"],["yungwan","윤관","korea","?~1111년"],["gangisik","강이식","korea","?~?, 598년에 활약"],["naresuan","나레수안","southeast","1555~1605년"],["lvbu","여포","china","?~198년"],["zhaoyun","조운","china","?~229년"],["vladIII","블라드 3세","easteurope","1431~1476년"],["pyrrhus","피로스","mediterranean","기원전 319~272년"],["mehmedII","메흐메트 2세","mediterranean","1432~1481년"],["frederick","프리드리히 대왕","easteurope","1712~1786년"],["nader","나디르 샤","steppe","1688~1747년"],["edwardI","에드워드 1세","europe","1239~1307년"],["zizka","얀 지슈카","easteurope","약 1360~1424년"],["marius","가이우스 마리우스","mediterranean","기원전 157~86년"],["staufen","프리드리히 1세","europe","약 1122~1190년"],["kenshin","우에스기 겐신","japan","1530~1578년"],["zhangfei","장비","china","?~221년"],["pompey","폼페이우스","mediterranean","기원전 106~48년"],["alfred","알프레드 대왕","europe","849~899년"],["lijingTang","이정","china","571~649년"],["bruce","로버트 1세","europe","1274~1329년"],["leonidas","레오니다스 1세","mediterranean","기원전 약 540~480년"],["tupacInca","투팍 잉카 유팡키","andes","약 1441~1493년"],["shingen","다케다 신겐","japan","1521~1573년"],["tecumseh","테쿰세","americas","약 1768~1813년"],["kimsimin","김시민","korea","1554~1592년"],["weiqing","위청","china","?~기원전 106년"],["gwonyul","권율","korea","1537~1599년"],["alpArslan","알프 아르슬란","steppe","약 1029~1072년"],["yoshitsune","미나모토노 요시쓰네","japan","1159~1189년"],["masamuneD","다테 마사무네","japan","1567~1636년"],["themistocles","테미스토클레스","mediterranean","기원전 약 524~459년"],["ramesses","람세스 2세","levant","기원전 약 1303~1213년"],["gimchunchu","김춘추","korea","603~661년"],["luxun","육손","china","183~245년"],["simayi","사마의","china","179~251년"],["hamilcar","하밀카르 바르카","mediterranean","기원전 275?~기원전 228년"],["spartacus","스파르타쿠스","mediterranean","?~기원전 71년"],["zhangliao","장료","china","169~222년"],["jeongji","정지","korea","1347~1391년"],["akbar","아크바르","india","1542~1605년"],["banchao","반초","china","32~102년"],["garibaldi","주세페 가리발디","europe","1807~1882년"],["leloi","레러이","china","1385~1433년"],["peterI","표트르 대제","easteurope","1672~1725년"],["charlesXII","카를 12세","easteurope","1682~1718년"],["hodong","호동","korea","?~32년"],["haraldIII","하랄 3세","easteurope","1015~1066년"],["khalid","할리드 이븐 알왈리드","levant","592~642년"],["choiyeong","최영","korea","1316~1388년"],["jiangwei","강유","china","202~264년"],["kimjong","김종서","korea","1383?~1453년"],["ansiLord","양만춘","china","?~?, 645년에 활약"],["heukchi","흑치상지","korea","630?~689년"],["daejo","대조영","china","?~719년"],["sinrip","신립","korea","1546~1592년"],["gwakjaeu","곽재우","korea","1552~1617년"],["giryong","정기룡","korea","1562~1622년"],["eungha","김응하","korea","1580~1619년"],["sunjian","손견","china","155?~191년설"],["zhanghe","장합","china","?~231년"],["lvmeng","여몽","china","178~220년"],["dengai","등애","china","?~264년"],["xiahouyuan","하후연","china","?~219년"],["xuhuang","서황","china","?~227년"],["wangjian","왕전","china","기원전 236~222년 활동기"],["limu","이목","china","?~기원전 229년"],["xuerengui","설인귀","china","614~683년"],["xuda","서달","china","1332~1385년"],["sanadaN","사나다 노부시게","japan","1567~1615년"],["shimazu","시마즈 요시히로","japan","1535~1619년"],["honda","혼다 다다카쓰","japan","1548~1610년"],["moriM","모리 모토나리","japan","1497~1571년"],["yuanKhan","쿠빌라이 칸","china","1215~1294년"],["antonius","안토니우스","mediterranean","기원전 83~기원전 30년"],["sulla","술라","mediterranean","기원전 138~기원전 78년"],["germanicus","게르마니쿠스","mediterranean","기원전 15년~서기 19년"],["trajan","트라야누스","mediterranean","53~117년"],["skanderbeg","스칸데르베그","mediterranean","1405~1468년"],["blackPrince","흑태자 에드워드","europe","1330~1376년"],["guesclin","베르트랑 뒤 게클랭","europe","약 1320~1380년"],["hunyadi","야노시 후냐디","easteurope","약 1407~1456년"],["savoyE","외젠 공","europe","1663~1736년"],["ney","미셸 네","europe","1769~1815년"],["jebe","제베","china","?~1223년 무렵"],["batu","바투 칸","easteurope","약 1207~1255년 무렵"],["jalal","잘랄 웃딘","steppe","?~1231년"],["ghazniM","가즈니의 마흐무드","steppe","971~1030년"],["bajirao","바지 라오 1세","india","1700~1740년"],["tipu","티푸 술탄","india","1750~1799년"],["uzunAq","우준 하산","levant","약 1425~1478년"],["piye","피예","southafrica","?~기원전 716년"],["ahmoseI","아흐모세 1세","levant","?~기원전 1525년"],["samori","사모리 투레","westafrica","약 1830~1900년"],["menelikII","메넬리크 2세","southafrica","1844~1913년"],["nzinga","은징가 여왕","southafrica","약 1582~1663년"],["cortesC5","에르난 코르테스","americas","1485~1547년"],["cuauhtemoc","쿠아우테목","americas","?~1525년"],["lautaro","라우타로","andes","?~1557년"],["quangTrung","응우옌후에","southeast","1753~1792년"],["alaung","알라웅파야","southeast","1714~1760년"],["ismail","이스마일 1세","levant","1487~1524년"],["shershah","셰르 샤","india","1486?~1545년"],["tuobatao","탁발도","china","408~452년"],["licunxu","이존욱","china","885~926년"]]
++export const people=[["liubang","유방","china","기원전 256?~195년"],["xiangyu","항우","china","기원전 232~202년"],["hannibal","한니발","mediterranean","기원전 247~183년 무렵"],["yisunsin","이순신","korea","1545~1598년"],["genghis","칭기즈 칸","china","1162?~1227년"],["alexander","알렉산드로스","mediterranean","기원전 356~323년"],["caesar","카이사르","mediterranean","기원전 100~44년"],["yiseonggye","이성계","korea","1335~1408년"],["caocao","조조","china","155~220년"],["napoleon","나폴레옹","europe","1769~1821년"],["lishimin","이세민","china","598~649년"],["saladin","살라딘","levant","1137?~1193년"],["jeanne","잔 다르크","europe","1412?~1431년"],["wanggeon","왕건","korea","877~943년"],["nobunaga","오다 노부나가","japan","1534~1582년"],["washington","조지 워싱턴","americas","1732~1799년"],["liubei","유비","china","161~223년"],["wellington","웰링턴","europe","1769~1852년"],["richard","리처드","europe","1157~1199년"],["scipio","스키피오","mediterranean","기원전 236?~183년 무렵"],["gyeonhwon","견훤","korea","867~936년"],["vercingetorix","베르킨게토릭스","europe","기원전 82?~46년"],["guanyu","관우","china","162?~220년"],["zhugeliang","제갈량","china","181~234년"],["hanxin","한신","china","기원전 231?~196년"],["gwanggaeto","광개토대왕","korea","374~412년"],["gimyusin","김유신","korea","595~673년"],["gyebaek","계백","korea","?~660년"],["eulji","을지문덕","korea","?~?, 612년에 활약"],["ganggamchan","강감찬","korea","948~1031년"],["bolivar","시몬 볼리바르","americas","1783~1830년"],["suleiman","술레이만","mediterranean","1494~1566년"],["belisarius","벨리사리우스","mediterranean","500?~565년"],["timur","티무르","steppe","1336~1405년"],["tranhungdao","쩐흥다오","china","1228?~1300년"],["babur","바부르","steppe","1483~1530년"],["hashiba","도요토미 히데요시","japan","1537?~1598년"],["nelson","허레이쇼 넬슨","europe","1758~1805년"],["thutmose","투트모세 3세","levant","기원전 1481?~1425년?"],["lakshmibai","락슈미바이","india","1828?~1858년"],["guanyiwu","관중","china","기원전 720?~645년"],["cyrus","키루스 2세","levant","기원전 600?~530년"],["chandragupta","찬드라굽타","india","기원전 340?~297년"],["charlemagne","카롤루스 대제","europe","742?~814년"],["zhuyuanzhang","주원장","china","1328~1398년"],["sundiata","순디아타 케이타","westafrica","1217?~1255년?"],["pachacuti","파차쿠티","andes","1418?~1471년?"],["ashurbanipal","아슈르바니팔","levant","기원전 685?~631년?"],["jayavarman","자야바르만 7세","southeast","1125?~1218년?"],["shapur","샤푸르 1세","levant","215?~270년 무렵"],["yuefei","악비","china","1103~1142년"],["suvorov","수보로프","easteurope","1730~1800년"],["baiqi","백기","china","?~기원전 257년"],["nurhaci","누르하치","china","1559~1626년"],["huoqubing","곽거병","china","기원전 140~117년"],["qijiguang","척계광","china","1528~1588년"],["liuyu","유유","china","363~422년"],["guoziyi","곽자의","china","697~781년"],["liyuanhao","이원호","china","1003~1048년"],["aguda","완안아골타","china","1068~1123년"],["yangsu","양소","china","544~606년"],["xiuge","야율휴가","china","?~998년"],["surena","수레나","levant","?~기원전 53년 무렵"],["abumuslim","아부 무슬림","steppe","718?~755년"],["krishnadevaraya","크리슈나데바라야","india","1471?~1529년"],["itzcoatl","이츠코아틀","americas","1380?~1440년"],["charles5","카를 5세","europe","1500~1558년"],["baibars","바이바르스","levant","1228?~1277년"],["gustav","구스타브 아돌프","easteurope","1594~1632년"],["sobieski","얀 소비에스키","easteurope","1629~1696년"],["bayinnaung","바인나웅","southeast","1516~1581년"],["ieyasu","도쿠가와 이에야스","japan","1543~1616년"],["zhouyu","주유","china","175~210년"],["yeon","연개소문","korea","?~665년 무렵"],["guiscard","로베르트 기스카르","mediterranean","1015~1085년 무렵"],["sunce","손책","china","175~200년"],["basilII","바실리오스 2세","mediterranean","958~1025년"],["shivaji","시바지","india","1630~1680년"],["williamI","정복왕 윌리엄","europe","1028~1087년 무렵"],["subutai","수부타이","china","1175~1248년 무렵"],["jangbogo","장보고","korea","?~846년"],["shaka","샤카","southafrica","1787~1828년 무렵"],["yungwan","윤관","korea","?~1111년"],["gangisik","강이식","korea","?~?, 598년에 활약"],["naresuan","나레수안","southeast","1555~1605년"],["lvbu","여포","china","?~198년"],["zhaoyun","조운","china","?~229년"],["vladIII","블라드 3세","easteurope","1431~1476년"],["pyrrhus","피로스","mediterranean","기원전 319~272년"],["mehmedII","메흐메트 2세","mediterranean","1432~1481년"],["frederick","프리드리히 대왕","easteurope","1712~1786년"],["nader","나디르 샤","steppe","1688~1747년"],["edwardI","에드워드 1세","europe","1239~1307년"],["zizka","얀 지슈카","easteurope","약 1360~1424년"],["marius","가이우스 마리우스","mediterranean","기원전 157~86년"],["staufen","프리드리히 1세","europe","약 1122~1190년"],["kenshin","우에스기 겐신","japan","1530~1578년"],["zhangfei","장비","china","?~221년"],["pompey","폼페이우스","mediterranean","기원전 106~48년"],["alfred","알프레드 대왕","europe","849~899년"],["lijingTang","이정","china","571~649년"],["bruce","로버트 1세","europe","1274~1329년"],["leonidas","레오니다스 1세","mediterranean","기원전 약 540~480년"],["tupacInca","투팍 잉카 유팡키","andes","약 1441~1493년"],["shingen","다케다 신겐","japan","1521~1573년"],["tecumseh","테쿰세","americas","약 1768~1813년"],["kimsimin","김시민","korea","1554~1592년"],["weiqing","위청","china","?~기원전 106년"],["gwonyul","권율","korea","1537~1599년"],["alpArslan","알프 아르슬란","steppe","약 1029~1072년"],["yoshitsune","미나모토노 요시쓰네","japan","1159~1189년"],["masamuneD","다테 마사무네","japan","1567~1636년"],["themistocles","테미스토클레스","mediterranean","기원전 약 524~459년"],["ramesses","람세스 2세","levant","기원전 약 1303~1213년"],["gimchunchu","김춘추","korea","603~661년"],["luxun","육손","china","183~245년"],["simayi","사마의","china","179~251년"],["hamilcar","하밀카르 바르카","mediterranean","기원전 275?~기원전 228년"],["spartacus","스파르타쿠스","mediterranean","?~기원전 71년"],["zhangliao","장료","china","169?~222년"],["jeongji","정지","korea","1347~1391년"],["akbar","아크바르","india","1542~1605년"],["banchao","반초","china","32~102년"],["garibaldi","주세페 가리발디","europe","1807~1882년"],["leloi","레러이","china","1385~1433년"],["peterI","표트르 대제","easteurope","1672~1725년"],["charlesXII","카를 12세","easteurope","1682~1718년"],["hodong","호동","korea","?~32년"],["haraldIII","하랄 3세","easteurope","1015~1066년"],["khalid","할리드 이븐 알왈리드","levant","592~642년"],["choiyeong","최영","korea","1316~1388년"],["jiangwei","강유","china","202~264년"],["kimjong","김종서","korea","1383?~1453년"],["ansiLord","양만춘","china","?~?, 645년에 활약"],["heukchi","흑치상지","korea","630?~689년"],["daejo","대조영","china","?~719년"],["sinrip","신립","korea","1546~1592년"],["gwakjaeu","곽재우","korea","1552~1617년"],["giryong","정기룡","korea","1562~1622년"],["eungha","김응하","korea","1580~1619년"],["sunjian","손견","china","155?~191년설"],["zhanghe","장합","china","?~231년"],["lvmeng","여몽","china","178~220년"],["dengai","등애","china","?~264년"],["xiahouyuan","하후연","china","?~219년"],["xuhuang","서황","china","?~227년"],["wangjian","왕전","china","기원전 236~222년 활동기"],["limu","이목","china","?~기원전 229년"],["xuerengui","설인귀","china","614~683년"],["xuda","서달","china","1332~1385년"],["sanadaN","사나다 노부시게","japan","1567~1615년"],["shimazu","시마즈 요시히로","japan","1535~1619년"],["honda","혼다 다다카쓰","japan","1548~1610년"],["moriM","모리 모토나리","japan","1497~1571년"],["yuanKhan","쿠빌라이 칸","china","1215~1294년"],["antonius","안토니우스","mediterranean","기원전 83~기원전 30년"],["sulla","술라","mediterranean","기원전 138~기원전 78년"],["germanicus","게르마니쿠스","mediterranean","기원전 15년~서기 19년"],["trajan","트라야누스","mediterranean","53~117년"],["skanderbeg","스칸데르베그","mediterranean","1405~1468년"],["blackPrince","흑태자 에드워드","europe","1330~1376년"],["guesclin","베르트랑 뒤 게클랭","europe","약 1320~1380년"],["hunyadi","야노시 후냐디","easteurope","약 1407~1456년"],["savoyE","외젠 공","europe","1663~1736년"],["ney","미셸 네","europe","1769~1815년"],["jebe","제베","china","?~1223년 무렵"],["batu","바투 칸","easteurope","약 1207~1255년 무렵"],["jalal","잘랄 웃딘","steppe","?~1231년"],["ghazniM","가즈니의 마흐무드","steppe","971~1030년"],["bajirao","바지 라오 1세","india","1700~1740년"],["tipu","티푸 술탄","india","1750~1799년"],["uzunAq","우준 하산","levant","약 1425~1478년"],["piye","피예","southafrica","?~기원전 716년"],["ahmoseI","아흐모세 1세","levant","?~기원전 1525년"],["samori","사모리 투레","westafrica","약 1830~1900년"],["menelikII","메넬리크 2세","southafrica","1844~1913년"],["nzinga","은징가 여왕","southafrica","약 1582~1663년"],["cortesC5","에르난 코르테스","americas","1485~1547년"],["cuauhtemoc","쿠아우테목","americas","?~1525년"],["lautaro","라우타로","andes","?~1557년"],["quangTrung","응우옌후에","southeast","1753~1792년"],["alaung","알라웅파야","southeast","1714~1760년"],["ismail","이스마일 1세","levant","1487~1524년"],["shershah","셰르 샤","india","1486?~1545년"],["tuobatao","탁발도","china","408~452년"],["licunxu","이존욱","china","885~926년"]]
+diff --git a/src/inquiry.js b/src/inquiry.js
+index 94fdc0db0123886fae9ecb2bd75f4395a8542603..a881a5427af87e265f6c0ff9b40b48d3783201a8 100644
+--- a/src/inquiry.js
++++ b/src/inquiry.js
+@@ -1,3 +1,4 @@
++import { twelfthInquiries } from '../data/history/group12.js';
+ import { eleventhInquiries } from '../data/history/group11.js';
+ import { tenthInquiries } from '../data/history/group10.js';
+ import { eighthInquiries } from '../data/history/group8.js';
+@@ -22,7 +23,7 @@ import { outcomes } from '../data/history/outcomes.js';
+ export const battleInquiries = {
+   ...fourthInquiries,
+   ...thirdInquiries,
+-  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...seventhInquiries, ...eighthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries };
++  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...seventhInquiries, ...eighthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries };
+ 
+ // 전투 직전의 연결 대화도 전투와 같은 단계 ID를 사용한다. 전투 뒤 장면임을 따로 확인한다.
+ export function inquiryFor(book, step, aftermath = false) {
+diff --git a/tests/art.test.js b/tests/art.test.js
+index 37456cccf3445c67bc558b2a49493ac10e5623f2..acc9d65909b26e1f60cd0391636dfa935e9cf7cc 100644
+--- a/tests/art.test.js
++++ b/tests/art.test.js
+@@ -108,7 +108,9 @@ test('성: 짓는 방식마다 다른 그림이고 빈틈이 없으며, 이웃
+ test('성: 열전의 땅에 맞는 방식으로 짓는다', () => {
+   const used = Object.fromEntries(chronicles.map(({ id, steps }) => [id, [...new Set(steps.filter(({ battle }) => battle?.rows.some((row) => row.includes('c')))
+     .map(({ battle }) => battle.build ?? ''))].sort()]));
+-  const { hannibal, scipio, alexander, caesar, vercingetorix, napoleon, genghis, saladin, jeanne, washington, wellington, richard, bolivar, suleiman, belisarius, timur, babur, nelson, thutmose, lakshmibai, cyrus, chandragupta, charlemagne, sundiata, pachacuti, ashurbanipal, jayavarman, shapur, suvorov, huoqubing, qijiguang, liuyu, guoziyi, liyuanhao, aguda, yangsu, xiuge, surena, abumuslim, krishnadevaraya, itzcoatl, charles5, baibars, gustav, sobieski, bayinnaung, ismail, shershah, tuobatao, licunxu, guiscard, williamI, shivaji, basilII, subutai, vladIII, pyrrhus, mehmedII, frederick, nader, edwardI, zizka, marius, staufen, pompey, alfred, bruce, tupacInca, tecumseh, weiqing, alpArslan, ramesses, piye, ahmoseI, samori, nzinga, hunyadi, savoyE, jebe, batu, jalal, ghazniM, bajirao, tipu, uzunAq, quangTrung, alaung, gimchunchu, hamilcar, ...others } = used;
++  const { hannibal, scipio, alexander, caesar, vercingetorix, napoleon, genghis, saladin, jeanne, washington, wellington, richard, bolivar, suleiman, belisarius, timur, babur, nelson, thutmose, lakshmibai, cyrus, chandragupta, charlemagne, sundiata, pachacuti, ashurbanipal, jayavarman, shapur, suvorov, huoqubing, qijiguang, liuyu, guoziyi, liyuanhao, aguda, yangsu, xiuge, surena, abumuslim, krishnadevaraya, itzcoatl, charles5, baibars, gustav, sobieski, bayinnaung, ismail, shershah, tuobatao, licunxu, guiscard, williamI, shivaji, basilII, subutai, vladIII, pyrrhus, mehmedII, frederick, nader, edwardI, zizka, marius, staufen, pompey, alfred, bruce, tupacInca, tecumseh, weiqing, alpArslan, ramesses, piye, ahmoseI, samori, nzinga, hunyadi, savoyE, jebe, batu, jalal, ghazniM, bajirao, tipu, uzunAq, quangTrung, alaung, gimchunchu, hamilcar, akbar, banchao, ...others } = used;
++  assert.deepEqual(akbar, ['indic']);
++  assert.deepEqual(banchao, ['stockade']);
+   assert.deepEqual(gimchunchu, ['', 'stockade']);
+   assert.deepEqual(hamilcar, ['classic']);
+   assert.deepEqual(quangTrung, ['timber']);

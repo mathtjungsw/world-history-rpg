@@ -1,0 +1,434 @@
+diff --git a/data/campaigns/field-settings.js b/data/campaigns/field-settings.js
+index 781aef6fc0b81b5ced7f7a405e4d62ac7efc88b5..2351b98acff2e169bba377dfda2c9f49a758ffd4 100644
+--- a/data/campaigns/field-settings.js
++++ b/data/campaigns/field-settings.js
+@@ -1,6 +1,51 @@
+ // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
+ // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
+ export const fieldSettings = {
++  // 4단계 열다섯 번째 묶음. 본편 순서, 추천 편성, 초빙 없음.
++  'yungwan/ykWinter':[92],
++  'yungwan/ykStone':[137],
++  'yungwan/ykPath':[113],
++  'yungwan/ykGate':[111],
++  'naresuan/nrJantu':[139],
++  'naresuan/nrKhang':[84],
++  'naresuan/nrSittaung':[126],
++  'naresuan/nrSawankhalok':[113],
++  'naresuan/nrPaMok':[178],
++  'naresuan/nrSaKet':[92],
++  'naresuan/nrCapital':[139],
++  'naresuan/nrPhutthalao':[126],
++  'naresuan/nrClimb':[113],
++  'naresuan/nrLumphli':[132],
++  'naresuan/nrBangTanao':[106],
++  'naresuan/nrBangKradan':[92],
++  'naresuan/nrGate':[152],
++  'naresuan/nrPakKhu':[106],
++  'naresuan/nrMokYai':[184],
++  'naresuan/nrThaKhoi':[76],
++  'naresuan/nrSarai':[68,26],
++  'naresuan/nrBoribun':[113],
++  'naresuan/nrLongvek':[68,30],
++  'naresuan/nrPegu':[131,30],
++  'naresuan/nrToungoo':[94,30],
++  'lvbu/lbLuo':[152],
++  'lvbu/lbChang':[152],
++  'lvbu/lbStreet':[139],
++  'lvbu/lbYan':[113],
++  'lvbu/lbDun':[113],
++  'lvbu/lbJuan':[139],
++  'lvbu/lbWest':[113],
++  'lvbu/lbPu':[89,14],
++  'lvbu/lbLiJin':[178],
++  'lvbu/lbDing':[121,17],
++  'lvbu/lbJu':[89,20],
++  'lvbu/lbAmbush':[100,21],
++  'lvbu/lbXiapi':[100,25],
++  'lvbu/lbPei':[100,19],
++  'lvbu/lbXun':[89,28],
++  'lvbu/lbZang':[100,30],
++  'lvbu/lbIntercept':[121,30],
++  'lvbu/lbFinal':[121,30],
++  'lvbu/lbNight':[100,30],
+   // 4단계 열네 번째 묶음. 본편 순서, 추천 편성, 초빙 없음.
+   'haraldIII/ep129Rus':[134],
+   'haraldIII/ep129Pirates':[155],
+diff --git a/data/history/aftermath.js b/data/history/aftermath.js
+index fd8c00f6a51fdcb8c43e5960dc5580e7b8d8c58d..84351fe901d6f2b2578c166b36e40771400c14fd 100644
+--- a/data/history/aftermath.js
++++ b/data/history/aftermath.js
+@@ -1,3 +1,4 @@
++import { fifteenthAftermath } from './group15.js';
+ import { fourteenthAftermath } from './group14.js';
+ import { thirteenthAftermath } from './group13.js';
+ import { twelfthAftermath } from './group12.js';
+@@ -36,7 +37,7 @@ export const aftermath = {
+   ...fourthAftermath,
+   ...thirdAftermath,
+   ...secondAftermath,
+-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...seventhAftermath, ...eighthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
++  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...seventhAftermath, ...eighthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+ };
+ 
+ // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
+diff --git a/data/history/events.js b/data/history/events.js
+index 3227e3117e2986e01ad576a7e5f6d3e3d4d7c71f..b091977687d4a9202e80ec8522e63a9956a3728f 100644
+--- a/data/history/events.js
++++ b/data/history/events.js
+@@ -1,3 +1,4 @@
++import { fifteenthEvents } from './group15.js';
+ import { fourteenthEvents } from './group14.js';
+ import { thirteenthEvents } from './group13.js';
+ import { twelfthEvents } from './group12.js';
+@@ -42,7 +43,7 @@ export const historyEvents = {
+   ...fourthEvents,
+   ...secondEvents,
+   ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,
+-  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...rajendraEvents, ...theodoricEvents, ...clovisEvents, ...yusufEvents, ...abdrahmanEvents, ...suppiluliumaEvents, ...samudraguptaEvents, ...ezanaEvents, ...henriIVEvents, ...seleukosEvents, ...kulteginEvents, ...seventhEvents, ...eighthEvents, ...fourteenthEvents, ...thirteenthEvents, ...twelfthEvents, ...eleventhEvents, ...tenthEvents
++  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...rajendraEvents, ...theodoricEvents, ...clovisEvents, ...yusufEvents, ...abdrahmanEvents, ...suppiluliumaEvents, ...samudraguptaEvents, ...ezanaEvents, ...henriIVEvents, ...seleukosEvents, ...kulteginEvents, ...seventhEvents, ...eighthEvents, ...fifteenthEvents, ...fourteenthEvents, ...thirteenthEvents, ...twelfthEvents, ...eleventhEvents, ...tenthEvents
+ };
+ 
+ // 사건 검색에서 보완한 시점도 이야기·출전·복습에 같은 자료로 표시한다.
+diff --git a/data/history/inquiry-story.js b/data/history/inquiry-story.js
+index 4463a089c8a13bda01c6645b09fbbf341d84f5b8..ee894b6ed99a57d1c1a61275df842b899cc97812 100644
+--- a/data/history/inquiry-story.js
++++ b/data/history/inquiry-story.js
+@@ -1,3 +1,4 @@
++import { fifteenthStories } from './group15.js';
+ import { fourteenthStories } from './group14.js';
+ import { thirteenthStories } from './group13.js';
+ import { twelfthStories } from './group12.js';
+@@ -30,7 +31,7 @@ import { kulteginStoryInquiry } from './group-kultegin.js';
+ 
+ const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
+ export const storyInquiries = {
+-  ...seventhStories, ...eighthStories, ...fourteenthStories, ...thirteenthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
++  ...seventhStories, ...eighthStories, ...fifteenthStories, ...fourteenthStories, ...thirteenthStories, ...twelfthStories, ...eleventhStories, ...tenthStories, ...ninthStories, ...sixthStories, ...fifthStories,
+   ...fourthStories,
+   ...thirdStories,
+   ...secondStories,
+diff --git a/data/history/lives.js b/data/history/lives.js
+index 526e79115fc8aeb2f6bb5f53ac081a3e9bca4c4b..736cf5d0ea30d93400cd891669eb0b918429f5d7 100644
+--- a/data/history/lives.js
++++ b/data/history/lives.js
+@@ -1,3 +1,4 @@
++import { fifteenthLives } from './group15.js';
+ import { fourteenthLives } from './group14.js';
+ import { thirteenthLives } from './group13.js';
+ import { twelfthLives } from './group12.js';
+@@ -46,7 +47,7 @@ export const lives = {
+   henriIV:henriIVLife,
+   seleukos:seleukosLife,
+   kultegin:kulteginLife,
+-  ...seventhLives, ...eighthLives, ...fourteenthLives, ...thirteenthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
++  ...seventhLives, ...eighthLives, ...fifteenthLives, ...fourteenthLives, ...thirteenthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
+   ...fourthLives,
+   ...thirdLives,
+   ...secondLives,
+diff --git a/data/history/outcomes.js b/data/history/outcomes.js
+index 0f7c870b818f1cbcacd8bc8351a1daa12761aeb1..7faf4c54fc8567adfe13595d56dfaa917f6b6766 100644
+--- a/data/history/outcomes.js
++++ b/data/history/outcomes.js
+@@ -1,3 +1,4 @@
++import { fifteenthOutcomes } from './group15.js';
+ import { fourteenthOutcomes } from './group14.js';
+ import { thirteenthOutcomes } from './group13.js';
+ import { twelfthOutcomes } from './group12.js';
+@@ -37,5 +38,5 @@ export const outcomes = {
+   ...fourthOutcomes,
+   ...thirdOutcomes,
+   ...secondOutcomes,
+-  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...licunxuOutcomes, ...rajendraOutcomes, ...theodoricOutcomes, ...clovisOutcomes, ...yusufOutcomes, ...abdrahmanOutcomes, ...suppiluliumaOutcomes, ...samudraguptaOutcomes, ...ezanaOutcomes, ...henriIVOutcomes, ...seleukosOutcomes, ...kulteginOutcomes, ...seventhOutcomes, ...eighthOutcomes, ...fourteenthOutcomes, ...thirteenthOutcomes, ...twelfthOutcomes, ...eleventhOutcomes, ...tenthOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes
++  ...koreaOutcomes, ...eastOutcomes, ...westOutcomes, ...hanOutcomes, ...worldOutcomes, ...ismailOutcomes, ...shershahOutcomes, ...tuobataoOutcomes, ...licunxuOutcomes, ...rajendraOutcomes, ...theodoricOutcomes, ...clovisOutcomes, ...yusufOutcomes, ...abdrahmanOutcomes, ...suppiluliumaOutcomes, ...samudraguptaOutcomes, ...ezanaOutcomes, ...henriIVOutcomes, ...seleukosOutcomes, ...kulteginOutcomes, ...seventhOutcomes, ...eighthOutcomes, ...fifteenthOutcomes, ...fourteenthOutcomes, ...thirteenthOutcomes, ...twelfthOutcomes, ...eleventhOutcomes, ...tenthOutcomes, ...ninthOutcomes, ...sixthOutcomes, ...fifthOutcomes
+ };
+diff --git a/data/history/refs.js b/data/history/refs.js
+index 68b37b8b1ed14c1932d3cff3211878ba0cf63dd2..5f5b3e451d5be59fb0f7cd3fd91a8537a2e0a6f6 100644
+--- a/data/history/refs.js
++++ b/data/history/refs.js
+@@ -1,3 +1,4 @@
++import { fifteenthReferences } from './group15.js';
+ import { fourteenthReferences } from './group14.js';
+ import { thirteenthReferences } from './group13.js';
+ import { twelfthReferences } from './group12.js';
+@@ -13,14 +14,10 @@ import { thirdReferences } from './group3.js';
+ import { secondReferences } from './group2.js';
+ // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
+ export const references = {
+-  ...seventhReferences, ...eighthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
++  ...seventhReferences, ...eighthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
+   ...fourthReferences,
+   ...thirdReferences,
+   ...secondReferences,
+-  "gangisik": [
+-    "한국민족문화대백과사전 · 강이식",
+-    "https://encykorea.aks.ac.kr/Article/E0001350"
+-  ],
+   "zhouyu": [
+     "삼국지 권54 주유전",
+     "https://zh.wikisource.org/wiki/三國志/卷54"
+@@ -61,18 +58,6 @@ export const references = {
+     "케임브리지 아프리카사 샤카와 줄루",
+     "https://sahistory.org.za/sites/default/files/archive-files3/john_e._flint_the_cambridge_history_of_africa_vbook4you.pdf#page=344"
+   ],
+-  "yungwan": [
+-    "한국민족문화대백과사전 윤관·고려사 윤관전",
+-    "https://encykorea.aks.ac.kr/Article/E0042215"
+-  ],
+-  "naresuan": [
+-    "시암학회 논문과 아유타야·버마 연대기 대조",
+-    "https://thesiamsociety.org/wp-content/uploads/2005/03/JSS_093_0c_PamareeSurakiat_ThaiBurmeseWarfareDuring16thCentu.pdf"
+-  ],
+-  "lvbu": [
+-    "삼국지 권7 여포전·권1 무제기·권46 손견전 주석",
+-    "https://zh.wikisource.org/wiki/三國志/卷07"
+-  ],
+   "zhaoyun": [
+     "삼국지 권36 조운전과 주석 운별전",
+     "https://zh.wikisource.org/wiki/三國志/卷36"
+diff --git a/data/history/sites.js b/data/history/sites.js
+index 63b5907f86daf2e86ce734b79592bde0732e2f08..e22405b46986d18641dc373c900c08beca70062f 100644
+--- a/data/history/sites.js
++++ b/data/history/sites.js
+@@ -19,6 +19,98 @@ import { seleukosSites } from './group-seleukos.js';
+ import { kulteginSites } from './group-kultegin.js';
+ 
+ // 같은 전투의 이명은 함께 찾되 시기나 국면이 다른 포위는 별개 항목으로 둔다.
++const fifteenthSites={
++  'yungwan/ykRetreat':{name:'보병의 퇴로',aliases:['여진','동북면']},
++  'yungwan/ykHorse':{name:'말이 없는 집',aliases:['별무반','신기군','신보군','항마군']},
++  'yungwan/ykWrit':{name:'한 사람이 삼킨 물음',aliases:['위봉루','오연총']},
++  'yungwan/ykGuests':{name:'사람을 돌려보낸다는 말',aliases:['장춘역','여진']},
++  'yungwan/ykWinter':{name:'동음성의 겨울',aliases:['동음성','문내니촌']},
++  'yungwan/ykStone':{name:'해가 지기 전에',aliases:['석성','척준경','이관진']},
++  'yungwan/ykWall':{name:'성 네 곳의 거리',aliases:['동북']},
++  'yungwan/ykPath':{name:'가한촌의 병목',aliases:['가한촌','오연총','척준경']},
++  'yungwan/ykGate':{name:'영주성 남쪽의 함성',aliases:['영주성','척준경','임언']},
++  'yungwan/ykRecord':{name:'벽에 남길 글',aliases:['임언','기문']},
++  'yungwan/ykMove':{name:'울타리 안쪽의 밭',aliases:['동북']},
++  'yungwan/ykRelief':{name:'서른한 명의 보고',aliases:['웅주','재출정']},
++  'yungwan/ykHostage':{name:'다시 관문 앞에서',aliases:['길주','함주','강화']},
++  'yungwan/ykReturn':{name:'줄을 비워 둔 까닭',aliases:['동북']},
++  'yungwan/ykSeal':{name:'말에서 내릴 자리',aliases:['부월','삭탈']},
++  'yungwan/ykRefusal':{name:'두 번째 사양',aliases:['복직','사양']},
++  'gangisik/west':{name:'요서에서 시작된 전쟁',aliases:['요서','말갈','위충','영양왕']},
++  'gangisik/grain':{name:'하루치가 모자라는 까닭',aliases:['임유관','군량','양량']},
++  'gangisik/rain':{name:'비에 젖은 두루마리',aliases:['평양','주라후','동래']},
++  'gangisik/boats':{name:'배에 무엇을 실었나',aliases:['보급선','요해']},
++  'gangisik/return':{name:'열 사람 중에',aliases:['수']},
++  'gangisik/envoy':{name:'평양으로 온 답장',aliases:['사신','영양왕','백제']},
++  'gangisik/later':{name:'다른 책에 남은 이름',aliases:['조선상고사','신채호','서곽잡록','임유관']},
++  'naresuan/nrReturn':{name:'문밖에 늘어선 신발',aliases:['핏사눌록','귀환']},
++  'naresuan/nrJantu':{name:'낮은 배에서 본 뱃전',aliases:['짠뚜','방콕','차오프라야강','정크선']},
++  'naresuan/nrChai':{name:'먼저 달아나는 사람들',aliases:['차이바단','동파야끌랑']},
++  'naresuan/nrKhang':{name:'돌이 굴러오는 산길',aliases:['므앙캉','샨']},
++  'naresuan/nrKhraeng':{name:'물 한 그릇의 무게',aliases:['므앙크랭','독립']},
++  'naresuan/nrSittaung':{name:'시따웅강의 총성',aliases:['시따웅강','시탕강']},
++  'naresuan/nrSawankhalok':{name:'문을 바꾼 밤',aliases:['사완칼록','돈램']},
++  'naresuan/nrRafts':{name:'육지에 묶어 둔 배',aliases:['이주','뗏목']},
++  'naresuan/nrPhasim':{name:'늦게 도착한 동맹군',aliases:['수판부리','치앙마이']},
++  'naresuan/nrPaMok':{name:'나란히 댄 두 척',aliases:['빠목노이','치앙샌']},
++  'naresuan/nrSaKet':{name:'세 번 전한 명령',aliases:['반사껫','반해']},
++  'naresuan/nrCapital':{name:'물길에 둘러싸인 왕도',aliases:['아유타야']},
++  'naresuan/nrPhutthalao':{name:'물이 빠진 어귀',aliases:['풋타라오','나콘']},
++  'naresuan/nrClimb':{name:'검을 어디에 둘까',aliases:['목책','칼']},
++  'naresuan/nrLumphli':{name:'물러서는 말의 고삐',aliases:['룸플리','기병']},
++  'naresuan/nrBangTanao':{name:'세금을 걷던 물목',aliases:['방따나오','왕세자']},
++  'naresuan/nrBangKradan':{name:'다시 걸린 깃발',aliases:['방끄라단','왕세자']},
++  'naresuan/nrGate':{name:'문지기가 알아들은 한마디',aliases:['몬어','문지기']},
++  'naresuan/nrPakKhu':{name:'성 밖으로 나간 대포',aliases:['빡쿠','포선']},
++  'naresuan/nrMokYai':{name:'배를 버리고 오르는 둑',aliases:['빠목야이','강변']},
++  'naresuan/nrPrachin':{name:'동쪽에서 들려온 이름',aliases:['쁘라찐','캄보디아']},
++  'naresuan/nrCrown':{name:'옆자리에 놓인 신발',aliases:['즉위','아유타야']},
++  'naresuan/nrThaKhoi':{name:'강한 쪽을 남겨 두고',aliases:['타코이','수판부리']},
++  'naresuan/nrSarai':{name:'먼지 속의 왕세자',aliases:['농사라이','코끼리','왕세자']},
++  'naresuan/nrDuel':{name:'듣지 못한 말',aliases:['농사라이','결투','왕세자']},
++  'naresuan/nrPorts':{name:'왕이 가지 않은 항구',aliases:['따놔스림','따웨이']},
++  'naresuan/nrBoribun':{name:'선봉이 멈춘 곳',aliases:['보리분']},
++  'naresuan/nrLongvek':{name:'롱벡의 방책',aliases:['롱벡','캄보디아']},
++  'naresuan/nrFuneral':{name:'한쪽 귀가 움직일 때까지',aliases:['코끼리','장례']},
++  'naresuan/nrPegu':{name:'다시 만난 페구',aliases:['페구','포위']},
++  'naresuan/nrAsh':{name:'열린 성문',aliases:['페구','화재']},
++  'naresuan/nrToungoo':{name:'비어 버린 군량선',aliases:['따웅우','군량선']},
++  'naresuan/nrMarch':{name:'아우가 먼저 부른 이름',aliases:['아바','원정']},
++  'lvbu/lbDingYuan':{name:'처음 지운 이름',aliases:['정원','동탁','낙양']},
++  'lvbu/lbYang':{name:'양인의 어긋난 군령',aliases:['양인','호진','손견']},
++  'lvbu/lbLuo':{name:'돌아온 낙양',aliases:['낙양','손견']},
++  'lvbu/lbEdict':{name:'동탁이 부른 이름',aliases:['왕윤','동탁']},
++  'lvbu/lbChang':{name:'장안 북문',aliases:['장안','이각','곽사']},
++  'lvbu/lbStreet':{name:'청쇄문 밖에서',aliases:['장안','시가전','이각']},
++  'lvbu/lbGuests':{name:'쫓겨난 손님',aliases:['원술','하내']},
++  'lvbu/lbYan':{name:'상산의 적토마',aliases:['상산','장연','원소','적토마']},
++  'lvbu/lbZither':{name:'천막에서 울리는 쟁',aliases:['원소','천막','쟁']},
++  'lvbu/lbDun':{name:'엇갈린 두 행렬',aliases:['하후돈','복양']},
++  'lvbu/lbCart':{name:'주인 없는 군수품',aliases:['군수품','복양']},
++  'lvbu/lbJuan':{name:'세 성 가운데 하나',aliases:['견성','연주']},
++  'lvbu/lbWest':{name:'복양 서쪽 사오십 리',aliases:['복양','조조']},
++  'lvbu/lbPu':{name:'복양의 백일',aliases:['복양','조조']},
++  'lvbu/lbLiJin':{name:'승씨의 이진',aliases:['승씨','이진']},
++  'lvbu/lbDing':{name:'정도의 남성',aliases:['정도','오자']},
++  'lvbu/lbJu':{name:'거야 구원',aliases:['거야','설란','이봉']},
++  'lvbu/lbAmbush':{name:'진궁과 돌아온 길',aliases:['진궁','승씨']},
++  'lvbu/lbBrother':{name:'변경에서 온 두 사람',aliases:['서주','유비']},
++  'lvbu/lbXiapi':{name:'불시에 열린 하비',aliases:['하비','장비']},
++  'lvbu/lbHao':{name:'하내 말씨였다',aliases:['학맹','고순','하내']},
++  'lvbu/lbGate':{name:'진영 문에 세운 극',aliases:['원문사극','기령','화극','소패']},
++  'lvbu/lbPei':{name:'활을 내린 자리',aliases:['유비','소패']},
++  'lvbu/lbInk':{name:'원환의 붓',aliases:['원환','편지']},
++  'lvbu/lbBride':{name:'되돌린 혼인길',aliases:['혼인','원술']},
++  'lvbu/lbXun':{name:'등을 돌린 원군',aliases:['장훈','한섬','양봉']},
++  'lvbu/lbHuai':{name:'강 건너 들린 웃음',aliases:['종리','회수']},
++  'lvbu/lbZang':{name:'거성 아래의 빈손',aliases:['장패','거성']},
++  'lvbu/lbPeiAgain':{name:'두 번째 소패',aliases:['소패','고순']},
++  'lvbu/lbIntercept':{name:'성렴이 달리는 쪽',aliases:['하비','조조']},
++  'lvbu/lbFinal':{name:'천여 기의 출격',aliases:['하비','천여']},
++  'lvbu/lbNight':{name:'말 위의 딸',aliases:['하비','딸','야간']},
++  'lvbu/lbWife':{name:'장안에서 두고 온 사람',aliases:['하비','진궁','아내']},
++  'lvbu/lbWine':{name:'돌려보낸 술',aliases:['백문루','하비']},
++};
+ const fourteenthSites={
+   'hodong/ep128x0':{name:'옥저에서 만난 호동과 최리',aliases:['고구려','낙랑왕','동옥저']},
+   'hodong/ep128Promise':{name:'호동이 낙랑에 보낸 혼인 조건',aliases:['낙랑공주','전갈']},
+@@ -449,7 +541,7 @@ const eighthSites={
+   'uzunAq/ep172x2':{name:'오틀루크벨리 전투',aliases:['오틀룩벨리의 언덕','오틀룩벨리','Otlukbeli']}
+ };
+ 
+-export const sites = { ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites };
++export const sites = { ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites };
+ 
+ // 도입이 해당 임무와 같은 사건 자료를 쓰는 경우에만 위치를 공유한다.
+ export function siteFor(book,step) {
+diff --git a/data/history/staging.js b/data/history/staging.js
+index fa9509a7cdfbe5ceb8aaeb8a99c98bdd071e1042..41c07aa87842e41996eecfec1f09d0feb0a4ccc2 100644
+--- a/data/history/staging.js
++++ b/data/history/staging.js
+@@ -1,5 +1,111 @@
+ // 확실한 생애 단계에 맞춰 주인공만 연출한다. 다른 화자와 초빙 장수에게 연령을 옮기지 않는다.
+ const staging = {
++  yungwan:{
++    opening:['elder','normal','village'],
++    ykRetreat:['elder','resolve','frontier'],
++    ykHorse:['elder','normal','village'],
++    ykWrit:['elder','normal','village'],
++    ykGuests:['elder','normal','night'],
++    ykWinter:['elder','resolve','snow'],
++    ykStone:['elder','resolve','siege'],
++    ykWall:['elder','normal','siege'],
++    ykPath:['elder','resolve','cliff'],
++    ykGate:['elder','resolve','siege'],
++    ykRecord:['elder','normal','village'],
++    ykMove:['elder','normal','frontier'],
++    ykRelief:['elder','normal','siege'],
++    ykHostage:['elder','normal','frontier'],
++    ykReturn:['elder','normal','frontier'],
++    ykSeal:['elder','resolve','night'],
++    ykRefusal:['elder','normal','village'],
++    farewell:['elder','normal','village'],
++  },
++  gangisik:{
++    opening:['adult','normal','night'],
++    west:['adult','normal','frontier'],
++    grain:['adult','normal','river'],
++    rain:['adult','normal','sea'],
++    boats:['adult','normal','sea'],
++    return:['adult','normal','frontier'],
++    envoy:['adult','resolve','village'],
++    later:['adult','normal','night'],
++    farewell:['adult','normal','village'],
++  },
++  naresuan:{
++    opening:['young','normal','village'],
++    nrReturn:['young','normal','village'],
++    nrJantu:['young','resolve','sea'],
++    nrChai:['young','resolve','frontier'],
++    nrKhang:['adult','resolve','cliff'],
++    nrKhraeng:['adult','resolve','village'],
++    nrSittaung:['adult','resolve','river'],
++    nrSawankhalok:['adult','resolve','siege'],
++    nrRafts:['adult','normal','river'],
++    nrPhasim:['adult','normal','frontier'],
++    nrPaMok:['adult','resolve','river'],
++    nrSaKet:['adult','resolve','frontier'],
++    nrCapital:['adult','resolve','siege'],
++    nrPhutthalao:['adult','resolve','river'],
++    nrClimb:['adult','resolve','night'],
++    nrLumphli:['adult','resolve','frontier'],
++    nrBangTanao:['adult','resolve','river'],
++    nrBangKradan:['adult','resolve','river'],
++    nrGate:['adult','resolve','siege'],
++    nrPakKhu:['adult','resolve','river'],
++    nrMokYai:['adult','resolve','river'],
++    nrPrachin:['adult','normal','frontier'],
++    nrCrown:['adult','normal','village'],
++    nrThaKhoi:['adult','resolve','frontier'],
++    nrSarai:['adult','resolve','frontier'],
++    nrDuel:['adult','normal','frontier'],
++    nrPorts:['adult','normal','sea'],
++    nrBoribun:['adult','resolve','frontier'],
++    nrLongvek:['adult','resolve','siege'],
++    nrFuneral:['adult','normal','village'],
++    nrPegu:['adult','resolve','siege'],
++    nrAsh:['adult','normal','night'],
++    nrToungoo:['adult','resolve','river'],
++    nrMarch:['adult','normal','frontier'],
++    farewell:['adult','normal','night'],
++  },
++  lvbu:{
++    opening:['adult','normal','village'],
++    lbDingYuan:['adult','normal','night'],
++    lbYang:['adult','resolve','frontier'],
++    lbLuo:['adult','resolve','siege'],
++    lbEdict:['adult','normal','night'],
++    lbChang:['adult','resolve','siege'],
++    lbStreet:['adult','resolve','siege'],
++    lbGuests:['adult','normal','village'],
++    lbYan:['adult','resolve','frontier'],
++    lbZither:['adult','normal','night'],
++    lbDun:['adult','resolve','frontier'],
++    lbCart:['adult','resolve','frontier'],
++    lbJuan:['adult','resolve','siege'],
++    lbWest:['adult','resolve','frontier'],
++    lbPu:['adult','resolve','siege'],
++    lbLiJin:['adult','resolve','frontier'],
++    lbDing:['adult','resolve','siege'],
++    lbJu:['adult','resolve','river'],
++    lbAmbush:['adult','resolve','frontier'],
++    lbBrother:['adult','normal','village'],
++    lbXiapi:['adult','resolve','siege'],
++    lbHao:['adult','normal','night'],
++    lbGate:['adult','normal','frontier'],
++    lbPei:['adult','resolve','frontier'],
++    lbInk:['adult','normal','village'],
++    lbBride:['adult','resolve','river'],
++    lbXun:['adult','resolve','frontier'],
++    lbHuai:['adult','normal','river'],
++    lbZang:['adult','resolve','siege'],
++    lbPeiAgain:['adult','normal','frontier'],
++    lbIntercept:['adult','resolve','frontier'],
++    lbFinal:['adult','resolve','siege'],
++    lbNight:['adult','resolve','night'],
++    lbWife:['adult','normal','night'],
++    lbWine:['adult','normal','siege'],
++    farewell:['adult','normal','night'],
++  },
+   hodong:{
+     opening:['young','normal','village'],ep128x0:['young','normal','village'],ep128Promise:['young','resolve','night'],
+     ep128x1:['young','normal','night'],ep128x2:['young','resolve','siege'],ep128Other:['young','normal','village'],
+diff --git a/src/inquiry.js b/src/inquiry.js
+index b94b88bb99a6b8543325d2e5b525bac71937404c..fba1ab1ba99453339f25f81a7f39ae1dd45cae6d 100644
+--- a/src/inquiry.js
++++ b/src/inquiry.js
+@@ -1,3 +1,4 @@
++import { fifteenthInquiries } from '../data/history/group15.js';
+ import { fourteenthInquiries } from '../data/history/group14.js';
+ import { thirteenthInquiries } from '../data/history/group13.js';
+ import { twelfthInquiries } from '../data/history/group12.js';
+@@ -36,7 +37,7 @@ import { outcomes } from '../data/history/outcomes.js';
+ export const battleInquiries = {
+   ...fourthInquiries,
+   ...thirdInquiries,
+-  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...rajendraInquiry, ...theodoricInquiry, ...clovisInquiry, ...yusufInquiry, ...abdrahmanInquiry, ...suppiluliumaInquiry, ...samudraguptaInquiry, ...ezanaInquiry, ...henriIVInquiry, ...seleukosInquiry, ...kulteginInquiry, ...seventhInquiries, ...eighthInquiries, ...fourteenthInquiries, ...thirteenthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries };
++  ...secondInquiries, ...eastInquiries, ...hanInquiries, ...koreaInquiries, ...westInquiries, ...ismailInquiry, ...shershahInquiry, ...tuobataoInquiry, ...licunxuInquiry, ...rajendraInquiry, ...theodoricInquiry, ...clovisInquiry, ...yusufInquiry, ...abdrahmanInquiry, ...suppiluliumaInquiry, ...samudraguptaInquiry, ...ezanaInquiry, ...henriIVInquiry, ...seleukosInquiry, ...kulteginInquiry, ...seventhInquiries, ...eighthInquiries, ...fifteenthInquiries, ...fourteenthInquiries, ...thirteenthInquiries, ...twelfthInquiries, ...eleventhInquiries, ...tenthInquiries, ...ninthInquiries, ...sixthInquiries, ...fifthInquiries };
+ 
+ // 전투 직전의 연결 대화도 전투와 같은 단계 ID를 사용한다. 전투 뒤 장면임을 따로 확인한다.
+ export function inquiryFor(book, step, aftermath = false) {

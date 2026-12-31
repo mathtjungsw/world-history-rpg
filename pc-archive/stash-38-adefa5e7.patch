@@ -1,0 +1,410 @@
+diff --git a/data/chronicles.js b/data/chronicles.js
+index de264c96b8203dc7ec56921c5f9e9f69ec703272..5b31abac7836768177e158b283387b8ff6062f9e 100644
+--- a/data/chronicles.js
++++ b/data/chronicles.js
+@@ -1191,7 +1191,7 @@ export const chronicles = [
+     place: '나일강의 병영, 시리아 바닷가의 성들, 유프라테스강과 룸의 고원',
+     about: '은화 팔백 닢에 팔린 소년에서 몽골을 막은 술탄이 된 사람.',
+     side: 'bahri',
+-    note: '노예 시장에서 물려진 소년이 나일강 가의 병영에서 자라 만수라의 골목을 지키고, 세 해를 떠돌다 돌아와 아인잘루트에서 몽골을 막고, 왕을 죽이고 왕이 되어 바닷가의 성들을 하나씩 무너뜨리는 이야기. 몸소 싸우거나 이끈 싸움만 전투로 담았다. 마크리지의 술탄 역사와 주앵빌의 회고록, 티레의 성전기사가 남긴 연대기, 호워스와 레인풀의 역사를 바탕으로 했다. 깨뜨린 약속과 안티오키아의 약탈도 빼지 않고, 두 편의 책이 다르게 적은 일은 다르게 적혔다고 밝혔다.',
++    note: '노예 시장에서 물려진 소년이 나일강 가의 병영에서 자라 만수라의 골목을 지키고, 세 해를 떠돌다 돌아와 아인잘루트에서 몽골을 막고, 쿠투즈 암살에 가담해 술탄이 되고 바닷가의 성들을 하나씩 무너뜨리는 이야기. 몸소 싸우거나 이끈 싸움만 전투로 담았다. 마크리지의 술탄 역사와 주앵빌의 회고록, 티레의 성전기사가 남긴 연대기, 호워스와 레인풀의 역사를 바탕으로 했다. 깨뜨린 약속과 안티오키아의 약탈도 빼지 않고, 두 편의 책이 다르게 적은 일은 다르게 적혔다고 밝혔다.',
+     saveKey: 'yeoljeon-baibars',
+     steps: baibarsSteps,
+   },
+@@ -1244,7 +1244,7 @@ export const chronicles = [
+     era: '일본 전국 시대와 에도 시대', place: '오카자키, 하마마쓰, 세키가하라, 에도, 오사카',
+     about: '볼모로 집을 떠난 소년. 거듭 살아 돌아와 쇼군 자리를 아들에게 물려주었다.',
+     side: 'tokugawa',
+-    note: '적에게 쌀을 빼앗기지 않는 법, 진 싸움에서 살아 돌아오는 법, 마침내 손에 넣은 자리를 내주는 법. 세 번의 귀향을 따라 미카와에서 에도까지 간다.',
++    note: '적에게 쌀을 빼앗기지 않는 법, 진 싸움에서 살아 돌아오는 법, 마침내 손에 넣은 자리를 내주는 법. 데라베의 첫 출진에서 간토 이주까지 세 번의 귀향을 따라간다. 다카텐진의 마지막 출격과 이가 귀환은 기록을 읽고 완독 뒤 가상 전투로 되짚는다.',
+     saveKey: 'yeoljeon-ieyasu', steps: ieyasuSteps,
+   },
+   zhouyu, yeon, guiscard, sunce, basilII, shivaji, williamI, subutai, jangbogo, shaka,
+@@ -1780,7 +1780,7 @@ for (const book of chronicles) {
+     // 본편에서 분리한 경유 임무도 기존 지도와 구판 전투 저장의 복원 기준을 유지한다.
+     if (book.exercises?.length) installRoutes({...book,steps:book.exercises});
+     // 25~36묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
+-    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
++    if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
+     installFieldRevision(book);
+   }
+ }
+diff --git a/data/history/aftermath.js b/data/history/aftermath.js
+index 806eb28b747f04007bc6bad24986e03615e5486c..79269d4b0c9eb91b4f90a7c0c55b8f9d6b1eed75 100644
+--- a/data/history/aftermath.js
++++ b/data/history/aftermath.js
+@@ -1,3 +1,4 @@
++import { thirtyEighthAftermath } from './group38.js';
+ import { thirtySeventhAftermath } from './group37.js';
+ import { thirtySixthAftermath } from './group36.js';
+ import { thirtyFifthAftermath } from './group35.js';
+@@ -82,7 +83,7 @@ export const aftermath = {
+   ...twentyFifthAftermath,
+   ...twentySixthAftermath,
+   ...twentyEighthAftermath,
+-  ...twentyNinthAftermath,...thirtiethAftermath,...thirtyFirstAftermath,...thirtyThirdAftermath,...thirtyFourthAftermath,...thirtyFifthAftermath,...thirtySixthAftermath,...thirtySeventhAftermath,
++  ...twentyNinthAftermath,...thirtiethAftermath,...thirtyFirstAftermath,...thirtyThirdAftermath,...thirtyFourthAftermath,...thirtyFifthAftermath,...thirtySixthAftermath,...thirtySeventhAftermath,...thirtyEighthAftermath,
+   ...twentySeventhAftermath,
+ };
+ 
+diff --git a/data/history/events.js b/data/history/events.js
+index 2a1c0ce15fd47e73013005a582cda186863fd768..2b7b79e4d10eb2f3213a0c2afbaf6e485d9ed256 100644
+--- a/data/history/events.js
++++ b/data/history/events.js
+@@ -1,3 +1,4 @@
++import { thirtyEighthEvents } from './group38.js';
+ import { thirtySeventhEvents } from './group37.js';
+ import { thirtySixthEvents } from './group36.js';
+ import { thirtyFifthEvents } from './group35.js';
+@@ -106,7 +107,7 @@ for (const [key,site] of Object.entries(sites)) {
+ }
+ 
+ // 같은 사건의 종전 별칭을 살리고 상세 검토에서 확정한 시점·역할을 우선한다.
+-for (const [book,events] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents,...thirtyFirstEvents,...thirtyThirdEvents,...thirtyFourthEvents,...thirtyFifthEvents,...thirtySixthEvents,...thirtySeventhEvents})) {
++for (const [book,events] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents,...thirtyFirstEvents,...thirtyThirdEvents,...thirtyFourthEvents,...thirtyFifthEvents,...thirtySixthEvents,...thirtySeventhEvents,...thirtyEighthEvents})) {
+   historyEvents[book]={...historyEvents[book], ...events};
+ }
+ 
+diff --git a/data/history/inquiry-story.js b/data/history/inquiry-story.js
+index e2905e9cb399d68ea04dc2e5ec4d2f71f5a9b3c7..def4e86b891bbed34f7e85869d19299ce882b322 100644
+--- a/data/history/inquiry-story.js
++++ b/data/history/inquiry-story.js
+@@ -1,3 +1,4 @@
++import { thirtyEighthStories } from './group38.js';
+ import { thirtySeventhStories } from './group37.js';
+ import { thirtySixthStories } from './group36.js';
+ import { thirtyFifthStories } from './group35.js';
+@@ -184,6 +185,6 @@ export const storyInquiries = {
+   ...twentyFifthStories,
+   ...twentySixthStories,
+   ...twentyEighthStories,
+-  ...twentyNinthStories,...thirtiethStories,...thirtyFirstStories,...thirtyThirdStories,...thirtyFourthStories,...thirtyFifthStories,...thirtySixthStories,...thirtySeventhStories,
++  ...twentyNinthStories,...thirtiethStories,...thirtyFirstStories,...thirtyThirdStories,...thirtyFourthStories,...thirtyFifthStories,...thirtySixthStories,...thirtySeventhStories,...thirtyEighthStories,
+   ...twentySeventhStories,
+ };
+diff --git a/data/history/lives.js b/data/history/lives.js
+index e8a0c5e9ae4dc4cfb573566736e23369b5fef572..50f0b97c50b65964c584688418fd4e7c9fdf05ab 100644
+--- a/data/history/lives.js
++++ b/data/history/lives.js
+@@ -1,3 +1,4 @@
++import { thirtyEighthLives } from './group38.js';
+ import { thirtySeventhLives } from './group37.js';
+ import { thirtySixthLives } from './group36.js';
+ import { thirtyFifthLives } from './group35.js';
+@@ -182,6 +183,6 @@ export const lives = {
+   ...twentyFifthLives,
+   ...twentySixthLives,
+   ...twentyEighthLives,
+-  ...twentyNinthLives,...thirtiethLives,...thirtyFirstLives,...thirtyThirdLives,...thirtyFourthLives,...thirtyFifthLives,...thirtySixthLives,...thirtySeventhLives,
++  ...twentyNinthLives,...thirtiethLives,...thirtyFirstLives,...thirtyThirdLives,...thirtyFourthLives,...thirtyFifthLives,...thirtySixthLives,...thirtySeventhLives,...thirtyEighthLives,
+   ...twentySeventhLives,
+ };
+diff --git a/data/history/outcomes.js b/data/history/outcomes.js
+index b31a0c8129842c8f724b0d118dffc1290995d477..acf6c016411bd2ca7dff6b0339eea4c5a09214dd 100644
+--- a/data/history/outcomes.js
++++ b/data/history/outcomes.js
+@@ -1,3 +1,4 @@
++import { thirtyEighthOutcomes } from './group38.js';
+ import { thirtySeventhOutcomes } from './group37.js';
+ import { thirtySixthOutcomes } from './group36.js';
+ import { thirtyFifthOutcomes } from './group35.js';
+@@ -83,6 +84,6 @@ export const outcomes = {
+   ...twentyFifthOutcomes,
+   ...twentySixthOutcomes,
+   ...twentyEighthOutcomes,
+-  ...twentyNinthOutcomes,...thirtiethOutcomes,...thirtyFirstOutcomes,...thirtyThirdOutcomes,...thirtyFourthOutcomes,...thirtyFifthOutcomes,...thirtySixthOutcomes,...thirtySeventhOutcomes,
++  ...twentyNinthOutcomes,...thirtiethOutcomes,...thirtyFirstOutcomes,...thirtyThirdOutcomes,...thirtyFourthOutcomes,...thirtyFifthOutcomes,...thirtySixthOutcomes,...thirtySeventhOutcomes,...thirtyEighthOutcomes,
+   ...twentySeventhOutcomes,
+ };
+diff --git a/data/history/sites.js b/data/history/sites.js
+index 39ef80e5bb27f7877bba80fecc1bc7a2b5456e8c..4b602c6f4e6acf7e2971a79ba4c4391c41b4ca27 100644
+--- a/data/history/sites.js
++++ b/data/history/sites.js
+@@ -1,3 +1,4 @@
++import { thirtyEighthEvents } from './group38.js';
+ import { thirtySeventhEvents } from './group37.js';
+ import { thirtySixthEvents } from './group36.js';
+ import { thirtyFifthEvents } from './group35.js';
+@@ -2686,7 +2687,7 @@ const eighthSites={
+ export const sites = { ...murongkeSites, ...ghoridSites, ...sonnialiSites, ...svyatoslavSites, ...charlesboldSites, ...jagielloSites, ...askiaSites, ...jaumeSites, ...davitSites, ...aloomaSites, ...kaloyanSites, ...afonsoSites, ...ranjitSites, ...belaSites, ...dusanSites, ...ahmadshahSites, ...ottokarSites, ...group32Sites, ...twentySixthSites, ...twentyFifthSites, ...twentyFourthSites, ...twentyThirdSites, ...twentySecondSites, ...twentyFirstSites, ...twentiethSites, ...nineteenthSites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
+ 
+ // 시점 자료의 사건명과 옛 검색어를 함께 살린다. 역사 퀴즈의 답과 결말은 검색어에 넣지 않는다.
+-for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents,...thirtyFirstEvents,...thirtyThirdEvents,...thirtyFourthEvents,...thirtyFifthEvents,...thirtySixthEvents,...thirtySeventhEvents})){
++for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents,...thirtyFirstEvents,...thirtyThirdEvents,...thirtyFourthEvents,...thirtyFifthEvents,...thirtySixthEvents,...thirtySeventhEvents,...thirtyEighthEvents})){
+   for(const [step,history] of Object.entries(entries)){
+     const key=book+'/'+step, prior=sites[key];
+     if(!prior)sites[key]={name:history[2],aliases:[]};
+diff --git a/data/history/staging.js b/data/history/staging.js
+index 6087fbeb87c9caa724d808511dd3336842e947e7..536349e1dd2d7123e1b793df2d7375ec0b38d39e 100644
+--- a/data/history/staging.js
++++ b/data/history/staging.js
+@@ -1,3 +1,4 @@
++import { thirtyEighthEvents } from './group38.js';
+ import { thirtySeventhEvents } from './group37.js';
+ import { thirtySixthEvents } from './group36.js';
+ import { thirtyFifthEvents } from './group35.js';
+@@ -2975,8 +2976,8 @@ const staging = {
+ };
+ 
+ // 실제 생년과 해당 사건의 연도를 함께 아는 장면에서만 연령대별 초상을 고른다.
+-const birthYears={surena:-82,abumuslim:718,krishnadevaraya:1471,itzcoatl:1380,charles5:1500,guoziyi:697,liyuanhao:1003,aguda:1068,yangsu:544,xiuge:943,baiqi:-326,nurhaci:1559,huoqubing:-140,qijiguang:1528,liuyu:363,jayavarman:1125,shapur:206,yuefei:1103,suvorov:1730,charlemagne:742,zhuyuanzhang:1328,sundiata:1217,pachacuti:1418,ashurbanipal:-685,timur:1336,tranhungdao:1228,babur:1483,hashiba:1537,nelson:1758,eulji:562,ganggamchan:948,bolivar:1783,suleiman:1494,belisarius:500,hanxin:-231,gwanggaeto:374,gimyusin:595,gyebaek:615,scipio:-236,gyeonhwon:867,vercingetorix:-82,guanyu:162,zhugeliang:181,nobunaga:1534,washington:1732,liubei:161,wellington:1769,richard:1157};
+-for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents,...thirtyFirstEvents,...thirtyThirdEvents,...thirtyFourthEvents,...thirtyFifthEvents,...thirtySixthEvents,...thirtySeventhEvents})){
++const birthYears={baibars:1228,gustav:1594,sobieski:1629,bayinnaung:1516,ieyasu:1543,surena:-82,abumuslim:718,krishnadevaraya:1471,itzcoatl:1380,charles5:1500,guoziyi:697,liyuanhao:1003,aguda:1068,yangsu:544,xiuge:943,baiqi:-326,nurhaci:1559,huoqubing:-140,qijiguang:1528,liuyu:363,jayavarman:1125,shapur:206,yuefei:1103,suvorov:1730,charlemagne:742,zhuyuanzhang:1328,sundiata:1217,pachacuti:1418,ashurbanipal:-685,timur:1336,tranhungdao:1228,babur:1483,hashiba:1537,nelson:1758,eulji:562,ganggamchan:948,bolivar:1783,suleiman:1494,belisarius:500,hanxin:-231,gwanggaeto:374,gimyusin:595,gyebaek:615,scipio:-236,gyeonhwon:867,vercingetorix:-82,guanyu:162,zhugeliang:181,nobunaga:1534,washington:1732,liubei:161,wellington:1769,richard:1157};
++for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents,...thirtyFirstEvents,...thirtyThirdEvents,...thirtyFourthEvents,...thirtyFifthEvents,...thirtySixthEvents,...thirtySeventhEvents,...thirtyEighthEvents})){
+   const poses=staging[book]??={};
+   for(const [id,[year]] of Object.entries(entries)){
+     if(!year)continue;
+diff --git a/data/people.js b/data/people.js
+index 10e2c0daedcbbd7a83d34e47a3045cabeb0ec3ea..77323f8ff3711224064714c451cc96b8a9e231ea 100644
+--- a/data/people.js
++++ b/data/people.js
+@@ -698,7 +698,7 @@ export const people = {
+     ...['oyaS', 'otaSakon'].map((id) => from(id, 'ikko')),
+     ...['akutaA', 'kumaiE'].map((id) => from(id, 'shimazu')),
+     ...['matsudaY', 'mamiyaY', 'otaU', 'hirosawaS'].map((id) => from(id, 'hojo')),
+-    ...['honda','ieyasu','hidetada','masazumi'].map((id) => from(id, 'tokugawa')),
++    ...['honda','ieyasu','hidetada','masazumi','ishikawaK'].map((id) => from(id, 'tokugawa')),
+     // 넬슨 편
+     ...['nelson', 'despardE', 'polsonJ', 'dancerT', 'lawrieJ', 'mounseyJ', 'hintonM', 'dixonC', 'kingJ', 'cunninghamC', 'andrewsG', 'hosteW', 'nisbetJ', 'jeffersonM', 'villettesW', 'duncanJ', 'stuartC', 'hallowellB', 'serocoldW', 'paoliP', 'fremantleT', 'cockburnG', 'hardyT', 'culverhouseJ', 'prestonDA', 'collingwoodC', 'troubridgeT', 'saumarezJ', 'berryE', 'millerR', 'fearneyW', 'piersonC', 'sykesJ', 'bowenR', 'thompsonTB', 'hoodSam', 'foleyT', 'louisT', 'ballA', 'peardS', 'parkerET', 'riouE', 'gravesR', 'blighW', 'stewartCol', 'murrayNav', 'goreJ', 'fyersW', 'somervilleP', 'cotgraveI', 'harveyE', 'blackwoodH', 'adairC', 'pascoJ', 'beattyW', 'scottA', 'pellewI', 'yuleJ', 'pollardJ'].map((id) => from(id, 'britain')),
+     ...['bartoloCaptain', 'ayssaJ', 'stuartJac', 'cordovaJ', 'geraldinoT', 'winthuysenF', 'tyrasonM', 'moleCaptain', 'gutierrezA', 'cisnerosB'].map((id) => from(id, 'spain')),
+diff --git a/src/art/portraits.js b/src/art/portraits.js
+index 22de5e01340a57472eacfeb81c709cdf60839700..e96de142396403ebd8c3428e5bc70dcf6f0a228c 100644
+--- a/src/art/portraits.js
++++ b/src/art/portraits.js
+@@ -14,7 +14,7 @@ import { JOSEON } from './portraits-joseon.js';
+ import { MONGOL } from './portraits-mongol.js';
+ import { ROME } from './portraits-rome.js';
+ import { JEANNE } from './portraits-jeanne.js';
+-import { NOBUNAGA } from './portraits-nobunaga.js';
++import { NOBUNAGA, k as fieldKabuto, lace as lacedArmor, chon as topHair, kamishimo as formalDress } from './portraits-nobunaga.js';
+ import { WANGGEON, brush } from './portraits-wanggeon.js';
+ import { WASHINGTON } from './portraits-washington.js';
+ import { WELLINGTON } from './portraits-wellington.js';
+@@ -48,8 +48,9 @@ import { SUNDIATA } from './portraits-sundiata.js';
+ import { PACHACUTI, bob as looseHair } from './portraits-pachacuti.js';
+ import { ITZCOATL } from './portraits-itzcoatl.js';
+ import { BAIBARS } from './portraits-baibars.js';
+-import { GUSTAV } from './portraits-gustav.js';
++import { GUSTAV, lobster as potHelm, doublet as officerCoat, cap as fieldCap, steel as breastplate, baton as staff, rapier } from './portraits-gustav.js';
+ import { SOBIESKI } from './portraits-sobieski.js';
++import { jacket as fieldJacket, topknot as monKnot, wrapped as monCap, leafBook as leafPages, ankus as hookBN, paddle as oarBN } from './portraits-jayavarman.js';
+ import { BAYINNAUNG } from './portraits-bayinnaung.js';
+ import { ISMAIL } from './portraits-ismail.js';
+ import { SHERSHAH } from './portraits-shershah.js';
+@@ -987,12 +988,35 @@ const originalFaces={
+ function reliefGear(book,name,i){
+   const base={baiqi:INK.qinguo,nurhaci:INK.manju,huoqubing:INK.han,qijiguang:INK.daming,liuyu:INK.beifu,
+     guoziyi:INK.tang,yangsu:INK.sui,liyuanhao:INK.tangut,xiuge:INK.khitan,aguda:INK.wanyan,
+-    surena:INK.parthia,abumuslim:INK.abbasid,krishnadevaraya:INK.vijaya,itzcoatl:INK.mexica,charles5:INK.kaiser}[book];
++    surena:INK.parthia,abumuslim:INK.abbasid,krishnadevaraya:INK.vijaya,itzcoatl:INK.mexica,charles5:INK.kaiser,
++    baibars:INK.bahri,gustav:INK.vasa,sobieski:INK.rzecz,bayinnaung:INK.taungoo,ieyasu:INK.tokugawa}[book];
+   const cloth=[base,INK.night,INK.leather,INK.jujube,INK.water][i%5];
+   const trim=[INK.bronze,INK.silver,INK.rome][i%3];
+   const steel=i%2?INK.iron:INK.steel;
+   const mounted=/기병|기마|기수/.test(name);
+   const advisor=/참모|서기|군정관|막료|서리|사신/.test(name);
++  if(book==='baibars'){
++    const civil=advisor||/의관|담당관/.test(name);
++    return {wear:civil?reliefCaftan(cloth,trim):lamellae(steel,base),
++      hat:civil?reliefTurban({cloth,peak:base}):spangen({metal:steel,band:cloth}),
++      over:/의관/.test(name)?herbs:civil?scroll:mounted?reins:portraitBow};
++  }
++  if(book==='gustav'||book==='sobieski'){
++    const civil=advisor||/의관|군목/.test(name);
++    return {skin:i%2?INK.pale:INK.skin,wear:civil?officerCoat(cloth,trim):breastplate(steel,base),
++      hat:civil||i%4===0?fieldCap(cloth):potHelm(steel,trim,mounted?cloth:null),
++      over:/의관/.test(name)?herbs:civil?scroll:mounted?reins:i%2?staff:rapier};
++  }
++  if(book==='bayinnaung'){
++    if(/포르투갈|용병/.test(name))return {wear:breastplate(steel,base),hat:reliefMorion(steel,cloth),over:rapier};
++    return {skin:i%3?INK.tan:INK.umber,wear:advisor?fieldJacket(base,trim):reliefQuilt(cloth,trim),
++      hat:i%2?monKnot(INK.hair,trim):monCap(cloth,trim),
++      over:advisor?leafPages:/코끼리/.test(name)?hookBN:/수군|물길/.test(name)?oarBN:longSword};
++  }
++  if(book==='ieyasu'){
++    return {skin:INK.skin,wear:advisor?formalDress(base):lacedArmor(steel),
++      hat:advisor?p=>topHair(p):fieldKabuto(steel,undefined,cloth),over:advisor?campaignMap:mounted?reins:longSword};
++  }
+   if(book==='surena'){
+     const guide=/길잡이|전령/.test(name);
+     return {wear:guide?reliefCaftan(cloth,trim):lamellae(steel,base),
+@@ -1084,7 +1108,7 @@ for (const {id,book,side,name} of relief) {
+   const face={frame:[18+i%5,72+i%4,10+i%6],open:3+i%3,brow:.35+(i%9)*.1,nose:10+i%5};
+   const scholar = name.endsWith('참모') || id==='ashurbanipalRelief_adadShum';
+   const metal = side === 'pompey' ? INK.bronze : INK.steel;
+-  if(['baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda','surena','abumuslim','krishnadevaraya','itzcoatl','charles5'].includes(book)){
++  if(['baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','yangsu','liyuanhao','xiuge','aguda','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu'].includes(book)){
+     ALL[id]=campaignPerson({...face,skin:[INK.tan,INK.skin,INK.pale][i%3],thick:2+i%3,
+       mouth:i%4===1?'smile':'calm',lip:1+i%5,chin:i%3===1?4+i%7:null,beard:i%3===2?3+i%6:null,
+       ...reliefGear(book,name,i)});
+diff --git a/src/inquiry.js b/src/inquiry.js
+index d5c1d96557943624a0e07626f2d37960d106febc..4fcd7ba79baa164a54fc519d4bd98d8c1e5722a8 100644
+--- a/src/inquiry.js
++++ b/src/inquiry.js
+@@ -1,3 +1,4 @@
++import { thirtyEighthInquiries } from '../data/history/group38.js';
+ import { thirtySeventhInquiries } from '../data/history/group37.js';
+ import { thirtySixthInquiries } from '../data/history/group36.js';
+ import { thirtyFifthInquiries } from '../data/history/group35.js';
+@@ -82,7 +83,7 @@ export const battleInquiries = {
+   ...twentyFifthInquiries,
+   ...twentySixthInquiries,
+   ...twentyEighthInquiries,
+-  ...twentyNinthInquiries,...thirtiethInquiries,...thirtyFirstInquiries,...thirtyThirdInquiries,...thirtyFourthInquiries,...thirtyFifthInquiries,...thirtySixthInquiries,...thirtySeventhInquiries,
++  ...twentyNinthInquiries,...thirtiethInquiries,...thirtyFirstInquiries,...thirtyThirdInquiries,...thirtyFourthInquiries,...thirtyFifthInquiries,...thirtySixthInquiries,...thirtySeventhInquiries,...thirtyEighthInquiries,
+   ...twentySeventhInquiries,
+ };
+ 
+diff --git a/src/render/equipment.js b/src/render/equipment.js
+index f293e6d45a57c80be28b15749588b54c7e73f001..5641dac461f0804d6ac870ce133a6e2618fa01f5 100644
+--- a/src/render/equipment.js
++++ b/src/render/equipment.js
+@@ -3,6 +3,7 @@ import { portugueseGunners, foreignColumns } from '../../data/campaigns/group9-a
+ import { kits } from '../../docs/c9/kits.js';
+ 
+ const campaigns = {
++  baibars:'frontier', bayinnaung:'frontier', ieyasu:'frontier', gustav:'frontier', sobieski:'frontier',
+   surena:'frontier', abumuslim:'frontier', krishnadevaraya:'frontier', charles5:'frontier',
+   guoziyi:'frontier', liyuanhao:'frontier', aguda:'frontier', yangsu:'frontier', xiuge:'frontier',
+   baiqi:'frontier', nurhaci:'frontier', huoqubing:'frontier', qijiguang:'frontier', liuyu:'frontier',
+@@ -100,6 +101,7 @@ function tradition(book,step,unit,own) {
+ function arm(book,step,u,group,own,hero) {
+   const {type,officer,side}=u;
+   if(u.afloat){
++    if(book==='bayinnaung')return type==='strategist'?'commandShip':type==='healer'?'aidShip':type==='nuseon'?'warship':'cutter';
+     if(book==='nelson')return type==='strategist'?'commandShip':type==='healer'?'aidShip':type;
+     // 한수 범람 때 방덕은 작은 배를 탔다. 적의 선박 분류와 능력치는 저장 그대로 유지한다.
+     // 『삼국지』 권18 방덕전 https://zh.wikisource.org/wiki/三國志/卷18
+@@ -135,6 +137,17 @@ function arm(book,step,u,group,own,hero) {
+     return null;
+   }
+   if(side==='herd')return 'wild';
++  // 38묶음. 주인공은 C9 고유 도트의 손무기에 맞추고, 포병으로 저장한 중세 공성대는 투석기로 그린다.
++  // 마크리지 『맘루크 술탄들의 역사』 https://archive.org/details/histoiredessulta01maqr
++  if(book==='baibars' && type==='cannon')return 'catapult';
++  if((book==='baibars'||book==='gustav') && type==='archer' && /석궁/.test(u.name))return 'cross';
++  if((book==='baibars'||book==='gustav') && officer===book)return 'sword';
++  if(book==='sobieski' && (officer===book||type==='cavalry' && /창기병/.test(u.name)))return 'lance';
++  if(book==='bayinnaung' && type==='elephant')return 'elephant';
++  if(book==='ieyasu' && type==='spear' && /장창/.test(u.name))return 'pike';
++  // 도지 『구스타브 아돌프』 https://archive.org/details/gustavusadolphus00dodg
++  if(book==='gustav' && type==='spear')return 'pike';
++  if((book==='gustav'||book==='sobieski') && type==='cavalry')return 'sabre';
+   // 플루타르코스 『크라수스』 24~25. 궁병으로 등록한 로마 투창병과 활을 쓰는 궁수를 구분한다.
+   if(book==='surena' && officer==='lightRoman')return 'javelin';
+   // 누니스의 라이추르 기록. 대포와 별도로 큰 돌을 던진 TRABUCOS가 있다.
+@@ -303,6 +316,22 @@ export function equipment(campaign,step,u,own){
+   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
+   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
+   const label=victory?'기함 빅토리호 · 전열함':
++    book==='baibars' && weapon==='catapult' ? '성벽에 돌을 던지는 투석기' :
++    book==='baibars' && u.officer===book ? '바이바르스의 기마검' :
++    book==='baibars' && weapon==='cross' ? '석궁과 짧은 화살' :
++    book==='bayinnaung' && weapon==='warship' ? '대포를 실은 큰 배' :
++    book==='bayinnaung' && weapon==='elephant' ? '전투 코끼리와 코끼리꾼' :
++    book==='bayinnaung' && weapon==='musket' ? '화승을 쓰는 총' :
++    book==='ieyasu' && weapon==='musket' ? '철포대의 화승총' :
++    book==='ieyasu' && weapon==='pike' ? '아시가루의 장창' :
++    book==='ieyasu' && u.officer===book ? '이에야스의 검' :
++    book==='gustav' && u.officer===book ? '국왕의 기마검' :
++    book==='gustav' && weapon==='pike' ? '대열을 지키는 장창' :
++    book==='gustav' && weapon==='musket' ? '총병의 머스킷' :
++    book==='gustav' && weapon==='fieldGun' ? '포대의 대포' :
++    book==='sobieski' && weapon==='lance' ? '폴란드 기병의 긴 창' :
++    book==='sobieski' && weapon==='bow' && nation==='krym' ? '크림 타타르 기병의 활' :
++    book==='sobieski' && weapon==='musket' ? '보병과 용기병의 장총' :
+     book==='surena' && weapon==='bow' && u.type==='horsearcher' ? '파르티아 궁기병의 활' :
+     book==='surena' && weapon==='horse' && own ? '파르티아 중기병의 긴 창' :
+     book==='surena' && weapon==='javelin' ? '로마 경보병의 투창' :
+@@ -399,7 +428,7 @@ export function equipment(campaign,step,u,own){
+     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
+   // 호표기 돌격과 랑가로스의 투창은 전용 병종이 정한 효과를 살린다.
+   const effect=(book==='caocao'||book==='liubei'||book==='guanyu') && u.corps==='tiger' ? 'rush' :
+-    (book==='krishnadevaraya'||book==='charles5') && weapon==='fieldGun' ? 'cannon' :
++    ['krishnadevaraya','charles5','bayinnaung','gustav','sobieski'].includes(book) && weapon==='fieldGun' ? 'cannon' :
+     book==='guanyu' && u.officer==='guanyu' && weapon==='horse' ? 'slash' :
+     book==='alexander' && u.corps==='javelin' ? 'thrust' : effects[weapon];
+   return {book,group,weapon,nation,napoleonic,label,effect,
+diff --git a/src/render/period.js b/src/render/period.js
+index 7f93d3e67e192a9e536f2740235ad0100c9b4879..3f4b735ee4b08b455e1f156cc40c02869764844d 100644
+--- a/src/render/period.js
++++ b/src/render/period.js
+@@ -73,6 +73,11 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
+       kit.chapter==='ep135x1'?'heukchi':book);
+   // 구판 진영은 저장에 남는다. 전투별로 상대 지역에 가까운 복식 표본을 고른다.
+   const opponent=!ally && group==='frontier' && (
++    book==='baibars' ? (side==='ilkhan'?'genghis':side==='cairo'?'baibars':'richard') :
++    book==='bayinnaung' ? (side==='ayutthaya'?'naresuan':'bayinnaung') :
++    book==='ieyasu' ? ({oda:'nobunaga',toyotomi:'hashiba',takeda:'shingen'}[side]??'ieyasu') :
++    book==='gustav' ? (side==='rzecz'?'sobieski':side==='tercio'?'charles5':'gustav') :
++    book==='sobieski' ? (side==='vasa'?'gustav':side==='krym'?'uzunAq':'sobieski') :
+     book==='surena' ? (side==='rome'?'caesar':'surena') :
+     book==='abumuslim' ? (side==='sogd'?'abumuslim':'khalid') :
+     book==='krishnadevaraya' ? (side==='bijapur'?'babur':'krishnadevaraya') :
+@@ -311,6 +316,35 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
+   if(key==='nelson')hat=general?'tricorne':'brim';
+   if(key==='washington' && side==='hessian')hat='brim';
+   if(key==='guanyiwu')dress='bronze';
++  // 38묶음. 갑옷과 쓰개는 지역과 병종을 나타내는 표본이며 개인 유물의 복원은 아니다.
++  if(book==='baibars'){
++    const horse=r.type==='cavalry';
++    dress=horse?'mail':'quilt';hat=ally||side==='cairo'?'wrap':horse?'visor':'brim';
++    if(side==='ilkhan'){dress=horse?'scale':'leather';hat=horse?'cone':'cap';}
++    if(weapon==='catapult'){dress='cloth';hat=ally?'wrap':'cap';}
++  }
++  if(book==='bayinnaung'){
++    dress=r.type==='elephant'||r.type==='cavalry'?'quilt':'cloth';
++    hat=ally?'band':side==='ayutthaya'?'cone':'cap';
++    if(weapon==='musket'||weapon==='fieldGun')hat=ally?'brim':'band';
++  }
++  if(book==='ieyasu'){
++    dress=general||r.type==='cavalry'||r.type==='spear'?'scale':'quilt';
++    hat=general||r.type==='cavalry'?'cone':'brim';
++    if(side==='ikko'||side==='bandit'){dress='cloth';hat=side==='ikko'?'wrap':'band';}
++  }
++  if(book==='gustav'){
++    dress=r.type==='spear'||r.type==='cavalry'?'plate':'cloth';
++    hat=ally?'brim':r.type==='cavalry'?'visor':'cap';
++    if(side==='rzecz'||side==='muscovy'){dress=r.type==='cavalry'?'mail':'cloth';hat=r.type==='cavalry'?'cone':'cap';}
++    if(r.type==='horsearcher'){dress='leather';hat='cap';}
++  }
++  if(book==='sobieski'){
++    dress=r.type==='cavalry'?'plate':'cloth';hat=r.type==='cavalry'?'cone':'cap';
++    if(side==='vasa')hat='brim';
++    if(side==='krym'||side==='kozak'){dress=r.type==='cavalry'?'mail':'cloth';hat='cap';}
++    if(side==='osman'){dress=r.type==='cavalry'?'mail':'cloth';hat='wrap';}
++  }
+   // 기병의 갑옷과 궁기병을 나눈다. https://www.iranicaonline.org/articles/asb-pre-islamic-iran/
+   if(book==='surena'){
+     const heavy=r.type==='cavalry';
+diff --git a/tests/foe-dress.test.js b/tests/foe-dress.test.js
+index fca46e504a0267cd7c5d997dbe653589254993e7..5a0f943b29bd38ac4746a61f69adf934323d19a3 100644
+--- a/tests/foe-dress.test.js
++++ b/tests/foe-dress.test.js
+@@ -29,6 +29,26 @@ test('아홉 편과 하이메 1세 편, 다비트 4세 편의 모든 전투에
+   }
+ });
+ 
++test('38묶음은 맘루크와 기사단, 동남아 전투 코끼리, 일본 철포대, 스웨덴과 폴란드 전선의 차림을 구별한다',()=>{
++  function look(book,side,type,own=false){
++    const kit=equipment(book,'',{side,type},own);
++    return clothing(book,side,{type,id:type},own,false,kit);
++  }
++  assert.equal(look('baibars','bahri','cavalry',true).hat,'wrap');
++  assert.equal(look('baibars','templar','cavalry').hat,'visor');
++  assert.equal(look('baibars','ilkhan','horsearcher').dress,'leather');
++  assert.equal(look('bayinnaung','taungoo','elephant',true).hat,'band');
++  assert.equal(look('bayinnaung','ayutthaya','elephant').hat,'cone');
++  assert.equal(look('ieyasu','tokugawa','cavalry',true).dress,'scale');
++  assert.equal(look('ieyasu','oda','musket').hat,'brim');
++  assert.equal(look('ieyasu','ikko','infantry').hat,'wrap');
++  assert.equal(look('gustav','vasa','musket',true).dress,'cloth');
++  assert.equal(look('gustav','tercio','cavalry').dress,'plate');
++  assert.equal(look('sobieski','rzecz','cavalry',true).dress,'plate');
++  assert.equal(look('sobieski','osman','cavalry').hat,'wrap');
++  assert.equal(look('sobieski','vasa','musket').hat,'brim');
++});
++
+ test('37묶음은 철갑기병과 궁기병, 호라산군과 시리아군, 데칸과 북아프리카의 차림을 구별한다',()=>{
+   function look(book,side,type,own,step=''){
+     const kit=equipment(book,step,{side,type},own);
