@@ -8,6 +8,7 @@ import { pathTo, reachable } from './movement.js';
 import { getUnit, inBattle, terrainAt } from './state.js';
 import { enhancedAuto, formationOf, replenish } from './strategy.js';
 import { applyCare, care } from './medicine.js';
+import { AUTO_COVER_TURN, canGuard } from './cover.js';
 
 // 상태를 바꾸는 행동이다. 한 유닛은 한 턴에 이동 한 번과 행동 한 번을 한다.
 // 규칙에 어긋난 행동은 상태를 바꾸기 전에 오류를 낸다.
@@ -132,6 +133,8 @@ function learn(state, unit, target, kind) {
 export function wait(state, id) {
   const unit = ready(state, id);
   if (unit.type === 'shield' && !unit.afloat) unit.braced = true;
+  if (canGuard(unit) && unit.side === state.sides[0] &&
+      (unit.direct || (state.autoCover && state.turn >= AUTO_COVER_TURN))) unit.guarding = true;
   finish(state, unit);
 }
 
@@ -156,6 +159,7 @@ export function endTurn(state) {
   const healed = [];
   if (state.result) return healed;
   for (const unit of state.units) {
+    if (unit.side === state.side && unit.guarding) unit.guarding = false;
     if (unit.side !== state.side || !inBattle(unit)) continue;
     if (unit.braced) delete unit.braced;
     if (unit.warded) delete unit.warded;

@@ -1,6 +1,6 @@
 # 세계사 열전
 
-**병종 밸런스 B4** · [전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
+**병종 밸런스 B5** · [보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
 
 새 전투에서 육상 책략가의 화계와 추가 책략을 사용해 보세요. 진행 중이던 전투는 이전 규칙을 유지합니다. [밸런스 검사 결과](docs/balance/b2.md)
 
@@ -405,6 +405,13 @@
 - 이존욱 편 ‘마주 본 흙산’은 진주성 남문이 두 칸이다. 문지기를 쓰러뜨려야 함께 열린다. 진행 중이던 전투는 원래 지도에서 마치며, 직전 버전의 전투에서 패배한 뒤 다시 출전하면 새 지도에서 이어진다.
 - [조정 내역과 검증](docs/balance/b4.md) · [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/)
 
+## B5 보병 엄호와 창병·기병의 공격 예고
+
+- 직접 지휘할 때 육상 보병 장수를 아군 옆에 세우고 **엄호 대기**를 누른다. 다음 아군 차례까지 상하좌우 한 칸의 지상 아군이 일반 공격과 반격으로 받는 피해가 10% 줄어든다. 이동해서 범위를 벗어나거나 보병이 혼란·퇴각하면 보호받지 못한다. 철벽·방패 방어는 더 강한 30%만 적용한다.
+- 전황에서 **보병 자동 엄호**를 켜면 자동 지휘에서 5턴부터 보병이 대기를 선택할 때 발동한다. 직접 지휘의 엄호 대기는 1턴부터 쓸 수 있다. 앞서 시작한 전투의 보병은 재도전하거나 새로 출전할 때부터 쓴다.
+- 40레벨 창병을 직접 지휘하면 공격 예고에서 관통 피해를 확인할 수 있다. 바로 뒤 적 한 부대의 방어력·지형을 따로 적용해 위력 30%로 계산한다. 기병은 공격한 자리까지 움직여 일반 공격할 수 있는 적 창병과 보병 수를 확인하고 공격을 취소할 수 있다. 실제 적의 움직임은 이후 행동에 따라 달라진다.
+- [실험 결과와 적용 범위](docs/balance/b5.md) · [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/)
+
 ## 30레벨 고유 기술
 
 [전체 기술 배정표와 새 열전 등록 방법](docs/skills.md)
@@ -421,7 +428,7 @@
 | 제갈량 | 팔진도 | 3칸 안의 적과 상하좌우 적의 다음 이동을 막는다. 아군 육상 책략가로 사용하면 중심 적은 현재 아군 차례에 반격하지 못한다. 다음 차례 공격과 책략은 쓸 수 있다. |
 | 이순신 | 학익진 | 해전에서 함선 사거리 안 적선을 포격한다. 인접한 적선은 위·오른쪽·아래·왼쪽 순서로 최대 2척에 각각 30% 피해를 준다. |
 
-전황의 **고유 기술 자동 사용·책략가 자동 강화·치료사 구조 우선·양측 특수 병종 전술**은 각각 처음에는 꺼져 있다. 켜거나 끄면 같은 브라우저에서 재도전·이어하기·다음 전투·다른 열전에도 유지된다. 해당 병종이 없어 항목이 보이지 않아도 설정은 남는다. 구형 전투에서 켜 둔 선택은 아직 공통 설정이 없는 항목만 반영한다. 기술 사용 횟수와 효과는 전투마다 따로 계산한다.
+전황의 **고유 기술 자동 사용·책략가 자동 강화·치료사 구조 우선·보병 자동 엄호·양측 특수 병종 전술**은 각각 처음에는 꺼져 있다. 켜거나 끄면 같은 브라우저에서 재도전·이어하기·다음 전투·다른 열전에도 유지된다. 해당 병종이 없어 항목이 보이지 않아도 설정은 남는다. 구형 전투에서 켜 둔 선택은 아직 공통 설정이 없는 항목만 반영한다. 기술 사용 횟수와 효과는 전투마다 따로 계산한다.
 
 전황에서 ‘고유 기술 자동 사용’을 켜면 자동 지휘 중 현재 위치에서 적 두 부대 이상을 맞힐 때 사용한다. 적의 고유 기술은 먼저 지도와 전황에 예고한다. 조준당한 주 대상이 해당 칸을 벗어나면 예고한 공격이 취소된다.
 

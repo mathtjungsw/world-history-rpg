@@ -90,7 +90,7 @@ function measure(id, mode, level) {
   const group = {rows:[ground.repeat(3),ground.repeat(3)],
     units:[unit, foe, {...foe,id:'behind',x:2}, {...foe,id:'flank',y:1}]};
   const extra = forecastAttack(group, unit.id, foe.id).extra.map(hit => hit.damage);
-  const resting = {side:unit.side, units:[{...unit},foe], rows:[ground.repeat(2)], pickups:[], win:[], lose:[]};
+  const resting = {side:unit.side, sides:[unit.side,foe.side], units:[{...unit},foe], rows:[ground.repeat(2)], pickups:[], win:[], lose:[]};
   wait(resting, unit.id);
   const afterWait = forecastAttack(resting, foe.id, unit.id).damage;
   return {

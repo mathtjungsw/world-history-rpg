@@ -3,6 +3,26 @@ import { canStrike, extent } from './discipline.js';
 import { passageAt, passageText } from './siege.js';
 import { wallAt, inBattle, terrainAt, terrainName } from './state.js';
 
+const attackStops = (state,u) => u.ai === 'guard' ? [{ x:u.x, y:u.y, stop:true }] : reachable(state,u.id).values();
+
+// 기병이 공격을 마친 배치에서, 이 칸을 공격할 수 있는 적만 한 부대씩 센다.
+// 퇴각한 수문장을 제외하면 이동 판정에서도 그 문이 열린다. 실제 행동 순서는 예측하지 않는다.
+export function cavalryThreats(state, unit, target, result) {
+  const counts = { spear:0, infantry:0 };
+  if (unit.type !== 'cavalry' || unit.afloat || !result.attackerLeft) return counts;
+  const after = result.defenderLeft ? state : { ...state, units:state.units.filter(u => u.id !== target.id) };
+  for (const foe of after.units) {
+    if (foe.side === unit.side || !inBattle(foe) || foe.confused || foe.afloat || !Object.hasOwn(counts,foe.type)) continue;
+    for (const at of attackStops(after,foe)) {
+      if (at.stop && canStrike(foe,unit,at)) {
+        counts[foe.type]++;
+        break;
+      }
+    }
+  }
+  return counts;
+}
+
 // 현재 배치에서 한 적이 움직인 뒤 일반 공격할 수 있는 칸의 합집합.
 // 다른 적의 선행 이동, 턴 이벤트, 책략과 반격은 예측하지 않는다.
 export function dangerCells(state, player) {
@@ -12,8 +32,7 @@ export function dangerCells(state, player) {
   for (const u of state.units) {
     if (!inBattle(u) || u.side === player || u.confused) continue;
     const range = extent(u);
-    const stops = u.ai === 'guard' ? [{ x: u.x, y: u.y, stop: true }] : reachable(state, u.id).values();
-    for (const from of stops) {
+    for (const from of attackStops(state,u)) {
       if (!from.stop) continue;
       for (let dy = -range; dy <= range; dy++) {
         const y = from.y + dy;

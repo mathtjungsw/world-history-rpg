@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1523">
+<title>보병의 엄호로 기병을 지키는 법 · 세계사 열전 B5</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1523;color:#e7edf5;font:16px/1.58 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;color-scheme:dark}
+main{max-width:922px;margin:auto;padding:18px clamp(12px,4vw,32px) 48px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,small{font-size:.88rem;color:#bdcadb}
+a{color:#83e2db;text-underline-offset:.2em}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(1.45rem,5vw,2rem);margin-top:20px}
+h2{font-size:1.18rem}
+strong,h2,header span{color:#ffda96}
+p{margin:8px 0 16px}
+section{margin:20px 0;padding:16px 0;border-block:1px solid #3b4a62}
+nav{justify-content:flex-start}
+button{font:inherit;font-weight:600;padding:10px 16px;flex:1;border:1px solid #4d657d;color:#cfdfec;background:#172338;border-radius:9px;cursor:pointer;min-height:46px}
+button[aria-pressed=true]{color:#15202e;background:#efce90;border-color:#ffde9d}
+button:focus-visible{outline:3px solid #75f7e3;outline-offset:3px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+figure{max-width:390px;width:100%;margin-inline:auto}
+img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:8px;border:1px solid #445675}
+figcaption{min-height:3.6em;margin:5px 0;font-size:.95rem}
+.switch{display:flex;gap:8px;margin:10px 0}
+small{display:block}
+footer{border-top:1px solid #3b4a62;margin-top:24px;padding-top:12px}
+@media(max-width:715px){.gallery{grid-template-columns:100%}figure{scroll-margin-top:8px}figcaption{min-height:3.5em}}
+</style>
+</head>
+<body>
+<main>
+  <header><span>세계사 열전 · B5</span><a href="../../../">게임 열기 ↗</a></header>
+  <h1>보병의 엄호로 기병을 지키는 법</h1>
+  <p>먼저 보병을 기병 옆에 두고 <strong>엄호 대기</strong>를 누르세요. 기병의 공격을 확정하기 전, 반격으로 잃을 병력과 그 자리까지 올 수 있는 적을 확인하세요.</p>
+  <nav aria-label="병종으로 이동"><a href="#infantry">보병 엄호</a><a href="#cavalry">기병 위험 예고</a><a href="#spear">창병 관통</a></nav>
+  <div class="gallery">
+    <figure id="infantry">
+      <h2>보병 · 니카노르</h2>
+      <div class="switch" role="group" aria-label="보병 · 니카노르 전후 비교">
+        <button aria-pressed="false" data-frame="before" data-caption="대기하면 니카노르의 행동이 끝납니다.">이전</button>
+        <button aria-pressed="true" data-frame="after" data-caption="엄호 대기를 누르면 바로 위의 알렉산드로스가 다음 아군 차례까지 보호를 받습니다.">개선 후</button>
+      </div>
+      <figcaption aria-live="polite">엄호 대기를 누르면 바로 위의 알렉산드로스가 다음 아군 차례까지 보호를 받습니다.</figcaption>
+      <img src="infantry-after.png" width="390" height="844" alt="엄호 대기를 누르면 바로 위의 알렉산드로스가 다음 아군 차례까지 보호를 받습니다.">
+    </figure>
+    <figure id="cavalry">
+      <h2>기병 · 알렉산드로스</h2>
+      <div class="switch" role="group" aria-label="기병 · 알렉산드로스 전후 비교">
+        <button aria-pressed="false" data-frame="before" data-caption="적 보병의 반격으로 병력 599명을 잃을 것으로 예상됩니다.">이전</button>
+        <button aria-pressed="true" data-frame="after" data-caption="엄호 덕분에 반격 피해가 539명으로 줄었습니다. 이 자리까지 공격할 수 있는 적 보병도 2부대 보입니다.">개선 후</button>
+      </div>
+      <figcaption aria-live="polite">엄호 덕분에 반격 피해가 539명으로 줄었습니다. 이 자리까지 공격할 수 있는 적 보병도 2부대 보입니다.</figcaption>
+      <img src="cavalry-after.png" width="390" height="844" alt="엄호 덕분에 반격 피해가 539명으로 줄었습니다. 이 자리까지 공격할 수 있는 적 보병도 2부대 보입니다.">
+    </figure>
+    <figure id="spear">
+      <h2>창병 · 크라테로스</h2>
+      <div class="switch" role="group" aria-label="창병 · 크라테로스 전후 비교">
+        <button aria-pressed="false" data-frame="before" data-caption="목표 뒤에 있는 부대의 피해가 더하기 기호로 표시됩니다.">이전</button>
+        <button aria-pressed="true" data-frame="after" data-caption="어느 적이 관통 공격을 받는지 확인할 수 있습니다. 위력 30%에 뒤쪽 적의 방어력과 지형을 적용합니다.">개선 후</button>
+      </div>
+      <figcaption aria-live="polite">어느 적이 관통 공격을 받는지 확인할 수 있습니다. 위력 30%에 뒤쪽 적의 방어력과 지형을 적용합니다.</figcaption>
+      <img src="spear-after.png" width="390" height="844" alt="어느 적이 관통 공격을 받는지 확인할 수 있습니다. 위력 30%에 뒤쪽 적의 방어력과 지형을 적용합니다.">
+    </figure>
+    <aside>
+      <h2>언제 엄호가 풀릴까요?</h2>
+      <p>보병과 상하좌우 한 칸만큼 붙어 있을 때 일반 공격과 반격 피해를 10% 덜 받습니다. 대각선과 함선에는 적용되지 않습니다.</p>
+      <p>엄호하는 보병이 퇴각하거나 혼란에 빠져도 효과가 사라집니다. 철벽이나 방패 방어가 있으면 더 강한 30%만 적용됩니다.</p>
+      <h2>자동 전투에서도 쓰려면</h2>
+      <p><strong>전황 → 보병 자동 엄호</strong>를 켜세요. 자동 전투는 5턴부터 보병 장수가 대기할 때 발동합니다. 직접 지휘는 1턴부터 가능합니다. 같은 브라우저에서 다른 열전으로 넘어가도 마지막 선택이 유지됩니다.</p>
+      <h2>숫자는 어떻게 읽나요?</h2>
+      <p>기병 예고는 공격 직후의 배치에서 움직여 닿을 수 있는 적 보병과 창병 수입니다. 실제로 누가 공격할지는 이후 행동에 따라 달라집니다.</p>
+      <small>하이모스 고개 전투에서 비교를 위해 40레벨, 병력 3,000명, 공격·방어 100으로 맞춘 시험 배치입니다. 보병과 기병은 이어지는 장면이며 창병은 위치를 바꾼 별도 장면입니다. 실제 게임의 배치와 능력치는 그대로입니다.</small>
+    </aside>
+  </div>
+  <section>
+    <h2>이미 전투 중이라면</h2>
+    <p>진행 중이던 전투에서는 이전 대기 명령을 유지합니다. 새로 출전하거나 재도전하면 보병 장수가 엄호 대기를 사용할 수 있습니다.</p>
+  </section>
+  <footer><a href="../">병종별 기록</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/balance/b5.md">전체 변경 내역</a><a href="../../../">게임 열기 ↗</a></footer>
+</main>
+<script>
+for (const figure of document.querySelectorAll('figure')) {
+  const img=figure.querySelector('img');
+  const caption=figure.querySelector('figcaption');
+  for (const button of figure.querySelectorAll('button')) {
+    button.onclick=()=>{
+      for(const b of figure.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+      img.src=figure.id+'-'+button.dataset.frame+'.png';
+      img.alt=caption.textContent=button.dataset.caption;
+    };
+  }
+}
+</script>
+</body>
+</html>

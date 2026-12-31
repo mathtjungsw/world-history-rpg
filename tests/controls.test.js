@@ -9,7 +9,7 @@ test('기존 수동·자동 속도를 기본값으로 쓰고 잘못된 설정은
 });
 
 test('전황 자동 지휘는 켜기와 끄기를 각각 기억하고 다른 전투의 옛 설정보다 우선한다', () => {
-  for (const key of ['autoSkill','autoStrategy','autoMedic','autoCorps']) {
+  for (const key of ['autoSkill','autoStrategy','autoMedic','autoCorps','autoCover']) {
     for (const value of [true,false]) {
       const prefs = battleControls({[key]:value, automatic:4});
       for (const state of [{}, {[key]:!value}]) {
@@ -26,7 +26,7 @@ test('공통 선택이 없는 항목만 이전 전투의 켜짐을 한 번 이�
   const prefs = battleControls({autoSkill:false,autoStrategy:true});
   const old = {autoSkill:true,autoMedic:true,autoStrategy:false};
   assert.equal(restoreOrders(prefs,old),true);
-  assert.deepEqual(old,{autoSkill:false,autoMedic:true,autoStrategy:true,autoCorps:false});
+  assert.deepEqual(old,{autoSkill:false,autoMedic:true,autoStrategy:true,autoCorps:false,autoCover:false});
   assert.equal(prefs.autoMedic,true);
   assert.equal(restoreOrders(prefs,old),false);
   const drill={autoCorps:true};

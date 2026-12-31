@@ -4,6 +4,7 @@ import { COMBAT, TACTICS, TYPES } from './rules.js';
 import { distance, getUnit, inBattle, terrainAt, unitAt } from './state.js';
 import { fieldPlan, fireStrength, planOf, planTarget } from './strategy.js';
 import { care, careTargets, forecastCare } from './medicine.js';
+import { coverSource } from './cover.js';
 
 // 여기 있는 함수는 결과를 계산만 하고 상태를 바꾸지 않는다.
 // 실제 공격도 같은 계산을 쓰므로 예상 피해와 실제 피해가 항상 같다.
@@ -28,7 +29,8 @@ export function strike(state, attacker, defender, troops, scale, normal = true) 
     troops * COMBAT.power * scale * (normal ? corpsFactor(state, attacker, defender) : 1)
       * (normal && active(attacker) === 'archer' && activeCorps(attacker)?.range === 3 && distance(attacker, defender) === 3 ? 1.05 : 1)
       * (normal && attacker.inspired ? 1.2 : 1)
-      * (normal && (defender.warded || (defender.braced && defender.type === 'shield' && !defender.afloat)) ? .7 : 1)
+      * (normal && (defender.warded || (defender.braced && defender.type === 'shield' && !defender.afloat)) ? .7
+        : normal && coverSource(state,defender) ? .9 : 1)
       * advantage(attacker, defender) * levelEdge(attacker, defender)
       * (attacker.attack / (defender.defense * terrain.guard)) * (1 - terrain.cover),
     defender,

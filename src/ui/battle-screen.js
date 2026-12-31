@@ -12,7 +12,8 @@ import { formationOf, planOf, planLabel, statusNote } from '../battle/strategy.j
 import { advances, classNameOf, promotion } from '../battle/promotion.js';
 import { openResult, showResultContent } from './result.js';
 import { createTactics } from './tactics.js';
-import { ground } from '../battle/overview.js';
+import { cavalryThreats, ground } from '../battle/overview.js';
+import { canGuard, coverSource, coverStatus, guardNote } from '../battle/cover.js';
 import { musterOf, pickedIn } from '../battle/muster.js';
 import { resumeBattle } from '../save.js';
 import { decide, nextToAct } from '../ai/decide.js';
@@ -23,7 +24,7 @@ import { forecastAttack, forecastTactic, tacticTargets } from '../battle/combat.
 import { checkBonus, startEvents } from '../battle/events.js';
 import { canLearn, EXP, expFor, gapBonus, growthReport, rosterOf } from '../battle/growth.js';
 import { reachable } from '../battle/movement.js';
-import { COMBAT, SIDES, TACTICS, TYPES } from '../battle/rules.js';
+import { COMBAT, SIDES, TACTICS } from '../battle/rules.js';
 import { trainingOfficers } from '../battle/training.js';
 import { createBattle, getUnit, inBattle, unitAt } from '../battle/state.js';
 import { ZOOM_CLOSE, ZOOM_TURN } from '../render/camera.js';
@@ -135,7 +136,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     ];
     if (unit.confused) notes.push('혼란');
     if (unit.braced) notes.push('방패 방어 중 · 일반 공격 피해 30% 감소');
-    else if (unit.corps || TYPES[unit.type].trait) notes.push(unitNote(unit));
+    else if (unitNote(unit)) notes.push(unitNote(unit));
+    const cover = coverStatus(state,unit);
+    if (cover) notes.push(cover);
     if (unit.bound) notes.push('이동 봉쇄 · 이번 차례 이동 불가');
     if (statusNote(unit)) notes.push(statusNote(unit));
     if (skillOf(unit)) notes.push(skillNote(unit));
@@ -170,18 +173,23 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     }
     const left = (count) => (count > 0 ? `남은 병력 ${count}` : '퇴각');
     if (action === 'attack') {
-      const { advantage, damage, defenderLeft, counter, attackerLeft, extra } = forecastAttack(state, id, targetId);
+      const result = forecastAttack(state, id, targetId);
+      const { advantage, damage, defenderLeft, counter, attackerLeft, extra } = result;
       const edge = { [COMBAT.strong]: ' · 상성 유리', [COMBAT.weak]: ' · 상성 불리' }[advantage] ?? '';
-      const back = counter ? `반격 피해 ${counter} (${left(attackerLeft)})` : '반격 없음';
+      const cover = counter && coverSource(state,unit) ? ' (엄호 −10%)' : '';
+      const back = counter ? `반격 피해 ${counter}${cover} (${left(attackerLeft)})` : '반격 없음';
       if (extra.length) {
         const row = (name, amount, rest) => name + ' −' + amount + (rest ? ' (잔여 ' + rest + ')' : ' 퇴각');
         return [
-          row(target.name, damage, defenderLeft),
-          ...extra.map(hit => '＋ ' + row(getUnit(state, hit.id).name, hit.damage, hit.left)),
+          row(target.name, damage, defenderLeft) + edge,
+          ...extra.map(hit => (unit.type === 'spear' ? '관통 30% ' : '＋ ') + row(getUnit(state, hit.id).name, hit.damage, hit.left)),
           back + learned(!defenderLeft),
         ].join('\n');
       }
-      return `${unit.name} → ${target.name}: 피해 ${damage} (${left(defenderLeft)})${edge} · ${back}${learned(!defenderLeft)}`;
+      const {spear,infantry} = cavalryThreats(state,unit,target,result);
+      const threats = [spear && '창병 '+spear,infantry && '보병 '+infantry].filter(Boolean);
+      const risk = threats.length ? '\n공격 후 적 사거리 안\n'+threats.join(' / ') : '';
+      return `${unit.name} → ${target.name}: 피해 ${damage} (${left(defenderLeft)})${edge} · ${back}${learned(!defenderLeft)}${risk}`;
     }
     const { change, confuse, name, status, extra, aid, support } = forecastTactic(state, id, action, targetId);
     if (support !== undefined) {
@@ -259,7 +267,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         ...button(key,s.name+(unit.medic[key]?' 0/1':' 1/1')),special:true,
         detail:key==='cleanse' ? '혼란·봉쇄 해제' : '인접 2부대 회복',
       })) : []),
-      { label: unit.type === 'shield' ? '방패 대기' : '대기', run: () => act(unit.id, { type: 'wait' }) },
+      { label: unit.type === 'shield' ? '방패 대기' : '대기',
+        ...(canGuard(unit) && { label:'엄호 대기', detail:'인접 아군 피해 −10%' }),
+        run: () => act(unit.id, { type: 'wait' }) },
       ...(unit.movedFrom ? [{ label: '이동 취소', run: cancel }] : []),
     ];
   }
@@ -299,6 +309,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         [...(unit.movedFrom ? [] : ['파란 칸: 이동']), ...(foes.length ? ['붉은 적: 공격'] : [])].join(' · ')
         || '메뉴에서 행동을 고르세요.';
       const strategy = unit.strategy ? [planOf(unit).name+' · '+planOf(unit).range+'칸 · '+planOf(unit).detail] : [];
+      if (canGuard(unit)) strategy.push(guardNote);
       if (unit.medic) strategy.push('회복 최대 '+medicRate(unit)+'% · 지원 경험치 '+unit.medic.earned+'/'+SUPPORT_LIMIT);
       panel.show([guide,...strategy,describe(unit)].join('\n'), [
         { label: `다음 부대 (${waiting().length})`, disabled: Boolean(unit.movedFrom) || waiting().length < 2, run: selectNext },
@@ -669,6 +680,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       if (unit.braced) {
         sound.play('ram', pace());
         await popup(unit, '방패 방어', 'note');
+      } else if (unit.guarding) {
+        tactics.record(unit.name+' · 엄호 대기');
+        await popup(unit, '엄호 대기', 'note');
       }
       return;
     }
@@ -685,6 +699,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     if (action.type === 'attack') {
       // 반격할 무기는 맞기 전에 본다.
       const [weapon, reply] = [weaponOf(unit,gear(unit)), weaponOf(target,gear(target))];
+      const guarded = coverSource(state,target);
+      const protectedReply = coverSource(state,unit);
       let fight;
       await strike(weapon, unit, target, () => {
         const before = unit.troops;
@@ -706,8 +722,9 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         });
       }
       view.troops.clear();
-      const more = fight.extra.map(h => ' · ' + getUnit(state,h.id).name + ' −' + h.damage).join('');
-      tactics.record(`${unit.name} → ${target.name} −${fight.damage}` + more + (counter ? ` · 반격 −${counter}` : ''));
+      const more = fight.extra.map(h => (unit.type === 'spear' ? ' · 관통 ' : ' · ') + getUnit(state,h.id).name + ' −' + h.damage).join('');
+      const aid = guard => guard ? ' ('+guard.name+' 엄호)' : '';
+      tactics.record(`${unit.name} → ${target.name} −${fight.damage}` + aid(guarded) + more + (counter ? ` · 반격 −${counter}` + aid(protectedReply) : ''));
       await showLevels(gains);
       return;
     }

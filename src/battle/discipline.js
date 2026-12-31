@@ -4,7 +4,7 @@ import { TYPES } from './rules.js';
 export const FIELD_LEVEL = 40;
 const drills = {
   archer: '장거리 사격 · 사거리 3칸, 반격 2칸',
-  spear: '관통 · 바로 뒤의 적 한 부대에 30%',
+  spear: '관통 · 바로 뒤 적 한 부대에 위력 30% (뒤 부대의 방어·지형 적용)',
   infantry: '사선 공격 · 대각선 한 칸 공격',
   cavalry: '기동 · 이동력 +1칸',
   cannon: '포격 · 인접한 적 최대 두 부대에 20%',
