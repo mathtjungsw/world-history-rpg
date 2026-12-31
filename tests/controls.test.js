@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { battleControls } from '../src/ui/tactics.js';
+import { battleControls, restoreOrders } from '../src/ui/tactics.js';
 
 test('기존 수동·자동 속도를 기본값으로 쓰고 잘못된 설정은 무시한다', () => {
   const defaults = {manual:1, automatic:2, talkAuto:true, talkDelay:3, advance:false, grid:true, unitMotion:true, weather:true};
@@ -8,14 +8,34 @@ test('기존 수동·자동 속도를 기본값으로 쓰고 잘못된 설정은
   assert.deepEqual(battleControls({manual:0,automatic:3,advance:'false'}), defaults);
 });
 
-test('고유 기술 자동 사용은 켜기와 끄기를 기억하고 구형 설정·잘못된 값과 구분한다', () => {
-  for (const autoSkill of [true,false]) {
-    const saved = battleControls({autoSkill,automatic:4,autoStrategy:true});
-    assert.equal(saved.autoSkill,autoSkill);
-    assert.equal(saved.automatic,4);
-    assert.equal(saved.autoStrategy,undefined);
+test('전황 자동 지휘는 켜기와 끄기를 각각 기억하고 다른 전투의 옛 설정보다 우선한다', () => {
+  for (const key of ['autoSkill','autoStrategy','autoMedic','autoCorps']) {
+    for (const value of [true,false]) {
+      const prefs = battleControls({[key]:value, automatic:4});
+      for (const state of [{}, {[key]:!value}]) {
+        assert.equal(restoreOrders(prefs,state),false);
+        assert.equal(state[key],value);
+      }
+      assert.equal(prefs.automatic,4);
+    }
+    for (const invalid of [null,1,'false',undefined]) assert.equal(battleControls({[key]:invalid})[key],undefined);
   }
-  for (const autoSkill of [null,1,'false',undefined]) assert.equal(battleControls({autoSkill}).autoSkill,undefined);
+});
+
+test('공통 선택이 없는 항목만 이전 전투의 켜짐을 한 번 이어받고 훈련장 기본값은 제외한다', () => {
+  const prefs = battleControls({autoSkill:false,autoStrategy:true});
+  const old = {autoSkill:true,autoMedic:true,autoStrategy:false};
+  assert.equal(restoreOrders(prefs,old),true);
+  assert.deepEqual(old,{autoSkill:false,autoMedic:true,autoStrategy:true,autoCorps:false});
+  assert.equal(prefs.autoMedic,true);
+  assert.equal(restoreOrders(prefs,old),false);
+  const drill={autoCorps:true};
+  assert.equal(restoreOrders(prefs,drill,true),false);
+  assert.equal(drill.autoCorps,true);
+  assert.equal(prefs.autoCorps,undefined);
+  const next={};
+  assert.equal(restoreOrders(prefs,next),false);
+  assert.deepEqual(next,old);
 });
 
 test('배속과 자동 선택을 각각 복원한다', () => {

@@ -17,12 +17,18 @@ import { fillArt, portraitName } from '../art/index.js';
 
 const PREFS = 'yeoljeon-battle-controls';
 const speeds = [1, 2, 4];
+// 전황의 자동 지휘 선택은 열전과 무관하게 저장하고, 남은 사용 횟수는 전투마다 관리한다.
+const autoOrders = {autoSkill:'skill', autoStrategy:'strategy', autoMedic:'medic', autoCorps:'corps'};
 
 export function battleControls(saved) {
+  const orders = {};
+  for (const key of Object.keys(autoOrders)) {
+    if (typeof saved?.[key] === 'boolean') orders[key] = saved[key];
+  }
   return {
     manual: speeds.includes(saved?.manual) ? saved.manual : 1,
     automatic: speeds.includes(saved?.automatic) ? saved.automatic : 2,
-    ...(typeof saved?.autoSkill === 'boolean' && {autoSkill:saved.autoSkill}),
+    ...orders,
     talkAuto: saved?.talkAuto !== false,
     talkDelay: talkSeconds(saved?.talkDelay),
     advance: saved?.advance === true,
@@ -30,6 +36,20 @@ export function battleControls(saved) {
     unitMotion: saved?.unitMotion !== false,
     weather: saved?.weather !== false,
   };
+}
+
+export function restoreOrders(prefs, state, training) {
+  let changed = false;
+  for (const key of Object.keys(autoOrders)) {
+    // 훈련장 전용 양측 전술과 본편 설정은 서로 영향을 주지 않는다.
+    if (training && key === 'autoCorps') continue;
+    if (prefs[key] === undefined && state[key] === true) {
+      prefs[key] = true;
+      changed = true;
+    }
+    state[key] = prefs[key] === true;
+  }
+  return changed;
 }
 
 export function createTactics(canvas, stage, view, inspect, save) {
@@ -48,7 +68,8 @@ export function createTactics(canvas, stage, view, inspect, save) {
   sheet.innerHTML = `
     <h2>전투 목표</h2><p class="mission"></p>
     <section class="phase-report" hidden></section>
-    <h2>전투 설정</h2><div class="field-options">
+    <h2>전투 설정</h2><p>여기서 바꾼 설정은 다음 전투와 다른 열전에도 이어집니다.</p>
+    <div class="field-options">
     <label class="advance motion-toggle"><input type="checkbox"> 부대 움직임</label>
     <label class="advance weather-toggle"><input type="checkbox"> 전장 환경 효과</label>
     <label class="advance grid-toggle"><input type="checkbox"> 전장 격자선 표시</label>
@@ -58,9 +79,9 @@ export function createTactics(canvas, stage, view, inspect, save) {
       <button type="button" aria-haspopup="dialog"></button>
     </div>
     <label class="corps-auto"><input type="checkbox"> 자동 전투도 양측 특수 병종 전술 사용 · 불리하면 해제</label>
-    <label class="skill-auto"><input type="checkbox"> 고유 기술 자동 사용 · 적 2부대 이상 · 다음 전투에도 유지</label>
-    <label class="strategy-auto"><input type="checkbox"> 이번 전투 책략가 자동 강화 · 20레벨 이상, 5턴부터 화계 강화와 보충분 사용</label>
-    <label class="medic-auto"><input type="checkbox"> 이번 전투 치료사 구조 우선 · 회복 강화와 위급한 아군 우선 치료</label>
+    <label class="skill-auto"><input type="checkbox"> 고유 기술 자동 사용 · 적 2부대 이상</label>
+    <label class="strategy-auto"><input type="checkbox"> 책략가 자동 강화 · 20레벨 이상, 5턴부터 화계 강화와 보충분 사용</label>
+    <label class="medic-auto"><input type="checkbox"> 치료사 구조 우선 · 회복 강화와 위급한 아군 우선 치료</label>
     </div><p class="skill-warning"></p>
     <div class="unit-card"><canvas width="64" height="64" aria-hidden="true"></canvas>
       <div><strong></strong><p></p></div>
@@ -89,33 +110,17 @@ export function createTactics(canvas, stage, view, inspect, save) {
     try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch { /* 이번 실행에만 적용 */ }
   }
   const autoTalk = createTalkSettings(el('.talk-pref'), prefs, persist);
-  const corpsAuto = el('.corps-auto input');
-  corpsAuto.onchange = () => {
-    if (mode !== 'idle') return;
-    state.autoCorps = corpsAuto.checked;
-    save();
-  };
-  const skillAuto = el('.skill-auto input');
-  const strategyAuto = el('.strategy-auto input');
-  const medicAuto = el('.medic-auto input');
-  medicAuto.onchange = () => {
-    if (mode !== 'idle') return;
-    state.autoMedic = medicAuto.checked;
-    update(mode);
-    save();
-  };
-  strategyAuto.onchange = () => {
-    if (mode !== 'idle') return;
-    state.autoStrategy = strategyAuto.checked;
-    update(mode);
-    save();
-  };
-  skillAuto.onchange = () => {
-    if (mode !== 'idle') return;
-    prefs.autoSkill = state.autoSkill = skillAuto.checked;
-    persist();
-    save();
-  };
+  const orderInputs = Object.entries(autoOrders).map(([key, name]) => {
+    const input = el('.'+name+'-auto input');
+    input.onchange = () => {
+      if (mode !== 'idle') return;
+      prefs[key] = state[key] = input.checked;
+      persist();
+      update(mode);
+      save();
+    };
+    return [key, input];
+  });
   const weather=el('.weather-toggle input');
   view.weather=weather.checked=prefs.weather;
   const movement=el('.motion-toggle input');
@@ -193,12 +198,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
     close();
     map.close();
     state = next;
-    // 처음 한 번은 업데이트 전에 켜 둔 전투도 이어받는다. 이후에는 마지막 선택이 우선한다.
-    if (prefs.autoSkill === undefined && state.autoSkill === true) {
-      prefs.autoSkill = true;
-      persist();
-    }
-    state.autoSkill = prefs.autoSkill === true;
+    if (restoreOrders(prefs, state, data.training)) persist();
     player = data.sides[0];
     lead = data.focus;
     el('.mission').dataset.goal = data.goal.split(' · ').join('\n');
@@ -227,16 +227,12 @@ export function createTactics(canvas, stage, view, inspect, save) {
     const friendly = alive.filter(u => u.side === player);
     el('.skill-auto').hidden = !friendly.some(u=>skillOf(u));
     el('.strategy-auto').hidden = !friendly.some(u=>u.strategy && u.strategy.plan!=='ward');
-    strategyAuto.checked = !!state.autoStrategy;
-    strategyAuto.disabled = mode !== 'idle';
     el('.medic-auto').hidden = !friendly.some(u=>u.medic);
-    medicAuto.checked = !!state.autoMedic;
-    medicAuto.disabled = mode !== 'idle';
-    el('.corps-auto').hidden = !alive.some(u=>u.corps && !u.officer.startsWith('drill-'));
-    corpsAuto.checked = !!state.autoCorps;
-    corpsAuto.disabled = mode !== 'idle';
-    skillAuto.checked = !!state.autoSkill;
-    skillAuto.disabled = mode!=='idle';
+    el('.corps-auto').hidden = !!briefing.training || !alive.some(u=>u.corps && !u.officer.startsWith('drill-'));
+    for (const [key, input] of orderInputs) {
+      input.checked = !!state[key];
+      input.disabled = mode !== 'idle';
+    }
     el('.skill-warning').textContent = warningText(state);
     counts.textContent = '아군 ' + friendly.length + '  ·  적 ' + (alive.length - friendly.length);
     const selected = view.selection && unitAt(state, view.selection.x, view.selection.y);

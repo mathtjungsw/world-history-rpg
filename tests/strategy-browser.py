@@ -46,7 +46,7 @@ def capture(page, name):
         page.screenshot(path=Path(os.environ['B2_SCREENSHOTS']) / (name+'.png'))
 
 
-def check_skill_setting(page):
+def check_auto_orders(page):
     def setting():
         report = page.locator('#report')
         if report.is_visible():
@@ -56,31 +56,41 @@ def check_skill_setting(page):
     toggle = setting()
     expect(toggle).not_to_be_checked()
     toggle.check()
+    expect(page.locator('.strategy-auto input:visible')).to_be_checked()
+    page.locator('.medic-auto input:visible').check()
     # 같은 브라우저에서 다른 열전의 처음 시작한 전투를 불러온다.
     other = subprocess.check_output(['node', '--input-type=module', '-e', """
 import { books, battles } from './tools/simulate.mjs';
 import { officers } from './data/officers.js';
 import { createBattle } from './src/battle/state.js';
 import { joinedRoster } from './src/battle/muster.js';
-const step=battles(books.find(b=>b.id==='caocao'))[0];
+const step=battles(books.find(b=>b.id==='alexander')).find(s=>s.id==='lyginos');
 const roster=joinedRoster(step.battle,officers,{});
 const battle=createBattle(step.battle,officers,roster);
 console.log(JSON.stringify({version:1,levelPlan:'separated',step:step.id,introduced:step.id,records:{},roster,battle,savedAt:Date.now()}));
 """]).decode('utf8')
-    page.evaluate("s=>localStorage.setItem('yeoljeon-caocao',s)",other)
+    page.evaluate("s=>localStorage.setItem('yeoljeon-alexander',s)",other)
     page.reload(wait_until='domcontentloaded')
     resume(page)
     toggle = setting()
     expect(toggle).to_be_checked()
-    assert page.evaluate("JSON.parse(localStorage.getItem('yeoljeon-caocao')).battle.autoSkill")
+    for name in ['strategy','medic']:
+        expect(page.locator('.'+name+'-auto input:visible')).to_be_checked()
+    page.locator('.corps-auto input:visible').check()
+    current = page.evaluate("JSON.parse(localStorage.getItem('yeoljeon-alexander')).battle")
+    assert all(current[k] for k in ['autoSkill','autoMedic','autoStrategy','autoCorps'])
     toggle.uncheck()
+    page.locator('.medic-auto input:visible').uncheck()
+    page.locator('.strategy-auto input:visible').uncheck()
     # 켜진 상태로 저장한 제갈량 전투를 다시 열어도 마지막 선택은 꺼짐이다.
-    page.evaluate("localStorage.removeItem('yeoljeon-caocao')")
+    page.evaluate("localStorage.removeItem('yeoljeon-alexander')")
     page.reload(wait_until='domcontentloaded')
     resume(page)
     expect(setting()).not_to_be_checked()
-    expect(page.locator('.strategy-auto input:visible')).to_be_checked()
-    print('PASS 고유 기술 제갈량 → 조조 → 제갈량 켜기·끄기 유지',flush=True)
+    for name in ['strategy','medic']:
+        expect(page.locator('.'+name+'-auto input:visible')).not_to_be_checked()
+    assert page.evaluate("JSON.parse(localStorage.getItem('yeoljeon-battle-controls')).autoCorps")
+    print('PASS 자동 설정 제갈량 → 알렉산드로스 → 제갈량 켜기·끄기 유지',flush=True)
 
 
 def check(page, url, width):
@@ -145,7 +155,7 @@ def check(page, url, width):
     assert unit['acted'] and unit['strategy']['used'] and unit['tactics']['fire']==3
     assert target(saved())['troops']==start-damage
     if width == 390:
-        check_skill_setting(page)
+        check_auto_orders(page)
     assert not errors,errors
     print('PASS',width,'수계',damage,'저장·복원',flush=True)
 
