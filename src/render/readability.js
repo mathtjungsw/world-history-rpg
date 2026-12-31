@@ -49,6 +49,44 @@ export function namePlate(unit,tile,ratio,ally,done) {
   return canvas;
 }
 
+// 한 배율에서는 레벨의 자릿수와 관계없이 병력 막대의 길이가 같다.
+let lastLayout;
+export function levelLayout(tile,ratio) {
+  if(lastLayout?.tile===tile && lastLayout.ratio===ratio) return lastLayout;
+  const small=tile < 36*ratio, close=tile > 72*ratio;
+  const edge=Math.max(1,Math.round(ratio));
+  const width=Math.round(tile*(small ? .46 : close ? .39 : .36));
+  const height=Math.round(tile*(small ? .42 : close ? .21 : .29));
+  const barStart=width+2*edge;
+  lastLayout={tile,ratio,width,height,edge,close,top:tile-height-edge,barStart,
+    barWidth:tile-barStart-Math.max(2,Math.round(2*ratio))};
+  return lastLayout;
+}
+
+// 이름표와 별도로 보관한다. 전투 도중 레벨이 오르면 해당 부대만 다시 그린다.
+const badges=new WeakMap();
+export function levelBadge(unit,layout,ally) {
+  const {width,height,edge,close}=layout;
+  const level=unit.level;
+  const old=badges.get(unit);
+  if(old && old.level===level && old.layout===layout && old.ally===ally) return old.canvas;
+  const canvas=document.createElement('canvas');
+  canvas.width=width;
+  canvas.height=height;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle=ally?'#6bd8fc':'#ffa081';
+  ctx.fillRect(0,0,width,height);
+  ctx.fillStyle=ally?'#071e32':'#410f18';
+  ctx.fillRect(edge,edge,width-2*edge,height-2*edge);
+  ctx.font='bold '+Math.round(height*.86)+'px Arial, sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.fillStyle='#fff9df';
+  ctx.fillText((close?'Lv.':'')+level,width/2,height*.55,width-edge*2);
+  badges.set(unit,{canvas,level,layout,ally});
+  return canvas;
+}
+
 // 외곽선만 강조해 이동 가능한 칸 안에서도 지형과 위험 구역이 보이게 한다.
 const groups=new WeakMap();
 export function edges(cells,kind) {

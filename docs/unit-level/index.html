@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전투 화면의 부대 레벨 · 세계사 열전</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1522;color:#ecf1f7;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
+main{margin:auto;padding:20px 12px 36px;max-width:520px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{color:#e0c38f;font-size:14px}
+a{color:#9fe8db;text-underline-offset:4px}
+h1{font-size:24px;color:#ffe2ac;margin:20px 0 4px}
+p{margin:4px 0 16px;color:#c5d5eb}
+b{color:#88defc}strong{color:#ffab9c}
+button{min-height:46px;flex:1;border-radius:7px;border:1px solid #506481;color:#edf2fc;background:#17273d;font:inherit}
+button[aria-pressed=true]{background:#ffda91;color:#211815;border-color:#ffedb1;font-weight:bold}
+figure{margin:12px 0}
+img{display:block;width:100%;height:auto;aspect-ratio:1/1.04;object-fit:cover;object-position:center 44%;border-radius:9px}
+figcaption{color:#dfebf2;font-size:14px;text-align:center;margin-top:8px}
+footer{margin-top:22px;font-size:14px}
+</style>
+<main>
+<header>세계사 열전 <a href="../../">게임 열기 ↗</a></header>
+<h1>부대 왼쪽 아래가 현재 레벨</h1>
+<p><b>파란색은 아군</b>, <strong>붉은색은 적군</strong>입니다. 이름을 꺼도 레벨과 병력 막대는 볼 수 있어요.</p>
+<nav aria-label="변경 전후와 배율 선택">
+  <button data-file="before" aria-pressed="false">이전</button>
+  <button data-file="zoom-25" aria-pressed="false">25%</button>
+  <button data-file="zoom-50" aria-pressed="true">50%</button>
+  <button data-file="zoom-100" aria-pressed="false">100%</button>
+</nav>
+<figure>
+  <a id="screen" href="zoom-50.png"><img src="zoom-50.png" alt="클레이디온의 목책 50% 배율, 아군 9레벨과 적군 31레벨"></a>
+  <figcaption aria-live="polite">변경 후 · 기본 50% · 아군 9레벨, 적군 31레벨</figcaption>
+</figure>
+<footer><a id="full" href="zoom-50.png">휴대폰 전체 화면 보기</a><a href="../battle-music/">전투 음악 듣기</a></footer>
+</main>
+<script>
+const labels={'before':'변경 전 · 기본 50% · 병력 막대만 표시','zoom-25':'변경 후 · 25% · 양쪽 부대의 레벨을 한눈에 보기','zoom-50':'변경 후 · 기본 50% · 아군 9레벨, 적군 31레벨','zoom-100':'변경 후 · 100% · 레벨 숫자 앞에 Lv. 표시'};
+const buttons=document.querySelectorAll('button');
+for(const b of buttons) b.onclick=()=>{
+  const key=b.dataset.file;
+  const img=document.querySelector('img');
+  document.querySelector('#screen').href=document.querySelector('#full').href=img.src=key+'.png';
+  img.alt='클레이디온의 목책 · '+labels[key];
+  document.querySelector('figcaption').textContent=labels[key];
+  for(const one of buttons) one.setAttribute('aria-pressed',String(one===b));
+};
+</script>

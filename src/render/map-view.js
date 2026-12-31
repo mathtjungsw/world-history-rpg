@@ -2,7 +2,7 @@ import {kits} from '../../docs/c9/kits.js';
 import {styles} from '../../docs/c11/cues.js';
 import {fieldFrame} from './field-frame.js';
 import { motionFrame, hoofDust } from './unit-motion.js';
-import {namePlate,drawRange} from './readability.js';
+import {namePlate,drawRange,levelLayout,levelBadge} from './readability.js';
 import { routeIcon } from './route-icon.js';
 import { drawBackdrop } from './backdrop.js';
 import { drawEnvironment } from './environment.js';
@@ -36,10 +36,10 @@ function outline(ctx, x, y, tile, color, share = 24) {
   ctx.strokeRect(x + width / 2, y + width / 2, tile - width, tile - width);
 }
 
-function troopBar(ctx, x, y, tile, share) {
+function troopBar(ctx, x, y, tile, share, layout) {
   const height = Math.max(3, Math.round(tile / 13));
-  const width = Math.round(tile * 0.8);
-  const left = x + Math.round((tile - width) / 2);
+  const width = layout.barWidth;
+  const left = x + layout.barStart;
   const top = y + tile - height - Math.max(1, Math.round(tile / 48));
   ctx.fillStyle = '#171624';
   ctx.fillRect(left - 1, top - 1, width + 2, height + 2);
@@ -95,8 +95,9 @@ function flash(ctx, name, x, y, tile, share) {
 //   popups    [{ x, y, text, kind, t }]  떠오르는 글자
 //   effects   [{ kind, from, to, t }]    화살, 칼날, 책략 같은 효과
 //   flashes   Map(유닛 → 0~1)            맞아서 번쩍이는 세기
-export function drawMap(ctx, camera, battle, view, pixelRatio) {
+export function drawMap(ctx, camera, battle, view, pixelRatio = 1) {
   const { tile, originX, originY, viewW, viewH, cols, rows } = camera;
+  const levels = levelLayout(tile,pixelRatio);
   ctx.fillStyle = '#0e1523';
   ctx.fillRect(0, 0, viewW, viewH);
 
@@ -253,8 +254,9 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
     if(falling) continue;
     const hurt = view.flashes.get(unit.id);
     if (hurt) flash(ctx, ...sprite, hurt);
-    drawRank(ctx, x, y, tile, unit);
-    troopBar(ctx, x, y, tile, troops / unit.maxTroops);
+    drawRank(ctx, x, y, tile, unit, levels, plate?.height);
+    troopBar(ctx, x, y, tile, troops / unit.maxTroops, levels);
+    ctx.drawImage(levelBadge(unit,levels,ally),x+levels.edge,y+levels.top);
     if(plate) ctx.drawImage(plate,x,y);
     const statusY=y+Math.max(tile*.39,(plate?.height??0)+tile*.12);
     if (done && !unit.confused) label(ctx, '✓', x+tile*.78, y+tile*.68, Math.round(tile*.32), '#fff1ab');
@@ -268,8 +270,8 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
   for(const gate of gates) {
     const occupied = battle.units.find(u=>u.troops>0 && u.x===gate.x && u.y===gate.y);
     const named = occupied?.general && view.names && camera.zoom!==ZOOM_MAP;
-    const offset = !occupied ? .5 : named ? .66 : .16;
-    label(ctx,gate.text,gate.a+tile/2,gate.b+tile*offset,Math.round(tile*.28),gate.locked?'#ffdc78':'#8affdb');
+    const offset = !occupied ? .5 : named ? .56 : .16;
+    label(ctx,gate.text,gate.a+tile/2,gate.b+tile*offset,Math.round(tile*(named ? .23 : .28)),gate.locked?'#ffdc78':'#8affdb');
   }
 
   // 공격할 수 있는 적은 부대 위에도 붉은 테두리를 둘러 멀리서도 보이게 한다.
@@ -323,7 +325,7 @@ export function drawMap(ctx, camera, battle, view, pixelRatio) {
       const color=mark.kind==='goal' ? '#ffdb66' : '#a3cce4';
       outline(ctx,x,y,tile,color,24);
       ctx.fillStyle='#192136';
-      const top=y+Math.round(tile*.25);
+      const top=y+Math.min(Math.round(tile*.25),levels.top-size-1);
       ctx.fillRect(x+1,top,size,size);
       label(ctx,String(mark.number),x+1+size/2,top+size/2,Math.round(size*.92),color);
     }

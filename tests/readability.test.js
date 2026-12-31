@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { officers } from '../data/officers.js';
-import { nameLines, edges } from '../src/render/readability.js';
+import { nameLines, edges, levelBadge, levelLayout } from '../src/render/readability.js';
+import { drawRank } from '../src/battle/promotion.js';
 import { battleRatio } from '../src/render/stage.js';
 import { Camera } from '../src/render/camera.js';
 
@@ -35,4 +36,44 @@ test('고밀도 전장 배율 상한과 확대 단계별 터치 좌표 일치',(
       assert.deepEqual(cam.cellAt(180*ratio,281*ratio),{x:7,y:6});
     }
   }
+});
+
+test('25·50·100%에서 레벨, 병력 막대, 긴 이름, 승급 계급장이 서로 침범하지 않는다',()=>{
+  const unit={general:true,officer:'liubang',type:'infantry',level:100};
+  for(const ratio of [1,1.25,1.5,2]) for(const zoom of [1,2,4]){
+    const tile=Math.round(24*ratio)*zoom;
+    const layout=levelLayout(tile,ratio);
+    assert.ok(layout.top>0 && layout.top+layout.height<tile);
+    assert.ok(layout.edge+layout.width<layout.barStart);
+    assert.ok(layout.barWidth>=tile*.32 && layout.barStart+layout.barWidth<tile);
+    const height=zoom===1 ? 0 : (Math.round(Math.min(tile*.167,15*ratio))+1)*3+Math.max(1,Math.round(tile/48));
+    for(const nameHeight of [0,height]){
+      let count=0;
+      drawRank({fillRect(x,y,w,h){
+        count++;
+        assert.ok(y>=nameHeight);
+        assert.ok(y+h<=layout.top || x>=layout.barStart);
+        assert.ok(y+h<=tile-Math.max(3,Math.round(tile/13))-Math.max(1,Math.round(tile/48)));
+      }},0,0,tile,unit,layout,nameHeight);
+      assert.ok(count);
+    }
+  }
+});
+
+test('아군과 적군의 실제 레벨을 그리며 같은 부대가 성장하거나 배율이 바뀌면 다시 그린다', t=>{
+  const original=globalThis.document;
+  t.after(()=>{if(original===undefined) delete globalThis.document; else globalThis.document=original;});
+  const texts=[];
+  globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},fillText(text){texts.push(text);}})})};
+  const general={level:9,general:true};
+  const enemy={level:31,general:false};
+  const layout=levelLayout(48,1);
+  const first=levelBadge(general,layout,true);
+  assert.equal(levelBadge(general,levelLayout(48,1),true),first);
+  assert.notEqual(levelBadge(enemy,layout,false),first);
+  general.level=10;
+  assert.notEqual(levelBadge(general,layout,true),first);
+  levelBadge(general,levelLayout(96,1),true);
+  levelBadge({level:123},levelLayout(48,2),false);
+  assert.deepEqual(texts,['9','31','10','Lv.10','123']);
 });

@@ -67,15 +67,19 @@ export function advances(unit, from) {
 }
 
 // 장수 왼쪽의 은색·금색 계급장. 25%에서도 계단 모양과 줄 수를 유지한다.
-export function drawRank(ctx, x, y, tile, unit) {
+export function drawRank(ctx, x, y, tile, unit, layout, nameHeight=0) {
   if (!unit.general || unit.level < levels[1]) return;
   if (!pathOf(unit)) return;
   const rank = rankAt(unit.level);
-  const p = Math.max(1, Math.floor(tile/28));
-  const left = Math.round(x + tile*.06), top = Math.round(y) + Math.floor(tile*.49);
   const pattern = rank === 2
     ? ['..###..','.##*##.','##*+*##','#*###*#','###+###','.##*##.','##*+*##','#*###*#','##...##']
     : ['..###..','.##*##.','##*+*##','#*###*#','##...##'];
+  // 긴 이름과 레벨 사이가 좁으면 병력 막대 바로 위로 계급장을 옮긴다.
+  const beside = layout && nameHeight+pattern.length>layout.top;
+  const bottom = beside ? Math.floor(tile*.87) : (layout?.top ?? tile);
+  const p = Math.max(1, Math.floor(Math.min(tile/28,(bottom-nameHeight)/pattern.length)));
+  const left = Math.round(x + (beside ? layout.barStart : tile*.06));
+  const top = Math.round(y)+Math.min(Math.max(nameHeight,Math.floor(tile*.49)),bottom-pattern.length*p);
   const colors = {'#':'#171825','*':rank===2?'#ffbe32':'#b8e6ff','+':'#fffbe4'};
   pattern.forEach((row,j) => {
     for (let i=0;i<row.length;i++) if (row[i] !== '.') {
