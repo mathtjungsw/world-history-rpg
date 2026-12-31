@@ -66,7 +66,7 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
   // 아군은 처음 합류할 때만 배치 레벨을 사용한다.
   const level = grown?.level ?? initial;
   const stats = statsAt(officer, level);
-  const branch = corps[officer.corps ?? assignment[place.officer]];
+  const branch = corps[officer.soldier ? place.corps : officer.corps ?? assignment[place.officer]];
   const type = ship ? place.ship ?? shipOf(officer, ship) : officer.type;
   return {
     id: place.id ?? place.officer,

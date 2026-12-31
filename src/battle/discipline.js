@@ -24,7 +24,7 @@ export function fieldNote(unit) {
   if (!type) return '';
   let note = drills[type];
   if (type === 'archer' && corpsOf(unit)) {
-    note = corpsOf(unit).range === 3 ? '정밀 사격 · 거리 3 일반 공격 +5%' : '장거리 사격 · 사거리 3칸';
+    note = corpsOf(unit).range === 3 ? '정밀 사격 · 사거리 3칸 유지 · 거리 3 일반 공격 +5%' : '장거리 사격 · 사거리 3칸';
   }
   return (unit.level < FIELD_LEVEL ? '레벨 ' + FIELD_LEVEL + ' · ' : '') + '직접 지휘 · ' + note;
 }

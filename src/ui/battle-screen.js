@@ -18,6 +18,7 @@ import { FOCUS_BONUS, shootingNote, withdrawalCells } from '../battle/ranged.js'
 import { navalOrder, navalNote, navalPositions, navalPreview } from '../battle/naval.js';
 import { firingPositions, firingPreview, maneuverNote, maneuvers, pushOption } from '../battle/maneuver.js';
 import { direction, ranged, shotPreview } from './ranged-orders.js';
+import { factorText } from './corps-guide.js';
 import { musterOf, pickedIn } from '../battle/muster.js';
 import { resumeBattle } from '../save.js';
 import { decide, nextToAct } from '../ai/decide.js';
@@ -187,7 +188,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     if (action === 'attack') {
       const result = predicted ?? forecastAttack(state, id, targetId);
       const { advantage, damage, defenderLeft, counter, attackerLeft, extra } = result;
-      const edge = { [COMBAT.strong]: ' · 상성 유리', [COMBAT.weak]: ' · 상성 불리' }[advantage] ?? '';
+      const factors = factorText(state,unit,target);
+      const edge = factors ? '\n'+factors : { [COMBAT.strong]: ' · 상성 유리', [COMBAT.weak]: ' · 상성 불리' }[advantage] ?? '';
       const cover = counter && coverSource(state,unit) ? ' (엄호 −10%)' : '';
       const back = counter ? `반격 피해 ${counter}${cover} (${left(attackerLeft)})` : '반격 없음';
       if (unit.afloat || target.afloat) {

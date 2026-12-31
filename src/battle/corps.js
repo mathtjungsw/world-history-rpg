@@ -3,25 +3,25 @@ import { closed, passageAt } from './siege.js';
 // officer, 기초 병과, 진영, 승급 경로, 이동, 사거리, 반격, 일반 공격 효과, 연출, 문양
 const rows = {
   light: ['crassusYoung','cavalry','rome','경기병 기동기병 선봉기병',7,1,1,'평지 공격 +6% · 받는 피해 +8%','thrust','wing'],
-  heavy: ['murat','cavalry','france','중장기병 철갑기병 근위중기병',6,1,1,'원거리 피해 −9% · 숲 공격 −10%','ram','helm'],
+  heavy: ['murat','cavalry','france','중장기병 철갑기병 근위중기병',6,1,1,'원거리에서 받는 피해 −9% · 숲 공격 −10%','ram','helm'],
   bow: ['richardArcher','archer','valois','장궁병 숙련장궁병 명궁대',3,3,2,'거리 3 공격 +6% · 인접 공격 −15%','arrows','bow'],
-  cross: ['huangzhong','archer','shu','석궁병 강노병 연노대',4,2,2,'기병 공격 +8% · 인접 공격 −5%','arrows','cross'],
+  cross: ['huangzhong','archer','shu','석궁병 강노병 연노대',4,2,2,'기병·궁기병 상대 +8% · 인접 공격 −5%','arrows','cross'],
   javelin: ['langaros','archer','tribe','투창병 숙련투창병 정예투창병',5,2,1,'인접 공격 +12% · 거리 2 공격 −8%','thrust','spear'],
-  siege: ['marmont','cannon','france','공성병 공성포대 중공성포대',3,3,3,'성 공격 +20% · 그 외 공격 −6%','cannon','tower'],
-  tiger: ['caochun','cavalry','wei','호표기 호표정기 호표친위기',6,1,1,'평지 궁병 공격 +10% · 숲 공격 −5%','rush','fang'],
-  white: ['chendao','spear','shu','백이병 백이정병 백이친위대',3,1,1,'인접 피해 −6% · 원거리 피해 +4%','thrust','feather'],
-  gaema: ['galno','cavalry','goguryeo','개마무사 철갑개마무사 왕실개마대',5,1,1,'인접 피해 −14% · 숲 이동 비용 3','ram','horse'],
-  flower: ['gimyusin','cavalry','silla','화랑 화랑선봉 화랑대장',6,1,1,'성 피해 −10% · 강 피해 +5%','slash','flower'],
+  siege: ['marmont','cannon','france','공성병 공성포대 중공성포대',3,3,3,'성·닫힌 문 공격 +20% · 그 외 공격 −6%','cannon','tower'],
+  tiger: ['caochun','cavalry','wei','호표기 호표정기 호표친위기',6,1,1,'평지의 궁병 상대 +10% · 숲 공격 −5%','rush','fang'],
+  white: ['chendao','spear','shu','백이병 백이정병 백이친위대',3,1,1,'붙어서 받는 피해 −6% · 원거리에서 받는 피해 +4%','thrust','feather'],
+  gaema: ['galno','cavalry','goguryeo','개마무사 철갑개마무사 왕실개마대',5,1,1,'붙어서 받는 피해 −14% · 숲 이동 비용 3','ram','horse'],
+  flower: ['gimyusin','cavalry','silla','화랑 화랑선봉 화랑대장',6,1,1,'성에서 받는 피해 −10% · 여울에서 받는 피해 +5%','slash','flower'],
   rocket: ['yimongseo','archer','joseon','신기전병 신기전대 정예신기전대',3,3,1,'거리 3 공격 +10% · 인접 공격 −18%','volley','rocket'],
   keshig: ['khasar','horsearcher','mongol','케식 케식정병 칸친위대',6,2,1,'거리 2 공격 +8% · 인접 공격 −8%','arrows','moon'],
-  legion: ['caesar','infantry','rome','군단병 숙련군단병 정예군단병',4,1,1,'평지 피해 −7% · 숲 피해 +6%','slash','eagle'],
-  phalanx: ['krateros','spear','macedon','팔랑크스 중장팔랑크스 왕실팔랑크스',3,1,1,'기병 공격 +12% · 숲 공격 −12%','thrust','pikes'],
-  immortal: ['ariobarzanes','infantry','persia','불사부대 불사정예대 왕실불사대',4,1,1,'성 피해 −14% · 평지 피해 +5%','slash','sun'],
-  samurai: ['maeda','spear','oda','사무라이 무사대장 선봉무사장',3,1,1,'보병 공격 +12% · 원거리 피해 +8%','slash','blade'],
-  english: ['montgomery','archer','england','잉글랜드장궁병 왕실장궁병 근위장궁병',3,3,2,'기병 공격 +12% · 인접 공격 −15%','arrows','crown'],
-  guard: ['mortier','musket','france','근위대 중견근위대 고참근위대',4,2,2,'원거리 피해 −10% · 숲 공격 −8%','shot','star'],
+  legion: ['caesar','infantry','rome','군단병 숙련군단병 정예군단병',4,1,1,'평지에서 받는 피해 −7% · 숲에서 받는 피해 +6%','slash','eagle'],
+  phalanx: ['krateros','spear','macedon','팔랑크스 중장팔랑크스 왕실팔랑크스',3,1,1,'기병·궁기병 상대 +12% · 숲 공격 −12%','thrust','pikes'],
+  immortal: ['ariobarzanes','infantry','persia','불사부대 불사정예대 왕실불사대',4,1,1,'성에서 받는 피해 −14% · 평지에서 받는 피해 +5%','slash','sun'],
+  samurai: ['maeda','spear','oda','사무라이 무사대장 선봉무사장',3,1,1,'보병 상대 +12% · 원거리에서 받는 피해 +8%','slash','blade'],
+  english: ['montgomery','archer','england','잉글랜드장궁병 왕실장궁병 근위장궁병',3,3,2,'기병·궁기병 상대 +12% · 인접 공격 −15%','arrows','crown'],
+  guard: ['mortier','musket','france','근위대 중견근위대 고참근위대',4,2,2,'원거리에서 받는 피해 −10% · 숲 공격 −8%','shot','star'],
   janissary: ['izmailAgha','musket','ottoman','예니체리 정예예니체리 술탄친위대',4,2,2,'거리 2 공격 +10% · 인접 공격 −10%','shot','crescent'],
-  tusk: ['chandragupta','elephant','maurya','인도전투코끼리 중장전투코끼리 왕실코끼리대',4,1,1,'평지 공격 +10% · 원거리 피해 +10%','ram','tusk'],
+  tusk: ['chandragupta','elephant','maurya','인도전투코끼리 중장전투코끼리 왕실코끼리대',4,1,1,'평지 공격 +10% · 원거리에서 받는 피해 +10%','ram','tusk'],
 };
 
 export const corps = Object.fromEntries(Object.entries(rows).map(([id, row]) => {
@@ -29,7 +29,13 @@ export const corps = Object.fromEntries(Object.entries(rows).map(([id, row]) => 
   const names = path.split(' ');
   return [id,{id,officer,type,side,names,name:names[0],move,range,reply,trait,weapon,mark}];
 }));
-export const assignment = Object.fromEntries(Object.values(corps).map(c => [c.officer,c.id]));
+// 이름이나 진영으로 추정하지 않는다. 같은 병과의 새 출전에만 적용한다.
+export const assignment = {
+  ...Object.fromEntries(Object.values(corps).map(c => [c.officer,c.id])),
+  charlesboldRelief_middletonCT: 'bow',
+  blackPrinceBow: 'english',
+  mehmedIIBow: 'janissary',
+};
 export const corpsOf = u => !u.afloat && corps[u.corps]?.type === u.type ? corps[u.corps] : null;
 
 export const activeCorps = u => u.basicOrders ? null : corpsOf(u);

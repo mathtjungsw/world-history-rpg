@@ -33,6 +33,7 @@ import { regionOf, showRegion, showYears, showWorld, yearButton } from './ui/atl
 import { showChoices } from './ui/choices.js';
 import { createMusterScreen } from './ui/muster-screen.js';
 import { openPortraits, FILTERS, findPeople, albumCards, drawWhenSeen, showBiography, showProfile } from './ui/album-screen.js';
+import { openCorpsGuide } from './ui/corps-guide.js';
 import { createStoryScreen } from './ui/story-screen.js';
 
 const NO_STORAGE = '이 브라우저에서는 진행이 저장되지 않아요. 창을 닫으면 처음부터 시작해요.';
@@ -485,7 +486,15 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     gallery.className='open-portraits';
     gallery.textContent='주인공 초상화';
 
-    panel.append(gallery);
+    const guide=document.createElement('button');
+    guide.className='open-corps';
+    guide.textContent='특수 병종 20종';
+    guide.setAttribute('aria-haspopup','dialog');
+    guide.onclick=openCorpsGuide;
+    const guides=document.createElement('div');
+    guides.className='album-guides';
+    guides.append(gallery,guide);
+    panel.append(guides);
     const el = key => panel.querySelector(key);
     const count = books.length - pending.length;
     el('strong').textContent = '주인공 영입  ' + count + ' / ' + books.length;

@@ -1,6 +1,6 @@
 # 세계사 열전
 
-**병종 밸런스 B9** · [함선 명령 전후 화면과 해전 187전 찾기](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b9/) · [승선 규칙과 검사 결과](docs/balance/b9.md) · [B8 방패병·산악병 전후 비교와 인물 소개](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b8/) · [B7 전차·코끼리 조작과 행동 결과](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/) · [B6 궁병·궁기병·총병·포병 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/) · [B5 보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
+**병종 밸런스 B10** · [특수 병종 화면과 전장 찾기](docs/balance/b10/index.html) · [배정 근거와 자동 전투 비교](docs/balance/b10.md) · [B9 함선 명령 전후 화면과 해전 187전 찾기](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b9/) · [승선 규칙과 검사 결과](docs/balance/b9.md) · [B8 방패병·산악병 전후 비교와 인물 소개](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b8/) · [B7 전차·코끼리 조작과 행동 결과](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/) · [B6 궁병·궁기병·총병·포병 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/) · [B5 보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
 
 새로 시작한 이순신 편 사천 해전에서 이언량의 거북선을 고른 뒤 이동하기 전에 **직선 돌격**을 누르세요. 무장 보트는 프리깃에 근접 돌입하고, 전열함은 두 칸 거리에서 일제 포격을 쓸 수 있습니다.
 
@@ -101,9 +101,9 @@
 
 여러 창에서 같은 기록을 변경했다는 알림이 보이면 저장 관리에서 이 창의 백업 파일을 먼저 받는다. 이후 다시 열면 기기에 저장된 진행을 사용한다. 백업 파일을 복원할 때는 다른 창을 닫는다. 복원은 전체 기록을 교체한다. 브라우저를 바꾸거나 저장 공간을 지우기 전에도 먼저 백업을 받는다.
 
-## 18~23차 고정 병종
+## 고정 병종과 장수 도감
 
-공통 병종 6종과 지역 특수 병종 14종을 장수 20명에게 배정했다. [장수별 승급 경로·수치와 역사 자료](docs/corps.md)에서 확인할 수 있다. 기존 일반 기병·궁병의 20레벨 호칭은 새 병종과 구분하도록 숙련기병·숙련궁병으로 바꿨다.
+공통 병종 6종과 지역 특수 병종 14종을 장수 23명에게 배정했다. 본편에서 19종을 아군으로 쓸 수 있다. 적 전용 불사부대는 테르모필레의 페르시아 지휘대 한 자리에도 적용한다. **장수 도감 → 특수 병종 20종**에서 거리·지형과 상대에 따른 피해와 반격을 비교할 수 있다. [장수별 승급 경로·수치와 역사 자료](docs/corps.md)에서 확인할 수 있다. 기존 일반 기병·궁병의 20레벨 호칭은 새 병종과 구분하도록 숙련기병·숙련궁병으로 바꿨다.
 
 직접 지휘하면 아군과 적군의 특수 전술이 함께 적용된다. 처음에는 자동 전투에서 특수 전술이 꺼져 있다. 전황에서 ‘자동 전투도 양측 특수 병종 전술 사용’을 켤 수 있다. 특수 전술을 켜면 같은 전투도 크게 어려워질 수 있다. 자동 전투를 멈추고 전황에서 해제할 수 있다. 이미 저장한 전투는 다음 전투부터 새 병종을 적용한다.
 

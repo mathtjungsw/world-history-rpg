@@ -24,11 +24,20 @@ export function levelEdge(attacker, defender) {
 
 const limitDamage = (raw, target) => Math.min(target.troops, Math.max(1, Math.round(raw)));
 
+const precisionFactor = (a, d) => active(a) === 'archer' && activeCorps(a)?.range === 3
+  && distance(a,d) === 3 ? 1.05 : 1;
+
+// 일반 공격의 병과·병종·정밀 사격만 묶는다. 지형 방어, 능력치, 명령은 예상 피해에서 계산한다.
+export function troopFactors(state, a, d) {
+  const base = advantage(a,d), special = corpsFactor(state,a,d), precision = precisionFactor(a,d);
+  return { base, special, precision, total:base * special * precision };
+}
+
 export function strike(state, attacker, defender, troops, scale, normal = true) {
   const terrain = terrainAt(state, defender);
   return limitDamage(
     troops * COMBAT.power * scale * (normal ? corpsFactor(state, attacker, defender) : 1)
-      * (normal && active(attacker) === 'archer' && activeCorps(attacker)?.range === 3 && distance(attacker, defender) === 3 ? 1.05 : 1)
+      * (normal ? precisionFactor(attacker, defender) : 1)
       * (normal && attacker.inspired ? 1.2 : 1)
       * (normal && (defender.warded || (defender.braced && defender.type === 'shield' && !defender.afloat)) ? .7
         : normal && coverSource(state,defender) ? .9 : 1)

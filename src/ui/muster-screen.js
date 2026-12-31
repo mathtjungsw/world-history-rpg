@@ -1,5 +1,5 @@
 import { unitNote, rangeText } from '../battle/discipline.js';
-import { promotion } from '../battle/promotion.js';
+import { classNameOf, promotion } from '../battle/promotion.js';
 import { advantage } from '../battle/combat.js';
 import { musterOf, recommended } from '../battle/muster.js';
 import { TYPES } from '../battle/rules.js';
@@ -7,6 +7,7 @@ import { createUnit, shipIn } from '../battle/state.js';
 import { equipmentGuide } from './equipment-guide.js';
 import { routeGuide } from './route-guide.js';
 import { makeCard } from './officer-card.js';
+import { mountedNote } from './corps-guide.js';
 
 // 일반 공격의 병과 보정만 비교한다. 같은 병과의 적은 한 번만 표시한다.
 export function matchups(unit, foes) {
@@ -25,11 +26,26 @@ export function matchups(unit, foes) {
 export function candidates(units, query, order) {
   const normalize = text => text.replace(/\s/g,'').toLowerCase();
   const word = normalize(query);
-  const found = units.filter(u => !word || normalize([u.name, TYPES[u.type].name, promotion(u)?.name].join(' ')).includes(word));
+  const found = units.filter(u => !word || normalize([u.name, TYPES[u.type].name, ...(promotion(u)?.names ?? [])].join(' ')).includes(word));
   if (['level','attack','defense','intellect','maxTroops'].includes(order)) {
     found.sort((a,b) => b[order] - a[order]);
   }
   return found;
+}
+
+// 양측 특수 전술로 얻은 경험치를 이월하면 추천 편성으로 오래 막힐 수 있다.
+// 실제로 교체할 수 있을 때만 재도전 안내를 띄우고 선택은 그대로 둔다.
+export function retryTip(data,before,officers) {
+  const change = {
+    'liubei/dingjun':['huangquan','zhangzhu','liufeng'],
+    'wellington/sanMarcial':['longa','cole'],
+  }[data.campaign+'/'+data.chapter];
+  if (!change || !before.includes(change[0])) return '';
+  const choices = change.slice(1).filter(id=>!before.includes(id) &&
+    data.muster.choose.some(p=>!p.guest && p.officer===id));
+  if (!choices.length) return '';
+  return '자동 전투가 어렵다면 한 자리를 바꿔 보세요.\n'+
+    officers[change[0]].name+' → '+choices.map(id=>officers[id].name).join(' / ');
 }
 
 // 전투 전에 출전 장수를 고르는 화면
@@ -149,7 +165,8 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
       const history = data.muster.legacy ? '저장 당시의 편성으로 이어갑니다.'
         : data.muster.former ? '당시 참전이 불분명하거나 어려운 자리는 가상 지휘관이 맡아요.' : '';
       const boarding = data.sea ? '승선하면 육상 전용 전술은 쓸 수 없어요. 장수의 레벨과 경험치는 유지됩니다.' : '';
-      rule.textContent = [`${muster.scale} · 장수 ${muster.least}~${muster.most}명`, data.goal, history, boarding].filter(Boolean).join('\n');
+      rule.textContent = [`${muster.scale} · 장수 ${muster.least}~${muster.most}명`, data.goal, history, boarding,
+        retryTip(data,before,officers)].filter(Boolean).join('\n');
       rule.parentElement.querySelector('.route-guide')?.remove();
       const route = data.route ? routeGuide(data) : null;
       if (route) rule.after(route.element);
@@ -167,7 +184,7 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
       for (const foe of foes) {
         const {name,type} = foe;
         const position = data.sea && !foe.afloat ? '육상 ' : '';
-        const label = foe.corps ? name + '(' + promotion(foe).name + ')' : name.includes(TYPES[type].name) ? name : name + '(' + TYPES[type].name + ')';
+        const label = foe.corps ? name + '(' + classNameOf(foe) + ')' : name.includes(TYPES[type].name) ? name : name + '(' + TYPES[type].name + ')';
         counts.set(position+label,(counts.get(position+label) ?? 0)+1);
       }
       enemy.textContent = '적 ' + foes.length + '부대 · 레벨 ' + Math.min(...levels) + '~' + Math.max(...levels)
@@ -179,17 +196,17 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
         const reach = document.createElement('small');
         const station = !data.sea ? '' : unit.afloat ? '승선 · ' : '육상 잔류 · ';
         reach.textContent = station + (officers[unit.officer].fictional ? '가상 지휘관 · ' : '') + rangeText(unit);
-        if (unitNote(unit)) {
+        for (const line of [unitNote(unit),mountedNote(unit)].filter(Boolean)) {
           const note = document.createElement('small');
           note.className = 'rank-note';
-          note.textContent = unitNote(unit);
+          note.textContent = line;
           info.append(note);
         }
         info.insertBefore(reach, info.querySelector('.xp-meter'));
         for (const {factor,text} of matchups(unit, foes)) {
           const note = document.createElement('small');
           note.className = factor > 1 ? 'strong-hit' : 'weak-hit';
-          note.textContent = text;
+          note.textContent = (unit.corps || foes.some(foe=>foe.corps) ? '기본 상성 · ' : '') + text;
           info.append(note);
         }
         if (!required && suggested.has(unit.officer)) {

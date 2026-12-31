@@ -277,7 +277,7 @@ function arm(book,step,u,group,own,hero) {
     if(book==='gimyusin' && own && ['pyoha','kyPyoTurn'].includes(step) && !hero)return 'cross';
     if(book==='hanxin' && !own && side==='qin' && !hero)return 'cross';
     if(book==='richard' && (/쇠뇌|석궁/.test(u.name)||['basileP','cadoc'].includes(officer)))return 'cross';
-    if(book==='liubei' && u.corps==='cross')return 'cross';
+    if((book==='liubei'||book==='zhaoyun') && u.corps==='cross')return 'cross';
     if(['zhugeliang','guanyu','vercingetorix'].includes(book) &&
       (u.corps==='cross'||/쇠뇌|석궁|각노/.test(u.name)))return 'cross';
     if(book==='jeanne' && !hero && /쇠뇌|석궁/.test(u.name))return 'cross';
@@ -367,6 +367,9 @@ export function equipment(campaign,step,u,own){
   // 그리니치 왕립박물관의 빅토리호 모형 https://www.rmg.co.uk/collections/objects/rmgc-object-66475
   const victory=book==='nelson' && weapon==='liner' && u.officer==='nelson' && step==='trafalgar';
   const label=victory?'기함 빅토리호 · 전열함':
+    weapon==='bow' && u.corps==='english' ? '잉글랜드 장궁' :
+    weapon==='bow' && u.corps==='bow' ? '장궁' :
+    book==='mehmedII' && weapon==='musket' && u.corps==='janissary' ? '예니체리의 초기 화기' :
     book==='dusan' && u.officer===book ? '두샨의 기병창' :
     book==='ahmadshah' && u.officer===book ? '아흐마드 샤의 굽은 검' :
     book==='ottokar' && u.officer===book ? '오타카르의 기병창' :

@@ -13,10 +13,10 @@ export function shotPreview(state,unit,target,result,withdraw,edge,back,experien
   const row = (name,damage,left) => name+' −'+damage+(left ? ' (잔여 '+left+')' : ' 퇴각');
   let bonus = '';
   if (result.focus) bonus = '집중 사격 +'+FOCUS_BONUS+'%';
-  if (range===3 && active(unit)==='archer') bonus = fieldName(unit)==='정밀 사격' ? '정밀 사격 +5%' : '장거리 사격';
+  if (range===3 && active(unit)==='archer') bonus = fieldName(unit);
   return [
     '거리 '+range+'칸 / 적 반격 '+reply+'칸',
-    [bonus,edge.replace(' · ','')].filter(Boolean).join(' · '),
+    [bonus,edge.replace(/^ · /,'').trim()].filter(Boolean).join(edge.startsWith('\n') ? '\n' : ' · '),
     row(target.name,result.damage,result.defenderLeft),
     ...result.extra.map(h=>'포격 20% '+row(getUnit(state,h.id).name,h.damage,h.left)),
     range>reply ? '반격 범위 밖' : back,
