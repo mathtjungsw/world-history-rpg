@@ -16,7 +16,10 @@ const EFFECTS = {
   confuse: (state, target) => {
     for (const unit of chosen(state, target).filter(inBattle)) {
       unit.confused = true;
-      if (unit.side === state.side) unit.acted = true;
+      if (unit.side === state.side) {
+        if (!unit.acted) unit.skippedByConfusion = true;
+        unit.acted = true;
+      }
     }
   },
   // 사기가 떨어져 공격력과 방어력이 줄어든다.

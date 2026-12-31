@@ -8,7 +8,8 @@
 
 - **B1 완료**. [병종 45종과 본편 난이도 기준표](https://mathtjungsw.github.io/world-history-rpg/docs/balance/)를 저장했다. 전투 규칙과 세이브는 그대로다.
 - **B2 완료**. [책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/)에 화계 위력 보정, 5턴 보충, 지형 책략·고무·철벽과 10명 고유 기술의 차이를 정리했다. [자동 강화 선택 시 예외](docs/balance/b2.md)는 B12·B13에서 다시 본다.
-- **B3부터 대기**. 치료사와 지형 문제, 육상·함선·특수 병종, 성장, 자동 전투, 전수 검증 순서로 진행한다. [B1~B13 상세 개선계획](docs/balance/plan.md) · [진행표](DEVELOPMENT_PLAN.md)
+- **B3 완료**. [치료사 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/)에 강화 회복, 지원 경험치, 간파·구호와 선택형 구조 우선을 정리했다. [구조 우선을 매번 켜면 길어지는 전투](docs/balance/b3.md)는 B12·B13에서 다시 본다.
+- **B4부터 대기**. 지형 문제, 육상·함선·특수 병종, 성장, 자동 전투, 전수 검증 순서로 진행한다. [B1~B13 상세 개선계획](docs/balance/plan.md) · [진행표](DEVELOPMENT_PLAN.md)
 
 ## 2026-12-31 전투 편의와 음악
 

@@ -3,6 +3,7 @@ import { active, canStrike, counterRange } from './discipline.js';
 import { COMBAT, TACTICS, TYPES } from './rules.js';
 import { distance, getUnit, inBattle, terrainAt, unitAt } from './state.js';
 import { fieldPlan, fireStrength, planOf, planTarget } from './strategy.js';
+import { care, careTargets, forecastCare } from './medicine.js';
 
 // 여기 있는 함수는 결과를 계산만 하고 상태를 바꾸지 않는다.
 // 실제 공격도 같은 계산을 쓰므로 예상 피해와 실제 피해가 항상 같다.
@@ -36,6 +37,13 @@ export function strike(state, attacker, defender, troops, scale, normal = true) 
 
 export const inRange = (unit, target) => canStrike(unit, target);
 export const canReply = (unit, target) => distance(unit, target) <= counterRange(unit);
+
+// 화계는 지형 방어율을 무시한다. 이동 후보지의 화재 위험도 같은 식으로 구한다.
+export function fireDamage(state, caster, target) {
+  const raw = fireStrength(state,caster) * TACTICS.fire.power * (caster.intellect / target.intellect) * levelEdge(caster, target)
+    * terrainAt(state, target).fire;
+  return limitDamage(raw, target);
+}
 
 // 포격은 목표에서 위·오른쪽·아래·왼쪽 순으로 최대 두 부대만 맞는다.
 function extraHits(state, unit, target) {
@@ -80,6 +88,7 @@ export function forecastAttack(state, attackerId, defenderId) {
 
 export function tacticTargets(state, id, name) {
   const unit = getUnit(state, id);
+  if (Object.hasOwn(care,name)) return careTargets(state,unit,name);
   if (name === 'plan') {
     const plan = planOf(unit);
     if (!plan || !unit.direct || unit.strategy.used || !inBattle(unit) || unit.confused) return [];
@@ -101,6 +110,7 @@ export function tacticTargets(state, id, name) {
 export function forecastTactic(state, casterId, name, targetId) {
   const caster = getUnit(state, casterId);
   const target = getUnit(state, targetId);
+  if (Object.hasOwn(care,name) || (name === 'heal' && caster.medic)) return forecastCare(state,caster,name,target);
   if (name === 'plan') {
     if (!tacticTargets(state,casterId,name).includes(target)) throw new Error('추가 책략을 쓸 수 없는 상대다');
     const plan = planOf(caster);
@@ -121,10 +131,7 @@ export function forecastTactic(state, casterId, name, targetId) {
     return {change:-damage(target,1), name:terrain.name, effect:terrain.effect, extra};
   }
   if (name === 'fire') {
-    // 불은 지형 방어율을 무시한다.
-    const raw = fireStrength(state,caster) * TACTICS.fire.power * (caster.intellect / target.intellect) * levelEdge(caster, target)
-      * terrainAt(state, target).fire;
-    return { change: -limitDamage(raw, target) };
+    return { change: -fireDamage(state,caster,target) };
   }
   if (name === 'heal') {
     const amount = Math.round(target.maxTroops * TACTICS.heal.power);

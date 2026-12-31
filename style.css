@@ -1303,7 +1303,7 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
   color:#fff1b7; border-color:#eabc66;
   background:linear-gradient(135deg,#134d4b,#153045);
 }
-.corps-auto:not([hidden]), .skill-auto:not([hidden]), .strategy-auto:not([hidden]) { display:block; padding:8px 0; font-size:14px; color:#ffe1a1; }
+.corps-auto:not([hidden]), .skill-auto:not([hidden]), .strategy-auto:not([hidden]), .medic-auto:not([hidden]) { display:block; padding:8px 0; font-size:14px; color:#ffe1a1; }
 .skill-warning:not(:empty) { padding:8px; border-left:3px solid #ff6594; color:#ffd5d9; }
 #battle #banner.signature:not([hidden]) {
   --ink:#114944; --edge:#7bffdb;

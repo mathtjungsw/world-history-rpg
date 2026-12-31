@@ -18,9 +18,10 @@ function initial(unit) {
 }
 
 // damage와 taken은 양측 전투 행동으로 인한 실제 피해다. 전황 사건과 회복은 제외한다.
-function observerFor(units) {
+function observerFor(units,autoMedic) {
   return {
     start(state) {
+      if (autoMedic) state.autoMedic = true;
       for (const u of state.units) {
         if (u.side === state.sides[0] && !units.has(u.id)) units.set(u.id,initial(u));
       }
@@ -66,16 +67,17 @@ function observerFor(units) {
 }
 
 // 초빙 없이 추천 편성으로 시작한다. 패배의 경험치와 승리 뒤 남은 경험치를 모두 이월한다.
-export function measureCampaign(book, {limit=Infinity}={}) {
+export function measureCampaign(book, {limit=Infinity,autoMedic=false,onAttempt}={}) {
   if (limit !== Infinity && (!Number.isSafeInteger(limit) || limit < 0)) throw RangeError('전투 수는 0 이상의 정수여야 합니다');
   let roster = {};
   return battles(book).slice(0,limit).map(({id,battle:data},index)=>{
     const units = new Map();
-    const observer = observerFor(units);
+    const observer = observerFor(units,autoMedic);
     try {
       roster = joinedRoster(data,officers,roster);
       for (let losses=0; losses<=40; losses++) {
         const {state} = simulate(data,roster,undefined,undefined,40,observer);
+        onAttempt?.(state);
         for (const u of state.units) {
           const row = units.get(u.id);
           if (!row) continue;

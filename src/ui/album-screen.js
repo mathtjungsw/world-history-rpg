@@ -5,6 +5,7 @@ import { assignment } from '../battle/corps.js';
 import { unitNote, rangeText } from '../battle/discipline.js';
 import { lessonNote } from '../battle/lessons.js';
 import { strategyNote } from '../battle/strategy.js';
+import { medicNote } from '../battle/medicine.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { lifeRecord } from './life-record.js';
 import { experienceMeter } from './officer-card.js';
@@ -159,6 +160,7 @@ export function profileOf(one, officers, owned, bios) {
       `책략: ${tactics.join(', ') || '없음'}`,
       ...(unit.lesson ? [lessonNote(unit)] : []),
       ...(unit.strategy ? strategyNote(unit).split('\n') : []),
+      ...(unit.medic ? medicNote(unit,false).split('\n') : []),
     ]],
     ...(skillOf(unit) ? [['고유 기술 · 각색', [skillNote(unit)]]] : []),
     ...(path ? [['승급', [

@@ -1,6 +1,6 @@
 # 세계사 열전
 
-**병종 밸런스 B2** · [책략가 지휘법과 휴대폰 화면](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
+**병종 밸런스 B3** · [치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
 
 새 전투에서 육상 책략가의 화계와 추가 책략을 사용해 보세요. 진행 중이던 전투는 이전 규칙을 유지합니다. [밸런스 검사 결과](docs/balance/b2.md)
 
@@ -391,6 +391,13 @@
 - 직접 지휘 전용 추가 책략은 3칸 안에서 전투당 한 번 쓴다. 화계 보유자는 숲에서 연환화계, 여울·나루에서 수계, 산에서 낙석 중 하나를 쓴다. 화계 없이 회복이 있으면 동료에게 고무, 혼란만 있으면 자신이나 아군에게 철벽을 건다.
 - 전황에서 **이번 전투 책략가 자동 강화**를 켜면 20레벨 이상 책략가가 5턴부터 강화 화계와 보충분을 자동으로 쓴다. 10레벨 예비 1회와 추가 책략은 직접 지휘용이다. 기본값은 꺼짐이고 진행 중 저장에 선택이 남는다. 재도전이나 다음 전투에서는 다시 꺼진다.
 - [고유 기술 10종과 변경 전후 위력](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [모의전 비교와 남은 예외](docs/balance/b2.md)
+
+## B3 아군 치료사
+
+- 직접 지휘와 **전황 → 이번 전투 치료사 구조 우선**에서 3칸 안의 아군에게 최대 병력의 30%를 회복하고 지력 20마다 1%p씩 최대 36%까지 더한다. 구조 우선은 패배 조건 장수와 다음 한 타에 퇴각할 부대를 살피고 위험한 근접 공격을 줄인다.
+- 실제 회복한 비율에 따라 최대 24의 지원 경험치를 받는다. 기본 자동은 30% 회복과 경험치 10을 유지한다. 전투 중 지휘 방식을 바꿔도 치료사별 전투당 한도 96을 공유한다.
+- 직접 지휘 전용으로 **간파**는 동료 한 명의 혼란·이동 봉쇄를 풀고, **20레벨 구호**는 나란히 다친 두 부대의 병력을 각각 최대 20% 회복한다. 각각 전투당 한 번이며 일반 회복 횟수와 별개다.
+- 이전 버전으로 시작한 전투는 그대로 마칠 수 있다. 새 전투와 재도전부터 적용한다. [상세 규칙·실험 결과·예외](docs/balance/b3.md) · [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/)
 
 ## 30레벨 고유 기술
 

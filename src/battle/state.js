@@ -67,6 +67,7 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
   const level = grown?.level ?? initial;
   const stats = statsAt(officer, level);
   const branch = corps[officer.corps ?? assignment[place.officer]];
+  const type = ship ? place.ship ?? shipOf(officer, ship) : officer.type;
   return {
     id: place.id ?? place.officer,
     officer: place.officer,
@@ -74,7 +75,7 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
     general: !officer.soldier,
     ...(branch && branch.type === officer.type && (ship ? { landCorps: branch.id } : { corps: branch.id })),
     ...(!officer.soldier && Object.hasOwn(signatures,place.officer) && { signature:{used:false} }),
-    type: ship ? place.ship ?? shipOf(officer, ship) : officer.type,
+    type,
     ...(ship && { afloat: true }),
     side: place.side,
     x: place.x,
@@ -91,6 +92,8 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
       ? { ...training(place.officer, officer, level), drill: !ship, direct: true }
       : { tactics: { ...officer.tactics } }),
     ...(ally && !ship && !officer.soldier && officer.growth && officer.type === 'strategist' && { strategy:strategyFor(officer) }),
+    ...(ally && !officer.soldier && officer.growth && officer.type === 'healer' && type === 'healer'
+      && { medic:{ earned:0, cleanse:false, relief:false } }),
     ai: place.ai ?? 'advance', // hold: 적이 닿을 거리에 올 때까지 자리를 지킨다. guard: 자리를 떠나지 않는다
     confused: false,
     movedFrom: null,

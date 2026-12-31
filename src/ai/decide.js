@@ -1,4 +1,5 @@
 import { tryDetour } from '../battle/progress.js';
+import { rescue } from './rescue.js';
 import { includesCell, waypoint } from '../battle/route.js';
 import { autoSkill } from '../battle/signature.js';
 import { autoAvailable } from '../battle/lessons.js';
@@ -149,6 +150,10 @@ export function decide(state, id, { rash = false } = {}) {
     }
   } finally {
     Object.assign(unit, home);
+  }
+  if (state.autoMedic && unit.medic && !errands.length && !detour) {
+    const support = rescue(state,unit,cells,best);
+    if (support) return support;
   }
   // 퇴각하면 안 되는 부대는 잃는 것이 더 큰 공격을 하지 않고 자리를 고른다.
   if (best && (!precious || errands.length || unit.ai === 'guard' || best.total > 0)) return { move: best.move, action: best.action };

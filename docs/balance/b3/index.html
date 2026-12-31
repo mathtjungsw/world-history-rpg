@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1926">
+<title>치료사 지휘법 · 세계사 열전 B3</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1926;color:#e4ecf3;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main{max-width:900px;margin:auto;padding:10px clamp(12px,4vw,30px) 50px}
+header,footer{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid #394e61;color:#ffe1a1}
+footer{border-top:1px solid #394e61;margin-top:24px}
+a{color:#92ecdb;padding:9px 0;text-underline-offset:4px}
+h1,h2{font-family:serif;line-height:1.35;color:#ffdda1;margin:1em 0 .45em}
+h1{font-size:clamp(1.55rem,5vw,2.3rem);margin-top:.65em}
+h2{font-size:1.25rem}
+p{margin:.6em 0;color:#cfdae7}
+strong,dt{color:#ffe2ae}
+dt{font-weight:bold;margin-top:.75em}
+dd{margin:.25em 0 .7em;color:#cfdae7}
+.hint{font-size:.9rem;color:#b1c5d6}
+.layout{display:grid;grid-template-columns:minmax(320px,390px) 1fr;gap:clamp(16px,4vw,40px);margin-top:18px}
+figure{margin:0;max-width:390px;justify-self:center;min-width:0}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:10px}
+button{font:inherit;font-weight:600;font-size:.9rem;min-height:42px;background:#18293b;color:#e2eefa;border-radius:5px;border:1px solid #617587;padding:5px 2px;cursor:pointer}
+button[aria-pressed=true]{background:#ffdb96;color:#392409;border-color:#ffe0ac}
+button:focus-visible,a:focus-visible{outline:3px solid #7de7d5;outline-offset:2px}
+figcaption{min-height:4.9em;line-height:1.5;font-size:.94rem;color:#b4e4dc}
+img{display:block;width:100%;height:auto;border:1px solid #7f674c;border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:.5em .1em;text-align:right;border-bottom:1px solid #384855}
+th{color:#ffdda1} th:first-child,td:first-child{text-align:left}
+td:last-child{color:#90ead4;font-weight:650}
+aside{border-left:3px solid #80dccc;background:#16293b;padding:9px 14px;margin:15px 0}
+@media(max-width:735px){.layout{grid-template-columns:100%;gap:0}figcaption{min-height:4.6em}figure{width:100%}}
+</style>
+<main>
+  <header>세계사 열전 · B3<a href="../../../">게임 열기 ↗</a></header>
+  <h1>치료사 지휘법</h1>
+  <p>한 부대가 위급할 때는 <strong>회복</strong>, 두 부대가 나란히 다쳤다면 <strong>구호</strong>를 쓰세요. <strong>간파</strong>로 혼란에 빠진 동료의 차례를 되찾을 수도 있습니다.</p>
+  <div class="layout">
+    <figure>
+      <nav aria-label="전투 화면 비교">
+        <button type="button" data-img="before" aria-pressed="false">이전 회복</button>
+        <button type="button" data-img="heal" aria-pressed="true">B3 회복</button>
+        <button type="button" data-img="relief" aria-pressed="false">구호</button>
+        <button type="button" data-img="old" aria-pressed="false">이전 명령창</button>
+        <button type="button" data-img="order" aria-pressed="false">B3 명령창</button>
+        <button type="button" data-img="cleanse" aria-pressed="false">간파</button>
+      </nav>
+      <figcaption aria-live="polite">이사 알하카리가 살라딘의 병력 328명을 회복합니다. 지원 경험치는 24를 얻습니다.</figcaption>
+      <a id="large" href="heal.png"><img src="heal.png" alt="B3 회복 · 살라딘 병력 328 회복, 지원 경험치 24" width="390" height="844"></a>
+      <p class="hint">살라딘전에서 위치·병력·상태를 맞춘 비교용 저장입니다. 그림을 누르면 원본이 열립니다.</p>
+    </figure>
+    <section>
+      <h2>직접 지휘</h2>
+      <dl>
+        <dt>회복 · 3칸</dt>
+        <dd>대상 최대 병력의 30%에 치료사의 지력 20마다 1%p를 더해 최대 36%까지 채웁니다. 부족한 병력까지만 회복합니다.</dd>
+        <dt>간파 · 1레벨부터 한 번</dt>
+        <dd>3칸 안 동료의 혼란과 이동 봉쇄를 풉니다. 이미 행동을 마친 동료는 다시 행동할 수 없습니다.</dd>
+        <dt>구호 · 20레벨부터 한 번</dt>
+        <dd>3칸 안의 부상자와 상하좌우로 붙은 부상자 한 명을 각각 최대 20% 회복합니다. 여러 명이 붙어 있으면 남은 병력 비율이 가장 낮은 동료를 함께 돕습니다.</dd>
+      </dl>
+      <p>간파와 구호는 각각 한 번의 행동을 쓰며, 일반 회복 횟수는 남습니다. 회복과 구호는 실제로 채운 병력에 따라 경험치를 행동당 최대 24, 전투당 최대 96까지 얻습니다.</p>
+      <aside><strong>전황 → 이번 전투 치료사 구조 우선</strong><br>자동 전투에서도 강화 회복을 쓰고, 지켜야 할 장수와 한 번 더 맞으면 퇴각할 동료를 먼저 살핍니다. 간파와 구호는 직접 지휘용입니다.</aside>
+      <p class="hint">기본 자동은 30% 회복과 경험치 10을 유지합니다. 전투 중 지휘 방식을 바꿔도 경험치 한도는 공유합니다. 이전 버전으로 시작했던 전투는 재도전이나 다음 전투부터 적용됩니다.</p>
+      <h2>같은 치료사가 출전한 29편</h2>
+      <table aria-label="기본 자동과 구조 우선 비교">
+        <thead><tr><th>첫 5전</th><th>기본 자동</th><th>구조 우선</th></tr></thead>
+        <tbody>
+          <tr><td>치료사 성장</td><td>+12.76</td><td>+14.34</td></tr>
+          <tr><td>동료 성장</td><td>+14.95</td><td>+14.62</td></tr>
+          <tr><td>치료사 퇴각</td><td>475회</td><td>293회</td></tr>
+          <tr><td>회복 병력</td><td>1,312,527</td><td>1,581,160</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">성장은 1인당 평균 레벨 상승폭입니다. 두 조건 모두 145전, 재도전 포함 1,110회입니다. 구조 우선은 37전이 4패 이내에 끝났고 19전은 10패 이상 걸렸습니다. 여러 번 막히면 전황에서 구조 우선을 끄고 비교해 보세요.</p>
+    </section>
+  </div>
+  <footer><a href="../">병종 기준표</a><a href="../b2/">책략가 지휘법</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/balance/b3.md">검증 결과 ↗</a></footer>
+</main>
+<script>
+const image=document.querySelector('img'), caption=document.querySelector('figcaption');
+const notes={
+  old:'이전에는 공격·회복·대기 중에서 골랐습니다. 예비 회복 횟수는 명령창에서 구별하기 어려웠습니다.',
+  before:'같은 부대의 이전 회복량은 273명입니다. 경험치는 회복량과 관계없이 10이었습니다.',
+  heal:caption.textContent,
+  order:'회복 5회 가운데 4회는 자동으로 쓸 수 있고, 1회는 직접 지휘용입니다. 간파와 구호는 따로 남습니다.',
+  cleanse:'살라딘의 혼란과 이동 봉쇄를 함께 풉니다. 혼란으로 건너뛴 차례가 돌아옵니다.',
+  relief:'살라딘 182명과 알하리미 208명을 한 번에 회복합니다. 지원 경험치는 한 번만 얻습니다.'
+};
+const buttons=document.querySelectorAll('nav button');
+for (const button of buttons) button.onclick=()=>{
+  for (const item of buttons) item.setAttribute('aria-pressed',String(item===button));
+  const key=button.dataset.img;
+  image.src=key+'.png';
+  document.querySelector('#large').href=image.src;
+  image.alt=button.textContent+' · '+notes[key];
+  caption.textContent=notes[key];
+};
+</script>
+</html>

@@ -32,7 +32,7 @@ export function fieldNote(unit) {
 // 40레벨 특성은 직접 지휘에만, 병종 전술은 양측에 함께 적용한다.
 export function directOrders(state, enabled, special = enabled || state.autoCorps) {
   for (const u of state.units) {
-    if (u.drill) u.direct = enabled;
+    if (u.drill || u.medic) u.direct = enabled;
     if (u.corps) u.basicOrders = !special;
   }
 }

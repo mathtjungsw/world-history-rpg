@@ -7,6 +7,7 @@ import { setupSoundMenu } from './sound-menu.js';
 import { previewSkill, SIGNATURE_LEVEL, skillOf, skillTargets, skillNote, warningText } from '../battle/signature.js';
 import { unitNote, directOrders, fieldName, FIELD_LEVEL, rangeText } from '../battle/discipline.js';
 import { autoCount, countLabel, learned, reward } from '../battle/lessons.js';
+import { care, medicRate, SUPPORT_LIMIT } from '../battle/medicine.js';
 import { formationOf, planOf, planLabel, statusNote } from '../battle/strategy.js';
 import { advances, classNameOf, promotion } from '../battle/promotion.js';
 import { openResult, showResultContent } from './result.js';
@@ -147,8 +148,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     action === 'attack' ? [...approaches(state, id).keys()].map((foe) => getUnit(state, foe)) : tacticTargets(state, id, action);
   const actionName = action => action === 'signature' ? skillOf(view.selection).name :
     action === 'plan' ? planOf(view.selection).name :
-    action === 'attack' ? '공격' : TACTICS[action].name;
-  const targetsAlly = (action,unit) => action === 'heal' || (action === 'plan' && planOf(unit).ally);
+    action === 'attack' ? '공격' : care[action]?.name ?? TACTICS[action].name;
+  const targetsAlly = (action,unit) => action === 'heal' || !!care[action] || (action === 'plan' && planOf(unit).ally);
   const bindText = h => h.disrupt ? '이동 봉쇄·교란' : '이동 봉쇄';
 
   function forecastText({ unit: id, action, target: targetId }) {
@@ -182,7 +183,21 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       }
       return `${unit.name} → ${target.name}: 피해 ${damage} (${left(defenderLeft)})${edge} · ${back}${learned(!defenderLeft)}`;
     }
-    const { change, confuse, name, status, extra } = forecastTactic(state, id, action, targetId);
+    const { change, confuse, name, status, extra, aid, support } = forecastTactic(state, id, action, targetId);
+    if (support !== undefined) {
+      if (action === 'cleanse') {
+        const effects = [target.confused && '혼란',target.bound && '이동 봉쇄'].filter(Boolean);
+        return [target.name+' · '+effects.join('·')+' 해제',
+          target.acted && !target.skippedByConfusion ? '이미 행동 완료' : '이번 차례 행동 가능',
+          '사용 후 0/1회 · 경험치 +0'].join('\n');
+      }
+      return [
+        target.name+' · 병력 +'+change,
+        aid && getUnit(state,aid.id).name+' · 병력 +'+aid.change,
+        '지원 경험치 +'+support+' ('+(unit.medic.earned+support)+'/'+SUPPORT_LIMIT+')',
+        aid ? '사용 후 0/1회' : '회복 잔여 '+(unit.tactics.heal-1)+'회',
+      ].filter(Boolean).join('\n');
+    }
     if (action === 'plan') {
       const lines = [name+' · '+target.name];
       if (status) lines.push(planOf(unit).detail);
@@ -236,10 +251,14 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         const order = button(name, countLabel(unit,name));
         const auto = autoCount(unit,name,state);
         const held = unit.tactics[name] - auto;
-        if (unit.strategy && held) order.detail = '자동 '+auto+' · 직접 전용 '+held;
+        if ((unit.strategy || unit.medic) && held) order.detail = '자동 '+auto+' · 직접 전용 '+held;
         return order;
       }),
       ...(unit.strategy ? [{...button('plan',planLabel(unit)),special:true}] : []),
+      ...(unit.medic ? Object.entries(care).filter(([,s])=>unit.level>=s.level).map(([key,s])=>({
+        ...button(key,s.name+(unit.medic[key]?' 0/1':' 1/1')),special:true,
+        detail:key==='cleanse' ? '혼란·봉쇄 해제' : '인접 2부대 회복',
+      })) : []),
       { label: unit.type === 'shield' ? '방패 대기' : '대기', run: () => act(unit.id, { type: 'wait' }) },
       ...(unit.movedFrom ? [{ label: '이동 취소', run: cancel }] : []),
     ];
@@ -280,6 +299,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         [...(unit.movedFrom ? [] : ['파란 칸: 이동']), ...(foes.length ? ['붉은 적: 공격'] : [])].join(' · ')
         || '메뉴에서 행동을 고르세요.';
       const strategy = unit.strategy ? [planOf(unit).name+' · '+planOf(unit).range+'칸 · '+planOf(unit).detail] : [];
+      if (unit.medic) strategy.push('회복 최대 '+medicRate(unit)+'% · 지원 경험치 '+unit.medic.earned+'/'+SUPPORT_LIMIT);
       panel.show([guide,...strategy,describe(unit)].join('\n'), [
         { label: `다음 부대 (${waiting().length})`, disabled: Boolean(unit.movedFrom) || waiting().length < 2, run: selectNext },
         { label: unit.movedFrom ? '이동 취소' : '취소', run: cancel },
@@ -290,14 +310,15 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       view.selection = getUnit(state, id);
       const kind = targetsAlly(action,view.selection) ? 'help' : 'attack';
       view.marks = targetsOf(id, action).map(({ x, y }) => ({ x, y, kind }));
-      const hint = action === 'plan' ? '\n'+planOf(view.selection).detail : '';
+      const hint = action === 'plan' ? '\n'+planOf(view.selection).detail : care[action] ? '\n'+care[action].detail : '';
       panel.show(`${actionName(action)} · 대상을 누르세요.${hint}`, [{ label: '뒤로', run: cancel }], view.selection);
     },
     confirm: (now) => {
       const { x, y } = getUnit(state, now.target);
       view.selection = getUnit(state, now.unit);
       view.marks = [{ x, y, kind: targetsAlly(now.action,view.selection) ? 'help' : 'attack' }];
-      const plan = now.action === 'plan' ? forecastTactic(state,now.unit,now.action,now.target) : null;
+      const plan = (now.action === 'plan' || care[now.action]) ? forecastTactic(state,now.unit,now.action,now.target) : null;
+      if (plan?.aid) view.marks.push({x:plan.aid.x,y:plan.aid.y,kind:'help'});
       for (const hit of plan?.extra ?? []) view.marks.push({x:hit.x,y:hit.y,kind:'secondary'});
       const type = now.action === 'attack' ? 'attack' : 'tactic';
       if (type === 'attack') {
@@ -316,7 +337,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       ];
       const { name, side } = view.selection;
       const again = getUnit(state, now.target).side === side ? '선택한 아군' : '붉은 적';
-      const hint = view.marks.length > 1 ? ' · 빗금도 대상' : '';
+      const hint = plan?.aid ? ' · 아군 2부대 회복' : view.marks.length > 1 ? ' · 빗금도 대상' : '';
       if ((type === 'attack' || now.action === 'signature' || plan) && (hint || !stage.shows({x,y}))) {
         // 추가 피격자까지 보이도록 공격 범위 쪽으로 시선을 옮긴다.
         const center = hint ? {x, y: y + 1.5} : {x,y};
@@ -325,7 +346,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       panel.show(`${name}의 ${plan?.name ?? actionName(now.action)}${hint}\n${again}을 한 번 더 눌러도 돼요.`, buttons, view.selection);
       command.show({
         unit:view.selection, at: { x, y },
-        note: now.action === 'signature' || plan ? forecastText(now) : forecastText(now).replace(': ', '\n').replaceAll(' · ', '\n'),
+        note: now.action === 'signature' || plan || (view.selection.medic && now.action === 'heal')
+          ? forecastText(now) : forecastText(now).replace(': ', '\n').replaceAll(' · ', '\n'),
         avoid: [...view.marks, { x: view.selection.x, y: view.selection.y, kind: 'attack' }, ...others(now.unit)],
         buttons,
       });
@@ -556,6 +578,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         await popup(unit, fieldName(unit) + ' 습득!', 'note');
       }
       if (learned(unit, from)) await popup(unit, reward(unit), 'note');
+      if (unit.medic && from < care.relief.level && unit.level >= care.relief.level) await popup(unit,'구호 습득!','note');
     }
   }
 
@@ -655,8 +678,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       await playSignature(unit,target);
       return;
     }
-    const plan = action.name === 'plan' ? forecastTactic(state,id,action.name,target.id) : null;
-    const secondary = action.type === 'attack' ? forecastAttack(state, id, target.id).extra : plan?.extra ?? [];
+    const plan = (action.name === 'plan' || care[action.name]) ? forecastTactic(state,id,action.name,target.id) : null;
+    const secondary = action.type === 'attack' ? forecastAttack(state, id, target.id).extra : plan?.aid ? [plan.aid] : plan?.extra ?? [];
     const center = secondary.length ? target : { x: (unit.x + target.x) / 2, y: (unit.y + target.y) / 2 };
     await lookAt(center, secondary.length ? ZOOM_TURN : ZOOM_CLOSE, [unit, target, ...secondary]);
     if (action.type === 'attack') {
@@ -694,16 +717,21 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     await strike(plan?.effect ?? action.name, unit, target, async () => {
       const used = useTactic(state, id, action.name, target.id);
       ({ gains } = used);
-      const { change, confuse, status, extra=[] } = used;
-      const more = extra.map(h=>' · '+getUnit(state,h.id).name+' −'+h.damage).join('');
+      const { change, confuse, status, extra=[], aid } = used;
+      const more = aid ? ' · '+getUnit(state,aid.id).name+' +'+aid.change :
+        extra.map(h=>' · '+getUnit(state,h.id).name+' −'+h.damage).join('');
       tactics.record(`${unit.name} → ${target.name} · ${label}` + (confuse || status ? '' : ' ' + (change > 0 ? '+' : '') + change)+more);
       const effect = confuse || status ? popup(target, label, 'note') : change < 0 ? hit(target, -change) : popup(target, `+${change}`, 'heal');
       const spread = extra.flatMap(h=>{
         const other=getUnit(state,h.id);
         return [showEffect('fire',other),hit(other,h.damage),showFall(other)];
       });
+      if (aid) {
+        const other = getUnit(state,aid.id);
+        spread.push(showEffect('heal',other),popup(other,'+'+aid.change,'heal'));
+      }
       // 자신을 회복하면 글자가 겹치므로 차례로 보여 준다.
-      if (target === unit) await effect;
+      if (target === unit || aid?.id === unit.id) await Promise.all([effect,...spread]);
       await Promise.all([effect, showFall(target), ...spread, ...gains.map(showExp)]);
     });
     await showLevels(gains);

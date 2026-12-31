@@ -7,6 +7,7 @@ import { canLearn, expFor, gainExp } from './growth.js';
 import { pathTo, reachable } from './movement.js';
 import { getUnit, inBattle, terrainAt } from './state.js';
 import { enhancedAuto, formationOf, replenish } from './strategy.js';
+import { applyCare, care } from './medicine.js';
 
 // 상태를 바꾸는 행동이다. 한 유닛은 한 턴에 이동 한 번과 행동 한 번을 한다.
 // 규칙에 어긋난 행동은 상태를 바꾸기 전에 오류를 낸다.
@@ -98,12 +99,15 @@ export function useTactic(state, casterId, name, targetId) {
     finish(state,caster);
     return { hits, change: -hits.reduce((sum,h)=>sum+h.damage,0), gains:gain ? [gain] : [] };
   }
-  if (name !== 'plan' && !tacticTargets(state, casterId, name).includes(target)) throw new Error('책략을 쓸 수 없는 상대다');
+  const medical = Object.hasOwn(care,name);
+  if (name !== 'plan' && !medical && !tacticTargets(state, casterId, name).includes(target)) throw new Error('책략을 쓸 수 없는 상대다');
   const outcome = forecastTactic(state, casterId, name, targetId);
   faceTarget(caster, target);
   target.troops += outcome.change;
   if (outcome.confuse) target.confused = true;
-  if (name === 'plan') {
+  if (medical) {
+    applyCare(state,caster,name,target,outcome);
+  } else if (name === 'plan') {
     caster.strategy.used = true;
     if (outcome.status) target[outcome.status] = true;
     for (const hit of outcome.extra ?? []) getUnit(state,hit.id).troops = hit.left;
@@ -111,7 +115,12 @@ export function useTactic(state, casterId, name, targetId) {
     if (caster.strategy?.refill === name && (caster.direct || enhancedAuto(caster,state))) caster.strategy.spent = true;
     caster.tactics[name] -= 1;
   }
-  const gain = learn(state, caster, target, 'hit');
+  let gain;
+  if (outcome.support === undefined) gain = learn(state,caster,target,'hit');
+  else if (outcome.support && canLearn(state,caster)) {
+    caster.medic.earned += outcome.support;
+    gain = gainExp(caster,outcome.support);
+  }
   finish(state, caster);
   return { ...outcome, gains: gain ? [gain] : [] };
 }
@@ -133,6 +142,7 @@ export function endTurn(state) {
     if (unit.side !== state.side) continue;
     // 혼란은 당한 쪽의 차례가 한 번 지나면 풀린다.
     if (unit.bound) delete unit.bound;
+    if (unit.skippedByConfusion) delete unit.skippedByConfusion;
     if (unit.inspired) delete unit.inspired;
     Object.assign(unit, { confused: false, movedFrom: null, acted: false });
   }
@@ -152,6 +162,7 @@ export function endTurn(state) {
     if (unit.disrupted) delete unit.disrupted;
     if (state.side === state.sides[0] && unit.strategy) replenish(unit,state.turn);
     unit.acted = unit.confused;
+    if (unit.confused) unit.skippedByConfusion = true;
     const amount = Math.min(
       unit.maxTroops - unit.troops,
       Math.round(unit.maxTroops * terrainAt(state, unit).heal),
