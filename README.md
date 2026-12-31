@@ -1,6 +1,6 @@
 # 세계사 열전
 
-**병종 밸런스 B10** · [특수 병종 화면과 전장 찾기](docs/balance/b10/index.html) · [배정 근거와 자동 전투 비교](docs/balance/b10.md) · [B9 함선 명령 전후 화면과 해전 187전 찾기](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b9/) · [승선 규칙과 검사 결과](docs/balance/b9.md) · [B8 방패병·산악병 전후 비교와 인물 소개](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b8/) · [B7 전차·코끼리 조작과 행동 결과](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/) · [B6 궁병·궁기병·총병·포병 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/) · [B5 보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
+**병종 밸런스 B11** · [장수별 성장표와 검증](docs/balance/b11.md) · [레벨별 도달 기록](docs/balance/b11/index.html) · B10 · [특수 병종 화면과 전장 찾기](docs/balance/b10/index.html) · [배정 근거와 자동 전투 비교](docs/balance/b10.md) · [B9 함선 명령 전후 화면과 해전 187전 찾기](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b9/) · [승선 규칙과 검사 결과](docs/balance/b9.md) · [B8 방패병·산악병 전후 비교와 인물 소개](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b8/) · [B7 전차·코끼리 조작과 행동 결과](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/) · [B6 궁병·궁기병·총병·포병 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/) · [B5 보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
 
 새로 시작한 이순신 편 사천 해전에서 이언량의 거북선을 고른 뒤 이동하기 전에 **직선 돌격**을 누르세요. 무장 보트는 프리깃에 근접 돌입하고, 전열함은 두 칸 거리에서 일제 포격을 쓸 수 있습니다.
 
@@ -342,6 +342,10 @@
 - 열전에서 r은 여울, d는 깊은 강, b/B는 가로/세로 다리, n/N은 가로/세로 나루터다. 직접 표시한 지도는 그대로 사용한다. 기존 강은 src/battle/rivers.js에서 양쪽 강둑을 확인해 도하로를 배치한다. 지형은 게임용 각색이다.
 
 ## 장수 성장
+
+**장수 도감 → 병종 성장표**에서 육상 13종, 특수 병종 20종, 함선 12종을 살펴볼 수 있다. 출전 카드나 전황에서 **성장표**를 누르면 해당 장수의 현재 병종, 다음 기술과 남은 레벨을 볼 수 있다. 목표 레벨을 바꾸면 필요한 경험치와 최대 병력·공격·방어·지력 증가량이 바뀐다. 도감의 아군 최고 기록에는 당시 남은 경험치가 없어 증가량만 보여 준다.
+
+주특기는 10레벨, 승급은 20·50레벨이다. 30레벨 고유 기술과 40레벨 병종 전술은 해당하는 장수만 배운다. 승선 중에는 육상 전술이 적용되지 않는다. 최종 승급 뒤에도 능력치는 계속 오른다.
 
 27차에서 열전 진행에 따른 아군 레벨 자동 보정을 없앴다. 첫 합류 때만 시작 레벨을 적용하고 이후에는 미출전 장수까지 레벨과 경험치를 유지한다.
 

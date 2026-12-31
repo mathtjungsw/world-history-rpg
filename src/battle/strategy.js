@@ -14,7 +14,8 @@ export function strategyFor(officer) {
 
 export const planOf = unit => plans[unit.strategy?.plan];
 export const planLabel = unit => planOf(unit).name + (unit.strategy.used ? ' 0/1' : ' 1/1');
-export const enhancedAuto = (unit,state) => !!state?.autoStrategy && !!unit.strategy && unit.level >= 20 && state.turn >= 5;
+export const AUTO_STRATEGY_LEVEL = 20;
+export const enhancedAuto = (unit,state) => !!state?.autoStrategy && !!unit.strategy && unit.level >= AUTO_STRATEGY_LEVEL && state.turn >= 5;
 
 export function strategyNote(unit, turn = 1) {
   const plan = planOf(unit);

@@ -1,3 +1,4 @@
+import { growthButton } from './growth-guide.js';
 import {kits} from '../../docs/c9/kits.js';
 import {pilots,field} from '../../docs/c95/faces.js';
 import { skillOf, skillNote } from '../battle/signature.js';
@@ -196,6 +197,7 @@ export function showBiography({ dialog, art, name, marks, facts }, unit, bios,se
   name.textContent = unit.name;
   marks.replaceChildren();
   dialog.querySelector('.xp-meter')?.remove();
+  dialog.querySelector('.open-growth')?.remove();
   const term = document.createElement('dt');
   term.textContent = '인물';
   const text = document.createElement('dd');
@@ -224,7 +226,12 @@ export function showProfile({ dialog, art, name, marks, facts }, one, officers, 
     })];
   }));
   dialog.querySelector('.xp-meter')?.remove();
-  if (one.owned) marks.after(experienceMeter(unitOf(one, officers, owned)));
+  dialog.querySelector('.open-growth')?.remove();
+  if (one.owned || one.ally) {
+    const unit = unitOf(one, officers, owned);
+    if (unit.lesson) marks.after(growthButton(unit, one.owned ? '내 장수' : '아군 최고 기록', !one.owned));
+    if (one.owned) marks.after(experienceMeter(unit));
+  }
   const record=lifeRecord(one.book,one.owned && one.book?.id===one.id && owned[one.id],connections);
   if(record) {
     const term=document.createElement('dt'), value=document.createElement('dd');

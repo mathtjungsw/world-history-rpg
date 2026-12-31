@@ -5,11 +5,12 @@ import { closed } from '../battle/siege.js';
 import { createBattleWake } from './battle-wake.js';
 import { setupSoundMenu } from './sound-menu.js';
 import { previewSkill, SIGNATURE_LEVEL, skillOf, skillTargets, skillNote, warningText } from '../battle/signature.js';
-import { unitNote, directOrders, fieldName, FIELD_LEVEL, rangeText } from '../battle/discipline.js';
-import { autoCount, countLabel, learned, reward } from '../battle/lessons.js';
+import { unitNote, directOrders, rangeText } from '../battle/discipline.js';
+import { autoCount, countLabel } from '../battle/lessons.js';
 import { care, medicRate, SUPPORT_LIMIT } from '../battle/medicine.js';
 import { formationOf, planOf, planLabel, statusNote } from '../battle/strategy.js';
-import { advances, classNameOf, promotion } from '../battle/promotion.js';
+import { growthChanges } from '../battle/progression.js';
+import { classNameOf, promotion } from '../battle/promotion.js';
 import { openResult, showResultContent } from './result.js';
 import { createTactics } from './tactics.js';
 import { cavalryThreats, ground } from '../battle/overview.js';
@@ -703,18 +704,11 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       const unit = getUnit(state, id);
       if (!levels) continue;
       sound.play('level', pace());
-      const from = unit.level - levels;
-      const ranks = advances(unit, from);
-      const label = ranks.length ? ranks.at(-1) + ' 승급!' : `레벨 ${unit.level}!`;
+      const changes = growthChanges(unit, unit.level - levels);
+      const labels = changes.map(step => step.popup);
+      const label = labels.shift() ?? `레벨 ${unit.level}!`;
       await Promise.all([popup(unit, label, 'note'), showEffect('level', unit)]);
-      if (skillOf(unit) && from < SIGNATURE_LEVEL && unit.level >= SIGNATURE_LEVEL) {
-        await popup(unit, skillOf(unit).name + ' 습득!', 'note');
-      }
-      if (from < FIELD_LEVEL && unit.level >= FIELD_LEVEL && fieldName(unit)) {
-        await popup(unit, fieldName(unit) + ' 습득!', 'note');
-      }
-      if (learned(unit, from)) await popup(unit, reward(unit), 'note');
-      if (unit.medic && from < care.relief.level && unit.level >= care.relief.level) await popup(unit,'구호 습득!','note');
+      for (const extra of labels) await popup(unit, extra, 'note');
     }
   }
 
