@@ -1,6 +1,7 @@
 """격리한 Chrome에서 테르모필레와 이소스의 출전·대기·전투 저장·옛 명단을 확인한다."""
 import json
 import os
+import shutil
 import subprocess
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -100,6 +101,7 @@ def check(page,url,width,before):
         pick=page.locator('#muster-choose .bio-name').filter(has_text=name).first
         pick.scroll_into_view_if_needed()
         card=page.locator('#muster-choose .officer').filter(has=page.locator('.bio-name').filter(has_text=name))
+        card.locator('.officer-toggle').click()
         assert card.inner_text().count(rule)==1,card.inner_text()
         assert page.locator('#muster .scroll').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
         pick.click()
@@ -172,7 +174,8 @@ with ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, sync_playwright() a
     server.previous=None
     Thread(target=server.serve_forever,daemon=True).start()
     url=os.getenv('B8_URL',f'http://127.0.0.1:{server.server_port}/')
-    browser=pw.chromium.launch(channel='chrome')
+    chromium=shutil.which('chromium') or shutil.which('google-chrome')
+    browser=pw.chromium.launch(executable_path=chromium) if chromium else pw.chromium.launch(channel='chrome')
     # 비교 사진을 만들 때만 로컬에서 이전 커밋의 게임도 같은 배치로 연다.
     cases=[(390,False),(320,False),(1280,False)]
     if shots and not os.getenv('B8_URL'):

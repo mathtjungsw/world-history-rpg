@@ -158,8 +158,10 @@ def check(page, url, width, previous):
         expect(command).not_to_contain_text('근접 돌입')
         resume(fixtures[1],'muster')
         expect(page.locator('#muster-enemy')).to_contain_text('육상')
-        expect(page.locator('#muster')).to_contain_text('직선 돌격')
-        expect(page.locator('#muster')).to_contain_text('승선')
+        ship=page.locator('#muster .officer').filter(has=page.get_by_text('이언량',exact=True))
+        ship.locator('.officer-toggle').click()
+        expect(ship).to_contain_text('직선 돌격')
+        expect(ship).to_contain_text('승선')
         assert page.locator('#muster .scroll').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
     assert not errors,errors
 

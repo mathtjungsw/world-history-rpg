@@ -14,10 +14,17 @@
 |---|---|---|---|---|---|
 | 1 | 218~227편 | 없음 | 0/10 | 집계 중 | — |
 
+## 출전 장수 설명 접기 · 2026-12-31
+
+- 사용자 요청으로 **B12를 일시 중지**했다. B11 [#119](https://github.com/mathtjungsw/world-history-rpg/pull/119) 병합·공개판 `8bb3d4b1`에서 `codex/muster-compact`를 따로 만들었다. B12의 `codex/b12-auto-orders` 작업은 분리해 두었다. 재개 요청이 오면 최신 `main`의 출전 화면을 유지하고 B12 소스를 합친 뒤 빌드 파일을 다시 만든다.
+- `src/ui/officer-card.js`, `src/ui/muster-screen.js`, `style.css`에서 필수·선택·초빙 장수를 [요약](docs/muster/compact.png)으로 보여 주고 처음 [펼칠 때](docs/muster/details.png) 상세 내용을 만든다. 여러 명을 펼쳐 비교해도 편성은 유지된다. 새 출전 화면에서는 모두 다시 접힌다. 장수 도감, 전투 규칙과 저장 키를 유지했다. 신규 열전은 없고 218~227편은 0/10이다.
+- 수필룰리우마 1세 편 `anisa`, 내 장수 217명을 보유한 시험 저장으로 B11에서 갱신했다. 390×844에서 필수 1명, 선택 7명, 초빙 216명으로 같은 명단을 비교했다. 필수 장수 제목부터 온전히 보이는 카드가 1장→6장, 전체 스크롤 영역 높이가 92,319→19,447px이었다. 320×568·844×390·1280×800에서도 가로 넘침이 없었다. 앱 갱신 완료 뒤 오프라인으로 이어 했을 때 소유 장수와 진행 기록은 같았고 자동 저장 시각만 달라졌다.
+- `tests/muster-browser.py`와 `tests/growth-browser.py`에서 검색·정렬, 정원 제한, 추천, 인물 소개, 성장표, 터치·키보드, 출전 진입을 확인했다. `tests/naval-browser.py`와 `tests/specialist-browser.py`는 카드를 펼쳐 병종 설명을 확인한다. 관련 Node 테스트 228건 통과. `GUEST_SEED=2026-12-31 node tools/check-books.mjs`로 217편 4,965전과 초빙 21,316건(전장당 최대 4명)을 검사해 오류 0건이었다. `npm run build`와 `npm run check-build`가 일치했다. 빌드 `f502cbb81ca2`.
+
 ## 병종 밸런스 B11 · 2026-12-31
 
-- **다음은 B12 병종별 자동 전투**다. 사용자 지시 전에는 시작하지 않는다. 양측 특수 자동의 정군산·산마르시알·울름과 다른 선택 설정의 조합은 [B12 계획](docs/balance/plan.md#b12--병종별-자동-전투)을 따른다. B13은 전수 재검증 및 배포다.
-- B9 [#117](https://github.com/mathtjungsw/world-history-rpg/pull/117) `e5afe745`와 B10 [#118](https://github.com/mathtjungsw/world-history-rpg/pull/118) `ef974086`가 순서대로 병합됐다. B11 작업 중 공개판의 `ada58dddcf09`를 확인했다. `codex/b11-growth`는 이 `main`에서 분기했다. B11 빌드 `7db85f679578`의 병합·공개는 별도다.
+- B11 완료 당시 다음 단계는 B12 병종별 자동 전투였다. 양측 특수 자동의 정군산·산마르시알·울름과 다른 선택 설정의 조합은 [B12 계획](docs/balance/plan.md#b12--병종별-자동-전투)을 따른다. B13은 전수 재검증 및 배포다.
+- B9 [#117](https://github.com/mathtjungsw/world-history-rpg/pull/117) `e5afe745`와 B10 [#118](https://github.com/mathtjungsw/world-history-rpg/pull/118) `ef974086`가 순서대로 병합됐다. B11 작업 중 공개판의 `ada58dddcf09`를 확인했다. `codex/b11-growth`는 이 `main`에서 분기했다. 이후 #119를 병합하고 B11 빌드 `7db85f679578`의 공개를 확인했다.
 - [B11 장수별 성장표와 재현 방법](docs/balance/b11.md) · [병종·열전별 실측](docs/balance/b11/index.html). `src/battle/progression.js`가 1·10·20·30·40·50레벨의 실제 승급·주특기·고유기·병종 전술을 읽는다. `discipline.js`·`signature.js`·`strategy.js`·`promotion.js`의 판정을 공유하고 `src/ui/growth-guide.js`, 도감·출전·전황·전투 알림·결과창에 연결했다. 게임 규칙과 217편의 저장 키를 유지했다. 새 열전은 없으며 218~227편은 0/10이다.
 - `tools/balance/growth.mjs`로 성장 장수 출전 28,139자리와 이전 출전에서 이월한 24,785건을 대조했다. 70·90레벨 도달 후 후속 출전이 있는 열전은 213편 중 각각 50·33편이라 공통 상급 기술은 보류했다. 매 레벨 능력치 성장은 계속된다.
 - 추천 편성·기본 자동 4,965전 38,410회 모두 5~9패 뒤 승리. B10과 전투 기록 및 조건 실험 810행이 일치했다. 초빙은 시드 `2026-12-31`로 전장당 최대 4명, 21,316건 표본을 확인했다. 통행 오류와 새 접근 검토는 0건이다. 관련 Node 테스트 304건에서 성장 장수 7,687명, 퇴각·이어하기·초빙·저장 복원을 확인했다. `npm run build`와 `npm run check-build`가 일치했다.

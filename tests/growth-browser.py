@@ -111,14 +111,26 @@ def check(page, url, width):
         version:1,step:'feng',battle:null,roster:{},records:{},savedAt:Date.now()}))""")
     page.reload(wait_until='domcontentloaded')
     page.get_by_text('이어서 하기',exact=True).first.click()
-    button = el('#muster-choose .open-growth').first
-    button.wait_for()
+    el('#muster-choose .officer-toggle').first.wait_for()
     status = el('#muster-status').inner_text()
-    button.tap() if width < 900 else button.click()
-    expect(modal).to_contain_text('출전 · 레벨')
-    fits()
-    close()
-    assert el('#muster-status').inner_text()==status
+    for group in ['must','choose','guests']:
+        card = el('#muster-'+group+' .officer').first
+        toggle = card.locator('.officer-toggle')
+        button = card.locator('.officer-details .open-growth')
+        expect(toggle).to_have_attribute('aria-expanded','false')
+        expect(button).to_be_hidden()
+        toggle.tap() if width < 900 else toggle.click()
+        expect(button).to_be_visible()
+        button.tap() if width < 900 else button.click()
+        expect(modal).to_contain_text(card.locator('.bio-name').inner_text())
+        expect(modal).to_contain_text('출전 · 레벨')
+        fits()
+        close()
+        expect(toggle).to_have_attribute('aria-expanded','true')
+        expect(button).to_be_visible()
+        toggle.click()
+        expect(button).to_be_hidden()
+        assert el('#muster-status').inner_text()==status
     assert el('#muster .scroll').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
 
     def attack(saved):
