@@ -4,6 +4,7 @@ import { skillOf, skillNote } from '../battle/signature.js';
 import { assignment } from '../battle/corps.js';
 import { unitNote, rangeText } from '../battle/discipline.js';
 import { lessonNote } from '../battle/lessons.js';
+import { strategyNote } from '../battle/strategy.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { lifeRecord } from './life-record.js';
 import { experienceMeter } from './officer-card.js';
@@ -157,6 +158,7 @@ export function profileOf(one, officers, owned, bios) {
       `병력\u00a0${unit.maxTroops} · 공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
       `책략: ${tactics.join(', ') || '없음'}`,
       ...(unit.lesson ? [lessonNote(unit)] : []),
+      ...(unit.strategy ? strategyNote(unit).split('\n') : []),
     ]],
     ...(skillOf(unit) ? [['고유 기술 · 각색', [skillNote(unit)]]] : []),
     ...(path ? [['승급', [

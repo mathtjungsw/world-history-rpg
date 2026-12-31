@@ -2,6 +2,7 @@ import { activeCorps, corpsFactor } from './corps.js';
 import { active, canStrike, counterRange } from './discipline.js';
 import { COMBAT, TACTICS, TYPES } from './rules.js';
 import { distance, getUnit, inBattle, terrainAt, unitAt } from './state.js';
+import { fieldPlan, fireStrength, planOf, planTarget } from './strategy.js';
 
 // 여기 있는 함수는 결과를 계산만 하고 상태를 바꾸지 않는다.
 // 실제 공격도 같은 계산을 쓰므로 예상 피해와 실제 피해가 항상 같다.
@@ -25,7 +26,9 @@ export function strike(state, attacker, defender, troops, scale, normal = true) 
   return limitDamage(
     troops * COMBAT.power * scale * (normal ? corpsFactor(state, attacker, defender) : 1)
       * (normal && active(attacker) === 'archer' && activeCorps(attacker)?.range === 3 && distance(attacker, defender) === 3 ? 1.05 : 1)
-      * (normal && defender.braced && defender.type === 'shield' && !defender.afloat ? .7 : 1) * advantage(attacker, defender) * levelEdge(attacker, defender)
+      * (normal && attacker.inspired ? 1.2 : 1)
+      * (normal && (defender.warded || (defender.braced && defender.type === 'shield' && !defender.afloat)) ? .7 : 1)
+      * advantage(attacker, defender) * levelEdge(attacker, defender)
       * (attacker.attack / (defender.defense * terrain.guard)) * (1 - terrain.cover),
     defender,
   );
@@ -63,7 +66,7 @@ export function forecastAttack(state, attackerId, defenderId) {
   const damage = strike(state, attacker, defender, attacker.troops, 1);
   const defenderLeft = defender.troops - damage;
   // 혼란에 빠진 부대는 반격하지 못한다.
-  const canCounter = defenderLeft > 0 && !defender.confused && canReply(defender, attacker);
+  const canCounter = defenderLeft > 0 && !defender.confused && !defender.disrupted && canReply(defender, attacker);
   const counter = canCounter ? strike(state, defender, attacker, defenderLeft, COMBAT.counter) : 0;
   return {
     advantage: advantage(attacker, defender),
@@ -77,6 +80,12 @@ export function forecastAttack(state, attackerId, defenderId) {
 
 export function tacticTargets(state, id, name) {
   const unit = getUnit(state, id);
+  if (name === 'plan') {
+    const plan = planOf(unit);
+    if (!plan || !unit.direct || unit.strategy.used || !inBattle(unit) || unit.confused) return [];
+    return state.units.filter(one => inBattle(one) && distance(unit,one) <= plan.range &&
+      (one.side === unit.side) === plan.ally && planTarget(state,unit,one));
+  }
   const tactic = TACTICS[name];
   if (!tactic || !unit.tactics[name]) return [];
   const range = tactic.range + (TYPES[unit.type].reach ?? 0);
@@ -92,9 +101,28 @@ export function tacticTargets(state, id, name) {
 export function forecastTactic(state, casterId, name, targetId) {
   const caster = getUnit(state, casterId);
   const target = getUnit(state, targetId);
+  if (name === 'plan') {
+    if (!tacticTargets(state,casterId,name).includes(target)) throw new Error('추가 책략을 쓸 수 없는 상대다');
+    const plan = planOf(caster);
+    if (plan.ally) return {change:0, name:plan.name, effect:'heal', status:caster.strategy.plan === 'ward' ? 'warded' : 'inspired'};
+    const terrain = fieldPlan(state,target);
+    const damage = (one,scale) => limitDamage(fireStrength(state,caster) * TACTICS.fire.power *
+      (caster.intellect/one.intellect) * levelEdge(caster,one) * terrain.factor * scale,one);
+    const extra = [];
+    if (terrain.spread) {
+      for (const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]) {
+        const other = unitAt(state,target.x+dx,target.y+dy);
+        if (!other || other.side === caster.side || fieldPlan(state,other) !== terrain) continue;
+        const hit = damage(other,terrain.spread);
+        extra.push({id:other.id,x:other.x,y:other.y,damage:hit,left:other.troops-hit});
+        break;
+      }
+    }
+    return {change:-damage(target,1), name:terrain.name, effect:terrain.effect, extra};
+  }
   if (name === 'fire') {
     // 불은 지형 방어율을 무시한다.
-    const raw = caster.troops * TACTICS.fire.power * (caster.intellect / target.intellect) * levelEdge(caster, target)
+    const raw = fireStrength(state,caster) * TACTICS.fire.power * (caster.intellect / target.intellect) * levelEdge(caster, target)
       * terrainAt(state, target).fire;
     return { change: -limitDamage(raw, target) };
   }

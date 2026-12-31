@@ -260,7 +260,8 @@ export function drawMap(ctx, camera, battle, view, pixelRatio = 1) {
     if(plate) ctx.drawImage(plate,x,y);
     const statusY=y+Math.max(tile*.39,(plate?.height??0)+tile*.12);
     if (done && !unit.confused) label(ctx, '✓', x+tile*.78, y+tile*.68, Math.round(tile*.32), '#fff1ab');
-    if (unit.braced) label(ctx,'防',x+tile*.78,statusY,Math.round(tile*.29),'#9fe9ff');
+    if (unit.braced || unit.warded) label(ctx,'防',x+tile*.78,statusY,Math.round(tile*.29),'#9fe9ff');
+    if (unit.inspired || unit.disrupted) label(ctx,unit.inspired?'↑':'↓',x+tile*.2,statusY,Math.round(tile*.32),unit.inspired?'#ffe297':'#ffa096');
 
     if (unit.bound) label(ctx,'×',x+tile*.78,y+tile*.64,Math.round(tile*.28),'#9fe9ff');
     if (unit.confused) label(ctx, '?', x + tile * 0.82, statusY, Math.round(tile * 0.36), POPUP_COLORS.note);

@@ -1,4 +1,5 @@
 import { TACTICS } from './rules.js';
+import { enhancedAuto } from './strategy.js';
 
 export const LESSON_LEVEL = 10;
 // 게임용 역할. 전용 지정이 없으면 기존 주력 책략, 기본 병종과 능력 순으로 정한다.
@@ -39,9 +40,20 @@ export function applyLesson(unit, from) {
 }
 
 // 자동 전투는 기본 횟수까지만 쓴다. 직접 지휘로 쓸 수 있는 마지막 한 번을 남긴다.
-export function autoAvailable(unit, key) {
+export function autoCount(unit, key, state) {
   const reserve = unit.lesson?.key === key && unit.level >= LESSON_LEVEL ? 1 : 0;
-  return unit.tactics[key] > reserve;
+  const refill = unit.strategy?.refill === key && !unit.strategy.spent && !enhancedAuto(unit,state) ? 1 : 0;
+  return Math.max(0,(unit.tactics[key] ?? 0) - reserve - refill);
+}
+
+export const autoAvailable = (unit,key,state) => autoCount(unit,key,state) > 0;
+
+export function reserveNote(unit,state) {
+  return Object.keys(unit.tactics).map(key => {
+    const auto = autoCount(unit,key,state);
+    const held = unit.tactics[key] - auto;
+    return TACTICS[key].name+' 자동 '+auto+'회'+(held ? ' · 직접 전용 '+held+'회' : '');
+  }).join('\n');
 }
 
 export function reward(unit) {

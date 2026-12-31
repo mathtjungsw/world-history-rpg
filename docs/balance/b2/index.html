@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1825">
+<title>책략가 지휘법 · 세계사 열전 B2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e1825;color:#e6ebf3;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:850px;margin:auto;padding:16px clamp(14px,4vw,30px) 52px}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #435260;color:#ffda95}
+footer{border-top:1px solid #435260;margin-top:28px}
+a{color:#91e5d4;text-underline-offset:4px;padding:10px 0}
+h1,h2{font-family:serif;line-height:1.35;color:#ffdda1;margin:1.25em 0 .4em}
+h1{font-size:clamp(1.6rem,5vw,2.2rem);margin-top:.9em}
+h2{font-size:1.35rem}
+p{margin:.55em 0;color:#c7d4e4}
+strong,dt{color:#ffe6b7}
+dt{font-weight:700}
+dd{margin:3px 0 15px;color:#d1dbea}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.5em .15em;text-align:right;border-bottom:1px solid #34465b}
+th{color:#ffdda1} th:first-child,td:first-child{text-align:left}
+td:last-child{color:#8fe7d4;font-weight:700}
+.hint{font-size:.9rem;color:#adc3d8}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px;margin:18px 0}
+figure{margin:0;max-width:390px;justify-self:center}
+img{width:100%;height:auto;display:block;border:1px solid #806646;border-radius:7px}
+figcaption{padding-bottom:10px}
+.where{background:#162a3e;border-left:3px solid #60c7b8;padding:12px 15px;margin:18px 0}
+summary{color:#8fe7d4;padding:10px 0;cursor:pointer}
+</style>
+<main>
+  <header>세계사 열전 · B2<a href="../../../">게임 열기 ↗</a></header>
+  <h1>책략가 지휘법</h1>
+  <p>새로 시작한 전투에서 아군 육상 책략가를 선택하세요. 초빙한 책략가도 같은 규칙을 따릅니다. 업데이트 전에 저장한 전투는 다음 전투나 재도전부터 적용됩니다.</p>
+  <h2>병력이 줄어도 화계를 강하게</h2>
+  <p>직접 지휘하면 현재 병력 75%와 최대 병력 25%를 합쳐 화계 위력을 계산합니다. 지력 차이, 레벨 차이와 숲 보정은 유지됩니다.</p>
+  <table aria-label="평지 화계 예상 피해 비교">
+    <thead><tr><th>남은 병력</th><th>기존 피해</th><th>강화 피해</th></tr></thead>
+    <tbody>
+      <tr><td>1,000명</td><td>200</td><td>200</td></tr>
+      <tr><td>750명</td><td>150</td><td>163</td></tr>
+      <tr><td>500명</td><td>100</td><td>125</td></tr>
+      <tr><td>250명</td><td>50</td><td>88</td></tr>
+    </tbody>
+  </table>
+  <p class="hint">최대 1,000명, 양쪽 지력과 레벨이 같고 적 병력이 충분한 평지 기준입니다. 숲에서는 최종 반올림 전에 1.5배가 됩니다.</p>
+  <h2>5턴에 1회 보충</h2>
+  <p>5턴 아군 차례가 시작되면 살아 있는 책략가마다 이미 쓴 화계 1회를 돌려줍니다. 화계가 가득 찼거나 없으면 소모한 회복을 1회 보충합니다. 혼란·고유 기술·추가 책략은 보충되지 않습니다.</p>
+  <div class="where"><strong>전황 → 이번 전투 책략가 자동 강화</strong><br>
+    기본은 꺼짐입니다. 켜면 20레벨 이상 책략가가 5턴부터 자동으로 강화 화계를 쓰고 보충분도 쓸 수 있습니다. 10레벨 보너스 1회와 추가 책략은 직접 지휘용으로 남습니다.</div>
+  <h2>장수마다 다른 추가 책략</h2>
+  <p>직접 지휘로 3칸 안에 한 번 쓸 수 있습니다. 사용하면 해당 부대의 행동이 끝납니다.</p>
+  <dl>
+    <dt>화계 보유 장수 · 지형 책략</dt>
+    <dd>숲의 적에게 연환화계를 쓰면 상하좌우로 이어진 숲의 적 한 부대까지 각자 기준 피해의 30%를 받습니다. 여울과 나루에서는 수계, 산에서는 낙석을 씁니다. 세 기술 중 하나를 골라 한 번만 사용합니다.</dd>
+    <dt>화계 없이 회복을 쓰는 장수 · 고무</dt>
+    <dd>이번 차례에 아직 행동하지 않은 동료의 일반 공격 피해를 20% 높입니다. 동료가 공격하기 전에 쓰세요.</dd>
+    <dt>혼란만 쓰는 장수 · 철벽</dt>
+    <dd>자신 또는 아군 한 부대가 다음 아군 차례까지 받는 일반 공격과 반격 피해를 30% 줄입니다. 방패 대기와 중복되지 않습니다.</dd>
+  </dl>
+  <details>
+    <summary>30레벨 고유 기술 10종 펼치기</summary>
+    <p>기본은 3칸 안의 적과 그 상하좌우 적의 다음 이동을 막습니다. 적은 다음 차례 공격할 수 있습니다. 교란은 현재 아군 차례가 끝날 때까지 반격을 막습니다.</p>
+    <dl>
+      <dt>제갈량 · 팔진도</dt><dd>중심 적을 교란합니다.</dd>
+      <dt>사마의 · 지구의계</dt><dd>4칸 거리에서 봉쇄합니다.</dd>
+      <dt>강감찬 · 귀주 차단</dt><dd>공격 방향을 기준으로 좌우 두 칸까지 봉쇄합니다.</dd>
+      <dt>이정 · 퇴로봉쇄</dt><dd>공격 방향을 기준으로 앞뒤 두 칸까지 봉쇄합니다.</dd>
+      <dt>권율 · 목책방진</dt><dd>자신에게 철벽을 겁니다.</dd>
+      <dt>아부 무슬림 · 검은 깃발</dt><dd>중심을 제외한 주변 적을 교란합니다.</dd>
+      <dt>관중 · 군량 차단</dt><dd>2칸 안의 적을 골라 대각선까지 아홉 칸을 봉쇄합니다.</dd>
+      <dt>을지문덕 · 살수의 덫</dt><dd>여울·나루 위의 적을 교란합니다.</dd>
+      <dt>육손 · 연영봉쇄</dt><dd>숲의 적을 교란합니다.</dd>
+      <dt>김춘추 · 외교의수</dt><dd>4칸 안에서 봉쇄하고 성 안의 적을 교란합니다.</dd>
+    </dl>
+    <p class="hint">기술과 효과는 게임용 각색입니다. 대상과 영향을 받는 부대를 명령 확정 전에 확인할 수 있습니다.</p>
+  </details>
+  <h2>휴대폰 전투 화면</h2>
+  <p>제갈량 편 첫 전투에서 5턴을 가정한 시험용 저장으로 촬영했습니다. 창병 한 부대를 여울에 놓고 자동 강화를 켠 예시입니다.</p>
+  <div class="shots">
+    <figure><figcaption><strong>① 화계 3/4</strong> · 남은 세 번 중 자동으로 두 번까지 쓸 수 있고 한 번은 직접 지휘 전용입니다.</figcaption><img src="order.png" alt="제갈량의 화계와 지형 책략 버튼" width="390" height="844" loading="lazy"></figure>
+    <figure><figcaption><strong>② 지형 책략 → 수계</strong> · 확정하기 전에 피해와 퇴각 여부를 봅니다. 뒤로 가도 횟수는 줄지 않습니다.</figcaption><img src="forecast.png" alt="여울에 있는 적에게 수계 사용 시 피해 1180, 퇴각과 반격 없음 안내" width="390" height="844" loading="lazy"></figure>
+  </div>
+  <footer><a href="../">B1 전투 기록</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/balance/b2.md">검사 결과</a><a href="../../../">게임 열기 ↗</a></footer>
+</main>
+</html>

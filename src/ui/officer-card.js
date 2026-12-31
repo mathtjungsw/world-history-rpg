@@ -1,6 +1,7 @@
 import { skillOf, skillNote, SIGNATURE_LEVEL } from '../battle/signature.js';
 import { fieldNote, FIELD_LEVEL } from '../battle/discipline.js';
 import { LESSON_LEVEL, learned, lessonNote, reward } from '../battle/lessons.js';
+import { planLabel } from '../battle/strategy.js';
 import { advances, classNameOf, promotion } from '../battle/promotion.js';
 import { EXP } from '../battle/growth.js';
 import { fillArt, portraitName } from '../art/index.js';
@@ -25,6 +26,7 @@ export function makeCard(tag, unit, badge) {
     `${classNameOf(unit)} · 레벨\u00a0${unit.level} · 병력\u00a0${unit.maxTroops}`,
     `공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
     ...(tactics.length ? [`책략 ${tactics.join(', ')}`] : []),
+    ...(unit.strategy ? [planLabel(unit)+' · 직접 지휘 전용'] : []),
     ...(skillOf(unit) ? [skillNote(unit)] : []),
     ...(unit.lesson ? [lessonNote(unit)] : []),
   ];

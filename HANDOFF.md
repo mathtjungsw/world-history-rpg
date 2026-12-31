@@ -8,6 +8,13 @@
 |---|---|---|---|---|---|
 | 1 | 218~227편 | 없음 | 0/10 | 집계 중 | — |
 
+## 병종 밸런스 B2 완료 · 2026-12-31
+
+- **다음은 B3 치료사**다. [책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [판정, 검증 결과와 예외](docs/balance/b2.md) · [단계별 계획](docs/balance/plan.md)
+- `src/battle/strategy.js`와 state·lessons·combat·actions·signature, AI decide, 전투 화면·전황·장수 카드·도감·지도 표시와 style.css를 갱신했다. 새 아군 육상 책략가에게 강화 화계, 5턴 보충, 지형 책략·고무·철벽과 10명 고유 기술 차이를 적용했다. 직접 지휘로 남긴 횟수와 자동 가능 횟수를 구분한다. 진행 중 저장의 부대에는 소급하지 않는다.
+- B1과 대조한 기본 자동 4,965전 모두 목표 안이고 전투별 차이 0건이다. 선택 강화의 20레벨·5턴 조건을 확정한 뒤 213편 첫 전투와 10편 103전 기본 자동을 다시 확인했다. `node tools/check-strategy.mjs`로 10편을 비교하면 기본은 103전, 매번 자동 강화는 91전, 특수 병종과 고유 기술까지 매번 자동으로 쓰면 84전이 목표 범위다. B12·B13에 예외를 인계한다.
+- 관련 자동 검사 161건 통과. `tools/check-books.mjs` 217편·본편 4,965전·재현 364전, 전장당 초빙 최대 4명, 시드 2026-12-31, 표본 21,316건, 오류 0. `tests/strategy-browser.py`로 Chrome 320·390·1,280px에서 자동 강화, 수계 예측과 실제 피해 1,180, 취소와 재접속을 확인했다. `tests/turn-browser.py`로 자동 전투와 턴 종료의 2턴 복귀를 확인했다. 게임 버전은 `5747bb9ba8f4`다.
+
 ## 병종 밸런스 B1 완료 · 2026-12-31
 
 - [B1~B13 상세계획](docs/balance/plan.md)과 [진행표](DEVELOPMENT_PLAN.md), IMPROVEMENTS.md, README.md를 갱신했다. **다음은 B2 책략가**다. B1에서는 전투 수치·장수·지도·저장 형식을 바꾸지 않았다. 실제 변경은 단계별 검증을 거쳐 결정한다.

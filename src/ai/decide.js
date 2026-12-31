@@ -85,7 +85,7 @@ function optionsHere(state, id, weight) {
     };
   });
   const unit = getUnit(state, id);
-  const tactics = Object.keys(unit.tactics).filter(name => autoAvailable(unit, name)).flatMap((name) =>
+  const tactics = Object.keys(unit.tactics).filter(name => autoAvailable(unit, name, state)).flatMap((name) =>
     tacticTargets(state, id, name).map((target) => ({
       action: { type: 'tactic', name, target: target.id },
       score: tacticScore(state, id, name, target, weight),

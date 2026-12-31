@@ -3,6 +3,7 @@ import { assignment, corps } from './corps.js';
 import { signatures, warnSkills } from './signature.js';
 import { directOrders } from './discipline.js';
 import { training } from './lessons.js';
+import { strategyFor } from './strategy.js';
 import { statsAt } from './growth.js';
 import { deploy, recommended } from './muster.js';
 import { SIDES, TACTICS, TERRAIN, TYPES, shipOf } from './rules.js';
@@ -89,6 +90,7 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
     ...(ally && !officer.soldier && officer.growth
       ? { ...training(place.officer, officer, level), drill: !ship, direct: true }
       : { tactics: { ...officer.tactics } }),
+    ...(ally && !ship && !officer.soldier && officer.growth && officer.type === 'strategist' && { strategy:strategyFor(officer) }),
     ai: place.ai ?? 'advance', // hold: 적이 닿을 거리에 올 때까지 자리를 지킨다. guard: 자리를 떠나지 않는다
     confused: false,
     movedFrom: null,

@@ -4,7 +4,8 @@ import { routeHint } from '../battle/route.js';
 import { focusMapCell, fullMap, mapCell, paintRadar } from './field-map.js';
 import { siegeText } from '../battle/siege.js';
 import { skillOf, skillNote, warningText } from '../battle/signature.js';
-import { countLabel, lessonNote } from '../battle/lessons.js';
+import { countLabel, lessonNote, reserveNote } from '../battle/lessons.js';
+import { statusNote, strategyNote } from '../battle/strategy.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { experienceMeter } from './officer-card.js';
 import { dangerCells, ground } from '../battle/overview.js';
@@ -56,6 +57,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
     </div>
     <label class="corps-auto"><input type="checkbox"> 자동 전투도 양측 특수 병종 전술 사용 · 불리하면 해제</label>
     <label class="skill-auto"><input type="checkbox"> 이번 전투 고유 기술 자동 사용 · 적 2부대 이상</label>
+    <label class="strategy-auto"><input type="checkbox"> 이번 전투 책략가 자동 강화 · 20레벨 이상, 5턴부터 화계 강화와 보충분 사용</label>
     </div><p class="skill-warning"></p>
     <div class="unit-card"><canvas width="64" height="64" aria-hidden="true"></canvas>
       <div><strong></strong><p></p></div>
@@ -91,6 +93,13 @@ export function createTactics(canvas, stage, view, inspect, save) {
     save();
   };
   const skillAuto = el('.skill-auto input');
+  const strategyAuto = el('.strategy-auto input');
+  strategyAuto.onchange = () => {
+    if (mode !== 'idle') return;
+    state.autoStrategy = strategyAuto.checked;
+    update(mode);
+    save();
+  };
   skillAuto.onchange = () => {
     if (mode !== 'idle') return;
     state.autoSkill = skillAuto.checked;
@@ -200,6 +209,9 @@ export function createTactics(canvas, stage, view, inspect, save) {
     const alive = state.units.filter(inBattle);
     const friendly = alive.filter(u => u.side === player);
     el('.skill-auto').hidden = !friendly.some(u=>skillOf(u));
+    el('.strategy-auto').hidden = !friendly.some(u=>u.strategy && u.strategy.plan!=='ward');
+    strategyAuto.checked = !!state.autoStrategy;
+    strategyAuto.disabled = mode !== 'idle';
     el('.corps-auto').hidden = !alive.some(u=>u.corps && !u.officer.startsWith('drill-'));
     corpsAuto.checked = !!state.autoCorps;
     corpsAuto.disabled = mode !== 'idle';
@@ -222,8 +234,10 @@ export function createTactics(canvas, stage, view, inspect, save) {
       const path = promotion(u);
       const skills = Object.keys(u.tactics).map(id => countLabel(u, id));
       const route = el('.rank-route');
-      route.hidden = !path;
-      route.textContent = path ? [path.route, path.detail, skillNote(u), u.bound ? '이동 봉쇄 · 이동 불가, 공격 가능' : '', unitNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : ''].filter(Boolean).join('\n') : '';
+      route.hidden = !path && !statusNote(u);
+      route.textContent = [path?.route, path?.detail, skillNote(u), u.bound ? '이동 봉쇄 · 이동 불가, 공격 가능' : '',
+        statusNote(u), unitNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : '',
+        u.strategy && reserveNote(u,state),strategyNote(u,state.turn)].filter(Boolean).join('\n');
       el('.training').hidden = !canLearn(state,u);
       if (canLearn(state,u)) el('.training').replaceChildren(experienceMeter(u));
       el('progress').max = u.maxTroops;

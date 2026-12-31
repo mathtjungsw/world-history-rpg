@@ -57,7 +57,8 @@ test('B1 지형 진입 불가와 지형 밖에서의 공격, 시험 책략을 �
   assert.equal(ford.damage, 375);
   assert.equal(at('strategist').terrain.f.fire, 300);
   assert.deepEqual(at('strategist').tactics,
-    {fire:200,halfFire:100,heal:300,fireRange:4,confuseRange:4,healRange:3});
+    {fire:200,halfFire:125,heal:300,fireRange:4,confuseRange:4,healRange:3});
+  for (const mode of ['auto','special']) assert.equal(at('strategist',mode).tactics.halfFire,100);
   assert.equal(at('healer').tactics.healRange, 3);
   assert.equal(at('archer').tactics.healRange, 2);
   assert.equal(at('tekko').terrain.s.fireTaken, 200);

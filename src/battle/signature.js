@@ -2,6 +2,7 @@ import { extraSkills } from './roles.js';
 import { distance, inBattle, unitAt } from './state.js';
 import { strike } from './combat.js';
 import { TYPES } from './rules.js';
+import { disrupts, formationOf, formationOffsets } from './strategy.js';
 
 export const SIGNATURE_LEVEL = 30;
 // 기술과 대사는 게임용 각색이다.
@@ -18,7 +19,10 @@ export function skillNote(u) {
   if (!skill) return '';
   const status = u.level < SIGNATURE_LEVEL ? '레벨 30에 습득' : u.signature.used ? '사용 완료'
     : !terrainOK(u) ? (naval(u) ? '해전 전용' : '육상 전용') : '준비 1/1회';
-  return skill.name + ' · ' + status + ' · ' + skill.rule;
+  const formation = formationOf(u);
+  const rule = formation ? range(u)+'칸 이내 목표와 상하좌우 적의 다음 이동 봉쇄 · 공격 가능 · '+formation.note+
+    (formation.disrupt ? ' (이번 차례 반격 불가)' : '') : skill.rule;
+  return skill.name + ' · ' + status + ' · ' + rule;
 }
 
 const naval = u => ['wings','fleet'].includes(skillOf(u)?.effect);
@@ -26,7 +30,7 @@ const binds = u => ['formation','snare'].includes(skillOf(u)?.effect);
 const terrainOK = u => naval(u) ? u.afloat : binds(u) || !u.afloat;
 export const readySkill = u => !!skillOf(u) && !u.signature.used && u.level>=SIGNATURE_LEVEL &&
   inBattle(u) && !u.confused && terrainOK(u);
-const range = u => binds(u) ? 3 : naval(u) || skillOf(u).effect === 'volley' ? TYPES[u.type].range : 1;
+const range = u => binds(u) ? formationOf(u)?.range ?? 3 : naval(u) || skillOf(u).effect === 'volley' ? TYPES[u.type].range : 1;
 
 export function skillTargets(state, u) {
   if (!readySkill(u)) return [];
@@ -39,7 +43,8 @@ export function previewSkill(state,u,t) {
   const { effect } = skillOf(u);
   const dragon = effect === 'dragon' || effect === 'rush', mist = binds(u);
   const x = t.x-u.x, y = t.y-u.y;
-  const offsets = dragon ? [[x,y]] : effect === 'pincer' ? [[-y,x],[y,-x]] : [[0,-1],[1,0],[0,1],[-1,0]];
+  const formation = formationOf(u);
+  const offsets = dragon ? [[x,y]] : effect === 'pincer' ? [[-y,x],[y,-x]] : formationOffsets(formation,x,y);
   const targets = [t];
   for (const [dx,dy] of offsets) {
     const other=unitAt(state,t.x+dx,t.y+dy);
@@ -49,7 +54,8 @@ export function previewSkill(state,u,t) {
   }
   return targets.map((one,i)=>{
     const damage=mist ? 0 : strike(state,u,one,u.troops,i===0 ? 1 : dragon ? .5 : .3,false);
-    return {id:one.id,x:one.x,y:one.y,damage,left:one.troops-damage,bind:mist};
+    return {id:one.id,x:one.x,y:one.y,damage,left:one.troops-damage,bind:mist,
+      ...(mist && disrupts(formation,state,one,i) && {disrupt:true})};
   });
 }
 
