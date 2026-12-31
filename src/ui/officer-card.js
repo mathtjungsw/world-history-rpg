@@ -14,22 +14,80 @@ import { TACTICS } from '../battle/rules.js';
 
 const ART_SIZE = 56;
 
-// 장수의 초상화와 능력치를 보여 주는 카드. badge: 오른쪽에 적는 말
-export function makeCard(tag, unit, badge) {
-  const card = document.createElement(tag);
+// 출전 명단에서는 인물 소개, 편성, 상세 보기를 각각 독립적으로 조작한다.
+export function makeCard(unit, { onBiography, onPick, suggested, addDetails }) {
+  const card = document.createElement('div');
   card.className = 'officer';
+
+  function bioLink(kind, child) {
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.className = kind;
+    link.setAttribute('aria-label', unit.name + ' 인물 소개');
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.onclick = () => onBiography(unit);
+    link.append(child);
+    return link;
+  }
+
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   fillArt(canvas, portraitName(unit), ART_SIZE);
-  const text = document.createElement('span');
+  const portrait = bioLink('bio-portrait', canvas);
+  const identity = document.createElement('div');
+  identity.className = 'officer-identity';
   const name = document.createElement('strong');
   name.textContent = unit.name;
+  const summary = document.createElement('small');
+  summary.textContent = `${classNameOf(unit)} · 레벨\u00a0${unit.level}`;
+  identity.append(bioLink('bio-name', name), summary);
+
+  const mark = document.createElement(onPick ? 'button' : 'em');
+  if (onPick) {
+    mark.type = 'button';
+    mark.className = 'pick-officer';
+    mark.setAttribute('aria-label', unit.name + ' 출전 선택');
+    mark.onclick = onPick;
+    if (suggested) {
+      const badge = document.createElement('b');
+      badge.className = 'suggested';
+      badge.textContent = '추천';
+      portrait.append(badge);
+    }
+  } else {
+    mark.textContent = '필수';
+  }
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'officer-toggle';
+  const details = document.createElement('div');
+  details.className = 'officer-details';
+  details.id = 'muster-details-' + unit.officer;
+  toggle.setAttribute('aria-controls', details.id);
+  function expand(open) {
+    // 초빙 후보가 많아도 실제로 펼친 장수만 설명과 성장표를 한 번 만든다.
+    if (open && !details.hasChildNodes()) {
+      fillDetails(details, unit);
+      addDetails(details);
+    }
+    details.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '접기' : '펴기';
+    toggle.setAttribute('aria-label', unit.name + ' 상세 정보 ' + toggle.textContent);
+  }
+  expand(false);
+  toggle.onclick = () => expand(details.hidden);
+  card.append(portrait, identity, mark, toggle, details);
+  return card;
+}
+
+function fillDetails(text, unit) {
   const tactics = Object.entries(unit.tactics).map(([id, count]) => `${TACTICS[id].name} ${count}`);
   // 이름과 숫자가 다른 줄로 갈라지지 않게 줄바꿈 없는 빈칸을 쓴다.
   const path = promotion(unit);
   const notes = [
-    `${classNameOf(unit)} · 레벨\u00a0${unit.level} · 병력\u00a0${unit.maxTroops}`,
-    `공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
+    `병력\u00a0${unit.maxTroops} · 공격\u00a0${unit.attack} · 방어\u00a0${unit.defense} · 지력\u00a0${unit.intellect}`,
     ...(tactics.length ? [`책략 ${tactics.join(', ')}`] : []),
     ...(unit.strategy ? [planLabel(unit)+' · 직접 지휘 전용'] : []),
     ...(canGuard(unit) ? [guardNote] : []),
@@ -40,7 +98,7 @@ export function makeCard(tag, unit, badge) {
     ...(skillOf(unit) ? [skillNote(unit)] : []),
     ...(unit.lesson ? [lessonNote(unit)] : []),
   ];
-  text.append(name, ...notes.map((note) => {
+  text.append(...notes.map((note) => {
     const small = document.createElement('small');
     small.textContent = note;
     return small;
@@ -52,12 +110,7 @@ export function makeCard(tag, unit, badge) {
     line.textContent = (path.rank ? path.rank + '차' : '기본') + ' · ' + path.detail;
     text.append(line);
   }
-  const mark = document.createElement('em');
-  mark.textContent = badge;
-  card.append(canvas, text, mark);
-  return card;
 }
-
 
 export function experienceMeter(unit) {
   const meter = document.createElement('span');

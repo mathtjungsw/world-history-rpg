@@ -83,7 +83,7 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
   status.after(lineup);
   const directions = document.createElement('p');
   directions.className = 'match-note';
-  directions.textContent = '초상화나 이름을 누르면 인물 소개를 볼 수 있어요. 능력치나 출전·대기 표시를 눌러 편성하세요.\n공격 배율은 해당 적 병과를 일반 공격할 때의 상성이에요. 표시가 없으면 기본 배율이에요.';
+  directions.textContent = '대기·출전을 눌러 편성하세요. 얼굴이나 이름은 인물 소개, 펴기는 능력치와 적 병과별 공격 배율을 보여 줘요.';
   enemy.after(directions);
 
   function renderList() {
@@ -109,7 +109,7 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
       pick.setAttribute('aria-pressed', String(on));
       pick.disabled = full && !on;
       card.classList.toggle('selected', on);
-      card.querySelector('em').textContent = on ? '출전' : '대기';
+      pick.textContent = on ? '출전' : '대기';
     }
     const selected = current.units.filter(u => picked.has(u.officer));
     lineup.replaceChildren(...selected.map(unit => {
@@ -192,8 +192,14 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
         + (data.fieldVersion ? ' · 병력 ' + foes.reduce((sum,u)=>sum+u.troops,0).toLocaleString('ko-KR') : '')
         + '\n' + [...counts].map(([name,n]) => n > 1 ? name + ' ×' + n : name).join(', ');
       function cardFor(unit, required) {
-        const card = makeCard('div', unit, required ? '필수' : '');
-        const info = card.querySelector('span');
+        return makeCard(unit, {
+          onBiography,
+          onPick: required ? null : () => toggle(unit.officer),
+          suggested: suggested.has(unit.officer),
+          addDetails: info => addDetails(info, unit),
+        });
+      }
+      function addDetails(info, unit) {
         const reach = document.createElement('small');
         const station = !data.sea ? '' : unit.afloat ? '승선 · ' : '육상 잔류 · ';
         reach.textContent = station + (officers[unit.officer].fictional ? '가상 지휘관 · ' : '') + rangeText(unit);
@@ -211,36 +217,10 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
           note.textContent = (unit.corps || foes.some(foe=>foe.corps) ? '기본 상성 · ' : '') + text;
           info.append(note);
         }
-        if (!required && suggested.has(unit.officer)) {
-          const badge = document.createElement('b');
-          badge.className = 'suggested';
-          badge.textContent = '추천';
-          info.querySelector('strong').after(badge);
-        }
-        for (const part of card.querySelectorAll('canvas, strong')) {
-          const link = document.createElement('button');
-          link.type = 'button';
-          link.className = part.tagName === 'CANVAS' ? 'bio-portrait' : 'bio-name';
-          link.setAttribute('aria-label', unit.name + ' 인물 소개');
-          link.setAttribute('aria-haspopup', 'dialog');
-          link.onclick = () => onBiography(unit);
-          part.replaceWith(link);
-          link.append(part);
-        }
-        return card;
       }
       chooseTitle.textContent = '선택 장수 · ' + muster.min + '~' + muster.max + '명 고르기';
       must.replaceChildren(...fixed.map(u => cardFor(u,true)));
-      const cards = new Map(units.map(unit => {
-        const card = cardFor(unit,false);
-        const pick = document.createElement('button');
-        pick.type = 'button';
-        pick.className = 'pick-officer';
-        pick.setAttribute('aria-label', unit.name + ' 출전 선택');
-        pick.onclick = () => toggle(unit.officer);
-        card.append(pick);
-        return [unit.officer, card];
-      }));
+      const cards = new Map(units.map(unit => [unit.officer, cardFor(unit, false)]));
       search.value = order.value = '';
       const against = Object.keys(owned).filter((id) => data.units.some(({ officer, side }) => officer === id && side !== own));
       foeNote.hidden = !against.length;
