@@ -1,13 +1,13 @@
-import { skillOf, skillNote, SIGNATURE_LEVEL } from '../battle/signature.js';
-import { fieldNote, FIELD_LEVEL } from '../battle/discipline.js';
+import { skillOf, skillNote } from '../battle/signature.js';
+import { growthChanges, nextGrowth } from '../battle/progression.js';
 import { navalNote } from '../battle/naval.js';
 import { maneuverNote } from '../battle/maneuver.js';
 import { shootingNote } from '../battle/ranged.js';
 import { canGuard, guardNote } from '../battle/cover.js';
-import { LESSON_LEVEL, learned, lessonNote, reward } from '../battle/lessons.js';
+import { lessonNote } from '../battle/lessons.js';
 import { planLabel } from '../battle/strategy.js';
 import { care, medicRate } from '../battle/medicine.js';
-import { advances, classNameOf, promotion } from '../battle/promotion.js';
+import { classNameOf, promotion } from '../battle/promotion.js';
 import { EXP } from '../battle/growth.js';
 import { fillArt, portraitName } from '../art/index.js';
 import { TACTICS } from '../battle/rules.js';
@@ -89,38 +89,16 @@ export function showGrowth(body, rows) {
     const gain = document.createElement('b');
     gain.textContent = '경험치 +' + exp;
     item.append(portrait, title, gain, experienceMeter(unit));
-    const path = promotion(unit);
-    if (path) {
-      const ranks = advances(unit, from);
+    for (const step of growthChanges(unit, from)) {
       const line = document.createElement('small');
       line.className = 'rank-note';
-      line.textContent = (ranks.length ? '승급! ' + ranks.join(' → ') : path.name) + ' · ' + path.note;
+      line.textContent = '레벨 ' + step.level + ' · ' + step.title + ' · ' + step.detail;
       item.append(line);
     }
-    if (skillOf(unit) && from < SIGNATURE_LEVEL && unit.level >= SIGNATURE_LEVEL) {
-      const line = document.createElement('small');
-      line.className = 'rank-note';
-      line.textContent = '고유 기술 습득 · ' + skillOf(unit).name;
-      item.append(line);
-    }
-    if (unit.medic && from < care.relief.level && unit.level >= care.relief.level) {
-      const line = document.createElement('small');
-      line.className = 'rank-note';
-      line.textContent = '구호 습득 · '+care.relief.detail;
-      item.append(line);
-    }
-    if (fieldNote(unit) && from < FIELD_LEVEL && unit.level >= FIELD_LEVEL) {
-      const note = document.createElement('small');
-      note.className = 'rank-note';
-      note.textContent = '레벨 ' + FIELD_LEVEL + ' · ' + fieldNote(unit);
-      item.append(note);
-    }
-    if (learned(unit, from)) {
-      const skill = document.createElement('small');
-      skill.className = 'rank-note';
-      skill.textContent = '레벨 ' + LESSON_LEVEL + ' · ' + reward(unit) + ' · 전투당 ' + unit.tacticMax[unit.lesson.key] + '회';
-      item.append(skill);
-    }
+    const next = document.createElement('small');
+    next.className = 'rank-note';
+    next.textContent = classNameOf(unit)+' · '+nextGrowth(unit);
+    item.append(next);
     if (levels) {
       item.className = 'promoted';
       const stats = document.createElement('small');

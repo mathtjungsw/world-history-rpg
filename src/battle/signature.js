@@ -19,15 +19,22 @@ export function skillNote(u) {
   if (!skill) return '';
   const status = u.level < SIGNATURE_LEVEL ? '레벨 30에 습득' : u.signature.used ? '사용 완료'
     : !terrainOK(u) ? (naval(u) ? '해전 전용' : '육상 전용') : '준비 1/1회';
+  return skill.name + ' · ' + status + ' · ' + skillRule(u);
+}
+
+export function skillRule(u) {
+  const skill = skillOf(u);
+  if (!skill) return '';
+  if (skill.effect === 'volley' && !u.afloat) return skill.rule.replace('육상 사거리', '육상 기본 사거리 '+range(u)+'칸');
   const formation = formationOf(u);
-  const rule = formation ? range(u)+'칸 이내 목표와 상하좌우 적의 다음 이동 봉쇄 · 공격 가능 · '+formation.note+
+  return formation ? range(u)+'칸 이내 목표와 상하좌우 적의 다음 이동 봉쇄 · 공격 가능 · '+formation.note+
     (formation.disrupt ? ' (이번 차례 반격 불가)' : '') : skill.rule;
-  return skill.name + ' · ' + status + ' · ' + rule;
 }
 
 const naval = u => ['wings','fleet'].includes(skillOf(u)?.effect);
 const binds = u => ['formation','snare'].includes(skillOf(u)?.effect);
 const terrainOK = u => naval(u) ? u.afloat : binds(u) || !u.afloat;
+export const skillScope = u => naval(u) ? '해전 전용' : binds(u) ? '육상·해전' : '육상 전용';
 export const readySkill = u => !!skillOf(u) && !u.signature.used && u.level>=SIGNATURE_LEVEL &&
   inBattle(u) && !u.confused && terrainOK(u);
 const range = u => binds(u) ? formationOf(u)?.range ?? 3 : naval(u) || skillOf(u).effect === 'volley' ? TYPES[u.type].range : 1;

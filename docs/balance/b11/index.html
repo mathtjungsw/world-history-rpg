@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e202a">
+<title>세계사 열전 · 장수와 병종별 성장 기록</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#edf6f6;--gold:#ffda91;--mint:#90e5cc;--muted:#b3c7cd;--line:#36535b;--panel:#142c37}
+body{margin:0;background:#0e202a;color:var(--paper);font:16px/1.6 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:940px;margin:auto;padding:16px clamp(12px,4vw,32px) 44px}
+nav,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+nav,footer{font-size:14px}nav{border-bottom:1px solid var(--line);padding-bottom:10px}
+a,summary{color:var(--mint);text-underline-offset:4px;padding:6px 0}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+header{margin:22px 0 16px}
+header b,h1,strong,output{color:var(--gold)}
+header b{font-size:14px;letter-spacing:.06em}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.4}
+h2{font-size:21px}h3{font-size:17px}
+p{color:var(--muted);margin:8px 0}
+button,input,select{background:#193541;border:1px solid #517079;border-radius:7px;color:inherit;font:inherit;
+  min-height:44px;padding:6px 9px;width:100%;min-width:0}
+button,select,summary{cursor:pointer}
+button:hover{border-color:var(--gold)}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#142629;font-weight:bold}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.overview,.tabs,.controls,ul,.metrics{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.overview{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.panel,li{min-width:0;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.tabs{margin-bottom:12px}
+.legend,.small,#scopeNote,li p,summary{font-size:14px}
+.legend{display:flex;gap:12px;color:var(--muted);flex-wrap:wrap;margin:12px 0}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.legend span:first-child:before,.entry{background:var(--gold)}
+.legend span:last-child:before,.earned{background:var(--mint)}
+.bar{display:grid;grid-template-columns:3.2em 1fr 4.4em;gap:8px;align-items:center;border:0;border-radius:5px;
+  min-height:40px;background:transparent;font-size:14px;padding:4px;text-align:left}
+.bar[aria-current=true],.bar:hover{background:#284956}
+.bar b{text-align:right}
+.track{display:flex;height:12px;border-radius:4px;overflow:hidden;background:#0c1e26}
+#reading{color:var(--paper);margin-bottom:0;min-height:3.3em}
+.note{align-self:center}
+.note h2{color:var(--gold)}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+th,td{padding:9px 0;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500}
+th:first-child{text-align:left;color:var(--paper)}
+#thresholds{margin:14px 0}
+#thresholds td:first-of-type{color:var(--mint);font-weight:bold}
+#find,footer{border-top:1px solid var(--line);margin-top:24px;padding-top:18px}
+.controls{margin-top:14px;grid-template-columns:1.1fr .9fr 1.1fr 1.5fr}
+label{font-size:14px;color:var(--muted)}
+label select,label input{font-size:16px;margin-top:4px;color:var(--paper)}
+input::placeholder{color:var(--muted)}
+#count{font-weight:bold}
+ul{list-style:none;padding:0;margin-top:12px;align-items:start}
+li span{font-size:14px;color:var(--muted)}
+li strong{font-size:18px}
+li p{margin:5px 0}
+.metrics{gap:8px;margin-top:12px}
+.metrics div{border-left:2px solid #406773;padding-left:10px}
+.metrics dt{color:var(--muted);font-size:13px}
+.metrics dd{color:var(--mint);font-weight:600}
+li details{margin-top:10px;border-top:1px solid var(--line)}
+summary{padding-top:10px}
+#more{margin-top:12px}
+@media(max-width:720px){
+  .overview,ul{grid-template-columns:minmax(0,1fr)}
+  .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel,li{padding:12px}
+  .note{padding:0 3px}
+  .bar{min-height:44px}
+  #reading{min-height:0}
+}
+@media(max-width:375px){select,input{padding-inline:4px}.bar{gap:4px}th,td{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">← 병종 밸런스</a><a href="../../../">세계사 열전 열기 ↗</a></nav>
+<header>
+<b>B11 · 본편 성장 실측</b>
+<h1>장수는 몇 레벨까지 자랄까?</h1>
+<p id="intro">성장 기록을 읽고 있습니다.</p>
+<noscript>기록을 보려면 자바스크립트를 켜 주세요.</noscript>
+</header>
+<div id="report" hidden>
+<div class="overview">
+<section class="panel" aria-label="레벨별 도달 비율">
+  <div class="tabs">
+    <button data-group="all" aria-pressed="true">전체 장수</button>
+    <button data-group="heroes" aria-pressed="false">주인공만</button>
+  </div>
+  <div class="line"><h2 id="cohort"></h2><span id="median" class="small"></span></div>
+  <div class="legend"><span>첫 출전부터 도달</span><span>전투로 도달</span></div>
+  <div id="bars"></div>
+  <p id="reading" class="small" aria-live="polite"></p>
+</section>
+<aside class="note">
+  <h2>70·90레벨 기술을 보류한 이유</h2>
+  <p>마지막 전투에서 기술을 배우면 다음 전투에서 쓸 기회가 없습니다. 전투로 레벨을 올린 뒤 다시 출전한 장수가 있는 열전을 세었습니다.</p>
+  <table id="thresholds" aria-label="레벨별로 장수가 한 명 이상 도달한 열전 수">
+    <thead><tr><th>레벨</th><th>도달한 열전</th><th>성장 후 재출전</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <p id="decision"></p>
+  <p class="small">재도전으로 얻은 경험치도 누적했습니다. 같은 전투 안에서 다시 시도한 횟수는 재출전에 포함하지 않았습니다.</p>
+  <a href="#find">병종과 열전별 결과 보기 ↓</a>
+</aside>
+</div>
+<details>
+  <summary>게임에서 성장표 찾기</summary>
+  <p>장수 도감에서 <a href="types.png">병종 성장표</a>를 누르면 영입하기 전에도 45종의 기본 역할과 전술을 볼 수 있습니다.</p>
+  <p>출전 카드와 전황에서 <a href="officer.png">장수 성장표</a>를 눌러 보세요. 목표 레벨을 바꾸면 필요한 경험치와 능력치 증가량을 계산해 줍니다.</p>
+  <p><a href="result.png">여러 단계에 도달한 결과창</a>은 순서를 확인하기 위해 만든 레벨 1→50 시험 화면입니다. 성장 통계에는 포함하지 않았습니다.</p>
+</details>
+<section id="find">
+  <div class="line"><h2>병종과 열전별 결과</h2><output id="count"></output></div>
+  <div class="controls">
+    <label>분류<select id="scope">
+      <option value="all">전체 병종</option><option value="land">기초 병과</option>
+      <option value="ships">함선</option><option value="corps">특수 병종</option>
+      <option value="books">열전</option><option value="support">승선 지원직</option>
+    </select></label>
+    <label>기준 레벨<select id="level"></select></label>
+    <label>도달 조건<select id="filter">
+      <option value="all">모든 기록</option><option value="reached">도달</option>
+      <option value="later">성장 후 재출전</option><option value="unseen">미출전</option>
+    </select></label>
+    <label>이름 검색<input type="search" id="query" placeholder="병종 이름"></label>
+  </div>
+  <p class="small" id="scopeNote"></p>
+  <details>
+    <summary>출전과 성장 수치를 세는 방법</summary>
+    <p>한 열전에서 같은 장수는 한 번만 셉니다. 같은 장수가 다른 열전에 나오면 성장 기록을 따로 셉니다. 이야기 전용 열전과 재현, 초빙, 장수가 아닌 일반 병력은 제외했습니다.</p>
+    <p>도달한 장수는 첫 출전부터 해당 레벨 이상인 장수, 해당 분류에서 전투로 도달한 장수, 다른 역할에서 도달한 뒤 이 분류로 출전한 장수로 나눕니다. 레벨을 넘긴 마지막 출전도 도달에 포함합니다.</p>
+    <p>성장 후 재출전은 해당 분류에서 전투로 도달한 뒤 다른 전투에도 같은 분류로 출전한 경우입니다. 레벨을 달성한 채 시작한 횟수는 전장마다 첫 도전만 셉니다. 실제 기술의 보유 여부와 사용 횟수는 다를 수 있습니다.</p>
+    <p>레벨 상승 중앙값은 각 장수가 그 분류에서 올린 레벨 합계의 중앙값입니다. 기초 병과와 특수 병종은 겹칠 수 있으므로 각 분류의 장수 수를 더하면 중복이 생깁니다.</p>
+  </details>
+  <ul id="rows"></ul>
+  <p hidden id="empty">조건에 맞는 기록이 없습니다. 검색어나 분류를 바꿔 보세요.</p>
+  <button id="more" hidden>더 보기</button>
+</section>
+</div>
+<footer><a href="../b10/">특수 병종 비교</a><a href="growth.json">성장 집계 자료 ↗</a></footer>
+</main>
+<script>
+const get = id=>document.getElementById(id);
+const number = n=>n.toLocaleString('ko-KR');
+const percent = (n,d)=>(100*n/d).toFixed(1)+'%';
+const normalize = text=>text.replace(/\s/g,'').toLowerCase();
+function append(parent,tag,text,cls='') {
+  const node=document.createElement(tag);
+  node.className=cls;
+  node.textContent=text;
+  parent.append(node);
+  return node;
+}
+function start(data) {
+  const {levels,books,types,corps,supportAfloat}=data;
+  const campaigns=Object.values(books);
+  const bookCount=(i,field)=>campaigns.filter(b=>b[field][i]>0).length;
+  get('intro').textContent='전투가 있는 '+campaigns.length+'편의 '+number(data.battles)+'전을 추천 편성으로 진행했습니다. 초빙 없이 기본 자동 전투로 재도전을 포함해 '+number(data.attempts)+'회 싸웠습니다.';
+  for (const level of levels) get('level').add(new Option(level+'레벨',level));
+  get('level').value='70';
+  for (const level of [50,70,90]) {
+    const i=levels.indexOf(level), tr=get('thresholds').tBodies[0].insertRow();
+    append(tr,'th',level+'레벨').scope='row';
+    append(tr,'td',bookCount(i,'reached')+'편');
+    append(tr,'td',bookCount(i,'later')+'편');
+  }
+  get('decision').textContent='전체 '+campaigns.length+'편 중 70레벨을 달성한 뒤 다시 출전할 수 있었던 열전은 '+
+    percent(bookCount(levels.indexOf(70),'later'),campaigns.length)+', 90레벨은 '+
+    percent(bookCount(levels.indexOf(90),'later'),campaigns.length)+'입니다. 더 많은 열전에서 경험할 수 있는 50레벨까지의 성장을 먼저 정리했습니다.';
+
+  let group='all', limit=10;
+  const index=()=>levels.indexOf(Number(get('level').value));
+  function showChart() {
+    const g=data[group];
+    for (const b of document.querySelectorAll('[data-group]')) b.setAttribute('aria-pressed',b.dataset.group===group);
+    get('cohort').textContent=g.name+' '+number(g.officers)+'명';
+    get('median').textContent='상승 중앙값 +'+number(g.medianGain)+'레벨';
+    const i=index();
+    for (const [k,b] of [...get('bars').children].entries()) {
+      b.setAttribute('aria-current',k===i);
+      b.setAttribute('aria-label',levels[k]+'레벨 이상 '+number(g.reached[k])+'명, '+percent(g.reached[k],g.officers));
+      for (const key of ['entry','earned']) b.querySelector('.'+key).style.width=100*g[key][k]/g.officers+'%';
+      b.querySelector('b').textContent=percent(g.reached[k],g.officers);
+    }
+    get('reading').textContent=levels[i]+'레벨 이상 '+number(g.reached[i])+'명 중 '+number(g.entry[i])+
+      '명은 첫 출전 때부터 이 레벨 이상이었습니다. 전투로 도달한 '+number(g.earned[i])+'명 중 '+number(g.later[i])+'명이 이후 전투에 다시 출전했습니다.';
+  }
+  for (const level of levels) {
+    const b=append(get('bars'),'button',level+'레벨','bar');
+    const track=append(b,'span','','track');
+    append(track,'span','','entry');
+    append(track,'span','','earned');
+    append(b,'b','');
+    b.onclick=()=>{get('level').value=level;refresh()};
+  }
+  for (const b of document.querySelectorAll('[data-group]')) b.onclick=()=>{group=b.dataset.group;showChart()};
+
+  const ships=new Set(['panok','turtle','seki','atake','trireme','quinquereme','nuseon','kwaeseon','tekko','frigate','liner','gunboat']);
+  const list=(table,label)=>Object.entries(table).map(([id,g])=>({id,g,label}));
+  const units=list(types,'기초 병과');
+  const sets={
+    land:units.filter(x=>!ships.has(x.id)),
+    ships:units.filter(x=>ships.has(x.id)).map(x=>({...x,label:'함선'})),
+    corps:list(corps,'특수 병종'),books:list(books,'열전'),support:list(supportAfloat,'승선 지원직')
+  };
+  sets.all=[...sets.land,...sets.ships,...sets.corps];
+  const missed=sets.all.filter(x=>!x.g.officers).map(x=>x.g.name).join('·');
+  const notes={
+    books:'열전 한 편에 출전한 아군 장수를 모두 합산합니다. 주인공 한 명의 수치와 다를 수 있습니다.',
+    support:'배 위에서도 본래 병과로 활동한 책략가와 치료사입니다. 기초 병과 집계에도 포함됩니다.',
+    land:'특수 병종의 기초 병과도 포함합니다. 배를 타고 함선 역할을 맡은 동안의 성장은 함선에 기록합니다.',
+    ships:'실제 탑승한 함선 역할로 집계합니다. 승선 지원직은 따로 볼 수 있습니다.',
+    corps:'육상 특수 병종이 배정된 아군만 셉니다. 승선 중에는 배의 역할을 따릅니다.',
+    all:'기초 병과, 함선, 특수 병종을 비교합니다. 위 그래프의 주인공 선택과 관계없이 전체 장수를 집계합니다.'
+  };
+  const reasons={mountain:'산악병은 직접 선택하는 후보입니다.',tekko:'철갑선은 본편에 배치되지 않았습니다.',immortal:'불사부대는 적군으로만 등장합니다.'};
+  function card({id,label,g},i) {
+    const li=append(get('rows'),'li','');
+    const line=append(li,'div','','line');
+    append(line,'h3',g.name+(label==='열전'?' 편':''));
+    append(line,'span',label);
+    if (!g.officers) {
+      append(li,'strong','아군 추천 편성 미출전');
+      append(li,'p',reasons[id]||'성장 기록이 없습니다.');
+      return;
+    }
+    append(li,'strong',levels[i]+'레벨 이상 '+number(g.reached[i])+' / '+number(g.officers)+'명');
+    append(li,'p','첫 출전부터 '+number(g.entry[i])+'명 · 전투로 도달 '+number(g.earned[i])+'명'+
+      (g.inherited[i]?' · 다른 역할에서 도달 '+number(g.inherited[i])+'명':''));
+    const dl=append(li,'dl','','metrics');
+    for (const [title,value] of [['성장 후 재출전',number(g.later[i])+'명'],['상승 중앙값','+'+number(g.medianGain)+'레벨']]) {
+      const item=append(dl,'div','');
+      append(item,'dt',title);
+      append(item,'dd',value);
+    }
+    const details=append(li,'details','');
+    append(details,'summary','모든 레벨과 누적 경험치');
+    append(details,'p','재도전 제외 '+number(g.slots)+'자리 · 포함 '+number(g.sorties)+'회 출전');
+    append(details,'p','경험치 '+number(g.exp)+' · 누적 +'+number(g.gained)+'레벨 · 최고 '+number(g.maxLevel)+'레벨');
+    const table=append(details,'table','');
+    table.setAttribute('aria-label',g.name+' 레벨별 도달과 재출전 장수 수');
+    const heading=table.createTHead().insertRow();
+    for (const title of ['레벨','도달','전투로 도달','이후 재출전']) append(heading,'th',title).scope='col';
+    const body=table.createTBody();
+    levels.forEach((level,k)=>{
+      const row=body.insertRow();
+      append(row,'th',level).scope='row';
+      for (const key of ['reached','earned','later']) append(row,'td',number(g[key][k])+'명');
+    });
+    append(details,'p',levels[i]+'레벨 이상으로 전투를 시작한 장수 '+number(g.opportunities[i])+'명 · 합계 '+number(g.starts[i])+'자리');
+  }
+  function render(reset) {
+    const i=index(), scope=get('scope').value, filter=get('filter').value;
+    const word=normalize(get('query').value);
+    get('query').placeholder=scope==='books'?'열전 이름':'병종 이름';
+    get('scopeNote').textContent=notes[scope]+(scope==='all'?' 추천 아군 미출전은 '+missed+'입니다.':'');
+    const items=sets[scope].filter(({g})=>normalize(g.name).includes(word) &&
+      (filter==='all'||(filter==='unseen'?!g.officers:g[filter][i]>0)));
+    get('count').textContent=items.length+(scope==='books'?'편':'종');
+    if (reset) get('rows').replaceChildren();
+    for (const item of items.slice(get('rows').children.length,limit)) card(item,i);
+    get('empty').hidden=items.length!==0;
+    get('more').hidden=items.length<=limit;
+  }
+  function refresh(){limit=10;showChart();render(true)}
+  for (const key of ['level','filter','query']) get(key).oninput=refresh;
+  get('scope').oninput=()=>{get('query').value='';get('filter').value='all';refresh()};
+  get('more').onclick=()=>{limit+=10;render(false)};
+  refresh();
+  get('report').hidden=false;
+}
+fetch('growth.json').then(response=>{
+  if(!response.ok) throw Error('성장 자료 요청 실패');
+  return response.json();
+}).then(start).catch(()=>{get('intro').textContent='성장 기록을 읽지 못했습니다. 연결을 확인하고 다시 열어 주세요.'});
+</script>
+</body>
+</html>

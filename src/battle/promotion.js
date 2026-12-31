@@ -28,8 +28,10 @@ export function checkPath(names, gates = levels) {
     Number.isInteger(gates[i]) && (!i || gates[i] > gates[i-1]));
 }
 
+export const baseType = unit => officers[unit.officer]?.type ?? unit.type;
+
 function pathOf(unit) {
-  const base = officers[unit.officer]?.type ?? unit.type;
+  const base = baseType(unit);
   return corpsOf(unit)?.names ?? corps[unit.landCorps]?.names ?? personal[unit.officer] ?? paths[base];
 }
 
@@ -37,7 +39,7 @@ const rankAt = level => levels.findLastIndex(l => level >= l);
 
 export function promotion(unit) {
   if (!unit.general) return null;
-  const base = officers[unit.officer]?.type ?? unit.type;
+  const base = baseType(unit);
   const names = pathOf(unit);
   if (!names) return null;
   const rank = rankAt(unit.level);

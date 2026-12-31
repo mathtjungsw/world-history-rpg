@@ -1,3 +1,4 @@
+import { growthButton } from './growth-guide.js';
 import { unitNote, rangeText } from '../battle/discipline.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { advantage } from '../battle/combat.js';
@@ -203,6 +204,7 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
           info.append(note);
         }
         info.insertBefore(reach, info.querySelector('.xp-meter'));
+        if (unit.lesson) info.append(growthButton(unit, '출전'));
         for (const {factor,text} of matchups(unit, foes)) {
           const note = document.createElement('small');
           note.className = factor > 1 ? 'strong-hit' : 'weak-hit';

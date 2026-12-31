@@ -33,6 +33,7 @@ import { regionOf, showRegion, showYears, showWorld, yearButton } from './ui/atl
 import { showChoices } from './ui/choices.js';
 import { createMusterScreen } from './ui/muster-screen.js';
 import { openPortraits, FILTERS, findPeople, albumCards, drawWhenSeen, showBiography, showProfile } from './ui/album-screen.js';
+import { openGrowthGuide } from './ui/growth-guide.js';
 import { openCorpsGuide } from './ui/corps-guide.js';
 import { createStoryScreen } from './ui/story-screen.js';
 
@@ -493,7 +494,12 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     guide.onclick=openCorpsGuide;
     const guides=document.createElement('div');
     guides.className='album-guides';
-    guides.append(gallery,guide);
+    const growth=document.createElement('button');
+    growth.className='open-growth-guide';
+    growth.textContent='병종 성장표';
+    growth.setAttribute('aria-haspopup','dialog');
+    growth.onclick=openGrowthGuide;
+    guides.append(gallery,guide,growth);
     panel.append(guides);
     const el = key => panel.querySelector(key);
     const count = books.length - pending.length;

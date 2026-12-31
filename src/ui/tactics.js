@@ -1,3 +1,5 @@
+import { growthButton } from './growth-guide.js';
+import { navalNote } from '../battle/naval.js';
 import { phaseReport } from './phase-report.js';
 import { createTalkSettings, talkSeconds } from './auto-talk.js';
 import { routeHint } from '../battle/route.js';
@@ -5,10 +7,10 @@ import { focusMapCell, fullMap, mapCell, paintRadar } from './field-map.js';
 import { siegeText } from '../battle/siege.js';
 import { skillOf, skillNote, warningText } from '../battle/signature.js';
 import { countLabel, lessonNote, reserveNote } from '../battle/lessons.js';
-import { statusNote, strategyNote } from '../battle/strategy.js';
+import { AUTO_STRATEGY_LEVEL, statusNote, strategyNote } from '../battle/strategy.js';
 import { medicNote } from '../battle/medicine.js';
 import { AUTO_COVER_TURN, canGuard, coverStatus, guardNote } from '../battle/cover.js';
-import { maneuverNote, maneuvers } from '../battle/maneuver.js';
+import { maneuverNote } from '../battle/maneuver.js';
 import { AUTO_FOCUS_TURN, FOCUS_BONUS, shooter, shootingNote } from '../battle/ranged.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { experienceMeter } from './officer-card.js';
@@ -83,7 +85,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
     </div>
     <label class="corps-auto"><input type="checkbox"> 자동 전투도 양측 특수 병종 전술 사용 · 불리하면 해제</label>
     <label class="skill-auto"><input type="checkbox"> 고유 기술 자동 사용 · 적 2부대 이상</label>
-    <label class="strategy-auto"><input type="checkbox"> 책략가 자동 강화 · 20레벨 이상, 5턴부터 화계 강화와 보충분 사용</label>
+    <label class="strategy-auto"><input type="checkbox"> 책략가 자동 강화 · ${AUTO_STRATEGY_LEVEL}레벨 이상, 5턴부터 화계 강화와 보충분 사용</label>
     <label class="medic-auto"><input type="checkbox"> 치료사 구조 우선 · 회복 강화와 위급한 아군 우선 치료</label>
     <label class="focus-auto"><input type="checkbox"> 총병 자동 집중 사격 · ${AUTO_FOCUS_TURN}턴부터 제자리 두 칸 사격 위력 +${FOCUS_BONUS}%</label>
     <label class="cover-auto"><input type="checkbox"> 보병 자동 엄호 · ${AUTO_COVER_TURN}턴부터 대기 시 인접 아군의 일반 피해 10% 감소</label>
@@ -258,12 +260,12 @@ export function createTactics(canvas, stage, view, inspect, save) {
       const skills = Object.keys(u.tactics).map(id => countLabel(u, id));
       const route = el('.rank-route');
       const cover = coverStatus(state,u);
-      route.hidden = !path && !statusNote(u) && !u.medic && !cover && !canGuard(u) && !shooter(u) && !maneuvers(u);
       route.textContent = [path?.route, path?.detail, skillNote(u), u.bound ? '이동 봉쇄 · 이동 불가, 공격 가능' : '',
-        statusNote(u), cover, canGuard(u) && guardNote, shootingNote(u), maneuverNote(u), unitNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : '',
+        statusNote(u), cover, canGuard(u) && guardNote, shootingNote(u), maneuverNote(u), navalNote(u), unitNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : '',
         (u.strategy || u.medic) && reserveNote(u,state),strategyNote(u,state.turn),medicNote(u)].filter(Boolean).join('\n');
+      route.hidden = !route.textContent;
       el('.training').hidden = !canLearn(state,u);
-      if (canLearn(state,u)) el('.training').replaceChildren(experienceMeter(u));
+      el('.training').replaceChildren(...(canLearn(state,u) ? [experienceMeter(u), growthButton(u, '전투 중')] : []));
       el('progress').max = u.maxTroops;
       el('progress').value = u.troops;
       el('.stats-line').textContent = '공격 ' + u.attack + '　방어 ' + u.defense + '　지력 ' + u.intellect
