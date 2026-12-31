@@ -1456,6 +1456,35 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
 }
 .field-sheet .field-options label:has(:checked) { background:#16363e; border-color:#438480; color:#fff0d3; }
 .field-options input { flex:none; width:19px; height:19px; accent-color:var(--jade); }
+.talk-pref { display:grid; grid-template-columns:1fr 66px; gap:6px; }
+.talk-pref label { overflow-wrap:anywhere; word-break:keep-all; }
+.talk-pref button { height:auto; min-height:44px; font-weight:bold; color:var(--lit); }
+.talk-pref button::after,#talk-delay::after { content:''; display:inline-block; width:6px; height:6px; margin:0 1px 3px 7px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+#talk-player { display:flex; gap:0; }
+#story #talk-buttons #talk-auto {
+  position:relative; overflow:hidden; border-radius:6px 0 0 6px; padding-inline:12px; white-space:nowrap;
+}
+#talk-auto::before { content:''; display:inline-block; width:8px; height:8px; margin:0 6px 1px 0; border:1px solid #aeb9ce; border-radius:50%; }
+#story #talk-buttons #talk-auto[aria-pressed=true] { background:#153b3e; border-color:#61b8aa; color:#b2f8e6; }
+#talk-auto[aria-pressed=true]::before { background:var(--jade); border-color:var(--jade); }
+#talk-auto i { position:absolute; inset:auto 0 0; height:3px; background:var(--jade); transform-origin:left; transform:scaleX(0); }
+#story #talk-buttons #talk-delay { min-width:64px; border-left:0; border-radius:0 6px 6px 0; color:var(--lit); font-weight:bold; white-space:nowrap; }
+#talk-interval { width:min(360px,94vw); padding:18px; background:var(--ink-panel); border:1px solid var(--brass); max-height:94dvh; overflow:auto; }
+#talk-interval h2 { color:var(--lit); font-size:20px; }
+#talk-interval p { color:#d6e5ee; font-size:14px; line-height:1.55; margin:8px 0 14px; }
+#talk-interval .seconds { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:14px; }
+#talk-interval .seconds button { height:44px; padding:0; }
+#talk-interval .seconds button[aria-pressed=true] { background:var(--highlight); color:#27180e; font-weight:bold; outline-color:#533819; }
+@media(max-width:480px) {
+  #story #talk-buttons:has(#talk-player:not([hidden])) { gap:6px; }
+  #story #talk-buttons:has(#talk-player:not([hidden])) :is(#skip,#next) { min-width:0; flex:1; white-space:nowrap; }
+  #story #talk-buttons #talk-auto { padding-inline:8px; }
+  #story #talk-buttons #talk-delay { min-width:56px; padding-inline:3px; }
+}
+@media(max-width:359px) {
+  #story #talk-buttons:has(#talk-player:not([hidden])) button { padding-inline:3px; font-size:13px; }
+  #story #talk-buttons #talk-auto { padding-inline:5px; }
+}
 .field-sheet h2 { color:var(--lit); font-size:16px; }
 #field-report form { background:#101b2c; border-top:1px solid #425364; }
 #title .open-volume { border-radius:10px; background:var(--ink-panel); grid-template-columns:auto minmax(0,1fr); }

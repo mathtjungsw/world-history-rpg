@@ -3,6 +3,7 @@ import { journey, timeNotes } from './journey.js';
 import { voiceLabel, voiceNote } from './voice.js';
 import { inquiryFor } from '../inquiry.js';
 import { createInquiry } from './inquiry.js';
+import { createTalkPlayer } from './auto-talk.js';
 import { eventInfo } from '../history-time.js';
 import { storyStepIndex } from '../interlude.js';
 import { references } from '../../data/history/refs.js';
@@ -27,6 +28,7 @@ export function createStoryScreen({ people, elements, onMenu, onView, onCompare 
   let current = null;
   const inquiry = createInquiry(root);
   const page = root.querySelector('#story-page');
+  const player = createTalkPlayer(skip, nextPage);
   const meter = root.querySelector('#story-progress');
   const size = root.querySelector('#text-size');
   const log = document.getElementById('story-log');
@@ -124,7 +126,10 @@ export function createStoryScreen({ people, elements, onMenu, onView, onCompare 
   }
   const observer = new ResizeObserver(syncNext);
   for (const part of [page, line, choices]) observer.observe(part);
-  page.addEventListener('scroll', syncNext);
+  page.addEventListener('scroll', () => {
+    syncNext();
+    player.restart();
+  });
   function setSize(large) {
     size.setAttribute('aria-pressed', String(large));
     root.classList.toggle('large', large);
@@ -135,6 +140,7 @@ export function createStoryScreen({ people, elements, onMenu, onView, onCompare 
     event.stopPropagation();
     const large = !root.classList.contains('large');
     setSize(large);
+    player.restart();
     try { localStorage.setItem(key, large ? '1' : '0'); } catch { /* 이번 실행에만 적용 */ }
   };
   root.querySelector('#read-log').onclick = event => {
@@ -160,6 +166,7 @@ export function createStoryScreen({ people, elements, onMenu, onView, onCompare 
     entries.scrollTop = entries.scrollHeight;
   };
   function clearLog() {
+    player.show(null);
     inquiry.set(null);
     warmArt([]);
     if (log.open) log.close();
@@ -266,6 +273,7 @@ export function createStoryScreen({ people, elements, onMenu, onView, onCompare 
     syncNext();
     (choices.querySelector('button') ?? next).focus({ preventScroll: true });
     warmNext();
+    player.show(now.choices ? null : current.autoTalk);
   }
 
   function advance(choice) {
@@ -287,15 +295,17 @@ export function createStoryScreen({ people, elements, onMenu, onView, onCompare 
     done();
   }
 
-  root.addEventListener('click', () => {
+  function nextPage() {
     if (!current) return;
     if (hasMore()) {
       page.scrollTop += Math.max(1,page.clientHeight - 32);
       syncNext();
+      player.restart();
       return;
     }
     if (!current.lines[current.at].choices) advance();
-  });
+  }
+  root.addEventListener('click', nextPage);
   skip.addEventListener('click', (event) => {
     event.stopPropagation();
     if (current) close();
@@ -310,6 +320,7 @@ export function createStoryScreen({ people, elements, onMenu, onView, onCompare 
     currentStep: () => current?.book?.steps[current.index],
     back() {
       if (!current) return false;
+      player.restart();
       if (page.scrollTop > 0) {
         page.scrollTop = Math.max(0, page.scrollTop - Math.max(1,page.clientHeight - 32));
         return true;
@@ -329,10 +340,11 @@ export function createStoryScreen({ people, elements, onMenu, onView, onCompare 
       current = null;
       root.hidden = true;
     },
-    play(lines, { book, at: index, overlay = false, chapter = '전투 중 대화', aftermath = false } = {}) {
+    play(lines, { book, at: index, overlay = false, autoTalk = null, chapter = '전투 중 대화', aftermath = false } = {}) {
       return new Promise((done) => {
         const topic = overlay ? null : inquiryFor(book, book?.steps[index], aftermath);
         current = { book, chapterIndex:index, lines: [...lines], at: 0, done, history: [], steps: [], inquiry:topic, aftermath };
+        current.autoTalk = overlay ? autoTalk : null;
         root.querySelector('#chapter').textContent = chapter;
         root.hidden = false;
         root.classList.toggle('overlay', overlay);

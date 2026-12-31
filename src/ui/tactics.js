@@ -1,4 +1,5 @@
 import { phaseReport } from './phase-report.js';
+import { createTalkSettings, talkSeconds } from './auto-talk.js';
 import { routeHint } from '../battle/route.js';
 import { focusMapCell, fullMap, mapCell, paintRadar } from './field-map.js';
 import { siegeText } from '../battle/siege.js';
@@ -19,6 +20,8 @@ export function battleControls(saved) {
   return {
     manual: speeds.includes(saved?.manual) ? saved.manual : 1,
     automatic: speeds.includes(saved?.automatic) ? saved.automatic : 2,
+    talkAuto: saved?.talkAuto !== false,
+    talkDelay: talkSeconds(saved?.talkDelay),
     advance: saved?.advance === true,
     grid: saved?.grid !== false,
     unitMotion: saved?.unitMotion !== false,
@@ -47,6 +50,10 @@ export function createTactics(canvas, stage, view, inspect, save) {
     <label class="advance weather-toggle"><input type="checkbox"> 전장 환경 효과</label>
     <label class="advance grid-toggle"><input type="checkbox"> 전장 격자선 표시</label>
     <label class="advance auto-next"><input type="checkbox"> 행동 후 다음 부대 자동 선택</label>
+    <div class="talk-pref">
+      <label><input type="checkbox"> 자동 전투 대화 넘김</label>
+      <button type="button" aria-haspopup="dialog"></button>
+    </div>
     <label class="corps-auto"><input type="checkbox"> 자동 전투도 양측 특수 병종 전술 사용 · 불리하면 해제</label>
     <label class="skill-auto"><input type="checkbox"> 이번 전투 고유 기술 자동 사용 · 적 2부대 이상</label>
     </div><p class="skill-warning"></p>
@@ -76,6 +83,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
   function persist() {
     try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch { /* 이번 실행에만 적용 */ }
   }
+  const autoTalk = createTalkSettings(el('.talk-pref'), prefs, persist);
   const corpsAuto = el('.corps-auto input');
   corpsAuto.onchange = () => {
     if (mode !== 'idle') return;
@@ -247,6 +255,6 @@ export function createTactics(canvas, stage, view, inspect, save) {
     if (!state || (!wide.matches && !dialog.open)) return;
     paintRadar(ctx,state,view,camera,lead,12);
   }
-  return { reset, record, update, paint, syncSpeed,
+  return { reset, record, update, paint, syncSpeed, autoTalk,
     pace: () => 1 / prefs[channel], advance: () => prefs.advance, cycle: () => speed.click() };
 }

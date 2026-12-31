@@ -567,7 +567,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   // 자동 전투 중에는 조작 안내를 건너뛴다.
   async function tell(talk = []) {
     const lines = auto ? talk.filter(({ from }) => from[0] !== '안내') : talk;
-    if (lines.length) await story.play(lines, { overlay: true });
+    if (lines.length) await story.play(lines, { overlay: true, autoTalk: auto ? tactics.autoTalk : null });
   }
 
   async function playSignature(unit,target) {
@@ -727,12 +727,14 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   function startAuto() {
     auto = true;
+    wake(true, true);
     playAuto();
   }
 
   // 지금 움직이는 부대까지만 마치고 멈춘다. 적의 차례면 내 차례가 올 때 멈춘다.
   function stopAuto() {
     auto = false;
+    wake(true);
     setMode({ ...mode, text: '자동 전투를 멈춰요.' });
   }
 
@@ -764,6 +766,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     await openTurn(healed);
     if (auto && stalled(state)) {
       auto=false;
+      wake(true);
       tactics.record('자동 전투 일시 정지 · 같은 공방이 반복돼 직접 지휘로 돌아왔어요.');
     }
     if (auto) playAuto();

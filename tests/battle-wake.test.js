@@ -80,3 +80,50 @@ test('미지원, 거부, 시스템 해제 시 진행을 차단하지 않는다',
   assert.equal(calls,3);
   await wake(false);
 });
+
+test('자동 전투로 바꾸면 거부된 화면 유지를 다시 요청하고 시스템 해제 후 한 번만 재시도한다', async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  const locks=[];
+  let tries=0;
+  const {wake}=setup(()=>{
+    if (++tries===1) throw Error('시작할 때 거부');
+    locks.push(lock());
+    return locks.at(-1);
+  });
+  await wake(true);
+  await wake(true,true);
+  assert.equal(tries,2);
+  locks[0].release();
+  t.mock.timers.tick(1999);
+  assert.equal(tries,2);
+  t.mock.timers.tick(1);
+  await Promise.resolve();
+  assert.equal(tries,3);
+  locks[1].release();
+  t.mock.timers.tick(30000);
+  assert.equal(tries,3);
+  await wake(false);
+});
+
+test('자동 전투에서 화면을 떠나거나 전투가 끝나면 예약된 재요청을 취소한다', async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  const locks=[];
+  const {wake,visible}=setup(()=>{
+    locks.push(lock());
+    return locks.at(-1);
+  });
+  await wake(true);
+  await wake(true,true);
+  assert.equal(locks.length,1);
+  locks[0].release();
+  visible(false);
+  t.mock.timers.tick(3000);
+  assert.equal(locks.length,1);
+  visible(true);
+  await Promise.resolve();
+  assert.equal(locks.length,2);
+  locks[1].release();
+  await wake(false);
+  t.mock.timers.tick(3000);
+  assert.equal(locks.length,2);
+});
