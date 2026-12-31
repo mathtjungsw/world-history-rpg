@@ -1,3 +1,4 @@
+import { mobilityField } from './mobility.js';
 import { history45SeventhField } from './history-45-7.js';
 import { history45SixthField } from './history-45-6.js';
 import { history45FifthField } from './history-45-5.js';
@@ -102,7 +103,7 @@ function reviseField(key,data) {
 }
 
 // 앞선 전장과 저장본을 차례대로 물려준다. 등록하지 않은 키는 원래 객체를 돌려준다.
-const revisions=[group32Field,group24Field,group25Field,group26Field,group27Field,group28Field,group29Field,group30Field,group31Field,group33Field,group34Field,group35Field,group36Field,group37Field,group38Field,history45FirstField,history45SecondField,history45ThirdField,history45FourthField,history45FifthField,history45SixthField,history45SeventhField];
+const revisions=[group32Field,group24Field,group25Field,group26Field,group27Field,group28Field,group29Field,group30Field,group31Field,group33Field,group34Field,group35Field,group36Field,group37Field,group38Field,history45FirstField,history45SecondField,history45ThirdField,history45FourthField,history45FifthField,history45SixthField,history45SeventhField,mobilityField];
 function revisedField(key,data){
   for(const apply of revisions)data=apply(key,data,officers);
   return data;

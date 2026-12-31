@@ -77,6 +77,12 @@ export function recommended(data, officers) {
   return [...data.muster.suggest ?? muster.choose.slice(0, muster.max).map(({ officer }) => officer)];
 }
 
+// 앞에서 맞서지 않는 병과는 뒤쪽 자리에 세운다. 가능한 출발점 검사도 이 순서를 쓴다.
+export function formationOrder(chosen, officers) {
+  const back = ({ officer }) => Number(['archer', 'horsearcher', 'musket', 'cannon', 'strategist', 'healer'].includes(officers[officer].type));
+  return chosen.slice().sort((a,b) => back(a) - back(b));
+}
+
 // 고른 장수까지 자리를 정한 부대 목록. 누른 순서와 관계없이 같은 자리에 선다.
 export function deploy(data, officers, picked) {
   if (!data.muster) return data.units;
@@ -85,9 +91,7 @@ export function deploy(data, officers, picked) {
   const chosen = data.muster.choose.filter(({ officer }) => picked.includes(officer)).map(chosenAs(data));
   if (chosen.length !== picked.length) throw new Error('고를 수 없는 장수가 있다');
   if (chosen.length < muster.min || chosen.length > muster.max) throw new Error('출전 장수 수가 맞지 않는다');
-  // 앞에서 맞서지 않는 병과는 뒤쪽 자리에 세운다.
-  const back = ({ officer }) => Number(['archer', 'horsearcher', 'musket', 'cannon', 'strategist', 'healer'].includes(officers[officer].type));
-  const placed = chosen.sort((a, b) => back(a) - back(b))
+  const placed = formationOrder(chosen, officers)
     .map((one, index) => ({ ...one, x: data.muster.spots[index][0], y: data.muster.spots[index][1] }));
   // 장수, 이름 없는 부대, 적 순서로 둔다.
   const last = data.units.lastIndexOf(muster.must.at(-1)) + 1;

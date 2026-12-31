@@ -1,6 +1,6 @@
 # 세계사 열전
 
-**병종 밸런스 B3** · [치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
+**병종 밸런스 B4** · [전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
 
 새 전투에서 육상 책략가의 화계와 추가 책략을 사용해 보세요. 진행 중이던 전투는 이전 규칙을 유지합니다. [밸런스 검사 결과](docs/balance/b2.md)
 
@@ -398,6 +398,12 @@
 - 실제 회복한 비율에 따라 최대 24의 지원 경험치를 받는다. 기본 자동은 30% 회복과 경험치 10을 유지한다. 전투 중 지휘 방식을 바꿔도 치료사별 전투당 한도 96을 공유한다.
 - 직접 지휘 전용으로 **간파**는 동료 한 명의 혼란·이동 봉쇄를 풀고, **20레벨 구호**는 나란히 다친 두 부대의 병력을 각각 최대 20% 회복한다. 각각 전투당 한 번이며 일반 회복 횟수와 별개다.
 - 이전 버전으로 시작한 전투는 그대로 마칠 수 있다. 새 전투와 재도전부터 적용한다. [상세 규칙·실험 결과·예외](docs/balance/b3.md) · [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/)
+
+## B4 전장 통행
+
+- 코끼리·대포·전차는 여울을 건너지 못한다. 전체 지도에서 다리(이동력 1)와 나루터(이동력 2)를 찾을 수 있다. 고르의 무함마드 편 등 본편 12곳과 재현 2곳의 길을 정비했다.
+- 이존욱 편 ‘마주 본 흙산’은 진주성 남문이 두 칸이다. 문지기를 쓰러뜨려야 함께 열린다. 진행 중이던 전투는 원래 지도에서 마치며, 직전 버전의 전투에서 패배한 뒤 다시 출전하면 새 지도에서 이어진다.
+- [조정 내역과 검증](docs/balance/b4.md) · [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/)
 
 ## 30레벨 고유 기술
 

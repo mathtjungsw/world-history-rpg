@@ -174,6 +174,13 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
         album.meet(step.id, state, book.id);
       },
       choose: (before, currentRoster) => {
+        // 이어하던 판이 끝난 뒤에만 통행 개편을 적용한다. 초빙 명단과 누적 성장은 유지한다.
+        const current=step.battle;
+        if (current.retryVersion === (mission.fieldVersion ?? 0)) {
+          const next=book.isFree ? asMine(current,book.id)
+            : book.progress.levelPlan==='original' ? originalLevels(book,current) : current;
+          Object.assign(mission,withGuests(next,officers,book.progress.mine));
+        }
         showScreen('muster');
         return muster.pick(mission, currentRoster, book.progress.mine, before, eventInfo(book,step));
       },

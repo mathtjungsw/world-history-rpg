@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1523">
+<title>강을 건너고 성문을 여는 길 · 세계사 열전 B4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1523;color:#e7edf5;font:16px/1.58 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;color-scheme:dark}
+main{max-width:922px;margin:auto;padding:18px clamp(12px,4vw,32px) 48px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,small{font-size:.88rem;color:#bdcadb}
+a{color:#83e2db;text-underline-offset:.2em}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(1.45rem,5vw,2rem);margin-top:20px}
+h2{font-size:1.18rem}
+strong,h2,header span{color:#ffda96}
+p{margin:8px 0 16px}
+section{margin:20px 0;padding:16px 0;border-block:1px solid #3b4a62}
+nav{justify-content:flex-start}
+button{font:inherit;font-weight:600;padding:10px 16px;flex:1;border:1px solid #4d657d;color:#cfdfec;background:#172338;border-radius:9px;cursor:pointer;min-height:46px}
+button[aria-pressed=true]{color:#15202e;background:#efce90;border-color:#ffde9d}
+button:focus-visible{outline:3px solid #75f7e3;outline-offset:3px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+figure{max-width:390px;width:100%;margin-inline:auto}
+img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:8px;border:1px solid #445675}
+figcaption{min-height:3.6em;margin:5px 0;font-size:.95rem}
+.switch{display:flex;gap:8px;margin:10px 0}
+small{display:block}
+footer{border-top:1px solid #3b4a62;margin-top:24px;padding-top:12px}
+@media(max-width:715px){.gallery{grid-template-columns:100%}figure{scroll-margin-top:8px}figcaption{min-height:3.5em}}
+</style>
+</head>
+<body>
+<main>
+  <header><span>세계사 열전 · B4</span><a href="../../../">게임 열기 ↗</a></header>
+  <h1>강을 건너고 성문을 여는 길</h1>
+  <p>같은 전장의 같은 위치입니다. <strong>이전</strong>과 <strong>개선 후</strong>를 눌러 길과 부대 위치를 비교하세요.</p>
+  <nav aria-label="전장으로 이동"><a href="#karasu">구르간지의 검은 물</a><a href="#zhenzhou">마주 본 흙산</a></nav>
+  <div class="gallery">
+    <figure id="karasu">
+      <h2>고르의 무함마드 · 구르간지</h2>
+      <div class="switch" role="group" aria-label="구르간지 전후 비교">
+        <button aria-pressed="false" data-frame="before" data-caption="왼쪽 강줄기는 여울뿐입니다. 코끼리는 건널 수 없어 남쪽에 남습니다.">이전</button>
+        <button aria-pressed="true" data-frame="after" data-caption="왼쪽의 배 네 척이 두 칸 폭의 나루입니다. 코끼리도 나루 가까이에서 출발합니다.">개선 후</button>
+      </div>
+      <img src="karasu-after.png" width="390" height="652" alt="구르간지 서쪽의 두 칸 폭 나루와 코끼리 몰이꾼">
+      <figcaption aria-live="polite">왼쪽의 배 네 척이 두 칸 폭의 나루입니다. 코끼리도 나루 가까이에서 출발합니다.</figcaption>
+    </figure>
+    <figure id="zhenzhou">
+      <h2>이존욱 · 마주 본 흙산</h2>
+      <div class="switch" role="group" aria-label="진주성 전후 비교">
+        <button aria-pressed="false" data-frame="before" data-caption="한 칸짜리 문 바로 뒤에 흙산이 있어 기병이 성 안팎을 오갈 수 없습니다.">이전</button>
+        <button aria-pressed="true" data-frame="after" data-caption="기병이 지날 수 있게 오른쪽으로 문을 넓혔습니다. 문지기를 격파하면 두 칸이 함께 열립니다.">개선 후</button>
+      </div>
+      <img src="zhenzhou-after.png" width="390" height="652" alt="진주성 남문의 문지기와 오른쪽으로 넓어진 성문">
+      <figcaption aria-live="polite">기병이 지날 수 있게 오른쪽으로 문을 넓혔습니다. 문지기를 격파하면 두 칸이 함께 열립니다.</figcaption>
+    </figure>
+  </div>
+  <section>
+    <h2>코끼리가 전투에 얼마나 참여했을까?</h2>
+    <p>고르의 무함마드 편에서 손본 본편 네 전투를 합쳐 일반 공격은 <strong>3회에서 104회</strong>로 늘고, 이동 없이 대기한 횟수는 <strong>165회에서 21회</strong>로 줄었습니다.</p>
+    <small>추천 편성, 초빙 없음, 기본 자동 전투로 패배 경험치를 이어 가며 첫 승리까지 모든 시도를 합산했습니다. 시도 수는 이전 28회, 개선 후 34회입니다.</small>
+  </section>
+  <p>진행 중이던 전투는 기존 지도에서 이어집니다. 직전 버전의 전투에서 패배한 뒤 다시 출전하면 새 지도가 적용됩니다.</p>
+  <footer><a href="../">병종별 기록</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/balance/b4.md">전체 변경 내역</a><a href="../../../">게임 열기 ↗</a></footer>
+</main>
+<script>
+for (const figure of document.querySelectorAll('figure')) {
+  const img=figure.querySelector('img');
+  const caption=figure.querySelector('figcaption');
+  for (const button of figure.querySelectorAll('button')) {
+    button.onclick=()=>{
+      for(const b of figure.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+      img.src=figure.id+'-'+button.dataset.frame+'.png';
+      img.alt=caption.textContent=button.dataset.caption;
+    };
+  }
+}
+</script>
+</body>
+</html>
