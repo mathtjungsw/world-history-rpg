@@ -148,7 +148,8 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
       }
       const history = data.muster.legacy ? '저장 당시의 편성으로 이어갑니다.'
         : data.muster.former ? '당시 참전이 불분명하거나 어려운 자리는 가상 지휘관이 맡아요.' : '';
-      rule.textContent = [`${muster.scale} · 장수 ${muster.least}~${muster.most}명`, data.goal, history].filter(Boolean).join('\n');
+      const boarding = data.sea ? '승선하면 육상 전용 전술은 쓸 수 없어요. 장수의 레벨과 경험치는 유지됩니다.' : '';
+      rule.textContent = [`${muster.scale} · 장수 ${muster.least}~${muster.most}명`, data.goal, history, boarding].filter(Boolean).join('\n');
       rule.parentElement.querySelector('.route-guide')?.remove();
       const route = data.route ? routeGuide(data) : null;
       if (route) rule.after(route.element);
@@ -165,8 +166,9 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
       const counts = new Map();
       for (const foe of foes) {
         const {name,type} = foe;
+        const position = data.sea && !foe.afloat ? '육상 ' : '';
         const label = foe.corps ? name + '(' + promotion(foe).name + ')' : name.includes(TYPES[type].name) ? name : name + '(' + TYPES[type].name + ')';
-        counts.set(label,(counts.get(label) ?? 0)+1);
+        counts.set(position+label,(counts.get(position+label) ?? 0)+1);
       }
       enemy.textContent = '적 ' + foes.length + '부대 · 레벨 ' + Math.min(...levels) + '~' + Math.max(...levels)
         + (data.fieldVersion ? ' · 병력 ' + foes.reduce((sum,u)=>sum+u.troops,0).toLocaleString('ko-KR') : '')
@@ -175,7 +177,8 @@ export function createMusterScreen({ officers, elements, onMenu, onBiography }) 
         const card = makeCard('div', unit, required ? '필수' : '');
         const info = card.querySelector('span');
         const reach = document.createElement('small');
-        reach.textContent = (officers[unit.officer].fictional ? '가상 지휘관 · ' : '') + rangeText(unit);
+        const station = !data.sea ? '' : unit.afloat ? '승선 · ' : '육상 잔류 · ';
+        reach.textContent = station + (officers[unit.officer].fictional ? '가상 지휘관 · ' : '') + rangeText(unit);
         if (unitNote(unit)) {
           const note = document.createElement('small');
           note.className = 'rank-note';

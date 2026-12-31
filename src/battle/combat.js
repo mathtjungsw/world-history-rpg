@@ -44,7 +44,7 @@ export const canReply = (unit, target) => distance(unit, target) <= counterRange
 // 화계는 지형 방어율을 무시한다. 이동 후보지의 화재 위험도 같은 식으로 구한다.
 export function fireDamage(state, caster, target) {
   const raw = fireStrength(state,caster) * TACTICS.fire.power * (caster.intellect / target.intellect) * levelEdge(caster, target)
-    * terrainAt(state, target).fire;
+    * terrainAt(state, target).fire * (target.afloat && target.type==='tekko' && target.fireResist ? 1-target.fireResist/100 : 1);
   return limitDamage(raw, target);
 }
 
@@ -75,11 +75,16 @@ export function forecastAttack(state, attackerId, defenderId, origin) {
   const attacker = getUnit(state, attackerId);
   const defender = getUnit(state, defenderId);
   const focus = focused(state,attacker,defender,origin);
-  const damage = strike(state, attacker, defender, attacker.troops, focus ? 1 + FOCUS_BONUS/100 : 1);
+  return exchange(state,attacker,defender,focus ? {bonus:FOCUS_BONUS,focus} : undefined);
+}
+
+// 주 공격에만 위력 보정을 넣는다. 반격은 실제로 남은 병력과 같은 칸의 지형을 쓴다.
+export function exchange(state, attacker, defender, {bonus=0, counterCut=0, focus=false}={}) {
+  const damage = strike(state, attacker, defender, attacker.troops, 1 + bonus/100);
   const defenderLeft = defender.troops - damage;
   // 혼란에 빠진 부대는 반격하지 못한다.
   const canCounter = defenderLeft > 0 && !defender.confused && !defender.disrupted && canReply(defender, attacker);
-  const counter = canCounter ? strike(state, defender, attacker, defenderLeft, COMBAT.counter) : 0;
+  const counter = canCounter ? strike(state, defender, attacker, defenderLeft, COMBAT.counter * (1-counterCut/100)) : 0;
   return {
     advantage: advantage(attacker, defender),
     ...(focus && {focus:true}),

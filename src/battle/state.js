@@ -77,6 +77,9 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
     ...(!officer.soldier && Object.hasOwn(signatures,place.officer) && { signature:{used:false} }),
     type,
     ...(ship && { afloat: true }),
+    // 전투 단위로만 저장한다. 표식 없는 옛 전투에는 새 명령과 내성을 소급하지 않는다.
+    ...(ship && TYPES[type]?.fireResist && { fireResist:TYPES[type].fireResist }),
+    ...(ship && ally && !officer.soldier && officer.growth && TYPES[type]?.order && { navalUsed:false }),
     side: place.side,
     x: place.x,
     y: place.y,

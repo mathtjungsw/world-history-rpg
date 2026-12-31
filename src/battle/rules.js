@@ -535,22 +535,22 @@ export const TYPES = {
   healer: { name: '치료사', move: 4, range: 1, reach: 1 },
   // 배. 바다에서만 쓴다. 판옥선은 대포로 두 칸까지 치고, 거북선과 세키부네는 바로 옆에서 싸운다.
   panok: { name: '판옥선', move: 4, range: 2, strong: ['atake'] },
-  turtle: { name: '거북선', move: 5, range: 1, strong: ['seki'] },
+  turtle: { name: '거북선', move: 5, range: 1, strong: ['seki'], order:'charge' },
   seki: { name: '세키부네', move: 5, range: 1, strong: ['panok'] },
   atake: { name: '아타케부네', move: 4, range: 2 },
   // 지중해의 배. 삼단노선은 뱃머리로 들이받고, 오단노선은 갑판에 얹은 투석기로 두 칸까지 친다.
-  trireme: { name: '삼단노선', move: 5, range: 1, strong: ['quinquereme'] },
+  trireme: { name: '삼단노선', move: 5, range: 1, strong: ['quinquereme'], order:'charge' },
   quinquereme: { name: '오단노선', move: 4, range: 2 },
   // 후삼국의 배. 누선은 갑판에 올린 누각에서 활을 두 칸까지 쏘고, 쾌선은 빨리 다가가 붙는다.
   nuseon: { name: '누선', move: 4, range: 2 },
   kwaeseon: { name: '쾌선', move: 5, range: 1, strong: ['nuseon'] },
-  // 쇠를 두르고 대포를 실은 큰 배. 불화살에 타지 않지만 느리다.
-  tekko: { name: '철갑선', move: 3, range: 2, strong: ['seki', 'atake'] },
+  // 게임에서 가정한 방화 효과. 실제 철판의 범위와 화재 피해는 불확실하다.
+  tekko: { name: '철갑선', move: 3, range: 2, strong: ['seki', 'atake'], fireResist:50 },
   // 18세기의 돛배. 프리깃은 빠르고, 전열함은 대포를 두 층으로 실어 무겁게 친다.
   // 노를 젓는 무장 보트는 큰 배의 대포가 닿지 않는 밑으로 파고들지만, 빠른 프리깃에게 잡힌다.
   frigate: { name: '프리깃', move: 5, range: 2, strong: ['gunboat'] },
-  liner: { name: '전열함', move: 4, range: 2, strong: ['frigate'] },
-  gunboat: { name: '무장 보트', move: 5, range: 1, strong: ['liner'] },
+  liner: { name: '전열함', move: 4, range: 2, strong: ['frigate'], order:'broadside' },
+  gunboat: { name: '무장 보트', move: 5, range: 1, strong: ['liner'], order:'close' },
 };
 
 // 바다에 나온 장수가 타는 배. 장수 자료의 sea가 있으면 그 배를 타고, 책략가와 치료사는 배 위에서도 맡은 일이 같다.

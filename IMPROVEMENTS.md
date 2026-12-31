@@ -18,7 +18,8 @@
 - **B6 완료**. [궁기병의 사격 후 이동과 총병의 집중 사격, 궁병·포병의 반격권과 피해 예고](docs/balance/b6.md) · [휴대폰 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/). 자동 집중 사격은 9턴부터 적용하며 마지막 선택을 기억한다. 선택했을 때의 난이도 편차는 B12·B13에서 다시 확인한다.
 - **B7 완료**. [전차 기동 사격·코끼리 밀어내기와 길목 통행 검사](docs/balance/b7.md) · [휴대폰에서 전후와 행동 결과 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/). 직접 지휘에 두 명령을 추가하고 기본 이동력·위력과 지도는 유지했다. B12에서 좁은 길목의 대기를 다시 확인한다.
 - **B8 완료**. [디에네케스와 아탈로스의 배치 근거·난이도 검증](docs/balance/b8.md) · [모바일 전후 비교와 인물 소개](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b8/). 레오니다스 1세 편의 방패병과 알렉산드로스 편의 산악병을 도입했다. 기존 장수 병종과 승급 경로를 유지했다.
-- **B9부터 대기**. 함선·특수 병종, 성장, 자동 전투, 전수 검증 순서로 진행한다. [B1~B13 상세 개선계획](docs/balance/plan.md) · [진행표](DEVELOPMENT_PLAN.md)
+- **B9 완료**. [함선 12종과 실제 교전](docs/balance/b9.md) · [휴대폰 화면과 해전 찾기](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b9/). 직접 지휘로 근접 돌입·직선 돌격·일제 포격을 선택한다. 승선과 육상 잔류, 양측 사거리와 반격 피해를 확인할 수 있다. 일반 이동력과 자동 전투는 유지했다.
+- **B10부터 대기**. 특수 병종, 성장, 자동 전투, 전수 검증 순서로 진행한다. [B1~B13 상세 개선계획](docs/balance/plan.md) · [진행표](DEVELOPMENT_PLAN.md)
 
 ## 2026-12-31 전투 편의와 음악
 
