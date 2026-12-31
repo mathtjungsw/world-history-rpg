@@ -2,5 +2,6 @@ Start-Claude.cmd
 .env
 .env.*
 .claude/settings.local.json
+.music-originals/
 node_modules/
 dist/

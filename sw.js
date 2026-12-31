@@ -1,7 +1,9 @@
 // npm run build가 게임 파일의 버전을 갱신한다.
-const BUNDLE = 'game.js?v=d32d06315126';
+const BUNDLE = 'game.js?v=326c9e9e2cd7';
 const PREFIX = 'world-history-rpg-';
 const CACHE = `${PREFIX}${BUNDLE.split("=")[1]}`;
+// 곡을 교체할 때만 이 버전을 올린다. 설치 중에는 음악을 내려받지 않는다.
+const MUSIC = PREFIX + 'music-v1';
 
 const FILES = [
   './',
@@ -25,18 +27,29 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
-    const old = (await caches.keys()).filter((name) => name.startsWith(PREFIX) && name !== CACHE);
+    const old = (await caches.keys()).filter((name) => name.startsWith(PREFIX) && name !== CACHE && name !== MUSIC);
     await Promise.all(old.map((name) => caches.delete(name)));
     await self.clients.claim();
   })());
 });
 
 async function answer(request) {
-  const cache = await caches.open(CACHE);
   const bundle = new URL(BUNDLE, self.registration.scope).href;
   // 새 HTML만 먼저 내려오면 아직 받지 못한 게임을 가리킨다.
   // 설치 파일은 install의 addAll이 전부 성공할 때만 한 묶음으로 바꾼다.
   const file = request.url.slice(self.registration.scope.length).split('?')[0];
+  if (/^audio\/battle\/[a-z]+\.mp3$/.test(file)) {
+    if (request.headers?.has('range')) return fetch(request);
+    const music = await caches.open(MUSIC);
+    const cached = await music.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.status === 200 && response.headers.get('content-type')?.startsWith('audio/')) {
+      try { await music.put(request, response.clone()); } catch { /* 저장 공간이 없어도 재생 */ }
+    }
+    return response;
+  }
+  const cache = await caches.open(CACHE);
   const home = file === '' || file === 'index.html';
   const installed = home || FILES.some(item=>item.split('?')[0]===file);
   const fallback = async () => home ? cache.match('./') :

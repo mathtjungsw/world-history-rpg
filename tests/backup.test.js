@@ -230,7 +230,7 @@ test('전체 초기화는 열전·슬롯·설정·복원 기록과 미저장 진
   for (const n of [1,2,3]) save.store(before,n);
   const file=await vault.pack(vault.snapshot());
   const extra=['yeoljeon-album','yeoljeon-officers','yeoljeon-mine','yeoljeon-backup-before',
-    'yeoljeon-story-large','yeoljeon-favorites','yeoljeon-battle-controls','world-history-sound',
+    'yeoljeon-story-large','yeoljeon-favorites','yeoljeon-battle-controls','world-history-sound','world-history-music',
     key+'-free',key+'-test',key+'-free-slot1',chronicles[0].saveKey];
   for (const k of extra) raw.setItem(k,'invalid');
   raw.block=k=>k===key;

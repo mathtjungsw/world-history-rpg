@@ -6,7 +6,7 @@ const LEGACY = 'yeoljeon-officers';
 const BEFORE = 'yeoljeon-backup-before';
 const RESTORING = 'yeoljeon-backup-in-progress';
 const DB = 'world-history-rpg-backups';
-const SETTINGS = ['yeoljeon-favorites', 'yeoljeon-story-large', 'yeoljeon-battle-controls', 'world-history-sound'];
+const SETTINGS = ['yeoljeon-favorites', 'yeoljeon-story-large', 'yeoljeon-battle-controls', 'world-history-sound', 'world-history-music'];
 const FORMAT = 'world-history-rpg/1';
 const object = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const strings = (a) => Array.isArray(a) && a.every(v => typeof v === 'string');

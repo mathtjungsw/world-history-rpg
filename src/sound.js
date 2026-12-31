@@ -1,4 +1,6 @@
-// 효과음. 소리 파일 없이 그때그때 만들어 낸다. 소리를 낼 수 없는 기기에서도 게임은 그대로 돌아간다.
+import { createBattleMusic } from './battle-music.js';
+
+// 효과음은 즉석에서 만든다. 전투 음악과 같은 오디오 장치를 쓰고 음량은 따로 조절한다.
 const KEY = 'world-history-sound';
 const LOUD = 0.9;
 
@@ -115,14 +117,19 @@ export function createSound(storage, Audio = globalThis.AudioContext ?? globalTh
   let audio = null;
   let out = null;
   let crackle = null;
+  const music = createBattleMusic(storage, on, () => {
+    wake();
+    return audio;
+  });
 
   function wake() {
-    if (!on || !Audio) return false;
+    if (!Audio || (!on && !music.enabled)) return false;
     try {
       if (!audio) {
         audio = new Audio();
+        audio.addEventListener?.('statechange', music.refresh);
         out = audio.createGain();
-        out.gain.value = LOUD;
+        out.gain.value = on ? LOUD : 0;
         // 여러 소리가 겹쳐도 찢어지지 않게 누른다.
         const press = audio.createDynamicsCompressor();
         out.connect(press);
@@ -176,11 +183,11 @@ export function createSound(storage, Audio = globalThis.AudioContext ?? globalTh
   });
 
   return {
-    wake,
+    wake, music,
     isOn: () => on,
     // speed: 연출이 빠르면 소리 사이의 간격도 그만큼 줄인다.
     play(name, speed = 1) {
-      if (!wake()) return;
+      if (!on || !wake()) return;
       try {
         SOUNDS[name](maker(audio.currentTime + 0.01, speed));
       } catch {
@@ -189,13 +196,14 @@ export function createSound(storage, Audio = globalThis.AudioContext ?? globalTh
     },
     toggle() {
       on = !on;
+      music.saveVolume();
       try {
         storage.setItem(KEY, on ? 'on' : 'off');
       } catch {
         // 저장하지 못해도 이번에는 바뀐 대로 쓴다.
       }
       if (on) wake();
-      else audio?.suspend?.()?.catch?.(() => {});
+      if (out) out.gain.value = on ? LOUD : 0;
       return on;
     },
   };

@@ -449,6 +449,49 @@ dialog h2 { font-size: 30px; color: #ffd45e; }
 dialog p { margin: 8px 0 18px; white-space: pre-line; }
 dialog button { width: 100%; }
 
+/* 전투 소리 설정 */
+#sound-settings {
+  width:min(368px,94vw); max-height:92dvh; overflow:auto; padding:18px;
+  border:1px solid #c99b5b; background:linear-gradient(155deg,#1c3046,#111b2f);
+  color:#fff0d3; text-align:left; border-radius:12px; word-break:keep-all;
+}
+#sound-heading { font-size:20px; text-align:center; color:#ffe0a0; }
+.score-card {
+  margin:14px 0 8px; display:grid; gap:5px; justify-items:center; padding:14px 8px;
+  border:1px solid #445974; border-radius:8px; background:#0e1a2d; text-align:center;
+}
+#music-region { color:#b0c3dd; font-size:13px; }
+#music-title { font-size:21px; color:#ffdea0; }
+#music-status { font-size:13px; color:#c3cede; }
+#sound-settings[data-playing=true] #music-status { color:var(--jade); }
+#sound-settings[data-playing=true] #music-status::before { content:'♪ '; }
+#music-retry { margin-top:6px; height:40px; }
+.audio-channel,.volume-row { display:flex; justify-content:space-between; align-items:center; min-height:50px; }
+.audio-channel { cursor:pointer; font-weight:600; }
+.audio-channel input {
+  appearance:none; margin:0; width:46px; height:26px; padding:3px; cursor:pointer;
+  border-radius:20px; background:#394761; border:1px solid #6c7f9b;
+}
+.audio-channel input::before {
+  content:''; display:block; background:#dbe1ee; width:18px; height:18px; border-radius:50%;
+}
+.audio-channel input:checked { background:#16625d; border-color:#7be0ca; }
+.audio-channel input:checked::before { transform:translateX(20px); background:#a4f8e0; }
+.volume-row { flex-wrap:wrap; color:#c7d6ef; font-size:14px; border-bottom:1px solid #43516b; }
+.volume-row output { color:var(--jade); font-weight:bold; font-variant-numeric:tabular-nums; }
+#music-volume { width:100%; height:38px; margin:0 0 4px; accent-color:var(--jade); cursor:pointer; }
+.volume-row:has(:disabled) { opacity:.55; }
+#sound-settings p { text-align:center; margin:3px 0 14px; font-size:13px; color:#c7d6ef; }
+@media(max-height:470px) and (min-width:530px) {
+  #sound-settings { width:min(600px,94vw); padding:12px 18px; }
+  #sound-settings[open] { display:grid; grid-template-columns:1fr 1.15fr; gap:0 18px; }
+  #sound-heading,#sound-settings form { grid-column:1/-1; }
+  .score-card { grid-area:2/1/4; align-content:center; margin:6px 0; }
+  #sound-settings p { grid-area:4/1; align-self:center; margin:0; }
+  .audio-channel { min-height:42px; }
+  #sound-settings form button { height:40px; }
+}
+
 /* 좁은 휴대폰에서 메뉴 버튼 자리를 낸다. */
 /* 작은 휴대폰의 이야기: 초상화를 줄여 배경 그림에 자리를 더 준다. */
 @media (orientation: portrait) and (max-height: 700px) {

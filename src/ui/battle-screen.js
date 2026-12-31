@@ -3,6 +3,7 @@ import { stalled } from '../battle/progress.js';
 import { phaseOf, phaseDetail } from './phase-report.js';
 import { closed } from '../battle/siege.js';
 import { createBattleWake } from './battle-wake.js';
+import { setupSoundMenu } from './sound-menu.js';
 import { previewSkill, SIGNATURE_LEVEL, skillOf, skillTargets, skillNote, warningText } from '../battle/signature.js';
 import { unitNote, directOrders, fieldName, FIELD_LEVEL, rangeText } from '../battle/discipline.js';
 import { countLabel, learned, reward } from '../battle/lessons.js';
@@ -567,7 +568,10 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   // 자동 전투 중에는 조작 안내를 건너뛴다.
   async function tell(talk = []) {
     const lines = auto ? talk.filter(({ from }) => from[0] !== '안내') : talk;
-    if (lines.length) await story.play(lines, { overlay: true, autoTalk: auto ? tactics.autoTalk : null });
+    if (!lines.length) return;
+    sound.music.duck(true);
+    try { await story.play(lines, { overlay: true, autoTalk: auto ? tactics.autoTalk : null }); }
+    finally { sound.music.duck(false); }
   }
 
   async function playSignature(unit,target) {
@@ -780,6 +784,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   async function finishIfOver() {
     if (!state.result) return false;
+    sound.music.stop();
     wake(false);
     stage.setAmbient(false);
     view.environment=null;
@@ -831,6 +836,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
   async function open(next, resumed = false) {
     onOpen(next);
     wake(true);
+    sound.music.start(data.score ?? 'bronze');
     auto = false;
     state = null;
     menu.disabled = true;
@@ -872,12 +878,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     if (event.pointerType === 'mouse') cancel();
   });
   autoZoom.setAttribute('aria-pressed', String(follow));
-  const showSound = (on) => {
-    soundButton.querySelector('span').textContent = on ? '켬' : '끔';
-    soundButton.toggleAttribute('data-off', !on);
-  };
-  showSound(sound.isOn());
-  soundButton.addEventListener('click', () => showSound(sound.toggle()));
+  setupSoundMenu(soundButton, sound);
   menu.addEventListener('click', () => onMenu());
   zoomIn.addEventListener('click', () => stage.zoomBy(1));
   zoomOut.addEventListener('click', () => stage.zoomBy(-1));
@@ -938,6 +939,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
 
   // 끝내지 않고 떠난다. 내가 고를 차례에만 부르므로 이어지는 연출이 없고, play()는 끝나지 않은 채로 버려진다.
   function leave() {
+    sound.music.stop();
     wake(false);
     stage.setAmbient(false);
     view.environment=null;

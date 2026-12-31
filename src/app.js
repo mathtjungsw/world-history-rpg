@@ -1,6 +1,7 @@
 import { fields } from './render/fields.js';
 import { interlude, needsInterlude } from './interlude.js';
 import { victoryHistory } from './history-outcome.js';
+import { battleScore } from './battle-score.js';
 import { afterBattle } from './aftermath.js';
 import { openResult, showResultContent } from './ui/result.js';
 import { corps } from './battle/corps.js';
@@ -164,6 +165,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
     };
     const backdrop = fields[book.id]?.[step.id];
     const mission = {...data, backdrop, campaign:book.id, chapter:step.id};
+    mission.score = battleScore(book, mission);
     await battle.play(mission, {
       saved: book.progress.battle,
       roster: grown,
@@ -431,6 +433,7 @@ export function startApp({ chronicles, officers, people, bios, elements, storage
             ['휴대폰 뒤로가기', '휴대폰 뒤로가기로 열린 창을 닫거나 이전 대사로 돌아가요. 전투 중에는 선택을 취소하고, 첫 화면에서는 게임을 닫지 않아요.'],
             ['배속과 자동 선택', '배속 버튼으로 1·2·4배속을 바꿔요. 수동과 자동 전투 속도는 따로 기억해요. 전황에서 다음 부대 자동 선택을 켤 수 있어요. PC에서는 N으로 다음 부대, V로 배속을 바꿔요.'],
             ['자동 전투 대화', '자동 전투 중에는 대화가 3초마다 한 화면씩 넘어가요. 대화창에서 자동 넘김을 누르면 켜거나 끌 수 있고, 초 표시를 누르면 1~10초로 바꿀 수 있어요. 전황에서도 미리 설정할 수 있어요. 선택지는 직접 골라요.'],
+            ['전투 음악', '전투 상단의 소리 설정에서 음악과 효과음을 따로 켜거나 끄고 음악 크기를 조절해요. 시대와 지역에 어울리는 창작곡을 골라 재생하며, 전투 중 대화가 열리면 음악이 작아져요.'],
             ['강과 다리 건너기', '짙은 물결의 깊은 강은 육군이 건널 수 없어요. 나무 다리는 이동력 1, 나룻배가 있는 나루터는 2가 들어요. 여울은 이동력 3에 방어력 20% 감소, 코끼리·대포·전차는 진입 불가예요.'],
             ['장수 성장과 영입', '장수는 합류한 뒤 전투 경험치로만 성장해요. 높은 레벨의 적과 싸우면 차이가 클수록 경험치를 더 받아요. 패배해도 경험치가 남아요. 열전을 끝내면 주인공을 내 장수로 얻어요.'],
           ],
