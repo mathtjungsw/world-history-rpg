@@ -55,7 +55,7 @@ export function promotion(unit) {
 }
 
 export function classNameOf(unit) {
-  const label = promotion(unit)?.label ?? TYPES[unit.type]?.name;
+  const label = promotion(unit)?.label ?? corpsOf(unit)?.name ?? TYPES[unit.type]?.name;
   if (unit.afloat || corpsOf(unit)) return label;
   const regional = unit.side === 'rome' && unit.type === 'infantry' ? '군단병'
     : unit.side === 'macedon' && unit.type === 'spear' ? '팔랑크스' : '';

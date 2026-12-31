@@ -34,6 +34,12 @@ export function installSpecialistTroops(book) {
       battle.units = previous.units.map(u =>
         u.id === unitId && u.officer === 'soldierInfantry' ? { ...u, officer, name } : u);
     }
+    // 테르모필레의 이 전투에서만 페르시아 지휘대에 불사부대 전술을 준다.
+    // 일반 병사인 채로 두며 옆의 방패병과 다른 편의 같은 ID에는 적용하지 않는다.
+    if (sparta && id === 'leImmortals') {
+      battle.units = battle.units.map(u => u.id === 'infantry-1' &&
+        u.officer === 'soldierInfantry' && u.side === 'persia' ? { ...u, corps:'immortal' } : u);
+    }
 
     // 진행 중인 저장에는 당시의 적 병종과 출전 후보를 함께 돌려준다.
     Object.defineProperty(battle, 'priorField', { value: previous });

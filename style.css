@@ -1431,8 +1431,29 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
 /* 14차 인물 도감 */
 #title[data-layout=album] .card{background:linear-gradient(145deg,#152e39,#101924 50%);color:#fff2d7}
 #title[data-layout=album] .album-tools{border:1px solid #987748;background:linear-gradient(115deg,#253942,#142832);border-radius:8px}
-#title[data-layout=album] .open-portraits{width:100%;height:44px;margin-top:7px;border:1px solid #d4b172;color:#ffe3aa;background:linear-gradient(#235055,#103034)}
-#title[data-layout=album] .open-portraits::before{content:"✦";margin-right:9px}
+#title[data-layout=album] .album-guides{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px}
+#title[data-layout=album] .album-guides button{width:100%;min-height:44px;padding:4px;font-size:15px;border:1px solid #d4b172;color:#ffe3aa;background:linear-gradient(#235055,#103034)}
+.corps-guide{width:min(460px,96vw);max-height:94dvh;overflow:auto;padding:0 14px 14px;background:#132b34;color:#fff0ce;border:1px solid #ceaa67;text-align:left;line-height:1.45;font-size:15px;word-break:keep-all;overscroll-behavior:contain}
+.corps-guide header{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#132b34;border-bottom:1px solid #557674;margin-bottom:10px;padding:9px 0;z-index:1}
+.corps-guide h2{font-size:21px;color:#ffe3a3}
+.corps-guide header button{width:auto;min-height:40px;padding:4px 16px;font-size:15px}
+.corps-select{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:#bcd5d5;font-size:14px}
+.corps-select label{min-width:0}
+.corps-select select{margin-top:2px;display:block;width:100%;height:42px;padding:0 5px;border-radius:5px;border:1px solid #687d7b;background:#0d2028;color:#fff4db;font:inherit;font-size:16px}
+.corps-guide section{margin:12px 0;padding:10px;background:linear-gradient(125deg,#20454b,#192f39);border:1px solid #557674;border-radius:7px}
+.corps-heading{display:flex;gap:9px;align-items:center}
+.corps-heading canvas{width:64px;height:64px;image-rendering:pixelated}
+.corps-heading h3{color:#ffdc92;font-size:20px}
+.corps-heading b{font-size:14px}
+.corps-guide p{margin:7px 0 0;font-size:14px}
+.corps-guide small,.corps-guide .corps-path{font-size:13px;color:#c2dada}
+.corps-guide table{border-collapse:collapse;text-align:center;width:100%;margin-top:12px;font-variant-numeric:tabular-nums}
+.corps-guide th,.corps-guide td{padding:6px 0;border-bottom:1px solid #42636a}
+.corps-guide th{background:#22454a;font-size:14px}
+.corps-guide td:nth-child(2),.corps-guide .corps-detail{color:#ffda8d}
+.corps-guide details{margin-top:8px;color:#c6dddd}
+.corps-guide summary{padding:8px 0;cursor:pointer}
+@media(max-width:360px){.corps-guide{padding-inline:9px}.corps-select select{padding:0;font-size:15px}.corps-guide section{padding:7px}.corps-heading canvas{width:50px;height:50px}}
 #title[data-layout=album] .tile{background:linear-gradient(150deg,#304550,#192832);border:1px solid #a28a60;border-radius:7px;height:auto}
 #title[data-layout=album] .tile strong{overflow-wrap:anywhere;color:#ffebbc;line-height:1.36}
 #title[data-layout=album] .tile.met canvas,#profile.met #profile-art{filter:none;opacity:1}

@@ -1,7 +1,7 @@
 import {kits} from '../../docs/c9/kits.js';
 import {pilots,field} from '../../docs/c95/faces.js';
 import { skillOf, skillNote } from '../battle/signature.js';
-import { assignment } from '../battle/corps.js';
+import { assignment, corps } from '../battle/corps.js';
 import { unitNote, rangeText } from '../battle/discipline.js';
 import { maneuverNote } from '../battle/maneuver.js';
 import { shootingNote } from '../battle/ranged.js';
@@ -11,6 +11,7 @@ import { strategyNote } from '../battle/strategy.js';
 import { medicNote } from '../battle/medicine.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { lifeRecord } from './life-record.js';
+import { mountedNote } from './corps-guide.js';
 import { experienceMeter } from './officer-card.js';
 import { fillArt, portraitName } from '../art/index.js';
 import { EXP } from '../battle/growth.js';
@@ -96,7 +97,9 @@ export function findPeople(list, officers, query, order) {
   const name = one => one.name ?? officers[one.id].name;
   const found = list.filter(one => {
     const type = officers[one.id]?.type;
-    return !term || [name(one), pilots[one.id], TYPES[type]?.name, type && !one.pending && albumClass(one, type), one.book.name,
+    const known = type && !one.pending && !one.told;
+    return !term || [name(one), pilots[one.id], TYPES[type]?.name, known && albumClass(one, type),
+      ...(known ? corps[assignment[one.id]]?.names ?? [] : []), one.book.name,
       ...one.seen.map(place => place.book.name)].some(text => text && norm(text).includes(term));
   });
   const byName = (a,b) => name(a).localeCompare(name(b),'ko');
@@ -176,7 +179,7 @@ export function profileOf(one, officers, owned, bios) {
     ]]] : []),
     ['병과', [
       `${type.name} · ${rangeText(unit)}`,
-      ...(unitNote(unit) ? [unitNote(unit)] : []),
+      ...[unitNote(unit),mountedNote(unit)].filter(Boolean),
       ...(type.strong?.length ? [`강한 상대: ${named(type.strong)}`] : []),
       ...(weak.length ? [`약한 상대: ${named(weak)}`] : []),
     ]],
