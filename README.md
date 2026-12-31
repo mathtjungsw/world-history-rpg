@@ -1,6 +1,6 @@
 # 세계사 열전
 
-**병종 밸런스 B7** · [전차·코끼리 조작과 행동 결과](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/) · [B6 궁병·궁기병·총병·포병 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/) · [B5 보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
+**병종 밸런스 B8** · [방패병·산악병 전후 비교와 인물 소개](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b8/) · [B7 전차·코끼리 조작과 행동 결과](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/) · [B6 궁병·궁기병·총병·포병 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/) · [B5 보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
 
 새 전투에서 육상 책략가의 화계와 추가 책략을 사용해 보세요. 진행 중이던 전투는 이전 규칙을 유지합니다. [밸런스 검사 결과](docs/balance/b2.md)
 
@@ -424,6 +424,12 @@
 - **전차**를 움직이기 전에 **기동 사격**을 고른다. 표적과 두 칸 떨어진 빈 평지 중 적과 맞닿지 않는 칸을 골라 준다. 파란 칸이나 **다른 위치**를 눌러 초록 칸을 바꾼 뒤 **이동 후 사격**으로 확정한다. 적의 반격 거리가 두 칸 이상이면 반격을 받을 수 있다. 이동력 6과 공격 위력은 그대로이고 이동과 일반 공격을 한 번씩 쓴다.
 - **코끼리**로 적을 공격하기 전에 **밀어내기**나 적 뒤 파란 칸을 누르면 목적지가 초록색으로 바뀐다. **밀기 확정**을 누르면 원래 자리에서 반격을 먼저 받은 뒤 적만 한 칸 민다. 양쪽이 살아남고 뒤가 비어 있어야 한다. 산·물·성벽·성문과 고정 수비, 호위·경유·승패 임무는 보호한다. 일반 공격을 하고 싶으면 **밀기 해제**를 누른다.
 - 두 명령은 직접 지휘에서 육상 아군 장수가 쓴다. 업데이트 전부터 진행하던 전투는 기존 규칙을 쓰고 새 전투나 재도전부터 적용한다. [난이도와 통행 검사 결과](docs/balance/b7.md)
+
+## B8 방패병과 산악병을 지휘하는 법
+
+- **레오니다스 1세** 편의 다섯 전투에서 **추천대로**를 누르면 디에네케스가 출전한다. **방패 대기**를 고르면 다음 자기 차례까지 본인이 받는 일반 피해가 30% 줄어든다. 턴 종료만 누르면 발동하지 않는다. 고유 기술과 책략 피해는 그대로이며 철벽·엄호와 겹치지 않는다. 기존 보병 길잡이도 직접 고를 수 있다.
+- **알렉산드로스** 편의 이소스와 가우가멜라에서는 **아탈로스**를 직접 고른다. 산악병은 이동력 4로 숲 한 칸에 1, 산 한 칸에 2를 쓴다. 기병에 약하다. 투창을 들지만 한 칸 앞의 적을 공격한다. 27레벨에 처음 합류한 뒤 얻은 경험치를 다음 출전에 이어 쓴다.
+- 진행 중인 전투는 저장한 편성을 유지한다. 새로 시작하는 해당 전투의 명단에서 이름이나 초상화를 누르면 기록과 게임에서 맡긴 역할을 볼 수 있다. [출전 근거와 난이도 비교](docs/balance/b8.md)
 
 ## 30레벨 고유 기술
 

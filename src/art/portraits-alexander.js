@@ -231,6 +231,10 @@ export const ALEXANDER = {
   themistoclesScout: make({body:'linen',skin:INK.tan,look:{brow:2.3,nose:12,open:4},hat:'boeotian',metal:INK.steel}),
   themistoclesAid: make({body:'plain',hair:INK.silver,whisker:'full',long:6,look:{brow:1.1,nose:15},extra:['scroll']}),
 
+  dienekes: make({body:'bronze',skin:INK.tan,whisker:'full',long:4,hat:'crested',metal:INK.bronze,face:{wide:23,chin:74,jaw:14},look:{brow:1.3,open:4,nose:12,thick:3,mouth:'smile'},behind:['spear'],extra:['shield']}),
+  attalosAg: make({body:'zeira',skin:INK.tan,hair:INK.leather,style:'crop',whisker:'short',hat:'phrygian',face:{wide:20,jaw:12},look:{brow:2.3,open:5,nose:13},behind:['javelins']}),
+  soldierShield: make({body:'persian',skin:INK.tan,whisker:'full',long:6,hat:'hood',metal:INK.leather,behind:['spear']}),
+  soldierMountain: make({body:'plain',style:'crop',whisker:'short',hat:'band',look:{brow:2},behind:['spear']}),
   leonidas: make({body:'bronze',hair:INK.leather,whisker:'full',long:5,look:{brow:2.2,open:4,nose:13,thick:4},hat:'corinthian',metal:INK.bronze,behind:['spear']}),
   leonidasGuard: make({body:'linen',face:{wide:22,jaw:14},look:{brow:.7,open:4},hat:'corinthian',extra:['shield']}),
   leonidasBow: make({body:'plain',skin:INK.tan,face:{wide:21,jaw:12},look:{brow:1.4,open:4,nose:11},hat:'band',style:'crop'}),

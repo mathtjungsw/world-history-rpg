@@ -461,8 +461,11 @@ function examples(data,units,own){
   const seen=new Set(), result=[];
   for(const unit of units){
     const kit=equipment(data.campaign,data.chapter,unit,own);
-    if(!kit||seen.has(kit.weapon))continue;
-    seen.add(kit.weapon);
+    if(!kit)continue;
+    // 같은 창이라도 방패와 휴대 방식이 다른 새 병종은 별도의 예로 보여 준다.
+    const key=['shield','mountain'].includes(unit.type)?kit.label:kit.weapon;
+    if(seen.has(key))continue;
+    seen.add(key);
     result.push({unit,kit});
   }
   return result;
@@ -478,6 +481,8 @@ export function equipmentGuide(data,friends,foes){
     if(!guide.open||guide.children.length>1)return;
     const text=caption(data,sides[0][0].kit.group,new Set(sides.flat().map(({kit})=>kit.weapon)));
     if(text)tag(guide,'p',text);
+    if(friends.some(u=>u.officer==='attalosAg'))tag(guide,'p','아탈로스의 아그리아네스 부대는 가벼운 투창을 들고 있어요. 게임에서는 산악병으로, 한 칸 앞의 적을 공격해요.');
+    if(foes.some(u=>u.officer==='soldierShield'))tag(guide,'p','스파르타 병사의 둥근 방패와 페르시아 병사의 엮은 방패를 비교해 보세요.');
     tag(guide,'p','장비와 복식은 기록을 바탕으로 각색했어요. 병종은 이동·사거리·상성에 쓰는 게임 분류예요.').className='kit-key';
     for(const [index,items] of sides.entries()){
       if(!items.length)continue;

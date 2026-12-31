@@ -1774,6 +1774,7 @@ export const chronicles = [
 
 import { historicalFormation } from './campaigns/relief.js';
 import { installFieldRevision } from './campaigns/field-revision.js';
+import { installSpecialistTroops } from './campaigns/specialist-troops.js';
 import { installRoutes } from './campaigns/routes.js';
 import { riverRows } from '../src/battle/rivers.js';
 import { group32Archives } from './history/group32.js';
@@ -1808,5 +1809,6 @@ for (const book of chronicles) {
     // 25~36묶음의 별도 재현도 분리하기 전의 적 병력·저장 버전을 그대로 쓴다.
     if (group32Archives[book.id] || ['yiseonggye','caocao','caesar','lishimin','saladin','jeanne','wanggeon','nobunaga','washington','liubei','wellington','richard','scipio','gyeonhwon','vercingetorix','guanyu','zhugeliang','hanxin','gwanggaeto','eulji','ganggamchan','suleiman','belisarius','timur','tranhungdao','babur','hashiba','charlemagne','sundiata','ashurbanipal','jayavarman','shapur','yuefei','baiqi','nurhaci','huoqubing','qijiguang','liuyu','guoziyi','liyuanhao','aguda','yangsu','xiuge','surena','abumuslim','krishnadevaraya','itzcoatl','charles5','baibars','gustav','sobieski','bayinnaung','ieyasu','rajendra','yusuf','abdrahman','suppiluliuma','samudragupta','seleukos','kultegin','trinring','ghorid','sonniali','charlesbold','jagiello','askia','davit','alooma','kaloyan','afonso','bela','dusan','ahmadshah','ottokar','eupator','mumin'].includes(book.id) && book.exercises?.length) installFieldRevision({...book, steps:book.exercises});
     installFieldRevision(book);
+    installSpecialistTroops(book);
   }
 }

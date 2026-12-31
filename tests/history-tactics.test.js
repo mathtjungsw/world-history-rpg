@@ -7,6 +7,7 @@ import { startEvents } from '../src/battle/events.js';
 import { reachable } from '../src/battle/movement.js';
 import { phaseOf, phaseDetail } from '../src/ui/phase-report.js';
 import { relief } from '../data/campaigns/relief.js';
+import { recommended } from '../src/battle/muster.js';
 import { fieldSettings } from '../data/campaigns/field-settings.js';
 import { tacticalEvents } from '../data/campaigns/tactical-events.js';
 import { resumeBattle, usableBattle } from '../src/save.js';
@@ -112,6 +113,12 @@ test('H14 · 구버전과 새 편성의 맵·적 전력·명단을 각각 복구
     if(key==='gwakjaeu/ep138x0') {
       assert.ok(allies(old).every(u=>u.type==='nuseon'));
       assert.deepEqual(allies(old).map(u=>({...u,type:'kwaeseon'})),allies(fresh),key);
+    } else if (key.startsWith('leonidas/')) {
+      // B8에서 길잡이 대신 디에네케스가 추천된다. 종전 편성은 직접 고르면 능력과 순서가 그대로다.
+      const previous = createBattle(d,officers,{},recommended(d.priorField,officers));
+      assert.deepEqual(allies(previous),allies(old),key);
+      assert.deepEqual(allies(fresh),allies(old).map(u=>u.id==='leonidasScout'
+        ? {id:'dienekes',type:'shield',level:1,maxTroops:965} : u),key);
     } else {
       // 이 전장에서 명시적으로 교체한 직책만 원래 ID로 대조한다. 위치와 시작 수치, 순서는 같아야 한다.
       const [book,step]=key.split('/');

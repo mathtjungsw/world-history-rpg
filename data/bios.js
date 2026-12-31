@@ -109,6 +109,8 @@ import tranhungdao from './bios/tranhungdao.js';
 import vercingetorix from './bios/vercingetorix.js';
 
 export const bios = {
+  dienekes: '테르모필레를 지킨 스파르타 병사. 페르시아의 화살이 해를 가릴 만큼 많다는 말에 그늘에서 싸우게 됐다며 웃어넘겼다고 헤로도토스는 전한다. 게임에서는 좁은 고갯길의 앞줄을 맡는 방패병으로 그렸다.',
+  attalosAg: '아리아노스가 기록한 아그리아네스 부대의 지휘관. 이소스에서는 산비탈의 적을 견제했고, 가우가멜라에서는 아그리아네스 병력 절반을 이끌었다. 게임에서는 산기슭에서의 기동을 살려 산악병으로 그렸다.',
   ...Object.fromEntries(relief.map(({id,bio}) => [id,bio])),
     "alaung": "아바가 무너졌을 때 무쏘보의 촌장은 마을 둘레에 목책을 세우고 저항을 시작했다.",
   "alaungGuard": "알라웅파야 휘하의 방패대장. 긴 창으로 길목을 지키는 가상의 지휘관이다.",

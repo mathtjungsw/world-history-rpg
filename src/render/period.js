@@ -616,6 +616,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     if(side==='tuoba'||side==='yan'){dress=light?'leather':'scale';hat=light?'cap':'cone';}
   }
   if(key==='alexander' && side==='tribe'){dress='cloth';hat='cap';}
+  if(book==='alexander' && r.type==='mountain'){dress='cloth';hat=ally?'cap':'band';}
   if(key==='ashurbanipal' && !ally){dress='linen';hat='band';}
   if(r.id==='janissary')hat='wrap';
   if(r.id==='samurai')hat='cone';
@@ -782,7 +783,21 @@ function shield(c,x,y,p,large){
   const {dot,oval,poly,line}=pen(c);
   const {cloth,metal}=p;
   const w=large?21:16,h=large?28:21;
-  if(p.egypt){
+  if(large && p.key==='leonidas'){
+    // 볼록한 원형 방패의 테와 반사광. 현대의 부대 표식은 넣지 않는다.
+    oval(ink,x,y,24,25);oval('#975226',x,y,22,23);
+    oval('#f6cf75',x,y-1,21,21);oval('#603720',x,y,18,18);
+    oval('#b67732',x,y,16,16);oval('#d69642',x-2,y-3,13,12);
+    oval('#efb959',x-4,y-5,9,8);oval('#ffe699',x-7,y-8,4,3);
+  }else if(large && p.key==='cyrus'){
+    // 페르시아 방패병의 엮은 방패. 크기와 엮임은 축약했다.
+    dot(ink,x-20,y-26,41,53);dot('#80411f',x-18,y-24,37,49);
+    for(let j=0;j<10;j++)for(let k=0;k<4;k++){
+      dot((j+k)%2?'#c88a45':'#e9b965',x-16+k*8,y-22+j*5,8,3);
+    }
+    for(const dx of [-16,0,16])line('#643b24',x+dx,y-24,x+dx,y+24,2);
+    for(const dy of [-22,22])line('#ffd282',x-17,y+dy,x+17,y+dy,2);
+  }else if(p.egypt){
     // Hide stretched over a timber frame, curved at the top.
     for(const [j,k] of [[0,ink],[2,'#7d4226'],[4,'#dca565']]){
       oval(k,x,y-h+12,w-j,13-j);dot(k,x-w+j,y-h+12,2*(w-j)+1,h*2-11-j);

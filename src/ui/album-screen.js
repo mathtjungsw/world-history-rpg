@@ -177,7 +177,7 @@ export function profileOf(one, officers, owned, bios) {
     ['병과', [
       `${type.name} · ${rangeText(unit)}`,
       ...(unitNote(unit) ? [unitNote(unit)] : []),
-      ...(type.strong ? [`강한 상대: ${named(type.strong)}`] : []),
+      ...(type.strong?.length ? [`강한 상대: ${named(type.strong)}`] : []),
       ...(weak.length ? [`약한 상대: ${named(weak)}`] : []),
     ]],
     ['남긴 말', saying ? [saying.text, `『${saying.book}』에서`] : []],

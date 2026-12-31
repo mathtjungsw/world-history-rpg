@@ -138,8 +138,10 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       rangeText(unit),
     ];
     if (unit.confused) notes.push('혼란');
-    if (unit.braced) notes.push('방패 방어 중 · 일반 공격 피해 30% 감소');
-    else if (unitNote(unit)) notes.push(unitNote(unit));
+    const trait = unit.braced ? '방패 방어 중 · 일반 공격 피해 30% 감소' : unitNote(unit);
+    // 좁은 화면에서도 병종의 이동·방어 조건을 장비와 성장 정보보다 먼저 읽을 수 있게 한다.
+    if (trait && (unit.type === 'shield' || unit.type === 'mountain')) notes.splice(1, 0, trait);
+    else if (trait) notes.push(trait);
     const cover = coverStatus(state,unit);
     if (cover) notes.push(cover);
     if (unit.bound) notes.push('이동 봉쇄 · 이번 차례 이동 불가');
@@ -281,7 +283,8 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         ...button(key,s.name+(unit.medic[key]?' 0/1':' 1/1')),special:true,
         detail:key==='cleanse' ? '혼란·봉쇄 해제' : '인접 2부대 회복',
       })) : []),
-      { label: unit.type === 'shield' ? '방패 대기' : '대기',
+      { label: '대기',
+        ...(unit.type === 'shield' && !unit.afloat && { label:'방패 대기', detail:'일반 피해 −30%' }),
         ...(canGuard(unit) && { label:'엄호 대기', detail:'인접 아군 피해 −10%' }),
         run: () => act(unit.id, { type: 'wait' }) },
       ...(unit.movedFrom ? [{ label: '이동 취소', run: cancel }] : []),

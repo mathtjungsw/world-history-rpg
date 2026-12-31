@@ -516,7 +516,7 @@ export const SIDES = {
 // strong: 이 병과가 유리한 상대. 책략가와 치료사는 상성이 없고, 코끼리는 화살과 투창에 약하다.
 // reach: 책략이 더 멀리 닿는 칸 수
 export const TYPES = {
-  shield: { name: '방패병', move: 3, range: 1, strong: ['cavalry'], trait: '방패 대기 시 다음 차례까지 일반 공격 피해 30% 감소' },
+  shield: { name: '방패병', move: 3, range: 1, strong: ['cavalry'], trait: '방패 대기 시 다음 차례까지 일반 피해 −30% · 턴 종료 제외' },
   mountain: { name: '산악병', move: 4, range: 1, strong: [], trait: '숲 이동 비용 1 · 산 2 · 기병에 약함' },
   infantry: { name: '보병', move: 4, range: 1, strong: ['cavalry'] },
   cavalry: { name: '기병', move: 6, range: 1, strong: ['mountain', 'archer', 'horsearcher', 'musket', 'cannon'] },

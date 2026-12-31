@@ -211,7 +211,9 @@ test('구판 41전의 1·2턴 복원 · 진영·부대·지형·목표·편성 �
     const steps=[...fights(book),...(book.exercises??[])];
     for(const [id,[levels,key]] of Object.entries(old[book.id])){
       const {battle}=steps.find(s=>s.id===id);
-      const original=battle.priorField??battle;
+      // B8 이후 레오니다스의 전장에는 19묶음 이후 버전도 남아 있다.
+      let original=battle;
+      while(original.priorField)original=original.priorField;
       assert.deepEqual(original.units.map(u=>u.level),levels,id);
       assert.equal(fieldKey(original),key,id);
       const state=createBattle(original,officers);

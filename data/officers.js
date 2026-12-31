@@ -5418,6 +5418,7 @@ export const officers = {
       "intellect": 1
     }
   },
+  dienekes: { name: '디에네케스', type: 'shield', troops: 965, attack: 87, defense: 80, intellect: 61, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
   "leonidasScout": {
     "name": "길잡이",
     "type": "infantry",
@@ -7633,6 +7634,7 @@ export const officers = {
   porusSon: { name: '포로스의 아들', type: 'cavalry', troops: 1200, attack: 87, defense: 78, intellect: 60, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   kathaianChief: { name: '카타이오이 족장', type: 'infantry', troops: 1200, attack: 87, defense: 84, intellect: 60, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   malliChief: { name: '말로이 족장', type: 'infantry', troops: 1200, attack: 87, defense: 82, intellect: 60, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  attalosAg: { name: '아탈로스', type: 'mountain', troops: 985, attack: 86, defense: 75, intellect: 70, tactics: {}, growth: { troops: 50, attack: 3, defense: 2, intellect: 1 } },
   kossaianChief: { name: '코사이오이 족장', type: 'infantry', troops: 1200, attack: 87, defense: 80, intellect: 60, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   // 카이사르 편
   caesar: { name: '카이사르', type: 'infantry', troops: 1080, attack: 84, defense: 80, intellect: 88, tactics: { confuse: 1, heal: 1 }, growth: { troops: 55, attack: 3, defense: 3, intellect: 3 } },
@@ -8080,6 +8082,8 @@ export const officers = {
   baring: { name: '베어링', type: 'musket', troops: 1060, attack: 86, defense: 84, intellect: 58, tactics: {}, growth: { troops: 46, attack: 3, defense: 3, intellect: 1 } },
   maitland: { name: '메이틀랜드', type: 'musket', troops: 1060, attack: 88, defense: 84, intellect: 58, tactics: {}, growth: { troops: 46, attack: 3, defense: 3, intellect: 1 } },
   colborne: { name: '콜본', type: 'musket', troops: 1035, attack: 89, defense: 83, intellect: 70, tactics: {}, growth: { troops: 46, attack: 3, defense: 3, intellect: 1 } },
+  soldierShield: { name: '방패병', soldier: true, type: 'shield', troops: 800, attack: 65, defense: 65, intellect: 45, tactics: {}, growth: { troops: 40, attack: 3, defense: 3, intellect: 1 } },
+  soldierMountain: { name: '산악병', soldier: true, type: 'mountain', troops: 800, attack: 65, defense: 65, intellect: 45, tactics: {}, growth: { troops: 40, attack: 3, defense: 3, intellect: 1 } },
   soldierInfantry: { name: '보병대', soldier: true, type: 'infantry', troops: 800, attack: 65, defense: 65, intellect: 45, tactics: {}, growth: { troops: 40, attack: 3, defense: 3, intellect: 1 } },
   soldierCavalry: { name: '기병대', soldier: true, type: 'cavalry', troops: 750, attack: 70, defense: 60, intellect: 45, tactics: {}, growth: { troops: 40, attack: 3, defense: 3, intellect: 1 } },
   soldierHorsearcher: { name: '궁기병대', soldier: true, type: 'horsearcher', troops: 700, attack: 66, defense: 57, intellect: 45, tactics: {}, growth: { troops: 38, attack: 3, defense: 3, intellect: 1 } },

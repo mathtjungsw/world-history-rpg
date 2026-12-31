@@ -320,6 +320,8 @@ function arm(book,step,u,group,own,hero) {
   }
   if(book==='suleiman' && side==='habsburg' && type==='spear' && /장창/.test(u.name))return 'pike';
   if(['nobunaga','hashiba'].includes(book) && type==='spear' && /장창/.test(u.name))return 'pike';
+  if(book==='alexander' && type==='mountain')return own?'javelin':'spear';
+  if(book==='leonidas' && type==='shield')return own && step==='leLast'?'sword':'spear';
   if(book==='alexander' && own && type==='spear')return 'pike';
   if(book==='shaka' && (type==='infantry'||type==='spear'))return 'spear';
   if(book==='themistocles' && (type==='spear'||(own && type==='infantry')))return 'spear';
@@ -527,6 +529,8 @@ export function equipment(campaign,step,u,own){
     ['liubei','wanggeon','gyeonhwon','guanyu','zhugeliang'].includes(book) && weapon==='cutter' ? '쾌선' :
     ['liubei','wanggeon','gyeonhwon','guanyu','zhugeliang'].includes(book) && weapon==='towerShip' ? '누선' :
     book==='jeanne' && !own && u.side==='england' && weapon==='bow' ? '잉글랜드 장궁' :
+    book==='alexander' && u.type==='mountain' ? (own?'아그리아네스의 투창':'산지 보병의 짧은 창') :
+    book==='leonidas' && u.type==='shield' ? (own ? (weapon==='sword'?'둥근 방패와 칼':'둥근 방패와 창') : '엮은 방패와 짧은 창') :
     book==='alexander' && weapon==='pike' ? '마케도니아의 장창' :
     book==='caesar' && u.corps==='legion' ? '군단병의 검과 방패' :
     book==='tecumseh' && weapon==='musket' ? '장총' :
