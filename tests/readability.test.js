@@ -40,11 +40,14 @@ test('고밀도 전장 배율 상한과 확대 단계별 터치 좌표 일치',(
 
 test('25·50·100%에서 레벨, 병력 막대, 긴 이름, 승급 계급장이 서로 침범하지 않는다',()=>{
   const unit={general:true,officer:'liubang',type:'infantry',level:100};
-  for(const ratio of [1,1.25,1.5,2]) for(const zoom of [1,2,4]){
+  for(const ratio of [1,1.1,1.25,1.5,1.75,2]) for(const zoom of [1,2,4]){
     const tile=Math.round(24*ratio)*zoom;
     const layout=levelLayout(tile,ratio);
     assert.ok(layout.top>0 && layout.top+layout.height<tile);
-    assert.ok(layout.edge+layout.width<layout.barStart);
+    const gap=layout.barStart-layout.barBorder-(layout.edge+layout.width);
+    assert.ok(gap/ratio >= (zoom===4 ? 3 : 2), '막대의 바깥 테두리 앞에 빈 공간이 남아야 한다');
+    assert.ok(layout.width<=Math.ceil(tile*(zoom===1 ? .40 : .31)));
+    assert.ok(layout.height<=Math.ceil(tile*(zoom===1 ? .38 : zoom===2 ? .23 : .17)));
     assert.ok(layout.barWidth>=tile*.32 && layout.barStart+layout.barWidth<tile);
     const height=zoom===1 ? 0 : (Math.round(Math.min(tile*.167,15*ratio))+1)*3+Math.max(1,Math.round(tile/48));
     for(const nameHeight of [0,height]){

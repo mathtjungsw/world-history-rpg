@@ -38,11 +38,11 @@ function outline(ctx, x, y, tile, color, share = 24) {
 
 function troopBar(ctx, x, y, tile, share, layout) {
   const height = Math.max(3, Math.round(tile / 13));
-  const width = layout.barWidth;
+  const { barWidth: width, barBorder: border } = layout;
   const left = x + layout.barStart;
   const top = y + tile - height - Math.max(1, Math.round(tile / 48));
   ctx.fillStyle = '#171624';
-  ctx.fillRect(left - 1, top - 1, width + 2, height + 2);
+  ctx.fillRect(left - border, top - border, width + border*2, height + border*2);
   ctx.fillStyle = share > 0.5 ? '#7ddc5a' : share > 0.25 ? '#ffc93c' : '#ff5a43';
   const filled=Math.max(1, Math.round(width * share));
   ctx.fillRect(left,top,filled,height);

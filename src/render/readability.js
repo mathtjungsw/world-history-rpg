@@ -55,10 +55,13 @@ export function levelLayout(tile,ratio) {
   if(lastLayout?.tile===tile && lastLayout.ratio===ratio) return lastLayout;
   const small=tile < 36*ratio, close=tile > 72*ratio;
   const edge=Math.max(1,Math.round(ratio));
-  const width=Math.round(tile*(small ? .46 : close ? .39 : .36));
-  const height=Math.round(tile*(small ? .42 : close ? .21 : .29));
-  const barStart=width+2*edge;
-  lastLayout={tile,ratio,width,height,edge,close,top:tile-height-edge,barStart,
+  const width=Math.round(tile*(small ? .40 : close ? .31 : .30));
+  const height=Math.round(tile*(small ? .38 : close ? .17 : .23));
+  // 숫자판 오른쪽 끝과 막대의 바깥 테두리 사이에 화면 기준 2~3px을 비운다.
+  const gap=Math.ceil((close ? 3 : 2)*ratio);
+  const barBorder=1;
+  const barStart=edge+width+gap+barBorder;
+  lastLayout={tile,ratio,width,height,edge,close,top:tile-height-edge,barStart,barBorder,
     barWidth:tile-barStart-Math.max(2,Math.round(2*ratio))};
   return lastLayout;
 }

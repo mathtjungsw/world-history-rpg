@@ -22,8 +22,8 @@ footer{margin-top:22px;font-size:14px}
 </style>
 <main>
 <header>세계사 열전 <a href="../../">게임 열기 ↗</a></header>
-<h1>부대 왼쪽 아래가 현재 레벨</h1>
-<p><b>파란색은 아군</b>, <strong>붉은색은 적군</strong>입니다. 이름을 꺼도 레벨과 병력 막대는 볼 수 있어요.</p>
+<h1>레벨과 병력 막대 간격</h1>
+<p><b>아군</b>과 <strong>적군</strong>의 레벨 표지를 줄이고 오른쪽에 간격을 뒀습니다. ‘이전’과 ‘50%’를 번갈아 눌러 비교해 보세요.</p>
 <nav aria-label="변경 전후와 배율 선택">
   <button data-file="before" aria-pressed="false">이전</button>
   <button data-file="zoom-25" aria-pressed="false">25%</button>
@@ -37,7 +37,7 @@ footer{margin-top:22px;font-size:14px}
 <footer><a id="full" href="zoom-50.png">휴대폰 전체 화면 보기</a><a href="../battle-music/">전투 음악 듣기</a></footer>
 </main>
 <script>
-const labels={'before':'변경 전 · 기본 50% · 병력 막대만 표시','zoom-25':'변경 후 · 25% · 양쪽 부대의 레벨을 한눈에 보기','zoom-50':'변경 후 · 기본 50% · 아군 9레벨, 적군 31레벨','zoom-100':'변경 후 · 100% · 레벨 숫자 앞에 Lv. 표시'};
+const labels={'before':'변경 전 · 기본 50% · 레벨과 막대가 맞닿은 모습','zoom-25':'변경 후 · 25% · 양쪽 부대의 레벨을 한눈에 보기','zoom-50':'변경 후 · 기본 50% · 아군 9레벨, 적군 31레벨','zoom-100':'변경 후 · 100% · 레벨 숫자 앞에 Lv. 표시'};
 const buttons=document.querySelectorAll('button');
 for(const b of buttons) b.onclick=()=>{
   const key=b.dataset.file;
