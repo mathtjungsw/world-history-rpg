@@ -9,6 +9,7 @@ import { getUnit, inBattle, terrainAt } from './state.js';
 import { enhancedAuto, formationOf, replenish } from './strategy.js';
 import { applyCare, care } from './medicine.js';
 import { AUTO_COVER_TURN, canGuard } from './cover.js';
+import { pushOption } from './maneuver.js';
 import { withdrawalCells } from './ranged.js';
 
 // 상태를 바꾸는 행동이다. 한 유닛은 한 턴에 이동 한 번과 행동 한 번을 한다.
@@ -61,13 +62,15 @@ export function undoMove(state, id) {
   return true;
 }
 
-export function attack(state, attackerId, defenderId, withdraw) {
+export function attack(state, attackerId, defenderId, withdraw, push = false) {
   const attacker = ready(state, attackerId);
   const defender = getUnit(state, defenderId);
   if (!attackTargets(state, attackerId).includes(defender)) throw new Error('공격할 수 없는 상대다');
   const outcome = forecastAttack(state, attackerId, defenderId);
   if (withdraw != null && !withdrawalCells(state,attacker,defender,outcome)
       .some(c=>c.x===withdraw.x && c.y===withdraw.y)) throw Error('사격 후 이동할 수 없는 칸이다');
+  const to = push && pushOption(state,attacker,defender,outcome)?.to;
+  if (push && !to) throw Error('밀어낼 수 없는 상대다');
   faceTarget(attacker, defender);
   if (outcome.counter) faceTarget(defender, attacker);
   defender.troops = outcome.defenderLeft;
@@ -82,6 +85,10 @@ export function attack(state, attackerId, defenderId, withdraw) {
     outcome.path=[{x:attacker.x,y:attacker.y},{x,y}];
     attacker.facing=pathFacing(outcome.path,1,attacker.facing);
     Object.assign(attacker,{x,y});
+  }
+  if (to) {
+    outcome.push = {from:{x:defender.x,y:defender.y},to};
+    Object.assign(defender,to);
   }
   finish(state, attacker);
   return { ...outcome, gains: gains.filter(Boolean) };

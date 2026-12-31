@@ -3,6 +3,7 @@ import {pilots,field} from '../../docs/c95/faces.js';
 import { skillOf, skillNote } from '../battle/signature.js';
 import { assignment } from '../battle/corps.js';
 import { unitNote, rangeText } from '../battle/discipline.js';
+import { maneuverNote } from '../battle/maneuver.js';
 import { shootingNote } from '../battle/ranged.js';
 import { canGuard, guardNote } from '../battle/cover.js';
 import { lessonNote } from '../battle/lessons.js';
@@ -165,6 +166,7 @@ export function profileOf(one, officers, owned, bios) {
       ...(unit.medic ? medicNote(unit,false).split('\n') : []),
       ...(canGuard(unit) ? [guardNote] : []),
       ...(shootingNote(unit) ? [shootingNote(unit)] : []),
+      ...(maneuverNote(unit) ? [maneuverNote(unit)] : []),
     ]],
     ...(skillOf(unit) ? [['고유 기술 · 각색', [skillNote(unit)]]] : []),
     ...(path ? [['승급', [

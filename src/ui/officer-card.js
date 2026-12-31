@@ -1,5 +1,6 @@
 import { skillOf, skillNote, SIGNATURE_LEVEL } from '../battle/signature.js';
 import { fieldNote, FIELD_LEVEL } from '../battle/discipline.js';
+import { maneuverNote } from '../battle/maneuver.js';
 import { shootingNote } from '../battle/ranged.js';
 import { canGuard, guardNote } from '../battle/cover.js';
 import { LESSON_LEVEL, learned, lessonNote, reward } from '../battle/lessons.js';
@@ -32,6 +33,7 @@ export function makeCard(tag, unit, badge) {
     ...(unit.strategy ? [planLabel(unit)+' · 직접 지휘 전용'] : []),
     ...(canGuard(unit) ? [guardNote] : []),
     ...(shootingNote(unit) ? [shootingNote(unit)] : []),
+    ...(maneuverNote(unit) ? [maneuverNote(unit)] : []),
     ...(unit.medic ? ['직접 지휘 · 회복 최대 '+medicRate(unit)+'% · 간파 · '+(unit.level<care.relief.level ? '20레벨에 ' : '')+'구호'] : []),
     ...(skillOf(unit) ? [skillNote(unit)] : []),
     ...(unit.lesson ? [lessonNote(unit)] : []),

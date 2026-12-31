@@ -1,6 +1,6 @@
 # 세계사 열전
 
-**병종 밸런스 B6** · [궁병·궁기병·총병·포병 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/) · [B5 보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
+**병종 밸런스 B7** · [전차·코끼리 조작과 행동 결과](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/) · [B6 궁병·궁기병·총병·포병 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/) · [B5 보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
 
 새 전투에서 육상 책략가의 화계와 추가 책략을 사용해 보세요. 진행 중이던 전투는 이전 규칙을 유지합니다. [밸런스 검사 결과](docs/balance/b2.md)
 
@@ -418,6 +418,12 @@
 - **총병**은 직접 지휘 시 첫 턴부터 제자리에서 두 칸 거리의 적에게 일반 공격을 하면 위력 15%가 더해진다. 움직인 뒤의 사격, 반격과 고유 기술에는 붙지 않는다. 전황의 **총병 자동 집중 사격**은 기본으로 꺼져 있고 켜면 자동 지휘에서 9턴부터 적용된다.
 - 위 두 능력은 새로 시작하거나 재도전한 전투의 육상 아군 장수가 쓴다. 업데이트 전부터 진행 중이던 전투는 원래 규칙으로 마칠 수 있다.
 - **궁병**은 40레벨 직접 지휘 시 일반 궁병 기준으로 세 칸까지 쏘고 두 칸까지 반격한다. **포병**은 40레벨 직접 지휘 시 표적 주변의 적 최대 두 부대에 각각 위력 20%로 포격한다. 공격 화면에서 사격 거리와 적 반격 거리, 포격 대상별 피해, 사격 후 내 위치까지 접근해 공격할 수 있는 적 기병 수를 확인할 수 있다. [조작 화면과 검증 결과](docs/balance/b6.md)
+
+## B7 전차와 코끼리로 길을 여는 법
+
+- **전차**를 움직이기 전에 **기동 사격**을 고른다. 표적과 두 칸 떨어진 빈 평지 중 적과 맞닿지 않는 칸을 골라 준다. 파란 칸이나 **다른 위치**를 눌러 초록 칸을 바꾼 뒤 **이동 후 사격**으로 확정한다. 적의 반격 거리가 두 칸 이상이면 반격을 받을 수 있다. 이동력 6과 공격 위력은 그대로이고 이동과 일반 공격을 한 번씩 쓴다.
+- **코끼리**로 적을 공격하기 전에 **밀어내기**나 적 뒤 파란 칸을 누르면 목적지가 초록색으로 바뀐다. **밀기 확정**을 누르면 원래 자리에서 반격을 먼저 받은 뒤 적만 한 칸 민다. 양쪽이 살아남고 뒤가 비어 있어야 한다. 산·물·성벽·성문과 고정 수비, 호위·경유·승패 임무는 보호한다. 일반 공격을 하고 싶으면 **밀기 해제**를 누른다.
+- 두 명령은 직접 지휘에서 육상 아군 장수가 쓴다. 업데이트 전부터 진행하던 전투는 기존 규칙을 쓰고 새 전투나 재도전부터 적용한다. [난이도와 통행 검사 결과](docs/balance/b7.md)
 
 ## 30레벨 고유 기술
 

@@ -3,7 +3,7 @@ import { cavalryRisk } from '../battle/overview.js';
 import { FOCUS_BONUS } from '../battle/ranged.js';
 import { distance, getUnit } from '../battle/state.js';
 
-export const ranged = unit => !unit.afloat && ['archer','horsearcher','musket','cannon'].includes(unit.type);
+export const ranged = unit => !unit.afloat && ['archer','horsearcher','musket','cannon','chariot'].includes(unit.type);
 export const direction = (u,c) => c.x<u.x ? '왼쪽' : c.x>u.x ? '오른쪽' : c.y<u.y ? '위' : '아래';
 
 export function shotPreview(state,unit,target,result,withdraw,edge,back,experience) {

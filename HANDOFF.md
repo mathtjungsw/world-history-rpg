@@ -8,9 +8,16 @@
 |---|---|---|---|---|---|
 | 1 | 218~227편 | 없음 | 0/10 | 집계 중 | — |
 
+## 병종 밸런스 B7 완료 · 2026-12-31
+
+- **다음은 B8 방패병·산악병의 실전 배치**다. [B1~B13 계획](docs/balance/plan.md) · [B7 위력·길목 비교](docs/balance/b7.md) · [이전·개선 후·행동 결과](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/). 신규 열전과 기존 지도·시나리오 변경은 없다.
+- `src/battle/maneuver.js`에서 전차의 기동 사격 위치와 코끼리의 밀어내기 가능 여부를 계산한다. `state.js`에서 새 전투의 육상 아군 장수에게만 표식을 주고 `actions.js`에서 원래 위치의 반격과 성장을 한 번 처리한 다음 적만 민다. `src/ui/battle-screen.js`, `ranged-orders.js`, 전황·출전·도감에서 선택·취소와 예고를 안내한다. 두 명령은 직접 지휘 전용이다. 기존 자동 설정과 진행 중인 전투를 유지한다.
+- `tools/balance/maneuver.mjs`에서 양측 대상 31편 261전을 별도로 검사했다. 전차 2칸 공격 5%·10% 감산은 두 안 모두 먼저 온 전갈에서 80회 안에 승리하지 못해 제외했다. 세 전장의 통로 확장 9안도 후속전 난이도 편차 때문에 채택하지 않았다. B12에서 바위를 깨는 길·치앙마이의 붉은 벽·끊어진 살윈의 다리의 대기를 재검토한다.
+- B6와 기본 자동 213편 4,965전·38,411회 기록과 동일 조건 810행이 일치했다. 전부 5~9패 뒤 승리했다. 관련 220건, 자료 217편·재현 364전·초빙 표본 21,316건, 통행과 이동 검사를 마쳤다. `tests/maneuver.test.js`, `tests/maneuver-browser.py`와 B5·B6의 Chrome 320·390·1,280픽셀 조작을 확인했다. 배포 파일 버전은 `3b91121a104e`다.
+
 ## 병종 밸런스 B6 완료 · 2026-12-31
 
-- **다음은 B7 전차·코끼리**다. [단계별 계획](docs/balance/plan.md) · [B6 사격 규칙과 실험](docs/balance/b6.md) · [휴대폰 전후 화면](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/). 신규 열전과 시나리오 변경은 없다.
+- B6 완료 당시 다음 단계는 B7이었다. [단계별 계획](docs/balance/plan.md) · [B6 사격 규칙과 실험](docs/balance/b6.md) · [휴대폰 전후 화면](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/). 신규 열전과 시나리오 변경은 없다.
 - `src/battle/ranged.js`, `state.js`, `combat.js`, `actions.js`, `approach.js`, `src/ai/decide.js`에서 육상 아군 장수의 제자리 두 칸 사격을 처리한다. 궁기병은 직접 지휘로 반격을 받은 뒤 한 칸 물러날 수 있고, 총병은 위력 +15%다. 이전 전투에는 새 표식을 소급하지 않는다. `overview.js`, `discipline.js`, `src/ui/ranged-orders.js`와 전투·전황·출전·도감에 반격권, 포격 대상, 사격 후 접근 가능한 기병과 조작을 안내한다.
 - 총병 자동 집중 사격은 공통 설정 `autoFocus`에 마지막 선택을 저장한다. 기본 꺼짐, 켜면 자동 9턴부터다. 직접 지휘는 1턴부터다. `tools/balance/auto-focus.mjs`로 30편 1,035전을 끝까지 확인했다. 4패 이하 46전, 10패 이상 33전, 최대 22패다. B12·B13에서 테쿰세 편 메이그스의 포위선과 나폴레옹 편 랭스의 한밤, 보병 자동 엄호와 동시 사용을 다시 확인한다.
 - `tools/balance/ranged.mjs`로 지형·병종별 첫 턴 기회와 실제 반격권 밖 공격을 비교했다. 기본 자동 213편 4,965전·38,411회 전부 5~9패 후 승리, B5판 전투 기록과 동일하다. 동일 조건 810행 중 총병 계열 직접 지휘 18행만 바뀌었다. 관련 검사 209건, 217편·재현 364전·초빙 표본 21,316건과 통행 검사, `tests/ranged-browser.py`의 320·390·1,280픽셀 조작과 B5 조작 회귀 검사, 빌드 일치를 확인했다. 배포 파일 버전은 `66abaa11327f`다.

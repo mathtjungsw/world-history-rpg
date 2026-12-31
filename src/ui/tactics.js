@@ -8,6 +8,7 @@ import { countLabel, lessonNote, reserveNote } from '../battle/lessons.js';
 import { statusNote, strategyNote } from '../battle/strategy.js';
 import { medicNote } from '../battle/medicine.js';
 import { AUTO_COVER_TURN, canGuard, coverStatus, guardNote } from '../battle/cover.js';
+import { maneuverNote, maneuvers } from '../battle/maneuver.js';
 import { AUTO_FOCUS_TURN, FOCUS_BONUS, shooter, shootingNote } from '../battle/ranged.js';
 import { classNameOf, promotion } from '../battle/promotion.js';
 import { experienceMeter } from './officer-card.js';
@@ -257,9 +258,9 @@ export function createTactics(canvas, stage, view, inspect, save) {
       const skills = Object.keys(u.tactics).map(id => countLabel(u, id));
       const route = el('.rank-route');
       const cover = coverStatus(state,u);
-      route.hidden = !path && !statusNote(u) && !u.medic && !cover && !canGuard(u) && !shooter(u);
+      route.hidden = !path && !statusNote(u) && !u.medic && !cover && !canGuard(u) && !shooter(u) && !maneuvers(u);
       route.textContent = [path?.route, path?.detail, skillNote(u), u.bound ? '이동 봉쇄 · 이동 불가, 공격 가능' : '',
-        statusNote(u), cover, canGuard(u) && guardNote, shootingNote(u), unitNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : '',
+        statusNote(u), cover, canGuard(u) && guardNote, shootingNote(u), maneuverNote(u), unitNote(u), lessonNote(u), skills.length ? '남은 책략 · ' + skills.join(', ') : '',
         (u.strategy || u.medic) && reserveNote(u,state),strategyNote(u,state.turn),medicNote(u)].filter(Boolean).join('\n');
       el('.training').hidden = !canLearn(state,u);
       if (canLearn(state,u)) el('.training').replaceChildren(experienceMeter(u));

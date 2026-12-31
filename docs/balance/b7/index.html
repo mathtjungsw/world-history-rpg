@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1523">
+<title>전차의 기동 사격과 코끼리의 밀어내기 · 세계사 열전 B7</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1523;color:#e7edf5;font:16px/1.58 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;color-scheme:dark}
+main{max-width:922px;margin:auto;padding:18px clamp(12px,4vw,32px) 48px}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer,small{font-size:.88rem;color:#bdcadb}
+a{color:#83e2db;text-underline-offset:.2em}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(1.45rem,5vw,2rem);margin-top:20px}
+h2{font-size:1.18rem}
+strong,h2,header span{color:#ffda96}
+p{margin:8px 0 16px}
+section{margin:20px 0;padding:16px 0;border-block:1px solid #3b4a62}
+nav{justify-content:flex-start}
+button{font:inherit;font-weight:600;padding:10px 4px;flex:1;border:1px solid #4d657d;color:#cfdfec;background:#172338;border-radius:9px;cursor:pointer;min-height:46px}
+button[aria-pressed=true]{color:#15202e;background:#efce90;border-color:#ffde9d}
+button:focus-visible{outline:3px solid #75f7e3;outline-offset:3px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+figure{max-width:390px;width:100%;margin-inline:auto}
+img{display:block;width:100%;height:auto;image-rendering:pixelated;border-radius:8px;border:1px solid #445675}
+figcaption{min-height:5em;margin:5px 0;font-size:.95rem}
+.switch{display:flex;gap:8px;margin:10px 0}
+small{display:block}
+footer{border-top:1px solid #3b4a62;margin-top:24px;padding-top:12px}
+@media(max-width:715px){.gallery{grid-template-columns:100%}figure{scroll-margin-top:8px}figcaption{min-height:6.4em}}
+</style>
+</head>
+<body>
+<main>
+  <header><span>세계사 열전 · B7</span><a href="../../../">게임 열기 ↗</a></header>
+  <h1>한 칸 물러나 쏘고, 한 칸 밀어 길을 열다</h1>
+  <p>직접 지휘로 같은 적을 공격했습니다. <strong>이전</strong>과 <strong>개선 후</strong>에서 반격 피해를 비교하고 <strong>행동 결과</strong>에서 두 부대가 어디에 서 있는지 확인하세요.</p>
+  <nav aria-label="병종으로 이동"><a href="#chariot">전차</a><a href="#elephant">코끼리</a><a href="#guide">조작 방법</a></nav>
+  <div class="gallery">
+    <figure id="chariot">
+      <h2>전차 · 투트모세 3세</h2>
+      <div class="switch" role="group" aria-label="전차 · 투트모세 3세 전후 비교">
+        <button aria-pressed="false" data-frame="before" data-caption="옆에 붙은 보병을 바로 공격하면 1,125명의 피해를 주고 반격으로 315명을 잃습니다.">이전</button>
+        <button aria-pressed="true" data-frame="after" data-caption="기동 사격을 고르면 먼저 초록 칸으로 옮겨 적과 두 칸 거리를 둡니다. 공격 피해는 1,125명, 보병의 반격은 닿지 않습니다.">개선 후</button>
+        <button aria-pressed="false" data-frame="result" data-caption="전차가 위로 한 칸 이동한 뒤 한 번 쐈습니다. 전차 병력은 3,000명 그대로이고 보병은 1,875명이 남았습니다.">행동 결과</button>
+      </div>
+      <figcaption aria-live="polite">기동 사격을 고르면 먼저 초록 칸으로 옮겨 적과 두 칸 거리를 둡니다. 공격 피해는 1,125명, 보병의 반격은 닿지 않습니다.</figcaption>
+      <img src="chariot-after.png" width="390" height="844" alt="기동 사격을 고르면 먼저 초록 칸으로 옮겨 적과 두 칸 거리를 둡니다. 공격 피해는 1,125명, 보병의 반격은 닿지 않습니다.">
+    </figure>
+    <figure id="elephant">
+      <h2>코끼리 · 찬드라굽타</h2>
+      <div class="switch" role="group" aria-label="코끼리 · 찬드라굽타 전후 비교">
+        <button aria-pressed="false" data-frame="before" data-caption="창병에게 1,238명의 피해를 주고 반격으로 296명을 잃습니다. 두 부대는 계속 맞붙어 있습니다.">이전</button>
+        <button aria-pressed="true" data-frame="after" data-caption="밀어내기를 고르면 반격을 받은 뒤 창병을 오른쪽 초록 칸으로 밉니다. 양쪽 피해는 일반 공격과 같습니다.">개선 후</button>
+        <button aria-pressed="false" data-frame="result" data-caption="코끼리는 제자리에 있고 창병은 오른쪽으로 한 칸 밀렸습니다. 코끼리는 2,704명, 창병은 1,762명이 남았습니다.">행동 결과</button>
+      </div>
+      <figcaption aria-live="polite">밀어내기를 고르면 반격을 받은 뒤 창병을 오른쪽 초록 칸으로 밉니다. 양쪽 피해는 일반 공격과 같습니다.</figcaption>
+      <img src="elephant-after.png" width="390" height="844" alt="밀어내기를 고르면 반격을 받은 뒤 창병을 오른쪽 초록 칸으로 밉니다. 양쪽 피해는 일반 공격과 같습니다.">
+    </figure>
+  </div>
+  <section id="guide">
+    <h2>전차의 사격 위치 고르기</h2>
+    <p>이동하기 전에 <strong>기동 사격</strong>을 누르고 적을 고르세요. 초록 칸에서 두 칸 거리로 쏩니다. 파란 칸이나 <strong>다른 위치</strong>를 눌러 바꾼 뒤 <strong>이동 후 사격</strong>으로 확정하세요. 반격 거리가 두 칸 이상인 적에게는 반격을 받을 수 있습니다.</p>
+    <h2>코끼리로 길 열기</h2>
+    <p>일반 공격의 피해를 확인한 뒤 <strong>밀어내기</strong> 또는 적 뒤의 파란 칸을 누르세요. 초록 칸을 확인하고 <strong>밀기 확정</strong>을 누르면 됩니다. 그냥 공격하려면 <strong>밀기 해제</strong>를 누르세요.</p>
+    <h2>명령이 보이지 않을 때</h2>
+    <p>두 명령은 새 전투나 재도전부터 육상 아군 장수가 직접 지휘에서 사용합니다. 전차는 이동 가능한 빈 평지에 자리가 있어야 합니다. 코끼리는 둘 다 공방에서 살아남고, 적을 뒤로 한 칸 밀 수 있을 때만 선택할 수 있습니다. 문지기와 임무 대상은 보호됩니다.</p>
+    <small>각 열전의 첫 전투를 390픽셀 너비의 Chrome에서 열었습니다. 비교용 저장에서 위치를 조정하고 40레벨, 병력 3,000명, 공격·방어 100으로 맞췄습니다. 원래 전투의 배치와 능력치는 그대로입니다.</small>
+  </section>
+  <footer><a href="../">병종별 기록</a><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/balance/b7.md">전체 변경 내역</a><a href="../../../">게임 열기 ↗</a></footer>
+</main>
+<script>
+for (const figure of document.querySelectorAll('figure')) {
+  const img=figure.querySelector('img');
+  const caption=figure.querySelector('figcaption');
+  for (const button of figure.querySelectorAll('button')) {
+    button.onclick=()=>{
+      for(const b of figure.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));
+      img.src=figure.id+'-'+button.dataset.frame+'.png';
+      img.alt=caption.textContent=button.dataset.caption;
+    };
+  }
+}
+</script>
+</body>
+</html>

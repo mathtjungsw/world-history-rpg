@@ -94,6 +94,7 @@ export function createUnit(place, officers, roster = {}, ship = null, ally = fal
     // 이전 전투에는 이 필드가 없다. 새 출전부터 보병의 대기를 엄호 대기로 바꾼다.
     ...(ally && !ship && !officer.soldier && officer.growth && type === 'infantry' && { guarding:false }),
     ...(ally && !ship && !officer.soldier && officer.growth && (type === 'musket' || type === 'horsearcher') && { shooting:true }),
+    ...(ally && !ship && !officer.soldier && officer.growth && (type === 'chariot' || type === 'elephant') && { maneuver:true }),
     ...(ally && !ship && !officer.soldier && officer.growth && officer.type === 'strategist' && { strategy:strategyFor(officer) }),
     ...(ally && !officer.soldier && officer.growth && officer.type === 'healer' && type === 'healer'
       && { medic:{ earned:0, cleanse:false, relief:false } }),
