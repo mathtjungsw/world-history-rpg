@@ -9,9 +9,8 @@ import { joinedRoster } from '../src/battle/muster.js';
 import { rosterOf } from '../src/battle/growth.js';
 import { createBattle } from '../src/battle/state.js';
 
-// 난이도 (사용자 확정): 자동 전투만 돌리면 5번 넘게 진 뒤에야 이긴다(2026-12-24에 10번에서 낮추었다). 져도 경험치가 남아 결국은 이긴다.
-const LOSSES = 5;
-const PATIENCE = 9;
+// 추천 편성, 초빙 없음, 패배 경험치 이월. 양 끝값을 포함한다.
+import { MIN_LOSSES as LOSSES, MAX_LOSSES as PATIENCE } from '../tools/balance/target.mjs';
 
 function autoplay(data, roster) {
   const state = createBattle(data, officers, roster);
@@ -33,7 +32,7 @@ function autoplay(data, roster) {
 }
 
 for (const { name, title, id, steps } of chronicles.filter((book) => book.steps)) {
-  test(`난이도: ${title ?? name ?? id}. 자동 전투로는 ${LOSSES}번 넘게 지면서 키워야 이긴다`, () => {
+  test(`난이도: ${title ?? name ?? id}. 자동 전투 ${LOSSES}~${PATIENCE}패 뒤 승리`, () => {
     let roster = {};
     for (const { battle } of steps.filter((step) => step.battle)) {
       roster = joinedRoster(battle, officers, roster);

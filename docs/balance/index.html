@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101929">
+<title>병종과 전투 난이도 · 세계사 열전 B1</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#0d1523;color:#eeeef2;font:16px/1.6 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;color-scheme:dark;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:810px;margin:auto;padding:18px clamp(12px,4vw,26px) 48px}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{color:#e6c388;letter-spacing:.06em}
+header,footer,.hint,dt,.line{font-size:.88rem}
+a{color:#88e0d5;text-underline-offset:4px;padding:10px 0}
+h1,h2,h3,p,dl,ul{margin:0}
+h1,h2{color:#ffdda1;font-family:serif;line-height:1.35}
+h1{font-size:clamp(1.55rem,5vw,2.05rem);margin:24px 0 10px}
+h2{font-size:1.35rem;margin:22px 0 10px}
+h3{font-size:1.05rem;line-height:1.4;margin:6px 0}
+p,dt{color:#bbc9dd}
+p{margin:8px 0}
+button,input,select{max-width:100%;min-width:0;padding:9px;border-radius:8px;font:inherit;
+  background:#17263b;color:inherit;border:1px solid #49617e;min-height:46px}
+button,select{cursor:pointer}
+button[aria-pressed=true]{color:#191917;background:#ffdb98;border-color:#ffdfac;font-weight:700}
+:focus-visible{outline:3px solid #83e6d8;outline-offset:3px}
+input,select,#more{width:100%;background:#111d30}
+label{display:block;margin:12px 0 6px}
+nav,.options{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+.options{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0;font-size:.92rem}
+.options button{padding:8px 3px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 8px;margin:12px 0}
+dl div,li{background:#152237;border:1px solid #2d415e;border-radius:10px;padding:12px}
+dd{margin:3px 0 0;font-weight:700;font-size:1.05rem}
+#totals dd{color:#ffdc97;font-size:1.35rem}
+#count,.good{color:#89e0d3}
+.warn{color:#ffbf91}
+ul{list-style:none;padding:0;display:grid;gap:10px;margin:12px 0}
+li p{margin:4px 0 0;font-size:.9rem}
+summary{cursor:pointer;color:#88e0d5;font-size:.9rem;padding:9px 0}
+.line{color:#c1cfe5}
+.line b{color:#f5d39b}
+table{width:100%;font-size:.86rem;border-collapse:collapse;table-layout:fixed}
+th,td{padding:9px 0;text-align:right;border-bottom:1px solid #30455f}
+th{color:#f9dda8}
+th:first-child{text-align:left}
+footer{margin-top:26px;border-top:1px solid #3b4c63;padding-top:12px}
+@media(min-width:600px){
+  dl{grid-template-columns:repeat(4,minmax(0,1fr))}
+  ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  table{font-size:1rem}
+}
+</style>
+<main>
+  <header>세계사 열전 · B1<a href="../../">게임 열기 ↗</a></header>
+  <h1>병종과 전투 난이도</h1>
+  <p>추천 편성으로 초빙 없이 자동 전투를 진행했습니다. 패배해도 경험치를 이어받고, 5~9번 패배한 뒤 승리하는 전투를 목표 범위로 봅니다.</p>
+  <div id="notice" role="status">전투 기록을 불러오는 중입니다.</div>
+  <noscript>보고서를 보려면 브라우저의 자바스크립트를 켜 주세요.</noscript>
+  <div id="report" hidden>
+    <dl id="totals"></dl>
+    <nav aria-label="보고서 보기">
+      <button aria-controls="battles" aria-pressed="true">전투 찾기</button>
+      <button aria-controls="units" aria-pressed="false">병종별 기록</button>
+    </nav>
+    <section id="battles">
+      <label for="query">주인공 또는 전투 이름</label>
+      <input id="query" type="search" placeholder="제갈량, 옥포 해전 등" autocomplete="off">
+      <div class="options" id="filters" role="group" aria-label="전투 필터">
+        <button aria-pressed="true">전체</button>
+        <button aria-pressed="false">목표 밖</button>
+        <button aria-pressed="false">대기 장수</button>
+      </div>
+      <p class="hint">‘대기 장수’는 승리할 때까지 모든 시도를 통틀어 대기 기록은 있지만 일반 공격·반격·고유기·책략을 한 번도 쓰지 않은 장수입니다. 수비나 이동 임무로 대기한 경우도 있습니다.</p>
+      <p id="count" role="status"></p>
+      <ul id="results" aria-label="전투 목록"></ul>
+      <button id="more" aria-controls="results">더 보기</button>
+    </section>
+    <section id="units" hidden>
+      <p class="hint" id="scope"></p>
+      <div id="groups" class="options" role="group" aria-label="병종 구분">
+        <button aria-pressed="true">육상</button>
+        <button aria-pressed="false">함선</button>
+        <button aria-pressed="false">특수</button>
+      </div>
+      <label for="unit">기록을 볼 병종</label>
+      <select id="unit"></select>
+      <h2 id="name" aria-live="polite"></h2>
+      <p class="hint">한 전투에 같은 병종이 여럿이어도 한 번만 셉니다. 출전 가능에는 추천 외 선택 장수도 포함됩니다.</p>
+      <table aria-label="등장 전투 수">
+        <thead><tr><th>구분</th><th>추천 아군</th><th>출전 가능</th><th>적군</th></tr></thead>
+        <tbody id="appearances"></tbody>
+      </table>
+      <p class="hint" id="roles"></p>
+      <h3>첫 턴 기회</h3>
+      <p id="opening"></p>
+      <h3>본편 자동 전투 기록</h3>
+      <p class="hint">재도전을 포함한 아군 기록입니다. 양측의 특수 병종 전술은 꺼져 있습니다. 특수 병종 수치는 해당 병종에 배정된 부대의 기록이며 기본 병과에도 포함됩니다.</p>
+      <p id="empty" hidden>집계된 아군 출전 기록이 없습니다.</p>
+      <dl id="figures"></dl>
+      <h3 id="growth"></h3>
+      <p class="hint" id="basis"></p>
+      <table id="stats" aria-label="레벨별 평균 능력치">
+        <thead><tr><th>레벨</th><th>병력</th><th>공격</th><th>방어</th><th>지력</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </div>
+  <footer><a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/balance/plan.md">B1~B13 개선 계획 ↗</a><a href="../../">게임으로 돌아가기</a></footer>
+</main>
+<script type="module">
+const $ = s => document.querySelector(s);
+const num = n => n.toLocaleString('ko-KR');
+function element(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+function figures(el, items) {
+  el.replaceChildren(...items.map(([name,value]) => {
+    const box = element('div');
+    box.append(element('dt',name),element('dd',value));
+    return box;
+  }));
+}
+function row(name, cells) {
+  const tr = element('tr');
+  const th = element('th',name);
+  th.scope='row';
+  tr.append(th,...cells.map(n => element('td',num(n))));
+  return tr;
+}
+function choose(selector, render) {
+  const buttons = [...$(selector).querySelectorAll('button')];
+  buttons.forEach((button,i) => button.onclick = () => {
+    for (const b of buttons) b.setAttribute('aria-pressed',String(b===button));
+    render(i);
+  });
+  render(0);
+}
+const outside = b => b.losses<5 || b.losses>9;
+const idle = b => b.idle.length>0;
+function battleList(battles) {
+  const normal = s => s.normalize('NFC').toLowerCase().replace(/\s/g,'');
+  const keys = battles.map(b => normal(b.hero+' '+b.title));
+  const input = $('#query'), list = $('#results'), more = $('#more');
+  let matches, filter;
+  function showMore() {
+    const start = list.childElementCount;
+    const page = matches.slice(start,start+20);
+    for (const b of page) {
+      const item = element('li'), line = element('div',undefined,'line');
+      line.append(element('b',b.hero),element('span',b.losses+'패 후 승리 · '+b.turns+'턴',outside(b)?'warn':'good'));
+      item.append(line,element('h3',b.title));
+      if (idle(b)) item.append(element('p','대기 장수 · '+b.idle.join(', '),'warn'));
+      const details=element('details');
+      details.append(element('summary','아군 누적 기록 · '+(b.losses+1)+'회 시도'),
+        element('p','일반 공격 '+num(b.attacks)+'회 · 반격 '+num(b.counters)+'회 · 대기 '+num(b.waits)+'회'),
+        element('p','화계 '+num(b.fire)+'회 · 혼란 '+num(b.confuse)+'회 · 회복 '+num(b.heals)+'회 · 고유기 '+num(b.signatures)+'회'),
+        element('p','준 피해 '+num(b.damage)+' · 받은 피해 '+num(b.taken)+' · 회복한 병력 '+num(b.healed)),
+        element('p','획득 경험치 '+num(b.exp)+' · 퇴각 '+num(b.retreats)+'회'));
+      item.append(details);
+      list.append(item);
+    }
+    more.hidden = matches.length===list.childElementCount;
+    $('#count').textContent = !matches.length ? '일치하는 전투가 없습니다.' :
+      num(matches.length)+'전 중 '+num(list.childElementCount)+'전 표시';
+    if (start && page.length) {
+      list.children[start].tabIndex=-1;
+      list.children[start].focus();
+    }
+  }
+  function search() {
+    const q = normal(input.value);
+    matches = battles.filter((b,i) => filter(b) && keys[i].includes(q));
+    list.replaceChildren();
+    showMore();
+  }
+  more.onclick = showMore;
+  input.oninput = search;
+  choose('#filters',i => {
+    filter = [()=>true,outside,idle][i];
+    search();
+  });
+}
+
+function unitList(data) {
+  const {types,corps,main,replay} = data.census;
+  const ships = new Set(['panok','turtle','seki','atake','trireme','quinquereme','nuseon','kwaeseon','tekko','frigate','liner','gunboat']);
+  const groups = [types.filter(r=>!ships.has(r.id)), types.filter(r=>ships.has(r.id)), corps];
+  const picker = $('#unit');
+  $('#scope').textContent = '본편 '+num(main)+'전 · 별도 재현 '+num(replay)+'전의 배치를 조사했습니다. 기본 병과 '+types.length+'종(육상 '+groups[0].length+'종, 함선 '+groups[1].length+'종)과 특수 병종 '+corps.length+'종을 확인할 수 있습니다.';
+  function detail(r, totals) {
+    $('#name').textContent = r.name;
+    const counts = (label,c) => row(label,[c.ally,c.available,c.enemy]);
+    $('#appearances').replaceChildren(counts('본편',r.main),counts('재현',r.replay));
+    $('#roles').textContent = '본편에서 이 병종의 장수가 필수인 전투는 '+num(r.main.required)+'전, 선택 후보인 전투는 '+num(r.main.optional)+'전입니다. 한 전투에 두 경우가 함께 있을 수 있습니다.';
+    const {units,canAttack,safe} = r.opening;
+    $('#opening').textContent = units ?
+      '본편 추천 편성의 '+num(units)+'부대 중 '+num(canAttack)+'부대가 이동 후 일반 공격을 할 수 있었습니다. 이 중 '+num(safe)+'부대는 적의 반격 사거리 밖에서 공격할 수 있었습니다.' :
+      '본편 추천 아군에 포함된 기록이 없습니다.';
+    $('#empty').hidden = !!totals?.sorties;
+    figures($('#figures'), totals?.sorties ? [
+      ['누적 출전',num(totals.sorties)+'회'],['퇴각',num(totals.retreats)+'회'],
+      ['일반 공격',num(totals.attacks)+'회'],['반격권 밖 공격',num(totals.safe)+'회'],
+      ['반격',num(totals.counters)+'회'],['고유기',num(totals.signatures)+'회'],
+      ['준 피해',num(totals.damage)],['받은 피해',num(totals.taken)],
+      ['화계',num(totals.fire)+'회'],['혼란',num(totals.confuse)+'회'],
+      ['회복',num(totals.heals)+'회'],['회복한 병력',num(totals.healed)],
+      ['대기',num(totals.waits)+'회'],['획득 경험치',num(totals.exp)],
+    ] : []);
+    $('#growth').textContent = '레벨별 평균 능력치';
+    $('#basis').textContent = r.officers ? '본편에서 출전 가능한 장수 '+num(r.officers)+'명을 각 레벨에 맞춰 한 명씩 집계했습니다.' :
+      '본편에서 아군이 선택하거나 필수 출전하는 장수가 없습니다.';
+    $('#stats').hidden = !r.stats.length;
+    $('#stats tbody').replaceChildren(...r.stats.map(s => row(s.level,[s.troops,s.attack,s.defense,s.intellect])));
+  }
+  choose('#groups',i => {
+    const options = groups[i], summary = i===2 ? data.corps : data.types;
+    picker.replaceChildren(...options.map(r=>new Option(r.name,r.id)));
+    if (i===0 && options.some(r=>r.id==='infantry')) picker.value='infantry';
+    picker.onchange = () => detail(options[picker.selectedIndex],summary[picker.value]);
+    picker.onchange();
+  });
+}
+
+try {
+  const response = await fetch('./b1.json');
+  if (!response.ok) throw Error('report');
+  const data = await response.json();
+  if (data.version!==1) throw Error('version');
+  const {battles} = data;
+  const n = battles.length, out = battles.filter(outside).length;
+  figures($('#totals'), [
+    ['검사한 본편',num(n)+'전'],['5~9패',num(n-out)+'전'],
+    ['목표 밖',num(out)+'전'],['대기 장수 있음',num(battles.filter(idle).length)+'전'],
+  ]);
+  battleList(battles);
+  unitList(data);
+  choose('nav',i => {
+    $('#battles').hidden=i!==0;
+    $('#units').hidden=i!==1;
+  });
+  $('#notice').hidden=true;
+  $('#report').hidden=false;
+} catch {
+  $('#notice').textContent='전투 기록을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.';
+}
+</script>
+</html>

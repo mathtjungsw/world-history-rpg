@@ -2,6 +2,7 @@ import { Worker, isMainThread, parentPort, workerData } from 'node:worker_thread
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { books, campaign } from './simulate.mjs';
+import { difficulty } from './balance/target.mjs';
 
 if (!isMainThread) {
   for (const i of workerData) parentPort.postMessage([i,campaign(books[i])]);
@@ -21,5 +22,5 @@ if (!isMainThread) {
   })));
   const all = rows.flat();
   writeFileSync(out+'/battles.jsonl', all.map(r=>JSON.stringify(r)).join('\n')+'\n');
-  console.log('전투',all.length,'범위 밖',all.filter(r=>r.losses<6||r.losses>9).length);
+  console.log('전투',all.length,'범위 밖',all.filter(r=>difficulty(r.losses)!=='target').length);
 }

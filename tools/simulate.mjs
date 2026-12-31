@@ -13,36 +13,42 @@ export const battles = book => book.steps.filter(s => s.battle);
 export const allies = s => s.units.filter(u => u.general && u.side === s.sides[0]);
 
 // tests/difficulty.test.js와 같은 추천 편성·행동 순서. 관측만 추가한다.
-export function simulate(data, roster, picked, capture, turnCap = 40) {
+export function simulate(data, roster, picked, capture, turnCap = 40, observer) {
   const state = createBattle(data, officers, roster, picked);
   const start = allies(state).map(u => [u.officer,u.level,u.exp]);
   let dealt = 0, taken = 0, attacks = 0, safe = 0, casts = 0;
+  observer?.start?.(state);
   startEvents(state, data);
   while (!state.result) {
     if (state.turn > turnCap) throw new RangeError(data.title + ' 턴 제한 초과');
     const ours = state.side === data.sides[0];
+    if (ours) observer?.turn?.(state);
     for (let unit = nextToAct(state); unit; unit = nextToAct(state)) {
       if (ours && capture) capture(state);
       const { move, action } = decide(state, unit.id, { rash: ours });
       moveUnit(state, unit.id, move.x, move.y);
+      let outcome;
       if (action.type === 'attack') {
         const target = getUnit(state, action.target);
         if (ours) {
           attacks++;
           if (!canReply(target, unit)) safe++;
         }
-        const { damage, counter, extra } = attack(state, unit.id, action.target);
+        outcome = attack(state, unit.id, action.target);
+        const { damage, counter, extra } = outcome;
         const total = damage + extra.reduce((sum,hit) => sum + hit.damage, 0);
         dealt += ours ? total : counter;
         taken += ours ? counter : total;
       } else if (action.type === 'tactic') {
-        const {change} = useTactic(state, unit.id, action.name, action.target);
+        outcome = useTactic(state, unit.id, action.name, action.target);
+        const {change} = outcome;
         if (ours) casts++;
         if (change < 0) {
           if (ours) dealt -= change;
           else taken -= change;
         }
       } else wait(state, unit.id);
+      observer?.action?.(state, unit, action, outcome);
     }
     if (state.result) break;
     endTurn(state);

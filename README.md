@@ -1,5 +1,9 @@
 # 세계사 열전
 
+**병종 밸런스 B1** · [휴대폰에서 병종과 전투 기록 보기](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
+
+전투 이름이나 주인공으로 검색하고 병종별 출전·성장·행동을 볼 수 있습니다. B1은 개선 전의 기준을 기록한 단계입니다. 실제 게임의 전투 수치와 저장 방식은 그대로입니다.
+
 **역사 리마스터 5단계 완료** · [게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [곽재우 편 전후 화면 9장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h20/) · [217편 검수표](docs/history-h20-books.md) · [통합 검증과 한계](docs/history-h20.md)
 
 버티기 임무는 실제로 버틴 턴 수를 표시합니다. 설치를 마친 뒤 업데이트 도중 연결이 끊겨도 이전 설치본으로 다시 열 수 있습니다.

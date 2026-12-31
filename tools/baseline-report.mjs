@@ -3,6 +3,7 @@ import { books,battles,simulate } from './simulate.mjs';
 import { officers } from '../data/officers.js';
 import { recommended,withGuests } from '../src/battle/muster.js';
 import { rosterOf } from '../src/battle/growth.js';
+import { difficulty } from './balance/target.mjs';
 
 const dir=process.argv[2]??'dist/baseline';
 const read=k=>readFileSync(dir+'/'+k+'.jsonl','utf8').trim().split('\n').map(s=>JSON.parse(s));
@@ -14,7 +15,7 @@ const csv=(name,headers,body)=>{
 const name=id=>officers[id]?.name??id;
 const team=list=>list.map(([id,l,e])=>name(id)+'('+id+') '+l+'+'+e).join(' / ');
 csv('battles','열전ID 인물 순번 전투ID 전투 패배 목표범위 승리턴 도전달성 도전수 준피해 받은피해 공격 반격사거리밖 책략 첫출전 승리시도출전 승리후',
-  rows.map(r=>[r.book,r.hero,r.index,r.id,r.title,r.losses,r.losses>=6&&r.losses<=9?'안':'밖',r.turns,r.bonus,r.goals,r.dealt,r.taken,r.attacks,r.safe,r.casts,team(r.first),team(r.win),team(r.end)]));
+  rows.map(r=>[r.book,r.hero,r.index,r.id,r.title,r.losses,difficulty(r.losses)==='target'?'안':'밖',r.turns,r.bonus,r.goals,r.dealt,r.taken,r.attacks,r.safe,r.casts,team(r.first),team(r.win),team(r.end)]));
 csv('guests','영입장수 열전 순번 전투ID 누적시도 출전 교체대상 승패 턴 누적승리 레벨 경험치 획득',
   guests.map(r=>[name(r.guest),r.host,r.index,r.id,r.attempt,+r.fielded,r.fielded?name(r.replaced):'',r.win?'승':'패',r.turns,r.wins,r.level,r.exp,r.gain]));
 const sum=k=>rows.reduce((s,r)=>s+r[k],0);
