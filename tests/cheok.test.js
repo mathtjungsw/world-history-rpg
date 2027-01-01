@@ -48,6 +48,17 @@ test('225편 · 이야기와 전투마다 독립된 근거와 탐구가 있고 �
   }
 });
 
+test('웅주에서 성문을 연 장수와 정주에서 길주 구원군을 모은 장수를 구분한다',()=>{
+  const rope=book.steps.findIndex(s=>s.id==='rope');
+  const escape=book.steps[rope].lines;
+  assert.equal(book.steps[rope+1].id,'gilju');
+  assert.ok(!escape.some(l=>l.text.includes('정주')));
+  assert.ok(field('gilju').turns[0].talk.some(l=>/정주.*통태진.*야등포/.test(l.text)));
+  const gate=cheokStoryInquiry['cheok/rope'], relief=cheokInquiry['cheok/gilju'];
+  assert.equal(gate[1+gate[3]][0],'최홍정');
+  assert.equal(relief[1+relief[3]][0],'정주');
+});
+
 test('척준경 편 전용 배경 6장과 초상 23점이 기본 크기와 확대 화면을 채운다',()=>{
   const used = new Set(stories.flatMap(s=>s.lines).map(l=>l.scene).filter(n=>n?.startsWith('ck')));
   for (const key of keys(fights)) used.add(afterScenes[key]);

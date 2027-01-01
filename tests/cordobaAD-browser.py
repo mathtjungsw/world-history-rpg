@@ -54,7 +54,7 @@ for(const {id,battle} of battles(book)){
     });
     if(id==='albuera' && !i && state.result==='lose')entries.lost=save(id,last);
     if(state.result==='win'){
-      if(['rocca','seminara','cerignola','garigliano'].includes(id))entries[id]=save(id);
+      if(['rocca','seminara','cerignola','bridge','garigliano'].includes(id))entries[id]=save(id);
       if(id==='garigliano')entries.crossed=save(id,linked);
       if(id==='garigliano')entries.final=save(id,last);
       records[id]={turns:state.turn,bonus:checkBonus(state,battle)};
@@ -222,6 +222,22 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, sync_playwright()
         auto.wait_for()
         assert read()['battle']==crossing
         print('PASS opposing captain, retreat and saved crossing')
+        # 구판에서 199패가 이어진 출전 장수 성장값으로 모바일의 실제 자동 지휘를 실행한다.
+        bridge = entries['bridge']
+        for officer, level, exp in [('cordobaAD',23,15),('navarroGC',22,5),('pikeGC',24,1),
+                                    ('rodGC',23,248),('shotGC',23,270)]:
+            bridge['roster'][officer] = dict(level=level, exp=exp)
+        load(bridge)
+        deploy()
+        loc('#report').click()
+        panel = loc('#field-report')
+        panel.get_by_role('checkbox', name='병종별 자동 지휘', exact=True).check()
+        panel.locator('form button').click()
+        assert read()['battle']['autoTactics']
+        finish()
+        expect(result.locator('h2')).to_have_text('작전 성공')
+        expect(result).to_contain_text('3턴')
+        print('PASS bridge defence with tactical orders from the old level 23 roster')
         load(entries['final'])
         finish()
         expect(result.locator('h2')).to_have_text('작전 성공')

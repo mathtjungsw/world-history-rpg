@@ -4,6 +4,8 @@ import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { afterScenes } from '../data/history/aftermath.js';
 import { comparisonProfile } from '../src/contemporaries.js';
+import { findEvents } from '../src/event-index.js';
+import { inquiryText } from '../src/inquiry.js';
 import { endTurn, moveUnit, undoMove, wait } from '../src/battle/actions.js';
 import {
   hayreddinC5Events, hayreddinC5Outcomes, hayreddinC5Aftermath, hayreddinC5Inquiry, hayreddinC5StoryInquiry, hayreddinC5Life,
@@ -44,6 +46,20 @@ test('221편 · 이야기와 전투마다 독립된 근거와 탐구가 있고 �
     assert.notDeepEqual(options[0].reply,options[1].reply,id);
     assert.ok(options.every(option=>option.reply.length),id);
   }
+});
+
+test('산루치도의 현 지명과 이전 표기가 저장 단계 lucida 하나로 이어진다',()=>{
+  const step = book.steps.find(s=>s.id==='lucida');
+  for (const query of ['산루치도','San Lucido','Lucida','산타 루치다','산타 루치다의 언덕']) {
+    const found = findEvents([book],{query});
+    assert.equal(found.length,1,query);
+    assert.equal(found[0].name,'산루치도 공략');
+    assert.deepEqual(found[0].steps.map(s=>s.id),['lucida']);
+  }
+  const item = inquiryText(book,step);
+  for (const label of [step.battle.title,step.history[2],item.question,item.result[0]]) assert.match(label,/산루치도/);
+  assert.match(item.choices[item.stronger][0],/성채/);
+  assert.equal(item.sources.length,2);
 });
 
 test('하이렛딘 편 전용 배경 15장과 초상 31점이 기본 크기와 확대 화면을 채운다',()=>{

@@ -4,6 +4,8 @@ import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { afterScenes } from '../data/history/aftermath.js';
 import { comparisonProfile } from '../src/contemporaries.js';
+import { inquiryText } from '../src/inquiry.js';
+import { missedRecords } from '../src/history-outcome.js';
 import { endTurn, moveUnit, undoMove, wait } from '../src/battle/actions.js';
 import {
   ganningEvents, ganningOutcomes, ganningAftermath, ganningInquiry, ganningStoryInquiry, ganningLife,
@@ -45,6 +47,35 @@ test('226편 · 이야기와 전투마다 독립된 근거와 탐구가 있고 �
     assert.notDeepEqual(options[0].reply,options[1].reply,id);
     assert.ok(options.every(option=>option.reply.length),id);
   }
+});
+
+test('환성·합비·소요진의 결과와 탐구가 해당 전기의 기록을 함께 보여 준다',()=>{
+  for(const [id,primary,other,answer] of [
+    ['wan',54,55,/첫째 공은 여몽/],
+    ['hefei',17,55,/공방이 이어졌다/],
+    ['ford',55,47,/능통은 손권을 엄호/],
+  ]){
+    const {sources,choices,stronger}=inquiryText(book,fights.find(s=>s.id===id));
+    assert.deepEqual(sources.map(s=>s[1]),[primary,other].map(n=>'https://zh.wikisource.org/wiki/三國志/卷'+n),id);
+    assert.match(choices[stronger][0],answer);
+  }
+  const river=inquiryText(book,stories.find(s=>s.id==='shallows'));
+  assert.match(river.choices[river.stronger][0],/건너지 않았다/);
+  assert.match(river.choices[1-river.stronger][1],/호언.*건너지 않고/);
+});
+
+test('유수구 야습의 연도 이견은 감녕 편과 조조 편의 빠른 승리에서도 확인할 수 있다',()=>{
+  const cup=stories.find(s=>s.id==='cup').lines;
+  const cao=chronicles.find(b=>b.id==='caocao').steps.find(s=>s.id==='ruxu').battle;
+  const skipped=missedRecords(cao,2);
+  for(const notes of [cup,skipped]){
+    const variant=notes.find(l=>l.from[0]==='이설');
+    assert.match(variant.text,/213년.*217년/);
+    assert.match(variant.text,/밝히지 않는다/);
+  }
+  assert.ok(skipped.some(l=>l.from[0]==='기록' && l.from[1].includes('강표전')));
+  assert.ok(!cao.turns[0].talk.some(l=>l.text.includes('사로잡았다')));
+  assert.equal(ganningEvents.ganning.raid[0],null);
 });
 
 test('감녕 편 전용 배경 12장과 초상 15점이 기본 크기와 확대 화면을 채운다',()=>{

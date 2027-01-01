@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { earlyPairs } from '../data/history/contemporaries-early.js';
+import { inquiryText } from '../src/inquiry.js';
 import {
   yaqubEvents, yaqubOutcomes, yaqubAftermath, yaqubInquiry, yaqubStoryInquiry, yaqubLife,
 } from '../data/history/group-yaqub.js';
@@ -66,6 +67,18 @@ test('야쿠브가 직접 싸운 곳만 편성하고 슈라트는 합류 장면�
   }
   const pair = earlyPairs.find(p=>p.year===876);
   assert.deepEqual(pair.people.map(p=>[p.book,p.step]),[['yaqub','dayr'],['alfred','afWare']]);
+});
+
+test('헤라트 재점령과 카와리지 교전의 시기와 근거를 나누고 도입에서 결말을 밝히지 않는다',()=>{
+  const step=fights.find(s=>s.id==='returnGate');
+  const intro=step.battle.turns[0].talk[0];
+  assert.match(intro.from[1],/중세 헤라트.*영문 위키백과/);
+  assert.match(intro.text,/870~871년/);
+  assert.doesNotMatch(intro.text,/차지했다|장악했다/);
+  const {choices,stronger,sources,result}=inquiryText(book,step);
+  assert.match(result[1],/872년.*873년.*확실하지 않다/);
+  assert.match(choices[stronger][0],/단정하기 어렵다/);
+  assert.deepEqual(sources.map(s=>new URL(s[1]).hostname),['www.iranicaonline.org','en.wikipedia.org']);
 });
 
 test('푸샹의 도착 지점, 두 공성전의 문과 패전 두 곳의 철수 시간을 구별한다',()=>{

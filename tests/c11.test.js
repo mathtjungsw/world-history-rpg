@@ -5,7 +5,7 @@ import {practice,SIGNATURE_LEVEL} from '../docs/c11/practice.js'
 import {cue,keyAt,stance,travel,styles} from '../docs/c11/cues.js'
 import {kits} from '../docs/c9/kits.js'
 
-test('72명 기술 자료와 훈련 판정은 본편 기준을 따른다',()=>{
+test('모든 주인공의 기술 자료와 훈련 판정은 본편 기준을 따른다',()=>{
  assert.deepEqual([...kits.keys()],Object.keys(skills))
  assert.equal(unlock,SIGNATURE_LEVEL)
  for(const [id,s] of Object.entries(skills)){

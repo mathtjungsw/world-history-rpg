@@ -172,7 +172,7 @@ export function profileOf(one, officers, owned, bios) {
       ...(shootingNote(unit) ? [shootingNote(unit)] : []),
       ...(maneuverNote(unit) ? [maneuverNote(unit)] : []),
     ]],
-    ...(skillOf(unit) ? [['고유 기술 · 각색', [skillNote(unit)]]] : []),
+    ...(skillOf(unit) ? [['고유 기술 · 각색', [skillNote(unit)], unit.officer]] : []),
     ...(path ? [['승급', [
       path.name + ' · ' + path.note,
       path.route,
@@ -216,12 +216,22 @@ export function showProfile({ dialog, art, name, marks, facts }, one, officers, 
     mark.textContent = text;
     return mark;
   }));
-  facts.replaceChildren(...profileOf(one, officers, owned, bios).flatMap(([title, lines]) => {
+  facts.replaceChildren(...profileOf(one, officers, owned, bios).flatMap(([title, lines, skillId]) => {
     const term = document.createElement('dt');
     term.textContent = title;
     return [term, ...lines.map((line) => {
       const text = document.createElement('dd');
       text.textContent = line;
+      if (skillId) {
+        const demo = document.createElement('a');
+        demo.className = 'skill-demo';
+        demo.href = 'docs/c11/#'+encodeURIComponent(skillId);
+        demo.target = '_blank';
+        demo.rel = 'noopener noreferrer';
+        demo.textContent = '기술 시연 보기 · 레벨 50 예시 ↗';
+        demo.setAttribute('aria-label',name.textContent+' 기술 시연 보기 · 레벨 50 예시 (새 창)');
+        text.append(demo);
+      }
       return text;
     })];
   }));

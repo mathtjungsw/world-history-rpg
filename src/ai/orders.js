@@ -14,10 +14,22 @@ const lastOf = (s,u,rule) => rule.type==='defeatAll' && rule.units.includes(u.id
 const critical = (s,u) => s.lose.some(r=>r.type==='defeat' && r.unit===u.id || lastOf(s,u,r))
   || s.pickups.some(p=>p.taken && p.by===u.id) || s.route?.unit===u.id;
 
+// 방어 담당자가 자리를 잡은 뒤에만 인접한 여분의 목표 칸을 전열에 내준다.
+// 경유 후 빠져나가야 하는 철수 임무에서는 퇴로를 계속 비워 둔다.
+function coverFlank(s,u,cell) {
+  const route = s.route;
+  if (route?.kind!=='defend' || !route.holding || route.unit===u.id || reach(u)>1) return false;
+  const goal = waypoint(route);
+  if (!goal?.hold || !includesCell(goal,cell)) return false;
+  const leader = s.units.find(v=>v.id===route.unit && ally(s,v));
+  return leader && includesCell(goal,leader) && distance(leader,cell)===1;
+}
+
 export function reservedGoal(s,u,cell) {
-  if (s.route?.unit !== u.id && includesCell(waypoint(s.route),cell)) return true;
+  const flank = coverFlank(s,u,cell);
+  if (!flank && s.route?.unit !== u.id && includesCell(waypoint(s.route),cell)) return true;
   return s.pickups.some(p=>!p.taken && p.by!==u.id && p.x===cell.x && p.y===cell.y) ||
-    s.win.some(r=>r.type==='reach' && r.unit!==u.id && includesCell(r,cell));
+    s.win.some(r=>r.type==='reach' && r.unit!==u.id && includesCell(r,cell) && !(flank && r.unit===s.route.unit));
 }
 
 // 먼저 목적지를 비우고 부상자를 살린다. 같은 거리라면 전열이 먼저 나가고 임무 장수는 엄호를 받는다.
@@ -82,7 +94,9 @@ export function roleOrders(s,unit,detour) {
     terrain(cell) {
       const t = terrainAt(s,cell);
       const cover = 1-(1-t.cover)/t.guard;
-      return cover*unit.maxTroops*.12 + Math.min(unit.maxTroops-unit.troops,t.heal*unit.maxTroops);
+      // 1칸 더 접근하는 것보다 방어선의 빈틈을 막는 데 무게를 둔다.
+      const guard = coverFlank(s,unit,cell) ? unit.maxTroops*1.5 : 0;
+      return guard + cover*unit.maxTroops*.12 + Math.min(unit.maxTroops-unit.troops,t.heal*unit.maxTroops);
     },
     attack(target,damage,counter=0) {
       if (leader && counter>=unit.troops) return -Infinity;

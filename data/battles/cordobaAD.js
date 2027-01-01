@@ -235,7 +235,8 @@ export const fields = {
     .mmm..dd...mmm`,[
     ['sanGC',11,5,2],['archer',10,4],['spear',8,6],['infantry',9,3],
     ['cavalry',9,7],['spear',9,2],['archer',12,6],['infantry',5,7],
-  ],{name:'앙주파',choose:column,route:route('flank','우회','곤살로가 위쪽 여울에서 행동을 마친 뒤, 아래쪽 다리 건너편 길목을 선점하세요.',
+  ],{name:'앙주파',choose:column,spots:[[1,4],[1,6],[1,3],[2,7],[0,5]],
+    route:route('flank','우회','곤살로가 위쪽 여울에서 행동을 마친 뒤, 아래쪽 다리 건너편 길목을 선점하세요.',
     stage('상류 여울','도하',[[6,2],[6,3]]),stage('다릿목','봉쇄',[[8,6],[8,7]]))}),
 
   atella:field('돌아가는 맷돌',ref.early,
@@ -322,7 +323,7 @@ export const fields = {
     dddd......dddd`,[
     ['watchGC',8,1,3],['archer',5,2],['musket',9,2],['infantry',5,4],['spear',9,4],
     ['archer',7,4],['musket',10,5],['infantry',6,6],['cannon',7,2],
-  ],{side:'osman',from:'south',siege:gates(5,9)}),
+  ],{side:'osman',from:'south',spots:[[5,8],[9,9],[6,9],[8,9],[7,10]],siege:gates(5,9)}),
 
   ruvo:field('돌가루가 가라앉기 전에',ref.ruvo,
     '느무르 공작이 자리를 비웠다. 곤살로는 바를레타를 빠져나와 라 팔리스가 지키는 루보로 밤새 행군했다.',
@@ -417,7 +418,8 @@ export const fields = {
     rrr....dd.....`,[
     ['guardGC',10,4,3],['spear',8,4],['spear',8,5],['cavalry',9,4],['cavalry',9,5],
     ['infantry',10,6],['infantry',11,3],['musket',10,5],['cannon',11,6],['cannon',11,4],
-  ],{ally:['navarroGC'],route:route('defend','다리 방어','곤살로가 아군 쪽 다리 입구 두 칸 중 하나에서 적 차례를 두 번 연속 버티세요. 밖에서 행동을 마치면 처음부터 다시 셉니다.',
+  ],{ally:['navarroGC'],spots:[[1,6],[3,3],[2,7],[0,5]],
+    route:route('defend','다리 방어','곤살로가 아군 쪽 다리 입구 두 칸 중 하나에서 적 차례를 두 번 연속 버티세요. 밖에서 행동을 마치면 처음부터 다시 셉니다.',
     stage('다리 입구','방어',[[6,4],[6,5]],2))}),
 
   garigliano:field('비에 젖은 나무다리',ref.river,

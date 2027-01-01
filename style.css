@@ -1083,6 +1083,7 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
 #profile,#profile.met { background:#172339; border-color:#b39361; }
 #profile .xp-meter { margin:12px auto; max-width:280px; }
 #profile dd { color:#e2e7f1; }
+#profile .skill-demo { display:flex; align-items:center; width:fit-content; min-height:44px; color:#ffda91; text-underline-offset:4px; }
 #profile[open] { display:flex; flex-direction:column; gap:12px; overflow:hidden; }
 .profile-body { overflow:auto; min-height:0; overflow-wrap:anywhere; }
 #profile-close { flex:none; }

@@ -122,7 +122,7 @@ export const fields = {
     mmmmmm........`,'lily','로카군',[
       ['ranuccioAD',11,6,3,'guard'],['infantry',6,3],['infantry',8,5],['archer',8,3],
       ['spear',5,6],['archer',10,4],['cavalry',9,8],['spear',7,7],
-    ],{early:true,win:reach('고갯마루',[9,2],[10,2],[10,3])}),
+    ],{early:true,spots:[[1,4],[1,6],[1,3],[2,7],[0,5]],win:reach('고갯마루',[9,2],[10,2],[10,3])}),
 
   castelletto: battle('항구를 굽어보는 탑',sources.dbi,
     '프랑스 세력을 몰아내려는 자노 프레고소가 제노바로 들어왔다. 카스텔레토 요새가 시가를 내려다보고 있었다.',
@@ -407,7 +407,7 @@ export const fields = {
     ssssss...mmmm.`,'osman','오스만',[
       ['fortAD',10,5,4,'guard'],['cannon',10,3,0,'hold'],['infantry',6,4],['infantry',9,7],
       ['musket',7,6],['archer',9,4],['cavalry',7,3],['infantry',6,7],['spear',10,6],
-    ],{win:reach('포대 자리',[7,2],[8,2],[8,3])}),
+    ],{spots:[[0,4],[1,6],[2,3],[2,7],[0,5]],win:reach('포대 자리',[7,2],[8,2],[8,3])}),
 
   shield: battle('방패가 비운 자리',sources.relief,
     '뤼트피 파샤가 코로니를 바다에서 막았다. 구원 선단 앞에서 방패가 될 두 범선이 약속한 자리를 지나쳐 버렸다.',

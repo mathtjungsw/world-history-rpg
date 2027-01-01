@@ -405,7 +405,8 @@ export const fields = {
     .cccc..dd.....`,[
     ['cantonBY',2,5,4],['spear',3,4],['spear',3,6],['spear',1,5],['infantry',4,3],
     ['infantry',4,7],['archer',2,4],['musket',2,6],['spear',1,8],['spear',1,2],
-  ],{from:'east',choose:rear,route:route('retreat','철수','바야르로 강 왼쪽 골목에서 적 차례를 두 번 연속 넘기고 배다리를 건너오세요.',
+  ],{from:'east',choose:rear,spots:[[12,5],[12,6],[11,3],[12,4]],
+    route:route('retreat','철수','바야르로 강 왼쪽 골목에서 적 차례를 두 번 연속 넘기고 배다리를 건너오세요.',
     stage('골목 어귀','방어',[[6,5],[6,6]],2),stage('오른쪽 둑','귀환',[[11,5],[11,6],[12,5],[12,6]]))}),
 
   tiebas:field('두 탑 사이','navarre','tercio','카스티야',

@@ -4,6 +4,8 @@ import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { afterScenes } from '../data/history/aftermath.js';
 import { comparisonProfile } from '../src/contemporaries.js';
+import { inquiryText } from '../src/inquiry.js';
+import { studyCards, studyRound } from '../src/study.js';
 import { endTurn, moveUnit, undoMove, wait } from '../src/battle/actions.js';
 import {
   elcidEvents, elcidOutcomes, elcidAftermath, elcidInquiry, elcidStoryInquiry, elcidLife,
@@ -80,6 +82,32 @@ test('엘 시드의 출생 추정과 사후, 두 산초와 두 시기의 동맹�
     assert.ok(!own.muster.choose.some(u=>u.officer==='elcid'),id);
   }
   for(const id of ['zamora','liria']) assert.deepEqual(field(id).win[0],{type:'after',turn:5});
+});
+
+test('골페헤라 포획의 주체와 잘라카 참전의 불확실성에 맞는 근거로 연결한다',()=>{
+  const [result,,ref]=elcidOutcomes['elcid/golpejera'];
+  assert.match(result,/산초의 군대가 알폰소/);
+  assert.match(ref[1],/cid-historico/);
+  assert.match(elcidEvents.elcid.contract[4][1],/#page=7$/);
+  const recall=stories.find(s=>s.id==='recall');
+  const {choices,stronger}=inquiryText(book,recall);
+  assert.match(choices[stronger][1],/잘라카 참전.*확인되지/);
+  assert.ok(recall.lines.some(l=>/1087년.*이듬해.*바르셀로나/.test(l.text)));
+  assert.ok(!fights.some(s=>['zallaqa','aledo'].includes(s.id)));
+});
+
+test('발렌시아의 염색공과 시장을 각색으로 읽는 해석이 탐구와 두 순서의 복습에서 일치한다',()=>{
+  for(const [id,expected] of [['dye',/주민의 모습을 상상/],['truce',/철수.*포위가 풀렸다/]]) {
+    const index=book.steps.findIndex(s=>s.id===id);
+    const topic=inquiryText(book,book.steps[index]);
+    assert.match(topic.choices[topic.stronger][0],expected);
+    const cards=studyCards(book,[{bookId:book.id,id,index}]);
+    for(const random of [0,0.9]) {
+      const [card]=studyRound(cards,()=>random);
+      assert.deepEqual(card.choices[card.stronger],topic.choices[topic.stronger]);
+      assert.match(card.choices[1-card.stronger][1],/창작|각색/);
+    }
+  }
 });
 
 const restore = (state,data)=>resumeBattle(JSON.parse(JSON.stringify(state)),data,officers,{});

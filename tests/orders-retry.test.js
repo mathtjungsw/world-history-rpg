@@ -3,10 +3,54 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { books, battles, simulate } from '../tools/simulate.mjs';
 import { directOrders } from '../src/battle/discipline.js';
+import { reservedGoal } from '../src/ai/orders.js';
+import { createBattle, getUnit } from '../src/battle/state.js';
+import { officers } from '../data/officers.js';
+import { resumeBattle } from '../src/save.js';
 import { rosterOf } from '../src/battle/growth.js';
 import { stalled } from '../src/battle/progress.js';
 
 const {trials}=JSON.parse(readFileSync(new URL('../docs/balance/b12/retry.json',import.meta.url),'utf8'));
+
+test('다리 위의 역류 · 기존 199패 진입값에서 곤살로 옆을 지키고 옛 배치의 저장도 그대로 복원한다',()=>{
+  const data=battles(books.find(b=>b.id==='cordobaAD')).find(b=>b.id==='bridge').battle;
+  const roster={
+    cordobaAD:{level:23,exp:15},navarroGC:{level:22,exp:5},pikeGC:{level:24,exp:1},
+    rodGC:{level:23,exp:248},shotGC:{level:23,exp:270},
+  };
+  const prior=structuredClone(data);
+  prior.muster.spots[1]=[2,3];
+  const old=createBattle(prior,officers,roster);
+  const resumed=resumeBattle(JSON.parse(JSON.stringify(old)),data,officers,roster);
+  assert.equal(getUnit(resumed,'rodGC').x,2);
+  const flank={x:6,y:4};
+  let covered=false;
+  const {state}=simulate(data,roster,undefined,null,10,{
+    start(s) {
+      s.autoTactics=true;
+      directOrders(s,false);
+      assert.equal(getUnit(s,'rodGC').x,3);
+      assert.ok(reservedGoal(s,getUnit(s,'rodGC'),flank));
+    },
+    action(s,u) {
+      if (s.turn!==1) return;
+      if (u.id==='cordobaAD') {
+        const guard=getUnit(s,'rodGC');
+        assert.equal(s.route.holding,true);
+        assert.equal(reservedGoal(s,guard,flank),false);
+        assert.ok(reservedGoal(s,getUnit(s,'shotGC'),flank));
+        const retreat={...s,route:{...s.route,kind:'retreat'}};
+        assert.ok(reservedGoal(retreat,guard,flank));
+        assert.ok(reservedGoal({...s,pickups:[{...flank,by:u.id}]},guard,flank));
+      }
+      if (u.id==='rodGC') covered=u.x===flank.x && u.y===flank.y;
+    },
+  });
+  assert.ok(covered);
+  assert.equal(state.result,'win');
+  assert.equal(state.turn,3);
+});
+
 for (const trial of trials) {
   test('B12 · '+trial.title+' 기존 특수 자동에서 이어받은 추천 편성으로 재도전한다',()=>{
     const steps=battles(books.find(b=>b.id===trial.book));

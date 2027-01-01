@@ -4,6 +4,7 @@ import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { afterScenes } from '../data/history/aftermath.js';
 import { comparisonProfile } from '../src/contemporaries.js';
+import { inquiryText } from '../src/inquiry.js';
 import { endTurn, moveUnit, undoMove, wait } from '../src/battle/actions.js';
 import {
   doriaC5Events, doriaC5Outcomes, doriaC5Aftermath, doriaC5Inquiry, doriaC5StoryInquiry, doriaC5Life,
@@ -46,6 +47,19 @@ test('222편 · 이야기와 전투마다 독립된 근거와 탐구가 있고 �
     assert.notDeepEqual(options[0].reply,options[1].reply,id);
     assert.ok(options.every(option=>option.reply.length),id);
   }
+});
+
+test('이오니아해 수송선 나포는 월로 표시하고 탐구에서 날짜와 척수의 이견을 밝힌다',()=>{
+  const step = book.steps.find(s=>s.id==='supply');
+  assert.equal(step.history[1],'1537년 7월');
+  const item = inquiryText(book,step);
+  assert.match(item.result[1],/자료마다 다르다/);
+  assert.match(item.choices[item.stronger][0],/알리 첼레비.*전/);
+  const note = item.choices[1-item.stronger][1];
+  assert.match(note,/7월 13일.*열네 척/);
+  assert.match(note,/7월 17일 메시나를 떠난 뒤 열 척/);
+  assert.match(item.sources[0][1],/Battle_of_Antipaxos/);
+  assert.match(item.sources[1][0],/커리.*11장/);
 });
 
 test('도리아 편 전용 배경 13장과 초상 20점이 기본 크기와 확대 화면을 채운다',()=>{

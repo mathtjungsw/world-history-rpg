@@ -11,6 +11,7 @@ export const sources = {
   kor:['영어 위키백과 〈1532년 코로니 공략〉','https://en.wikipedia.org/wiki/Conquest_of_Coron_(1532)'],
   relief:['영어 위키백과 〈1533~1534년 코로니 포위전〉','https://en.wikipedia.org/wiki/Siege_of_Coron_(1533%E2%80%931534)'],
   anti:['영어 위키백과 〈안디팍시 해전〉','https://en.wikipedia.org/wiki/Battle_of_Antipaxos'],
+  supply:sea.skiathos,
   al:['영어 위키백과 〈1541년 알제 원정〉','https://en.wikipedia.org/wiki/Algiers_expedition_(1541)'],
   ville:['영어 위키백과 〈니스 포위전〉','https://en.wikipedia.org/wiki/Siege_of_Nice'],
   pon:['영어 위키백과 〈1552년 폰차 해전〉','https://en.wikipedia.org/wiki/Battle_of_Ponza_(1552)'],

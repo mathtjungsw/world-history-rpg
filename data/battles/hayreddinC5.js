@@ -272,8 +272,8 @@ export const fields = {
       ['kwaeseon',9,8],['kwaeseon',5,7],['nuseon',6,2],['kwaeseon',11,3],
     ],{sea:true,win:'nuseon-1 nuseon-2'}),
 
-  lucida: battle('산타 루치다의 언덕',sources.tunis,
-    '칼라브리아의 산타 루치다 성채도 하이렛딘의 공격을 받았다.',
+  lucida: battle('산루치도의 언덕',sources.tunis,
+    '하이렛딘의 함대가 칼라브리아 연안을 따라 산루치도 성채로 향했다.',
     '언덕의 바람이 불씨를 우리 쪽으로 날린다. 포수가 화약통을 젖은 천으로 쌌다.',
     '내가 두 성문 가운데 한 곳에 닿아야 한다. 연기가 걷히기 전에 언덕을 올라라.',`
     mmmm..cc...mmm
@@ -525,7 +525,7 @@ export const fields = {
     ....sss....mmm`,'kaiser','레조',[
       ['watchHR',9,6,4],['nuseon',6,5],['kwaeseon',7,7],['nuseon',10,4],
       ['kwaeseon',6,3],['nuseon',8,4],['kwaeseon',11,3],['nuseon',12,6],['kwaeseon',8,8],
-    ],{sea:true}),
+    ],{sea:true,spots:[[1,4],[1,6],[3,2],[2,7],[0,5]]}),
 
   nice: battle('니스의 바닷가 성벽',sources.nice,
     '프랑스군과 오스만 함대가 사보이의 니스를 공격했다. 바다에서 성벽을 향해 포탄이 날았다.',
