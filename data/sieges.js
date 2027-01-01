@@ -4,7 +4,18 @@
 const valenciaGates = {version:1,walls:[4,30,43,44,45,46,48,49,50,51],
   passages:[{name:'서문',cells:[[4,1]]},{name:'남문',cells:[[8,3]]}]};
 
+// 두 문 사이 성벽이 무너져 카스텔누오보 마지막 공세에 길이 하나 더 열린다.
+const barbaryGates = {version:1,walls:[42,43,44,45,47,48,49,50,52,53,54,55],
+  passages:[{name:'서문',cells:[[4,3]]},{name:'동문',cells:[[9,3]]}]};
+
 export const sieges = {
+  'hayreddinC5/penon': barbaryGates,
+  'hayreddinC5/lucida': barbaryGates,
+  'hayreddinC5/skiathos': barbaryGates,
+  'hayreddinC5/upper': barbaryGates,
+  'hayreddinC5/breach': {version:1,walls:barbaryGates.walls.filter(i=>i!==49),
+    passages:[...barbaryGates.passages,{name:'돌파구',cells:[[7,3]]}]},
+  'hayreddinC5/citadel': barbaryGates,
   'elcid/zamora': {version:1,walls:[39,40,41,42,44,45,46,48,49,50,51],passages:[{name:'서문',cells:[[4,3]]},{name:'동문',cells:[[8,3]]}]},
   'elcid/escarp': {version:1,walls:[39,40,41,42,44,45,46,47,49,50,51],passages:[{name:'서문',cells:[[4,3]]},{name:'동문',cells:[[9,3]]}]},
   'elcid/morella': {version:1,walls:[39,40,41,42,43,45,46,48,49,50,51],passages:[{name:'서문',cells:[[5,3]]},{name:'동문',cells:[[8,3]]}]},

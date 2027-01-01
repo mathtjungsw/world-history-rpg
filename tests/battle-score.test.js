@@ -48,7 +48,7 @@ test('같은 지도 지역에서도 시대와 활동 무대에 따라 곡을 구
     steppe:['genghis','subutai','batu','kultegin'],
     indus:['akbar','chandragupta'],
     monsoon:['tranhungdao','leloi','bayinnaung'],
-    oasis:['saladin','suleiman','mumin','yaqub'],
+    oasis:['saladin','suleiman','mumin','yaqub','hayreddinC5'],
     bronze:['caesar','eupator','seleukos'],
     keep:['jeanne','basilII','afonso','elcid'],
     march:['napoleon','nelson','washington','bolivar'],

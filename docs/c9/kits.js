@@ -223,6 +223,7 @@ mumin p r b8782c
 yaqub p r bd623c
 yanggyu b b 23544b
 elcid p r 921e1e
+hayreddinC5 s - 194965
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

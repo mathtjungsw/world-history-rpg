@@ -1,3 +1,4 @@
+import { sources as seaSources } from '../history/hayreddin-sources.js';
 import { hr } from '../history/elcid-sources.js';
 
 // 전투 추가나 승패 변경 없이 기존 턴 사이에 끼워 넣는 전술 사건이다.
@@ -23,6 +24,42 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'hayreddinC5/board': [{
+    turn:2,title:'선미에 걸린 갈고리',source:seaSources.early,
+    detail:'나폴리 보병 두 부대가 이번 턴에 혼란에 빠져요. 세 번째 배의 승선 공격을 혼란으로 표현했어요.',
+    effects:[{type:'confuse',units:['infantry-1','infantry-2']}],
+    talk:[
+      reading('해설',seaSources.early,'형제가 양쪽 옆구리에 배를 댔다. 하산 알리의 배가 뒤에서 뱃전에 달라붙었다.'),
+      line('hayreddinC5','저들이 고개를 돌린다. 칼은 칼집에 두고 두 손으로 올라가라!'),
+    ],
+  }],
+  'hayreddinC5/corfu': [{
+    turn:2,title:'성벽의 섬광',source:seaSources.islands,
+    detail:'포격으로 하이렛딘이 최대 병력의 10%를 잃어요. 이 피해로 퇴각하지는 않아요. 피해 대상과 비율은 게임 설정이에요.',
+    effects:[{type:'hurt',unit:'hayreddinC5',rate:0.1}],
+    talk:[
+      reading('해설',seaSources.islands,'해안에 접근한 함선들이 베네치아 수비대의 포화에 노출됐다.'),
+      line('hayreddinC5','부러진 노부터 빼라. 잘못하면 옆 배까지 멈춘다!'),
+    ],
+  }],
+  'hayreddinC5/carrack': [{
+    turn:2,title:'돛에서 빠진 바람',source:seaSources.islands,
+    detail:'동맹 포격선 두 척이 한 턴 혼란에 빠져요. 무풍의 영향을 혼란으로 옮겼어요. 콘둘미에로의 큰 배는 계속 포를 쏴요.',
+    effects:[{type:'confuse',units:['nuseon-1','nuseon-2']}],
+    talk:[
+      reading('해설',seaSources.islands,'바람이 잦아들자 범선들은 갤리선처럼 방향을 바꿀 수 없었다. 그래도 큰 범선의 포는 살아 있었다.'),
+      line('hayreddinC5','돛 끝을 보아라. 저게 한 번 펄럭이기 전에 돌아 나가야 한다.'),
+    ],
+  }],
+  'hayreddinC5/battery': [{
+    turn:2,title:'성 밖으로 나온 창끝',source:seaSources.castel,
+    detail:'진지 앞 창병 두 부대가 경계를 풀고 전진해요. 야영지 급습을 두 부대의 돌격으로 각색했어요.',
+    effects:[{type:'order',units:['spear-1','spear-2'],ai:'advance'}],
+    talk:[
+      reading('해설',seaSources.castel,'카스텔누오보 수비대가 성문을 벗어나 포위군의 야영지를 덮쳤다.'),
+      line('hayreddinC5','포구가 성만 보고 있다. 밧줄을 풀어 돌려라!'),
+    ],
+  }],
   'elcid/tevar': [{
     turn:2,title:'솔숲 뒤의 매복',source:hr('359~360'),
     detail:'야영지 뒤 산을 넘은 보병·창병·궁병 한 부대씩이 수비를 풀고 전진해요. 세 부대와 움직이는 시점은 각색했어요.',

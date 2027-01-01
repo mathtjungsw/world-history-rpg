@@ -219,6 +219,7 @@ import { steps as eupatorSteps } from './scenario-eupator.js';
 import { steps as muminSteps } from './scenario-mumin.js';
 import { steps as yaqubSteps } from './scenario-yaqub.js';
 import { steps as elcidSteps } from './scenario-elcid.js';
+import { steps as hayreddinSteps } from './scenario-hayreddinC5.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1808,6 +1809,18 @@ export const chronicles = [
     note: '로드리고 디아스 데 비바르. 왕의 깃발을 들었다는 기사가 추방되어 사라고사에서 새 주군을 만난다. 발렌시아 성벽을 바라보며 싸운 뒤, 같은 문 안에서 적을 맞는다. 문을 열던 사람들은 그를 어떻게 기억했을까?',
     saveKey: 'yeoljeon-elcid',
     steps: elcidSteps,
+  },
+  {
+    id: 'hayreddinC5', name: '바르바로사 하이렛딘', short: '하이렛딘',
+    years: '1475?~1546년', life: [1475,1546],
+    home: { name: '알제', lon: 3.08722, lat: 36.7325 },
+    era: '16세기 지중해, 오스만 제국과 합스부르크가',
+    place: '레스보스와 알제에서 튀니스·프레베자·니스까지',
+    about: '지중해의 붉은 수염 · 알제의 해적에서 오스만 함대의 제독으로.',
+    side: 'corsair',
+    note: '형 오루치와 함께 바다로 나선 흐즈르. 한때 알제를 잃었던 그는 술탄의 함대를 이끌고 도리아를 만난다. 바람이 멎어도 달리는 갤리선 아래에서 누가 노를 젓고 있었을까?',
+    saveKey: 'yeoljeon-hayreddinC5',
+    steps: hayreddinSteps,
   },
 ];
 

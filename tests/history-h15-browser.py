@@ -1,4 +1,4 @@
-"""격리된 Chrome에서 여섯 사건의 관점, 인물 관계와 읽던 자리 복귀를 검사한다."""
+"""격리된 Chrome에서 일곱 사건의 관점, 인물 관계와 읽던 자리 복귀를 검사한다."""
 import os
 import json
 import subprocess
@@ -96,7 +96,7 @@ with ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('CHECK_PORT','8515')))
     capture('events')
     before=snapshot()
     page.locator('.view-hub').click()
-    expect(view.locator('[data-event]')).to_have_count(6)
+    expect(view.locator('[data-event]')).to_have_count(7)
     capture('index')
     for case in cases:
         entry=view.locator('[data-event="'+case['id']+'"]')
@@ -148,7 +148,7 @@ with ThreadingHTTPServer(('127.0.0.1', int(os.environ.get('CHECK_PORT','8515')))
     expect(query).to_have_value('워털루')
     expect(cards.first.locator('.event-map canvas')).to_be_visible()
     assert before==snapshot()
-    print('PASS 6 events, 17 biographies, locked chapters, search, small/mobile/landscape/desktop',flush=True)
+    print('PASS 7 events, 19 biographies, locked chapters, search, small/mobile/landscape/desktop',flush=True)
 
     page.evaluate("saves=>{ for(const [k,v] of Object.entries(saves))localStorage.setItem(k,JSON.stringify(v)) }",saves)
     page.reload()

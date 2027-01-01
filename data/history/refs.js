@@ -279,6 +279,12 @@ export const references = {
     "플루타르코스 『영웅전』의 술라·루쿨루스·폼페이우스·마리우스 — 맞은편 장군들의 전기",
     "https://www.gutenberg.org/ebooks/674"
   ],
+  "hayreddinC5": [
+    "레인풀·켈리 『바르바리의 해적들』",
+    "https://www.gutenberg.org/cache/epub/22169/pg22169.txt",
+    "커리 『지중해의 바다 늑대들』",
+    "https://www.gutenberg.org/cache/epub/13689/pg13689.txt"
+  ],
   "elcid": [
     "『로드리고의 역사』 팔케 레이의 스페인어 번역",
     "https://riubu.ubu.es/handle/10259.4/2179",

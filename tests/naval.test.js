@@ -55,7 +55,8 @@ test('본편과 재현의 실제 편성 · 승선 우선순위, 혼합 전장, �
       assert.ok(resumed && !resumed.units.some(navalOrder));
     }
   }
-  assert.deepEqual([main,replay,shore],[169,18,67]);
+  // 하이렛딘 편은 해상 13전, 크로토네·코르푸·니스·리파리에 육상 포대 7곳이다.
+  assert.deepEqual([main,replay,shore],[182,18,74]);
   assert.deepEqual([...fleet].sort(),['atake','frigate','gunboat','healer','kwaeseon','liner','nuseon',
     'panok','quinquereme','seki','strategist','trireme','turtle'].sort());
 });
