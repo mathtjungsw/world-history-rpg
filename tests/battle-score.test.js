@@ -74,6 +74,7 @@ test('한반도 수군, 육상전, 다른 문화권의 수상전을 구별한다
   for(const id of ['xiakou','wulin','raid']) assert.equal(track('ganning',id),'han');
   for (const id of ['mima','ueda','last']) assert.equal(track('masayuki',id),'japan');
   for (const id of ['cunaxa','centrites','coronea']) assert.equal(track('xenophon',id),'bronze');
+  for (const id of ['kosovo','nicopolis','ankara']) assert.equal(track('bayezidY',id),'oasis');
   assert.equal(track('caocao','chibi'), 'han');
   assert.equal(track('tranhungdao','bachDang'), 'monsoon');
   assert.equal(track('nelson','turksIsland'), 'march');

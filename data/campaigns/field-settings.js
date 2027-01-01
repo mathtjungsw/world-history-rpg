@@ -1,6 +1,20 @@
 // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  // 229편 · 바예지드 1세
+  'bayezidY/frenk':[65,1],
+  'bayezidY/kosovo':[86,1],
+  'bayezidY/treaty':[98,1],
+  'bayezidY/kastamonu':[98,1],
+  'bayezidY/walls':[86,1],
+  'bayezidY/rovine':[96,1],
+  'bayezidY/nicopolis':[82,1],
+  'bayezidY/akcay':[103,1],
+  'bayezidY/konya':[94,1],
+  'bayezidY/larende':[94,1],
+  'bayezidY/samsun':[110,1],
+  'bayezidY/malatya':[82,3],
+  'bayezidY/ankara':[106,1],
   // 228편 · 크세노폰
   'xenophon/cunaxa':[98,1],
   'xenophon/chase':[106,1],

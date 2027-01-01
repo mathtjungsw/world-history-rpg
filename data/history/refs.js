@@ -23,6 +23,14 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  "bayezidY": [
+    "브리태니커 · 바예지드 1세",
+    "https://www.britannica.com/biography/Bayezid-I",
+    "실트베르거 여행기 · 텔퍼 영역본 1~13장",
+    "https://www.gutenberg.org/cache/epub/52569/pg52569-images.html#Page_1",
+    "브리태니커 · 니코폴리스 전투",
+    "https://www.britannica.com/event/Battle-of-Nicopolis"
+  ],
   "xenophon": [
     "크세노폰 · 아나바시스",
     "https://www.gutenberg.org/cache/epub/1170/pg1170-images.html",

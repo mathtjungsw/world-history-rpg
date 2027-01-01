@@ -14,7 +14,7 @@ const campaigns = {
   jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
   charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
-  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', bayard:'frontier', cheok:'frontier', ganning:'frontier', masayuki:'frontier', xenophon:'frontier', suleiman:'frontier', belisarius:'frontier',
+  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', bayard:'frontier', cheok:'frontier', ganning:'frontier', masayuki:'frontier', xenophon:'frontier', bayezidY:'frontier', suleiman:'frontier', belisarius:'frontier',
   hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
   scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
@@ -265,6 +265,7 @@ function arm(book,step,u,group,own,hero) {
   }
   if(book==='scipio' && type==='horsearcher' && (/투창/.test(u.name)||officer==='dacamas'))return 'javelin';
   if(type==='horsearcher')return 'bow';
+  if(book==='bayezidY' && type==='cavalry')return 'lance';
   if(mounted.has(type)){
     if(group==='nile'||group==='mexico'||group==='andes'||group==='maya')return 'scout';
     if(group==='line'){
@@ -392,6 +393,7 @@ export function equipment(campaign,step,u,own){
     book==='ahmadshah' && u.officer===book ? '아흐마드 샤의 굽은 검' :
     book==='ottokar' && u.officer===book ? '오타카르의 기병창' :
     book==='eupator' && u.officer===book ? '미트리다테스의 긴 창' :
+    book==='bayezidY' && weapon==='lance' ? (u.officer==='stefanL'?'세르비아 갑옷 기병의 창':'기병의 긴 창') :
     book==='xenophon' && (own || u.side==='greek') && weapon==='spear' ? '중장보병의 창과 둥근 방패' :
     book==='xenophon' && weapon==='javelin' ? '경장병의 투창' :
     book==='masayuki' && u.officer===book && !u.afloat ? '마사유키의 지휘 부채' :

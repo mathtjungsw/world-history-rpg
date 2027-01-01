@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**229편 바예지드 1세 · 벼락이라 불린 술탄** · [이야기 20장과 전투 13곳](docs/bayezidY.md) · [왕자의 첫 박차](docs/bayezidY/frenk.png) · [니코폴리스의 반격](docs/bayezidY/report.png) · [티무르와 앙카라](docs/bayezidY/ankara1402.png)
+
 **228편 크세노폰 · 만인의 귀환** · [이야기 32장과 전투 23곳](docs/xenophon.md) · [왕자의 전갈](docs/xenophon/cunaxa.png) · [눈 위의 낙오자](docs/xenophon/cold.png) · [바다다!](docs/xenophon/sea.png)
 
 **227편 사나다 마사유키 · 도쿠가와를 두 번 막아낸 지략가** · [이야기 20장과 전투 11곳](docs/masayuki.md) · [문간의 키금](docs/masayuki/first.png) · [나가시노 철수](docs/masayuki/naga.png) · [우에다의 부자](docs/masayuki/ueda1600.png)
@@ -325,6 +327,7 @@
 | 226 | [감녕](docs/ganning.md) | 8 | 익주 → 하구 → 오림 → 이릉 → 환성 → 합비 → 소요진 → 유수구 |
 | 227 | [사나다 마사유키](docs/masayuki.md) | 11 | 미마세 → 미카타가하라 → 나가시노 → 시나노 → 우에다 → 마쓰이다 → 무사시 네 성 → 우에다 |
 | 228 | [크세노폰](docs/xenophon.md) | 23 | 쿠낙사 → 티그리스 → 카르두코이 → 아르메니아 → 흑해 → 트라키아 → 페르가몬 → 코로네이아 |
+| 229 | [바예지드 1세](docs/bayezidY.md) | 13 | 코소보 → 콘야 → 콘스탄티노폴리스 → 로비네 → 니코폴리스 → 악차이 → 앙카라 |
 
 ## 제72편 도쿠가와 이에야스
 

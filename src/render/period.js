@@ -67,6 +67,9 @@ const foeDress = {
   cheok:{jurchen:['aguda','scale','cone'],warlord:['cheok','scale','cone']},
   ganning:{warlord:['ganning','scale','cap'],shu:['liubei','scale','cap'],wei:['caocao','scale','cap'],wu:['zhouyu','scale','cap']},
   masayuki:{hojo:['masayuki','scale','brim'],tokugawa:['ieyasu','scale','brim'],oda:['nobunaga','scale','brim'],warlord:['shingen','scale','brim']},
+  bayezidY:{osman:['bayezidY','mail','wrap'],beylikBY:['timur','scale','cone'],palaiologos:['dusan','mail','cone'],
+    nemanjic:['dusan','mail','cone'],wallachia:['vladIII','quilt','cap'],hungary:['skanderbeg','plate','visor'],
+    mamluk:['baibars','mail','wrap'],timur:['timur','scale','cone']},
   xenophon:{greek:['alexander','bronze','crest'],sparta:['leonidas','bronze','crest'],persia:['cyrus','scale','wrap'],
     armenia:['cyrus','quilt','cap'],tribe:['cyrus','leather','cap']},
   bayard:{
