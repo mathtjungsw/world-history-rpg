@@ -83,6 +83,7 @@ vladIII fur moustache black 8c2437 fair 붉은 모자와 진주 장식
 pyrrhus wing short brown 3c667d fair 청동 투구와 푸른 망토
 mehmedII wrap short brown 952e39 fair 흰 터번과 진홍색 예복
 bayezidY wrap full copper a52d42 bronze 흰 터번과 붉은 모자에 푸른 보석
+koxinga board short black a13124 tan 검은 관의 녹색 옥과 붉은 갑옷, 두 폭의 돛을 단 깃발
 frederick cocked none white 203d69 fair 검은 군모와 회백색 옆머리
 nader fur full black ac3831 bronze 붉은 모자와 검은 수염
 edwardI crown short brown 9e3541 fair 금관과 붉은 겉옷

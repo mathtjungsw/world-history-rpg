@@ -1,6 +1,7 @@
 import { sources as masa } from '../history/masayuki-sources.js';
 import { sources as xe } from '../history/xenophon-sources.js';
 import { sources as byz } from '../history/bayezidY-sources.js';
+import { sources as kx } from '../history/koxinga-sources.js';
 import { sources as gan } from '../history/ganning-sources.js';
 import { sources as cheok } from '../history/cheok-sources.js';
 import { sources as bayard } from '../history/bayard-sources.js';
@@ -32,6 +33,42 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'koxinga/ridge': [{
+    turn:2,title:'고개 위의 신호',source:kx.y5,
+    detail:'적 기병 두 부대가 전진해요. 명령 시점과 인원은 게임 설정이에요.',
+    effects:[{type:'order',units:['cavalry-1','cavalry-2'],ai:'advance'}],
+    talk:[
+      reading('해설',kx.y5,'정성공은 샤오잉링의 세 길에 병력을 나누고 적이 함께 올라올 때를 기다렸다.'),
+      line('koxinga','왼쪽에서도 말발굽이 울린다. 북을 쳐라!'),
+    ],
+  }],
+  'koxinga/mud': [{
+    turn:2,title:'나무 아래로 날아든 탄환',source:kx.y7,
+    detail:'정성공의 병력이 10% 줄어요. 부상 시점과 수치는 게임 설정이에요.',
+    effects:[{type:'hurt',unit:'koxinga',rate:0.1}],
+    talk:[
+      reading('해설',kx.y7,'어우팅채 밖에서 포격 방법을 논의하던 정성공이 왼발에 탄환을 맞았다.'),
+      line('koxinga','장화는 그냥 잘라라. 다들 나무 밑에서 나와!'),
+    ],
+  }],
+  'koxinga/zhen': [{
+    turn:2,title:'빗물에 패인 말발굽',source:kx.qing,
+    detail:'적 기병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['cavalry-1','cavalry-2']}],
+    talk:[
+      reading('해설',kx.qing,'《청사고》는 큰비에 청군의 말이 진흙에 빠지고 정성공 쪽 군사들은 맨발로 달렸다고 전한다.'),
+      line('zhouKX','신발은 풀어 던져라. 돌아올 때 찾으면 된다!'),
+    ],
+  }],
+  'koxinga/xiamen': [{
+    turn:2,title:'선두를 덮치는 작은 배들',source:kx.y14,
+    detail:'적 경비선 두 척이 전진해요. 시점과 척수는 게임 설정이에요.',
+    effects:[{type:'order',units:['kwaeseon-1','kwaeseon-2'],ai:'advance'}],
+    talk:[
+      reading('해설',kx.y14,'함대가 닻을 올리지 못하는 동안 바람과 조류를 탄 청의 배들이 정성공 측 선두를 덮쳤다.'),
+      line('koxinga','저기 신호를 받아라! 앞선 배들이 옆구리를 내줬다.'),
+    ],
+  }],
   'bayezidY/rovine': [{
     turn:2,title:'버드나무 사이의 활',source:byz.rovine,
     detail:'적 궁병 두 부대가 전진해요. 시점과 부대 수는 게임 설정이에요.',

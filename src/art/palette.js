@@ -322,6 +322,9 @@ export const INK = {
   premysl: ramp('2c2006 5c440e 98741a c49e3a e2c97c f6ecc8'),
   nemanjic: ramp('2a1804 583808 b07c14 d8a63c f0cc7c fcf0d0'), // 스테판 두샨 편. 옛 바다 지도에 그려진 노란 깃발
   beylikBY: ramp('102334 134857 206c78 379e9d 7dd6ba bce9db'),
+  qingKX: ramp('152333 224561 27749a 4398bd 8dc8dd cce6e5'),
+  coastKX: ramp('142c24 234a37 30704f 569168 95bb80 cdd7ad'),
+  vocKX: ramp('36200d 743416 a65520 dc7a2a f5ad48 f8d78c'),
   raska: ramp('240c06 4c1c0e 80361c b05c34 d89c78 f6dece'),
   bosnia: ramp('08201a 124036 24705c 4c9c84 96cab6 def2ea'),
   palaiologos: ramp('180c30 301c5c 4e2e90 7a58b8 b4a0dc e8e0f6'),

@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**230편 정성공 · 바다 위의 마지막 명나라** · [이야기 29장과 전투 38곳](docs/koxinga.md) · [히라도의 나무패](docs/koxinga/choices.png) · [샤먼 해전](docs/koxinga/xiamen.png) · [젤란디아 요새](docs/koxinga/bastion.png)
+
 **229편 바예지드 1세 · 벼락이라 불린 술탄** · [이야기 20장과 전투 13곳](docs/bayezidY.md) · [왕자의 첫 박차](docs/bayezidY/frenk.png) · [니코폴리스의 반격](docs/bayezidY/report.png) · [티무르와 앙카라](docs/bayezidY/ankara1402.png)
 
 **228편 크세노폰 · 만인의 귀환** · [이야기 32장과 전투 23곳](docs/xenophon.md) · [왕자의 전갈](docs/xenophon/cunaxa.png) · [눈 위의 낙오자](docs/xenophon/cold.png) · [바다다!](docs/xenophon/sea.png)
@@ -328,6 +330,7 @@
 | 227 | [사나다 마사유키](docs/masayuki.md) | 11 | 미마세 → 미카타가하라 → 나가시노 → 시나노 → 우에다 → 마쓰이다 → 무사시 네 성 → 우에다 |
 | 228 | [크세노폰](docs/xenophon.md) | 23 | 쿠낙사 → 티그리스 → 카르두코이 → 아르메니아 → 흑해 → 트라키아 → 페르가몬 → 코로네이아 |
 | 229 | [바예지드 1세](docs/bayezidY.md) | 13 | 코소보 → 콘야 → 콘스탄티노폴리스 → 로비네 → 니코폴리스 → 악차이 → 앙카라 |
+| 230 | [정성공](docs/koxinga.md) | 38 | 하이청 → 취안저우 → 장둥교 → 하이먼 → 전장 → 난징 → 샤먼 → 츠칸 → 젤란디아 |
 
 ## 제72편 도쿠가와 이에야스
 

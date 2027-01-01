@@ -12,6 +12,7 @@ const actions = {
   masayuki:['runner','snow','sleeves','seal','numata','switches','dig','hostage','river','north','mud','part','clock'],
   xenophon:['wax','dream','square','lead','fold','north','guide','burial','ford','embers','beer','goats','sea','ship','allies','trial','fires','gates','terms','captives','wage','horse','hand','turn'],
   bayezidY:['bridle','wings','silk','vow','cross','river','letters','bread','horn','boy','three','fires','kin','boots','east','two','thirst','rope'],
+  koxinga:['split','school','surname','father','oath','new','grain','island','empty','tide','hunger','letter','dispatch','flags','storm','convoy','wait','anchor','cross','lead','shop','fields','terms'],
   hayreddinC5:['call','offer','winter','book'],
   elcid:['exile','contract','recall','missed','letter','truce','seal'],
   yanggyu:['wrapped','forged','gather','moveOut'],

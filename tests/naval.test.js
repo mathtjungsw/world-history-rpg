@@ -57,7 +57,8 @@ test('본편과 재현의 실제 편성 · 승선 우선순위, 혼합 전장, �
   }
   // 하이렛딘 편은 해상 13전, 크로토네·코르푸·니스·리파리에 육상 포대 7곳이다.
   // 감녕의 하구·오림은 모두 수전으로 2전 추가된다.
-  assert.deepEqual([main,replay,shore],[209,18,99]);
+  // 정성공 편은 해상 6전, 육지에 남은 포대와 현지 수비대가 8부대다.
+  assert.deepEqual([main,replay,shore],[215,18,107]);
   assert.deepEqual([...fleet].sort(),['atake','frigate','gunboat','healer','kwaeseon','liner','nuseon',
     'panok','quinquereme','seki','strategist','trireme','turtle'].sort());
 });

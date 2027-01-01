@@ -6491,3 +6491,33 @@ HEROES.bayezidY = {
   },
   flag:{ink:INK.osman,edge:INK.bronze,mark:['......##...','.....##....','....###....','...###.....','..#######..','....####...','....###....','...###.....','...##......','..##.......','..#........']},
 };
+
+// 정성공의 검은 관과 옥 장식, 명군의 붉은 옷. 깃발 무늬는 두 폭의 돛이다.
+function koxingaBust(p,team) {
+  const {bronze,iron,black,cream,leaf}=INK;
+  p.paint(curve([[5,76],[14,54],[36,44],[62,43],[74,60],[64,76]]),team,{detail:scales});
+  p.paint(limb(18,49,3,54,68,4),cream).paint(limb(60,47,3,32,75,4),bronze);
+  face(p);
+  beard(p,[[38,40],[50,44],[61,40],[55,55],[49,60],[44,55]],black);
+  p.paint(shape([[23,29],[22,14],[30,4],[55,4],[64,13],[65,26]]),black);
+  for(const x of [31,39,47,55])p.paint(limb(x,8,1,x+2,19,1),iron);
+  p.paint(limb(22,24,2,63,22,2),bronze);
+  p.paint(ellipse(50,23,5,5),bronze).paint(ellipse(50,22,3,3),leaf);
+}
+HEROES.koxinga = {
+  bust:koxingaBust,
+  draw(p,team) {
+    legs(p);
+    p.paint(shape([[27,47],[62,43],[72,80],[16,80]]),team);
+    p.place(.8,3,0);
+    koxingaBust(p,team);
+    p.place();
+    p.paint(limb(19,41,5,37,55,6),team).paint(limb(33,55,5,57,43,5),INK.iron);
+    p.paint(limb(51,47,1.6,66,22,1.8),INK.leather).paint(ellipse(66,21,3,3),INK.ginger);
+    for(const x of [47,72])p.paint(ellipse(x,76,11,11),INK.leather).paint(ellipse(x,76,5,5),INK.bronze);
+    p.paint(limb(33,68,10,90,55,8),INK.iron);
+    for(const x of [44,73,85])p.paint(limb(x,56-(x-44)*.22,2,x+4,76-(x-44)*.22,2),INK.bronze);
+    p.paint(ellipse(90,55,5,8),INK.black);
+  },
+  flag:{ink:INK.daming,edge:INK.bronze,mark:['.....#.....','....##.....','...###..#..','..####.##..','.#####.###.','.....#.....','###########','.#########.','..#######..','...........','...........']},
+};

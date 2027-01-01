@@ -2461,6 +2461,32 @@ export const skills={
    ]
   ]
  },
+ "koxinga": {
+  "effect": "wings",
+  "name": "해룡포격",
+  "line": "물살이 돈다. 저 돛 셋이 포개질 때 쏴라!",
+  "rule": "함선 사거리 내 적선 공격 · 인접 적선 최대 2척에 각각 30% 피해",
+  "ms": 980,
+  "impact": 0.6,
+  "ship": "panok",
+  "hits": [
+   [
+    0,
+    0,
+    1086
+   ],
+   [
+    0,
+    -1,
+    326
+   ],
+   [
+    1,
+    0,
+    326
+   ]
+  ]
+ },
  "frederick": {
   "effect": "formation",
   "name": "사선대형",

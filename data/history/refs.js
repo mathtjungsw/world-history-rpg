@@ -23,6 +23,14 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  "koxinga": [
+    "양영 《선왕실록》 · 종군 기록",
+    "https://zh.wikisource.org/wiki/先王實錄",
+    "《청사고》 권224 정성공전",
+    "https://zh.wikisource.org/wiki/清史稿/卷224#鄭成功",
+    "브리태니커 · 정성공",
+    "https://www.britannica.com/biography/Zheng-Chenggong"
+  ],
   "bayezidY": [
     "브리태니커 · 바예지드 1세",
     "https://www.britannica.com/biography/Bayezid-I",

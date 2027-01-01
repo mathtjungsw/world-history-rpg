@@ -461,6 +461,9 @@ export const SIDES = {
   // 스테판 두샨 편. 불가리아(asenid)는 칼로얀 편의 것을 함께 쓴다
   nemanjic: { name: '세르비아' }, // 네마니치 왕조
   beylikBY: { name: '아나톨리아 토후군' },
+  qingKX: { name: '청군' },
+  coastKX: { name: '연해 세력' },
+  vocKX: { name: '네덜란드 동인도회사' },
   raska: { name: '왕의 군대' }, // 두샨의 아버지 우로시 3세를 따르는 세르비아 군대
   bosnia: { name: '보스니아' },
   palaiologos: { name: '동로마' }, // 14세기의 동로마. 10~12세기의 동로마(romaioi)와는 차림이 다르다
