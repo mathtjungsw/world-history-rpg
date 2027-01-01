@@ -180,6 +180,9 @@ export function drawMap(ctx, camera, battle, view, pixelRatio = 1) {
   if (route?.index===0) {
     for (const goal of goals) if (goal.number===1 &&
       !battle.units.some(u=>u.troops && u.x===goal.x && u.y===goal.y)) {
+      // 예인할 범선에는 육상 구출용 사람 아이콘을 덧그리지 않는다.
+      if (route.kind==='rescue' && battle.units.some(u=>u.id===route.unit && u.afloat)
+        && battle.pickups.some(p=>!p.taken && p.x===goal.x && p.y===goal.y)) continue;
       routeIcon(ctx,route.kind,px(goal),py(goal),tile);
     }
   }

@@ -77,6 +77,7 @@ import { muminAftermath } from './group-mumin.js';
 import { yaqubAftermath } from './group-yaqub.js';
 import { elcidAftermath } from './group-elcid.js';
 import { hayreddinC5Aftermath } from './group-hayreddinC5.js';
+import { doriaC5Aftermath } from './group-doriaC5.js';
 import { yanggyuAftermath } from './group-yanggyu.js';
 
 // 본편 열전 ID/전투 단계 ID → 전투 직후의 창작 장면. 화자가 null이면 지문이다.
@@ -84,7 +85,7 @@ export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...murongkeAftermath, ...ghoridAftermath, ...sonnialiAftermath, ...svyatoslavAftermath, ...charlesboldAftermath, ...jagielloAftermath, ...askiaAftermath, ...jaumeAftermath, ...davitAftermath, ...aloomaAftermath, ...kaloyanAftermath, ...afonsoAftermath, ...ranjitAftermath, ...belaAftermath, ...dusanAftermath, ...ahmadshahAftermath, ...ottokarAftermath, ...eupatorAftermath, ...yaqubAftermath, ...yanggyuAftermath, ...elcidAftermath, ...hayreddinC5Aftermath, ...muminAftermath, ...group32Aftermath, ...twentyThirdAftermath, ...twentySecondAftermath, ...twentyFirstAftermath, ...twentiethAftermath, ...nineteenthAftermath, ...eighteenthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...murongkeAftermath, ...ghoridAftermath, ...sonnialiAftermath, ...svyatoslavAftermath, ...charlesboldAftermath, ...jagielloAftermath, ...askiaAftermath, ...jaumeAftermath, ...davitAftermath, ...aloomaAftermath, ...kaloyanAftermath, ...afonsoAftermath, ...ranjitAftermath, ...belaAftermath, ...dusanAftermath, ...ahmadshahAftermath, ...ottokarAftermath, ...eupatorAftermath, ...yaqubAftermath, ...yanggyuAftermath, ...elcidAftermath, ...hayreddinC5Aftermath, ...doriaC5Aftermath, ...muminAftermath, ...group32Aftermath, ...twentyThirdAftermath, ...twentySecondAftermath, ...twentyFirstAftermath, ...twentiethAftermath, ...nineteenthAftermath, ...eighteenthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
   ...twentyFourthAftermath,
   ...twentyFifthAftermath,
   ...twentySixthAftermath,
@@ -95,6 +96,42 @@ export const aftermath = {
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
 export const afterScenes = {
+  'doriaC5/rocca':'adGate',
+  'doriaC5/corsica':'adHill',
+  'doriaC5/ravine':'adHill',
+  'doriaC5/castelletto':'adGate',
+  'doriaC5/lantern':'adLantern',
+  'doriaC5/bizerte':'adChain',
+  'doriaC5/pianosa':'adTow',
+  'doriaC5/board':'adChain',
+  'doriaC5/port':'adLantern',
+  'doriaC5/marseille':'adPort',
+  'doriaC5/civita':'adFleet',
+  'doriaC5/channel':'adHill',
+  'doriaC5/liguria':'adPort',
+  'doriaC5/cherchell':'adFleet',
+  'doriaC5/signal':'adPort',
+  'doriaC5/coron':'adTow',
+  'doriaC5/ladder':'adGate',
+  'doriaC5/gulf':'adGate',
+  'doriaC5/shield':'adSail',
+  'doriaC5/tow':'adTow',
+  'doriaC5/goletta':'adFleet',
+  'doriaC5/provence':'adPort',
+  'doriaC5/supply':'adLedger',
+  'doriaC5/antipaxos':'adFleet',
+  'doriaC5/sound':'adHarbor',
+  'doriaC5/rescue':'adSail',
+  'doriaC5/preveza':'adNight',
+  'doriaC5/castel':'adHarbor',
+  'doriaC5/nice':'adFleet',
+  'doriaC5/ville':'adPort',
+  'doriaC5/breach':'adGate',
+  'doriaC5/sally':'adHill',
+  'doriaC5/mahdia':'adGate',
+  'doriaC5/djerba':'adHarbor',
+  'doriaC5/ponza':'adLedger',
+  'doriaC5/fiorenzo':'adHarbor',
   'hayreddinC5/naples':'hrNight',
   'hayreddinC5/board':'hrOar',
   'hayreddinC5/convoy':'hrFleet',

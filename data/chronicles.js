@@ -220,6 +220,7 @@ import { steps as muminSteps } from './scenario-mumin.js';
 import { steps as yaqubSteps } from './scenario-yaqub.js';
 import { steps as elcidSteps } from './scenario-elcid.js';
 import { steps as hayreddinSteps } from './scenario-hayreddinC5.js';
+import { steps as doriaSteps } from './scenario-doriaC5.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1821,6 +1822,18 @@ export const chronicles = [
     note: '형 오루치와 함께 바다로 나선 흐즈르. 한때 알제를 잃었던 그는 술탄의 함대를 이끌고 도리아를 만난다. 바람이 멎어도 달리는 갤리선 아래에서 누가 노를 젓고 있었을까?',
     saveKey: 'yeoljeon-hayreddinC5',
     steps: hayreddinSteps,
+  },
+  {
+    id: 'doriaC5', name: '안드레아 도리아', short: '도리아',
+    years: '1466~1560년', life: [1466,1560],
+    home: { name: '제노바', lon: 8.93389, lat: 44.40722 },
+    era: '15~16세기 이탈리아 전쟁과 지중해',
+    place: '코르시카와 제노바에서 코로니·프레베자·알제까지',
+    about: '제노바의 불멸의 제독 · 두 군주 사이에서 공화국의 길을 찾다.',
+    side: 'kaiser',
+    note: '자기 돈으로 갤리선 두 척을 지은 용병 대장. 프랑스의 깃발을 내리고 카를 5세와 계약한 도리아 앞에 하이렛딘이 나타난다. 바람이 끊긴 바다에서 구원을 청하는 돛을 보았다면, 돌아갈 것인가?',
+    saveKey: 'yeoljeon-doriaC5',
+    steps: doriaSteps,
   },
 ];
 

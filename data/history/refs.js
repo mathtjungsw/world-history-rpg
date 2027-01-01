@@ -279,6 +279,12 @@ export const references = {
     "플루타르코스 『영웅전』의 술라·루쿨루스·폼페이우스·마리우스 — 맞은편 장군들의 전기",
     "https://www.gutenberg.org/ebooks/674"
   ],
+  "doriaC5": [
+    "에도아르도 그렌디 〈안드레아 도리아〉 · 이탈리아 인물사전",
+    "https://www.treccani.it/enciclopedia/andrea-doria_(Dizionario-Biografico)/",
+    "커리 『지중해의 바다 늑대들』",
+    "https://www.gutenberg.org/cache/epub/13689/pg13689.txt"
+  ],
   "hayreddinC5": [
     "레인풀·켈리 『바르바리의 해적들』",
     "https://www.gutenberg.org/cache/epub/22169/pg22169.txt",

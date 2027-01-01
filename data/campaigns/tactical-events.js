@@ -1,3 +1,4 @@
+import { sources as doria } from '../history/doria-sources.js';
 import { sources as seaSources } from '../history/hayreddin-sources.js';
 import { hr } from '../history/elcid-sources.js';
 
@@ -24,6 +25,51 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'doriaC5/lantern': [{
+    turn:2,title:'등대 아래의 부상',source:doria.dbi,
+    detail:'도리아가 최대 병력의 10%를 잃어요. 이 피해로 퇴각하지는 않아요. 피해량과 발생 시점은 게임 설정이에요.',
+    effects:[{type:'hurt',unit:'doriaC5',rate:0.1}],
+    talk:[
+      reading('해설',doria.dbi,'등대 요새로 드는 보급을 끊으려던 도리아가 교전 중에 다쳤다.'),
+      line('doriaC5','붕대 끝을 여기 묶어 주게. 키는 내가 잡을 테니.'),
+    ],
+  }],
+  'doriaC5/board': [{
+    turn:2,title:'옆구리를 친 필리피노',source:doria.piano,
+    detail:'비제르테 보병 두 부대가 한 턴 혼란에 빠져요. 필리피노 선단의 합류를 표현했어요.',
+    effects:[{type:'confuse',units:['infantry-1','infantry-2']}],
+    talk:[
+      reading('해설',doria.piano,'기함이 밀리는 사이 뒤에 처졌던 필리피노의 배들이 접전 속으로 파고들었다.'),
+      line('doriaC5','저 노 끝의 흰 칠을 보아라. 우리 배다!'),
+    ],
+  }],
+  'doriaC5/tow': [{
+    turn:2,title:'되돌아온 갤리선',source:doria.relief,
+    detail:'오스만 포격선 두 척이 한 턴 혼란에 빠져요. 구원 포격을 받는 배와 시간은 게임 설정이에요.',
+    effects:[{type:'confuse',units:['nuseon-1','nuseon-2']}],
+    talk:[
+      reading('해설',doria.relief,'다른 범선을 항구에 들여보낸 도리아가 갤리선을 돌려 두 배를 둘러싼 적에게 포를 쏘았다.'),
+      line('doriaC5','안토니오가 건너갈 틈을 만들어라. 줄을 던질 때는 포를 멈춰야 한다.'),
+    ],
+  }],
+  'doriaC5/rescue': [{
+    turn:2,title:'범선이 연 포문',source:doria.islands,
+    detail:'오스만 포격선 두 척이 한 턴 혼란에 빠져요. 범선의 반격을 각색했어요. 도리아가 직접 구하러 가는 것은 게임의 가정이에요.',
+    effects:[{type:'confuse',units:['nuseon-1','nuseon-2']}],
+    talk:[
+      reading('해설',doria.islands,'바람이 멎은 바다에서 콘둘미에로의 베네치아 범선은 혼자서도 포격을 이어 갔다.'),
+      line('doriaC5','포연 뒤로 붙는다. 줄을 던질 준비를 해라!'),
+    ],
+  }],
+  'doriaC5/sally': [{
+    turn:2,title:'성문 밖의 창날',source:doria.dragut,
+    detail:'마흐디아 창병 두 부대가 전진해요. 성 안과 밖이 호응한 공격을 두 부대의 명령 변경으로 옮겼어요.',
+    effects:[{type:'order',units:['spear-1','spear-2'],ai:'advance'}],
+    talk:[
+      reading('해설',doria.dragut,'투르구트의 구원군이 접근하자 히사르도 성에서 나와 포위군을 쳤다.'),
+      line('doriaC5','정면만 쳐다보지 마라. 등에 방패를 맞대고 두 줄로 서라.'),
+    ],
+  }],
   'hayreddinC5/board': [{
     turn:2,title:'선미에 걸린 갈고리',source:seaSources.early,
     detail:'나폴리 보병 두 부대가 이번 턴에 혼란에 빠져요. 세 번째 배의 승선 공격을 혼란으로 표현했어요.',

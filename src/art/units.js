@@ -4,6 +4,7 @@ import { Pixels, flat, curve, ellipse, limb, shape } from './pixels.js';
 import { CLERKS, HEADGEAR, SENGOKU, TURBANS, clerk, friar, scholar } from './headgear.js';
 import { HEROES } from './heroes.js';
 import { SHIPS } from './ships.js';
+import { sail } from './doria-sail.js';
 import * as modern from './units-modern.js';
 import { camelSling } from './units-liyuanhao.js';
 import { RUSIC } from './units-svyatoslav.js';
@@ -729,6 +730,16 @@ export function drawFlag(side, wind=0) {
 
 // 부대가 아닌 사람과 짐승
 const PEOPLE = {
+  // 도리아가 접근해 예인할 배다. 코로니의 두 척은 활대가 얽혀 있다.
+  merchantAD(p) {
+    sail(p,31,4,0.7);
+    sail(p,0,30,0.76);
+  },
+  condHR(p) {
+    sail(p,4,11,1);
+    p.paint(shape([[56,14],[56,3],[87,3],[81,8],[87,14]]),INK.rome);
+    p.paint(ellipse(67,9,4,3),INK.bronze);
+  },
   // 양규가 직접 다가가 풀어 주는 주민. 양쪽을 묶은 줄과 흰 옷으로 구분한다.
   villagerYG(p) {
     for (const [x,y,size,ink] of [[61,33,0.8,INK.sand],[33,29,1,INK.cream]]) {

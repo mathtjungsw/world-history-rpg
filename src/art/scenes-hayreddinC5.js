@@ -1,4 +1,5 @@
 import { INK } from './palette.js';
+export { horizon, galley, quay, town };
 import { curve, ellipse, limb, shape } from './pixels.js';
 import { flat } from './terrain.js';
 import { person } from './people.js';

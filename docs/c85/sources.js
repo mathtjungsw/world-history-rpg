@@ -1,5 +1,6 @@
 export const sources={
  "cidhr": "https://riubu.ubu.es/server/api/core/bitstreams/b3a3e9c8-1877-4ffc-be3a-0b4605f18bea/content",
+ "genoa": "https://www.treccani.it/enciclopedia/andrea-doria_(Dizionario-Biografico)/",
  "hrgalley": "https://www.britannica.com/technology/galley-ship",
  "cidmail": "https://www.metmuseum.org/essays/arms-and-armor-in-medieval-europe",
  "gyu": "https://zh.wikisource.org/wiki/高麗史/卷九十四#楊規",
