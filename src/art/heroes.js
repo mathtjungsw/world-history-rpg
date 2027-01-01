@@ -6521,3 +6521,36 @@ HEROES.koxinga = {
   },
   flag:{ink:INK.daming,edge:INK.bronze,mark:['.....#.....','....##.....','...###..#..','..####.##..','.#####.###.','.....#.....','###########','.#########.','..#######..','...........','...........']},
 };
+
+// 아우렐리아누스. 은화의 방사관과 기병창, 도보와 기마에서 함께 쓰는 붉은 망토.
+function aurelianBust(p,team) {
+  const {bronze,iron,steel,cream}=INK;
+  p.paint(shape([[40,41],[15,45],[0,61],[15,58],[2,78],[34,74],[68,72],[64,48]]),team);
+  p.paint(curve([[26,73],[30,48],[47,44],[62,49],[67,72],[50,79]]),steel,{detail:scales});
+  p.paint(limb(26,50,5,55,60,3),team).paint(ellipse(32,52,5,5),bronze).paint(ellipse(32,52,2,2),cream);
+  face(p);
+  beard(p,[[34,36],[44,42],[55,43],[63,39],[61,47],[51,53],[40,48]],iron);
+  p.paint(curve([[25,29],[26,16],[40,10],[57,11],[66,22],[47,18],[33,28]]),iron);
+  for(let i=-3;i<=3;i++){
+    const x=44+6*i;
+    p.paint(shape([[x-4,21],[x+2.4*i,1+i*i],[x+4,21]]),bronze,{tone:1.2});
+  }
+  p.paint(limb(25,22,3,64,20,3),bronze,{tone:.8}).paint(ellipse(50,21,3,3),team);
+}
+HEROES.aurelian = {
+  bust:aurelianBust,
+  draw(p,team) {
+    horse(p,team,INK.snow,{mane:INK.steel,socks:INK.iron,cloth:team});
+    p.place(.73,6,1);
+    aurelianBust(p,team);
+    p.place();
+    p.paint(limb(37,48,5,50,66,4),INK.leather).paint(ellipse(53,68,6,3),INK.iron);
+    p.paint(limb(49,41,5,65,40,4),INK.steel,{detail:scales});
+    p.paint(limb(18,75,1.6,84,24,1.5),INK.leather);
+    p.paint(shape([[78,24],[94,15],[86,29],[81,28]]),INK.steel,{tone:.9});
+    p.paint(ellipse(64,40,4,4),INK.hide);
+    p.paint(ellipse(28,49,12,15),INK.bronze).paint(ellipse(28,49,10,13),team);
+    p.paint(ellipse(28,49,5,5),INK.bronze,{tone:1});
+  },
+  flag:{ink:INK.rome,edge:INK.bronze,mark:['.....#.....','.#...#...#.','..#.....#..','....###....','...#####...','##.#####.##','...#####...','....###....','..#.....#..','.#...#...#.','.....#.....']},
+};

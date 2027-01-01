@@ -67,6 +67,11 @@ const foeDress = {
   cheok:{jurchen:['aguda','scale','cone'],warlord:['cheok','scale','cone']},
   ganning:{warlord:['ganning','scale','cap'],shu:['liubei','scale','cap'],wei:['caocao','scale','cap'],wu:['zhouyu','scale','cap']},
   masayuki:{hojo:['masayuki','scale','brim'],tokugawa:['ieyasu','scale','brim'],oda:['nobunaga','scale','brim'],warlord:['shingen','scale','brim']},
+  aurelian:{
+    alemanAU:['theodoric','leather','band'],goth:['theodoric','mail','cone'],
+    vandal:['theodoric','leather','cap'],iuthAU:['theodoric','leather','cone'],
+    carpiAU:['theodoric','cloth','cap'],gallicAU:['trajan','mail','crest'],
+  },
   koxinga:{
     qingKX:['nurhaci','quilt','cone'],coastKX:['qijiguang','cloth','band'],
     vocKX:['gustav','coat','brim'],
@@ -151,6 +156,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='huoqubing' ? (side==='hunnu'?'weiqing':'huoqubing') :
     book==='qijiguang' ? (side==='mongol'?'genghis':'qijiguang') :
     book==='liuyu' ? ({tuoba:'tuobatao',yan:'murongke'}[side]??'liuyu') :
+    book==='aurelian' ? (side==='palmyra'?'shapur':'aurelian') :
     book==='shapur' ? (side==='rome'?'trajan':'shapur') :
     book==='yuefei' ? (side==='jin'?'aguda':'yuefei') :
     book==='timur' ? ({steppe:'genghis',jochi:'genghis',india:'babur',hospital:'richard'}[side]??'timur') :
@@ -253,6 +259,15 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   }
   // 샤푸르 1세 카메오의 비늘형 갑주. 궁기병과 투석병은 가볍게 입힌다.
   // https://www.iranicaonline.org/articles/armor/
+  // 조시모스 1권의 팔미라 중기병과 에메사의 팔레스타인 보병. 색과 투구는 구별을 위한 각색이다.
+  if(book==='aurelian'){
+    if(side==='palmyra'){
+      dress=r.type==='cavalry'?'scale':'cloth';
+      hat=r.type==='cavalry'?'cone':'wrap';
+    } else if(ally && (r.type==='archer'||r.type==='strategist'||weapon==='club')){
+      dress='cloth';hat='band';
+    }
+  }
   if(book==='shapur'){
     const heavy=r.type==='cavalry'||r.type==='spear';
     dress=heavy?(side==='rome'||side==='parthia'?'mail':'scale'):'cloth';

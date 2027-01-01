@@ -2487,6 +2487,32 @@ export const skills={
    ]
   ]
  },
+ "aurelian": {
+  "effect": "pincer",
+  "name": "황제의 역습",
+  "line": "나팔은 한 번이면 된다. 양 날개, 지금 돌아서라!",
+  "rule": "육상 인접 적 공격 · 공격 방향의 좌우 적에 각각 30% 피해",
+  "ms": 820,
+  "impact": 0.6,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    1228
+   ],
+   [
+    0,
+    1,
+    368
+   ],
+   [
+    0,
+    -1,
+    368
+   ]
+  ]
+ },
  "frederick": {
   "effect": "formation",
   "name": "사선대형",

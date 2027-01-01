@@ -229,6 +229,7 @@ import { steps as masayukiSteps } from './scenario-masayuki.js';
 import { steps as xenophonSteps } from './scenario-xenophon.js';
 import { steps as bayezidYSteps } from './scenario-bayezidY.js';
 import { steps as koxingaSteps } from './scenario-koxinga.js';
+import { steps as aurelianSteps } from './scenario-aurelian.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1938,6 +1939,18 @@ export const chronicles = [
     note: '황실의 성을 하사받아 국성야라 불렸다. 청에 귀순한 아버지와 갈라선 뒤, 배에 태울 사람과 남겨 둘 사람을 자기 손으로 골라야 했다.',
     saveKey: 'yeoljeon-koxinga',
     steps: koxingaSteps,
+  },
+  {
+    id: 'aurelian', name: '아우렐리아누스',
+    years: '약 215~275년', life: [215,275],
+    home: { name: '시르미움', lon: 19.61, lat: 44.98, region: 'mediterranean' },
+    era: '3세기 로마 제국',
+    place: '다뉴브와 이탈리아에서 팔미라와 갈리아까지',
+    about: '세계를 되찾은 황제 · 병사들의 이름을 부르던 기병장을 명단 한 장이 쓰러뜨린다.',
+    side: 'rome',
+    note: '병사들이 그를 황제로 세웠다. 동방과 서방을 다시 한데 묶었을 때, 기병장의 뿔나팔 소리를 기억하는 사람이 몇이나 남았을까.',
+    saveKey: 'yeoljeon-aurelian',
+    steps: aurelianSteps,
   },
 ];
 

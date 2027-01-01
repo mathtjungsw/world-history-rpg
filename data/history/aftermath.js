@@ -86,6 +86,7 @@ import { masayukiAftermath } from './group-masayuki.js';
 import { xenophonAftermath } from './group-xenophon.js';
 import { bayezidYAftermath } from './group-bayezidY.js';
 import { koxingaAftermath } from './group-koxinga.js';
+import { aurelianAftermath } from './group-aurelian.js';
 import { yanggyuAftermath } from './group-yanggyu.js';
 
 // 본편 열전 ID/전투 단계 ID → 전투 직후의 창작 장면. 화자가 null이면 지문이다.
@@ -93,7 +94,7 @@ export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...murongkeAftermath, ...ghoridAftermath, ...sonnialiAftermath, ...svyatoslavAftermath, ...charlesboldAftermath, ...jagielloAftermath, ...askiaAftermath, ...jaumeAftermath, ...davitAftermath, ...aloomaAftermath, ...kaloyanAftermath, ...afonsoAftermath, ...ranjitAftermath, ...belaAftermath, ...dusanAftermath, ...ahmadshahAftermath, ...ottokarAftermath, ...eupatorAftermath, ...yaqubAftermath, ...yanggyuAftermath, ...elcidAftermath, ...hayreddinC5Aftermath, ...doriaC5Aftermath, ...cordobaADAftermath, ...bayardAftermath, ...cheokAftermath, ...ganningAftermath, ...masayukiAftermath, ...xenophonAftermath, ...bayezidYAftermath, ...koxingaAftermath, ...muminAftermath, ...group32Aftermath, ...twentyThirdAftermath, ...twentySecondAftermath, ...twentyFirstAftermath, ...twentiethAftermath, ...nineteenthAftermath, ...eighteenthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...murongkeAftermath, ...ghoridAftermath, ...sonnialiAftermath, ...svyatoslavAftermath, ...charlesboldAftermath, ...jagielloAftermath, ...askiaAftermath, ...jaumeAftermath, ...davitAftermath, ...aloomaAftermath, ...kaloyanAftermath, ...afonsoAftermath, ...ranjitAftermath, ...belaAftermath, ...dusanAftermath, ...ahmadshahAftermath, ...ottokarAftermath, ...eupatorAftermath, ...yaqubAftermath, ...yanggyuAftermath, ...elcidAftermath, ...hayreddinC5Aftermath, ...doriaC5Aftermath, ...cordobaADAftermath, ...bayardAftermath, ...cheokAftermath, ...ganningAftermath, ...masayukiAftermath, ...xenophonAftermath, ...bayezidYAftermath, ...koxingaAftermath, ...aurelianAftermath, ...muminAftermath, ...group32Aftermath, ...twentyThirdAftermath, ...twentySecondAftermath, ...twentyFirstAftermath, ...twentiethAftermath, ...nineteenthAftermath, ...eighteenthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
   ...twentyFourthAftermath,
   ...twentyFifthAftermath,
   ...twentySixthAftermath,
@@ -189,6 +190,24 @@ export const afterScenes = {
   'koxinga/xiamen':'kxSails',
   'koxinga/chikan':'kxDock',
   'koxinga/zeelandia':'kxBastion',
+  'aurelian/lake':'auLake',
+  'aurelian/dober':'auRoad',
+  'aurelian/naissus':'auHill',
+  'aurelian/wagons':'auHill',
+  'aurelian/haemus':'auSnow',
+  'aurelian/summer':'auRoad',
+  'aurelian/pannonia':'auRiver',
+  'aurelian/placentia':'auHill',
+  'aurelian/fano':'auRiver',
+  'aurelian/pavia':'auRoad',
+  'aurelian/danube':'auRiver',
+  'aurelian/tyana':'auGate',
+  'aurelian/immae':'auEast',
+  'aurelian/daphne':'auHill',
+  'aurelian/emesa':'auEast',
+  'aurelian/palmyra':'auGate',
+  'aurelian/carpi':'auRiver',
+  'aurelian/chalons':'auRoad',
   'ganning/ba':'gnPass',
   'ganning/xiakou':'gnRiver',
   'ganning/wulin':'gnFire',

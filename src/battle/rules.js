@@ -464,6 +464,10 @@ export const SIDES = {
   qingKX: { name: '청군' },
   coastKX: { name: '연해 세력' },
   vocKX: { name: '네덜란드 동인도회사' },
+  alemanAU: { name: '알레만니' },
+  iuthAU: { name: '유퉁기' },
+  carpiAU: { name: '카르피' },
+  gallicAU: { name: '갈리아 제국' },
   raska: { name: '왕의 군대' }, // 두샨의 아버지 우로시 3세를 따르는 세르비아 군대
   bosnia: { name: '보스니아' },
   palaiologos: { name: '동로마' }, // 14세기의 동로마. 10~12세기의 동로마(romaioi)와는 차림이 다르다
