@@ -2,6 +2,7 @@ import { entry as charles } from './group37-charles5.js';
 import { sources as seaSources } from './hayreddin-sources.js';
 import { sources as cordoba } from './cordoba-sources.js';
 import { sources as bayard } from './bayard-sources.js';
+import { sources as bayezid } from './bayezidY-sources.js';
 
 // scenes 첫 항목은 대표 장면이다. 나머지는 같은 전투 또는 그 전장에서 바로 이어진 준비와 수습이다.
 const livy = ['리비우스 『로마사』 30권 33~36장','https://classicsincontext.org/read/livy-30/'];
@@ -9,6 +10,24 @@ const yuan = ['『원사』 권121 수부타이전','https://zh.wikisource.org/w
 const waterloo = ['영국 국립육군박물관 · 워털루 전투','https://www.nam.ac.uk/explore/battle-waterloo'];
 
 export const westViews = [
+  {
+    id:'ankara1402', title:'앙카라 전투', date:'1402년 7월',
+    question:'같은 기병이 말머리를 돌렸을 때 두 군주는 각각 무엇을 보았을까?',
+    context:'앙카라 북쪽 추부크 평원에서 두 군대가 만났다. 양쪽 대열 사이로 오스만군 앞에 서 있던 타타르인들이 움직였다.',
+    people:[
+      {
+        book:'timur', scenes:['ankaraField','kingAndKing'], role:'앙카라에서 상대를 기다린 원정군 지휘관',
+        text:'물길을 끼고 선 티무르의 눈앞에 상대의 대열이 벌어진다. 이틈에 상대 진영 안에서 누구를 자기편으로 끌어들일 수 있을까?',
+        source:bayezid.ank
+      },
+      {
+        book:'bayezidY', scenes:['ankara','rope'], role:'급히 돌아와 중앙을 지킨 오스만 술탄',
+        text:'내가 선두에 세운 기병의 등이 점점 멀어진다. 이제 양 날개와 언덕을 잇는 길은 누가 지킬까?',
+        source:bayezid.battle
+      },
+    ],
+    note:'브리태니커의 시기와 장소에 실트베르거 여행기 13장의 이탈과 포로 기록을 대조했다. 티무르 편의 바예지트가 이 술탄이다. 전투 뒤의 대화는 각색이다.'
+  },
   {
     id:'garigliano1503', title:'가릴리아노 전투', date:'1503년 12월 말',
     question:'도하에 성공한 쪽과 길이 막힌 쪽에는 다리 하나가 각각 어떤 의미였을까?',

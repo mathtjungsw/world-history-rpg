@@ -84,6 +84,7 @@ import { cheokAftermath } from './group-cheok.js';
 import { ganningAftermath } from './group-ganning.js';
 import { masayukiAftermath } from './group-masayuki.js';
 import { xenophonAftermath } from './group-xenophon.js';
+import { bayezidYAftermath } from './group-bayezidY.js';
 import { yanggyuAftermath } from './group-yanggyu.js';
 
 // 본편 열전 ID/전투 단계 ID → 전투 직후의 창작 장면. 화자가 null이면 지문이다.
@@ -91,7 +92,7 @@ export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...murongkeAftermath, ...ghoridAftermath, ...sonnialiAftermath, ...svyatoslavAftermath, ...charlesboldAftermath, ...jagielloAftermath, ...askiaAftermath, ...jaumeAftermath, ...davitAftermath, ...aloomaAftermath, ...kaloyanAftermath, ...afonsoAftermath, ...ranjitAftermath, ...belaAftermath, ...dusanAftermath, ...ahmadshahAftermath, ...ottokarAftermath, ...eupatorAftermath, ...yaqubAftermath, ...yanggyuAftermath, ...elcidAftermath, ...hayreddinC5Aftermath, ...doriaC5Aftermath, ...cordobaADAftermath, ...bayardAftermath, ...cheokAftermath, ...ganningAftermath, ...masayukiAftermath, ...xenophonAftermath, ...muminAftermath, ...group32Aftermath, ...twentyThirdAftermath, ...twentySecondAftermath, ...twentyFirstAftermath, ...twentiethAftermath, ...nineteenthAftermath, ...eighteenthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...murongkeAftermath, ...ghoridAftermath, ...sonnialiAftermath, ...svyatoslavAftermath, ...charlesboldAftermath, ...jagielloAftermath, ...askiaAftermath, ...jaumeAftermath, ...davitAftermath, ...aloomaAftermath, ...kaloyanAftermath, ...afonsoAftermath, ...ranjitAftermath, ...belaAftermath, ...dusanAftermath, ...ahmadshahAftermath, ...ottokarAftermath, ...eupatorAftermath, ...yaqubAftermath, ...yanggyuAftermath, ...elcidAftermath, ...hayreddinC5Aftermath, ...doriaC5Aftermath, ...cordobaADAftermath, ...bayardAftermath, ...cheokAftermath, ...ganningAftermath, ...masayukiAftermath, ...xenophonAftermath, ...bayezidYAftermath, ...muminAftermath, ...group32Aftermath, ...twentyThirdAftermath, ...twentySecondAftermath, ...twentyFirstAftermath, ...twentiethAftermath, ...nineteenthAftermath, ...eighteenthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
   ...twentyFourthAftermath,
   ...twentyFifthAftermath,
   ...twentySixthAftermath,
@@ -136,6 +137,19 @@ export const afterScenes = {
   'xenophon/thynoi':'xeFlame',
   'xenophon/tower':'xeTimber',
   'xenophon/coronea':'xeDust',
+  'bayezidY/frenk':'byPlain',
+  'bayezidY/kosovo':'byPlain',
+  'bayezidY/treaty':'byGate',
+  'bayezidY/kastamonu':'byWood',
+  'bayezidY/walls':'byStrait',
+  'bayezidY/rovine':'byWood',
+  'bayezidY/nicopolis':'byWater',
+  'bayezidY/akcay':'byPlain',
+  'bayezidY/konya':'byGate',
+  'bayezidY/larende':'byGate',
+  'bayezidY/samsun':'byStrait',
+  'bayezidY/malatya':'byGate',
+  'bayezidY/ankara':'byDry',
   'ganning/ba':'gnPass',
   'ganning/xiakou':'gnRiver',
   'ganning/wulin':'gnFire',

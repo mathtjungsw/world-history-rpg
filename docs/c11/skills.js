@@ -2440,6 +2440,27 @@ export const skills={
    ]
   ]
  },
+ "bayezidY": {
+  "effect": "rush",
+  "name": "뇌전돌격",
+  "line": "천둥이 들리기 전에, 두 번째 줄까지!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    1152
+   ],
+   [
+    1,
+    0,
+    576
+   ]
+  ]
+ },
  "frederick": {
   "effect": "formation",
   "name": "사선대형",

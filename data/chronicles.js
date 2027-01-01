@@ -227,6 +227,7 @@ import { steps as cheokSteps } from './scenario-cheok.js';
 import { steps as ganningSteps } from './scenario-ganning.js';
 import { steps as masayukiSteps } from './scenario-masayuki.js';
 import { steps as xenophonSteps } from './scenario-xenophon.js';
+import { steps as bayezidYSteps } from './scenario-bayezidY.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1912,6 +1913,18 @@ export const chronicles = [
     note: '벗의 초대를 받고 따라간 원정에서 고용주와 장군들을 잃었다. 어제까지 명령을 듣던 이들이 오늘은 그를 뽑아 맨 뒤를 맡겼다.',
     saveKey: 'yeoljeon-xenophon',
     steps: xenophonSteps,
+  },
+  {
+    id: 'bayezidY', name: '바예지드 1세', short: '바예지드',
+    years: '약 1360~1403년', life: [1360,1403],
+    home: { name: '부르사', lon: 29.06, lat: 40.19 },
+    era: '14세기 말, 오스만 제국',
+    place: '코소보에서 콘스탄티노폴리스와 니코폴리스를 거쳐 앙카라까지',
+    about: '벼락이라 불린 술탄 · 말 한 필만 갈아타면 어느 전장에도 제때 닿을 줄 알았다.',
+    side: 'osman',
+    note: '티무르 편의 바예지트와 같은 인물이다. 코소보에서 왕위에 올라 두 대륙을 달린 그의 곁에는 니코폴리스에서 포로가 된 소년이 있었다.',
+    saveKey: 'yeoljeon-bayezidY',
+    steps: bayezidYSteps,
   },
 ];
 

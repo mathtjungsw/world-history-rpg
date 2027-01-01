@@ -56,6 +56,7 @@ nobunaga hashiba ieyasu kenshin shingen sanadaN masayuki shimazu honda moriM mas
 ghazniM alpArslan|가즈니 · 셀주크|bow|mail|cone|276b73|islam|추정|활과 사슬갑옷, 원뿔형 투구를 조합했다.
 saladin baibars|아이유브 · 맘루크|sword|mail|wrap|18695d|islam|추정|사슬갑옷을 입은 검병이다. 개별 왕조의 투구와 방패 세부는 추정이다.
 suleiman mehmedII|오스만|sword|mail|wrap|973333|islam|유형|사슬과 보강판을 쓰던 군대 중 사슬갑옷 검병을 선택했다. 예니체리 총병과 구분했다.
+bayezidY|초기 오스만|spear|mail|wrap|a52d42|islam|추정|창과 사슬갑옷은 기마 지휘관의 시대 유형이다. 붉은 깃과 장식은 게임 연출이다.
 abumuslim khalid|호라산 · 아라비아|spear|cloth|wrap|403849|abbas persia|추정|봉기군의 나무 무기 기록도 있다. 여기서는 동이란의 방패 자료와 창을 조합한 추정 병사를 그렸다.
 chandragupta|마우리아|bow|linen|wrap|a95722|india|유형|고대 인도 보병의 긴 활을 참고했다. 활의 실제 길이는 화면에 맞춰 줄였다.
 bajirao shivaji|마라타|sword|cloth|wrap|da7324|india2 rocket|추정|서인도 기병의 검과 두건을 선택했다. 자료의 연대가 다르므로 복식의 색과 장식을 단정하지 않는다.

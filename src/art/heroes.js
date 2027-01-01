@@ -6461,3 +6461,33 @@ HEROES.xenophon = {
   },
   flag:{ink:INK.chu,edge:INK.cream,mark:['...........','...........','..##...##..','.#..#.#..#.','#....#....#','...........','..##...##..','.#..#.#..#.','#....#....#','...........','...........']},
 };
+
+// 바예지드의 붉은 모자와 흰 터번, 청록 장식은 티무르 편에 있는 초상과 맞춘다.
+function bayezidBust(p,team) {
+  const {bronze,snow,ginger,iron,water}=INK;
+  p.paint(curve([[33,43],[7,42],[1,60],[11,55],[2,73],[19,65],[14,80],[53,74],[71,76],[64,47]]),team);
+  p.paint(curve([[25,76],[28,52],[41,44],[58,45],[69,72],[50,78]]),iron,{detail:scales});
+  p.paint(limb(27,49,4,55,59,3),bronze).paint(ellipse(32,51,3,3),water);
+  face(p);
+  beard(p,[[36,38],[47,44],[61,41],[60,53],[50,57],[40,51]],ginger);
+  p.paint(curve([[22,29],[21,15],[41,1],[61,6],[66,21],[53,26]]),team);
+  p.paint(curve([[22,35],[13,30],[12,19],[21,11],[38,16],[64,11],[70,21],[62,26],[48,23],[33,26]]),snow);
+  p.paint(limb(21,30,5,57,15,4),snow,{tone:1});
+  p.paint(ellipse(55,16,5,6),bronze).paint(ellipse(56,15,3,4),water);
+}
+HEROES.bayezidY = {
+  bust:bayezidBust,
+  draw(p,team) {
+    horse(p,team,INK.black,{mane:INK.iron,socks:INK.cream,cloth:team});
+    p.place(.74,6,2);
+    bayezidBust(p,team);
+    p.place();
+    p.paint(limb(38,47,5,53,67,4),INK.leather).paint(ellipse(56,69,6,3),INK.iron);
+    p.paint(limb(50,41,5,64,38,4),INK.iron,{detail:scales});
+    p.paint(limb(39,77,1.7,79,10,1.5),INK.leather);
+    p.paint(shape([[75,12],[85,1],[82,15]]),INK.steel);
+    p.paint(shape([[78,13],[67,11],[53,14],[63,17],[51,24],[72,22]]),team);
+    p.paint(limb(69,14,1,62,21,1),INK.bronze).paint(ellipse(64,38,4,3),INK.hide);
+  },
+  flag:{ink:INK.osman,edge:INK.bronze,mark:['......##...','.....##....','....###....','...###.....','..#######..','....####...','....###....','...###.....','...##......','..##.......','..#........']},
+};

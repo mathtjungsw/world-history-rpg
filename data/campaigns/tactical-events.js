@@ -1,5 +1,6 @@
 import { sources as masa } from '../history/masayuki-sources.js';
 import { sources as xe } from '../history/xenophon-sources.js';
+import { sources as byz } from '../history/bayezidY-sources.js';
 import { sources as gan } from '../history/ganning-sources.js';
 import { sources as cheok } from '../history/cheok-sources.js';
 import { sources as bayard } from '../history/bayard-sources.js';
@@ -31,6 +32,42 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'bayezidY/rovine': [{
+    turn:2,title:'버드나무 사이의 활',source:byz.rovine,
+    detail:'적 궁병 두 부대가 전진해요. 시점과 부대 수는 게임 설정이에요.',
+    effects:[{type:'order',units:['archer-1','archer-2'],ai:'advance'}],
+    talk:[
+      reading('해설',byz.rovine,'왈라키아의 궁수들이 침입한 오스만군에 화살을 퍼부었다.'),
+      line('stefanL','화살에 등을 보이면 말이 먼저 쓰러집니다. 고삐를 짧게 잡으시오!'),
+    ],
+  }],
+  'bayezidY/nicopolis': [{
+    turn:2,title:'뒤처진 왕기',source:byz.prof,
+    detail:'적 기사대 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['cavalry-1','cavalry-2']}],
+    talk:[
+      reading('해설',byz.prof,'앞서 나간 프랑스 기사들이 헝가리군과 멀어지자 술탄의 예비대와 세르비아 병력이 그 틈을 노렸다.'),
+      line('bayezidY','기사들 뒤가 비었다. 지금 옆으로 들어가시오!'),
+    ],
+  }],
+  'bayezidY/akcay': [{
+    turn:2,title:'꺼진 불 너머에서',source:byz.karaman,
+    detail:'뒤를 돌아보는 적 창병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['spear-1','spear-2']}],
+    talk:[
+      reading('해설',byz.karaman,'실트베르거에 따르면 밤에 돌아간 부대가 동이 틀 무렵 정면의 아군과 함께 카라만군을 쳤다.'),
+      line('bayezidY','저쪽 북이 끊겼다. 길게 한 번, 우리 쪽 나팔을 불어라!'),
+    ],
+  }],
+  'bayezidY/ankara': [{
+    turn:2,title:'반대편으로 향한 고삐',source:byz.battle,
+    detail:'적 궁기병 두 부대가 전진해요. 이탈에 따른 압박을 표현한 게임 설정이에요.',
+    effects:[{type:'order',units:['horsearcher-1','horsearcher-2'],ai:'advance'}],
+    talk:[
+      reading('해설',byz.battle,'오스만군의 앞에 섰던 타타르인들이 티무르에게 넘어갔다고 실트베르거는 회고했다.'),
+      line('bayezidY','뒤따라 나가지 마라. 맨 앞줄이 어느 쪽을 보며 활을 당기는지 봐라!'),
+    ],
+  }],
   'xenophon/ravine': [{
     turn:2,title:'기병을 돌리는 나팔',source:xe.a34,
     detail:'적 기병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
