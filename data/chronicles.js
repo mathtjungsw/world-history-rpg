@@ -228,6 +228,7 @@ import { steps as ganningSteps } from './scenario-ganning.js';
 import { steps as masayukiSteps } from './scenario-masayuki.js';
 import { steps as xenophonSteps } from './scenario-xenophon.js';
 import { steps as bayezidYSteps } from './scenario-bayezidY.js';
+import { steps as koxingaSteps } from './scenario-koxinga.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1925,6 +1926,18 @@ export const chronicles = [
     note: '티무르 편의 바예지트와 같은 인물이다. 코소보에서 왕위에 올라 두 대륙을 달린 그의 곁에는 니코폴리스에서 포로가 된 소년이 있었다.',
     saveKey: 'yeoljeon-bayezidY',
     steps: bayezidYSteps,
+  },
+  {
+    id: 'koxinga', name: '정성공',
+    years: '1624~1662년', life: [1624,1662],
+    home: { name: '샤먼', lon: 118.08, lat: 24.48 },
+    era: '17세기, 남명과 청',
+    place: '푸젠 연안에서 장강을 거슬러 난징으로, 해협을 건너 타이완으로',
+    about: '바다 위의 마지막 명나라 · 히라도에서 배를 탄 아이가 수백 척을 이끈다.',
+    side: 'daming',
+    note: '황실의 성을 하사받아 국성야라 불렸다. 청에 귀순한 아버지와 갈라선 뒤, 배에 태울 사람과 남겨 둘 사람을 자기 손으로 골라야 했다.',
+    saveKey: 'yeoljeon-koxinga',
+    steps: koxingaSteps,
   },
 ];
 

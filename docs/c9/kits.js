@@ -94,6 +94,7 @@ vladIII s b 8c2437
 pyrrhus p b 3c667d
 mehmedII s b 952e39
 bayezidY p b a52d42
+koxinga a a a13124
 frederick s w 203d69
 nader s r ac3831
 edwardI p B 9e3541
