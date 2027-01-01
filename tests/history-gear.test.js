@@ -493,3 +493,18 @@ test('아우렐리아누스의 18전 · 양군과 합류 후보, 팔미라 중�
   assert.deepEqual(at('emesa','clubAU'),['club','cloth','band']);
   assert.deepEqual(at('chalons','tetricusAU'),['lance','mail','crest']);
 });
+
+test('고선지의 8전 · 막도와 기병창, 당군과 탈라스 연합군의 차림을 구분한다',()=>{
+  assert.deepEqual(checkGear(['goseonji'],[]),{battles:8,replays:0});
+  const at=(step,officer)=>{
+    const {unit:u,own,kit}=lineup('goseonji',step).find(o=>o.unit.officer===officer);
+    const p=clothing('goseonji',u.side,artFor(u),own,u.general,kit);
+    return [kit.weapon,p.dress,p.hat];
+  };
+  assert.deepEqual(at('lianyun','goseonji'),['lance','scale','cone']);
+  assert.deepEqual(at('lianyun','cliffGS'),['sword','mail','wrap']);
+  assert.deepEqual(at('lianyun','lisiye'),['sword','scale','cone']);
+  assert.deepEqual(at('talas','ziyadAm'),['sword','cloth','wrap']);
+  assert.deepEqual(at('talas','soldierCavalry'),['lance','coat','cap']);
+  assert.deepEqual(at('tong','vanguardGS'),['spear','scale','cone']);
+});

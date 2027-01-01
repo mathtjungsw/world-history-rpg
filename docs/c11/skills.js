@@ -2513,6 +2513,27 @@ export const skills={
    ]
   ]
  },
+ "goseonji": {
+  "effect": "rush",
+  "name": "설산돌파",
+  "line": "고갯마루까지 멈추지 마라. 뒤의 한 줄까지 꿰뚫는다!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    1250
+   ],
+   [
+    1,
+    0,
+    625
+   ]
+  ]
+ },
  "frederick": {
   "effect": "formation",
   "name": "사선대형",

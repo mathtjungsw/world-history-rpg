@@ -14,6 +14,7 @@ const actions = {
   bayezidY:['bridle','wings','silk','vow','cross','river','letters','bread','horn','boy','three','fires','kin','boots','east','two','thirst','rope'],
   koxinga:['split','school','surname','father','oath','new','grain','island','empty','tide','hunger','letter','dispatch','flags','storm','convoy','wait','anchor','cross','lead','shop','fields','terms'],
   aurelian:['roll','horse','south','plague','purple','grain','peace','mint','wall','dogs','mantle','double','clubs','water','boat','letters','races','ashes','rivals','victory','bread'],
+  goseonji:['well','silk','divide','invalid','slope','rope','cave','post','seat','seal','jade','captives','prince','staff','thanks','levy','west','echo'],
   hayreddinC5:['call','offer','winter','book'],
   elcid:['exile','contract','recall','missed','letter','truce','seal'],
   yanggyu:['wrapped','forged','gather','moveOut'],

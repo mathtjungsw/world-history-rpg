@@ -6554,3 +6554,36 @@ HEROES.aurelian = {
   },
   flag:{ink:INK.rome,edge:INK.bronze,mark:['.....#.....','.#...#...#.','..#.....#..','....###....','...#####...','##.#####.##','...#####...','....###....','..#.....#..','.#...#...#.','.....#.....']},
 };
+
+// 고선지. 푸른 술과 목도리, 흉갑의 두 원반, 파미르의 봉우리 두 개를 새긴 깃발.
+function goseonjiBust(p,team) {
+  const {bronze,iron,steel,water,snow}=INK;
+  p.paint(shape([[39,43],[15,41],[1,50],[19,52],[0,68],[32,65],[58,54]]),water);
+  p.paint(curve([[25,76],[30,48],[44,44],[64,48],[67,76]]),steel,{detail:scales});
+  for(const x of [39,58])p.paint(ellipse(x,62,8,9),bronze).paint(ellipse(x,62,6,7),steel,{tone:.9});
+  p.paint(limb(28,49,5,56,54,4),water).paint(ellipse(35,52,4,4),team);
+  face(p);
+  beard(p,[[38,38],[49,43],[60,41],[55,49],[47,51]]);
+  p.paint(curve([[25,30],[26,18],[43,9],[60,14],[67,24],[48,21],[33,30]]),steel,{detail:scales});
+  p.paint(limb(27,25,2,64,22,2),bronze);
+  p.paint(curve([[45,13],[37,1],[14,3],[5,14],[25,10],[41,18]]),water,{tone:.8});
+  p.paint(shape([[39,19],[46,7],[54,19],[48,27]]),bronze);
+  p.paint(ellipse(46,18,3,4),water).paint(ellipse(45,17,1,2),snow);
+  p.paint(limb(26,27,3,29,39,4),iron);
+}
+HEROES.goseonji = {
+  bust:goseonjiBust,
+  draw(p,team) {
+    horse(p,team,INK.silver,{mane:INK.iron,socks:INK.snow,cloth:INK.water});
+    p.place(.74,7,1);
+    goseonjiBust(p,team);
+    p.place();
+    p.paint(limb(36,49,5,49,65,4),INK.leather).paint(ellipse(51,67,6,3),INK.iron);
+    p.paint(limb(30,41,4,46,50,4),INK.steel,{detail:scales});
+    p.paint(limb(9,76,1.6,84,23,1.5),INK.leather);
+    p.paint(curve([[76,29],[61,29],[59,34],[68,32],[76,34]]),INK.water);
+    p.paint(shape([[78,24],[94,15],[85,29],[81,28]]),INK.snow);
+    p.paint(ellipse(47,49,4,4),INK.hide);
+  },
+  flag:{ink:INK.water,edge:INK.bronze,mark:['...........','...#.......','..###...#..','..#.#..###.','.#...#.#.#.','.#...##...#','#.....#...#','#.........#','###########','...........','...........']},
+};

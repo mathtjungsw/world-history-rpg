@@ -23,6 +23,14 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  "goseonji": [
+    "《구당서》 권104 고선지·봉상청전",
+    "https://zh.wikisource.org/wiki/舊唐書/卷104",
+    "《신당서》 권135 고선지·봉상청전",
+    "https://zh.wikisource.org/wiki/新唐書/卷135",
+    "《자치통감》 권216 서역과 탈라스",
+    "https://zh.wikisource.org/wiki/資治通鑑/卷216"
+  ],
   "aurelian": [
     "조시모스 《신역사》 1권",
     "https://www.tertullian.org/fathers/zosimus01_book1.htm",

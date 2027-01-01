@@ -12524,6 +12524,23 @@ export const officers = {
   haoKX: { name: '학상구', type: 'infantry', troops: 1150, attack: 92, defense: 95, intellect: 88, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   gunnerKX: { name: '회사 포대장', type: 'cannon', troops: 1090, attack: 98, defense: 83, intellect: 86, tactics: {}, growth: { troops: 45, attack: 4, defense: 2, intellect: 1 } },
 
+  // 고선지. 이사업과 지야드는 앞선 열전의 인물 자료를 공유한다.
+  goseonji: { name: '고선지', type: 'cavalry', troops: 1230, attack: 104, defense: 90, intellect: 95, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  fengGS: { name: '봉상청', type: 'strategist', troops: 1060, attack: 80, defense: 86, intellect: 104, tactics: { heal: 3 }, growth: { troops: 45, attack: 2, defense: 2, intellect: 4 } },
+  liuGS: { name: '유경', type: 'infantry', troops: 1190, attack: 95, defense: 95, intellect: 76, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  zhaoGS: { name: '조평', type: 'spear', troops: 1160, attack: 96, defense: 90, intellect: 80, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  jiangGS: { name: '강칠', type: 'archer', troops: 1090, attack: 100, defense: 78, intellect: 83, tactics: {}, growth: { troops: 45, attack: 4, defense: 2, intellect: 1 } },
+  lanGS: { name: '하람', type: 'strategist', troops: 1010, attack: 75, defense: 81, intellect: 98, tactics: { heal: 3 }, growth: { troops: 45, attack: 2, defense: 2, intellect: 4 } },
+  maGS: { name: '마온', type: 'cavalry', troops: 1140, attack: 98, defense: 88, intellect: 79, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  chenGS: { name: '진교', type: 'infantry', troops: 1210, attack: 91, defense: 98, intellect: 81, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  daxiGS: { name: '달해부 기병장', type: 'cavalry', troops: 1100, attack: 94, defense: 84, intellect: 76, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  cliffGS: { name: '연운보 수장', type: 'infantry', troops: 1220, attack: 94, defense: 98, intellect: 81, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  passGS: { name: '갈사국 수비장', type: 'spear', troops: 1180, attack: 95, defense: 94, intellect: 82, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  wallGS: { name: '석국 성문장', type: 'infantry', troops: 1190, attack: 96, defense: 93, intellect: 82, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  riderGS: { name: '돌기시 기장', type: 'cavalry', troops: 1190, attack: 99, defense: 88, intellect: 80, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  chaseGS: { name: '추격 기장', type: 'cavalry', troops: 1170, attack: 101, defense: 88, intellect: 84, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  vanguardGS: { name: '동관 선봉장', type: 'spear', troops: 1200, attack: 98, defense: 94, intellect: 82, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+
   // 아우렐리아누스 황제. 클로비스의 사절(aurelianCL)과 구분한다.
   aurelian: { name: '아우렐리아누스', type: 'cavalry', troops: 1190, attack: 102, defense: 94, intellect: 94, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
   varroAU: { name: '바로', type: 'infantry', troops: 1150, attack: 93, defense: 95, intellect: 79, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },

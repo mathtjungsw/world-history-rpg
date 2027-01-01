@@ -67,6 +67,11 @@ const foeDress = {
   cheok:{jurchen:['aguda','scale','cone'],warlord:['cheok','scale','cone']},
   ganning:{warlord:['ganning','scale','cap'],shu:['liubei','scale','cap'],wei:['caocao','scale','cap'],wu:['zhouyu','scale','cap']},
   masayuki:{hojo:['masayuki','scale','brim'],tokugawa:['ieyasu','scale','brim'],oda:['nobunaga','scale','brim'],warlord:['shingen','scale','brim']},
+  goseonji:{
+    steppe:['kultegin','coat','cap'],turgesh:['kultegin','coat','cap'],
+    sogd:['abumuslim','cloth','cap'],abbasid:['abumuslim','cloth','wrap'],
+    tubo:['guoziyi','mail','wrap'],dayan:['guoziyi','scale','cone'],
+  },
   aurelian:{
     alemanAU:['theodoric','leather','band'],goth:['theodoric','mail','cone'],
     vandal:['theodoric','leather','cap'],iuthAU:['theodoric','leather','cone'],
@@ -156,6 +161,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='huoqubing' ? (side==='hunnu'?'weiqing':'huoqubing') :
     book==='qijiguang' ? (side==='mongol'?'genghis':'qijiguang') :
     book==='liuyu' ? ({tuoba:'tuobatao',yan:'murongke'}[side]??'liuyu') :
+    book==='goseonji' ? 'goseonji' :
     book==='aurelian' ? (side==='palmyra'?'shapur':'aurelian') :
     book==='shapur' ? (side==='rome'?'trajan':'shapur') :
     book==='yuefei' ? (side==='jin'?'aguda':'yuefei') :
@@ -356,6 +362,15 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(!ally && book==='liubang' && kit?.chapter==='baideng'){dress='cloth';hat='cap';}
   if(!ally && book==='akbar' && kit?.chapter==='ep122Thanesar')dress='cloth';
   if(foe)[,dress,hat]=foe;
+  if(book==='goseonji'){
+    if(ally && (r.type==='archer'||r.type==='strategist')){
+      dress='cloth';hat='cap';
+    }
+    // 탈라스 후방의 두 기병대만 카를루크다. 당군과 다른 편으로 한데 묶어 전진 명령을 준다.
+    if(side==='abbasid' && r.type==='cavalry'){
+      dress='coat';hat='cap';
+    }
+  }
   const south = key==='shaka', native = ['mexico','maya','andes','mapuche'].includes(group)||['itzcoatl','pachacuti'].includes(key);
   if(group==='maya')hat='band';
   if(group==='regional'){dress='cloth';hat='wrap';}

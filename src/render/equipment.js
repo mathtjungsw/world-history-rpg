@@ -14,7 +14,7 @@ const campaigns = {
   jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
   charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
-  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', bayard:'frontier', cheok:'frontier', ganning:'frontier', masayuki:'frontier', xenophon:'frontier', bayezidY:'frontier', koxinga:'frontier', aurelian:'frontier', suleiman:'frontier', belisarius:'frontier',
+  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', bayard:'frontier', cheok:'frontier', ganning:'frontier', masayuki:'frontier', xenophon:'frontier', bayezidY:'frontier', koxinga:'frontier', aurelian:'frontier', goseonji:'frontier', suleiman:'frontier', belisarius:'frontier',
   hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
   scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
@@ -240,6 +240,11 @@ function arm(book,step,u,group,own,hero) {
   if(book==='suvorov'){
     if(type==='spear' && /낫병/.test(u.name))return 'scythe';
     if(type==='cavalry' && /창기병/.test(u.name))return 'lance';
+  }
+  if(book==='goseonji'){
+    if(type==='cavalry')return 'lance';
+    if(type==='infantry')return 'sword';
+    if(type==='horsearcher')return 'bow';
   }
   if(book==='aurelian'){
     if(officer==='clubAU')return 'club';
@@ -473,6 +478,9 @@ export function equipment(campaign,step,u,own){
     book==='baibars' && weapon==='catapult' ? '성벽에 돌을 던지는 투석기' :
     book==='baibars' && u.officer===book ? '바이바르스의 기마검' :
     book==='baibars' && weapon==='cross' ? '석궁과 짧은 화살' :
+    book==='goseonji' && u.officer==='lisiye' ? '이사업의 막도' :
+    book==='goseonji' && weapon==='lance' && u.side==='tang' ? '안서 기병의 창' :
+    book==='goseonji' && weapon==='lance' && u.side==='abbasid' ? '카를루크 기병의 창' :
     book==='aurelian' && weapon==='club' ? '팔레스타인 보병의 곤봉' :
     book==='aurelian' && weapon==='sling' ? '다프네 고지의 투석구' :
     book==='aurelian' && weapon==='lance' && u.side==='palmyra' ? '팔미라 중기병의 긴 창' :
