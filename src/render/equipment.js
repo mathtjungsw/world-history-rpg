@@ -14,7 +14,7 @@ const campaigns = {
   jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
   charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
-  eulji:'frontier', ganggamchan:'frontier', suleiman:'frontier', belisarius:'frontier',
+  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', suleiman:'frontier', belisarius:'frontier',
   hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
   scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
@@ -374,6 +374,7 @@ export function equipment(campaign,step,u,own){
     book==='ahmadshah' && u.officer===book ? '아흐마드 샤의 굽은 검' :
     book==='ottokar' && u.officer===book ? '오타카르의 기병창' :
     book==='eupator' && u.officer===book ? '미트리다테스의 긴 창' :
+    book==='yanggyu' && u.officer===book ? '양규의 활과 흰 깃 화살' :
     book==='yaqub' && u.officer===book ? '야쿠브의 기병창' :
     book==='mumin' && u.officer===book ? '압드 알무민의 긴 창' :
     book==='ahmadshah' && weapon==='musket' ? (u.type==='horsearcher'||u.officer==='khushalAH'?'말 위에서 쏘는 장총':'총병의 장총') :
@@ -508,7 +509,7 @@ export function equipment(campaign,step,u,own){
     book==='tranhungdao' && weapon==='cutter' ? '빠른 군선과 활' :
     book==='babur' && weapon==='fieldGun' && step==='panipat' ? '수레 뒤의 야전포' :
     book==='eulji' && u.side==='sui' && weapon==='bow' && u.type==='archer' ? '수나라 보병의 활' :
-    book==='ganggamchan' && u.side==='khitan' && u.type==='horsearcher' ? '거란 궁기병의 활' :
+    (book==='ganggamchan'||book==='yanggyu') && u.side==='khitan' && u.type==='horsearcher' ? '거란 궁기병의 활' :
     book==='bolivar' && weapon==='lance' ? '야네로의 기병창' :
     book==='suleiman' && weapon==='fieldGun' ? (['mohacsCharge','mohacsKing'].includes(step)?'야전포':'화포') :
     book==='suleiman' && weapon==='musket' ? '화승총' :

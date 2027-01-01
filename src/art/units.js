@@ -729,6 +729,19 @@ export function drawFlag(side, wind=0) {
 
 // 부대가 아닌 사람과 짐승
 const PEOPLE = {
+  // 양규가 직접 다가가 풀어 주는 주민. 양쪽을 묶은 줄과 흰 옷으로 구분한다.
+  villagerYG(p) {
+    for (const [x,y,size,ink] of [[61,33,0.8,INK.sand],[33,29,1,INK.cream]]) {
+      p.paint(curve([[x-10,y+12],[x+9,y+12],[x+21*size,79],[x+4,85],[x-21*size,81]]),ink,{tone:0.8});
+      p.paint(ellipse(x,y,14*size,16*size),INK.skin).paint(ellipse(x,y-10,14*size,8*size),INK.hair);
+      p.paint(ellipse(x-3,y-16,6*size,5*size),INK.hair);
+      for (const dx of [-5,4]) p.dot(INK.hair,0,x+dx,y+2,3,2);
+      p.paint(limb(x-9,y+19,4,x,y+31,4),ink).paint(limb(x+9,y+19,4,x,y+31,4),ink);
+      p.paint(ellipse(x,y+29,6,4),INK.skin);
+    }
+    p.paint(limb(26,63,2.6,68,67,2.6),INK.leather);
+    p.paint(ellipse(47,63,4,5),INK.leather,{tone:1});
+  },
   // 훗날의 혜제와 노원공주
   children(p) {
     const child = (x, y, size, ink) => {

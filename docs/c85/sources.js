@@ -1,4 +1,6 @@
 export const sources={
+ "gyu": "https://zh.wikisource.org/wiki/高麗史/卷九十四#楊規",
+ "liaoarms": "https://zh.wikisource.org/wiki/遼史/卷34",
  "saffar": "https://www.iranicaonline.org/articles/army-ii/",
  "khallikan": "https://archive.org/details/india.history.resource.53344",
  "zulu":"https://www.ulwaziprogramme.org/shaka/",

@@ -11,6 +11,12 @@ import { twentyNinthEvents } from './group29.js';
 import { twentyEighthEvents } from './group28.js';
 import { twentySeventhEvents } from './group27.js';
 const staging = {
+  yanggyu:{
+    wrapped:['adult','normal'],reply:['adult','normal'],heunghwa:['adult','resolve'],forged:['adult','resolve'],
+    gather:['adult','normal'],gwakju:['adult','resolve'],moveOut:['adult','smile'],column:['adult','resolve'],
+    murodae:['adult','resolve'],crossing:['adult','smile'],isu:['adult','resolve'],horse:['adult','normal'],
+    yeori:['adult','resolve'],escort:['adult','normal'],aejeon:['adult','resolve'],
+  },
   yaqub:{
     hammer:['young','smile'],mules:['young','normal'],amir:['young','resolve'],bost:['young','resolve'],
     tracks:['young','normal'],zunbil:['young','resolve'],share:['young','normal'],ammar:['young','resolve'],

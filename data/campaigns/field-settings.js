@@ -1,6 +1,13 @@
 // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  // 219편 · 흥화진부터 애전까지 패배 경험치 이월
+  'yanggyu/heunghwa':[147,1],
+  'yanggyu/gwakju':[147,1],
+  'yanggyu/murodae':[163,1],
+  'yanggyu/isu':[180,1],
+  'yanggyu/yeori':[171,1],
+  'yanggyu/aejeon':[147,1],
   // 218편 · 초빙 없이 패배 경험치를 이월한 추천 편성
   'yaqub/bost':[147,1],
   'yaqub/zunbil':[131,1],

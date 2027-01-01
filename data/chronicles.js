@@ -218,6 +218,7 @@ import { steps as ottokarSteps } from './scenario-ottokar.js';
 import { steps as eupatorSteps } from './scenario-eupator.js';
 import { steps as muminSteps } from './scenario-mumin.js';
 import { steps as yaqubSteps } from './scenario-yaqub.js';
+import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1782,6 +1783,18 @@ export const chronicles = [
     note: '구리장이 야쿠브가 시스탄의 군대를 이끌고 옛 상관과 맞선다. 구리를 두드리던 솜씨를 비웃는 적장이 있는가 하면, 어제까지 쫓던 적을 오늘은 부하로 받아들여야 한다. 이븐 할리칸의 인물전과 시스탄 지역사를 다룬 연구를 대조했다. 그릇에 새긴 표식과 장인들의 대화는 상상으로 그렸다.',
     saveKey: 'yeoljeon-yaqub',
     steps: yaqubSteps,
+  },
+  {
+    id: 'yanggyu', name: '양규',
+    years: '?~1011년', life: [970,1011],
+    home: { name: '흥화진(의주 일대)', lon: 124.53, lat: 40.20, region: 'korea' },
+    era: '11세기 고려, 제2차 고려·거란 전쟁',
+    place: '흥화진과 통주, 곽주에서 애전까지',
+    about: '마지막 화살 · 적진에서 사람을 데려오는 고려의 도순검사.',
+    side: 'goryeo',
+    note: '항복을 권하는 글이 화살 한 대에 싸여 성문에 닿았다. 이 글을 들고 온 사람들은 어떻게 해야 할까? 흥화진을 지킨 양규가 곽주에 밤중에 들어가고, 포로를 데리고 가는 거란군의 뒤를 쫓는다. 『고려사』와 『고려사절요』를 따라가며 사서에 이름이 남지 않은 사람들의 목소리를 상상했다.',
+    saveKey: 'yeoljeon-yanggyu',
+    steps: yanggyuSteps,
   },
 ];
 

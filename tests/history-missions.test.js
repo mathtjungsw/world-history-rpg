@@ -23,11 +23,18 @@ test('H13 · 조운과 프리드리히의 새 목표 3개를 포함한 모든 �
   for (const [key,d] of battles) {
     assert.doesNotMatch(d.goal,/동쪽 끝/,key);
     if (!d.route) continue;
-    assert.match(d.priorRoute.goal,/동쪽 끝/,key);
-    assert.doesNotMatch(JSON.stringify(d.turns),/동쪽|표식/,key);
+    // 새로 만든 구출 임무에는 동쪽 끝까지 가던 구판 지도가 없다.
+    if (key==='yanggyu/murodae'||key==='yanggyu/yeori') {
+      assert.ok(!d.priorRoute && d.route.kind==='rescue',key);
+      assert.deepEqual(d.route.stages[0].cells,d.pickups.map(({x,y})=>[x,y]),key);
+      assert.doesNotMatch(JSON.stringify(d.turns),/동쪽 끝|표식/,key);
+    } else {
+      assert.match(d.priorRoute.goal,/동쪽 끝/,key);
+      assert.doesNotMatch(JSON.stringify(d.turns),/동쪽|표식/,key);
+    }
     const state = createBattle(d,officers);
-    let start = [[1,4]];
     const hero = command(state);
+    let start = [[hero.x,hero.y]];
     assert.equal(hero.id,d.focus,key);
     for (const stage of d.route.stages) {
       for (const [x,y] of stage.cells) {
@@ -44,7 +51,7 @@ test('H13 · 조운과 프리드리히의 새 목표 3개를 포함한 모든 �
     total++;
     if (d.route.stages.length===2) pairs++;
   }
-  assert.deepEqual([total,kinds.size,pairs,holds],[247,13,53,12]);
+  assert.deepEqual([total,kinds.size,pairs,holds],[249,13,55,12]);
 });
 
 test('H13 · 장료가 돌아오는 곳에서 출발해도 구출 전 승리할 수 없고 이동 취소로는 구출되지 않는다',()=>{

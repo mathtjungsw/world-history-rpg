@@ -279,6 +279,12 @@ export const references = {
     "플루타르코스 『영웅전』의 술라·루쿨루스·폼페이우스·마리우스 — 맞은편 장군들의 전기",
     "https://www.gutenberg.org/ebooks/674"
   ],
+  "yanggyu": [
+    "『고려사』 권94 열전7 양규",
+    "https://zh.wikisource.org/wiki/高麗史/卷九十四#楊規",
+    "『고려사절요』 권3 현종 원년·2년",
+    "https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王"
+  ],
   "yaqub": [
     "이란 백과사전 〈야쿠브 이븐 알라이스〉",
     "https://www.iranicaonline.org/articles/yaqub-b-lay-b-moaddal/",
