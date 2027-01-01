@@ -730,6 +730,38 @@ export function drawFlag(side, wind=0) {
 
 // 부대가 아닌 사람과 짐승
 const PEOPLE = {
+  // 척준경이 구출하거나 호위하는 일행은 행동하는 부대와 구별한다.
+  pairCK(p) {
+    for(const [x,y,coat] of [[66,22,INK.goryeo],[29,30,INK.cream]]) {
+      p.paint(curve([[x-13,y+14],[x+13,y+14],[x+20,82],[x-17,82]]),coat,{tone:1});
+      p.paint(ellipse(x,y,14,16),INK.tan).paint(ellipse(x,y-11,15,7),INK.hair);
+      p.paint(limb(x-13,y-6,2.2,x+13,y-6,2.2),INK.goryeo);
+      for(const dx of [-5,5])p.dot(INK.hair,0,x+dx,y+2,3,2);
+      p.paint(limb(x-12,y+21,4,x,y+33,4),coat).paint(limb(x+12,y+21,4,x,y+33,4),coat);
+      p.paint(ellipse(x,y+32,7,5),INK.skin);
+    }
+    p.paint(limb(24,61,2,70,55,2),INK.leather);
+  },
+  commandCK(p) {
+    for(const [x,y,metal] of [[65,25,INK.iron],[30,32,INK.steel]]){
+      p.paint(limb(x,y+23,17,x,76,16),INK.goryeo);
+      p.paint(ellipse(x,y,14,16),INK.tan);
+      p.paint(ellipse(x,y-7,17,15),metal,{clip:(u,v)=>v<y-3});
+      p.paint(limb(x-17,y-3,2,x+17,y-3,2),INK.bronze).paint(ellipse(x,y-22,4,4),INK.rome);
+      for(const dx of [-5,5])p.dot(INK.hair,0,x+dx,y+2,3,2);
+      p.paint(shape([[x-9,y+8],[x,y+10],[x+9,y+8],[x+5,y+23],[x,y+26],[x-6,y+21]]),INK.hair);
+      p.paint(limb(x-13,y+31,3,x+11,y+39,3),INK.cream);
+    }
+  },
+  kingCK(p) {
+    p.paint(curve([[27,45],[65,45],[87,73],[70,86],[24,86],[9,72]]),INK.rome,{tone:0.8});
+    p.paint(limb(27,69,4,66,69,4),INK.bronze);
+    p.paint(ellipse(48,32,17,18),INK.skin);
+    p.paint(shape([[28,26],[33,6],[62,6],[68,26]]),INK.black);
+    p.paint(limb(10,19,2,85,19,2),INK.iron).paint(ellipse(48,18,4,4),INK.bronze);
+    for(const dx of [-6,6])p.dot(INK.hair,0,48+dx,33,4,2);
+    p.paint(limb(32,47,2,48,59,2),INK.cream).paint(limb(48,59,2,62,47,2),INK.cream);
+  },
   // 도리아가 접근해 예인할 배다. 코로니의 두 척은 활대가 얽혀 있다.
   merchantAD(p) {
     sail(p,31,4,0.7);

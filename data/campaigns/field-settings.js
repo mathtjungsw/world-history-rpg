@@ -1,6 +1,17 @@
 // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  // 225편 · 척준경
+  'cheok/jeongju':[98,1],
+  'cheok/stone':[131,1],
+  'cheok/gahan':[82,1],
+  'cheok/yeong':[90,1],
+  'cheok/road':[115,1],
+  'cheok/gilju':[106,1],
+  'cheok/hamyeong':[98,1],
+  'cheok/saji':[119,1],
+  'cheok/palace':[115,1],
+  'cheok/escort':[119,1],
   // 224편 · 피에르 드 바야르
   'bayard/fornovo':[73,1],
   'bayard/binasco':[115,1],

@@ -1,3 +1,4 @@
+import { sources as cheok } from '../history/cheok-sources.js';
 import { sources as bayard } from '../history/bayard-sources.js';
 import { sources as cordoba } from '../history/cordoba-sources.js';
 import { sources as doria } from '../history/doria-sources.js';
@@ -27,6 +28,33 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'cheok/jeongju': [{
+    turn:2,title:'백 기의 추격',source:cheok.life,
+    detail:'여진 기병 두 부대가 대기를 풀고 전진해요. 추격을 시작하는 시점과 부대 수는 게임 설정이에요.',
+    effects:[{type:'order',units:['cavalry-1','cavalry-2'],ai:'advance'}],
+    talk:[
+      reading('해설',cheok.life,'척준경전은 성으로 물러나려는 척준경을 여진 기병 백 명이 뒤쫓았다고 전한다.'),
+      line('junminCK','돌아오는 길은 제가 쏘아 열겠습니다. 말머리가 어디를 향하는지 봐 주십시오!'),
+    ],
+  }],
+  'cheok/gahan': [{
+    turn:2,title:'골짜기의 원군',source:cheok.gahan,
+    detail:'복병 중 보병 두 부대가 한 턴 혼란에 빠져요. 원군이 끼친 효과와 시간은 게임 설정이에요.',
+    effects:[{type:'confuse',units:['infantry-1','infantry-2']}],
+    talk:[
+      reading('해설',cheok.gahan,'최홍정과 이관진 등이 골짜기에서 군사를 이끌고 구하러 나왔다.'),
+      line('cheok','저쪽에서 우리 군사를 봤어. 적이 고개를 돌릴 때 저 사이를 벌려라!'),
+    ],
+  }],
+  'cheok/escort': [{
+    turn:2,title:'임금 곁의 외침',source:cheok.escort,
+    detail:'적 궁병 두 부대가 한 턴 혼란에 빠져요. 외침이 들린 범위와 시간은 게임에서 정했어요.',
+    effects:[{type:'confuse',units:['archer-1','archer-2']}],
+    talk:[
+      reading('해설',cheok.escort,'이자겸전에는 척준경이 칼을 뽑아 한 번 외치자 감히 움직이는 사람이 없었다고 한다.'),
+      line('cheok','누가 활을 들었느냐! 내 얼굴을 똑똑히 보아라!'),
+    ],
+  }],
   'bayard/fornovo': [{
     turn:2,title:'안장 없는 말',source:bayard.fornovo,
     detail:'바야르가 최대 병력의 10%를 잃어요. 잇달아 말을 잃고 대열이 흐트러진 정도는 게임에서 정했어요.',

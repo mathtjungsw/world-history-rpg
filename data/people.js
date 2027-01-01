@@ -955,6 +955,9 @@ export const people = {
     ...['sotomayorBY', 'canalBY', 'navarreBY'].map((id) => from(id, 'tercio')),
     ...['cantonBY'].map((id) => from(id, 'swiss')),
     ...['spurBY'].map((id) => from(id, 'england')),
+    ...['cheok', 'shieldCK', 'bowCK', 'spearCK', 'aidCK', 'riderCK', 'scoutCK', 'junminCK', 'gwanjinCK', 'jajiCK', 'hyangCK'].map((id) => from(id, 'goryeo')),
+    ...['chaseCK', 'rockCK', 'brushCK', 'plainCK', 'sahyeonCK', 'inletCK', 'fordCK', 'passCK'].map((id) => from(id, 'jurchen')),
+    ...['jakCK', 'arrowCK'].map((id) => from(id, 'warlord')),
     ...['ranuccioAD', 'captainAD'].map((id) => from(id, 'lily')),
     ...['aliAD', 'watchAD', 'hisarAD'].map((id) => from(id, 'corsair')),
     ...['fortAD', 'lutfiAD', 'celebiAD'].map((id) => from(id, 'osman')),
@@ -1530,6 +1533,8 @@ export const people = {
   // 강감찬 편의 이야기에만 나오는 사람
   courierYG: { name: '통주 농부', side: 'goryeo' },
   scribeYG: { name: '군록을 쓰는 서리', side: 'goryeo' },
+  junsinCK: { name: '척준신', side: 'goryeo' },
+  fatherCK: { name: '척위공', side: 'goryeo' },
   motherYG: { name: '곽주 어머니', side: 'goryeo' },
   printYG: { name: '무로대의 장인', side: 'goryeo' },
   hongYG: { name: '은율군군 홍씨', side: 'goryeo' },

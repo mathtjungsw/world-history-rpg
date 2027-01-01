@@ -1,4 +1,6 @@
 export const sources={
+ "ckstone": "https://zh.wikisource.org/wiki/高麗史/卷九十六",
+ "ckpalace": "https://zh.wikisource.org/wiki/高麗史/卷一百二十七",
  "baylife": "https://archive.org/details/latrsjoyeusepl00mailuoft",
  "granCapitan": "https://www.gutenberg.org/cache/epub/6967/pg6967.txt",
  "cidhr": "https://riubu.ubu.es/server/api/core/bitstreams/b3a3e9c8-1877-4ffc-be3a-0b4605f18bea/content",

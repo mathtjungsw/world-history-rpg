@@ -23,6 +23,14 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  "cheok": [
+    "『고려사』 권127 척준경전과 이자겸전",
+    "https://zh.wikisource.org/wiki/高麗史/卷一百二十七",
+    "『고려사』 권96 윤관전",
+    "https://zh.wikisource.org/wiki/高麗史/卷九十六",
+    "한국민족문화대백과사전 〈척준경〉",
+    "https://encykorea.aks.ac.kr/Article/E0055748"
+  ],
   "bayard": [
     "브리태니커 〈피에르 테라유 드 바야르〉",
     "https://www.britannica.com/biography/Pierre-Terrail-seigneur-de-Bayard",
