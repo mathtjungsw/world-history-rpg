@@ -30,6 +30,7 @@ const campaigns = {
   liyuanhao:'steppe', aguda:'steppe', xiuge:'steppe', nurhaci:'steppe', tuobatao:'steppe', murongke:'steppe',
   babur:'steppe', ghazniM:'indus', ghorid:'indus', ahmadshah:'indus',
   abumuslim:'oasis', nader:'oasis', alpArslan:'oasis', suleiman:'oasis', hayreddinC5:'oasis', mehmedII:'oasis',
+  doriaC5:'march',
   yusuf:'oasis', abdrahman:'oasis', mumin:'oasis', yaqub:'oasis',
   seleukos:'bronze', eupator:'bronze', vercingetorix:'bronze',
   washington:'march', bolivar:'march',

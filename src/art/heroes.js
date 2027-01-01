@@ -6142,6 +6142,41 @@ HEROES.hayreddinC5 = {
   flag:{ink:INK.sea,edge:INK.cream,mark:['....###....','....#.#....','....###....','.....#.....','..#######..','.....#.....','.#...#...#.','.##..#..##.','..#######..','....###....','.....#.....']},
 };
 
+// 제노바의 적십자기와 항해용 측심줄, 검은 모자와 흰 수염
+function doriaBust(p,team) {
+  p.paint(curve([[18,78],[21,55],[42,44],[61,45],[79,59],[80,78]]),team,{tone:0.2});
+  p.paint(shape([[24,53],[39,42],[48,67],[57,42],[72,51],[61,78],[35,78]]),INK.black);
+  p.paint(ellipse(48,34,18,21),INK.tan);
+  p.paint(curve([[31,27],[35,40],[47,47],[61,40],[66,26],[64,50],[57,61],[47,68],[33,54]]),INK.silver,{tone:1});
+  p.paint(limb(45,46,3,40,51,2),INK.snow).paint(limb(50,46,3,56,50,2),INK.snow);
+  p.line(INK.snow,3,46,54,48,63,1);
+  for(const x of [39,54]){
+    p.paint(limb(x-4,29,1.6,x+4,30,1),INK.snow);
+    p.paint(ellipse(x,34,2,1.5),INK.black);
+  }
+  p.paint(shape([[47,33],[44,42],[50,42]]),INK.umber);
+  p.paint(ellipse(46,16,24,11),INK.black).paint(limb(23,24,3,70,21,3),INK.black);
+  p.paint(ellipse(63,18,4,4),INK.bronze).paint(ellipse(63,18,2,2),INK.rome);
+}
+HEROES.doriaC5 = {
+  bust:doriaBust,
+  draw(p,team){
+    legs(p);
+    p.paint(limb(11,84,1.5,14,5,1.5),INK.leather);
+    p.paint(shape([[14,8],[42,7],[42,24],[14,25]]),INK.snow);
+    p.paint(limb(16,16,2,40,15,2),INK.rome).paint(limb(26,10,2,26,22,2),INK.rome);
+    p.paint(shape([[28,48],[66,47],[75,81],[21,81]]),team);
+    p.place(0.76,12,2);
+    doriaBust(p,team);
+    p.place();
+    p.paint(limb(27,61,2,67,61,2),INK.leather).paint(ellipse(46,61,4,4),INK.bronze);
+    p.paint(limb(31,44,5,17,55,4),team).paint(ellipse(14,54,4,4),INK.tan);
+    p.paint(limb(65,44,5,78,50,4),team).paint(ellipse(80,49,4,4),INK.tan);
+    p.paint(limb(81,48,1,83,77,1),INK.sand).paint(shape([[81,74],[85,74],[89,86],[77,86]]),INK.steel);
+  },
+  flag:{ink:INK.rome,edge:INK.snow,mark:['....###....','....###....','....###....','....###....','###########','###########','###########','....###....','....###....','....###....','....###....']},
+};
+
 // 엘 시드 · 기병창의 붉은 깃폭과 푸른 띠
 function elcidBust(p,team) {
   p.paint(curve([[27,52],[43,42],[63,44],[76,59],[72,78],[18,78]]),team,{tone:0.6});

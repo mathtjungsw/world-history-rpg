@@ -14,7 +14,7 @@ const campaigns = {
   jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
   charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
-  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', suleiman:'frontier', belisarius:'frontier',
+  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', suleiman:'frontier', belisarius:'frontier',
   hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
   scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
@@ -105,7 +105,7 @@ function tradition(book,step,unit,own) {
 function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
-    if(book==='bayinnaung'||book==='hayreddinC5')return type==='strategist'?'commandShip':type==='healer'?'aidShip':type==='nuseon'?'warship':'cutter';
+    if(book==='bayinnaung'||book==='hayreddinC5'||book==='doriaC5')return type==='strategist'?'commandShip':type==='healer'?'aidShip':type==='nuseon'?'warship':'cutter';
     if(book==='nelson')return type==='strategist'?'commandShip':type==='healer'?'aidShip':type;
     // 한수 범람 때 방덕은 작은 배를 탔다. 적의 선박 분류와 능력치는 저장 그대로 유지한다.
     // 『삼국지』 권18 방덕전 https://zh.wikisource.org/wiki/三國志/卷18
@@ -204,7 +204,7 @@ function arm(book,step,u,group,own,hero) {
   if(book==='krishnadevaraya' && type==='elephant')return 'elephant';
   // 기병인 두 주인공의 고유 도트에는 검이 있다. 일반 기병과 장창병은 그대로 구분한다.
   if((book==='krishnadevaraya'||book==='charles5') && officer===book)return 'sword';
-  if(book==='charles5' && type==='spear' && side!=='algiers' && side!=='corsair')return 'pike';
+  if((book==='charles5'||book==='doriaC5') && type==='spear' && side!=='algiers' && side!=='corsair' && side!=='osman')return 'pike';
   // 서하서사 권12의 발희. 저장된 포병의 능력은 그대로 두고 투석기로 그린다.
   // https://zh.wikisource.org/wiki/西夏書事/12
   if(book==='liyuanhao' && own && type==='cannon')return 'camelThrower';
@@ -436,6 +436,11 @@ export function equipment(campaign,step,u,own){
     book==='baibars' && weapon==='catapult' ? '성벽에 돌을 던지는 투석기' :
     book==='baibars' && u.officer===book ? '바이바르스의 기마검' :
     book==='baibars' && weapon==='cross' ? '석궁과 짧은 화살' :
+    book==='doriaC5' && weapon==='warship' ? (own?'제노바 갤리선·선수포':step==='supply' && u.name?.includes('수송선')?'물자를 실은 수송선':'갤리선·선수포') :
+    book==='doriaC5' && weapon==='cutter' ? '노를 젓는 경비선' :
+    book==='doriaC5' && weapon==='fieldGun' ? (u.ashore?'해안의 화약포':'수레에 실은 대포') :
+    book==='doriaC5' && weapon==='musket' ? '화승총' :
+    book==='doriaC5' && weapon==='pike' ? '보병 대열의 장창' :
     book==='hayreddinC5' && weapon==='warship' ? (own?(earlyFleet.has(step)?'하이렛딘 선단의 갤리선·선수포':'오스만 갤리선·선수포'):u.officer==='nefHR'?'나폴리 대형 범선':u.officer==='condHR'?'베네치아 대형 범선·함포':'적 포격선·함포') :
     book==='hayreddinC5' && weapon==='cutter' ? '노를 젓는 소형 군선' :
     book==='hayreddinC5' && u.officer===book ? '하이렛딘의 외날 곡도' :
@@ -550,11 +555,11 @@ export function equipment(campaign,step,u,own){
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   // 호표기 돌격과 랑가로스의 투창은 전용 병종이 정한 효과를 살린다.
   const effect=(book==='caocao'||book==='liubei'||book==='guanyu') && u.corps==='tiger' ? 'rush' :
-    ['krishnadevaraya','charles5','hayreddinC5','bayinnaung','gustav','sobieski','ismail','shershah','henriIV','charlesbold','jagiello','ranjit','ahmadshah'].includes(book) && weapon==='fieldGun' ? 'cannon' :
+    ['krishnadevaraya','charles5','hayreddinC5','doriaC5','bayinnaung','gustav','sobieski','ismail','shershah','henriIV','charlesbold','jagiello','ranjit','ahmadshah'].includes(book) && weapon==='fieldGun' ? 'cannon' :
     book==='guanyu' && u.officer==='guanyu' && weapon==='horse' ? 'slash' :
     book==='alexander' && u.corps==='javelin' ? 'thrust' : effects[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect,
-    ...(book==='hayreddinC5' && u.afloat && {
+    ...((book==='hayreddinC5'||book==='doriaC5') && u.afloat && {
       hull:['condHR','nefHR'].includes(u.officer)?'carrack':'galley',flagship:u.officer===book,
     }),
     ...(victory && {flagship:true}),

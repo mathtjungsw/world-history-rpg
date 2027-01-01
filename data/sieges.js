@@ -9,6 +9,10 @@ const barbaryGates = {version:1,walls:[42,43,44,45,47,48,49,50,52,53,54,55],
   passages:[{name:'서문',cells:[[4,3]]},{name:'동문',cells:[[9,3]]}]};
 
 export const sieges = {
+  'doriaC5/castelletto': barbaryGates,
+  'doriaC5/ladder': barbaryGates,
+  'doriaC5/breach': barbaryGates,
+  'doriaC5/mahdia': barbaryGates,
   'hayreddinC5/penon': barbaryGates,
   'hayreddinC5/lucida': barbaryGates,
   'hayreddinC5/skiathos': barbaryGates,

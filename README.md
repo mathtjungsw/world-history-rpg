@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**222편 안드레아 도리아 · 제노바의 불멸의 제독** · [이야기 25장과 전투 36곳](docs/doriaC5.md) · [첫 급료](docs/doriaC5/first.png) · [범선 구출](docs/doriaC5/linked.png) · [프레베자의 두 시선](docs/doriaC5/preveza.png)
+
 **221편 바르바로사 하이렛딘 · 지중해의 붉은 수염** · [이야기 20장과 전투 28곳](docs/hayreddinC5.md) · [한 쌍의 노](docs/hayreddinC5/first.png) · [갤리선](docs/hayreddinC5/naples.png) · [프레베자 해전](docs/hayreddinC5/flank.png)
 
 **220편 엘 시드 · 추방자의 깃발** · [이야기와 전투 26곳](docs/elcid.md) · [젊은 기사의 검](docs/elcid/first.png) · [발렌시아 봉쇄](docs/elcid/west.png) · [같은 성에서 출격](docs/elcid/cuarte.png)
@@ -302,6 +304,7 @@
 | 219 | [양규](docs/yanggyu.md) | 6 | 흥화진 → 곽주 → 무로대 → 이수와 석령 → 여리참 → 애전 |
 | 220 | [엘 시드](docs/elcid.md) | 26 | 그라우스 → 카브라 → 알메나르 → 테바르 → 발렌시아 → 쿠아르테 → 바이렌 → 무르비에드로 |
 | 221 | [바르바로사 하이렛딘](docs/hayreddinC5.md) | 28 | 나폴리선 → 지젤 → 알제 → 튀니스 → 프레베자 → 카스텔누오보 → 니스 → 리파리 |
+| 222 | [안드레아 도리아](docs/doriaC5.md) | 36 | 코르시카 → 제노바 → 코로니 → 골레타 → 프레베자 → 마흐디아 → 폰차 → 생플로랑 |
 
 ## 제72편 도쿠가와 이에야스
 

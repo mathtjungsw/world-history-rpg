@@ -64,6 +64,10 @@ const foeDress = {
   afonso:{leones:['richard','quilt','cone'],gharb:['abdrahman','quilt','wrap'],muwahhid:['yusuf','cloth','wrap']},
   ranjit:{misl:['shivaji','quilt','wrap'],nawab:['akbar','cotton','wrap'],pahari:['shershah','leather','band'],gorkha:['tipu','cloth','cap'],barakzai:['nader','linen','wrap']},
   bela:{asenid:['kaloyan','scale','cone'],halych:['jagiello','leather','cone'],mongol:['genghis','leather','cap'],babenberg:['richard','mail','visor'],premysl:['zizka','quilt','brim']},
+  doriaC5:{
+    tercio:['charles5','plate','brim'],lily:['charles5','cloth','cap'],
+    corsair:['suleiman','quilt','wrap'],osman:['suleiman','mail','wrap'],
+  },
   hayreddinC5:{
     tercio:['charles5','plate','brim'],kaiser:['charles5','cloth','brim'],
     algiers:['suleiman','quilt','wrap'],tunis:['suleiman','mail','wrap'],
@@ -94,7 +98,8 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   const egypt=group==='nile'||group==='kush';
   // 고정 소유 코드와 별개로 흑치상지의 지휘 대상은 시대에 따라 달라진다.
   const frontier=group==='frontier' && (ally
-    ? book==='hayreddinC5' ? 'suleiman' :
+    ? book==='doriaC5' ? 'charles5' :
+      book==='hayreddinC5' ? 'suleiman' :
       book==='elcid' ? 'richard' :
       book==='gyeonhwon' && side==='goryeo' ? 'wanggeon' :
       book==='guanyu' && ['gyBaimaRide','baimaYan','yanjinBlade'].includes(kit.chapter) ? 'caocao' :
