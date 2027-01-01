@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**233편 미힐 더 라위터르 · 북해의 방패** · [이야기 30장과 전투 32곳](docs/deruyter.md) · [밧줄 꼬는 바퀴](docs/deruyter/choices.png) · [호위대를 비켜 가는 돛](docs/deruyter/report.png) · [메드웨이 기습](docs/deruyter/medway.png)
+
 **232편 고선지 · 파미르를 넘은 장군** · [이야기 24장과 전투 8곳](docs/goseonji.md) · [아버지의 활](docs/goseonji/choices.png) · [연운보 도하](docs/goseonji/ford.png) · [탈라스의 협공](docs/goseonji/report.png)
 
 **231편 아우렐리아누스 · 세계를 되찾은 황제** · [이야기 27장과 전투 18곳](docs/aurelian.md) · [기병장의 점호](docs/aurelian/choices.png) · [임마이의 반격](docs/aurelian/report.png) · [제노비아](docs/aurelian/queen.png)
@@ -337,6 +339,7 @@
 | 230 | [정성공](docs/koxinga.md) | 38 | 하이청 → 취안저우 → 장둥교 → 하이먼 → 전장 → 난징 → 샤먼 → 츠칸 → 젤란디아 |
 | 231 | [아우렐리아누스](docs/aurelian.md) | 18 | 베나쿠스 → 나이수스 → 판노니아 → 플라켄티아 → 티아나 → 임마이 → 에메사 → 팔미라 → 샬롱 |
 | 232 | [고선지](docs/goseonji.md) | 8 | 달해부 → 연운보 → 갈사국 → 석국 → 돌기시 → 탈라스 → 섬주 → 동관 |
+| 233 | [미힐 더 라위터르](docs/deruyter.md) | 32 | 베르헌옵좀 → 플리머스 → 퓐섬 → 황금해안 → 메드웨이 → 솔베이 → 텍셀 → 아우구스타 |
 
 ## 제72편 도쿠가와 이에야스
 

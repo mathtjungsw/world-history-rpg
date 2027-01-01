@@ -97,6 +97,7 @@ bayezidY p b a52d42
 koxinga a a a13124
 aurelian p w a8322d
 goseonji p w 296791
+deruyter s - bd581e
 frederick s w 203d69
 nader s r ac3831
 edwardI p B 9e3541

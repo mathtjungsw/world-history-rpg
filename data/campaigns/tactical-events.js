@@ -1,3 +1,4 @@
+import { sources as dr } from '../history/deruyter-sources.js';
 import { sources as gs } from '../history/goseonji-sources.js';
 import { sources as masa } from '../history/masayuki-sources.js';
 import { sources as xe } from '../history/xenophon-sources.js';
@@ -35,6 +36,33 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'deruyter/plymouth': [{
+    turn:2,title:'호위대를 비켜 가는 돛',source:dr.plymouth,
+    detail:'적 프리깃 두 척이 전진해요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'order',units:['frigate-1','frigate-2'],ai:'advance'}],
+    talk:[
+      reading('해설',dr.plymouth,'에이스큐는 상선들을 먼저 가로채려고 호위대와의 접전을 피하려 했다.'),
+      line('deruyter','추격은 그만! 저 두 배가 어디로 가는지 봐라.'),
+    ],
+  }],
+  'deruyter/solebay': [{
+    turn:2,title:'정박지의 소동',source:dr.mahan,
+    detail:'적 전열함 두 척이 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['liner-1','liner-2']}],
+    talk:[
+      reading('해설',dr.mahan,'잉글랜드 함대는 닻을 내린 채 기습을 맞았다. 급히 닻줄을 잘라 출항한 배들도 있었다.'),
+      line('deruyter','밧줄 끝에 닻도 없이 내달리는군. 거리를 더 좁혀라!'),
+    ],
+  }],
+  'deruyter/second': [{
+    turn:2,title:'올라갔다 내려오는 붉은 기',source:dr.schoone,
+    detail:'적 프리깃 두 척이 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['frigate-1','frigate-2']}],
+    talk:[
+      reading('해설',dr.schoone,'루퍼트는 대열이 흐트러진 것을 보고 공격 신호로 올린 붉은 깃발을 거듭 내렸다.'),
+      line('deruyter','아직 누가 앞장설지 모르는 모양이다. 내가 먼저 가겠네!'),
+    ],
+  }],
   'goseonji/daxi': [{
     turn:2,title:'지친 말과 사람',source:gs.feng,
     detail:'달해부 기병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',

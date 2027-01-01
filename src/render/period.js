@@ -67,6 +67,11 @@ const foeDress = {
   cheok:{jurchen:['aguda','scale','cone'],warlord:['cheok','scale','cone']},
   ganning:{warlord:['ganning','scale','cap'],shu:['liubei','scale','cap'],wei:['caocao','scale','cap'],wu:['zhouyu','scale','cap']},
   masayuki:{hojo:['masayuki','scale','brim'],tokugawa:['ieyasu','scale','brim'],oda:['nobunaga','scale','brim'],warlord:['shingen','scale','brim']},
+  deruyter:{
+    spain:['charles5','coat','brim'],vasa:['gustav','coat','brim'],
+    england:['deruyter','coat','brim'],france:['deruyter','coat','brim'],
+    algiers:['suleiman','cloth','wrap'],
+  },
   goseonji:{
     steppe:['kultegin','coat','cap'],turgesh:['kultegin','coat','cap'],
     sogd:['abumuslim','cloth','cap'],abbasid:['abumuslim','cloth','wrap'],
@@ -161,6 +166,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='huoqubing' ? (side==='hunnu'?'weiqing':'huoqubing') :
     book==='qijiguang' ? (side==='mongol'?'genghis':'qijiguang') :
     book==='liuyu' ? ({tuoba:'tuobatao',yan:'murongke'}[side]??'liuyu') :
+    book==='deruyter' ? 'deruyter' :
     book==='goseonji' ? 'goseonji' :
     book==='aurelian' ? (side==='palmyra'?'shapur':'aurelian') :
     book==='shapur' ? (side==='rome'?'trajan':'shapur') :
@@ -1317,7 +1323,7 @@ export function periodFrame(r,p,d,a,i){
   if(p.weapon==='camelThrower')return camelThrower(p,d,a,i,m);
   if(p.weapon==='rocket')return vehicle(r,d,a,i,m);
   // 원래 선체의 갑판·노·덮개와 지원선 표시를 그대로 쓴다.
-  if(r.afloat && p.key==='nelson' && ['commandShip','aidShip'].includes(p.weapon)){
+  if(r.afloat && ['nelson','deruyter'].includes(p.key) && ['commandShip','aidShip'].includes(p.weapon)){
     return vehicle({type:'frigate',id:'sea-frigate',afloat:true,standard:p.weapon==='aidShip'?'#36845b':gold},d,a,i,m);
   }
   if(r.afloat && ['panok','turtle','atake','seki','commandShip','aidShip','quinquereme'].includes(p.weapon)){

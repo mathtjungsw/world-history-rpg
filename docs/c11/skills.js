@@ -2534,6 +2534,32 @@ export const skills={
    ]
   ]
  },
+ "deruyter": {
+  "effect": "wings",
+  "name": "일제포격",
+  "line": "첫 포가 울릴 때까지 기다려라. 지금이다, 한꺼번에 쏴라!",
+  "rule": "함선 사거리 내 적선 공격 · 인접 적선 최대 2척에 각각 30% 피해",
+  "ms": 980,
+  "impact": 0.6,
+  "ship": "liner",
+  "hits": [
+   [
+    0,
+    0,
+    1427
+   ],
+   [
+    0,
+    -1,
+    428
+   ],
+   [
+    1,
+    0,
+    428
+   ]
+  ]
+ },
  "frederick": {
   "effect": "formation",
   "name": "사선대형",

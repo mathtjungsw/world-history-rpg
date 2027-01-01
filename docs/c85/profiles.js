@@ -60,6 +60,7 @@ bayezidY|초기 오스만|spear|mail|wrap|a52d42|islam|추정|창과 사슬갑�
 koxinga|남명 수륙군|gun|scale|brim|a13124|kxShip kxSiege|추정|17세기 군선과 상륙군이 쓴 화기 중 화승총을 보병 표본으로 택했다. 철갑과 투구는 시대에 맞춰 각색했다.
 aurelian|3세기 로마 기병|rider|mail|crest|a8322d|auHorse auKit|추정|다뉴브 군단의 기병을 긴 창과 사슬 갑옷으로 나타냈다. 투구 장식과 망토 색은 게임 각색이다.
 goseonji|8세기 당의 안서군|rider|scale|cone|296791|gsTang gsLi|추정|당 무과의 기창과 활, 갑옷을 입은 기병상을 참고했다. 창을 주무기로 삼고 푸른 술과 설산 깃발을 더한 것은 각색이다.
+deruyter|17세기 네덜란드 공화국 해군|liner|coat|brim|bd581e|drBol drShip|유형|1666년 기함 더 제번 프로빈시언호와 볼의 1667년 제독 초상을 참고했다. 돛과 포문 수를 줄이고 육상에서는 총을 든 포수로 그렸다.
 abumuslim khalid|호라산 · 아라비아|spear|cloth|wrap|403849|abbas persia|추정|봉기군의 나무 무기 기록도 있다. 여기서는 동이란의 방패 자료와 창을 조합한 추정 병사를 그렸다.
 chandragupta|마우리아|bow|linen|wrap|a95722|india|유형|고대 인도 보병의 긴 활을 참고했다. 활의 실제 길이는 화면에 맞춰 줄였다.
 bajirao shivaji|마라타|sword|cloth|wrap|da7324|india2 rocket|추정|서인도 기병의 검과 두건을 선택했다. 자료의 연대가 다르므로 복식의 색과 장식을 단정하지 않는다.

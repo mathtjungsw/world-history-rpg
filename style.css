@@ -1504,7 +1504,13 @@ body:has(#save-warning:not([hidden])) > :is(#title, #battle, #muster, #story) {
 #profile aside canvas{width:68px;height:68px;flex:none;image-rendering:pixelated}
 #profile dt{color:#ffdb8b;border-left:3px solid #c79d60;padding-left:8px;margin:17px 0 5px}
 #profile dd{line-height:1.6;overflow-wrap:anywhere;word-break:keep-all}
-#profile dt:first-child+dd{background:linear-gradient(120deg,#f9e9c5,#e7cfa4);padding:12px;color:#332317;border-radius:5px}
+/* 완독 해설이 첫 항목일 때 인물 소개용 종이 배경과 글자색을 적용하지 않는다. */
+#profile dt:first-child+dd:not(:has(> .life-open)){background:linear-gradient(120deg,#f9e9c5,#e7cfa4);padding:12px;color:#332317;border-radius:5px}
+#profile .life-open {
+  color:var(--cream); background:var(--button); border-color:var(--brass);
+  min-height:48px; height:auto; padding:10px 4px;
+  font-weight:700; font-size:1rem; line-height:1.5; word-break:keep-all; text-wrap:balance;
+}
 @media(max-height:620px){#profile #profile-art{width:92px;height:92px}#profile .hero-nav{margin-bottom:9px}}
 
 #life-map {

@@ -14,7 +14,7 @@ const campaigns = {
   jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
   charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
-  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', bayard:'frontier', cheok:'frontier', ganning:'frontier', masayuki:'frontier', xenophon:'frontier', bayezidY:'frontier', koxinga:'frontier', aurelian:'frontier', goseonji:'frontier', suleiman:'frontier', belisarius:'frontier',
+  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', bayard:'frontier', cheok:'frontier', ganning:'frontier', masayuki:'frontier', xenophon:'frontier', bayezidY:'frontier', koxinga:'frontier', aurelian:'frontier', goseonji:'frontier', deruyter:'frontier', suleiman:'frontier', belisarius:'frontier',
   hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
   scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
@@ -107,7 +107,7 @@ function arm(book,step,u,group,own,hero) {
   const {type,officer,side}=u;
   if(u.afloat){
     if(book==='bayinnaung'||book==='hayreddinC5'||book==='doriaC5'||book==='koxinga')return type==='strategist'?'commandShip':type==='healer'?'aidShip':type==='nuseon'?'warship':'cutter';
-    if(book==='nelson')return type==='strategist'?'commandShip':type==='healer'?'aidShip':type;
+    if(book==='nelson'||book==='deruyter')return type==='strategist'?'commandShip':type==='healer'?'aidShip':type;
     // 한수 범람 때 방덕은 작은 배를 탔다. 적의 선박 분류와 능력치는 저장 그대로 유지한다.
     // 『삼국지』 권18 방덕전 https://zh.wikisource.org/wiki/三國志/卷18
     if(book==='guanyu' && step==='sevenArmies' && !own)return officer==='pangde'?'cutter':'raft';
@@ -241,6 +241,7 @@ function arm(book,step,u,group,own,hero) {
     if(type==='spear' && /낫병/.test(u.name))return 'scythe';
     if(type==='cavalry' && /창기병/.test(u.name))return 'lance';
   }
+  if(book==='deruyter' && type==='spear')return 'pike';
   if(book==='goseonji'){
     if(type==='cavalry')return 'lance';
     if(type==='infantry')return 'sword';
@@ -478,6 +479,10 @@ export function equipment(campaign,step,u,own){
     book==='baibars' && weapon==='catapult' ? '성벽에 돌을 던지는 투석기' :
     book==='baibars' && u.officer===book ? '바이바르스의 기마검' :
     book==='baibars' && weapon==='cross' ? '석궁과 짧은 화살' :
+    book==='deruyter' && weapon==='musket' ? '17세기 장총' :
+    book==='deruyter' && weapon==='liner' && u.officer===book ? '제독의 기함 · 함포' :
+    book==='deruyter' && weapon==='commandShip' ? '함상 지휘' :
+    book==='deruyter' && weapon==='aidShip' ? '함상 구호' :
     book==='goseonji' && u.officer==='lisiye' ? '이사업의 막도' :
     book==='goseonji' && weapon==='lance' && u.side==='tang' ? '안서 기병의 창' :
     book==='goseonji' && weapon==='lance' && u.side==='abbasid' ? '카를루크 기병의 창' :
@@ -614,7 +619,7 @@ export function equipment(campaign,step,u,own){
     ...((book==='hayreddinC5'||book==='doriaC5') && u.afloat && {
       hull:['condHR','nefHR'].includes(u.officer)?'carrack':'galley',flagship:u.officer===book,
     }),
-    ...((victory || (book==='koxinga' && u.afloat && u.officer===book)) && {flagship:true}),
+    ...((victory || (['koxinga','deruyter'].includes(book) && u.afloat && u.officer===book)) && {flagship:true}),
     ...(weapon==='cog' && {flagship:book==='richard'?u.officer==='bigShipEmir':u.officer===book}),
     ...(group==='frontier' && {chapter:step})};
 }

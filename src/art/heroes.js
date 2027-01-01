@@ -6587,3 +6587,33 @@ HEROES.goseonji = {
   },
   flag:{ink:INK.water,edge:INK.bronze,mark:['...........','...#.......','..###...#..','..#.#..###.','.#...#.#.#.','.#...##...#','#.....#...#','#.........#','###########','...........','...........']},
 };
+
+// 17세기 제독의 흰 옷깃과 목걸이. 육상에선 장총, 군기에는 닻을 그린다.
+function deruyterBust(p,team) {
+  const {black,bronze,cream,leather}=INK;
+  p.paint(curve([[24,73],[25,51],[37,43],[58,42],[67,52],[67,73]]),black);
+  p.paint(shape([[25,63],[62,47],[65,52],[28,69]]),team);
+  p.paint(curve([[26,48],[46,40],[63,46],[61,56],[50,53],[45,55],[34,56]]),cream);
+  for(let n=-4;n<=4;n++)p.paint(ellipse(48+4*n,58-n*n*.6,2,1.7),bronze,{tone:1});
+  p.paint(ellipse(48,61,3,4),bronze);
+  face(p);
+  p.paint(curve([[28,32],[26,18],[38,7],[59,9],[68,19],[66,28],[56,22],[41,23],[36,33]]),leather);
+  for(const x of [26,32,67]){
+    for(const y of [23,31,39,46])p.paint(ellipse(x+(y%3),y,4,6),leather,{tone:x===26?-.3:.3});
+  }
+  p.paint(limb(48,40,1,54,39,1.4),black).paint(limb(54,39,1.4,60,41,1),black);
+  p.paint(shape([[49,45],[57,45],[53,50]]),black);
+}
+HEROES.deruyter = {
+  bust:deruyterBust,
+  draw(p,team){
+    legs(p);
+    deruyterBust(p,team);
+    p.paint(limb(62,52,5,64,59,4),INK.black);
+    p.paint(limb(26,74,4,51,57,3),INK.umber).paint(limb(45,59,2.6,90,28,2),INK.iron);
+    p.paint(limb(62,47,2.5,65,45,2.5),INK.bronze);
+    p.paint(limb(29,51,5,39,63,5),INK.black);
+    for(const [x,y] of [[43,62],[64,50]])p.paint(ellipse(x,y,4,4),INK.hide);
+  },
+  flag:{ink:INK.republicDR,edge:INK.cream,mark:['....###....','....#.#....','....###....','.....#.....','..#######..','.....#.....','.#...#...#.','###..#..###','..#..#..#..','...#####...','.....#.....']},
+};
