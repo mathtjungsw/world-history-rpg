@@ -6337,3 +6337,35 @@ HEROES.bayard = {
   },
   flag:{ink:INK.lily,edge:INK.sand,mark:['.....#.....','....###....','....###....','.##..#..##.','####.#.####','.#.#####.#.','....###....','..#######..','....###....','...#.#.#...','.....#.....']},
 };
+
+// 척준경 · 성문에서 손을 내밀 때 왼팔을 덮는 둥근 방패
+function cheokBust(p,team) {
+  const {iron,steel,rome,bronze,hair,goryeo}=INK;
+  p.paint(curve([[22,73],[28,47],[48,42],[61,45],[72,75]]),iron,{detail:scales});
+  p.paint(curve([[26,45],[10,40],[0,50],[10,49],[3,65],[21,57],[40,56]]),goryeo);
+  p.paint(limb(27,47,4,60,53,5),team,{tone:1}).paint(ellipse(32,49,4,4),bronze);
+  p.paint(limb(25,26,6,25,44,5),steel,{detail:scales});
+  face(p);
+  beard(p,[[44,42],[54,45],[64,40],[60,50],[51,53],[46,49]]);
+  p.paint(limb(47,42,1.4,54,40,1.2),hair).paint(limb(57,40,1.2,63,42,1.2),hair);
+  p.paint(curve([[49,10],[33,0],[13,2],[1,19],[11,13],[9,21],[24,12],[35,9]]),rome,{tone:1});
+  p.paint(curve([[23,26],[28,13],[45,4],[57,9],[69,22],[70,26]]),iron,{tone:1.1});
+  p.paint(limb(23,26,1.8,70,24,1.9),bronze).paint(limb(45,6,1.5,48,25,2),steel);
+  p.paint(shape([[48,13],[53,20],[49,26],[44,21]]),bronze,{tone:1});
+}
+HEROES.cheok = {
+  bust:cheokBust,
+  draw(p,team) {
+    const {steel,silver,bronze,leather,cream,iron}=INK;
+    legs(p);
+    cheokBust(p,team);
+    p.paint(limb(60,53,5,76,50,4),steel).paint(limb(71,60,2,79,46,2),leather);
+    p.paint(shape([[76,45],[90,16],[95,11],[93,22],[81,48]]),silver,{tone:1});
+    p.paint(limb(72,44,2,84,50,2),bronze).paint(ellipse(75,52,4,4),INK.tan);
+    p.paint(ellipse(33,62,23,23),bronze).paint(ellipse(33,62,20,20),leather);
+    p.paint(ellipse(33,62,13,13),iron).paint(ellipse(33,62,8,8),bronze,{tone:1});
+    p.paint(limb(24,49,1.1,32,46,1.1),cream);
+    for(const [x,y] of [[24,49],[32,46],[33,78],[49,62],[17,62]])p.paint(ellipse(x,y,1.5,1.5),steel);
+  },
+  flag:{ink:INK.goryeo,edge:INK.cream,mark:['...#####...','..#######..','.##.....##.','##..#.#..##','##.......##','##..###..##','##..###..##','##.......##','.##.....##.','..#######..','...#####...']},
+};

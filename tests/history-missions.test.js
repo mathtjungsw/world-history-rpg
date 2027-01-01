@@ -24,13 +24,17 @@ test('H13 · 조운과 프리드리히의 새 목표 3개를 포함한 모든 �
     assert.doesNotMatch(d.goal,/동쪽 끝/,key);
     if (!d.route) continue;
     // 새로 만든 구출 임무에는 동쪽 끝까지 가던 구판 지도가 없다.
-    if (key==='yanggyu/murodae'||key==='yanggyu/yeori'||key==='doriaC5/tow'||key==='doriaC5/rescue') {
+    if (key==='yanggyu/murodae'||key==='yanggyu/yeori'||key==='doriaC5/tow'||key==='doriaC5/rescue'||
+      ['cheok/jeongju','cheok/gahan','cheok/escort'].includes(key)) {
       assert.ok(!d.priorRoute && d.route.kind==='rescue',key);
       assert.deepEqual(d.route.stages[0].cells,d.pickups.map(({x,y})=>[x,y]),key);
       assert.doesNotMatch(JSON.stringify(d.turns),/동쪽 끝|표식/,key);
     } else if (key==='hayreddinC5/carrack') {
       assert.ok(!d.priorRoute && d.route.kind==='flank',key);
       assert.deepEqual(d.route.stages.map(s=>s.name),['범선 북쪽','남쪽 항로']);
+    } else if (key==='cheok/palace') {
+      assert.ok(!d.priorRoute && d.route.kind==='retreat',key);
+      assert.deepEqual(d.route.stages.map(s=>s.name),['좌액문 앞','춘덕문']);
     } else if (key.startsWith('bayard/')) {
       const tasks={
         mola:['retreat','동쪽 다릿목','가에타 길'], bassano:['flank','북쪽 숲길','남쪽 길'],
@@ -73,7 +77,7 @@ test('H13 · 조운과 프리드리히의 새 목표 3개를 포함한 모든 �
     total++;
     if (d.route.stages.length===2) pairs++;
   }
-  assert.deepEqual([total,kinds.size,pairs,holds],[262,13,66,17]);
+  assert.deepEqual([total,kinds.size,pairs,holds],[266,13,70,18]);
 });
 
 test('H13 · 장료가 돌아오는 곳에서 출발해도 구출 전 승리할 수 없고 이동 취소로는 구출되지 않는다',()=>{

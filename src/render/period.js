@@ -64,6 +64,7 @@ const foeDress = {
   afonso:{leones:['richard','quilt','cone'],gharb:['abdrahman','quilt','wrap'],muwahhid:['yusuf','cloth','wrap']},
   ranjit:{misl:['shivaji','quilt','wrap'],nawab:['akbar','cotton','wrap'],pahari:['shershah','leather','band'],gorkha:['tipu','cloth','cap'],barakzai:['nader','linen','wrap']},
   bela:{asenid:['kaloyan','scale','cone'],halych:['jagiello','leather','cone'],mongol:['genghis','leather','cap'],babenberg:['richard','mail','visor'],premysl:['zizka','quilt','brim']},
+  cheok:{jurchen:['aguda','scale','cone'],warlord:['cheok','scale','cone']},
   bayard:{
     tercio:['charles5','plate','brim'],kaiser:['charles5','cloth','cap'],
     swiss:['charles5','cloth','brim'],england:['jeanne','plate','visor'],

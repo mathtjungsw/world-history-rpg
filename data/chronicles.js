@@ -223,6 +223,7 @@ import { steps as hayreddinSteps } from './scenario-hayreddinC5.js';
 import { steps as doriaSteps } from './scenario-doriaC5.js';
 import { steps as cordobaSteps } from './scenario-cordobaAD.js';
 import { steps as bayardSteps } from './scenario-bayard.js';
+import { steps as cheokSteps } from './scenario-cheok.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1860,6 +1861,18 @@ export const chronicles = [
     note: '깃발 끝에 매듭을 지으면 멀리서도 날 알아볼까? 포연으로 한 치 앞을 볼 수 없는 다리 위에서 바야르는 돌아오지 못한 사람들의 이름을 부른다.',
     saveKey: 'yeoljeon-bayard',
     steps: bayardSteps,
+  },
+  {
+    id: 'cheok', name: '척준경',
+    years: '?~1144년', life: [1104,1144],
+    home: { name: '곡주(곡산 일대)', lon: 126.67, lat: 38.78, region: 'korea' },
+    era: '12세기 고려, 여진 원정과 이자겸의 난',
+    place: '정주와 석성, 가한촌에서 개경과 곡주까지',
+    about: '고려의 검, 성문 밖으로 · 윤관을 구한 장수가 왕을 향해 칼을 들었다.',
+    side: 'goryeo',
+    note: '방패 안쪽에 구멍을 하나 더 뚫었다. 뒤에 매달린 사람도 끈을 잡을 수 있게. 정주성으로 돌아가던 날부터 스무 해가 흘러 개경의 궁문 앞에 선 척준경. 이번에는 문 안에서 그를 두려워한다.',
+    saveKey: 'yeoljeon-cheok',
+    steps: cheokSteps,
   },
 ];
 

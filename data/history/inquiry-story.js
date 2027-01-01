@@ -77,6 +77,7 @@ import { hayreddinC5StoryInquiry } from './group-hayreddinC5.js';
 import { doriaC5StoryInquiry } from './group-doriaC5.js';
 import { cordobaADStoryInquiry } from './group-cordobaAD.js';
 import { bayardStoryInquiry } from './group-bayard.js';
+import { cheokStoryInquiry } from './group-cheok.js';
 import { yanggyuStoryInquiry } from './group-yanggyu.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
@@ -191,7 +192,7 @@ export const storyInquiries = {
   ...ahmadshahStoryInquiry,
   ...ottokarStoryInquiry,
   ...eupatorStoryInquiry,
-  ...yaqubStoryInquiry, ...yanggyuStoryInquiry, ...elcidStoryInquiry, ...hayreddinC5StoryInquiry, ...doriaC5StoryInquiry, ...cordobaADStoryInquiry, ...bayardStoryInquiry, ...muminStoryInquiry,
+  ...yaqubStoryInquiry, ...yanggyuStoryInquiry, ...elcidStoryInquiry, ...hayreddinC5StoryInquiry, ...doriaC5StoryInquiry, ...cordobaADStoryInquiry, ...bayardStoryInquiry, ...cheokStoryInquiry, ...muminStoryInquiry,
   ...twentyFourthStories,
   ...twentyFifthStories,
   ...twentySixthStories,

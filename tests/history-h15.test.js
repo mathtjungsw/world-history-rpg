@@ -19,6 +19,10 @@ const ids = list => list.map(item=>item.id);
 const cases = {
   zama:[-202,{hannibal:'zama',scipio:'zama'}],
   chibi:[208,{caocao:'chibi',liubei:'redCliff',zhouyu:'chibi',lvmeng:'ep143x1',zhugeliang:'redCliffWind'}],
+  gate1107:[1107,{yungwan:'ykGuests',cheok:'wine'}],
+  stone1107:[1107,{yungwan:'ykStone',cheok:'stone'}],
+  gahan1108:[1108,{yungwan:'ykPath',cheok:'gahan'}],
+  yeong1108:[1108,{yungwan:'ykGate',cheok:'yeong'}],
   mohi:[1241,{subutai:'mohi',batu:'ep167x5',bela:'mohi'}],
   rocca1496:[1496,{doriaC5:'rocca',cordobaAD:'rocca'}],
   garigliano1503:[1503,{cordobaAD:'garigliano',bayard:'mola'}],
@@ -58,7 +62,7 @@ test('H11 · 모든 인물 관계의 관련 장면은 그 열전의 본편에서
   t.diagnostic(chronicles.length+'편 · 인물 관계 '+links+'건 · 재현과 ID가 겹치는 본편 이야기 '+shared+'건');
 });
 
-test('H15 · 열 사건의 인물·근거·연대를 확인하고 지정된 본편 장면과 그 배경만 연결한다', t=>{
+test('H15 · 열네 사건의 인물·근거·연대를 확인하고 지정된 본편 장면과 그 배경만 연결한다', t=>{
   assert.deepEqual(ids(viewpoints),Object.keys(cases));
   const linked=new Map();
   let people=0, intros=0;
