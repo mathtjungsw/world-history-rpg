@@ -84,6 +84,7 @@ import { masayukiLife } from './group-masayuki.js';
 import { xenophonLife } from './group-xenophon.js';
 import { bayezidYLife } from './group-bayezidY.js';
 import { koxingaLife } from './group-koxinga.js';
+import { aurelianLife } from './group-aurelian.js';
 import { yanggyuLife } from './group-yanggyu.js';
 
 // 영입 후 열람하는 인물별 해설. 본편 세이브나 승리 보고서를 합치지 않는다.
@@ -135,6 +136,7 @@ export const lives = {
   xenophon:xenophonLife,
   bayezidY:bayezidYLife,
   koxinga:koxingaLife,
+  aurelian:aurelianLife,
   yanggyu:yanggyuLife,
   ...seventhLives, ...eighthLives, ...group32Lives, ...twentyThirdLives, ...twentySecondLives, ...twentyFirstLives, ...twentiethLives, ...nineteenthLives, ...eighteenthLives, ...seventeenthLives, ...sixteenthLives, ...fifteenthLives, ...fourteenthLives, ...thirteenthLives, ...twelfthLives, ...eleventhLives, ...tenthLives, ...ninthLives, ...sixthLives, ...fifthLives,
   ...fourthLives,

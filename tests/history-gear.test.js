@@ -479,3 +479,17 @@ test('4.5단계 여섯 번째 묶음에서 본편·재현의 모든 부대와 �
   assert.equal(find('ranjit','gujratFirst','cannon-1').effect,'cannon');
   assert.equal(find('bela','jaroslav','archer-1').weapon,'stone');
 });
+
+test('아우렐리아누스의 18전 · 양군과 합류 후보, 팔미라 중기병과 에메사 보병의 장비',()=>{
+  assert.deepEqual(checkGear(['aurelian'],[]),{battles:18,replays:0});
+  const at=(step,officer)=>{
+    const {unit:u,own,kit}=lineup('aurelian',step).find(o=>o.unit.officer===officer);
+    const p=clothing('aurelian',u.side,artFor(u),own,u.general,kit);
+    return [kit.weapon,p.dress,p.hat];
+  };
+  assert.deepEqual(at('immae','aurelian'),['lance','mail','crest']);
+  assert.deepEqual(at('immae','zabdas'),['lance','scale','cone']);
+  assert.deepEqual(at('daphne','slingAU'),['sling','cloth','wrap']);
+  assert.deepEqual(at('emesa','clubAU'),['club','cloth','band']);
+  assert.deepEqual(at('chalons','tetricusAU'),['lance','mail','crest']);
+});

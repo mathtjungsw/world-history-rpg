@@ -23,6 +23,14 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  "aurelian": [
+    "조시모스 《신역사》 1권",
+    "https://www.tertullian.org/fathers/zosimus01_book1.htm",
+    "에우트로피우스 《로마사 요약》 9권",
+    "https://www.tertullian.org/fathers/eutropius_breviarium_2_text.htm",
+    "브리태니커 · 아우렐리아누스",
+    "https://www.britannica.com/biography/Aurelian"
+  ],
   "koxinga": [
     "양영 《선왕실록》 · 종군 기록",
     "https://zh.wikisource.org/wiki/先王實錄",

@@ -2,6 +2,7 @@ import { sources as masa } from '../history/masayuki-sources.js';
 import { sources as xe } from '../history/xenophon-sources.js';
 import { sources as byz } from '../history/bayezidY-sources.js';
 import { sources as kx } from '../history/koxinga-sources.js';
+import { sources as au } from '../history/aurelian-sources.js';
 import { sources as gan } from '../history/ganning-sources.js';
 import { sources as cheok } from '../history/cheok-sources.js';
 import { sources as bayard } from '../history/bayard-sources.js';
@@ -33,6 +34,42 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'aurelian/naissus': [{
+    turn:2,title:'등 뒤에서 울리는 나팔',source:au.nais,
+    detail:'적 기병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['cavalry-1','cavalry-2']}],
+    talk:[
+      reading('해설',au.nais,'나이수스 전투에는 로마군이 거짓으로 물러나 고트군을 매복한 곳까지 끌어들였다는 이야기가 전한다.'),
+      line('aurelian','저 말들이 하나씩 고개를 돌린다. 이제 우릴 봤구나!'),
+    ],
+  }],
+  'aurelian/placentia': [{
+    turn:2,title:'숲에서 달려 나온 적',source:au.pia,
+    detail:'적 기병 두 부대가 전진해요. 매복의 시점과 인원은 게임 설정이에요.',
+    effects:[{type:'order',units:['cavalry-1','cavalry-2'],ai:'advance'}],
+    talk:[
+      reading('해설',au.pia,'이탈리아로 급히 돌아온 아우렐리아누스의 군대가 플라켄티아의 숲에서 매복에 걸렸다.'),
+      line('aurelian','나뭇가지 사이로 투창이 날아온다. 부대마다 한 줄로 빠져나가라!'),
+    ],
+  }],
+  'aurelian/immae': [{
+    turn:2,title:'달아오른 갑주',source:au.zos,
+    detail:'추격하던 적 기병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['cavalry-1','cavalry-2']}],
+    talk:[
+      reading('해설',au.zos,'조시모스는 팔미라 기병이 더위와 무거운 갑옷에 지칠 때까지 로마 기병이 달아났다고 전한다.'),
+      line('aurelian','강물에 비친 창끝을 봐라. 이제 들썩이지도 않는군. 돌아서라!'),
+    ],
+  }],
+  'aurelian/emesa': [{
+    turn:2,title:'우리 말을 따라잡았다',source:au.zos,
+    detail:'적 기병 두 부대가 전진해요. 돌진 시점과 인원은 게임 설정이에요.',
+    effects:[{type:'order',units:['cavalry-1','cavalry-2'],ai:'advance'}],
+    talk:[
+      reading('해설',au.zos,'에메사에서는 팔미라 기병이 로마 기병을 따라잡았다. 곤봉을 든 팔레스타인 병사들도 보병의 반격에 가담했다.'),
+      line('clubAU','기수가 말에서 떨어진다! 아군이 빠져나갈 틈을 두고 곤봉을 들어!'),
+    ],
+  }],
   'koxinga/ridge': [{
     turn:2,title:'고개 위의 신호',source:kx.y5,
     detail:'적 기병 두 부대가 전진해요. 명령 시점과 인원은 게임 설정이에요.',
