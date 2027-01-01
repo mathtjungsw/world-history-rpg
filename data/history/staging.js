@@ -11,6 +11,13 @@ import { twentyNinthEvents } from './group29.js';
 import { twentyEighthEvents } from './group28.js';
 import { twentySeventhEvents } from './group27.js';
 const staging = {
+  yaqub:{
+    hammer:['young','smile'],mules:['young','normal'],amir:['young','resolve'],bost:['young','resolve'],
+    tracks:['young','normal'],zunbil:['young','resolve'],share:['young','normal'],ammar:['young','resolve'],
+    scar:['adult','normal'],heratGate:['adult','resolve'],pushang:['adult','resolve'],seal:['adult','normal'],
+    kerman:['adult','resolve'],shiraz:['adult','resolve'],balkh:['adult','normal'],returnGate:['adult','normal'],
+    karukh:['adult','resolve'],ranks:['adult','normal'],verse:['adult','smile'],dayr:['adult','resolve'],rim:['adult','normal'],
+  },
   napoleon:{
     'snowFort':['young','smile'],
     'npMadd':['young','resolve'],

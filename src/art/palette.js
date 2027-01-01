@@ -356,6 +356,14 @@ export const INK = {
   borgonha: ramp('0a1636 142c66 2450a0 4a80cc 96bae8 e4f0fc'), // 아폰수 1세 편. 뒷날 전해진 방패의 푸른빛
   leones: ramp('2c0a20 5a1640 8c2c64 b85c90 dca4c4 f8e4ee'), // 레온과 갈리시아의 자줏빛
   gharb: ramp('08262a 124a50 20747a 4aa2a4 96ccca dceeec'), // 안달루스 서쪽의 청록
+  saffarid: ramp('25100d 58261d 91422f bd623c ed9b60 ffdb9f'), // 사파르
+  bost: ramp('241426 432349 6b3864 a45786 cd8cb1 f3cfde'), // 부스트
+  zunbil: ramp('231e0c 48401c 726628 9f9136 c8c264 f0e5a2'), // 준빌
+  khariji: ramp('08272b 13494c 217270 399692 6fbfb3 adebd6'), // 카와리지
+  tahirid: ramp('10182c 20345c 335890 4d80bd 8eb4da c2e1fa'), // 타히르
+  banijur: ramp('21132e 402756 644283 9167ab b698cf dfc8ed'), // 바니주르
+  alids: ramp('0c2915 1e4721 3d7334 5e9d46 96c975 dceca9'), // 타바리스탄
+  wasil: ramp('321018 5d1524 90233a b43c52 dd7281 f5babb'), // 파르스 토호
   muwahhid: ramp('2e1c06 5e3c0c 946018 c48c34 e6c078 f8ecd0'), // 알모아데의 모랫빛
   bornu: ramp('300e06 64210f a03c1e cc6a40 eaa684 fae0d0'), // 이드리스 알로마 편. 벽돌집의 붉은 벽돌빛
   ngafata: ramp('0a2412 164a26 2a7a40 4fa664 96d2a2 dbf2df'), // 은가파타의 숲

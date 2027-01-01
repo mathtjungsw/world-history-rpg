@@ -6108,6 +6108,34 @@ HEROES.ahmadshah.flag.mark = ['.....#.....', '....###....', '..#.###.#..', '..##
 HEROES.eupator = { ...HEROES.alexander, flag: { ...HEROES.alexander.flag, ink: INK.pontos, edge: INK.yellow } };
 // 폰토스 왕들이 은화에 새긴 별과 초승달
 HEROES.eupator.flag.mark = ['.....#.....', '..#..#..#..', '...#.#.#...', '....###....', '.#########.', '....###....', '...#.#.#...', '#.#..#..#.#', '##.......##', '.###...###.', '...#####...'];
+// 야쿠브 · 푸른 두건, 구릿빛 망토, 창과 그릇의 세 자국. 깃발 무늬는 창작.
+function yaqubBust(p,team) {
+  p.paint(curve([[29,53],[43,46],[59,46],[73,58],[76,79],[21,79]]),team,{tone:0.3});
+  p.paint(limb(35,51,3,58,74,3),INK.bronze).paint(ellipse(39,55,5,5),INK.saffarid,{tone:1});
+  p.paint(curve([[33,18],[23,19],[12,27],[4,42],[17,35],[33,32]]),INK.sea,{tone:0.5});
+  face(p);
+  beard(p,[[37,40],[49,46],[65,39],[61,52],[51,57],[43,52]]);
+  p.paint(limb(57,36,0.8,64,42,0.4),INK.leather,{edge:false});
+  p.paint(ellipse(48,17,24,13),INK.sea,{tone:0.6,detail:(x,y)=>Math.sin((x+y*2)*0.6)});
+  p.paint(limb(29,24,3,66,15,3),INK.sea,{tone:1.2}).paint(ellipse(58,20,3.6,3.6),INK.saffarid,{tone:1});
+}
+HEROES.yaqub = {
+  bust:yaqubBust,
+  draw(p,team) {
+    horse(p,team,INK.leather,{mane:INK.black,cloth:INK.saffarid});
+    p.place(0.76,4,1);
+    yaqubBust(p,team);
+    p.place();
+    p.paint(limb(42,54,5,48,66,4),INK.iron).paint(ellipse(52,68,5,3),INK.leather);
+    p.paint(limb(59,80,1.6,80,11,1.6),INK.leather,{tone:0.9})
+      .paint(shape([[76,13],[84,-5],[84,15],[79,19]]),INK.steel,{tone:1})
+      .paint(limb(49,43,4.5,68,47,3.5),team).paint(ellipse(69,46,4,4),INK.tan);
+    p.paint(ellipse(30,51,10,11),INK.bronze).paint(ellipse(30,51,8,9),INK.saffarid);
+    for(const x of [26,30,34])p.line(INK.cream,4,x-1,54,x+1,48,1.4);
+  },
+  flag:{ink:INK.saffarid,edge:INK.sea,mark:['...........','...#..#..#.','...#..#..#.','..#..#..#..','..#..#..#..','.#..#..#...','.#..#..#...','...........','###########','.#########.','...#####...']},
+};
+
 // 압드 알무민. 살라딘의 두건과 갑옷을 모랫빛으로 바꾸고, 깃발에는 칼집 세 줄을 낸 빵을 넣는다
 HEROES.mumin = { ...HEROES.saladin, flag: { ...HEROES.saladin.flag, ink: INK.muwahhid, edge: INK.leather } };
 HEROES.mumin.flag.mark = ['...........', '...#####...', '..#######..', '.###.##.##.', '.##.##.###.', '##.##.##.##', '.###.##.##.', '.##.##.###.', '..#######..', '...#####...', '...........'];

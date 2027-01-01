@@ -1,4 +1,6 @@
 export const sources={
+ "saffar": "https://www.iranicaonline.org/articles/army-ii/",
+ "khallikan": "https://archive.org/details/india.history.resource.53344",
  "zulu":"https://www.ulwaziprogramme.org/shaka/",
  "carol": "https://www.metmuseum.org/essays/arms-and-armor-in-medieval-europe",
  "liao": "https://sites.asiasociety.org/arts/liao/pdf/stbo_intro.pdf#page=1",

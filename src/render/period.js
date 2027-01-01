@@ -63,6 +63,11 @@ const foeDress = {
   afonso:{leones:['richard','quilt','cone'],gharb:['abdrahman','quilt','wrap'],muwahhid:['yusuf','cloth','wrap']},
   ranjit:{misl:['shivaji','quilt','wrap'],nawab:['akbar','cotton','wrap'],pahari:['shershah','leather','band'],gorkha:['tipu','cloth','cap'],barakzai:['nader','linen','wrap']},
   bela:{asenid:['kaloyan','scale','cone'],halych:['jagiello','leather','cone'],mongol:['genghis','leather','cap'],babenberg:['richard','mail','visor'],premysl:['zizka','quilt','brim']},
+  yaqub:{
+    bost:['yaqub','leather','band'], zunbil:['yaqub','scale','cap'], khariji:['yaqub','linen','wrap'],
+    tahirid:['yaqub','quilt','cone'], abbasid:['yaqub','mail','cone'], banijur:['yaqub','leather','cap'],
+    alids:['yaqub','quilt','band'], wasil:['yaqub','quilt','wrap'],
+  },
   mumin:{murabit:['yusuf','quilt','wrap'],ghomara:['yusuf','leather','band'],zenata:['yusuf','leather','wrap'],sebta:['abdrahman','linen','cap'],sanhaja:['saladin','quilt','cap'],barghawata:['yusuf','leather','cap'],tunis:['saladin','linen','wrap'],normans:['richard','mail','cone']},
   eupator:{rome:['caesar','mail','crest'],kappadok:['cyrus','quilt','wrap'],karia:['alexander','bronze','crest'],rhodos:['alexander','linen','crest'],lykia:['alexander','leather','feather'],achaioi:['kultegin','leather','wrap'],kyzikos:['alexander','quilt','crest'],perinthos:['alexander','leather','band'],chotene:['cyrus','cloth','wrap']},
   ottokar:{vaclav:['bela','mail','cone'],wittel:['zizka','quilt','brim'],samb:['jagiello','leather','cap'],arpad:['bela','quilt','cone'],krain:['zizka','leather','brim'],rudolf:['richard','quilt','visor']},
@@ -336,7 +341,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   if(ally && book==='eupator'){
     dress=r.type==='archer'||r.type==='horsearcher'?'cloth':'scale';hat='cap';
   }
-  if(ally && book==='mumin'){
+  if(ally && (book==='mumin' || book==='yaqub')){
     dress=r.type==='cavalry'?'mail':'cloth';hat='wrap';
   }
   // 4.5단계 6묶음. docs/c85/profiles.js의 차림을 병종별로 나눈 추정이다.

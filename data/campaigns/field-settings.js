@@ -1,6 +1,22 @@
 // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  // 218편 · 초빙 없이 패배 경험치를 이월한 추천 편성
+  'yaqub/bost':[147,1],
+  'yaqub/zunbil':[131,1],
+  'yaqub/ammar':[143,1],
+  'yaqub/heratGate':[196,1],
+  'yaqub/pushang':[115,1],
+  'yaqub/kerman':[180,1],
+  'yaqub/shiraz':[131,1],
+  'yaqub/balkh':[188,1],
+  'yaqub/returnGate':[196,1],
+  'yaqub/karukh':[115,1],
+  'yaqub/tabaristan':[147,1],
+  'yaqub/coast':[120,1],
+  'yaqub/lake':[147,1],
+  'yaqub/dayr':[131,1],
+  'yaqub/tustar':[175,1],
   // 4단계 스물세 번째 묶음. 본편 순서, 추천 편성, 초빙 없음.
   'shivaji/svPurandar':[131,3],
   'shivaji/svJavli':[127],

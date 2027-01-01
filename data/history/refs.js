@@ -279,6 +279,12 @@ export const references = {
     "플루타르코스 『영웅전』의 술라·루쿨루스·폼페이우스·마리우스 — 맞은편 장군들의 전기",
     "https://www.gutenberg.org/ebooks/674"
   ],
+  "yaqub": [
+    "이란 백과사전 〈야쿠브 이븐 알라이스〉",
+    "https://www.iranicaonline.org/articles/yaqub-b-lay-b-moaddal/",
+    "이븐 할리칸 『인물 사전』 4권 · 드 슬란 영역",
+    "https://archive.org/details/india.history.resource.53344"
+  ],
   "mumin": [
     "이븐 아비 자르 『루드 알키르타스』(보미에 옮김, 1860) — 14세기 페스에서 쓴 왕조사",
     "https://archive.org/details/roudhelkartashis00ibnauoft",

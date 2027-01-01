@@ -6,7 +6,7 @@ import { clothing } from '../src/render/period.js';
 import { equipment } from '../src/render/equipment.js';
 
 // 진영별 복식표가 있는 열전. 적군이 아군 옷을 색만 바꿔 입지 않아야 한다.
-const books = ['trinring','murongke','ghorid','seleukos','kultegin','theodoric','yusuf','abdrahman','suppiluliuma','rajendra','clovis','samudragupta','ezana','henriIV','shershah','sonniali','svyatoslav','charlesbold','jagiello','askia','jaume','davit','alooma','kaloyan','afonso','ranjit','bela','dusan','ahmadshah','ottokar','eupator','mumin'];
+const books = ['trinring','murongke','ghorid','seleukos','kultegin','theodoric','yusuf','abdrahman','suppiluliuma','rajendra','clovis','samudragupta','ezana','henriIV','shershah','sonniali','svyatoslav','charlesbold','jagiello','askia','jaume','davit','alooma','kaloyan','afonso','ranjit','bela','dusan','ahmadshah','ottokar','eupator','mumin','yaqub'];
 
 test('진영별 복식표가 있는 모든 전투에서 적군의 옷과 쓰개가 아군과 다르다', () => {
   for (const id of books) {

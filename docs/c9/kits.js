@@ -220,6 +220,7 @@ ahmadshah s w 0f6e6a
 ottokar p B a8842a
 eupator p w 62386e
 mumin p r b8782c
+yaqub p r bd623c
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

@@ -217,6 +217,7 @@ import { steps as ahmadshahSteps } from './scenario-ahmadshah.js';
 import { steps as ottokarSteps } from './scenario-ottokar.js';
 import { steps as eupatorSteps } from './scenario-eupator.js';
 import { steps as muminSteps } from './scenario-mumin.js';
+import { steps as yaqubSteps } from './scenario-yaqub.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
 // years는 태어나고 죽은 해, era는 시대, place는 배경이 되는 곳, about은 간단한 인물 설명이다. 열전을 고를 때 보여 준다.
@@ -1769,6 +1770,18 @@ export const chronicles = [
     note: '배고프던 학생이 길에서 스승을 만나 산으로 들어가고, 산에서 내려와 큰 나라를 세우는 이야기다. 포위한 성 밖에 선 왕과 성안에서 물길을 지켜보던 사람들의 눈으로 전쟁을 겪는다. 알모아데라고도 부르는 무와히드 사람들의 이야기를 네 권의 옛 책으로 견주었다. 빵값 장부와 몇몇 동료는 지은 것이고, 도시에서 일어난 학살도 감추지 않고 짧게 적었다.',
     saveKey: 'yeoljeon-mumin',
     steps: muminSteps,
+  },
+  {
+    id: 'yaqub', name: '야쿠브 이븐 알라이스', short: '야쿠브',
+    years: '840?~879년', life: [840, 879],
+    home: { name: '자란즈', lon: 61.86, lat: 30.96, region: 'steppe' },
+    era: '9세기, 사파르 왕조',
+    place: '시스탄에서 동쪽 힌두쿠시산맥과 서쪽 티그리스강까지',
+    about: '구리장이의 망치 · 자란즈의 공방에서 바그다드 앞까지.',
+    side: 'saffarid',
+    note: '구리장이 야쿠브가 시스탄의 군대를 이끌고 옛 상관과 맞선다. 구리를 두드리던 솜씨를 비웃는 적장이 있는가 하면, 어제까지 쫓던 적을 오늘은 부하로 받아들여야 한다. 이븐 할리칸의 인물전과 시스탄 지역사를 다룬 연구를 대조했다. 그릇에 새긴 표식과 장인들의 대화는 상상으로 그렸다.',
+    saveKey: 'yeoljeon-yaqub',
+    steps: yaqubSteps,
   },
 ];
 

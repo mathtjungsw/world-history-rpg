@@ -481,6 +481,14 @@ export const SIDES = {
   borgonha: { name: '포르투갈' },
   leones: { name: '레온' }, // 갈리시아의 백작들까지 함께 묶는다
   gharb: { name: '안달루스' }, // 이베리아 서쪽의 무슬림 도시들
+  saffarid: { name: '사파르' },
+  bost: { name: '부스트' },
+  zunbil: { name: '준빌' },
+  khariji: { name: '카와리지' },
+  tahirid: { name: '타히르' },
+  banijur: { name: '바니주르' },
+  alids: { name: '타바리스탄' },
+  wasil: { name: '파르스 토호' },
   muwahhid: { name: '알모아데' },
   // 압드 알무민 편
   sanhaja: { name: '산하자' },

@@ -1,6 +1,8 @@
 // 벽 번호는 0부터 시작하는 행 × 지도 너비 + 열. 통로는 [열, 행] 좌표다.
 // 성문의 첫 칸은 기존 틈, 추가 칸은 인접한 벽을 연 곳이다. 돌파구는 모두 벽에서 연다.
 export const sieges = {
+  'yaqub/heratGate': { version:1, walls:[39,40,41,43,44,45,46,47,49,50,51], passages:[{name:'서쪽 문',cells:[[3,3]]},{name:'동쪽 문',cells:[[9,3]]}] },
+  'yaqub/tustar': { version:1, walls:[39,40,41,42,44,45,47,49,50,51], passages:[{name:'서쪽 문',cells:[[4,3]]},{name:'동쪽 문',cells:[[9,3]]}] },
   'ahmadshah/nun': {"version":1,"walls":[0,14,15,29,30,44,45,46,47,48,50,51,52,53,54,56,57,58,59],"passages":[{"name":"서쪽 문","cells":[[4,3]]},{"name":"동쪽 문","cells":[[10,3]]}]},
   'ahmadshah/mashhadFirst': {"version":1,"walls":[45,46,47,48,50,51,52,53,54,56,57,58,59],"passages":[{"name":"서쪽 문","cells":[[4,3]]},{"name":"동쪽 문","cells":[[10,3]]}]},
   'ahmadshah/mashhadAgain': {"version":1,"walls":[0,14,15,29,30,44,45,46,47,48,50,51,52,53,54,56,57,58,59],"passages":[{"name":"서쪽 문","cells":[[4,3]]},{"name":"동쪽 문","cells":[[10,3]]}]},

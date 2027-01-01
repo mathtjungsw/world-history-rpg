@@ -4,6 +4,7 @@ import { regionOf } from './region.js';
 // 본편에서 직접 지휘한 전투를 기준으로 삼는다. 이야기 장은 주인공의 활동을
 // 확인한 것만 따로 지정한다. 사후 장면, 회상, 같은 ID를 쓴 재현은 포함하지 않는다.
 const actions = {
+  yaqub:['amir','seal','captives','ranks','nishapur','tax','offer'],
   zhugeliang:['crossbowSilk'],
   jangbogo:['cheonghaeStory','jbGuest','convoy','jbReturn','jbShip'],
   kimjong:['opening','ep133x0','ep133order','ep133history','farewell'],
