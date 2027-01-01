@@ -1,6 +1,6 @@
 # 세계사 열전
 
-**병종 밸런스 B11** · [장수별 성장표와 검증](docs/balance/b11.md) · [레벨별 도달 기록](docs/balance/b11/index.html) · B10 · [특수 병종 화면과 전장 찾기](docs/balance/b10/index.html) · [배정 근거와 자동 전투 비교](docs/balance/b10.md) · [B9 함선 명령 전후 화면과 해전 187전 찾기](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b9/) · [승선 규칙과 검사 결과](docs/balance/b9.md) · [B8 방패병·산악병 전후 비교와 인물 소개](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b8/) · [B7 전차·코끼리 조작과 행동 결과](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/) · [B6 궁병·궁기병·총병·포병 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/) · [B5 보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
+**병종 밸런스 B12** · [자동 지휘와 전투별 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b12/) · [검증 기록](docs/balance/b12.md) · B11 · [장수별 성장표와 검증](docs/balance/b11.md) · [레벨별 도달 기록](docs/balance/b11/index.html) · B10 · [특수 병종 화면과 전장 찾기](docs/balance/b10/index.html) · [배정 근거와 자동 전투 비교](docs/balance/b10.md) · [B9 함선 명령 전후 화면과 해전 187전 찾기](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b9/) · [승선 규칙과 검사 결과](docs/balance/b9.md) · [B8 방패병·산악병 전후 비교와 인물 소개](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b8/) · [B7 전차·코끼리 조작과 행동 결과](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/) · [B6 궁병·궁기병·총병·포병 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/) · [B5 보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
 
 새로 시작한 이순신 편 사천 해전에서 이언량의 거북선을 고른 뒤 이동하기 전에 **직선 돌격**을 누르세요. 무장 보트는 프리깃에 근접 돌입하고, 전열함은 두 칸 거리에서 일제 포격을 쓸 수 있습니다.
 
@@ -100,6 +100,12 @@
 패배 직후 다시 출전해도 내 장수와 초빙 장수의 성장 및 마지막으로 끝낸 행동을 기준으로 이어진다. 별도 재현 전투도 첫 화면에서 이어갈 수 있다. 이전 본편에서 진행하던 전투가 재현으로 옮겨졌다면 원래 전투를 이어서 마치거나 확인 후 본편 이야기로 이동할 수 있다. 영입한 주인공은 본편 전투가 없어도 장수 도감에서 확인할 수 있다.
 
 여러 창에서 같은 기록을 변경했다는 알림이 보이면 저장 관리에서 이 창의 백업 파일을 먼저 받는다. 이후 다시 열면 기기에 저장된 진행을 사용한다. 백업 파일을 복원할 때는 다른 창을 닫는다. 복원은 전체 기록을 교체한다. 브라우저를 바꾸거나 저장 공간을 지우기 전에도 먼저 백업을 받는다.
+
+## 병종별 자동 지휘
+
+전투 중 **전황 → 병종별 자동 지휘**를 켜고 자동 전투를 시작한다. 아군은 임무 지점을 비우고 퇴각하면 패배하는 장수를 보호한다. 원거리 부대는 반격을 피할 위치를 찾고 회복할 때는 위급한 장수를 우선한다. 중간에 멈추면 아직 행동하지 않은 부대부터 직접 지휘할 수 있다.
+
+처음에는 꺼져 있고 같은 브라우저에서 마지막 선택을 다른 열전에도 이어 간다. 양측 특수 병종 전술, 고유 기술, 자동 엄호 등은 각각 따로 켠다. 전투에 따라 패배가 늘 수 있으므로 필요하면 설정을 끄거나 직접 지휘로 바꾼다. [휴대폰 전황과 전장별 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b12/)
 
 ## 고정 병종과 장수 도감
 

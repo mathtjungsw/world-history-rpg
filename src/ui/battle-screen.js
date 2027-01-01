@@ -1018,6 +1018,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       }
       openResult(result, advanceResult);
     }
+    const usedAuto = auto;
     auto = false;
     setMode({ name: 'over' });
     const won = state.result === 'win';
@@ -1037,7 +1038,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
       roster = { ...roster, ...rosterOf(state) };
       onLose(rosterOf(state));
     }
-    showResultContent(result,data,{won, report, history, gains});
+    showResultContent(result,data,{won, report, history, gains, usedAuto, autoTactics:state.autoTactics});
     await showResult();
     return true;
   }

@@ -1,0 +1,1237 @@
+{
+  "cap": {
+    "losses": 100,
+    "turns": 240
+  },
+  "push": {
+    "checked": 310,
+    "allowed": 205,
+    "protected": 6
+  },
+  "runs": [
+    {
+      "settings": {
+        "autoTactics": false,
+        "autoCorps": false
+      },
+      "fields": {
+        "krishnadevaraya/boulderRoad": {
+          "title": "바위를 깨는 길",
+          "focus": "mahoutVj",
+          "losses": 7,
+          "turns": 8,
+          "detail": {
+            "attacks": [
+              3,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 8,
+            "idle": 21,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 21,
+            "actions": 32,
+            "first": 0,
+            "intoVacated": 3,
+            "occupiedAttack": 21,
+            "alreadyActed": 21
+          }
+        },
+        "bayinnaung/chiangmai": {
+          "title": "치앙마이의 붉은 벽",
+          "focus": "bayinnaung",
+          "losses": 6,
+          "turns": 9,
+          "detail": {
+            "attacks": [
+              42,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 6,
+            "idle": 29,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 29,
+            "actions": 84,
+            "first": 26,
+            "intoVacated": 13,
+            "occupiedAttack": 29,
+            "alreadyActed": 29
+          }
+        },
+        "bayinnaung/salween": {
+          "title": "끊어진 살윈의 다리",
+          "focus": "bayinnaungRelief_tadoduBN",
+          "losses": 9,
+          "turns": 10,
+          "detail": {
+            "attacks": [
+              4,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 10,
+            "idle": 23,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 23,
+            "actions": 37,
+            "first": 0,
+            "intoVacated": 2,
+            "occupiedAttack": 23,
+            "alreadyActed": 23
+          }
+        },
+        "blackPrince/ep161x3": {
+          "title": "랑그도크의 불길",
+          "focus": "blackPrinceBow",
+          "losses": 6,
+          "turns": 5,
+          "detail": {
+            "attacks": [
+              7,
+              14,
+              0
+            ],
+            "outside": 14,
+            "farther": 7,
+            "safer": 7,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 22,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/neussField": {
+          "title": "황제의 진영 앞",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 5,
+          "turns": 8,
+          "detail": {
+            "attacks": [
+              0,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 6,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 6,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/grandson": {
+          "title": "그랑송의 뿔나팔",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 6,
+          "turns": 9,
+          "detail": {
+            "attacks": [
+              0,
+              14,
+              0
+            ],
+            "outside": 9,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 7,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 21,
+            "first": 0,
+            "intoVacated": 3,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/moratStorm": {
+          "title": "모라의 밤",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 8,
+          "turns": 8,
+          "detail": {
+            "attacks": [
+              4,
+              28,
+              0
+            ],
+            "outside": 22,
+            "farther": 2,
+            "safer": 1,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 32,
+            "first": 0,
+            "intoVacated": 5,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/morat": {
+          "title": "비가 그친 낮",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 5,
+          "turns": 4,
+          "detail": {
+            "attacks": [
+              0,
+              9,
+              0
+            ],
+            "outside": 9,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 9,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/nancy2": {
+          "title": "겨울의 낭시",
+          "focus": null,
+          "losses": 5,
+          "turns": 9,
+          "detail": null
+        }
+      },
+      "carry": {
+        "blackPrince/ep161x3": {
+          "losses": 0,
+          "turns": 5,
+          "detail": {
+            "attacks": [
+              1,
+              2,
+              0
+            ],
+            "outside": 2,
+            "farther": 1,
+            "safer": 1,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 4,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/nancy2": {
+          "losses": 40,
+          "turns": 9,
+          "detail": null
+        }
+      },
+      "totals": {
+        "battles": 261,
+        "attempts": 2020,
+        "low": 0,
+        "high": 0,
+        "stopped": [],
+        "chariot": {
+          "attacks": [
+            598,
+            3720,
+            0
+          ],
+          "outside": 1748,
+          "farther": 494,
+          "safer": 303,
+          "waitMove": 47,
+          "idle": 16,
+          "fixed": 0,
+          "hold": 0,
+          "advance": 16
+        },
+        "elephant": {
+          "attacks": [
+            4435,
+            0,
+            0
+          ],
+          "outside": 0,
+          "farther": 0,
+          "safer": 0,
+          "waitMove": 591,
+          "idle": 178,
+          "fixed": 0,
+          "hold": 0,
+          "advance": 178
+        },
+        "enemy": {
+          "attacks": [
+            4171,
+            2975,
+            0
+          ],
+          "outside": 1861,
+          "farther": 0,
+          "safer": 0,
+          "waitMove": 348,
+          "idle": 883,
+          "fixed": 522,
+          "hold": 166,
+          "advance": 195
+        }
+      }
+    },
+    {
+      "settings": {
+        "autoTactics": false,
+        "autoCorps": true
+      },
+      "fields": {
+        "krishnadevaraya/boulderRoad": {
+          "title": "바위를 깨는 길",
+          "focus": "mahoutVj",
+          "losses": 7,
+          "turns": 8,
+          "detail": {
+            "attacks": [
+              3,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 8,
+            "idle": 21,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 21,
+            "actions": 32,
+            "first": 0,
+            "intoVacated": 3,
+            "occupiedAttack": 21,
+            "alreadyActed": 21
+          }
+        },
+        "bayinnaung/chiangmai": {
+          "title": "치앙마이의 붉은 벽",
+          "focus": "bayinnaung",
+          "losses": 6,
+          "turns": 9,
+          "detail": {
+            "attacks": [
+              42,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 6,
+            "idle": 29,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 29,
+            "actions": 84,
+            "first": 26,
+            "intoVacated": 13,
+            "occupiedAttack": 29,
+            "alreadyActed": 29
+          }
+        },
+        "bayinnaung/salween": {
+          "title": "끊어진 살윈의 다리",
+          "focus": "bayinnaungRelief_tadoduBN",
+          "losses": 9,
+          "turns": 10,
+          "detail": {
+            "attacks": [
+              4,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 10,
+            "idle": 23,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 23,
+            "actions": 37,
+            "first": 0,
+            "intoVacated": 2,
+            "occupiedAttack": 23,
+            "alreadyActed": 23
+          }
+        },
+        "blackPrince/ep161x3": {
+          "title": "랑그도크의 불길",
+          "focus": "blackPrinceBow",
+          "losses": 57,
+          "turns": 5,
+          "detail": {
+            "attacks": [
+              0,
+              27,
+              117
+            ],
+            "outside": 136,
+            "farther": 27,
+            "safer": 8,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 144,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/neussField": {
+          "title": "황제의 진영 앞",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 4,
+          "turns": 8,
+          "detail": {
+            "attacks": [
+              0,
+              0,
+              11
+            ],
+            "outside": 9,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 2,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 13,
+            "first": 0,
+            "intoVacated": 1,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/grandson": {
+          "title": "그랑송의 뿔나팔",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 7,
+          "turns": 8,
+          "detail": {
+            "attacks": [
+              0,
+              0,
+              21
+            ],
+            "outside": 15,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 8,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 29,
+            "first": 0,
+            "intoVacated": 1,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/moratStorm": {
+          "title": "모라의 밤",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 8,
+          "turns": 7,
+          "detail": {
+            "attacks": [
+              0,
+              0,
+              34
+            ],
+            "outside": 30,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 34,
+            "first": 0,
+            "intoVacated": 1,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/morat": {
+          "title": "비가 그친 낮",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 4,
+          "turns": 4,
+          "detail": {
+            "attacks": [
+              0,
+              0,
+              7
+            ],
+            "outside": 7,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 7,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/nancy2": {
+          "title": "겨울의 낭시",
+          "focus": null,
+          "losses": 5,
+          "turns": 9,
+          "detail": null
+        }
+      },
+      "carry": {
+        "blackPrince/ep161x3": {
+          "losses": 35,
+          "turns": 4,
+          "detail": {
+            "attacks": [
+              0,
+              4,
+              72
+            ],
+            "outside": 76,
+            "farther": 4,
+            "safer": 0,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 76,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/nancy2": {
+          "losses": 40,
+          "turns": 9,
+          "detail": null
+        }
+      },
+      "totals": {
+        "battles": 261,
+        "attempts": 2009,
+        "low": 3,
+        "high": 0,
+        "stopped": [],
+        "chariot": {
+          "attacks": [
+            599,
+            3722,
+            0
+          ],
+          "outside": 1748,
+          "farther": 495,
+          "safer": 302,
+          "waitMove": 47,
+          "idle": 16,
+          "fixed": 0,
+          "hold": 0,
+          "advance": 16
+        },
+        "elephant": {
+          "attacks": [
+            4294,
+            0,
+            0
+          ],
+          "outside": 0,
+          "farther": 0,
+          "safer": 0,
+          "waitMove": 591,
+          "idle": 178,
+          "fixed": 0,
+          "hold": 0,
+          "advance": 178
+        },
+        "enemy": {
+          "attacks": [
+            4098,
+            2860,
+            0
+          ],
+          "outside": 1775,
+          "farther": 0,
+          "safer": 0,
+          "waitMove": 344,
+          "idle": 884,
+          "fixed": 524,
+          "hold": 166,
+          "advance": 194
+        }
+      }
+    },
+    {
+      "settings": {
+        "autoTactics": true,
+        "autoCorps": false
+      },
+      "fields": {
+        "krishnadevaraya/boulderRoad": {
+          "title": "바위를 깨는 길",
+          "focus": "mahoutVj",
+          "losses": 4,
+          "turns": 16,
+          "detail": {
+            "attacks": [
+              0,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 5,
+            "idle": 11,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 11,
+            "actions": 16,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 11,
+            "alreadyActed": 11
+          }
+        },
+        "bayinnaung/chiangmai": {
+          "title": "치앙마이의 붉은 벽",
+          "focus": "bayinnaung",
+          "losses": 3,
+          "turns": 9,
+          "detail": {
+            "attacks": [
+              32,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 7,
+            "idle": 11,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 11,
+            "actions": 54,
+            "first": 8,
+            "intoVacated": 17,
+            "occupiedAttack": 11,
+            "alreadyActed": 11
+          }
+        },
+        "bayinnaung/salween": {
+          "title": "끊어진 살윈의 다리",
+          "focus": "bayinnaungRelief_tadoduBN",
+          "losses": 0,
+          "turns": 9,
+          "detail": {
+            "attacks": [
+              5,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 1,
+            "idle": 3,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 3,
+            "actions": 9,
+            "first": 4,
+            "intoVacated": 0,
+            "occupiedAttack": 3,
+            "alreadyActed": 3
+          }
+        },
+        "blackPrince/ep161x3": {
+          "title": "랑그도크의 불길",
+          "focus": "blackPrinceBow",
+          "losses": 0,
+          "turns": 4,
+          "detail": {
+            "attacks": [
+              0,
+              3,
+              0
+            ],
+            "outside": 2,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 3,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/neussField": {
+          "title": "황제의 진영 앞",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 5,
+          "turns": 6,
+          "detail": {
+            "attacks": [
+              0,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 6,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 6,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/grandson": {
+          "title": "그랑송의 뿔나팔",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 7,
+          "turns": 8,
+          "detail": {
+            "attacks": [
+              0,
+              24,
+              0
+            ],
+            "outside": 24,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 8,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 32,
+            "first": 0,
+            "intoVacated": 3,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/moratStorm": {
+          "title": "모라의 밤",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 11,
+          "turns": 8,
+          "detail": {
+            "attacks": [
+              1,
+              35,
+              0
+            ],
+            "outside": 30,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 36,
+            "first": 1,
+            "intoVacated": 1,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/morat": {
+          "title": "비가 그친 낮",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 0,
+          "turns": 6,
+          "detail": {
+            "attacks": [
+              0,
+              5,
+              0
+            ],
+            "outside": 3,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 5,
+            "first": 0,
+            "intoVacated": 1,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/nancy2": {
+          "title": "겨울의 낭시",
+          "focus": null,
+          "losses": 3,
+          "turns": 9,
+          "detail": null
+        }
+      },
+      "carry": {
+        "blackPrince/ep161x3": {
+          "losses": 0,
+          "turns": 4,
+          "detail": {
+            "attacks": [
+              0,
+              3,
+              0
+            ],
+            "outside": 3,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 3,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/nancy2": {
+          "losses": 25,
+          "turns": 9,
+          "detail": null
+        }
+      },
+      "totals": {
+        "battles": 261,
+        "attempts": 1193,
+        "low": 175,
+        "high": 25,
+        "stopped": [],
+        "chariot": {
+          "attacks": [
+            186,
+            2516,
+            0
+          ],
+          "outside": 1638,
+          "farther": 151,
+          "safer": 52,
+          "waitMove": 62,
+          "idle": 6,
+          "fixed": 0,
+          "hold": 0,
+          "advance": 6
+        },
+        "elephant": {
+          "attacks": [
+            2513,
+            0,
+            0
+          ],
+          "outside": 0,
+          "farther": 0,
+          "safer": 0,
+          "waitMove": 834,
+          "idle": 278,
+          "fixed": 0,
+          "hold": 0,
+          "advance": 278
+        },
+        "enemy": {
+          "attacks": [
+            2420,
+            1666,
+            0
+          ],
+          "outside": 863,
+          "farther": 0,
+          "safer": 0,
+          "waitMove": 333,
+          "idle": 526,
+          "fixed": 318,
+          "hold": 69,
+          "advance": 139
+        }
+      }
+    },
+    {
+      "settings": {
+        "autoTactics": true,
+        "autoCorps": true
+      },
+      "fields": {
+        "krishnadevaraya/boulderRoad": {
+          "title": "바위를 깨는 길",
+          "focus": "mahoutVj",
+          "losses": 4,
+          "turns": 16,
+          "detail": {
+            "attacks": [
+              0,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 5,
+            "idle": 11,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 11,
+            "actions": 16,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 11,
+            "alreadyActed": 11
+          }
+        },
+        "bayinnaung/chiangmai": {
+          "title": "치앙마이의 붉은 벽",
+          "focus": "bayinnaung",
+          "losses": 3,
+          "turns": 9,
+          "detail": {
+            "attacks": [
+              32,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 7,
+            "idle": 11,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 11,
+            "actions": 54,
+            "first": 8,
+            "intoVacated": 17,
+            "occupiedAttack": 11,
+            "alreadyActed": 11
+          }
+        },
+        "bayinnaung/salween": {
+          "title": "끊어진 살윈의 다리",
+          "focus": "bayinnaungRelief_tadoduBN",
+          "losses": 0,
+          "turns": 9,
+          "detail": {
+            "attacks": [
+              5,
+              0,
+              0
+            ],
+            "outside": 0,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 1,
+            "idle": 3,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 3,
+            "actions": 9,
+            "first": 4,
+            "intoVacated": 0,
+            "occupiedAttack": 3,
+            "alreadyActed": 3
+          }
+        },
+        "blackPrince/ep161x3": {
+          "title": "랑그도크의 불길",
+          "focus": "blackPrinceBow",
+          "losses": 0,
+          "turns": 4,
+          "detail": {
+            "attacks": [
+              0,
+              0,
+              2
+            ],
+            "outside": 2,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 1,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 3,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/neussField": {
+          "title": "황제의 진영 앞",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 1,
+          "turns": 9,
+          "detail": {
+            "attacks": [
+              0,
+              2,
+              4
+            ],
+            "outside": 6,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 6,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/grandson": {
+          "title": "그랑송의 뿔나팔",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 6,
+          "turns": 10,
+          "detail": {
+            "attacks": [
+              0,
+              1,
+              23
+            ],
+            "outside": 24,
+            "farther": 1,
+            "safer": 0,
+            "waitMove": 7,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 31,
+            "first": 0,
+            "intoVacated": 2,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/moratStorm": {
+          "title": "모라의 밤",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 8,
+          "turns": 9,
+          "detail": {
+            "attacks": [
+              0,
+              1,
+              38
+            ],
+            "outside": 36,
+            "farther": 1,
+            "safer": 0,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 39,
+            "first": 1,
+            "intoVacated": 5,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/morat": {
+          "title": "비가 그친 낮",
+          "focus": "charlesboldRelief_middletonCT",
+          "losses": 0,
+          "turns": 5,
+          "detail": {
+            "attacks": [
+              0,
+              0,
+              5
+            ],
+            "outside": 4,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 0,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 5,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/nancy2": {
+          "title": "겨울의 낭시",
+          "focus": null,
+          "losses": 3,
+          "turns": 9,
+          "detail": null
+        }
+      },
+      "carry": {
+        "blackPrince/ep161x3": {
+          "losses": 0,
+          "turns": 3,
+          "detail": {
+            "attacks": [
+              0,
+              0,
+              1
+            ],
+            "outside": 1,
+            "farther": 0,
+            "safer": 0,
+            "waitMove": 1,
+            "idle": 0,
+            "fixed": 0,
+            "hold": 0,
+            "advance": 0,
+            "actions": 2,
+            "first": 0,
+            "intoVacated": 0,
+            "occupiedAttack": 0,
+            "alreadyActed": 0
+          }
+        },
+        "charlesbold/nancy2": {
+          "losses": 25,
+          "turns": 9,
+          "detail": null
+        }
+      },
+      "totals": {
+        "battles": 261,
+        "attempts": 1195,
+        "low": 176,
+        "high": 25,
+        "stopped": [],
+        "chariot": {
+          "attacks": [
+            186,
+            2507,
+            0
+          ],
+          "outside": 1632,
+          "farther": 151,
+          "safer": 52,
+          "waitMove": 62,
+          "idle": 6,
+          "fixed": 0,
+          "hold": 0,
+          "advance": 6
+        },
+        "elephant": {
+          "attacks": [
+            2472,
+            0,
+            0
+          ],
+          "outside": 0,
+          "farther": 0,
+          "safer": 0,
+          "waitMove": 832,
+          "idle": 269,
+          "fixed": 0,
+          "hold": 0,
+          "advance": 269
+        },
+        "enemy": {
+          "attacks": [
+            2390,
+            1648,
+            0
+          ],
+          "outside": 866,
+          "farther": 0,
+          "safer": 0,
+          "waitMove": 330,
+          "idle": 519,
+          "fixed": 311,
+          "hold": 67,
+          "advance": 141
+        }
+      }
+    }
+  ]
+}
