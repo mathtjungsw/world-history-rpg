@@ -23,6 +23,14 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  "cordobaAD": [
+    "브리태니커 〈곤살로 페르난데스 데 코르도바〉",
+    "https://www.britannica.com/biography/Gonzalo-Fernandez-de-Cordoba",
+    "프레스콧 『페르난도와 이사벨의 치세』 2권",
+    "https://www.gutenberg.org/cache/epub/6967/pg6967.txt",
+    "프레스콧 『페르난도와 이사벨의 치세』 3권",
+    "https://www.gutenberg.org/cache/epub/6968/pg6968.txt"
+  ],
   ...seventhReferences, ...eighthReferences, ...group32References, ...twentyThirdReferences, ...twentySecondReferences, ...twentyFirstReferences, ...twentiethReferences, ...nineteenthReferences, ...eighteenthReferences, ...seventeenthReferences, ...sixteenthReferences, ...fifteenthReferences, ...fourteenthReferences, ...thirteenthReferences, ...twelfthReferences, ...eleventhReferences, ...tenthReferences, ...ninthReferences, ...sixthReferences, ...fifthReferences,
   ...fourthReferences,
   ...thirdReferences,

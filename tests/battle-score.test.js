@@ -65,6 +65,8 @@ test('한반도 수군, 육상전, 다른 문화권의 수상전을 구별한다
   assert.equal(track('yisunsin','myeongnyang'), 'tide');
   assert.equal(track('yisunsin','jeorido'), 'tide');
   assert.equal(track('shimazu','ep152x4'), 'tide');
+  assert.equal(track('cordobaAD','loja'), 'keep');
+  assert.equal(track('cordobaAD','cerignola'), 'march');
   assert.equal(track('shimazu','ep152Jinju'), 'korea');
   assert.equal(track('zhouyu','chibi'), 'han');
   assert.equal(track('caocao','chibi'), 'han');

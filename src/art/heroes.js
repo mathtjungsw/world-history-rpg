@@ -6142,6 +6142,34 @@ HEROES.hayreddinC5 = {
   flag:{ink:INK.sea,edge:INK.cream,mark:['....###....','....#.#....','....###....','.....#.....','..#######..','.....#.....','.#...#...#.','.##..#..##.','..#######..','....###....','.....#.....']},
 };
 
+// 붉은 베레모와 금사슬, 검과 둥근 방패를 든 곤살로
+function cordobaBust(p,team) {
+  p.paint(curve([[17,79],[20,54],[38,43],[64,44],[76,58],[80,80]]),team);
+  p.paint(shape([[23,56],[35,45],[58,43],[69,54],[58,79],[33,78]]),INK.steel);
+  face(p);
+  beard(p,[[32,37],[46,45],[63,37],[60,51],[49,56],[35,51]],INK.silver);
+  p.paint(ellipse(45,15,24,11),INK.rome).paint(limb(25,22,2,69,20,3),INK.rome);
+  p.paint(ellipse(61,15,4,4),INK.bronze).paint(ellipse(61,15,2,2),INK.cream);
+  for(let i=-3;i<=3;i++)p.paint(ellipse(46+5*i,64-i*i,2.6,2.3),INK.bronze);
+  p.paint(ellipse(46,68,4,5),INK.bronze).paint(ellipse(46,68,2,3),INK.rome);
+}
+HEROES.cordobaAD = {
+  bust:cordobaBust,
+  draw(p,team) {
+    legs(p);
+    p.paint(shape([[31,40],[61,37],[83,82],[56,78],[29,71]]),INK.rome);
+    p.place(.79,10,4);
+    cordobaBust(p,team);
+    p.place();
+    p.paint(limb(35,46,5,19,63,4),INK.steel).paint(ellipse(19,63,4,5),INK.tan);
+    p.paint(limb(20,67,2,15,54,2),INK.leather).paint(limb(9,55,1.6,23,51,1.6),INK.bronze);
+    p.paint(shape([[13,53],[6,15],[9,21],[19,52]]),INK.silver).line(INK.snow,4,15,51,8,21);
+    p.paint(ellipse(69,58,20,20),INK.bronze).paint(ellipse(69,58,17,17),team);
+    p.paint(ellipse(69,58,9,9),INK.steel).paint(ellipse(67,55,3,3),INK.snow);
+  },
+  flag:{ink:INK.rome,edge:INK.cream,mark:['.#...#...#.','.###.#.###.','.#########.','..#######..','..##...##..','..##.#.##..','..#######..','..##...##..','..##...##..','.###...###.','####...####']},
+};
+
 // 제노바의 적십자기와 항해용 측심줄, 검은 모자와 흰 수염
 function doriaBust(p,team) {
   p.paint(curve([[18,78],[21,55],[42,44],[61,45],[79,59],[80,78]]),team,{tone:0.2});

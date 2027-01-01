@@ -1,6 +1,28 @@
 // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  // 223편 · 곤살로 데 코르도바
+  'cordobaAD/albuera':[73,1],
+  'cordobaAD/tajara':[115,1],
+  'cordobaAD/loja':[139,1],
+  'cordobaAD/illora':[119,1],
+  'cordobaAD/montefrio':[98,1],
+  'cordobaAD/vega':[131,1],
+  'cordobaAD/road':[115,1],
+  'cordobaAD/seminara':[211,1],
+  'cordobaAD/morano':[98,1],
+  'cordobaAD/laino':[147,1],
+  'cordobaAD/atella':[131,1],
+  'cordobaAD/ripa':[110,1],
+  'cordobaAD/rocca':[79,3],
+  'cordobaAD/ostia':[117,1],
+  'cordobaAD/ceph':[123,1],
+  'cordobaAD/ruvo':[147,1],
+  'cordobaAD/cerignola':[110,1],
+  'cordobaAD/nuovo':[146,1],
+  'cordobaAD/gaeta':[103,1],
+  'cordobaAD/bridge':[180,1],
+  'cordobaAD/garigliano':[106,1],
   // 222편 · 안드레아 도리아
   'doriaC5/rocca':[131,1],
   'doriaC5/corsica':[131,1],

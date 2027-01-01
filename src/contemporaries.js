@@ -5,6 +5,7 @@ import { regionOf } from './region.js';
 // 확인한 것만 따로 지정한다. 사후 장면, 회상, 같은 ID를 쓴 재현은 포함하지 않는다.
 const actions = {
   doriaC5:['prize','switch','republic','knots','camp','league','wake','chain','storm','cape','fieschi'],
+  cordobaAD:['keys','strait','winter','truce','taranto','barletta','viceroy','return','call'],
   hayreddinC5:['call','offer','winter','book'],
   elcid:['exile','contract','recall','missed','letter','truce','seal'],
   yanggyu:['wrapped','forged','gather','moveOut'],

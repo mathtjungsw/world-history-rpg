@@ -1,3 +1,4 @@
+import { sources as cordoba } from '../history/cordoba-sources.js';
 import { sources as doria } from '../history/doria-sources.js';
 import { sources as seaSources } from '../history/hayreddin-sources.js';
 import { hr } from '../history/elcid-sources.js';
@@ -25,6 +26,43 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'cordobaAD/vega': [{
+    turn:2,title:'수렁 속의 고삐',source:cordoba.early,
+    detail:'곤살로가 최대 병력의 10%를 잃어요. 낙마로 흩어진 인원을 게임에서 정한 수치로 나타냈어요.',
+    effects:[{type:'hurt',unit:'cordobaAD',rate:0.1}],
+    talk:[
+      reading('해설',cordoba.early,'그라나다 앞에서 말을 잃은 곤살로에게 집안의 종자가 자기 말을 내주었다.'),
+      line('cordobaAD','이 말은 혼자선 못 타겠네. 자네도 발을 올려!'),
+    ],
+  }],
+  'cordobaAD/atella': [{
+    turn:2,title:'방앗간 뒤의 말발굽',source:cordoba.early,
+    detail:'프랑스 기병 두 부대가 대기를 풀고 전진해요. 구원 기병이 나타난 시각과 부대 수는 게임 설정이에요.',
+    effects:[{type:'order',units:['cavalry-1','cavalry-2'],ai:'advance'}],
+    talk:[
+      reading('해설',cordoba.early,'방앗간 수비대를 돕기 위해 아텔라에서 프랑스 중기병이 나왔다.'),
+      line('cordobaAD','물소리에 속지 마라. 창끝을 성 쪽으로 돌려라!'),
+    ],
+  }],
+  'cordobaAD/cerignola': [{
+    turn:2,title:'연기 속에 숨은 도랑',source:cordoba.ditch,
+    detail:'나바로가 최대 병력의 10%를 잃고, 프랑스 기병 두 부대가 한 턴 혼란에 빠져요. 피해 대상과 수치는 게임 설정이에요.',
+    effects:[{type:'hurt',unit:'navarroGC',rate:0.1},{type:'confuse',units:['cavalry-1','cavalry-2']}],
+    talk:[
+      reading('해설',cordoba.ditch,'에스파냐 진영의 화약이 폭발했다. 연기 아래로 달려오던 프랑스 기병은 깊은 도랑 앞에서 주춤했다.'),
+      line('navarroGC','흙이 비처럼 쏟아집니다. 말들이 그 앞에서 돌아섭니다!'),
+      line('cordobaAD','화승을 들어라. 불빛이 보이면 그 뒤가 우리 편이다.'),
+    ],
+  }],
+  'cordobaAD/garigliano': [{
+    turn:2,title:'수이오에서 온 급보',source:cordoba.river,
+    detail:'프랑스 보병 두 부대가 한 턴 혼란에 빠져요. 기습을 알게 된 시각과 혼란의 범위는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['infantry-1','infantry-2']}],
+    talk:[
+      reading('해설',cordoba.river,'수이오 부근의 새 다리로 선발대가 건넜다는 소식이 하류의 프랑스 지휘부까지 퍼졌다.'),
+      line('alvianoGC','반대편까지 널을 다 깔았습니다. 지금 건너십시오!'),
+    ],
+  }],
   'doriaC5/lantern': [{
     turn:2,title:'등대 아래의 부상',source:doria.dbi,
     detail:'도리아가 최대 병력의 10%를 잃어요. 이 피해로 퇴각하지는 않아요. 피해량과 발생 시점은 게임 설정이에요.',

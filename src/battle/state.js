@@ -21,6 +21,7 @@ export const terrainAt = (state, cell) => {
 // 배의 갑판 위에서는 같은 지형을 다른 이름으로 부른다. 효과는 같다.
 const DECK_NAMES = { '.': '갑판', f: '엉킨 돛', m: '돛대', c: '뒷갑판' };
 export const terrainName = (state, { x, y }) =>
+  state.theme==='earthwork' && state.rows[y][x]==='c' ? '흙 보루' :
   (state.theme === 'deck' && DECK_NAMES[state.rows[y][x]]) || terrainAt(state, { x, y }).name;
 export const inBattle = (unit) => unit.troops > 0;
 export const unitAt = (state, x, y) =>
