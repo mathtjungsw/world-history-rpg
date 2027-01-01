@@ -6304,3 +6304,36 @@ HEROES.dusan.flag.mark = ['.##.....##.', '###.....###', '..##...##..', '#..##.##
 HEROES.bela = { ...HEROES.richard, flag: { ...HEROES.richard.flag, ink: INK.arpad, edge: INK.snow } };
 // 아르파드 왕가의 가로 줄무늬 방패
 HEROES.bela.flag.mark = ['###########', '#.........#', '###########', '#.........#', '###########', '#.........#', '.#########.', '.#.......#.', '..#######..', '...#...#...', '....###....'];
+
+// 바야르 · 흰 깃을 뒤로 젖힌 투구와 세 매듭이 달린 창
+function bayardBust(p,team) {
+  const {steel,iron,leather,snow,bronze,silver}=INK;
+  p.paint(curve([[44,42],[60,45],[77,61],[70,80],[7,80],[21,60]]),team);
+  p.paint(curve([[32,46],[51,44],[66,55],[59,78],[33,72],[25,56]]),steel);
+  p.paint(ellipse(29,54,11,10),silver).paint(limb(32,45,3,58,50,3),iron);
+  p.paint(limb(29,54,3,60,74,3),team).paint(ellipse(33,56,4,4),bronze);
+  p.paint(ellipse(45,29,24,24),leather);
+  face(p);
+  beard(p,[[35,39],[47,45],[64,39],[59,51],[50,54],[39,48]],leather);
+  p.paint(curve([[23,33],[19,22],[28,10],[45,5],[62,10],[69,24],[39,22]]),steel);
+  p.paint(shape([[22,23],[67,15],[72,20],[66,25],[40,25],[25,34]]),silver);
+  p.paint(ellipse(30,28,3.5,3.5),bronze);
+  p.paint(curve([[42,9],[28,0],[12,1],[2,15],[14,10],[23,13],[28,10],[40,14]]),snow);
+}
+HEROES.bayard = {
+  bust:bayardBust,
+  draw(p,team) {
+    horse(p,team,INK.leather,{mane:INK.black,socks:INK.snow,cloth:team});
+    p.place(.74,6,3);
+    bayardBust(p,team);
+    p.place();
+    p.paint(limb(39,51,5,52,67,4),INK.iron).paint(ellipse(55,70,6,3),INK.steel);
+    p.paint(limb(51,41,5,65,39,4),INK.steel);
+    p.paint(limb(44,75,1.5,80,10,1.5),INK.leather);
+    p.paint(shape([[77,11],[86,1],[82,14]]),INK.silver);
+    p.paint(shape([[79,11],[64,9],[54,13],[62,16],[53,21],[73,23]]),INK.lily);
+    for(let i=0;i<3;i++)p.paint(ellipse(73-2*i,24+4*i,2.4,1.5),INK.water);
+    p.paint(ellipse(65,39,3.6,3.6),INK.iron);
+  },
+  flag:{ink:INK.lily,edge:INK.sand,mark:['.....#.....','....###....','....###....','.##..#..##.','####.#.####','.#.#####.#.','....###....','..#######..','....###....','...#.#.#...','.....#.....']},
+};

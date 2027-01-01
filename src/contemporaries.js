@@ -6,6 +6,7 @@ import { regionOf } from './region.js';
 const actions = {
   doriaC5:['prize','switch','republic','knots','camp','league','wake','chain','storm','cape','fieschi'],
   cordobaAD:['keys','strait','winter','truce','taranto','barletta','viceroy','return','call'],
+  bayard:['pennon','ransom','south','host','trani','ascent','roll','hay','spy','snow','house','list','parole','alps','town','message','recall','rear'],
   hayreddinC5:['call','offer','winter','book'],
   elcid:['exile','contract','recall','missed','letter','truce','seal'],
   yanggyu:['wrapped','forged','gather','moveOut'],

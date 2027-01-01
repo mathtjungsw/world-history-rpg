@@ -1,6 +1,7 @@
 import { entry as charles } from './group37-charles5.js';
 import { sources as seaSources } from './hayreddin-sources.js';
 import { sources as cordoba } from './cordoba-sources.js';
+import { sources as bayard } from './bayard-sources.js';
 
 // scenes 첫 항목은 대표 장면이다. 나머지는 같은 전투 또는 그 전장에서 바로 이어진 준비와 수습이다.
 const livy = ['리비우스 『로마사』 30권 33~36장','https://classicsincontext.org/read/livy-30/'];
@@ -8,6 +9,24 @@ const yuan = ['『원사』 권121 수부타이전','https://zh.wikisource.org/w
 const waterloo = ['영국 국립육군박물관 · 워털루 전투','https://www.nam.ac.uk/explore/battle-waterloo'];
 
 export const westViews = [
+  {
+    id:'garigliano1503', title:'가릴리아노 전투', date:'1503년 12월 말',
+    question:'도하에 성공한 쪽과 길이 막힌 쪽에는 다리 하나가 각각 어떤 의미였을까?',
+    context:'겨울비 속에 두 군대가 강을 사이에 두고 마주 섰다. 상류에 새 다리가 놓이고 가에타로 가는 길에는 포차가 몰렸다.',
+    people:[
+      {
+        book:'cordobaAD', scenes:['garigliano'], role:'상류 도하를 지휘한 원정군 사령관',
+        text:'달비아노의 선발대가 강을 건너면 본대가 뒤따라야 한다. 하류에서 프랑스군이 눈치채기 전에 어디까지 갈 수 있을까?',
+        source:cordoba.river
+      },
+      {
+        book:'bayard', scenes:['mola'], role:'몰라의 퇴로를 지킨 후위 기사',
+        text:'상드리쿠르와 바야르 뒤에서 포차가 길을 가로막았다. 적을 멈춰 세운 기사는 어느 순간 말머리를 돌려야 할까?',
+        source:bayard.river
+      },
+    ],
+    note:'프레스콧의 같은 장에서 두 역할을 대조했다. 상류에서 건너는 장면과 그 뒤 몰라 부근의 추격전이다. 한 기사가 홀로 수백을 막았다는 전승은 따로 다룬다.'
+  },
   {
     id:'rocca1496', title:'로카굴리엘마 공방전', date:'1496년경',
     question:'성문 안의 도리아와 밖의 곤살로에게 하루의 지연은 각각 어떤 의미였을까?',

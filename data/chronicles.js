@@ -222,6 +222,7 @@ import { steps as elcidSteps } from './scenario-elcid.js';
 import { steps as hayreddinSteps } from './scenario-hayreddinC5.js';
 import { steps as doriaSteps } from './scenario-doriaC5.js';
 import { steps as cordobaSteps } from './scenario-cordobaAD.js';
+import { steps as bayardSteps } from './scenario-bayard.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1847,6 +1848,18 @@ export const chronicles = [
     note: '진창에 빠진 곤살로에게 누군가 자기 말을 내준다. 몇 해 뒤, 낯선 이탈리아의 들판에서 수천 명이 그의 뒤로 몰려온다. 무너진 대열 한가운데서 어떻게 돌아갈 길을 열 것인가?',
     saveKey: 'yeoljeon-cordobaAD',
     steps: cordobaSteps,
+  },
+  {
+    id: 'bayard', name: '피에르 드 바야르', short: '바야르',
+    years: '1473?~1524년', life: [1473,1524],
+    home: { name: '퐁샤라', lon: 6.02, lat: 45.43 },
+    era: '15세기 말~16세기 초 이탈리아 전쟁',
+    place: '포르노보에서 몰라 다리와 메지에르, 세시아강까지',
+    about: '두려움도 흠도 없는 기사 · 진격할 때는 맨 앞에, 물러날 때는 맨 뒤에.',
+    side: 'lily',
+    note: '깃발 끝에 매듭을 지으면 멀리서도 날 알아볼까? 포연으로 한 치 앞을 볼 수 없는 다리 위에서 바야르는 돌아오지 못한 사람들의 이름을 부른다.',
+    saveKey: 'yeoljeon-bayard',
+    steps: bayardSteps,
   },
 ];
 

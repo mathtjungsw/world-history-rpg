@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**224편 피에르 드 바야르 · 두려움도 흠도 없는 기사** · [이야기 27장과 전투 27곳](docs/bayard.md) · [깃대의 세 매듭](docs/bayard/first.png) · [곤살로와 바야르](docs/bayard/garigliano1503.png) · [메지에르의 편지](docs/bayard/report.png)
+
 **223편 곤살로 데 코르도바 · 엘 그란 카피탄** · [이야기 22장과 전투 21곳](docs/cordobaAD.md) · [등자 가죽](docs/cordobaAD/first.png) · [도리아와의 공방](docs/cordobaAD/rocca1496.png) · [체리뇰라](docs/cordobaAD/cerignola.png) · [가릴리아노 도하](docs/cordobaAD/crossed.png)
 
 **222편 안드레아 도리아 · 제노바의 불멸의 제독** · [이야기 25장과 전투 36곳](docs/doriaC5.md) · [첫 급료](docs/doriaC5/first.png) · [범선 구출](docs/doriaC5/linked.png) · [프레베자의 두 시선](docs/doriaC5/preveza.png)
@@ -308,6 +310,7 @@
 | 221 | [바르바로사 하이렛딘](docs/hayreddinC5.md) | 28 | 나폴리선 → 지젤 → 알제 → 튀니스 → 프레베자 → 카스텔누오보 → 니스 → 리파리 |
 | 222 | [안드레아 도리아](docs/doriaC5.md) | 36 | 코르시카 → 제노바 → 코로니 → 골레타 → 프레베자 → 마흐디아 → 폰차 → 생플로랑 |
 | 223 | [곤살로 데 코르도바](docs/cordobaAD.md) | 21 | 그라나다 → 세미나라 → 아텔라 → 오스티아 → 케팔로니아 → 체리뇰라 → 가릴리아노 |
+| 224 | [피에르 드 바야르](docs/bayard.md) | 27 | 포르노보 → 몰라 → 파도바 → 라벤나 → 마리냐노 → 메지에르 → 세시아강 |
 
 ## 제72편 도쿠가와 이에야스
 

@@ -1,3 +1,4 @@
+import { sources as bayard } from '../history/bayard-sources.js';
 import { sources as cordoba } from '../history/cordoba-sources.js';
 import { sources as doria } from '../history/doria-sources.js';
 import { sources as seaSources } from '../history/hayreddin-sources.js';
@@ -26,6 +27,51 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'bayard/fornovo': [{
+    turn:2,title:'안장 없는 말',source:bayard.fornovo,
+    detail:'바야르가 최대 병력의 10%를 잃어요. 잇달아 말을 잃고 대열이 흐트러진 정도는 게임에서 정했어요.',
+    effects:[{type:'hurt',unit:'bayard',rate:0.1}],
+    talk:[
+      reading('해설',bayard.fornovo,'시종의 전기는 포르노보에서 바야르가 탄 말 두 필이 죽었다고 전한다.'),
+      line('bayard','가만, 이 안장 끈은 멀쩡해. 말만 데려와. 내가 옮겨 얹을게.'),
+    ],
+  }],
+  'bayard/isola': [{
+    turn:2,title:'늦게 도착한 전갈',source:bayard.spy,
+    detail:'적 기병 두 부대가 대기를 풀고 전진해요. 제보를 믿고 움직이는 시각과 부대 수는 게임 설정이에요.',
+    effects:[{type:'order',units:['cavalry-1','cavalry-2'],ai:'advance'}],
+    talk:[
+      reading('해설',bayard.spy,'바야르는 양편에 소식을 전하는 밀정을 이용해 만프로네의 기병을 유인했다.'),
+      line('bayard','한 사람만 뛰어오길 바랐는데 말발굽 소리가 저렇게나 커. 우리 수도 다 털어놨나 보군.'),
+    ],
+  }],
+  'bayard/brescia': [{
+    turn:2,title:'무릎 아래의 창끝',source:bayard.brescia,
+    detail:'바야르가 최대 병력의 10%를 잃어요. 다리 부상을 전투에 반영한 수치예요.',
+    effects:[{type:'hurt',unit:'bayard',rate:0.1}],
+    talk:[
+      reading('해설',bayard.brescia,'브레시아 선두에 선 바야르는 긴 창에 다리를 다쳐 부하들의 도움을 받아야 했다.'),
+      line('bayard','왼편을 좀 받쳐 줘. 아니, 저기 문짝을 뽑아 와. 그럼 둘이면 날 옮기겠어.'),
+    ],
+  }],
+  'bayard/mezieres': [{
+    turn:2,title:'봉인을 뜯은 사람',source:bayard.meuse,
+    detail:'적 보병 두 부대가 한 턴 혼란에 빠져요. 편지의 영향과 지속 시간은 게임 설정이에요.',
+    effects:[{type:'confuse',units:['infantry-1','infantry-2']}],
+    talk:[
+      reading('해설',bayard.meuse,'시종은 적에게 빼앗긴 편지가 나사우와 시킹겐 사이에 의심을 불렀다고 썼다.'),
+      line('bayard','포구가 우리 쪽을 떠났다. 저들이 서로 묻고 따지는 동안 여길 메우자!'),
+    ],
+  }],
+  'bayard/sesia': [{
+    turn:2,title:'말 뒤에서 사라진 사람',source:bayard.sesia,
+    detail:'적 총병 두 부대가 대기를 풀고 전진해요. 앞으로 나오는 시각과 부대 수는 게임 설정이에요.',
+    effects:[{type:'order',units:['musket-1','musket-2'],ai:'advance'}],
+    talk:[
+      reading('해설',bayard.sesia,'황제군은 기병에 총병을 붙여 이동 거리를 늘리고 프랑스군의 후미를 몰아붙였다.'),
+      line('bayard','좀 전엔 말 한 필에 둘씩 탔지. 뒤에 탔던 사람들이 다 어디로 갔나?'),
+    ],
+  }],
   'cordobaAD/vega': [{
     turn:2,title:'수렁 속의 고삐',source:cordoba.early,
     detail:'곤살로가 최대 병력의 10%를 잃어요. 낙마로 흩어진 인원을 게임에서 정한 수치로 나타냈어요.',

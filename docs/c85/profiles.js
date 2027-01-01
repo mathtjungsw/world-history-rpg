@@ -106,6 +106,7 @@ mumin|무와히드|spear|cloth|wrap|b8782c|islam|추정|산사람들의 두꺼�
 elcid|11세기 이베리아반도|spear|mail|cone|921e1e|cidhr cidmail|추정|전기 속 사슬갑옷과 기병, 당시 기사의 장비를 참고했다. 창에 매단 붉은 깃발과 푸른 띠는 창작이다.
 doriaC5|16세기 제노바 선단|gun|cloth|brim|28384c|genoa hrgalley|추정|갤리선의 승선대를 대표하는 총병이다. 선상과 육상에서 쓰던 화기와 모자를 단순화했다. 도리아 본인의 고정 병종은 포병이다.
 cordobaAD|카스티야와 이탈리아 전쟁|sword|plate|brim|94461c|granCapitan plate2|추정|검과 철제 흉갑, 짧은 망토를 그렸다. 기병을 지휘한 곤살로도 고정 병종인 보병으로 다룬다.
+bayard|이탈리아 전쟁|spear|plate|visor|225694|baylife plate2|추정|프랑스 기사의 판금갑옷과 기병창을 그렸다. 푸른 깃폭과 세 매듭은 이야기에서 알아보기 위한 각색이다.
 hayreddinC5|16세기 오스만 해군|sword|mail|wrap|194965|islam hrgalley|추정|갤리선에서 싸운 제독이다. 곡도와 사슬갑옷은 시대에 맞춰 골랐다. 흰 두건과 닻 문양은 게임 연출이다.
 yanggyu|고려 · 거란|bow|scale|cone|23544b|gyu korea2 liaoarms|추정|양규전의 화살과 현종의 교서, 거란군의 활과 갑옷 기록을 참고했다. 기마와 투구 깃, 목도리는 게임에서 정했다.
 yaqub|시스탄 · 사파르 왕조|spear|cloth|wrap|bd623c|saffar khallikan|추정|이븐 할리칸의 창을 쓴 일화와 초기 이슬람권의 무기를 참고했다. 보병의 두건과 기병의 사슬 갑옷, 구릿빛 옷과 세 자국 깃발은 각색했다.

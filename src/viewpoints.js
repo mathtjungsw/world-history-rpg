@@ -2,7 +2,7 @@ import { eastViews } from '../data/history/viewpoints-east.js';
 import { westViews } from '../data/history/viewpoints-west.js';
 
 // 제목이나 연도가 같다는 이유만으로 같은 사건에 넣지 않는다.
-const order = ['zama','chibi','mohi','rocca1496','tenochtitlan','tunis1535','preveza1538','noryang','waterloo'];
+const order = ['zama','chibi','mohi','rocca1496','garigliano1503','tenochtitlan','tunis1535','preveza1538','noryang','waterloo'];
 export const viewpoints = [...westViews,...eastViews].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
 const byBook = new Map();
 for (const event of viewpoints) {

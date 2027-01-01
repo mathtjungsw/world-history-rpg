@@ -23,6 +23,14 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  "bayard": [
+    "브리태니커 〈피에르 테라유 드 바야르〉",
+    "https://www.britannica.com/biography/Pierre-Terrail-seigneur-de-Bayard",
+    "충직한 시종 『바야르 전기』 · 로망 교정본",
+    "https://archive.org/details/latrsjoyeusepl00mailuoft",
+    "헤어 『두려움도 흠도 없는 기사 바야르』",
+    "https://www.gutenberg.org/cache/epub/11363/pg11363.txt"
+  ],
   "cordobaAD": [
     "브리태니커 〈곤살로 페르난데스 데 코르도바〉",
     "https://www.britannica.com/biography/Gonzalo-Fernandez-de-Cordoba",
