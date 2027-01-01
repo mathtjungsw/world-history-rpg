@@ -1,3 +1,4 @@
+import { sources as gs } from '../history/goseonji-sources.js';
 import { sources as masa } from '../history/masayuki-sources.js';
 import { sources as xe } from '../history/xenophon-sources.js';
 import { sources as byz } from '../history/bayezidY-sources.js';
@@ -34,6 +35,33 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'goseonji/daxi': [{
+    turn:2,title:'지친 말과 사람',source:gs.feng,
+    detail:'달해부 기병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['cavalry-1','cavalry-2']}],
+    talk:[
+      reading('해설',gs.feng,'봉상청전은 달해부가 먼 길을 오느라 사람과 말이 모두 지쳐 있었다고 전한다.'),
+      line('goseonji','말이 고삐를 당겨도 걷기만 하는구나. 고개로 가는 길을 막아라!'),
+    ],
+  }],
+  'goseonji/lianyun': [{
+    turn:2,title:'고지에서 쏟아지는 돌',source:gs.march,
+    detail:'고지의 토번 궁병 두 부대가 전진해요. 낙석을 따라 내려오는 병력과 시점은 게임 설정이에요.',
+    effects:[{type:'order',units:['archer-1','archer-2'],ai:'advance'}],
+    talk:[
+      reading('해설',gs.march,'연운보 위쪽의 토번군은 돌을 굴려 비탈을 기어오르는 당군을 막았다.'),
+      line('goseonji','큰 돌이 떨어진 자리에 흙먼지가 솟는다. 궁수들이 시위를 놓기 전에 붙어라!'),
+    ],
+  }],
+  'goseonji/talas': [{
+    turn:2,title:'등 뒤에서 바뀐 깃발',source:gs.westwar,
+    detail:'뒤쪽의 카를루크 기병 두 부대가 전진해요. 처음부터 적으로 표시한 배치와 시점은 게임 설정이에요.',
+    effects:[{type:'order',units:['cavalry-1','cavalry-2'],ai:'advance'}],
+    talk:[
+      reading('해설',gs.westwar,'《자치통감》은 당군을 따르던 카를루크 무리가 돌아서서 대식군과 함께 협공했다고 전한다.'),
+      line('goseonji','저 말머리들이 우리 쪽을 향한다. 협곡 앞에 길을 내라!'),
+    ],
+  }],
   'aurelian/naissus': [{
     turn:2,title:'등 뒤에서 울리는 나팔',source:au.nais,
     detail:'적 기병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',

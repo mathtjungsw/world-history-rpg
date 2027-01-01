@@ -1,4 +1,6 @@
 export const sources={
+ "gsTang": "https://en.wikipedia.org/wiki/Military_history_of_the_Tang_dynasty",
+ "gsLi": "https://zh.wikisource.org/wiki/舊唐書/卷109",
  "auHorse": "https://en.wikipedia.org/wiki/Roman_cavalry",
  "auKit": "https://en.wikipedia.org/wiki/Roman_military_personal_equipment",
  "kxShip": "https://zh.wikisource.org/wiki/先王實錄#十三年_己亥",

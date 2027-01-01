@@ -22,6 +22,7 @@ export const scores = {
 // 지도에서 연고지가 들어간 사각형과 실제 활동 무대가 다른 인물은 따로 지정한다.
 // 특히 몽골·발해·대월은 지도에서 모두 '중국과 이웃'에 들어갈 수 있다.
 const campaigns = {
+  goseonji:'steppe',
   ahmoseI:'nile', thutmose:'nile', ramesses:'nile', piye:'nile',
   ansiLord:'korea', daejo:'korea', yisunsin:'korea',
   leloi:'monsoon', tranhungdao:'monsoon',
@@ -39,6 +40,7 @@ const campaigns = {
 // 원정지는 같은 열전 안에서도 달라진다. 본편과 재현이 공유하는 전투 ID로만 구분한다.
 // 등장 장수, 번역된 제목, 장 번호나 전투 순서에는 의존하지 않는다.
 const expeditions = {
+  goseonji:{oasis:'qieshi shash talas',han:'shan tong'},
   aurelian:{oasis:'tyana immae daphne emesa palmyra'},
   bayard:{keep:'fornovo binasco canosa minervino mola genoa'},
   cordobaAD:{keep:'albuera tajara loja illora montefrio vega'},

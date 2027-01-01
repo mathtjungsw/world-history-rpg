@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**232편 고선지 · 파미르를 넘은 장군** · [이야기 24장과 전투 8곳](docs/goseonji.md) · [아버지의 활](docs/goseonji/choices.png) · [연운보 도하](docs/goseonji/ford.png) · [탈라스의 협공](docs/goseonji/report.png)
+
 **231편 아우렐리아누스 · 세계를 되찾은 황제** · [이야기 27장과 전투 18곳](docs/aurelian.md) · [기병장의 점호](docs/aurelian/choices.png) · [임마이의 반격](docs/aurelian/report.png) · [제노비아](docs/aurelian/queen.png)
 
 **230편 정성공 · 바다 위의 마지막 명나라** · [이야기 29장과 전투 38곳](docs/koxinga.md) · [히라도의 나무패](docs/koxinga/choices.png) · [샤먼 해전](docs/koxinga/xiamen.png) · [젤란디아 요새](docs/koxinga/bastion.png)
@@ -334,6 +336,7 @@
 | 229 | [바예지드 1세](docs/bayezidY.md) | 13 | 코소보 → 콘야 → 콘스탄티노폴리스 → 로비네 → 니코폴리스 → 악차이 → 앙카라 |
 | 230 | [정성공](docs/koxinga.md) | 38 | 하이청 → 취안저우 → 장둥교 → 하이먼 → 전장 → 난징 → 샤먼 → 츠칸 → 젤란디아 |
 | 231 | [아우렐리아누스](docs/aurelian.md) | 18 | 베나쿠스 → 나이수스 → 판노니아 → 플라켄티아 → 티아나 → 임마이 → 에메사 → 팔미라 → 샬롱 |
+| 232 | [고선지](docs/goseonji.md) | 8 | 달해부 → 연운보 → 갈사국 → 석국 → 돌기시 → 탈라스 → 섬주 → 동관 |
 
 ## 제72편 도쿠가와 이에야스
 

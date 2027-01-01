@@ -1,6 +1,14 @@
 // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  'goseonji/daxi': [119, 1],
+  'goseonji/lianyun': [82, 3],
+  'goseonji/qieshi': [115, 1],
+  'goseonji/shash': [90, 1],
+  'goseonji/turgesh': [106, 1],
+  'goseonji/talas': [147, 3],
+  'goseonji/shan': [237, 1],
+  'goseonji/tong': [82, 1],
   'aurelian/lake': [131, 1],
   'aurelian/dober': [82, 1],
   'aurelian/naissus': [106, 1],

@@ -230,6 +230,7 @@ import { steps as xenophonSteps } from './scenario-xenophon.js';
 import { steps as bayezidYSteps } from './scenario-bayezidY.js';
 import { steps as koxingaSteps } from './scenario-koxinga.js';
 import { steps as aurelianSteps } from './scenario-aurelian.js';
+import { steps as goseonjiSteps } from './scenario-goseonji.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1951,6 +1952,18 @@ export const chronicles = [
     note: '병사들이 그를 황제로 세웠다. 동방과 서방을 다시 한데 묶었을 때, 기병장의 뿔나팔 소리를 기억하는 사람이 몇이나 남았을까.',
     saveKey: 'yeoljeon-aurelian',
     steps: aurelianSteps,
+  },
+  {
+    id: 'goseonji', name: '고선지',
+    years: '?~756년', life: [741,756],
+    home: { name: '구자(쿠처)', lon: 82.96, lat: 41.72 },
+    era: '8세기 당나라와 서역',
+    place: '안서에서 파미르와 탈라스를 거쳐 동관까지',
+    about: '파미르를 넘은 장군 · 첫 승전보를 쓴 젊은이가 마지막까지 그의 곁을 지킨다.',
+    side: 'tang',
+    note: '고구려계 장수 고선지는 서쪽으로 가는 길을 열었다. 그 길에서 얻은 말과 보석, 잃은 사람들을 봉상청의 붓은 어디까지 적어 낼 수 있을까.',
+    saveKey: 'yeoljeon-goseonji',
+    steps: goseonjiSteps,
   },
 ];
 
