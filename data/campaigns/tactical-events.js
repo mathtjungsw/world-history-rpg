@@ -17,7 +17,28 @@ const reading = (kind,source,text) => ({ by:null,text,from:[kind,source[0]] });
 const caspian = ['이븐 할리칸 『인물 사전』 4권 311쪽 · 하산의 교대용 말','https://archive.org/details/india.history.resource.53344'];
 const canals = ['이란 백과사전 〈다이르 알아쿨〉 · 저지대의 침수','https://www.iranicaonline.org/articles/dayr-al-aqul/'];
 
+const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https://zh.wikisource.org/wiki/高麗史/卷九十四#楊規'];
+const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
+
 export const tacticalEvents = {
+  'yanggyu/gwakju': [{
+    turn:2, title:'어둠 속의 곽주', source:gwakjuNight,
+    detail:'거란 궁병 두 부대가 이번 적 차례에 행동하지 못해요. 야습으로 수비대가 대응하기 어려운 틈을 그렸어요.',
+    effects:[{type:'confuse',units:['archer-1','archer-2']}],
+    talk:[
+      reading('기록',gwakjuNight,'양규가 밤중에 곽주로 들어가 거란이 남겨 둔 군대를 쳤다.'),
+      line('yanggyu','활 쏘던 자들이 우리를 놓쳤다. 지금 문을 넘어라.'),
+    ],
+  }],
+  'yanggyu/aejeon': [{
+    turn:3, title:'선봉 너머의 큰 깃발', source:aejeon,
+    detail:'북쪽 어영 기마장과 기병 둘, 궁기병 둘이 수비를 풀고 전진해요. 거란 본대의 등장을 다섯 부대의 명령 전환으로 그렸어요.',
+    effects:[{type:'order',units:['guardYG','cavalry-1','cavalry-2','horsearcher-1','horsearcher-2'],ai:'advance'}],
+    talk:[
+      reading('기록',aejeon,'양규가 거란 선봉을 가로막은 뒤 얼마 지나지 않아 거란 임금의 대군이 들이닥쳤다.'),
+      line('sukheungYG','큰 깃발 아래 기병이 움직입니다. 고삐를 당기세요. 뒤에 아직 사람이 있습니다!'),
+    ],
+  }],
   'yaqub/tabaristan': [{
     turn:2, title:'갈아탈 말', source:caspian,
     detail:'하산 부대가 방어를 풀고 전진하기 시작해요. 교대마로 기동하는 모습과 턴은 게임에서 정했어요.',

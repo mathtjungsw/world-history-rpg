@@ -221,6 +221,7 @@ ottokar p B a8842a
 eupator p w 62386e
 mumin p r b8782c
 yaqub p r bd623c
+yanggyu b b 23544b
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

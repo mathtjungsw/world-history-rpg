@@ -120,7 +120,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='babur' ? ({uzbek:'genghis',steppe:'genghis',timur:'timur',rajput:'akbar'}[side]??'babur') :
     book==='hashiba' ? ({takeda:'shingen',oda:'nobunaga'}[side]??'hashiba') :
     book==='eulji' ? 'lishimin' :
-    book==='ganggamchan' ? 'xiuge' :
+    (book==='ganggamchan'||book==='yanggyu') ? 'xiuge' :
     book==='suleiman' ? (side==='safavid'?'ismail':'charles5') :
     book==='belisarius' ? ({sasan:'shapur',vandal:'theodoric',goth:'theodoric',steppe:'kultegin'}[side]??'belisarius') :
     book==='hanxin' ? (side==='chu'?'xiangyu':'liubang') :
@@ -267,7 +267,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   }
   // 30묶음. 수나라와 동로마 변경의 복식은 C8.5의 가까운 시대·지역 표본을 쓴다.
   if(book==='eulji' && !ally && r.type==='archer'){dress='quilt';hat='cap';}
-  if(book==='ganggamchan'){
+  if(book==='ganggamchan'||book==='yanggyu'){
     if(ally && ['cavalry','horsearcher'].includes(r.type)){dress='scale';hat='cone';}
     if(!ally && r.type==='horsearcher')hat='cap';
   }

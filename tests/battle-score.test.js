@@ -43,7 +43,7 @@ test('같은 지도 지역에서도 시대와 활동 무대에 따라 곡을 구
   for (const [key, ids] of Object.entries({
     nile:['ahmoseI','thutmose','ramesses','piye'],
     han:['caocao','zhugeliang','lishimin'],
-    korea:['ansiLord','daejo','gwanggaeto'],
+    korea:['ansiLord','daejo','gwanggaeto','yanggyu'],
     japan:['nobunaga','yoshitsune'],
     steppe:['genghis','subutai','batu','kultegin'],
     indus:['akbar','chandragupta'],

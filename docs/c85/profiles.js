@@ -103,6 +103,7 @@ ahmadshah|두라니 왕조 아프간|sword|leather|wrap|0f6e6a|islam india2|추�
 ottokar|프르셰미슬 왕조 보헤미아|lance|mail|visor|a8842a|europe|추정|사슬 갑옷과 통 모양 투구, 천을 두른 큰 말은 13세기 왕의 인장과 이웃 나라의 책 그림을 넓게 참고한 추정이다. 쇠를 두른 말을 많이 탔다는 말은 연대기에 나온다. 금빛은 “황금의 왕”이라는 별명에서 고른 게임용 각색이다.
 eupator|미트리다테스 왕조 폰토스|spear|scale|cap|62386e|greek persia|추정|비늘 갑옷과 앞으로 접힌 부드러운 모자, 긴 창은 흑해 둘레의 무덤 그림과 돋을새김을 넓게 참고한 추정이다. 왕의 군대에는 여러 나라 사람이 저마다의 차림으로 모였다고 하므로 한 가지로 정할 수 없다. 자줏빛은 왕의 옷빛에서 고른 게임용 각색이다.
 mumin|무와히드|spear|cloth|wrap|b8782c|islam|추정|산사람들의 두꺼운 겉옷과 두건, 긴 창은 뒷날의 마그레브 차림까지 넓게 참고한 추정이다. 부족마다 갑옷과 깃발을 따로 갖추었다는 기록이 있어 한 가지로 정할 수 없다. 모랫빛은 다른 군대와 구별하려고 고른 게임용 각색이다.
+yanggyu|고려 · 거란|bow|scale|cone|23544b|gyu korea2 liaoarms|추정|양규전의 화살과 현종의 교서, 거란군의 활과 갑옷 기록을 참고했다. 기마와 투구 깃, 목도리는 게임에서 정했다.
 yaqub|시스탄 · 사파르 왕조|spear|cloth|wrap|bd623c|saffar khallikan|추정|이븐 할리칸의 창을 쓴 일화와 초기 이슬람권의 무기를 참고했다. 보병의 두건과 기병의 사슬 갑옷, 구릿빛 옷과 세 자국 깃발은 각색했다.
 `.trim().split('\n').map(line=>{
  const [ids,name,weapon,dress,hat,color,refs,confidence,note]=line.split('|')

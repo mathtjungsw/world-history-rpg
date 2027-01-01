@@ -6108,6 +6108,38 @@ HEROES.ahmadshah.flag.mark = ['.....#.....', '....###....', '..#.###.#..', '..##
 HEROES.eupator = { ...HEROES.alexander, flag: { ...HEROES.alexander.flag, ink: INK.pontos, edge: INK.yellow } };
 // 폰토스 왕들이 은화에 새긴 별과 초승달
 HEROES.eupator.flag.mark = ['.....#.....', '..#..#..#..', '...#.#.#...', '....###....', '.#########.', '....###....', '...#.#.#...', '#.#..#..#.#', '##.......##', '.###...###.', '...#####...'];
+// 양규. 흰 깃과 녹색 목도리, 검은 말에 매단 문서와 화살 모양 깃발은 각색이다.
+function yanggyuBust(p,team) {
+  p.paint(curve([[23,78],[28,51],[44,44],[65,49],[74,80]]),INK.iron,{tone:0.4,detail:scales});
+  p.paint(curve([[29,43],[18,49],[1,41],[10,57],[0,66],[22,65],[42,56]]),team,{tone:1});
+  p.paint(limb(29,50,5,63,49,5),team,{tone:0.6}).paint(ellipse(33,50,4,4),INK.bronze);
+  p.paint(limb(24,28,7,23,44,6),INK.iron,{detail:scales});
+  face(p);
+  beard(p,[[41,42],[53,46],[64,40],[61,52],[54,56],[45,52]]);
+  p.paint(limb(47,42,1.5,54,40,1.2),INK.hair).paint(limb(57,40,1.2,63,42,1.3),INK.hair);
+  p.paint(curve([[49,8],[32,1],[16,0],[1,15],[17,10],[12,15],[33,9]]),INK.snow,{tone:0.6});
+  p.paint(ellipse(46,24,23,19),INK.steel,{clip:(x,y)=>y<26,tone:0.2,detail:x=>Math.round(x)%10===0?-1:0});
+  p.paint(limb(24,25,2,69,25,2),INK.bronze).paint(limb(47,4,2,47,24,2),team);
+  p.paint(shape([[47,12],[52,21],[47,26],[42,21]]),INK.bronze,{tone:1});
+}
+HEROES.yanggyu = {
+  bust:yanggyuBust,
+  draw(p,team) {
+    horse(p,team,INK.black,{mane:INK.hair,socks:INK.snow,cloth:team});
+    p.paint(limb(19,36,5,33,62,4),INK.leather);
+    for (const x of [10,15,20]) p.paint(limb(x,23,1,x+5,40,1),INK.leather).paint(ellipse(x,24,2,5,-18),INK.snow);
+    p.place(0.76,4,1);
+    yanggyuBust(p,team);
+    p.place();
+    p.paint(limb(40,55,4,47,67,4),INK.iron).paint(ellipse(49,70,6,3),INK.leather);
+    p.paint(limb(22,56,3,33,67,3),INK.cream).paint(limb(25,63,1,30,59,1),INK.rome);
+    const [x,y]=drawnBow(p,79,33,-9,{wood:INK.leather,tips:INK.snow});
+    p.paint(limb(34,43,4,x,y,3),team).paint(ellipse(x,y,3,3),INK.tan);
+    p.paint(limb(53,43,4,77,34,3.5),team,{tone:0.6}).paint(ellipse(79,33,3,3),INK.tan);
+  },
+  flag:{ink:INK.goryeo,edge:INK.snow,mark:['.....#.....','....###....','...#####...','..#######..','.....#.....','.....#.....','.....#.....','...#.#.#...','...#####...','....###....','.....#.....']},
+};
+
 // 야쿠브 · 푸른 두건, 구릿빛 망토, 창과 그릇의 세 자국. 깃발 무늬는 창작.
 function yaqubBust(p,team) {
   p.paint(curve([[29,53],[43,46],[59,46],[73,58],[76,79],[21,79]]),team,{tone:0.3});
