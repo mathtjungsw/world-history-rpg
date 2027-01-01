@@ -5710,5 +5710,41 @@ export const skills={
     579
    ]
   ]
+ },
+ "masayuki": {
+  "effect": "formation",
+  "name": "표리비흥",
+  "line": "열어 준 문은 하나다. 저들이 찾을 때는 그마저 닫혀 있을 게다!",
+  "rule": "3칸 이내 중심 적 한 턴 혼란·방어 −20% · 상하좌우 적 이동 봉쇄",
+  "ms": 960,
+  "impact": 0.56,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    null
+   ],
+   [
+    0,
+    -1,
+    null
+   ],
+   [
+    1,
+    0,
+    null
+   ],
+   [
+    0,
+    1,
+    null
+   ],
+   [
+    -1,
+    0,
+    null
+   ]
+  ]
  }
 }

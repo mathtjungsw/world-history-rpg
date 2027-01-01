@@ -70,6 +70,7 @@ export function applyCare(state, caster, name, target, outcome) {
     target.confused = false;
     delete target.skippedByConfusion;
     delete target.bound;
+    delete target.deceived;
   } else {
     getUnit(state,outcome.aid.id).troops += outcome.aid.change;
   }

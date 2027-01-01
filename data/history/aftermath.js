@@ -82,6 +82,7 @@ import { cordobaADAftermath } from './group-cordobaAD.js';
 import { bayardAftermath } from './group-bayard.js';
 import { cheokAftermath } from './group-cheok.js';
 import { ganningAftermath } from './group-ganning.js';
+import { masayukiAftermath } from './group-masayuki.js';
 import { yanggyuAftermath } from './group-yanggyu.js';
 
 // 본편 열전 ID/전투 단계 ID → 전투 직후의 창작 장면. 화자가 null이면 지문이다.
@@ -89,7 +90,7 @@ export const aftermath = {
   ...fourthAftermath,
   ...thirdAftermath,
   ...secondAftermath,
-  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...murongkeAftermath, ...ghoridAftermath, ...sonnialiAftermath, ...svyatoslavAftermath, ...charlesboldAftermath, ...jagielloAftermath, ...askiaAftermath, ...jaumeAftermath, ...davitAftermath, ...aloomaAftermath, ...kaloyanAftermath, ...afonsoAftermath, ...ranjitAftermath, ...belaAftermath, ...dusanAftermath, ...ahmadshahAftermath, ...ottokarAftermath, ...eupatorAftermath, ...yaqubAftermath, ...yanggyuAftermath, ...elcidAftermath, ...hayreddinC5Aftermath, ...doriaC5Aftermath, ...cordobaADAftermath, ...bayardAftermath, ...cheokAftermath, ...ganningAftermath, ...muminAftermath, ...group32Aftermath, ...twentyThirdAftermath, ...twentySecondAftermath, ...twentyFirstAftermath, ...twentiethAftermath, ...nineteenthAftermath, ...eighteenthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
+  ...koreaAftermath, ...eastAftermath, ...westAftermath, ...hanAftermath, ...ismailAftermath, ...shershahAftermath, ...tuobataoAftermath, ...licunxuAftermath, ...rajendraAftermath, ...theodoricAftermath, ...clovisAftermath, ...yusufAftermath, ...abdrahmanAftermath, ...suppiluliumaAftermath, ...samudraguptaAftermath, ...ezanaAftermath, ...henriIVAftermath, ...seleukosAftermath, ...kulteginAftermath, ...trinringAftermath, ...seventhAftermath, ...eighthAftermath, ...murongkeAftermath, ...ghoridAftermath, ...sonnialiAftermath, ...svyatoslavAftermath, ...charlesboldAftermath, ...jagielloAftermath, ...askiaAftermath, ...jaumeAftermath, ...davitAftermath, ...aloomaAftermath, ...kaloyanAftermath, ...afonsoAftermath, ...ranjitAftermath, ...belaAftermath, ...dusanAftermath, ...ahmadshahAftermath, ...ottokarAftermath, ...eupatorAftermath, ...yaqubAftermath, ...yanggyuAftermath, ...elcidAftermath, ...hayreddinC5Aftermath, ...doriaC5Aftermath, ...cordobaADAftermath, ...bayardAftermath, ...cheokAftermath, ...ganningAftermath, ...masayukiAftermath, ...muminAftermath, ...group32Aftermath, ...twentyThirdAftermath, ...twentySecondAftermath, ...twentyFirstAftermath, ...twentiethAftermath, ...nineteenthAftermath, ...eighteenthAftermath, ...seventeenthAftermath, ...sixteenthAftermath, ...fifteenthAftermath, ...fourteenthAftermath, ...thirteenthAftermath, ...twelfthAftermath, ...eleventhAftermath, ...tenthAftermath, ...ninthAftermath, ...sixthAftermath, ...fifthAftermath,
   ...twentyFourthAftermath,
   ...twentyFifthAftermath,
   ...twentySixthAftermath,
@@ -100,6 +101,17 @@ export const aftermath = {
 
 // 전장에서 자리를 옮기거나 불길·밤처럼 이 장면의 시간과 장소가 특히 중요한 경우.
 export const afterScenes = {
+  'masayuki/mima':'myPass',
+  'masayuki/mikata':'myPlain',
+  'masayuki/naga':'myFence',
+  'masayuki/nezu':'myRidge',
+  'masayuki/ueda':'myGate',
+  'masayuki/matsu':'myRidge',
+  'masayuki/hill':'myHill',
+  'masayuki/oshi':'myReed',
+  'masayuki/hachi':'myBank',
+  'masayuki/wood':'myHill',
+  'masayuki/last':'myGate',
   'ganning/ba':'gnPass',
   'ganning/xiakou':'gnRiver',
   'ganning/wulin':'gnFire',

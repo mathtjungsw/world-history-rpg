@@ -225,6 +225,7 @@ import { steps as cordobaSteps } from './scenario-cordobaAD.js';
 import { steps as bayardSteps } from './scenario-bayard.js';
 import { steps as cheokSteps } from './scenario-cheok.js';
 import { steps as ganningSteps } from './scenario-ganning.js';
+import { steps as masayukiSteps } from './scenario-masayuki.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1886,6 +1887,18 @@ export const chronicles = [
     note: '배를 묶는 데 비단을 쓰고, 오는 길을 방울로 알리던 감녕. 하구에서 그가 놓은 화살 한 발을 능통은 잊지 않는다. 두 사람이 같은 편이 된 뒤, 소요진의 북소리가 끊긴다.',
     saveKey: 'yeoljeon-ganning',
     steps: ganningSteps,
+  },
+  {
+    id: 'masayuki', name: '사나다 마사유키', short: '마사유키',
+    years: '1547~1611년', life: [1547,1611],
+    home: { name: '시나노 우에다', lon: 138.25, lat: 36.4, region: 'japan' },
+    era: '일본 전국시대 말기',
+    place: '고후에서 미마세 고개와 우에다, 무사시를 지나 구도야마까지',
+    about: '도쿠가와를 두 번 막아낸 지략가 · 성을 지킨 뒤 누구에게 문을 열 것인가.',
+    side: 'toyotomi',
+    note: '다케다 집안에 인질로 갔던 셋째가 두 형의 뒤를 이었다. 첫 싸움에서 우에다성을 도운 큰아들이 열다섯 해 뒤에는 적군의 깃발 아래 섰다.',
+    saveKey: 'yeoljeon-masayuki',
+    steps: masayukiSteps,
   },
 ];
 

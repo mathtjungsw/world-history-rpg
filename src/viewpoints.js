@@ -2,7 +2,7 @@ import { eastViews } from '../data/history/viewpoints-east.js';
 import { westViews } from '../data/history/viewpoints-west.js';
 
 // 제목이나 연도가 같다는 이유만으로 같은 사건에 넣지 않는다.
-const order = ['zama','jiangxia208','chibi','yilingRelief','wan214','shallows215','hefei215','ford215','gate1107','stone1107','gahan1108','yeong1108','mohi','rocca1496','garigliano1503','tenochtitlan','tunis1535','preveza1538','noryang','waterloo'];
+const order = ['zama','jiangxia208','chibi','yilingRelief','wan214','shallows215','hefei215','ford215','gate1107','stone1107','gahan1108','yeong1108','mohi','rocca1496','garigliano1503','tenochtitlan','tunis1535','preveza1538','mima1569','mikata1572','naga1575','matsu1590','wood1590','noryang','ueda1600','waterloo'];
 export const viewpoints = [...westViews,...eastViews].sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
 const byBook = new Map();
 for (const event of viewpoints) {

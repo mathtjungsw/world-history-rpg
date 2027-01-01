@@ -1,6 +1,18 @@
 // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  // 227편 · 사나다 마사유키
+  'masayuki/mima':[72,1],
+  'masayuki/mikata':[111,1],
+  'masayuki/naga':[99,1],
+  'masayuki/nezu':[130,1],
+  'masayuki/ueda':[123,1],
+  'masayuki/matsu':[99,1],
+  'masayuki/hill':[102,0],
+  'masayuki/oshi':[69,1],
+  'masayuki/hachi':[111,1],
+  'masayuki/wood':[117,1],
+  'masayuki/last':[69,5],
   // 226편 · 감녕
   'ganning/ba':[57,1],
   'ganning/xiakou':[65,1],

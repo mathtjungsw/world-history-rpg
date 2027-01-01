@@ -69,6 +69,7 @@ export function statusNote(unit) {
     unit.warded && '철벽 · 다음 아군 차례까지 받는 일반 공격 피해 −30%',
     unit.inspired && '고무 · 이번 차례 일반 공격 피해 +20%',
     unit.disrupted && '교란 · 이번 차례 반격 불가',
+    unit.deceived && '표리비흥 · 한 턴 혼란 · 방어 −20%',
   ].filter(Boolean).join(' · ');
 }
 

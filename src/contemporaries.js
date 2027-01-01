@@ -9,6 +9,7 @@ const actions = {
   bayard:['pennon','ransom','south','host','trani','ascent','roll','hay','spy','snow','house','list','parole','alps','town','message','recall','rear'],
   cheok:['strap','ink','wine','silk','brother','hand','pipe','rope','rice','names','ember','letter','island','oldShield'],
   ganning:['counsel','boxes','mallet','shallows','march'],
+  masayuki:['runner','snow','sleeves','seal','numata','switches','dig','hostage','river','north','mud','part','clock'],
   hayreddinC5:['call','offer','winter','book'],
   elcid:['exile','contract','recall','missed','letter','truce','seal'],
   yanggyu:['wrapped','forged','gather','moveOut'],

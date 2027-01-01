@@ -42,7 +42,7 @@ export function strike(state, attacker, defender, troops, scale, normal = true) 
       * (normal && (defender.warded || (defender.braced && defender.type === 'shield' && !defender.afloat)) ? .7
         : normal && coverSource(state,defender) ? .9 : 1)
       * advantage(attacker, defender) * levelEdge(attacker, defender)
-      * (attacker.attack / (defender.defense * terrain.guard)) * (1 - terrain.cover),
+      * (attacker.attack / (defender.defense * (defender.deceived ? .8 : 1) * terrain.guard)) * (1 - terrain.cover),
     defender,
   );
 }

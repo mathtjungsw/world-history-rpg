@@ -1,3 +1,4 @@
+import { sources as masa } from '../history/masayuki-sources.js';
 import { sources as gan } from '../history/ganning-sources.js';
 import { sources as cheok } from '../history/cheok-sources.js';
 import { sources as bayard } from '../history/bayard-sources.js';
@@ -29,6 +30,42 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'masayuki/naga': [{
+    turn:2,title:'목책 사이의 연기',source:masa.naga,
+    detail:'목책 뒤의 조총병 두 부대가 전진해요. 추격 경로와 시점은 게임 설정이에요.',
+    effects:[{type:'order',units:['musket-1','musket-2'],ai:'advance'}],
+    talk:[
+      reading('해설',masa.naga,'나가시노에서 오다·도쿠가와 연합군은 목책과 조총을 이용해 다케다군에 맞섰다.'),
+      line('masayuki','누가 아직 거기 있느냐! 총소리가 가까워진다. 내 쪽으로 건너라!'),
+    ],
+  }],
+  'masayuki/ueda': [{
+    turn:2,title:'도이시성 쪽의 깃발',source:masa.ambush,
+    detail:'매복과 협공을 표현해 앞줄의 적 창병 두 부대가 한 턴 혼란에 빠져요.',
+    effects:[{type:'confuse',units:['spear-1','spear-2']}],
+    talk:[
+      reading('해설',masa.ambush,'두 번째 성곽까지 들어온 도쿠가와군이 반격을 받았다. 도이시성의 노부유키가 측면을 쳤다고 전한다.'),
+      line('masayuki','왼쪽 깃발이 큰놈의 것이다. 이제 문 옆에 숨은 자들도 일어나라!'),
+    ],
+  }],
+  'masayuki/hachi': [{
+    turn:2,title:'고지에서 들린 포성',source:masa.relief,
+    detail:'포성에 놀란 성 안팎의 적 조총병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 각색이에요.',
+    effects:[{type:'confuse',units:['musket-1','musket-2']}],
+    talk:[
+      reading('해설',masa.relief,'하치가타성 공격 때 혼다 다다카쓰가 가까운 산에 포를 올려 성을 향해 쐈다고 전한다.'),
+      line('masayuki','메아리가 두 번 온다. 세 번째 소리가 들리면 뛰어라!'),
+    ],
+  }],
+  'masayuki/last': [{
+    turn:2,title:'성문 앞의 짧은 출격',source:masa.delay,
+    detail:'적 기병 두 부대를 한 턴 혼란에 빠뜨려요. 출격의 방향과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['cavalry-1','cavalry-2']}],
+    talk:[
+      reading('해설',masa.delay,'마사유키는 우에다성에 틀어박혀 지키는 중에도 군사를 내보내 히데타다군을 괴롭혔다고 전한다.'),
+      line('masayuki','열다섯 해 전엔 저놈들을 쫓아갔다. 오늘은 돌아온 사람 수부터 세겠다!'),
+    ],
+  }],
   'ganning/yiling': [{
     turn:2,title:'성안으로 쏟아지는 화살',source:gan.walls,
     detail:'누대 쪽 궁병 두 부대가 대기를 풀고 전진해요. 부대 수와 시점은 게임 설정이에요.',

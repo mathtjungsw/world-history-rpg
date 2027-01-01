@@ -35,7 +35,13 @@ const cases = {
   tenochtitlan:[1521,{cortesC5:'ep178x5',cuauhtemoc:'ep179x0'}],
   tunis1535:[1535,{charles5:'wells',hayreddinC5:'wells'}],
   preveza1538:[1538,{hayreddinC5:'preveza',doriaC5:'preveza'}],
+  mima1569:[1569,{shingen:'tsMi',masayuki:'mima'}],
+  mikata1572:[1572,{shingen:'tsMika',masayuki:'mikata',ieyasu:'retreat',honda:'ep153x3'}],
+  naga1575:[1575,{nobunaga:'nagashino',ieyasu:'nagashino',hashiba:'hyNagashino',honda:'ep153x4',masayuki:'naga'}],
+  matsu1590:[1590,{masayuki:'matsu',sanadaN:'ep151Matsuida'}],
+  wood1590:[1590,{masayuki:'wood',honda:'ep153Hachi'}],
   noryang:[1598,{yisunsin:'noryang',shimazu:'ep152x4'}],
+  ueda1600:[1600,{masayuki:'last',sanadaN:'ep151x0'}],
   waterloo:[1815,{napoleon:'hougoumont',wellington:'hougoumontGate',ney:'ep165x11'}]
 };
 
@@ -68,7 +74,7 @@ test('H11 · 모든 인물 관계의 관련 장면은 그 열전의 본편에서
   t.diagnostic(chronicles.length+'편 · 인물 관계 '+links+'건 · 재현과 ID가 겹치는 본편 이야기 '+shared+'건');
 });
 
-test('H15 · 스무 사건의 인물·근거·연대를 확인하고 지정된 본편 장면과 그 배경만 연결한다', t=>{
+test('H15 · 26개 사건의 인물·근거·연대를 확인하고 지정된 본편 장면과 그 배경만 연결한다', t=>{
   assert.deepEqual(ids(viewpoints),Object.keys(cases));
   const linked=new Map();
   let people=0, intros=0;
