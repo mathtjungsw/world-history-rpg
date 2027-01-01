@@ -1,6 +1,33 @@
 // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  // 220편 · 그라우스부터 무르비에드로까지 패배 경험치 이월
+  'elcid/graus':[82,1],
+  'elcid/llantada':[115,1],
+  'elcid/golpejera':[123,1],
+  'elcid/zamora':[147,1],
+  'elcid/cabra':[131,1],
+  'elcid/soria':[138,1],
+  'elcid/escarp':[147,1],
+  'elcid/almenar':[147,1],
+  'elcid/morella':[180,1],
+  'elcid/olocau':[131,1],
+  'elcid/alpuente':[115,1],
+  'elcid/polop':[147,1],
+  'elcid/tevar':[139,1],
+  'elcid/liria':[180,1],
+  'elcid/alberite':[155,1],
+  'elcid/logrono':[204,1],
+  'elcid/alfaro':[163,1],
+  'elcid/yuballa':[158,1],
+  'elcid/villanueva':[147,1],
+  'elcid/alcudia':[190,1],
+  'elcid/valencia':[147,1],
+  'elcid/cuarte':[128,1],
+  'elcid/bairen':[115,1],
+  'elcid/montornes':[123,1],
+  'elcid/almenara':[147,1],
+  'elcid/murviedro':[188,1],
   // 219편 · 흥화진부터 애전까지 패배 경험치 이월
   'yanggyu/heunghwa':[147,1],
   'yanggyu/gwakju':[147,1],

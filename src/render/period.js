@@ -63,6 +63,11 @@ const foeDress = {
   afonso:{leones:['richard','quilt','cone'],gharb:['abdrahman','quilt','wrap'],muwahhid:['yusuf','cloth','wrap']},
   ranjit:{misl:['shivaji','quilt','wrap'],nawab:['akbar','cotton','wrap'],pahari:['shershah','leather','band'],gorkha:['tipu','cloth','cap'],barakzai:['nader','linen','wrap']},
   bela:{asenid:['kaloyan','scale','cone'],halych:['jagiello','leather','cone'],mongol:['genghis','leather','cap'],babenberg:['richard','mail','visor'],premysl:['zizka','quilt','brim']},
+  elcid:{
+    leones:['richard','mail','cone'],aragon:['richard','mail','cone'],
+    balansiya:['abdrahman','quilt','wrap'],gharb:['abdrahman','quilt','wrap'],
+    murabit:['yusuf','quilt','wrap'],
+  },
   yaqub:{
     bost:['yaqub','leather','band'], zunbil:['yaqub','scale','cap'], khariji:['yaqub','linen','wrap'],
     tahirid:['yaqub','quilt','cone'], abbasid:['yaqub','mail','cone'], banijur:['yaqub','leather','cap'],
@@ -84,7 +89,8 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   const egypt=group==='nile'||group==='kush';
   // 고정 소유 코드와 별개로 흑치상지의 지휘 대상은 시대에 따라 달라진다.
   const frontier=group==='frontier' && (ally
-    ? book==='gyeonhwon' && side==='goryeo' ? 'wanggeon' :
+    ? book==='elcid' ? 'richard' :
+      book==='gyeonhwon' && side==='goryeo' ? 'wanggeon' :
       book==='guanyu' && ['gyBaimaRide','baimaYan','yanjinBlade'].includes(kit.chapter) ? 'caocao' :
       book==='heukchi' && !['ep135x0','ep135x1'].includes(kit.chapter) ? 'lishimin' : book
     : side==='tang'||kit.chapter==='ep135x0'?'lishimin':side==='wa'?'nobunaga':
@@ -340,6 +346,11 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   }
   if(ally && book==='eupator'){
     dress=r.type==='archer'||r.type==='horsearcher'?'cloth':'scale';hat='cap';
+  }
+  if(ally && book==='elcid'){
+    const scout=['imanEC','yaraEC'].includes(r.officer);
+    dress=scout?'quilt':r.type==='cavalry'?'mail':'cloth';
+    hat=scout?'wrap':'cone';
   }
   if(ally && (book==='mumin' || book==='yaqub')){
     dress=r.type==='cavalry'?'mail':'cloth';hat='wrap';

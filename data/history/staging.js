@@ -11,6 +11,23 @@ import { twentyNinthEvents } from './group29.js';
 import { twentyEighthEvents } from './group28.js';
 import { twentySeventhEvents } from './group27.js';
 const staging = {
+  elcid:{
+    oath:['young','normal'],graus:['young','resolve'],pole:['young','smile'],
+    llantada:['young','resolve'],golpejera:['young','resolve'],zamora:['young','resolve'],
+    newking:['adult','normal'],cabra:['adult','resolve'],soria:['adult','resolve'],
+    exile:['adult','resolve'],contract:['adult','normal'],escarp:['adult','resolve'],
+    almenar:['adult','resolve'],bowl:['adult','smile'],morella:['adult','resolve'],
+    olocau:['adult','resolve'],recall:['adult','normal'],alpuente:['adult','resolve'],
+    missed:['adult','resolve'],polop:['adult','resolve'],tevar:['adult','resolve'],
+    ransom:['adult','smile'],liria:['adult','resolve'],letter:['adult','normal'],
+    alberite:['adult','resolve'],logrono:['adult','resolve'],alfaro:['adult','resolve'],
+    smoke:['adult','normal'],revolt:['adult','resolve'],yuballa:['adult','resolve'],
+    dye:['adult','normal'],villanueva:['adult','resolve'],alcudia:['adult','resolve'],
+    truce:['adult','normal'],valencia:['adult','resolve'],inside:['adult','normal'],
+    cuarte:['adult','resolve'],sentence:['adult','normal'],pact:['adult','smile'],
+    bairen:['adult','resolve'],montornes:['adult','resolve'],son:['adult','normal'],
+    almenara:['adult','resolve'],murviedro:['adult','resolve'],seal:['adult','normal'],
+  },
   yanggyu:{
     wrapped:['adult','normal'],reply:['adult','normal'],heunghwa:['adult','resolve'],forged:['adult','resolve'],
     gather:['adult','normal'],gwakju:['adult','resolve'],moveOut:['adult','smile'],column:['adult','resolve'],

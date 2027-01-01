@@ -6109,6 +6109,32 @@ HEROES.eupator = { ...HEROES.alexander, flag: { ...HEROES.alexander.flag, ink: I
 // 폰토스 왕들이 은화에 새긴 별과 초승달
 HEROES.eupator.flag.mark = ['.....#.....', '..#..#..#..', '...#.#.#...', '....###....', '.#########.', '....###....', '...#.#.#...', '#.#..#..#.#', '##.......##', '.###...###.', '...#####...'];
 // 양규. 흰 깃과 녹색 목도리, 검은 말에 매단 문서와 화살 모양 깃발은 각색이다.
+// 엘 시드 · 기병창의 붉은 깃폭과 푸른 띠
+function elcidBust(p,team) {
+  p.paint(curve([[27,52],[43,42],[63,44],[76,59],[72,78],[18,78]]),team,{tone:0.6});
+  p.paint(limb(29,51,4,63,76,4),INK.sea,{tone:1}).paint(ellipse(34,54,5,5),INK.bronze);
+  p.paint(ellipse(46,32,24,25),INK.iron,{detail:(x,y)=>Math.cos(x*1.6)*Math.sin(y*1.5)});
+  face(p);
+  beard(p,[[35,38],[48,45],[65,38],[63,54],[51,62],[39,53]],INK.black);
+  p.paint(curve([[24,22],[30,12],[47,1],[61,9],[69,24]]),INK.steel,{tone:0.6});
+  p.paint(limb(26,23,2,69,22,2),INK.bronze).paint(limb(54,23,1.5,56,35,1.6),INK.steel,{tone:1});
+}
+HEROES.elcid = {
+  bust:elcidBust,
+  draw(p,team) {
+    horse(p,team,INK.snow,{mane:INK.iron,socks:INK.black,cloth:team});
+    p.place(0.76,4,1);
+    elcidBust(p,team);
+    p.place();
+    p.paint(limb(39,53,4,48,68,4),INK.iron).paint(ellipse(51,70,6,3),INK.leather);
+    p.paint(limb(52,42,4,65,38,3),INK.steel).paint(limb(50,76,1.5,78,12,1.5),INK.leather);
+    p.paint(shape([[76,12],[84,1],[82,14],[77,18]]),INK.steel);
+    p.paint(shape([[75,14],[61,10],[50,12],[58,19],[49,23],[70,25]]),INK.castile,{tone:1});
+    p.paint(limb(71,23,1,59,30,0.7),INK.sea).paint(ellipse(65,39,3.2,3.2),INK.tan);
+  },
+  flag:{ink:INK.castile,edge:INK.cream,mark:['.....#.....','....###....','...#####...','.....#.....','.....####..','.....###...','.....####..','.....#.....','.....#.....','.....#.....','.....#.....']},
+};
+
 function yanggyuBust(p,team) {
   p.paint(curve([[23,78],[28,51],[44,44],[65,49],[74,80]]),INK.iron,{tone:0.4,detail:scales});
   p.paint(curve([[29,43],[18,49],[1,41],[10,57],[0,66],[22,65],[42,56]]),team,{tone:1});
