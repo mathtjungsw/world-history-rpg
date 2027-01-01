@@ -6431,3 +6431,33 @@ HEROES.masayuki = {
   },
   flag:{ink:INK.wa,edge:INK.cream,mark:['...........','...........','###.###.###','#.#.#.#.#.#','###.###.###','...........','###.###.###','#.#.#.#.#.#','###.###.###','...........','...........']},
 };
+
+function xenophonBust(p,team) {
+  const {bronze,chu,cream,hair}=INK;
+  p.paint(curve([[46,41],[22,43],[14,57],[1,75],[31,70],[47,57]]),team);
+  p.paint(curve([[23,74],[26,45],[47,41],[66,49],[68,75]]),bronze);
+  p.paint(limb(29,47,3,59,69,3),chu).paint(limb(32,46,1,62,68,1),cream);
+  face(p);
+  p.paint(curve([[31,33],[38,40],[49,43],[65,42],[59,51],[49,56],[36,49]]),hair);
+  p.paint(curve([[9,30],[10,12],[26,2],[54,-2],[69,9],[74,19],[45,14],[20,21]]),chu,
+    {detail:(x,y)=>Math.cos(x*.8-y*.4)});
+  p.paint(curve([[22,24],[24,14],[39,8],[58,10],[69,23],[46,20]]),bronze);
+  p.paint(limb(23,25,2,68,22,2),bronze,{tone:1.5});
+  p.paint(shape([[23,24],[33,22],[34,36],[39,47],[26,41]]),bronze);
+}
+HEROES.xenophon = {
+  bust:xenophonBust,
+  draw(p,team) {
+    legs(p);
+    xenophonBust(p,team);
+    arm(p,team,[57,49],[76,53]);
+    p.paint(limb(68,85,1.6,84,18,1.6),INK.leather);
+    p.paint(shape([[84,20],[80,14],[89,2],[89,16]]),INK.steel);
+    p.paint(ellipse(76,53,4,4),INK.tan);
+    p.paint(ellipse(30,57,20,23),INK.bronze).paint(ellipse(30,57,17,20),INK.chu);
+    for(const y of [54,61])for(const x of [16,30]){
+      p.paint(limb(x,y,1.5,x+7,y-5,1.5),INK.cream).paint(limb(x+7,y-5,1.5,x+14,y,1.5),INK.cream);
+    }
+  },
+  flag:{ink:INK.chu,edge:INK.cream,mark:['...........','...........','..##...##..','.#..#.#..#.','#....#....#','...........','..##...##..','.#..#.#..#.','#....#....#','...........','...........']},
+};

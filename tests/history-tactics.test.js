@@ -20,7 +20,7 @@ const create=key=>createBattle(fields.get(key),officers);
 const saved=s=>JSON.parse(JSON.stringify(s));
 const event=(s,key,n)=>{s.turn=n;return startEvents(s,fields.get(key));};
 
-test('H14 · 전술 사건 42개는 실제 대상과 출처가 있고 같은 턴의 효과는 중복 실행하지 않는다',()=>{
+test('H14 · 전술 사건 48개는 실제 대상과 출처가 있고 같은 턴의 효과는 중복 실행하지 않는다',()=>{
   let count=0;
   for(const [key,events] of Object.entries(tacticalEvents)){
     const state=create(key);
@@ -39,7 +39,7 @@ test('H14 · 전술 사건 42개는 실제 대상과 출처가 있고 같은 턴
       assert.deepEqual(saved(state),first);
     }
   }
-  assert.equal(count,42);
+  assert.equal(count,48);
 });
 
 test('H14 · 아르수프의 양 시점과 워털루 대기·전진, 양양의 공격 방향을 구분한다',()=>{

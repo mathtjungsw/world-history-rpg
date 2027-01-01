@@ -84,7 +84,7 @@ export function details(c,id,model,wind){
   }
  }else if(['helm','cheek','tails','veil','wing','horn'].includes(hat)){
   const edge=['yuefei','huoqubing','charles5'].includes(id)?silver:gold
-  if(hat==='helm'&&!['yangsu','wanggeon','gyeonhwon'].includes(id))plume(id==='huoqubing'?'#3280a1':red)
+  if(hat==='helm'&&!['yangsu','wanggeon','gyeonhwon'].includes(id))plume(id==='xenophon'?k:id==='huoqubing'?'#3280a1':red)
   if(hat==='cheek'&&id==='hannibal')plume('#882829')
   if(hat==='tails'){
    for(const j of [0,5])poly(k,[-12,-18+j],[-25,-25+j+wind],[-20,-15+j],[-12,-12+j])

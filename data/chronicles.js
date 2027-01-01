@@ -226,6 +226,7 @@ import { steps as bayardSteps } from './scenario-bayard.js';
 import { steps as cheokSteps } from './scenario-cheok.js';
 import { steps as ganningSteps } from './scenario-ganning.js';
 import { steps as masayukiSteps } from './scenario-masayuki.js';
+import { steps as xenophonSteps } from './scenario-xenophon.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1899,6 +1900,18 @@ export const chronicles = [
     note: '다케다 집안에 인질로 갔던 셋째가 두 형의 뒤를 이었다. 첫 싸움에서 우에다성을 도운 큰아들이 열다섯 해 뒤에는 적군의 깃발 아래 섰다.',
     saveKey: 'yeoljeon-masayuki',
     steps: masayukiSteps,
+  },
+  {
+    id: 'xenophon', name: '크세노폰',
+    years: '기원전 약 430~354년', life: [-430,-354],
+    home: { name: '아테네', lon: 23.73, lat: 37.98 },
+    era: '고대 그리스',
+    place: '아테네에서 쿠낙사로, 자그로스 산길과 아르메니아 설원을 넘어 흑해까지',
+    about: '만인의 귀환 · 앞에서 바다가 보일 때 맨 뒤에서는 아직 싸우고 있었다.',
+    side: 'greek',
+    note: '벗의 초대를 받고 따라간 원정에서 고용주와 장군들을 잃었다. 어제까지 명령을 듣던 이들이 오늘은 그를 뽑아 맨 뒤를 맡겼다.',
+    saveKey: 'yeoljeon-xenophon',
+    steps: xenophonSteps,
   },
 ];
 

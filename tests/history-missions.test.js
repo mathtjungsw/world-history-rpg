@@ -25,13 +25,22 @@ test('H13 · 조운과 프리드리히의 새 목표 3개를 포함한 모든 �
     if (!d.route) continue;
     // 새로 만든 구출 임무에는 동쪽 끝까지 가던 구판 지도가 없다.
     if (key==='yanggyu/murodae'||key==='yanggyu/yeori'||key==='doriaC5/tow'||key==='doriaC5/rescue'||
-      ['cheok/jeongju','cheok/gahan','cheok/escort'].includes(key)) {
+      ['cheok/jeongju','cheok/gahan','cheok/escort','xenophon/cold'].includes(key)) {
       assert.ok(!d.priorRoute && d.route.kind==='rescue',key);
       assert.deepEqual(d.route.stages[0].cells,d.pickups.map(({x,y})=>[x,y]),key);
       assert.doesNotMatch(JSON.stringify(d.turns),/동쪽 끝|표식/,key);
     } else if (key==='hayreddinC5/carrack') {
       assert.ok(!d.priorRoute && d.route.kind==='flank',key);
       assert.deepEqual(d.route.stages.map(s=>s.name),['범선 북쪽','남쪽 항로']);
+    } else if (key.startsWith('xenophon/')) {
+      const tasks={
+        hills:['retreat','고갯길','골짜기'],feint:['retreat','굽이','산길 어귀'],
+        paths:['flank','남쪽 샛길','선두 깃발'],centrites:['flank','아래 여울','나루 건너편'],
+        rocks:['flank','소나무 숲','요새 입구'],drilai:['retreat','목책 문','도랑 밖'],
+        tower:['retreat','탑 아래','동쪽 길'],
+      };
+      assert.ok(!d.priorRoute,key);
+      assert.deepEqual([d.route.kind,...d.route.stages.map(s=>s.name)],tasks[key.split('/')[1]],key);
     } else if (key.startsWith('masayuki/')) {
       const tasks={naga:['retreat','개울가','동쪽 숲길'],hill:['flank','남쪽 길','서쪽 성 아래'],last:['retreat','바깥문','안채']};
       assert.ok(!d.priorRoute,key);
@@ -85,7 +94,7 @@ test('H13 · 조운과 프리드리히의 새 목표 3개를 포함한 모든 �
     total++;
     if (d.route.stages.length===2) pairs++;
   }
-  assert.deepEqual([total,kinds.size,pairs,holds],[271,13,75,20]);
+  assert.deepEqual([total,kinds.size,pairs,holds],[279,13,83,23]);
 });
 
 test('H13 · 장료가 돌아오는 곳에서 출발해도 구출 전 승리할 수 없고 이동 취소로는 구출되지 않는다',()=>{

@@ -5746,5 +5746,41 @@ export const skills={
     null
    ]
   ]
+ },
+ "xenophon": {
+  "effect": "formation",
+  "name": "철벽방진",
+  "line": "빈 곳으로 방패를 붙여라! 맨 뒤 사람까지!",
+  "rule": "3칸 이내 적과 상하좌우 적의 다음 이동 봉쇄 · 공격 가능",
+  "ms": 960,
+  "impact": 0.56,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    null
+   ],
+   [
+    0,
+    -1,
+    null
+   ],
+   [
+    1,
+    0,
+    null
+   ],
+   [
+    0,
+    1,
+    null
+   ],
+   [
+    -1,
+    0,
+    null
+   ]
+  ]
  }
 }

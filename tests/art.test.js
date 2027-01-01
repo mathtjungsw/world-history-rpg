@@ -263,7 +263,8 @@ test('이야기 배경은 화면을 빈틈없이 채우고 깃발은 배경이 �
   for (const name of new Set([...SCENES.slice(-40), ...sample(SCENES, 600)])) assert.equal(filled(drawScene(name).toRGBA()), SIZE * SIZE, name);
   const flag = filled(drawFlag('han').toRGBA());
   assert.ok(flag > 500 && flag < SIZE * SIZE / 2);
-  for (const person of ['children', 'oxen']) {
+  const pickups = chronicles.flatMap(book=>book.steps.flatMap(step=>step.battle?.pickups?.map(p=>p.id) ?? []));
+  for (const person of new Set(['children','oxen',...pickups])) {
     const size = filled(drawPerson(person).toRGBA());
     assert.ok(size > 1000 && size < SIZE * SIZE * 0.7, person);
   }

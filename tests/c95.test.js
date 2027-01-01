@@ -7,7 +7,10 @@ import {robes} from '../docs/c95/scholar.js'
 import {field,pilots} from '../docs/c95/faces.js'
 
 test('C9.5 전용 그림과 추가 장수의 구성 및 색상 확인',()=>{
- const originals=['guanyu','napoleon','itzcoatl','yisunsin',...Object.keys(robes)]
+ // 마사유키는 책사 복식과 별도 얼굴 자료를 함께 사용한다.
+ const scholars=Object.keys(robes)
+ assert.deepEqual(scholars.filter(id=>designs[id]),['masayuki'])
+ const originals=['guanyu','napoleon','itzcoatl','yisunsin',...scholars.filter(id=>id!=='masayuki')]
  assert.deepEqual(Object.keys(designs).sort(),[...kits.keys()].filter(k=>!originals.includes(k)).sort())
  const silhouettes=new Map()
  for(const [id,m] of Object.entries(designs)){
