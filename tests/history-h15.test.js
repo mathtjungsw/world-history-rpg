@@ -18,7 +18,13 @@ const ids = list => list.map(item=>item.id);
 // 사건 이름·시기만 같아도 엉뚱한 전투가 섞일 수 있다. 대표 장면 하나 이상을 인물별로 대조한다.
 const cases = {
   zama:[-202,{hannibal:'zama',scipio:'zama'}],
-  chibi:[208,{caocao:'chibi',liubei:'redCliff',zhouyu:'chibi',lvmeng:'ep143x1',zhugeliang:'redCliffWind'}],
+  jiangxia208:[208,{ganning:'boxes',zhouyu:'jiangxia',lvmeng:'ep143x0'}],
+  chibi:[208,{ganning:'wulin',caocao:'chibi',liubei:'redCliff',zhouyu:'chibi',lvmeng:'ep143x1',zhugeliang:'redCliffWind'}],
+  yilingRelief:[null,{ganning:'yiling',zhouyu:'yiling',lvmeng:'ep143x2'}],
+  wan214:[214,{ganning:'wan',lvmeng:'ep143x5'}],
+  shallows215:[215,{ganning:'shallows',guanyu:'guanyuShallows'}],
+  hefei215:[215,{ganning:'hefei',zhangliao:'ep120Hefei'}],
+  ford215:[215,{ganning:'ford',lvmeng:'ep143x7',zhangliao:'ep120x9'}],
   gate1107:[1107,{yungwan:'ykGuests',cheok:'wine'}],
   stone1107:[1107,{yungwan:'ykStone',cheok:'stone'}],
   gahan1108:[1108,{yungwan:'ykPath',cheok:'gahan'}],
@@ -62,7 +68,7 @@ test('H11 · 모든 인물 관계의 관련 장면은 그 열전의 본편에서
   t.diagnostic(chronicles.length+'편 · 인물 관계 '+links+'건 · 재현과 ID가 겹치는 본편 이야기 '+shared+'건');
 });
 
-test('H15 · 열네 사건의 인물·근거·연대를 확인하고 지정된 본편 장면과 그 배경만 연결한다', t=>{
+test('H15 · 스무 사건의 인물·근거·연대를 확인하고 지정된 본편 장면과 그 배경만 연결한다', t=>{
   assert.deepEqual(ids(viewpoints),Object.keys(cases));
   const linked=new Map();
   let people=0, intros=0;
@@ -80,7 +86,10 @@ test('H15 · 열네 사건의 인물·근거·연대를 확인하고 지정된 �
       assert.equal(new Set(scenes).size,scenes.length,id);
       for(const sid of scenes){
         const step=book.steps.find(s=>s.id===sid);
-        assert.equal(step?.history?.[0],year,id+'/'+sid);
+        // 이릉 구원은 주유 편만 208년 말로 잡는다. 두 편의 연도 범위를 그대로 검증한다.
+        const when=event.id==='yilingRelief' && id==='zhouyu'?208:year;
+        assert.equal(step.history[0],when,id+'/'+sid);
+        if(when===null) assert.match(step.history[1],/208.*209/,id+'/'+sid);
         const intro=step.battle && book.steps.find(s=>s.id===sid+'Story');
         for(const item of intro ? [intro,step] : [step]){
           assert.ok(!linked.has(item) || linked.get(item)===event,id+'/'+item.id);
@@ -141,7 +150,7 @@ test('H15 · 관련 장은 본편 순서로 열며 현재·미래 장과 보고�
 });
 
 test('H15 · 같은 전투명은 인물별로 먼저 표시하되 넓은 지명 검색 결과와 자료를 보존한다', ()=>{
-  for (const [query,count] of [['적벽',5],['워 털 루',3],['모히',3],['자마',2],['노량',2],['노량 해전',2],['테노치티틀란',2]]) {
+  for (const [query,count] of [['적벽',6],['워 털 루',3],['모히',3],['자마',2],['노량',2],['노량 해전',2],['테노치티틀란',2]]) {
     const results = findEvents(chronicles,{query});
     const initial = [...results];
     const main = battleHeadings(results,query);

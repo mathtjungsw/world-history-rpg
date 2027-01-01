@@ -14,7 +14,7 @@ const campaigns = {
   jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
   charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
-  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', bayard:'frontier', cheok:'frontier', suleiman:'frontier', belisarius:'frontier',
+  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', bayard:'frontier', cheok:'frontier', ganning:'frontier', suleiman:'frontier', belisarius:'frontier',
   hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
   scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
@@ -103,6 +103,7 @@ function tradition(book,step,unit,own) {
 }
 
 function arm(book,step,u,group,own,hero) {
+  if(book==='ganning' && !u.afloat && u.officer==='ganning')return 'bow';
   const {type,officer,side}=u;
   if(u.afloat){
     if(book==='bayinnaung'||book==='hayreddinC5'||book==='doriaC5')return type==='strategist'?'commandShip':type==='healer'?'aidShip':type==='nuseon'?'warship':'cutter';
@@ -126,6 +127,7 @@ function arm(book,step,u,group,own,hero) {
       return ['trireme','quinquereme','panok','turtle','seki','atake'].includes(type)?type:null;
     }
     if(book==='themistocles')return type==='nuseon'?'galley':'trireme';
+    if(book==='ganning')return type==='strategist'?'commandShip':type==='healer'?'aidShip':type==='nuseon'?'towerShip':'cutter';
     if(['zhouyu','sunce'].includes(book))return type==='nuseon'?'towerShip':'cutter';
     if(book==='guiscard')return type==='kwaeseon'?'cutter':'galley';
     if(['yoshitsune','jangbogo','shivaji'].includes(book))return 'cutter';
@@ -386,6 +388,7 @@ export function equipment(campaign,step,u,own){
     book==='ahmadshah' && u.officer===book ? '아흐마드 샤의 굽은 검' :
     book==='ottokar' && u.officer===book ? '오타카르의 기병창' :
     book==='eupator' && u.officer===book ? '미트리다테스의 긴 창' :
+    book==='ganning' && u.officer===book && !u.afloat ? '감녕의 활' :
     book==='cheok' && u.officer===book ? '척준경의 검과 방패' :
     book==='bayard' && u.officer===book ? '바야르의 기병창과 푸른 깃폭' :
     book==='bayard' && weapon==='musket' ? '화승총' :

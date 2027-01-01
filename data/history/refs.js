@@ -23,6 +23,14 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  "ganning": [
+    "『삼국지』 권55 감녕전과 능통전 및 배송지 주",
+    "https://zh.wikisource.org/wiki/三國志/卷55",
+    "『삼국지』 권54 주유전·노숙전·여몽전",
+    "https://zh.wikisource.org/wiki/三國志/卷54",
+    "『삼국지』 권47 오주전",
+    "https://zh.wikisource.org/wiki/三國志/卷47"
+  ],
   "cheok": [
     "『고려사』 권127 척준경전과 이자겸전",
     "https://zh.wikisource.org/wiki/高麗史/卷一百二十七",

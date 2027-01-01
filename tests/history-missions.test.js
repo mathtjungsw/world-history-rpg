@@ -32,6 +32,10 @@ test('H13 · 조운과 프리드리히의 새 목표 3개를 포함한 모든 �
     } else if (key==='hayreddinC5/carrack') {
       assert.ok(!d.priorRoute && d.route.kind==='flank',key);
       assert.deepEqual(d.route.stages.map(s=>s.name),['범선 북쪽','남쪽 항로']);
+    } else if (key.startsWith('ganning/')) {
+      const tasks={ford:['retreat','길목','다리 어귀'],raid:['flank','녹각 틈','남쪽 진 뒤']};
+      assert.ok(!d.priorRoute,key);
+      assert.deepEqual([d.route.kind,...d.route.stages.map(s=>s.name)],tasks[key.split('/')[1]],key);
     } else if (key==='cheok/palace') {
       assert.ok(!d.priorRoute && d.route.kind==='retreat',key);
       assert.deepEqual(d.route.stages.map(s=>s.name),['좌액문 앞','춘덕문']);
@@ -77,7 +81,7 @@ test('H13 · 조운과 프리드리히의 새 목표 3개를 포함한 모든 �
     total++;
     if (d.route.stages.length===2) pairs++;
   }
-  assert.deepEqual([total,kinds.size,pairs,holds],[266,13,70,18]);
+  assert.deepEqual([total,kinds.size,pairs,holds],[268,13,72,19]);
 });
 
 test('H13 · 장료가 돌아오는 곳에서 출발해도 구출 전 승리할 수 없고 이동 취소로는 구출되지 않는다',()=>{

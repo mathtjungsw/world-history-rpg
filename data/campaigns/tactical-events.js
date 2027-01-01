@@ -1,3 +1,4 @@
+import { sources as gan } from '../history/ganning-sources.js';
 import { sources as cheok } from '../history/cheok-sources.js';
 import { sources as bayard } from '../history/bayard-sources.js';
 import { sources as cordoba } from '../history/cordoba-sources.js';
@@ -28,6 +29,33 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'ganning/yiling': [{
+    turn:2,title:'성안으로 쏟아지는 화살',source:gan.walls,
+    detail:'누대 쪽 궁병 두 부대가 대기를 풀고 전진해요. 부대 수와 시점은 게임 설정이에요.',
+    effects:[{type:'order',units:['archer-1','archer-2'],ai:'advance'}],
+    talk:[
+      reading('해설',gan.walls,'조인군이 누대를 세우고 성안으로 화살을 퍼붓자 군사들은 두려워했다. 감녕은 태연히 웃으며 이야기했다.'),
+      line('ganning','저놈들, 내 솥까지 다 들여다보겠구나! 국 한 그릇 뜨려거든 내려오라고 해라!'),
+    ],
+  }],
+  'ganning/ford': [{
+    turn:2,title:'끊겼던 북소리',source:gan.ford,
+    detail:'길목으로 달려오는 적 기병 두 부대가 한 턴 혼란에 빠져요. 북소리의 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['cavalry-1','cavalry-2']}],
+    talk:[
+      reading('해설',gan.ford,'감녕은 활을 쏘며 능통 등과 힘을 다해 싸웠다. 북과 나팔을 왜 울리지 않느냐고 큰 소리로 물었다.'),
+      line('lingtong','북소리가 닿는 데까지는 내가 돌아올 수 있소! 계속 치게 하시오!'),
+    ],
+  }],
+  'ganning/raid': [{
+    turn:2,title:'진 안에서 터진 함성',source:gan.raid,
+    detail:'진 안의 보병 두 부대가 한 턴 혼란에 빠져요. 대상과 지속 시간은 게임 설정이에요.',
+    effects:[{type:'confuse',units:['infantry-1','infantry-2']}],
+    talk:[
+      reading('해설',gan.raid,'『강표전』에서는 감녕의 부대가 녹각을 뽑고 보루를 넘자 북쪽 군대가 놀라 북을 치고 소리를 질렀다.'),
+      line('ganning','저쪽이 불을 들었다! 우리는 그 그림자만 밟고 들어간다.'),
+    ],
+  }],
   'cheok/jeongju': [{
     turn:2,title:'백 기의 추격',source:cheok.life,
     detail:'여진 기병 두 부대가 대기를 풀고 전진해요. 추격을 시작하는 시점과 부대 수는 게임 설정이에요.',

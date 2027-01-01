@@ -224,6 +224,7 @@ import { steps as doriaSteps } from './scenario-doriaC5.js';
 import { steps as cordobaSteps } from './scenario-cordobaAD.js';
 import { steps as bayardSteps } from './scenario-bayard.js';
 import { steps as cheokSteps } from './scenario-cheok.js';
+import { steps as ganningSteps } from './scenario-ganning.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1873,6 +1874,18 @@ export const chronicles = [
     note: '방패 안쪽에 구멍을 하나 더 뚫었다. 뒤에 매달린 사람도 끈을 잡을 수 있게. 정주성으로 돌아가던 날부터 스무 해가 흘러 개경의 궁문 앞에 선 척준경. 이번에는 문 안에서 그를 두려워한다.',
     saveKey: 'yeoljeon-cheok',
     steps: cheokSteps,
+  },
+  {
+    id: 'ganning', name: '감녕',
+    years: '194~217년경 활동기', life: [194,217],
+    home: { name: '파군 임강(충현 일대)', lon: 108.04, lat: 30.30, region: 'china' },
+    era: '후한 말, 장강을 둘러싼 싸움',
+    place: '파군에서 하구와 오림, 이릉과 합비, 유수구까지',
+    about: '금범적, 강동의 호랑이 · 아버지를 쏜 자와 그 아들이 나란히 싸운 날.',
+    side: 'wu',
+    note: '배를 묶는 데 비단을 쓰고, 오는 길을 방울로 알리던 감녕. 하구에서 그가 놓은 화살 한 발을 능통은 잊지 않는다. 두 사람이 같은 편이 된 뒤, 소요진의 북소리가 끊긴다.',
+    saveKey: 'yeoljeon-ganning',
+    steps: ganningSteps,
   },
 ];
 
