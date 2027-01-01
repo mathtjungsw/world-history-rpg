@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**228편 크세노폰 · 만인의 귀환** · [이야기 32장과 전투 23곳](docs/xenophon.md) · [왕자의 전갈](docs/xenophon/cunaxa.png) · [눈 위의 낙오자](docs/xenophon/cold.png) · [바다다!](docs/xenophon/sea.png)
+
 **227편 사나다 마사유키 · 도쿠가와를 두 번 막아낸 지략가** · [이야기 20장과 전투 11곳](docs/masayuki.md) · [문간의 키금](docs/masayuki/first.png) · [나가시노 철수](docs/masayuki/naga.png) · [우에다의 부자](docs/masayuki/ueda1600.png)
 
 **226편 감녕 · 금범적, 강동의 호랑이** · [이야기 14장과 전투 8곳](docs/ganning.md) · [방울이 가까워지면](docs/ganning/first.png) · [하구의 수군](docs/ganning/river.png) · [소요진 북쪽](docs/ganning/ford215.png)
@@ -322,6 +324,7 @@
 | 225 | [척준경](docs/cheok.md) | 10 | 정주성 → 석성 → 가한촌 → 영주성 → 길주 → 사지령 → 개경 |
 | 226 | [감녕](docs/ganning.md) | 8 | 익주 → 하구 → 오림 → 이릉 → 환성 → 합비 → 소요진 → 유수구 |
 | 227 | [사나다 마사유키](docs/masayuki.md) | 11 | 미마세 → 미카타가하라 → 나가시노 → 시나노 → 우에다 → 마쓰이다 → 무사시 네 성 → 우에다 |
+| 228 | [크세노폰](docs/xenophon.md) | 23 | 쿠낙사 → 티그리스 → 카르두코이 → 아르메니아 → 흑해 → 트라키아 → 페르가몬 → 코로네이아 |
 
 ## 제72편 도쿠가와 이에야스
 

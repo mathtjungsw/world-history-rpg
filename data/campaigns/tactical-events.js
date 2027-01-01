@@ -1,4 +1,5 @@
 import { sources as masa } from '../history/masayuki-sources.js';
+import { sources as xe } from '../history/xenophon-sources.js';
 import { sources as gan } from '../history/ganning-sources.js';
 import { sources as cheok } from '../history/cheok-sources.js';
 import { sources as bayard } from '../history/bayard-sources.js';
@@ -30,6 +31,60 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'xenophon/ravine': [{
+    turn:2,title:'기병을 돌리는 나팔',source:xe.a34,
+    detail:'적 기병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['cavalry-1','cavalry-2']}],
+    talk:[
+      reading('해설',xe.a34,'골짜기를 지난 뒤 나팔 신호에 맞춰 그리스 보병과 새로 편성한 기병이 추격대에 맞섰다.'),
+      line('xenophon','지금이다, 뤼키오스! 우리도 말을 달릴 수 있다는 걸 보여 주시오!'),
+    ],
+  }],
+  'xenophon/arrows': [{
+    turn:2,title:'양쪽에서 날아오는 화살',source:xe.a34,
+    detail:'적 궁병 두 부대가 전진해요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'order',units:['archer-1','archer-2'],ai:'advance'}],
+    talk:[
+      reading('해설',xe.a34,'티사페르네스는 궁수와 투석병으로 그리스군의 뒤와 옆을 노렸다.'),
+      line('xenophon','발밑을 보시오. 저쪽의 화살이 여기서도 쓸 만하겠군!'),
+    ],
+  }],
+  'xenophon/feint': [{
+    turn:2,title:'큰길로 쏠린 눈길',source:xe.a42,
+    detail:'적 궁병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['archer-1','archer-2']}],
+    talk:[
+      reading('해설',xe.a42,'지원자들이 몰래 우회할 때 크세노폰은 큰길을 오르며 수비대의 주의를 끌었다.'),
+      line('xenophon','어두워지기 전에 이쪽 방패를 실컷 보여 줘라!'),
+    ],
+  }],
+  'xenophon/centrites': [{
+    turn:2,title:'건너려는 시늉',source:xe.a43,
+    detail:'적 기병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['cavalry-1','cavalry-2']}],
+    talk:[
+      reading('해설',xe.a43,'후위가 처음 길로 돌아가 건너려는 듯 움직여 강 건너 기병을 흔들었다.'),
+      line('xenophon','저들이 고삐를 돌린다. 방패가 물에 걸리지 않게 들어라!'),
+    ],
+  }],
+  'xenophon/cold': [{
+    turn:2,title:'방패를 치는 창',source:xe.a45,
+    detail:'적 보병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['infantry-1','infantry-2']}],
+    talk:[
+      reading('해설',xe.a45,'크세노폰과 기운이 남은 사람들은 방패를 울리고 함성을 지르며 추격자에게 달려들었다.'),
+      line('xenophon','저들도 우리 수를 모른다. 들리는 방패 소리부터 두 배로 늘려라!'),
+    ],
+  }],
+  'xenophon/glen': [{
+    turn:2,title:'일제히 기울인 창끝',source:xe.a65,
+    detail:'적 기병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['cavalry-1','cavalry-2']}],
+    talk:[
+      reading('해설',xe.a65,'그리스군은 골짜기를 건넌 뒤 대열을 정돈하고 나팔에 맞춰 창을 내렸다.'),
+      line('xenophon','먼저 뛴 사람은 멈춰라! 옆줄과 창끝을 맞춰라!'),
+    ],
+  }],
   'masayuki/naga': [{
     turn:2,title:'목책 사이의 연기',source:masa.naga,
     detail:'목책 뒤의 조총병 두 부대가 전진해요. 추격 경로와 시점은 게임 설정이에요.',

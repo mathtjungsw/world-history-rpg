@@ -230,6 +230,7 @@ bayard p r 225694
 cheok s - 22625d
 ganning b b b43325
 masayuki f - a72a3d
+xenophon p - 197f85
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

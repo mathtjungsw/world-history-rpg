@@ -1,6 +1,30 @@
 // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  // 228편 · 크세노폰
+  'xenophon/cunaxa':[98,1],
+  'xenophon/chase':[106,1],
+  'xenophon/ravine':[131,1],
+  'xenophon/arrows':[110,1],
+  'xenophon/hills':[91,0],
+  'xenophon/race':[98,0],
+  'xenophon/dusk':[122,0],
+  'xenophon/rain':[87,0],
+  'xenophon/feint':[105,0],
+  'xenophon/ridges':[105,0],
+  'xenophon/paths':[98,0],
+  'xenophon/centrites':[140,0],
+  'xenophon/cold':[146,0],
+  'xenophon/rocks':[144,0],
+  'xenophon/theches':[107,0],
+  'xenophon/colchis':[113,0],
+  'xenophon/drilai':[96,0],
+  'xenophon/towers':[107,0],
+  'xenophon/calpe':[100,0],
+  'xenophon/glen':[109,0],
+  'xenophon/thynoi':[115,0],
+  'xenophon/tower':[80,0],
+  'xenophon/coronea':[119,0],
   // 227편 · 사나다 마사유키
   'masayuki/mima':[72,1],
   'masayuki/mikata':[111,1],

@@ -10,6 +10,7 @@ const actions = {
   cheok:['strap','ink','wine','silk','brother','hand','pipe','rope','rice','names','ember','letter','island','oldShield'],
   ganning:['counsel','boxes','mallet','shallows','march'],
   masayuki:['runner','snow','sleeves','seal','numata','switches','dig','hostage','river','north','mud','part','clock'],
+  xenophon:['wax','dream','square','lead','fold','north','guide','burial','ford','embers','beer','goats','sea','ship','allies','trial','fires','gates','terms','captives','wage','horse','hand','turn'],
   hayreddinC5:['call','offer','winter','book'],
   elcid:['exile','contract','recall','missed','letter','truce','seal'],
   yanggyu:['wrapped','forged','gather','moveOut'],

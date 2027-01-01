@@ -730,6 +730,18 @@ export function drawFlag(side, wind=0) {
 
 // 부대가 아닌 사람과 짐승
 const PEOPLE = {
+  // 설원에 주저앉은 귀환군 병사. 창을 내려놓고 두 손으로 외투를 여민다.
+  stragglerXE(p) {
+    p.paint(limb(9,82,2,80,67,2),INK.leather).paint(shape([[78,64],[91,64],[79,71]]),INK.steel);
+    p.paint(ellipse(30,59,21,23),INK.bronze).paint(ellipse(30,59,17,19),INK.chu);
+    p.paint(curve([[30,37],[60,34],[71,67],[58,78],[21,73]]),INK.chu);
+    p.paint(limb(49,69,10,68,55,8),INK.leather).paint(limb(68,55,8,78,78,5),INK.hide);
+    p.paint(ellipse(48,29,16,17),INK.tan).paint(ellipse(48,19,18,15),INK.bronze,{clip:(x,y)=>y<26});
+    p.paint(limb(30,25,2,65,26,2),INK.snow);
+    for(const x of [40,52])p.paint(limb(x,32,1,x+4,33,1),INK.black);
+    p.paint(limb(31,47,6,48,57,5),INK.cream).paint(limb(63,46,6,48,57,5),INK.cream);
+    p.paint(ellipse(48,56,7,5),INK.tan);
+  },
   // 척준경이 구출하거나 호위하는 일행은 행동하는 부대와 구별한다.
   pairCK(p) {
     for(const [x,y,coat] of [[66,22,INK.goryeo],[29,30,INK.cream]]) {

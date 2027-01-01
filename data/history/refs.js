@@ -23,6 +23,14 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  "xenophon": [
+    "크세노폰 · 아나바시스",
+    "https://www.gutenberg.org/cache/epub/1170/pg1170-images.html",
+    "크세노폰 · 헬레니카 4권",
+    "https://www.gutenberg.org/cache/epub/1174/pg1174-images.html#link2H_4_0005",
+    "브리태니커 · 크세노폰",
+    "https://www.britannica.com/biography/Xenophon"
+  ],
   "masayuki": [
     "사나다 보물관 · 마사유키와 두 아들",
     "https://www.sanadahoumotsukan.com/sanadake.php",

@@ -57,6 +57,7 @@ import { bayardSites } from './group-bayard.js';
 import { cheokSites } from './group-cheok.js';
 import { ganningSites } from './group-ganning.js';
 import { masayukiSites } from './group-masayuki.js';
+import { xenophonSites } from './group-xenophon.js';
 import { yanggyuSites } from './group-yanggyu.js';
 
 // 같은 전투의 이명은 함께 찾되 시기나 국면이 다른 포위는 별개 항목으로 둔다.
@@ -2733,7 +2734,7 @@ const firstSupplement={
   'licunxu/yangliuDitch':{name:'양류와 박주 동쪽 강가',aliases:['박주']},
 };
 
-export const sites = { ...firstSupplement, ...murongkeSites, ...ghoridSites, ...sonnialiSites, ...svyatoslavSites, ...charlesboldSites, ...jagielloSites, ...askiaSites, ...jaumeSites, ...davitSites, ...aloomaSites, ...kaloyanSites, ...afonsoSites, ...ranjitSites, ...belaSites, ...dusanSites, ...ahmadshahSites, ...ottokarSites, ...eupatorSites, ...yaqubSites, ...yanggyuSites, ...elcidSites, ...hayreddinC5Sites, ...doriaC5Sites, ...cordobaADSites, ...bayardSites, ...cheokSites, ...ganningSites, ...masayukiSites, ...muminSites, ...group32Sites, ...twentySixthSites, ...twentyFifthSites, ...twentyFourthSites, ...twentyThirdSites, ...twentySecondSites, ...twentyFirstSites, ...twentiethSites, ...nineteenthSites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
+export const sites = { ...firstSupplement, ...murongkeSites, ...ghoridSites, ...sonnialiSites, ...svyatoslavSites, ...charlesboldSites, ...jagielloSites, ...askiaSites, ...jaumeSites, ...davitSites, ...aloomaSites, ...kaloyanSites, ...afonsoSites, ...ranjitSites, ...belaSites, ...dusanSites, ...ahmadshahSites, ...ottokarSites, ...eupatorSites, ...yaqubSites, ...yanggyuSites, ...elcidSites, ...hayreddinC5Sites, ...doriaC5Sites, ...cordobaADSites, ...bayardSites, ...cheokSites, ...ganningSites, ...masayukiSites, ...xenophonSites, ...muminSites, ...group32Sites, ...twentySixthSites, ...twentyFifthSites, ...twentyFourthSites, ...twentyThirdSites, ...twentySecondSites, ...twentyFirstSites, ...twentiethSites, ...nineteenthSites, ...eighteenthSites, ...seventeenthSites, ...sixteenthSites, ...fifteenthSites, ...fourteenthSites, ...thirteenthSites, ...twelfthSites, ...eleventhSites, ...tenthSites, ...eighthSites, ...ancientSites, ...europeSites, ...koreaSites, ...contextSites, ...ismailSites, ...shershahSites, ...tuobataoSites, ...licunxuSites, ...rajendraSites, ...theodoricSites, ...clovisSites, ...yusufSites, ...abdrahmanSites, ...suppiluliumaSites, ...samudraguptaSites, ...ezanaSites, ...henriIVSites, ...seleukosSites, ...kulteginSites, ...trinringSites };
 
 // 시점 자료의 사건명과 옛 검색어를 함께 살린다. 역사 퀴즈의 답과 결말은 검색어에 넣지 않는다.
 for(const [book,entries] of Object.entries({...twentySeventhEvents,...twentyEighthEvents,...twentyNinthEvents,...thirtiethEvents,...thirtyFirstEvents,...thirtyThirdEvents,...thirtyFourthEvents,...thirtyFifthEvents,...thirtySixthEvents,...thirtySeventhEvents,...thirtyEighthEvents})){
