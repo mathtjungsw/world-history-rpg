@@ -64,6 +64,10 @@ const foeDress = {
   afonso:{leones:['richard','quilt','cone'],gharb:['abdrahman','quilt','wrap'],muwahhid:['yusuf','cloth','wrap']},
   ranjit:{misl:['shivaji','quilt','wrap'],nawab:['akbar','cotton','wrap'],pahari:['shershah','leather','band'],gorkha:['tipu','cloth','cap'],barakzai:['nader','linen','wrap']},
   bela:{asenid:['kaloyan','scale','cone'],halych:['jagiello','leather','cone'],mongol:['genghis','leather','cap'],babenberg:['richard','mail','visor'],premysl:['zizka','quilt','brim']},
+  bayard:{
+    tercio:['charles5','plate','brim'],kaiser:['charles5','cloth','cap'],
+    swiss:['charles5','cloth','brim'],england:['jeanne','plate','visor'],
+  },
   cordobaAD:{
     portugal:['jeanne','plate','visor'],saracen:['abdrahman','quilt','wrap'],
     lily:['jeanne','plate','brim'],kaiser:['charles5','cloth','cap'],osman:['suleiman','mail','wrap'],
@@ -104,6 +108,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   const frontier=group==='frontier' && (ally
     ? book==='doriaC5' ? 'charles5' :
       book==='hayreddinC5' ? 'suleiman' :
+      book==='bayard' ? 'jeanne' :
       book==='elcid' ? 'richard' :
       book==='gyeonhwon' && side==='goryeo' ? 'wanggeon' :
       book==='guanyu' && ['gyBaimaRide','baimaYan','yanjinBlade'].includes(kit.chapter) ? 'caocao' :

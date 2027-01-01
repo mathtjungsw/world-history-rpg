@@ -226,6 +226,7 @@ elcid p r 921e1e
 hayreddinC5 s - 194965
 doriaC5 a a 28384c
 cordobaAD s - 94461c
+bayard p r 225694
 `
 export const kits=new Map(entries.trim().split('\n').map(row=>{
  const [id,weapon,code,hex]=row.split(' '),key=code.toLowerCase()

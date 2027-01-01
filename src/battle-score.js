@@ -30,7 +30,7 @@ const campaigns = {
   liyuanhao:'steppe', aguda:'steppe', xiuge:'steppe', nurhaci:'steppe', tuobatao:'steppe', murongke:'steppe',
   babur:'steppe', ghazniM:'indus', ghorid:'indus', ahmadshah:'indus',
   abumuslim:'oasis', nader:'oasis', alpArslan:'oasis', suleiman:'oasis', hayreddinC5:'oasis', mehmedII:'oasis',
-  doriaC5:'march', cordobaAD:'march',
+  doriaC5:'march', cordobaAD:'march', bayard:'march',
   yusuf:'oasis', abdrahman:'oasis', mumin:'oasis', yaqub:'oasis',
   seleukos:'bronze', eupator:'bronze', vercingetorix:'bronze',
   washington:'march', bolivar:'march',
@@ -39,6 +39,7 @@ const campaigns = {
 // 원정지는 같은 열전 안에서도 달라진다. 본편과 재현이 공유하는 전투 ID로만 구분한다.
 // 등장 장수, 번역된 제목, 장 번호나 전투 순서에는 의존하지 않는다.
 const expeditions = {
+  bayard:{keep:'fornovo binasco canosa minervino mola genoa'},
   cordobaAD:{keep:'albuera tajara loja illora montefrio vega'},
   alexander: {
     oasis: 'antilibanos tyros-sea tyros gaza gaugamela uxioi gates chase axMard artakoana kossaioi',

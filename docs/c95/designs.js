@@ -207,6 +207,7 @@ mumin wrap short black b8782c fair 초록 보석을 단 흰 두건과 짧은 검
 elcid helm short black 921e1e tan 코 가리개가 달린 투구와 사슬갑옷, 푸른 띠와 긴 기병창
 doriaC5 fur full white 28384c tan 어두운 모자와 흰 수염, 제노바의 붉은 십자기와 측심줄
 cordobaAD fur short grey 94461c tan 붉은 베레모와 금사슬, 철제 흉갑에 걸친 짧은 망토
+bayard helm short brown 225694 fair 흰 깃 달린 투구와 강철 목가리개, 푸른 기병창 깃폭
 hayreddinC5 wrap full copper 194965 bronze 흰 터번과 붉은 수염, 짙은 푸른 옷과 닻 문양
 yanggyu helm short black 23544b tan 흰 깃 쇠투구와 녹색 목도리, 활과 흰 깃 화살
 yaqub wrap short black bd623c tan 푸른 두건과 뺨을 지나는 흉터, 짧은 수염과 구릿빛 망토, 긴 창
