@@ -38,7 +38,7 @@ function historyPanel({ outcome, missed, reenactment }) {
 }
 
 // 턴 수와 도전 성공 여부는 게임의 성과다. 실제 전황은 확인된 자료가 있을 때만 별도 표시한다.
-export function showResultContent(result, data, { report, history, gains=[], training, won }) {
+export function showResultContent(result, data, { report, history, gains=[], training, won, usedAuto, autoTactics }) {
   const { dialog, title, text, again, body } = result;
   dialog.dataset.outcome = won ? 'victory' : 'defeat';
   dialog.dataset.battle = data.title;
@@ -50,6 +50,9 @@ export function showResultContent(result, data, { report, history, gains=[], tra
   } else if (!won) {
     title.textContent = '패배';
     text.textContent = '전투를 처음부터 다시 시작해요. 이 전투에서 얻은 경험치는 그대로 남아요.';
+    if (usedAuto) text.textContent += autoTactics
+      ? ' 전황에서 병종별 자동 지휘를 끄거나 직접 지휘로 작전을 바꿔 보세요.'
+      : ' 전황에서 병종별 자동 지휘를 켜면 임무와 퇴각 위험을 먼저 살펴요.';
     again.textContent = '다시 하기';
   } else {
     title.textContent = history?.reenactment ? '재현 임무 성공' : '작전 성공';

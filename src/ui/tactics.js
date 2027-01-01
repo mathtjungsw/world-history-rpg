@@ -23,7 +23,10 @@ import { fillArt, portraitName } from '../art/index.js';
 const PREFS = 'yeoljeon-battle-controls';
 const speeds = [1, 2, 4];
 // 전황의 자동 지휘 선택은 열전과 무관하게 저장하고, 남은 사용 횟수는 전투마다 관리한다.
-const autoOrders = {autoSkill:'skill', autoStrategy:'strategy', autoMedic:'medic', autoCorps:'corps', autoCover:'cover', autoFocus:'focus'};
+const autoOrders = {
+  autoTactics:'tactics', autoSkill:'skill', autoStrategy:'strategy', autoMedic:'medic',
+  autoCorps:'corps', autoCover:'cover', autoFocus:'focus',
+};
 
 export function battleControls(saved) {
   const orders = {};
@@ -48,6 +51,10 @@ export function restoreOrders(prefs, state, training) {
   for (const key of Object.keys(autoOrders)) {
     // 훈련장 전용 양측 전술과 본편 설정은 서로 영향을 주지 않는다.
     if (training && key === 'autoCorps') continue;
+    if (training && key === 'autoTactics') {
+      state[key] = false;
+      continue;
+    }
     if (prefs[key] === undefined && state[key] === true) {
       prefs[key] = true;
       changed = true;
@@ -83,6 +90,11 @@ export function createTactics(canvas, stage, view, inspect, save) {
       <label><input type="checkbox"> 자동 전투 대화 넘김</label>
       <button type="button" aria-haspopup="dialog"></button>
     </div>
+    <label class="tactics-auto">
+      <input type="checkbox" aria-labelledby="auto-tactics-name" aria-describedby="auto-tactics-info">
+      <span><strong id="auto-tactics-name">병종별 자동 지휘</strong><br>
+        <span id="auto-tactics-info">임무와 주인공 보호를 우선하고 사거리와 반격 위험을 살펴요.</span></span>
+    </label>
     <label class="corps-auto"><input type="checkbox"> 자동 전투도 양측 특수 병종 전술 사용 · 불리하면 해제</label>
     <label class="skill-auto"><input type="checkbox"> 고유 기술 자동 사용 · 적 2부대 이상</label>
     <label class="strategy-auto"><input type="checkbox"> 책략가 자동 강화 · ${AUTO_STRATEGY_LEVEL}레벨 이상, 5턴부터 화계 강화와 보충분 사용</label>
@@ -232,6 +244,7 @@ export function createTactics(canvas, stage, view, inspect, save) {
     overlay();
     const alive = state.units.filter(inBattle);
     const friendly = alive.filter(u => u.side === player);
+    el('.tactics-auto').hidden = !!briefing.training || !friendly.length;
     el('.skill-auto').hidden = !friendly.some(u=>skillOf(u));
     el('.strategy-auto').hidden = !friendly.some(u=>u.strategy && u.strategy.plan!=='ward');
     el('.focus-auto').hidden = !friendly.some(u=>shooter(u) && u.type==='musket');

@@ -66,8 +66,16 @@ export function previewSkill(state,u,t) {
   });
 }
 
-function bestTarget(state,u) {
-  return skillTargets(state,u).map(target=>({target,hits:previewSkill(state,u,target)}))
+function bestTarget(state,u,avoidOverlap=false) {
+  return skillTargets(state,u).map(target=>{
+    const hits = previewSkill(state,u,target);
+    // 새 자동 지휘는 이미 움직이지 못하는 적을 봉쇄 인원에 중복해서 세지 않는다.
+    if (!avoidOverlap || !hits[0]?.bind) return {target,hits};
+    return {target,hits:hits.filter(hit=>{
+      const foe = state.units.find(v=>v.id===hit.id);
+      return !foe.confused && !foe.bound;
+    })};
+  }).filter(plan=>plan.hits.length)
     .sort((a,b)=>b.hits.length-a.hits.length || b.hits[0].damage-a.hits[0].damage)[0];
 }
 
@@ -90,7 +98,7 @@ export function autoSkill(state,u) {
   if (!u.signature || u.acted || !readySkill(u)) return;
   if (u.side!==state.sides[0]) return warnedTarget(state,u);
   if (!state.autoSkill) return;
-  const plan=bestTarget(state,u);
+  const plan=bestTarget(state,u,state.autoTactics);
   if (plan?.hits.length>=2) return plan.target;
 }
 

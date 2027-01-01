@@ -1,0 +1,1563 @@
+{
+  "limit": 80,
+  "autoCorps": true,
+  "trials": [
+    {
+      "book": "liubei",
+      "hero": "유비",
+      "id": "dingjun",
+      "title": "정군산의 황충",
+      "spent": 10,
+      "prior": {
+        "id": "lbEast",
+        "losses": 7,
+        "turns": 6
+      },
+      "base": {
+        "losses": 7,
+        "turns": 2
+      },
+      "corps": {
+        "losses": 500,
+        "stop": "liubei/dingjun 500패"
+      },
+      "before": {
+        "entry": {
+          "huangzhong": {
+            "level": 58,
+            "exp": 207
+          },
+          "liubei": {
+            "level": 119,
+            "exp": 69
+          },
+          "fazheng": {
+            "level": 63,
+            "exp": 91
+          },
+          "weiyan": {
+            "level": 118,
+            "exp": 126
+          },
+          "chendao": {
+            "level": 117,
+            "exp": 89
+          },
+          "zhaoyun": {
+            "level": 119,
+            "exp": 95
+          },
+          "gaoxiang": {
+            "level": 115,
+            "exp": 226
+          },
+          "huangquan": {
+            "level": 60,
+            "exp": 0
+          }
+        },
+        "first": [
+          [
+            "zhaoyun",
+            6,
+            8,
+            "attack",
+            "cavalry-2"
+          ],
+          [
+            "huangquan",
+            5,
+            5,
+            "confuse",
+            "xiahouyuan"
+          ],
+          [
+            "huangzhong",
+            3,
+            4,
+            "wait",
+            null
+          ],
+          [
+            "weiyan",
+            5,
+            4,
+            "wait",
+            null
+          ],
+          [
+            "liubei",
+            3,
+            5,
+            "wait",
+            null
+          ],
+          [
+            "chendao",
+            4,
+            5,
+            "wait",
+            null
+          ],
+          [
+            "gaoxiang",
+            5,
+            8,
+            "wait",
+            null
+          ],
+          [
+            "fazheng",
+            4,
+            7,
+            "confuse",
+            "spear-2"
+          ]
+        ],
+        "losses": 10,
+        "stop": "패배 한도"
+      },
+      "fresh": {
+        "entry": {
+          "huangzhong": {
+            "level": 58,
+            "exp": 207
+          },
+          "liubei": {
+            "level": 119,
+            "exp": 69
+          },
+          "fazheng": {
+            "level": 63,
+            "exp": 91
+          },
+          "weiyan": {
+            "level": 118,
+            "exp": 126
+          },
+          "chendao": {
+            "level": 117,
+            "exp": 89
+          },
+          "zhaoyun": {
+            "level": 119,
+            "exp": 95
+          },
+          "gaoxiang": {
+            "level": 115,
+            "exp": 226
+          },
+          "huangquan": {
+            "level": 60,
+            "exp": 0
+          }
+        },
+        "first": [
+          [
+            "zhaoyun",
+            6,
+            8,
+            "attack",
+            "cavalry-2"
+          ],
+          [
+            "huangquan",
+            5,
+            5,
+            "confuse",
+            "xiahouyuan"
+          ],
+          [
+            "weiyan",
+            5,
+            4,
+            "wait",
+            null
+          ],
+          [
+            "huangzhong",
+            2,
+            4,
+            "wait",
+            null
+          ],
+          [
+            "liubei",
+            3,
+            5,
+            "wait",
+            null
+          ],
+          [
+            "chendao",
+            3,
+            4,
+            "wait",
+            null
+          ],
+          [
+            "gaoxiang",
+            5,
+            8,
+            "wait",
+            null
+          ],
+          [
+            "fazheng",
+            4,
+            7,
+            "confuse",
+            "spear-2"
+          ]
+        ],
+        "losses": 0,
+        "turns": 3
+      },
+      "retry": {
+        "entry": {
+          "huangzhong": {
+            "level": 58,
+            "exp": 207
+          },
+          "liubei": {
+            "level": 119,
+            "exp": 69
+          },
+          "fazheng": {
+            "level": 93,
+            "exp": 157
+          },
+          "weiyan": {
+            "level": 118,
+            "exp": 136
+          },
+          "chendao": {
+            "level": 117,
+            "exp": 89
+          },
+          "zhaoyun": {
+            "level": 119,
+            "exp": 205
+          },
+          "gaoxiang": {
+            "level": 115,
+            "exp": 226
+          },
+          "huangquan": {
+            "level": 93,
+            "exp": 200
+          }
+        },
+        "first": [
+          [
+            "zhaoyun",
+            6,
+            8,
+            "attack",
+            "cavalry-2"
+          ],
+          [
+            "huangquan",
+            5,
+            5,
+            "fire",
+            "xiahouyuan"
+          ],
+          [
+            "weiyan",
+            5,
+            4,
+            "wait",
+            null
+          ],
+          [
+            "huangzhong",
+            2,
+            4,
+            "wait",
+            null
+          ],
+          [
+            "liubei",
+            3,
+            5,
+            "wait",
+            null
+          ],
+          [
+            "chendao",
+            3,
+            4,
+            "wait",
+            null
+          ],
+          [
+            "gaoxiang",
+            5,
+            8,
+            "wait",
+            null
+          ],
+          [
+            "fazheng",
+            4,
+            7,
+            "fire",
+            "spear-2"
+          ]
+        ],
+        "losses": 0,
+        "turns": 2
+      },
+      "later": [
+        {
+          "id": "arrowRain",
+          "losses": 5,
+          "turns": 10
+        },
+        {
+          "id": "xiaoting",
+          "losses": 2,
+          "turns": 8
+        },
+        {
+          "id": "yiling",
+          "losses": 0,
+          "turns": 6
+        },
+        {
+          "id": "maanshan",
+          "losses": 13,
+          "turns": 8
+        },
+        {
+          "id": "lbSlope",
+          "losses": 8,
+          "turns": 5
+        }
+      ],
+      "remaining": 5,
+      "swap": {
+        "name": "황권 → 장저",
+        "losses": 0,
+        "turns": 2
+      },
+      "early": {
+        "prior": {
+          "id": "lbEast",
+          "losses": 5,
+          "turns": 8
+        },
+        "measured": 34,
+        "entry": {
+          "huangzhong": {
+            "level": 57,
+            "exp": 174
+          },
+          "liubei": {
+            "level": 117,
+            "exp": 277
+          },
+          "fazheng": {
+            "level": 61,
+            "exp": 147
+          },
+          "weiyan": {
+            "level": 117,
+            "exp": 66
+          },
+          "chendao": {
+            "level": 118,
+            "exp": 172
+          },
+          "zhaoyun": {
+            "level": 117,
+            "exp": 136
+          },
+          "gaoxiang": {
+            "level": 114,
+            "exp": 146
+          },
+          "huangquan": {
+            "level": 60,
+            "exp": 0
+          }
+        },
+        "first": [
+          [
+            "zhaoyun",
+            6,
+            8,
+            "attack",
+            "cavalry-2"
+          ],
+          [
+            "gaoxiang",
+            5,
+            8,
+            "wait",
+            null
+          ],
+          [
+            "huangquan",
+            5,
+            5,
+            "confuse",
+            "xiahouyuan"
+          ],
+          [
+            "weiyan",
+            5,
+            4,
+            "wait",
+            null
+          ],
+          [
+            "fazheng",
+            4,
+            7,
+            "confuse",
+            "spear-2"
+          ],
+          [
+            "huangzhong",
+            4,
+            8,
+            "wait",
+            null
+          ],
+          [
+            "liubei",
+            5,
+            7,
+            "wait",
+            null
+          ],
+          [
+            "chendao",
+            3,
+            4,
+            "wait",
+            null
+          ]
+        ],
+        "losses": 0,
+        "turns": 3
+      }
+    },
+    {
+      "book": "wellington",
+      "hero": "웰링턴",
+      "id": "sanMarcial",
+      "title": "산마르시알의 에스파냐군",
+      "spent": 10,
+      "prior": {
+        "id": "echalar",
+        "losses": 6,
+        "turns": 4
+      },
+      "base": {
+        "losses": 5,
+        "turns": 5
+      },
+      "corps": {
+        "losses": 160,
+        "turns": 5
+      },
+      "before": {
+        "entry": {
+          "freireM": {
+            "level": 89,
+            "exp": 0
+          },
+          "morillo": {
+            "level": 93,
+            "exp": 225
+          },
+          "wellington": {
+            "level": 163,
+            "exp": 212
+          },
+          "halkettC": {
+            "level": 80,
+            "exp": 0
+          },
+          "longa": {
+            "level": 85,
+            "exp": 0
+          },
+          "mcgrigor": {
+            "level": 155,
+            "exp": 211
+          }
+        },
+        "first": [
+          [
+            "halkettC",
+            5,
+            5,
+            "attack",
+            "infantry-2"
+          ],
+          [
+            "longa",
+            5,
+            4,
+            "attack",
+            "infantry-1"
+          ],
+          [
+            "mcgrigor",
+            3,
+            4,
+            "heal",
+            "halkettC"
+          ],
+          [
+            "morillo",
+            4,
+            5,
+            "wait",
+            null
+          ],
+          [
+            "wellington",
+            5,
+            3,
+            "attack",
+            "infantry-1"
+          ],
+          [
+            "freireM",
+            4,
+            4,
+            "wait",
+            null
+          ]
+        ],
+        "losses": 10,
+        "stop": "패배 한도"
+      },
+      "fresh": {
+        "entry": {
+          "freireM": {
+            "level": 89,
+            "exp": 0
+          },
+          "morillo": {
+            "level": 93,
+            "exp": 225
+          },
+          "wellington": {
+            "level": 163,
+            "exp": 212
+          },
+          "halkettC": {
+            "level": 80,
+            "exp": 0
+          },
+          "longa": {
+            "level": 85,
+            "exp": 0
+          },
+          "mcgrigor": {
+            "level": 155,
+            "exp": 211
+          }
+        },
+        "first": [
+          [
+            "halkettC",
+            5,
+            5,
+            "attack",
+            "infantry-2"
+          ],
+          [
+            "mcgrigor",
+            4,
+            3,
+            "heal",
+            "halkettC"
+          ],
+          [
+            "longa",
+            5,
+            4,
+            "attack",
+            "villatte"
+          ],
+          [
+            "morillo",
+            4,
+            4,
+            "wait",
+            null
+          ],
+          [
+            "wellington",
+            6,
+            4,
+            "attack",
+            "villatte"
+          ],
+          [
+            "freireM",
+            3,
+            4,
+            "wait",
+            null
+          ]
+        ],
+        "losses": 10,
+        "turns": 4
+      },
+      "retry": {
+        "entry": {
+          "freireM": {
+            "level": 92,
+            "exp": 47
+          },
+          "morillo": {
+            "level": 94,
+            "exp": 140
+          },
+          "wellington": {
+            "level": 164,
+            "exp": 84
+          },
+          "halkettC": {
+            "level": 90,
+            "exp": 236
+          },
+          "longa": {
+            "level": 90,
+            "exp": 41
+          },
+          "mcgrigor": {
+            "level": 156,
+            "exp": 101
+          }
+        },
+        "first": [
+          [
+            "halkettC",
+            5,
+            5,
+            "attack",
+            "infantry-2"
+          ],
+          [
+            "mcgrigor",
+            4,
+            3,
+            "heal",
+            "halkettC"
+          ],
+          [
+            "longa",
+            5,
+            4,
+            "attack",
+            "villatte"
+          ],
+          [
+            "morillo",
+            4,
+            4,
+            "wait",
+            null
+          ],
+          [
+            "wellington",
+            6,
+            4,
+            "attack",
+            "villatte"
+          ],
+          [
+            "freireM",
+            3,
+            4,
+            "wait",
+            null
+          ]
+        ],
+        "losses": 1,
+        "turns": 4
+      },
+      "later": [
+        {
+          "id": "bidassoa",
+          "losses": 1,
+          "turns": 5
+        },
+        {
+          "id": "veraHeights",
+          "losses": 0,
+          "turns": 4
+        },
+        {
+          "id": "littleRhune",
+          "losses": 0,
+          "turns": 2
+        },
+        {
+          "id": "nivelle",
+          "losses": 3,
+          "turns": 10
+        },
+        {
+          "id": "welNive",
+          "losses": 8,
+          "turns": 9
+        },
+        {
+          "id": "barrouillet",
+          "losses": 4,
+          "turns": 10
+        },
+        {
+          "id": "welNivePursuit",
+          "losses": 7,
+          "turns": 12
+        },
+        {
+          "id": "garris",
+          "losses": 4,
+          "turns": 8
+        },
+        {
+          "id": "orthez",
+          "losses": 0,
+          "turns": 8
+        },
+        {
+          "id": "vic",
+          "losses": 11,
+          "turns": 5
+        },
+        {
+          "id": "tarbes",
+          "losses": 0,
+          "turns": 10
+        },
+        {
+          "id": "toulouseCalvinet",
+          "losses": 0,
+          "turns": 4
+        },
+        {
+          "id": "toulouseSypiere",
+          "losses": 2,
+          "turns": 7
+        },
+        {
+          "id": "quatreBrasDay",
+          "losses": 0,
+          "turns": 3
+        },
+        {
+          "id": "quatreBrasEvening",
+          "losses": 10,
+          "turns": 6
+        },
+        {
+          "id": "hougoumontGate",
+          "losses": 0,
+          "turns": 6
+        },
+        {
+          "id": "laHaye",
+          "losses": 0,
+          "turns": 5
+        },
+        {
+          "id": "erlonAttack",
+          "losses": 1,
+          "turns": 4
+        },
+        {
+          "id": "greatSquares",
+          "losses": 14,
+          "turns": 11
+        },
+        {
+          "id": "lastGuard",
+          "losses": 0,
+          "turns": 9
+        },
+        {
+          "id": "peronne",
+          "losses": 5,
+          "turns": 9
+        }
+      ],
+      "remaining": 21,
+      "swap": {
+        "name": "프란시스코 데 롱가 → 로리 콜",
+        "losses": 12,
+        "turns": 5
+      },
+      "early": {
+        "prior": {
+          "id": "echalar",
+          "losses": 0,
+          "turns": 4
+        },
+        "measured": 69,
+        "entry": {
+          "freireM": {
+            "level": 89,
+            "exp": 0
+          },
+          "morillo": {
+            "level": 122,
+            "exp": 143
+          },
+          "wellington": {
+            "level": 159,
+            "exp": 120
+          },
+          "halkettC": {
+            "level": 80,
+            "exp": 0
+          },
+          "longa": {
+            "level": 85,
+            "exp": 0
+          },
+          "mcgrigor": {
+            "level": 155,
+            "exp": 139
+          }
+        },
+        "first": [
+          [
+            "halkettC",
+            5,
+            5,
+            "attack",
+            "infantry-2"
+          ],
+          [
+            "mcgrigor",
+            4,
+            3,
+            "heal",
+            "halkettC"
+          ],
+          [
+            "longa",
+            5,
+            4,
+            "attack",
+            "villatte"
+          ],
+          [
+            "morillo",
+            4,
+            4,
+            "wait",
+            null
+          ],
+          [
+            "wellington",
+            6,
+            4,
+            "attack",
+            "villatte"
+          ],
+          [
+            "freireM",
+            3,
+            4,
+            "wait",
+            null
+          ]
+        ],
+        "losses": 0,
+        "turns": 6
+      }
+    },
+    {
+      "book": "napoleon",
+      "hero": "나폴레옹",
+      "id": "ulm",
+      "title": "엘힝겐 다리와 울름",
+      "spent": 6,
+      "prior": {
+        "id": "marengoEvening",
+        "losses": 3,
+        "turns": 8
+      },
+      "base": {
+        "losses": 6,
+        "turns": 23
+      },
+      "corps": {
+        "losses": 6,
+        "turns": 93
+      },
+      "before": {
+        "entry": {
+          "napoleon": {
+            "level": 139,
+            "exp": 114
+          },
+          "ney": {
+            "level": 96,
+            "exp": 0
+          },
+          "lannes": {
+            "level": 126,
+            "exp": 102
+          },
+          "murat": {
+            "level": 125,
+            "exp": 46
+          },
+          "soult": {
+            "level": 96,
+            "exp": 0
+          },
+          "davout": {
+            "level": 96,
+            "exp": 0
+          },
+          "marmont": {
+            "level": 125,
+            "exp": 145
+          }
+        },
+        "first": [
+          [
+            "murat",
+            6,
+            5,
+            "attack",
+            "musket-2"
+          ],
+          [
+            "soult",
+            3,
+            5,
+            "attack",
+            "infantry-1"
+          ],
+          [
+            "ney",
+            3,
+            6,
+            "wait",
+            null
+          ],
+          [
+            "lannes",
+            3,
+            7,
+            "wait",
+            null
+          ],
+          [
+            "davout",
+            10,
+            4,
+            "attack",
+            "cavalry-1"
+          ],
+          [
+            "napoleon",
+            4,
+            8,
+            "attack",
+            "infantry-1"
+          ],
+          [
+            "marmont",
+            10,
+            7,
+            "wait",
+            null
+          ]
+        ],
+        "losses": 6,
+        "stop": "패배 한도"
+      },
+      "fresh": {
+        "entry": {
+          "napoleon": {
+            "level": 139,
+            "exp": 114
+          },
+          "ney": {
+            "level": 96,
+            "exp": 0
+          },
+          "lannes": {
+            "level": 126,
+            "exp": 102
+          },
+          "murat": {
+            "level": 125,
+            "exp": 46
+          },
+          "soult": {
+            "level": 96,
+            "exp": 0
+          },
+          "davout": {
+            "level": 96,
+            "exp": 0
+          },
+          "marmont": {
+            "level": 125,
+            "exp": 145
+          }
+        },
+        "first": [
+          [
+            "murat",
+            6,
+            5,
+            "attack",
+            "musket-2"
+          ],
+          [
+            "soult",
+            3,
+            5,
+            "attack",
+            "infantry-1"
+          ],
+          [
+            "ney",
+            3,
+            6,
+            "wait",
+            null
+          ],
+          [
+            "lannes",
+            3,
+            7,
+            "wait",
+            null
+          ],
+          [
+            "davout",
+            10,
+            4,
+            "attack",
+            "cavalry-1"
+          ],
+          [
+            "marmont",
+            7,
+            8,
+            "wait",
+            null
+          ],
+          [
+            "napoleon",
+            4,
+            8,
+            "attack",
+            "infantry-1"
+          ]
+        ],
+        "losses": 6,
+        "turns": 26
+      },
+      "retry": {
+        "entry": {
+          "napoleon": {
+            "level": 141,
+            "exp": 245
+          },
+          "ney": {
+            "level": 114,
+            "exp": 35
+          },
+          "lannes": {
+            "level": 127,
+            "exp": 75
+          },
+          "murat": {
+            "level": 125,
+            "exp": 84
+          },
+          "soult": {
+            "level": 115,
+            "exp": 167
+          },
+          "davout": {
+            "level": 112,
+            "exp": 228
+          },
+          "marmont": {
+            "level": 125,
+            "exp": 149
+          }
+        },
+        "first": [
+          [
+            "murat",
+            6,
+            5,
+            "attack",
+            "musket-2"
+          ],
+          [
+            "soult",
+            3,
+            5,
+            "attack",
+            "infantry-1"
+          ],
+          [
+            "ney",
+            3,
+            6,
+            "wait",
+            null
+          ],
+          [
+            "lannes",
+            3,
+            7,
+            "wait",
+            null
+          ],
+          [
+            "davout",
+            10,
+            4,
+            "attack",
+            "cavalry-1"
+          ],
+          [
+            "marmont",
+            7,
+            8,
+            "wait",
+            null
+          ],
+          [
+            "napoleon",
+            4,
+            8,
+            "attack",
+            "infantry-1"
+          ]
+        ],
+        "losses": 0,
+        "turns": 20
+      },
+      "later": [
+        {
+          "id": "austerlitz",
+          "losses": 26,
+          "turns": 7
+        },
+        {
+          "id": "austerlitzGuard",
+          "losses": 0,
+          "turns": 7
+        },
+        {
+          "id": "jena",
+          "losses": 1,
+          "turns": 18
+        },
+        {
+          "id": "jenaRuchel",
+          "losses": 0,
+          "turns": 9
+        },
+        {
+          "id": "czarnowo",
+          "losses": 3,
+          "turns": 6
+        },
+        {
+          "id": "npHoff",
+          "losses": 7,
+          "turns": 10
+        },
+        {
+          "id": "eylauVillage",
+          "losses": 1,
+          "turns": 3
+        },
+        {
+          "id": "eylau",
+          "losses": 4,
+          "turns": 5
+        },
+        {
+          "id": "heilsberg",
+          "losses": 0,
+          "turns": 10
+        },
+        {
+          "id": "friedland",
+          "losses": 9,
+          "turns": 4
+        },
+        {
+          "id": "somosierra",
+          "losses": 3,
+          "turns": 3
+        },
+        {
+          "id": "madrid",
+          "losses": 6,
+          "turns": 13
+        },
+        {
+          "id": "abensberg",
+          "losses": 2,
+          "turns": 10
+        },
+        {
+          "id": "landshut",
+          "losses": 1,
+          "turns": 13
+        },
+        {
+          "id": "eckmuhl",
+          "losses": 13,
+          "turns": 8
+        },
+        {
+          "id": "ratisbon",
+          "losses": 3,
+          "turns": 3
+        },
+        {
+          "id": "aspern",
+          "losses": 8,
+          "turns": 9
+        },
+        {
+          "id": "essling",
+          "losses": 27,
+          "turns": 5
+        },
+        {
+          "id": "wagram",
+          "losses": 3,
+          "turns": 10
+        },
+        {
+          "id": "wagramSecond",
+          "losses": 5,
+          "turns": 6
+        },
+        {
+          "id": "znaim",
+          "losses": 12,
+          "turns": 5
+        },
+        {
+          "id": "npOstro",
+          "losses": 6,
+          "turns": 12
+        },
+        {
+          "id": "npVite",
+          "losses": 4,
+          "turns": 11
+        },
+        {
+          "id": "smolensk",
+          "losses": 0,
+          "turns": 4
+        },
+        {
+          "id": "shevardino",
+          "losses": 4,
+          "turns": 6
+        },
+        {
+          "id": "fleches",
+          "losses": 9,
+          "turns": 8
+        },
+        {
+          "id": "redoubt",
+          "losses": 7,
+          "turns": 9
+        },
+        {
+          "id": "gorodnya",
+          "losses": 4,
+          "turns": 2
+        },
+        {
+          "id": "krasny",
+          "losses": 0,
+          "turns": 5
+        },
+        {
+          "id": "berezina",
+          "losses": 18,
+          "turns": 11
+        },
+        {
+          "id": "npRippach",
+          "losses": 5,
+          "turns": 5
+        },
+        {
+          "id": "lutzen",
+          "losses": 0,
+          "turns": 4
+        },
+        {
+          "id": "bautzen",
+          "losses": 5,
+          "turns": 6
+        },
+        {
+          "id": "reichenbach",
+          "losses": 17,
+          "turns": 12
+        },
+        {
+          "id": "npBobr",
+          "losses": 7,
+          "turns": 8
+        },
+        {
+          "id": "dresden",
+          "losses": 0,
+          "turns": 4
+        },
+        {
+          "id": "npPeters",
+          "losses": 4,
+          "turns": 10
+        },
+        {
+          "id": "wachau",
+          "losses": 1,
+          "turns": 11
+        },
+        {
+          "id": "probstheida",
+          "losses": 14,
+          "turns": 10
+        },
+        {
+          "id": "elster",
+          "losses": 0,
+          "turns": 5
+        },
+        {
+          "id": "hanau",
+          "losses": 8,
+          "turns": 8
+        },
+        {
+          "id": "npSaint",
+          "losses": 3,
+          "turns": 11
+        },
+        {
+          "id": "brienne",
+          "losses": 4,
+          "turns": 11
+        },
+        {
+          "id": "larothiere",
+          "losses": 0,
+          "turns": 9
+        },
+        {
+          "id": "champaubert",
+          "losses": 2,
+          "turns": 8
+        },
+        {
+          "id": "montmirail",
+          "losses": 4,
+          "turns": 11
+        },
+        {
+          "id": "thierry1814",
+          "losses": 17,
+          "turns": 16
+        },
+        {
+          "id": "vauchamps",
+          "losses": 1,
+          "turns": 4
+        },
+        {
+          "id": "mormant",
+          "losses": 0,
+          "turns": 8
+        },
+        {
+          "id": "montereau",
+          "losses": 0,
+          "turns": 9
+        },
+        {
+          "id": "craonne",
+          "losses": 2,
+          "turns": 6
+        },
+        {
+          "id": "laon",
+          "losses": 6,
+          "turns": 10
+        },
+        {
+          "id": "reims",
+          "losses": 14,
+          "turns": 8
+        },
+        {
+          "id": "arcis",
+          "losses": 4,
+          "turns": 5
+        },
+        {
+          "id": "saintdizier",
+          "losses": 1,
+          "turns": 5
+        },
+        {
+          "id": "npGilly",
+          "losses": 6,
+          "turns": 11
+        },
+        {
+          "id": "ligny",
+          "losses": 6,
+          "turns": 18
+        },
+        {
+          "id": "npGenappe",
+          "losses": 0,
+          "turns": 5
+        },
+        {
+          "id": "hougoumont",
+          "losses": 10,
+          "turns": 14
+        },
+        {
+          "id": "lahaye",
+          "losses": 10,
+          "turns": 6
+        },
+        {
+          "id": "plancenoit",
+          "losses": 7,
+          "turns": 10
+        },
+        {
+          "id": "guard",
+          "losses": 0,
+          "turns": 9
+        }
+      ],
+      "remaining": 62,
+      "early": {
+        "prior": {
+          "id": "marengoEvening",
+          "losses": 0,
+          "turns": 6
+        },
+        "measured": 42,
+        "entry": {
+          "napoleon": {
+            "level": 131,
+            "exp": 129
+          },
+          "ney": {
+            "level": 96,
+            "exp": 0
+          },
+          "lannes": {
+            "level": 127,
+            "exp": 162
+          },
+          "murat": {
+            "level": 126,
+            "exp": 93
+          },
+          "soult": {
+            "level": 96,
+            "exp": 0
+          },
+          "davout": {
+            "level": 96,
+            "exp": 0
+          },
+          "marmont": {
+            "level": 126,
+            "exp": 240
+          }
+        },
+        "first": [
+          [
+            "murat",
+            6,
+            5,
+            "attack",
+            "musket-2"
+          ],
+          [
+            "soult",
+            3,
+            5,
+            "attack",
+            "infantry-1"
+          ],
+          [
+            "ney",
+            3,
+            6,
+            "wait",
+            null
+          ],
+          [
+            "lannes",
+            3,
+            7,
+            "wait",
+            null
+          ],
+          [
+            "davout",
+            10,
+            4,
+            "attack",
+            "cavalry-1"
+          ],
+          [
+            "marmont",
+            7,
+            8,
+            "wait",
+            null
+          ],
+          [
+            "napoleon",
+            4,
+            8,
+            "attack",
+            "infantry-1"
+          ]
+        ],
+        "losses": 4,
+        "turns": 86
+      }
+    }
+  ]
+}

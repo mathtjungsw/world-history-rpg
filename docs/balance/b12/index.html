@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102430">
+<title>세계사 열전 · 병종별 자동 지휘</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0e202a;--panel:#142e39;--ink:#edf3ee;--gold:#ffda95;--mint:#92ebcb;--dim:#bfd2d6;--rule:#3b5962}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main{max-width:940px;margin:auto;padding:0 clamp(12px,4vw,32px) 40px}
+a,summary{color:var(--mint);text-underline-offset:4px;cursor:pointer}
+nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;padding:12px 0;border-bottom:1px solid var(--rule)}
+nav a,footer a,summary{padding:8px 0}
+header{padding:22px 0}
+header small,.tag{color:var(--gold);font-weight:700;font-size:14px}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.35;margin:5px 0 10px}
+h2{font-size:21px;color:var(--gold);line-height:1.4}
+h3{font-size:18px}
+p{margin-top:8px;color:var(--dim)}
+strong{color:var(--gold)}
+.intro{display:grid;grid-template-columns:1fr 158px;gap:18px;align-items:center}
+.intro img{display:block;border-radius:8px;border:1px solid var(--rule);width:100%;height:auto}
+.box{background:var(--panel);padding:clamp(12px,3vw,22px);border:1px solid var(--rule);border-radius:12px}
+section{margin-bottom:20px}
+ul{padding-left:20px}li{margin-top:10px}
+select{display:block;width:100%;min-height:46px;margin:6px 0 12px;padding:6px 8px;border-radius:6px;font:inherit;background:#0e242d;color:var(--ink);border:1px solid #648b91}
+label{display:block;margin-top:12px;color:var(--dim);font-size:15px}
+.tabs{display:flex;gap:6px;margin:16px 0}
+button{flex:1;min-height:44px;border-radius:7px;border:1px solid #5c8185;background:#183742;color:inherit;padding:6px 3px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{color:#18302d;background:var(--mint);border-color:var(--mint);font-weight:700}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.highlight{padding:13px 15px;border-left:3px solid var(--mint);background:#103533;border-radius:0 8px 8px 0;margin:12px 0}
+.highlight strong{color:var(--mint);font-size:22px}
+.highlight p{margin-top:2px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;text-align:right}
+th,td{border-bottom:1px solid var(--rule);padding:10px 3px}
+th:first-child,td:first-child{text-align:left}
+thead{font-size:14px;color:var(--dim)}
+td:last-child{color:var(--mint);font-weight:bold}
+details{margin:14px 0 0}
+.note,details p{font-size:14px}
+#status{color:var(--gold)}
+[hidden]{display:none}
+@media(max-width:560px){.intro{grid-template-columns:1fr}.intro img{width:180px;margin:auto}.tabs,table{font-size:14px}.box{padding:12px}td,th{padding:9px 2px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../">← 병종 밸런스</a><a href="../../../">세계사 열전 열기 ↗</a></nav>
+<header>
+  <small>B12 · 자동 전투</small>
+  <h1>병종별 자동 지휘</h1>
+  <p>전투 중 <strong>전황 → 병종별 자동 지휘</strong>를 켠 뒤 자동 전투를 시작하세요. 처음에는 꺼져 있고, 바꾼 설정은 같은 브라우저에서 재도전과 다른 열전에도 이어집니다.</p>
+</header>
+<section class="intro box">
+  <div>
+    <h2>어떻게 싸우나요?</h2>
+    <ul>
+      <li>목적지에 선 아군은 이동할 곳이 있으면 먼저 자리를 비워요. 임무를 맡은 장수는 합류·구출·탈출 지점을 향합니다.</li>
+      <li>책략가와 치료사가 직접 경유지로 가야 할 때는 적의 집중 공격을 피할 수 있는 길을 우선해요.</li>
+      <li>원거리 부대는 반격을 피할 수 있는 거리와 방어에 좋은 지형을 살펴요. 퇴각하면 패배하는 장수는 적이 이동한 뒤 닿을 수 있는 공격과 화계도 경계합니다.</li>
+      <li>회복할 때는 위급한 임무 장수를 먼저 살펴요. 직접 지휘용 주특기 마지막 한 번은 남깁니다.</li>
+    </ul>
+    <p class="note">고유 기술과 양측 특수 병종 전술 등은 따로 켜야 합니다. 직접 지휘 전용 명령은 자동으로 쓰지 않아요. 전투가 길어지면 지휘를 끄거나 직접 지휘로 바꿔 보세요.</p>
+  </div>
+  <a href="settings.png"><img src="settings.png" width="320" height="568" alt="건원보 전투의 전황에서 병종별 자동 지휘를 켠 화면 확대"></a>
+</section>
+<p id="status" role="status">비교 자료를 불러오고 있습니다.</p>
+<div id="records" hidden>
+<section class="box">
+  <h2>같은 편성으로 다시 도전하면</h2>
+  <p>양측 특수 병종 전술을 켜고 추천 편성으로 진행했습니다. 패배 후 쌓인 레벨과 경험치는 유지하고 병종별 자동 지휘만 켰습니다.</p>
+  <div class="tabs" aria-label="비교할 전투" id="choices"></div>
+  <div aria-live="polite">
+    <h3 id="title"></h3>
+    <div class="highlight"><strong id="retry"></strong><p id="after"></p></div>
+    <table aria-label="자동 지휘를 켠 시점별 결과">
+      <thead><tr><th>병종별 자동 지휘</th><th>패배</th><th>승리 턴</th></tr></thead>
+      <tbody id="timing"></tbody>
+    </table>
+    <p id="context" class="note"></p>
+    <details><summary>교체 편성과 후속 전투</summary><p id="swap"></p><p id="later"></p></details>
+  </div>
+</section>
+<section class="box">
+  <h2>열전과 설정에 따른 차이</h2>
+  <p>이전 전투의 경험치가 달라지면 같은 전장에서도 결과가 달라집니다. 숫자는 승리 전 패배 횟수입니다.</p>
+  <label>비교할 전장<select id="field"></select></label>
+  <label>병종별 자동 지휘를 비교할 시점<select id="start"><option value="campaign">열전 첫 전투부터</option><option value="fixed">이번 전투만 · 같은 성장 기록</option></select></label>
+  <table aria-label="병종별 자동 지휘를 끄거나 켠 경우"><thead><tr><th>함께 켠 설정</th><th>끄기</th><th>켜기</th></tr></thead><tbody id="options"></tbody></table>
+  <p class="note" id="note"></p>
+  <details><summary>측정 기준과 한계</summary>
+    <p>기본 자동의 목표는 추천 편성·초빙 없음·선택 설정 모두 끔에서 5~9패 뒤 승리입니다. 선택형 지휘에서는 일찍 이기거나 더 많은 패배를 겪을 수도 있습니다.</p>
+    <p>위 설정 비교는 120패, 전투당 120턴을 한도로 두고 같은 공방이 반복되면 멈췄습니다. 표는 추천 편성 기준입니다. 아탈로스 교체 실험은 열전별 기록에 따로 담았습니다.</p>
+  </details>
+</section>
+<section class="box">
+  <h2>길목과 사격 거리</h2>
+  <p>전투마다 B11의 첫 출전 상태로 되돌려 비교했습니다. 앞선 전투의 성장 차이가 섞이지 않도록 이번 전투의 패배 경험치만 이어받습니다.</p>
+  <label>양측 특수 병종 전술<select id="corps"><option value="0">끄기</option><option value="1">켜기</option></select></label>
+  <table aria-label="같은 시작 레벨에서 승리 전 패배 수"><thead><tr><th>전장</th><th>지휘 끔</th><th>지휘 켬</th></tr></thead><tbody id="paths"></tbody></table>
+  <p id="distance"></p>
+  <p id="elephant" class="note"></p>
+  <p class="note">기동 사격과 밀어내기는 직접 지휘 전용입니다. 겨울의 낭시에는 장궁병이 없어서 앞선 전투의 경험치 차이도 따로 확인했습니다.</p>
+</section>
+</div>
+<footer><a href="retry.json">재도전 기록</a><a href="series.json">열전별 기록</a><a href="strategy.json">책략가 기록</a><a href="paths.json">이동과 거리</a><a href="../b11/">B11 성장표</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const load=async file=>{
+  const response=await fetch(file+'.json');
+  if (!response.ok) throw Error(file);
+  return response.json();
+};
+function row(table,values) {
+  const tr=el(table).insertRow();
+  for (const value of values) tr.insertCell().textContent=value;
+}
+const losses=r=>!r?'미측정':r.stop?'중단':r.losses+'패';
+function retries({trials}) {
+  const names={dingjun:'정군산',sanMarcial:'산마르시알',ulm:'울름'};
+  function choose(t) {
+    for (const b of el('choices').children) b.setAttribute('aria-pressed',String(b.value===t.id));
+    el('title').textContent=t.hero+' 편 · '+t.title;
+    el('retry').textContent=t.spent+'패 후 전환 → '+(t.retry.losses?'추가 '+losses(t.retry)+' 뒤 승리':'바로 승리');
+    el('after').textContent='승리한 전투는 '+t.retry.turns+'턴이 걸렸습니다.';
+    el('timing').replaceChildren();
+    for (const [label,r] of [['계속 끔',t.corps],['이 전투부터',t.fresh],['열전 시작부터',t.early]]) {
+      row('timing',[label,r.losses+'패',r.stop?'중단':r.turns+'턴']);
+    }
+    el('context').textContent='위 세 조건은 모두 양측 특수 전술을 켰습니다. 두 설정을 모두 끈 기본 자동은 '+losses(t.base)+' 뒤 '+t.base.turns+'턴에 이겼습니다.'+(t.corps.stop?' 500패는 검사를 중단한 시점입니다.':'');
+    el('swap').textContent=t.swap?'같은 '+t.spent+'패에서 지휘는 끈 채 '+t.swap.name+' 교체 시 '+(t.swap.losses?'추가 '+losses(t.swap)+' 뒤 ':'바로 ')+t.swap.turns+'턴에 이겼습니다.':'울름은 후보 교체 없이 비교했습니다.';
+    const high=t.later.filter(r=>r.losses>=10).length;
+    el('later').textContent='지휘를 켠 채로 남은 '+t.remaining+'전 중 '+t.later.filter(r=>r.turns).length+'전을 이겼습니다. 이 가운데 '+high+'전은 10패 이상 걸렸습니다.';
+  }
+  for (const t of trials) {
+    const b=document.createElement('button');
+    b.type='button'; b.textContent=names[t.id]; b.value=t.id;
+    b.onclick=()=>choose(t);
+    el('choices').append(b);
+  }
+  choose(trials[0]);
+}
+function campaigns(runs) {
+  const fields=[
+    ['hanxin','anyiRaid','한신 · 비어 있던 안읍'],['bayinnaung','martaban','바인나웅 · 마르타반'],
+    ['murongke','pingguo','모용각 · 평곽'],['tecumseh','tcMei','테쿰세 · 메이그스'],
+    ['napoleon','reims','나폴레옹 · 랭스'],['alexander','granikos','알렉산드로스 · 그라니코스강'],
+    ['alexander','axCarts','알렉산드로스 · 상갈라'],['alexander','massaga','알렉산드로스 · 마사가'],
+    ['zhugeliang','northPlain','제갈량 · 북원의 덜 쌓은 보루'],['abumuslim','strippedWing','아부 무슬림 · 비운 오른쪽'],
+    ['lijingTang','ljWest','이정 · 풀을 태운 고원'],['simayi','ep117x7','사마의 · 양평의 장마'],
+    ['simayi','ep117x1','사마의 · 상용으로 가는 밤'],['simayi','ep117x4','사마의 · 노성의 후퇴'],
+    ['simayi','ep117x8','사마의 · 번성 구원'],['gwonyul','gyYong','권율 · 용인에서 돌아오는 길'],
+    ['gwonyul','gyUl','권율 · 울산의 철수령']
+  ];
+  const labels={autoMedic:'구조 우선',autoCover:'엄호',autoFocus:'집중 사격',autoCorps:'특수 전술',autoStrategy:'책략가 강화',autoSkill:'고유 기술'};
+  for (const [,id,name] of fields) el('field').add(new Option(name,id));
+  const render=()=>{
+    const [book,id]=fields[el('field').selectedIndex];
+    const fixed=el('start').value==='fixed';
+    const list=runs.filter(r=>r.book===book && !Object.keys(r.replace).length);
+    const value=r=>r.fields[id] ? losses(r.fields[id]) : r.stopped?.id===id?'중단':'미측정';
+    el('options').replaceChildren();
+    for (const off of list.filter(r=>!r.enabled.includes('autoTactics'))) {
+      const on=list.find(r=>r.enabled.includes('autoTactics') && r.enabled.length===off.enabled.length+1 && off.enabled.every(k=>r.enabled.includes(k)));
+      const same=on.fields[id]?.sameStart.find(r=>r.without.includes('autoTactics'));
+      row('options',[off.enabled.map(k=>labels[k]).join(' + ')||'없음',fixed?losses(same):value(off),value(on)]);
+    }
+    el('note').textContent=fixed
+      ? '이전 전투까지 병종별 자동 지휘를 켜고 진행한 뒤, 각 행에서 같은 장수·레벨·경험치로 출발해 이번 전투의 지휘만 바꿨습니다.'
+      : '각 행에서 병종별 자동 지휘를 끄거나 켠 상태로 처음부터 진행했습니다. 표시하지 않은 설정은 모두 껐습니다.';
+  };
+  el('field').onchange=el('start').onchange=render;
+  render();
+}
+function paths({runs}) {
+  const render=()=>{
+    const special=el('corps').value==='1';
+    const select=enabled=>runs.find(r=>r.settings.autoCorps===special && r.settings.autoTactics===enabled);
+    const before=select(false), after=select(true);
+    el('paths').replaceChildren();
+    for (const [key,title] of [['krishnadevaraya/boulderRoad','바위를 깨는 길'],['bayinnaung/chiangmai','치앙마이'],['bayinnaung/salween','살윈의 다리'],['blackPrince/ep161x3','랑그도크'],['charlesbold/nancy2','겨울의 낭시']]) {
+      row('paths',[title,losses(before.fields[key]),losses(after.fields[key])]);
+    }
+    const summary=r=>r.totals.chariot.farther+'회';
+    el('distance').textContent='전차가 같은 표적을 더 멀리서 쏠 수 있었는데도 붙어서 공격한 횟수는 '+summary(before)+'에서 '+summary(after)+'로 바뀌었습니다. 시도 횟수와 전투 길이도 함께 달라집니다.';
+    el('elephant').textContent='전차·코끼리가 나오는 261전에서 아군 코끼리의 제자리 대기는 '+before.totals.elephant.idle+'회에서 '+after.totals.elephant.idle+'회로 늘었습니다. 좁은 통로에서는 앞선 부대가 길을 막을 수 있습니다.';
+  };
+  el('corps').onchange=render;
+  render();
+}
+Promise.all([load('retry'),load('series'),load('paths'),load('strategy')]).then(([r,s,p,c])=>{
+  retries(r);campaigns([...s.runs,...c.runs]);paths(p);
+  el('status').hidden=true;
+  el('records').hidden=false;
+}).catch(()=>{el('status').textContent='전투 기록을 읽지 못했습니다. 연결을 확인하고 새로고침해 주세요.'});
+</script>
+</body>
+</html>
