@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b25">
+<title>병종 밸런스 최종 비교 · 세계사 열전</title>
+<link rel="icon" href="../../../icons/icon-192.png">
+<link rel="stylesheet" href="report.css">
+<script type="module" src="report.js"></script>
+</head>
+<body>
+<main>
+  <header><a href="../../../"><img src="../../../icons/icon-192.png" alt="" width="36" height="36">세계사 열전</a><a href="../">B1 기준표 ↗</a></header>
+  <div class="intro">
+    <div><strong>병종 밸런스　/　B13</strong><h1>전투 결과 비교</h1></div>
+    <p>추천 장수로 초빙 없이 출전했습니다.<br>패배해도 경험치를 다음 도전에 이어갑니다.</p>
+  </div>
+  <p id="status" role="status">전투 기록을 불러오는 중입니다.</p>
+  <noscript>전장별 비교에는 자바스크립트가 필요합니다.</noscript>
+  <div id="report" hidden>
+    <nav aria-label="비교할 기록">
+      <button aria-controls="main" aria-pressed="true">전장</button>
+      <button aria-controls="units" aria-pressed="false">병종</button>
+      <button aria-controls="retry" aria-pressed="false">재도전</button>
+      <button aria-controls="focus" aria-pressed="false">사격·엄호</button>
+    </nav>
+    <section id="main">
+      <div class="panel summary">
+        <div><h2>본편 · 기본 자동 전투</h2><div class="big" id="target"></div><p id="attempts"></p></div>
+        <table aria-label="승리까지의 패배 수별 전투 수">
+          <thead><tr><th>패배 수</th><th>B1</th><th>B13</th><th>차이</th></tr></thead>
+          <tbody id="distribution"></tbody>
+        </table>
+      </div>
+      <p id="scope"></p>
+      <div class="finder">
+        <h2 id="lookup">전장 찾기</h2>
+        <a id="compare" href="#compare">재현 장기전 비교 ↓</a>
+      </div>
+      <div class="filters">
+        <input id="query" type="search" aria-label="주인공 또는 전투 검색" placeholder="주인공 또는 전투 이름" autocomplete="off">
+        <select id="kind" aria-label="비교 항목">
+          <option value="all">본편 전체</option><option value="changes">기록 변화</option>
+          <option value="losses">패배 수 변화</option><option value="turns">승리 턴 변화</option>
+          <option value="idle">대기 장수</option>
+          <option value="replays">별도 재현 전체</option><option value="long">재현 10패 이상</option>
+          <option value="compare">재현 지휘 비교</option>
+        </select>
+      </div>
+      <p class="note" id="hint"></p>
+      <p role="status" id="count"></p>
+      <ul id="results"></ul>
+      <button id="more" aria-controls="results">더 보기</button>
+    </section>
+    <section id="units" hidden>
+      <h2>병종별 출전과 행동</h2>
+      <p>기본 자동 전투에서 재도전까지 합한 아군 기록입니다. 특수 병종은 기본 병과에도 포함됩니다.</p>
+      <label>병종 선택<select id="unit"></select></label>
+      <div class="panel">
+        <table aria-label="병종별 기록"><thead><tr><th>비교 항목</th><th>B1</th><th>B13</th></tr></thead><tbody id="figures"></tbody></table>
+      </div>
+      <p id="unit-note"></p>
+      <a href="../b11/">장수별 성장 기록 보기 ↗</a>
+    </section>
+    <section id="retry" hidden>
+      <h2>언제 지휘를 바꿨나요?</h2>
+      <p>병종별 자동 지휘를 처음부터 쓴 경우와, 같은 편성·경험치에서 이번 전투만 전환한 경우를 비교합니다.</p>
+      <label>전장 선택<select id="field"></select></label>
+      <div id="retry-table"></div>
+      <p class="note">패배 수는 승리 전까지의 누적 횟수입니다. 10패 이후 표에는 추가로 진 횟수만 나옵니다. 보유 장수와 경험치에 따라 결과가 달라질 수 있습니다.</p>
+      <a href="../b12/">정군산 등 B12 전장 17곳 비교 ↗</a>
+    </section>
+    <section id="focus" hidden>
+      <h2>총병 집중 사격과 보병 엄호</h2>
+      <p id="focus-scope"></p>
+      <div class="panel">
+        <table aria-label="설정별 패배 횟수 분포"><thead><tr><th>설정</th><th>0~4패</th><th>5~9패</th><th>10패 이상</th></tr></thead><tbody id="modes"></tbody></table>
+      </div>
+      <div class="filters">
+        <label>열전<select id="hero"></select></label>
+        <label>전장<select id="battle"></select></label>
+      </div>
+      <div class="panel">
+        <table aria-label="선택한 전투의 설정별 결과"><thead><tr><th>설정</th><th>패배</th><th>승리 턴</th><th>집중</th><th>엄호</th></tr></thead><tbody id="shots"></tbody></table>
+      </div>
+      <p id="effects"></p>
+      <p class="note">집중과 엄호는 재도전을 포함한 발동 횟수입니다. 집중 사격은 9턴부터 가능합니다. 앞선 전투에서 얻은 경험치 때문에 이번 전장에서 발동하지 않아도 결과가 달라질 수 있습니다.</p>
+    </section>
+  </div>
+  <footer>
+    <a href="https://github.com/mathtjungsw/world-history-rpg/blob/main/docs/balance/b13.md">검증 방법과 남은 예외 ↗</a>
+    <a href="../../../">게임으로 돌아가기 →</a>
+  </footer>
+</main>
+</body>
+</html>
