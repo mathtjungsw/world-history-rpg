@@ -15,6 +15,7 @@ const actions = {
   koxinga:['split','school','surname','father','oath','new','grain','island','empty','tide','hunger','letter','dispatch','flags','storm','convoy','wait','anchor','cross','lead','shop','fields','terms'],
   aurelian:['roll','horse','south','plague','purple','grain','peace','mint','wall','dogs','mantle','double','clubs','water','boat','letters','races','ashes','rivals','victory','bread'],
   goseonji:['well','silk','divide','invalid','slope','rope','cave','post','seat','seal','jade','captives','prince','staff','thanks','levy','west','echo'],
+  deruyter:['wheel','haze','pepper','promise','lamb','chair','baltic','sound','shield','seal','gold','north','home','seven','gap','quarrel','return','order','naples','van'],
   hayreddinC5:['call','offer','winter','book'],
   elcid:['exile','contract','recall','missed','letter','truce','seal'],
   yanggyu:['wrapped','forged','gather','moveOut'],

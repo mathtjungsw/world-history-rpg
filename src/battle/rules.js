@@ -464,6 +464,7 @@ export const SIDES = {
   qingKX: { name: '청군' },
   coastKX: { name: '연해 세력' },
   vocKX: { name: '네덜란드 동인도회사' },
+  republicDR: { name: '네덜란드 공화국' },
   alemanAU: { name: '알레만니' },
   iuthAU: { name: '유퉁기' },
   carpiAU: { name: '카르피' },

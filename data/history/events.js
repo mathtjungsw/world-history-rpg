@@ -93,6 +93,7 @@ import { bayezidYEvents } from './group-bayezidY.js';
 import { koxingaEvents } from './group-koxinga.js';
 import { aurelianEvents } from './group-aurelian.js';
 import { goseonjiEvents } from './group-goseonji.js';
+import { deruyterEvents } from './group-deruyter.js';
 import { yanggyuEvents } from './group-yanggyu.js';
 import { sites } from './sites.js';
 
@@ -101,7 +102,7 @@ export const historyEvents = {
   ...fourthEvents,
   ...secondEvents,
   ...koreaEvents, ...yiEvents, ...chinaEvents, ...hanEvents,
-  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...rajendraEvents, ...theodoricEvents, ...clovisEvents, ...yusufEvents, ...abdrahmanEvents, ...suppiluliumaEvents, ...samudraguptaEvents, ...ezanaEvents, ...henriIVEvents, ...seleukosEvents, ...kulteginEvents, ...trinringEvents, ...seventhEvents, ...eighthEvents, ...murongkeEvents, ...ghoridEvents, ...sonnialiEvents, ...svyatoslavEvents, ...charlesboldEvents, ...jagielloEvents, ...askiaEvents, ...jaumeEvents, ...davitEvents, ...aloomaEvents, ...kaloyanEvents, ...afonsoEvents, ...ranjitEvents, ...belaEvents, ...dusanEvents, ...ahmadshahEvents, ...ottokarEvents, ...eupatorEvents, ...yaqubEvents, ...yanggyuEvents, ...elcidEvents, ...hayreddinC5Events, ...doriaC5Events, ...cordobaADEvents, ...bayardEvents, ...cheokEvents, ...ganningEvents, ...masayukiEvents, ...xenophonEvents, ...bayezidYEvents, ...koxingaEvents, ...aurelianEvents, ...goseonjiEvents, ...muminEvents, ...group32Events, ...twentyThirdEvents, ...twentySecondEvents, ...twentyFirstEvents, ...twentiethEvents, ...nineteenthEvents, ...eighteenthEvents, ...seventeenthEvents, ...sixteenthEvents, ...fifteenthEvents, ...fourteenthEvents, ...thirteenthEvents, ...twelfthEvents, ...eleventhEvents, ...tenthEvents
+  ...worldEvents, ...frontierEvents, ...contextEvents, ...qinEvents, ...romeEvents, ...liaoEvents, ...ismailEvents, ...shershahEvents, ...tuobataoEvents, ...licunxuEvents, ...rajendraEvents, ...theodoricEvents, ...clovisEvents, ...yusufEvents, ...abdrahmanEvents, ...suppiluliumaEvents, ...samudraguptaEvents, ...ezanaEvents, ...henriIVEvents, ...seleukosEvents, ...kulteginEvents, ...trinringEvents, ...seventhEvents, ...eighthEvents, ...murongkeEvents, ...ghoridEvents, ...sonnialiEvents, ...svyatoslavEvents, ...charlesboldEvents, ...jagielloEvents, ...askiaEvents, ...jaumeEvents, ...davitEvents, ...aloomaEvents, ...kaloyanEvents, ...afonsoEvents, ...ranjitEvents, ...belaEvents, ...dusanEvents, ...ahmadshahEvents, ...ottokarEvents, ...eupatorEvents, ...yaqubEvents, ...yanggyuEvents, ...elcidEvents, ...hayreddinC5Events, ...doriaC5Events, ...cordobaADEvents, ...bayardEvents, ...cheokEvents, ...ganningEvents, ...masayukiEvents, ...xenophonEvents, ...bayezidYEvents, ...koxingaEvents, ...aurelianEvents, ...goseonjiEvents, ...deruyterEvents, ...muminEvents, ...group32Events, ...twentyThirdEvents, ...twentySecondEvents, ...twentyFirstEvents, ...twentiethEvents, ...nineteenthEvents, ...eighteenthEvents, ...seventeenthEvents, ...sixteenthEvents, ...fifteenthEvents, ...fourteenthEvents, ...thirteenthEvents, ...twelfthEvents, ...eleventhEvents, ...tenthEvents
 };
 
 for (const [book,events] of Object.entries(twentyFourthEvents)) {

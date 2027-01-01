@@ -325,6 +325,7 @@ export const INK = {
   qingKX: ramp('152333 224561 27749a 4398bd 8dc8dd cce6e5'),
   coastKX: ramp('142c24 234a37 30704f 569168 95bb80 cdd7ad'),
   vocKX: ramp('36200d 743416 a65520 dc7a2a f5ad48 f8d78c'),
+  republicDR: ramp('351916 763129 b44a24 de7029 f7a345 ffda87'),
   alemanAU: ramp('1f2713 484a24 6b782f 93a244 bed268 def19b'),
   iuthAU: ramp('152333 224561 27749a 4398bd 8dc8dd cce6e5'),
   carpiAU: ramp('142c24 234a37 30704f 569168 95bb80 cdd7ad'),

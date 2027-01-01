@@ -86,6 +86,7 @@ bayezidY wrap full copper a52d42 bronze 흰 터번과 붉은 모자에 푸른 �
 koxinga board short black a13124 tan 검은 관의 녹색 옥과 붉은 갑옷, 두 폭의 돛을 단 깃발
 aurelian crown short grey a8322d tan 주화에 나타난 방사관과 짧은 회색 수염, 태양 문장
 goseonji helm short black 296791 tan 푸른 술을 단 투구와 짧은 검은 수염, 눈 덮인 고개 문장
+deruyter curl short brown bd581e fair 어깨까지 내린 곱슬머리와 짧은 턱수염, 금목걸이와 흰 옷깃
 frederick cocked none white 203d69 fair 검은 군모와 회백색 옆머리
 nader fur full black ac3831 bronze 붉은 모자와 검은 수염
 edwardI crown short brown 9e3541 fair 금관과 붉은 겉옷

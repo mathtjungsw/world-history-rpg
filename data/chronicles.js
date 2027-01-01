@@ -231,6 +231,7 @@ import { steps as bayezidYSteps } from './scenario-bayezidY.js';
 import { steps as koxingaSteps } from './scenario-koxinga.js';
 import { steps as aurelianSteps } from './scenario-aurelian.js';
 import { steps as goseonjiSteps } from './scenario-goseonji.js';
+import { steps as deruyterSteps } from './scenario-deruyter.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1964,6 +1965,18 @@ export const chronicles = [
     note: '고구려계 장수 고선지는 서쪽으로 가는 길을 열었다. 그 길에서 얻은 말과 보석, 잃은 사람들을 봉상청의 붓은 어디까지 적어 낼 수 있을까.',
     saveKey: 'yeoljeon-goseonji',
     steps: goseonjiSteps,
+  },
+  {
+    id: 'deruyter', name: '미힐 더 라위터르',
+    years: '1607~1676년', life: [1607,1676],
+    home: { name: '플리싱언', lon: 3.58, lat: 51.44 },
+    era: '17세기 네덜란드 공화국',
+    place: '북해와 대서양에서 지중해 시칠리아 앞바다까지',
+    about: '북해의 방패 · 딱 한 번만 더 배를 타겠다던 선장의 스물네 해',
+    side: 'republicDR',
+    note: '미힐은 상선을 호위할 때면 맨 뒤의 돛부터 찾았다. 공화국이 그에게 맡긴 뱃길이 세 대륙으로 뻗을 때, 그 깃발은 누구를 지켜 주었을까.',
+    saveKey: 'yeoljeon-deruyter',
+    steps: deruyterSteps,
   },
 ];
 

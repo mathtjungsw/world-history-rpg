@@ -39,7 +39,7 @@ test('H14 · 전술 사건 60개는 실제 대상과 출처가 있고 같은 턴
       assert.deepEqual(saved(state),first);
     }
   }
-  assert.equal(count,63);
+  assert.equal(count,66);
 });
 
 test('H14 · 아르수프의 양 시점과 워털루 대기·전진, 양양의 공격 방향을 구분한다',()=>{

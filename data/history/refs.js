@@ -23,6 +23,14 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  "deruyter": [
+    "네덜란드 역사 정전 〈미힐 더 라위터르〉",
+    "https://www.canonvannederland.nl/en/michielderuyter",
+    "네덜란드어 위키백과 〈미힐 더 라위터르〉",
+    "https://nl.wikipedia.org/wiki/Michiel_de_Ruyter",
+    "머핸 《해양력이 역사에 미친 영향》 2~3장",
+    "https://www.gutenberg.org/cache/epub/13529/pg13529.txt"
+  ],
   "goseonji": [
     "《구당서》 권104 고선지·봉상청전",
     "https://zh.wikisource.org/wiki/舊唐書/卷104",

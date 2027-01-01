@@ -32,6 +32,18 @@ test('H13 · 조운과 프리드리히의 새 목표 3개를 포함한 모든 �
     } else if (key==='hayreddinC5/carrack') {
       assert.ok(!d.priorRoute && d.route.kind==='flank',key);
       assert.deepEqual(d.route.stages.map(s=>s.name),['범선 북쪽','남쪽 항로']);
+    } else if (key.startsWith('deruyter/')) {
+      const tasks={
+        river:['flank','강 가운데','교역소 앞'],
+        plymouth:['flank','마지막 상선','선단 앞길'],
+        scheveningen:['flank','기함 앞 물길','브레데로더 곁'],
+        medway:['retreat','예인선 옆','강어귀'],
+        first:['flank','여울 끝','프랑스 전열 틈'],
+        augusta:['retreat','선두 전대 끝','뒤쪽 전열'],
+      };
+      assert.ok(!d.priorRoute && d.sea,key);
+      assert.deepEqual([d.route.kind,...d.route.stages.map(s=>s.name)],tasks[key.split('/')[1]],key);
+      assert.equal(d.route.stages[0].hold,1);
     } else if (key.startsWith('goseonji/')) {
       const tasks={
         lianyun:['flank','건너편 물가','보루 앞 고지'],talas:['retreat','중군 깃발','협곡 입구'],
@@ -126,7 +138,7 @@ test('H13 · 조운과 프리드리히의 새 목표 3개를 포함한 모든 �
     total++;
     if (d.route.stages.length===2) pairs++;
   }
-  assert.deepEqual([total,kinds.size,pairs,holds],[296,13,100,39]);
+  assert.deepEqual([total,kinds.size,pairs,holds],[302,13,106,45]);
 });
 
 test('H13 · 장료가 돌아오는 곳에서 출발해도 구출 전 승리할 수 없고 이동 취소로는 구출되지 않는다',()=>{
