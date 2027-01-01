@@ -1,5 +1,7 @@
 # B1 병종 기록과 검사 방법
 
+[최종 B13 전투별 비교](b13/index.html) · [B1 이후 바뀐 값과 선택 설정별 예외](b13.md)
+
 [휴대폰으로 기록 보기](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [개선계획 B1~B13](plan.md) · [비교 기준 파일](b1.json)
 
 2026-12-31 기준 게임 버전 `3ca477c8a05e`에서 측정했다. [측정 전 게임 소스](https://github.com/mathtjungsw/world-history-rpg/tree/a721dea87477110097723f22db9d7df6e5b9112f)를 보존한다. B1에서는 검사 도구와 보고서만 추가·정비했다. 이 보고서는 게임이나 플레이어 저장을 읽지 않는다.

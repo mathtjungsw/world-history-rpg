@@ -1,0 +1,1820 @@
+{
+  "cap": {
+    "attempts": 120,
+    "turns": 240
+  },
+  "restored": 16,
+  "exercises": [
+    {
+      "key": "ghorid/lahore",
+      "title": "가상 재현 · 라비강의 코끼리",
+      "hero": "ghorid",
+      "completed": {
+        "level": 48,
+        "exp": 53
+      },
+      "swap": null,
+      "placed": {
+        "start": {
+          "level": 13,
+          "exp": 0
+        },
+        "end": {
+          "level": 21,
+          "exp": 127
+        },
+        "losses": 5,
+        "turns": 8,
+        "observed": {
+          "id": "lahoreEleGH",
+          "name": "왕의 코끼리",
+          "type": "elephant",
+          "ally": false,
+          "start": [
+            11,
+            2
+          ],
+          "attacks": 16,
+          "counters": 17,
+          "tactics": 0,
+          "waits": 16,
+          "movedWait": 16,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      },
+      "recruited": {
+        "start": {
+          "level": 1,
+          "exp": 0
+        },
+        "end": {
+          "level": 20,
+          "exp": 234
+        },
+        "losses": 5,
+        "turns": 10,
+        "observed": {
+          "id": "lahoreEleGH",
+          "name": "왕의 코끼리",
+          "type": "elephant",
+          "ally": false,
+          "start": [
+            11,
+            2
+          ],
+          "attacks": 12,
+          "counters": 14,
+          "tactics": 0,
+          "waits": 16,
+          "movedWait": 16,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      },
+      "repeated": {
+        "start": {
+          "level": 20,
+          "exp": 234
+        },
+        "end": {
+          "level": 22,
+          "exp": 217
+        },
+        "losses": 3,
+        "turns": 9,
+        "observed": {
+          "id": "lahoreEleGH",
+          "name": "왕의 코끼리",
+          "type": "elephant",
+          "ally": false,
+          "start": [
+            11,
+            2
+          ],
+          "attacks": 16,
+          "counters": 14,
+          "tactics": 0,
+          "waits": 13,
+          "movedWait": 12,
+          "idle": 1,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      }
+    },
+    {
+      "key": "ahmadshah/barari",
+      "title": "가상 재현 · 갈대가 우는 나루",
+      "hero": "ahmadshah",
+      "completed": {
+        "level": 31,
+        "exp": 172
+      },
+      "swap": null,
+      "placed": {
+        "start": {
+          "level": 11,
+          "exp": 0
+        },
+        "end": {
+          "level": 23,
+          "exp": 158
+        },
+        "losses": 9,
+        "turns": 7,
+        "observed": {
+          "id": "dundiAH",
+          "name": "둔디 칸",
+          "type": "musket",
+          "ally": true,
+          "start": [
+            6,
+            10
+          ],
+          "attacks": 27,
+          "counters": 6,
+          "tactics": 0,
+          "waits": 10,
+          "movedWait": 10,
+          "idle": 0,
+          "goalAttacks": 4,
+          "goalFire": 0
+        }
+      },
+      "recruited": {
+        "start": {
+          "level": 1,
+          "exp": 0
+        },
+        "end": {
+          "level": 23,
+          "exp": 75
+        },
+        "losses": 8,
+        "turns": 7,
+        "observed": {
+          "id": "dundiAH",
+          "name": "둔디 칸",
+          "type": "musket",
+          "ally": true,
+          "start": [
+            6,
+            10
+          ],
+          "attacks": 26,
+          "counters": 5,
+          "tactics": 0,
+          "waits": 9,
+          "movedWait": 9,
+          "idle": 0,
+          "goalAttacks": 3,
+          "goalFire": 0
+        }
+      },
+      "repeated": {
+        "start": {
+          "level": 23,
+          "exp": 75
+        },
+        "end": {
+          "level": 24,
+          "exp": 207
+        },
+        "losses": 6,
+        "turns": 7,
+        "observed": {
+          "id": "dundiAH",
+          "name": "둔디 칸",
+          "type": "musket",
+          "ally": true,
+          "start": [
+            6,
+            10
+          ],
+          "attacks": 18,
+          "counters": 7,
+          "tactics": 0,
+          "waits": 7,
+          "movedWait": 7,
+          "idle": 0,
+          "goalAttacks": 2,
+          "goalFire": 0
+        }
+      }
+    },
+    {
+      "key": "ahmadshah/barari",
+      "title": "가상 재현 · 갈대가 우는 나루",
+      "hero": "ahmadshah",
+      "completed": {
+        "level": 31,
+        "exp": 172
+      },
+      "swap": "zamanAH",
+      "placed": {
+        "start": {
+          "level": 11,
+          "exp": 0
+        },
+        "end": {
+          "level": 23,
+          "exp": 190
+        },
+        "losses": 9,
+        "turns": 7,
+        "observed": {
+          "id": "zamanAH",
+          "name": "낙타포병 자만",
+          "type": "cannon",
+          "ally": true,
+          "start": [
+            6,
+            10
+          ],
+          "attacks": 23,
+          "counters": 5,
+          "tactics": 0,
+          "waits": 10,
+          "movedWait": 10,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      },
+      "recruited": {
+        "start": {
+          "level": 1,
+          "exp": 0
+        },
+        "end": {
+          "level": 23,
+          "exp": 130
+        },
+        "losses": 9,
+        "turns": 7,
+        "observed": {
+          "id": "zamanAH",
+          "name": "낙타포병 자만",
+          "type": "cannon",
+          "ally": true,
+          "start": [
+            6,
+            10
+          ],
+          "attacks": 24,
+          "counters": 5,
+          "tactics": 0,
+          "waits": 10,
+          "movedWait": 10,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      },
+      "repeated": {
+        "start": {
+          "level": 23,
+          "exp": 130
+        },
+        "end": {
+          "level": 25,
+          "exp": 85
+        },
+        "losses": 9,
+        "turns": 6,
+        "observed": {
+          "id": "zamanAH",
+          "name": "낙타포병 자만",
+          "type": "cannon",
+          "ally": true,
+          "start": [
+            6,
+            10
+          ],
+          "attacks": 24,
+          "counters": 3,
+          "tactics": 0,
+          "waits": 10,
+          "movedWait": 10,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      }
+    },
+    {
+      "key": "ahmadshah/barari",
+      "title": "가상 재현 · 갈대가 우는 나루",
+      "hero": "ahmadshah",
+      "completed": {
+        "level": 31,
+        "exp": 172
+      },
+      "swap": "ustadAH",
+      "placed": {
+        "start": {
+          "level": 11,
+          "exp": 0
+        },
+        "end": {
+          "level": 23,
+          "exp": 298
+        },
+        "losses": 10,
+        "turns": 7,
+        "observed": {
+          "id": "ustadAH",
+          "name": "대포장이 나자르",
+          "type": "cannon",
+          "ally": true,
+          "start": [
+            6,
+            10
+          ],
+          "attacks": 27,
+          "counters": 5,
+          "tactics": 0,
+          "waits": 11,
+          "movedWait": 11,
+          "idle": 0,
+          "goalAttacks": 1,
+          "goalFire": 0
+        }
+      },
+      "recruited": {
+        "start": {
+          "level": 1,
+          "exp": 0
+        },
+        "end": {
+          "level": 23,
+          "exp": 238
+        },
+        "losses": 10,
+        "turns": 7,
+        "observed": {
+          "id": "ustadAH",
+          "name": "대포장이 나자르",
+          "type": "cannon",
+          "ally": true,
+          "start": [
+            6,
+            10
+          ],
+          "attacks": 27,
+          "counters": 5,
+          "tactics": 0,
+          "waits": 11,
+          "movedWait": 11,
+          "idle": 0,
+          "goalAttacks": 1,
+          "goalFire": 0
+        }
+      },
+      "repeated": {
+        "start": {
+          "level": 23,
+          "exp": 238
+        },
+        "end": {
+          "level": 25,
+          "exp": 25
+        },
+        "losses": 6,
+        "turns": 8,
+        "observed": {
+          "id": "ustadAH",
+          "name": "대포장이 나자르",
+          "type": "cannon",
+          "ally": true,
+          "start": [
+            6,
+            10
+          ],
+          "attacks": 19,
+          "counters": 4,
+          "tactics": 0,
+          "waits": 7,
+          "movedWait": 7,
+          "idle": 0,
+          "goalAttacks": 2,
+          "goalFire": 0
+        }
+      }
+    }
+  ],
+  "replayAccess": [
+    {
+      "key": "ghorid/lahore",
+      "sampled": {
+        "allies": 7,
+        "optional": 27,
+        "enemies": 8
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      }
+    },
+    {
+      "key": "ahmadshah/barari",
+      "sampled": {
+        "allies": 7,
+        "optional": 47,
+        "enemies": 9
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      }
+    }
+  ],
+  "fields": [
+    {
+      "key": "yisunsin/jangmunpo",
+      "title": "장문포 해전",
+      "revised": false,
+      "losses": 9,
+      "turns": 11,
+      "sampled": {
+        "allies": 6,
+        "optional": 14,
+        "enemies": 9
+      },
+      "missed": {
+        "allies": 4,
+        "optional": 14
+      }
+    },
+    {
+      "key": "yisunsin/yegyo",
+      "title": "순천 왜교성 전투",
+      "revised": false,
+      "losses": 7,
+      "turns": 9,
+      "sampled": {
+        "allies": 8,
+        "optional": 23,
+        "enemies": 11
+      },
+      "missed": {
+        "allies": 8,
+        "optional": 23
+      }
+    },
+    {
+      "key": "nobunaga/tezutsu",
+      "title": "데즈쓰야마의 하루",
+      "revised": false,
+      "losses": 7,
+      "turns": 20,
+      "sampled": {
+        "allies": 7,
+        "optional": 35,
+        "enemies": 11
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 6
+      }
+    },
+    {
+      "key": "suleiman/koszeg",
+      "title": "쾨세그, 여덟 개의 깃발",
+      "revised": true,
+      "losses": 7,
+      "turns": 9,
+      "sampled": {
+        "allies": 9,
+        "optional": 34,
+        "enemies": 10
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      }
+    },
+    {
+      "key": "suleiman/twoTowns",
+      "title": "시게트바르의 새 도시",
+      "revised": true,
+      "losses": 8,
+      "turns": 9,
+      "sampled": {
+        "allies": 8,
+        "optional": 17,
+        "enemies": 11
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      }
+    },
+    {
+      "key": "bayinnaung/openGate",
+      "title": "밤에 열린 문",
+      "revised": true,
+      "losses": 7,
+      "turns": 9,
+      "sampled": {
+        "allies": 9,
+        "optional": 45,
+        "enemies": 12
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      },
+      "elephants": [
+        {
+          "id": "bayinnaung",
+          "name": "바인나웅",
+          "type": "elephant",
+          "ally": true,
+          "start": [
+            6,
+            8
+          ],
+          "attacks": 49,
+          "counters": 45,
+          "tactics": 8,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "goalAttacks": 1,
+          "goalFire": 0
+        },
+        {
+          "id": "thammaBN",
+          "name": "마하 탐마라차",
+          "type": "elephant",
+          "ally": true,
+          "start": [
+            7,
+            7
+          ],
+          "attacks": 9,
+          "counters": 17,
+          "tactics": 0,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      ]
+    },
+    {
+      "key": "licunxu/zhenzhou",
+      "title": "마주 본 흙산",
+      "revised": true,
+      "losses": 7,
+      "turns": 6,
+      "sampled": {
+        "allies": 7,
+        "optional": 34,
+        "enemies": 11
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      }
+    },
+    {
+      "key": "licunxu/yangliuDitch",
+      "title": "덜 마른 성벽",
+      "revised": true,
+      "losses": 7,
+      "turns": 7,
+      "sampled": {
+        "allies": 8,
+        "optional": 29,
+        "enemies": 11
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      }
+    },
+    {
+      "key": "yusuf/aledo",
+      "title": "알레도의 넉 달",
+      "revised": true,
+      "losses": 8,
+      "turns": 11,
+      "sampled": {
+        "allies": 6,
+        "optional": 14,
+        "enemies": 10
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      },
+      "cavalry": [
+        {
+          "id": "cavalry-1",
+          "name": "알레도 기병",
+          "type": "cavalry",
+          "ally": false,
+          "start": [
+            12,
+            3
+          ],
+          "attacks": 17,
+          "counters": 11,
+          "tactics": 0,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        },
+        {
+          "id": "cavalry-2",
+          "name": "알레도 기병",
+          "type": "cavalry",
+          "ally": false,
+          "start": [
+            1,
+            4
+          ],
+          "attacks": 23,
+          "counters": 29,
+          "tactics": 0,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      ]
+    },
+    {
+      "key": "henriIV/montdemarsan",
+      "title": "몽드마르상, 여덟 시 전에",
+      "revised": true,
+      "losses": 8,
+      "turns": 5,
+      "sampled": {
+        "allies": 6,
+        "optional": 19,
+        "enemies": 9
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      }
+    },
+    {
+      "key": "henriIV/aisne",
+      "title": "엔강의 여울",
+      "revised": true,
+      "losses": 5,
+      "turns": 4,
+      "sampled": {
+        "allies": 8,
+        "optional": 54,
+        "enemies": 10
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      }
+    },
+    {
+      "key": "ghorid/rudbar",
+      "title": "여섯 달의 강",
+      "revised": true,
+      "losses": 8,
+      "turns": 7,
+      "sampled": {
+        "allies": 8,
+        "optional": 32,
+        "enemies": 9
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      },
+      "mahout": {
+        "id": "mahoutGH",
+        "name": "코끼리 몰이꾼",
+        "type": "elephant",
+        "ally": true,
+        "start": [
+          5,
+          8
+        ],
+        "attacks": 52,
+        "counters": 21,
+        "tactics": 0,
+        "waits": 13,
+        "movedWait": 9,
+        "idle": 4,
+        "goalAttacks": 0,
+        "goalFire": 0
+      }
+    },
+    {
+      "key": "ghorid/tarainAgain",
+      "title": "네 갈래의 활",
+      "revised": true,
+      "losses": 8,
+      "turns": 6,
+      "sampled": {
+        "allies": 9,
+        "optional": 46,
+        "enemies": 10
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      },
+      "mahout": {
+        "id": "mahoutGH",
+        "name": "코끼리 몰이꾼",
+        "type": "elephant",
+        "ally": true,
+        "start": [
+          10,
+          9
+        ],
+        "attacks": 18,
+        "counters": 13,
+        "tactics": 0,
+        "waits": 20,
+        "movedWait": 9,
+        "idle": 11,
+        "goalAttacks": 6,
+        "goalFire": 0
+      }
+    },
+    {
+      "key": "ghorid/karasu",
+      "title": "구르간지의 검은 물",
+      "revised": true,
+      "losses": 9,
+      "turns": 8,
+      "sampled": {
+        "allies": 8,
+        "optional": 27,
+        "enemies": 10
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      },
+      "mahout": {
+        "id": "mahoutGH",
+        "name": "코끼리 몰이꾼",
+        "type": "elephant",
+        "ally": true,
+        "start": [
+          5,
+          7
+        ],
+        "attacks": 18,
+        "counters": 17,
+        "tactics": 0,
+        "waits": 25,
+        "movedWait": 22,
+        "idle": 3,
+        "goalAttacks": 0,
+        "goalFire": 0
+      }
+    },
+    {
+      "key": "ghorid/jhelum",
+      "title": "젤룸의 코카르",
+      "revised": true,
+      "losses": 5,
+      "turns": 7,
+      "sampled": {
+        "allies": 9,
+        "optional": 32,
+        "enemies": 10
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      },
+      "mahout": {
+        "id": "mahoutGH",
+        "name": "코끼리 몰이꾼",
+        "type": "elephant",
+        "ally": true,
+        "start": [
+          10,
+          8
+        ],
+        "attacks": 16,
+        "counters": 4,
+        "tactics": 0,
+        "waits": 18,
+        "movedWait": 15,
+        "idle": 3,
+        "goalAttacks": 1,
+        "goalFire": 0
+      }
+    },
+    {
+      "key": "charlesbold/neussField",
+      "title": "황제의 진영 앞",
+      "revised": true,
+      "losses": 5,
+      "turns": 8,
+      "sampled": {
+        "allies": 9,
+        "optional": 77,
+        "enemies": 11
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      }
+    },
+    {
+      "key": "eupator/kabeira",
+      "title": "사슴 한 마리",
+      "revised": true,
+      "losses": 9,
+      "turns": 8,
+      "sampled": {
+        "allies": 7,
+        "optional": 42,
+        "enemies": 8
+      },
+      "missed": {
+        "allies": 0,
+        "optional": 0
+      }
+    }
+  ],
+  "sea": [
+    {
+      "key": "yisunsin/jangmunpo",
+      "basic": {
+        "losses": 9,
+        "turns": 11,
+        "win": "격파",
+        "vsShip": 20,
+        "vsShore": 10,
+        "counters": 0,
+        "fire": 10,
+        "heal": 0,
+        "goalAttacks": 0,
+        "goalFire": 0,
+        "landGoalAttacks": 60
+      },
+      "autoTactics": {
+        "losses": 4,
+        "turns": 12,
+        "win": "격파",
+        "vsShip": 10,
+        "vsShore": 5,
+        "counters": 0,
+        "fire": 5,
+        "heal": 0,
+        "goalAttacks": 0,
+        "goalFire": 0,
+        "landGoalAttacks": 31
+      },
+      "directFire": null
+    },
+    {
+      "key": "yisunsin/yegyo",
+      "basic": {
+        "losses": 7,
+        "turns": 9,
+        "win": "방어",
+        "vsShip": 59,
+        "vsShore": 57,
+        "counters": 101,
+        "fire": 8,
+        "heal": 9,
+        "goalAttacks": 0,
+        "goalFire": 0,
+        "landGoalAttacks": 0
+      },
+      "autoTactics": {
+        "losses": 0,
+        "turns": 9,
+        "win": "방어",
+        "vsShip": 21,
+        "vsShore": 13,
+        "counters": 22,
+        "fire": 1,
+        "heal": 2,
+        "goalAttacks": 0,
+        "goalFire": 0,
+        "landGoalAttacks": 0
+      },
+      "directFire": {
+        "attempt": 1,
+        "turn": 2,
+        "unit": "songhuirip",
+        "from": [
+          7,
+          6
+        ],
+        "target": "konishi",
+        "damage": 1270
+      }
+    }
+  ],
+  "tezu": {
+    "entry": {
+      "level": 48,
+      "exp": 261
+    },
+    "fields": [
+      {
+        "picks": [
+          "murai",
+          "akechi",
+          "shibata",
+          "sakumaN",
+          "takigawa",
+          "ikeda"
+        ],
+        "losses": 16,
+        "turns": 9,
+        "ikeda": {
+          "id": "ikeda",
+          "name": "이케다 쓰네오키",
+          "type": "cavalry",
+          "ally": true,
+          "start": [
+            4,
+            9
+          ],
+          "attacks": 34,
+          "counters": 12,
+          "tactics": 0,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      },
+      {
+        "picks": [
+          "murai",
+          "akechi",
+          "shibata",
+          "sakumaN",
+          "niwa",
+          "ikeda"
+        ],
+        "losses": 9,
+        "turns": 12,
+        "ikeda": {
+          "id": "ikeda",
+          "name": "이케다 쓰네오키",
+          "type": "cavalry",
+          "ally": true,
+          "start": [
+            8,
+            9
+          ],
+          "attacks": 49,
+          "counters": 18,
+          "tactics": 0,
+          "waits": 1,
+          "movedWait": 1,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      },
+      {
+        "picks": [
+          "murai",
+          "shibata",
+          "sakumaN",
+          "niwa",
+          "hashiba",
+          "ikeda"
+        ],
+        "losses": 0,
+        "turns": 17,
+        "ikeda": {
+          "id": "ikeda",
+          "name": "이케다 쓰네오키",
+          "type": "cavalry",
+          "ally": true,
+          "start": [
+            5,
+            9
+          ],
+          "attacks": 1,
+          "counters": 0,
+          "tactics": 0,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      },
+      {
+        "picks": [
+          "murai",
+          "akechi",
+          "shibata",
+          "takigawa",
+          "sassa",
+          "ikeda"
+        ],
+        "losses": 12,
+        "turns": 11,
+        "ikeda": {
+          "id": "ikeda",
+          "name": "이케다 쓰네오키",
+          "type": "cavalry",
+          "ally": true,
+          "start": [
+            7,
+            10
+          ],
+          "attacks": 13,
+          "counters": 0,
+          "tactics": 0,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      },
+      {
+        "picks": [
+          "shibata",
+          "sakumaN",
+          "niwa",
+          "hashiba",
+          "moriY",
+          "ikeda"
+        ],
+        "losses": 40,
+        "turns": 9,
+        "ikeda": {
+          "id": "ikeda",
+          "name": "이케다 쓰네오키",
+          "type": "cavalry",
+          "ally": true,
+          "start": [
+            7,
+            9
+          ],
+          "attacks": 55,
+          "counters": 37,
+          "tactics": 0,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      },
+      {
+        "picks": [
+          "murai",
+          "akechi",
+          "takigawa",
+          "sassa",
+          "ikeda"
+        ],
+        "losses": 17,
+        "turns": 17,
+        "ikeda": {
+          "id": "ikeda",
+          "name": "이케다 쓰네오키",
+          "type": "cavalry",
+          "ally": true,
+          "start": [
+            5,
+            10
+          ],
+          "attacks": 35,
+          "counters": 18,
+          "tactics": 0,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "goalAttacks": 0,
+          "goalFire": 0
+        }
+      }
+    ]
+  },
+  "suleiman": {
+    "basic": {
+      "attempts": 191,
+      "attacks": 4801,
+      "counters": 1903,
+      "tactics": 777,
+      "waits": 1588,
+      "movedWait": 695,
+      "idle": 893,
+      "low": 0,
+      "high": 0,
+      "onlyWait": 3
+    },
+    "autoTactics": {
+      "attempts": 93,
+      "attacks": 2187,
+      "counters": 994,
+      "tactics": 459,
+      "waits": 592,
+      "movedWait": 361,
+      "idle": 231,
+      "low": 19,
+      "high": 1,
+      "onlyWait": 5
+    },
+    "waits": [
+      {
+        "id": "lowerTown",
+        "title": "베오그라드의 아랫성",
+        "basic": {
+          "losses": 6,
+          "turns": 7,
+          "attacks": 121,
+          "counters": 36,
+          "tactics": 38,
+          "waits": 7,
+          "movedWait": 7,
+          "idle": 0,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 5,
+          "turns": 9,
+          "attacks": 108,
+          "counters": 45,
+          "tactics": 30,
+          "waits": 46,
+          "movedWait": 20,
+          "idle": 26,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "greatTower",
+        "title": "성채의 큰 탑",
+        "basic": {
+          "losses": 7,
+          "turns": 6,
+          "attacks": 203,
+          "counters": 66,
+          "tactics": 58,
+          "waits": 3,
+          "movedWait": 2,
+          "idle": 1,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 0,
+          "turns": 9,
+          "attacks": 37,
+          "counters": 13,
+          "tactics": 8,
+          "waits": 3,
+          "movedWait": 2,
+          "idle": 1,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "englishBastion",
+        "title": "로도스, 잉글랜드 보루",
+        "basic": {
+          "losses": 8,
+          "turns": 11,
+          "attacks": 185,
+          "counters": 73,
+          "tactics": 26,
+          "waits": 164,
+          "movedWait": 98,
+          "idle": 66,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 4,
+          "turns": 10,
+          "attacks": 114,
+          "counters": 45,
+          "tactics": 17,
+          "waits": 80,
+          "movedWait": 49,
+          "idle": 31,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "flagOnWall",
+        "title": "9월 하순, 벽 위의 깃발",
+        "basic": {
+          "losses": 8,
+          "turns": 4,
+          "attacks": 181,
+          "counters": 41,
+          "tactics": 0,
+          "waits": 9,
+          "movedWait": 9,
+          "idle": 0,
+          "onlyWait": [
+            {
+              "name": "쿠르토을루 무슬리히딘",
+              "id": "kurtogluM",
+              "idle": 0,
+              "movedWait": 9
+            }
+          ]
+        },
+        "autoTactics": {
+          "losses": 0,
+          "turns": 5,
+          "attacks": 20,
+          "counters": 6,
+          "tactics": 0,
+          "waits": 4,
+          "movedWait": 4,
+          "idle": 0,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "sgRhodes",
+        "title": "가을비에 잠긴 참호",
+        "basic": {
+          "losses": 6,
+          "turns": 6,
+          "attacks": 174,
+          "counters": 101,
+          "tactics": 48,
+          "waits": 11,
+          "movedWait": 11,
+          "idle": 0,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 3,
+          "turns": 7,
+          "attacks": 99,
+          "counters": 54,
+          "tactics": 29,
+          "waits": 13,
+          "movedWait": 9,
+          "idle": 4,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "lastBastion",
+        "title": "겨울비 속의 에스파냐 보루",
+        "basic": {
+          "losses": 5,
+          "turns": 8,
+          "attacks": 166,
+          "counters": 37,
+          "tactics": 32,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 0,
+          "turns": 8,
+          "attacks": 40,
+          "counters": 7,
+          "tactics": 8,
+          "waits": 3,
+          "movedWait": 3,
+          "idle": 0,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "mohacsCharge",
+        "title": "모하치, 쇠의 돌격",
+        "basic": {
+          "losses": 8,
+          "turns": 9,
+          "attacks": 222,
+          "counters": 147,
+          "tactics": 62,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 25,
+          "turns": 8,
+          "attacks": 403,
+          "counters": 318,
+          "tactics": 147,
+          "waits": 68,
+          "movedWait": 53,
+          "idle": 15,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "mohacsKing",
+        "title": "모하치, 비 내리는 저녁",
+        "basic": {
+          "losses": 9,
+          "turns": 7,
+          "attacks": 316,
+          "counters": 93,
+          "tactics": 28,
+          "waits": 10,
+          "movedWait": 10,
+          "idle": 0,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 7,
+          "turns": 6,
+          "attacks": 273,
+          "counters": 58,
+          "tactics": 28,
+          "waits": 28,
+          "movedWait": 23,
+          "idle": 5,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "buda1529",
+        "title": "부다를 되찾다",
+        "basic": {
+          "losses": 7,
+          "turns": 9,
+          "attacks": 158,
+          "counters": 91,
+          "tactics": 52,
+          "waits": 37,
+          "movedWait": 37,
+          "idle": 0,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 1,
+          "turns": 8,
+          "attacks": 51,
+          "counters": 11,
+          "tactics": 16,
+          "waits": 18,
+          "movedWait": 15,
+          "idle": 3,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "sgScots",
+        "title": "빈 북쪽의 작은 싸움",
+        "basic": {
+          "losses": 7,
+          "turns": 4,
+          "attacks": 149,
+          "counters": 55,
+          "tactics": 19,
+          "waits": 4,
+          "movedWait": 4,
+          "idle": 0,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 2,
+          "turns": 4,
+          "attacks": 71,
+          "counters": 37,
+          "tactics": 10,
+          "waits": 12,
+          "movedWait": 9,
+          "idle": 3,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "viennaSortie",
+        "title": "빈, 새벽의 출격",
+        "basic": {
+          "losses": 5,
+          "turns": 4,
+          "attacks": 125,
+          "counters": 92,
+          "tactics": 25,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 0,
+          "turns": 4,
+          "attacks": 22,
+          "counters": 15,
+          "tactics": 5,
+          "waits": 1,
+          "movedWait": 1,
+          "idle": 0,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "sgBreach",
+        "title": "탑 위의 나팔 소리",
+        "basic": {
+          "losses": 6,
+          "turns": 4,
+          "attacks": 120,
+          "counters": 34,
+          "tactics": 15,
+          "waits": 11,
+          "movedWait": 9,
+          "idle": 2,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 6,
+          "turns": 6,
+          "attacks": 108,
+          "counters": 28,
+          "tactics": 16,
+          "waits": 27,
+          "movedWait": 19,
+          "idle": 8,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "sgStuben",
+        "title": "두 문 사이의 기수",
+        "basic": {
+          "losses": 7,
+          "turns": 5,
+          "attacks": 200,
+          "counters": 88,
+          "tactics": 29,
+          "waits": 11,
+          "movedWait": 10,
+          "idle": 1,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 1,
+          "turns": 6,
+          "attacks": 72,
+          "counters": 27,
+          "tactics": 8,
+          "waits": 11,
+          "movedWait": 6,
+          "idle": 5,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "sgCloth",
+        "title": "돌무더기 위의 깃발",
+        "basic": {
+          "losses": 7,
+          "turns": 5,
+          "attacks": 200,
+          "counters": 59,
+          "tactics": 25,
+          "waits": 0,
+          "movedWait": 0,
+          "idle": 0,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 0,
+          "turns": 5,
+          "attacks": 27,
+          "counters": 12,
+          "tactics": 4,
+          "waits": 3,
+          "movedWait": 3,
+          "idle": 0,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "viennaGate",
+        "title": "빈, 케른트너 문",
+        "basic": {
+          "losses": 9,
+          "turns": 10,
+          "attacks": 346,
+          "counters": 163,
+          "tactics": 11,
+          "waits": 10,
+          "movedWait": 10,
+          "idle": 0,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 0,
+          "turns": 9,
+          "attacks": 47,
+          "counters": 16,
+          "tactics": 1,
+          "waits": 5,
+          "movedWait": 3,
+          "idle": 2,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "sgMines",
+        "title": "쾨세그의 작은 대포",
+        "basic": {
+          "losses": 7,
+          "turns": 7,
+          "attacks": 165,
+          "counters": 77,
+          "tactics": 23,
+          "waits": 24,
+          "movedWait": 22,
+          "idle": 2,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 3,
+          "turns": 7,
+          "attacks": 131,
+          "counters": 55,
+          "tactics": 16,
+          "waits": 32,
+          "movedWait": 25,
+          "idle": 7,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "koszeg",
+        "title": "쾨세그, 여덟 개의 깃발",
+        "basic": {
+          "losses": 7,
+          "turns": 9,
+          "attacks": 204,
+          "counters": 88,
+          "tactics": 0,
+          "waits": 359,
+          "movedWait": 166,
+          "idle": 193,
+          "onlyWait": [
+            {
+              "name": "마트라크츠 나수흐",
+              "id": "nasuhM",
+              "idle": 41,
+              "movedWait": 23
+            },
+            {
+              "name": "지방군 지휘관",
+              "id": "suleimanRelief_behramP",
+              "idle": 41,
+              "movedWait": 23
+            }
+          ]
+        },
+        "autoTactics": {
+          "losses": 0,
+          "turns": 9,
+          "attacks": 29,
+          "counters": 11,
+          "tactics": 0,
+          "waits": 42,
+          "movedWait": 18,
+          "idle": 24,
+          "onlyWait": [
+            {
+              "name": "마트라크츠 나수흐",
+              "id": "nasuhM",
+              "idle": 5,
+              "movedWait": 3
+            },
+            {
+              "name": "지방군 지휘관",
+              "id": "suleimanRelief_behramP",
+              "idle": 6,
+              "movedWait": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "sgSiklos",
+        "title": "두 성의 열쇠",
+        "basic": {
+          "losses": 5,
+          "turns": 5,
+          "attacks": 131,
+          "counters": 45,
+          "tactics": 39,
+          "waits": 17,
+          "movedWait": 16,
+          "idle": 1,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 1,
+          "turns": 9,
+          "attacks": 68,
+          "counters": 33,
+          "tactics": 16,
+          "waits": 10,
+          "movedWait": 8,
+          "idle": 2,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "esztergom",
+        "title": "에스테르곰, 강 위의 바위",
+        "basic": {
+          "losses": 6,
+          "turns": 4,
+          "attacks": 105,
+          "counters": 44,
+          "tactics": 15,
+          "waits": 9,
+          "movedWait": 9,
+          "idle": 0,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 0,
+          "turns": 3,
+          "attacks": 20,
+          "counters": 5,
+          "tactics": 4,
+          "waits": 1,
+          "movedWait": 1,
+          "idle": 0,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "fehervar",
+        "title": "왕들의 도시",
+        "basic": {
+          "losses": 8,
+          "turns": 6,
+          "attacks": 171,
+          "counters": 88,
+          "tactics": 71,
+          "waits": 247,
+          "movedWait": 153,
+          "idle": 94,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 0,
+          "turns": 5,
+          "attacks": 11,
+          "counters": 6,
+          "tactics": 7,
+          "waits": 27,
+          "movedWait": 12,
+          "idle": 15,
+          "onlyWait": [
+            {
+              "name": "소콜루 메흐메트",
+              "id": "sokolluM",
+              "idle": 4,
+              "movedWait": 1
+            },
+            {
+              "name": "일리야스",
+              "id": "ilyasY",
+              "idle": 4,
+              "movedWait": 1
+            },
+            {
+              "name": "토프추 오르한",
+              "id": "orhanT",
+              "idle": 3,
+              "movedWait": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "van",
+        "title": "호숫가의 바위산, 반",
+        "basic": {
+          "losses": 7,
+          "turns": 17,
+          "attacks": 367,
+          "counters": 95,
+          "tactics": 64,
+          "waits": 589,
+          "movedWait": 59,
+          "idle": 530,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 0,
+          "turns": 23,
+          "attacks": 50,
+          "counters": 15,
+          "tactics": 8,
+          "waits": 85,
+          "movedWait": 7,
+          "idle": 78,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "sgSziget",
+        "title": "물이 빠지는 옛 도시",
+        "basic": {
+          "losses": 7,
+          "turns": 7,
+          "attacks": 124,
+          "counters": 49,
+          "tactics": 32,
+          "waits": 20,
+          "movedWait": 18,
+          "idle": 2,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 3,
+          "turns": 5,
+          "attacks": 77,
+          "counters": 38,
+          "tactics": 24,
+          "waits": 16,
+          "movedWait": 14,
+          "idle": 2,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "twoTowns",
+        "title": "시게트바르의 새 도시",
+        "basic": {
+          "losses": 8,
+          "turns": 9,
+          "attacks": 361,
+          "counters": 150,
+          "tactics": 9,
+          "waits": 22,
+          "movedWait": 21,
+          "idle": 1,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 0,
+          "turns": 8,
+          "attacks": 45,
+          "counters": 23,
+          "tactics": 3,
+          "waits": 2,
+          "movedWait": 2,
+          "idle": 0,
+          "onlyWait": []
+        }
+      },
+      {
+        "id": "causeway",
+        "title": "늪을 건너는 둑길",
+        "basic": {
+          "losses": 7,
+          "turns": 6,
+          "attacks": 307,
+          "counters": 91,
+          "tactics": 56,
+          "waits": 24,
+          "movedWait": 24,
+          "idle": 0,
+          "onlyWait": []
+        },
+        "autoTactics": {
+          "losses": 8,
+          "turns": 7,
+          "attacks": 264,
+          "counters": 116,
+          "tactics": 54,
+          "waits": 55,
+          "movedWait": 55,
+          "idle": 0,
+          "onlyWait": []
+        }
+      }
+    ]
+  }
+}

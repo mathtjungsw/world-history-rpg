@@ -18,7 +18,7 @@
 | B10 | [공통·지역 특수 병종 20종과 전장별 검증](docs/balance/b10.md) | 완료 |
 | B11 | [장수별 성장표와 단일 승급 검증](docs/balance/b11.md) · [도달 기록](docs/balance/b11/index.html) | 완료 |
 | B12 | [병종별 자동 지휘와 재도전 검증](docs/balance/b12.md) · [전장별 비교](docs/balance/b12/index.html) | 완료 |
-| B13 | 전수 재검증, 예외 정리와 배포 | 다음 |
+| B13 | [전수 재검증과 남은 예외](docs/balance/b13.md) · [본편과 재현 최종 비교](docs/balance/b13/index.html) | 완료 |
 
 각 단계는 B1 원본과 직전 단계 양쪽에 대조한다. 편성·성장 누적 조건을 고정하고 직접 지휘와 자동 전투를 구분한다. B2 이후 수치는 실험 후보이며 실제 채택 결과는 단계 완료 때 기록한다.
 

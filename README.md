@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**병종 밸런스 B13** · [본편·재현·병종별 최종 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b13/) · [검증 범위와 예외](docs/balance/b13.md)
+
 **병종 밸런스 B12** · [자동 지휘와 전투별 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b12/) · [검증 기록](docs/balance/b12.md) · B11 · [장수별 성장표와 검증](docs/balance/b11.md) · [레벨별 도달 기록](docs/balance/b11/index.html) · B10 · [특수 병종 화면과 전장 찾기](docs/balance/b10/index.html) · [배정 근거와 자동 전투 비교](docs/balance/b10.md) · [B9 함선 명령 전후 화면과 해전 187전 찾기](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b9/) · [승선 규칙과 검사 결과](docs/balance/b9.md) · [B8 방패병·산악병 전후 비교와 인물 소개](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b8/) · [B7 전차·코끼리 조작과 행동 결과](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/) · [B6 궁병·궁기병·총병·포병 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/) · [B5 보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
 
 새로 시작한 이순신 편 사천 해전에서 이언량의 거북선을 고른 뒤 이동하기 전에 **직선 돌격**을 누르세요. 무장 보트는 프리깃에 근접 돌입하고, 전열함은 두 칸 거리에서 일제 포격을 쓸 수 있습니다.
