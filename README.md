@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**221편 바르바로사 하이렛딘 · 지중해의 붉은 수염** · [이야기 20장과 전투 28곳](docs/hayreddinC5.md) · [한 쌍의 노](docs/hayreddinC5/first.png) · [갤리선](docs/hayreddinC5/naples.png) · [프레베자 해전](docs/hayreddinC5/flank.png)
+
 **220편 엘 시드 · 추방자의 깃발** · [이야기와 전투 26곳](docs/elcid.md) · [젊은 기사의 검](docs/elcid/first.png) · [발렌시아 봉쇄](docs/elcid/west.png) · [같은 성에서 출격](docs/elcid/cuarte.png)
 
 **219편 양규 · 마지막 화살** · [이야기와 전투 6곳](docs/yanggyu.md) · [종이로 싼 화살](docs/yanggyu/first.png) · [곽주 야습](docs/yanggyu/report.png) · [무로대 구출](docs/yanggyu/rescue.png)
@@ -299,6 +301,7 @@
 | 218 | [야쿠브 이븐 알라이스](docs/yaqub.md) | 15 | 부스트 → 준빌 → 암마르 → 헤라트 → 푸샹 → 케르만 → 시라즈 → 발흐 → 헤라트 재점령 → 카루흐 → 타바리스탄 → 카스피해 연안 → 바흐테간호 → 다이르 알아쿨 → 투스타르 |
 | 219 | [양규](docs/yanggyu.md) | 6 | 흥화진 → 곽주 → 무로대 → 이수와 석령 → 여리참 → 애전 |
 | 220 | [엘 시드](docs/elcid.md) | 26 | 그라우스 → 카브라 → 알메나르 → 테바르 → 발렌시아 → 쿠아르테 → 바이렌 → 무르비에드로 |
+| 221 | [바르바로사 하이렛딘](docs/hayreddinC5.md) | 28 | 나폴리선 → 지젤 → 알제 → 튀니스 → 프레베자 → 카스텔누오보 → 니스 → 리파리 |
 
 ## 제72편 도쿠가와 이에야스
 

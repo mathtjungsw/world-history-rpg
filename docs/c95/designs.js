@@ -205,6 +205,7 @@ ottokar crown point brown a8842a fair 사슬 두건 위의 금관, 갈색 턱수
 eupator diadem none brown 62386e fair 하얀 머리띠와 어깨까지 물결치는 갈색 머리, 금빛 비늘 갑옷, 별과 초승달을 수놓은 자줏빛 망토
 mumin wrap short black b8782c fair 초록 보석을 단 흰 두건과 짧은 검은 수염, 모랫빛 겉옷, 허리에 찬 필통과 작은 칼
 elcid helm short black 921e1e tan 코 가리개가 달린 투구와 사슬갑옷, 푸른 띠와 긴 기병창
+hayreddinC5 wrap full copper 194965 bronze 흰 터번과 붉은 수염, 짙은 푸른 옷과 닻 문양
 yanggyu helm short black 23544b tan 흰 깃 쇠투구와 녹색 목도리, 활과 흰 깃 화살
 yaqub wrap short black bd623c tan 푸른 두건과 뺨을 지나는 흉터, 짧은 수염과 구릿빛 망토, 긴 창
 `

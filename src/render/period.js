@@ -1,5 +1,6 @@
 import { equipment } from './equipment.js';
 import { canoe } from './lake.js';
+import { mediterraneanShip } from './mediterranean.js';
 import { lookup } from '../../docs/c85/profiles.js';
 import { pen, ink, wood, gold, shine } from '../../docs/c7/pen.js';
 import { soldier } from '../../docs/c7/soldier.js';
@@ -63,6 +64,10 @@ const foeDress = {
   afonso:{leones:['richard','quilt','cone'],gharb:['abdrahman','quilt','wrap'],muwahhid:['yusuf','cloth','wrap']},
   ranjit:{misl:['shivaji','quilt','wrap'],nawab:['akbar','cotton','wrap'],pahari:['shershah','leather','band'],gorkha:['tipu','cloth','cap'],barakzai:['nader','linen','wrap']},
   bela:{asenid:['kaloyan','scale','cone'],halych:['jagiello','leather','cone'],mongol:['genghis','leather','cap'],babenberg:['richard','mail','visor'],premysl:['zizka','quilt','brim']},
+  hayreddinC5:{
+    tercio:['charles5','plate','brim'],kaiser:['charles5','cloth','brim'],
+    algiers:['suleiman','quilt','wrap'],tunis:['suleiman','mail','wrap'],
+  },
   elcid:{
     leones:['richard','mail','cone'],aragon:['richard','mail','cone'],
     balansiya:['abdrahman','quilt','wrap'],gharb:['abdrahman','quilt','wrap'],
@@ -89,7 +94,8 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
   const egypt=group==='nile'||group==='kush';
   // 고정 소유 코드와 별개로 흑치상지의 지휘 대상은 시대에 따라 달라진다.
   const frontier=group==='frontier' && (ally
-    ? book==='elcid' ? 'richard' :
+    ? book==='hayreddinC5' ? 'suleiman' :
+      book==='elcid' ? 'richard' :
       book==='gyeonhwon' && side==='goryeo' ? 'wanggeon' :
       book==='guanyu' && ['gyBaimaRide','baimaYan','yanjinBlade'].includes(kit.chapter) ? 'caocao' :
       book==='heukchi' && !['ep135x0','ep135x1'].includes(kit.chapter) ? 'lishimin' : book
@@ -277,7 +283,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     if(ally && ['cavalry','horsearcher'].includes(r.type)){dress='scale';hat='cone';}
     if(!ally && r.type==='horsearcher')hat='cap';
   }
-  if(book==='suleiman'){
+  if(book==='suleiman'||book==='hayreddinC5'){
     // 사슬 갑옷, 금속 보강과 서유럽 판금의 구별 https://www.metmuseum.org/essays/islamic-arms-and-armor
     if(ally && ['musket','cannon'].includes(r.type)){dress='cloth';hat='cap';}
     if(!ally && ['hospital','hungary','habsburg'].includes(side)){
@@ -657,7 +663,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     native?['#261b25','#48352c','#a9784b']:hues.plate;
   // 넬슨 제독의 푸른 군복을 장교 표본으로 삼는다. https://www.rmg.co.uk/collections/objects/rmgc-object-71237
   const body=book==='abumuslim' && ally && dress==='cloth' ? ['#171421','#343143','#79788e'] : key==='nelson' && ally && general ? ['#101e35','#1c3859','#5a83a5'] : group==='line' ? (coats[nation]??cloth) : hues[dress]??cloth;
-  return {key,side,dress,hat,cloth,skin,metal,body,general,egypt,native,south,group,weapon,flagship:kit?.flagship};
+  return {key,side,dress,hat,cloth,skin,metal,body,general,egypt,native,south,group,weapon,flagship:kit?.flagship,...(kit?.hull && {hull:kit.hull})};
 }
 
 function head(c,x,y,p){
@@ -1250,6 +1256,7 @@ export function periodFrame(r,p,d,a,i){
   if(p.weapon==='lion'||p.weapon==='lioness')return reedLion(p,d,a,i);
   const mounted=p.weapon!=='scout' && ['cavalry','horsearcher'].includes(r.type);
   const m=pose(a,i,mounted?1:0);
+  if(r.afloat && p.hull)return mediterraneanShip(p,d,a,i,m);
   if(p.weapon==='catapult')return stoneThrower(p,d,a,i,m);
   if(p.weapon==='camelThrower')return camelThrower(p,d,a,i,m);
   if(p.weapon==='rocket')return vehicle(r,d,a,i,m);

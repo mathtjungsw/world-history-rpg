@@ -1,3 +1,6 @@
+import { entry as charles } from './group37-charles5.js';
+import { sources as seaSources } from './hayreddin-sources.js';
+
 // scenes 첫 항목은 대표 장면이다. 나머지는 같은 전투 또는 그 전장에서 바로 이어진 준비와 수습이다.
 const livy = ['리비우스 『로마사』 30권 33~36장','https://classicsincontext.org/read/livy-30/'];
 const yuan = ['『원사』 권121 수부타이전','https://zh.wikisource.org/wiki/元史/卷121'];
@@ -44,6 +47,24 @@ export const westViews = [
       }
     ],
     note:'『원사』는 수부타이의 공을 기리는 전기에서 두 부대의 사정을 설명한다. 스플리트의 토마스는 헝가리 진영의 혼란을 강조했지만 현장에서 싸움을 지켜본 사람은 아니었다.'
+  },
+  {
+    id:'tunis1535', title:'튀니스 우물가의 싸움', date:'1535년 7월',
+    question:'같은 우물을 두고 왜 한쪽은 걸음을 재촉하고 다른 쪽은 시간을 끌었을까?',
+    context:'골레타를 빼앗은 카를 5세의 군대가 더위를 무릅쓰고 튀니스로 향했다. 하이렛딘은 도시 밖의 우물 근처에서 진격을 막으려 했다.',
+    people:[
+      {
+        book:'charles5', scenes:['wells'], role:'황제군의 진격 지휘',
+        text:'갑옷을 입고 더위 속을 걷는 동안 마실 물이 줄었다. 우물에 먼저 닿아야 진격을 이어 갈 수 있었다.',
+        source:charles
+      },
+      {
+        book:'hayreddinC5', scenes:['wells'], role:'튀니스 외곽 방어',
+        text:'우물을 등진 쪽은 기다릴 수 있었다. 황제군이 목마른 채로 서 있는 시간이 길수록 도시로 다가가는 걸음도 무거워졌다.',
+        source:seaSources.tunisBattle
+      },
+    ],
+    note:'두 편은 같은 지형을 쓴다. 하이렛딘 편의 버티기는 우물을 빼앗기기 전의 지연전이다. 실제로 물을 확보한 쪽은 카를 5세였다.'
   },
   {
     id:'waterloo', title:'워털루 전투', date:'1815년 6월 18일',

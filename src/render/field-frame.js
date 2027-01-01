@@ -36,7 +36,7 @@ export function fieldFrame(battle,unit,view,place,facing,animate,effect) {
   const ally=unit.side===battle.sides[0]
   const kit=equipment(view.campaign,view.chapter,unit,ally)
   const period=(!h || r.afloat) && (kit || (!r.afloat && r.type!=='cannon' && r.id!=='rocket')) && view.campaign
-  const id=[period,kit?.weapon,kit?.nation,unit.side,!!unit.general,ally,r.id,h?.id,level,d,a,i,skill?.effect,key].join('/')
+  const id=[period,kit?.weapon,kit?.hull,kit?.nation,unit.side,!!unit.general,ally,r.id,h?.id,level,d,a,i,skill?.effect,key].join('/')
   let cache=scenes.get(battle)
   if(!cache)scenes.set(battle,cache=new Map())
   if(!cache.has(id)){

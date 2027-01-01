@@ -6109,6 +6109,39 @@ HEROES.eupator = { ...HEROES.alexander, flag: { ...HEROES.alexander.flag, ink: I
 // 폰토스 왕들이 은화에 새긴 별과 초승달
 HEROES.eupator.flag.mark = ['.....#.....', '..#..#..#..', '...#.#.#...', '....###....', '.#########.', '....###....', '...#.#.#...', '#.#..#..#.#', '##.......##', '.###...###.', '...#####...'];
 // 양규. 흰 깃과 녹색 목도리, 검은 말에 매단 문서와 화살 모양 깃발은 각색이다.
+// 하이렛딘 · 흰 터번, 붉은 수염과 선단의 닻 문양
+function admiralBust(p,team) {
+  p.paint(curve([[23,77],[29,51],[45,44],[66,48],[75,77]]),team,{tone:0.8});
+  p.paint(limb(30,52,3,52,77,3),INK.bronze).paint(limb(67,51,3,57,77,3),INK.sand);
+  face(p);
+  beard(p,[[30,33],[40,41],[48,45],[57,44],[67,36],[66,50],[54,66],[45,60],[36,56]],INK.ginger);
+  p.paint(limb(46,43,2,54,41,2),INK.ginger).paint(limb(55,41,2,64,44,1),INK.ginger);
+  p.paint(ellipse(46,13,17,12),INK.sea,{tone:1});
+  p.paint(curve([[16,27],[21,12],[38,6],[65,11],[77,23],[71,29],[52,24],[22,34]]),INK.cream,
+    {tone:0.7,detail:(x,y)=>(Math.floor(x*0.4+y)%6===0?-1:0.3)});
+  p.paint(curve([[23,26],[46,13],[65,10],[76,18],[54,19],[28,33]]),INK.snow,{tone:1});
+  p.paint(ellipse(59,17,5,6),INK.bronze).paint(ellipse(59,17,2.4,3.6),INK.rome);
+}
+HEROES.hayreddinC5 = {
+  bust:admiralBust,
+  draw(p,team){
+    legs(p);
+    p.paint(limb(11,83,1.5,14,4,1.4),INK.leather);
+    p.paint(shape([[14,8],[46,6],[32,15],[45,21],[14,25]]),INK.rome,{tone:0.8});
+    p.paint(ellipse(14,5,3,3),INK.bronze);
+    p.paint(curve([[32,51],[59,48],[71,80],[26,81]]),team,{tone:0.6});
+    p.place(0.8,8,0);
+    admiralBust(p,team);
+    p.place();
+    p.paint(limb(34,62,3,62,62,3),INK.castile).paint(ellipse(48,62,4,4),INK.bronze);
+    p.paint(limb(30,48,6,19,55,5),team).paint(ellipse(14,54,4,4),INK.tan);
+    p.paint(limb(64,48,6,73,55,4),team);
+    p.paint(curve([[71,53],[79,37],[83,12],[89,22],[85,42],[78,54]]),INK.steel,{tone:1});
+    p.paint(limb(67,50,1.6,83,55,1.6),INK.bronze).paint(ellipse(73,56,4,4),INK.tan);
+  },
+  flag:{ink:INK.sea,edge:INK.cream,mark:['....###....','....#.#....','....###....','.....#.....','..#######..','.....#.....','.#...#...#.','.##..#..##.','..#######..','....###....','.....#.....']},
+};
+
 // 엘 시드 · 기병창의 붉은 깃폭과 푸른 띠
 function elcidBust(p,team) {
   p.paint(curve([[27,52],[43,42],[63,44],[76,59],[72,78],[18,78]]),team,{tone:0.6});
