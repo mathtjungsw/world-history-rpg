@@ -71,6 +71,7 @@ test('한반도 수군, 육상전, 다른 문화권의 수상전을 구별한다
   assert.equal(track('bayard','sesia'), 'march');
   assert.equal(track('shimazu','ep152Jinju'), 'korea');
   assert.equal(track('zhouyu','chibi'), 'han');
+  for(const id of ['xiakou','wulin','raid']) assert.equal(track('ganning',id),'han');
   assert.equal(track('caocao','chibi'), 'han');
   assert.equal(track('tranhungdao','bachDang'), 'monsoon');
   assert.equal(track('nelson','turksIsland'), 'march');

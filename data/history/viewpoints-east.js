@@ -1,7 +1,86 @@
 import { sources as cheok } from './cheok-sources.js';
+import { sources as gan } from './ganning-sources.js';
 
 // 아직 읽지 않은 편에서도 보이는 비교 해설. 전투 배경은 본편 전투 ID에 따라 연결한다.
 export const eastViews = [
+  {
+    id:'jiangxia208',title:'황조의 마지막 강하 전투',date:'208년 봄',
+    question:'강하를 치기로 정한 자리와 수로를 막은 배 앞에서 각각 누가 움직였을까?',
+    context:'손권은 아버지 때부터 이어진 황조와의 싸움을 끝내려 했다. 강동을 비우면 안 된다는 우려도 있었다.',
+    people:[
+      {book:'ganning',scenes:['counsel','boxes'],role:'서진을 건의한 옛 부하',
+        text:'황조의 밑에서 지낸 감녕은 정비가 소홀한 군선을 보았다. 손권에게 서진을 권하고, 전투 뒤에는 옛 은인의 목숨을 빌었다.',source:gan.west},
+      {book:'zhouyu',scenes:['jiangxia'],role:'면구로 향한 지휘관',
+        text:'주유는 강하의 수로를 따라 진격했다. 면구의 큰 배를 묶은 줄을 끊은 사람은 동습이었다.',source:gan.mouth},
+      {book:'lvmeng',scenes:['ep143x0'],role:'수군 선봉을 격파한 장수',
+        text:'여몽은 수군을 이끌고 나온 진취를 죽였다. 이어서 성을 공격한 장수들의 전공은 오주전에 따로 나온다.',source:gan.vanguard},
+    ],
+    note:'감녕의 건의와 탄원은 두 장의 이야기로 연결한다. 203년 무렵 감녕이 황조를 위해 활을 쏜 하구 전투는 시점과 소속이 다르다.',
+  },
+  {
+    id:'yilingRelief',title:'남군의 이릉 구원전',date:'208년 말~209년경',
+    question:'성안에서 다급한 소식이 오자 누가 뒤에 남고 누가 움직였을까?',
+    context:'오림에서 물러난 조조는 조인에게 강릉을 맡겼다. 이릉을 먼저 차지한 감녕에게 조인이 별동대를 보냈다.',
+    people:[
+      {book:'ganning',scenes:['upstream','yiling'],role:'성안의 수비장',
+        text:'감녕은 먼저 이릉에 들어가자고 청했다. 조인군이 누대를 세우고 활을 쏘자 태연한 얼굴로 병사들을 안심시키며 구원을 청했다.',source:gan.walls},
+      {book:'lvmeng',scenes:['ep143x2'],role:'병력을 나누자고 한 장수',
+        text:'병력이 적어 나누기 어렵다는 의견이 나왔다. 여몽은 능통이 본진을 맡을 수 있다고 보고 주유와 함께 떠났다.',source:gan.relief},
+      {book:'zhouyu',scenes:['yiling'],role:'구원군 지휘관',
+        text:'감녕을 앞서 보낸 주유는 이번에는 직접 군사를 이끌고 그를 구하러 갔다. 남군을 둘러싼 싸움은 더 이어졌다.',source:gan.fleet},
+    ],
+    note:'주유 편은 208년 말 무렵, 여몽과 감녕 편은 208~209년 무렵으로 잡았다. 222년 유비와 육손이 맞선 이릉과 구별한다.',
+  },
+  {
+    id:'wan214',title:'여강군 환성 공략',date:'214년 여름',
+    question:'성에 오른 사람과 북을 친 사람은 어떻게 서로의 시간을 벌었을까?',
+    context:'손권이 주광의 성을 에워쌌다. 대형 공성 기구를 갖추려면 시간이 들고, 시간이 지나면 강물이 줄어 배를 돌리기 어려웠다.',
+    people:[
+      {book:'ganning',scenes:['mallet','wan'],role:'성에 오를 부대의 지휘관',
+        text:'감녕은 손에 흰 비단을 들고 직접 성에 올랐다. 아침밥 때에 승부가 났다.',source:gan.wan},
+      {book:'lvmeng',scenes:['ep143x5'],role:'북을 든 정예병 지휘관',
+        text:'여몽은 감녕을 선두로 추천하고 정예병을 이끌어 뒤를 이었다. 공을 따질 때는 여몽이 첫째였다.',source:gan.drum},
+    ],
+    note:'감녕전은 성을 오르는 행동을, 여몽전은 공격 시점과 역할을 정한 과정을 전한다.',
+  },
+  {
+    id:'shallows215',title:'익양의 관우뢰',date:'215년',
+    question:'건너오겠다는 말과 맞서겠다는 말 사이에서 강가의 군대는 어떻게 움직였을까?',
+    context:'형주에서 유비와 손권의 군사들이 맞섰다. 익양의 얕은 여울은 밤에 건너갈 만했다.',
+    people:[
+      {book:'guanyu',scenes:['guanyuShallows'],role:'여울을 살핀 지휘관',
+        text:'관우는 날랜 병사 오천 명을 골랐다. 감녕이 왔다는 말을 듣고 강을 건너는 대신 진을 쳤다.',source:gan.river},
+      {book:'ganning',scenes:['shallows'],role:'노숙의 증원을 받은 장수',
+        text:'삼백 명을 거느리고 있던 감녕은 오백을 청했다. 노숙은 천 명을 골라 더 보내 주었다.',source:gan.river},
+    ],
+    note:'두 편의 본편에는 대치한 사실을 담았다. 관우 편의 별도 도하 재현은 비교에서 뺐다.',
+  },
+  {
+    id:'hefei215',title:'합비성을 둘러싼 열흘',date:'215년 8월',
+    question:'한 차례 출격이 끝난 뒤 두 진영은 무엇을 기다렸을까?',
+    context:'조조가 한중으로 떠나 있는 동안 손권이 합비를 에워쌌다. 장료가 성 밖으로 나갔다가 돌아왔다.',
+    people:[
+      {book:'zhangliao',scenes:['ep120Hefei'],role:'성안의 수비장',
+        text:'장료는 출격 뒤 병사들과 방어를 정비했다. 손권은 열흘 넘게 성을 에워쌌다.',source:gan.hefei},
+      {book:'ganning',scenes:['hefei'],role:'손권을 따라온 장수',
+        text:'감녕은 합비 공격에 참가했다. 군중에 역병이 돌았고, 물러날 때는 앞서 떠난 부대와 거리가 벌어졌다.',source:gan.ford},
+    ],
+    note:'감녕전의 합비 공격 기사와 장료전의 농성 기간을 함께 읽었다. 감녕의 구체적인 공성 위치는 각색이다.',
+  },
+  {
+    id:'ford215',title:'소요진 북쪽의 추격',date:'215년 철수 때',
+    question:'앞 부대가 멀어진 틈을 발견한 장수와 다리 북쪽에 남은 장수들은 무슨 소리를 들었을까?',
+    context:'합비를 떠난 손권과 가까운 병사들이 아직 소요진을 건너지 못했다. 장료가 보병과 기병을 이끌고 다가왔다.',
+    people:[
+      {book:'zhangliao',scenes:['ep120x9','ep120Beard'],role:'철수하는 군대의 추격장',
+        text:'장료는 손권을 거의 붙잡을 뻔했다. 뒤에 항복한 병사에게서 싸움 중 본 장수가 누구인지 들었다.',source:gan.fordKing},
+      {book:'lvmeng',scenes:['ep143x7'],role:'손권 곁에 남은 장수',
+        text:'여몽과 장흠도 손권 곁에 있었다. 앞 부대를 부르려 했지만 이미 멀리 가 있었다.',source:gan.ford},
+      {book:'ganning',scenes:['march','ford','roll'],role:'북소리를 찾던 장수',
+        text:'감녕은 활을 쏘며 싸웠다. 능통은 가까운 부하들과 손권을 엄호했고 다시 뒤돌아갔다.',source:gan.ling},
+    ],
+    note:'합비성 앞의 첫 출격과 철수 때 추격을 나눴다. 능통이 감녕에 대한 원한을 풀었다는 기록은 없다.',
+  },
   {
     id:'gate1107',title:'장춘역과 관문의 매복',date:'1107년 음력 12월',
     question:'붙잡은 사람들을 돌려보내겠다는 말은 관문 양쪽에서 어떤 일을 불러왔을까?',
@@ -98,6 +177,11 @@ export const eastViews = [
         book:'zhugeliang', scenes:['crossbowSilk','redCliffWind'], role:'유비가 보낸 사절',
         text:'제갈량의 무대는 손권이 머무는 시상이었다. 먼 길을 달려온 조조군의 피로와 북방 병사들이 물싸움에 익숙하지 않다는 점을 들어 손권을 설득했다.',
         source:['『삼국지』 권35 제갈량전','https://zh.wikisource.org/wiki/三國志/卷35']
+      },
+      {
+        book:'ganning',scenes:['wulin'],role:'주유 휘하의 수군 장수',
+        text:'황조의 배를 지키던 감녕은 오림에서 손권의 장수로 싸웠다. 불배를 쓰자는 제안은 황개의 몫이었다.',
+        source:gan.wulin,
       },
       {
         book:'lvmeng', scenes:['ep143x1'], role:'오림에 출전한 장수',

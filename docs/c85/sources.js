@@ -1,4 +1,5 @@
 export const sources={
+ "gn55": "https://zh.wikisource.org/wiki/三國志/卷55",
  "ckstone": "https://zh.wikisource.org/wiki/高麗史/卷九十六",
  "ckpalace": "https://zh.wikisource.org/wiki/高麗史/卷一百二十七",
  "baylife": "https://archive.org/details/latrsjoyeusepl00mailuoft",

@@ -6369,3 +6369,34 @@ HEROES.cheok = {
   },
   flag:{ink:INK.goryeo,edge:INK.cream,mark:['...#####...','..#######..','.##.....##.','##..#.#..##','##.......##','##..###..##','##..###..##','##.......##','.##.....##.','..#######..','...#####...']},
 };
+
+// 감녕전의 활과 방울. 기존 초상화의 긴 깃을 배 위에서도 보이게 그린다.
+function ganningBust(p,team) {
+  const {iron,leather,hair,bronze,cream,wu}=INK;
+  p.paint(curve([[25,50],[6,50],[0,65],[12,62],[5,77],[36,64],[60,49]]),team);
+  p.paint(curve([[26,73],[28,50],[40,44],[63,47],[70,74]]),leather,{detail:scales});
+  p.paint(limb(28,49,5,59,58,4),iron,{detail:scales});
+  face(p);
+  p.paint(limb(45,41,1.5,52,39,1.4),hair).paint(limb(57,39,1.4,63,41,1.3),hair);
+  p.paint(curve([[21,28],[29,9],[46,3],[61,10],[68,24],[44,21]]),leather);
+  p.paint(limb(24,27,2,66,24,1.6),bronze);
+  p.paint(curve([[43,14],[31,1],[13,1],[0,19],[12,12],[9,21],[26,12]]),wu,{detail:x=>x%5===1?1.2:0});
+  p.paint(curve([[42,13],[24,9],[10,16],[1,38],[13,27],[25,19]]),cream);
+  p.paint(ellipse(43,14,4,4),bronze);
+  for(const [x,y] of [[27,52],[36,56],[45,60]]){
+    p.paint(ellipse(x,y,4,4.5),bronze,{tone:1.1}).paint(ellipse(x,y+3,1,2),hair);
+  }
+}
+HEROES.ganning = {
+  bust:ganningBust,
+  draw(p,team) {
+    horse(p,team,INK.black,{mane:INK.iron,socks:INK.snow,cloth:team});
+    p.place(.75,4,1);
+    ganningBust(p,team);
+    p.place();
+    p.paint(limb(36,51,5,46,68,4),INK.leather).paint(ellipse(49,70,6,3),INK.iron);
+    const [x,y]=drawnBow(p,80,31,-8,{wood:INK.leather,tips:INK.bronze});
+    p.paint(limb(49,40,4,x,y,3.5),INK.iron).paint(ellipse(x,y,3.8,4),INK.tan);
+  },
+  flag:{ink:INK.wu,edge:INK.cream,mark:['.....#.....','....###....','...#...#...','..#######..','.##.....##.','.#.......#.','.#...#...#.','.#..###..#.','.####.####.','.....#.....','....###....']},
+};

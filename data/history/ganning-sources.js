@@ -1,0 +1,37 @@
+const book = (n,section) => ['『삼국지』 권'+n+' '+section, 'https://zh.wikisource.org/wiki/三國志/卷'+n];
+const gan = section => book(55,'감녕전 · '+section);
+const tong = (n,section) => ['『자치통감』 권'+n+' '+section, 'https://zh.wikisource.org/wiki/資治通鑑/卷0'+n];
+
+export const sources = {
+  mouth:book(55,'동습전 · 면구의 밧줄'),
+  vanguard:book(54,'여몽전 · 황조의 선봉 진취'),
+  relief:book(54,'여몽전 · 이릉 구원'),
+  fordKing:book(47,'오주전 주 『헌제춘추』 · 장료의 물음'),
+  bells:gan('방울과 『오서』의 비단'),
+  yi:book(31,'유장전 주 『영웅기』 · 심미와 누발'),
+  east:tong(61,'흥평 원년 · 유장의 계승과 반란'),
+  arrow:gan('주 『오서』 · 황조의 후위'),
+  ling:book(55,'능통전 · 아버지의 죽음과 합비 철수'),
+  passage:gan('주 『오서』 · 소비의 주현장 추천'),
+  west:gan('손권과 장소 앞의 진언'),
+  spring:book(47,'오주전 · 강하 원정과 오림'),
+  boxes:gan('주 『오서』 · 소비와 두 함'),
+  huang:tong(65,'황조와 소비, 이릉 구원'),
+  wulin:gan('주유를 따라간 오림'),
+  fleet:book(54,'주유전 · 황개의 화공과 이릉 구원'),
+  walls:gan('이릉의 누대와 구원 요청'),
+  banquet:gan('주 『오서』 · 능통의 칼과 여몽의 방패'),
+  drum:book(54,'여몽전 · 환성의 북'),
+  wan:gan('환성의 승성독'),
+  river:gan('익양 상류의 관우뢰'),
+  treaty:book(54,'노숙전 · 익양에서의 대치'),
+  hefei:book(17,'장료전 · 출격과 농성, 추격'),
+  ford:gan('합비와 소요진 북쪽'),
+  season:tong(67,'환성 함락과 합비 철수'),
+  cook:gan('부엌일을 하던 아이와 여몽'),
+  cup:gan('유수 전위와 은그릇'),
+  raid:gan('주 『강표전』 · 밤의 녹각과 등불'),
+  dates:book(47,'오주전 · 건안 18년과 21~22년'),
+  winter:tong(68,'건안 22년 · 유수 공방'),
+  end:gan('인물평과 사망 기사'),
+};

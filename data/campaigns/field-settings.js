@@ -1,6 +1,15 @@
 // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  // 226편 · 감녕
+  'ganning/ba':[57,1],
+  'ganning/xiakou':[65,1],
+  'ganning/wulin':[75,3],
+  'ganning/yiling':[111,1],
+  'ganning/wan':[98,1],
+  'ganning/hefei':[83,3],
+  'ganning/ford':[75,3],
+  'ganning/raid':[90,14],
   // 225편 · 척준경
   'cheok/jeongju':[98,1],
   'cheok/stone':[131,1],
