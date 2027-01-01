@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**218편 야쿠브 이븐 알라이스 · 구리장이의 망치** · [이야기와 전투 15곳](docs/yaqub.md) · [첫 장면](docs/yaqub/first.png) · [부스트 전장](docs/yaqub/bost.png) · [876년의 두 사람](docs/yaqub/case876.png)
+
 **병종 밸런스 B13** · [본편·재현·병종별 최종 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b13/) · [검증 범위와 예외](docs/balance/b13.md)
 
 **병종 밸런스 B12** · [자동 지휘와 전투별 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b12/) · [검증 기록](docs/balance/b12.md) · B11 · [장수별 성장표와 검증](docs/balance/b11.md) · [레벨별 도달 기록](docs/balance/b11/index.html) · B10 · [특수 병종 화면과 전장 찾기](docs/balance/b10/index.html) · [배정 근거와 자동 전투 비교](docs/balance/b10.md) · [B9 함선 명령 전후 화면과 해전 187전 찾기](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b9/) · [승선 규칙과 검사 결과](docs/balance/b9.md) · [B8 방패병·산악병 전후 비교와 인물 소개](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b8/) · [B7 전차·코끼리 조작과 행동 결과](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b7/) · [B6 궁병·궁기병·총병·포병 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b6/) · [B5 보병 엄호·창병 관통·기병 경계](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b5/) · [B4 전장 통행 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b4/) · [B3 치료사 지휘법과 전후 비교](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b3/) · [B2 책략가 지휘법](https://mathtjungsw.github.io/world-history-rpg/docs/balance/b2/) · [B1 병종과 전투 기록](https://mathtjungsw.github.io/world-history-rpg/docs/balance/) · [B1~B13 개선계획](docs/balance/plan.md) · [검사 방법](docs/balance/README.md)
@@ -8,7 +10,7 @@
 
 새 전투에서 육상 책략가의 화계와 추가 책략을 사용해 보세요. 진행 중이던 전투는 이전 규칙을 유지합니다. [밸런스 검사 결과](docs/balance/b2.md)
 
-**역사 리마스터 5단계 완료** · [게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [곽재우 편 전후 화면 9장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h20/) · [217편 검수표](docs/history-h20-books.md) · [통합 검증과 한계](docs/history-h20.md)
+**역사 리마스터 5단계 완료** · [게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [곽재우 편 전후 화면 9장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h20/) · [218편 검수표](docs/history-h20-books.md) · [통합 검증과 한계](docs/history-h20.md)
 
 버티기 임무는 실제로 버틴 턴 수를 표시합니다. 설치를 마친 뒤 업데이트 도중 연결이 끊겨도 이전 설치본으로 다시 열 수 있습니다.
 
@@ -290,6 +292,7 @@
 | 215 | [오타카르 2세](docs/ottokar.md) | 13 | 모스트 → 캄 → 루다우 → 뮐도르프 → 크레센브룬 → 레겐슈타우프 → 라이바흐 → 포조니 → 비젤부르크 → 라브니츠강 → 쇼프론 → 드로젠도르프 → 뒤른크루트 |
 | 216 | [미트리다테스 6세](docs/eupator.md) | 19 | 카파도키아 → 라오디케이아 → 스트라토니케이아 → 로도스 → 파타라 → 피타네 → 할리스강 → 아카이아이 → 칼케돈 → 키지코스 → 페린토스 → 카비라 → 아르사니아스강 → 리코스강 → 코마나 → 젤라 → 다스테이라 → 코테네 → 코락스 |
 | 217 | [압드 알무민](docs/mumin.md) | 19 | 아그마트 → 부하이라 → 타들라 → 타차부트 → 기야타 → 카르나타 → 세우타 → 물루야강 → 시라트 → 사흐라타인 → 오란 → 페스 → 메크네스 → 살레 → 마라케시 → 바르가와타 → 움 알알루 → 튀니스 → 마흐디야 |
+| 218 | [야쿠브 이븐 알라이스](docs/yaqub.md) | 15 | 부스트 → 준빌 → 암마르 → 헤라트 → 푸샹 → 케르만 → 시라즈 → 발흐 → 헤라트 재점령 → 카루흐 → 타바리스탄 → 카스피해 연안 → 바흐테간호 → 다이르 알아쿨 → 투스타르 |
 
 ## 제72편 도쿠가와 이에야스
 

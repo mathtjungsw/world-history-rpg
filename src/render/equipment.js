@@ -36,7 +36,7 @@ const campaigns = {
   gimchunchu:'frontier', luxun:'frontier', simayi:'frontier', hamilcar:'frontier',
   quangTrung:'frontier', alaung:'frontier',
   jalal:'frontier', ghazniM:'frontier', bajirao:'frontier', uzunAq:'frontier',
-  hunyadi:'frontier', jagiello:'frontier', askia:'frontier', jaume:'frontier', davit:'frontier', alooma:'frontier', kaloyan:'frontier', afonso:'frontier', ranjit:'frontier', bela:'frontier', dusan:'frontier', ahmadshah:'frontier', ottokar:'frontier', eupator:'frontier', mumin:'frontier', jebe:'frontier', batu:'frontier', nzinga:'frontier',
+  hunyadi:'frontier', jagiello:'frontier', askia:'frontier', jaume:'frontier', davit:'frontier', alooma:'frontier', kaloyan:'frontier', afonso:'frontier', ranjit:'frontier', bela:'frontier', dusan:'frontier', ahmadshah:'frontier', ottokar:'frontier', eupator:'frontier', mumin:'frontier', yaqub:'frontier', jebe:'frontier', batu:'frontier', nzinga:'frontier',
   germanicus:'frontier', trajan:'frontier', skanderbeg:'frontier', blackPrince:'frontier', guesclin:'frontier',
   honda:'frontier', moriM:'frontier', yuanKhan:'frontier', antonius:'frontier', sulla:'frontier',
   limu:'frontier', xuerengui:'frontier', xuda:'frontier', sanadaN:'frontier', shimazu:'frontier',
@@ -142,7 +142,7 @@ function arm(book,step,u,group,own,hero) {
   }
   if(side==='herd')return 'wild';
   // 4.5단계 7묶음. 병과와 무기가 다른 장수·병사는 전장 이름과 docs/c9/kits.js를 따른다.
-  if(officer===book && ['dusan','ottokar','eupator','mumin'].includes(book))return 'lance';
+  if(officer===book && ['dusan','ottokar','eupator','mumin','yaqub'].includes(book))return 'lance';
   if(book==='ahmadshah'){
     if(officer===book)return 'sword';
     if(type==='elephant')return 'elephant';
@@ -374,6 +374,7 @@ export function equipment(campaign,step,u,own){
     book==='ahmadshah' && u.officer===book ? '아흐마드 샤의 굽은 검' :
     book==='ottokar' && u.officer===book ? '오타카르의 기병창' :
     book==='eupator' && u.officer===book ? '미트리다테스의 긴 창' :
+    book==='yaqub' && u.officer===book ? '야쿠브의 기병창' :
     book==='mumin' && u.officer===book ? '압드 알무민의 긴 창' :
     book==='ahmadshah' && weapon==='musket' ? (u.type==='horsearcher'||u.officer==='khushalAH'?'말 위에서 쏘는 장총':'총병의 장총') :
     book==='ahmadshah' && weapon==='fieldGun' ? (/낙타포/.test(u.name)?'낙타에 실은 작은 포':'포병의 대포') :

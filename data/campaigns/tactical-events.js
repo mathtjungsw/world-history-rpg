@@ -14,7 +14,28 @@ const ridge = ['영국 국립육군박물관 · 워털루 전투',
 const line = (by,text) => ({ by,text,from:['각색'] });
 const reading = (kind,source,text) => ({ by:null,text,from:[kind,source[0]] });
 
+const caspian = ['이븐 할리칸 『인물 사전』 4권 311쪽 · 하산의 교대용 말','https://archive.org/details/india.history.resource.53344'];
+const canals = ['이란 백과사전 〈다이르 알아쿨〉 · 저지대의 침수','https://www.iranicaonline.org/articles/dayr-al-aqul/'];
+
 export const tacticalEvents = {
+  'yaqub/tabaristan': [{
+    turn:2, title:'갈아탈 말', source:caspian,
+    detail:'하산 부대가 방어를 풀고 전진하기 시작해요. 교대마로 기동하는 모습과 턴은 게임에서 정했어요.',
+    effects:[{type:'order',units:['hasanYS'],ai:'advance'}],
+    talk:[
+      reading('기록',caspian,'하산은 물러날 길을 미리 살펴 마을마다 말과 노새를 준비해 두었다.'),
+      line('yaqub','말을 바꾸는 솜씨가 빠르군. 빈 안장이 있다고 기수가 쓰러진 줄 알지 마라.'),
+    ],
+  }],
+  'yaqub/dayr': [{
+    turn:2, title:'낮은 땅으로 쏟아지는 물', source:canals,
+    detail:'야쿠브 부대의 공격력과 방어력이 10% 낮아져요. 물 때문에 대열을 펴기 힘든 상황을 수치로 나타냈어요.',
+    effects:[{type:'weaken',units:['yaqub'],rate:0.9}],
+    talk:[
+      reading('해설',canals,'알무와파크는 낮은 땅에 물을 들여 시스탄군이 대열을 펴기 어렵게 했다.'),
+      line('yaqub','내 말 가슴까지 물이 찬다. 옆으로 벌리지 말고 둑 위로 한 줄씩!'),
+    ],
+  }],
   'saladin/arsuf': [{
     turn:2, title:'나팔을 기다리는 기사들', source:arsuf,
     detail:'양쪽에서 출발한 십자군 기사 두 부대는 이번 차례에 제자리에서만 공격해요. 다음 돌격에 대비해 퇴로를 남겨 두세요.',

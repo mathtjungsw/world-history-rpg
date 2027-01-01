@@ -204,6 +204,7 @@ ahmadshah wrap point black 0f6e6a fair 숄을 크게 감은 터번에 꽂은 푸
 ottokar crown point brown a8842a fair 사슬 두건 위의 금관, 갈색 턱수염, 꼬리가 둘인 흰 사자를 수놓은 금빛 겉옷
 eupator diadem none brown 62386e fair 하얀 머리띠와 어깨까지 물결치는 갈색 머리, 금빛 비늘 갑옷, 별과 초승달을 수놓은 자줏빛 망토
 mumin wrap short black b8782c fair 초록 보석을 단 흰 두건과 짧은 검은 수염, 모랫빛 겉옷, 허리에 찬 필통과 작은 칼
+yaqub wrap short black bd623c tan 푸른 두건과 뺨을 지나는 흉터, 짧은 수염과 구릿빛 망토, 긴 창
 `
 export const designs=Object.fromEntries(data.trim().split('\n').map(row=>{
  const [id,hat,beard,hair,color,skin,...words]=row.split(' ')
