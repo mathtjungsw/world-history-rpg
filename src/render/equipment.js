@@ -14,7 +14,7 @@ const campaigns = {
   jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
   charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
-  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', suleiman:'frontier', belisarius:'frontier',
+  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', suleiman:'frontier', belisarius:'frontier',
   hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
   scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
@@ -143,6 +143,11 @@ function arm(book,step,u,group,own,hero) {
   if(side==='herd')return 'wild';
   // 4.5단계 7묶음. 병과와 무기가 다른 장수·병사는 전장 이름과 docs/c9/kits.js를 따른다.
   if(officer===book && ['dusan','ottokar','eupator','mumin','yaqub','elcid'].includes(book))return 'lance';
+  if(book==='cordobaAD'){
+    if(officer===book)return 'sword';
+    if(type==='archer' && side!=='saracen' && side!=='osman')return 'cross';
+    if(type==='spear' && ['tercio','lily','kaiser'].includes(side))return 'pike';
+  }
   if(book==='ahmadshah'){
     if(officer===book)return 'sword';
     if(type==='elephant')return 'elephant';
@@ -376,6 +381,10 @@ export function equipment(campaign,step,u,own){
     book==='ahmadshah' && u.officer===book ? '아흐마드 샤의 굽은 검' :
     book==='ottokar' && u.officer===book ? '오타카르의 기병창' :
     book==='eupator' && u.officer===book ? '미트리다테스의 긴 창' :
+    book==='cordobaAD' && u.officer===book ? '곤살로의 검과 둥근 방패' :
+    book==='cordobaAD' && weapon==='musket' ? '화승총' :
+    book==='cordobaAD' && weapon==='fieldGun' ? '화약포' :
+    book==='cordobaAD' && weapon==='pike' ? '대열을 지키는 장창' :
     book==='elcid' && u.officer===book ? '엘 시드의 기병창' :
     book==='yanggyu' && u.officer===book ? '양규의 활과 흰 깃 화살' :
     book==='yaqub' && u.officer===book ? '야쿠브의 기병창' :
@@ -555,7 +564,7 @@ export function equipment(campaign,step,u,own){
     group==='frontier' && weapon==='horse' ? '기병의 창' : labels[weapon];
   // 호표기 돌격과 랑가로스의 투창은 전용 병종이 정한 효과를 살린다.
   const effect=(book==='caocao'||book==='liubei'||book==='guanyu') && u.corps==='tiger' ? 'rush' :
-    ['krishnadevaraya','charles5','hayreddinC5','doriaC5','bayinnaung','gustav','sobieski','ismail','shershah','henriIV','charlesbold','jagiello','ranjit','ahmadshah'].includes(book) && weapon==='fieldGun' ? 'cannon' :
+    ['krishnadevaraya','charles5','hayreddinC5','doriaC5','cordobaAD','bayinnaung','gustav','sobieski','ismail','shershah','henriIV','charlesbold','jagiello','ranjit','ahmadshah'].includes(book) && weapon==='fieldGun' ? 'cannon' :
     book==='guanyu' && u.officer==='guanyu' && weapon==='horse' ? 'slash' :
     book==='alexander' && u.corps==='javelin' ? 'thrust' : effects[weapon];
   return {book,group,weapon,nation,napoleonic,label,effect,

@@ -221,6 +221,7 @@ import { steps as yaqubSteps } from './scenario-yaqub.js';
 import { steps as elcidSteps } from './scenario-elcid.js';
 import { steps as hayreddinSteps } from './scenario-hayreddinC5.js';
 import { steps as doriaSteps } from './scenario-doriaC5.js';
+import { steps as cordobaSteps } from './scenario-cordobaAD.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1834,6 +1835,18 @@ export const chronicles = [
     note: '자기 돈으로 갤리선 두 척을 지은 용병 대장. 프랑스의 깃발을 내리고 카를 5세와 계약한 도리아 앞에 하이렛딘이 나타난다. 바람이 끊긴 바다에서 구원을 청하는 돛을 보았다면, 돌아갈 것인가?',
     saveKey: 'yeoljeon-doriaC5',
     steps: doriaSteps,
+  },
+  {
+    id: 'cordobaAD', name: '곤살로 데 코르도바', short: '곤살로',
+    years: '1453~1515년', life: [1453,1515],
+    home: { name: '몬티야', lon: -4.64, lat: 37.59 },
+    era: '15~16세기 그라나다 전쟁과 이탈리아 전쟁',
+    place: '그라나다에서 칼라브리아와 나폴리, 가릴리아노강까지',
+    about: '엘 그란 카피탄 · 말을 잃은 기사, 보병의 앞줄에 서다.',
+    side: 'tercio',
+    note: '진창에 빠진 곤살로에게 누군가 자기 말을 내준다. 몇 해 뒤, 낯선 이탈리아의 들판에서 수천 명이 그의 뒤로 몰려온다. 무너진 대열 한가운데서 어떻게 돌아갈 길을 열 것인가?',
+    saveKey: 'yeoljeon-cordobaAD',
+    steps: cordobaSteps,
   },
 ];
 

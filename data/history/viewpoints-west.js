@@ -1,5 +1,6 @@
 import { entry as charles } from './group37-charles5.js';
 import { sources as seaSources } from './hayreddin-sources.js';
+import { sources as cordoba } from './cordoba-sources.js';
 
 // scenes 첫 항목은 대표 장면이다. 나머지는 같은 전투 또는 그 전장에서 바로 이어진 준비와 수습이다.
 const livy = ['리비우스 『로마사』 30권 33~36장','https://classicsincontext.org/read/livy-30/'];
@@ -7,6 +8,24 @@ const yuan = ['『원사』 권121 수부타이전','https://zh.wikisource.org/w
 const waterloo = ['영국 국립육군박물관 · 워털루 전투','https://www.nam.ac.uk/explore/battle-waterloo'];
 
 export const westViews = [
+  {
+    id:'rocca1496', title:'로카굴리엘마 공방전', date:'1496년경',
+    question:'성문 안의 도리아와 밖의 곤살로에게 하루의 지연은 각각 어떤 의미였을까?',
+    context:'조반니 델라 로베레가 젊은 도리아에게 리리강 근처의 요새를 맡겼다. 그 앞에 곤살로의 에스파냐군이 다가왔다.',
+    people:[
+      {
+        book:'doriaC5', scenes:['rocca'], role:'요새를 맡은 수비대장',
+        text:'문을 하루 더 지키면 무너진 부분을 수리할 시간을 번다. 한정된 사람과 도구를 어느 쪽에 써야 할까?',
+        source:cordoba.doria
+      },
+      {
+        book:'cordobaAD', scenes:['rocca'], role:'포위군의 지휘관',
+        text:'성을 공격하던 곤살로에게 오스티아로 와 달라는 요청이 왔다. 여기에 묶인 병사와 대포를 언제까지 남겨 둘 수 있을까?',
+        source:cordoba.first
+      },
+    ],
+    note:'같은 요새를 서로 다른 쪽에서 시작한다. 전역과 두 사람의 역할은 확인되지만 방어와 최종 함락의 정확한 날짜는 확정하지 않았다.'
+  },
   {
     id:'zama', title:'자마 전투', date:'기원전 202년',
     question:'코끼리가 달려올 길을 로마군은 왜 일부러 비워 두었을까?',

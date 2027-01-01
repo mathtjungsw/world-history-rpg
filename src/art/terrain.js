@@ -379,8 +379,25 @@ const COVER = {
   deck: (ink) => HULL.get(ink) ?? ink,
 };
 
+// 체리뇰라의 흙 보루. 열린 사이는 평지이며 보루 안은 다른 방어 거점과 같은 효과를 받는다.
+function earthwork(look) {
+  const p=grass(4);
+  const top=look[0]==='1'?-2:4, bottom=look[4]==='1'?98:92;
+  const earth=(x,y)=>noise(x|0,y|0,19)*1.6-.8;
+  p.paint(flat(32,top,49,bottom-top),INK.hide,{detail:earth});
+  p.paint(flat(52,top,21,bottom-top),INK.leather,{tone:-1,detail:earth});
+  p.paint(flat(52,top,9,bottom-top),INK.black,{detail:earth});
+  for(let y=7;y<bottom;y+=14){
+    p.paint(limb(19,y+4,4,46,y,5),INK.sand,{detail:earth});
+    p.paint(limb(36,y+6,3,71,y-4,2),INK.leather);
+    p.paint(shape([[64,y-5],[78,y-6],[66,y+1]]),INK.cream);
+  }
+  return p;
+}
+
 // build는 성을 짓는 방식과 건물 번호다. 'west0'처럼 적고, 비우면 동아시아의 성이다.
 export function drawTerrain(mark, look, theme, build, overlay = false, village = false) {
+  if (theme==='earthwork' && mark==='c') return earthwork(look);
   if (theme === 'deck' && DECK[mark]) return DECK[mark](JOINED[mark] ? look : Number(look));
   if (overlay && 'bBnN'.includes(mark))
     return crossing(look,'BN'.includes(mark),'nN'.includes(mark),true);
@@ -411,6 +428,7 @@ export function terrainName(rows, x, y, theme = '', build = '') {
     const near = rows[y + dy]?.[x + dx];
     return near === undefined ? outside : JOINED[mark].includes(near) ? '1' : '0';
   });
+  if (theme==='earthwork' && mark==='c') return 'terrain:c:'+look.join('')+':earthwork';
   if (mark !== 'c' || !build) return `terrain:${mark}:${look.join('')}${tail}`;
   // 성벽 칸에는 건물이 없으므로 번호를 하나로 둔다.
   const house = look[4] === '1' ? HOUSES[build][Math.floor(noise(x, y, 23) * HOUSES[build].length)] : 0;

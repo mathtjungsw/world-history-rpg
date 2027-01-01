@@ -20,6 +20,7 @@ const cases = {
   zama:[-202,{hannibal:'zama',scipio:'zama'}],
   chibi:[208,{caocao:'chibi',liubei:'redCliff',zhouyu:'chibi',lvmeng:'ep143x1',zhugeliang:'redCliffWind'}],
   mohi:[1241,{subutai:'mohi',batu:'ep167x5',bela:'mohi'}],
+  rocca1496:[1496,{doriaC5:'rocca',cordobaAD:'rocca'}],
   tenochtitlan:[1521,{cortesC5:'ep178x5',cuauhtemoc:'ep179x0'}],
   tunis1535:[1535,{charles5:'wells',hayreddinC5:'wells'}],
   preveza1538:[1538,{hayreddinC5:'preveza',doriaC5:'preveza'}],
@@ -56,7 +57,7 @@ test('H11 · 모든 인물 관계의 관련 장면은 그 열전의 본편에서
   t.diagnostic(chronicles.length+'편 · 인물 관계 '+links+'건 · 재현과 ID가 겹치는 본편 이야기 '+shared+'건');
 });
 
-test('H15 · 여덟 사건의 인물·근거·연대를 확인하고 지정된 본편 장면과 그 배경만 연결한다', t=>{
+test('H15 · 아홉 사건의 인물·근거·연대를 확인하고 지정된 본편 장면과 그 배경만 연결한다', t=>{
   assert.deepEqual(ids(viewpoints),Object.keys(cases));
   const linked=new Map();
   let people=0, intros=0;
