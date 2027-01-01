@@ -1,8 +1,91 @@
 import { sources as cheok } from './cheok-sources.js';
 import { sources as gan } from './ganning-sources.js';
+import { sources as masa } from './masayuki-sources.js';
 
 // 아직 읽지 않은 편에서도 보이는 비교 해설. 전투 배경은 본편 전투 ID에 따라 연결한다.
 export const eastViews = [
+  {
+    id:'mima1569',title:'미마세 고개의 귀환',date:'1569년 10월 · 당시 달력',
+    question:'물러나는 군대의 선봉과 본대는 어떻게 연락했을까?',
+    context:'오다와라성에서 돌아가는 다케다군 앞에 호조군이 나타났다. 선두와 후미 사이에 산길이 가로놓였다.',
+    people:[
+      {book:'shingen',scenes:['tsMi'],role:'귀환을 지휘한 신겐',
+        text:'오다와라에서 나온 신겐은 고개를 막은 호조군과 싸웠다. 성을 얻는 데 실패한 뒤에도 가이로 돌아갈 길은 확보해야 했다.',source:masa.aikawa},
+      {book:'masayuki',scenes:['runner','mima'],role:'선봉을 찾아간 전령',
+        text:'무토 기헤이로 불리던 마사유키의 역할은 바바 노부하루에게 가는 연락이었다. 선봉 지휘와 연락은 서로 다른 임무다.',source:masa.mima},
+    ],
+    note:'마사유키가 어디에서 말을 갈아탔는지, 어떤 말로 군령을 전했는지는 게임을 위해 구성했다.',
+  },
+  {
+    id:'mikata1572',title:'미카타가하라 전투',date:'1572년 12월 · 양력 1573년 초',
+    question:'언덕 위와 그 아래에서 누가 돌아서고 누가 흩어진 사람을 모았을까?',
+    context:'신겐은 하마마쓰성을 지나 서진했다. 성을 나온 이에야스가 다케다군을 뒤따라갔다.',
+    people:[
+      {book:'shingen',scenes:['tsMika'],role:'서진하던 다케다 당주',
+        text:'도토미에서 합류한 다케다군을 이끌고 맞서 싸웠다. 전투 뒤에도 하마마쓰성을 바로 공격하지 않고 서쪽으로 갔다.',source:masa.hama},
+      {book:'masayuki',scenes:['snow','mikata'],role:'다케다 진영의 무토 기헤이',
+        text:'당시 이름으로 다케다군 명단에 든다. 추격을 말렸다는 일화와 참가 자체는 구별해서 읽을 필요가 있다.',source:masa.mikata},
+      {book:'ieyasu',scenes:['pursuit','retreat'],role:'성에서 나와 추격한 당주',
+        text:'신겐이 지나간 뒤 성에서 나왔다가 크게 패해 하마마쓰로 돌아갔다. 성을 떠날 때와 돌아올 때의 판단을 함께 볼 수 있다.',source:masa.hama},
+      {book:'honda',scenes:['ep153x3'],role:'퇴각하는 군사를 모은 장수',
+        text:'다다카쓰가 패한 병사들을 모아 성으로 돌아갔다고 후대의 가문 기록이 전한다. 도쿠가와군 전체는 패했다.',source:masa.han},
+    ],
+    note:'당시 달력과 양력의 연도가 갈리는 한 전투다. 마사유키와 다다카쓰의 직접 교전 장면은 각색이다.',
+  },
+  {
+    id:'naga1575',title:'나가시노와 시타라가하라',date:'1575년 5월 · 당시 달력',
+    question:'포위를 풀러 온 연합군과 두 형을 잃은 셋째에게 이 승패는 무엇을 바꿨을까?',
+    context:'나가시노성이 포위되자 오다·도쿠가와 연합군이 나섰다. 야전이 벌어진 곳은 시타라가하라였다.',
+    people:[
+      {book:'nobunaga',scenes:['nagashino'],role:'구원군을 이끈 당주',
+        text:'노부나가는 구원에 나서서 지형을 이용해 부대를 배치하고 목책을 세웠다. 어느 장수가 어디에 섰는지를 오다 쪽 기록에서 볼 수 있다.',source:masa.v8},
+      {book:'ieyasu',scenes:['nagashino'],role:'오다와 합류한 동맹군 수장',
+        text:'구원군과 함께 다케다군을 맞았다. 앞서 미카타가하라에서 신겐을 따라 성을 나섰을 때와 상황이 달랐다.',source:masa.v8},
+      {book:'hashiba',scenes:['hyNagashino'],role:'오다군 진지의 하시바',
+        text:'히데요시는 다키가와와 니와 등 여러 지휘관과 나란히 배치됐다. 목책을 둔 긴 전선의 한 부분을 맡았다.',source:masa.v8},
+      {book:'honda',scenes:['ep153x4'],role:'도쿠가와 쪽 군무를 맡은 장수',
+        text:'다다카쓰가 군부교를 맡았다고 전한다. 그가 성을 멀리서 포위했던 1573년과는 다른 싸움이다.',source:masa.han},
+      {book:'masayuki',scenes:['sleeves','naga','seal'],role:'다케다군에서 싸운 셋째',
+        text:'형 노부쓰나와 마사테루가 모두 전사했다. 무토 집안에 들어갔던 셋째가 사나다 가문을 이어야 했다.',source:masa.brothers},
+    ],
+    note:'다케다군의 패전과 두 형의 죽음이 이어진다. 게임에서 개울을 건너는 순서와 세 형제의 사적인 일은 창작이다.',
+  },
+  {
+    id:'matsu1590',title:'마쓰이다성의 도랑',date:'1590년 봄',
+    question:'북방군의 배치와 아들의 첫 전공은 어디까지 확인할 수 있을까?',
+    context:'오다와라 원정에서 우스이 고개를 넘은 군대는 다이도지 마사시게가 지키는 마쓰이다성을 만났다.',
+    people:[
+      {book:'masayuki',scenes:['north','matsu'],role:'북쪽 포위군에 든 아버지',
+        text:'마사유키가 속한 북쪽 부대가 다른 방면의 군대와 성을 포위했다. 다이도지는 한 달가량 맞선 뒤 항복했다.',source:masa.north},
+      {book:'sanadaN',scenes:['ep151Matsuida'],role:'첫 출전이 전하는 아들',
+        text:'노부시게가 처음 싸워 도랑을 돌파했다는 이야기가 전한다. 세부를 전하는 후대의 사나다 자료와 성의 유구는 성격이 다르다.',source:masa.son},
+    ],
+    note:'가문의 참전과 아들의 첫 싸움에 관한 전승은 근거가 다르다. 아버지 편에서 아들에게 도랑을 돌파하라고 명령하지 않는다.',
+  },
+  {
+    id:'wood1590',title:'하치오지성의 하루',date:'1590년 6월 · 당시 달력',
+    question:'성이 무너진 날, 성주와 그곳에 남은 사람들은 어디에 있었을까?',
+    context:'성을 맡은 호조 우지테루는 오다와라에 있었다. 뒤에 남은 병사와 주민이 공격을 맞았다.',
+    people:[
+      {book:'masayuki',scenes:['home','wood'],role:'북방군의 사나다 부대',
+        text:'산성의 공격군에 마사유키가 보인다. 오시와 하치가타를 오간 병력이 어느 길로 산에 올랐는지는 특정하기 어렵다.',source:masa.siege},
+      {book:'honda',scenes:['ep153Hachi'],role:'여러 지성을 공격한 장수',
+        text:'다다카쓰에 관한 가문 기록은 이와쓰키와 하치오지 등 여러 성을 잇달아 거론한다. 같은 전역의 다른 성까지 한 전투로 합치지 않는다.',source:masa.han},
+    ],
+    note:'공격에 참여했다는 기록으로 두 장수가 함께 행동했다고 단정하지 않는다. 성이 함락된 뒤 주민들에게도 큰 피해가 남았다.',
+  },
+  {
+    id:'ueda1600',title:'두 번째 우에다 전투',date:'1600년 9월 · 당시 달력',
+    question:'성은 지켰는데 어째서 아버지와 아들은 떠나야 했을까?',
+    context:'세키가하라 전역에서 장남 노부유키는 동군에 섰다. 마사유키와 차남 노부시게는 우에다에서 히데타다의 진군을 붙들었다.',
+    people:[
+      {book:'masayuki',scenes:['part','clock','last'],role:'시간을 벌려는 아버지',
+        text:'두 번째 우에다에서는 서쪽으로 향하는 도쿠가와군이 상대였다. 히데타다는 성을 함락하지 못하고 물러났다.',source:masa.second},
+      {book:'sanadaN',scenes:['ep151x0'],role:'아버지와 농성한 차남',
+        text:'아버지 곁에서 성을 지켰으나 서군이 세키가하라에서 패했다. 두 사람은 구도야마로 떠났고 성은 형에게 넘어갔다.',source:masa.pardon},
+    ],
+    note:'1585년에는 장남이 아버지를 도왔다. 1600년에는 형제가 다른 편에 섰다. 직접 맞붙었다는 장면은 만들지 않았다.',
+  },
   {
     id:'jiangxia208',title:'황조의 마지막 강하 전투',date:'208년 봄',
     question:'강하를 치기로 정한 자리와 수로를 막은 배 앞에서 각각 누가 움직였을까?',

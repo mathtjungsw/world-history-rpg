@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**227편 사나다 마사유키 · 도쿠가와를 두 번 막아낸 지략가** · [이야기 20장과 전투 11곳](docs/masayuki.md) · [문간의 키금](docs/masayuki/first.png) · [나가시노 철수](docs/masayuki/naga.png) · [우에다의 부자](docs/masayuki/ueda1600.png)
+
 **226편 감녕 · 금범적, 강동의 호랑이** · [이야기 14장과 전투 8곳](docs/ganning.md) · [방울이 가까워지면](docs/ganning/first.png) · [하구의 수군](docs/ganning/river.png) · [소요진 북쪽](docs/ganning/ford215.png)
 
 **225편 척준경 · 고려의 검, 성문 밖으로** · [이야기 16장과 전투 10곳](docs/cheok.md) · [정주성의 두 사람](docs/cheok/jeongju.png) · [윤관과 척준경](docs/cheok/gahan1108.png) · [천복전의 칼](docs/cheok/escort.png)
@@ -26,7 +28,7 @@
 
 새 전투에서 육상 책략가의 화계와 추가 책략을 사용해 보세요. 진행 중이던 전투는 이전 규칙을 유지합니다. [밸런스 검사 결과](docs/balance/b2.md)
 
-**역사 리마스터 5단계 완료** · [게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [곽재우 편 전후 화면 9장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h20/) · [226편 검수표](docs/history-h20-books.md) · [통합 검증과 한계](docs/history-h20.md)
+**역사 리마스터 5단계 완료** · [게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [곽재우 편 전후 화면 9장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h20/) · [227편 검수표](docs/history-h20-books.md) · [통합 검증과 한계](docs/history-h20.md)
 
 버티기 임무는 실제로 버틴 턴 수를 표시합니다. 설치를 마친 뒤 업데이트 도중 연결이 끊겨도 이전 설치본으로 다시 열 수 있습니다.
 
@@ -317,6 +319,7 @@
 | 224 | [피에르 드 바야르](docs/bayard.md) | 27 | 포르노보 → 몰라 → 파도바 → 라벤나 → 마리냐노 → 메지에르 → 세시아강 |
 | 225 | [척준경](docs/cheok.md) | 10 | 정주성 → 석성 → 가한촌 → 영주성 → 길주 → 사지령 → 개경 |
 | 226 | [감녕](docs/ganning.md) | 8 | 익주 → 하구 → 오림 → 이릉 → 환성 → 합비 → 소요진 → 유수구 |
+| 227 | [사나다 마사유키](docs/masayuki.md) | 11 | 미마세 → 미카타가하라 → 나가시노 → 시나노 → 우에다 → 마쓰이다 → 무사시 네 성 → 우에다 |
 
 ## 제72편 도쿠가와 이에야스
 

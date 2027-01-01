@@ -166,7 +166,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
     action === 'skirmish' ? '기동 사격' :
     action === 'attack' ? '공격' : care[action]?.name ?? TACTICS[action].name;
   const targetsAlly = (action,unit) => action === 'heal' || !!care[action] || (action === 'plan' && planOf(unit).ally);
-  const bindText = h => h.disrupt ? '이동 봉쇄·교란' : '이동 봉쇄';
+  const bindText = h => h.deceive ? '혼란·방어 −20%' : h.disrupt ? '이동 봉쇄·교란' : '이동 봉쇄';
 
   function forecastText({ unit: id, action, target: targetId, withdraw, push }, field = state, predicted) {
     const state = field;
@@ -183,7 +183,7 @@ export function createBattleScreen({ officers, story, sound, elements, onMenu })
         ' −' + h.damage + (h.left ? ' (잔여 ' + h.left + ')' : ' 퇴각')));
       if (hits.some(h=>h.disrupt)) lines.push('교란 · 이번 차례 반격 불가');
       if (formationOf(unit)?.ward) lines.push('자신에게 철벽 · 일반 피해 −30%');
-      return [...lines, hits[0].bind ? '다음 차례 공격 가능' : '반격 없음', '사용 후 0/1회' + learned(hits.some(h => h.id === target.id && !h.left))].join('\n');
+      return [...lines, hits[0].deceive ? '중심 적 한 턴 행동 불가 · 주변 적은 공격 가능' : hits[0].bind ? '다음 차례 공격 가능' : '반격 없음', '사용 후 0/1회' + learned(hits.some(h => h.id === target.id && !h.left))].join('\n');
     }
     const left = (count) => (count > 0 ? `남은 병력 ${count}` : '퇴각');
     if (action === 'attack') {

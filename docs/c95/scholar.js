@@ -3,6 +3,7 @@ import {pose} from '../c6/motion.js'
 
 // Cloth shadow, midtone, light, sash and trim. Game silhouettes, not reconstructions.
 export const robes={
+ masayuki:['#571f33','#a72a3d','#de6553','#25223b','#ffe0a0'],
  zhugeliang:['#516681','#a7bbbf','#e8ecdb','#234269','#77b7ca'],
  eulji:['#163648','#285977','#55869a','#422437','#cb925a'],
  ganggamchan:['#432646','#724764','#b27581','#222747','#deb775'],
@@ -79,13 +80,20 @@ export function scholar(h,d,a,i,face,motion){
  const lean=3+Math.round(10*reach-5*(m.guardUp||0))
  m.origin?.(c,hx+lean,hy-28)
  rod(hx-3,hy+7,hx+lean,hy-9,3)
- const spread=h.id==='zhugeliang'?3:2
- for(let j=-spread;j<=spread;j++){
-  const u=hx+lean+j*5,v=hy-28+Math.abs(j)*3
-  const feather=h.id==='zhugeliang'?(j%2?'#cddee1':'#fffde9'):(j%2?trim:lit)
-  poly(feather,[hx,hy-2],[u-3,v+7],[u-2,v+2],[u+1,v],[u+3,v+6],[u+2,v+11])
-  line('#766450',hx,hy-2,u,v+6)
-  dot(shine,u-1,v+3,2)
+ if(h.id==='masayuki'){
+  const cx=hx+lean,cy=hy-22
+  poly('#fff2d6',[hx,hy-2],[cx-12,cy],[cx-7,cy-6],[cx+6,cy-6],[cx+12,cy])
+  for(let j=-2;j<=2;j++)line('#985b36',hx,hy-2,cx+j*5,cy-4+Math.abs(j)*2)
+  oval('#bd2931',cx,cy+3,4)
+ }else{
+  const spread=h.id==='zhugeliang'?3:2
+  for(let j=-spread;j<=spread;j++){
+   const u=hx+lean+j*5,v=hy-28+Math.abs(j)*3
+   const feather=h.id==='zhugeliang'?(j%2?'#cddee1':'#fffde9'):(j%2?trim:lit)
+   poly(feather,[hx,hy-2],[u-3,v+7],[u-2,v+2],[u+1,v],[u+3,v+6],[u+2,v+11])
+   line('#766450',hx,hy-2,u,v+6)
+   dot(shine,u-1,v+3,2)
+  }
  }
  oval(ink,hx,hy,5);oval('#da8a50',hx,hy,4);line('#ffcf87',hx-2,hy-2,hx+2,hy-2,2)
  return pic

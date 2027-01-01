@@ -587,6 +587,7 @@ const assignments = {
   bayard: ['rush','몰라의 반격','수레가 빠질 때까지, 한 번만 더! 내 창 끝을 따라오시오!'],
   cheok: ['pincer','가한촌 돌파','방패에 붙어! 내가 가운데를 열면 양옆을 쳐라!'],
   ganning: ['rush','백기야습','방울은 풀어라. 저 녹각을 넘으면 맨 안쪽까지 달려!'],
+  masayuki: ['snare','표리비흥','열어 준 문은 하나다. 저들이 찾을 때는 그마저 닫혀 있을 게다!', '3칸 이내 중심 적 한 턴 혼란·방어 −20% · 상하좌우 적 이동 봉쇄'],
   hayreddinC5: ['fleet','무풍의 함대','돛은 그대로 두어라. 양현의 노를 물에 넣어라!'],
   elcid: ['rush','추방자의 깃발','깃대를 낮춰라. 저들 사이로 길을 낸다!'],
   yanggyu: ['volley','마지막 화살','묶인 사람들 앞을 비워라. 시위를 놓아라!'],
@@ -669,5 +670,5 @@ const assignments = {
   ismail: ['rush','붉은 모자의 돌격','모자만 보고 따라와라!'],
 };
 
-export const extraSkills = Object.fromEntries(Object.entries(assignments).map(([id,[effect,name,line]]) =>
-  [id, { effect: ({fleet:'wings', snare:'formation'})[effect] ?? effect, name, line, rule: roles[effect] }]));
+export const extraSkills = Object.fromEntries(Object.entries(assignments).map(([id,[effect,name,line,rule=roles[effect]]]) =>
+  [id, { effect: ({fleet:'wings', snare:'formation'})[effect] ?? effect, name, line, rule }]));

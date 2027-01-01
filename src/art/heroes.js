@@ -6400,3 +6400,34 @@ HEROES.ganning = {
   },
   flag:{ink:INK.wu,edge:INK.cream,mark:['.....#.....','....###....','...#...#...','..#######..','.##.....##.','.#.......#.','.#...#...#.','.#..###..#.','.####.####.','.....#.....','....###....']},
 };
+
+// 사나다 마사유키. 진홍색 겉옷, 여섯 닢을 새긴 투구와 신호용 부채.
+function masayukiBust(p,team) {
+  const {black,cream,wa,bronze,hair}=INK;
+  p.paint(curve([[42,43],[17,45],[7,64],[0,78],[23,73],[43,61]]),team);
+  p.paint(curve([[25,74],[29,47],[48,40],[65,48],[67,75]]),wa);
+  p.paint(limb(32,47,4,54,64,4),black).paint(limb(32,45,2,55,62,2),cream);
+  face(p);
+  p.paint(curve([[24,24],[10,43],[29,49],[37,28]]),black,{detail:scales});
+  p.paint(curve([[19,27],[20,11],[38,3],[59,6],[70,23],[48,21]]),black);
+  p.paint(limb(21,26,2.5,70,23,2),wa);
+  for(const x of [40,48,56]) for(const y of [10,17]) {
+    p.paint(ellipse(x,y,3.4,3.4),bronze,{tone:1.2}).paint(ellipse(x,y,1.3,1.3),black);
+  }
+  p.paint(limb(45,41,1.6,52,39,1),hair).paint(limb(57,39,1.2,64,41,1.6),hair);
+  p.paint(shape([[46,45],[58,44],[54,56]]),hair);
+}
+HEROES.masayuki = {
+  bust:masayukiBust,
+  draw(p,team) {
+    legs(p);
+    masayukiBust(p,team);
+    arm(p,team,[39,48],[70,58]);
+    p.paint(limb(68,67,2,78,33,2),INK.bronze);
+    p.paint(curve([[74,51],[61,36],[68,29],[81,27],[94,35],[94,43]]),INK.cream);
+    for (let i=0;i<5;i++)p.paint(limb(74,51,1,65+i*6,33+Math.abs(i-2)*2,.6),INK.leather);
+    p.paint(ellipse(79,37,5,5),INK.wa).paint(ellipse(70,58,4,4),INK.tan);
+    p.paint(curve([[68,65],[78,72],[70,83],[74,72],[66,69]]),team);
+  },
+  flag:{ink:INK.wa,edge:INK.cream,mark:['...........','...........','###.###.###','#.#.#.#.#.#','###.###.###','...........','###.###.###','#.#.#.#.#.#','###.###.###','...........','...........']},
+};

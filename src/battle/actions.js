@@ -125,6 +125,10 @@ export function useTactic(state, casterId, name, targetId) {
       other.troops = hit.left;
       if (hit.bind) other.bound = true;
       if (hit.disrupt) other.disrupted = true;
+      if (hit.deceive) {
+        other.confused = true;
+        other.deceived = true;
+      }
     }
     const gain = learn(state,caster,target,'hit');
     finish(state,caster);
@@ -175,6 +179,7 @@ export function endTurn(state) {
     if (unit.side !== state.side) continue;
     // 혼란은 당한 쪽의 차례가 한 번 지나면 풀린다.
     if (unit.bound) delete unit.bound;
+    if (unit.deceived) delete unit.deceived;
     if (unit.skippedByConfusion) delete unit.skippedByConfusion;
     if (unit.inspired) delete unit.inspired;
     Object.assign(unit, { confused: false, movedFrom: null, acted: false });

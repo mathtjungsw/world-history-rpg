@@ -23,6 +23,14 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  "masayuki": [
+    "사나다 보물관 · 마사유키와 두 아들",
+    "https://www.sanadahoumotsukan.com/sanadake.php",
+    "우에다시 · 우에다성의 역사",
+    "https://www.city.ueda.nagano.jp/site/uedajo/123940.html",
+    "코토뱅크 · 사나다 마사유키",
+    "https://kotobank.jp/word/真田昌幸-69628"
+  ],
   "ganning": [
     "『삼국지』 권55 감녕전과 능통전 및 배송지 주",
     "https://zh.wikisource.org/wiki/三國志/卷55",
