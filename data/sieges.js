@@ -1,6 +1,23 @@
 // 벽 번호는 0부터 시작하는 행 × 지도 너비 + 열. 통로는 [열, 행] 좌표다.
 // 성문의 첫 칸은 기존 틈, 추가 칸은 인접한 벽을 연 곳이다. 돌파구는 모두 벽에서 연다.
+// 1093~1094년 같은 성을 밖에서 포위하다가 안에서 출격한다.
+const valenciaGates = {version:1,walls:[4,30,43,44,45,46,48,49,50,51],
+  passages:[{name:'서문',cells:[[4,1]]},{name:'남문',cells:[[8,3]]}]};
+
 export const sieges = {
+  'elcid/zamora': {version:1,walls:[39,40,41,42,44,45,46,48,49,50,51],passages:[{name:'서문',cells:[[4,3]]},{name:'동문',cells:[[8,3]]}]},
+  'elcid/escarp': {version:1,walls:[39,40,41,42,44,45,46,47,49,50,51],passages:[{name:'서문',cells:[[4,3]]},{name:'동문',cells:[[9,3]]}]},
+  'elcid/morella': {version:1,walls:[39,40,41,42,43,45,46,48,49,50,51],passages:[{name:'서문',cells:[[5,3]]},{name:'동문',cells:[[8,3]]}]},
+  'elcid/liria': {version:1,walls:[39,40,41,42,44,45,46,48,49,50,51],passages:[{name:'서문',cells:[[4,3]]},{name:'동문',cells:[[8,3]]}]},
+  'elcid/alfaro': {version:1,walls:[39,40,41,43,44,45,47,48,49,50,51],passages:[{name:'서문',cells:[[3,3]]},{name:'동문',cells:[[7,3]]}]},
+  'elcid/yuballa': {version:1,walls:[39,40,41,42,43,45,46,47,49,50,51],passages:[{name:'서문',cells:[[5,3]]},{name:'동문',cells:[[9,3]]}]},
+  'elcid/montornes': {version:1,walls:[39,40,41,43,44,45,46,48,49,50,51],passages:[{name:'서문',cells:[[3,3]]},{name:'동문',cells:[[8,3]]}]},
+  'elcid/almenara': {version:1,walls:[39,40,41,42,44,45,46,47,48,50,51],passages:[{name:'서문',cells:[[4,3]]},{name:'동문',cells:[[10,3]]}]},
+  'elcid/murviedro': {version:1,walls:[39,40,41,42,44,45,46,47,49,50,51],passages:[{name:'서문',cells:[[4,3]]},{name:'동문',cells:[[9,3]]}]},
+  'elcid/villanueva': valenciaGates,
+  'elcid/alcudia': valenciaGates,
+  'elcid/valencia': valenciaGates,
+  'elcid/cuarte': valenciaGates,
   'yanggyu/heunghwa': {version:1,walls:[65,66,67,69,70,71,72,73,75,76,77],passages:[{name:'서문',cells:[[3,5]]},{name:'동문',cells:[[9,5]]}]},
   'yanggyu/gwakju': {version:1,walls:[39,40,41,43,44,45,46,47,49,50,51],passages:[{name:'서문',cells:[[3,3]]},{name:'동문',cells:[[9,3]]}]},
   'yaqub/heratGate': { version:1, walls:[39,40,41,43,44,45,46,47,49,50,51], passages:[{name:'서쪽 문',cells:[[3,3]]},{name:'동쪽 문',cells:[[9,3]]}] },

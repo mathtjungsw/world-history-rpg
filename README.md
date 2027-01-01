@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**220편 엘 시드 · 추방자의 깃발** · [이야기와 전투 26곳](docs/elcid.md) · [젊은 기사의 검](docs/elcid/first.png) · [발렌시아 봉쇄](docs/elcid/west.png) · [같은 성에서 출격](docs/elcid/cuarte.png)
+
 **219편 양규 · 마지막 화살** · [이야기와 전투 6곳](docs/yanggyu.md) · [종이로 싼 화살](docs/yanggyu/first.png) · [곽주 야습](docs/yanggyu/report.png) · [무로대 구출](docs/yanggyu/rescue.png)
 
 **218편 야쿠브 이븐 알라이스 · 구리장이의 망치** · [이야기와 전투 15곳](docs/yaqub.md) · [첫 장면](docs/yaqub/first.png) · [부스트 전장](docs/yaqub/bost.png) · [876년의 두 사람](docs/yaqub/case876.png)
@@ -12,7 +14,7 @@
 
 새 전투에서 육상 책략가의 화계와 추가 책략을 사용해 보세요. 진행 중이던 전투는 이전 규칙을 유지합니다. [밸런스 검사 결과](docs/balance/b2.md)
 
-**역사 리마스터 5단계 완료** · [게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [곽재우 편 전후 화면 9장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h20/) · [219편 검수표](docs/history-h20-books.md) · [통합 검증과 한계](docs/history-h20.md)
+**역사 리마스터 5단계 완료** · [게임 시작](https://mathtjungsw.github.io/world-history-rpg/) · [곽재우 편 전후 화면 9장](https://mathtjungsw.github.io/world-history-rpg/docs/ui-history-h20/) · [220편 검수표](docs/history-h20-books.md) · [통합 검증과 한계](docs/history-h20.md)
 
 버티기 임무는 실제로 버틴 턴 수를 표시합니다. 설치를 마친 뒤 업데이트 도중 연결이 끊겨도 이전 설치본으로 다시 열 수 있습니다.
 
@@ -296,6 +298,7 @@
 | 217 | [압드 알무민](docs/mumin.md) | 19 | 아그마트 → 부하이라 → 타들라 → 타차부트 → 기야타 → 카르나타 → 세우타 → 물루야강 → 시라트 → 사흐라타인 → 오란 → 페스 → 메크네스 → 살레 → 마라케시 → 바르가와타 → 움 알알루 → 튀니스 → 마흐디야 |
 | 218 | [야쿠브 이븐 알라이스](docs/yaqub.md) | 15 | 부스트 → 준빌 → 암마르 → 헤라트 → 푸샹 → 케르만 → 시라즈 → 발흐 → 헤라트 재점령 → 카루흐 → 타바리스탄 → 카스피해 연안 → 바흐테간호 → 다이르 알아쿨 → 투스타르 |
 | 219 | [양규](docs/yanggyu.md) | 6 | 흥화진 → 곽주 → 무로대 → 이수와 석령 → 여리참 → 애전 |
+| 220 | [엘 시드](docs/elcid.md) | 26 | 그라우스 → 카브라 → 알메나르 → 테바르 → 발렌시아 → 쿠아르테 → 바이렌 → 무르비에드로 |
 
 ## 제72편 도쿠가와 이에야스
 

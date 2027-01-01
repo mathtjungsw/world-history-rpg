@@ -1,3 +1,5 @@
+import { hr } from '../history/elcid-sources.js';
+
 // 전투 추가나 승패 변경 없이 기존 턴 사이에 끼워 넣는 전술 사건이다.
 // 자료가 전하는 장면과 게임에서 정한 규칙·대사를 분리한다. 화면의 from에는 짧은 서명만 넣는다.
 const arsuf = ['노게이트, 사자심왕 리처드 185~187쪽',
@@ -21,6 +23,33 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'elcid/tevar': [{
+    turn:2,title:'솔숲 뒤의 매복',source:hr('359~360'),
+    detail:'야영지 뒤 산을 넘은 보병·창병·궁병 한 부대씩이 수비를 풀고 전진해요. 세 부대와 움직이는 시점은 각색했어요.',
+    effects:[{type:'order',units:['spear-2','infantry-2','archer-2'],ai:'advance'}],
+    talk:[
+      reading('기록',hr('359~360'),'백작의 군사들이 밤중에 산으로 올라 로드리고의 진영을 위에서 공격하려 했다.'),
+      line('elcid','등 뒤에서 솔방울이 굴러온다. 숲으로 방패를 돌려라!'),
+    ],
+  }],
+  'elcid/cuarte': [{
+    turn:2,title:'성문에서 멀어지는 기병',source:hr('368'),
+    detail:'서문 쪽 무라비트 기병 두 부대가 본영 경계를 풀고 전진해요. 성 밖 출격을 유인 전술로 각색했어요.',
+    effects:[{type:'order',units:['cavalry-1','cavalry-2'],ai:'advance'}],
+    talk:[
+      reading('기록',hr('368'),'도시에서 군대를 이끌고 나온 로드리고는 포위군과 싸워 진영을 빼앗았다.'),
+      line('elcid','저들이 서문 앞을 본다. 본영을 지킬 말이 몇 필이나 남았는지 보아라.'),
+    ],
+  }],
+  'elcid/bairen': [{
+    turn:2,title:'산과 바다 사이',source:hr('370'),
+    detail:'엘 시드와 페드로 1세가 각자 최대 병력의 10%씩 잃어요. 이 사격만으로 퇴각하지는 않아요. 피해량은 게임 설정이에요.',
+    effects:[{type:'hurt',unit:'elcid',rate:0.1},{type:'hurt',unit:'pedroEC',rate:0.1}],
+    talk:[
+      reading('기록',hr('370'),'산 위에서도 바다의 배에서도 화살이 날아왔다.'),
+      line('pedroEC','양쪽을 다 막을 방패는 없소. 기병을 한데 모읍시다!'),
+    ],
+  }],
   'yanggyu/gwakju': [{
     turn:2, title:'어둠 속의 곽주', source:gwakjuNight,
     detail:'거란 궁병 두 부대가 이번 적 차례에 행동하지 못해요. 야습으로 수비대가 대응하기 어려운 틈을 그렸어요.',

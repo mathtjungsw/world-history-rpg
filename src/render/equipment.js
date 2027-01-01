@@ -14,7 +14,7 @@ const campaigns = {
   jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
   charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
-  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', suleiman:'frontier', belisarius:'frontier',
+  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', suleiman:'frontier', belisarius:'frontier',
   hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
   scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
@@ -142,7 +142,7 @@ function arm(book,step,u,group,own,hero) {
   }
   if(side==='herd')return 'wild';
   // 4.5단계 7묶음. 병과와 무기가 다른 장수·병사는 전장 이름과 docs/c9/kits.js를 따른다.
-  if(officer===book && ['dusan','ottokar','eupator','mumin','yaqub'].includes(book))return 'lance';
+  if(officer===book && ['dusan','ottokar','eupator','mumin','yaqub','elcid'].includes(book))return 'lance';
   if(book==='ahmadshah'){
     if(officer===book)return 'sword';
     if(type==='elephant')return 'elephant';
@@ -374,6 +374,7 @@ export function equipment(campaign,step,u,own){
     book==='ahmadshah' && u.officer===book ? '아흐마드 샤의 굽은 검' :
     book==='ottokar' && u.officer===book ? '오타카르의 기병창' :
     book==='eupator' && u.officer===book ? '미트리다테스의 긴 창' :
+    book==='elcid' && u.officer===book ? '엘 시드의 기병창' :
     book==='yanggyu' && u.officer===book ? '양규의 활과 흰 깃 화살' :
     book==='yaqub' && u.officer===book ? '야쿠브의 기병창' :
     book==='mumin' && u.officer===book ? '압드 알무민의 긴 창' :

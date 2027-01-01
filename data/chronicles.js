@@ -218,6 +218,7 @@ import { steps as ottokarSteps } from './scenario-ottokar.js';
 import { steps as eupatorSteps } from './scenario-eupator.js';
 import { steps as muminSteps } from './scenario-mumin.js';
 import { steps as yaqubSteps } from './scenario-yaqub.js';
+import { steps as elcidSteps } from './scenario-elcid.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1795,6 +1796,18 @@ export const chronicles = [
     note: '항복을 권하는 글이 화살 한 대에 싸여 성문에 닿았다. 이 글을 들고 온 사람들은 어떻게 해야 할까? 흥화진을 지킨 양규가 곽주에 밤중에 들어가고, 포로를 데리고 가는 거란군의 뒤를 쫓는다. 『고려사』와 『고려사절요』를 따라가며 사서에 이름이 남지 않은 사람들의 목소리를 상상했다.',
     saveKey: 'yeoljeon-yanggyu',
     steps: yanggyuSteps,
+  },
+  {
+    id: 'elcid', name: '엘 시드',
+    years: '1043?~1099년', life: [1043,1099],
+    home: { name: '발렌시아', lon: -0.38, lat: 39.47 },
+    era: '11세기 이베리아반도, 카스티야와 타이파 왕국들',
+    place: '카스티야, 사라고사와 지중해 연안의 발렌시아',
+    about: '추방자의 깃발 · 여러 주군을 거쳐 발렌시아를 다스린 기사.',
+    side: 'castile',
+    note: '로드리고 디아스 데 비바르. 왕의 깃발을 들었다는 기사가 추방되어 사라고사에서 새 주군을 만난다. 발렌시아 성벽을 바라보며 싸운 뒤, 같은 문 안에서 적을 맞는다. 문을 열던 사람들은 그를 어떻게 기억했을까?',
+    saveKey: 'yeoljeon-elcid',
+    steps: elcidSteps,
   },
 ];
 

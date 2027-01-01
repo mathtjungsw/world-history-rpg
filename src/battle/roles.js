@@ -582,6 +582,7 @@ const assignments = {
   gyebaek: ['rush','결사대','이 한 걸음에 모든 것을 건다!'],
   eulji: ['snare','살수의 덫','지친 적의 발을 묶어라.'],
   ganggamchan: ['snare','귀주 차단','돌아갈 길을 막아라.'],
+  elcid: ['rush','추방자의 깃발','깃대를 낮춰라. 저들 사이로 길을 낸다!'],
   yanggyu: ['volley','마지막 화살','묶인 사람들 앞을 비워라. 시위를 놓아라!'],
   bolivar: ['rush','해방의 진격','산맥을 넘던 기세로 전진하라!'],
   suleiman: ['pincer','초승달 진형','좌우에서 압박하라!'],

@@ -72,6 +72,7 @@ import { ottokarStoryInquiry } from './group-ottokar.js';
 import { eupatorStoryInquiry } from './group-eupator.js';
 import { muminStoryInquiry } from './group-mumin.js';
 import { yaqubStoryInquiry } from './group-yaqub.js';
+import { elcidStoryInquiry } from './group-elcid.js';
 import { yanggyuStoryInquiry } from './group-yanggyu.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
@@ -186,7 +187,7 @@ export const storyInquiries = {
   ...ahmadshahStoryInquiry,
   ...ottokarStoryInquiry,
   ...eupatorStoryInquiry,
-  ...yaqubStoryInquiry, ...yanggyuStoryInquiry, ...muminStoryInquiry,
+  ...yaqubStoryInquiry, ...yanggyuStoryInquiry, ...elcidStoryInquiry, ...muminStoryInquiry,
   ...twentyFourthStories,
   ...twentyFifthStories,
   ...twentySixthStories,

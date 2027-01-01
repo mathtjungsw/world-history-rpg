@@ -279,6 +279,12 @@ export const references = {
     "플루타르코스 『영웅전』의 술라·루쿨루스·폼페이우스·마리우스 — 맞은편 장군들의 전기",
     "https://www.gutenberg.org/ebooks/674"
   ],
+  "elcid": [
+    "『로드리고의 역사』 팔케 레이의 스페인어 번역",
+    "https://riubu.ubu.es/handle/10259.4/2179",
+    "알베르토 몬타네르 〈역사 속 엘 시드〉",
+    "https://www.caminodelcid.org/cid-historia-leyenda/cid-historico/"
+  ],
   "yanggyu": [
     "『고려사』 권94 열전7 양규",
     "https://zh.wikisource.org/wiki/高麗史/卷九十四#楊規",
