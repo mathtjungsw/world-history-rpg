@@ -13,6 +13,8 @@ import { everyStep } from '../src/shelf.js';
 import { recommended } from '../src/battle/muster.js';
 import { createBattle } from '../src/battle/state.js';
 import { FILTERS, findPeople, profileOf } from '../src/ui/album-screen.js';
+import { skills as demos } from '../docs/c11/skills.js';
+import { signatures } from '../src/battle/signature.js';
 
 const books = chronicles.filter(({ steps }) => steps);
 const places = appearances(books, officers);
@@ -23,6 +25,19 @@ const box = () => {
   return { kept, getItem: (key) => kept.get(key) ?? null, setItem: (key, value) => kept.set(key, value) };
 };
 const some = (list, id) => list.filter(FILTERS.find(([one]) => one === id)[2]).map((one) => one.id);
+
+test('장수 도감 · 레벨 1에서도 각 주인공의 실제 기술과 같은 시연으로 연결한다',()=>{
+  const owned=Object.fromEntries(books.map(({id})=>[id,{level:1,exp:0}]));
+  const list=listAlbum({},owned,places,books);
+  assert.equal(list.length,books.length);
+  for (const one of list) {
+    const section=profileOf(one,officers,owned,bios).find(([title])=>title==='고유 기술 · 각색');
+    assert.equal(section?.[2],one.id);
+    assert.equal(demos[one.id].name,signatures[one.id].name);
+    assert.match(section[1][0],/레벨 30에 습득/);
+    assert.deepEqual(owned[one.id],{level:1,exp:0});
+  }
+});
 
 test('도감: 전투에 나온 우리 편과 적을 적고, 이름 없는 부대는 적지 않으며, 다시 열어도 남는다', () => {
   const storage = box();

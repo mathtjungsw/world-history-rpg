@@ -49,6 +49,17 @@ test('227편 · 이야기와 전투마다 독립된 근거와 탐구가 있고 �
   }
 });
 
+test('마쓰이다성의 공수 양측이 탐구와 일치하고 사망일은 당시 달력으로 표기한다',()=>{
+  const battle=field('matsu'), side=battle.units.find(u=>u.officer===book.id).side;
+  assert.equal(battle.units.find(u=>u.officer==='maeda').side,side);
+  assert.notEqual(battle.units.find(u=>u.officer==='daidojiMY').side,side);
+  const question=masayukiInquiry['masayuki/matsu'];
+  assert.match(question[1+question[3]][0],/다이도지 마사시게/);
+  const end=stories.find(s=>s.id==='thread').lines.at(-1);
+  assert.match(end.text,/당시 달력.*게이초 16년.*6월 4일/);
+  assert.match(end.from[1],/일본인명대사전/);
+});
+
 test('마사유키 편 전용 배경 14장과 초상 17점이 기본 크기와 확대 화면을 채운다',()=>{
   const used = new Set(stories.flatMap(s=>s.lines).map(l=>l.scene).filter(n=>n?.startsWith('my')));
   for (const key of keys(fights)) used.add(afterScenes[key]);

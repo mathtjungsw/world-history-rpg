@@ -1,5 +1,6 @@
 // node tools/balance/orders-series.mjs [--off|--on] > docs/balance/b12/series.json
 // node tools/balance/orders-series.mjs --strategy > docs/balance/b12/strategy.json
+// node tools/balance/orders-series.mjs --books=yaqub,yanggyu --on
 // 추천 편성·초빙 없음. 선택한 설정을 첫 전투부터 유지하고, 별도 비교의 결과는 이월하지 않는다.
 import { books, battles, simulate } from '../simulate.mjs';
 import { officers } from '../../data/officers.js';
@@ -16,7 +17,12 @@ for (const issos of ['perdikkas','krateros']) {
   for (const gaugamela of ['nikanor','koinos']) lineups.push({issos,gaugamela});
 }
 const strategy = [[],['autoStrategy'],['autoSkill'],['autoStrategy','autoSkill','autoCorps']];
-const cases = process.argv.includes('--strategy') ? [
+const selection = process.argv.slice(2).find(arg=>arg.startsWith('--books='));
+const chosen = selection?.slice('--books='.length).split(',');
+if (chosen && (process.argv.includes('--strategy') || chosen.some(id=>!books.some(b=>b.id===id)))) {
+  throw Error('--books에는 열전 ID를 쉼표로 구분해서 적고 --strategy와 따로 사용하세요.');
+}
+const cases = chosen ? chosen.map(id=>[id,[],[[]]]) : process.argv.includes('--strategy') ? [
   ['zhugeliang',['northPlain'],strategy],
   ['abumuslim',['strippedWing'],strategy],
   ['lijingTang',['ljWest'],strategy],
@@ -30,7 +36,8 @@ const cases = process.argv.includes('--strategy') ? [
   ['napoleon',['reims'],ranged],
   ['alexander',['granikos','issos','gaugamela','massaga','axCarts'],[[],['autoCorps']],lineups],
 ];
-const cap = {losses:120,turns:120};
+// 신규 열전 검토에서는 199패까지 이어졌던 구판의 결과도 재현할 수 있도록 한다.
+const cap = {losses:chosen ? 220 : 120,turns:120};
 
 // 주요 전장은 첫 시도의 장수별 첫 표적, 전체 시도의 사격·회복·엄호 발동과 표적 변화를 관찰한다.
 function fight(battle,roster,picks,enabled,trace) {
@@ -147,7 +154,7 @@ function run(book,focus,orders,replace,autoTactics,cache) {
   return report;
 }
 
-const mode=process.argv.slice(2).find(arg=>arg!=='--strategy');
+const mode=process.argv.slice(2).find(arg=>arg!=='--strategy' && arg!==selection);
 if (mode && !['--off','--on'].includes(mode)) throw Error('--off 또는 --on을 지정하세요.');
 const runs=[];
 for (const active of mode?[mode==='--on']:[false,true]) {
@@ -157,7 +164,8 @@ for (const active of mode?[mode==='--on']:[false,true]) {
     for (const replace of selections) for (const orders of choices) {
       const row=run(book,focus,orders,replace,active,cache);
       runs.push(row);
-      const watched=focus.map(key=>key+' '+(row.losses[key]??'미측정')).join(' · ');
+      const watched=chosen ? row.cleared+'전 · 최다 '+row.max+'패' :
+        focus.map(key=>key+' '+(row.losses[key]??'미측정')).join(' · ');
       console.error(id,row.enabled.join('+')||'기본',Object.values(replace).join('+'),watched,row.stopped??'');
     }
   }

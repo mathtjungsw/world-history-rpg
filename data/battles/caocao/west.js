@@ -1,5 +1,6 @@
 import { alive, beat, come, fall, foes, own, pick, startle, weaken, within } from '../army.js';
 import { adapted, guideBy, record } from '../lines.js';
+import { disputed } from '../../stories/lines.js';
 
 // 211년부터 219년까지. 『삼국지』 무제기와 허저전, 장로전, 조운전, 감녕전, 배송지 주를 따른다.
 // 맵과 배치, 병력, 턴, 함께 싸운 장수의 구성은 모두 게임용 각색이다. 레벨은 순서표(scenario-caocao.js)에서 정한다.
@@ -150,8 +151,11 @@ export const ruxu = {
   lose: fall('caocao'),
   bonus: alive('wei'),
   turns: [
-    { turn: 1, talk: [wuji(null, '213년 정월, 조조는 유수구로 나아가 손권의 강 서쪽 영채를 깨뜨리고 도독 공손양을 사로잡았다.')] },
-    { turn: 3, effects: [come('ganning', 'cavalry-1')], talk: [record('삼국지 감녕전', null, '감녕이 날랜 군사 백여 명을 뽑아 밤에 조조의 영채를 습격했다. 적이 놀라 북을 치고 횃불을 별처럼 들었을 때, 감녕은 이미 돌아가 있었다.')] },
+    { turn: 1, talk: [wuji(null, '213년 정월, 조조는 유수구로 나아가 강 서쪽에 있는 손권의 영채를 공격했다.')] },
+    { turn: 3, effects: [come('ganning', 'cavalry-1')], talk: [
+      disputed('삼국지 감녕전·오주전', null, '감녕전은 유수구 야습이 어느 해였는지 밝히지 않는다. 이 편에서는 213년, 감녕 편에서는 217년 원정에 이 야습을 배치했다.'),
+      record('삼국지 감녕전 주 강표전', null, '감녕이 날랜 군사 백여 명을 뽑아 밤에 조조의 영채를 습격했다. 적이 놀라 북을 치고 횃불을 별처럼 들었을 때, 감녕은 이미 돌아가 있었다.'),
+    ] },
     { turn: 5, effects: [come('gongsunyang', 'archer-3')], talk: [adapted('gongsunyang', '강을 등지고 어디로 물러나겠는가. 앞으로 나가라!')] },
   ],
   focus: 'caocao',

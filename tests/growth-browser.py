@@ -90,6 +90,17 @@ def check(page, url, width):
     expect(modal).not_to_contain_text('정밀 사격')
     close()
     el('.tile').filter(has_text='이순신').first.click()
+    # 미습득 기술도 실제 도감에서 해당 인물의 시연으로 바로 연결된다.
+    with page.expect_popup() as popup:
+        el('#profile .skill-demo').click()
+    demo = popup.value
+    expect(demo.locator('#pick')).to_have_value('yisunsin')
+    expect(demo.locator('#title')).to_contain_text('학익진')
+    expect(demo.locator('#info')).to_contain_text('레벨 50 시연')
+    demo.locator('#steps button').nth(2).click()
+    expect(demo.locator('#result')).to_contain_text('피해')
+    demo.close()
+    expect(el('#profile')).to_be_visible()
     el('#profile .open-growth').click()
     expect(modal).to_contain_text('내 장수 · 레벨 29')
     expect(modal).to_contain_text('필요 경험치 13')

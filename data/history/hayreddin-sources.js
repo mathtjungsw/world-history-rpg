@@ -9,6 +9,7 @@ export const sources = {
   algiers:lane(5), doria:lane(7), tunis:lane(8), islands:lane(9), france:lane(10),
   ships:['브리태니커 〈갤리선〉','https://www.britannica.com/technology/galley-ship'],
   bio:['영어 위키백과 〈하이렛딘 바르바로사〉 · 항해 연표','https://en.wikipedia.org/wiki/Hayreddin_Barbarossa'],
+  calabria:['이탈리아어 위키백과 〈하이렛딘 바르바로사〉 · 1534년 여름','https://it.wikipedia.org/wiki/Khayr_al-Din_Barbarossa'],
   born:['스페인어 위키백과 〈하이렛딘 바르바로사〉 · 생년 추정','https://es.wikipedia.org/wiki/Jeiredd%C3%ADn_Barbarroja'],
   regency:['영어 위키백과 〈알제 섭정국〉 · 쿠쿠와의 전쟁','https://en.wikipedia.org/wiki/Regency_of_Algiers'],
   landing:['영어 위키백과 〈1519년 알제 원정〉','https://en.wikipedia.org/wiki/Algiers_expedition_(1519)'],

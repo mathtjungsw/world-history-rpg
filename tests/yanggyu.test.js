@@ -4,6 +4,7 @@ import { chronicles } from '../data/chronicles.js';
 import { officers } from '../data/officers.js';
 import { afterScenes } from '../data/history/aftermath.js';
 import { comparisonProfile } from '../src/contemporaries.js';
+import { inquiryText } from '../src/inquiry.js';
 import { drawPerson } from '../src/art/units.js';
 import { endTurn, moveUnit, undoMove, wait } from '../src/battle/actions.js';
 import {
@@ -91,6 +92,18 @@ test('양규의 현장 지휘와 동행 인물, 나이 가정과 활동 연도�
   for(const [id,turn] of [['heunghwa',5],['aejeon',6]]) assert.deepEqual(field(id).win[0],{type:'after',turn});
   assert.match(yanggyuOutcomes['yanggyu/aejeon'][0],/두 사람 모두 전사/);
   assert.equal(yanggyuAftermath['yanggyu/aejeon'][1][2][0],'회상');
+});
+
+test('곽주 함락과 탈환 날짜, 양규의 구출 총계와 애전에서 함께 싸운 장수를 구분한다',()=>{
+  const gather=stories.find(s=>s.id==='gather');
+  assert.match(gather.lines[0].text,/12월 경술일.*곽주.*경신일.*양규/);
+  assert.match(yanggyuEvents.yanggyu.gwakju[1],/12월 신유일/);
+  assert.match(yanggyuLife.ties.find(t=>t[0]==='김숙흥')[1],/보량과 함께 거란군.*애전.*양규/);
+  const other=chronicles.find(b=>b.id==='ganggamchan');
+  const burned=other.steps.find(s=>s.id==='burnedCapital');
+  assert.ok(burned.lines.some(l=>/양규는.*일곱 번.*삼만여 명.*애전.*김숙흥/.test(l.text)));
+  const {choices,stronger}=inquiryText(other,burned);
+  assert.match(choices[stronger][1],/양규의 구출.*삼만여 명.*애전.*김숙흥/);
 });
 
 const restore = (state,data)=>resumeBattle(JSON.parse(JSON.stringify(state)),data,officers,{});
