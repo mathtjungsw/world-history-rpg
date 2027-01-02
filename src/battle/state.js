@@ -144,11 +144,19 @@ export function createBattle(data, officers, roster = {}, picked) {
 
   // 직접 고른 장수만 구판 복원에 넘긴다. 기본 추천은 각 판의 후보에서 뽑는다.
   const selected = picked === undefined ? recommended(data, officers) : picked;
-  for (const place of deploy(data, officers, selected)) {
+  const deployment = deploy(data, officers, selected);
+  for (const place of deployment) {
     const unit = createUnit(place, officers, place.side === data.sides[0] ? roster : {}, shipIn(data, place), place.side === data.sides[0]);
     if (!TYPES[unit.type]) throw new Error(`${unit.id}: 없는 병과`);
     if (!state.sides.includes(unit.side)) throw new Error(`${unit.id}: 없는 진영`);
     if (Object.keys(unit.tactics).some((name) => !TACTICS[name])) throw new Error(`${unit.id}: 없는 책략`);
+    // 투스타르 여울에 전차를 초빙한 경우처럼 원래 자리에 설 수 없을 때만 빈 후보 칸을 쓴다.
+    if (place.guest && !canEnter(state, unit, unit)) {
+      const spare = data.muster.spots.slice(selected.length).find(([x, y]) =>
+        canEnter(state, unit, {x, y}) && !unitAt(state, x, y) &&
+        !deployment.some(p => p.x === x && p.y === y));
+      if (spare) [unit.x, unit.y] = spare;
+    }
     if (!canEnter(state, unit, unit)) throw new Error(`${unit.id}: 들어갈 수 없는 자리`);
     if (unitAt(state, unit.x, unit.y)) throw new Error(`${unit.id}: 이미 다른 유닛이 있는 자리`);
     if (state.units.some(({ id }) => id === unit.id)) throw new Error(`${unit.id}: 중복된 이름`);

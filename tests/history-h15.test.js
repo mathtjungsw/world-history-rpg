@@ -17,6 +17,7 @@ const ids = list => list.map(item=>item.id);
 
 // 사건 이름·시기만 같아도 엉뚱한 전투가 섞일 수 있다. 대표 장면 하나 이상을 인물별로 대조한다.
 const cases = {
+  chaeroneia338:[-338,{philip:'chaeroneia',alexander:'chaeroneia'}],
   zama:[-202,{hannibal:'zama',scipio:'zama'}],
   jiangxia208:[208,{ganning:'boxes',zhouyu:'jiangxia',lvmeng:'ep143x0'}],
   chibi:[208,{ganning:'wulin',caocao:'chibi',liubei:'redCliff',zhouyu:'chibi',lvmeng:'ep143x1',zhugeliang:'redCliffWind'}],
@@ -75,7 +76,7 @@ test('H11 · 모든 인물 관계의 관련 장면은 그 열전의 본편에서
   t.diagnostic(chronicles.length+'편 · 인물 관계 '+links+'건 · 재현과 ID가 겹치는 본편 이야기 '+shared+'건');
 });
 
-test('H15 · 27개 사건의 인물·근거·연대를 확인하고 지정된 본편 장면과 그 배경만 연결한다', t=>{
+test('H15 · 28개 사건의 인물·근거·연대를 확인하고 지정된 본편 장면과 그 배경만 연결한다', t=>{
   assert.deepEqual(ids(viewpoints),Object.keys(cases));
   const linked=new Map();
   let people=0, intros=0;

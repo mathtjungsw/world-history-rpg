@@ -1,3 +1,4 @@
+import { sources as ph } from '../history/philip-sources.js';
 import { sources as dr } from '../history/deruyter-sources.js';
 import { sources as gs } from '../history/goseonji-sources.js';
 import { sources as masa } from '../history/masayuki-sources.js';
@@ -36,6 +37,42 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'philip/bardylis': [{
+    turn:2,title:'방진 옆에 나타난 기병',source:ph.bard,
+    detail:'적 보병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['infantry-1','infantry-2']}],
+    talk:[
+      reading('해설',ph.bard,'필리포스는 기병을 돌려 일리리아군의 측면과 뒤를 치게 했다.'),
+      line('philip','저 모서리의 방패가 돌았다. 긴 창을 저리로!'),
+    ],
+  }],
+  'philip/rocks': [{
+    turn:2,title:'산등성이 위의 돌',source:ph.rocks,
+    detail:'적 궁병 두 부대가 전진해요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'order',units:['archer-1','archer-2'],ai:'advance'}],
+    talk:[
+      reading('해설',ph.rocks,'폴리아이노스가 전하는 매복 이야기에서는 산 위에 숨은 병사들이 큰 돌을 굴렸다.'),
+      line('philip','산 위에 사람이 있다! 저 돌이 지나간 자리로 건너라!'),
+    ],
+  }],
+  'philip/crocus': [{
+    turn:2,title:'해안을 달리는 말발굽',source:ph.crocus,
+    detail:'적 창병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['spear-1','spear-2']}],
+    talk:[
+      reading('해설',ph.crocus,'디오도로스는 기병의 수와 기량에서 필리포스 쪽이 앞섰다고 적었다.'),
+      line('philip','저 먼지다! 우리 말들이 닿기 전에 놈들의 창끝을 붙잡아라!'),
+    ],
+  }],
+  'philip/chaeroneia': [{
+    turn:2,title:'등지지 않고 물러서는 방패',source:ph.feint,
+    detail:'적 보병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['infantry-1','infantry-2']}],
+    talk:[
+      reading('해설',ph.feint,'폴리아이노스에 따르면 필리포스는 아테네군을 끌어낸 뒤 대열을 돌려 역습했다.'),
+      line('philip','우릴 따라 달려온 앞줄이 지쳤다. 이제 돌아서서 밀어라!'),
+    ],
+  }],
   'deruyter/plymouth': [{
     turn:2,title:'호위대를 비켜 가는 돛',source:dr.plymouth,
     detail:'적 프리깃 두 척이 전진해요. 시점과 효과는 게임 설정이에요.',

@@ -232,6 +232,7 @@ import { steps as koxingaSteps } from './scenario-koxinga.js';
 import { steps as aurelianSteps } from './scenario-aurelian.js';
 import { steps as goseonjiSteps } from './scenario-goseonji.js';
 import { steps as deruyterSteps } from './scenario-deruyter.js';
+import { steps as philipSteps } from './scenario-philip.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1977,6 +1978,18 @@ export const chronicles = [
     note: '미힐은 상선을 호위할 때면 맨 뒤의 돛부터 찾았다. 공화국이 그에게 맡긴 뱃길이 세 대륙으로 뻗을 때, 그 깃발은 누구를 지켜 주었을까.',
     saveKey: 'yeoljeon-deruyter',
     steps: deruyterSteps,
+  },
+  {
+    id: 'philip', name: '필리포스 2세',
+    years: '기원전 382~336년', life: [-382,-336],
+    home: { name: '펠라', lon: 22.5, lat: 40.8 },
+    era: '마케도니아 왕국',
+    place: '마케도니아와 그리스에서 흑해로 가는 길까지',
+    about: '마케도니아의 긴 창 · 형의 방패를 물려받아 아들에게 한쪽 날개를 맡긴 왕',
+    side: 'macedon',
+    note: '소년은 손가락 사이로 방패와 방패가 맞닿은 곳을 보았다. 왕이 되고 나서도 줄곧 그 틈이 마음에 걸렸다. 부자의 창이 한쪽을 향할 날은 얼마나 될까.',
+    saveKey: 'yeoljeon-philip',
+    steps: philipSteps,
   },
 ];
 

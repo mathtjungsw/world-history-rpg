@@ -82,6 +82,7 @@ test('한반도 수군, 육상전, 다른 문화권의 수상전을 구별한다
   assert.equal(track('goseonji','talas'),'oasis');
   assert.equal(track('goseonji','tong'),'han');
   assert.equal(track('deruyter','texel'),'march');
+  assert.equal(track('philip','chaeroneia'),'march');
   assert.equal(track('caocao','chibi'), 'han');
   assert.equal(track('tranhungdao','bachDang'), 'monsoon');
   assert.equal(track('nelson','turksIsland'), 'march');

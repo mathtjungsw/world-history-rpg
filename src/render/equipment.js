@@ -14,7 +14,7 @@ const campaigns = {
   jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
   charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
-  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', bayard:'frontier', cheok:'frontier', ganning:'frontier', masayuki:'frontier', xenophon:'frontier', bayezidY:'frontier', koxinga:'frontier', aurelian:'frontier', goseonji:'frontier', deruyter:'frontier', suleiman:'frontier', belisarius:'frontier',
+  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', bayard:'frontier', cheok:'frontier', ganning:'frontier', masayuki:'frontier', philip:'frontier', xenophon:'frontier', bayezidY:'frontier', koxinga:'frontier', aurelian:'frontier', goseonji:'frontier', deruyter:'frontier', suleiman:'frontier', belisarius:'frontier',
   hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
   scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
@@ -242,6 +242,10 @@ function arm(book,step,u,group,own,hero) {
     if(type==='cavalry' && /창기병/.test(u.name))return 'lance';
   }
   if(book==='deruyter' && type==='spear')return 'pike';
+  if(book==='philip'){
+    if(own && type==='spear')return 'pike';
+    if(['infantry','spear','cavalry'].includes(type))return 'spear';
+  }
   if(book==='goseonji'){
     if(type==='cavalry')return 'lance';
     if(type==='infantry')return 'sword';
@@ -375,6 +379,10 @@ export function equipment(campaign,step,u,own){
     campaign==='saladin' && !own && u.officer==='richard' ||
     campaign==='wanggeon' && u.officer==='gyeonhwon' ||
     campaign==='alexander' && u.officer==='seleukos' ||
+    step==='chaeroneia' && own && (
+      campaign==='alexander' && u.officer==='philip' ||
+      campaign==='philip' && u.officer==='alexander'
+    ) ||
     campaign==='seleukos' && !own && u.officer==='chandragupta' ||
     campaign==='caesar' && !own && u.officer==='vercingetorix' ||
     campaign==='caocao' && ['liubei','guanyu'].includes(u.officer) ||
@@ -408,6 +416,8 @@ export function equipment(campaign,step,u,own){
     book==='bayezidY' && weapon==='lance' ? (u.officer==='stefanL'?'세르비아 갑옷 기병의 창':'기병의 긴 창') :
     book==='xenophon' && (own || u.side==='greek') && weapon==='spear' ? '중장보병의 창과 둥근 방패' :
     book==='xenophon' && weapon==='javelin' ? '경장병의 투창' :
+    book==='philip' && weapon==='pike' ? '마케도니아의 장창 사리사' :
+    book==='philip' && u.side==='greek' && weapon==='spear' ? '그리스군의 창' :
     book==='masayuki' && u.officer===book && !u.afloat ? '마사유키의 지휘 부채' :
     book==='ganning' && u.officer===book && !u.afloat ? '감녕의 활' :
     book==='cheok' && u.officer===book ? '척준경의 검과 방패' :

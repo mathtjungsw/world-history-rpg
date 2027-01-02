@@ -91,6 +91,7 @@ const foeDress = {
     mamluk:['baibars','mail','wrap'],timur:['timur','scale','cone']},
   xenophon:{greek:['alexander','bronze','crest'],sparta:['leonidas','bronze','crest'],persia:['cyrus','scale','wrap'],
     armenia:['cyrus','quilt','cap'],tribe:['cyrus','leather','cap']},
+  philip:{greek:['alexander','bronze','crest'],steppe:['cyrus','leather','cap'],tribe:['cyrus','leather','cap']},
   bayard:{
     tercio:['charles5','plate','brim'],kaiser:['charles5','cloth','cap'],
     swiss:['charles5','cloth','brim'],england:['jeanne','plate','visor'],
@@ -167,6 +168,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='qijiguang' ? (side==='mongol'?'genghis':'qijiguang') :
     book==='liuyu' ? ({tuoba:'tuobatao',yan:'murongke'}[side]??'liuyu') :
     book==='deruyter' ? 'deruyter' :
+    book==='philip' ? 'philip' :
     book==='goseonji' ? 'goseonji' :
     book==='aurelian' ? (side==='palmyra'?'shapur':'aurelian') :
     book==='shapur' ? (side==='rome'?'trajan':'shapur') :
