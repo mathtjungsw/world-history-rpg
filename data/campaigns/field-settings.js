@@ -1,6 +1,15 @@
 // 본편의 기본 편성에 적용할 고정 수치만 기록한다.
 // [기본 병력 %, 레벨 증감, 첫 적 부대의 별도 병력 %]. 생략한 값은 field-strength.js 참조.
 export const fieldSettings = {
+  'lythuongkiet/tuMao': [98, 1],
+  'lythuongkiet/south': [196, 1],
+  'lythuongkiet/lian': [90, 1],
+  'lythuongkiet/kunlun': [90, 1],
+  'lythuongkiet/yong': [131, 1],
+  'lythuongkiet/nhu': [81, 5],
+  'lythuongkiet/night': [114, 1],
+  'lythuongkiet/dien': [89, 5],
+  'lythuongkiet/champa': [85, 7],
   'philip/argaeus': [115, 1],
   'philip/paeonia': [98, 1],
   'philip/bardylis': [123, 1],

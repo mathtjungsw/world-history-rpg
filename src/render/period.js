@@ -92,6 +92,7 @@ const foeDress = {
   xenophon:{greek:['alexander','bronze','crest'],sparta:['leonidas','bronze','crest'],persia:['cyrus','scale','wrap'],
     armenia:['cyrus','quilt','cap'],tribe:['cyrus','leather','cap']},
   philip:{greek:['alexander','bronze','crest'],steppe:['cyrus','leather','cap'],tribe:['cyrus','leather','cap']},
+  lythuongkiet:{dasong:['yuefei','scale','brim'],cham:['jayavarman','cloth','wrap'],bandit:['lythuongkiet','quilt','band']},
   bayard:{
     tercio:['charles5','plate','brim'],kaiser:['charles5','cloth','cap'],
     swiss:['charles5','cloth','brim'],england:['jeanne','plate','visor'],
@@ -169,6 +170,7 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     book==='liuyu' ? ({tuoba:'tuobatao',yan:'murongke'}[side]??'liuyu') :
     book==='deruyter' ? 'deruyter' :
     book==='philip' ? 'philip' :
+    book==='lythuongkiet' ? 'lythuongkiet' :
     book==='goseonji' ? 'goseonji' :
     book==='aurelian' ? (side==='palmyra'?'shapur':'aurelian') :
     book==='shapur' ? (side==='rome'?'trajan':'shapur') :
@@ -323,6 +325,11 @@ export function clothing(book,side,r,ally,general,kit=equipment(book,'',{type:r.
     if(r.type==='horsearcher' && !general){dress='leather';hat='cap';}
     if(['musket','cannon'].includes(r.type)){dress='cloth';hat='wrap';}
     if(weapon==='stone'){dress='cloth';hat='band';}
+  }
+  if(book==='lythuongkiet'){
+    if(ally && !general){dress='quilt';hat='cap';}
+    if(weapon==='cross'){dress='quilt';hat='brim';}
+    if(r.type==='healer'){dress='cloth';hat='cap';}
   }
   if(book==='tranhungdao'){
     if(!ally && r.type==='horsearcher'){dress='scale';hat='cone';}

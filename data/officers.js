@@ -12591,6 +12591,28 @@ export const officers = {
   passPH: { name: '연합군 대장', type: 'infantry', troops: 1140, attack: 92, defense: 90, intellect: 90, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
   stratPH: { name: '스트라토클레스', type: 'infantry', troops: 1160, attack: 96, defense: 92, intellect: 86, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
 
+  // 리트엉끼엣 · 참파와 북송, 지엔쩌우
+  lythuongkiet: { name: '리트엉끼엣', type: 'infantry', troops: 1180, attack: 94, defense: 97, intellect: 102, tactics: { confuse: 2, heal: 1 }, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  poleLT: { name: '장대잡이 럼', type: 'spear', troops: 1100, attack: 89, defense: 91, intellect: 77, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  bowLT: { name: '궁병장 마이', type: 'archer', troops: 1020, attack: 92, defense: 80, intellect: 88, tactics: {}, growth: { troops: 45, attack: 4, defense: 2, intellect: 1 } },
+  guardLT: { name: '방패장 빈', type: 'infantry', troops: 1110, attack: 86, defense: 95, intellect: 82, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  horseLT: { name: '전령 선', type: 'cavalry', troops: 1070, attack: 94, defense: 85, intellect: 79, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  medicLT: { name: '의원 란', type: 'healer', troops: 920, attack: 66, defense: 76, intellect: 99, tactics: { heal: 3 }, growth: { troops: 50, attack: 2, defense: 2, intellect: 3 } },
+  scoutLT: { name: '산길잡이 푹', type: 'mountain', troops: 1040, attack: 90, defense: 86, intellect: 81, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
+  boLT: { name: '보비다라', type: 'spear', troops: 1150, attack: 93, defense: 91, intellect: 86, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  coastLT: { name: '참파 해안 수장', type: 'infantry', troops: 1120, attack: 92, defense: 90, intellect: 84, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  lianLT: { name: '염주 수비장', type: 'infantry', troops: 1140, attack: 93, defense: 90, intellect: 87, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  zhangLT: { name: '장수절', type: 'cavalry', troops: 1130, attack: 95, defense: 87, intellect: 81, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  suLT: { name: '소함', type: 'infantry', troops: 1150, attack: 90, defense: 97, intellect: 95, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  guoLT: { name: '곽규', type: 'cavalry', troops: 1180, attack: 97, defense: 89, intellect: 94, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
+  zhaoLT: { name: '조설', type: 'spear', troops: 1160, attack: 94, defense: 91, intellect: 91, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  giacLT: { name: '리작', type: 'infantry', troops: 1110, attack: 91, defense: 89, intellect: 84, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  cheLT: { name: '체마나', type: 'spear', troops: 1180, attack: 96, defense: 91, intellect: 91, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  fordLT: { name: '나루지기 뚜', type: 'infantry', troops: 1090, attack: 89, defense: 94, intellect: 83, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+  bankLT: { name: '강둑 궁장 응아', type: 'archer', troops: 1030, attack: 91, defense: 82, intellect: 89, tactics: {}, growth: { troops: 45, attack: 4, defense: 2, intellect: 1 } },
+  hillLT: { name: '고개지기 민', type: 'mountain', troops: 1060, attack: 92, defense: 86, intellect: 82, tactics: {}, growth: { troops: 50, attack: 3, defense: 3, intellect: 1 } },
+  southLT: { name: '남부 창장 탄', type: 'spear', troops: 1110, attack: 91, defense: 94, intellect: 79, tactics: {}, growth: { troops: 55, attack: 3, defense: 3, intellect: 1 } },
+
   // 고선지. 이사업과 지야드는 앞선 열전의 인물 자료를 공유한다.
   goseonji: { name: '고선지', type: 'cavalry', troops: 1230, attack: 104, defense: 90, intellect: 95, tactics: {}, growth: { troops: 50, attack: 4, defense: 2, intellect: 1 } },
   fengGS: { name: '봉상청', type: 'strategist', troops: 1060, attack: 80, defense: 86, intellect: 104, tactics: { heal: 3 }, growth: { troops: 45, attack: 2, defense: 2, intellect: 4 } },
