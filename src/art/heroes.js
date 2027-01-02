@@ -6617,3 +6617,35 @@ HEROES.deruyter = {
   },
   flag:{ink:INK.republicDR,edge:INK.cream,mark:['....###....','....#.#....','....###....','.....#.....','..#######..','.....#.....','.#...#...#.','###..#..###','..#..#..#..','...#####...','.....#.....']},
 };
+
+// 필리포스 2세의 투구 술과 방패 무늬는 전장에서 왕을 알아보기 위한 각색이다.
+function philipBust(p,team) {
+  const {bronze,cream,leather}=INK;
+  p.paint(curve([[45,42],[21,39],[9,62],[0,84],[41,69],[65,56]]),team);
+  p.paint(curve([[21,74],[27,46],[45,40],[66,47],[69,73]]),bronze);
+  p.paint(limb(28,47,3,57,70,3),leather).paint(ellipse(55,49,4,4),cream);
+  face(p);
+  beard(p,[[30,30],[44,40],[55,41],[66,39],[60,53],[48,59],[34,52]],leather);
+  p.paint(curve([[4,39],[7,17],[26,1],[52,0],[67,9],[68,16],[42,10],[17,26]]),team,{detail:plumeLine});
+  p.paint(curve([[19,27],[23,15],[41,6],[62,11],[71,23],[45,20]]),bronze);
+  p.paint(limb(20,26,2,69,22,2),cream);
+  p.paint(shape([[22,25],[35,24],[31,33],[39,45],[24,42]]),bronze);
+}
+HEROES.philip = {
+  bust:philipBust,
+  flag:{ink:INK.rome,edge:INK.cream,mark:['.....#.....','..#..#..#..','...#.#.#...','....###....','..#######..','###########','..#######..','....###....','...#.#.#...','..#..#..#..','.....#.....']},
+  draw(p,team) {
+    legs(p);
+    philipBust(p,team);
+    arm(p,team,[56,48],[72,55]);
+    p.paint(limb(62,86,1.9,84,15,1.8),INK.leather);
+    p.paint(shape([[81,16],[81,9],[90,0],[88,14],[84,19]]),INK.steel);
+    p.paint(ellipse(72,55,4,4),INK.tan);
+    p.paint(ellipse(26,57,19,21),INK.bronze).paint(ellipse(26,57,16,18),team);
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6;
+      p.paint(limb(26,57,1.9,26+13*Math.cos(a),57+15*Math.sin(a),.6),INK.bronze,{edge:false});
+    }
+    p.paint(ellipse(26,57,5,5),INK.cream);
+  },
+};

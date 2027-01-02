@@ -187,3 +187,15 @@ test('H16 · 편집한 비교 사례는 같은 해의 서로 다른 지역에서
   }
   t.diagnostic('편집 사례 '+keys.size+'쌍');
 });
+
+test('H16 · 필리포스와 아들은 같은 지역에 있으며 시점이 불명확한 공성전은 연도 비교에서 빠진다',()=>{
+  const king=profile('philip'), prince=profile('alexander');
+  assert.equal(king.region.id,prince.region.id);
+  assert.ok(!peers(profiles,king).includes(prince));
+  assert.ok(peers(profiles,king,{allRegions:true}).includes(prince));
+  assert.ok(sharedYears(king,prince).includes(-338));
+  for(const p of [king,prince]){
+    assert.ok(p.activity.some(e=>e.step.id==='chaeroneia' && e.year===-338));
+  }
+  assert.ok(!king.activity.some(e=>['pharcadon','carae'].includes(e.step.id)));
+});

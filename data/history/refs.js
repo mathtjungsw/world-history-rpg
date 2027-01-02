@@ -23,6 +23,14 @@ import { thirdReferences } from './group3.js';
 import { secondReferences } from './group2.js';
 // 각 열전 문서에서 가져온 입문 자료. 개별 사건의 사료가 있으면 그쪽을 우선한다.
 export const references = {
+  "philip": [
+    "브리태니커 〈필리포스 2세〉",
+    "https://www.britannica.com/biography/Philip-II-king-of-Macedonia",
+    "플루타르코스 《알렉산드로스전》 3~10장",
+    "https://classics.mit.edu/Plutarch/alexandr.html",
+    "영문 위키백과 〈필리포스 2세의 마케도니아 확장〉",
+    "https://en.wikipedia.org/wiki/Expansion_of_Macedonia_under_Philip_II"
+  ],
   "deruyter": [
     "네덜란드 역사 정전 〈미힐 더 라위터르〉",
     "https://www.canonvannederland.nl/en/michielderuyter",

@@ -9,6 +9,17 @@ const barbaryGates = {version:1,walls:[42,43,44,45,47,48,49,50,52,53,54,55],
   passages:[{name:'서문',cells:[[4,3]]},{name:'동문',cells:[[9,3]]}]};
 
 export const sieges = {
+  'philip/amphipolis': {version:1,walls:[9,23,37,65,79,93,121,135,149],passages:[{name:'충차가 낸 틈',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
+  'philip/pydna': {version:1,walls:[37,65,79,93,121,135,149],passages:[{name:'북문',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
+  'philip/potidaea': {version:1,walls:[37,51,79,107,121],passages:[{name:'북문',cells:[[9,4]]},{name:'남문',cells:[[9,6]]}]},
+  'philip/methone': {version:1,walls:[9,23,37,65,79,93,121,135,149],passages:[{name:'사다리',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
+  'philip/pagasae': {version:1,walls:[37,65,79,93,121,135,149],passages:[{name:'북문',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
+  'philip/heraion': {version:1,walls:[37,65,79,93,121,135,149],passages:[{name:'북문',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
+  'philip/zereia': {version:1,walls:[9,23,37,65,79,93,121,135,149],passages:[{name:'북문',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
+  'philip/olynthus': {version:1,walls:[9,23,37,65,79,93,121,135,149],passages:[{name:'북문',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
+  'philip/pharcadon': {version:1,walls:[9,23,37,65,79,93,121,135,149],passages:[{name:'사다리',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
+  'philip/perinthus': {version:1,walls:[37,65,79,93,121,135,149],passages:[{name:'무너진 틈',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
+  'philip/byzantium': {version:1,walls:[37,51,79,107,121],passages:[{name:'북문',cells:[[9,4]]},{name:'남문',cells:[[9,6]]}]},
   'doriaC5/castelletto': barbaryGates,
   'doriaC5/ladder': barbaryGates,
   'doriaC5/breach': barbaryGates,

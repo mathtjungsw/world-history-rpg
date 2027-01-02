@@ -1,3 +1,4 @@
+import { sources as philip } from './philip-sources.js';
 import { entry as charles } from './group37-charles5.js';
 import { sources as seaSources } from './hayreddin-sources.js';
 import { sources as cordoba } from './cordoba-sources.js';
@@ -63,6 +64,24 @@ export const westViews = [
       },
     ],
     note:'같은 요새를 서로 다른 쪽에서 시작한다. 전역과 두 사람의 역할은 확인되지만 방어와 최종 함락의 정확한 날짜는 확정하지 않았다.'
+  },
+  {
+    id:'chaeroneia338', title:'카이로네이아 전투', date:'기원전 338년',
+    question:'서로의 목소리가 닿지 않는 두 날개에서 아버지와 아들은 무엇을 보고 움직였을까?',
+    context:'보이오티아에서 아테네와 테베의 연합군이 마케도니아군을 막아섰다. 필리포스는 노련한 장수들을 아들에게 붙이고 다른 한쪽을 직접 이끌었다.',
+    people:[
+      {
+        book:'philip', scenes:['chaeroneia','wings'], role:'마케도니아 왕과 총지휘관',
+        text:'필리포스는 한쪽에서 물러나는 동작으로 아테네군을 끌어냈다고 전한다. 흔들리지 않고 뒷걸음질을 치려면 뒤에 선 병사까지 같은 순간에 발을 떼야 했다.',
+        source:philip.feint
+      },
+      {
+        book:'alexander', scenes:['chaeroneia','sacred-band'], role:'한쪽 날개를 맡은 왕자',
+        text:'디오도로스는 아버지 앞에서 실력을 보이고 싶던 왕자가 동료들과 함께 적의 전열에 처음으로 틈을 냈다고 적었다. 알렉산드로스 편에서는 신성대를 상대하는 왕자의 자리에서 싸운다.',
+        source:philip.wings
+      }
+    ],
+    note:'디오도로스는 부자가 양쪽을 맡았다고 전한다. 왕의 후퇴를 적은 폴리아이노스는 훨씬 뒤의 저자다. 두 사람의 좌우 위치와 정확한 공격 순서는 재구성에 따라 달라진다.'
   },
   {
     id:'zama', title:'자마 전투', date:'기원전 202년',

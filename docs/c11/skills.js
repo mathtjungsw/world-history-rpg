@@ -2560,6 +2560,27 @@ export const skills={
    ]
   ]
  },
+ "philip": {
+  "effect": "rush",
+  "name": "사리사 돌파",
+  "line": "뒤의 창을 앞줄의 어깨 너머로! 한 발 더!",
+  "rule": "육상 인접 적 공격 · 바로 뒤 적에 50% 피해",
+  "ms": 720,
+  "impact": 0.58,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    1585
+   ],
+   [
+    1,
+    0,
+    792
+   ]
+  ]
+ },
  "frederick": {
   "effect": "formation",
   "name": "사선대형",

@@ -134,7 +134,7 @@ test('성: 열전의 땅에 맞는 방식으로 짓는다', () => {
     .map(({ battle }) => battle.build ?? ''))].sort();
   const used = Object.fromEntries(chronicles.map(({ id, steps }) => [id, styles(steps)]));
   const replay = id => styles(chronicles.find(b=>b.id===id).exercises ?? []);
-  const { hannibal, scipio, alexander, caesar, vercingetorix, napoleon, genghis, saladin, jeanne, washington, wellington, richard, bolivar, suleiman, belisarius, timur, babur, nelson, thutmose, lakshmibai, cyrus, chandragupta, charlemagne, sundiata, pachacuti, ashurbanipal, jayavarman, shapur, suvorov, huoqubing, qijiguang, liuyu, guoziyi, liyuanhao, aguda, yangsu, xiuge, surena, abumuslim, krishnadevaraya, itzcoatl, charles5, baibars, gustav, sobieski, bayinnaung, ismail, shershah, tuobatao, licunxu, rajendra, theodoric, clovis, yusuf, abdrahman, suppiluliuma, samudragupta, ezana, henriIV, seleukos, kultegin, trinring, murongke, ghorid, sonniali, svyatoslav, charlesbold, jagiello, askia, jaume, davit, alooma, kaloyan, afonso, ranjit, bela, dusan, ahmadshah, ottokar, eupator, mumin, yaqub, cordobaAD, bayard, guiscard, williamI, shivaji, basilII, subutai, vladIII, pyrrhus, mehmedII, frederick, nader, edwardI, zizka, marius, staufen, pompey, alfred, bruce, tupacInca, tecumseh, weiqing, alpArslan, ramesses, piye, ahmoseI, samori, nzinga, hunyadi, savoyE, jebe, batu, jalal, ghazniM, bajirao, tipu, uzunAq, quangTrung, alaung, gimchunchu, hamilcar, akbar, banchao, garibaldi, leloi, peterI, charlesXII, xenophon, bayezidY, koxinga, aurelian, goseonji, ...others } = used;
+  const { hannibal, scipio, alexander, caesar, vercingetorix, napoleon, genghis, saladin, jeanne, washington, wellington, richard, bolivar, suleiman, belisarius, timur, babur, nelson, thutmose, lakshmibai, cyrus, chandragupta, charlemagne, sundiata, pachacuti, ashurbanipal, jayavarman, shapur, suvorov, huoqubing, qijiguang, liuyu, guoziyi, liyuanhao, aguda, yangsu, xiuge, surena, abumuslim, krishnadevaraya, itzcoatl, charles5, baibars, gustav, sobieski, bayinnaung, ismail, shershah, tuobatao, licunxu, rajendra, theodoric, clovis, yusuf, abdrahman, suppiluliuma, samudragupta, ezana, henriIV, seleukos, kultegin, trinring, murongke, ghorid, sonniali, svyatoslav, charlesbold, jagiello, askia, jaume, davit, alooma, kaloyan, afonso, ranjit, bela, dusan, ahmadshah, ottokar, eupator, mumin, yaqub, cordobaAD, bayard, guiscard, williamI, shivaji, basilII, subutai, vladIII, pyrrhus, mehmedII, frederick, nader, edwardI, zizka, marius, staufen, pompey, alfred, bruce, tupacInca, tecumseh, weiqing, alpArslan, ramesses, piye, ahmoseI, samori, nzinga, hunyadi, savoyE, jebe, batu, jalal, ghazniM, bajirao, tipu, uzunAq, quangTrung, alaung, gimchunchu, hamilcar, akbar, banchao, garibaldi, leloi, peterI, charlesXII, xenophon, bayezidY, koxinga, aurelian, goseonji, philip, ...others } = used;
   assert.deepEqual(akbar, ['indic']);
   assert.deepEqual(banchao, ['stockade']);
   assert.deepEqual(gimchunchu, ['', 'stockade']);
@@ -191,6 +191,7 @@ test('성: 열전의 땅에 맞는 방식으로 짓는다', () => {
   assert.deepEqual(yaqub, ['islam']);
   assert.deepEqual(cordobaAD, ['islam', 'west']);
   assert.deepEqual(xenophon, ['classic', 'stockade', 'timber']);
+  assert.deepEqual(philip, ['classic']);
   assert.deepEqual(bayezidY, ['islam', 'west']);
   assert.deepEqual(koxinga, ['classic', 'west']);
   assert.deepEqual(aurelian, ['classic']);

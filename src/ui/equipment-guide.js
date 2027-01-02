@@ -243,6 +243,10 @@ function caption({campaign,chapter,sea},group,weapons){
     if(chapter==='nicopolis')return '언덕을 넘어온 기사들과 술탄의 예비대가 만나는 전장이에요. 양쪽 기병의 긴 창과 궁수들의 활을 살펴보세요.';
     return '바예지드는 사슬갑옷에 긴 창을 갖춘 기마 지휘관으로 그렸어요. 터번 장식과 붉은 깃은 게임용 각색이에요.';
   }
+  if(campaign==='philip'){
+    if(chapter==='chaeroneia')return '우익의 필리포스는 사리사를, 왼쪽을 맡은 알렉산드로스는 기병의 창을 들어요. 양쪽의 정확한 위치와 장비는 재구성했어요.';
+    return '마케도니아 보병이 대열을 맞춰 내민 긴 창을 사리사라고 불러요. 왕이 모든 싸움에서 직접 들었는지는 알 수 없어요. 정찰용 궁기병은 편성을 위한 각색이에요.';
+  }
   if(campaign==='xenophon'){
     if(chapter==='cunaxa')return '왕자 곁으로 말을 달려간 동행인이었어요. 이 장에서도 성장과 장비는 뒤에 지휘할 그리스 중장보병을 기준으로 삼았어요.';
     if(['chase','ravine','arrows'].includes(chapter))return '그리스군은 처음 추격을 받은 뒤 로도스 투석병과 기병을 따로 꾸렸어요. 납탄과 화살의 사거리 차이는 이야기로, 원거리 공격은 궁병으로 표현했어요.';
