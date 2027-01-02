@@ -15,6 +15,12 @@
 | 1 | 218~227편 | 218·219·220·221·222·223·224·225·226·227 | 10/10 | 검토 완료 | [고증·난이도·저장 검토 결과](docs/review-218-227.md) |
 | 2 | 228~237편 | 228·229·230·231·232·233·234·235 | 8/10 | 진행 중 | [크세노폰](docs/xenophon.md) · [바예지드 1세](docs/bayezidY.md) · [정성공](docs/koxinga.md) · [아우렐리아누스](docs/aurelian.md) · [고선지](docs/goseonji.md) · [미힐 더 라위터르](docs/deruyter.md) · [필리포스 2세](docs/philip.md) · [리트엉끼엣](docs/lythuongkiet.md) |
 
+## 역사소설형 열전 · Claude 인계 준비 · 2027-01-02
+
+- [사용자 요청](IMPROVEMENTS.md)에 따라 시범 개발과 검증을 마칠 때 [공통 제작 지침](docs/novel-authoring.md)을 실제 완성본으로 확정한다. 지금은 초안이다. [Claude](CLAUDE.md)와 [Codex](AGENTS.md)의 시작 지침, [열전 제작 안내](docs/authoring.md)에 연결했다.
+- 새 문서 링크 20개와 기존판의 장면 순서·선택별 응답·출처 표식을 대조했다. `node --test tests/history-group9.test.js` 10건 통과. 이번 변경은 문서뿐이며 소설판 구현, 삽화·지도 제작과 게임 배포는 진행하지 않았다. 174편 개편은 신규 집계에 포함하지 않는다.
+- 이후 아흐모세 1세 편을 개발하면서 구판과의 차이, 사용자 의견, 채택한 문장과 그림의 근거, 저장 호환 검사 결과를 남긴다. 마무리할 때 다음 제작자가 실제 예시로 검수 과정을 재현할 수 있는지 확인한다.
+
 ## 235편 리트엉끼엣 · 대월의 방패 · 2027-01-02
 
 - [조사와 전장별 판단](docs/lythuongkiet.md) · [진행 순서](data/scenario-lythuongkiet.js) · [대화](data/stories/lythuongkiet.js) · [전투](data/battles/lythuongkiet.js) · [탐구와 완독](data/history/group-lythuongkiet.js). 리 왕조 첫 주인공이다. 이야기 22장, 선택 6곳, 본편 9전, 탐구 31개, 인물 관계 9건, 배경 11장과 초상 28점이다. 보관 임무 재사용은 없다.
