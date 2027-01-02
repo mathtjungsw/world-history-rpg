@@ -22,6 +22,7 @@ export const scores = {
 // 지도에서 연고지가 들어간 사각형과 실제 활동 무대가 다른 인물은 따로 지정한다.
 // 특히 몽골·발해·대월은 지도에서 모두 '중국과 이웃'에 들어갈 수 있다.
 const campaigns = {
+  lythuongkiet:'monsoon',
   philip:'march',
   deruyter:'march',
   goseonji:'steppe',

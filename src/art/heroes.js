@@ -6649,3 +6649,34 @@ HEROES.philip = {
     p.paint(ellipse(26,57,5,5),INK.cream);
   },
 };
+
+// 강물과 세 매듭은 대월 리 왕조 편의 이야기에서 따온 게임 표식이다.
+function riverGeneral(p,team) {
+  const {water,bronze,iron,rome}=INK;
+  p.paint(curve([[43,50],[25,39],[4,78],[31,73],[60,67]]),team);
+  p.paint(curve([[21,73],[29,43],[45,40],[68,49],[68,74]]),iron,{
+    detail:(x,y)=>Math.floor(y)%5===0||Math.floor(x+y*.2)%6===0?-1:.6,
+  });
+  p.paint(limb(28,46,3,59,69,3),water);
+  face(p);
+  p.paint(curve([[22,30],[29,9],[42,8],[47,1],[53,8],[69,10],[72,30]]),water);
+  p.paint(curve([[18,21],[34,25],[47,21],[58,25],[76,21],[64,30],[27,30]]),bronze);
+  p.paint(ellipse(47,23,3,4),rome);
+  p.paint(limb(24,26,1.3,17,47,1.4),rome);
+  for(const [x,y] of [[22,32],[20,38],[18,44]])p.paint(ellipse(x,y,2.4,2.4),rome,{tone:1});
+}
+HEROES.lythuongkiet = {
+  bust:riverGeneral,
+  flag:{ink:INK.water,edge:INK.cream,mark:['.....#.....','....###....','.....#.....','....###....','.....#.....','....###....','.....#.....','..##...##..','##..###..##','..##...##..','##..###..##']},
+  draw(p,team) {
+    legs(p);
+    riverGeneral(p,team);
+    arm(p,team,[56,49],[72,55]);
+    p.paint(limb(70,62,1.8,76,43,1.9),INK.leather);
+    p.paint(shape([[72,45],[84,13],[90,7],[89,19],[79,46]]),INK.silver);
+    p.paint(limb(68,42,1.7,82,46,1.7),INK.bronze);
+    p.paint(ellipse(72,55,4,4),INK.tan);
+    p.paint(ellipse(28,57,17,20),INK.bronze).paint(ellipse(28,57,14,17),team);
+    p.paint(curve([[15,56],[25,60],[30,51],[40,52],[31,55],[25,63]]),INK.cream);
+  },
+};

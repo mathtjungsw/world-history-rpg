@@ -14,7 +14,7 @@ const campaigns = {
   jayavarman:'frontier', shapur:'frontier', yuefei:'frontier',
   charlemagne:'frontier', zhuyuanzhang:'frontier', sundiata:'frontier', ashurbanipal:'frontier',
   timur:'frontier', tranhungdao:'frontier', babur:'frontier', hashiba:'frontier', nelson:'line',
-  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', bayard:'frontier', cheok:'frontier', ganning:'frontier', masayuki:'frontier', philip:'frontier', xenophon:'frontier', bayezidY:'frontier', koxinga:'frontier', aurelian:'frontier', goseonji:'frontier', deruyter:'frontier', suleiman:'frontier', belisarius:'frontier',
+  eulji:'frontier', ganggamchan:'frontier', yanggyu:'frontier', elcid:'frontier', hayreddinC5:'frontier', doriaC5:'frontier', cordobaAD:'frontier', bayard:'frontier', cheok:'frontier', ganning:'frontier', masayuki:'frontier', lythuongkiet:'frontier', philip:'frontier', xenophon:'frontier', bayezidY:'frontier', koxinga:'frontier', aurelian:'frontier', goseonji:'frontier', deruyter:'frontier', suleiman:'frontier', belisarius:'frontier',
   hanxin:'frontier', gwanggaeto:'frontier', gimyusin:'frontier', gyebaek:'frontier',
   scipio:'frontier', gyeonhwon:'frontier', vercingetorix:'frontier', guanyu:'frontier', zhugeliang:'frontier',
   nobunaga:'frontier', liubei:'frontier', richard:'frontier',
@@ -242,6 +242,11 @@ function arm(book,step,u,group,own,hero) {
     if(type==='cavalry' && /창기병/.test(u.name))return 'lance';
   }
   if(book==='deruyter' && type==='spear')return 'pike';
+  if(book==='lythuongkiet'){
+    if(officer===book)return 'sword';
+    if(step==='yong' && side==='dasong' && type==='archer')return 'cross';
+    if(type==='spear')return 'spear';
+  }
   if(book==='philip'){
     if(own && type==='spear')return 'pike';
     if(['infantry','spear','cavalry'].includes(type))return 'spear';
@@ -417,6 +422,8 @@ export function equipment(campaign,step,u,own){
     book==='xenophon' && (own || u.side==='greek') && weapon==='spear' ? '중장보병의 창과 둥근 방패' :
     book==='xenophon' && weapon==='javelin' ? '경장병의 투창' :
     book==='philip' && weapon==='pike' ? '마케도니아의 장창 사리사' :
+    book==='lythuongkiet' && u.officer===book ? '리트엉끼엣의 검과 방패' :
+    book==='lythuongkiet' && weapon==='cross' && u.side==='dasong' ? '옹주 수비대의 신비궁' :
     book==='philip' && u.side==='greek' && weapon==='spear' ? '그리스군의 창' :
     book==='masayuki' && u.officer===book && !u.afloat ? '마사유키의 지휘 부채' :
     book==='ganning' && u.officer===book && !u.afloat ? '감녕의 활' :

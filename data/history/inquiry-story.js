@@ -87,6 +87,7 @@ import { aurelianStoryInquiry } from './group-aurelian.js';
 import { goseonjiStoryInquiry } from './group-goseonji.js';
 import { deruyterStoryInquiry } from './group-deruyter.js';
 import { philipStoryInquiry } from './group-philip.js';
+import { lythuongkietStoryInquiry } from './group-lythuongkiet.js';
 import { yanggyuStoryInquiry } from './group-yanggyu.js';
 
 const sg = (volume, section) => ['삼국지 권'+volume+' '+section,'https://zh.wikisource.org/wiki/三國志/卷'+volume];
@@ -201,7 +202,7 @@ export const storyInquiries = {
   ...ahmadshahStoryInquiry,
   ...ottokarStoryInquiry,
   ...eupatorStoryInquiry,
-  ...yaqubStoryInquiry, ...yanggyuStoryInquiry, ...elcidStoryInquiry, ...hayreddinC5StoryInquiry, ...doriaC5StoryInquiry, ...cordobaADStoryInquiry, ...bayardStoryInquiry, ...cheokStoryInquiry, ...ganningStoryInquiry, ...masayukiStoryInquiry, ...xenophonStoryInquiry, ...bayezidYStoryInquiry, ...koxingaStoryInquiry, ...aurelianStoryInquiry, ...goseonjiStoryInquiry, ...deruyterStoryInquiry, ...philipStoryInquiry, ...muminStoryInquiry,
+  ...yaqubStoryInquiry, ...yanggyuStoryInquiry, ...elcidStoryInquiry, ...hayreddinC5StoryInquiry, ...doriaC5StoryInquiry, ...cordobaADStoryInquiry, ...bayardStoryInquiry, ...cheokStoryInquiry, ...ganningStoryInquiry, ...masayukiStoryInquiry, ...xenophonStoryInquiry, ...bayezidYStoryInquiry, ...koxingaStoryInquiry, ...aurelianStoryInquiry, ...goseonjiStoryInquiry, ...deruyterStoryInquiry, ...philipStoryInquiry, ...lythuongkietStoryInquiry, ...muminStoryInquiry,
   ...twentyFourthStories,
   ...twentyFifthStories,
   ...twentySixthStories,

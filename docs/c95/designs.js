@@ -88,6 +88,7 @@ aurelian crown short grey a8322d tan 주화에 나타난 방사관과 짧은 회
 goseonji helm short black 296791 tan 푸른 술을 단 투구와 짧은 검은 수염, 눈 덮인 고개 문장
 deruyter curl short brown bd581e fair 어깨까지 내린 곱슬머리와 짧은 턱수염, 금목걸이와 흰 옷깃
 philip helm full brown 8b3c67 tan 자줏빛 투구 술과 금빛 방패에 새긴 햇살
+lythuongkiet helm none black 286b79 tan 청록 투구의 물결과 세 매듭의 붉은 실
 frederick cocked none white 203d69 fair 검은 군모와 회백색 옆머리
 nader fur full black ac3831 bronze 붉은 모자와 검은 수염
 edwardI crown short brown 9e3541 fair 금관과 붉은 겉옷

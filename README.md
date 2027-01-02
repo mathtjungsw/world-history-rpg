@@ -1,5 +1,7 @@
 # 세계사 열전
 
+**235편 리트엉끼엣 · 대월의 방패** · [이야기 22장과 전투 9곳](docs/lythuongkiet.md) · [붉은 매듭](docs/lythuongkiet/choices.png) · [옹주 전황](docs/lythuongkiet/report.png) · [여월강의 달](docs/lythuongkiet/poem.png)
+
 **234편 필리포스 2세 · 마케도니아의 긴 창** · [이야기 36장과 전투 27곳](docs/philip.md) · [테베의 소년](docs/philip/choices.png) · [부자가 이끈 두 날개](docs/philip/views.png) · [완독 해설](docs/philip/review.png)
 
 **233편 미힐 더 라위터르 · 북해의 방패** · [이야기 30장과 전투 32곳](docs/deruyter.md) · [밧줄 꼬는 바퀴](docs/deruyter/choices.png) · [호위대를 비켜 가는 돛](docs/deruyter/report.png) · [메드웨이 기습](docs/deruyter/medway.png)
@@ -343,6 +345,7 @@
 | 232 | [고선지](docs/goseonji.md) | 8 | 달해부 → 연운보 → 갈사국 → 석국 → 돌기시 → 탈라스 → 섬주 → 동관 |
 | 233 | [미힐 더 라위터르](docs/deruyter.md) | 32 | 베르헌옵좀 → 플리머스 → 퓐섬 → 황금해안 → 메드웨이 → 솔베이 → 텍셀 → 아우구스타 |
 | 234 | [필리포스 2세](docs/philip.md) | 27 | 메토네 귀로 → 바르딜리스 → 크로코스 → 올린토스 → 페린토스 → 스키타이 → 카이로네이아 |
+| 235 | [리트엉끼엣](docs/lythuongkiet.md) | 9 | 뚜마오강 → 염주 → 곤륜관 → 옹주 → 여월강 → 지엔쩌우 → 참파 |
 
 ## 제72편 도쿠가와 이에야스
 

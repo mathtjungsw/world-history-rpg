@@ -62,6 +62,7 @@ aurelian|3세기 로마 기병|rider|mail|crest|a8322d|auHorse auKit|추정|다�
 goseonji|8세기 당의 안서군|rider|scale|cone|296791|gsTang gsLi|추정|당 무과의 기창과 활, 갑옷을 입은 기병상을 참고했다. 창을 주무기로 삼고 푸른 술과 설산 깃발을 더한 것은 각색이다.
 deruyter|17세기 네덜란드 공화국 해군|liner|coat|brim|bd581e|drBol drShip|유형|1666년 기함 더 제번 프로빈시언호와 볼의 1667년 제독 초상을 참고했다. 돛과 포문 수를 줄이고 육상에서는 총을 든 포수로 그렸다.
 philip|기원전 4세기 마케도니아|spear|bronze|crest|8b3c67|phFormation|유형|사리사를 든 보병과 작은 원형 방패를 그렸다. 필리포스의 개인 장비와 자줏빛 술은 연출이다.
+lythuongkiet|11세기 대월 리 왕조|sword|scale|cone|286b79|lyRiver|추정|강둑 목책을 지키는 보병으로 그렸다. 투구의 물결 장식과 검·방패는 게임용이며 개인의 차림은 전하지 않는다.
 abumuslim khalid|호라산 · 아라비아|spear|cloth|wrap|403849|abbas persia|추정|봉기군의 나무 무기 기록도 있다. 여기서는 동이란의 방패 자료와 창을 조합한 추정 병사를 그렸다.
 chandragupta|마우리아|bow|linen|wrap|a95722|india|유형|고대 인도 보병의 긴 활을 참고했다. 활의 실제 길이는 화면에 맞춰 줄였다.
 bajirao shivaji|마라타|sword|cloth|wrap|da7324|india2 rocket|추정|서인도 기병의 검과 두건을 선택했다. 자료의 연대가 다르므로 복식의 색과 장식을 단정하지 않는다.

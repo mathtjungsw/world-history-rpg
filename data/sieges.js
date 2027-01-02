@@ -9,6 +9,8 @@ const barbaryGates = {version:1,walls:[42,43,44,45,47,48,49,50,52,53,54,55],
   passages:[{name:'서문',cells:[[4,3]]},{name:'동문',cells:[[9,3]]}]};
 
 export const sieges = {
+  'lythuongkiet/yong': {version:1,walls:[9,23,37,65,79,93,121,135,149],passages:[{name:'흙자루 비탈',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
+  'lythuongkiet/dien': {version:1,walls:[9,23,37,65,79,93,121,135,149],passages:[{name:'북문',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
   'philip/amphipolis': {version:1,walls:[9,23,37,65,79,93,121,135,149],passages:[{name:'충차가 낸 틈',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
   'philip/pydna': {version:1,walls:[37,65,79,93,121,135,149],passages:[{name:'북문',cells:[[9,3]]},{name:'남문',cells:[[9,7]]}]},
   'philip/potidaea': {version:1,walls:[37,51,79,107,121],passages:[{name:'북문',cells:[[9,4]]},{name:'남문',cells:[[9,6]]}]},

@@ -2581,6 +2581,42 @@ export const skills={
    ]
   ]
  },
+ "lythuongkiet": {
+  "effect": "formation",
+  "name": "여월강 목책",
+  "line": "물가로 끌어들여라. 저 울타리 앞에서 발이 묶인다!",
+  "rule": "3칸 이내 적과 상하좌우 적의 다음 이동 봉쇄 · 공격 가능",
+  "ms": 960,
+  "impact": 0.56,
+  "ship": null,
+  "hits": [
+   [
+    0,
+    0,
+    null
+   ],
+   [
+    0,
+    -1,
+    null
+   ],
+   [
+    1,
+    0,
+    null
+   ],
+   [
+    0,
+    1,
+    null
+   ],
+   [
+    -1,
+    0,
+    null
+   ]
+  ]
+ },
  "frederick": {
   "effect": "formation",
   "name": "사선대형",

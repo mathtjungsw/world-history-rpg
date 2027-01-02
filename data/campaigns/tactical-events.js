@@ -1,3 +1,4 @@
+import { sources as lt } from '../history/lythuongkiet-sources.js';
 import { sources as ph } from '../history/philip-sources.js';
 import { sources as dr } from '../history/deruyter-sources.js';
 import { sources as gs } from '../history/goseonji-sources.js';
@@ -37,6 +38,42 @@ const gwakjuNight = ['『고려사』 권94 양규전 · 곽주 야습','https:/
 const aejeon = ['『고려사절요』 권3 현종 2년 정월 임인 · 애전','https://zh.wikisource.org/wiki/高麗史節要/卷三#顯宗元文大王'];
 
 export const tacticalEvents = {
+  'lythuongkiet/kunlun': [{
+    turn:2,title:'진을 치기 전의 구원군',source:lt.su,
+    detail:'적 기병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['cavalry-1','cavalry-2']}],
+    talk:[
+      reading('해설',lt.su,'송의 소함전은 장수절의 구원군이 갑자기 대월군을 만나 진도 치지 못했다고 전한다.'),
+      line('lythuongkiet','말머리가 따로 논다! 뒤의 기병이 닿기 전에 길을 끊어라!'),
+    ],
+  }],
+  'lythuongkiet/yong': [{
+    turn:2,title:'사다리 위로 떨어진 불',source:lt.siege,
+    detail:'적 궁병 두 부대가 전진해요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'order',units:['archer-1','archer-2'],ai:'advance'}],
+    talk:[
+      reading('해설',lt.siege,'《월사략》은 사다리에 불을 놓고 신비궁을 쏜 옹주의 수비를 기록했다.'),
+      line('lythuongkiet','활잡이들이 성가퀴를 따라온다. 사다리를 놓고 방패부터 올려!'),
+    ],
+  }],
+  'lythuongkiet/nhu': [{
+    turn:2,title:'대나무 울타리에 걸린 뗏목',source:lt.defense,
+    detail:'적 보병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['infantry-1','infantry-2']}],
+    talk:[
+      reading('해설',lt.defense,'여월강 방어전의 베트남 쪽 설명에는 강을 건넌 송군이 대나무 울타리를 베며 싸웠다고 나온다.'),
+      line('lythuongkiet','앞줄이 멈췄다. 울타리 뒤에서 창을 내밀어라!'),
+    ],
+  }],
+  'lythuongkiet/night': [{
+    turn:2,title:'밤물에 묻힌 노 소리',source:lt.night,
+    detail:'적 보병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',
+    effects:[{type:'confuse',units:['infantry-1','infantry-2']}],
+    talk:[
+      reading('해설',lt.night,'《월사략》은 긴 대치 끝에 리트엉끼엣이 밤중에 강을 건너 공격했다고 전한다.'),
+      line('lythuongkiet','불빛이 우리 쪽으로 돌아선다. 눈이 어둠에 익기 전에 건너라!'),
+    ],
+  }],
   'philip/bardylis': [{
     turn:2,title:'방진 옆에 나타난 기병',source:ph.bard,
     detail:'적 보병 두 부대가 한 턴 혼란에 빠져요. 시점과 효과는 게임 설정이에요.',

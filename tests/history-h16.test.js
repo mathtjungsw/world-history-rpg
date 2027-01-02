@@ -199,3 +199,12 @@ test('H16 · 필리포스와 아들은 같은 지역에 있으며 시점이 불�
   }
   assert.ok(!king.activity.some(e=>['pharcadon','carae'].includes(e.step.id)));
 });
+
+test('H16 · 대월과 고려의 1104년을 비교하고 사당의 전승은 빼 둔다',()=>{
+  const ly=profile('lythuongkiet'), yun=profile('yungwan');
+  assert.equal(ly.region.id,'southeast');
+  assert.deepEqual(sharedYears(ly,yun),[1104]);
+  assert.ok(peers(profiles,ly).includes(yun));
+  assert.ok(ly.activity.some(e=>e.year===1104 && e.step.id==='champa'));
+  assert.ok(!ly.activity.some(e=>e.step.id==='shrine'));
+});

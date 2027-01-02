@@ -233,6 +233,7 @@ import { steps as aurelianSteps } from './scenario-aurelian.js';
 import { steps as goseonjiSteps } from './scenario-goseonji.js';
 import { steps as deruyterSteps } from './scenario-deruyter.js';
 import { steps as philipSteps } from './scenario-philip.js';
+import { steps as lythuongkietSteps } from './scenario-lythuongkiet.js';
 import { steps as yanggyuSteps } from './scenario-yanggyu.js';
 
 // 열전 목록. steps가 없으면 아직 만들지 않은 열전이라 고를 수 없다.
@@ -1990,6 +1991,18 @@ export const chronicles = [
     note: '소년은 손가락 사이로 방패와 방패가 맞닿은 곳을 보았다. 왕이 되고 나서도 줄곧 그 틈이 마음에 걸렸다. 부자의 창이 한쪽을 향할 날은 얼마나 될까.',
     saveKey: 'yeoljeon-philip',
     steps: philipSteps,
+  },
+  {
+    id: 'lythuongkiet', name: '리트엉끼엣',
+    years: '1019~1105년', life: [1019,1105],
+    home: { name: '탕롱', region: 'southeast', lon: 105.85, lat: 21.03 },
+    era: '대월 리 왕조',
+    place: '탕롱에서 참파와 북송의 옹주까지',
+    about: '대월의 방패 · 바다로 북송을 치고 여월강에서 반격을 막은 장군',
+    side: 'daiviet',
+    note: '세 번째 매듭까지 물에 잠기면 배를 돌려라. 소년이 아버지에게 배운 뱃길의 법도였다. 이제 강 건너에서 돌아오지 못한 이들이 있다.',
+    saveKey: 'yeoljeon-lythuongkiet',
+    steps: lythuongkietSteps,
   },
 ];
 
